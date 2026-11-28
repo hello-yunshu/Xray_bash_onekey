@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
@@ -246,7 +247,8 @@ func TestSubcommandHelpIsNotExecuted(t *testing.T) {
 func TestStatsUnavailableIsReadOnly(t *testing.T) {
 	root := t.TempDir()
 	code, _, errOut := run(t, "--root", root, "--lang", "en", "stats", "--json")
-	if code != 3 || !strings.Contains(errOut, "stats unavailable") {
+	want := i18n.T("en", "stats.configUnavailable", filepath.Join(root, "etc/idleleo/conf/xray/config.json"))
+	if code != 3 || errOut != want {
 		t.Fatalf("stats: %d %q", code, errOut)
 	}
 	entries, err := os.ReadDir(root)

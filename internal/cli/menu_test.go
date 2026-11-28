@@ -112,6 +112,40 @@ func TestMenuReportsNonzeroCommandExitCode(t *testing.T) {
 	}
 }
 
+func TestGenericFailureHasLocalizedSummaryAndPreservesDiagnostic(t *testing.T) {
+	diagnostic := "lstat /sandbox/etc: no such file or directory"
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var errOut bytes.Buffer
+		code := fail(Options{Err: &errOut}, config{lang: language}, fmt.Errorf("%s", diagnostic))
+		if code != 1 {
+			t.Errorf("%s generic failure code=%d, want 1", language, code)
+		}
+		if !strings.Contains(errOut.String(), i18n.T(language, "operation_failed", diagnostic)) {
+			t.Errorf("%s missing localized summary or original diagnostic: %q", language, errOut.String())
+		}
+	}
+}
+
+func TestStatsMissingConfigUsesLocalizedSummaryAndStableExitCode(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := t.TempDir()
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language, "stats", "--json"}, Options{
+			Out: &out, Err: &errOut,
+		})
+		if code != 3 {
+			t.Errorf("%s stats missing-config code=%d, want 3 (stderr=%q)", language, code, errOut.String())
+		}
+		want := i18n.T(language, "stats.configUnavailable", filepath.Join(root, "etc/idleleo/conf/xray/config.json"))
+		if errOut.String() != want {
+			t.Errorf("%s stats error=%q, want localized summary %q", language, errOut.String(), want)
+		}
+		if out.Len() != 0 {
+			t.Errorf("%s error text leaked to JSON stdout: %q", language, out.String())
+		}
+	}
+}
+
 func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T) {
 	root := fixture(t)
 	markSandbox(t, root)

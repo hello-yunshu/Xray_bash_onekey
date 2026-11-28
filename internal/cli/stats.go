@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 // statsCommand implements the read-only `--stats` replacement. It queries the
@@ -54,7 +55,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	cfgPath, err := paths.Join(rel, false)
 	if err != nil {
 		if os.IsNotExist(err) {
-			fmt.Fprintf(opts.Err, "stats unavailable: no runtime config at %s\n", filepath.Join(cfg.root, filepath.Clean(rel)))
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "stats.configUnavailable", filepath.Join(cfg.root, filepath.Clean(rel))))
 			return 3
 		}
 		fmt.Fprintf(opts.Err, "stats --path must be a relative path inside --root (%s)\n", err)
@@ -63,7 +64,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	b, err := os.ReadFile(cfgPath)
 	if err != nil {
 		if os.IsNotExist(err) {
-			fmt.Fprintf(opts.Err, "stats unavailable: no runtime config at %s\n", cfgPath)
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "stats.configUnavailable", cfgPath))
 			return 3
 		}
 		fmt.Fprint(opts.Err, err.Error()+"\n")

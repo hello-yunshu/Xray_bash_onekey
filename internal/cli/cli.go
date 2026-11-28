@@ -458,7 +458,7 @@ func fail(opts Options, cfg config, err error) int {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
 		return 7
 	default:
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "operation_failed", err.Error()))
 		return 1
 	}
 }

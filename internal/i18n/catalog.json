@@ -1500,6 +1500,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "c64b2954551a0cb6a28b9b31d1a0763d913937376c048536462366043319089d"
     },
+    "operation_failed": {
+      "source": "Operation failed: %s\n",
+      "context": "Go CLI human-facing summary for an otherwise unclassified system or filesystem error",
+      "translations": {
+        "zh": "操作失败：%s\n",
+        "en": "Operation failed: %s\n",
+        "fr": "Échec de l’opération : %s\n",
+        "fa": "عملیات ناموفق بود: %s\n",
+        "ru": "Не удалось выполнить операцию: %s\n",
+        "ko": "작업에 실패했습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f395c452121c7fdc2814740908472e4a5e188a2104045a67fcaa5021d8bd71ed"
+    },
     "permission": {
       "source": "permission denied: %s\n",
       "context": "Go CLI message and menu: permission",
@@ -1681,6 +1695,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "a37fac3e95ffe5b6ab6c2440648fee2b5f7452510b6ba08a15f8611af1c836ef"
+    },
+    "stats.configUnavailable": {
+      "source": "Traffic statistics unavailable: runtime config not found at %s\n",
+      "context": "Go CLI stats error summary when the runtime configuration file is absent; path remains verbatim",
+      "translations": {
+        "zh": "流量统计不可用：未找到运行配置文件 %s\n",
+        "en": "Traffic statistics unavailable: runtime config not found at %s\n",
+        "fr": "Statistiques de trafic indisponibles : configuration d’exécution introuvable dans %s\n",
+        "fa": "آمار ترافیک در دسترس نیست: پیکربندی زمان اجرا در %s پیدا نشد\n",
+        "ru": "Статистика трафика недоступна: файл конфигурации не найден: %s\n",
+        "ko": "트래픽 통계를 사용할 수 없습니다. 런타임 구성 파일을 찾을 수 없습니다: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f7e6617acf3c117f583f7970051b2dcd67eec458f5774542efea84532e19ed64"
     },
     "unsupported": {
       "source": "unsupported mode: %s\n",
