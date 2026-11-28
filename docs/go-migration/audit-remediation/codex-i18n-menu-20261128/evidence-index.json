@@ -3,9 +3,9 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "a9b1ce1f5f10895d150394951e5aad027384ac07",
+  "candidateCommit": "1071196f6f4c47083b2bde8447542fd2cdffa351",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+  "candidateBinarySha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -556,7 +556,7 @@
       "id": "E039",
       "kind": "current-go-catalog-machine-quality-census",
       "command": "python3 i18n/tools/translate_go.py --check; deterministic catalog census from internal/i18n/catalog.json",
-      "result": "Catalog has 124 keys and six-language coverage with missing=0, empty=0; invalid source hashes=0; all 124 translation review statuses are unreviewed; no live provider call or native review is claimed. Catalog SHA-256 9cc8be5e7305db0821a96bbb89f74efea5931d56c61b4d3c0bdfcd983be8b992.",
+      "result": "Current catalog has 126 keys; all six locales have missing=0 and empty=0; invalid source hashes=0; all 126 entries remain unreviewed; no live provider call or native review is claimed. Current catalog SHA-256 021e74db246e484319f27260a61b89ea3974653d3a175a7bee3ed082ab61d0f7.",
       "artifacts": [
         "evidence/catalog-quality.json",
         "evidence/menu-restore-catalog-check.log",
@@ -606,6 +606,64 @@
         "evidence/menu-invalid-input-setup-failure.json"
       ],
       "scope": "D1/D4"
+    },
+    {
+      "id": "E043",
+      "kind": "six-language-cli-output-gap-discovery",
+      "command": "Previous a9b1ce1f Linux/arm64 candidate; six locales; network-none non-TTY invocations for help, status/show, certificate, stats, update, access logs, and backup verify",
+      "result": "The matrix showed `status` had a localized not-installed summary and JSON-producing certificate/update/backup verification commands returned valid outputs. `show`, missing stats config, and missing log directory emitted English-only OS/error text in all locales. These observed gaps motivated E044; no success is claimed for the failing commands.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/cli-six-language-output-smoke.json"
+      ],
+      "scope": "A3/D2/OPS-30"
+    },
+    {
+      "id": "E044",
+      "kind": "six-language-cli-errors-localized-and-machine-output-stable",
+      "command": "Candidate 1071196f Linux/arm64; six independent network-none non-TTY Docker invocations per command against disposable roots; read-only synthetic archive for backup verify",
+      "result": "All six languages: help rc=0; status JSON mode reports localized not-installed error rc=3; show reports localized operation summary plus original lstat diagnostic rc=1; stats reports localized missing-config summary and path rc=3; log read reports localized operation summary plus original lstat diagnostic rc=1. No error text leaked to JSON stdout. Certificate status, update status, and backup verify returned rc=0, valid JSON and byte-identical stdout across locales. Candidate binary SHA-256 d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "artifacts": [
+        "evidence/cli-six-language-output-smoke-localized-errors.json"
+      ],
+      "scope": "A3/C2/D2/OPS-30"
+    },
+    {
+      "id": "E045",
+      "kind": "localized-cli-error-regression-validation",
+      "command": "Fixed golang:1.27.4-bookworm image, no network; go test -count=1 ./...; go vet ./...; go test -race -count=1 ./internal/cli ./internal/i18n; Linux/arm64 builds; translate_go.py --check; git diff --check",
+      "result": "Full Go tests, vet, CLI/i18n race tests, Linux/arm64 CLI/recovery builds, focused CLI/i18n tests, 126-message catalog check, and diff check all returned rc=0. Full suite and vet logs preserve output; race/build hashes and focused evidence are indexed.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "linuxArm64RecoverSha256": "e5e304ad19f4e225336ee47ed489c0ceec134525d40c4f3afa2bffe8bd47e3ea",
+      "artifacts": [
+        "evidence/go-localized-errors-test-all.log",
+        "evidence/go-localized-errors-test-all.rc",
+        "evidence/go-localized-errors-vet-all.log",
+        "evidence/go-localized-errors-vet-all.rc",
+        "evidence/go-localized-errors-race-cli-i18n.log",
+        "evidence/go-localized-errors-race-cli-i18n.rc",
+        "evidence/go-localized-errors-build-linux-arm64.log",
+        "evidence/go-localized-errors-build-linux-arm64.rc",
+        "evidence/go-localized-errors-targeted-tests.log",
+        "evidence/go-localized-errors-targeted-tests.rc",
+        "evidence/go-localized-errors-catalog-check.log",
+        "evidence/go-localized-errors-catalog-check.rc",
+        "evidence/go-localized-errors-diff-check.rc",
+        "evidence/go-localized-errors-regression-summary.json",
+        "evidence/catalog-quality.json"
+      ],
+      "scope": "A1/A3/C2/D2/D4"
+    },
+    {
+      "id": "E046",
+      "kind": "cli-output-matrix-harness-assertion-correction",
+      "command": "Initial six-language CLI smoke assertion followed by targeted output inspection and corrected full matrix",
+      "result": "The initial test driver constructed a bad expected prefix by dropping the `%s` placeholder and retaining its newline; the product output correctly filled the placeholder with the raw diagnostic. The failure was in the assertion, not the CLI. Preserved separately; corrected six-language matrix passed as E044.",
+      "artifacts": [
+        "evidence/cli-six-language-smoke-driver-failure.json"
+      ],
+      "scope": "D2/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
@@ -615,7 +673,7 @@
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
-    "note": "built from a9b1ce1f5f10895d150394951e5aad027384ac07; restore menu PTY and Xray validation; not frozen for OPS ledger"
+    "sha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+    "note": "built from 1071196f6f4c47083b2bde8447542fd2cdffa351; six-language read-only CLI output verification; not frozen for OPS ledger"
   }
 }

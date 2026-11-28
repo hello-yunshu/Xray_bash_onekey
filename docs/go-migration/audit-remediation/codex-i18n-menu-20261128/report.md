@@ -7,7 +7,7 @@
 
 ## 已实现
 
-- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 124 个稳定键、每键六语值；明确标记未完成母语审校，不把 118 键说成所有 Go 人类输出的完整分母。
+- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 126 个稳定键、每键六语值；明确标记未完成母语审校，不把目录键数说成所有 Go 人类输出的完整分母。
 - 增加 Go 格式合同检查：参数索引/类型、宽度和精度 `*`、`%%`、参数重排；用真实 `fmt.Sprintf` 样例拒绝 `%!` 异常。目录校验同时检查 UTF-8、命令/协议 token、控制符、bidi 控制和换行结构。
 - 增加 `i18n/tools/translate_go.py`：复用现有 Qwen/LibreTranslate/Google 后端、glossary、provider terms 和 Go override；源文、上下文与格式合同共同参与缓存哈希；只翻译缺失/变化项；全批校验通过后原子写入目录与缓存。增加 fake-provider、坏格式、token、控制字符、过期源和上下文变化测试。
 - 翻译后端支持显式 `source_lang`，避免 Go 英文源文本被错误交给“中文源”翻译器。新增 `i18n/glossary/zh.json`。
@@ -40,6 +40,7 @@
 | `python3 i18n/tools/translate_go.py --check` | 此前回归 rc 0，116 个目录键；备份恢复增补后 124 键检查 rc 0，目录仍有 `unreviewed` 值 |
 | `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
 | 本轮 follow-up 全量验证 | `go vet ./...`、全量 Go tests、internal race、build、Python i18n、124 键检查、ledger 45 tests、P2 syntax、artifact guard 48 tests 均 rc 0；具体日志见 `evidence/*-followup` |
+| CLI 错误本地化续作 | 新增泛化系统错误摘要及 stats 缺配置六语键；全量 Go tests/vet、CLI+i18n race、Linux/arm64 双二进制构建、126 键目录检查均 rc 0；六语 CLI 输出/JSON 稳定矩阵通过（E043–E046） |
 | ledger predicate suite | `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc 0，45 tests；`bash -n tests/e2e-diff/run_p2_matrix.sh` rc 0 |
 | F23 六语探针 | 当前候选 Darwin/arm64 PTY/CLI 实际运行，161 passed、0 failed；六语菜单和显式 help 在 45 列通过 |
 | 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |
@@ -50,23 +51,24 @@
 | 旧版安装审计 PTY | 6/6：六语空 root 真实运行只读 `bridge audit` 后正常返回/退出（审计 verdict=blocked）；法语历史 `reality-direct` 一次性夹具 PTY 真实得到 `convertible`；没有迁移或写入 |
 | 用户业务 PTY | 六语 × Linux/arm64 隔离 root：真实菜单确认新增→Xray 验证→菜单确认删除；每语两笔事务 COMMITTED，最终配置语义 SHA 与初始相同、权限 `0640`、Xray `-test` rc=0；未启动服务/客户端。无效 fixture key 的失败初测已脱敏留存，见 E029 |
 | 用户删除取消 PTY | 六语 × 80 列：实际到达风险提示并默认取消；本族风险/默认 No 文案匹配，配置未改写、无事务 journal |
+| CLI 六语输出矩阵 | 六语实际运行 help、status、show、证书状态、stats、update status、日志错误及 backup verify；错误摘要已本地化、原始 OS 诊断和退出码保留；证书/更新/备份 JSON 逐字节一致（E043–E046） |
 | 无效输入恢复 PTY | 六语 × 80 列真实输入 `99`：逐语错误文案匹配，菜单重绘后输入 `0` 正常退出，六次进程 rc=0、无配置副作用（E041） |
 | 备份与恢复菜单 | 临时 sandbox 实际创建归档并用 `backup verify` 校验；默认取消时未创建归档。六语恢复 PTY 展示 dry-run 差异后默认取消、配置 SHA 不变且无 pre-restore；英文确认恢复调用共享事务，配置恢复到归档 SHA、权限 `0640`、保留 pre-restore，真实 Xray 26.11.9 `-test` rc=0 |
 | 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，48 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
 | 历史 Bash | 固定 `0fa7052e` 独立实现实际经菜单新增/删除临时用户；保留主用户、清除临时用户，真实 Xray `-test` rc=0。网络关闭 Docker PTY；服务函数 stubbed，不声称服务重启。菜单到用户操作 3 次选择，Go 为 2 次；历史删除无单独默认 No 确认，Go 有风险预览/默认取消 |
 | 历史业务证据定向核验 | guard-ops08-final 的 OPS-08 两端真实 TLS alert 通过；ops-core Go 的 `write:errno=104` 被新谓词阻断；两个真实 OPS-20 run 的 body/hash/Reality delta 均满足新谓词。此项没有重跑完整 OPS matrix，也没有刷新正式 ledger |
 
-F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293`；最新 linux/arm64 回归构建 SHA-256：`a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7`。二者均为测试产物，不代表已冻结签收候选。
+F23 TTY-help 历史候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293`；其后菜单审计候选 Linux/arm64 SHA-256：`a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7`。最新 CLI 错误摘要候选为 `1071196f6f4c47083b2bde8447542fd2cdffa351`，Linux/arm64 SHA-256 `d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da`。均为测试产物，不代表已冻结签收候选。
 
 ## 未完成项与验收判断
 
-1. 词库现为 124 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也真实 provider 探测因 `deep-translator` 未安装且 sandbox DNS 无法解析 `pypi.org` 而未能启动（E040）；没有成功的 provider 调用或母语者审校。因此不能关闭“完整六语/OPS-30”。
+1. 词库现为 126 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点和关键安全短语逐语人工审核。真实 provider 探测因 `deep-translator` 未安装且 sandbox DNS 无法解析 `pypi.org` 而未能启动（E040）；没有成功的 provider 调用或母语者审校。因此不能关闭“完整六语/OPS-30”。
 2. 菜单未提供新安装向导，复杂安装仍走既有 CLI；已增加只读旧版审计入口并对历史夹具作一次实际正向扫描，但未执行迁移激活。用户新增/删除已在六语临时 root 通过菜单真实完成，备份创建/验证和恢复也已实测；没有实际服务重启或客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用任务尚未全部直达菜单；端口、更新等菜单业务操作仍未执行。
 3. 非 TTY 管道 help 保持原始稳定文本，不按宽度折行（六语最长行 104–193 显示列）；交互式 TTY help 已按 45 列验证折行。未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
 4. 固定 Go 修改前后的 80 列 PTY 基线对照已补；另按固定历史 Bash pin 实际经独立 Bash 菜单新增/删除同类用户并由真实 Xray 校验，确认菜单可达层数和删除保护改进（E033）。历史服务停止/启动被测试 stub 拦截；未验证服务重启、连通性、历史六语持久化及其他历史操作，不能据此认定完整 parity。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
-7. 实现续作、验收谓词、F23、TTY help、旧版审计入口和备份恢复菜单已提交（最新代码候选 `a9b1ce1f5f10895d150394951e5aad027384ac07`）；六语恢复取消及英文确认恢复的实测证据见 E035–E038。当前候选仅在既有本地分支，未推送、未触发 CI。正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
+7. 本轮后续代码已提交为 `1071196f6f4c47083b2bde8447542fd2cdffa351`，新增通用 CLI 错误本地化摘要与 stats 缺配置摘要，保留原始 OS 诊断、JSON stdout 与退出码；六语只读 CLI 矩阵见 E043–E046。代码仅在既有本地分支，未推送、未触发 CI。正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
