@@ -6,6 +6,7 @@
 set timeout [expr {[info exists env(E2E_TIMEOUT)] ? $env(E2E_TIMEOUT) : 60}]
 set target [expr {[info exists env(E2E_LANG_TARGET)] ? $env(E2E_LANG_TARGET) : "en"}]
 set choice [expr {[info exists env(E2E_LANG_CHOICE)] ? $env(E2E_LANG_CHOICE) : "2"}]
+set root [expr {[info exists env(E2E_MENU_ROOT)] ? $env(E2E_MENU_ROOT) : "/tmp/idleleo-ops30-language-root"}]
 array set prompt {
     zh {选择操作}
     en {Choose an action}
@@ -44,7 +45,8 @@ proc expect_prompt {lang label} {
     }
 }
 
-spawn /usr/local/bin/idleleo
+file mkdir $root
+spawn /usr/local/bin/idleleo --root $root
 # The clean fixture's default locale is Simplified Chinese.
 expect_prompt zh initial
 send "L\r"
@@ -62,7 +64,7 @@ set first_rc [lindex $result 3]
 puts "FIRST_MENU_WAIT_STATUS=$result"
 if {$first_rc != 0} { exit $first_rc }
 
-spawn /usr/local/bin/idleleo
+spawn /usr/local/bin/idleleo --root $root
 expect_prompt $target reopened
 send "0\r"
 expect eof

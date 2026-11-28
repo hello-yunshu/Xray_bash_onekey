@@ -1039,6 +1039,21 @@ ops_health() { # <server> <dir> <tag>
     echo $? >"$dir/$tag.xray-active.rc"
 }
 
+ops_language_root_snapshot() { # <server> <dir> <tag> <root>
+    local server=$1 dir=$2 tag=$3 root=$4
+    local path="${root%/}/etc/idleleo/language.conf"
+    docker exec "$server" sh -c '
+        p=$1
+        if [ -f "$p" ]; then
+            printf "%s  /etc/idleleo/language.conf\n" "$(sha256sum "$p" | cut -d " " -f1)"
+        else
+            echo absent
+        fi
+    ' sh "$path" >"$dir/$tag.language.sha256"
+    docker exec "$server" sh -c 'cat "$1" 2>/dev/null || echo absent' sh "$path" \
+        >"$dir/$tag.language.conf"
+}
+
 ops_snapshot() { # <server> <dir> <tag>
     local server=$1 dir=$2 tag=$3
     docker exec "$server" sh -c \
@@ -1573,6 +1588,9 @@ ops_simple_job() { # <ops-id> <base-scenario> <go-mode>
     if start_server "$gserver" "$oid" go "$gdir" "$OPS_NET"; then
         ops_go_base "$gserver" "$gdir" "$gmode"
         ops_snapshot "$gserver" "$gdir" before
+        if [[ "$oid" == "OPS-30" ]]; then
+            ops_language_root_snapshot "$gserver" "$gdir" before /tmp/idleleo-ops30-language-root
+        fi
         case "$oid" in
             OPS-04) ops_go_cli "$gserver" "$gdir" 10-op xray config edit --port 8444 --public-port "$OPS_PORT_ALT" --yes --no-probe --container --json ;;
             OPS-05) ops_go_cli "$gserver" "$gdir" 10-op xray config edit --uuid "$OPS_UUID" --yes --no-probe --container --json ;;
@@ -1586,6 +1604,9 @@ ops_simple_job() { # <ops-id> <base-scenario> <go-mode>
             OPS-30) ops_go_language_menu_expect "$gserver" "$gdir" 10-menu-language 120 en 2 ;;
         esac
         ops_snapshot "$gserver" "$gdir" after
+        if [[ "$oid" == "OPS-30" ]]; then
+            ops_language_root_snapshot "$gserver" "$gdir" after /tmp/idleleo-ops30-language-root
+        fi
         if [[ "$oid" == "OPS-04" ]]; then
             ops_l4 "$gserver" "$gdir" "$OPS_NET" "$OPS_PORT_ALT"
             # The managed CLI must render the new public port in the link.
@@ -2471,6 +2492,7 @@ ops_go_language_menu_expect() { # <server> <dir> <label> <timeout> <locale> <cho
     mkdir -p "$dir"
     local -a expect_env=(-e TERM=xterm -e LANG=en_US.UTF-8 -e LC_ALL=C
         -e E2E_TIMEOUT="$limit" -e E2E_LANG_TARGET="$lang" -e E2E_LANG_CHOICE="$choice"
+        -e E2E_MENU_ROOT=/tmp/idleleo-ops30-language-root
         -e E2E_LOG=/tmp/e2e-go-language-menu.expect.log)
     docker exec "${expect_env[@]}" "$server" \
         expect -f /src/tests/e2e-diff/drivers/go_ops_language_menu.exp \
