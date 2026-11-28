@@ -17,12 +17,12 @@
 | A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×三宽度 PTY、纯文本、状态夹具与宽度单测；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
-| B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
+| B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
 | B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 旧版审计菜单获得真实 blocked/convertible；六语 add/remove、六语恢复取消、英文恢复确认均在临时 Linux/arm64 root 实际运行；恢复后真实 Xray -test rc=0、权限 0640、有 pre-restore 备份；仍缺端口/证书/更新/卸载及服务失败回滚代表性验证 |
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；没有真实 provider 调用 |
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过，GitHub Actions 未触发，真实 API/凭据链未跑 |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；另有六语 80 列真实无效输入→本地化错误→菜单恢复→退出 PTY（E041）；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 未完成 | 正式 ledger 仍绑定旧 codeSha，34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）；本轮未更新正式验收摘要或改变 PASS 口径 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | vet、race、build、Python、目录门禁及最终重跑全量 Go 通过；首次全量测试保留一次部署时序失败。严格业务 ledger、CI 和完整签收仍缺；最新代码候选 `a9b1ce1f5f10895d150394951e5aad027384ac07` 已本地提交，未推送 |

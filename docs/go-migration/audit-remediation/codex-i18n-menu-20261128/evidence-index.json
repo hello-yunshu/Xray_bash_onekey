@@ -573,6 +573,39 @@
         "evidence/translation-provider-probe-blocked.json"
       ],
       "scope": "C1/C3/OPS-30"
+    },
+    {
+      "id": "E041",
+      "kind": "six-language-real-pty-invalid-input-recovery",
+      "command": "Linux/arm64 candidate a9b1ce1f; six independent network-none Docker PTYs; COLUMNS=80; TERM=dumb; input 99, assert localized invalid-choice message and redraw, then input 0",
+      "result": "All six locales matched their exact catalog invalid-choice sentence, redrew the home menu, accepted exit, and returned process rc=0. The disposable empty root had no configuration side effects. This is real interactive recovery evidence, separate from unit tests.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/menu-invalid-input-zh.log",
+        "evidence/menu-invalid-input-en.log",
+        "evidence/menu-invalid-input-fr.log",
+        "evidence/menu-invalid-input-fa.log",
+        "evidence/menu-invalid-input-ru.log",
+        "evidence/menu-invalid-input-ko.log",
+        "evidence/menu-invalid-input-zh.rc",
+        "evidence/menu-invalid-input-en.rc",
+        "evidence/menu-invalid-input-fr.rc",
+        "evidence/menu-invalid-input-fa.rc",
+        "evidence/menu-invalid-input-ru.rc",
+        "evidence/menu-invalid-input-ko.rc",
+        "evidence/menu-invalid-input-six-language.json"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E042",
+      "kind": "invalid-input-pty-initial-docker-permission-failure",
+      "command": "Initial Docker PTY attempt under the default sandbox before elevated retry",
+      "result": "Docker socket permission was denied before the product process launched; Expect reported spawn id not open. No product operation ran. The corrected isolated run is E041.",
+      "artifacts": [
+        "evidence/menu-invalid-input-setup-failure.json"
+      ],
+      "scope": "D1/D4"
     }
   ],
   "latestTemporaryPtyBinary": {

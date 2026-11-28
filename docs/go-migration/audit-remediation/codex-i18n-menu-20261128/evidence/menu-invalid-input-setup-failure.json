@@ -1,0 +1,5 @@
+{
+  "attempt": "Initial sandboxed invalid-input PTY runner",
+  "result": "Docker returned permission denied on the local OrbStack Docker socket before the product process started; Expect then reported spawn id not open. No product assertions or side effects occurred. The corrected network-isolated elevated run is summarized in menu-invalid-input-six-language.json.",
+  "scope": "D1/D4"
+}

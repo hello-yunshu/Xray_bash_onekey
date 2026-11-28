@@ -50,6 +50,7 @@
 | 旧版安装审计 PTY | 6/6：六语空 root 真实运行只读 `bridge audit` 后正常返回/退出（审计 verdict=blocked）；法语历史 `reality-direct` 一次性夹具 PTY 真实得到 `convertible`；没有迁移或写入 |
 | 用户业务 PTY | 六语 × Linux/arm64 隔离 root：真实菜单确认新增→Xray 验证→菜单确认删除；每语两笔事务 COMMITTED，最终配置语义 SHA 与初始相同、权限 `0640`、Xray `-test` rc=0；未启动服务/客户端。无效 fixture key 的失败初测已脱敏留存，见 E029 |
 | 用户删除取消 PTY | 六语 × 80 列：实际到达风险提示并默认取消；本族风险/默认 No 文案匹配，配置未改写、无事务 journal |
+| 无效输入恢复 PTY | 六语 × 80 列真实输入 `99`：逐语错误文案匹配，菜单重绘后输入 `0` 正常退出，六次进程 rc=0、无配置副作用（E041） |
 | 备份与恢复菜单 | 临时 sandbox 实际创建归档并用 `backup verify` 校验；默认取消时未创建归档。六语恢复 PTY 展示 dry-run 差异后默认取消、配置 SHA 不变且无 pre-restore；英文确认恢复调用共享事务，配置恢复到归档 SHA、权限 `0640`、保留 pre-restore，真实 Xray 26.11.9 `-test` rc=0 |
 | 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，48 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
 | 历史 Bash | 固定 `0fa7052e` 独立实现实际经菜单新增/删除临时用户；保留主用户、清除临时用户，真实 Xray `-test` rc=0。网络关闭 Docker PTY；服务函数 stubbed，不声称服务重启。菜单到用户操作 3 次选择，Go 为 2 次；历史删除无单独默认 No 确认，Go 有风险预览/默认取消 |
