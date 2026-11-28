@@ -163,3 +163,10 @@ RELEASE_AUTHORIZED = NO
 - E094：以固定证据链作严格 dry run，34 个 OPS 当前为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1。正式 ledger/matrix/acceptance 已刷新并归档于 E095。
 
 用户对母语审校的明确授权已解除该项外部依赖；OPS-14 与 OPS-27 的产品差异批准尚未得到，不能从该语言授权推定。总体仍 NO_GO。
+
+
+## 最终 CI 核验（E096–E097）
+
+- E096：用户授权接受当前六语目录后，手动 `Go CLI catalog` run `46187736283` 的 verify 和候选 artifact 生成均通过。下载目录与仓库正式目录逐字节相同，173 项为 `owner-accepted`；不再把母语审校列作阻塞项。
+- E097：PR #182 head `aa56d85d` 检查结束为 31 SUCCESS、2 SKIPPED、0 failures。跳过的是策略性 release gate 和仅手动触发的 artifact job（已单独手动成功）。
+- 正式账本仍有 OPS-14/27 两项 FAIL，严格 rc=1，NO_GO 保持；它们是独立运维行为差异，不属于翻译授权范围。

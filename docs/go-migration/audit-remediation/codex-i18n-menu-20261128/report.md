@@ -180,3 +180,10 @@ OPS-30 旧证据是 Bash 菜单对 Go 直接 CLI `language set`，不能说明 G
 ### 正式验收账本（E095）
 
 正式 `ledger.json`、`matrix.json` 与 `acceptance.json` 已从 18 个 matrix evidence roots 和 17 段连续 Git-verified impact maps 重新生成，全部绑定候选 `74765d7a35841bfaebd8ad95e61960bb95640aaa`。34 个 OPS 为 32 DUAL、2 FAIL（OPS-14/27）、0 BLOCKED、0 NOT_RUN、0 approved；严格生成 rc=1。OPS-30 已因真实菜单操作与持久化一致更新为 PASS。OPS-14 的数据采样呈现差异、OPS-27 的证书目录安全差异仍需独立维护者裁定；译文授权不视为 OPS 批准。
+
+
+### 用户授权后的最终 CI 复核（E096–E097）
+
+- E096：手动 `Go CLI catalog` workflow run `46187736283` 在 head `aa56d85d84fa230a678b59b2d74762f356736b29` 完成，`verify` 与 `generate-review-artifact` 均成功。artifact `15280621152` 下载后与正式目录逐字节相同，SHA-256 为 `a10bad85e9d3fa81ec8dd5045ab7a3a49474712c6e4d1619c1a9e606ed20f355`；173 项均为 `owner-accepted`，workflow 没有改写任何文案。母语审校已按用户授权解除，后续问题由使用者开 issue 跟进。
+- E097：PR #182 保持 draft，当前 head `aa56d85d` 的远端检查为 31 SUCCESS、2 SKIPPED、0 failures。两个 skip 是策略性 `release-candidate-gate` 和仅手动触发的 `generate-review-artifact`；后者已由 E096 手动运行并成功。
+- 语言确认已完成，不构成运维差异裁定。正式账本仍为 32 DUAL、2 FAIL（OPS-14/27），所以开发资格仍为 NO_GO，未授权合并、发布或生产操作。
