@@ -30,9 +30,30 @@ RELAY_HOST="${E2E_RELAY_HOST:-origin.example.com}"
 RELAY_PORT="${E2E_RELAY_PORT:-443}"
 CONCURRENCY="${E2E_CONCURRENCY:-5}"
 ONLY="${E2E_ONLY:-}"
+TEST_PUBLIC_IP="${E2E_TEST_PUBLIC_IP:-}"
 PEBBLE_IMAGE="${E2E_PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:latest}"
 PEBBLE_TEST="$WORK/pebble-test"
 PEBBLE_CONFIG="$SUITE/../go-parity/acme/pebble-config.json"
+
+# A selected isolated OPS-08 run can use a TEST-NET address when external
+# public-IP discovery is unavailable. Do not allow this fixture override to
+# leak into an install matrix or any other OPS row; it does not bypass the
+# product's install/config logic or the real TLS SNI probes.
+if [[ -n "$TEST_PUBLIC_IP" ]]; then
+    [[ "$ONLY" == "OPS-08" ]] || {
+        printf '%s\n' "E2E_TEST_PUBLIC_IP is only valid with E2E_ONLY=OPS-08" >&2
+        exit 2
+    }
+    python3 - "$TEST_PUBLIC_IP" <<'PY' || {
+import ipaddress, sys
+value = ipaddress.ip_address(sys.argv[1])
+if value.version != 4 or not any(value in ipaddress.ip_network(n) for n in
+        ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")):
+    raise SystemExit("E2E_TEST_PUBLIC_IP must be an RFC 5737 TEST-NET IPv4 address")
+PY
+        exit 2
+    }
+fi
 
 source "$ROOT/tests/go-parity/lib/docker_common.sh"
 
@@ -662,6 +683,9 @@ run_bash_round() {
                 "${NGINX_CACHE_ENVS[@]+"${NGINX_CACHE_ENVS[@]}"}"
                 "${RELEASE_CACHE_ENVS[@]+"${RELEASE_CACHE_ENVS[@]}"}"
                 "${APT_CACHE_ENVS[@]+"${APT_CACHE_ENVS[@]}"}")
+    if [[ -n "$TEST_PUBLIC_IP" ]]; then
+        envs+=(-e "E2E_TEST_PUBLIC_IP=$TEST_PUBLIC_IP")
+    fi
     # Round 2 tests config idempotency, not live takeover. Bash reinstall
     # replaces the binary before its port guard, so the still-running service
     # is no longer recognised and the guard rejects its own port. Stop the

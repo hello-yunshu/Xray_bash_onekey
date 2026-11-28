@@ -89,7 +89,15 @@ proc navigate {path} {
 
 proc reality_identity {} {
     global target port
-    step {确定公网IP信息} {请输入[:：]} 2 ip
+    if {[info exists env(E2E_TEST_PUBLIC_IP)] && $env(E2E_TEST_PUBLIC_IP) ne ""} {
+        # Isolated OPS probes may use a TEST-NET address when the runner has no
+        # public-IP lookup egress. This changes only the installer fixture input;
+        # it does not stub either product, service, or the SNI probe.
+        step {确定公网IP信息} {请输入[:：]} 4 ipMode
+        ask {请输入[:：]} $env(E2E_TEST_PUBLIC_IP) testPublicIP
+    } else {
+        step {确定公网IP信息} {请输入[:：]} 2 ip
+    }
     ask {请输入端口} $port port
     ask {是否需要自定义 Xray 用户名} n email
     ask {是否需要自定义字符串映射} n uuid
