@@ -1,0 +1,78 @@
+#!/usr/bin/expect -f
+# Exercise the real Go menu language picker and verify its persisted choice by
+# reopening the menu. No --lang override is used; the isolated OPS container
+# provides the persistence root.
+
+set timeout [expr {[info exists env(E2E_TIMEOUT)] ? $env(E2E_TIMEOUT) : 60}]
+set target [expr {[info exists env(E2E_LANG_TARGET)] ? $env(E2E_LANG_TARGET) : "en"}]
+set choice [expr {[info exists env(E2E_LANG_CHOICE)] ? $env(E2E_LANG_CHOICE) : "2"}]
+set root [expr {[info exists env(E2E_MENU_ROOT)] ? $env(E2E_MENU_ROOT) : "/tmp/idleleo-ops30-language-root"}]
+array set prompt {
+    zh {选择操作}
+    en {Choose an action}
+    fr {Choisissez une action}
+    fa {یک گزینه انتخاب کنید}
+    ru {Выберите действие}
+    ko {작업을 선택하세요}
+}
+array set native {
+    zh {简体中文}
+    en {English}
+    fr {Français}
+    fa {فارسی}
+    ru {Русский}
+    ko {한국어}
+}
+if {![info exists prompt($target)] || ![info exists native($target)]} {
+    puts "HARNESS-ERROR: invalid target locale $target"
+    exit 2
+}
+if {[info exists env(E2E_LOG)]} {
+    log_file -noappend $env(E2E_LOG)
+}
+
+proc fail {message} {
+    puts "HARNESS-ERROR: $message"
+    exit 124
+}
+
+proc expect_prompt {lang label} {
+    global prompt
+    expect {
+        -re $prompt($lang) { puts "STEP\[$label\]=observed" }
+        eof { fail "$label: menu exited before prompt" }
+        timeout { fail "$label: timeout waiting for prompt" }
+    }
+}
+
+file mkdir $root
+file mkdir [file join $root etc idleleo]
+set marker [open [file join $root .idleleo-phase01-sandbox] w]
+puts -nonewline $marker "I_ACCEPT_DISPOSABLE_SANDBOX"
+close $marker
+spawn /usr/local/bin/idleleo --root $root
+# The clean fixture's default locale is Simplified Chinese.
+expect_prompt zh initial
+send "L\r"
+expect {
+    -re $native($target) { puts "STEP\[localePicker\]=$target" }
+    eof { fail "locale picker exited before listing $target" }
+    timeout { fail "timeout waiting for locale picker $target" }
+}
+send "$choice\r"
+expect_prompt $target afterSelection
+send "0\r"
+expect eof
+set result [wait]
+set first_rc [lindex $result 3]
+puts "FIRST_MENU_WAIT_STATUS=$result"
+if {$first_rc != 0} { exit $first_rc }
+
+spawn /usr/local/bin/idleleo --root $root
+expect_prompt $target reopened
+send "0\r"
+expect eof
+set result [wait]
+set reopen_rc [lindex $result 3]
+puts "REOPEN_MENU_WAIT_STATUS=$result"
+exit $reopen_rc

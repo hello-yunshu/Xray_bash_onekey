@@ -62,3 +62,10 @@ E016 是菜单交互/路由证据：Darwin/arm64 候选在 80 列 `TERM=dumb`/`N
 - 固定历史 Bash 与 Go 的差异方向是真实实现差异；对本次状态场景，Go 用 compact status summary 取代 Bash 的三个分别选择项，并单独提供 schedule status。两个入口的状态事实一致。没有改 Bash 入口去调用 Go。
 - Actions run `46177470206`、artifact `15276468890` 成功生成和校验 173 个六语候选；六语各 173/173 非空，但全部保持 `unreviewed`。候选 fa `menu.certStatus.resultSkipped` 把 skipped 译成“被填充”，因此只保留候选，不覆盖正式目录；没有母语者审校。
 - 严格 ledger 对当前产品候选 `2c61e8da` 以 16 个历史 matrix roots、OPS16 当前证据和 Git 验证影响链重建：31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN、0 approved；严格生成 rc=1。未复用差异批准、未调整门槛。当前资格仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。
+
+
+## 用户授权续记（E092–E094）
+
+用户已明确授权本轮六语目录采用 issue-driven 接受策略，无需母语审校签字。正式目录 173 条均设为 `owner-accepted`，这不声称做过母语人工审阅；使用者可报告译文问题，由维护者通过 issue 修复。翻译候选 artifact 不整体覆盖正式目录，因为它翻译了 CLI 命令标识；机器 token、fmt、terminal-control 与安全行为门禁仍保留。相关授权及边界见 `evidence/translation-owner-acceptance-20261129.json`。
+
+OPS-30 已由固定历史 Bash 菜单与 Go 原生菜单实际选择英语并重开验证，双方语言配置 SHA 相同，Go 的六语菜单能力也已有六语 PTY 证据。新 verdict PASS；正式账本刷新后应为 32 DUAL、2 FAIL（OPS-14/27），不包含母语审校作为待解决项。

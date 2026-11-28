@@ -3,19 +3,18 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "2c61e8daadc048d97ddd8a830b13a02abd609570",
-  "commitStatus": "code candidate 2c61e8da pushed to existing draft PR #182; current evidence refresh in progress",
-  "candidateBinarySha256": "7c32368f4228a5dc5bd5f56d82794068b1e265de9cc61679dddc9a6851982763",
-  "formalLedgerCodeSha": "2c61e8daadc048d97ddd8a830b13a02abd609570",
+  "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+  "commitStatus": "code and test candidate 74765d7a on existing draft PR branch; owner acceptance and OPS-30 evidence refresh in progress",
+  "candidateBinarySha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+  "formalLedgerCodeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
     "opsTotal": 34,
-    "dualSideVerified": 31,
+    "dualSideVerified": 32,
     "failIds": [
       "OPS-14",
-      "OPS-27",
-      "OPS-30"
+      "OPS-27"
     ],
     "blockedIds": [],
     "notRun": 0,
@@ -1277,17 +1276,61 @@
         "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
       ],
       "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E092",
+      "kind": "user-authorized-issue-driven-translation-acceptance",
+      "command": "Update internal/i18n catalog status after explicit user authorization; retain fmt/protected-token/terminal-control checks",
+      "result": "The user explicitly waived native-speaker sign-off and authorized issue-driven corrections. All 173 current product catalog entries are marked owner-accepted, not reviewed; source and translation text remain unchanged. Candidate artifact 15276468890 was not promoted wholesale because its CLI help translates command identifiers and its Persian skipped translation is wrong.",
+      "artifacts": [
+        "internal/i18n/catalog.json",
+        "i18n/tools/translate_go.py",
+        "i18n/tests/test_translate_go.py",
+        "evidence/translation-owner-acceptance-20261129.json",
+        "evidence/owner-acceptance-validation-20261129/summary.txt",
+        "evidence/owner-acceptance-validation-20261129/python-i18n.log",
+        "evidence/owner-acceptance-validation-20261129/catalog-check.log",
+        "evidence/owner-acceptance-validation-20261129/go-i18n.log"
+      ],
+      "scope": "A1/C1/C2"
+    },
+    {
+      "id": "E093",
+      "kind": "ops30-fixed-bash-vs-go-language-menu-persistence",
+      "command": "E2E_RUN_ID=go-menu-language7-74765d7a E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "PASS. Fixed Bash and Go menus independently selected English and persisted identical language.conf SHA-256 5d09c6dfe73bbab8d74f1a283f1a35adc392265338d4bf0a6afa5af51d409303; Go selection was made through menu hotkey L, then the process exited and reopened in English. Both operation return codes were 0. Go is an independent binary; no Bash wrapper.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/ops.json",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/bash/expect.log",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/go/10-menu-language.log",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/go/10-menu-language.out"
+      ],
+      "scope": "B3/D1/D2/D3/OPS-30"
+    },
+    {
+      "id": "E094",
+      "kind": "74765d7a-strict-ledger-dry-run",
+      "command": "build_ledger.py with 18 matrix roots and 17 Git-verified contiguous impact maps; dry run only",
+      "result": "34 rows: 32 DUAL_SIDE_VERIFIED, 2 FAIL (OPS-14/27), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. OPS-30 now passes. No OPS difference approval was added.",
+      "artifacts": [
+        "evidence/current-ledger-dryrun-74765d7a.command.json",
+        "evidence/current-ledger-dryrun-74765d7a.log",
+        "evidence/current-ledger-dryrun-74765d7a.rc",
+        "evidence/impact-reuse-2c61e8da-to-74765d7a.json"
+      ],
+      "scope": "D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "linux/arm64",
-    "sha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
-    "note": "candidate 2c61e8da; independent Go binary in fixed historical Bash OPS-16 fixture; six locales × 40/80/120 PTY 18/18 (E086)"
+    "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+    "note": "candidate 74765d7a; OPS-30 Go native menu selected/persisted English after reopen; fixed v3.3.6 Bash menu independently verified in the same run (E093)"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
-    "note": "candidate 2c61e8da; Linux/arm64 independent Go menu binary used for OPS-16"
+    "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+    "note": "candidate 74765d7a; independent Go binary used in OPS-30 menu test"
   },
   "docsEvidenceCommit": "68e7dda00f9f10bfe3eca5164baa462eb38c7437"
 }

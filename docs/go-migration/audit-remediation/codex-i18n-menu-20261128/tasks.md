@@ -2,7 +2,7 @@
 
 当前分支：`work/go-hardening-parity-20261119`；Go 代码候选：`2c61e8daadc048d97ddd8a830b13a02abd609570`；证据提交：`68e7dda00f9f10bfe3eca5164baa462eb38c7437`
 本轮基线 HEAD：`cda24fb64a89a6947f61c54485beb957c0489043`  
-首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。菜单/help/ANSI/测试修复已提交 `91fd33f26afd346255e8b707aefb70a39c6830a7` 并推送至 PR #182；账本见 E062；最终提交远端复验见 E063。
+首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`；当前代码候选：`74765d7a35841bfaebd8ad95e61960bb95640aaa`（现有草稿 PR #182 工作分支）。菜单/help/ANSI/测试修复已提交 `91fd33f26afd346255e8b707aefb70a39c6830a7` 并推送至 PR #182；账本见 E062；最终提交远端复验见 E063。
 历史 Bash：commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`，`install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。
 
 ## S0 → A → B → C → D 状态
@@ -13,7 +13,7 @@
 | S0-2 | 阅读任务包、两份专项审计和旧任务书 | 完成 | 附件解压于 `/tmp/xray-goal-20261128`；探针结论 E004–E005 |
 | S0-3 | 用户目标→CLI→菜单→机器字段覆盖表 | 完成（仅映射） | `coverage.md`；未映射到菜单不等于已交付 |
 | S0-4 | 修改前 Go 首页 PTY 缺陷基线 | 完成 | 后补固定基线 `cda24fb` 与当前候选同机 Darwin/arm64、80列、TERM=dumb、NO_COLOR PTY 配对；基线英文单行 4 项，当前六语实测；E024 |
-| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 173 个目录键覆盖 6 语；Go fmt 与键 manifest 门禁通过。Actions run 46177470206 实际生成 173 键六语候选，官方目录未晋升；全部候选仍为 `unreviewed`，波斯语 `menu.certStatus.resultSkipped` 抽样误译，未完成人类输出总盘点和母语者审校。见 E087 |
+| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 已完成（用户授权 owner-accepted / issue-driven） | 当前正式目录 173 键×6语非空，Go fmt 与 protected-token 门禁通过；用户明确免除母语者签字并接受 issue 驱动修正，目录状态标 `owner-accepted`（不是 `reviewed`）。候选 artifact 不整体晋升，因为它翻译了 CLI 命令标识且波斯语有误；详见 E092。未纳入菜单的其他 CLI 人类输出仍列为 A3 缺口 |
 | A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×40/80/120 三宽度 prompt-synchronized PTY，另有本轮 E059 修复后重跑 18/18 并测量终端显示列；纯文本、状态夹具与宽度单测通过；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
@@ -21,11 +21,11 @@
 | B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 既有用户/恢复/端口/证书状态路径；E068 六语卸载、E073 受管证书清理、E080 分享读路径；E086 对固定历史 Bash 3.3.6 实际状态/期限/调度菜单与 Go 菜单完成真实对照。仍缺完整端口 HTTP 数据路径、证书签发/续期/外部 canary、更新业务、服务失败回滚等代表性验证。 |
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；E055 曾遇 quota，E061 的 GitHub Actions secret-backed provider 后续成功生成候选和 cache，但结果均未审校/晋升。
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
-| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | E087 已复用现有 Actions 后端/缓存成功生成 173 键六语候选并完成官方候选校验；翻译未晋升。所有消息仍 `unreviewed`，fa `menu.certStatus.resultSkipped` 抽样发现语义错误，仍待母语者审校。 |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | E087 复用现有 Actions 后端/缓存生成 173 键六语候选并完成校验。用户已接受当前正式目录走 issue-driven，不需要母语签字；候选 artifact 未整体晋升，因为 protected CLI command tokens 被翻译。结构/格式/机器 token 门禁仍生效 |
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 既有首页/取消/恢复/卸载/分享 PTY 证据继续有效；E086 在本轮固定 Linux/arm64 构建的 Go 二进制上实测六语×40/80/120，证书状态文本、期限、续期状态均 18/18，且同一 OPS16 run 中实际进入状态与 schedule 菜单。E083 的缺失证书 6 语 PTY 24/24 仅作为旧候选补充，不冒称当前提交重建。仍缺 RTL shaping、Windows/SSH、Ctrl-C、临期/过期 PTY 场景 |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | E033 用户 add/remove 与 E086 证书状态/期限/续期调度均由固定历史 Bash v3.3.6（commit `0fa7052e`、install.sh blob `6b259f…`）独立交互，Go 用独立二进制；未包装调用 Go。OPS16 两端 facts/状态一致，六语 PTY 18/18。历史 Bash 六语偏好、其他主要业务仍未逐项对照 |
-| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E089 追加 `01dd1891→2c61e8da` Git 精确影响映射、实跑 OPS16 固定 Bash 对照并刷新正式严格账本。当前为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1；OPS14/27/30 未批准或降级，OPS30 的历史契约差异仍未消除 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本更新为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E089）。最新 PR 检查 31 SUCCESS、2 SKIPPED、0 failures（E091；E090 为前一证据 head）。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余门禁未达签收要求 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E093 追加 `2c61e8da→74765d7a` 精确影响映射并从 Go 菜单实测语言选择及持久化；OPS-30 现 PASS。当前正式账本将在 E095 刷新为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1；未批准或降级 OPS-14/27 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本将更新为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E095）。Go owner-accepted 目录规则与 OPS-30 菜单重跑属于新代码候选，旧 PR 检查结果不代表新候选 CI。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余差异门禁未达签收要求 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -154,3 +154,12 @@ RELEASE_AUTHORIZED = NO
 - E089：正式 ledger/matrix/acceptance 全部绑定代码候选 `2c61e8da`，34 项为 31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN，严格 rc=1。OPS-14 未获外部差异批准；OPS-27 保留 Go 对第三方证书的安全保护，不复制 Bash 的整目录误删行为；OPS-30 的菜单/TTY 契约差异没有被偏好文件相同所掩盖。
 - E090：草稿 PR #182 head `68e7dda0` 的远端检查 33 项为 31 SUCCESS、2 SKIPPED、0 failures。跳过项是按策略的 release-candidate-gate 与仅手动 dispatch 的翻译候选生成；此结果不是发布批准。
 - 交付判断继续为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO` 和 `RELEASE_AUTHORIZED = NO`。母语译文审校、OPS-14/27/30 的裁定，以及若要解除 OPS-30 所需的受控契约/双端验证仍未完成。
+
+
+## 用户授权与 OPS-30 菜单实测续作（E092–E094，2026-11-29）
+
+- E092：用户明确授权不等待母语审校，按“先采用、使用者 issue 反馈后修订”处理当前正式 173 键六语目录。实现以 `owner-accepted` 标记所有当前产品条目，避免伪称 `reviewed`；翻译生成只重刷 `unreviewed`。Go 格式、受保护命令/协议 token、终端控制字符和行为安全门禁不豁免。Actions artifact `15276468890` 未整体晋升，因为该候选会翻译 CLI 命令标识且存在波斯语错译。
+- E093：更新 OPS-30 driver，让 Go 侧实际通过菜单热键 `L` 选英语，退出并重开菜单检查持久化；Bash 继续走固定历史菜单。Go 运行 rc=0，语言选择器出现且重开为英语；Bash/Go 的 `language.conf` SHA-256 相同，配置内容均为 `LANG=en_US.UTF-8` 和 `LC_MESSAGES=en_US.UTF-8`。在相同测试夹具中双端实际运行成功，OPS-30 verdict PASS。
+- E094：以固定证据链作严格 dry run，34 个 OPS 当前为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1。正式三个摘要仍待写入后归档（E095）。
+
+用户对母语审校的明确授权已解除该项外部依赖；OPS-14 与 OPS-27 的产品差异批准尚未得到，不能从该语言授权推定。总体仍 NO_GO。
