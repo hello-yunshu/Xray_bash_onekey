@@ -22,7 +22,7 @@
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；实际 provider 已到达 Google fallback，但 quota 响应无翻译结果，catalog/cache 未变（E055） |
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过。GitHub CLI token 无效、当前没有可用的 workflow-dispatch 权限；候选 Actions 与 secret-backed 翻译未运行（E056） |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）和六语 cert status 空 root 路由/缺省状态输出（E057）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单代码候选 `1a292b52`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级六语 OPS 证据 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 全量 Go、vet、CLI/i18n race、Linux/arm64 build、Python 与 135 键目录门禁通过；候选账本重建后 ledger predicate 45 tests、artifact guard 48 tests 与摘要一致性核对均通过。三份正式摘要绑定产品候选 `1a292b52`，严格账本 rc=1；Actions/CI 和完整签收仍缺。代码与证据仅在本地工作分支 |

@@ -60,6 +60,7 @@
 | 内部容器转发复测 | 仅内部 Docker 网络中的另一个 HTTP 容器也被 Xray `freedom finalrule` 拒绝；客户端会话已到达更新端口，但没有 HTTP 响应，不能签收新连接完整转发（E051） |
 | CLI 六语输出矩阵 | 六语实际运行 help、status、show、证书状态、stats、update status、日志错误及 backup verify；错误摘要已本地化、原始 OS 诊断和退出码保留；证书/更新/备份 JSON 逐字节一致（E043–E046）；最新候选的日志子菜单错误路径也在六语 PTY 实测（E047–E048） |
 | 证书状态菜单 PTY | 固定候选运行时源码的 Darwin/arm64 构建在 80 列 PTY 六语进入 `4 → 1`，实际显示空 root 的 `state=missing` 与 `timer=not-installed`，随后返回并退出；六次 rc=0、无 ANSI、无文件副作用（E057）。此项不证明真实证书期限或清理行为 |
+| 续期计划状态菜单 PTY | 同一固定候选二进制在六语 80 列 PTY 进入 `4 → 2`，真实调用只读 `schedule status`，返回并退出；六次 rc=0、无 ANSI、空 root 无写入（E058）。仅证明空状态路由，不证明启用或失败调度生命周期 |
 | 无效输入恢复 PTY | 六语 × 80 列真实输入 `99`：逐语错误文案匹配，菜单重绘后输入 `0` 正常退出，六次进程 rc=0、无配置副作用（E041） |
 | 备份与恢复菜单 | 临时 sandbox 实际创建归档并用 `backup verify` 校验；默认取消时未创建归档。六语恢复 PTY 展示 dry-run 差异后默认取消、配置 SHA 不变且无 pre-restore；英文确认恢复调用共享事务，配置恢复到归档 SHA、权限 `0640`、保留 pre-restore，真实 Xray 26.11.9 `-test` rc=0 |
 | 候选验收账本与保护 | `build_ledger.py` 依据五段 Git 影响链重建三份正式摘要，候选 `1a292b52`，34 项为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN，严格 rc=1（E052）；三份摘要的 SHA/分母/类别/ID 一致，之后 `guard_acceptance_artifacts.sh` rc=0、48 tests（E053） |

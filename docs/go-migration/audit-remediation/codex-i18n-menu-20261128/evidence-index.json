@@ -815,6 +815,19 @@
         "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json"
       ],
       "scope": "B2/B3/D1/A2"
+    },
+    {
+      "id": "E058",
+      "kind": "six-language-readonly-renewal-schedule-menu-pty",
+      "command": "Reuse pinned-candidate darwin/arm64 idleleo SHA ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc; six fresh 80-column PTYs, TERM=dumb, NO_COLOR=1, --lang <locale>, input 4 → 2 → 0 → 0, empty disposable root",
+      "result": "All six PTYs observed the localized renewal-schedule menu label, invoked the existing read-only schedule status command, returned and exited rc=0. No ANSI or filesystem writes. Empty-root routing/default state only; no configured/failing schedule lifecycle was tested.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+      "target": "darwin/arm64",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json"
+      ],
+      "scope": "B2/B3/D1/A2"
     }
   ],
   "latestTemporaryPtyBinary": {
