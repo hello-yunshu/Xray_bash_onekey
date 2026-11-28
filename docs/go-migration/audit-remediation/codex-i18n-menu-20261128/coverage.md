@@ -7,7 +7,7 @@
 | 安装、旧版检测、迁移与回退 | `xray install`、`bridge audit/prepare/validate/activate/deactivate/recover/status`、`metadata import/export` | 维护与更新 → 旧版安装审计（只读）；迁移执行仍使用已有安全 CLI 流程 | 写系统文件、服务接管、事务和回滚；JSON/状态枚举不翻译 | 本轮六语 PTY 空 root blocked；历史 `reality-direct` 夹具的法语菜单审计 convertible；尚未执行迁移 |
 | 运行状态、配置摘要、健康诊断 | `status`、`show`、`config inspect`、`doctor`、`ops summary`、`repair` | 首页状态；运行与诊断 | `--json` schema、配置值、路径、哈希、枚举保留；未知状态不能展示为正常 | 当前菜单 status/show/config；doctor/ops/repair 未连入菜单 |
 | 节点、分享、传输、端口 | `xray generate/share/relay/config edit`、`change set-inbound-port` | 节点与分享；更改必须展示对象/值/影响后走统一命令 | UUID、私钥、分享 URI、路径、端口及协议值不翻译；分享材料仅用户主动查看 | OPS-04/配置矩阵；当前菜单无入口 |
-| 用户、UUID 和 Reality shortId | `xray user list/add/remove/uuid`、`xray config edit --short-id-*` | 用户管理 | 高风险用户移除/UUID 轮换确认默认取消；共享/未知 shortId 保留 | 本轮真实菜单 add/remove 两笔 COMMITTED；Xray -test rc=0、配置 0640；服务未重启，UUID/shortId 高级路径未测 |
+| 用户、UUID 和 Reality shortId | `xray user list/add/remove/uuid`、`xray config edit --short-id-*` | 用户管理 | 高风险用户移除/UUID 轮换确认默认取消；共享/未知 shortId 保留 | 六语真实菜单 add/remove 每语两笔 COMMITTED；Xray -test rc=0、初始配置语义 SHA 不变、配置 0640；服务未重启，UUID/shortId 高级路径未测 |
 | relay、负载均衡与 Guard | `xray relay`、`xray balance list/add/remove`、`xray guard show/set` | 网络与安全 → 中转/后端/Guard | 写配置、`nginx -t`、reload/回滚结果；状态必须 distinguish configured/runtime-unverified | OPS-18/23 仅双入口；完整历史 Bash 独立证据另核 |
 | TLS、阻断、防火墙、Fail2ban、TCP | `xray tls`、`xray block *`、`net firewall *`、`fail2ban *`、`tcp *` | 网络与安全 | 系统级破坏操作、真实 root/container 门禁不变；命令/JSON 字段保留 | 既有 OPS/BBR/安全证据按影响复用；菜单无入口 |
 | 证书与续期计划 | `xray cert status/issue/renew/clear`、`schedule *` | 证书管理 | 状态只读；签发/清理/计划变更有确认；保留外部 ACME、用户托管和未知证书 | OPS-16/27 差异待严格授权与证据绑定；菜单无入口 |
@@ -22,7 +22,7 @@
 | 首页编号 | 二级菜单 / CLI 路由 | 本轮实际验证 | 未覆盖的契约 |
 |---|---|---|---|
 | 1 节点与分享 | `show`、`xray share`、`config inspect` | 首页与编号导航渲染；没有真实配置根的分享输出 | `xray generate/relay/config edit`、敏感分享值主动查看、操作失败反馈 |
-| 2 用户管理 | `xray user list/add/remove` | 实际走到 `remove` 默认取消；另在临时 root PTY 中确认新增并确认删除，真实 Xray 校验、事务 COMMITTED、原用户保留 | 真实服务重启与存活连接、失败回滚、UUID/shortId |
+| 2 用户管理 | `xray user list/add/remove` | 六语 PTY 实际确认新增与删除；真实 Xray 校验、每语两笔事务 COMMITTED、初始配置语义 SHA 不变、原用户保留；另六语实际到达删除风险提示并默认取消、零写入 | 真实服务重启与存活连接、失败回滚、UUID/shortId |
 | 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 实际 PTY 六语到达 balance upstream 子选项，输入 Reality 并返回；空 root 返回未安装状态，未验证真实 upstream | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
 | 4 证书管理 | `xray cert status`、`schedule status` | 子菜单路由静态检查 | 证书状态、续期、用户托管证书和调度读写边界 |
 | 5 运行与诊断 | `status`、`ops summary`、`doctor`、`stats`、`xray logs show`、`service status`、`rill status` | 已安装/未安装首页状态通过单测；菜单项在 18 组 PTY 首页可见；实际 PTY 六语到达日志种类选项并输入 access；空 root 的路径错误已显示本地化非零退出码提示 | 各命令真实业务输出、服务状态、日志原文和 JSON 消费者 |

@@ -1,0 +1,87 @@
+2
+2
+new-user@example.invalid
+
+
+1
+3
+new-user@example.invalid
+
+1
+0
+0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › Menu › Utilisateurs
+1 Lister les utilisateurs
+2 Ajouter un utilisateur…
+3 Supprimer un utilisateur…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Adresse e-mail de l’utilisateur:
+› UUID (vide pour le générer automatiquement ; 0 pour annuler):
+› Chemin du validateur de configuration Xray (vide pour la valeur par défaut, 0
+pour annuler) [/sandbox/usr/local/bin/xray]:
+› Confirmer l’action · Ajouter un utilisateur…
+Cible: new-user@example.invalid
+La transaction Go ajoutera l’utilisateur et vérifiera la configuration
+candidate.
+Annulation par défaut. Choisissez 1 pour continuer.
+1 Continuer 0 Annuler
+› 
+COMMITTED: <TEST_UUID> (1795862691921965087-8)
+
+Menu › Utilisateurs
+1 Lister les utilisateurs
+2 Ajouter un utilisateur…
+3 Supprimer un utilisateur…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Adresse e-mail de l’utilisateur:
+› Chemin du validateur de configuration Xray (vide pour la valeur par défaut, 0
+pour annuler) [/sandbox/usr/local/bin/xray]:
+› Confirmer l’action · Supprimer un utilisateur…
+Cible: new-user@example.invalid
+L’utilisateur sera supprimé et la configuration appliquée ; les nouvelles
+connexions ne pourront plus utiliser ces identifiants.
+Annulation par défaut. Choisissez 1 pour continuer.
+1 Continuer 0 Annuler
+› 
+COMMITTED: <TEST_UUID> (1795862691941164965-8)
+note: Reality shortIds are inbound-level and not attributable to one user; all shortIds were kept. Run `xray edit --short-id-remove <sid>` only if you have verified the sid is unused.
+
+Menu › Utilisateurs
+1 Lister les utilisateurs
+2 Ajouter un utilisateur…
+3 Supprimer un utilisateur…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/28 10:44:52.202992 [Info] infra/conf/serial: Reading config: &{Name:/sandbox/etc/idleleo/conf/xray/config.json Format:json}
+Configuration OK.

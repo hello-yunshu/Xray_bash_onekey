@@ -1,6 +1,6 @@
 # Go 六语菜单候选交付报告
 
-日期：2026-11-28 10:38 UTC
+日期：2026-11-28 10:51 UTC
 分支：`work/go-hardening-parity-20261119`  
 基线：`cda24fb64a89a6947f61c54485beb957c0489043`  
 实现已提交到现有工作分支，首轮提交 `cb4b025f196668298357fce8bf0caf4a970dbfdc`；本轮续作提交 `ec58cd15`、`05b3fe6a`、`728275a9`、`54dba97f`、`d5644dd9` 与 `8e34dbe8`。均仅在本地；未推送，未触发 CI。当前候选不是可签收的冻结业务版本，因为下列强制业务/人工审核证据仍缺。
@@ -20,7 +20,9 @@
 - 修复窄屏中文连续文本不换行：按 Unicode 显示列拆分无空格长词。颜色只在 TTY 且 `TERM` 非 dumb、`NO_COLOR` 未设置时输出。
 - 补齐修改前菜单基线：固定 `cda24fb64a89a6947f61c54485beb957c0489043` 与当前提交分别以相同 Docker Go 1.27.4 工具链构建 Darwin/arm64 二进制，并在相同 80 列 PTY、临时 root、`TERM=dumb`、`NO_COLOR=1` 下运行，看到提示后输入 `0`。基线菜单实测只有英文四项编号功能和状态标签（64 字节）；当前候选在六个 `--lang` 下均 rc 0，显示本族化的七类任务、未安装状态及一致退出/帮助/语言入口。真实 transcript、退出码、SHA-256 和运行参数见 E024。该配对证明 Go 菜单相对其修改前版本的可见结构及六语能力改善；它不是固定历史 Bash 的同任务结果对照，也未覆盖菜单业务操作成功。
 - 未安装首页增加六语下一步提示；维护页增加既有 `bridge audit` 只读路径，复用 `legacybridge.AuditMigration`，不增加第二套迁移实现。最终本地实现候选（`8e34dbe8`）Darwin/arm64 SHA-256 `19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7` 在 80 列 `TERM=dumb`/`NO_COLOR=1` PTY 中六语实际走 `6 → 5 → 0 → 0` 并退出 rc 0；空 root 产生真实 `blocked`，仓库 `reality-direct` 历史安装布局在法语 PTY 产生 `convertible`。未进行写操作。逐语 transcript 及阳性夹具结果见 E025–E026。审计摘要/发现内容目前仍部分为英文，因此这只证明入口和首页提示本族化，不代表该 CLI 人类输出完成六语覆盖。
-- 使用真实 Xray 26.11.9 (linux/arm64, SHA-256 `c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a`) 在临时 root 里由菜单实际新增并删除测试用户。两笔共享 Go 事务均 `COMMITTED`，生成 UUID 已从 transcript 脱敏；原有两个用户保留，测试用户已移除，配置权限为 `0640`，最终真实 `xray -test` rc=0。未启动服务或产生外部流量。证据 E028。
+- E028 单语预试曾记录菜单事务 `COMMITTED`，但其测试 fixture 私钥与真实 Xray 行为不一致；后续六语复测证明该 fixture 被 Xray 拒绝。因此不再将 E028 的 Xray 结果作为验收依据。失败路径、`REJECTED` 事务与错误原因保留于 E029。
+- 使用 Xray 26.11.9 (linux/arm64, SHA-256 `c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a`) 生成一次性有效私钥，在六个独立临时 root 中由 Go 菜单实际新增并删除测试用户。六语各两笔 Go 事务均 `COMMITTED`，真实 Xray 在每种语言的最终配置上 `-test` rc=0；六份配置语义 SHA 一致且保持初始配置不变，权限均 `0640`，原有两名 fixture 用户保留且测试用户已移除。`--lang` 未写偏好； transcript 已脱敏，不含私钥。未启动服务或外部客户端流量。证据 E030。
+- 六语真实 PTY 均走到用户删除风险说明并选择默认取消；风险和 default-No 文案与本族词条一致，配置语义 SHA 不变，没有创建事务 journal。证据 E032。
 
 ## 验证
 
@@ -45,8 +47,9 @@
 | 已安装状态 | metadata fixture 单测展示真实 role/transport 并确认首页未修改根目录 |
 | 菜单子页 PTY | 12/12：六语 × balance/logs；80 列、`TERM=dumb`、`NO_COLOR=1`；成功导航并在子菜单执行选择，log 空 root 错误输出非零退出码摘要 |
 | 旧版安装审计 PTY | 6/6：六语空 root 真实运行只读 `bridge audit` 后正常返回/退出（审计 verdict=blocked）；法语历史 `reality-direct` 一次性夹具 PTY 真实得到 `convertible`；没有迁移或写入 |
-| 用户业务 PTY | Linux/arm64 隔离 root：菜单确认新增→真实 Xray 验证→菜单确认删除；两个事务 COMMITTED，原用户保留、测试用户清除，最终配置 `0640` 且 Xray `-test` rc=0；未启动服务/客户端 |
-| 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，43 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
+| 用户业务 PTY | 六语 × Linux/arm64 隔离 root：真实菜单确认新增→Xray 验证→菜单确认删除；每语两笔事务 COMMITTED，最终配置语义 SHA 与初始相同、权限 `0640`、Xray `-test` rc=0；未启动服务/客户端。无效 fixture key 的失败初测已脱敏留存，见 E029 |
+| 用户删除取消 PTY | 六语 × 80 列：实际到达风险提示并默认取消；本族风险/默认 No 文案匹配，配置未改写、无事务 journal |
+| 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，48 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
 | 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
 | 历史业务证据定向核验 | guard-ops08-final 的 OPS-08 两端真实 TLS alert 通过；ops-core Go 的 `write:errno=104` 被新谓词阻断；两个真实 OPS-20 run 的 body/hash/Reality delta 均满足新谓词。此项没有重跑完整 OPS matrix，也没有刷新正式 ledger |
 
@@ -55,7 +58,7 @@ F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901
 ## 未完成项与验收判断
 
 1. 词库现为 118 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也没有真实 provider 调用。因此不能关闭“完整六语/OPS-30”。
-2. 菜单未提供新安装向导，复杂安装仍走既有 CLI；已增加只读旧版审计入口并对历史夹具作一次实际正向扫描，但未执行迁移激活。用户新增/删除在临时 root 通过菜单真实完成，但没有实际服务重启或客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用任务尚未全部直达菜单；端口、备份恢复、更新等菜单业务操作仍未执行。
+2. 菜单未提供新安装向导，复杂安装仍走既有 CLI；已增加只读旧版审计入口并对历史夹具作一次实际正向扫描，但未执行迁移激活。用户新增/删除在六语临时 root 通过菜单真实完成，但没有实际服务重启或客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用任务尚未全部直达菜单；端口、备份恢复、更新等菜单业务操作仍未执行。
 3. 非 TTY 管道 help 保持原始稳定文本，不按宽度折行（六语最长行 104–193 显示列）；交互式 TTY help 已按 45 列验证折行。未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
 4. 固定 Go 修改前后的 80 列 PTY 基线对照已补，历史 Bash 仍只完成安全的菜单启动/退出与 help smoke；没有完成历史版本与 Go 同任务的语言持久化、常用操作、可达层数和业务结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
