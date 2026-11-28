@@ -46,6 +46,9 @@ proc expect_prompt {lang label} {
 }
 
 file mkdir $root
+set marker [open [file join $root .idleleo-phase01-sandbox] w]
+puts -nonewline $marker "I_ACCEPT_DISPOSABLE_SANDBOX"
+close $marker
 spawn /usr/local/bin/idleleo --root $root
 # The clean fixture's default locale is Simplified Chinese.
 expect_prompt zh initial
