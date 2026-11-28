@@ -1,3 +1,4 @@
+# color-test-fixture: deliberately supplies a literal ANSI escape as invalid translation input.
 import copy
 import json
 import os

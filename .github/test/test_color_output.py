@@ -197,6 +197,17 @@ HISTORICAL_PREFIXES = ("tests/e2e-diff/evidence/",)
 HISTORICAL_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-final-20261126/evidence/xhttp-repeat-path-debug.log",
 })
+# These files are actual interactive PTY transcripts. Their ANSI sequences are
+# the menu's intentional TTY styling captured as evidence, not source code.
+TERMINAL_EVIDENCE_FILES = frozenset(
+    f"docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-{lang}-{columns}.log"
+    for lang in ("zh", "en", "fr", "fa", "ru", "ko")
+    for columns in (40, 80, 120)
+) | frozenset({
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-language.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-reopen.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-temporary-lang.log",
+})
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
 ANNOTATED_PREFIXES = (".github/test/", "i18n/tests/")
@@ -234,6 +245,8 @@ def ansi_category(rel, line):
     stripped = line.strip()
     if posix in HISTORICAL_FILES or posix.startswith(HISTORICAL_PREFIXES):
         return "historical-evidence"
+    if posix in TERMINAL_EVIDENCE_FILES:
+        return "terminal-evidence"
     if posix.startswith(TEST_PREFIXES):
         return "test-fixture"
     if posix == "scripts/rill_xray_agent_manager.sh":
@@ -330,6 +343,8 @@ def test_static():
                     if category == "canonical-payload")
     history = sum(n for (_, category), n in ansi_table.items()
                   if category == "historical-evidence")
+    terminal_evidence = sum(n for (_, category), n in ansi_table.items()
+                            if category == "terminal-evidence")
     canonical_non_b = sum(
         1 for path, _, _, _ in non_b_sites
         if path.name == "rill_xray_agent_manager.sh"
@@ -345,7 +360,8 @@ def test_static():
           f"types={dict(sorted(type_counts.items()))}")
     print(f"  INFO: ANSI inventory: total={sum(ansi_table.values())}, "
           f"production-risk={risk}, docs={docs}, "
-          f"test-fixtures={fixtures}, canonical={canonical}, history={history}")
+          f"test-fixtures={fixtures}, terminal-evidence={terminal_evidence}, "
+          f"canonical={canonical}, history={history}")
     print("  INFO: ANSI inventory by file type / category:")
     for (ext, category), count in sorted(ansi_table.items()):
         print(f"    {ext:12s} {category:24s} {count}")

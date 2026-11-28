@@ -2,7 +2,7 @@
 
 当前分支：`work/go-hardening-parity-20261119`  
 本轮基线 HEAD：`cda24fb64a89a6947f61c54485beb957c0489043`  
-首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；当前菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`（本地工作分支，未推送）。
+首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。当前 follow-up 修复尚未提交，提交与 CI 状态见 E061 后续记录。
 历史 Bash：commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`，`install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。
 
 ## S0 → A → B → C → D 状态
@@ -19,13 +19,13 @@
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
 | B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
 | B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 旧版审计菜单获得真实 blocked/convertible；六语 add/remove、恢复、错误输入、CLI 输出和 cert status 入口已实测；端口菜单六语取消及英文确认也在临时 Linux/arm64 root 实际运行；恢复和端口修改的真实 Xray -test rc=0、权限 0640、事务和 metadata SHA 可核；仍缺端口完整 HTTP 数据路径、证书期限/第三方 canary 与写入、更新/卸载及服务失败回滚代表性验证 |
-| C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；实际 provider 已到达 Google fallback，但 quota 响应无翻译结果，catalog/cache 未变（E055） |
+| C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；E055 曾遇 quota，E061 的 GitHub Actions secret-backed provider 后续成功生成候选和 cache，但结果均未审校/晋升。
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
-| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过。GitHub CLI token 无效、当前没有可用的 workflow-dispatch 权限；候选 Actions 与 secret-backed 翻译未运行（E056） |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | `Go CLI catalog` 手动运行 46154488285 的 verify 和 generate-review-artifact 均成功；生成六语候选与五份缓存，artifact 为 77,523 bytes。候选样本出现命令标识被翻译的问题，135 条仍全部 `unreviewed`，没有晋升到产品目录（E061）。
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单重绘代码候选 `b9da1bff`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），生成器 rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级 OPS 证据；六语 PTY 矩阵证明部分菜单体验但不足以解除 OPS-30 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 全量 Go、vet、CLI/i18n race、Linux/arm64 build、Python 与 135 键目录门禁此前通过；本轮提示换行修复后 CLI/i18n 定向测试 rc=0，ledger predicate 45 tests、artifact guard 48 tests 均通过。三份正式摘要绑定产品候选 `b9da1bff`，严格账本 rc=1；Actions/CI、人工翻译审校及完整签收仍缺。代码与证据仅在本地工作分支 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 历史全量 Go/vet/race/build 与业务矩阵复用；本地 follow-up Go CLI/i18n、Python i18n 23 项、135 键目录、F19 136 项夹具、全库颜色 74 项、hygiene、45 项 ledger predicate 与 48 项 artifact guard 均通过。7f1c6e0d 原 PR CI 揭示并定位了 F09/F10/F19、ANSI 分类和路径卫生问题；当前修复尚未推送复验，OPS 严格账本需映射最终代码 SHA。
 
 ## 本轮继续推进（2026-11-28）
 
@@ -71,11 +71,11 @@
 
 ## 强制缺口与结论
 
-1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或成功的真实 provider 翻译。初次探测因依赖缺失及 sandbox DNS 阻断未启动（E040）；本轮临时安装依赖后实际到达 Google fallback，但 provider 返回 quota error（E055），未更改 catalog/cache。
+1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校。E055 的 Google fallback 曾遇 quota；E061 的 Actions provider 后续成功生成候选，但抽样发现命令标识被翻译，不予晋升，不能解除 OPS-30。
 2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；端口修改已 COMMITTED、配置校验通过，客户端在改后端口认证成功，但 loopback 和内部容器 HTTP 转发均被 Xray finalrule 阻止（E050–E051），因此未证明完整请求转发；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启或外部客户端连通性。菜单已有证书状态、stats、日志、service status、Guard 等只读入口；`xray generate/relay/config edit`、证书签发/续期/清理、卸载等写入或高级流程缺少菜单向导/真实运行证据；更新业务结果仍未执行。
-3. GitHub PR workflow 和手动翻译 artifact 未运行；`gh auth status` 显示当前 CLI token 无效，且任务书规定无明确推送授权时不推送。工作流/远端状态与限制记录于 E056。
-4. OPS-14/16/27 仍按正式门禁为 FAIL；OPS-08/30 在当前候选严格账本中为 BLOCKED。历史 E052 曾绑定 `1a292b52`；当前三份正式摘要已刷新并绑定 `b9da1bff55fddf414502e45eacda40266d328796`，34 项仍为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN，严格生成 rc=1（E060）。没有足够当前证据或精确批准将失败/阻断改绿。
-5. 当前产品代码候选 commit 为 `b9da1bff55fddf414502e45eacda40266d328796`，Linux/arm64 菜单二进制 SHA 为 `230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866`。固定历史 Bash 独立用户 add/remove 对照见 E033；其他历史业务与六语历史行为仍未完整比较。已有 PR #182 是远端同名分支的草稿，但远端仍停在 `cda24fb`；任务书仅在存在明确推送授权时允许普通推送，当前按 CI_PENDING 保留本地提交。
+3. 手动 Actions 与 PR checks 已在 E061 实际运行；翻译候选保持未审核，原 PR workflow 的 F09/F10/F19、证据卫生和 ANSI 扫描错误已在本地定向修正，新的远端 CI 待提交触发。
+4. OPS-14/16/27 仍按正式门禁为 FAIL；OPS-08/30 为 BLOCKED。E060 三份正式摘要绑定 `b9da1bff55fddf414502e45eacda40266d328796`，34 项为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN，严格生成 rc=1。E061 运行时改动继续影响 OPS-30；最终候选映射和账本待刷新，没有证据或精确批准将 FAIL/BLOCKED 改绿。
+5. 当前 follow-up 代码尚未提交；上一候选 `7f1c6e0d042cd151ce0579c42e80daf9d0963365` 已推送到现有 PR #182。E059 之前 Linux/arm64 SHA 和固定历史 Bash 用户 add/remove 对照仍有效；其他历史业务和六语旧行为仍未完整对照。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
@@ -87,3 +87,13 @@ RELEASE_AUTHORIZED = NO
 - 代码提交 `b9da1bff55fddf414502e45eacda40266d328796` 在主菜单读取有效输入后显式结束提示行；新增无终端回显的单元测试。固定 Docker Go 1.27.4 下 `go test -count=1 ./internal/cli ./internal/i18n` rc=0。
 - 修复后新构建 Darwin/arm64 SHA-256 `1d747827172cf5a62e962de20355b434494282c46f2b0d8388a9f979351e0fa8`，Linux/arm64 SHA-256 `230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866`。真实 PTY 六语×40/80/120 共 18/18，状态/语言 picker/取消导航/证书子菜单/返回/退出、宽度、无 ANSI/bidi 和无文件写入均通过（E059）；风险预览全宽度矩阵、RTL 字体成形和 Windows/SSH 仍未验证。
 - 用 Git 精确 diff 与六段复用链把正式 ledger、matrix、hardening acceptance 刷新到新候选，34 项仍为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN。严格生成 rc=1，保留未决门禁；artifact guard 48 tests 与 ledger predicate 45 tests 通过（E060）。
+
+
+## 非沙箱 Actions 与 follow-up（E061）
+
+- 使用已认证 GitHub CLI 在现有工作分支执行 `Go CLI catalog` workflow_dispatch，head `7f1c6e0d042cd151ce0579c42e80daf9d0963365`。`verify` 与 `generate-review-artifact` 均成功；secret-backed 翻译运行约 12 分钟，产出 artifact `go-i18n-review-candidate`（ID `15266933451`，77,523 bytes）与 zh/fr/fa/ru/ko 五份缓存。
+- artifact 覆盖 135 个消息键和六语非空字段；相对该提交，重译字段数：zh 81、fr 87、fa 108、ru 99、ko 86。135 项仍全部标记 `unreviewed`。抽样发现帮助中命令标识与菜单选项有被翻成普通词的候选；因此保留 artifact 作为审校候选，不覆盖产品词库、不宣称母语审校或解除 OPS-30。哈希及 artifact 运行链接见 `evidence/actions-go-i18n-46154488285.json`。
+- 远端 release qualification 原候选的 F09/F10 环境断言语言不一致，现测试显式指定 `--lang en`；无 nginx 的固定容器中两个 metadata 错误片段均实测 rc=3 且匹配英文标记（`evidence/f09-f10-language-gates.log`），完整带 nginx F09/F10 待新 CI 复验。F19 揭示 help 漏列 metadata 子命令；六语 help 已明确列出并更新 sourceHash。固定 Go 1.27.4 离线容器复测 F19 `136 passed, 0 failed`。
+- PR run 隐私扫描发现 18 个 PTY 汇总行携带本机绝对路径，另 2 个 Xray 摘要含临时 root 路径；归档日志仅对绝对路径作规范化，逐项结果不变，前后 SHA 见 `evidence/redaction-manifest.json`。范围路径扫描为 0 findings。ANSI 全库扫描还揭示 626 个 ANSI 序列来自 21 份真实 PTY 采集、3 处菜单源码 ESC 字面量和 1 个测试负例未标注。现在菜单动态构造 ESC，扫描器仅以逐文件白名单把 21 个 PTY 采集归类为 `terminal-evidence`，负例测试补注释。完整颜色测试 74/74、production-risk=0、unannotated=0；新彩色菜单 18/18 PTY（六语×40/80/120）通过。所有门禁保持严格，没有 blanket `.log` 排除。
+
+- 复测彩色 PTY 后一版驱动的初次执行因 bytes/string regex 混用中断；修正驱动后 18/18 实测通过，失败属于 harness，不计为产品输出。

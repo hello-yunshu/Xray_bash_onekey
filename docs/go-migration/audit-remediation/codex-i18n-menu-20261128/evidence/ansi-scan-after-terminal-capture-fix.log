@@ -1,0 +1,106 @@
+============================================================
+  ANSI color output regression
+============================================================
+
+-- A. static color definition / output scan --
+  PASS: no color variable stores the literal text \033 (found 0)
+  PASS: literal color definitions never reach a non-interpreting call (found 0)
+  INFO: 9 color definitions, 1373 color-bearing lines, 3 non-%b sites, 0 leaks
+  INFO: non-%b sites are safe because definitions hold real ESC bytes or are empty
+  PASS: no production output path carries a literal ANSI escape (found 0)
+  PASS: no README/doc example carries a literal ANSI escape (found 0)
+  PASS: every test fixture literal is annotated with color-test-fixture (missing 0)
+  INFO: tracked files scanned: 77191; types={'.1': 16, '.10': 2, '.20-1794899963130234017': 1, '.20-1795042738305824111': 1, '.24': 2, '.24-1794899963141268296': 1, '.24-1794899963162758434': 1, '.24-1795042738314795554': 1, '.24-1795042738331185219': 1, '.25': 2, '.26': 2, '.active': 192, '.bin': 2, '.body': 213, '.conf': 352, '.crt': 43, '.csr': 2, '.csv': 2, '.dat': 32, '.debian12': 1, '.default': 28, '.dockerfile': 3, '.dockerignore': 1, '.editorconfig': 1, '.err': 4741, '.exp': 88, '.ext': 14, '.fp': 96, '.gitignore': 1, '.go': 186, '.grpcservers': 8, '.idleleo-phase01-sandbox': 123, '.in': 1, '.inf': 13, '.json': 16469, '.jsonl': 946, '.local': 20, '.lock': 73, '.log': 18516, '.mailmap': 1, '.managed-by-idleleo': 4, '.matrix-tools': 1, '.md': 618, '.mod': 3, '.mode': 2, '.mode-owner': 174, '.modes': 4, '.ops-users-done': 13, '.out': 2450, '.path': 5, '.pem': 186, '.pid': 212, '.po': 6, '.pot': 1, '.pub': 2, '.py': 322, '.rc': 6398, '.realityservers': 77, '.rules': 8, '.servernames': 57, '.service': 2656, '.sh': 588, '.sha': 591, '.sha256': 1307, '.sha256sum': 8, '.show': 96, '.srl': 1, '.stderr': 2, '.stdout': 1, '.sum': 1, '.summary': 1, '.timer': 19, '.tsv': 484, '.txt': 17823, '.uri': 2, '.url': 18, '.v4': 6, '.v6': 2, '.wsservers': 54, '.xhttpservers': 10, '.yml': 20, 'Dockerfile': 9, 'LICENSE': 1, 'SHA256SUMS': 2, 'argv': 280, 'backup-cmp': 32, 'candidate-idleleo': 2, 'curl': 2, 'default_qdisc': 16, 'fake-systemctl': 1, 'fake-xray': 2, 'nginx': 4, 'nginx-reloads': 2, 'osrelease': 16, 'rc': 296, 'rill-xray-agent': 13, 'rill-xray-agent-agent': 1, 'rill-xray-agent-apply': 1, 'rill-xray-agent-auto-evaluate': 1, 'rill-xray-agent-root-policy': 1, 'rill-xray-agent-runtime': 1, 'root': 12, 'tcp_available_congestion_control': 16, 'tcp_congestion_control': 16, 'version': 6, 'wget': 2, 'xray': 23, 'xray-starts': 2}
+  INFO: ANSI inventory: total=109404, production-risk=0, docs=0, test-fixtures=61, terminal-evidence=626, canonical=0, history=108342
+  INFO: ANSI inventory by file type / category:
+    .log         historical-evidence      105872
+    .log         terminal-evidence        626
+    .out         historical-evidence      1266
+    .py          test-fixture             39
+    .sh          historical-evidence      1204
+    .sh          real-esc                 15
+    .sh          source-comment           1
+    .sh          test-fixture             22
+    .sh          tooling                  7
+    .sh          tooling-variable         352
+  PASS: the ANSI scanner flags a Markdown example
+  PASS: the ANSI scanner flags a plain shell output
+  PASS: captured differential logs are history, not production output
+  PASS: the indexed XHTTP diagnostic capture is treated as historical evidence
+  PASS: test tooling is a fixture regardless of the file name
+  PASS: the counterexample fixture is correctly reported as red
+  INFO: counterexample literal definition: (1, 'Green', '"\\033[32m"')
+  INFO: counterexample leak: (3, 'plain echo', 'echo "${Green}ok${Font}"')
+
+-- B. non-TTY / pseudo-TTY runtime output --
+  PASS: non-TTY child exits 0 (got 0)
+  PASS: non-TTY output contains no raw ESC byte
+  PASS: non-TTY output contains no literal \033 / \e / \x1b text
+  PASS: non-TTY output contains no bare control bytes
+  PASS: non-TTY Fail2ban list is plain text
+  PASS: non-TTY stats confirmation prompt is plain text
+  INFO: non-TTY sample: ['', ' 活跃的 Jail 列表: ', '1. sshd']
+  PASS: pseudo-TTY child exits 0 (got 0)
+  PASS: pseudo-TTY output contains green and reset escape sequences
+  PASS: pseudo-TTY confirmation prompt contains red N
+  PASS: pseudo-TTY Fail2ban list still renders text
+  INFO: pseudo-TTY sample: ['统计已开启但缺少 api.listen, 是否补写并重启 Xray [Y/\x1b[31mN\x1b[0m]? ', '\x1b[32m 活跃的 Jail 列表: \x1b[0m']
+  PASS: NO_COLOR pseudo-TTY child exits 0 (got 0)
+  PASS: NO_COLOR output contains no raw ESC byte
+  PASS: NO_COLOR output still contains the jail list text
+  PASS: TERM=dumb pseudo-TTY child exits 0 (got 0)
+  PASS: TERM=dumb output contains no raw ESC byte
+
+-- C. the old 14 leak sites, one by one --
+  PASS: combined/non-tty: expected text and non-tty color policy
+  PASS: combined/tty: expected text and tty color policy
+  PASS: combined/no-color: expected text and no-color color policy
+  PASS: combined/dumb: expected text and dumb color policy
+  PASS: list_view/non-tty: expected text and non-tty color policy
+  PASS: list_view/tty: expected text and tty color policy
+  PASS: list_view/no-color: expected text and no-color color policy
+  PASS: list_view/dumb: expected text and dumb color policy
+  PASS: list_unban/non-tty: expected text and non-tty color policy
+  PASS: list_unban/tty: expected text and tty color policy
+  PASS: list_unban/no-color: expected text and no-color color policy
+  PASS: list_unban/dumb: expected text and dumb color policy
+  PASS: list_trust_add/non-tty: expected text and non-tty color policy
+  PASS: list_trust_add/tty: expected text and tty color policy
+  PASS: list_trust_add/no-color: expected text and no-color color policy
+  PASS: list_trust_add/dumb: expected text and dumb color policy
+  PASS: list_trust_del/non-tty: expected text and non-tty color policy
+  PASS: list_trust_del/tty: expected text and tty color policy
+  PASS: list_trust_del/no-color: expected text and no-color color policy
+  PASS: list_trust_del/dumb: expected text and dumb color policy
+  PASS: guard_fail2ban/non-tty: expected text and non-tty color policy
+  PASS: guard_fail2ban/tty: expected text and tty color policy
+  PASS: guard_fail2ban/no-color: expected text and no-color color policy
+  PASS: guard_fail2ban/dumb: expected text and dumb color policy
+  PASS: guard_file_manager/non-tty: expected text and non-tty color policy
+  PASS: guard_file_manager/tty: expected text and tty color policy
+  PASS: guard_file_manager/no-color: expected text and no-color color policy
+  PASS: guard_file_manager/dumb: expected text and dumb color policy
+  PASS: guard_traffic_blocker/non-tty: expected text and non-tty color policy
+  PASS: guard_traffic_blocker/tty: expected text and tty color policy
+  PASS: guard_traffic_blocker/no-color: expected text and no-color color policy
+  PASS: guard_traffic_blocker/dumb: expected text and dumb color policy
+  PASS: root_info/non-tty: expected text and non-tty color policy
+  PASS: root_info/tty: expected text and tty color policy
+  PASS: root_info/no-color: expected text and no-color color policy
+  PASS: root_info/dumb: expected text and dumb color policy
+  PASS: stats_prompt/non-tty: expected text and non-tty color policy
+  PASS: stats_prompt/tty: expected text and tty color policy
+  PASS: stats_prompt/no-color: expected text and no-color color policy
+  PASS: stats_prompt/dumb: expected text and dumb color policy
+  PASS: rill_status/non-tty: expected text and non-tty color policy
+  PASS: rill_status/tty: expected text and tty color policy
+  PASS: rill_status/no-color: expected text and no-color color policy
+  PASS: rill_status/dumb: expected text and dumb color policy
+  PASS: clear_screen/non-tty: expected text and non-tty color policy
+  PASS: clear_screen/tty: expected text and tty color policy
+  PASS: clear_screen/no-color: expected text and no-color color policy
+  PASS: clear_screen/dumb: expected text and dumb color policy
+
+============================================================
+  Result: 74 passed, 0 failed
+============================================================

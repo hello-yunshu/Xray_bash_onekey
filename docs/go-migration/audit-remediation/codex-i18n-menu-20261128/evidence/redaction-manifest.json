@@ -1,0 +1,30 @@
+{
+  "purpose": "Evidence hygiene normalization",
+  "originalsPreservedAt": "/private/tmp/xray-evidence-raw-20261128",
+  "files": [
+    {
+      "path": "menu-matrix-run.log",
+      "rawSha256": "7430b1dceb44e9760e5268f09df3d37f01426dc3713c856aed63960d0474f81a",
+      "sanitizedSha256": "6dd7d1360c03b279db69d52acaafc395483e0942a12952fc612af20c056fe159",
+      "redactions": [
+        "host-specific absolute path replaced; transcript/test result unchanged"
+      ]
+    },
+    {
+      "path": "menu-restore-xray-test-setup-failure.log",
+      "rawSha256": "e71ba3f7f40a593c3ee66857cba2fb943c58521c1b137784efe3fd63d2bd603b",
+      "sanitizedSha256": "84668bacc87115502d5491a3ff2b88f7b92849f53681c8828fba4cef3cce418c",
+      "redactions": [
+        "host-specific absolute path replaced; transcript/test result unchanged"
+      ]
+    },
+    {
+      "path": "menu-restore-xray-validation.log",
+      "rawSha256": "a4c97fa8ab25fb067153936a03389ecfad0c3eb616d8a63094618e15cf3d5f10",
+      "sanitizedSha256": "dc9f444f4170b40439b3f799a62ae922828290d8ca80aa2ead1c8d2cc080213a",
+      "redactions": [
+        "host-specific absolute path replaced; transcript/test result unchanged"
+      ]
+    }
+  ]
+}

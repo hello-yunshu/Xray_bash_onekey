@@ -644,14 +644,15 @@ func menuStyle(enabled bool, code, value string) string {
 	if !enabled {
 		return value
 	}
-	return "\x1b[" + code + "m" + value + "\x1b[0m"
+	escape := string(rune(27))
+	return escape + "[" + code + "m" + value + escape + "[0m"
 }
 
 func displayColumns(s string) int {
 	width := 0
 	ansi := false
 	for _, r := range s {
-		if r == '\x1b' {
+		if r == rune(27) {
 			ansi = true
 			continue
 		}
@@ -720,7 +721,7 @@ func splitDisplayWord(word string, columns int) []string {
 	var chunk strings.Builder
 	used := 0
 	for i := 0; i < len(word); {
-		if word[i] == '\x1b' && i+1 < len(word) && word[i+1] == '[' {
+		if word[i] == byte(27) && i+1 < len(word) && word[i+1] == '[' {
 			end := i + 2
 			for end < len(word) && (word[end] < '@' || word[end] > '~') {
 				end++

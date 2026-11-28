@@ -3,10 +3,10 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
-  "commitStatus": "local only; not pushed; CI_PENDING; explicit push authorization absent; existing draft PR #182 remote head remains cda24fb64a89a6947f61c54485beb957c0489043",
+  "candidateCommit": "pending commit: code fixes after 7f1c6e0d; see E061",
+  "commitStatus": "branch work/go-hardening-parity-20261119 was fast-forward-pushed to existing draft PR #182 at 7f1c6e0d; no merge, tag, release, or production VPS operation",
   "candidateBinarySha256": "230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866",
-  "formalLedgerCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
+  "formalLedgerCodeSha": "pending refresh after final code commit",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
@@ -864,6 +864,33 @@
         "docs/go-evolution/hardening/acceptance.json"
       ],
       "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E061",
+      "kind": "authenticated-actions-translation-candidate-and-targeted-help-parity",
+      "command": "workflow_dispatch Go CLI catalog; download go-i18n-review-candidate; inspect locale coverage/change counts/review status; run targeted F19 in pinned offline Go container",
+      "result": "Actions run 46154488285 on 7f1c6e0d succeeded: verify and generate-review-artifact both passed. Artifact 15266933451 contains a valid 135-message, six-locale candidate and five locale caches; comparison shows zh 81, fr 87, fa 108, ru 99 and ko 86 changed values. All 135 entries remain unreviewed. Candidate sampling found command identifiers mistranslated as prose, so no generated translation was accepted. Follow-up help correction documents metadata import|export; F09/F10 language-specific gates pass with rc=3 and the expected English error; the affected F19 fixture passes 136/136. The original PR ANSI scanner found 630 production-risk records: 626 ANSI sequences were in explicit PTY captures, three were Go source literals and one was a test fixture literal. The menu now constructs ESC dynamically, those 21 exact transcripts have a dedicated terminal-evidence category, and the fixture is annotated. Full color suite passes 74/74 with 0 production-risk and 0 unannotated fixtures; updated colored PTY matrix passes 18/18. Follow-up offline gates: Go CLI/i18n tests pass, Python i18n 23 tests pass, catalog check validates 135 messages, scoped hygiene is clean, and git diff check passes. Host paths in 20 archived lines were normalized, and scoped hygiene scan is 0 findings.",
+      "candidateCommit": "7f1c6e0d042cd151ce0579c42e80daf9d0963365 (Actions candidate); follow-up source fix pending commit",
+      "artifacts": [
+        "evidence/actions-go-i18n-46154488285.json",
+        "evidence/f19-targeted-candidate.log",
+        "evidence/redaction-manifest.json",
+        "evidence/f09-f10-language-gates.log",
+        "evidence/menu-style-redraw-pty-matrix.json",
+        "evidence/ansi-scan-after-terminal-capture-fix.log",
+        "evidence/ansi-scan-after-terminal-capture-fix.rc",
+        "evidence/go-cli-i18n-followup.log",
+        "evidence/go-cli-i18n-followup.rc",
+        "evidence/python-i18n-followup.log",
+        "evidence/python-i18n-followup.rc",
+        "evidence/catalog-check-followup.log",
+        "evidence/catalog-check-followup.rc",
+        "evidence/hygiene-followup.log",
+        "evidence/hygiene-followup.rc",
+        "evidence/diff-check-followup.log",
+        "evidence/diff-check-followup.rc"
+      ],
+      "scope": "C1/C3/D3/D4/OPS-30"
     }
   ],
   "latestTemporaryPtyBinary": {

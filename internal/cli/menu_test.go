@@ -355,7 +355,7 @@ func TestMenuPlainModesDoNotEmitANSI(t *testing.T) {
 		code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "ko"}, Options{
 			In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
-		if code != 0 || strings.Contains(out.String(), "\x1b[") {
+		if code != 0 || strings.Contains(out.String(), string(rune(27))+"[") {
 			t.Fatalf("plain mode: code=%d out=%q err=%q", code, out.String(), errOut.String())
 		}
 	}
