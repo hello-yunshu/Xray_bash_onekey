@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "baseCodeSha": "99d43de66f18ea4e0e3c417321cc03a0a21f03b0",
+  "targetCodeSha": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+  "changedFiles": [
+    "internal/cli/menu.go",
+    "internal/cli/menu_test.go",
+    "internal/cli/xray.go",
+    "internal/i18n/catalog.json"
+  ],
+  "diffSha256": "e3b1bb35d243c8f2c7479838a5baec46d25734610b0f541987e547c70634ed97",
+  "reusableOps": [
+    "OPS-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-07",
+    "OPS-08",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "OPS-14",
+    "OPS-15",
+    "OPS-16",
+    "OPS-17a",
+    "OPS-17b",
+    "OPS-17c",
+    "OPS-18",
+    "OPS-19",
+    "OPS-20",
+    "OPS-21",
+    "OPS-22",
+    "OPS-23",
+    "OPS-24",
+    "OPS-25",
+    "OPS-26",
+    "OPS-27",
+    "OPS-28",
+    "OPS-29",
+    "OPS-31",
+    "OPS-32"
+  ],
+  "affectedOps": [
+    "OPS-30"
+  ],
+  "rationale": "This commit adds the localized uninstall flow, its six-language messages, and localized CLI result text. OPS-30 is retested at this candidate because it measures language/menu coverage; all other OPS business contracts are unaffected."
+}

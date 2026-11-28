@@ -1,0 +1,58 @@
+6
+7
+0
+0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Xray: sandbox-not-queried Nginx: sandbox-not-queried
+Role: node Transport: ws
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+7 Uninstall managed Xray (keep configuration)…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+This removes managed Xray/Nginx files inside this sandbox. Configuration and
+managed Nginx fragments are kept; system services are untouched.
+Continue? This removes managed Xray/Nginx services and binaries; Xray
+configuration and managed Nginx fragments are kept.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› Cancelled; no changes were made.
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Restore from backup…
+4 Preview directory and permission repair
+5 View legacy migration status
+6 Inspect legacy Bash install (read-only)
+7 Uninstall managed Xray (keep configuration)…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+Idleleo · Xray Manager 0.2.0-phase04
+Xray: sandbox-not-queried Nginx: sandbox-not-queried
+Role: node Transport: ws
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 
