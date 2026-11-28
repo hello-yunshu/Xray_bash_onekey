@@ -6,9 +6,11 @@ on:
       - 'internal/i18n/**'
       - 'internal/cli/**'
       - 'i18n/tools/translate_go.py'
+      - 'i18n/tools/go_fmt_validate.go'
       - 'i18n/tools/translation_backend.py'
       - 'i18n/tools/translation_glossary.py'
       - 'i18n/tools/translation_overrides.py'
+      - 'i18n/go/catalog_keys.json'
       - 'i18n/glossary/**'
       - 'i18n/overrides/go/**'
       - 'i18n/tests/test_translate_go.py'
@@ -47,6 +49,10 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
         with:
           python-version: '3.12'
@@ -67,8 +73,12 @@ jobs:
           digest = hashlib.sha256(json.dumps(source_context, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
           inputs = [
               "i18n/tools/translate_go.py",
+              "i18n/tools/go_fmt_validate.go",
               "i18n/tools/translation_backend.py",
               "i18n/tools/translation_glossary.py",
+              "i18n/tools/translation_overrides.py",
+              "i18n/tools/translation_terms.py",
+              "i18n/go/catalog_keys.json",
               *glob.glob("i18n/glossary/**/*.json", recursive=True),
               *glob.glob("i18n/overrides/go/*.json"),
           ]

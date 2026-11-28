@@ -35,8 +35,15 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         translate_go.validate_translation("Xray port %d", "Xray port %d", "fr")
         translate_go.validate_translation("%s expires in %d days", "%[2]d jours : %[1]s", "fr")
         translate_go.validate_translation("%[3]*.[2]*[1]f", "%[3]*.[2]*[1]f", "fr")
+        translate_go.validate_translation("Rate %#08x; %.2f; %t; %v; 100%%", "Débit %#08x; %.2f; %t; %v; 100%%", "fr")
         with self.assertRaises(TranslationError):
             translate_go.validate_translation("Xray port %d", "Xray port %s", "fr")
+        with self.assertRaises(TranslationError):
+            translate_go.validate_translation("%[0]d", "%[0]d", "fr")
+        with self.assertRaises(TranslationError):
+            translate_go.validate_translation("%[1]s %[1]d", "%[1]s %[1]d", "fr")
+        with self.assertRaises(TranslationError):
+            translate_go.validate_translation("wrap %w", "envelopper %w", "fr")
         with self.assertRaises(TranslationError):
             translate_go.validate_translation("Xray service", "service", "fr")
         with self.assertRaises(TranslationError):
@@ -105,6 +112,25 @@ class GoCatalogGeneratorTest(unittest.TestCase):
             translate_go.process(second, cache_dir=cache_dir)
         self.assertEqual(set(second["messages"]["test.message"]["translations"]), set(translate_go.LANGUAGES))
 
+    def test_human_override_precedes_cache_and_provider(self):
+        folder = tempfile.mkdtemp()
+        doc = self.base_doc()
+        entry = doc["messages"]["test.message"]
+        cache_key = f"{translate_go.source_digest(entry['source'], entry['context'])}:test.message"
+        for lang in translate_go.LANGUAGES:
+            if lang == translate_go.SOURCE_LANGUAGE:
+                continue
+            with open(os.path.join(folder, f"cache_{lang}.json"), "w", encoding="utf-8") as stream:
+                json.dump({cache_key: "stale cache value"}, stream)
+        with patch.object(translate_go, "load_overrides", return_value={entry["source"]: entry["source"]}), \
+             patch.object(translate_go, "translate", side_effect=AssertionError("override must precede provider")):
+            translate_go.process(doc, cache_dir=folder)
+        self.assertTrue(all(
+            value == entry["source"]
+            for lang, value in entry["translations"].items()
+            if lang != "en"
+        ))
+
     def test_refresh_unreviewed_retranslates_only_unreviewed_entries(self):
         doc = self.base_doc()
         source = "Xray certificate status"
@@ -164,6 +190,77 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         with open(path, encoding="utf-8") as stream:
             self.assertEqual(json.load(stream), {"é": "文本"})
         self.assertEqual(os.listdir(folder), ["catalog.json"])
+
+    def test_catalog_loader_enforces_unique_keys_and_canonical_manifest(self):
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        doc = self.base_doc()
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            json.dump(doc, stream)
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message"]}, stream)
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path):
+            self.assertEqual(set(translate_go.load_catalog(catalog_path)["messages"]), {"test.message"})
+            with open(manifest_path, "w", encoding="utf-8") as stream:
+                json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["other.message"]}, stream)
+            with self.assertRaisesRegex(TranslationError, "key set differs"):
+                translate_go.load_catalog(catalog_path)
+
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            stream.write('{"schemaVersion":1,"schemaVersion":1}')
+        with self.assertRaisesRegex(TranslationError, "duplicate JSON key"):
+            translate_go.load_catalog(catalog_path)
+
+    def test_catalog_loader_rejects_unknown_locale_and_wrong_english_source(self):
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        doc = self.base_doc()
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message"]}, stream)
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path):
+            doc["messages"]["test.message"]["translations"]["xx"] = "unexpected"
+            with open(catalog_path, "w", encoding="utf-8") as stream:
+                json.dump(doc, stream)
+            with self.assertRaisesRegex(TranslationError, "unknown locales"):
+                translate_go.load_catalog(catalog_path)
+            del doc["messages"]["test.message"]["translations"]["xx"]
+            doc["messages"]["test.message"]["translations"]["en"] = "different source"
+            with open(catalog_path, "w", encoding="utf-8") as stream:
+                json.dump(doc, stream)
+            with self.assertRaisesRegex(TranslationError, "English translation must equal source"):
+                translate_go.load_catalog(catalog_path)
+
+    def test_provider_partial_failure_does_not_write_catalog_or_cache(self):
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        cache_dir = os.path.join(folder, "cache")
+        doc = self.base_doc()
+        for lang in translate_go.LANGUAGES:
+            if lang != translate_go.SOURCE_LANGUAGE:
+                doc["messages"]["test.message"]["translations"].pop(lang, None)
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            json.dump(doc, stream)
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message"]}, stream)
+        with open(catalog_path, "rb") as stream:
+            before = stream.read()
+
+        def provider(text, lang, **kwargs):
+            if lang == "ru":
+                raise TranslationError("simulated provider failure")
+            return text
+
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path), \
+             patch.object(translate_go, "CACHE_DIR", cache_dir), \
+             patch.object(translate_go, "translate", side_effect=provider):
+            self.assertEqual(translate_go.main(["--catalog", catalog_path]), 1)
+
+        with open(catalog_path, "rb") as stream:
+            self.assertEqual(stream.read(), before)
+        self.assertFalse(os.path.exists(cache_dir))
 
 
 if __name__ == "__main__":
