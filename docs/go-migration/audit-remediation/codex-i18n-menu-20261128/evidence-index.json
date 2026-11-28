@@ -1253,6 +1253,18 @@
         "evidence/formal-ledger-2c61e8da.rc"
       ],
       "scope": "D3/D4"
+    },
+    {
+      "id": "E090",
+      "kind": "68e7dda0-final-pr-check-snapshot",
+      "command": "gh pr view 182 --json headRefOid,isDraft,headRefName; gh pr checks 182 --json name,state,link,workflow",
+      "result": "Draft PR #182 head is 68e7dda00f9f10bfe3eca5164baa462eb38c7437. 33 checks: 31 SUCCESS, 2 SKIPPED, 0 failures. release-candidate-gate is policy-skipped and generate-review-artifact is manual-dispatch-only. This documents CI status only; strict OPS ledger remains NO_GO and no release is authorized.",
+      "candidateCommit": "68e7dda00f9f10bfe3eca5164baa462eb38c7437",
+      "artifacts": [
+        "evidence/final-pr-checks-68e7dda.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
     }
   ],
   "latestTemporaryPtyBinary": {
@@ -1265,5 +1277,5 @@
     "sha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
     "note": "candidate 2c61e8da; Linux/arm64 independent Go menu binary used for OPS-16"
   },
-  "docsEvidenceCommit": "c650d3904698f75b4d3f21d2495f5a8e5aaaeee5"
+  "docsEvidenceCommit": "68e7dda00f9f10bfe3eca5164baa462eb38c7437"
 }

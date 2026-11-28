@@ -156,3 +156,8 @@ PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E08
 ### 正式账本刷新（E089）
 
 正式验收账本、matrix 和 hardening acceptance 已使用相同的 17 个 matrix evidence roots、16 段连续 Git 影响映射及当前候选 SHA 重新生成。三份文件均绑定 `2c61e8daadc048d97ddd8a830b13a02abd609570`，34 项为 31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN、0 approved。严格生成 rc=1，表明仍有未批准差异。Actions 工作流本身已能在非沙箱认证环境运行；其候选译文质量和人工审校状态继续独立列为未完成项。
+
+
+### 当前远端 PR 检查（E090）
+
+草稿 PR #182 的最新 head `68e7dda00f9f10bfe3eca5164baa462eb38c7437` 有 33 项检查：31 SUCCESS、2 SKIPPED、0 failures。release-candidate-gate 按策略跳过；翻译候选 artifact 生成仅由手动 dispatch 触发，PR 事件中跳过属预期。该检查快照不改变 OPS 严格账本结论，也不构成发布授权。
