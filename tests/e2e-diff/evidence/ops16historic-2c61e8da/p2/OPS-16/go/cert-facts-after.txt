@@ -1,0 +1,6 @@
+present=true
+subject=CN = example.com
+notAfter=Nov 25 19:07:44 2036 GMT
+notExpired=true
+sha256=8eaa7a7c6caf4304e03e343a55de5b0aedc8ceb20a189f66ea8d72eeb4b441ee
+keySha256=f56fb9b535579c64f226fa4b48f49cbc782febbb302f754223a0971d95d7f3ed

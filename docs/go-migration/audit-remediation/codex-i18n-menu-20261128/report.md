@@ -140,3 +140,14 @@ PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E08
 已把共享 `xray cert status --json` 的只读事实整理为本地化证书状态视图，展示证书状态、密钥存在、X.509 起止时间、已过/剩余天数、续期窗口，以及调度器/任务/定时器/上次运行/告警。实际 PTY 六语在有效/缺失 fixture 与 40/80/120 列共 24/24，通过并保持临时文件树不变；单测覆盖临期和过期，且把 `720h` 的续期窗口显示为本地化 30 天。另增续期结果与成功状态的六语本地化键。全量 Go tests、vet、Python i18n 23 项和 173 键目录检查通过。模型辅助文案预检没有发现安全语义反转，但不是母语审校；所有 173 个条目继续保持 `unreviewed`。这个视图不运行 ACME 或 systemd 写操作。OPS-16 仍要按固定历史 Bash 的实际契约重跑；不因本地 PTY 通过先行改 ledger。
 
 模型辅助预检和候选译文限制记录在 `evidence/certificate-status-translation-preflight.json`（E085）；不作为发布/签收批准。
+
+
+## 历史 Bash 独立对照与 Actions 重试（E086–E088，2026-11-29）
+
+此前用户指出工作流访问异常后，我在非沙箱环境用已认证 GitHub CLI 重试：Actions dispatch、run 查询和 artifact 下载均成功。因此“工作流无法访问”不是当前阻断。下载的 173 键翻译候选六语非空，但全部仍是 `unreviewed`；波斯语 `menu.certStatus.resultSkipped` 把“跳过”译成“填充”，故未晋升。此处失败点是候选译文审校，不是访问权限。
+
+固定历史 Bash v3.3.6（commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`）与独立原生 Go 菜单完成 OPS-16 状态/期限/续期调度对照。证书 subject、有效期、证书与私钥哈希匹配，两端退出码为 0，Go 前后无写入；Go 六语×40/80/120 列 PTY 共 18/18。历史 Bash 菜单由夹具实际调用，不是 Bash 包装 Go。OPS-16 因此从 FAIL 改为 DUAL_SIDE_VERIFIED。
+
+以候选代码 `2c61e8daadc048d97ddd8a830b13a02abd609570` 对 17 个矩阵根和 16 段连续影响链执行严格 dry run：34 项为 31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN、0 已批准，严格退出码 1。OPS-14 预期差异、OPS-27 Bash 会误删第三方证书而 Go 安全保留、OPS-30 目录/TTY 覆盖差异继续如实保留。没有补造审批、降低门槛或把 Actions 成功当成验收通过。
+
+当前总状态仍为 **DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO**、**RELEASE_AUTHORIZED = NO**。

@@ -13,19 +13,19 @@
 | S0-2 | 阅读任务包、两份专项审计和旧任务书 | 完成 | 附件解压于 `/tmp/xray-goal-20261128`；探针结论 E004–E005 |
 | S0-3 | 用户目标→CLI→菜单→机器字段覆盖表 | 完成（仅映射） | `coverage.md`；未映射到菜单不等于已交付 |
 | S0-4 | 修改前 Go 首页 PTY 缺陷基线 | 完成 | 后补固定基线 `cda24fb` 与当前候选同机 Darwin/arm64、80列、TERM=dumb、NO_COLOR PTY 配对；基线英文单行 4 项，当前六语实测；E024 |
-| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 173 个目录键覆盖 6 语；完整性/格式/UTF-8/控制符校验通过。未覆盖全部 Go 人类输出；173 项均标 `unreviewed`，尚无母语者审校 |
+| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 173 个目录键覆盖 6 语；Go fmt 与键 manifest 门禁通过。Actions run 46177470206 实际生成 173 键六语候选，官方目录未晋升；全部候选仍为 `unreviewed`，波斯语 `menu.certStatus.resultSkipped` 抽样误译，未完成人类输出总盘点和母语者审校。见 E087 |
 | A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×40/80/120 三宽度 prompt-synchronized PTY，另有本轮 E059 修复后重跑 18/18 并测量终端显示列；纯文本、状态夹具与宽度单测通过；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
 | B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
-| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 既有用户/恢复/端口/证书状态路径；E068 六语卸载取消/确认；E073 六语受管证书清理预览/确认并绑定计划摘要；E080 六语分享读路径对照 CLI 核心且临时配置只读；E083 证书状态/期限/自动续期摘要 PTY 24/24、无写入。仍缺完整端口 HTTP 数据路径、证书签发/续期/外部 canary、更新业务、服务失败回滚等代表性验证。 |
+| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 既有用户/恢复/端口/证书状态路径；E068 六语卸载、E073 受管证书清理、E080 分享读路径；E086 对固定历史 Bash 3.3.6 实际状态/期限/调度菜单与 Go 菜单完成真实对照。仍缺完整端口 HTTP 数据路径、证书签发/续期/外部 canary、更新业务、服务失败回滚等代表性验证。 |
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；E055 曾遇 quota，E061 的 GitHub Actions secret-backed provider 后续成功生成候选和 cache，但结果均未审校/晋升。
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
-| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | `Go CLI catalog` 已在非沙箱认证 CLI 手动运行；E077 的 151 键候选已下载通过目录检查但未晋升。当前正式目录已扩至 173 条，E083–E085 新增文案均保持 `unreviewed`；需触发新 Actions 候选并完成母语审校。 |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 首页 PTY 均退出码 0，含用户移除默认取消；E068/E073 六语菜单写操作各 12/12 PTY 取消/确认，E080 六语 share 读路径 6/6 与共享 CLI 核心相同且树哈希不变；E083 证书状态菜单 24/24（六语×40/80/120 有效证书 + 六语缺失证书）读前/读后哈希一致；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
-| D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
-| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | 15 段 Git 验证影响链覆盖候选 `01dd1891`，复用 16 个历史 matrix 源并重跑 OPS-30；严格账本 34 项，30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，生成器 rc=1（E074）。OPS-08 已双端验证；未扩张批准，四个差异项仍需处理或批准 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `01dd1891` 已推至既有草稿 PR #182；最新证据提交 `aba7f228` 的检查 31 SUCCESS、2 SKIPPED（E079），含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill。`release-candidate-gate` 与仅手动触发的 `generate-review-artifact` 按事件/策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E074），未达签收门槛。 |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | E087 已复用现有 Actions 后端/缓存成功生成 173 键六语候选并完成官方候选校验；翻译未晋升。所有消息仍 `unreviewed`，fa `menu.certStatus.resultSkipped` 抽样发现语义错误，仍待母语者审校。 |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 既有首页/取消/恢复/卸载/分享 PTY 证据继续有效；E086 在本轮固定 Linux/arm64 构建的 Go 二进制上实测六语×40/80/120，证书状态文本、期限、续期状态均 18/18，且同一 OPS16 run 中实际进入状态与 schedule 菜单。E083 的缺失证书 6 语 PTY 24/24 仅作为旧候选补充，不冒称当前提交重建。仍缺 RTL shaping、Windows/SSH、Ctrl-C、临期/过期 PTY 场景 |
+| D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | E033 用户 add/remove 与 E086 证书状态/期限/续期调度均由固定历史 Bash v3.3.6（commit `0fa7052e`、install.sh blob `6b259f…`）独立交互，Go 用独立二进制；未包装调用 Go。OPS16 两端 facts/状态一致，六语 PTY 18/18。历史 Bash 六语偏好、其他主要业务仍未逐项对照 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E088 追加 `01dd1891→2c61e8da` Git 精确影响映射并实跑 OPS16 固定 Bash 对照。当前严格账本预期 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1；OPS14/27/30 未批准或降级，OPS30 仍需补足菜单与本族交互证据 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本更新为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E088）。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余门禁未达签收要求 |
 
 ## 本轮继续推进（2026-11-28）
 

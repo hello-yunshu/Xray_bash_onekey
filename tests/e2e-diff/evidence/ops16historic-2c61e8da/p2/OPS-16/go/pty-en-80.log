@@ -1,0 +1,48 @@
+spawn /usr/local/bin/idleleo --lang en
+[1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Xray: active Nginx: active
+Role: node Transport: ws
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › 4
+
+[1;36mMenu[0m › Certificates
+1 [1mView certificate status[0m
+2 [1mView renewal schedule[0m
+3 [1mClean unused managed certificates…[0m
+0  Back    ?  Help    L  Change language
+Choose an action › 1
+
+Certificate: valid; private key present: yes
+Validity: 2026-11-28T19:07:44Z to 2036-11-25T19:07:44Z; 0 days elapsed, 3649
+days remaining; renewal opens at 2036-10-26T19:07:44Z; renewal window: 30 days
+Automatic renewal: scheduler no; task no; timer not installed; last run not
+recorded; result not recorded; alert no
+[1;36mMenu[0m › Certificates
+1 [1mView certificate status[0m
+2 [1mView renewal schedule[0m
+3 [1mClean unused managed certificates…[0m
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+
+[1;36mIdleleo · Xray Manager[0m 0.2.0-phase04
+Xray: active Nginx: active
+Role: node Transport: ws
+------------------------------------------------------------------------------
+[1m1 Nodes and sharing · Config, connection details, and QR[0m
+[1m2 Users · Inspect and manage user credentials[0m
+[1m3 Network and security · Relay, backends, Guard, firewall[0m
+[1m4 Certificates · Validity and renewal status[0m
+[1m5 Runtime and diagnostics · Traffic, logs, services, health checks[0m
+[1m6 Maintenance and updates · Backup, restore, migration, manual updates[0m
+[1m7 Settings · Language and CLI help[0m
+0  Exit    ?  Help    L  Change language
+Choose an action › 0
+

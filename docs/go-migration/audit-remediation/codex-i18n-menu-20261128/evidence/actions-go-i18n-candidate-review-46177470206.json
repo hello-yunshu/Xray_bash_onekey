@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "workflowRunId": 46177470206,
+  "artifactId": 15276468890,
+  "artifactName": "go-i18n-review-candidate",
+  "catalogSha256": "6168fc4854754209ca3dec7d0aaaf81c7893ecfe2efa168fa6a876a48e7fe052",
+  "messageCount": 173,
+  "localeCounts": {
+    "zh": 173,
+    "en": 173,
+    "fr": 173,
+    "fa": 173,
+    "ru": 173,
+    "ko": 173
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 173
+  },
+  "workflowConclusion": "success",
+  "verifyJobConclusion": "success",
+  "candidateGenerationConclusion": "success",
+  "candidateCheckConclusion": "success (reported by Actions; host-side check requires Go toolchain not installed on host)",
+  "decision": "not promoted; no native-speaker review",
+  "flaggedSample": {
+    "key": "menu.certStatus.resultSkipped",
+    "source": "skipped",
+    "locale": "fa",
+    "candidate": "پر کرده شد",
+    "reason": "Repeats the previously identified semantic error: this reads as “was filled” rather than “skipped”; keep candidate unreviewed."
+  },
+  "artifactFiles": [
+    "actions-candidates/go-i18n-review-candidate-46177470206/internal/i18n/catalog.json",
+    "actions-candidates/go-i18n-review-candidate-46177470206/i18n/go/cache_fa.json",
+    "actions-candidates/go-i18n-review-candidate-46177470206/i18n/go/cache_fr.json",
+    "actions-candidates/go-i18n-review-candidate-46177470206/i18n/go/cache_ko.json",
+    "actions-candidates/go-i18n-review-candidate-46177470206/i18n/go/cache_ru.json",
+    "actions-candidates/go-i18n-review-candidate-46177470206/i18n/go/cache_zh.json"
+  ]
+}

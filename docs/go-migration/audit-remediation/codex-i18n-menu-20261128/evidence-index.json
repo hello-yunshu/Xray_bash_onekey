@@ -3,18 +3,17 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
-  "commitStatus": "code candidate 01dd1891 pushed to existing draft PR #182; latest report/evidence commit follows",
+  "candidateCommit": "2c61e8daadc048d97ddd8a830b13a02abd609570",
+  "commitStatus": "code candidate 2c61e8da pushed to existing draft PR #182; current evidence refresh in progress",
   "candidateBinarySha256": "7c32368f4228a5dc5bd5f56d82794068b1e265de9cc61679dddc9a6851982763",
-  "formalLedgerCodeSha": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
+  "formalLedgerCodeSha": "2c61e8daadc048d97ddd8a830b13a02abd609570",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
     "opsTotal": 34,
-    "dualSideVerified": 30,
+    "dualSideVerified": 31,
     "failIds": [
       "OPS-14",
-      "OPS-16",
       "OPS-27",
       "OPS-30"
     ],
@@ -1202,17 +1201,54 @@
         "evidence/certificate-status-translation-preflight.json"
       ],
       "scope": "A1/C2"
+    },
+    {
+      "id": "E086",
+      "kind": "ops16-fixed-historical-bash-vs-independent-go-menu",
+      "command": "E2E_RUN_ID=ops16historic-2c61e8da E2E_ONLY=OPS-16 bash tests/e2e-diff/run_p2_matrix.sh; Go PTY matrix zh/en/fr/fa/ru/ko × 40/80/120 columns",
+      "result": "PASS. Historical Bash source is pinned to v3.3.6 commit 0fa7052e51b9bd7e6ffb46bc86befb006034da3c (install.sh blob 6b259f326e311a672779596ac454f027c7731924; SHA-256 a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c). Go was built as an independent native binary (SHA-256 4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957). Both menus returned 0; status/validity/scheduler facts and cert/key hashes matched; no writes. Go PTY 18/18 passed. This closes OPS-16 for this tested contract only.",
+      "artifacts": [
+        "tests/e2e-diff/evidence/ops16historic-2c61e8da/p2/"
+      ],
+      "scope": "B3/D2/D3"
+    },
+    {
+      "id": "E087",
+      "kind": "authenticated-actions-go-i18n-candidate-46177470206",
+      "command": "gh run view 46177470206; gh run download 46177470206 --name go-i18n-review-candidate; inspect candidate catalog and caches",
+      "result": "Authenticated non-sandbox GitHub CLI access succeeded. verify and generate-review-artifact succeeded; artifact 15276468890 (99,173 bytes) contains 173 keys with all six locales populated, all 173 remain unreviewed. Candidate catalog SHA-256 6168fc4854754209ca3dec7d0aaaf81c7893ecfe2efa168fa6a876a48e7fe052. Farsi menu.certStatus.resultSkipped is semantically wrong (“was filled”), so candidate was not promoted. Host validation could not run because Go compiler is absent locally; workflow validation itself succeeded.",
+      "artifacts": [
+        "evidence/actions-go-i18n-46177470206.json",
+        "evidence/actions-go-i18n-candidate-review-46177470206.json",
+        "evidence/actions-candidates/go-i18n-review-candidate-46177470206/",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46177470206"
+      ],
+      "scope": "A1/C2/C3"
+    },
+    {
+      "id": "E088",
+      "kind": "2c61e8da-strict-ledger-dry-run",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py with 17 matrix roots and 16 contiguous Git-verified impact maps; no repo writes",
+      "result": "Strict dry run: 34 OPS rows, 31 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/27/30), 0 BLOCKED, 0 NOT_RUN, 0 approved; exit code 1. No approval or threshold was changed. OPS-16 is now verified using the fixed historical Bash menu.",
+      "artifacts": [
+        "evidence/current-ledger-dryrun-2c61.command.json",
+        "evidence/current-ledger-dryrun-2c61.json",
+        "evidence/current-ledger-dryrun-2c61.log",
+        "evidence/current-ledger-dryrun-2c61.rc",
+        "evidence/impact-reuse-01dd1891-to-2c61e8da.json"
+      ],
+      "scope": "D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
-    "target": "darwin/arm64",
-    "sha256": "0eeb7f7193644ce202dd8f05d47b533bb216c113f6ea1c311318e995e4ef8bdf",
-    "note": "01dd1891 candidate; six-language certificate cleanup menu default-No/cancel/confirm PTY 12/12 (E073)"
+    "target": "linux/arm64",
+    "sha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
+    "note": "candidate 2c61e8da; independent Go binary in fixed historical Bash OPS-16 fixture; six locales × 40/80/120 PTY 18/18 (E086)"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
-    "note": "91fd33f2 candidate; freshly built idleleo; idleleo-recover sha256 34bc478bc7ac2d45643517566f03eff1574f8b552fcecd36a8525f35f0def04d"
+    "sha256": "4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957",
+    "note": "candidate 2c61e8da; Linux/arm64 independent Go menu binary used for OPS-16"
   },
   "docsEvidenceCommit": "c650d3904698f75b4d3f21d2495f5a8e5aaaeee5"
 }
