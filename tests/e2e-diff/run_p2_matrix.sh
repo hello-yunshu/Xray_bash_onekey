@@ -30,6 +30,8 @@ RELAY_HOST="${E2E_RELAY_HOST:-origin.example.com}"
 RELAY_PORT="${E2E_RELAY_PORT:-443}"
 CONCURRENCY="${E2E_CONCURRENCY:-5}"
 ONLY="${E2E_ONLY:-}"
+BASH_INSTALL_SRC="/src/install.sh"
+HISTORICAL_BASH_COMMIT="0fa7052e51b9bd7e6ffb46bc86befb006034da3c"
 TEST_PUBLIC_IP="${E2E_TEST_PUBLIC_IP:-}"
 PEBBLE_IMAGE="${E2E_PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:latest}"
 PEBBLE_TEST="$WORK/pebble-test"
@@ -57,8 +59,13 @@ fi
 
 source "$ROOT/tests/go-parity/lib/docker_common.sh"
 
-mkdir -p "$EVID" "$WORK/seed/cert" "$WORK/secret"
 log() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$EVID/run.log"; }
+mkdir -p "$EVID" "$WORK/seed/cert" "$WORK/secret"
+if [[ "$ONLY" == "OPS-16" ]]; then
+    git -C "$ROOT" show "$HISTORICAL_BASH_COMMIT:install.sh" >"$WORK/seed/ops16-historical-install.sh" || exit 2
+    BASH_INSTALL_SRC="/seed/ops16-historical-install.sh"
+    log "OPS-16 historical Bash baseline=$HISTORICAL_BASH_COMMIT"
+fi
 
 PIN_ARGS=()
 # E2E_BLOCK_HOSTS pins the named hosts to loopback so a scenario can prove it
@@ -679,6 +686,7 @@ run_bash_round() {
                 -e E2E_TRANSPORT="$transport" -e E2E_DOMAIN="$DOMAIN" -e E2E_TARGET="$TARGET"
                 -e E2E_PORT=443 -e E2E_LOCAL_IP="$LOCAL_IP" -e E2E_RELAY_HOST="$RELAY_HOST"
                 -e E2E_RELAY_PORT="$RELAY_PORT" -e E2E_PREV_OUT="/out"
+                -e E2E_INSTALL_SRC="$BASH_INSTALL_SRC"
                 -e E2E_TIMEOUT="${E2E_TIMEOUT:-900}"
                 "${NGINX_CACHE_ENVS[@]+"${NGINX_CACHE_ENVS[@]}"}"
                 "${RELEASE_CACHE_ENVS[@]+"${RELEASE_CACHE_ENVS[@]}"}"
@@ -5224,7 +5232,7 @@ python3 "$SUITE/collect/sanitize_evidence.py" "$EVID" || {
 # requires: frozen product commit, both shipped artefacts, the driver and the
 # container image. Evidence without this block is reported as BLOCKED by
 # build_ledger.py instead of being counted as a pass.
-python3 - "$EVID" "$RUN_ID" "$ROOT" "$WORK/seed/idleleo" "$IMAGE_ID" "$IMAGE_PLATFORM" "$STARTED_AT" <<'PY'
+python3 - "$EVID" "$RUN_ID" "$ROOT" "$WORK/seed/idleleo" "$IMAGE_ID" "$IMAGE_PLATFORM" "$STARTED_AT" "$WORK/seed/ops16-historical-install.sh" <<'PY'
 import glob
 import hashlib
 import json
@@ -5234,7 +5242,7 @@ import subprocess
 import sys
 import time
 
-evid, run_id, root, binary, image_id, platform, started = sys.argv[1:8]
+evid, run_id, root, binary, image_id, platform, started, historical_bash = sys.argv[1:9]
 
 def digest(path):
     try:
@@ -5250,8 +5258,9 @@ artifact_paths = {
     "bashScript": os.path.join(artifact_dir, "install.sh"),
     "driver": os.path.join(artifact_dir, "run_p2_matrix.sh"),
 }
+install_script = historical_bash if os.path.isfile(historical_bash) else os.path.join(root, "install.sh")
 for source, target in ((binary, artifact_paths["binary"]),
-                       (os.path.join(root, "install.sh"), artifact_paths["bashScript"]),
+                       (install_script, artifact_paths["bashScript"]),
                        (os.path.join(root, "tests/e2e-diff/run_p2_matrix.sh"), artifact_paths["driver"])):
     shutil.copyfile(source, target)
 artifact_rels = {name: os.path.relpath(path, evid) for name, path in artifact_paths.items()}
