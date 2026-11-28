@@ -92,7 +92,9 @@ For an isolated OPS-08 rerun where container egress cannot discover the host's
 public IP, `E2E_TEST_PUBLIC_IP` may supply an RFC 5737 TEST-NET IPv4 address.
 This is accepted only with `E2E_ONLY=OPS-08`; it answers the real Bash wizard's
 manual-IP prompt and leaves the real Bash/Go installs and TLS SNI probes intact.
-It does not establish public reachability. Example:
+The OPS-08 harness also provides an in-network TLS 1.3 decoy for Reality's
+fallback path so the known-SNI handshake does not depend on public egress. These
+fixtures do not establish public reachability. Example:
 
 ```bash
 E2E_RUN_ID=ops08-offline-<short-sha> E2E_ONLY=OPS-08 \

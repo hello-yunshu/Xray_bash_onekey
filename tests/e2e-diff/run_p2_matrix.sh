@@ -1598,6 +1598,44 @@ ops_simple_job() { # <ops-id> <base-scenario> <go-mode>
 # side and the real idleleo CLI on the Go side. A row is PASS only when both
 # sides were observed in this job and their post-state agrees with the
 # contract; a missing side or rc=124 is HARNESS-ERROR.
+ops08_start_decoy() {
+    local net=$1 name="e2e-$RUN_ID-OPS-08-decoy"
+    local cert_dir="$WORK/ops08-decoy" out="$EVID/OPS-08/decoy"
+    mkdir -p "$cert_dir" "$out"
+    docker run --rm -v "$cert_dir:/cert" "$IMAGE_TAG" bash -c \
+        "openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=$TARGET' \\
+         -addext 'subjectAltName=DNS:$TARGET' -keyout /cert/decoy.key \\
+         -out /cert/decoy.crt >/dev/null 2>&1" || return 1
+    docker run -d --name "$name" --network "$net" --network-alias "$TARGET" \
+        -v "$cert_dir:/cert:ro" "$IMAGE_TAG" bash -c \
+        'exec openssl s_server -accept 0.0.0.0:443 -cert /cert/decoy.crt \
+         -key /cert/decoy.key -tls1_3 -www' >/dev/null || return 1
+    local ready=0
+    for _ in $(seq 1 20); do
+        if docker run --rm --network "$net" "$IMAGE_TAG" bash -c \
+            "printf '\\n' | timeout 4 openssl s_client -connect '$TARGET:443' \\
+             -servername '$TARGET' -brief" >"$out/tls-ready.txt" 2>&1 && \
+            grep -q 'CONNECTION ESTABLISHED' "$out/tls-ready.txt"; then
+            ready=1
+            break
+        fi
+        sleep 1
+    done
+    [[ "$ready" -eq 1 ]] || return 1
+    python3 - "$TARGET" "$cert_dir/decoy.crt" "$out/fixture.json" <<'PY'
+import hashlib, json, sys
+domain, cert, output = sys.argv[1:]
+with open(cert, "rb") as fh:
+    digest = hashlib.sha256(fh.read()).hexdigest()
+with open(output, "w", encoding="utf-8") as fh:
+    json.dump({"targetAlias": domain, "transport": "container-network TLS 1.3 decoy",
+               "purpose": "provide Reality fallback TLS only; not public reachability",
+               "certificateSha256": digest}, fh, ensure_ascii=False, indent=2)
+    fh.write("\n")
+PY
+    log "[OPS-08] local TLS decoy ready for known-SNI fallback"
+}
+
 ops_state_probe() { # <server> <dir> <tag>
     local server=$1 dir=$2 tag=$3
     docker exec "$server" sh -c \
@@ -1786,6 +1824,7 @@ ops14_job() {
 
 ops_state_job() { # <ops-id>
     local oid=$1 sid=M1 gmode=reality
+    local ops08_origin=""
     local ops20_subnet="" ops20_gateway=""
     case "$oid" in
         OPS-08) sid=M2; gmode=reality-nginx ;;
@@ -1805,6 +1844,14 @@ ops_state_job() { # <ops-id>
         docker network create "$OPS_NET" >/dev/null 2>&1 || true
     fi
     log "[$oid] start"
+    if [[ "$oid" == "OPS-08" ]]; then
+        ops08_start_decoy "$OPS_NET" || {
+            log "[$oid] harness-error: local Reality fallback TLS fixture failed"
+            docker network rm "$OPS_NET" >/dev/null 2>&1 || true
+            return 2
+        }
+        ops08_origin="e2e-$RUN_ID-OPS-08-decoy"
+    fi
 
     if [[ "$oid" == "OPS-20" ]]; then
         local origin_dir="$WORK/ops20-origin"
@@ -3294,6 +3341,7 @@ ops_cert_job() {
         echo '{"status":"harness-error","reason":"container or M4 argv unavailable"}' >"$gdir/harness.json"
     fi
     [[ "${E2E_KEEP:-0}" == "1" ]] || docker rm -f "$gserver" >/dev/null 2>&1 || true
+    [[ -z "$ops08_origin" ]] || docker rm -f "$ops08_origin" >/dev/null 2>&1 || true
     docker network rm "$OPS_NET" >/dev/null 2>&1 || true
 
     log "[$oid] verdict=$(ops_cert_verdict)"
