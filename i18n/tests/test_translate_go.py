@@ -45,6 +45,14 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         with self.assertRaises(TranslationError):
             translate_go.validate_translation("Xray", "Xray\u202e", "fr")
 
+    def test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked(self):
+        source = "corrupt state: %s\n"
+        translated = translate_go.preserve_boundary_newlines(source, "配置损坏：%s")
+        self.assertEqual(translated, "配置损坏：%s\n")
+        translate_go.validate_translation(source, translated, "zh")
+        with self.assertRaises(TranslationError):
+            translate_go.validate_translation("First\nSecond", "Première seconde", "fr")
+
     def test_generation_translates_all_locales_and_updates_cache_in_memory(self):
         doc = self.base_doc()
         cache_dir = tempfile.mkdtemp()

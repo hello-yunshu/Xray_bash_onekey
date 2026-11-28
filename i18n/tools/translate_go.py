@@ -155,6 +155,18 @@ def validate_translation(source, translated, lang):
         raise TranslationError(f"{lang}: {'; '.join(glossary['errors'])}")
 
 
+def preserve_boundary_newlines(source, translated):
+    """Restore source boundary newlines that translation providers often drop.
+
+    Only leading/trailing line breaks are normalized. Interior line breaks are
+    left untouched and remain protected by validate_translation.
+    """
+    source_leading = len(source) - len(source.lstrip("\n"))
+    source_trailing = len(source) - len(source.rstrip("\n"))
+    body = translated.strip("\n")
+    return "\n" * source_leading + body + "\n" * source_trailing
+
+
 def load_catalog(path):
     with open(path, encoding="utf-8") as stream:
         doc = json.load(stream)
@@ -240,6 +252,7 @@ def process(doc, *, check_only=False, force=False, refresh_unreviewed=False, cac
                     terms=provider_terms(lang, source),
                     source_lang=SOURCE_LANGUAGE,
                 )
+                translated = preserve_boundary_newlines(source, translated)
                 try:
                     validate_translation(source, translated, lang)
                 except TranslationError as exc:
