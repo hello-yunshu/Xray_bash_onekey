@@ -5,14 +5,14 @@
   "runs": [
     {
       "name": "go-test-all",
-      "command": "docker run --rm -v /Users/yunshu/Documents/GitHub/Xray_bash_onekey:/src -w /src golang:1.27.4-bookworm go test -count=1 ./...",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go test -count=1 ./...",
       "rc": 0,
       "outputLog": "go-test-all.log",
       "rcFile": "go-test-all.rc"
     },
     {
       "name": "go-vet",
-      "command": "docker run --rm -v /Users/yunshu/Documents/GitHub/Xray_bash_onekey:/src -w /src golang:1.27.4-bookworm go vet ./...",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go vet ./...",
       "rc": 0,
       "outputLog": "go-vet.log",
       "rcFile": "go-vet.rc"
