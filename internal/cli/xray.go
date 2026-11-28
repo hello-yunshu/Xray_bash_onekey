@@ -874,8 +874,8 @@ func xrayUninstall(ctx context.Context, opts Options, cfg config, args []string)
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	fmt.Fprintf(opts.Out, "removed: %s\n", strings.Join(report.Removed, ","))
-	fmt.Fprintf(opts.Out, "configPreserved=%t\n", report.ConfigPreserved)
+	fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "xray.uninstall.removed"), strings.Join(report.Removed, ","))
+	fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "xray.uninstall.configPreserved"), report.ConfigPreserved)
 	return 0
 }
 

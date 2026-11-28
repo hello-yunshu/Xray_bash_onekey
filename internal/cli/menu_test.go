@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
@@ -100,6 +102,92 @@ func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
 			t.Errorf("%s migration audit stderr=%q", language, errOut.String())
 		}
 	}
+}
+
+func TestMenuUninstallDefaultsToCancelAcrossLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuUninstallFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("6\n7\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s uninstall cancellation exit=%d stderr=%q", language, code, errOut.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		if !strings.Contains(normalized, strings.Join(strings.Fields(i18n.T(language, "menu.confirm.uninstall")), " ")) ||
+			!strings.Contains(normalized, strings.Join(strings.Fields(i18n.T(language, "menu.confirm.defaultNo")), " ")) {
+			t.Errorf("%s uninstall confirmation was not localized/default-No: %q", language, out.String())
+		}
+		for _, rel := range []string{host.SandboxMarker, "usr/local/bin/xray", "etc/idleleo/v1/metadata.json", "etc/idleleo/conf/xray/config.json"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s cancelled uninstall changed %s: %v", language, rel, err)
+			}
+		}
+	}
+}
+
+func TestMenuUninstallUsesSharedCoreAndKeepsConfiguration(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuUninstallFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("6\n7\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s confirmed uninstall exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		removedPrefix := strings.SplitN(i18n.T(language, "xray.uninstall.removed"), "%s", 2)[0]
+		preserved := fmt.Sprintf(i18n.T(language, "xray.uninstall.configPreserved"), true)
+		if !strings.Contains(normalized, strings.Join(strings.Fields(removedPrefix), " ")) ||
+			!strings.Contains(normalized, strings.Join(strings.Fields(preserved), " ")) {
+			t.Errorf("%s localized uninstall result summary missing: %q", language, out.String())
+		}
+		for _, rel := range []string{"usr/local/bin/xray", "etc/idleleo/v1/metadata.json", "usr/local/nginx", "etc/idleleo/v1/nginx.json"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(err) {
+				t.Errorf("%s managed path %s remains after uninstall (err=%v)", language, rel, err)
+			}
+		}
+		for _, rel := range []string{"etc/idleleo/conf/xray/config.json", "etc/idleleo/conf/nginx/site.conf"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s configuration %s was not preserved: %v", language, rel, err)
+			}
+		}
+	}
+}
+
+func menuUninstallFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	write := func(rel string, data []byte, mode os.FileMode) {
+		t.Helper()
+		path := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, data, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(host.SandboxMarker, []byte(host.SandboxMarkerValue), 0o600)
+	config := []byte(`{"inbounds":[{"tag":"main","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	write("etc/idleleo/conf/xray/config.json", config, 0o600)
+	metadata, err := json.Marshal(store.Metadata{
+		SchemaVersion: 1, ActiveEngine: "xray", Role: "node", TLS: "None", Transport: "ws",
+		RuntimeConfigPath: "etc/idleleo/conf/xray/config.json", RuntimeSHA256: store.HashBytes(config),
+		OwnedResources: []string{"usr/local/bin/xray", "etc/idleleo/conf/xray/config.json"}, UpdatedAt: "2026-11-29T00:00:00Z",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("etc/idleleo/v1/metadata.json", metadata, 0o600)
+	write("usr/local/bin/xray", []byte("test xray binary"), 0o755)
+	write("usr/local/bin/idleleo", []byte("test manager binary"), 0o755)
+	write("usr/local/nginx/sbin/nginx", []byte("test nginx binary"), 0o755)
+	write("etc/idleleo/v1/nginx.json", []byte(`{"managed":true}`), 0o600)
+	write("etc/idleleo/conf/nginx/site.conf", []byte("# retained fragment\n"), 0o600)
+	return root
 }
 
 func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {

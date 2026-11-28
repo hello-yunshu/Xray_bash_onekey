@@ -66,6 +66,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
 		{key: "menu.action.bridge", cmd: "bridge status"},
 		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
+		{key: "menu.action.uninstall", cmd: "xray uninstall", mode: "uninstall"},
 	},
 	"7": {
 		{key: "menu.action.language", mode: "language"},
@@ -158,6 +159,14 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 			continue
 		}
+		if selected.mode == "uninstall" {
+			if args, ok := menuUninstall(ctx, scanner, opts, cfg); ok {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuCommand(ctx, opts, cfg, "xray", append([]string{"uninstall"}, args...))
+				fmt.Fprintln(opts.Out)
+			}
+			continue
+		}
 		if selected.mode == "change-port" {
 			if args, ok := menuChangePort(ctx, scanner, opts, cfg); ok {
 				fmt.Fprintln(opts.Out)
@@ -180,6 +189,45 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
 	}
+}
+
+func menuUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return nil, false
+	}
+	status, err := (&app.App{Paths: paths, Lang: cfg.lang}).Status(ctx)
+	if err != nil {
+		var stateErr *store.Error
+		if errors.As(err, &stateErr) && stateErr.Kind == store.KindNotFound {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.uninstall.notInstalled"))
+		} else if status.Installed {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.uninstall.impactUnavailable"))
+			return nil, false
+		} else {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		}
+		return nil, false
+	}
+	if !status.Installed {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.uninstall.notInstalled"))
+		return nil, false
+	}
+	impactKey := "menu.uninstall.impactSystem"
+	if cfg.root != "/" {
+		impactKey = "menu.uninstall.impactSandbox"
+	}
+	writeWrapped(opts.Out, i18n.T(cfg.lang, impactKey), terminalColumns(opts))
+	if !menuConfirm(scanner, opts, cfg, "menu.confirm.uninstall") {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return nil, false
+	}
+	args := []string{"--keep-nginx-conf"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	return args, true
 }
 
 func menuChangePort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
