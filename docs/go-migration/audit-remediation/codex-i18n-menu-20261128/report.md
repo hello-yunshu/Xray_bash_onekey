@@ -106,7 +106,7 @@ OPS-30 在当前运行中真实复现了语言偏好持久化一致，但当前 
 最终结论仍为 **NO_GO**。135 条翻译仍待人工审校；菜单未覆盖全部写入/恢复/安装场景且没有完整端到端流量证据；OPS-14/16/27/30 差异未获批准。未合并主线、打 tag、发布或触碰生产 VPS。
 
 
-## 最新续作（E068–E071，2026-11-29）
+## 最新续作（E068–E072，2026-11-29）
 
 本轮增加六语菜单卸载路径：状态不可验证时 fail-closed，显示影响摘要并 default-No，确认后调用现有 Go CLI `xray uninstall --keep-nginx-conf` 业务核心；没有复制系统管理或回滚代码。六语 PTY 的取消/确认共 12/12 完成，确认后受管程序和 metadata 被移除，Xray 配置及 Nginx 片段保留。真实证据在 `evidence/menu-uninstall-pty-20261129/`，测试仅限临时隔离 sandbox。
 
@@ -114,4 +114,4 @@ Go 目录扩展到 143 个消息键，六语字段齐全，Go 格式校验通过
 
 以新代码候选 `a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2` 重跑 OPS-30 后仍为 `DIFF`。14 段 Git 影响映射连接 16 个 matrix evidence root，正式账本及摘要绑定该代码 SHA：34 项中 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成 rc=1。该差异不因卸载菜单覆盖进步或 Actions 成功而改变。
 
-PR #182 检查快照为 31 SUCCESS、2 SKIPPED；release-candidate-gate 按策略跳过。总体验收维持 **DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO**、**RELEASE_AUTHORIZED = NO**。仍缺翻译母语审校、菜单剩余业务路径与完整连接数据路径证据，以及 OPS 差异处理/审批。本轮没有合并主线、打 tag、正式发布或操作生产 VPS。
+代码提交 `a6f5c742` 与随后证据提交 `c650d390` 的 PR #182 检查均为 31 SUCCESS、2 SKIPPED、0 failures；release-candidate-gate 按策略跳过（E072）。总体验收维持 **DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO**、**RELEASE_AUTHORIZED = NO**。仍缺翻译母语审校、菜单剩余业务路径与完整连接数据路径证据，以及 OPS 差异处理/审批。本轮没有合并主线、打 tag、正式发布或操作生产 VPS。

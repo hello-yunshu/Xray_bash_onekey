@@ -25,7 +25,7 @@
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | 14 段 Git 验证影响链覆盖候选 `a6f5c742`，复用 16 个历史 matrix 源并更新 OPS-30；严格账本 34 项，30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，生成器 rc=1（E069）。OPS-08 已双端验证；未扩张批准，四个差异项仍需处理或批准 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `a6f5c742` 已推至既有草稿 PR #182。PR 检查查询为 31 SUCCESS、2 SKIPPED，含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill（E071）；release-candidate-gate 按策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E069），未达签收门槛。独立手动 catalog workflow 的 verify 成功，翻译生成 job 截止记录时仍运行中（E070） |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `a6f5c742` 与证据提交 `c650d390` 已推至既有草稿 PR #182。最新文档提交检查为 31 SUCCESS、2 SKIPPED（E072），含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill（E071）；release-candidate-gate 按策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E069），未达签收门槛。独立手动 catalog workflow 的 verify 成功，翻译生成 job 截止记录时仍运行中（E070） |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -124,11 +124,11 @@ RELEASE_AUTHORIZED = NO
 - 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。143 条多语母语审校、菜单业务覆盖/完整连接路径及四项 OPS 差异仍未完成或批准；本轮没有降低门禁，也未合并、打 tag、发布或操作生产 VPS。
 
 
-## 当前续作（E068–E071）
+## 当前续作（E068–E072）
 
 - E068：新增维护菜单“卸载受管 Xray（保留配置）”。先读取共享 `app.Status`，状态不可读时 fail-closed；显示影响摘要后 default-No 确认，再 dispatch 到现有 `xray uninstall --keep-nginx-conf`（容器夹具附加 `--container`），没有复制卸载/回滚业务实现。Darwin/arm64 PTY，`TERM=dumb`、`NO_COLOR=1`、80 列；中文、英文、法语、波斯语、俄语、韩语各执行取消及确认，共 12 次 rc=0。取消无写入；确认移除受管程序/metadata 并保留 Xray 配置和 Nginx 片段。二进制 SHA 与逐次 transcript 见 `evidence/menu-uninstall-pty-20261129/summary.json`。
 - 卸载新增 8 个目录键，目录现有 143 条、六语均非空；全量 `reviewStatus=unreviewed`。`python3 i18n/tools/translate_go.py --check`、`go test -count=1 ./...`、`go vet ./...`、Python i18n 23 tests 与 ledger predicate 45 tests 均通过；Actions 没有把待审候选晋升到产品目录。
 - E069：候选 `a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2` 的 OPS-30 定向重测仍为 `DIFF`。严格 ledger 使用 16 个 matrix 根及 14 段 Git 影响映射生成并写入正式 ledger/matrix/acceptance：34 项为 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，生成器 rc=1。OPS-30 持久语言偏好一致，但 Bash 菜单覆盖仍领先；没有批准，故保留 FAIL。
 - E070：非沙箱、已认证 `gh` 执行 `Go CLI catalog` workflow_dispatch，run `46164249574`，head SHA 为 `a6f5c742`。verify 与 `generate-review-artifact` 均成功；下载 artifact `15271256850`（83,314 bytes），143 条、六语覆盖。相对 `99d43de6` 重译字段：zh 82、fr 89、fa 108、ru 99、ko 87。所有条目均为 `unreviewed`；波斯语卸载动作译文存在语义疑点，因此不晋升产品目录。哈希与抽样记录见 `evidence/actions-go-i18n-46164249574.json`。
-- E071：同一 SHA 的 PR #182 检查快照 31 SUCCESS、2 SKIPPED；`release-candidate-gate` 属策略性跳过，不能视为发布许可。上述完成 CI 不能覆盖严格 OPS 账本 FAIL。
+- E071：代码提交 `a6f5c742` 的 PR #182 检查快照 31 SUCCESS、2 SKIPPED。E072：文档/证据提交 `c650d390` 检查同样为 31 SUCCESS、2 SKIPPED、0 failures；`release-candidate-gate` 均属策略性跳过，不能视为发布许可。完成 CI 不能覆盖严格 OPS 账本 FAIL。
 - 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。本轮未合并、打 tag、发布或操作生产 VPS。
