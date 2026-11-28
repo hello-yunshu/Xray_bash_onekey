@@ -192,7 +192,7 @@ def atomic_json(path, value):
             os.unlink(temp_path)
 
 
-def process(doc, *, check_only=False, force=False, cache_dir=CACHE_DIR):
+def process(doc, *, check_only=False, force=False, refresh_unreviewed=False, cache_dir=CACHE_DIR):
     pending_caches = {}
     stale_by_key = {
         key: entry.get("sourceHash") != source_digest(entry.get("source", ""), entry.get("context", ""))
@@ -212,7 +212,12 @@ def process(doc, *, check_only=False, force=False, cache_dir=CACHE_DIR):
             translations = entry.setdefault("translations", {})
             existing = translations.get(lang)
             stale = stale_by_key[key]
-            if existing and not stale and not force:
+            refresh = force or (
+                refresh_unreviewed
+                and not check_only
+                and entry.get("reviewStatus") == "unreviewed"
+            )
+            if existing and not stale and not refresh:
                 try:
                     validate_translation(source, existing, lang)
                 except TranslationError as exc:
@@ -252,10 +257,22 @@ def main(argv=None):
     parser.add_argument("--catalog", default=CATALOG, help="catalog JSON path")
     parser.add_argument("--check", action="store_true", help="validate without writing")
     parser.add_argument("--force", action="store_true", help="retranslate all non-English values")
+    parser.add_argument(
+        "--refresh-unreviewed",
+        action="store_true",
+        help="generate review candidates for entries marked unreviewed",
+    )
     args = parser.parse_args(argv)
+    if args.check and args.refresh_unreviewed:
+        parser.error("--refresh-unreviewed cannot be combined with --check")
     try:
         doc = load_catalog(args.catalog)
-        caches = process(doc, check_only=args.check, force=args.force)
+        caches = process(
+            doc,
+            check_only=args.check,
+            force=args.force,
+            refresh_unreviewed=args.refresh_unreviewed,
+        )
         if not args.check:
             atomic_json(args.catalog, doc)
             for path, cache in caches.items():
