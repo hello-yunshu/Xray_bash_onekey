@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"os/user"
@@ -14,6 +15,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
@@ -361,8 +363,14 @@ func xrayCertClear(ctx context.Context, opts Options, cfg config, args []string)
 		Root:                 cfg.root,
 		AllowContainerWrites: hasFlag(args, "--container"),
 		DryRun:               dryRun,
+		IncludePlanSHA256:    hasFlag(args, "--include-plan-sha256"),
+		ExpectedPlanSHA256:   flagValue(args, "--expected-plan-sha256"),
 	})
 	if err != nil {
+		if errors.Is(err, deploy.ErrClearPlanChanged) {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cert.clear.planChanged"))
+			return 7
+		}
 		return fail(opts, cfg, err)
 	}
 	if cfg.json {

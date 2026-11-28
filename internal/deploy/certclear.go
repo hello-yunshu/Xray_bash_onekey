@@ -43,6 +43,8 @@ const (
 	maxDirWalkDepth = 8
 )
 
+var ErrClearPlanChanged = errors.New("certificate cleanup plan changed after preview")
+
 // certDirective captures the whole argument up to the terminating semicolon,
 // including ${...} expansions and directives that span physical lines. The
 // body is validated separately: anything the parser cannot prove is a literal,
@@ -70,6 +72,8 @@ type ClearCertsSpec struct {
 	AllowContainerWrites bool
 	DryRun               bool
 	HomeDir              string
+	IncludePlanSHA256    bool
+	ExpectedPlanSHA256   string
 }
 
 // CertPlanEntry is one reviewed path in the dry-run/execution plan.
@@ -86,14 +90,15 @@ type CertPlanEntry struct {
 // ClearCertsReport is the machine-readable result. Planned is populated for
 // dry-runs and for real runs (the plan that was executed or refused).
 type ClearCertsReport struct {
-	Dir       string          `json:"dir"`
-	Removed   []string        `json:"removed"`
-	Skipped   []string        `json:"skipped,omitempty"`
-	Planned   []CertPlanEntry `json:"planned"`
-	Missing   bool            `json:"missing"`
-	DryRun    bool            `json:"dryRun"`
-	Recovered bool            `json:"recovered,omitempty"`
-	Warnings  []string        `json:"warnings"`
+	Dir        string          `json:"dir"`
+	Removed    []string        `json:"removed"`
+	Skipped    []string        `json:"skipped,omitempty"`
+	Planned    []CertPlanEntry `json:"planned"`
+	Missing    bool            `json:"missing"`
+	DryRun     bool            `json:"dryRun"`
+	Recovered  bool            `json:"recovered,omitempty"`
+	Warnings   []string        `json:"warnings"`
+	PlanSHA256 string          `json:"planSha256,omitempty"`
 }
 
 // ClearCertificates deletes only material it can prove is owned by this
@@ -162,6 +167,17 @@ func ClearCertificates(ctx context.Context, spec ClearCertsSpec) (ClearCertsRepo
 			return rep, err
 		}
 		moves = append(moves, acmeMoves...)
+	}
+	if spec.IncludePlanSHA256 || spec.ExpectedPlanSHA256 != "" {
+		planJSON, err := json.Marshal(rep.Planned)
+		if err != nil {
+			return rep, err
+		}
+		digest := sha256.Sum256(planJSON)
+		rep.PlanSHA256 = hex.EncodeToString(digest[:])
+		if spec.ExpectedPlanSHA256 != "" && spec.ExpectedPlanSHA256 != rep.PlanSHA256 {
+			return rep, ErrClearPlanChanged
+		}
 	}
 
 	if len(rep.Planned) == 0 {

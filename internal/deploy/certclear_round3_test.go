@@ -9,6 +9,7 @@ import (
 	"crypto/x509/pkix"
 	"encoding/hex"
 	"encoding/pem"
+	"errors"
 	"math/big"
 	"os"
 	"path/filepath"
@@ -145,6 +146,33 @@ func TestClearCertificatesRemovesIdentityBoundUnusedPair(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(certDir, "third-party.pem")); err != nil {
 		t.Fatalf("the unowned file must survive: %v", err)
+	}
+}
+
+func TestClearCertificatesRejectsChangedReviewedPlanBeforeMutation(t *testing.T) {
+	root := sandbox(t)
+	certDir := filepath.Join(root, "etc/idleleo/cert")
+	certPath, keyPath := writeOwnedPair(t, certDir, "xray.crt", "xray.key", time.Now().Add(90*24*time.Hour))
+	preview, err := ClearCertificates(context.Background(), ClearCertsSpec{Root: root, DryRun: true, IncludePlanSHA256: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if preview.PlanSHA256 == "" {
+		t.Fatal("dry-run did not return a plan digest")
+	}
+	// New material appears after the operator reviewed the preview. A real run
+	// must compare its lock-protected plan to the accepted digest and do nothing.
+	writeGuardTestFile(t, filepath.Join(certDir, "late-third-party.pem"), []byte("arrived after preview"))
+	_, err = ClearCertificates(context.Background(), ClearCertsSpec{
+		Root: root, AllowContainerWrites: true, ExpectedPlanSHA256: preview.PlanSHA256,
+	})
+	if !errors.Is(err, ErrClearPlanChanged) {
+		t.Fatalf("expected stale reviewed plan to be rejected, got %v", err)
+	}
+	for _, path := range []string{certPath, keyPath, filepath.Join(certDir, "late-third-party.pem")} {
+		if _, statErr := os.Stat(path); statErr != nil {
+			t.Errorf("stale-plan rejection mutated %s: %v", path, statErr)
+		}
 	}
 }
 

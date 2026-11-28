@@ -2003,6 +2003,118 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "1200947244503a0acf288879e029c596fe7f2881d27373121d195374c1b1b580"
+    },
+    "cert.clear.planChanged": {
+      "source": "Certificate cleanup plan changed after preview; no files were removed. Review the plan again.",
+      "context": "Go CLI certificate cleanup: stale confirmation plan is rejected before mutation.",
+      "translations": {
+        "en": "Certificate cleanup plan changed after preview; no files were removed. Review the plan again.",
+        "zh": "证书清理计划在预览后发生变化；没有删除任何文件。请重新检查计划。",
+        "fr": "Le plan de nettoyage des certificats a changé depuis l’aperçu ; aucun fichier n’a été supprimé. Vérifiez à nouveau le plan.",
+        "fa": "طرح پاک‌سازی گواهی‌ها پس از پیش‌نمایش تغییر کرده است؛ هیچ فایلی حذف نشد. طرح را دوباره بررسی کنید.",
+        "ru": "План очистки сертификатов изменился после просмотра; файлы не удалены. Проверьте план ещё раз.",
+        "ko": "미리보기 후 인증서 정리 계획이 변경되어 파일을 제거하지 않았습니다. 계획을 다시 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6fe5b9cc747fd90d4349b09b03101fdfb7ae524f015c671181e1a52337064920"
+    },
+    "menu.action.certCleanup": {
+      "source": "Clean unused managed certificates…",
+      "context": "Go CLI menu: safe, ownership-aware certificate cleanup action.",
+      "translations": {
+        "en": "Clean unused managed certificates…",
+        "zh": "清理未使用的受管证书…",
+        "fr": "Nettoyer les certificats gérés inutilisés…",
+        "fa": "پاک‌سازی گواهی‌های مدیریت‌شدهٔ استفاده‌نشده…",
+        "ru": "Очистить неиспользуемые управляемые сертификаты…",
+        "ko": "사용하지 않는 관리 인증서 정리…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e6c7df7cfb5b1f3a664501a5d8f1b2261cc493548b6b396fa93962feb0e30745"
+    },
+    "menu.certCleanup.done": {
+      "source": "Certificate cleanup finished: removed %d item(s), kept %d.",
+      "context": "Go CLI menu: certificate cleanup result.",
+      "translations": {
+        "en": "Certificate cleanup finished: removed %d item(s), kept %d.",
+        "zh": "证书清理完成：删除 %d 项，保留 %d 项。",
+        "fr": "Nettoyage des certificats terminé : %d élément(s) supprimé(s), %d conservé(s).",
+        "fa": "پاک‌سازی گواهی‌ها پایان یافت: %d مورد حذف شد، %d مورد نگه داشته شد.",
+        "ru": "Очистка сертификатов завершена: удалено — %d, сохранено — %d.",
+        "ko": "인증서 정리 완료: %d개 항목 제거, %d개 항목 유지."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4698644093349725b3361fded4716b9d9bfbd3435b4b202867feafb765ccfe5a"
+    },
+    "menu.certCleanup.impact": {
+      "source": "Only certificates with verified project ownership and no active references will be removed. Files with unclear ownership or active references are kept.",
+      "context": "Go CLI menu: certificate cleanup safety explanation.",
+      "translations": {
+        "en": "Only certificates with verified project ownership and no active references will be removed. Files with unclear ownership or active references are kept.",
+        "zh": "只会删除所有权已确认且没有活动引用的项目证书。所有权不明确或仍被引用的文件会保留。",
+        "fr": "Seuls les certificats dont l’appartenance au projet est vérifiée et qui ne sont plus référencés seront supprimés. Les fichiers dont l’appartenance est incertaine ou qui sont encore utilisés seront conservés.",
+        "fa": "فقط گواهی‌هایی حذف می‌شوند که مالکیت آن‌ها برای پروژه تأیید شده و ارجاع فعالی ندارند. فایل‌هایی با مالکیت نامشخص یا ارجاع فعال نگه داشته می‌شوند.",
+        "ru": "Будут удалены только сертификаты с подтверждённым владением проекта, на которые нет активных ссылок. Файлы с неясным владельцем или активными ссылками сохраняются.",
+        "ko": "프로젝트 소유권이 확인되고 활성 참조가 없는 인증서만 제거합니다. 소유권이 불분명하거나 참조 중인 파일은 유지합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3042c804b46c499ebecd1c15425b9a0819f4bd2d2117cbe17906da8846b44631"
+    },
+    "menu.certCleanup.none": {
+      "source": "No managed certificate files need cleanup.",
+      "context": "Go CLI menu: certificate cleanup empty state.",
+      "translations": {
+        "en": "No managed certificate files need cleanup.",
+        "zh": "没有需要清理的受管证书文件。",
+        "fr": "Aucun certificat géré ne nécessite de nettoyage.",
+        "fa": "هیچ فایل گواهی مدیریت‌شده‌ای نیاز به پاک‌سازی ندارد.",
+        "ru": "Нет управляемых сертификатов, требующих очистки.",
+        "ko": "정리할 관리 인증서 파일이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fcc6f2539f494c657b410423308ca9f2acbfd7051e4c35b0c06d0fe92667ce45"
+    },
+    "menu.certCleanup.plan": {
+      "source": "Planned changes: remove %d item(s); keep %d.",
+      "context": "Go CLI menu: certificate cleanup dry-run counts.",
+      "translations": {
+        "en": "Planned changes: remove %d item(s); keep %d.",
+        "zh": "计划变更：删除 %d 项，保留 %d 项。",
+        "fr": "Changements prévus : supprimer %d élément(s), en conserver %d.",
+        "fa": "تغییرات برنامه‌ریزی‌شده: حذف %d مورد؛ نگه‌داشتن %d مورد.",
+        "ru": "План: удалить объектов — %d; сохранить — %d.",
+        "ko": "예정된 변경: %d개 항목 제거, %d개 항목 유지."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c17c6dffd89e7460f18a75b7592466b1d6d7abcbcb8e99fc43fac135bf59529a"
+    },
+    "menu.certCleanup.removePath": {
+      "source": "Planned for removal: %s",
+      "context": "Go CLI menu: exact certificate cleanup path preview.",
+      "translations": {
+        "en": "Planned for removal: %s",
+        "zh": "计划删除：%s",
+        "fr": "Suppression prévue : %s",
+        "fa": "حذف برنامه‌ریزی‌شده: %s",
+        "ru": "Будет удалено: %s",
+        "ko": "제거 예정: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "01e40a62d9db53d690706b573f482f2890d86912581f2fc8b85abb22c5f7bc19"
+    },
+    "menu.confirm.certCleanup": {
+      "source": "Remove the listed certificate files? The action uses the ownership and live-reference checks shown above.",
+      "context": "Go CLI menu: explicit confirmation for reviewed certificate cleanup.",
+      "translations": {
+        "en": "Remove the listed certificate files? The action uses the ownership and live-reference checks shown above.",
+        "zh": "要删除上面列出的证书文件吗？操作会按上述所有权和活动引用检查结果执行。",
+        "fr": "Supprimer les certificats listés ? L’action respecte les vérifications d’appartenance et de références actives affichées ci-dessus.",
+        "fa": "فایل‌های گواهی فهرست‌شده حذف شوند؟ این عملیات از بررسی مالکیت و ارجاع‌های فعال که در بالا نشان داده شد پیروی می‌کند.",
+        "ru": "Удалить перечисленные файлы сертификатов? Действие использует указанные выше проверки владельца и активных ссылок.",
+        "ko": "나열된 인증서 파일을 제거할까요? 위에 표시된 소유권 및 활성 참조 검사 결과를 따릅니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "62ecad5e618238ca1fbd2713f0be5d2ced41e2f2830dcaf1954bdbd8cad1fb22"
     }
   }
 }

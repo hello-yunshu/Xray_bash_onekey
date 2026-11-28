@@ -3,6 +3,8 @@ package cli
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -155,6 +157,98 @@ func TestMenuUninstallUsesSharedCoreAndKeepsConfiguration(t *testing.T) {
 			}
 		}
 	}
+}
+
+func TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuCertCleanupFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("4\n3\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s certificate cleanup cancellation exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		text := menuComparableText(out.String())
+		for _, key := range []string{"menu.certCleanup.impact", "menu.certCleanup.plan", "menu.confirm.certCleanup", "menu.confirm.defaultNo"} {
+			message := i18n.T(language, key)
+			if key == "menu.certCleanup.plan" {
+				message = fmt.Sprintf(message, 2, 1)
+			}
+			if !strings.Contains(text, menuComparableText(message)) {
+				t.Errorf("%s cleanup flow omitted localized %s: %q", language, key, out.String())
+			}
+		}
+		for _, rel := range []string{"etc/idleleo/cert/xray.crt", "etc/idleleo/cert/xray.key", "etc/idleleo/cert/third-party.pem"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s cancelled cleanup changed %s: %v", language, rel, err)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(root, "var/lib/idleleo/certclear")); !os.IsNotExist(err) {
+			t.Errorf("%s cancelled cleanup wrote transaction state: %v", language, err)
+		}
+	}
+}
+
+func TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuCertCleanupFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("4\n3\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s confirmed certificate cleanup exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		text := menuComparableText(out.String())
+		if !strings.Contains(text, menuComparableText(fmt.Sprintf(i18n.T(language, "menu.certCleanup.done"), 2, 1))) {
+			t.Errorf("%s cleanup result not localized or incorrect: %q", language, out.String())
+		}
+		for _, rel := range []string{"etc/idleleo/cert/xray.crt", "etc/idleleo/cert/xray.key"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(err) {
+				t.Errorf("%s managed unused cert %s remains (err=%v)", language, rel, err)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(root, "etc/idleleo/cert/third-party.pem")); err != nil {
+			t.Errorf("%s unknown third-party file was removed: %v", language, err)
+		}
+		if strings.Contains(out.String(), "cert clear:") || strings.Contains(out.String(), `"dryRun"`) {
+			t.Errorf("%s leaked CLI output through localized menu: %q", language, out.String())
+		}
+	}
+}
+
+func menuComparableText(value string) string {
+	clean := stripTerminalControls(value)
+	return strings.Join(strings.Fields(clean), "")
+}
+
+func menuCertCleanupFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	write := func(rel string, body []byte, mode os.FileMode) string {
+		t.Helper()
+		path := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, body, mode); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	write(host.SandboxMarker, []byte(host.SandboxMarkerValue), 0o600)
+	cert := []byte("managed test certificate")
+	key := []byte("managed test private key")
+	write("etc/idleleo/cert/xray.crt", cert, 0o600)
+	write("etc/idleleo/cert/xray.key", key, 0o600)
+	write("etc/idleleo/cert/third-party.pem", []byte("unowned certificate"), 0o600)
+	hash := func(raw []byte) string { sum := sha256.Sum256(raw); return hex.EncodeToString(sum[:]) }
+	marker := "managed-by=idleleo\nformat=2\n" +
+		"file=xray.crt\ttype=regular\tsha256=" + hash(cert) + "\n" +
+		"file=xray.key\ttype=regular\tsha256=" + hash(key) + "\n"
+	write("etc/idleleo/cert/.managed-by-idleleo", []byte(marker), 0o600)
+	return root
 }
 
 func menuUninstallFixture(t *testing.T) string {

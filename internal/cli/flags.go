@@ -119,7 +119,7 @@ var commandFlags = map[string]flagSpec{
 	"xray guard set": specOf(
 		[]string{"policy", "decoy-domain", "decoy-cert", "decoy-key", "decoy-ip"},
 		"dry-run", "container"),
-	"xray cert clear":  specOf(nil, "yes", "dry-run", "container"),
+	"xray cert clear":  specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
 	"xray cert status": specOf([]string{"cert", "key"}),
 	"xray config edit": specOf(
 		[]string{"path", "listen", "port", "public-port", "transport", "ws-path", "xhttp-path",
