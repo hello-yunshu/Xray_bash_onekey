@@ -3,7 +3,7 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "1071196f6f4c47083b2bde8447542fd2cdffa351",
+  "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
   "commitStatus": "local only; not pushed; CI not triggered",
   "candidateBinarySha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
@@ -708,7 +708,8 @@
         "evidence/menu-port-change-pty-matrix.json",
         "evidence/menu-port-change-xray-validation.log"
       ],
-      "scope": "A1/A3/B2/C2/D1/D2/D4/OPS-04"
+      "scope": "A1/A3/B2/C2/D1/D2/D4/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
     },
     {
       "id": "E050",
@@ -719,7 +720,8 @@
       "artifacts": [
         "evidence/menu-port-change-local-client-probe.json"
       ],
-      "scope": "D2/OPS-04"
+      "scope": "D2/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
     },
     {
       "id": "E051",
@@ -730,7 +732,8 @@
       "artifacts": [
         "evidence/menu-port-change-internal-client-probe.json"
       ],
-      "scope": "D2/OPS-04"
+      "scope": "D2/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
     }
   ],
   "latestTemporaryPtyBinary": {
