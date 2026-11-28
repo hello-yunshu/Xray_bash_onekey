@@ -64,7 +64,6 @@ mkdir -p "$EVID" "$WORK/seed/cert" "$WORK/secret"
 if [[ "$ONLY" == "OPS-16" ]]; then
     git -C "$ROOT" show "$HISTORICAL_BASH_COMMIT:install.sh" >"$WORK/seed/ops16-historical-install.sh" || exit 2
     BASH_INSTALL_SRC="/seed/ops16-historical-install.sh"
-    log "OPS-16 historical Bash baseline=$HISTORICAL_BASH_COMMIT"
 fi
 
 PIN_ARGS=()
@@ -164,6 +163,9 @@ if [[ -d "$EVID" && -n "$(ls -A "$EVID" 2>/dev/null)" ]]; then
 fi
 STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 log "run_id=$RUN_ID"
+if [[ "$ONLY" == "OPS-16" ]]; then
+    log "OPS-16 historical Bash baseline=$HISTORICAL_BASH_COMMIT"
+fi
 if [[ -n "${E2E_BLOCK_HOSTS:-}" ]]; then
     log "blocked_hosts=${E2E_BLOCK_HOSTS} (pinned to 127.0.0.1 for offline proof)"
 fi
