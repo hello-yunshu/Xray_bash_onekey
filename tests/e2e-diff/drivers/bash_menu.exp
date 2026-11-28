@@ -88,7 +88,7 @@ proc navigate {path} {
 }
 
 proc reality_identity {} {
-    global target port
+    global env target port
     if {[info exists env(E2E_TEST_PUBLIC_IP)] && $env(E2E_TEST_PUBLIC_IP) ne ""} {
         # Isolated OPS probes may use a TEST-NET address when the runner has no
         # public-IP lookup egress. This changes only the installer fixture input;
