@@ -6,22 +6,22 @@
 |---|---|---|---|---|
 | 安装、旧版检测、迁移与回退 | `xray install`、`bridge audit/prepare/validate/activate/deactivate/recover/status`、`metadata import/export` | 维护与更新 → 旧版安装审计（只读）；迁移执行仍使用已有安全 CLI 流程 | 写系统文件、服务接管、事务和回滚；JSON/状态枚举不翻译 | 本轮六语 PTY 空 root blocked；历史 `reality-direct` 夹具的法语菜单审计 convertible；尚未执行迁移 |
 | 运行状态、配置摘要、健康诊断 | `status`、`show`、`config inspect`、`doctor`、`ops summary`、`repair` | 首页状态；运行与诊断 | `--json` schema、配置值、路径、哈希、枚举保留；未知状态不能展示为正常 | 当前菜单 status/show/config；doctor/ops/repair 未连入菜单 |
-| 节点、分享、传输、端口 | `xray generate/share/relay/config edit`、`change set-inbound-port` | 节点与分享；更改必须展示对象/值/影响后走统一命令 | UUID、私钥、分享 URI、路径、端口及协议值不翻译；分享材料仅用户主动查看 | OPS-04/配置矩阵；当前菜单无入口 |
+| 节点、分享、传输、端口 | `xray generate/share/relay/config edit`、`change set-inbound-port` | 节点与分享 → 更改入站端口；先列只读配置中的对象/当前端口，再展示新值与事务影响并走统一命令 | UUID、私钥、分享 URI、路径、端口及协议值不翻译；分享材料仅用户主动查看 | 本轮六语 80 列 PTY 默认取消均零写入；英文确认后共享事务 `COMMITTED`、真实 Xray 26.11.9 `-test` 通过、模式 `0640`、metadata SHA 同步（E049）；其他节点/传输路径仍缺 |
 | 用户、UUID 和 Reality shortId | `xray user list/add/remove/uuid`、`xray config edit --short-id-*` | 用户管理 | 高风险用户移除/UUID 轮换确认默认取消；共享/未知 shortId 保留 | 六语真实菜单 add/remove 每语两笔 COMMITTED；Xray -test rc=0、初始配置语义 SHA 不变、配置 0640；服务未重启，UUID/shortId 高级路径未测 |
 | relay、负载均衡与 Guard | `xray relay`、`xray balance list/add/remove`、`xray guard show/set` | 网络与安全 → 中转/后端/Guard | 写配置、`nginx -t`、reload/回滚结果；状态必须 distinguish configured/runtime-unverified | OPS-18/23 仅双入口；完整历史 Bash 独立证据另核 |
 | TLS、阻断、防火墙、Fail2ban、TCP | `xray tls`、`xray block *`、`net firewall *`、`fail2ban *`、`tcp *` | 网络与安全 | 系统级破坏操作、真实 root/container 门禁不变；命令/JSON 字段保留 | 既有 OPS/BBR/安全证据按影响复用；菜单无入口 |
 | 证书与续期计划 | `xray cert status/issue/renew/clear`、`schedule *` | 证书管理 | 状态只读；签发/清理/计划变更有确认；保留外部 ACME、用户托管和未知证书 | OPS-16/27 差异待严格授权与证据绑定；菜单无入口 |
 | 服务、流量、日志、测速 | `service *`、`stats`、`stats --watch`、`xray logs *`、`speedtest`、`container *` | 运行与诊断 | 日志原文、服务状态、单位和值保持真实；JSON/退出码不变 | OPS-12/13/14/20/23 历史双端证据；当前菜单无入口 |
 | 备份、恢复、更新、GeoData、卸载 | `backup *`、`update *`、`xray uninstall/recover`、`xray update`、`component update` | 维护与更新；更新状态、备份创建/恢复、repair 预览、旧版审计和 bridge 状态直达 | 恢复/卸载/更新默认 No；真实预览与回滚反馈；不自动安装更新 | 本轮真实菜单创建、验证备份；六语恢复 dry-run 后默认取消零写入；英文确认恢复共享 CLI 事务，权限 `0640`、保留 pre-restore，真实 Xray 校验通过。更新/卸载仍未验证 |
-| 语言、Rill 和帮助 | `language show/set`、`rill status`、`help` | 系统设置 → 六语；帮助从所有层可达 | 语言选择即时刷新；持久偏好沿既有安全写入；`--lang` 临时覆盖；机器输出不受影响 | F23 历史持久化证据不能代表六语/菜单质量；当前 126 个目录键全部未审校，且未代表全部 Go 人类输出 |
+| 语言、Rill 和帮助 | `language show/set`、`rill status`、`help` | 系统设置 → 六语；帮助从所有层可达 | 语言选择即时刷新；持久偏好沿既有安全写入；`--lang` 临时覆盖；机器输出不受影响 | F23 历史持久化证据不能代表六语/菜单质量；当前 135 个目录键全部未审校，且未代表全部 Go 人类输出 |
 
 ## 本轮候选：实际菜单路由与证据范围
 
-以下路径来自 `internal/cli/menu.go`。入口存在或 PTY 渲染成功，不代表底层业务变更已验收；PTy 矩阵实际只走到用户删除确认并默认取消。
+以下路径来自 `internal/cli/menu.go`。入口存在或 PTY 渲染成功，不代表底层业务变更已验收；逐项只记录已实际操作的路径。
 
 | 首页编号 | 二级菜单 / CLI 路由 | 本轮实际验证 | 未覆盖的契约 |
 |---|---|---|---|
-| 1 节点与分享 | `show`、`xray share`、`config inspect` | 首页与编号导航渲染；没有真实配置根的分享输出 | `xray generate/relay/config edit`、敏感分享值主动查看、操作失败反馈 |
+| 1 节点与分享 | `show`、`xray share`、`config inspect`、`change set-inbound-port` | 六语端口项在 80 列 PTY 打开并默认取消；真实 Xray 校验下英文确认端口 `10086 → 2443`，共享事务写入并更新 metadata（E049） | `xray generate/relay/config edit`、敏感分享值主动查看、真实 root/service reload 和外部连通性 |
 | 2 用户管理 | `xray user list/add/remove` | Go：六语 PTY 实际确认新增与删除；真实 Xray 校验、每语两笔事务 COMMITTED、初始配置语义 SHA 不变、原用户保留；另六语删除风险提示默认取消、零写入。历史 Bash：固定 `0fa7052e` 独立菜单新增并删除同类用户，Xray -test 通过；Bash 3 次菜单选择，Go 2 次；Bash 无独立 default-No 删除确认 | 真实服务重启与存活连接、失败回滚、UUID/shortId；历史 Bash 六语偏好验证 |
 | 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 实际 PTY 六语到达 balance upstream 子选项，输入 Reality 并返回；空 root 返回未安装状态，未验证真实 upstream | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
 | 4 证书管理 | `xray cert status`、`schedule status` | 子菜单路由静态检查 | 证书状态、续期、用户托管证书和调度读写边界 |

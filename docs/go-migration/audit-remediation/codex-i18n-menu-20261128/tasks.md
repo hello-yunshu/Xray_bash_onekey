@@ -13,7 +13,7 @@
 | S0-2 | 阅读任务包、两份专项审计和旧任务书 | 完成 | 附件解压于 `/tmp/xray-goal-20261128`；探针结论 E004–E005 |
 | S0-3 | 用户目标→CLI→菜单→机器字段覆盖表 | 完成（仅映射） | `coverage.md`；未映射到菜单不等于已交付 |
 | S0-4 | 修改前 Go 首页 PTY 缺陷基线 | 完成 | 后补固定基线 `cda24fb` 与当前候选同机 Darwin/arm64、80列、TERM=dumb、NO_COLOR PTY 配对；基线英文单行 4 项，当前六语实测；E024 |
-| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 126 个目录键覆盖 6 语；本轮继续增加未安装建议、旧版审计及备份恢复提示；完整性/格式/UTF-8/控制符校验；未覆盖全部 Go 人类输出，翻译均标 `unreviewed` |
+| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 135 个目录键覆盖 6 语；本轮继续增加未安装建议、旧版审计、备份恢复及端口菜单提示；完整性/格式/UTF-8/控制符校验；未覆盖全部 Go 人类输出，翻译均标 `unreviewed` |
 | A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×三宽度 PTY、纯文本、状态夹具与宽度单测；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
@@ -51,6 +51,9 @@
 - 固定 Bash `0fa7052e` 的独立实现从 GitHub 固定 commit 只读 fetch，并校验 `install.sh` blob SHA。网络关闭 Docker PTY 实际从历史首页进入配置/用户菜单，新增并删除一个测试用户；主用户保留、临时用户消失，真实 Xray 26.11.9 `-test` rc=0。服务 stop/start 与主页外部状态函数被 harness stubbed，没有调用系统服务。该历史流程 3 次菜单选择，Go 同类操作为 2 次；Bash 选用户后没有单独删除确认，Go 的风险预览/default-No 保护见 E032。证据 E033；初次 Expect 驱动回车转义错误单列 E034，不算产品失败或通过。
 - 按菜单缺口增加“从备份恢复”入口，复用 `backup restore --dry-run` 作只读预览，并由既有 CLI 恢复事务完成确认后的修改；真实系统和 sandbox 分别显示服务重启影响，确认默认取消。Go 单元测试覆盖 default-No 零写入和确认后共享核心恢复。Linux/arm64 80列 `TERM=dumb` 实际六语恢复 PTY 全部默认取消且 rc=0，文件未改、没有 pre-restore 备份；同一隔离根用英文实际确认恢复，最终配置回到归档语义 SHA、权限 0640、产生 pre-restore 备份，恢复后真实 Xray 26.11.9 `-test` rc=0。见 E035–E037。
 - 校正 Farsi 默认取消提示中的数字为 ASCII `1`，与菜单解析器接受的输入一致；六语恢复 PTY 直接观察了波斯语 `1`/`0` 数字提示和 ASCII 输入路径。目录检查提升到 124 条，新增字符串仍为 `unreviewed`，未宣称人工审校。
+- 继续补齐 S0/D2 中的端口修改任务：在节点与分享菜单新增“更改入站端口”，用 `app.Inspect` 展示实际入站与当前端口，显示变更影响和共享事务验证/回滚说明，default-No 后只 dispatch 到既有 `change set-inbound-port`，不复制业务、安全或事务代码。输入拒绝、default-No 零写入、确认后共享事务均有单测。新目录为 135 键；九条端口文案在六语目录完整、哈希校验通过，但均 `unreviewed`，本轮没有成功 provider 调用或母语者审校。
+- 以最终 Linux/arm64 候选 SHA `ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534` 实际运行 Docker PTY：六语分别在 80 列打开、选择入站并到达确认后默认取消，配置 SHA 不变且无事务 journal；Farsi 40 列也完成取消路径，`TERM=dumb`、`NO_COLOR=1`，数字输入提示保持 ASCII。另在一次性英文 sandbox 确认 `10086 → 2443`，Go 事务 `COMMITTED`；独立 Xray 26.11.9 `-test` 输出 `Configuration OK.`，文件权限 `0640`，runtime metadata SHA 同步。E049 保存所有 PTY transcripts 与 Xray 输出；未重启服务或触碰生产根。
+- 在更新后端口执行隔离真实客户端探针：Xray 26.11.9 client/server 配置都通过 `-test`，客户端通过 VLESS/WS 在 2443 入站认证成功（access log 有真实入站记录）；转发到同一容器的 loopback 与另一临时内部网 HTTP 目标均被 Xray freedom `finalrule` 阻止，curl rc=28，无 HTTP 成功响应。保留原安全保护，不把入站握手写成完整数据转发通过；E050–E051。
 
 ## 验证结果
 
@@ -60,15 +63,16 @@
 - `go build ./cmd/idleleo ./cmd/idleleo-recover`：rc 0。
 - `python3 -m unittest discover -s i18n/tests -p 'test_*.py'`：rc 0，14 tests。
 - `python3 i18n/tools/translate_go.py --check`：此前历史回归 rc 0，107 键、118 键和 124 键对应 E017/E027/E039；最新 126 键目录检查 rc=0，见 E045。
-- 最新 CLI 本地化续作：`go test -count=1 ./...`、`go vet ./...`、`go test -race -count=1 ./internal/cli ./internal/i18n`、双二进制 Linux/arm64 构建、定向 CLI/i18n 测试、126 键目录校验全部 rc 0；六语非 TTY CLI 实机矩阵验证错误摘要、退出码与 JSON 稳定性见 E043–E045；最新候选另以六语 PTY 实测菜单 dispatch 的本地化错误输出与正常退出（E047）。
+- CLI 本地化续作（E043–E045）：该候选全量 Go tests、vet、CLI+i18n race、Linux/arm64 双二进制构建、126 键目录校验全部 rc 0；六语非 TTY CLI 实机矩阵验证错误摘要、退出码与 JSON 稳定性。菜单 dispatch 的六语本地化错误和正常退出见 E047。
+- 端口菜单续作：全量 `go test -count=1 ./...`、`go vet ./...`、CLI+i18n race、双二进制 Linux/arm64 build、Python i18n 14 tests、135 键 `translate_go.py --check`、`git diff --check` 均 rc 0；交互 PTY/真实 Xray 证据见 E049。
 - PTY：6 语×3 宽度 18/18 rc 0；用户移除操作实际到达删除风险说明并默认取消，没有触发变更；另测持久法语偏好重开生效、`--lang` 不写偏好、`NO_COLOR` 与 `TERM=dumb` 无 ANSI。
 - 历史 Bash 只读隔离 smoke：固定 blob SHA 匹配，运行 `bash -n`、`--help` 和实际历史 `menu()` 入口选择 `0` 退出；通过 `_TEST_MODE=1` 加载函数并用 gettext shim，无网络/只读文件系统。它不是历史业务变更对照。
 - ledger artifact guard：43 tests 通过，三份正式验收文件字节未变。
 
 ## 强制缺口与结论
 
-1. 六语目录目前是 126 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或成功的真实 provider 翻译。provider 探测被依赖缺失及 sandbox DNS 阻断，见 E040。
-2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启/在线客户端验证。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用历史任务没有全部直达菜单；端口、更新等菜单业务结果未执行。
+1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或成功的真实 provider 翻译。provider 探测被依赖缺失及 sandbox DNS 阻断，见 E040。
+2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；端口修改已 COMMITTED、配置校验通过，客户端在改后端口认证成功，但代理到本机 HTTP 目标被 Xray finalrule 阻止（E050），因此未证明完整请求转发；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启或外部客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用历史任务没有全部直达菜单；更新等菜单业务结果仍未执行。
 3. GitHub PR workflow 未运行；手动翻译 artifact 和密钥提供商调用未验证。
 4. OPS-14/16/27/30 未按当前候选重新裁定，原 34 项正式 ledger 仍旧 SHA 且 rc=1；本轮没有足够真实业务证据或可绑定差异的具体批准将其改绿。
 5. 最新代码候选为 `1071196f6f4c47083b2bde8447542fd2cdffa351`，报告与实际证据已在原工作分支本地提交，未推送。固定历史 Bash 独立用户 add/remove 对照见 E033；其余历史业务与六语历史行为尚未完整比较。

@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
 func TestMenuLanguagesAndStableNavigation(t *testing.T) {
@@ -183,6 +184,99 @@ func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T)
 	}
 	if !strings.Contains(out.String(), "dry-run:") || !strings.Contains(out.String(), "Default is cancel") || !strings.Contains(out.String(), "Cancelled") {
 		t.Fatalf("restore preview/cancel feedback missing: %q", out.String())
+	}
+}
+
+func TestMenuPortChangeIsLocalizedAndDefaultNo(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(language, func(t *testing.T) {
+			root := fixture(t)
+			markSandbox(t, root)
+			configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+			before, err := os.ReadFile(configPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var out, errOut bytes.Buffer
+			input := "1\n4\n\n2443\n/usr/bin/true\n0\n0\n"
+			code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+				In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 {
+				t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+			}
+			if !strings.Contains(out.String(), "2443") {
+				t.Fatalf("impact prompt omitted requested port: %q", out.String())
+			}
+			if !strings.Contains(out.String(), i18n.T(language, "menu.confirm.defaultNo")) {
+				t.Fatalf("missing default-No guard: %q", out.String())
+			}
+			after, err := os.ReadFile(configPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(before, after) {
+				t.Fatal("default-No changed the config")
+			}
+			if errOut.Len() != 0 {
+				t.Fatalf("unexpected stderr: %q", errOut.String())
+			}
+		})
+	}
+}
+
+func TestMenuPortChangeCallsSharedTransactionAfterConfirmation(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	var out, errOut bytes.Buffer
+	input := "1\n4\n\n2443\n/usr/bin/true\n1\n0\n"
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	view, err := store.LoadConfig(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if view.Inbounds[0].Port != "2443" {
+		t.Fatalf("port=%q, want 2443", view.Inbounds[0].Port)
+	}
+	if !strings.Contains(out.String(), "COMMITTED:") {
+		t.Fatalf("shared transaction result missing: %q", out.String())
+	}
+	if errOut.Len() != 0 {
+		t.Fatalf("unexpected stderr: %q", errOut.String())
+	}
+}
+
+func TestMenuPortChangeRejectsInvalidPortWithoutMutation(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	before, err := os.ReadFile(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	input := "1\n4\n\n70000\n0\n0\n"
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid port did not show localized input error: %q", errOut.String())
+	}
+	after, err := os.ReadFile(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(before, after) {
+		t.Fatal("invalid port changed the runtime config")
 	}
 }
 

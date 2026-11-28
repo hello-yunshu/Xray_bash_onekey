@@ -1,51 +1,51 @@
 {
-  "catalogSha256": "021e74db246e484319f27260a61b89ea3974653d3a175a7bee3ed082ab61d0f7",
+  "schemaVersion": 1,
+  "scope": "internal/i18n/catalog.json only; not all Go human-facing output; machine census, not translation quality or human review",
+  "sourceLanguage": "en",
+  "catalogSha256": "170fbb5f5c7b45391624787a051b29abc14e8044df17c4939aecae8556b17b64",
+  "messages": 135,
   "invalidSourceHashes": 0,
   "localeCoverage": {
     "en": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     },
     "fa": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     },
     "fr": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     },
     "ko": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     },
     "ru": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     },
     "zh": {
-      "empty": 0,
-      "entries": 126,
+      "entries": 135,
       "missing": 0,
+      "empty": 0,
       "sampleMissing": []
     }
   },
-  "messages": 126,
-  "nativeReviewComplete": false,
-  "providerCalls": 0,
   "reviewStatusCounts": {
-    "unreviewed": 126
+    "unreviewed": 135
   },
-  "schemaVersion": 1,
-  "scope": "internal/i18n/catalog.json only; not all Go human-facing output; machine census, not translation quality or human review",
-  "sourceLanguage": "en"
+  "providerCalls": 0,
+  "nativeReviewComplete": false
 }

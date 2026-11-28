@@ -5,7 +5,7 @@
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "1071196f6f4c47083b2bde8447542fd2cdffa351",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+  "candidateBinarySha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -697,6 +697,40 @@
         "evidence/menu-cli-localized-error-driver-failure.json"
       ],
       "scope": "D1/D4"
+    },
+    {
+      "id": "E049",
+      "kind": "six-language-port-change-menu-pty-and-xray-validation",
+      "command": "Fresh Linux/arm64 candidate in disposable Docker PTYs; TERM=dumb; NO_COLOR=1; six locales at 80 columns, Persian at 40 columns; default-No cancellation, then English confirmation using the shared change set-inbound-port command; independent Xray 26.11.9 -test",
+      "result": "All seven cancellation PTYs reached the localized object/current-port summary, impact text, and localized confirmation/default-No prompts; all returned rc=0 with byte-identical before/after config SHA and no transaction journal. English confirmation committed the shared transaction; displayed inbound 1 maps to internal index 0 and changed port 10086 to 2443, config mode is 0640, metadata runtime SHA matches the new config SHA, and independent Xray -test returned Configuration OK. No service restart or public connectivity was attempted. Candidate idleleo SHA-256 ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534; validator SHA-256 c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-pty-matrix.json",
+        "evidence/menu-port-change-xray-validation.log"
+      ],
+      "scope": "A1/A3/B2/C2/D1/D2/D4/OPS-04"
+    },
+    {
+      "id": "E050",
+      "kind": "updated-port-vless-client-handshake-and-loopback-forwarding-block",
+      "command": "Docker network=none; Xray 26.11.9 server and client in one disposable container; VLESS over WebSocket to changed inbound port 2443, then curl through local SOCKS to 127.0.0.1:18080",
+      "result": "Both client and server configs passed Xray -test. Xray access log observed an authenticated inbound VLESS/WS connection on the changed port, but forwarding the HTTP request to 127.0.0.1:18080 was rejected by the fixture Xray freedom finalrule; curl returned rc=28 after timeout. No full HTTP response or client-connectivity PASS is claimed. The failure preserves the Xray SSRF/local-target guard; no network egress was enabled.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-local-client-probe.json"
+      ],
+      "scope": "D2/OPS-04"
+    },
+    {
+      "id": "E051",
+      "kind": "internal-network-port-client-forwarding-blocked-by-xray-finalrule",
+      "command": "Disposable internal-only Docker network; Xray 26.11.9 VLESS/WS client → changed inbound 2443 → separate local HTTP container at 192.168.155.2:18080",
+      "result": "Both Xray configs passed -test and Xray access log recorded the authenticated VLESS/WS session on the changed inbound. Forwarding to the separate private target was blocked by the existing freedom finalrule; curl rc=28, no HTTP body. No internet egress was enabled, and the temporary network/target were removed. Full end-to-end response remains unproven.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-internal-client-probe.json"
+      ],
+      "scope": "D2/OPS-04"
     }
   ],
   "latestTemporaryPtyBinary": {
@@ -706,7 +740,7 @@
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
-    "note": "built from 1071196f6f4c47083b2bde8447542fd2cdffa351; six-language read-only CLI output verification; not frozen for OPS ledger"
+    "sha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+    "note": "fresh 135-message six-language port-menu candidate; seven localized cancel PTYs (including Persian at 40 columns), confirmed shared transaction; E049"
   }
 }

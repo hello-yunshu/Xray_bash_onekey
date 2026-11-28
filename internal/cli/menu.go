@@ -32,6 +32,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.show", cmd: "show"},
 		{key: "menu.action.share", cmd: "xray share", mode: "share"},
 		{key: "menu.action.inspect", cmd: "config inspect"},
+		{key: "menu.action.changePort", cmd: "change set-inbound-port", mode: "change-port"},
 	},
 	"2": {
 		{key: "menu.action.users", cmd: "xray user list", mode: "users"},
@@ -154,6 +155,14 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 			continue
 		}
+		if selected.mode == "change-port" {
+			if args, ok := menuChangePort(ctx, scanner, opts, cfg); ok {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuCommand(ctx, opts, cfg, "change", append([]string{"set-inbound-port"}, args...))
+				fmt.Fprintln(opts.Out)
+			}
+			continue
+		}
 		args, ok := menuArgs(scanner, opts, cfg, selected)
 		if !ok {
 			continue
@@ -168,6 +177,91 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
 	}
+}
+
+func menuChangePort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return nil, false
+	}
+	view, err := (&app.App{Paths: paths, Lang: cfg.lang}).Inspect("")
+	if err != nil || len(view.Inbounds) == 0 {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.port.unavailable"))
+		return nil, false
+	}
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.port.choose"), terminalColumns(opts))
+	for choice, inbound := range view.Inbounds {
+		fmt.Fprintf(opts.Out, "%s\n", fmt.Sprintf(i18n.T(cfg.lang, "menu.port.item"), choice+1,
+			stripTerminalControls(inbound.Tag), stripTerminalControls(inbound.Protocol), stripTerminalControls(inbound.Port)))
+	}
+	indexRaw, ok := menuRead(scanner, opts, cfg, "menu.port.index")
+	if !ok {
+		return nil, false
+	}
+	choice := 1
+	if indexRaw != "" {
+		choice, err = strconv.Atoi(indexRaw)
+	}
+	if err != nil || choice < 1 || choice > len(view.Inbounds) {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return nil, false
+	}
+	inbound := &view.Inbounds[choice-1]
+	portRaw, ok := menuRead(scanner, opts, cfg, "menu.port.new")
+	if !ok {
+		return nil, false
+	}
+	port, err := strconv.Atoi(portRaw)
+	if err != nil || port < 1 || port > 65535 || strconv.Itoa(port) == inbound.Port {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return nil, false
+	}
+	validatorDefault := "/usr/local/bin/xray"
+	if cfg.root != "/" {
+		validatorDefault = cfg.root + "/usr/local/bin/xray"
+	}
+	validator, ok := readDefault(scanner, opts, cfg, "menu.prompt.validator", validatorDefault)
+	if !ok || validator == "" {
+		return nil, false
+	}
+	service := ""
+	if cfg.root == "/" {
+		service, ok = menuRead(scanner, opts, cfg, "menu.prompt.service")
+		if !ok || service == "" {
+			return nil, false
+		}
+	}
+	impact := fmt.Sprintf(i18n.T(cfg.lang, "menu.port.impact"), choice,
+		stripTerminalControls(inbound.Tag), stripTerminalControls(inbound.Protocol), stripTerminalControls(inbound.Port), port)
+	writeWrapped(opts.Out, impact, terminalColumns(opts))
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.port.transaction"), terminalColumns(opts))
+	if !menuConfirm(scanner, opts, cfg, "menu.confirm.port") {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return nil, false
+	}
+	args := []string{"--sandbox", cfg.root, "--inbound", strconv.Itoa(inbound.Index), "--port", strconv.Itoa(port), "--validator", validator}
+	if service != "" {
+		args = append(args, "--service", service)
+	}
+	if cfg.root == "/" && host.InContainer() {
+		args = append(args, "--container")
+	}
+	return args, true
+}
+
+func menuRead(scanner *bufio.Scanner, opts Options, cfg config, key string) (string, bool) {
+	writeWrapped(opts.Out, i18n.T(cfg.lang, key), terminalColumns(opts))
+	fmt.Fprint(opts.Out, "› ")
+	if !scanner.Scan() {
+		return "", false
+	}
+	value := stripTerminalControls(strings.TrimSpace(scanner.Text()))
+	if value == "0" {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return "", false
+	}
+	return value, true
 }
 
 func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd string, args []string) {

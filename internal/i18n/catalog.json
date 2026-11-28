@@ -1765,6 +1765,132 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "2868933d542a5224cf28f520b9b01ec8faf9d7d071f9264a29acdca8aa8266e9"
+    },
+    "menu.action.changePort": {
+      "source": "Change an inbound port…",
+      "context": "Go CLI message and menu: menu.action.changePort",
+      "translations": {
+        "zh": "更改入站端口…",
+        "en": "Change an inbound port…",
+        "fr": "Modifier un port entrant…",
+        "fa": "تغییر درگاه ورودی…",
+        "ru": "Изменить входящий порт…",
+        "ko": "인바운드 포트 변경…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cb45943428472c185c0df36c7445ab7c6e81c63e7e44f9b44ad6b166544aa294"
+    },
+    "menu.port.choose": {
+      "source": "Choose the inbound to update:",
+      "context": "Go CLI message and menu: menu.port.choose",
+      "translations": {
+        "zh": "选择要修改的入站配置：",
+        "en": "Choose the inbound to update:",
+        "fr": "Choisissez la configuration entrante à modifier :",
+        "fa": "پیکربندی ورودی را برای تغییر انتخاب کنید:",
+        "ru": "Выберите входящую конфигурацию для изменения:",
+        "ko": "수정할 인바운드를 선택하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6b5de90b6a60347f8148b9f90da75fe2f9d6a254c2016aea59c7ada992305c4c"
+    },
+    "menu.port.item": {
+      "source": "%d  %s · %s · current port %s",
+      "context": "Go CLI message and menu: menu.port.item",
+      "translations": {
+        "zh": "%d  %s · %s · 当前端口 %s",
+        "en": "%d  %s · %s · current port %s",
+        "fr": "%d  %s · %s · port actuel %s",
+        "fa": "%d  %s · %s · درگاه فعلی %s",
+        "ru": "%d  %s · %s · текущий порт %s",
+        "ko": "%d  %s · %s · 현재 포트 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08f9145a46847d91e9259c5ea8038a1b892b39d7886c1ca6e60088aa6adfd3bb"
+    },
+    "menu.port.index": {
+      "source": "Inbound number (default 1; 0 cancels):",
+      "context": "Go CLI message and menu: menu.port.index",
+      "translations": {
+        "zh": "入站序号（默认 1；输入 0 取消）：",
+        "en": "Inbound number (default 1; 0 cancels):",
+        "fr": "Numéro de la configuration (1 par défaut ; 0 annule) :",
+        "fa": "شماره پیکربندی ورودی (پیش‌فرض 1؛ 0 برای لغو):",
+        "ru": "Номер входящей конфигурации (по умолчанию 1; 0 — отмена):",
+        "ko": "인바운드 번호(기본값 1, 0은 취소):"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3745023425403891b04fe24d9fb443a75068505669ae2ade165562121fb0b08"
+    },
+    "menu.port.new": {
+      "source": "New port (1–65535; 0 cancels):",
+      "context": "Go CLI message and menu: menu.port.new",
+      "translations": {
+        "zh": "新端口（1–65535；输入 0 取消）：",
+        "en": "New port (1–65535; 0 cancels):",
+        "fr": "Nouveau port (1–65535 ; 0 annule) :",
+        "fa": "درگاه جدید (1–65535؛ 0 برای لغو):",
+        "ru": "Новый порт (1–65535; 0 — отмена):",
+        "ko": "새 포트(1–65535, 0은 취소):"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4d77707619522355305add9ed7fdc59e4511b4d82a251dbfd4f1fb2eeaccec4e"
+    },
+    "menu.port.unavailable": {
+      "source": "No readable inbound configuration is available.",
+      "context": "Go CLI message and menu: menu.port.unavailable",
+      "translations": {
+        "zh": "没有可读取的入站配置。",
+        "en": "No readable inbound configuration is available.",
+        "fr": "Aucune configuration entrante lisible n’est disponible.",
+        "fa": "هیچ پیکربندی ورودیِ قابل‌خواندنی در دسترس نیست.",
+        "ru": "Нет доступной для чтения входящей конфигурации.",
+        "ko": "읽을 수 있는 인바운드 설정이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb67d9e61e9ba74c51a0db2a59400efcfb6ac59f6bfad9d8c5ab1697618d9b20"
+    },
+    "menu.port.impact": {
+      "source": "Change inbound %d (%s, %s) from port %s to %d?",
+      "context": "Go CLI message and menu: menu.port.impact",
+      "translations": {
+        "zh": "将入站 %d（%s，%s）的端口从 %s 改为 %d？",
+        "en": "Change inbound %d (%s, %s) from port %s to %d?",
+        "fr": "Modifier le port de la configuration %d (%s, %s) de %s à %d ?",
+        "fa": "درگاه پیکربندی ورودی %d (%s، %s) از %s به %d تغییر کند؟",
+        "ru": "Изменить порт конфигурации %d (%s, %s) с %s на %d?",
+        "ko": "인바운드 %d(%s, %s)의 포트를 %s에서 %d로 변경할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9b1a5955e181dd22598e2bb584bb50209311871d23f9048b3c46aefe3e0546f3"
+    },
+    "menu.port.transaction": {
+      "source": "The shared transaction validates the candidate config and rolls back on failure.",
+      "context": "Go CLI message and menu: menu.port.transaction",
+      "translations": {
+        "zh": "此操作调用共享事务核心验证候选配置，并在失败时回滚。",
+        "en": "The shared transaction validates the candidate config and rolls back on failure.",
+        "fr": "La transaction commune valide la configuration candidate et effectue un retour arrière en cas d’échec.",
+        "fa": "تراکنش مشترک پیکربندی پیشنهادی را اعتبارسنجی می‌کند و در صورت شکست بازگردانی انجام می‌دهد.",
+        "ru": "Общая транзакция проверит новую конфигурацию и откатит изменения при сбое.",
+        "ko": "공유 트랜잭션이 후보 설정을 검증하고 실패 시 변경을 롤백합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "51894cb08f349f7a00605e98065fbaa3762ecb1d809f93a7db0efb73270de2fa"
+    },
+    "menu.confirm.port": {
+      "source": "Apply this port change?",
+      "context": "Go CLI message and menu: menu.confirm.port",
+      "translations": {
+        "zh": "应用此端口更改？",
+        "en": "Apply this port change?",
+        "fr": "Appliquer cette modification du port ?",
+        "fa": "این تغییر درگاه اعمال شود؟",
+        "ru": "Применить это изменение порта?",
+        "ko": "이 포트 변경을 적용할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1d2e67deeafdda97d4feb608eb78c445a3eaf605ee0d2f2657cebf6552f92f4d"
     }
   }
 }
