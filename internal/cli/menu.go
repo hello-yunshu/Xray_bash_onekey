@@ -61,6 +61,7 @@ var menuActions = map[string][]menuChoice{
 	"6": {
 		{key: "menu.action.updates", cmd: "update status"},
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
+		{key: "menu.action.backupRestore", cmd: "backup restore", mode: "backup-restore"},
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
 		{key: "menu.action.bridge", cmd: "bridge status"},
 		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
@@ -145,6 +146,14 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 			continue
 		}
+		if selected.mode == "backup-restore" {
+			if args, ok := menuBackupRestore(ctx, scanner, opts, cfg); ok {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuCommand(ctx, opts, cfg, "backup", append([]string{"restore"}, args...))
+				fmt.Fprintln(opts.Out)
+			}
+			continue
+		}
 		args, ok := menuArgs(scanner, opts, cfg, selected)
 		if !ok {
 			continue
@@ -165,6 +174,48 @@ func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd stri
 	if code := dispatch(ctx, opts, cfg, cmd, args); code != 0 {
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 	}
+}
+
+func menuBackupRestore(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.restore.archivePrompt"), terminalColumns(opts))
+	fmt.Fprint(opts.Out, "› ")
+	if !scanner.Scan() {
+		return nil, false
+	}
+	archive := stripTerminalControls(strings.TrimSpace(scanner.Text()))
+	if archive == "0" {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return nil, false
+	}
+	if archive == "" {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return nil, false
+	}
+
+	previewArgs := []string{"restore", "--archive", archive, "--dry-run"}
+	if cfg.root != "/" {
+		previewArgs = append(previewArgs, "--container")
+	}
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.restore.preview"), terminalColumns(opts))
+	if code := dispatch(ctx, opts, cfg, "backup", previewArgs); code != 0 {
+		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
+		return nil, false
+	}
+	impactKey := "menu.restore.impactSystem"
+	if cfg.root != "/" {
+		impactKey = "menu.restore.impactSandbox"
+	}
+	writeWrapped(opts.Out, i18n.T(cfg.lang, impactKey), terminalColumns(opts))
+	if !menuConfirm(scanner, opts, cfg, "menu.confirm.restore") {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return nil, false
+	}
+
+	args := []string{"--archive", archive}
+	if cfg.root != "/" {
+		args = append(args, "--container")
+	}
+	return args, true
 }
 
 func renderHome(opts Options, cfg config) {

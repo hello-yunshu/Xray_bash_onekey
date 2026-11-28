@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -39,6 +41,7 @@ func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
 	}{
 		{category: "network", entry: "balance", sequence: "3\n5\n1\n0\n0\n", wantKey: "menu.upstream.reality"},
 		{category: "diagnostics", entry: "logs", sequence: "5\n5\n1\n0\n0\n", wantKey: "menu.logs.access"},
+		{category: "maintenance", entry: "backupRestore", sequence: "6\n3\n0\n0\n0\n", wantKey: "menu.restore.archivePrompt"},
 	} {
 		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 			var out, errOut bytes.Buffer
@@ -64,7 +67,7 @@ func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
 		var out, errOut bytes.Buffer
 		root := t.TempDir()
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("6\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("6\n6\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 {
 			t.Fatalf("%s migration audit menu exit=%d stderr=%q", language, code, errOut.String())
@@ -106,6 +109,94 @@ func TestMenuReportsNonzeroCommandExitCode(t *testing.T) {
 	dispatchMenuCommand(context.Background(), Options{Out: &out, Err: &errOut}, config{root: t.TempDir(), lang: "en"}, "invalid-command", nil)
 	if !strings.Contains(errOut.String(), "exit code 2") {
 		t.Fatalf("menu omitted non-zero command result: %q", errOut.String())
+	}
+}
+
+func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	archive := filepath.Join(t.TempDir(), "state.tar.gz")
+	if code, _, errOut := run(t, "--root", root, "backup", "create", "--out", archive, "--container"); code != 0 {
+		t.Fatalf("backup create rc=%d stderr=%s", code, errOut)
+	}
+	config := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	original, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed := append(append([]byte(nil), original...), '\n')
+	if err := os.WriteFile(config, changed, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	var out, errOut bytes.Buffer
+	input := fmt.Sprintf("6\n3\n%s\n0\n0\n0\n", archive)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu restore cancel rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	after, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(after, changed) {
+		t.Fatal("default-No restore changed the live config")
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/backup")); !os.IsNotExist(err) {
+		t.Fatalf("cancelled restore created a pre-restore backup: %v", err)
+	}
+	if !strings.Contains(out.String(), "dry-run:") || !strings.Contains(out.String(), "Default is cancel") || !strings.Contains(out.String(), "Cancelled") {
+		t.Fatalf("restore preview/cancel feedback missing: %q", out.String())
+	}
+}
+
+func TestMenuBackupRestoreConfirmationUsesSharedRestoreCore(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	archive := filepath.Join(t.TempDir(), "state.tar.gz")
+	if code, _, errOut := run(t, "--root", root, "backup", "create", "--out", archive, "--container"); code != 0 {
+		t.Fatalf("backup create rc=%d stderr=%s", code, errOut)
+	}
+	config := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	original, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed := append(append([]byte(nil), original...), '\n')
+	if err := os.WriteFile(config, changed, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	var out, errOut bytes.Buffer
+	input := fmt.Sprintf("6\n3\n%s\n1\n0\n0\n", archive)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu restore rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	after, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(after, original) {
+		t.Fatal("confirmed restore did not restore the archived config")
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup"))
+	if err != nil || len(entries) == 0 {
+		t.Fatalf("confirmed restore did not retain a pre-restore backup: entries=%d err=%v", len(entries), err)
+	}
+	if !strings.Contains(out.String(), "restored=") || !strings.Contains(out.String(), "preBackup=") {
+		t.Fatalf("restore outcome/pre-backup feedback missing: %q", out.String())
+	}
+}
+
+func TestFarsiDefaultNoUsesAcceptedASCIIConfirmationDigit(t *testing.T) {
+	text := i18n.T("fa", "menu.confirm.defaultNo")
+	if !strings.Contains(text, "1") || strings.Contains(text, "۱") {
+		t.Fatalf("Farsi confirmation must show the ASCII digit accepted by the menu parser: %q", text)
 	}
 }
 
