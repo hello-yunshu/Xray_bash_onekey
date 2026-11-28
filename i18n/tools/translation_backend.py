@@ -418,11 +418,23 @@ def _default_accept(value, target_lang):
     return bool(value) and (target_lang == "zh" or not contains_chinese(value))
 
 
+def _english_source_is_identity(text, terms=None):
+    protected_text, protected = protect_source_terms(text, terms, source_lang="en")
+    remainder = re.sub(r"__TERM_\d+__", "", protected_text)
+    remainder = re.sub(r"[\W_]+", "", remainder, flags=re.UNICODE)
+    return _restore_checked(protected_text, protected, "identity") if protected and not remainder else None
+
+
 def translate(text, target_lang, terms=None, postprocess=None, accept=None, source_lang="zh"):
     if postprocess is None:
         postprocess = lambda value: value.strip()
     if accept is None:
         accept = lambda value: _default_accept(value, target_lang)
+
+    if source_lang == "en":
+        identity = _english_source_is_identity(text, terms)
+        if identity is not None:
+            return identity
 
     providers, skipped = _provider_chain(source_lang=source_lang)
     errors = {}

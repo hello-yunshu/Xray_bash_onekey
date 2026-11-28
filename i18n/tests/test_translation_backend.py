@@ -38,6 +38,11 @@ class TranslationBackendSourceTargetTest(unittest.TestCase):
         self.assertFalse(translation_backend._default_accept("状态", "fr"))
         self.assertFalse(translation_backend._default_accept("", "zh"))
 
+    def test_english_technical_token_needs_no_provider_call(self):
+        with patch.object(translation_backend, "_provider_chain", side_effect=AssertionError("provider call")):
+            result = translation_backend.translate("Xray", "fr", source_lang="en")
+        self.assertEqual(result, "Xray")
+
     def test_google_maps_chinese_target_to_deep_translator_locale(self):
         translator = Mock()
         translator.translate.return_value = "配置状态"
