@@ -15,6 +15,7 @@
 - 增加行式七类菜单，复用现有 `dispatch`；首页从应用状态读取安装、服务、role、transport、drift 与 alerts。用户删除在默认取消下展示对象和风险；语言支持本族名称、即时切换、旧偏好持久化与 `--lang` 临时覆盖。
 - 本轮继续修复负载均衡与日志二级菜单中的英文残留，并在 `dispatch` 非零时输出本地化退出码摘要。新增六语 PTY 子菜单矩阵，验证选项选择、返回与退出；空 root 的日志错误作为错误反馈路径证据，不作业务成功结论。
 - 按 D3 收紧验收器业务谓词。OPS-08 读取真实 OpenSSL 输出和 rc 验证已知握手、未知握手拒绝/允许结果；timeout、DNS 与连接错误不再被当成拒绝通过。OPS-20 需真实 1 MiB HTTP body 的 rc/长度/SHA 一致和 Reality inbound 计数 delta；API 计数、任意正数或伪造 delta 不足以通过。
+- 更新 F23 旧探针，使其检查当前六语/任务菜单合同；探针发现 CLI help 遗漏 `help`、`version` 和 `change set-inbound-port`，现已补进六语帮助。修订后的 F23 在当前 Darwin/arm64 二进制上 137 passed、0 failed。该探针只读取仓库 Bash `.mo` 样本文案，不构成历史 Bash 业务对照。
 - 修复窄屏中文连续文本不换行：按 Unicode 显示列拆分无空格长词。颜色只在 TTY 且 `TERM` 非 dumb、`NO_COLOR` 未设置时输出。
 
 ## 验证
@@ -32,6 +33,7 @@
 | `python3 i18n/tools/translate_go.py --check` | rc 0，116 个目录键；目录仍有 `unreviewed` 值 |
 | `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
 | ledger predicate suite | `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc 0，45 tests；`bash -n tests/e2e-diff/run_p2_matrix.sh` rc 0 |
+| F23 六语探针 | 当前候选 Darwin/arm64 PTY/CLI 实际运行，137 passed、0 failed；六语菜单在 45 列通过 |
 | 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |
 | 终端模式 | `NO_COLOR`、`TERM=dumb` 实际 transcript 不含 ANSI；非 TTY help 验证 6 语输出及 rc=2/no-TTY 提示 |
 | 语言偏好 | 一次性标记沙箱中法语设置写入并在下次启动显示；`--lang en` 会话内切法语未写入偏好文件 |
@@ -41,13 +43,13 @@
 | 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
 | 历史业务证据定向核验 | guard-ops08-final 的 OPS-08 两端真实 TLS alert 通过；ops-core Go 的 `write:errno=104` 被新谓词阻断；两个真实 OPS-20 run 的 body/hash/Reality delta 均满足新谓词。此项没有重跑完整 OPS matrix，也没有刷新正式 ledger |
 
-本轮 linux/arm64 临时构建 SHA-256：`0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746`；E016 PTY 使用的 Darwin/arm64 临时构建 SHA-256：`ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728`。它们是测试产物，不代表已冻结签收候选。
+F23 候选 Darwin/arm64 临时二进制 SHA-256：`3596289e7e147b632376edbbbf487b3a1de62b53ba3d8acdcb3aafa49d1f0405`；最新 linux/arm64 回归构建 SHA-256：`139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669`。二者均为测试产物，不代表已冻结签收候选。
 
 ## 未完成项与验收判断
 
-1. 词库现为 107 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也没有真实 provider 调用。因此不能关闭“完整六语/OPS-30”。
+1. 词库现为 116 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也没有真实 provider 调用。因此不能关闭“完整六语/OPS-30”。
 2. 菜单未提供安装/迁移向导，且 `xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用历史任务没有全部直达菜单。只有用户删除默认取消路径实际走过；没有执行真实新增/删除、端口、备份恢复、证书、更新等业务操作。
-3. 未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
+3. Go CLI help 仍有超宽行，F23 测得 104–193 显示列，未按窄屏折行。未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
 4. 历史 Bash 只完成安全的菜单启动/退出与 help smoke；没有完成与 Go 同任务的语言持久化、常用操作、可达层数和结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。

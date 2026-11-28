@@ -5,7 +5,7 @@
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "05b3fe6a",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
+  "candidateBinarySha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -232,16 +232,57 @@
         "evidence/real-business-evidence-review-menu-continuation.log"
       ],
       "scope": "D3"
+    },
+    {
+      "id": "E019",
+      "kind": "updated-f23-six-language-probe",
+      "command": "Darwin/arm64 build; tests/go-parity/parity/features/F23_test.py --go-bin ... --bash-repo <BASH_CATALOG_SOURCE_REPO>; real 45-column PTY for six languages; NO_COLOR=1",
+      "result": "137 passed, 0 failed, rc=0. Verifies six complete Go help/version catalogs, invalid language handling, environment precedence, persisted language.conf, no-TTY behavior, localized 45-column task menu, and six repository Bash .mo sample translations. This is catalog/CLI fixture evidence, not independent historical Bash business parity.",
+      "darwinArm64BinarySha256": "3596289e7e147b632376edbbbf487b3a1de62b53ba3d8acdcb3aafa49d1f0405",
+      "artifacts": [
+        "evidence/f23-current/summary.log",
+        "evidence/f23-current/rc",
+        "evidence/f23-current/commands.log",
+        "evidence/f23-current/language-matrix.json",
+        "evidence/f23-current/tty.json",
+        "evidence/f23-current/baseline-compare.json"
+      ],
+      "scope": "A1/A2/A3/C2/D2"
+    },
+    {
+      "id": "E020",
+      "kind": "post-f23-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All seven commands rc=0. Go catalog is 116 entries; formal artifacts remain protected.",
+      "latestLinuxArm64BinarySha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
+      "artifacts": [
+        "evidence/go-vet-f23-continuation.log",
+        "evidence/go-test-all-f23-continuation.log",
+        "evidence/go-build-f23-continuation.log",
+        "evidence/python-i18n-tests-f23-continuation.log",
+        "evidence/go-catalog-check-f23-continuation.log",
+        "evidence/ledger-business-predicates-f23-continuation.log",
+        "evidence/acceptance-artifact-guard-f23-continuation.log"
+      ],
+      "scope": "A1/A2/C2/D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728",
-    "note": "temporary PTY candidate for E016; not the linux/arm64 test build"
+    "sha256": "3596289e7e147b632376edbbbf487b3a1de62b53ba3d8acdcb3aafa49d1f0405",
+    "note": "real host PTY and F23 candidate"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
-    "note": "temporary D4 regression build; not frozen for formal OPS ledger"
+    "sha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
+    "note": "latest Go source build after help catalog correction; formal ledger remains bound to an older candidate"
   }
 }
