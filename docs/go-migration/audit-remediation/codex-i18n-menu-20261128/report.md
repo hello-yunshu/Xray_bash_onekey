@@ -63,7 +63,7 @@ F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901
 4. 固定 Go 修改前后的 80 列 PTY 基线对照已补；另按固定历史 Bash pin 实际经独立 Bash 菜单新增/删除同类用户并由真实 Xray 校验，确认菜单可达层数和删除保护改进（E033）。历史服务停止/启动被测试 stub 拦截；未验证服务重启、连通性、历史六语持久化及其他历史操作，不能据此认定完整 parity。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
-7. 实现续作、验收谓词、F23、TTY help 与旧版审计入口已提交（代码候选 `8e34dbe8`）；本轮六语业务证据和历史 Bash 对照提交为 `458b2a7b`。均仅本地，未推送，也未触发 CI。正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
+7. 实现续作、验收谓词、F23、TTY help 与旧版审计入口已提交（代码候选 `8e34dbe8`）；本轮六语业务证据提交为 `458b2a7b`，历史 Bash 同任务对照及账本修订提交为 `c54cf80e`。均仅本地，未推送，也未触发 CI。正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
