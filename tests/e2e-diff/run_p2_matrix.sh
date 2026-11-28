@@ -2433,6 +2433,20 @@ ops_bash_expect() { # <server> <dir> <label> <ops-id> <timeout>
     return "$rc"
 }
 
+ops_go_menu_expect() { # <server> <dir> <label> <timeout>
+    local server=$1 dir=$2 label=$3 limit=$4
+    mkdir -p "$dir"
+    local -a expect_env=(-e TERM=xterm -e E2E_TIMEOUT="$limit"
+        -e E2E_LOG=/tmp/e2e-go-menu.expect.log)
+    docker exec "${expect_env[@]}" "$server" \
+        expect -f /src/tests/e2e-diff/drivers/go_ops_menu.exp \
+        >"$dir/$label.out" 2>"$dir/$label.err"
+    local rc=$?
+    echo "$rc" >"$dir/$label.rc"
+    docker cp "$server:/tmp/e2e-go-menu.expect.log" "$dir/$label.log" >/dev/null 2>&1 || true
+    return "$rc"
+}
+
 ops_backup_snapshot() { # <server> <dir> <tag>
     local server=$1 dir=$2 tag=$3
     docker exec "$server" bash -c '
@@ -3302,9 +3316,8 @@ PY
 
 # OPS-16: certificate status. Both sides run on a real TLS install, because a
 # Reality-only node has no certificate and the Bash menu refuses the operation.
-# A self-signed pair is seeded for both sides; the Bash menu and the Go renewal
-# preflight are different operations, so the row stays an unapproved DIFF with
-# recorded certificate facts, never a PASS.
+# A self-signed pair is seeded for both sides. Both menus and read-only status
+# commands are exercised; only equivalent observed facts can pass.
 ops_cert_job() {
     local oid=OPS-16
     local ops08_origin=""
@@ -3334,6 +3347,7 @@ ops_cert_job() {
         run_go_round M4 "$gserver" "$gdir" 1 "" tls "${GO_ARGV[@]}"
         ops_cert_facts "$gserver" "$gdir/cert-facts.txt"
         ops_go_cli "$gserver" "$gdir" 10-op xray cert status --json
+        ops_go_menu_expect "$gserver" "$gdir" menu 60
         ops_go_cli "$gserver" "$gdir" 11-preflight xray cert renew --dry-run --json \
             --domain "$DOMAIN" --webroot /var/lib/idleleo/acme \
             --cert-out /etc/idleleo/cert/xray.crt --key-out /etc/idleleo/cert/xray.key
@@ -3394,6 +3408,8 @@ bash_facts = read(os.path.join(base, "bash", "cert-facts.txt"))
 go_facts = read(os.path.join(base, "go", "cert-facts.txt"))
 go_facts_after = read(os.path.join(base, "go", "cert-facts-after.txt"))
 go_out = read(os.path.join(base, "go", "10-op.out"))
+bash_menu = read(os.path.join(base, "bash", "run.out"))
+go_menu = read(os.path.join(base, "go", "menu.out"))
 state = ""
 if '"certificateFile"' in go_out:
     try:
@@ -3418,29 +3434,71 @@ if '"certificateFile"' in go_out:
     except ValueError:
         state = ""
 
+def fact_value(text, prefix):
+    return next((line[len(prefix):].strip() for line in text.splitlines()
+                 if line.startswith(prefix)), None)
+
+facts_match = all(
+    fact_value(bash_facts, key) is not None and
+    fact_value(bash_facts, key) == fact_value(go_facts, key)
+    for key in ("subject=", "notAfter=", "sha256=", "keySha256=")
+) and "present=true" in bash_facts and "present=true" in go_facts and "notExpired=true" in bash_facts and "notExpired=true" in go_facts
+go_status_menu_complete = all(
+    marker in go_menu for marker in (
+        "STEP[certStatus]=observed",
+        "STEP[certValidity]=observed",
+        "STEP[certScheduler]=observed",
+        "STEP[scheduleStatus]=not-installed",
+    )
+)
+bash_status_menu_complete = all(
+    marker in bash_menu for marker in (
+        "STEP[certStatus]=observed",
+        "STEP[certValidity]=observed",
+        "STEP[certScheduler]=observed",
+    )
+)
+go_scheduler_match = "未检测到任何证书续期调度" in bash_menu and "timer=not-installed" in go_menu and "installed=false" in go_menu
+go_hashes_preserved = (
+    fact_value(go_facts, "sha256=") is not None and
+    fact_value(go_facts, "sha256=") == fact_value(go_facts_after, "sha256=") and
+    fact_value(go_facts, "keySha256=") is not None and
+    fact_value(go_facts, "keySha256=") == fact_value(go_facts_after, "keySha256=")
+)
+menu_checks = {
+    "bashStatusValiditySchedulerObserved": bash_status_menu_complete,
+    "goStatusValiditySchedulerAndScheduleObserved": go_status_menu_complete,
+    "certificateFactsMatch": facts_match,
+    "schedulerAbsenceMatches": go_scheduler_match,
+    "goReadPreservedCertificateAndKey": go_hashes_preserved,
+}
+bash_rc = rc(os.path.join(base, "bash", "run.rc"))
+go_status_rc = rc(os.path.join(base, "go", "10-op.rc"))
+go_preflight_rc = rc(os.path.join(base, "go", "11-preflight.rc"))
+go_rc = rc(os.path.join(base, "go", "menu.rc"))
+menu_checks["goStatusAndRenewalPreflightSucceeded"] = go_status_rc == 0 and go_preflight_rc == 0
+verdict = "PASS" if bash_rc == 0 and go_rc == 0 and all(menu_checks.values()) else "DIFF"
+
 reasons = [
-    "Bash menu reports status/validity/scheduler interactively; Go cert status returns the same certificate facts and scheduler state as read-only JSON; renew --dry-run is separately recorded",
-    "bash rc=%s" % rc(os.path.join(base, "bash", "run.rc")),
+    "Bash and Go independently rendered certificate status, validity, and scheduler state from their respective menus",
+    "bash rc=%s" % bash_rc,
     "go cert status rc=%s" % rc(os.path.join(base, "go", "10-op.rc")),
+    "go menu rc=%s" % go_rc,
     "go renewal preflight rc=%s" % rc(os.path.join(base, "go", "11-preflight.rc")),
     "bash certificate present=%s" % ("present=true" in bash_facts),
     "go certificate present=%s notExpired=%s state=%s"
     % ("present=true" in go_facts, "notExpired=true" in go_facts, state or "unknown"),
-    "Go status preserved certificate/key hashes=%s"
-    % ("sha256=" in go_facts and "sha256=" in go_facts_after and
-       "keySha256=" in go_facts and "keySha256=" in go_facts_after and
-       next((x for x in go_facts.splitlines() if x.startswith("sha256=")), "") ==
-       next((x for x in go_facts_after.splitlines() if x.startswith("sha256=")), "") and
-       next((x for x in go_facts.splitlines() if x.startswith("keySha256=")), "") ==
-       next((x for x in go_facts_after.splitlines() if x.startswith("keySha256=")), "")),
+    "certificate facts match=%s" % facts_match,
+    "Go status preserved certificate/key hashes=%s" % go_hashes_preserved,
+    "interactive checks=%s" % json.dumps(menu_checks, sort_keys=True),
 ]
 entry = {
     "id": "OPS-16",
-    "verdict": "DIFF",
+    "verdict": verdict,
     "reasons": reasons,
     "opsRc": {
         "bash": rc(os.path.join(base, "bash", "run.rc")),
-        "go": rc(os.path.join(base, "go", "10-op.rc")),
+        "go": go_rc,
     },
     "certificate": {
         "bashPresent": "present=true" in bash_facts,
@@ -3449,15 +3507,16 @@ entry = {
         "goState": state,
     },
     "goStatus": {
-        "rc": rc(os.path.join(base, "go", "10-op.rc")),
+        "rc": go_status_rc,
         "report": json.loads(go_out) if rc(os.path.join(base, "go", "10-op.rc")) == 0 else None,
         "preflightRc": rc(os.path.join(base, "go", "11-preflight.rc")),
     },
+    "interactiveMenuChecks": menu_checks,
 }
 with open(os.path.join(base, "ops.json"), "w", encoding="utf-8") as fh:
     json.dump(entry, fh, indent=2, sort_keys=True)
     fh.write("\n")
-print("DIFF")
+print(verdict)
 PY
 }
 
@@ -5187,6 +5246,7 @@ dependency_sources = (
     "tests/e2e-diff/collect/run_ops17a_go_update.sh",
     "tests/e2e-diff/collect/summarize_ops17a.py",
     "tests/e2e-diff/drivers/bash_ops.exp",
+    "tests/e2e-diff/drivers/go_ops_menu.exp",
     "tests/go-parity/lib/docker_common.sh",
 )
 dependencies = []

@@ -1,0 +1,62 @@
+#!/usr/bin/expect -f
+# Drive the Go certificate menu on a real installed TLS fixture. The route is
+# prompt-synchronized and read-only: certificate summary, renewal schedule,
+# back, exit. The runner compares the observed semantics with the Bash menu.
+
+set timeout [expr {[info exists env(E2E_TIMEOUT)] ? $env(E2E_TIMEOUT) : 60}]
+if {[info exists env(E2E_LOG)]} {
+    log_file -noappend $env(E2E_LOG)
+}
+
+proc harness_error {message} {
+    puts "HARNESS-ERROR: $message"
+    exit 124
+}
+
+proc choose {answer label} {
+    expect {
+        -re {Choose an action} {
+            send "$answer\r"
+            puts "STEP\[$label\]=$answer"
+        }
+        eof { harness_error "$label: menu exited before prompt" }
+        timeout { harness_error "$label: timeout waiting for menu prompt" }
+    }
+}
+
+spawn /usr/local/bin/idleleo --lang en
+choose 4 category
+expect {
+    -re {View certificate status} {}
+    eof { harness_error "certificate submenu did not open" }
+    timeout { harness_error "timeout waiting for certificate submenu" }
+}
+choose 1 certStatus
+expect {
+    -re {Certificate:} { puts "STEP\[certStatus\]=observed" }
+    eof { harness_error "certificate status was not rendered" }
+    timeout { harness_error "timeout waiting for certificate status" }
+}
+expect {
+    -re {Validity:} { puts "STEP\[certValidity\]=observed" }
+    eof { harness_error "certificate validity was not rendered" }
+    timeout { harness_error "timeout waiting for certificate validity" }
+}
+expect {
+    -re {Automatic renewal:} { puts "STEP\[certScheduler\]=observed" }
+    eof { harness_error "renewal scheduler state was not rendered" }
+    timeout { harness_error "timeout waiting for renewal scheduler state" }
+}
+choose 2 scheduleStatus
+expect {
+    -re {installed=false.*timer=not-installed} { puts "STEP\[scheduleStatus\]=not-installed" }
+    eof { harness_error "schedule status did not report its state" }
+    timeout { harness_error "timeout waiting for schedule status" }
+}
+choose 0 back
+choose 0 exit
+expect eof
+set result [wait]
+set rc [lindex $result 3]
+puts "EXPECT_WAIT_STATUS=$result"
+exit $rc
