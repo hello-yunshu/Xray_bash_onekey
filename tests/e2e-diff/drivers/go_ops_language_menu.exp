@@ -45,7 +45,8 @@ proc expect_prompt {lang label} {
 }
 
 spawn /usr/local/bin/idleleo
-expect_prompt en initial
+# The clean fixture's default locale is Simplified Chinese.
+expect_prompt zh initial
 send "L\r"
 expect {
     -re $native($target) { puts "STEP\[localePicker\]=$target" }
