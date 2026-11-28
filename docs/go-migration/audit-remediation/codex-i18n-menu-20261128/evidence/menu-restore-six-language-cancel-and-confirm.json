@@ -1,0 +1,27 @@
+{
+  "testedSourceHead": "a9b1ce1f5f10895d150394951e5aad027384ac07",
+  "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+  "xrayVersion": "26.11.9 linux/arm64",
+  "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+  "fixture": "tests/fixtures/legacy/tls-multi, synthetic test data",
+  "restoreArchiveSha256": "9c3d445701762493711c4b42d7a9fb9c437c53d71954ad7e2c6a23ce3afb8b63",
+  "archiveCreatedBy": "backup create in a disposable root; two managed config files; not committed",
+  "cancelRuns": {
+    "zh": 0,
+    "en": 0,
+    "fr": 0,
+    "fa": 0,
+    "ru": 0,
+    "ko": 0
+  },
+  "cancelResult": "Each real PTY entered menu restore, previewed unchanged and replace entries, chose default-No cancel, returned and exited. Canonical config hash remained the modified value; no pre-restore backup directory was created.",
+  "initialConfigCanonicalSha256": "f94e50c4832a6be680f5846f8ef23066cefd403a370933ad228fcf7719311187",
+  "modifiedConfigCanonicalSha256": "c170cd6723d90efc895512659fbf43d6b2656e641e10536fb9535f834df55555",
+  "postCancelConfigCanonicalSha256": "c170cd6723d90efc895512659fbf43d6b2656e641e10536fb9535f834df55555",
+  "confirmedRestoreRc": 0,
+  "confirmedRestoreResult": "One English PTY selected Continue after the preview. Shared backup restore reported restored=2 and a preBackup archive. The file returned to the archived canonical state, mode 0640; service restart was skipped because root was disposable.",
+  "postRestoreConfigCanonicalSha256": "f94e50c4832a6be680f5846f8ef23066cefd403a370933ad228fcf7719311187",
+  "preRestoreBackups": 1,
+  "postRestoreXrayTestRc": 0,
+  "postRestoreXrayResult": "Configuration OK."
+}

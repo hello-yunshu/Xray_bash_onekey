@@ -1,0 +1,50 @@
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -v /private/tmp/menu-backup-cancel:/test -v /private/tmp/idleleo-linux-current:/idleleo:ro --entrypoint /idleleo golang:1.27.4-bookworm --root /test --lang en
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 6
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Preview directory and permission repair
+4 View legacy migration status
+5 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 2
+This creates a backup containing private keys, saved with product permissions.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› 0
+Cancelled; no changes were made.
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Preview directory and permission repair
+4 View legacy migration status
+5 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 0

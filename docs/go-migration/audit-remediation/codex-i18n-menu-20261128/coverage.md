@@ -12,7 +12,7 @@
 | TLS、阻断、防火墙、Fail2ban、TCP | `xray tls`、`xray block *`、`net firewall *`、`fail2ban *`、`tcp *` | 网络与安全 | 系统级破坏操作、真实 root/container 门禁不变；命令/JSON 字段保留 | 既有 OPS/BBR/安全证据按影响复用；菜单无入口 |
 | 证书与续期计划 | `xray cert status/issue/renew/clear`、`schedule *` | 证书管理 | 状态只读；签发/清理/计划变更有确认；保留外部 ACME、用户托管和未知证书 | OPS-16/27 差异待严格授权与证据绑定；菜单无入口 |
 | 服务、流量、日志、测速 | `service *`、`stats`、`stats --watch`、`xray logs *`、`speedtest`、`container *` | 运行与诊断 | 日志原文、服务状态、单位和值保持真实；JSON/退出码不变 | OPS-12/13/14/20/23 历史双端证据；当前菜单无入口 |
-| 备份、恢复、更新、GeoData、卸载 | `backup *`、`update *`、`xray uninstall/recover`、`xray update`、`component update` | 维护与更新；更新状态、备份创建、repair 预览、旧版审计和 bridge 状态直达 | 恢复/卸载/更新默认 No；真实预览与回滚反馈；不自动安装更新 | 本轮未执行备份/恢复/更新/卸载菜单业务结果；既有 OPS-17/24/25/26 证据按影响复用 |
+| 备份、恢复、更新、GeoData、卸载 | `backup *`、`update *`、`xray uninstall/recover`、`xray update`、`component update` | 维护与更新；更新状态、备份创建/恢复、repair 预览、旧版审计和 bridge 状态直达 | 恢复/卸载/更新默认 No；真实预览与回滚反馈；不自动安装更新 | 本轮真实菜单创建、验证备份；六语恢复 dry-run 后默认取消零写入；英文确认恢复共享 CLI 事务，权限 `0640`、保留 pre-restore，真实 Xray 校验通过。更新/卸载仍未验证 |
 | 语言、Rill 和帮助 | `language show/set`、`rill status`、`help` | 系统设置 → 六语；帮助从所有层可达 | 语言选择即时刷新；持久偏好沿既有安全写入；`--lang` 临时覆盖；机器输出不受影响 | F23 历史持久化证据不能代表六语/菜单质量；当前 118 个目录键全部未审校，且未代表全部 Go 人类输出 |
 
 ## 本轮候选：实际菜单路由与证据范围
@@ -26,8 +26,18 @@
 | 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 实际 PTY 六语到达 balance upstream 子选项，输入 Reality 并返回；空 root 返回未安装状态，未验证真实 upstream | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
 | 4 证书管理 | `xray cert status`、`schedule status` | 子菜单路由静态检查 | 证书状态、续期、用户托管证书和调度读写边界 |
 | 5 运行与诊断 | `status`、`ops summary`、`doctor`、`stats`、`xray logs show`、`service status`、`rill status` | 已安装/未安装首页状态通过单测；菜单项在 18 组 PTY 首页可见；实际 PTY 六语到达日志种类选项并输入 access；空 root 的路径错误已显示本地化非零退出码提示 | 各命令真实业务输出、服务状态、日志原文和 JSON 消费者 |
-| 6 维护与更新 | `update status`、`backup create`（确认）、`repair --dry-run`、`bridge audit`、`bridge status` | 六语真实 PTY 到达旧版审计；空 root 得到 blocked，历史 `reality-direct` 夹具得到 convertible；未执行迁移/备份/恢复/更新 | 新安装向导、迁移激活、default-No 备份确认、取消/权限拒绝、恢复/卸载安全结果 |
+| 6 维护与更新 | `update status`、`backup create`（确认）、`backup restore`（dry-run+确认）、`repair --dry-run`、`bridge audit`、`bridge status` | 六语真实 PTY 到达旧版审计；历史 `reality-direct` 夹具得到 convertible。菜单实测创建备份并验证归档；六语恢复预览后默认取消、原配置不变；英文确认恢复经 Xray 26.11.9 验证且保留恢复前备份 | 新安装向导、迁移激活、权限拒绝、卸载安全结果；未运行真实 systemd service restart |
 | 7 系统设置 | 语言菜单、`help`、`version` | 六个本族名称、即刻切换、持久化/临时覆盖通过；六语直接 CLI help 均有实际输出 | 语言保存失败恢复、每条 CLI 错误和命令输出完整本地化 |
+
+## 菜单界面文案基调
+
+| 维度 | 约定 |
+|---|---|
+| 声音 | 中性、直接、面向管理员；技术词准确，不插入玩笑或营销语 |
+| 标签 | 先写动作，再写对象；同一任务六语使用独立完整句，不拼接英文回退 |
+| 高风险确认 | 写明将替换/删除的内容与可验证后果；默认取消；接受的数字使用 CLI 实际解析的 ASCII `1`/`0` |
+| 值与协议 | 路径、文件名、命令、协议 token 保持原值；只翻译面向人的说明 |
+| RTL 与终端 | 不插入方向控制符；以单列行式提示呈现混合路径和 ASCII 数字 |
 
 ## 菜单状态与显示边界
 

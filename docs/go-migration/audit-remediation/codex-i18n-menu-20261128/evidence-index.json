@@ -3,9 +3,9 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "8e34dbe8",
+  "candidateCommit": "a9b1ce1f5f10895d150394951e5aad027384ac07",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+  "candidateBinarySha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -493,6 +493,64 @@
         "evidence/historical-bash-menu-driver-failure.log"
       ],
       "scope": "D2"
+    },
+    {
+      "id": "E035",
+      "kind": "menu-backup-create-cancel-and-verify",
+      "command": "a9b1ce1f Linux/arm64 candidate; disposable root; actual 80-column English PTYs for backup create cancel and confirmation; backup verify",
+      "result": "Default-No cancel exited rc=0 without creating an archive. Explicit confirmation created an actual archive (0600, 788 bytes, SHA-256 aca3ece4cec76715f9eee73647598a3e9e00a52e9751f32218374f4220c82dc5); backup verify reported files=2 and rc=0. Archive stayed outside committed evidence.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/menu-backup-cancel-en.log",
+        "evidence/menu-backup-cancel-en.rc",
+        "evidence/menu-backup-create-confirm-en.log",
+        "evidence/menu-backup-create-confirm-en.rc",
+        "evidence/menu-backup-create-six-language-summary.json",
+        "evidence/menu-backup-verify.log",
+        "evidence/menu-backup-verify.rc"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E036",
+      "kind": "six-language-menu-restore-preview-default-no",
+      "command": "a9b1ce1f Linux/arm64 candidate; six independent 80-column real PTYs; TERM=dumb; restore dry-run against fixed synthetic archive; choose default-No",
+      "result": "zh/en/fr/fa/ru/ko all displayed actual dry-run unchanged/replace entries then canceled with rc=0. Canonical config stayed at modified SHA c170cd6723d90efc895512659fbf43d6b2656e641e10536fb9535f834df55555; no pre-restore archive was created.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "archiveSha256": "9c3d445701762493711c4b42d7a9fb9c437c53d71954ad7e2c6a23ce3afb8b63",
+      "artifacts": [
+        "evidence/menu-restore-cancel-six-language.log",
+        "evidence/menu-restore-six-language-cancel-and-confirm.json"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E037",
+      "kind": "menu-backup-restore-confirm-and-xray-validation",
+      "command": "a9b1ce1f Linux/arm64 candidate; one English 80-column real PTY; confirm backup restore; validate restored config with Xray 26.11.9 linux/arm64 -test",
+      "result": "Shared restore transaction exited rc=0, restored two managed files, produced one pre-restore archive, restored canonical config SHA f94e50c4832a6be680f5846f8ef23066cefd403a370933ad228fcf7719311187 with mode 0640. Xray -test rc=0: Configuration OK. Service restart was skipped for the disposable root.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/menu-restore-confirm-en.log",
+        "evidence/menu-restore-confirm-en.rc",
+        "evidence/menu-restore-xray-validation.log",
+        "evidence/menu-restore-xray-validation.rc",
+        "evidence/menu-restore-six-language-cancel-and-confirm.json"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E038",
+      "kind": "menu-restore-test-setup-failures-preserved",
+      "command": "Initial PTY collector and Xray validation setup attempts before corrected reruns",
+      "result": "The first Expect batch failed in its log-file handling; a separate Xray validation attempt lacked /var/log/xray in the disposable container and returned rc=23. These are preserved as harness/environment setup failures, not product acceptance or product failure. Corrected six-language and Xray runs are E036/E037.",
+      "artifacts": [
+        "evidence/menu-restore-setup-driver-failure.log",
+        "evidence/menu-restore-xray-test-setup-failure.log",
+        "evidence/menu-restore-xray-test-setup-failure.rc"
+      ],
+      "scope": "D1/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
@@ -502,7 +560,7 @@
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
-    "note": "built from 8e34dbe8 source after full Go/race regression; not frozen for OPS ledger"
+    "sha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+    "note": "built from a9b1ce1f5f10895d150394951e5aad027384ac07; restore menu PTY and Xray validation; not frozen for OPS ledger"
   }
 }
