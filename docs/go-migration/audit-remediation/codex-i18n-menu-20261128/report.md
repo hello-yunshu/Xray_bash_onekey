@@ -106,7 +106,7 @@ OPS-30 在当前运行中真实复现了语言偏好持久化一致，但当前 
 最终结论仍为 **NO_GO**。135 条翻译仍待人工审校；菜单未覆盖全部写入/恢复/安装场景且没有完整端到端流量证据；OPS-14/16/27/30 差异未获批准。未合并主线、打 tag、发布或触碰生产 VPS。
 
 
-## 最新续作（E068–E072，2026-11-29）
+## 最新续作（E068–E076，2026-11-29）
 
 本轮增加六语菜单卸载路径：状态不可验证时 fail-closed，显示影响摘要并 default-No，确认后调用现有 Go CLI `xray uninstall --keep-nginx-conf` 业务核心；没有复制系统管理或回滚代码。六语 PTY 的取消/确认共 12/12 完成，确认后受管程序和 metadata 被移除，Xray 配置及 Nginx 片段保留。真实证据在 `evidence/menu-uninstall-pty-20261129/`，测试仅限临时隔离 sandbox。
 
@@ -115,3 +115,14 @@ Go 目录扩展到 143 个消息键，六语字段齐全，Go 格式校验通过
 以新代码候选 `a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2` 重跑 OPS-30 后仍为 `DIFF`。14 段 Git 影响映射连接 16 个 matrix evidence root，正式账本及摘要绑定该代码 SHA：34 项中 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成 rc=1。该差异不因卸载菜单覆盖进步或 Actions 成功而改变。
 
 代码提交 `a6f5c742` 与随后证据提交 `c650d390` 的 PR #182 检查均为 31 SUCCESS、2 SKIPPED、0 failures；release-candidate-gate 按策略跳过（E072）。总体验收维持 **DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO**、**RELEASE_AUTHORIZED = NO**。仍缺翻译母语审校、菜单剩余业务路径与完整连接数据路径证据，以及 OPS 差异处理/审批。本轮没有合并主线、打 tag、正式发布或操作生产 VPS。
+
+
+## 证书清理菜单与最新候选复核（E073–E076）
+
+维护区证书菜单现在可安全清理未使用的受管证书。Go 菜单从共享 CLI `xray cert clear --dry-run --json` 读取计划，向操作者展示待删除路径及删除/保留计数，default-No；确认后将计划摘要传回 CLI。部署核心在获取更新锁、恢复未完成事务并重新计算计划后校验摘要；若计划变化即拒绝写入。执行仍调用原 `deploy.ClearCertificates`，没有第二套证书所有权、配置引用扫描或事务实现。
+
+临时目录 Darwin/arm64 PTY 在六语×取消/确认共 12/12 成功；取消不改文件，确认仅删除有路径+SHA所有权证明、且不被活动配置引用的 Xray 证书/key，第三方证书留存。stale-plan 单测在预览后加入第三方材料，确认旧摘要被拒绝且无证书被删。Go 全量测试、vet、Python i18n 23 tests、目录检查及 ledger 谓词 45 tests 通过。详情与原始 transcript 在 `evidence/cert-cleanup-pty-20261129/` 和 `evidence/cert-cleanup-validation-20261129/`。
+
+新代码候选 `01dd1891de1cf0a332deed1d54c547cf4327c49e` 的 OPS-30 实测仍为 `DIFF`：Bash 与 Go 安装、操作均 rc=0 且语言持久偏好哈希相同，但 Go 目录/TTY 覆盖仍不足。最新正式账本绑定该候选，34 项为 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成 rc=1。没有增加批准。
+
+已认证非沙箱 Actions 可重复访问。新 151 消息 catalog 的 workflow `46168611824` 中 verify 成功，候选翻译生成 job仍运行中，因此新菜单文本仍保留为未审校来源文本；不会提前晋升自动翻译。PR #182 对代码提交 `01dd1891` 的检查为 31 SUCCESS、2 SKIPPED、0 failures；release-candidate-gate 按策略跳过。整体仍为 **NO_GO**，未合并、tag、发布或访问生产 VPS。

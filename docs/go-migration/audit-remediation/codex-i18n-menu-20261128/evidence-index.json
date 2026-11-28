@@ -3,10 +3,10 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
-  "commitStatus": "product candidate a6f5c742 and evidence/report commit c650d390 pushed to existing draft PR #182",
-  "candidateBinarySha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
-  "formalLedgerCodeSha": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+  "candidateCommit": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
+  "commitStatus": "code candidate 01dd1891 pushed to existing draft PR #182; latest evidence/report update pending",
+  "candidateBinarySha256": "7c32368f4228a5dc5bd5f56d82794068b1e265de9cc61679dddc9a6851982763",
+  "formalLedgerCodeSha": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
@@ -1043,12 +1043,61 @@
         "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
       ],
       "scope": "D4"
+    },
+    {
+      "id": "E073",
+      "kind": "six-locale-certificate-cleanup-menu-pty",
+      "command": "Darwin/arm64 PTY, TERM=dumb, NO_COLOR=1, 80 columns; six locales × cancel/confirm; full Go suite/vet, Python i18n, catalog check and ledger predicates",
+      "result": "12/12 menu runs rc=0. Cancel leaves managed cert pair untouched; confirm removes only ownership-hash-bound unused pair and preserves third-party file. Plan SHA is revalidated under the shared update lock; deploy negative test rejects changed plan without mutation.",
+      "artifacts": [
+        "evidence/cert-cleanup-pty-20261129/summary.json",
+        "evidence/cert-cleanup-validation-20261129/go-test-all.log",
+        "evidence/cert-cleanup-validation-20261129/go-vet.log",
+        "evidence/cert-cleanup-validation-20261129/python-i18n.log",
+        "evidence/cert-cleanup-validation-20261129/catalog-check.log",
+        "evidence/cert-cleanup-validation-20261129/ledger-predicates.log"
+      ],
+      "scope": "B3/A1/D1"
+    },
+    {
+      "id": "E074",
+      "kind": "01dd1891-ops30-and-strict-ledger",
+      "command": "E2E_RUN_ID=go-menu-cert-cleanup-ops30-01dd1891-20261129 E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh; strict build_ledger.py with 16 matrix roots and 15 contiguous Git-verified impact maps",
+      "result": "OPS-30 remains DIFF; both installs and ops rc=0; language preference matches. Official strict 34-row ledger rc=1: 30 DUAL, 4 FAIL (OPS-14/16/27/30), 0 BLOCKED, 0 NOT_RUN. Evidence output was secret/host sanitized and build inputs rechecked against manifest hashes.",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-cert-cleanup-ops30-01dd1891-20261129",
+        "evidence/impact-reuse-a6f5c742-to-01dd1891.json",
+        "evidence/strict-ledger-final-01dd1891.log",
+        "evidence/strict-ledger-final-01dd1891.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E075",
+      "kind": "authenticated-nonsandbox-actions-catalog-151",
+      "command": "gh workflow run \"Go CLI catalog\" --ref work/go-hardening-parity-20261119; gh run view 46168611824",
+      "result": "Non-sandbox authenticated GitHub CLI dispatch succeeded for 01dd1891; verify succeeded and generate-review-artifact remained in progress at evidence capture. No artifact promoted.",
+      "artifacts": [
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46168611824"
+      ],
+      "scope": "A1/C1/C3"
+    },
+    {
+      "id": "E076",
+      "kind": "01dd1891-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures. Release-candidate-gate skipped by policy; no release authorization.",
+      "artifacts": [
+        "evidence/final-pr-checks-01dd1891.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "8b322550d18f4dfdd7ab5217bbaf4539122a0913f44215153fb3c4b0d43f4d3a",
-    "note": "91fd33f2 candidate; six-language colored menu, 40/80/120-column prompt and width matrix passed 18/18 (E062)"
+    "sha256": "0eeb7f7193644ce202dd8f05d47b533bb216c113f6ea1c311318e995e4ef8bdf",
+    "note": "01dd1891 candidate; six-language certificate cleanup menu default-No/cancel/confirm PTY 12/12 (E073)"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",

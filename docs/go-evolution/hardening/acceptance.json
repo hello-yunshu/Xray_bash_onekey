@@ -266,8 +266,8 @@
       "OPS-27",
       "OPS-30"
     ],
-    "generatedAt": "2026-11-28T16:27:28+00:00",
-    "codeSha": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+    "generatedAt": "2026-11-28T17:06:11+00:00",
+    "codeSha": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
     "source": "tests/e2e-diff/ledger.json"
   },
   "summary": {

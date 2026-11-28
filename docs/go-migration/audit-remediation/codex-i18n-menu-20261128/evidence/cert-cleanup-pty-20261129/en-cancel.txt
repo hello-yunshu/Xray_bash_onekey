@@ -1,0 +1,57 @@
+4
+3
+0
+0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+Planned for removal:
+/private<sandbox-root>/etc/idleleo/cert/xray.crt
+Planned for removal:
+/private<sandbox-root>/etc/idleleo/cert/xray.key
+Only certificates with verified project ownership and no active references will
+be removed. Files with unclear ownership or active references are kept.
+Planned changes: remove 2 item(s); keep 1.
+Remove the listed certificate files? The action uses the ownership and
+live-reference checks shown above.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› Cancelled; no changes were made.
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 
