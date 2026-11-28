@@ -10,8 +10,9 @@ has embedded help/version strings and no fallback notice, invalid codes are
 rejected before command dispatch, locale environment variables do not override
 the default, and the safe persistent `etc/idleleo/language.conf` preference is
 honored unless `--lang` overrides it. A real 45-column PTY checks localized
-menu labels and exit navigation. It also records the existing help-width limit
-and compares sample strings against the six repository Bash `.mo` catalogs.
+menu labels, exit navigation, and wrapped explicit help. Non-TTY help is also
+measured to document its stable unwrapped pipe output. The fixture compares
+sample strings against the six repository Bash `.mo` catalogs.
 
 The JSON report separates the different row-menu and boxed-menu designs; it
 does not claim historical Bash business parity or full task reachability.
@@ -86,15 +87,17 @@ def max_line_width(text):
     for line in text.splitlines():
         width = 0
         for ch in line:
+            if unicodedata.category(ch) in ("Mn", "Me") or ch in ("\u200c", "\u200d"):
+                continue
             width += 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
         best = max(best, width)
     return best
 
 
-def run_pty(f, lang, columns=45, rows=40):
-    """Run the menu on a 45-column PTY with stdin/stdout/stderr on the slave."""
+def run_pty(f, lang, columns=45, rows=40, command_args=(), input_text="0\n"):
+    """Run a CLI command on a real PTY with all streams on the slave."""
     master, slave = pty.openpty()
-    cmd = [str(f.go), "--lang", lang]
+    cmd = [str(f.go), "--lang", lang, *command_args]
     env = dict(f.env, TERM="xterm-256color", NO_COLOR="1")
     proc = None
     rc = None
@@ -106,10 +109,11 @@ def run_pty(f, lang, columns=45, rows=40):
                                 env=env, close_fds=True)
         os.close(slave)
         slave = -1
-        try:
-            os.write(master, b"0\n")
-        except OSError:
-            pass
+        if input_text:
+            try:
+                os.write(master, input_text.encode("utf-8"))
+            except OSError:
+                pass
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
             ready, _, _ = select.select([master], [], [], 1.0)
@@ -411,6 +415,22 @@ def main(f):
         f.check("\x1b" not in out, f"{lang} PTY output contains no ANSI escapes")
     f.write_json("tty.json", tty)
 
+    # Explicit TTY help wraps at the actual 45-column width. Direct CLI help
+    # captured above is a pipe and intentionally keeps stable unwrapped bytes.
+    tty_help = {}
+    for lang in SUPPORTED:
+        rc, out = run_pty(f, lang, command_args=("--help",), input_text="")
+        max_width = max_line_width(out)
+        tty_help[lang] = {"rc": rc, "maxLineWidth": max_width, "output": out}
+        normalized = " ".join(out.split())
+        f.check(rc == 0, f"{lang} explicit help exits 0 on a PTY", f"rc={rc}")
+        f.check(max_width <= 45,
+                f"{lang} explicit help wraps within 45 display columns", f"max={max_width}")
+        f.check("change set-inbound-port" in normalized,
+                f"{lang} wrapped help keeps the complete change command token")
+        f.check("\x1b" not in out, f"{lang} NO_COLOR PTY help has no ANSI")
+    f.write_json("tty-help.json", tty_help)
+
     # ---- 6) Narrow-screen help ---------------------------------------------
     zh_width = max_line_width(zh_help.out or "")
     en_width = max_line_width(en_help.out or "")
@@ -452,7 +472,8 @@ def main(f):
             "readsLanguageConf": True,
             "ttyMenu": "localized row-based task menu with status overview",
             "ttyMenuAdaptive": True,
-            "helpWidthAdaptation": False,
+            "ttyHelpWidthAdaptation": True,
+            "nonTtyHelpWidthAdaptation": False,
             "helpMaxWidth": help_widths,
         },
         "bash": {
@@ -470,15 +491,14 @@ def main(f):
             "Bash renders a localized boxed menu; Go uses a localized row-based "
             "task menu with a real status overview. Both adapt the 45-column PTY, "
             "but this fixture does not establish equal task reachability.",
-            "This fixture sets NO_COLOR=1, so ANSI capability outside plain mode "
-            "is covered by separate PTY evidence.",
+            "This fixture sets NO_COLOR=1; ANSI color mode is covered by separate PTY evidence.",
         ],
         "cliQuirks": {
             "--lang de --version": "exit 0 with English output before language validation",
             "--lang de --help": "exit 0 with English help before language validation",
         },
         "helpMaxWidth": help_widths,
-        "narrowScreenParity": "help text still contains lines wider than 80 display columns; this limitation is recorded, not scored as a menu wrapping pass",
+        "narrowScreenParity": "TTY help wraps at the PTY width; piped help preserves stable unwrapped bytes by design",
         "ttyMenuParity": "different menu layouts; localized 45-column Go rows are verified, full command/task parity is not covered by F23",
     })
 

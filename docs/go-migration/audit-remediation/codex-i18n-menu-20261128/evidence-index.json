@@ -5,7 +5,7 @@
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "728275a9",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
+  "candidateBinarySha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -273,16 +273,69 @@
         "evidence/acceptance-artifact-guard-f23-continuation.log"
       ],
       "scope": "A1/A2/C2/D3/D4"
+    },
+    {
+      "id": "E021",
+      "kind": "f23-tty-help-width-counter-diagnostic",
+      "command": "F23 real PTY help check at 45 columns, initial width counter counted Persian ZWNJ as one column",
+      "result": "160 passed, 1 failed due to the probe counting U+200C as a display column although the Go width logic correctly treated it as zero-width. This preserved diagnostic led to correcting the probe width calculation; it did not indicate product overflow.",
+      "artifacts": [
+        "evidence/f23-tty-help/summary.log",
+        "evidence/f23-tty-help/rc",
+        "evidence/f23-tty-help/commands.log",
+        "evidence/f23-tty-help/tty-help.json"
+      ],
+      "scope": "A2/D2"
+    },
+    {
+      "id": "E022",
+      "kind": "f23-tty-help-width-corrected",
+      "command": "Darwin/arm64 F23 fixture with corrected combining-mark/ZWNJ width measurement; six locales on real 45-column PTY for menu and --help",
+      "result": "161 passed, 0 failed, rc=0. TTY help lines fit 45 display columns in all six locales; usage command remains intact after normalizing wrapped whitespace. Plain/non-TTY outputs remain unchanged.",
+      "darwinArm64BinarySha256": "af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293",
+      "artifacts": [
+        "evidence/f23-tty-help-final/summary.log",
+        "evidence/f23-tty-help-final/rc",
+        "evidence/f23-tty-help-final/commands.log",
+        "evidence/f23-tty-help-final/tty-help.json",
+        "evidence/f23-tty-help-final/tty.json"
+      ],
+      "scope": "A2/C2/D2"
+    },
+    {
+      "id": "E023",
+      "kind": "post-tty-help-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All seven commands rc=0; Go catalog remains 116 messages.",
+      "linuxArm64BinarySha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
+      "artifacts": [
+        "evidence/go-vet-tty-help-continuation.log",
+        "evidence/go-test-all-tty-help-continuation.log",
+        "evidence/go-build-tty-help-continuation.log",
+        "evidence/python-i18n-tests-tty-help-continuation.log",
+        "evidence/go-catalog-check-tty-help-continuation.log",
+        "evidence/ledger-business-predicates-tty-help-continuation.log",
+        "evidence/acceptance-artifact-guard-tty-help-continuation.log"
+      ],
+      "scope": "A1/A2/C2/D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "3596289e7e147b632376edbbbf487b3a1de62b53ba3d8acdcb3aafa49d1f0405",
-    "note": "real host PTY and F23 candidate"
+    "sha256": "af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293",
+    "note": "F23 real PTY candidate with TTY help wrapping"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
-    "note": "latest Go source build after help catalog correction; formal ledger remains bound to an older candidate"
+    "sha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
+    "note": "latest source build after TTY help wrapping; full regression passed; not frozen for OPS ledger"
   }
 }

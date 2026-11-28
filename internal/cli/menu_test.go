@@ -103,6 +103,28 @@ func TestMenuPlainModesDoNotEmitANSI(t *testing.T) {
 	}
 }
 
+func TestTTYHelpWrapsByDisplayColumnsAndPreservesNonTTYOutput(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var ttyOut bytes.Buffer
+		printHelp(Options{Out: &ttyOut, TTY: true}, language)
+		for lineNo, line := range strings.Split(strings.TrimSuffix(ttyOut.String(), "\n"), "\n") {
+			if width := displayColumns(line); width > 40 {
+				t.Errorf("%s help line %d is %d columns: %q", language, lineNo+1, width, line)
+			}
+		}
+		if !strings.Contains(strings.Join(strings.Fields(ttyOut.String()), " "), "change set-inbound-port") {
+			t.Errorf("%s wrapped help split or omitted the change command: %q", language, ttyOut.String())
+		}
+
+		var pipeOut bytes.Buffer
+		printHelp(Options{Out: &pipeOut, TTY: false}, language)
+		if want := i18n.T(language, "help", Version); pipeOut.String() != want {
+			t.Errorf("%s non-TTY help changed: got %q, want %q", language, pipeOut.String(), want)
+		}
+	}
+}
+
 func TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot(t *testing.T) {
 	root := fixture(t)
 	before := snapshot(t, root)

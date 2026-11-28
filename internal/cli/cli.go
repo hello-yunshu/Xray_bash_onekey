@@ -475,7 +475,18 @@ func usage(opts Options, lang, key string) int {
 // printHelp renders the help text with the same version string that
 // `idleleo version` prints, so the help header cannot drift from the binary.
 func printHelp(opts Options, lang string) {
-	fmt.Fprint(opts.Out, i18n.T(lang, "help", Version))
+	help := i18n.T(lang, "help", Version)
+	if !opts.TTY {
+		fmt.Fprint(opts.Out, help)
+		return
+	}
+	for _, line := range strings.Split(strings.TrimSuffix(help, "\n"), "\n") {
+		if line == "" {
+			fmt.Fprintln(opts.Out)
+			continue
+		}
+		writeWrapped(opts.Out, line, terminalColumns(opts))
+	}
 }
 
 // announceFallback tells the operator that the requested language has no Go

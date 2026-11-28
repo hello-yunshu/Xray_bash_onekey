@@ -39,9 +39,9 @@
 - `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc=0（45 tests）；含 SNI 正/负例、正常/decoy 成功条件、DNS/errno=104/timeout 与未知握手矛盾负例，以及 OPS-20 缺 HTTP、坏 hash、API-only、错 delta、任意正数负例。`bash -n tests/e2e-diff/run_p2_matrix.sh` rc=0。
 - 对既有真实证据逐文件复核：`guard-ops08-final-bc409b5d-20261127` 的 OPS-08 双端握手拒绝响应均可通过新谓词；`ops-core-7d3e19d9-20261127` 的 Go 未知 SNI 只捕获 `write:errno=104`，按新规则正确阻断，不把连接重置当作策略拒绝。`ops-core-7d3e19d9-20261127` 与 `ops20-23fa585f-20261127` 的 OPS-20 均由真实 1 MiB HTTP/hash 和 Reality inbound 增量满足新谓词。
 - 正式 ledger、matrix、hardening acceptance 未刷新或改写；D3 谓词修复不等于 OPS-08 当前所有历史 run 通过，也不授权扩大 OPS 差异。
-- 更新并重跑 F23 旧六语探针：把“四语回退英文、仅 zh/en 完整、菜单英文状态优先、法国语 fallback”等已过时预期替换为当前合同，修复 help 中漏列 `help`/`version`/`change set-inbound-port` 的真实问题。当前固定候选 Darwin/arm64 二进制实跑 F23：137 passed、0 failed。六种 help/version、无 TTY、持久语言偏好、无效语言码、45 列真实 PTY 菜单和 Bash PO/MO 样本文案均覆盖；旧探针中的缺陷首轮 5 项失败被保留在临时诊断记录，最终成功转录已脱敏提交。
-- F23 仍实测并记录 Go help 最大行宽 zh=104、en=164、fr=193、fa=161、ru=172、ko=144 列；help 本身仍未按窄屏折行，未把这项限制改记为通过。F23 读取的是仓库六份 Bash `.mo` 样例，不是历史 Bash 业务运行对照。
-- F23 后 `go vet ./...`、`go test -count=1 ./...`、构建、Python i18n 14 tests、Go catalog check、ledger predicate 45 tests、acceptance artifact guard 43 tests 全部 rc=0；详见 `*-f23-continuation` 原始日志与退出码。
+- 更新并重跑 F23 旧六语探针：把“四语回退英文、仅 zh/en 完整、菜单英文状态优先、法国语 fallback”等已过时预期替换为当前合同，修复 help 中漏列 `help`/`version`/`change set-inbound-port` 的真实问题。当前 Darwin/arm64 候选实跑 F23：161 passed、0 failed。六种 help/version、无 TTY、持久语言偏好、无效语言码、45 列真实 PTY 菜单与显式 help、Bash PO/MO 样本文案均覆盖；ZWNJ 的错误计宽诊断与更正后转录均已保留。
+- F23 测得非 TTY 管道 help 最大行宽 zh=104、en=164、fr=193、fa=161、ru=172、ko=144 列；该输出保持原文以兼容管道/脚本。交互式 help 已在真实 45 列 PTY 按显示列折行，段落与命令 token 保持完整。F23 读取的是仓库六份 Bash `.mo` 样例，不是历史 Bash 业务运行对照。
+- TTY help 修改后 `go vet ./...`、`go test -count=1 ./...`、构建、Python i18n 14 tests、Go catalog check、ledger predicate 45 tests、acceptance artifact guard 43 tests 全部 rc=0；详见 `*-tty-help-continuation` 原始日志与退出码。
 
 ## 验证结果
 
