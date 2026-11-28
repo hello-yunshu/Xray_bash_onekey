@@ -209,7 +209,7 @@
   ],
   "ops": {
     "total": 34,
-    "dualSideVerified": 31,
+    "dualSideVerified": 32,
     "dualSideVerifiedIds": [
       "OPS-01",
       "OPS-02",
@@ -240,15 +240,15 @@
       "OPS-26",
       "OPS-28",
       "OPS-29",
+      "OPS-30",
       "OPS-31",
       "OPS-32"
     ],
     "goOnly": 0,
-    "fail": 3,
+    "fail": 2,
     "failIds": [
       "OPS-14",
-      "OPS-27",
-      "OPS-30"
+      "OPS-27"
     ],
     "bashOnly": 0,
     "bashOnlyIds": [],
@@ -262,11 +262,10 @@
     "approvedSingleSideIds": [],
     "unresolvedIds": [
       "OPS-14",
-      "OPS-27",
-      "OPS-30"
+      "OPS-27"
     ],
-    "generatedAt": "2026-11-28T19:18:42+00:00",
-    "codeSha": "2c61e8daadc048d97ddd8a830b13a02abd609570",
+    "generatedAt": "2026-11-28T20:40:21+00:00",
+    "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
     "source": "tests/e2e-diff/ledger.json"
   },
   "summary": {

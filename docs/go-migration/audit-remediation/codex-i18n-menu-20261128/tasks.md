@@ -24,8 +24,8 @@
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | E087 复用现有 Actions 后端/缓存生成 173 键六语候选并完成校验。用户已接受当前正式目录走 issue-driven，不需要母语签字；候选 artifact 未整体晋升，因为 protected CLI command tokens 被翻译。结构/格式/机器 token 门禁仍生效 |
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 既有首页/取消/恢复/卸载/分享 PTY 证据继续有效；E086 在本轮固定 Linux/arm64 构建的 Go 二进制上实测六语×40/80/120，证书状态文本、期限、续期状态均 18/18，且同一 OPS16 run 中实际进入状态与 schedule 菜单。E083 的缺失证书 6 语 PTY 24/24 仅作为旧候选补充，不冒称当前提交重建。仍缺 RTL shaping、Windows/SSH、Ctrl-C、临期/过期 PTY 场景 |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | E033 用户 add/remove 与 E086 证书状态/期限/续期调度均由固定历史 Bash v3.3.6（commit `0fa7052e`、install.sh blob `6b259f…`）独立交互，Go 用独立二进制；未包装调用 Go。OPS16 两端 facts/状态一致，六语 PTY 18/18。历史 Bash 六语偏好、其他主要业务仍未逐项对照 |
-| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E093 追加 `2c61e8da→74765d7a` 精确影响映射并从 Go 菜单实测语言选择及持久化；OPS-30 现 PASS。当前正式账本将在 E095 刷新为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1；未批准或降级 OPS-14/27 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本将更新为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E095）。Go owner-accepted 目录规则与 OPS-30 菜单重跑属于新代码候选，旧 PR 检查结果不代表新候选 CI。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余差异门禁未达签收要求 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E093 追加 `2c61e8da→74765d7a` 精确影响映射并从 Go 菜单实测语言选择及持久化；OPS-30 现 PASS。E095 已刷新正式账本：32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1；未批准或降级 OPS-14/27 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `74765d7a` 与其正式账本证据位于现有工作分支；E086 固定历史 Bash/Go OPS16 原始证据仍有效。E095 正式账本 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，rc=1。新代码候选远端 CI 尚待本次推送后验证。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余差异门禁未达签收要求 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -160,6 +160,6 @@ RELEASE_AUTHORIZED = NO
 
 - E092：用户明确授权不等待母语审校，按“先采用、使用者 issue 反馈后修订”处理当前正式 173 键六语目录。实现以 `owner-accepted` 标记所有当前产品条目，避免伪称 `reviewed`；翻译生成只重刷 `unreviewed`。Go 格式、受保护命令/协议 token、终端控制字符和行为安全门禁不豁免。Actions artifact `15276468890` 未整体晋升，因为该候选会翻译 CLI 命令标识且存在波斯语错译。
 - E093：更新 OPS-30 driver，让 Go 侧实际通过菜单热键 `L` 选英语，退出并重开菜单检查持久化；Bash 继续走固定历史菜单。Go 运行 rc=0，语言选择器出现且重开为英语；Bash/Go 的 `language.conf` SHA-256 相同，配置内容均为 `LANG=en_US.UTF-8` 和 `LC_MESSAGES=en_US.UTF-8`。在相同测试夹具中双端实际运行成功，OPS-30 verdict PASS。
-- E094：以固定证据链作严格 dry run，34 个 OPS 当前为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1。正式三个摘要仍待写入后归档（E095）。
+- E094：以固定证据链作严格 dry run，34 个 OPS 当前为 32 DUAL / 2 FAIL（OPS-14/27）/ 0 BLOCKED / 0 NOT_RUN，严格 rc=1。正式 ledger/matrix/acceptance 已刷新并归档于 E095。
 
 用户对母语审校的明确授权已解除该项外部依赖；OPS-14 与 OPS-27 的产品差异批准尚未得到，不能从该语言授权推定。总体仍 NO_GO。

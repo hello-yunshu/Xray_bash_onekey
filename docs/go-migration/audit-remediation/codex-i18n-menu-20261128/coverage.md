@@ -68,4 +68,4 @@ E016 是菜单交互/路由证据：Darwin/arm64 候选在 80 列 `TERM=dumb`/`N
 
 用户已明确授权本轮六语目录采用 issue-driven 接受策略，无需母语审校签字。正式目录 173 条均设为 `owner-accepted`，这不声称做过母语人工审阅；使用者可报告译文问题，由维护者通过 issue 修复。翻译候选 artifact 不整体覆盖正式目录，因为它翻译了 CLI 命令标识；机器 token、fmt、terminal-control 与安全行为门禁仍保留。相关授权及边界见 `evidence/translation-owner-acceptance-20261129.json`。
 
-OPS-30 已由固定历史 Bash 菜单与 Go 原生菜单实际选择英语并重开验证，双方语言配置 SHA 相同，Go 的六语菜单能力也已有六语 PTY 证据。新 verdict PASS；正式账本刷新后应为 32 DUAL、2 FAIL（OPS-14/27），不包含母语审校作为待解决项。
+OPS-30 已由固定历史 Bash 菜单与 Go 原生菜单实际选择英语并重开验证，双方语言配置 SHA 相同，Go 的六语菜单能力也已有六语 PTY 证据。新 verdict PASS；正式账本 E095 已为 32 DUAL、2 FAIL（OPS-14/27），不包含母语审校作为待解决项。

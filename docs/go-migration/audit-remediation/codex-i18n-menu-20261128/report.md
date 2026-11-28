@@ -175,3 +175,8 @@ PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E08
 OPS-30 旧证据是 Bash 菜单对 Go 直接 CLI `language set`，不能说明 Go 菜单本身。新 driver 现用隔离 root 实际打开 Go 语言菜单、选英语、退出再重开；与固定历史 Bash 菜单在同一 run 双端运行，language.conf SHA 均为 `5d09c6dfe73bbab8d74f1a283f1a35adc392265338d4bf0a6afa5af51d409303`，Go 菜单重开保持英语，双端 rc=0。OPS-30 因此 PASS。调试期间有 6 次 harness-only 尝试失败，原因依次为默认语言假设、隔离 root/容器写入标记与目录准备，以及 rc 文件接线。前六次未被计为产品失败；分类摘要见 `evidence/ops30-harness-attempt-summary-20261129.json`，最终 PASS run 单独归档。
 
 新候选 `74765d7a35841bfaebd8ad95e61960bb95640aaa` 的严格 dry run 为 32 DUAL、2 FAIL（OPS-14/27）、0 BLOCKED、0 NOT_RUN、0 approved，rc=1。OPS-14 的 per-peer packet view 与 API rate sampling 差异和 OPS-27 Bash 误删第三方证书、Go 安全保留差异仍待维护者裁定。用户对译文流程的授权没有批准这两项运维差异。正式账本刷新将在 E095 完成；总体仍 NO_GO，未发布。
+
+
+### 正式验收账本（E095）
+
+正式 `ledger.json`、`matrix.json` 与 `acceptance.json` 已从 18 个 matrix evidence roots 和 17 段连续 Git-verified impact maps 重新生成，全部绑定候选 `74765d7a35841bfaebd8ad95e61960bb95640aaa`。34 个 OPS 为 32 DUAL、2 FAIL（OPS-14/27）、0 BLOCKED、0 NOT_RUN、0 approved；严格生成 rc=1。OPS-30 已因真实菜单操作与持久化一致更新为 PASS。OPS-14 的数据采样呈现差异、OPS-27 的证书目录安全差异仍需独立维护者裁定；译文授权不视为 OPS 批准。

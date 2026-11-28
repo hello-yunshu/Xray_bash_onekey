@@ -4,7 +4,7 @@
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
-  "commitStatus": "code and test candidate 74765d7a on existing draft PR branch; owner acceptance and OPS-30 evidence refresh in progress",
+  "commitStatus": "code candidate 74765d7a and formal acceptance evidence committed on existing work branch; push/remote checks in progress",
   "candidateBinarySha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
   "formalLedgerCodeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
   "decision": {
@@ -1320,6 +1320,22 @@
         "evidence/impact-reuse-2c61e8da-to-74765d7a.json"
       ],
       "scope": "D3/D4"
+    },
+    {
+      "id": "E095",
+      "kind": "74765d7a-formal-strict-acceptance-ledger",
+      "command": "tests/e2e-diff/collect/build_ledger.py using 18 matrix evidence roots and 17 contiguous Git-verified impact maps; --allow-repo-write",
+      "result": "Formal ledger.json, matrix.json, and hardening acceptance.json all bind code candidate 74765d7a35841bfaebd8ad95e61960bb95640aaa. The 34-row ledger is 32 DUAL_SIDE_VERIFIED, 2 FAIL (OPS-14/27), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. OPS-30 is PASS on an actual Go menu language selection/persistence run. No OPS difference approval was added.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json",
+        "evidence/formal-ledger-74765d7a.command.json",
+        "evidence/formal-ledger-74765d7a.log",
+        "evidence/formal-ledger-74765d7a.rc"
+      ],
+      "scope": "D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
@@ -1332,5 +1348,5 @@
     "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
     "note": "candidate 74765d7a; independent Go binary used in OPS-30 menu test"
   },
-  "docsEvidenceCommit": "68e7dda00f9f10bfe3eca5164baa462eb38c7437"
+  "docsEvidenceCommit": "b2ddd30b"
 }
