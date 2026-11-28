@@ -2,7 +2,7 @@
 
 当前分支：`work/go-hardening-parity-20261119`  
 本轮基线 HEAD：`cda24fb64a89a6947f61c54485beb957c0489043`  
-首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。当前 follow-up 修复尚未提交，提交与 CI 状态见 E061 后续记录。
+首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。菜单/help/ANSI/测试修复已提交 `91fd33f26afd346255e8b707aefb70a39c6830a7` 并推送至 PR #182；账本与最终远端 security 复验见 E062。
 历史 Bash：commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`，`install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。
 
 ## S0 → A → B → C → D 状态
@@ -25,7 +25,7 @@
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单重绘代码候选 `b9da1bff`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），生成器 rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级 OPS 证据；六语 PTY 矩阵证明部分菜单体验但不足以解除 OPS-30 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 历史全量 Go/vet/race/build 与业务矩阵复用；本地 follow-up Go CLI/i18n、Python i18n 23 项、135 键目录、F19 136 项夹具、全库颜色 74 项、hygiene、45 项 ledger predicate 与 48 项 artifact guard 均通过。7f1c6e0d 原 PR CI 揭示并定位了 F09/F10/F19、ANSI 分类和路径卫生问题；当前修复尚未推送复验，OPS 严格账本需映射最终代码 SHA。
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 历史全量 Go/vet/race/build 与业务矩阵复用；本地 Go CLI/i18n、Python i18n 23 项、135 键目录、F19 136 项、颜色 74 项、hygiene、45 项 ledger predicate 与 48 项 artifact guard 均通过。91fd33f2 的 native qualification（含 F01–F28）、stage parity、privacy scan、Go catalog verify 及安装/引导/状态矩阵远端通过。security-regression 因归档扫描报告自带三行转义示例失败；保存报告副本已去除这些展示行，待新远端复验。正式 OPS 账本绑定 91fd33f2，严格 rc=1 且保留未决项 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -93,7 +93,14 @@ RELEASE_AUTHORIZED = NO
 
 - 使用已认证 GitHub CLI 在现有工作分支执行 `Go CLI catalog` workflow_dispatch，head `7f1c6e0d042cd151ce0579c42e80daf9d0963365`。`verify` 与 `generate-review-artifact` 均成功；secret-backed 翻译运行约 12 分钟，产出 artifact `go-i18n-review-candidate`（ID `15266933451`，77,523 bytes）与 zh/fr/fa/ru/ko 五份缓存。
 - artifact 覆盖 135 个消息键和六语非空字段；相对该提交，重译字段数：zh 81、fr 87、fa 108、ru 99、ko 86。135 项仍全部标记 `unreviewed`。抽样发现帮助中命令标识与菜单选项有被翻成普通词的候选；因此保留 artifact 作为审校候选，不覆盖产品词库、不宣称母语审校或解除 OPS-30。哈希及 artifact 运行链接见 `evidence/actions-go-i18n-46154488285.json`。
-- 远端 release qualification 原候选的 F09/F10 环境断言语言不一致，现测试显式指定 `--lang en`；无 nginx 的固定容器中两个 metadata 错误片段均实测 rc=3 且匹配英文标记（`evidence/f09-f10-language-gates.log`），完整带 nginx F09/F10 待新 CI 复验。F19 揭示 help 漏列 metadata 子命令；六语 help 已明确列出并更新 sourceHash。固定 Go 1.27.4 离线容器复测 F19 `136 passed, 0 failed`。
+- 远端 release qualification 原候选的 F09/F10 环境断言语言不一致，现测试显式指定 `--lang en`；无 nginx 的固定容器中两个 metadata 错误片段均实测 rc=3 且匹配英文标记（`evidence/f09-f10-language-gates.log`），完整带 nginx F09/F10 待新 CI 复验。F19 揭示 help 漏列 metadata 子命令；六语 help 已明确列出并更新 sourceHash。固定 Go 1.27.4 离线容器复测 F19 `136 passed, 0 failed`；91fd33f2 的完整 native-core release qualification（F01–F28）已远端通过。
 - PR run 隐私扫描发现 18 个 PTY 汇总行携带本机绝对路径，另 2 个 Xray 摘要含临时 root 路径；归档日志仅对绝对路径作规范化，逐项结果不变，前后 SHA 见 `evidence/redaction-manifest.json`。范围路径扫描为 0 findings。ANSI 全库扫描还揭示 626 个 ANSI 序列来自 21 份真实 PTY 采集、3 处菜单源码 ESC 字面量和 1 个测试负例未标注。现在菜单动态构造 ESC，扫描器仅以逐文件白名单把 21 个 PTY 采集归类为 `terminal-evidence`，负例测试补注释。完整颜色测试 74/74、production-risk=0、unannotated=0；新彩色菜单 18/18 PTY（六语×40/80/120）通过。所有门禁保持严格，没有 blanket `.log` 排除。
 
 - 复测彩色 PTY 后一版驱动的初次执行因 bytes/string regex 混用中断；修正驱动后 18/18 实测通过，失败属于 harness，不计为产品输出。
+
+
+## 最终候选 ledger 与远端资格（E062）
+
+- 代码候选 `91fd33f26afd346255e8b707aefb70a39c6830a7` 已推送到 PR #182。重新计算 Git 二进制影响摘要；为 `b9da1bff → 91fd33f2` 增加第七段受影响映射，保留 14 个历史 matrix 源目录。最终 `ledger.json`、`matrix.json` 与 `acceptance.json` 均绑定 91fd33f2，34 项为 29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30）/ 0 NOT_RUN。严格账本 rc=1；没有新增批准或降级门槛。
+- 验收器谓词 45/45、formal artifact guard 48/48、路径卫生 0 findings。Darwin/arm64 候选 SHA `8b322550d18f4dfdd7ab5217bbaf4539122a0913f44215153fb3c4b0d43f4d3a` 实际 PTY 彩色菜单 18/18（六语×40/80/120）；Linux/arm64 `idleleo` SHA `4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c`。
+- PR 上 91fd33f2 的 F01–F28 qualification、stage parity、privacy scan、Go catalog verify 和安装/引导/状态矩阵已通过。security-regression 仅因被提交的扫描报告自己含三条转义示例而失败；报告副本现省去这些展示行，检查逻辑与数值结果没有改动。新文档提交后的远端复验仍待结果。

@@ -3,10 +3,10 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "pending commit: code fixes after 7f1c6e0d; see E061",
-  "commitStatus": "branch work/go-hardening-parity-20261119 was fast-forward-pushed to existing draft PR #182 at 7f1c6e0d; no merge, tag, release, or production VPS operation",
-  "candidateBinarySha256": "230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866",
-  "formalLedgerCodeSha": "pending refresh after final code commit",
+  "candidateCommit": "91fd33f26afd346255e8b707aefb70a39c6830a7",
+  "commitStatus": "Code candidate 91fd33f26afd346255e8b707aefb70a39c6830a7 is pushed to draft PR #182; no merge/tag/release/VPS. Native qualification, stage parity and privacy scans passed; security-regression needs one final rerun after evidence-report sanitization.",
+  "candidateBinarySha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
+  "formalLedgerCodeSha": "91fd33f26afd346255e8b707aefb70a39c6830a7",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
@@ -891,16 +891,40 @@
         "evidence/diff-check-followup.rc"
       ],
       "scope": "C1/C3/D3/D4/OPS-30"
+    },
+    {
+      "id": "E062",
+      "kind": "final-code-candidate-ledger-rebuild-and-pr-qualification",
+      "command": "Rebuild strict 34-row OPS ledger from 14 existing matrix evidence trees and seven contiguous Git-verified impact maps through 91fd33f2; run ledger predicates, artifact guard, color suite, and PR qualification",
+      "result": "Strict ledger regenerated for 91fd33f26afd346255e8b707aefb70a39c6830a7: 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN; rc=1 is retained. No approval or status promotion. Ledger predicate suite 45/45, artifact guard 48/48, scoped evidence hygiene 0 findings. PR checks on 91fd33f2: native-core-release-qualification, F01-F28, stage-parity, privacy scan, Go catalog verify, install/bootstrap/stat matrices passed. security-regression 73/74 initially failed only because the saved color-test report contained its own escaped ANSI examples; those report-only lines are now elided, and the local color suite passes 74/74 with zero production-risk and zero unannotated fixtures. A documentation/evidence-only commit will trigger final remote rerun.",
+      "candidateCommit": "91fd33f26afd346255e8b707aefb70a39c6830a7",
+      "artifacts": [
+        "evidence/impact-reuse-b9-to-91fd33f2.json",
+        "evidence/strict-ledger-followup.log",
+        "evidence/strict-ledger-followup.rc",
+        "evidence/ledger-predicate-followup.log",
+        "evidence/ledger-predicate-followup.rc",
+        "evidence/acceptance-artifact-guard-followup.log",
+        "evidence/acceptance-artifact-guard-followup.rc",
+        "evidence/hygiene-followup.log",
+        "evidence/hygiene-followup.rc",
+        "evidence/menu-style-redraw-pty-matrix.json",
+        "evidence/ansi-scan-after-terminal-capture-fix.log",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "1d747827172cf5a62e962de20355b434494282c46f2b0d8388a9f979351e0fa8",
-    "note": "b9da1bff candidate; six-language 40/80/120-column prompt-synchronized menu and certificate submenu matrix; E059"
+    "sha256": "8b322550d18f4dfdd7ab5217bbaf4539122a0913f44215153fb3c4b0d43f4d3a",
+    "note": "91fd33f2 candidate; six-language colored menu, 40/80/120-column prompt and width matrix passed 18/18 (E062)"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866",
-    "note": "b9da1bff candidate; freshly built linux/arm64 idleleo after prompt redraw fix"
+    "sha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
+    "note": "91fd33f2 candidate; freshly built idleleo; idleleo-recover sha256 34bc478bc7ac2d45643517566f03eff1574f8b552fcecd36a8525f35f0def04d"
   }
 }
