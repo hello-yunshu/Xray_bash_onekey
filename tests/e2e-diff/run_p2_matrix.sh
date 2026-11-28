@@ -1475,13 +1475,24 @@ elif oid == "OPS-30":
         reasons.append("Bash did not persist the requested English locale")
     if "LANG=en_US.UTF-8" not in g_conf or "LC_MESSAGES=en_US.UTF-8" not in g_conf:
         reasons.append("Go did not persist the requested English locale")
+    go_menu_log = read(os.path.join(base, "go", "10-menu-language.log")) or ""
+    go_menu_out = read(os.path.join(base, "go", "10-menu-language.out")) or ""
+    locale_picker_seen = "STEP[localePicker]=en" in go_menu_out
+    reopened_locale_seen = "STEP[reopened]=observed" in go_menu_out
+    if not locale_picker_seen:
+        reasons.append("Go menu did not display the English locale picker entry")
+    if not reopened_locale_seen:
+        reasons.append("Go menu did not reopen with the persisted English locale")
     report["language"] = {"bashBefore": b_before, "bashAfter": b_after,
                           "goBefore": g_before, "goAfter": g_after,
                           "bashConfig": b_conf, "goConfig": g_conf,
-                          "goCommand": "language set en --container",
+                          "goCommand": "menu hotkey L → select English → exit → reopen menu",
+                          "goMenuLog": go_menu_log,
+                          "goMenuLocalePickerObserved": locale_picker_seen,
+                          "goMenuReopenedInSelectedLocale": reopened_locale_seen,
                           "explicitPerCommandOverride": True}
-    report["allowedDiff"] = "Go persists the same locale through an explicit CLI and supports per-command --lang; its catalogs and TTY menu are less complete than Bash"
-    verdict = "BLOCKER" if reasons else "DIFF"
+    report["allowedDiff"] = "Go's locale picker persists the same English preference as Bash; Go additionally supports per-command --lang and six localized menu locales under an owner-accepted issue-driven translation policy"
+    verdict = "BLOCKER" if reasons else "PASS"
 else:
     verdict = "NOT-RUN"
     reasons = ["no verdict rule"]
@@ -1572,7 +1583,7 @@ ops_simple_job() { # <ops-id> <base-scenario> <go-mode>
                 ops_go_cli "$gserver" "$gdir" 10-op schedule install --interval 3600 --container
                 ops_go_cli "$gserver" "$gdir" 11-status schedule status
                 ;;
-            OPS-30) ops_go_cli "$gserver" "$gdir" 10-op language set en --container ;;
+            OPS-30) ops_go_language_menu_expect "$gserver" "$gdir" 10-menu-language 120 en 2 ;;
         esac
         ops_snapshot "$gserver" "$gdir" after
         if [[ "$oid" == "OPS-04" ]]; then
@@ -2452,6 +2463,21 @@ ops_go_menu_expect() { # <server> <dir> <label> <timeout> [lang] [columns] [stat
     local rc=$?
     echo "$rc" >"$dir/$label.rc"
     docker cp "$server:/tmp/e2e-go-menu.expect.log" "$dir/$label.log" >/dev/null 2>&1 || true
+    return "$rc"
+}
+
+ops_go_language_menu_expect() { # <server> <dir> <label> <timeout> <locale> <choice>
+    local server=$1 dir=$2 label=$3 limit=$4 lang=$5 choice=$6
+    mkdir -p "$dir"
+    local -a expect_env=(-e TERM=xterm -e LANG=en_US.UTF-8 -e LC_ALL=C
+        -e E2E_TIMEOUT="$limit" -e E2E_LANG_TARGET="$lang" -e E2E_LANG_CHOICE="$choice"
+        -e E2E_LOG=/tmp/e2e-go-language-menu.expect.log)
+    docker exec "${expect_env[@]}" "$server" \
+        expect -f /src/tests/e2e-diff/drivers/go_ops_language_menu.exp \
+        >"$dir/$label.out" 2>"$dir/$label.err"
+    local rc=$?
+    echo "$rc" >"$dir/$label.rc"
+    docker cp "$server:/tmp/e2e-go-language-menu.expect.log" "$dir/$label.log" >/dev/null 2>&1 || true
     return "$rc"
 }
 
@@ -5277,6 +5303,7 @@ dependency_sources = (
     "tests/e2e-diff/collect/summarize_ops17a.py",
     "tests/e2e-diff/drivers/bash_ops.exp",
     "tests/e2e-diff/drivers/go_ops_menu.exp",
+    "tests/e2e-diff/drivers/go_ops_language_menu.exp",
     "tests/go-parity/lib/docker_common.sh",
 )
 dependencies = []
