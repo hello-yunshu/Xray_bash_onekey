@@ -466,6 +466,33 @@
         "evidence/menu-user-remove-cancel-{zh,en,fr,fa,ru,ko}.rc"
       ],
       "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E033",
+      "kind": "historical-bash-independent-user-business-parity",
+      "command": "Fixed 0fa7052e51b9bd7e6ffb46bc86befb006034da3c install.sh (blob 6b259f326e311a672779596ac454f027c7731924), real Bash 5.2.21 menu in network-none Docker PTY; disposable /test configuration only; service_stop/service_start and host status header stubbed to prevent system interaction; add temporary VLESS/WS user and remove by displayed list index; then actual Xray 26.11.9 run -test",
+      "result": "Historical independent Bash implementation (not current wrapper) completed add/remove, retained primary@local.test, removed parity@local.test, final Xray config validated rc=0 and Configuration OK. Historical menu requires 3 numbered choices to reach user add/remove (home 2 → config 1 → user action); Go menu requires 2 (home user category → action). Historical remove did not show a separate default-No delete confirmation after user selection; Go preview/default-No protection is evidenced separately by E032. The service functions were intentionally stubbed; no service restart or client connectivity is claimed. One-time generated UUID was redacted from transcript.",
+      "historicalCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+      "historicalInstallShBlob": "6b259f326e311a672779596ac454f027c7731924",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/historical-bash-user-add-remove-0fa7052e.log",
+        "evidence/historical-bash-user-add-remove-0fa7052e.rc",
+        "evidence/historical-bash-user-add-remove-0fa7052e.json",
+        "evidence/historical-bash-xray-validation.log",
+        "evidence/historical-bash-xray-validation.rc"
+      ],
+      "scope": "D2/B2/B3"
+    },
+    {
+      "id": "E034",
+      "kind": "historical-menu-pty-driver-setup-error",
+      "command": "Initial expect driver sent literal backslash-r sequences instead of carriage returns; run timed out before reaching a menu operation",
+      "result": "Driver/setup failure only; no user add/remove occurred and no business assertion is inferred. The corrected prompt-driven PTY run is E033.",
+      "artifacts": [
+        "evidence/historical-bash-menu-driver-failure.log"
+      ],
+      "scope": "D2"
     }
   ],
   "latestTemporaryPtyBinary": {

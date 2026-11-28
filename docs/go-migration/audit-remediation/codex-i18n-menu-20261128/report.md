@@ -50,7 +50,7 @@
 | 用户业务 PTY | 六语 × Linux/arm64 隔离 root：真实菜单确认新增→Xray 验证→菜单确认删除；每语两笔事务 COMMITTED，最终配置语义 SHA 与初始相同、权限 `0640`、Xray `-test` rc=0；未启动服务/客户端。无效 fixture key 的失败初测已脱敏留存，见 E029 |
 | 用户删除取消 PTY | 六语 × 80 列：实际到达风险提示并默认取消；本族风险/默认 No 文案匹配，配置未改写、无事务 journal |
 | 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，48 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
-| 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
+| 历史 Bash | 固定 `0fa7052e` 独立实现实际经菜单新增/删除临时用户；保留主用户、清除临时用户，真实 Xray `-test` rc=0。网络关闭 Docker PTY；服务函数 stubbed，不声称服务重启。菜单到用户操作 3 次选择，Go 为 2 次；历史删除无单独默认 No 确认，Go 有风险预览/默认取消 |
 | 历史业务证据定向核验 | guard-ops08-final 的 OPS-08 两端真实 TLS alert 通过；ops-core Go 的 `write:errno=104` 被新谓词阻断；两个真实 OPS-20 run 的 body/hash/Reality delta 均满足新谓词。此项没有重跑完整 OPS matrix，也没有刷新正式 ledger |
 
 F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293`；最新 linux/arm64 回归构建 SHA-256：`a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7`。二者均为测试产物，不代表已冻结签收候选。
@@ -60,10 +60,10 @@ F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901
 1. 词库现为 118 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也没有真实 provider 调用。因此不能关闭“完整六语/OPS-30”。
 2. 菜单未提供新安装向导，复杂安装仍走既有 CLI；已增加只读旧版审计入口并对历史夹具作一次实际正向扫描，但未执行迁移激活。用户新增/删除在六语临时 root 通过菜单真实完成，但没有实际服务重启或客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用任务尚未全部直达菜单；端口、备份恢复、更新等菜单业务操作仍未执行。
 3. 非 TTY 管道 help 保持原始稳定文本，不按宽度折行（六语最长行 104–193 显示列）；交互式 TTY help 已按 45 列验证折行。未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
-4. 固定 Go 修改前后的 80 列 PTY 基线对照已补，历史 Bash 仍只完成安全的菜单启动/退出与 help smoke；没有完成历史版本与 Go 同任务的语言持久化、常用操作、可达层数和业务结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
+4. 固定 Go 修改前后的 80 列 PTY 基线对照已补；另按固定历史 Bash pin 实际经独立 Bash 菜单新增/删除同类用户并由真实 Xray 校验，确认菜单可达层数和删除保护改进（E033）。历史服务停止/启动被测试 stub 拦截；未验证服务重启、连通性、历史六语持久化及其他历史操作，不能据此认定完整 parity。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
-7. 实现续作、验收谓词、F23、TTY help 与旧版审计入口已提交（最新 `8e34dbe8`），均仅本地，未推送，也未触发 CI。文档/转录正按此候选收尾；正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
+7. 实现续作、验收谓词、F23、TTY help 与旧版审计入口已提交（代码候选 `8e34dbe8`）；本轮六语业务证据和历史 Bash 对照提交为 `458b2a7b`。均仅本地，未推送，也未触发 CI。正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO

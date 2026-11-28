@@ -23,7 +23,7 @@
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过，GitHub Actions 未触发，真实 API/凭据链未跑 |
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
-| D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；隔离容器实际调用历史 `menu()` 并退出，也执行 `--help`；未比较历史业务任务、语言持久化或变更结果 |
+| D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 未完成 | 正式 ledger 仍绑定旧 codeSha，34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）；本轮未更新正式验收摘要或改变 PASS 口径 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | vet、race、build、Python、目录门禁及最终重跑全量 Go 通过；首次全量测试保留一次部署时序失败。严格业务 ledger、CI 和完整签收仍缺；实现已本地提交 |
 
@@ -48,6 +48,7 @@
 - 先保留了六语用户业务初测失败：仓库 `reality-direct` 单测用私钥不被实际 Xray 26.11.9 接受；事务正确拒绝新增，随后删除因用户不存在而失败。该测试过程的菜单本身返回 0，但两笔业务事务并未成功；见 E029，绝不记为通过。
 - 随后使用 Xray 26.11.9 生成的一次性有效密钥重建六个独立 sandbox。六语 PTY 均由菜单确认新增/删除，真实 Go change journal 两笔皆 `COMMITTED`；每种语言最终均由真实 Xray `-test` rc=0。原有两个用户保留、测试用户已移除，六份配置语义 SHA 完全相同并与初始状态相同，权限 `0640`，`--lang` 没有创建持久偏好。生成 UUID 与私钥都没有写入 transcript/账本；只记录临时密钥 SHA。未启动 Xray/systemd 服务或产生外部客户端流量；见 E030。
 - 六语各再实际走一次删除风险预览，并选择默认取消；本族风险说明和默认 No 提示齐全，配置语义 SHA 保持不变，未创建事务 journal。证据 E032。
+- 固定 Bash `0fa7052e` 的独立实现从 GitHub 固定 commit 只读 fetch，并校验 `install.sh` blob SHA。网络关闭 Docker PTY 实际从历史首页进入配置/用户菜单，新增并删除一个测试用户；主用户保留、临时用户消失，真实 Xray 26.11.9 `-test` rc=0。服务 stop/start 与主页外部状态函数被 harness stubbed，没有调用系统服务。该历史流程 3 次菜单选择，Go 同类操作为 2 次；Bash 选用户后没有单独删除确认，Go 的风险预览/default-No 保护见 E032。证据 E033；初次 Expect 驱动回车转义错误单列 E034，不算产品失败或通过。
 
 ## 验证结果
 

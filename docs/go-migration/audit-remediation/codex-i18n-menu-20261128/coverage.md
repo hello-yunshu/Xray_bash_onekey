@@ -22,7 +22,7 @@
 | 首页编号 | 二级菜单 / CLI 路由 | 本轮实际验证 | 未覆盖的契约 |
 |---|---|---|---|
 | 1 节点与分享 | `show`、`xray share`、`config inspect` | 首页与编号导航渲染；没有真实配置根的分享输出 | `xray generate/relay/config edit`、敏感分享值主动查看、操作失败反馈 |
-| 2 用户管理 | `xray user list/add/remove` | 六语 PTY 实际确认新增与删除；真实 Xray 校验、每语两笔事务 COMMITTED、初始配置语义 SHA 不变、原用户保留；另六语实际到达删除风险提示并默认取消、零写入 | 真实服务重启与存活连接、失败回滚、UUID/shortId |
+| 2 用户管理 | `xray user list/add/remove` | Go：六语 PTY 实际确认新增与删除；真实 Xray 校验、每语两笔事务 COMMITTED、初始配置语义 SHA 不变、原用户保留；另六语删除风险提示默认取消、零写入。历史 Bash：固定 `0fa7052e` 独立菜单新增并删除同类用户，Xray -test 通过；Bash 3 次菜单选择，Go 2 次；Bash 无独立 default-No 删除确认 | 真实服务重启与存活连接、失败回滚、UUID/shortId；历史 Bash 六语偏好验证 |
 | 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 实际 PTY 六语到达 balance upstream 子选项，输入 Reality 并返回；空 root 返回未安装状态，未验证真实 upstream | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
 | 4 证书管理 | `xray cert status`、`schedule status` | 子菜单路由静态检查 | 证书状态、续期、用户托管证书和调度读写边界 |
 | 5 运行与诊断 | `status`、`ops summary`、`doctor`、`stats`、`xray logs show`、`service status`、`rill status` | 已安装/未安装首页状态通过单测；菜单项在 18 组 PTY 首页可见；实际 PTY 六语到达日志种类选项并输入 access；空 root 的路径错误已显示本地化非零退出码提示 | 各命令真实业务输出、服务状态、日志原文和 JSON 消费者 |
@@ -40,7 +40,7 @@
 
 E016 是菜单交互/路由证据：Darwin/arm64 候选在 80 列 `TERM=dumb`/`NO_COLOR` PTY 中实际运行 6 语 × 两类子菜单，全部返回 0；它不构成日志或 upstream 业务成功证据。失败命令现在由菜单在 stderr 显示本地化退出码摘要，底层输出保持原样。
 
-- **固定历史 Bash**：远程读取并核实 Git `0fa7052e51b9bd7e6ffb46bc86befb006034da3c` 的 `install.sh` blob `6b259f326e311a672779596ac454f027c7731924`，随后在仅挂载该脚本、无网络、只读 Docker 容器中实际调用历史 `menu()` 并退出；该证据仅涵盖菜单启动/退出和帮助，不覆盖历史业务变更。
+- **固定历史 Bash**：GitHub 只读 fetch 固定 `0fa7052e51b9bd7e6ffb46bc86befb006034da3c` 并核实 `install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。网络关闭 Docker PTY 实际运行历史独立菜单新增/删除临时用户，真实 Xray 验证通过；服务函数由 harness stubbed，不代表服务重启。与 Go 对照实测发现 Go 少一层菜单选择并有单独 default-No 删除确认。见 E033。历史六语偏好、其他业务操作仍缺证据。
 - **当前双入口**：当前 `install.sh` 可能调用 Pebble/Go。其实跑只记 `CURRENT_DUAL_ENTRY` / `BASH_DELEGATES_GO`，不作独立 Bash 实现比较。
 - **Go 独立入口**：`idleleo` CLI 或它的菜单直接调用同包 `dispatch`，记 `GO_ONLY`。
 - **尚未证实的菜单路径**：上表“目标菜单路径”暂为设计映射，需实际 PTY 导航并执行对应动作后才能标完成。
