@@ -46,6 +46,7 @@ proc expect_prompt {lang label} {
 }
 
 file mkdir $root
+file mkdir [file join $root etc idleleo]
 set marker [open [file join $root .idleleo-phase01-sandbox] w]
 puts -nonewline $marker "I_ACCEPT_DISPOSABLE_SANDBOX"
 close $marker
