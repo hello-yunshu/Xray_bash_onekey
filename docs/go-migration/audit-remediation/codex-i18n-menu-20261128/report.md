@@ -7,7 +7,7 @@
 
 ## 已实现
 
-- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 118 个稳定键、每键六语值；明确标记未完成母语审校，不把 118 键说成所有 Go 人类输出的完整分母。
+- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 124 个稳定键、每键六语值；明确标记未完成母语审校，不把 118 键说成所有 Go 人类输出的完整分母。
 - 增加 Go 格式合同检查：参数索引/类型、宽度和精度 `*`、`%%`、参数重排；用真实 `fmt.Sprintf` 样例拒绝 `%!` 异常。目录校验同时检查 UTF-8、命令/协议 token、控制符、bidi 控制和换行结构。
 - 增加 `i18n/tools/translate_go.py`：复用现有 Qwen/LibreTranslate/Google 后端、glossary、provider terms 和 Go override；源文、上下文与格式合同共同参与缓存哈希；只翻译缺失/变化项；全批校验通过后原子写入目录与缓存。增加 fake-provider、坏格式、token、控制字符、过期源和上下文变化测试。
 - 翻译后端支持显式 `source_lang`，避免 Go 英文源文本被错误交给“中文源”翻译器。新增 `i18n/glossary/zh.json`。
@@ -37,9 +37,9 @@
 | `go test -race -count=1 ./internal/...` | rc 0 |
 | `go build ./cmd/idleleo ./cmd/idleleo-recover` | rc 0 |
 | `python3 -m unittest discover -s i18n/tests -p 'test_*.py'` | rc 0，14 tests |
-| `python3 i18n/tools/translate_go.py --check` | 此前回归 rc 0，116 个目录键；本轮增补后 118 键检查 rc 0，目录仍有 `unreviewed` 值 |
+| `python3 i18n/tools/translate_go.py --check` | 此前回归 rc 0，116 个目录键；备份恢复增补后 124 键检查 rc 0，目录仍有 `unreviewed` 值 |
 | `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
-| 本轮 follow-up 全量验证 | `go vet ./...`、全量 Go tests、internal race、build、Python i18n、118 键检查、ledger 45 tests、P2 syntax、artifact guard 48 tests 均 rc 0；具体日志见 `evidence/*-followup` |
+| 本轮 follow-up 全量验证 | `go vet ./...`、全量 Go tests、internal race、build、Python i18n、124 键检查、ledger 45 tests、P2 syntax、artifact guard 48 tests 均 rc 0；具体日志见 `evidence/*-followup` |
 | ledger predicate suite | `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc 0，45 tests；`bash -n tests/e2e-diff/run_p2_matrix.sh` rc 0 |
 | F23 六语探针 | 当前候选 Darwin/arm64 PTY/CLI 实际运行，161 passed、0 failed；六语菜单和显式 help 在 45 列通过 |
 | 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |

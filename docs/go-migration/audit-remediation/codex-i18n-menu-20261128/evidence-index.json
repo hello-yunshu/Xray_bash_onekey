@@ -551,6 +551,18 @@
         "evidence/menu-restore-xray-test-setup-failure.rc"
       ],
       "scope": "D1/D4"
+    },
+    {
+      "id": "E039",
+      "kind": "current-go-catalog-machine-quality-census",
+      "command": "python3 i18n/tools/translate_go.py --check; deterministic catalog census from internal/i18n/catalog.json",
+      "result": "Catalog has 124 keys and six-language coverage with missing=0, empty=0; invalid source hashes=0; all 124 translation review statuses are unreviewed; no live provider call or native review is claimed. Catalog SHA-256 9cc8be5e7305db0821a96bbb89f74efea5931d56c61b4d3c0bdfcd983be8b992.",
+      "artifacts": [
+        "evidence/catalog-quality.json",
+        "evidence/menu-restore-catalog-check.log",
+        "evidence/menu-restore-catalog-check.rc"
+      ],
+      "scope": "A1/C1/C2/C3/OPS-30"
     }
   ],
   "latestTemporaryPtyBinary": {

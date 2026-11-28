@@ -13,7 +13,7 @@
 | 证书与续期计划 | `xray cert status/issue/renew/clear`、`schedule *` | 证书管理 | 状态只读；签发/清理/计划变更有确认；保留外部 ACME、用户托管和未知证书 | OPS-16/27 差异待严格授权与证据绑定；菜单无入口 |
 | 服务、流量、日志、测速 | `service *`、`stats`、`stats --watch`、`xray logs *`、`speedtest`、`container *` | 运行与诊断 | 日志原文、服务状态、单位和值保持真实；JSON/退出码不变 | OPS-12/13/14/20/23 历史双端证据；当前菜单无入口 |
 | 备份、恢复、更新、GeoData、卸载 | `backup *`、`update *`、`xray uninstall/recover`、`xray update`、`component update` | 维护与更新；更新状态、备份创建/恢复、repair 预览、旧版审计和 bridge 状态直达 | 恢复/卸载/更新默认 No；真实预览与回滚反馈；不自动安装更新 | 本轮真实菜单创建、验证备份；六语恢复 dry-run 后默认取消零写入；英文确认恢复共享 CLI 事务，权限 `0640`、保留 pre-restore，真实 Xray 校验通过。更新/卸载仍未验证 |
-| 语言、Rill 和帮助 | `language show/set`、`rill status`、`help` | 系统设置 → 六语；帮助从所有层可达 | 语言选择即时刷新；持久偏好沿既有安全写入；`--lang` 临时覆盖；机器输出不受影响 | F23 历史持久化证据不能代表六语/菜单质量；当前 118 个目录键全部未审校，且未代表全部 Go 人类输出 |
+| 语言、Rill 和帮助 | `language show/set`、`rill status`、`help` | 系统设置 → 六语；帮助从所有层可达 | 语言选择即时刷新；持久偏好沿既有安全写入；`--lang` 临时覆盖；机器输出不受影响 | F23 历史持久化证据不能代表六语/菜单质量；当前 124 个目录键全部未审校，且未代表全部 Go 人类输出 |
 
 ## 本轮候选：实际菜单路由与证据范围
 
