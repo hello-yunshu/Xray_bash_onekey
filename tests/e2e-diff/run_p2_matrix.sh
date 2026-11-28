@@ -35,13 +35,13 @@ PEBBLE_IMAGE="${E2E_PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:latest}"
 PEBBLE_TEST="$WORK/pebble-test"
 PEBBLE_CONFIG="$SUITE/../go-parity/acme/pebble-config.json"
 
-# A selected isolated OPS-08 run can use a TEST-NET address when external
+# Selected isolated OPS-08/OPS-30 runs can use a TEST-NET address when external
 # public-IP discovery is unavailable. Do not allow this fixture override to
-# leak into an install matrix or any other OPS row; it does not bypass the
-# product's install/config logic or the real TLS SNI probes.
+# leak into an install matrix or another OPS row; it does not bypass the
+# product's install/config logic or the OPS-08 real TLS SNI probes.
 if [[ -n "$TEST_PUBLIC_IP" ]]; then
-    [[ "$ONLY" == "OPS-08" ]] || {
-        printf '%s\n' "E2E_TEST_PUBLIC_IP is only valid with E2E_ONLY=OPS-08" >&2
+    [[ "$ONLY" == "OPS-08" || "$ONLY" == "OPS-30" ]] || {
+        printf '%s\n' "E2E_TEST_PUBLIC_IP is only valid with E2E_ONLY=OPS-08 or OPS-30" >&2
         exit 2
     }
     python3 - "$TEST_PUBLIC_IP" <<'PY' || {
