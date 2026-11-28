@@ -10,6 +10,7 @@ on:
       - 'i18n/tools/translation_backend.py'
       - 'i18n/tools/translation_glossary.py'
       - 'i18n/tools/translation_overrides.py'
+      - 'i18n/tools/translation_terms.py'
       - 'i18n/go/catalog_keys.json'
       - 'i18n/glossary/**'
       - 'i18n/overrides/go/**'

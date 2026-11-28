@@ -3307,6 +3307,7 @@ PY
 # recorded certificate facts, never a PASS.
 ops_cert_job() {
     local oid=OPS-16
+    local ops08_origin=""
     OPS_NET="e2e-$RUN_ID-$oid"
     local bdir="$EVID/$oid/bash" gdir="$EVID/$oid/go"
     mkdir -p "$bdir" "$gdir"
