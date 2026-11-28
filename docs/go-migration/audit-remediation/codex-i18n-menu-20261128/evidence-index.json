@@ -1265,6 +1265,18 @@
         "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
       ],
       "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E091",
+      "kind": "07d21463-final-product-and-docs-head-pr-checks",
+      "command": "gh pr view 182 --json headRefOid,isDraft; gh pr checks 182 --json name,state,link,workflow",
+      "result": "Draft PR #182 head 07d2146300b5bd43068d93d050c2a608708d9a19: 33 checks, 31 SUCCESS, 2 SKIPPED, 0 failures. The skipped checks are release-candidate-gate (policy) and generate-review-artifact (manual-dispatch-only). This head includes the current product candidate 2c61e8da and formal ledger/docs commit 68e7dda0. No release authorization; strict OPS remains NO_GO.",
+      "candidateCommit": "07d2146300b5bd43068d93d050c2a608708d9a19",
+      "artifacts": [
+        "evidence/final-pr-checks-07d21463.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
     }
   ],
   "latestTemporaryPtyBinary": {

@@ -161,3 +161,8 @@ PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E08
 ### 当前远端 PR 检查（E090）
 
 草稿 PR #182 的最新 head `68e7dda00f9f10bfe3eca5164baa462eb38c7437` 有 33 项检查：31 SUCCESS、2 SKIPPED、0 failures。release-candidate-gate 按策略跳过；翻译候选 artifact 生成仅由手动 dispatch 触发，PR 事件中跳过属预期。该检查快照不改变 OPS 严格账本结论，也不构成发布授权。
+
+
+### 最新候选 PR 检查（E091）
+
+在正式账本与证据更新提交 `68e7dda0` 后，PR #182 head `07d2146300b5bd43068d93d050c2a608708d9a19` 的 33 项检查全部完成：31 SUCCESS、2 SKIPPED、0 failures。跳过项为按策略跳过的 release-candidate-gate 与仅手动触发的翻译候选 artifact。产品代码候选仍为 `2c61e8da`；严格 OPS 账本仍有 3 FAIL，故这份远端 CI 成功记录不能替代功能差异签收。

@@ -25,7 +25,7 @@
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 既有首页/取消/恢复/卸载/分享 PTY 证据继续有效；E086 在本轮固定 Linux/arm64 构建的 Go 二进制上实测六语×40/80/120，证书状态文本、期限、续期状态均 18/18，且同一 OPS16 run 中实际进入状态与 schedule 菜单。E083 的缺失证书 6 语 PTY 24/24 仅作为旧候选补充，不冒称当前提交重建。仍缺 RTL shaping、Windows/SSH、Ctrl-C、临期/过期 PTY 场景 |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | E033 用户 add/remove 与 E086 证书状态/期限/续期调度均由固定历史 Bash v3.3.6（commit `0fa7052e`、install.sh blob `6b259f…`）独立交互，Go 用独立二进制；未包装调用 Go。OPS16 两端 facts/状态一致，六语 PTY 18/18。历史 Bash 六语偏好、其他主要业务仍未逐项对照 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | E089 追加 `01dd1891→2c61e8da` Git 精确影响映射、实跑 OPS16 固定 Bash 对照并刷新正式严格账本。当前为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1；OPS14/27/30 未批准或降级，OPS30 的历史契约差异仍未消除 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本更新为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E089）。最新 PR 检查 31 SUCCESS、2 SKIPPED、0 failures（E090）。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余门禁未达签收要求 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `2c61e8da` 已推至现有草稿 PR #182；对该候选的隔离 OPS16 run 绑定真实 Go 二进制和历史 Bash SHA。严格账本更新为 31 DUAL / 3 FAIL（OPS-14/27/30）/ 0 BLOCKED / 0 NOT_RUN，rc=1（E089）。最新 PR 检查 31 SUCCESS、2 SKIPPED、0 failures（E091；E090 为前一证据 head）。NO_GO 与 RELEASE_AUTHORIZED=NO 保持；剩余门禁未达签收要求 |
 
 ## 本轮继续推进（2026-11-28）
 
