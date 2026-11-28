@@ -30,7 +30,6 @@ RELAY_HOST="${E2E_RELAY_HOST:-origin.example.com}"
 RELAY_PORT="${E2E_RELAY_PORT:-443}"
 CONCURRENCY="${E2E_CONCURRENCY:-5}"
 ONLY="${E2E_ONLY:-}"
-BASH_INSTALL_SRC="/src/install.sh"
 HISTORICAL_BASH_COMMIT="0fa7052e51b9bd7e6ffb46bc86befb006034da3c"
 TEST_PUBLIC_IP="${E2E_TEST_PUBLIC_IP:-}"
 PEBBLE_IMAGE="${E2E_PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:latest}"
@@ -63,7 +62,6 @@ log() { printf '%s %s\n' "$(date +%H:%M:%S)" "$*" | tee -a "$EVID/run.log"; }
 mkdir -p "$EVID" "$WORK/seed/cert" "$WORK/secret"
 if [[ "$ONLY" == "OPS-16" ]]; then
     git -C "$ROOT" show "$HISTORICAL_BASH_COMMIT:install.sh" >"$WORK/seed/ops16-historical-install.sh" || exit 2
-    BASH_INSTALL_SRC="/seed/ops16-historical-install.sh"
 fi
 
 PIN_ARGS=()
@@ -688,7 +686,6 @@ run_bash_round() {
                 -e E2E_TRANSPORT="$transport" -e E2E_DOMAIN="$DOMAIN" -e E2E_TARGET="$TARGET"
                 -e E2E_PORT=443 -e E2E_LOCAL_IP="$LOCAL_IP" -e E2E_RELAY_HOST="$RELAY_HOST"
                 -e E2E_RELAY_PORT="$RELAY_PORT" -e E2E_PREV_OUT="/out"
-                -e E2E_INSTALL_SRC="$BASH_INSTALL_SRC"
                 -e E2E_TIMEOUT="${E2E_TIMEOUT:-900}"
                 "${NGINX_CACHE_ENVS[@]+"${NGINX_CACHE_ENVS[@]}"}"
                 "${RELEASE_CACHE_ENVS[@]+"${RELEASE_CACHE_ENVS[@]}"}"
@@ -3341,6 +3338,11 @@ ops_cert_job() {
     local bserver="e2e-$RUN_ID-$oid-bash"
     if start_server "$bserver" "$oid" bash "$bdir" "$OPS_NET"; then
         run_bash_round M4 "$OPS_NET" "$bserver" "$bdir" 1 "" tls "-1" "" 1
+        # Prepare the matching TLS fixture with the normal runner, then switch
+        # the actual interactive menu entrypoint to the pinned historical
+        # Bash implementation. The history script is independently hashed in
+        # build-manifest.json; no Go wrapper participates in this comparison.
+        docker exec "$bserver" install -m 0755 /seed/ops16-historical-install.sh /etc/idleleo/install.sh
         ops_cert_facts "$bserver" "$bdir/cert-facts.txt"
         # Exercise status, validity and read-only renewal-scheduler inspection
         # through the real /dev/tty menu; the TLS fixture is user-managed.
