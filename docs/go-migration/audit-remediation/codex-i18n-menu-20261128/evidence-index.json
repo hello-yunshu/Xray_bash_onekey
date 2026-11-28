@@ -1116,6 +1116,17 @@
         "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
       ],
       "scope": "D4"
+    },
+    {
+      "id": "E079",
+      "kind": "aba7f228-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures on aba7f228. Go CLI catalog verify also succeeded; generate-review-artifact is manual-dispatch-only, release-candidate-gate is policy-skipped. Strict OPS ledger remains NO_GO.",
+      "artifacts": [
+        "evidence/final-pr-checks-aba7f228.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "C3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {

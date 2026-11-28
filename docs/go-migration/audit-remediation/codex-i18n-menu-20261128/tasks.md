@@ -25,7 +25,7 @@
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；E068/E073 六语菜单写操作各 12/12 PTY 取消/确认；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | 15 段 Git 验证影响链覆盖候选 `01dd1891`，复用 16 个历史 matrix 源并重跑 OPS-30；严格账本 34 项，30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，生成器 rc=1（E074）。OPS-08 已双端验证；未扩张批准，四个差异项仍需处理或批准 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `01dd1891` 已推至既有草稿 PR #182；最新证据提交 `562a521f` 的检查 31 SUCCESS、2 SKIPPED（E078），含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill。`release-candidate-gate` 与仅手动触发的 `generate-review-artifact` 按事件/策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E074），未达签收门槛。 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `01dd1891` 已推至既有草稿 PR #182；最新证据提交 `aba7f228` 的检查 31 SUCCESS、2 SKIPPED（E079），含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill。`release-candidate-gate` 与仅手动触发的 `generate-review-artifact` 按事件/策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E074），未达签收门槛。 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -124,7 +124,7 @@ RELEASE_AUTHORIZED = NO
 - 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。143 条多语母语审校、菜单业务覆盖/完整连接路径及四项 OPS 差异仍未完成或批准；本轮没有降低门禁，也未合并、打 tag、发布或操作生产 VPS。
 
 
-## 当前续作（E068–E078）
+## 当前续作（E068–E079）
 
 - E068：新增维护菜单“卸载受管 Xray（保留配置）”。先读取共享 `app.Status`，状态不可读时 fail-closed；显示影响摘要后 default-No 确认，再 dispatch 到现有 `xray uninstall --keep-nginx-conf`（容器夹具附加 `--container`），没有复制卸载/回滚业务实现。Darwin/arm64 PTY，`TERM=dumb`、`NO_COLOR=1`、80 列；中文、英文、法语、波斯语、俄语、韩语各执行取消及确认，共 12 次 rc=0。取消无写入；确认移除受管程序/metadata 并保留 Xray 配置和 Nginx 片段。二进制 SHA 与逐次 transcript 见 `evidence/menu-uninstall-pty-20261129/summary.json`。
 - 卸载新增 8 个目录键，目录现有 143 条、六语均非空；全量 `reviewStatus=unreviewed`。`python3 i18n/tools/translate_go.py --check`、`go test -count=1 ./...`、`go vet ./...`、Python i18n 23 tests 与 ledger predicate 45 tests 均通过；Actions 没有把待审候选晋升到产品目录。
