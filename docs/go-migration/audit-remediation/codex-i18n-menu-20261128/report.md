@@ -106,7 +106,7 @@ OPS-30 在当前运行中真实复现了语言偏好持久化一致，但当前 
 最终结论仍为 **NO_GO**。135 条翻译仍待人工审校；菜单未覆盖全部写入/恢复/安装场景且没有完整端到端流量证据；OPS-14/16/27/30 差异未获批准。未合并主线、打 tag、发布或触碰生产 VPS。
 
 
-## 最新续作（E068–E076，2026-11-29）
+## 最新续作（E068–E078，2026-11-29）
 
 本轮增加六语菜单卸载路径：状态不可验证时 fail-closed，显示影响摘要并 default-No，确认后调用现有 Go CLI `xray uninstall --keep-nginx-conf` 业务核心；没有复制系统管理或回滚代码。六语 PTY 的取消/确认共 12/12 完成，确认后受管程序和 metadata 被移除，Xray 配置及 Nginx 片段保留。真实证据在 `evidence/menu-uninstall-pty-20261129/`，测试仅限临时隔离 sandbox。
 
@@ -125,4 +125,4 @@ Go 目录扩展到 143 个消息键，六语字段齐全，Go 格式校验通过
 
 新代码候选 `01dd1891de1cf0a332deed1d54c547cf4327c49e` 的 OPS-30 实测仍为 `DIFF`：Bash 与 Go 安装、操作均 rc=0 且语言持久偏好哈希相同，但 Go 目录/TTY 覆盖仍不足。最新正式账本绑定该候选，34 项为 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成 rc=1。没有增加批准。
 
-已认证非沙箱 Actions 可重复访问。新 151 消息 catalog 的 workflow `46168611824` 中 verify 成功，候选翻译生成 job仍运行中，因此新菜单文本仍保留为未审校来源文本；不会提前晋升自动翻译。PR #182 对代码提交 `01dd1891` 的检查为 31 SUCCESS、2 SKIPPED、0 failures；release-candidate-gate 按策略跳过。整体仍为 **NO_GO**，未合并、tag、发布或访问生产 VPS。
+已认证的非沙箱 GitHub CLI 可正常访问 Actions。本轮运行 `46168611824` 的 verify 和候选生成均成功；artifact `15272657787` 下载后含 151 个目录键及六语非空字段，候选目录校验 rc=0、全部 151 项仍为 `unreviewed`。波斯语 `cert.clear.planChanged` 抽样候选把“再次检查计划”表达为“再次监督计划”，存在语义偏差，因此整个候选仍只供人工审校，没有晋升为正式目录。候选 SHA-256 与 artifact 元数据在 `evidence/actions-go-i18n-46168611824.json`。PR #182 对最新证据提交 `562a521f` 的检查为 31 SUCCESS、2 SKIPPED、0 failures（E078）；策略跳过项不代表发布许可。整体仍为 **NO_GO**，未合并、tag、发布或访问生产 VPS。
