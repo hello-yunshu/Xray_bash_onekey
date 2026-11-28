@@ -62,8 +62,8 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.updates", cmd: "update status"},
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
-		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
 		{key: "menu.action.bridge", cmd: "bridge status"},
+		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
 	},
 	"7": {
 		{key: "menu.action.language", mode: "language"},

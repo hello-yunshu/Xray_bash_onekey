@@ -64,7 +64,7 @@ func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
 		var out, errOut bytes.Buffer
 		root := t.TempDir()
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("6\n4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("6\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 {
 			t.Fatalf("%s migration audit menu exit=%d stderr=%q", language, code, errOut.String())
