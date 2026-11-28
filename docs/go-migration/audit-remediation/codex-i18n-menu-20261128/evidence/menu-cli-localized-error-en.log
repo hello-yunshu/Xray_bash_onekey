@@ -1,0 +1,59 @@
+spawn docker run --rm -it --network none -e COLUMNS=80 -e TERM=dumb -e NO_COLOR=1 -v /private/tmp/menu-cli-errors-e2e/root:/test -v /private/tmp/xray-go-localized-errors-build/idleleo:/idleleo:ro --entrypoint bash golang:1.27.4-bookworm -c exec /idleleo --root /test --lang en
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 5
+Menu › Runtime and diagnostics
+1 View runtime status
+2 View operations summary
+3 Run health checks
+4 View traffic statistics
+5 View Xray logs
+6 View service status
+7 View Rill status
+0  Back    ?  Help    L  Change language
+Choose an action › 5
+1
+Choose a log type:
+1  Access log
+2  Error log
+0  Back
+
+Operation failed: lstat /test/var: no such file or directory
+The command ended with exit code 1.
+
+Menu › Runtime and diagnostics
+1 View runtime status
+2 View operations summary
+3 Run health checks
+4 View traffic statistics
+5 View Xray logs
+6 View service status
+7 View Rill status
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

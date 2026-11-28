@@ -664,6 +664,39 @@
         "evidence/cli-six-language-smoke-driver-failure.json"
       ],
       "scope": "D2/D4"
+    },
+    {
+      "id": "E047",
+      "kind": "latest-candidate-six-language-menu-localized-error-pty",
+      "command": "Candidate 1071196f Linux/arm64; six independent network-none Docker PTYs; COLUMNS=80; TERM=dumb; NO_COLOR=1; Runtime/Diagnostics → logs → access log in empty disposable root",
+      "result": "All six locales rendered the localized operation-failed summary, preserved `lstat /test/var: no such file or directory`, rendered the locale-specific command exit-code-1 notice, then returned to the category and exited normally. Interactive process rc=0 in all six; the dispatched logs command result was rc=1. No application files were created in the empty root. This confirms the shared dispatch path displays localized error context without hiding the underlying diagnostic or exit result.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "artifacts": [
+        "evidence/menu-cli-localized-error-zh.log",
+        "evidence/menu-cli-localized-error-en.log",
+        "evidence/menu-cli-localized-error-fr.log",
+        "evidence/menu-cli-localized-error-fa.log",
+        "evidence/menu-cli-localized-error-ru.log",
+        "evidence/menu-cli-localized-error-ko.log",
+        "evidence/menu-cli-localized-error-zh.rc",
+        "evidence/menu-cli-localized-error-en.rc",
+        "evidence/menu-cli-localized-error-fr.rc",
+        "evidence/menu-cli-localized-error-fa.rc",
+        "evidence/menu-cli-localized-error-ru.rc",
+        "evidence/menu-cli-localized-error-ko.rc",
+        "evidence/menu-cli-localized-error-six-language.json"
+      ],
+      "scope": "A3/B2/D1/D2/OPS-30"
+    },
+    {
+      "id": "E048",
+      "kind": "latest-menu-error-pty-initial-matcher-driver-failure",
+      "command": "Initial latest-candidate PTY driver waiting on translated prompt strings",
+      "result": "Driver stalled before sending the first selection; only the home menu rendered, no menu operation ran, and no state changed. The corrected driver matched the stable arrow prompt and completed all six PTYs in E047.",
+      "artifacts": [
+        "evidence/menu-cli-localized-error-driver-failure.json"
+      ],
+      "scope": "D1/D4"
     }
   ],
   "latestTemporaryPtyBinary": {

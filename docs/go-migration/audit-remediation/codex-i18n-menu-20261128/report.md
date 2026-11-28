@@ -51,7 +51,8 @@
 | 旧版安装审计 PTY | 6/6：六语空 root 真实运行只读 `bridge audit` 后正常返回/退出（审计 verdict=blocked）；法语历史 `reality-direct` 一次性夹具 PTY 真实得到 `convertible`；没有迁移或写入 |
 | 用户业务 PTY | 六语 × Linux/arm64 隔离 root：真实菜单确认新增→Xray 验证→菜单确认删除；每语两笔事务 COMMITTED，最终配置语义 SHA 与初始相同、权限 `0640`、Xray `-test` rc=0；未启动服务/客户端。无效 fixture key 的失败初测已脱敏留存，见 E029 |
 | 用户删除取消 PTY | 六语 × 80 列：实际到达风险提示并默认取消；本族风险/默认 No 文案匹配，配置未改写、无事务 journal |
-| CLI 六语输出矩阵 | 六语实际运行 help、status、show、证书状态、stats、update status、日志错误及 backup verify；错误摘要已本地化、原始 OS 诊断和退出码保留；证书/更新/备份 JSON 逐字节一致（E043–E046） |
+| 最新候选菜单错误 PTY | 六语 × 80 列从日志子菜单触发真实缺目录错误，验证本族摘要、原始 lstat 诊断、退出码提示、返回及退出（E047） |
+| CLI 六语输出矩阵 | 六语实际运行 help、status、show、证书状态、stats、update status、日志错误及 backup verify；错误摘要已本地化、原始 OS 诊断和退出码保留；证书/更新/备份 JSON 逐字节一致（E043–E046）；最新候选的日志子菜单错误路径也在六语 PTY 实测（E047–E048） |
 | 无效输入恢复 PTY | 六语 × 80 列真实输入 `99`：逐语错误文案匹配，菜单重绘后输入 `0` 正常退出，六次进程 rc=0、无配置副作用（E041） |
 | 备份与恢复菜单 | 临时 sandbox 实际创建归档并用 `backup verify` 校验；默认取消时未创建归档。六语恢复 PTY 展示 dry-run 差异后默认取消、配置 SHA 不变且无 pre-restore；英文确认恢复调用共享事务，配置恢复到归档 SHA、权限 `0640`、保留 pre-restore，真实 Xray 26.11.9 `-test` rc=0 |
 | 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，48 tests；正式 ledger/matrix/hardening acceptance 未被修改 |

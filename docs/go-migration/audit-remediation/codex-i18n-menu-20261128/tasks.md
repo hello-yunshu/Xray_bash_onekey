@@ -22,7 +22,7 @@
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；无成功真实 provider 调用，实机探测被阻断（E040） |
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过，GitHub Actions 未触发，真实 API/凭据链未跑 |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；另有六语 80 列真实无效输入→本地化错误→菜单恢复→退出 PTY（E041）；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；另有六语 80 列真实无效输入→本地化错误→菜单恢复→退出 PTY（E041）；最新候选六语日志错误菜单调用链通过（E047）；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 未完成 | 正式 ledger 仍绑定旧 codeSha，34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）；本轮未更新正式验收摘要或改变 PASS 口径 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | vet、race、build、Python、目录门禁及全量 Go 通过；首次全量测试保留一次部署时序失败。严格业务 ledger、CI 和完整签收仍缺；最新代码候选 `1071196f6f4c47083b2bde8447542fd2cdffa351` 已本地提交，未推送 |
@@ -60,7 +60,7 @@
 - `go build ./cmd/idleleo ./cmd/idleleo-recover`：rc 0。
 - `python3 -m unittest discover -s i18n/tests -p 'test_*.py'`：rc 0，14 tests。
 - `python3 i18n/tools/translate_go.py --check`：此前历史回归 rc 0，107 键、118 键和 124 键对应 E017/E027/E039；最新 126 键目录检查 rc=0，见 E045。
-- 最新 CLI 本地化续作：`go test -count=1 ./...`、`go vet ./...`、`go test -race -count=1 ./internal/cli ./internal/i18n`、双二进制 Linux/arm64 构建、定向 CLI/i18n 测试、126 键目录校验全部 rc 0；六语非 TTY CLI 实机矩阵验证错误摘要、退出码与 JSON 稳定性见 E043–E045。
+- 最新 CLI 本地化续作：`go test -count=1 ./...`、`go vet ./...`、`go test -race -count=1 ./internal/cli ./internal/i18n`、双二进制 Linux/arm64 构建、定向 CLI/i18n 测试、126 键目录校验全部 rc 0；六语非 TTY CLI 实机矩阵验证错误摘要、退出码与 JSON 稳定性见 E043–E045；最新候选另以六语 PTY 实测菜单 dispatch 的本地化错误输出与正常退出（E047）。
 - PTY：6 语×3 宽度 18/18 rc 0；用户移除操作实际到达删除风险说明并默认取消，没有触发变更；另测持久法语偏好重开生效、`--lang` 不写偏好、`NO_COLOR` 与 `TERM=dumb` 无 ANSI。
 - 历史 Bash 只读隔离 smoke：固定 blob SHA 匹配，运行 `bash -n`、`--help` 和实际历史 `menu()` 入口选择 `0` 退出；通过 `_TEST_MODE=1` 加载函数并用 gettext shim，无网络/只读文件系统。它不是历史业务变更对照。
 - ledger artifact guard：43 tests 通过，三份正式验收文件字节未变。

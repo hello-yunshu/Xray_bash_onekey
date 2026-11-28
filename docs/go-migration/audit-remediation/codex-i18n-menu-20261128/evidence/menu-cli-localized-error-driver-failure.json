@@ -1,0 +1,5 @@
+{
+  "attempt": "Initial latest-candidate menu error PTY matcher",
+  "result": "Driver matched the translated prompt string and stalled before sending the first selection; only the initial menu was rendered. The process did not reach a business action and no state changed. Corrected driver uses the stable arrow prompt; six-language success evidence is in menu-cli-localized-error-six-language.json.",
+  "scope": "D1/D2/D4"
+}
