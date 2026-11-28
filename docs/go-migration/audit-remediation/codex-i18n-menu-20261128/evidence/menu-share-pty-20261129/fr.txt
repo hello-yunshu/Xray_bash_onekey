@@ -1,0 +1,64 @@
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 1
+
+Menu › Nœuds et partage
+1 Afficher les détails du nœud
+2 Afficher les informations de connexion et de partage
+3 Inspecter le résumé de configuration
+4 Modifier un port entrant…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 2
+
+0
+
+mode=none transport=ws uuid=[UUID_REDACTED] email=[EMAIL_REDACTED] host=[TEST_HOST] port=10086
+share: [SHARE_URI_REDACTED]
+proxies:
+  - name: "idleleo-none"
+    type: vless
+    server: [TEST_HOST]
+    port: 10086
+    uuid: [UUID_REDACTED]
+    network: ws
+    udp: true
+    ws-opts:
+      path: /ray
+
+Menu › Nœuds et partage
+1 Afficher les détails du nœud
+2 Afficher les informations de connexion et de partage
+0
+3 Inspecter le résumé de configuration
+4 Modifier un port entrant…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

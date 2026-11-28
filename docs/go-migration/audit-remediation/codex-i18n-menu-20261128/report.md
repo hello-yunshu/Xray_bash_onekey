@@ -106,7 +106,7 @@ OPS-30 在当前运行中真实复现了语言偏好持久化一致，但当前 
 最终结论仍为 **NO_GO**。135 条翻译仍待人工审校；菜单未覆盖全部写入/恢复/安装场景且没有完整端到端流量证据；OPS-14/16/27/30 差异未获批准。未合并主线、打 tag、发布或触碰生产 VPS。
 
 
-## 最新续作（E068–E079，2026-11-29）
+## 最新续作（E068–E085，2026-11-29）
 
 本轮增加六语菜单卸载路径：状态不可验证时 fail-closed，显示影响摘要并 default-No，确认后调用现有 Go CLI `xray uninstall --keep-nginx-conf` 业务核心；没有复制系统管理或回滚代码。六语 PTY 的取消/确认共 12/12 完成，确认后受管程序和 metadata 被移除，Xray 配置及 Nginx 片段保留。真实证据在 `evidence/menu-uninstall-pty-20261129/`，测试仅限临时隔离 sandbox。
 
@@ -126,3 +126,17 @@ Go 目录扩展到 143 个消息键，六语字段齐全，Go 格式校验通过
 新代码候选 `01dd1891de1cf0a332deed1d54c547cf4327c49e` 的 OPS-30 实测仍为 `DIFF`：Bash 与 Go 安装、操作均 rc=0 且语言持久偏好哈希相同，但 Go 目录/TTY 覆盖仍不足。最新正式账本绑定该候选，34 项为 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成 rc=1。没有增加批准。
 
 已认证的非沙箱 GitHub CLI 可正常访问 Actions。本轮运行 `46168611824` 的 verify 和候选生成均成功；artifact `15272657787` 下载后含 151 个目录键及六语非空字段，候选目录校验 rc=0、全部 151 项仍为 `unreviewed`。波斯语 `cert.clear.planChanged` 抽样候选把“再次检查计划”表达为“再次监督计划”，存在语义偏差，因此整个候选仍只供人工审校，没有晋升为正式目录。候选 SHA-256 与 artifact 元数据在 `evidence/actions-go-i18n-46168611824.json`。PR #182 对随后文档提交 `aba7f228` 的检查为 31 SUCCESS、2 SKIPPED、0 failures（E079）；Go catalog verify 通过。`generate-review-artifact` 仅手动触发，`release-candidate-gate` 按策略跳过，这两项不代表发布许可。整体仍为 **NO_GO**，未合并、tag、发布或访问生产 VPS。
+
+
+### 后续只读实测与译文预检（E080–E081）
+
+用临时隔离配置对六语分享菜单进行实际 PTY 操作，各语输出 URI 的哈希与直接调用共享 Go CLI 核心一致，配置文件树哈希未变化；原始 URI、UUID 和邮箱均未进入归档转录。该测试不代表真实公网连接。对新证书清理候选所作的模型辅助语义预检发现 fa/ru/ko 文案需要人工/native speaker 修订，建议仅存于审阅记录；正式 catalog 没有晋升候选，所有 151 条仍标为 `unreviewed`。
+
+PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E082），包括 Go catalog verify；手动 artifact job 与 release gate 的跳过不代表签收批准。
+
+
+### 证书状态菜单补齐（E083–E084）
+
+已把共享 `xray cert status --json` 的只读事实整理为本地化证书状态视图，展示证书状态、密钥存在、X.509 起止时间、已过/剩余天数、续期窗口，以及调度器/任务/定时器/上次运行/告警。实际 PTY 六语在有效/缺失 fixture 与 40/80/120 列共 24/24，通过并保持临时文件树不变；单测覆盖临期和过期，且把 `720h` 的续期窗口显示为本地化 30 天。另增续期结果与成功状态的六语本地化键。全量 Go tests、vet、Python i18n 23 项和 173 键目录检查通过。模型辅助文案预检没有发现安全语义反转，但不是母语审校；所有 173 个条目继续保持 `unreviewed`。这个视图不运行 ACME 或 systemd 写操作。OPS-16 仍要按固定历史 Bash 的实际契约重跑；不因本地 PTY 通过先行改 ledger。
+
+模型辅助预检和候选译文限制记录在 `evidence/certificate-status-translation-preflight.json`（E085）；不作为发布/签收批准。

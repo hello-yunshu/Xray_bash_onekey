@@ -13,16 +13,16 @@
 | S0-2 | 阅读任务包、两份专项审计和旧任务书 | 完成 | 附件解压于 `/tmp/xray-goal-20261128`；探针结论 E004–E005 |
 | S0-3 | 用户目标→CLI→菜单→机器字段覆盖表 | 完成（仅映射） | `coverage.md`；未映射到菜单不等于已交付 |
 | S0-4 | 修改前 Go 首页 PTY 缺陷基线 | 完成 | 后补固定基线 `cda24fb` 与当前候选同机 Darwin/arm64、80列、TERM=dumb、NO_COLOR PTY 配对；基线英文单行 4 项，当前六语实测；E024 |
-| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 151 个目录键覆盖 6 语；完整性/格式/UTF-8/控制符校验通过。未覆盖全部 Go 人类输出；151 项均标 `unreviewed`，尚无母语者审校 |
+| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 173 个目录键覆盖 6 语；完整性/格式/UTF-8/控制符校验通过。未覆盖全部 Go 人类输出；173 项均标 `unreviewed`，尚无母语者审校 |
 | A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×40/80/120 三宽度 prompt-synchronized PTY，另有本轮 E059 修复后重跑 18/18 并测量终端显示列；纯文本、状态夹具与宽度单测通过；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
 | B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
-| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 既有用户/恢复/端口/证书状态/备份路径持续保留；E068 新增六语卸载取消/确认；E073 新增六语受管证书清理预览/取消/确认，保留第三方文件并复用共享 CLI/deploy 核心，计划摘要绑定确认。仍缺端口完整 HTTP 数据路径、证书签发/续期/期限/外部 canary、更新业务、服务失败回滚等代表性验证 |
+| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 既有用户/恢复/端口/证书状态路径；E068 六语卸载取消/确认；E073 六语受管证书清理预览/确认并绑定计划摘要；E080 六语分享读路径对照 CLI 核心且临时配置只读；E083 证书状态/期限/自动续期摘要 PTY 24/24、无写入。仍缺完整端口 HTTP 数据路径、证书签发/续期/外部 canary、更新业务、服务失败回滚等代表性验证。 |
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；E055 曾遇 quota，E061 的 GitHub Actions secret-backed provider 后续成功生成候选和 cache，但结果均未审校/晋升。
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
-| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | `Go CLI catalog` 已在非沙箱认证 CLI 手动运行；新 151 键候选 E077 已下载并通过 Go 目录校验，六语字段完整，但 151 项仍为 `unreviewed`；波斯语新错误文案发现一个需人工语义复核的措辞。候选未晋升，母语审校未完成。 |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；E068/E073 六语菜单写操作各 12/12 PTY 取消/确认；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | `Go CLI catalog` 已在非沙箱认证 CLI 手动运行；E077 的 151 键候选已下载通过目录检查但未晋升。当前正式目录已扩至 173 条，E083–E085 新增文案均保持 `unreviewed`；需触发新 Actions 候选并完成母语审校。 |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 首页 PTY 均退出码 0，含用户移除默认取消；E068/E073 六语菜单写操作各 12/12 PTY 取消/确认，E080 六语 share 读路径 6/6 与共享 CLI 核心相同且树哈希不变；E083 证书状态菜单 24/24（六语×40/80/120 有效证书 + 六语缺失证书）读前/读后哈希一致；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | 15 段 Git 验证影响链覆盖候选 `01dd1891`，复用 16 个历史 matrix 源并重跑 OPS-30；严格账本 34 项，30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，生成器 rc=1（E074）。OPS-08 已双端验证；未扩张批准，四个差异项仍需处理或批准 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 代码候选 `01dd1891` 已推至既有草稿 PR #182；最新证据提交 `aba7f228` 的检查 31 SUCCESS、2 SKIPPED（E079），含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill。`release-candidate-gate` 与仅手动触发的 `generate-review-artifact` 按事件/策略跳过。严格 OPS 账本仍为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E074），未达签收门槛。 |
@@ -71,7 +71,7 @@
 
 ## 强制缺口与结论
 
-1. 六语目录目前有 151 个静态键，但仍不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校。旧 Actions 候选有命令标识被翻译的问题，不予晋升；新 151 键 Actions 候选 E077 已生成并通过结构检查，但所有条目仍未审校且未晋升，不能解除 OPS-30。
+1. 六语目录目前有 173 个静态键，但仍不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校。旧 Actions 候选有命令标识被翻译的问题，不予晋升；E077 的 151 键 Actions 候选已生成并通过结构检查，但正式目录当前为 173 键，仍未完成新候选生成和人工审校，不能解除 OPS-30。
 2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；端口修改已 COMMITTED、配置校验通过，客户端在改后端口认证成功，但 loopback 和内部容器 HTTP 转发均被 Xray finalrule 阻止（E050–E051），因此未证明完整请求转发；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启或外部客户端连通性。菜单已有证书状态、stats、日志、service status、Guard 等只读入口；`xray generate/relay/config edit`、证书签发/续期及高级流程仍缺菜单向导/真实运行证据；清理和卸载已由菜单实跑；更新业务结果仍未执行。
 3. 手动 Actions 与 PR checks 已在 E061 实际运行；翻译候选保持未审核，原 PR workflow 的 F09/F10/F19、证据卫生和 ANSI 扫描错误已在本地定向修正，新的远端 CI 待提交触发。
 4. 当前正式账本绑定 `01dd1891`：34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，严格生成 rc=1（E074）。OPS-08 已在当前影响链通过双端握手；OPS-30 当前候选仍为 DIFF，无差异批准；OPS-14/16/27 需外部明确处理/批准。历史门禁状态保留在 E060–E066，不作为当前 ledger。
@@ -124,7 +124,7 @@ RELEASE_AUTHORIZED = NO
 - 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。143 条多语母语审校、菜单业务覆盖/完整连接路径及四项 OPS 差异仍未完成或批准；本轮没有降低门禁，也未合并、打 tag、发布或操作生产 VPS。
 
 
-## 当前续作（E068–E079）
+## 当前续作（E068–E085）
 
 - E068：新增维护菜单“卸载受管 Xray（保留配置）”。先读取共享 `app.Status`，状态不可读时 fail-closed；显示影响摘要后 default-No 确认，再 dispatch 到现有 `xray uninstall --keep-nginx-conf`（容器夹具附加 `--container`），没有复制卸载/回滚业务实现。Darwin/arm64 PTY，`TERM=dumb`、`NO_COLOR=1`、80 列；中文、英文、法语、波斯语、俄语、韩语各执行取消及确认，共 12 次 rc=0。取消无写入；确认移除受管程序/metadata 并保留 Xray 配置和 Nginx 片段。二进制 SHA 与逐次 transcript 见 `evidence/menu-uninstall-pty-20261129/summary.json`。
 - 卸载新增 8 个目录键，目录现有 143 条、六语均非空；全量 `reviewStatus=unreviewed`。`python3 i18n/tools/translate_go.py --check`、`go test -count=1 ./...`、`go vet ./...`、Python i18n 23 tests 与 ledger predicate 45 tests 均通过；Actions 没有把待审候选晋升到产品目录。
@@ -136,3 +136,12 @@ RELEASE_AUTHORIZED = NO
 
 - E071：代码提交 `a6f5c742` 的 PR #182 检查快照 31 SUCCESS、2 SKIPPED。E072：文档/证据提交 `c650d390` 检查同样为 31 SUCCESS、2 SKIPPED、0 failures。E076：代码提交 `01dd1891` 检查 31 SUCCESS、2 SKIPPED。E078：证据提交 `562a521f` 检查 31 SUCCESS、2 SKIPPED、0 failures；`release-candidate-gate` 与手动触发专用的 `generate-review-artifact` 按策略/事件跳过，不能视为发布许可。完成 CI 不能覆盖严格 OPS 账本 FAIL。
 - 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。本轮未合并、打 tag、发布或操作生产 VPS。
+
+- E080：Go/Darwin arm64 分享菜单在一次性测试配置中六语实跑 6/6，80 列、`TERM=dumb`、`NO_COLOR=1`。每语生成的 VLESS URI SHA-256 与直接 `xray share --json` 一致，配置根目录文件树前后 SHA 一致。转录中的 UUID、邮箱与 URI 已脱敏；证据卫生 0 findings。该证据只覆盖临时配置读取，不证明外部连接或真实 root。
+- E081：对 E077 八条新证书清理译文作非母语模型语义预检，发现波斯语“复核计划”词义偏差、俄语数量表达不自然、韩语数字助词错误及波斯语活动引用术语不一致。建议见 `evidence/actions-go-i18n-candidate-review.json`；这不构成母语审校，产品目录仍全部 `unreviewed`，没有晋升自动译文。
+
+- E082：evidence/docs head `e901d756` 的 PR 检查 31 SUCCESS、2 SKIPPED、0 failures。跳过项为按策略门禁和仅手动触发的 artifact 生成；不改变 OPS FAIL 或 NO_GO。
+
+- E083：将既有 `xray cert status --json` 包装为本地化菜单状态摘要，菜单只消费共享 CLI/deploy 状态对象，不复制证书解析或调度逻辑。实际 PTY 六语共 24/24：有效证书在每语 40/80/120 列，缺失证书在每语 80 列；测试目录树未变化。六语单测还覆盖 renewal-due 与 expired；未执行签发、续期、服务重启或 ACME 网络调用。
+- E084：代码后全量 `go test -count=1 ./...` rc=0、`go vet ./...` rc=0、Python i18n 23 tests rc=0、Go catalog check rc=0（173 keys）。日志与 rc 在 `evidence/cert-status-validation-20261129/`。
+- E085：证书状态 13 条新译文经过模型辅助语义预检，波斯语/法语/俄语/韩语没有发现安全含义反转；俄语“未记录”和续期窗口单位已调整。所有 173 个键仍 `unreviewed`，这不是母语审校或 RTL shaping 证明。详情见 `evidence/certificate-status-translation-preflight.json`。

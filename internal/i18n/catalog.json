@@ -2115,6 +2115,314 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "62ecad5e618238ca1fbd2713f0be5d2ced41e2f2830dcaf1954bdbd8cad1fb22"
+    },
+    "menu.certStatus.durationDays": {
+      "source": "%d days",
+      "context": "Go CLI message and menu: menu.certStatus.durationDays",
+      "sourceHash": "5a38299e194ff5318e9c3a5cae444f4fd8f0c5c25c3c3434966f15f7b5ca9431",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "%d 天",
+        "en": "%d days",
+        "fr": "%d jours",
+        "fa": "%d روز",
+        "ru": "%d дн.",
+        "ko": "%d일"
+      }
+    },
+    "menu.certStatus.durationHours": {
+      "source": "%d hours",
+      "context": "Go CLI message and menu: menu.certStatus.durationHours",
+      "sourceHash": "56c26d71b7b365890be41ae872d56648819e3158053f8d1f6092e55f03a1f7cf",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "%d 小时",
+        "en": "%d hours",
+        "fr": "%d heures",
+        "fa": "%d ساعت",
+        "ru": "%d ч",
+        "ko": "%d시간"
+      }
+    },
+    "menu.certStatus.durationMinutes": {
+      "source": "%d minutes",
+      "context": "Go CLI message and menu: menu.certStatus.durationMinutes",
+      "sourceHash": "76627ad6f6eaef585af2199c0bcf2c2c1a29f75ea7a59cf81693b91262d08b42",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "%d 分钟",
+        "en": "%d minutes",
+        "fr": "%d minutes",
+        "fa": "%d دقیقه",
+        "ru": "%d мин",
+        "ko": "%d분"
+      }
+    },
+    "menu.certStatus.no": {
+      "source": "no",
+      "context": "Go CLI message and menu: menu.certStatus.no",
+      "sourceHash": "2c54aec1d52fe4f925539103d13bbf3cc893990dc60171e1d410c65bdded0f41",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "否",
+        "en": "no",
+        "fr": "non",
+        "fa": "خیر",
+        "ru": "нет",
+        "ko": "아니요"
+      }
+    },
+    "menu.certStatus.notRecorded": {
+      "source": "not recorded",
+      "context": "Go CLI message and menu: menu.certStatus.notRecorded",
+      "sourceHash": "ba546b64ba1e16a59a3b0c763b06ec8b9e93664c19c0567dc5b4a7452e7ba5a1",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "未记录",
+        "en": "not recorded",
+        "fr": "non renseigné",
+        "fa": "ثبت نشده",
+        "ru": "не указано",
+        "ko": "기록되지 않음"
+      }
+    },
+    "menu.certStatus.renewalLine": {
+      "source": "Automatic renewal: scheduler %s; task %s; timer %s; last run %s; result %s; alert %s",
+      "context": "Go CLI message and menu: menu.certStatus.renewalLine",
+      "sourceHash": "0b9663aacedae79907c7659b959807b3e84744961260d6db4fd50a90cc88795c",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "自动续期：计划任务 %s；证书任务 %s；定时器 %s；上次运行 %s；结果 %s；告警 %s",
+        "en": "Automatic renewal: scheduler %s; task %s; timer %s; last run %s; result %s; alert %s",
+        "fr": "Renouvellement automatique : planificateur %s ; tâche %s ; minuteur %s ; dernière exécution %s ; résultat %s ; alerte %s",
+        "fa": "تمدید خودکار: زمان‌بند %s؛ وظیفه %s؛ تایمر %s؛ آخرین اجرا %s؛ نتیجه %s؛ هشدار %s",
+        "ru": "Автопродление: планировщик %s; задача %s; таймер %s; последний запуск %s; результат %s; оповещение %s",
+        "ko": "자동 갱신: 스케줄러 %s; 작업 %s; 타이머 %s; 마지막 실행 %s; 결과 %s; 알림 %s"
+      }
+    },
+    "menu.certStatus.state.due": {
+      "source": "renewal due",
+      "context": "Go CLI message and menu: menu.certStatus.state.due",
+      "sourceHash": "d891ac27d27e2b6c907109ccf13e039d70bf6b2ece973045cf62161714e04123",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "需要续期",
+        "en": "renewal due",
+        "fr": "renouvellement nécessaire",
+        "fa": "نیازمند تمدید",
+        "ru": "требуется продление",
+        "ko": "갱신 필요"
+      }
+    },
+    "menu.certStatus.state.expired": {
+      "source": "expired",
+      "context": "Go CLI message and menu: menu.certStatus.state.expired",
+      "sourceHash": "7240f0874bf7d1c793bad4083959997b4364983c93832fde9139c4ea90997618",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "已过期",
+        "en": "expired",
+        "fr": "expiré",
+        "fa": "منقضی‌شده",
+        "ru": "истёк",
+        "ko": "만료됨"
+      }
+    },
+    "menu.certStatus.state.missing": {
+      "source": "missing",
+      "context": "Go CLI message and menu: menu.certStatus.state.missing",
+      "sourceHash": "eb0c0cd354b80013f712c426918d52f63eddfa5f419e13b7cdf6ec0742bd2dd5",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "缺失",
+        "en": "missing",
+        "fr": "absent",
+        "fa": "یافت نشد",
+        "ru": "отсутствует",
+        "ko": "없음"
+      }
+    },
+    "menu.certStatus.state.userManaged": {
+      "source": "managed outside Idleleo",
+      "context": "Go CLI message and menu: menu.certStatus.state.userManaged",
+      "sourceHash": "31ab81ce9a84f840d0552eb9fe00e9b2defa803eddcb8727648f236c2ef1d399",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "由 Idleleo 以外的方式管理",
+        "en": "managed outside Idleleo",
+        "fr": "géré en dehors d’Idleleo",
+        "fa": "خارج از Idleleo مدیریت می‌شود",
+        "ru": "управляется вне Idleleo",
+        "ko": "Idleleo 외부에서 관리됨"
+      }
+    },
+    "menu.certStatus.state.valid": {
+      "source": "valid",
+      "context": "Go CLI message and menu: menu.certStatus.state.valid",
+      "sourceHash": "e8e4eb999246be6b5aa762dadda421978d57570052b0b1d383adb646cc56669c",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "有效",
+        "en": "valid",
+        "fr": "valide",
+        "fa": "معتبر",
+        "ru": "действителен",
+        "ko": "유효함"
+      }
+    },
+    "menu.certStatus.statusLine": {
+      "source": "Certificate: %s; private key present: %s",
+      "context": "Go CLI message and menu: menu.certStatus.statusLine",
+      "sourceHash": "7a4d276dcebd7a3d9ddac858c154605d3349b845240e8223d01af76204cf1e11",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "证书状态：%s；私钥存在：%s",
+        "en": "Certificate: %s; private key present: %s",
+        "fr": "Certificat : %s ; clé privée présente : %s",
+        "fa": "وضعیت گواهی‌نامه: %s؛ کلید خصوصی موجود است: %s",
+        "ru": "Сертификат: %s; закрытый ключ присутствует: %s",
+        "ko": "인증서 상태: %s; 개인 키 있음: %s"
+      }
+    },
+    "menu.certStatus.timerInstalled": {
+      "source": "installed",
+      "context": "Go CLI message and menu: menu.certStatus.timerInstalled",
+      "sourceHash": "a52fa2220bf36505f610331aba6f2a82e0440ec1a87f8df1e307c9893d0c42d4",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "已安装",
+        "en": "installed",
+        "fr": "installé",
+        "fa": "نصب‌شده",
+        "ru": "установлен",
+        "ko": "설치됨"
+      }
+    },
+    "menu.certStatus.timerNotInstalled": {
+      "source": "not installed",
+      "context": "Go CLI message and menu: menu.certStatus.timerNotInstalled",
+      "sourceHash": "a9ca8fc64b9811739aea21af9bb7547831d771872f648498186dd15a6f2ff0fe",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "未安装",
+        "en": "not installed",
+        "fr": "non installé",
+        "fa": "نصب‌نشده",
+        "ru": "не установлен",
+        "ko": "설치되지 않음"
+      }
+    },
+    "menu.certStatus.validityLine": {
+      "source": "Validity: %s to %s; %d days elapsed, %d days remaining; renewal opens at %s; renewal window: %s",
+      "context": "Go CLI message and menu: menu.certStatus.validityLine",
+      "sourceHash": "eac1ca861651597fa540e689f3d8db138b363fa45f27c027741532c9b7b4a3a5",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "有效期：%s 至 %s；已过 %d 天，剩余 %d 天；续期窗口从 %s 开始；续期窗口时长：%s",
+        "en": "Validity: %s to %s; %d days elapsed, %d days remaining; renewal opens at %s; renewal window: %s",
+        "fr": "Validité : du %s au %s ; %d jours écoulés, %d jours restants ; renouvellement possible à partir du %s ; fenêtre de renouvellement : %s",
+        "fa": "اعتبار: از %s تا %s؛ %d روز گذشته، %d روز باقی‌مانده؛ تمدید از %s آغاز می‌شود؛ بازهٔ تمدید: %s",
+        "ru": "Срок действия: с %s по %s; прошло: %d дн.; осталось: %d дн.; продление доступно с %s; окно продления: %s",
+        "ko": "유효기간: %s부터 %s까지; %d일 경과, %d일 남음; %s부터 갱신 가능; 갱신 가능 기간: %s"
+      }
+    },
+    "menu.certStatus.yes": {
+      "source": "yes",
+      "context": "Go CLI message and menu: menu.certStatus.yes",
+      "sourceHash": "23dd36a7e5fdb96b647e6a316891b674bb2cb248fef28aa7b8feac9d047739f0",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "是",
+        "en": "yes",
+        "fr": "oui",
+        "fa": "بله",
+        "ru": "да",
+        "ko": "예"
+      }
+    },
+    "menu.certStatus.timerActive": {
+      "source": "active",
+      "context": "Go CLI message and menu: menu.certStatus.timerActive",
+      "sourceHash": "63623723dc4d1f0a07802fd66549f2053adfca9bc30c4a3191abeb595ec6b5f9",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "运行中",
+        "en": "active",
+        "fr": "actif",
+        "fa": "فعال",
+        "ru": "активен",
+        "ko": "활성"
+      }
+    },
+    "menu.certStatus.timerInactive": {
+      "source": "inactive",
+      "context": "Go CLI message and menu: menu.certStatus.timerInactive",
+      "sourceHash": "ff4f6c94f0c2d11da9c9a3ba33a5cd39e8ad820e2b76e64ff1fff87e33cb8041",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "未运行",
+        "en": "inactive",
+        "fr": "inactif",
+        "fa": "غیرفعال",
+        "ru": "неактивен",
+        "ko": "비활성"
+      }
+    },
+    "menu.certStatus.timerFailed": {
+      "source": "failed",
+      "context": "Go CLI message and menu: menu.certStatus.timerFailed",
+      "sourceHash": "f0b7ad325f4d898a0eda9905edca792612a20a6be64882db0f28ccdc50cb91c8",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "失败",
+        "en": "failed",
+        "fr": "en échec",
+        "fa": "ناموفق",
+        "ru": "ошибка",
+        "ko": "실패"
+      }
+    },
+    "menu.certStatus.resultOK": {
+      "source": "successful",
+      "context": "Go CLI message and menu: menu.certStatus.resultOK",
+      "sourceHash": "ff6a1369f0134fc31b6932f1aef3641741cb333ce3b29c65e45fbf0a25467031",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "成功",
+        "en": "successful",
+        "fr": "réussi",
+        "fa": "موفق",
+        "ru": "успешно",
+        "ko": "성공"
+      }
+    },
+    "menu.certStatus.resultFailed": {
+      "source": "failed",
+      "context": "Go CLI message and menu: menu.certStatus.resultFailed",
+      "sourceHash": "94052d949d328bf29988caaf4ffbe4544d100bbac481597f190af54cf333010c",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "失败",
+        "en": "failed",
+        "fr": "échec",
+        "fa": "ناموفق",
+        "ru": "ошибка",
+        "ko": "실패"
+      }
+    },
+    "menu.certStatus.resultSkipped": {
+      "source": "skipped",
+      "context": "Go CLI message and menu: menu.certStatus.resultSkipped",
+      "sourceHash": "c4c6c5dde2f0c6baa7966a411cc75557ab0375688e8c4ce825ab51626ae67eda",
+      "reviewStatus": "unreviewed",
+      "translations": {
+        "zh": "已跳过",
+        "en": "skipped",
+        "fr": "ignoré",
+        "fa": "ردشده",
+        "ru": "пропущено",
+        "ko": "건너뜀"
+      }
     }
   }
 }

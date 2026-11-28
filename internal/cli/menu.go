@@ -11,6 +11,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
@@ -50,7 +51,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.balance", cmd: "xray balance list", mode: "balance"},
 	},
 	"4": {
-		{key: "menu.action.certs", cmd: "xray cert status"},
+		{key: "menu.action.certs", cmd: "xray cert status", mode: "cert-status"},
 		{key: "menu.action.schedule", cmd: "schedule status"},
 		{key: "menu.action.certCleanup", cmd: "xray cert clear", mode: "cert-cleanup"},
 	},
@@ -175,6 +176,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuCertCleanup(ctx, scanner, opts, cfg)
 			continue
 		}
+		if selected.mode == "cert-status" {
+			menuCertStatus(ctx, opts, cfg)
+			continue
+		}
 		if selected.mode == "change-port" {
 			if args, ok := menuChangePort(ctx, scanner, opts, cfg); ok {
 				fmt.Fprintln(opts.Out)
@@ -197,6 +202,108 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
 	}
+}
+
+// menuCertStatus renders the shared certificate/scheduler status JSON as
+// localized menu copy. It is read-only and leaves CLI machine output unchanged.
+func menuCertStatus(ctx context.Context, opts Options, cfg config) {
+	var raw bytes.Buffer
+	readOpts := opts
+	readOpts.Out, readOpts.Err = &raw, &bytes.Buffer{}
+	readCfg := cfg
+	readCfg.json = true
+	if code := dispatch(ctx, readOpts, readCfg, "xray", []string{"cert", "status", "--json"}); code != 0 {
+		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
+		return
+	}
+	var status certStatusReport
+	if err := json.Unmarshal(raw.Bytes(), &status); err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return
+	}
+	inspection := status.Certificate
+	stateKey := "menu.certStatus.state.valid"
+	switch {
+	case inspection.Missing:
+		stateKey = "menu.certStatus.state.missing"
+	case inspection.Expired:
+		stateKey = "menu.certStatus.state.expired"
+	case inspection.UserManaged:
+		stateKey = "menu.certStatus.state.userManaged"
+	case inspection.Due:
+		stateKey = "menu.certStatus.state.due"
+	}
+	yesNo := func(value bool) string {
+		if value {
+			return i18n.T(cfg.lang, "menu.certStatus.yes")
+		}
+		return i18n.T(cfg.lang, "menu.certStatus.no")
+	}
+	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.statusLine"),
+		i18n.T(cfg.lang, stateKey), yesNo(status.KeyPresent)), terminalColumns(opts))
+	if !inspection.Missing {
+		notBefore, notAfter, renewAt := inspection.NotBefore, inspection.NotAfter, inspection.RenewAt
+		if notBefore == "" {
+			notBefore = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+		}
+		if notAfter == "" {
+			notAfter = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+		}
+		if renewAt == "" {
+			renewAt = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+		}
+		window := i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+		if duration, err := time.ParseDuration(inspection.RenewBefore); err == nil && duration > 0 {
+			key, count := "menu.certStatus.durationMinutes", int(duration/time.Minute)
+			switch {
+			case duration%(24*time.Hour) == 0:
+				key, count = "menu.certStatus.durationDays", int(duration/(24*time.Hour))
+			case duration%time.Hour == 0:
+				key, count = "menu.certStatus.durationHours", int(duration/time.Hour)
+			}
+			window = fmt.Sprintf(i18n.T(cfg.lang, key), count)
+		}
+		writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.validityLine"),
+			notBefore, notAfter, inspection.ElapsedDays, inspection.RemainingDays,
+			renewAt, window), terminalColumns(opts))
+	}
+	renewal := status.Renewal
+	timer := renewal.Timer
+	if timer == "" {
+		timer = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+	} else if timer == "not-installed" {
+		timer = i18n.T(cfg.lang, "menu.certStatus.timerNotInstalled")
+	} else if timer == "installed" {
+		timer = i18n.T(cfg.lang, "menu.certStatus.timerInstalled")
+	} else {
+		switch strings.ToLower(timer) {
+		case "active":
+			timer = i18n.T(cfg.lang, "menu.certStatus.timerActive")
+		case "inactive":
+			timer = i18n.T(cfg.lang, "menu.certStatus.timerInactive")
+		case "failed":
+			timer = i18n.T(cfg.lang, "menu.certStatus.timerFailed")
+		}
+	}
+	lastRun, lastResult := renewal.LastRun, renewal.LastResult
+	if lastRun == "" {
+		lastRun = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+	}
+	if lastResult == "" {
+		lastResult = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
+	} else {
+		switch strings.ToLower(lastResult) {
+		case "ok", "success":
+			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultOK")
+		case "failed", "failure":
+			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultFailed")
+		case "skipped":
+			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultSkipped")
+		}
+	}
+	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.renewalLine"),
+		yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
+		stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)), terminalColumns(opts))
 }
 
 // menuCertCleanup previews through the CLI, then requires an explicit default-No

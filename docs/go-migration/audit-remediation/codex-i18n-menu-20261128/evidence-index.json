@@ -1127,6 +1127,81 @@
         "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
       ],
       "scope": "C3/D4"
+    },
+    {
+      "id": "E080",
+      "kind": "six-locale-menu-share-pty",
+      "command": "Darwin/arm64 PTY: menu 1 → share action 2 → back → exit; compare URI with direct xray share --json on an identical temporary root",
+      "result": "6/6 locales passed. Localized category/action observed; per-locale share URI SHA-256 matches the shared CLI core; temporary root file-tree hash is unchanged. Transcript credential values redacted. Evidence hygiene reported 0 findings in 7 files. This verifies a read-only isolated fixture only, not external connectivity or production configuration.",
+      "artifacts": [
+        "evidence/menu-share-pty-20261129/summary.json",
+        "evidence/menu-share-pty-20261129/zh.txt",
+        "evidence/menu-share-pty-20261129/en.txt",
+        "evidence/menu-share-pty-20261129/fr.txt",
+        "evidence/menu-share-pty-20261129/fa.txt",
+        "evidence/menu-share-pty-20261129/ru.txt",
+        "evidence/menu-share-pty-20261129/ko.txt",
+        "evidence/menu-share-pty-20261129/evidence-hygiene.log",
+        "evidence/menu-share-pty-20261129/evidence-hygiene.rc"
+      ],
+      "scope": "B3/D1/D2"
+    },
+    {
+      "id": "E081",
+      "kind": "non-native-semantic-preflight-i18n-candidate",
+      "command": "Independent model-assisted review of the eight new certificate-cleanup keys in the downloaded Actions candidate",
+      "result": "Found Persian wording for “review the plan” that means supervise/monitor, awkward Russian plural/order, Korean particle mismatch, and Persian active-reference/ZWNJ terminology concerns. Candidate suggestions are advisory only. Native-speaker review remains required; no entry changed to reviewed or was promoted.",
+      "artifacts": [
+        "evidence/actions-go-i18n-candidate-review.json"
+      ],
+      "scope": "A1/C2"
+    },
+    {
+      "id": "E082",
+      "kind": "e901d756-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures on e901d756. Go CLI catalog verify succeeded; generate-review-artifact is manual-only, release-candidate-gate is policy-skipped. Strict OPS ledger remains NO_GO.",
+      "artifacts": [
+        "evidence/final-pr-checks-e901d756.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E083",
+      "kind": "six-locale-certificate-status-menu",
+      "command": "Darwin/arm64 PTY; menu category 4 → certificate status; compare displayed state with xray cert status --json",
+      "result": "24/24 PTY runs passed across zh/en/fr/fa/ru/ko. Valid fixture exercised 40/80/120 columns in every locale; missing-certificate fixture exercised every locale at 80 columns. Localized state/key/expiry/renewal fields and humanized 30-day window matched the read-only CLI JSON core; temp-root file-tree hashes stayed unchanged. Unit tests additionally cover due and expired states. Evidence hygiene 0 findings in 27 files. No issuance/renewal or scheduler mutation.",
+      "artifacts": [
+        "evidence/cert-status-pty-20261129/summary.json",
+        "evidence/cert-status-pty-20261129/evidence-hygiene.log",
+        "evidence/cert-status-pty-20261129/evidence-hygiene.rc"
+      ],
+      "scope": "A1/A2/B3/C2/D1"
+    },
+    {
+      "id": "E084",
+      "kind": "certificate-status-follow-up-validation",
+      "command": "go test -count=1 ./...; go vet ./...; python3 -m unittest discover -s i18n/tests -p test_*.py; python3 i18n/tools/translate_go.py --check",
+      "result": "Full Go tests rc=0, go vet rc=0, Python i18n 23 tests rc=0, Go catalog check rc=0 with 173 message keys. Logs and return codes are saved; all 173 catalog entries remain unreviewed.",
+      "artifacts": [
+        "evidence/cert-status-validation-20261129/summary.json",
+        "evidence/cert-status-validation-20261129/go-test-all.log",
+        "evidence/cert-status-validation-20261129/go-vet.log",
+        "evidence/cert-status-validation-20261129/python-i18n.log",
+        "evidence/cert-status-validation-20261129/go-catalog-check.log"
+      ],
+      "scope": "C1/C2/D4"
+    },
+    {
+      "id": "E085",
+      "kind": "model-assisted-certificate-status-copy-preflight",
+      "command": "Read-only review of the 13 new certificate status menu messages in internal/i18n/catalog.json",
+      "result": "No obvious safety-semantic reversal found in fa/fr/ru/ko; Russian not-recorded wording changed to не указано; renewal-window wording was made explicit and the 720h policy window is now displayed as localized 30 days. This was model-assisted, not native review; no review status was promoted.",
+      "artifacts": [
+        "evidence/certificate-status-translation-preflight.json"
+      ],
+      "scope": "A1/C2"
     }
   ],
   "latestTemporaryPtyBinary": {
