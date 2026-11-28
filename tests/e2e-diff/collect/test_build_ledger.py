@@ -122,8 +122,29 @@ def contract_details(op_id):
         return {"bash": dict(side), "go": dict(side)}
     if op_id == "OPS-08":
         side = {"sniProbe": {"unknownSniPolicy": "isolate", "knownSniOk": True,
-                              "knownRc": 0, "unknownRc": 1}}
+                              "knownHandshakeOk": True, "knownRc": 0, "unknownRc": 1,
+                              "unknownHandshakeOk": False, "unknownHandshakeRejected": True,
+                              "unknownNetworkError": False}}
         return {"bash": dict(side), "go": dict(side)}
+    if op_id == "OPS-20":
+        side = {
+            "traffic": {
+                "httpRc": 0, "httpOk": True,
+                "httpBodyBytes": 1048576, "expectedBodyBytes": 1048576,
+                "httpBodySha256": "a" * 64, "expectedBodySha256": "a" * 64,
+                "statsBeforeRc": 0, "statsAfterRc": 0,
+                "trafficBytes": 1049691,
+                "inboundCounters": {
+                    "VLESS-Reality-in": {
+                        "before": {"uplinkBytes": 0, "downlinkBytes": 0},
+                        "after": {"uplinkBytes": 283, "downlinkBytes": 1049408},
+                        "uplinkDeltaBytes": 283, "downlinkDeltaBytes": 1049408,
+                        "totalDeltaBytes": 1049691,
+                    }
+                },
+            }
+        }
+        return {"bash": json.loads(json.dumps(side)), "go": json.loads(json.dumps(side))}
     return {}
 
 
@@ -552,6 +573,76 @@ class LedgerContractTest(unittest.TestCase):
         proc, ledger = self.run_ledger(matrix=self.matrix)
         self.assertEqual(proc.returncode, 2, proc.stderr)
         self.assertEqual(self.row(ledger, "OPS-08")["status"], "BLOCKED")
+
+    def test_sni_rejects_timeout_and_network_errors_as_false_positive(self):
+        valid = contract_details("OPS-08")["go"]["sniProbe"]
+        self.assertTrue(_BUILDER._sni_probe(valid))
+        for changes in (
+            {"unknownRc": 124},
+            {"unknownRc": 1, "unknownHandshakeRejected": False, "unknownNetworkError": True},
+            {"unknownRc": 0, "unknownHandshakeOk": True, "unknownHandshakeRejected": False},
+        ):
+            probe = dict(valid, **changes)
+            self.assertFalse(_BUILDER._sni_probe(probe), probe)
+
+    def test_sni_normal_and_decoy_require_successful_unknown_handshake(self):
+        base = dict(contract_details("OPS-08")["go"]["sniProbe"],
+                    unknownRc=0, unknownHandshakeOk=True, unknownHandshakeRejected=False,
+                    unknownRouteObserved=True)
+        for policy in ("normal", "decoy"):
+            self.assertTrue(_BUILDER._sni_probe(dict(base, unknownSniPolicy=policy)))
+        self.assertFalse(_BUILDER._sni_probe(dict(base, unknownSniPolicy="decoy", unknownRc=1)))
+        self.assertFalse(_BUILDER._sni_probe(dict(base, unknownSniPolicy="decoy", unknownRouteObserved=False)))
+
+    def test_sni_uses_captured_tls_response_and_rejects_network_failures(self):
+        base = os.path.join(self.root, "p2", "OPS-08")
+        for side in ("bash", "go"):
+            side_dir = os.path.join(base, side)
+            os.makedirs(side_dir, exist_ok=True)
+            write(os.path.join(side_dir, "after.sni-known.txt"),
+                  "CONNECTION ESTABLISHED\nProtocol version: TLSv1.3\n")
+            write(os.path.join(side_dir, "after.sni-known.rc"), "0\n")
+            write(os.path.join(side_dir, "after.sni-unknown.txt"),
+                  "error: sslv3 alert handshake failure: SSL alert number 40\n")
+            write(os.path.join(side_dir, "after.sni-unknown.rc"), "1\n")
+        details = contract_details("OPS-08")
+        legacy_path = os.path.join(base, "ops.json")
+        self.assertEqual(_BUILDER.business_problems("OPS-08", details, legacy_path), [])
+
+        write(os.path.join(base, "go", "after.sni-unknown.txt"),
+              "write:errno=104\n")
+        self.assertTrue(any("go side lacks" in issue for issue in
+                            _BUILDER.business_problems("OPS-08", details, legacy_path)))
+
+        write(os.path.join(base, "go", "after.sni-unknown.txt"), "timeout\n")
+        write(os.path.join(base, "go", "after.sni-unknown.rc"), "124\n")
+        self.assertTrue(any("go side lacks" in issue for issue in
+                            _BUILDER.business_problems("OPS-08", details, legacy_path)))
+
+    def test_ops20_requires_http_hash_and_reality_counter_deltas(self):
+        valid = contract_details("OPS-20")["go"]["traffic"]
+        self.assertTrue(_BUILDER._ops20_probe(valid))
+        cases = []
+        cases.append(dict(trafficBytes=1))
+        cases.append(dict(valid, httpOk=False))
+        cases.append(dict(valid, httpRc=28))
+        cases.append(dict(valid, httpBodySha256="b" * 64))
+        api_only = json.loads(json.dumps(valid))
+        api_only["inboundCounters"] = {"api": api_only["inboundCounters"]["VLESS-Reality-in"]}
+        cases.append(api_only)
+        wrong_delta = json.loads(json.dumps(valid))
+        wrong_delta["inboundCounters"]["VLESS-Reality-in"]["totalDeltaBytes"] = 1
+        cases.append(wrong_delta)
+        wrong_total = dict(valid, trafficBytes=1)
+        cases.append(wrong_total)
+        for evidence in cases:
+            self.assertFalse(_BUILDER._ops20_probe(evidence), evidence)
+
+    def test_ops20_real_business_facts_allow_dual_verified_row(self):
+        ops(self.matrix, "OPS-20", "PASS")
+        proc, ledger = self.run_ledger(matrix=self.matrix, allow_incomplete=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(self.row(ledger, "OPS-20")["status"], "DUAL_SIDE_VERIFIED")
 
     def test_sweep_without_real_command_rc_is_blocked(self):
         sweep_dir = os.path.join(self.root, "sweep")

@@ -14,6 +14,7 @@
 - 增加 `.github/workflows/go-i18n.yml`：PR 上使用只读权限做离线 Python/Go 校验；手动触发时可用已有凭据生成候选 artifact，不推送、不改主线、不自动合并。
 - 增加行式七类菜单，复用现有 `dispatch`；首页从应用状态读取安装、服务、role、transport、drift 与 alerts。用户删除在默认取消下展示对象和风险；语言支持本族名称、即时切换、旧偏好持久化与 `--lang` 临时覆盖。
 - 本轮继续修复负载均衡与日志二级菜单中的英文残留，并在 `dispatch` 非零时输出本地化退出码摘要。新增六语 PTY 子菜单矩阵，验证选项选择、返回与退出；空 root 的日志错误作为错误反馈路径证据，不作业务成功结论。
+- 按 D3 收紧验收器业务谓词。OPS-08 读取真实 OpenSSL 输出和 rc 验证已知握手、未知握手拒绝/允许结果；timeout、DNS 与连接错误不再被当成拒绝通过。OPS-20 需真实 1 MiB HTTP body 的 rc/长度/SHA 一致和 Reality inbound 计数 delta；API 计数、任意正数或伪造 delta 不足以通过。
 - 修复窄屏中文连续文本不换行：按 Unicode 显示列拆分无空格长词。颜色只在 TTY 且 `TERM` 非 dumb、`NO_COLOR` 未设置时输出。
 
 ## 验证
@@ -30,6 +31,7 @@
 | `python3 -m unittest discover -s i18n/tests -p 'test_*.py'` | rc 0，14 tests |
 | `python3 i18n/tools/translate_go.py --check` | rc 0，116 个目录键；目录仍有 `unreviewed` 值 |
 | `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
+| ledger predicate suite | `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc 0，45 tests；`bash -n tests/e2e-diff/run_p2_matrix.sh` rc 0 |
 | 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |
 | 终端模式 | `NO_COLOR`、`TERM=dumb` 实际 transcript 不含 ANSI；非 TTY help 验证 6 语输出及 rc=2/no-TTY 提示 |
 | 语言偏好 | 一次性标记沙箱中法语设置写入并在下次启动显示；`--lang en` 会话内切法语未写入偏好文件 |
@@ -37,6 +39,7 @@
 | 菜单子页 PTY | 12/12：六语 × balance/logs；80 列、`TERM=dumb`、`NO_COLOR=1`；成功导航并在子菜单执行选择，log 空 root 错误输出非零退出码摘要 |
 | 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，43 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
 | 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
+| 历史业务证据定向核验 | guard-ops08-final 的 OPS-08 两端真实 TLS alert 通过；ops-core Go 的 `write:errno=104` 被新谓词阻断；两个真实 OPS-20 run 的 body/hash/Reality delta 均满足新谓词。此项没有重跑完整 OPS matrix，也没有刷新正式 ledger |
 
 本轮 linux/arm64 临时构建 SHA-256：`0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746`；E016 PTY 使用的 Darwin/arm64 临时构建 SHA-256：`ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728`。它们是测试产物，不代表已冻结签收候选。
 
@@ -47,7 +50,7 @@
 3. 未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
 4. 历史 Bash 只完成安全的菜单启动/退出与 help smoke；没有完成与 Go 同任务的语言持久化、常用操作、可达层数和结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
-6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
+6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
 7. 实现续作已本地提交（`ec58cd15`），未推送，也未触发 CI。当前工作树提交干净；正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
 
 ```text

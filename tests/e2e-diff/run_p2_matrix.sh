@@ -2008,6 +2008,7 @@ ops_state_verdict() { # <ops-id>
     python3 - "$base" "$oid" <<'PY'
 import json
 import os
+import re
 import sys
 
 base, oid = sys.argv[1], sys.argv[2]
@@ -2097,21 +2098,32 @@ if not harness:
             if known_rc is None or unknown_rc is None:
                 continue
             known_ok = known_rc == 0 and "CONNECTION ESTABLISHED" in (known_out or "")
-            unknown_open = ("CONNECTION ESTABLISHED" in (unknown_out or "")
-                            or "Verify return code" in (unknown_out or ""))
-            unknown_rejected = not unknown_open and unknown_rc != 0
-            if unknown_rejected:
-                policy = ("ssl_reject_handshake"
-                          if "ssl_reject_handshake on" in (policy_files or "")
-                          else "handshake-failed")
+            unknown_ok = unknown_rc == 0 and "CONNECTION ESTABLISHED" in (unknown_out or "")
+            unknown_rejected = bool(unknown_rc != 124 and unknown_rc != 0
+                                    and re.search(
+                                        r"(?:tlsv\d.*unrecognized name|ssl alert number|alert handshake failure|"
+                                        r"unexpected eof while reading)",
+                                        unknown_out or "", re.IGNORECASE))
+            network_error = bool(re.search(
+                r"(?:timed? out|temporary failure in name resolution|name or service not known|"
+                r"connection refused|connection reset by peer|write:errno=104|connect:errno=(?:101|111|113)|"
+                r"no route to host|network is unreachable)",
+                unknown_out or "", re.IGNORECASE))
+            if side == "go":
+                policy = str(g_show.get("policy") or "unknown").strip().lower()
             else:
-                policy = "accepted"
+                match = re.search(r'"unknown_sni_policy"\s*:\s*"([^"]+)"', b_policy or "", re.IGNORECASE)
+                policy = match.group(1).strip().lower() if match else "unknown"
             details[side] = {
                 "sniProbe": {
                     "knownSniOk": known_ok,
+                    "knownHandshakeOk": known_ok,
                     "unknownSniPolicy": policy,
                     "knownRc": known_rc,
                     "unknownRc": unknown_rc,
+                    "unknownHandshakeOk": unknown_ok,
+                    "unknownHandshakeRejected": unknown_rejected,
+                    "unknownNetworkError": network_error,
                 }
             }
         if details:
@@ -2226,9 +2238,13 @@ if not harness:
                 "httpRc": traffic[side].get("httpRc"),
                 "httpOk": traffic[side].get("httpOk"),
                 "httpBodyBytes": traffic[side].get("httpBodyBytes"),
+                "expectedBodyBytes": traffic[side].get("expectedBodyBytes"),
                 "httpBodySha256": traffic[side].get("httpBodySha256"),
                 "expectedBodySha256": traffic[side].get("expectedBodySha256"),
+                "statsBeforeRc": traffic[side].get("statsBeforeRc"),
+                "statsAfterRc": traffic[side].get("statsAfterRc"),
                 "inboundCounters": traffic[side].get("inboundCounters", {}),
+                "trafficBytes": traffic[side].get("trafficBytes"),
                 "counterDimension": "per-inbound uplink/downlink bytes",
             }
             for side in ("bash", "go")

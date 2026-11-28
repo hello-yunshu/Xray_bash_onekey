@@ -35,6 +35,10 @@
 - 最新代码构建为 Darwin/arm64 临时候选，SHA-256 `ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728`。PTY 实际运行 6 语 × 2 个二级菜单（负载均衡与日志）共 12 次，全部 rc=0；验证本族标签、真实选项输入、返回与退出，使用 80 列、`TERM=dumb`、`NO_COLOR=1`。转录已脱敏，证据见 `evidence/menu-submenu-*.log` 与对应 `.rc`。
 - PTY 的业务状态是空临时 root；负载均衡列表为未安装状态，日志路径读取产生实际错误。本证据只证明菜单路由、localized labels、失败反馈与返回，不证明服务业务成功。
 - 这次修复不改变三项 OPS 既有 FAIL，也没有完成全部 CLI 人类输出清单、翻译审校、业务变更菜单路径、真实 provider/Actions 或历史 Bash 业务对照。
+- 按 D3 修复验收器剩余弱谓词：OPS-08 现在要求已知 SNI 握手成功、未知 SNI 的实际握手/拒绝结果，并显式拒绝 timeout、DNS 和连接错误假阳性；旧证据若缺新摘要字段，则从同一 ops 目录的真实 OpenSSL 输出/rc 读取补证。OPS-20 要求 1 MiB HTTP 响应 rc/hash/长度一致，以及 Reality inbound 前后计数和 delta 内部一致；仅有 `trafficBytes > 0` 不再通过，允许实际协议开销与 payload 不相等。
+- `python3 tests/e2e-diff/collect/test_build_ledger.py -q` rc=0（45 tests）；含 SNI 正/负例、正常/decoy 成功条件、DNS/errno=104/timeout 与未知握手矛盾负例，以及 OPS-20 缺 HTTP、坏 hash、API-only、错 delta、任意正数负例。`bash -n tests/e2e-diff/run_p2_matrix.sh` rc=0。
+- 对既有真实证据逐文件复核：`guard-ops08-final-bc409b5d-20261127` 的 OPS-08 双端握手拒绝响应均可通过新谓词；`ops-core-7d3e19d9-20261127` 的 Go 未知 SNI 只捕获 `write:errno=104`，按新规则正确阻断，不把连接重置当作策略拒绝。`ops-core-7d3e19d9-20261127` 与 `ops20-23fa585f-20261127` 的 OPS-20 均由真实 1 MiB HTTP/hash 和 Reality inbound 增量满足新谓词。
+- 正式 ledger、matrix、hardening acceptance 未刷新或改写；D3 谓词修复不等于 OPS-08 当前所有历史 run 通过，也不授权扩大 OPS 差异。
 
 ## 验证结果
 

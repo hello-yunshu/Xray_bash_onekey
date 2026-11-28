@@ -376,14 +376,72 @@ def _nonempty(value):
 def _sni_probe(value):
     if not isinstance(value, dict) or value.get("knownSniOk") is not True:
         return False
-    if value.get("knownRc") != 0 or not isinstance(value.get("unknownRc"), int):
+    if (value.get("knownRc") != 0 or value.get("knownHandshakeOk") is not True
+            or not isinstance(value.get("unknownRc"), int)):
+        return False
+    if value["unknownRc"] == 124 or value.get("unknownNetworkError") is True:
         return False
     policy = str(value.get("unknownSniPolicy") or "").strip().lower()
     if policy in ("isolate", "reject", "ssl_reject_handshake"):
-        return value["unknownRc"] != 0
+        return (value["unknownRc"] != 0
+                and value.get("unknownHandshakeRejected") is True
+                and value.get("unknownHandshakeOk") is not True)
     if policy in ("normal", "decoy", "route_to_decoy"):
-        return value["unknownRc"] == 0
+        return (value["unknownRc"] == 0 and value.get("unknownHandshakeOk") is True
+                and value.get("unknownRouteObserved") is True)
     return False
+
+
+def _ops20_probe(value):
+    """Require the recorded HTTP payload and a real Reality inbound delta."""
+    if not isinstance(value, dict):
+        return False
+    if value.get("httpOk") is not True or value.get("httpRc") != 0:
+        return False
+    if value.get("statsBeforeRc") != 0 or value.get("statsAfterRc") != 0:
+        return False
+    body_bytes = value.get("httpBodyBytes")
+    expected_bytes = value.get("expectedBodyBytes")
+    if (not isinstance(body_bytes, int) or isinstance(body_bytes, bool)
+            or body_bytes != 1048576
+            or (expected_bytes is not None and body_bytes != expected_bytes)):
+        return False
+    import re
+    body_hash = value.get("httpBodySha256")
+    expected_hash = value.get("expectedBodySha256")
+    if (not isinstance(body_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", body_hash)
+            or body_hash != expected_hash):
+        return False
+    counters = value.get("inboundCounters")
+    if not isinstance(counters, dict) or not counters:
+        return False
+    totals = []
+    reality_delta = 0
+    for tag, row in counters.items():
+        if not isinstance(row, dict):
+            return False
+        before, after = row.get("before"), row.get("after")
+        if not isinstance(before, dict) or not isinstance(after, dict):
+            return False
+        up_before, down_before = before.get("uplinkBytes"), before.get("downlinkBytes")
+        up_after, down_after = after.get("uplinkBytes"), after.get("downlinkBytes")
+        values = (up_before, down_before, up_after, down_after)
+        if any(not isinstance(n, int) or isinstance(n, bool) or n < 0 for n in values):
+            return False
+        up_delta, down_delta = up_after - up_before, down_after - down_before
+        if up_delta < 0 or down_delta < 0:
+            return False
+        total = up_delta + down_delta
+        if (row.get("uplinkDeltaBytes") != up_delta
+                or row.get("downlinkDeltaBytes") != down_delta
+                or row.get("totalDeltaBytes") != total):
+            return False
+        totals.append(total)
+        if "reality" in str(tag).casefold():
+            reality_delta += total
+    traffic = value.get("trafficBytes")
+    return (reality_delta > 0 and isinstance(traffic, int) and not isinstance(traffic, bool)
+            and traffic > 0 and traffic == sum(totals))
 
 
 # Facts the independent audit named explicitly. A PASS with both exit codes is
@@ -400,7 +458,7 @@ BUSINESS_FACTS = {
         ("assetShaMatched", _true), ("servicesHealthy", _true),
         ("postUpdateClientOk", _true), ("manualOnly", _true),
     ],
-    "OPS-20": [("trafficBytes", _positive)],
+    "OPS-20": [("traffic", _ops20_probe)],
     "OPS-25": [
         ("createRc", _zero), ("verifyRc", _zero), ("restoreRc", _zero),
         ("archiveModeAndDigest", _true), ("managedFilesRestored", _true),
@@ -418,7 +476,59 @@ BUSINESS_FACTS = {
 }
 
 
-def business_problems(op_id, details):
+def _sni_probe_from_captured_files(value, side, evidence_path):
+    """Enrich legacy OPS-08 summaries from their real OpenSSL captures."""
+    if not isinstance(value, dict) or not evidence_path:
+        return value
+    base = os.path.realpath(os.path.dirname(evidence_path))
+
+    def captured(name):
+        path = os.path.realpath(os.path.join(base, side, "after.sni-" + name + ".txt"))
+        if not inside_repo(path, base) or not os.path.isfile(path):
+            return None
+        try:
+            with open(path, encoding="utf-8", errors="replace") as stream:
+                return stream.read()
+        except OSError:
+            return None
+
+    def captured_rc(name):
+        path = os.path.realpath(os.path.join(base, side, "after.sni-" + name + ".rc"))
+        if not inside_repo(path, base) or not os.path.isfile(path):
+            return None
+        try:
+            with open(path, encoding="ascii") as stream:
+                return int(stream.read().strip())
+        except (OSError, ValueError):
+            return None
+
+    known_out, unknown_out = captured("known"), captured("unknown")
+    known_rc, unknown_rc = captured_rc("known"), captured_rc("unknown")
+    if None in (known_out, unknown_out, known_rc, unknown_rc):
+        return value
+    known_ok = known_rc == 0 and "CONNECTION ESTABLISHED" in known_out
+    unknown_ok = unknown_rc == 0 and "CONNECTION ESTABLISHED" in unknown_out
+    value = dict(value)
+    value.update({
+        "knownSniOk": known_ok,
+        "knownHandshakeOk": known_ok,
+        "knownRc": known_rc,
+        "unknownRc": unknown_rc,
+        "unknownHandshakeOk": unknown_ok,
+        "unknownHandshakeRejected": bool(
+            unknown_rc not in (0, 124) and re.search(
+                r"(?:tlsv\d.*unrecognized name|ssl alert number|alert handshake failure|"
+                r"unexpected eof while reading)", unknown_out, re.IGNORECASE)),
+        "unknownNetworkError": bool(re.search(
+            r"(?:timed? out|temporary failure in name resolution|name or service not known|"
+            r"connection refused|connection reset by peer|write:errno=104|connect:errno=(?:101|111|113)|"
+            r"no route to host|network is unreachable)",
+            unknown_out, re.IGNORECASE)),
+    })
+    return value
+
+
+def business_problems(op_id, details, evidence_path=None):
     facts = BUSINESS_FACTS.get(op_id)
     if not facts:
         return []
@@ -429,7 +539,15 @@ def business_problems(op_id, details):
             problems.append("%s side has no business evidence block" % side)
             continue
         for key, predicate in facts:
-            if not predicate(block.get(key)):
+            fact = block.get(key)
+            if op_id == "OPS-08" and key == "sniProbe":
+                fact = _sni_probe_from_captured_files(fact, side, evidence_path)
+            # Earlier truthful OPS-20 evidence stored the detailed traffic
+            # fields directly under each side; new runs group them under
+            # `traffic`. Accept either evidence shape without weakening facts.
+            if op_id == "OPS-20" and key == "traffic" and fact is None:
+                fact = block
+            if not predicate(fact):
                 problems.append("%s side lacks the required business fact %s" % (side, key))
     return problems
 
@@ -773,7 +891,7 @@ def matrix_results(root, approvals, code_sha="", reuse_impact=None):
                 status = "BLOCKED"
                 base["reasons"] = reasons + ["dual-side PASS is missing an exit code; evidence is incomplete"]
             else:
-                facts = business_problems(op_id, data.get("details"))
+                facts = business_problems(op_id, data.get("details"), evidence_path)
                 if facts:
                     status = "BLOCKED"
                     base["reasons"] = reasons + facts

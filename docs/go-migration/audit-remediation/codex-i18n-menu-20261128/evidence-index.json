@@ -213,6 +213,25 @@
         "evidence/acceptance-artifact-guard-menu-continuation.log"
       ],
       "scope": "A1/A2/B2/C2/D4"
+    },
+    {
+      "id": "E018",
+      "kind": "sni-and-ops20-business-predicate-hardening",
+      "commands": [
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash -n tests/e2e-diff/run_p2_matrix.sh",
+        "direct business_problems review of ops-core-7d3e19d9-20261127, ops20-23fa585f-20261127, and guard-ops08-final-bc409b5d-20261127"
+      ],
+      "result": "45 ledger tests rc=0; p2 shell syntax rc=0. Actual raw OpenSSL captures: guard-ops08-final both sides show a TLS rejection and pass. ops-core Go unknown-SNI output is write:errno=104 and is rejected as connection failure. Two OPS-20 runs pass only when actual 1MiB HTTP bytes/hash and Reality inbound deltas are consistent. Formal summaries were not written.",
+      "artifacts": [
+        "tests/e2e-diff/collect/build_ledger.py",
+        "tests/e2e-diff/collect/test_build_ledger.py",
+        "tests/e2e-diff/run_p2_matrix.sh",
+        "evidence/ledger-business-predicates-menu-continuation.log",
+        "evidence/p2-syntax-menu-continuation.log",
+        "evidence/real-business-evidence-review-menu-continuation.log"
+      ],
+      "scope": "D3"
     }
   ],
   "latestTemporaryPtyBinary": {
