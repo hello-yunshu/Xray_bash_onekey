@@ -3,7 +3,7 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "ec58cd15",
+  "candidateCommit": "05b3fe6a",
   "commitStatus": "local only; not pushed; CI not triggered",
   "candidateBinarySha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
