@@ -1,0 +1,6 @@
+PASS: tracked acceptance artifacts are byte-identical after the ledger tests
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 4.415s
+
+OK

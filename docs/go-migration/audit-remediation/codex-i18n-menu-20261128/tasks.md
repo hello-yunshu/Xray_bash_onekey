@@ -19,13 +19,13 @@
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
 | B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
 | B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 旧版审计菜单获得真实 blocked/convertible；六语 add/remove、恢复、错误输入与 CLI 输出矩阵已实测；端口菜单六语取消及英文确认也在临时 Linux/arm64 root 实际运行；恢复和端口修改的真实 Xray -test rc=0、权限 0640、事务和 metadata SHA 可核；仍缺端口完整 HTTP 数据路径、证书写入/第三方 canary、更新/卸载及服务失败回滚代表性验证 |
-| C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；无成功真实 provider 调用，实机探测被阻断（E040） |
+| C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；实际 provider 已到达 Google fallback，但 quota 响应无翻译结果，catalog/cache 未变（E055） |
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
-| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过，GitHub Actions 未触发，真实 API/凭据链未跑 |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过。GitHub CLI token 无效、当前没有可用的 workflow-dispatch 权限；候选 Actions 与 secret-backed 翻译未运行（E056） |
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；另有六语 80 列真实无效输入→本地化错误→菜单恢复→退出 PTY（E041）；最新候选六语日志错误菜单调用链通过（E047）；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
-| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 未完成 | 正式 ledger 仍绑定旧 codeSha，34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）；本轮未更新正式验收摘要或改变 PASS 口径 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 全量 Go、vet、CLI/i18n race、Linux/arm64 build、Python 与 135 键目录门禁通过；ledger predicate 45 tests 和验收 artifact guard 48 tests 通过。严格业务 ledger、Actions/CI 和完整签收仍缺；代码 commit `1a292b52ec4827a1811159e0d8ced64642a06113`、证据索引 commit `b95625896ee73d0855a1c18ac852ab46844ad822`，均仅本地提交 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单代码候选 `1a292b52`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级六语 OPS 证据 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 全量 Go、vet、CLI/i18n race、Linux/arm64 build、Python 与 135 键目录门禁通过；候选账本重建后 ledger predicate 45 tests、artifact guard 48 tests 与摘要一致性核对均通过。三份正式摘要绑定产品候选 `1a292b52`，严格账本 rc=1；Actions/CI 和完整签收仍缺。代码与证据仅在本地工作分支 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -71,11 +71,11 @@
 
 ## 强制缺口与结论
 
-1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或成功的真实 provider 翻译。provider 探测被依赖缺失及 sandbox DNS 阻断，见 E040。
+1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或成功的真实 provider 翻译。初次探测因依赖缺失及 sandbox DNS 阻断未启动（E040）；本轮临时安装依赖后实际到达 Google fallback，但 provider 返回 quota error（E055），未更改 catalog/cache。
 2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；端口修改已 COMMITTED、配置校验通过，客户端在改后端口认证成功，但 loopback 和内部容器 HTTP 转发均被 Xray finalrule 阻止（E050–E051），因此未证明完整请求转发；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启或外部客户端连通性。菜单已有证书状态、stats、日志、service status、Guard 等只读入口；`xray generate/relay/config edit`、证书签发/续期/清理、卸载等写入或高级流程缺少菜单向导/真实运行证据；更新业务结果仍未执行。
-3. GitHub PR workflow 未运行；手动翻译 artifact 和密钥提供商调用未验证。
-4. OPS-14/16/27/30 未按当前候选重新裁定，原 34 项正式 ledger 仍旧 SHA 且 rc=1；本轮没有足够真实业务证据或可绑定差异的具体批准将其改绿。
-5. 当前代码候选 commit 为 `1a292b52ec4827a1811159e0d8ced64642a06113`，Linux/arm64 菜单二进制 SHA 为 `ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534`；证据索引 commit 为 `b95625896ee73d0855a1c18ac852ab46844ad822`，均仅在原工作分支本地提交、未推送。固定历史 Bash 独立用户 add/remove 对照见 E033；其余历史业务与六语历史行为尚未完整比较。
+3. GitHub PR workflow 和手动翻译 artifact 未运行；`gh auth status` 显示当前 CLI token 无效，且任务书规定无明确推送授权时不推送。工作流/远端状态与限制记录于 E056。
+4. OPS-14/16/27 仍按正式门禁为 FAIL；OPS-08/30 在当前候选严格账本中为 BLOCKED。三份正式摘要已由账本生成器绑定到代码候选 `1a292b52ec4827a1811159e0d8ced64642a06113`，34 项为 29 DUAL / 3 FAIL / 2 BLOCKED，rc=1；没有足够当前证据或精确批准将失败/阻断改绿（E052）。
+5. 产品候选 commit 为 `1a292b52ec4827a1811159e0d8ced64642a06113`，Linux/arm64 菜单二进制 SHA 为 `ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534`。固定历史 Bash 独立用户 add/remove 对照见 E033；其他历史业务与六语历史行为仍未完整比较。已有 PR #182 是远端同名分支的草稿，但远端仍停在 `cda24fb`；任务书仅在存在明确推送授权时允许普通推送，当前按 CI_PENDING 保留本地提交。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO

@@ -4,20 +4,25 @@
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
-  "commitStatus": "local only; not pushed; CI not triggered",
+  "commitStatus": "local only; not pushed; CI_PENDING; existing draft PR #182 remote head remains cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateBinarySha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
-  "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
+  "formalLedgerCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
     "opsTotal": 34,
-    "dualSideVerified": 30,
+    "dualSideVerified": 29,
     "failIds": [
       "OPS-14",
       "OPS-16",
-      "OPS-27",
+      "OPS-27"
+    ],
+    "blockedIds": [
+      "OPS-08",
       "OPS-30"
-    ]
+    ],
+    "notRun": 0,
+    "strictLedgerExitCode": 1
   },
   "evidence": [
     {
@@ -734,6 +739,69 @@
       ],
       "scope": "D2/OPS-04",
       "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
+    },
+    {
+      "id": "E052",
+      "kind": "candidate-bound-strict-ops-ledger-and-impact-reuse",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py --code-sha 1a292b52ec4827a1811159e0d8ced64642a06113 --allow-incomplete --allow-repo-write; all matrix source directories from the prior ledger and five ancestor-to-candidate Git-verified impact maps supplied",
+      "result": "The generator updated ledger.json, matrix.json and hardening acceptance.json at the frozen menu code candidate. It preserved the 34-row denominator and returned rc=1: 29 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN. OPS-08 lacks candidate-level evidence satisfying the strengthened SNI handshake predicate. OPS-30 is marked affected by the menu/i18n diff and lacks a resolved OPS run at this candidate SHA. No approval was added and no FAIL/BLOCKED row was promoted.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "formalLedgerCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E053",
+      "kind": "candidate-ledger-summary-consistency-and-artifact-guard",
+      "command": "Cross-check codeSha, 34-row denominator, status counts and IDs across ledger.json, matrix.json and hardening acceptance.json; then run bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh",
+      "result": "All three formal summaries match candidate SHA 1a292b52, 34 OPS, 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), and 0 NOT_RUN. Artifact guard returned rc=0 with 48 tests after the candidate-ledger rewrite.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E054",
+      "kind": "strict-ledger-negative-and-contract-predicate-tests",
+      "command": "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+      "result": "rc=0; 45 tests passed, including strict-ledger predicate and adversarial negative cases. Run after regenerating the candidate-bound formal ledger; the test suite did not promote any formal result.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E055",
+      "kind": "real-google-provider-quota-response-no-catalog-write",
+      "command": "Install workflow-declared deep-translator 1.11.4 into /private/tmp; invoke google_translate through i18n/tools/translation_backend.py for source=en \"Restore from backup\" to target=fr",
+      "result": "Temporary dependency installation succeeded. The real Google fallback was reached but returned ProviderError(kind=quota): too many requests. No translation was generated and catalog/cache remained unchanged. The probe sent only one static catalog sentence; no user configuration, logs, secrets or UUIDs were sent.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json"
+      ],
+      "scope": "C1/C3/OPS-30"
+    },
+    {
+      "id": "E056",
+      "kind": "actions-workflow-dispatch-auth-and-branch-boundary",
+      "command": "gh auth status; inspect .github/workflows/go-i18n.yml; read connected GitHub branch/PR state",
+      "result": "The local GitHub CLI token is invalid, so no authenticated workflow dispatch is available. Existing draft PR #182 targets develop/go-native and its remote branch head remains cda24fb64a89a6947f61c54485beb957c0489043. No push or remote mutation was performed because the task requires explicit push authorization, which is not present. Candidate Actions/secret-backed translation remains CI_PENDING.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json"
+      ],
+      "scope": "C3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
