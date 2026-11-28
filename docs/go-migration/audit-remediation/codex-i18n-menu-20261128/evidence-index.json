@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
+  "candidateCommit": null,
+  "candidateBinarySha256": "cbb522629838096f92cc1e4b123c8485aba749dfcb79387e6f4183f655cb8338",
+  "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
+  "decision": {
+    "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
+    "RELEASE_AUTHORIZED": "NO",
+    "opsTotal": 34,
+    "dualSideVerified": 30,
+    "failIds": ["OPS-14", "OPS-16", "OPS-27", "OPS-30"]
+  },
+  "evidence": [
+    {
+      "id": "E001",
+      "kind": "repository-state",
+      "command": "git status --short; git branch --show-current; git rev-parse HEAD",
+      "result": "started clean at work/go-hardening-parity-20261119, HEAD cda24fb64a89a6947f61c54485beb957c0489043; candidate changes are uncommitted",
+      "scope": "S0"
+    },
+    {
+      "id": "E002",
+      "kind": "toolchain",
+      "command": "docker run --rm golang:1.27.4-bookworm go version",
+      "result": "go1.27.4 linux/arm64; host has no Go; local Docker 29.8.2, Python 3.14.7, Expect and msgfmt",
+      "scope": "S0/D4"
+    },
+    {
+      "id": "E003",
+      "kind": "baseline-test",
+      "command": "docker run --rm -v $PWD:/work -w /work golang:1.27.4-bookworm go test ./internal/i18n ./internal/cli",
+      "result": "rc=0 before edits; i18n initially had no tests, CLI tests passed",
+      "scope": "S0"
+    },
+    {
+      "id": "E004",
+      "kind": "attached-audit-probes",
+      "source": "/tmp/xray-goal-20261128/{Xray_第六轮独立审计报告_20261128.md,Xray_Go_多语言专项审计_20261128.md}",
+      "result": "attached probes show shell translation cleaner strips newlines/quotes and misclassifies standard Go formats; SNI timeout and OPS20 arbitrary-positive predicate need current-candidate review",
+      "scope": "S0/C/D3"
+    },
+    {
+      "id": "E005",
+      "kind": "offline-catalog-validation",
+      "command": "python3 -m unittest discover -s i18n/tests -p 'test_*.py'; python3 i18n/tools/translate_go.py --check",
+      "result": "rc=0; 14 Python tests; 107 catalog messages validated for six locales, Go fmt contract, glossary and protected tokens; all entries remain reviewStatus=unreviewed",
+      "artifacts": ["evidence/python-i18n-tests.log", "evidence/catalog-check.log"],
+      "scope": "C1/C2"
+    },
+    {
+      "id": "E006",
+      "kind": "go-quality-gates",
+      "commands": ["go vet ./...", "go test -count=1 ./...", "go test -race -count=1 ./internal/...", "go build ./cmd/idleleo ./cmd/idleleo-recover"],
+      "result": "vet/race/build rc=0. First full test run rc=1 on TestNginxWorkerGenerationRequiresANewDirectChild timeout; isolated retry passed, subsequent full run rc=0",
+      "artifacts": ["evidence/go-vet.log", "evidence/go-test-all.log", "evidence/go-test-all-retry.log", "evidence/go-deploy-worker-retry.log", "evidence/go-test-race.log", "evidence/go-build.log"],
+      "scope": "D4"
+    },
+    {
+      "id": "E007",
+      "kind": "pty-matrix",
+      "command": "Expect + cached Go container; six locales by 40/80/120 columns; category 2, remove-user preview, default cancel, language switch, exit",
+      "result": "18/18 rc=0; native locale names and cancellation feedback present in all 18 transcripts; transcript is PTY evidence, not RTL font/shaping certification",
+      "artifacts": ["evidence/menu-{zh,en,fr,fa,ru,ko}-{40,80,120}.log", "evidence/menu-matrix-run.log"],
+      "scope": "A2/B2/D1"
+    },
+    {
+      "id": "E008",
+      "kind": "terminal-modes-and-language-preference",
+      "command": "Actual Expect TTY runs with NO_COLOR, TERM=dumb, persisted French preference, --lang temporary override; plus direct non-TTY help",
+      "result": "no ANSI under both plain modes; French persisted and appeared after reopen; explicit --lang session did not persist; no-TTY returns 2 with localized notice; direct help output for all six languages",
+      "artifacts": ["evidence/menu-plain-no-color.log", "evidence/menu-plain-dumb.log", "evidence/menu-persist-language.log", "evidence/menu-persist-reopen.log", "evidence/menu-temporary-lang.log", "evidence/help-{zh,en,fr,fa,ru,ko}.log", "evidence/no-tty.stdout", "evidence/no-tty.stderr", "evidence/no-tty.rc"],
+      "scope": "A2/A3/D1"
+    },
+    {
+      "id": "E009",
+      "kind": "status-read-only",
+      "command": "internal/cli TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot",
+      "result": "installed metadata fixture displays role/transport and leaves its root byte-identical; PTY also displayed actual not-installed status",
+      "artifacts": ["internal/cli/menu_test.go", "evidence/go-test-all-retry.log"],
+      "scope": "B1"
+    },
+    {
+      "id": "E010",
+      "kind": "historical-bash-smoke",
+      "source": "https://github.com/hello-yunshu/Xray_bash_onekey/blob/0fa7052e/install.sh",
+      "commit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+      "blob": "6b259f326e311a672779596ac454f027c7731924",
+      "result": "fetched remote file SHA matches pin; in network-none read-only Docker ran bash -n, --help, and actual sourced menu() followed by exit choice 0. _TEST_MODE=1 and gettext shim used. No business mutation was tested.",
+      "artifacts": ["evidence/historical-bash-smoke.txt", "evidence/historical-bash-help.log", "evidence/historical-bash-menu.log"],
+      "scope": "D2"
+    },
+    {
+      "id": "E011",
+      "kind": "acceptance-artifact-guard",
+      "command": "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh",
+      "result": "rc=0; 43 tests pass; tests/e2e-diff/ledger.json, matrix.json and hardening/acceptance.json remained byte-identical",
+      "artifacts": ["evidence/acceptance-artifact-guard.log", "evidence/acceptance-artifact-guard.rc"],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E012",
+      "kind": "candidate-build",
+      "command": "docker run --rm -v $PWD:/work -v /private/tmp/xray-go-menu-20261128/bin:/out -w /work golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
+      "result": "linux/arm64 idleleo SHA-256 cbb522629838096f92cc1e4b123c8485aba749dfcb79387e6f4183f655cb8338",
+      "scope": "D4"
+    },
+    {
+      "id": "E013",
+      "kind": "actions-status",
+      "result": "new PR-read-only verify/manual artifact workflow has only been YAML-parsed locally; no GitHub workflow, provider secret, or real translation job was executed",
+      "scope": "C3"
+    },
+    {
+      "id": "E014",
+      "kind": "formal-ops-ledger",
+      "source": "tests/e2e-diff/ledger.json",
+      "result": "still bound to 2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd, 34 total: 30 DUAL_SIDE_VERIFIED and FAIL OPS-14/16/27/30; no current-candidate strict ledger or OPS remediation evidence",
+      "scope": "D3/D4"
+    }
+  ]
+}

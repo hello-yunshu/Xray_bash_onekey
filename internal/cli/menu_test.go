@@ -1,0 +1,123 @@
+package cli
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"reflect"
+	"strings"
+	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+)
+
+func TestMenuLanguagesAndStableNavigation(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var out, errOut bytes.Buffer
+		input := "7\n1\n0\n0\n"
+		code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", language}, Options{
+			In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 {
+			t.Fatalf("%s menu exit=%d stderr=%q", language, code, errOut.String())
+		}
+		if !strings.Contains(out.String(), "1  ") || !strings.Contains(out.String(), nativeLanguageName(language)) {
+			t.Errorf("%s menu did not render localized navigation and language names: %q", language, out.String())
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("%s menu stderr=%q", language, errOut.String())
+		}
+	}
+}
+
+func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader(strings.Repeat("x", 17*1024) + "\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 2 || !strings.Contains(errOut.String(), "too long") {
+		t.Fatalf("long input: code=%d stderr=%q", code, errOut.String())
+	}
+	var eofOut, eofErr bytes.Buffer
+	code = Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader(""), Out: &eofOut, Err: &eofErr, TTY: true,
+	})
+	if code != 0 || eofErr.Len() != 0 || !strings.Contains(eofOut.String(), "Nodes and sharing") {
+		t.Fatalf("EOF: code=%d out=%q err=%q", code, eofOut.String(), eofErr.String())
+	}
+}
+
+func TestMenuPlainModesDoNotEmitANSI(t *testing.T) {
+	for _, env := range []map[string]string{{"TERM": "dumb"}, {"TERM": "xterm", "NO_COLOR": ""}} {
+		t.Setenv("COLUMNS", "40")
+		if term, ok := env["TERM"]; ok {
+			t.Setenv("TERM", term)
+		}
+		if _, ok := env["NO_COLOR"]; ok {
+			t.Setenv("NO_COLOR", "")
+		}
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "ko"}, Options{
+			In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || strings.Contains(out.String(), "\x1b[") {
+			t.Fatalf("plain mode: code=%d out=%q err=%q", code, out.String(), errOut.String())
+		}
+	}
+}
+
+func TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot(t *testing.T) {
+	root := fixture(t)
+	before := snapshot(t, root)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+	}
+	for _, want := range []string{"Role: node", "Transport: tcp"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("menu omitted metadata backed value %q: %s", want, out.String())
+		}
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("read-only home menu changed sandbox files")
+	}
+}
+
+func TestDisplayColumnsCountsWideAndCombiningRunes(t *testing.T) {
+	if got := displayColumns("한국어 e\u0301 فارسی"); got != 14 {
+		t.Fatalf("display columns=%d", got)
+	}
+}
+
+func TestLocalizedMenuAndRiskCopyFitSupportedWidths(t *testing.T) {
+	for _, columns := range []int{40, 80, 120} {
+		t.Setenv("COLUMNS", fmt.Sprint(columns))
+		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			cfg := config{root: t.TempDir(), lang: language}
+			for _, render := range []func(Options, config){
+				renderHome,
+				func(opts Options, cfg config) { renderCategory(opts, cfg, "2") },
+			} {
+				var out bytes.Buffer
+				render(Options{Out: &out}, cfg)
+				for _, line := range strings.Split(out.String(), "\n") {
+					if got := displayColumns(line); got > columns {
+						t.Errorf("%s/%d-column menu line uses %d columns: %q", language, columns, got, line)
+					}
+				}
+			}
+			for _, key := range []string{"menu.confirm.removeUser", "menu.confirm.addUser", "menu.confirm.backup", "menu.confirm.defaultNo"} {
+				var out bytes.Buffer
+				writeWrapped(&out, i18n.T(language, key), columns)
+				for _, line := range strings.Split(out.String(), "\n") {
+					if got := displayColumns(line); got > columns {
+						t.Errorf("%s/%d-column risk copy %s uses %d columns: %q", language, columns, key, got, line)
+					}
+				}
+			}
+		}
+	}
+}

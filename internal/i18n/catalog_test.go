@@ -1,0 +1,46 @@
+package i18n
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestCatalogHasEveryCanonicalMessageInAllLanguages(t *testing.T) {
+	for _, language := range languages {
+		if !Supported(language) || !Complete(language) {
+			t.Fatalf("language %q is not advertised as complete", language)
+		}
+		for _, key := range MessageKeys() {
+			message, ok := builtIn[language][key]
+			if !ok || strings.TrimSpace(message) == "" {
+				t.Errorf("%s is missing %s", language, key)
+			}
+		}
+	}
+}
+
+func TestCatalogFormatStringsFormatWithoutDiagnostics(t *testing.T) {
+	arguments := map[string][]any{
+		"help":            {"0.2.0-test"},
+		"version":         {"0.2.0-test"},
+		"corrupt":         {"DETAIL"},
+		"schema_high":     {"DETAIL"},
+		"unsupported":     {"DETAIL"},
+		"permission":      {"DETAIL"},
+		"drift":           {"DETAIL"},
+		"validation":      {8, "DETAIL"},
+		"service_failed":  {9, "DETAIL"},
+		"recovery":        {"DETAIL"},
+		"io_error":        {"DETAIL"},
+		"lang_incomplete": {"fr"},
+	}
+	for _, language := range languages {
+		for key, args := range arguments {
+			got := fmt.Sprintf(T(language, key), args...)
+			if strings.Contains(got, "%!") {
+				t.Errorf("%s/%s: invalid fmt output %q", language, key, got)
+			}
+		}
+	}
+}

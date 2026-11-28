@@ -1,0 +1,53 @@
+# 六语与菜单交付账本（2026-11-28）
+
+当前分支：`work/go-hardening-parity-20261119`  
+本轮基线 HEAD：`cda24fb64a89a6947f61c54485beb957c0489043`  
+候选尚未提交；不得将工作树内容冒称为冻结提交。  
+历史 Bash：commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`，`install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。
+
+## S0 → A → B → C → D 状态
+
+| ID | 工作 | 状态 | 本轮证据 / 限制 |
+|---|---|---|---|
+| S0-1 | 基线、分支、工具链、固定 Bash pin | 完成 | 初始 HEAD 与 Docker Go 1.27.4 见 E001–E003；历史脚本 GitHub ref、完整 commit 与 blob SHA 见 E011 |
+| S0-2 | 阅读任务包、两份专项审计和旧任务书 | 完成 | 附件解压于 `/tmp/xray-goal-20261128`；探针结论 E004–E005 |
+| S0-3 | 用户目标→CLI→菜单→机器字段覆盖表 | 完成（仅映射） | `coverage.md`；未映射到菜单不等于已交付 |
+| S0-4 | 修改前 Go 首页 PTY 缺陷基线 | 未完成 | 本轮开始前没有可复核 Go 基线 transcript；历史 Bash 菜单另行实际运行 |
+| A1 | 嵌入式六语目录、键覆盖、Go fmt 检查 | 部分完成 | 107 个目录键覆盖 6 语；完整性/格式/UTF-8/控制符校验；未覆盖全部 Go 人类输出，翻译均标 `unreviewed` |
+| A2 | TTY、ANSI、列宽、输入边界与非交互路径 | 部分完成 | 18 个六语×三宽度 PTY、纯文本、状态夹具与宽度单测；非 UTF-8、Windows/SSH、Ctrl-C 边界未实测 |
+| A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
+| B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装/已安装 metadata 状态读取通过；无安装/旧版迁移建议区，首页信息少于任务书要求 |
+| B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；删除用户预览实际默认取消；没有实际执行新增/删除/安装/备份等变更 |
+| B3 | 常用任务可达、危险操作及状态场景 | 未完成 | PTY 覆盖用户菜单与删除取消；多数菜单路由、故障状态和代表性业务变更未在隔离 Xray/Nginx 容器验证 |
+| C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；没有真实 provider 调用 |
+| C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
+| C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过，GitHub Actions 未触发，真实 API/凭据链未跑 |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
+| D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；隔离容器实际调用历史 `menu()` 并退出，也执行 `--help`；未比较历史业务任务、语言持久化或变更结果 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 未完成 | 正式 ledger 仍绑定旧 codeSha，34 项为 30 DUAL / 4 FAIL（OPS-14/16/27/30）；本轮未更新正式验收摘要或改变 PASS 口径 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | vet、race、build、Python、目录门禁及最终重跑全量 Go 通过；首次全量测试保留一次部署时序失败。严格业务 ledger、CI、最终摘要/提交仍缺 |
+
+## 验证结果
+
+- `go vet ./...`：rc 0。
+- `go test -count=1 ./...`：第一次 rc 1，唯一失败为 `internal/deploy/TestNginxWorkerGenerationRequiresANewDirectChild` 的 1 秒 worker-generation timeout；单测重跑通过，之后全量重跑 rc 0。两次原始日志均保留。
+- `go test -race -count=1 ./internal/...`：rc 0。
+- `go build ./cmd/idleleo ./cmd/idleleo-recover`：rc 0。
+- `python3 -m unittest discover -s i18n/tests -p 'test_*.py'`：rc 0，14 tests。
+- `python3 i18n/tools/translate_go.py --check`：rc 0，107 个消息键。
+- PTY：6 语×3 宽度 18/18 rc 0；用户移除操作实际到达删除风险说明并默认取消，没有触发变更；另测持久法语偏好重开生效、`--lang` 不写偏好、`NO_COLOR` 与 `TERM=dumb` 无 ANSI。
+- 历史 Bash 只读隔离 smoke：固定 blob SHA 匹配，运行 `bash -n`、`--help` 和实际历史 `menu()` 入口选择 `0` 退出；通过 `_TEST_MODE=1` 加载函数并用 gettext shim，无网络/只读文件系统。它不是历史业务变更对照。
+- ledger artifact guard：43 tests 通过，三份正式验收文件字节未变。
+
+## 强制缺口与结论
+
+1. 六语目录目前是 107 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校或真实 provider 翻译证据。
+2. 菜单仍缺安装/迁移向导和多项历史常用任务的直接入口；只有用户移除默认取消做了真实菜单风险路径交互。没有真实 Xray/Nginx 业务变更或服务结果验证。
+3. GitHub PR workflow 未运行；手动翻译 artifact 和密钥提供商调用未验证。
+4. OPS-14/16/27/30 未按当前候选重新裁定，原 34 项正式 ledger 仍旧 SHA 且 rc=1；本轮没有足够真实业务证据或外部授权将其改绿。
+5. 本地当前候选仍未提交。历史 Bash 只做了菜单退出与 help smoke，未完成同任务的历史版本比较。
+
+```text
+DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
+RELEASE_AUTHORIZED = NO
+```

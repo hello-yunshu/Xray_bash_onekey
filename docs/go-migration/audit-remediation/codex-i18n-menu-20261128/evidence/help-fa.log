@@ -1,0 +1,14 @@
+Idleleo · مدیر Xray 0.2.0-phase04
+روش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>
+
+فرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید.
+
+گره‌ها و اشتراک: xray generate، xray share، xray relay، show
+کاربران: xray user list|add|remove|uuid، xray config edit
+شبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban
+گواهی‌ها: xray cert status|issue|renew|clear، schedule
+اجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest
+نگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata، repair، recover
+تنظیمات: language show|set، rill status
+
+عملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.

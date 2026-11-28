@@ -144,11 +144,11 @@ func TestVersionHelpAndNoTTY(t *testing.T) {
 		t.Fatalf("no tty: %d %q", code, errOut)
 	}
 	code, out, errOut := run(t, "--lang", "fr", "--help")
-	if code != 0 || !strings.Contains(out, "Usage") {
-		t.Fatalf("fr fallback: %d %q", code, out)
+	if code != 0 || !strings.Contains(out, "Utilisation") {
+		t.Fatalf("fr localized help: %d %q", code, out)
 	}
-	if !strings.Contains(errOut, "fr") || !strings.Contains(errOut, "falling back to English") {
-		t.Fatalf("fr fallback must be announced, got %q", errOut)
+	if errOut != "" {
+		t.Fatalf("complete French catalog should not warn, got %q", errOut)
 	}
 	if code, _, errOut := run(t, "--lang", "zh", "--help"); code != 0 || errOut != "" {
 		t.Fatalf("complete language must not warn: %d %q", code, errOut)
@@ -169,7 +169,7 @@ func TestPersistentLanguagePreferenceAndOverride(t *testing.T) {
 	if code, out, errOut := run(t, "--root", root, "language", "show"); code != 0 || out != "en\n" || errOut != "" {
 		t.Fatalf("stored language: code=%d out=%q err=%q", code, out, errOut)
 	}
-	if code, out, _ := run(t, "--root", root, "--lang", "fr", "--help"); code != 0 || !strings.Contains(out, "Usage") {
+	if code, out, _ := run(t, "--root", root, "--lang", "fr", "--help"); code != 0 || !strings.Contains(out, "Utilisation") {
 		t.Fatalf("explicit language should override the stored default: code=%d out=%q", code, out)
 	}
 	if code, out, errOut := run(t, "--root", root, "language", "set", "ko"); code != 0 || out != "ko\n" || errOut != "" {
@@ -179,10 +179,10 @@ func TestPersistentLanguagePreferenceAndOverride(t *testing.T) {
 	if err != nil || string(data) != "LANG=ko_KR.UTF-8\nLC_MESSAGES=ko_KR.UTF-8\n" {
 		t.Fatalf("persisted preference=%q err=%v", data, err)
 	}
-	if code, out, errOut := run(t, "--root", root, "--help"); code != 0 || !strings.Contains(out, "Usage") || !strings.Contains(errOut, "ko") {
-		t.Fatalf("stored fallback should govern later invocations: code=%d out=%q err=%q", code, out, errOut)
+	if code, out, errOut := run(t, "--root", root, "--help"); code != 0 || !strings.Contains(out, "사용법") || errOut != "" {
+		t.Fatalf("stored Korean preference should govern later invocations: code=%d out=%q err=%q", code, out, errOut)
 	}
-	if code, out, errOut := run(t, "--root", root, "language", "set", "zh"); code != 0 || out != "zh\n" || !strings.Contains(errOut, "ko") {
+	if code, out, errOut := run(t, "--root", root, "language", "set", "zh"); code != 0 || out != "zh\n" || errOut != "" {
 		t.Fatalf("reset language: code=%d out=%q err=%q", code, out, errOut)
 	}
 	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/language.conf")); !os.IsNotExist(err) {
@@ -215,7 +215,7 @@ func TestHelpListsEveryTopLevelCommand(t *testing.T) {
 	}
 	for _, want := range []string{
 		"xray generate", "xray share", "xray relay", "xray user", "xray install",
-		"xray cert issue|renew", "recover", "0.2.0-phase04",
+		"xray cert status|issue|renew|clear", "recover", "0.2.0-phase04",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("help is missing %q:\n%s", want, out)
@@ -541,7 +541,7 @@ func TestUnknownCommand(t *testing.T) {
 func TestInteractiveMenuExitsOnEOF(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), nil, Options{In: strings.NewReader(""), Out: &out, Err: &errOut, TTY: true})
-	if code != 0 || !strings.Contains(out.String(), "1) status") {
+	if code != 0 || !strings.Contains(out.String(), "节点与分享") {
 		t.Fatalf("menu: %d %q", code, out.String())
 	}
 }

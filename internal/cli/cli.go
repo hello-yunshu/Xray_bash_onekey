@@ -2,7 +2,6 @@
 package cli
 
 import (
-	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
@@ -36,9 +35,10 @@ type Options struct {
 }
 
 type config struct {
-	root string
-	lang string
-	json bool
+	root         string
+	lang         string
+	json         bool
+	langExplicit bool
 }
 
 // Run returns a stable Phase 01 exit code.
@@ -80,6 +80,7 @@ func Run(ctx context.Context, args []string, opts Options) int {
 			i = len(args)
 		}
 	}
+	cfg.langExplicit = langExplicit
 	if !langExplicit {
 		if paths, err := host.NewPaths(cfg.root); err == nil {
 			cfg.lang = readLanguagePreference(paths)
@@ -349,30 +350,6 @@ func changeRecover(ctx context.Context, opts Options, cfg config, a *app.App, ar
 		fmt.Fprintf(opts.Out, "warning=%s\n", w)
 	}
 	return 0
-}
-
-func menu(ctx context.Context, opts Options, cfg config) int {
-	sc := bufio.NewScanner(opts.In)
-	for {
-		fmt.Fprint(opts.Out, "\n1) status  2) show  3) config inspect  4) help  0) exit\n> ")
-		if !sc.Scan() {
-			return 0
-		}
-		switch strings.TrimSpace(sc.Text()) {
-		case "0", "q", "quit", "exit":
-			return 0
-		case "1":
-			_ = dispatch(ctx, opts, cfg, "status", nil)
-		case "2":
-			_ = dispatch(ctx, opts, cfg, "show", nil)
-		case "3":
-			_ = dispatch(ctx, opts, cfg, "config", []string{"inspect"})
-		case "4":
-			printHelp(opts, cfg.lang)
-		default:
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "usage"))
-		}
-	}
 }
 
 func printAlerts(out io.Writer, alerts []schedule.Alert) {

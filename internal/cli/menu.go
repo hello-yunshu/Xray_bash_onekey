@@ -1,0 +1,598 @@
+package cli
+
+import (
+	"bufio"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"strconv"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/sys/unix"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+)
+
+type menuChoice struct {
+	key  string
+	cmd  string
+	args []string
+	mode string
+}
+
+var menuActions = map[string][]menuChoice{
+	"1": {
+		{key: "menu.action.show", cmd: "show"},
+		{key: "menu.action.share", cmd: "xray share", mode: "share"},
+		{key: "menu.action.inspect", cmd: "config inspect"},
+	},
+	"2": {
+		{key: "menu.action.users", cmd: "xray user list", mode: "users"},
+		{key: "menu.action.addUser", cmd: "xray user add", mode: "add-user"},
+		{key: "menu.action.removeUser", cmd: "xray user remove", mode: "remove-user"},
+	},
+	"3": {
+		{key: "menu.action.guard", cmd: "xray guard show"},
+		{key: "menu.action.firewall", cmd: "net firewall status"},
+		{key: "menu.action.tcp", cmd: "tcp status"},
+		{key: "menu.action.fail2ban", cmd: "fail2ban status"},
+		{key: "menu.action.balance", cmd: "xray balance list", mode: "balance"},
+	},
+	"4": {
+		{key: "menu.action.certs", cmd: "xray cert status"},
+		{key: "menu.action.schedule", cmd: "schedule status"},
+	},
+	"5": {
+		{key: "menu.action.status", cmd: "status"},
+		{key: "menu.action.ops", cmd: "ops summary"},
+		{key: "menu.action.doctor", cmd: "doctor"},
+		{key: "menu.action.stats", cmd: "stats"},
+		{key: "menu.action.logs", cmd: "xray logs show", mode: "logs"},
+		{key: "menu.action.services", cmd: "service status"},
+		{key: "menu.action.rill", cmd: "rill status"},
+	},
+	"6": {
+		{key: "menu.action.updates", cmd: "update status"},
+		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
+		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
+		{key: "menu.action.bridge", cmd: "bridge status"},
+	},
+	"7": {
+		{key: "menu.action.language", mode: "language"},
+		{key: "menu.action.help", cmd: "help"},
+		{key: "menu.action.version", cmd: "version"},
+	},
+}
+
+var menuCategories = []string{"1", "2", "3", "4", "5", "6", "7"}
+
+func menu(ctx context.Context, opts Options, cfg config) int {
+	if opts.In == nil {
+		opts.In = os.Stdin
+	}
+	scanner := bufio.NewScanner(opts.In)
+	scanner.Buffer(make([]byte, 1024), 16*1024)
+	page := ""
+	for {
+		if err := ctx.Err(); err != nil {
+			fmt.Fprintln(opts.Out)
+			return 130
+		}
+		if page == "" {
+			renderHome(opts, cfg)
+		} else {
+			renderCategory(opts, cfg, page)
+		}
+		fmt.Fprintf(opts.Out, "%s › ", i18n.T(cfg.lang, "menu.prompt"))
+		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.inputTooLong"))
+				return 2
+			}
+			return 0
+		}
+		choice := strings.TrimSpace(scanner.Text())
+		switch strings.ToLower(choice) {
+		case "0", "q", "quit", "exit":
+			if page != "" {
+				page = ""
+				continue
+			}
+			return 0
+		case "?":
+			printHelp(opts, cfg.lang)
+			continue
+		case "l":
+			cfg.lang = chooseMenuLanguage(scanner, opts, cfg)
+			continue
+		}
+		if page == "" {
+			if _, ok := menuActions[choice]; ok {
+				page = choice
+				continue
+			}
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			continue
+		}
+		if choice == "b" || choice == "back" {
+			page = ""
+			continue
+		}
+		choices := menuActions[page]
+		index, err := strconv.Atoi(choice)
+		if err != nil || index < 1 || index > len(choices) {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			continue
+		}
+		selected := choices[index-1]
+		if selected.mode == "language" {
+			cfg.lang = chooseMenuLanguage(scanner, opts, cfg)
+			continue
+		}
+		if selected.mode == "add-user" || selected.mode == "remove-user" {
+			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, selected.mode); ok {
+				fmt.Fprintln(opts.Out)
+				_ = dispatch(ctx, opts, cfg, cmd, rest)
+				fmt.Fprintln(opts.Out)
+			}
+			continue
+		}
+		args, ok := menuArgs(scanner, opts, cfg, selected)
+		if !ok {
+			continue
+		}
+		cmd, commandArgs, _ := strings.Cut(selected.cmd, " ")
+		var rest []string
+		if commandArgs != "" {
+			rest = strings.Split(commandArgs, " ")
+		}
+		rest = append(rest, args...)
+		fmt.Fprintln(opts.Out)
+		_ = dispatch(ctx, opts, cfg, cmd, rest)
+		fmt.Fprintln(opts.Out)
+	}
+}
+
+func renderHome(opts Options, cfg config) {
+	width := terminalColumns(opts)
+	color := menuColor(opts)
+	title := i18n.T(cfg.lang, "menu.title")
+	if width < 64 {
+		writeWrapped(opts.Out, menuStyle(color, "1;36", title), width)
+		fmt.Fprintf(opts.Out, "%s\n", Version)
+	} else {
+		writeWrapped(opts.Out, fmt.Sprintf("%s  %s", menuStyle(color, "1;36", title), Version), width)
+	}
+	renderStatusOverview(opts, cfg)
+	if width >= 60 {
+		fmt.Fprintln(opts.Out, strings.Repeat("-", min(width, 78)))
+	}
+	for _, id := range menuCategories {
+		line := fmt.Sprintf("%s  %s", id, i18n.T(cfg.lang, "menu.category."+id))
+		if width >= 68 {
+			line += "  ·  " + i18n.T(cfg.lang, "menu.desc."+id)
+		}
+		writeWrapped(opts.Out, menuStyle(color, "1", line), width)
+	}
+	if width < 56 {
+		fmt.Fprintf(opts.Out, "0  %s\n?  %s\nL  %s\n", i18n.T(cfg.lang, "menu.exit"), i18n.T(cfg.lang, "menu.help"), i18n.T(cfg.lang, "menu.language"))
+	} else {
+		fmt.Fprintf(opts.Out, "0  %s    ?  %s    L  %s\n", i18n.T(cfg.lang, "menu.exit"), i18n.T(cfg.lang, "menu.help"), i18n.T(cfg.lang, "menu.language"))
+	}
+}
+
+func renderStatusOverview(opts Options, cfg config) {
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		fmt.Fprintf(opts.Out, "%s: %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.unknown"))
+		return
+	}
+	status, err := (&app.App{Paths: paths, Lang: cfg.lang}).Status(context.Background())
+	if err != nil {
+		var stateErr *store.Error
+		if errors.As(err, &stateErr) && stateErr.Kind == store.KindNotFound {
+			fmt.Fprintf(opts.Out, "%s: %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.uninstalled"))
+		} else {
+			fmt.Fprintf(opts.Out, "%s: %s · %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.unknown"), i18n.T(cfg.lang, "menu.unavailable"))
+		}
+		return
+	}
+	if !status.Installed {
+		fmt.Fprintf(opts.Out, "%s: %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.uninstalled"))
+		return
+	}
+	writeWrapped(opts.Out, fmt.Sprintf("%s: %s    %s: %s", i18n.T(cfg.lang, "menu.xray"), localizedServiceState(cfg.lang, status.Service.Xray), i18n.T(cfg.lang, "menu.nginx"), localizedServiceState(cfg.lang, status.Service.Nginx)), terminalColumns(opts))
+	writeWrapped(opts.Out, fmt.Sprintf("%s: %s    %s: %s", i18n.T(cfg.lang, "menu.role"), status.Role, i18n.T(cfg.lang, "menu.transport"), status.Transport), terminalColumns(opts))
+	if len(status.Drift) > 0 || !status.Config.MatchesMetadata {
+		fmt.Fprintf(opts.Out, "%s\n", menuStyle(menuColor(opts), "33", i18n.T(cfg.lang, "menu.drift")))
+	}
+	if len(status.Alerts) > 0 || status.AlertsUnreadable {
+		fmt.Fprintf(opts.Out, "%s\n", menuStyle(menuColor(opts), "33", i18n.T(cfg.lang, "menu.alert")))
+	}
+}
+
+func localizedServiceState(lang, state string) string {
+	key := "state." + strings.ToLower(state)
+	text := i18n.T(lang, key)
+	if text == key {
+		return strings.ToLower(state)
+	}
+	return text
+}
+
+func renderCategory(opts Options, cfg config, id string) {
+	width := terminalColumns(opts)
+	color := menuColor(opts)
+	writeWrapped(opts.Out, fmt.Sprintf("%s › %s", menuStyle(color, "1;36", i18n.T(cfg.lang, "menu.breadcrumb")), i18n.T(cfg.lang, "menu.category."+id)), width)
+	for i, action := range menuActions[id] {
+		writeWrapped(opts.Out, fmt.Sprintf("%d  %s", i+1, menuStyle(color, "1", i18n.T(cfg.lang, action.key))), width)
+	}
+	if width < 48 {
+		fmt.Fprintln(opts.Out, "────────────────────────")
+	}
+	if width < 56 {
+		fmt.Fprintf(opts.Out, "0  %s\n?  %s\nL  %s\n", i18n.T(cfg.lang, "menu.back"), i18n.T(cfg.lang, "menu.help"), i18n.T(cfg.lang, "menu.language"))
+	} else {
+		fmt.Fprintf(opts.Out, "0  %s    ?  %s    L  %s\n", i18n.T(cfg.lang, "menu.back"), i18n.T(cfg.lang, "menu.help"), i18n.T(cfg.lang, "menu.language"))
+	}
+}
+
+func menuArgs(scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) ([]string, bool) {
+	switch selected.mode {
+	case "users":
+		paths, err := host.NewPaths(cfg.root)
+		if err != nil {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+			return nil, false
+		}
+		path, err := store.ResolveRuntimePath(paths, "")
+		if err != nil {
+			return nil, false
+		}
+		return []string{"--path", path}, true
+	case "share":
+		paths, err := host.NewPaths(cfg.root)
+		if err != nil {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+			return nil, false
+		}
+		path, err := store.ResolveRuntimePath(paths, "")
+		if err != nil {
+			return nil, false
+		}
+		return []string{"--path", path}, true
+	case "balance":
+		fmt.Fprintln(opts.Out, "1 reality    2 ws    3 grpc    4 xhttp    0", i18n.T(cfg.lang, "menu.back"))
+		if !scanner.Scan() {
+			return nil, false
+		}
+		upstreams := map[string]string{"1": "reality", "2": "ws", "3": "grpc", "4": "xhttp"}
+		upstream, ok := upstreams[strings.TrimSpace(scanner.Text())]
+		if !ok {
+			return nil, false
+		}
+		return []string{"--upstream", upstream}, true
+	case "logs":
+		fmt.Fprintln(opts.Out, "1  access    2  error    0", i18n.T(cfg.lang, "menu.back"))
+		if !scanner.Scan() {
+			return nil, false
+		}
+		kind := map[string]string{"1": "access", "2": "error"}[strings.TrimSpace(scanner.Text())]
+		if kind == "" {
+			return nil, false
+		}
+		return []string{"--kind", kind}, true
+	case "backup-create":
+		if !menuConfirm(scanner, opts, cfg, "menu.confirm.backup") {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+			return nil, false
+		}
+		if cfg.root != "/" {
+			return []string{"--container"}, true
+		}
+		return nil, true
+	}
+	return nil, true
+}
+
+func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, mode string) (string, []string, bool) {
+	read := func(prompt string) (string, bool) {
+		writeWrapped(opts.Out, i18n.T(cfg.lang, prompt)+":", terminalColumns(opts))
+		fmt.Fprint(opts.Out, "› ")
+		if !scanner.Scan() {
+			return "", false
+		}
+		value := strings.TrimSpace(scanner.Text())
+		if value == "0" {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+			return "", false
+		}
+		return stripTerminalControls(value), true
+	}
+	identKey := "menu.prompt.email"
+	identFlag := "--email"
+	if mode == "remove-user" {
+		identKey, identFlag = "menu.prompt.userIdentity", "--email"
+	}
+	ident, ok := read(identKey)
+	if !ok || ident == "" {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return "", nil, false
+	}
+	var args []string
+	if mode == "add-user" {
+		args = []string{identFlag, ident}
+		if uuid, ok := read("menu.prompt.uuidOptional"); ok && uuid != "" {
+			args = append(args, "--uuid", uuid)
+		}
+	}
+	validatorDefault := "/usr/local/bin/xray"
+	if cfg.root != "/" {
+		validatorDefault = cfg.root + "/usr/local/bin/xray"
+	}
+	validator, ok := readDefault(scanner, opts, cfg, "menu.prompt.validator", validatorDefault)
+	if !ok || validator == "" {
+		return "", nil, false
+	}
+	args = append(args, "--validator", validator, "--sandbox", cfg.root)
+	if cfg.root == "/" {
+		service, ok := read("menu.prompt.service")
+		if !ok || service == "" {
+			return "", nil, false
+		}
+		args = append(args, "--service", service)
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+	}
+	if mode == "remove-user" {
+		args = append(args, identFlag, ident)
+	}
+	verbKey := "menu.action.addUser"
+	if mode == "remove-user" {
+		verbKey = "menu.action.removeUser"
+	}
+	writeWrapped(opts.Out, fmt.Sprintf("%s · %s", i18n.T(cfg.lang, "menu.confirm.heading"), i18n.T(cfg.lang, verbKey)), terminalColumns(opts))
+	writeWrapped(opts.Out, fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.confirm.target"), stripTerminalControls(ident)), terminalColumns(opts))
+	if cfg.root == "/" {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.confirm.rootUserChange"))
+	}
+	if mode == "remove-user" {
+		if !menuConfirm(scanner, opts, cfg, "menu.confirm.removeUser") {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+			return "", nil, false
+		}
+	} else if !menuConfirm(scanner, opts, cfg, "menu.confirm.addUser") {
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.cancelled"))
+		return "", nil, false
+	}
+	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true
+}
+
+func readDefault(scanner *bufio.Scanner, opts Options, cfg config, prompt, defaultValue string) (string, bool) {
+	writeWrapped(opts.Out, fmt.Sprintf("%s [%s]:", i18n.T(cfg.lang, prompt), defaultValue), terminalColumns(opts))
+	fmt.Fprint(opts.Out, "› ")
+	if !scanner.Scan() {
+		return "", false
+	}
+	value := strings.TrimSpace(scanner.Text())
+	if value == "0" {
+		return "", false
+	}
+	if value == "" {
+		return defaultValue, true
+	}
+	return stripTerminalControls(value), true
+}
+
+func menuConfirm(scanner *bufio.Scanner, opts Options, cfg config, messageKey string) bool {
+	writeWrapped(opts.Out, i18n.T(cfg.lang, messageKey), terminalColumns(opts))
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.confirm.defaultNo"), terminalColumns(opts))
+	writeWrapped(opts.Out, fmt.Sprintf("1  %s    0  %s", i18n.T(cfg.lang, "menu.confirm.yes"), i18n.T(cfg.lang, "menu.cancel")), terminalColumns(opts))
+	fmt.Fprint(opts.Out, "› ")
+	if !scanner.Scan() {
+		return false
+	}
+	return strings.TrimSpace(scanner.Text()) == "1"
+}
+
+func chooseMenuLanguage(scanner *bufio.Scanner, opts Options, cfg config) string {
+	for i, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		fmt.Fprintf(opts.Out, "%d  %s\n", i+1, nativeLanguageName(language))
+	}
+	fmt.Fprintf(opts.Out, "0  %s\n%s › ", i18n.T(cfg.lang, "menu.cancel"), i18n.T(cfg.lang, "menu.prompt"))
+	if !scanner.Scan() {
+		return cfg.lang
+	}
+	choice, _ := strconv.Atoi(strings.TrimSpace(scanner.Text()))
+	fmt.Fprintln(opts.Out)
+	if choice < 1 || choice > 6 {
+		return cfg.lang
+	}
+	lang := []string{"zh", "en", "fr", "fa", "ru", "ko"}[choice-1]
+	if !i18n.Complete(lang) {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.catalog.missing"))
+		return cfg.lang
+	}
+	if cfg.langExplicit {
+		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
+		return lang
+	}
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		writeWrapped(opts.Err, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
+		return lang
+	}
+	args := []string{"set", lang}
+	if cfg.root != "/" {
+		args = append(args, "--container")
+	}
+	var output, errorsOut strings.Builder
+	code := languageCommand(Options{In: strings.NewReader(""), Out: &output, Err: &errorsOut}, cfg, paths, args)
+	if code == 0 {
+		writeWrapped(opts.Out, i18n.T(lang, "menu.language.saved"), terminalColumns(opts))
+	} else {
+		fmt.Fprintln(opts.Err, strings.TrimSpace(errorsOut.String()))
+		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
+	}
+	return lang
+}
+
+func nativeLanguageName(lang string) string {
+	return map[string]string{"zh": "简体中文", "en": "English", "fr": "Français", "fa": "فارسی", "ru": "Русский", "ko": "한국어"}[lang]
+}
+
+func terminalColumns(opts Options) int {
+	if value := os.Getenv("COLUMNS"); value != "" {
+		if columns, err := strconv.Atoi(value); err == nil && columns >= 20 && columns <= 1000 {
+			return columns
+		}
+	}
+	if opts.TTY && opts.Out == os.Stdout {
+		if ws, err := unix.IoctlGetWinsize(int(os.Stdout.Fd()), unix.TIOCGWINSZ); err == nil && ws.Col > 0 {
+			return int(ws.Col)
+		}
+	}
+	return 80
+}
+
+func menuColor(opts Options) bool {
+	if !opts.TTY || os.Getenv("TERM") == "dumb" {
+		return false
+	}
+	_, disabled := os.LookupEnv("NO_COLOR")
+	return !disabled
+}
+
+func menuStyle(enabled bool, code, value string) string {
+	if !enabled {
+		return value
+	}
+	return "\x1b[" + code + "m" + value + "\x1b[0m"
+}
+
+func displayColumns(s string) int {
+	width := 0
+	ansi := false
+	for _, r := range s {
+		if r == '\x1b' {
+			ansi = true
+			continue
+		}
+		if ansi {
+			if r == 'm' {
+				ansi = false
+			}
+			continue
+		}
+		if unicode.Is(unicode.Mn, r) || unicode.Is(unicode.Me, r) || r == '\u200d' || r == '\u200c' {
+			continue
+		}
+		if isWideRune(r) {
+			width += 2
+		} else {
+			width++
+		}
+	}
+	return width
+}
+
+func writeWrapped(out io.Writer, value string, columns int) {
+	if columns < 20 {
+		columns = 80
+	}
+	words := strings.Fields(value)
+	line := ""
+	used := 0
+	for _, word := range words {
+		wordWidth := displayColumns(word)
+		if wordWidth > columns {
+			if line != "" {
+				fmt.Fprintln(out, line)
+				line, used = "", 0
+			}
+			chunks := splitDisplayWord(word, columns)
+			for _, chunk := range chunks[:len(chunks)-1] {
+				fmt.Fprintln(out, chunk)
+			}
+			line = chunks[len(chunks)-1]
+			used = displayColumns(line)
+			continue
+		}
+		space := 0
+		if line != "" {
+			space = 1
+		}
+		if used+space+wordWidth > columns && line != "" {
+			fmt.Fprintln(out, line)
+			line, used = word, wordWidth
+			continue
+		}
+		if line != "" {
+			line += " "
+		}
+		line += word
+		used += space + wordWidth
+	}
+	if line != "" {
+		fmt.Fprintln(out, line)
+	}
+}
+
+func splitDisplayWord(word string, columns int) []string {
+	var chunks []string
+	var chunk strings.Builder
+	used := 0
+	for i := 0; i < len(word); {
+		if word[i] == '\x1b' && i+1 < len(word) && word[i+1] == '[' {
+			end := i + 2
+			for end < len(word) && (word[end] < '@' || word[end] > '~') {
+				end++
+			}
+			if end < len(word) {
+				chunk.WriteString(word[i : end+1])
+				i = end + 1
+				continue
+			}
+		}
+		r, size := utf8.DecodeRuneInString(word[i:])
+		runeWidth := displayColumns(string(r))
+		if used+runeWidth > columns && chunk.Len() > 0 {
+			chunks = append(chunks, chunk.String())
+			chunk.Reset()
+			used = 0
+		}
+		chunk.WriteString(word[i : i+size])
+		used += runeWidth
+		i += size
+	}
+	if chunk.Len() > 0 || len(chunks) == 0 {
+		chunks = append(chunks, chunk.String())
+	}
+	return chunks
+}
+
+func stripTerminalControls(value string) string {
+	var b strings.Builder
+	for _, r := range value {
+		if unicode.IsControl(r) || r >= 0x202a && r <= 0x202e || r >= 0x2066 && r <= 0x2069 {
+			continue
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
+}
+func isWideRune(r rune) bool {
+	return r >= 0x1100 && (r <= 0x115f || r == 0x2329 || r == 0x232a ||
+		r >= 0x2e80 && r <= 0xa4cf || r >= 0xac00 && r <= 0xd7a3 ||
+		r >= 0xf900 && r <= 0xfaff || r >= 0xfe10 && r <= 0xfe6f ||
+		r >= 0xff00 && r <= 0xff60 || r >= 0x1f300 && r <= 0x1faff ||
+		r >= 0x20000 && r <= 0x3fffd)
+}

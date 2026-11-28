@@ -1,0 +1,1504 @@
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "messages": {
+    "corrupt": {
+      "source": "corrupt state: %s\n",
+      "context": "Go CLI message and menu: corrupt",
+      "translations": {
+        "en": "corrupt state: %s\n",
+        "fa": "وضعیت خراب است: %s\n",
+        "fr": "état corrompu : %s\n",
+        "ko": "상태 손상: %s\n",
+        "ru": "повреждённое состояние: %s\n",
+        "zh": "配置损坏：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "deb8bd05ac6a1a565ed7ca0f428ca228e41b540e601e4663e7ec2d5f8b9a47fb"
+    },
+    "drift": {
+      "source": "external change detected: %s\n",
+      "context": "Go CLI message and menu: drift",
+      "translations": {
+        "en": "external change detected: %s\n",
+        "fa": "تغییر خارجی شناسایی شد: %s\n",
+        "fr": "modification externe détectée : %s\n",
+        "ko": "외부 변경이 감지되었습니다: %s\n",
+        "ru": "обнаружено внешнее изменение: %s\n",
+        "zh": "检测到外部变更：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4b607fc1456875a39ff84c3f5118bae2a0a91f41db8ec1f8e2c3fe6681b3cdfe"
+    },
+    "help": {
+      "source": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+      "context": "Go CLI message and menu: help",
+      "translations": {
+        "en": "Idleleo · Xray Manager %s\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+        "fa": "Idleleo · مدیر Xray %s\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+        "fr": "Idleleo · Gestionnaire Xray %s\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+        "ko": "Idleleo · Xray 관리자 %s\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+        "ru": "Idleleo · Менеджер Xray %s\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+        "zh": "Idleleo · Xray 管理器 %s\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "45f8783666507f16135841e79b806fb27d2ee97ccc1848186ff8a249e24eae22"
+    },
+    "io_error": {
+      "source": "file operation failed: %s\n",
+      "context": "Go CLI message and menu: io_error",
+      "translations": {
+        "en": "file operation failed: %s\n",
+        "fa": "عملیات فایل ناموفق بود: %s\n",
+        "fr": "échec de l’opération sur le fichier : %s\n",
+        "ko": "파일 작업 실패: %s\n",
+        "ru": "ошибка операции с файлом: %s\n",
+        "zh": "文件操作失败：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "327d03e91c10d081b121b1f3c5c55b5eb94ff947ebc4ae39a9a4f425ea20cd2d"
+    },
+    "lang_incomplete": {
+      "source": "language catalog is incomplete: %s\n",
+      "context": "Go CLI message and menu: lang_incomplete",
+      "translations": {
+        "en": "language catalog is incomplete: %s\n",
+        "fa": "فهرست زبان ناقص است: %s\n",
+        "fr": "catalogue de langue incomplet : %s\n",
+        "ko": "언어 카탈로그가 완전하지 않습니다: %s\n",
+        "ru": "языковой каталог неполон: %s\n",
+        "zh": "语言目录不完整：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d7710f5bc5702a9ce860dca8a91ad2b59fede52e792d99d92cb85e1827081c84"
+    },
+    "locked": {
+      "source": "another change transaction holds the lock\n",
+      "context": "Go CLI message and menu: locked",
+      "translations": {
+        "en": "another change transaction holds the lock\n",
+        "fa": "قفل در اختیار تراکنش تغییر دیگری است\n",
+        "fr": "une autre transaction de modification détient le verrou\n",
+        "ko": "다른 변경 트랜잭션이 잠금을 보유하고 있습니다\n",
+        "ru": "блокировка занята другой транзакцией изменений\n",
+        "zh": "已有变更事务持有锁\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24fdf282bc5731d6c53a3ffcd46c486736be91f60c4d4f9f05bd67b5fb0b2cc6"
+    },
+    "menu.action.addUser": {
+      "source": "Add a user…",
+      "context": "Go CLI message and menu: menu.action.addUser",
+      "translations": {
+        "en": "Add a user…",
+        "fa": "افزودن کاربر…",
+        "fr": "Ajouter un utilisateur…",
+        "ko": "사용자 추가…",
+        "ru": "Добавить пользователя…",
+        "zh": "添加用户…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d842db0d10113e7c7a601e2cfe63112eb93f618a219718a13570604e576df534"
+    },
+    "menu.action.backupCreate": {
+      "source": "Create backup (includes keys)…",
+      "context": "Go CLI message and menu: menu.action.backupCreate",
+      "translations": {
+        "en": "Create backup (includes keys)…",
+        "fa": "ایجاد پشتیبان (شامل کلیدها)…",
+        "fr": "Créer une sauvegarde (clés incluses)…",
+        "ko": "백업 만들기(키 포함)…",
+        "ru": "Создать копию (включая ключи)…",
+        "zh": "创建备份（包含密钥）…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e2b83c285c0f5f06a1d712747d83527d1802bf6b9b5ad1ea93deeb72be61bb86"
+    },
+    "menu.action.backups": {
+      "source": "Backup commands",
+      "context": "Go CLI message and menu: menu.action.backups",
+      "translations": {
+        "en": "Backup commands",
+        "fa": "فرمان‌های پشتیبان‌گیری",
+        "fr": "Commandes de sauvegarde",
+        "ko": "백업 명령",
+        "ru": "Команды резервного копирования",
+        "zh": "列出备份命令"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "932128f2e3e7af46dad0a399a422b92fa4c186a2a20b9645409e65d1f6ad0216"
+    },
+    "menu.action.balance": {
+      "source": "View backend list",
+      "context": "Go CLI message and menu: menu.action.balance",
+      "translations": {
+        "en": "View backend list",
+        "fa": "مشاهدهٔ فهرست سرورها",
+        "fr": "Afficher la liste des backends",
+        "ko": "백엔드 목록 보기",
+        "ru": "Показать список узлов",
+        "zh": "查看后端列表"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a955788c02a212d873f4c26e9f7c9d6ad0e03dc6dc2a3154ec0ed8f25783234c"
+    },
+    "menu.action.bridge": {
+      "source": "View legacy migration status",
+      "context": "Go CLI message and menu: menu.action.bridge",
+      "translations": {
+        "en": "View legacy migration status",
+        "fa": "مشاهدهٔ وضعیت مهاجرت نسخهٔ قدیمی",
+        "fr": "Afficher l’état de migration héritée",
+        "ko": "기존 버전 마이그레이션 상태 보기",
+        "ru": "Показать состояние переноса старой версии",
+        "zh": "查看旧版迁移状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "73a6afc1790483d66a2c4ddd68c1af841ceaf58ac23f614ae18a0c19d11ec715"
+    },
+    "menu.action.certs": {
+      "source": "View certificate status",
+      "context": "Go CLI message and menu: menu.action.certs",
+      "translations": {
+        "en": "View certificate status",
+        "fa": "مشاهدهٔ وضعیت گواهی",
+        "fr": "Afficher l’état des certificats",
+        "ko": "인증서 상태 보기",
+        "ru": "Показать состояние сертификатов",
+        "zh": "查看证书状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f8eb7c82913d7a15004ef53275c1418ccd47af3742ce75506789b228d6e3386a"
+    },
+    "menu.action.doctor": {
+      "source": "Run health checks",
+      "context": "Go CLI message and menu: menu.action.doctor",
+      "translations": {
+        "en": "Run health checks",
+        "fa": "اجرای بررسی سلامت",
+        "fr": "Exécuter les contrôles de santé",
+        "ko": "상태 점검 실행",
+        "ru": "Проверить состояние",
+        "zh": "运行健康检查"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "122cd3930416d187b6f7508627d3c13eb8014a45c8e1eb95efc2221d06b8a493"
+    },
+    "menu.action.fail2ban": {
+      "source": "View Fail2ban status",
+      "context": "Go CLI message and menu: menu.action.fail2ban",
+      "translations": {
+        "en": "View Fail2ban status",
+        "fa": "مشاهدهٔ وضعیت Fail2ban",
+        "fr": "Afficher l’état de Fail2ban",
+        "ko": "Fail2ban 상태 보기",
+        "ru": "Показать состояние Fail2ban",
+        "zh": "查看 Fail2ban 状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a9686fee41c29c7ab303296d1a701100b6b3f19d8929817d80a53dee48b9239e"
+    },
+    "menu.action.firewall": {
+      "source": "View firewall status",
+      "context": "Go CLI message and menu: menu.action.firewall",
+      "translations": {
+        "en": "View firewall status",
+        "fa": "مشاهدهٔ وضعیت دیوار آتش",
+        "fr": "Afficher l’état du pare-feu",
+        "ko": "방화벽 상태 보기",
+        "ru": "Показать состояние брандмауэра",
+        "zh": "查看防火墙状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1fb986761c4883df12b9964e454d73879591e55f1d215309031b4291b0d62daf"
+    },
+    "menu.action.guard": {
+      "source": "View Guard policy",
+      "context": "Go CLI message and menu: menu.action.guard",
+      "translations": {
+        "en": "View Guard policy",
+        "fa": "مشاهدهٔ سیاست Guard",
+        "fr": "Afficher la règle Guard",
+        "ko": "Guard 정책 보기",
+        "ru": "Показать политику Guard",
+        "zh": "查看 Guard 策略"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d3553bbcaea6920c005749b7520f852315c0906571523b986c668f0fbe48c050"
+    },
+    "menu.action.help": {
+      "source": "View CLI command help",
+      "context": "Go CLI message and menu: menu.action.help",
+      "translations": {
+        "en": "View CLI command help",
+        "fa": "مشاهدهٔ راهنمای فرمان‌های CLI",
+        "fr": "Afficher l’aide des commandes CLI",
+        "ko": "CLI 명령 도움말 보기",
+        "ru": "Показать справку по командам CLI",
+        "zh": "查看 CLI 命令帮助"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c1911cb8d481bf41ce61867f3d836d3950ef797e71a3513eaa989c0ff7d27a80"
+    },
+    "menu.action.inspect": {
+      "source": "Inspect configuration summary",
+      "context": "Go CLI message and menu: menu.action.inspect",
+      "translations": {
+        "en": "Inspect configuration summary",
+        "fa": "بررسی خلاصهٔ پیکربندی",
+        "fr": "Inspecter le résumé de configuration",
+        "ko": "구성 요약 확인",
+        "ru": "Проверить сводку конфигурации",
+        "zh": "检查配置摘要"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "974359fd7a6022e815acba8013407d7df9a39014d1711237c72e5dec6db1fb04"
+    },
+    "menu.action.language": {
+      "source": "Choose display language",
+      "context": "Go CLI message and menu: menu.action.language",
+      "translations": {
+        "en": "Choose display language",
+        "fa": "انتخاب زبان نمایش",
+        "fr": "Choisir la langue d’affichage",
+        "ko": "표시 언어 선택",
+        "ru": "Выбрать язык интерфейса",
+        "zh": "选择界面语言"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "66cb298936913ec24db8e887be41824fb352d38efef2f3a61cb49a27624ddda9"
+    },
+    "menu.action.logs": {
+      "source": "View Xray logs",
+      "context": "Go CLI message and menu: menu.action.logs",
+      "translations": {
+        "en": "View Xray logs",
+        "fa": "مشاهدهٔ گزارش‌های Xray",
+        "fr": "Afficher les journaux Xray",
+        "ko": "Xray 로그 보기",
+        "ru": "Показать журналы Xray",
+        "zh": "查看 Xray 日志"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0aaab00c9859eb64745e31682613ca776815d132250539cd0648b08d9e8d417d"
+    },
+    "menu.action.ops": {
+      "source": "View operations summary",
+      "context": "Go CLI message and menu: menu.action.ops",
+      "translations": {
+        "en": "View operations summary",
+        "fa": "مشاهدهٔ خلاصهٔ عملیات",
+        "fr": "Afficher le résumé opérationnel",
+        "ko": "운영 요약 보기",
+        "ru": "Сводка эксплуатации",
+        "zh": "查看运维摘要"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1c96e70f1f0a8ba35f7084214700367ad4441d4519c6837ffddd250e2fc79517"
+    },
+    "menu.action.removeUser": {
+      "source": "Remove a user…",
+      "context": "Go CLI message and menu: menu.action.removeUser",
+      "translations": {
+        "en": "Remove a user…",
+        "fa": "حذف کاربر…",
+        "fr": "Supprimer un utilisateur…",
+        "ko": "사용자 삭제…",
+        "ru": "Удалить пользователя…",
+        "zh": "删除用户…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b31a91223ab198680f3c83c646edab7fde943ac3ceae4641846d442537a7e1d"
+    },
+    "menu.action.repairPreview": {
+      "source": "Preview directory and permission repair",
+      "context": "Go CLI message and menu: menu.action.repairPreview",
+      "translations": {
+        "en": "Preview directory and permission repair",
+        "fa": "پیش‌نمایش تعمیر پوشه و مجوزها",
+        "fr": "Prévisualiser la réparation des dossiers et droits",
+        "ko": "디렉터리 및 권한 복구 미리 보기",
+        "ru": "Предпросмотр исправления каталогов и прав",
+        "zh": "预览目录与权限修复"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "69db2e0061a590023f87e5205d7bffe31e96d3e0b1df093bc4d75f6b7a7efe8e"
+    },
+    "menu.action.rill": {
+      "source": "View Rill status",
+      "context": "Go CLI message and menu: menu.action.rill",
+      "translations": {
+        "en": "View Rill status",
+        "fa": "مشاهدهٔ وضعیت Rill",
+        "fr": "Afficher l’état de Rill",
+        "ko": "Rill 상태 보기",
+        "ru": "Показать состояние Rill",
+        "zh": "查看 Rill 状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d0ce5f2c6df5de25e338770cb8a4f649a3b8af1b2c1b914f4fca2d358262168"
+    },
+    "menu.action.schedule": {
+      "source": "View renewal schedule",
+      "context": "Go CLI message and menu: menu.action.schedule",
+      "translations": {
+        "en": "View renewal schedule",
+        "fa": "مشاهدهٔ زمان‌بندی تمدید",
+        "fr": "Afficher le calendrier de renouvellement",
+        "ko": "갱신 일정 보기",
+        "ru": "Показать расписание продления",
+        "zh": "查看续期计划"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "014d3efaea1528c30ff5c037b8da3155c2d1e2adf1e943e125dfdffb5c75930e"
+    },
+    "menu.action.services": {
+      "source": "View service status",
+      "context": "Go CLI message and menu: menu.action.services",
+      "translations": {
+        "en": "View service status",
+        "fa": "مشاهدهٔ وضعیت سرویس‌ها",
+        "fr": "Afficher l’état des services",
+        "ko": "서비스 상태 보기",
+        "ru": "Показать состояние служб",
+        "zh": "查看服务状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e95c222c3d9c80e4b667daedeaf6903a693937fe5aad52b90f56312f59694070"
+    },
+    "menu.action.share": {
+      "source": "Show connection and sharing details",
+      "context": "Go CLI message and menu: menu.action.share",
+      "translations": {
+        "en": "Show connection and sharing details",
+        "fa": "نمایش اطلاعات اتصال و اشتراک",
+        "fr": "Afficher les informations de connexion et de partage",
+        "ko": "연결 및 공유 정보 보기",
+        "ru": "Показать данные подключения и ссылки",
+        "zh": "查看连接与分享信息"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e3bcefa82ebb6a0a29cc9fed9e068fc60e9dafce599a189a47666261dbb5f23"
+    },
+    "menu.action.show": {
+      "source": "View node details",
+      "context": "Go CLI message and menu: menu.action.show",
+      "translations": {
+        "en": "View node details",
+        "fa": "مشاهدهٔ جزئیات گره",
+        "fr": "Afficher les détails du nœud",
+        "ko": "노드 정보 보기",
+        "ru": "Показать сведения об узле",
+        "zh": "查看节点信息"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "05fa69f90c8bdf0f48dd835a26298a3a4f66a60db9e06cca74261c42b4d26a9d"
+    },
+    "menu.action.stats": {
+      "source": "View traffic statistics",
+      "context": "Go CLI message and menu: menu.action.stats",
+      "translations": {
+        "en": "View traffic statistics",
+        "fa": "مشاهدهٔ آمار ترافیک",
+        "fr": "Afficher les statistiques de trafic",
+        "ko": "트래픽 통계 보기",
+        "ru": "Показать статистику трафика",
+        "zh": "查看流量统计"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8a02054250af5caf12b1ab318a5f601b2b374df38e10c536427c856ce3f9dd22"
+    },
+    "menu.action.status": {
+      "source": "View runtime status",
+      "context": "Go CLI message and menu: menu.action.status",
+      "translations": {
+        "en": "View runtime status",
+        "fa": "مشاهدهٔ وضعیت اجرا",
+        "fr": "Afficher l’état d’exécution",
+        "ko": "실행 상태 보기",
+        "ru": "Показать состояние",
+        "zh": "查看运行状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a007754962954b91971aa2ae58c8de71f885560eddb014bda4608c667fc3cfc0"
+    },
+    "menu.action.tcp": {
+      "source": "View TCP tuning status",
+      "context": "Go CLI message and menu: menu.action.tcp",
+      "translations": {
+        "en": "View TCP tuning status",
+        "fa": "مشاهدهٔ وضعیت تنظیم TCP",
+        "fr": "Afficher l’état du réglage TCP",
+        "ko": "TCP 튜닝 상태 보기",
+        "ru": "Показать состояние настройки TCP",
+        "zh": "查看 TCP 调优状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7467fa0bdfa8cc3156690a5e0ffb602c6e826773687a7ce8231f132d5206629b"
+    },
+    "menu.action.updates": {
+      "source": "Check for updates (never installs automatically)",
+      "context": "Go CLI message and menu: menu.action.updates",
+      "translations": {
+        "en": "Check for updates (never installs automatically)",
+        "fa": "بررسی به‌روزرسانی (بدون نصب خودکار)",
+        "fr": "Rechercher des mises à jour (sans installation automatique)",
+        "ko": "업데이트 확인(자동 설치 안 함)",
+        "ru": "Проверить обновления (без автоустановки)",
+        "zh": "检查更新（不会自动安装）"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "815b0331a6d0c368c2def35f11c6bc06844cf5954e354e1d75bac61870d3f18b"
+    },
+    "menu.action.users": {
+      "source": "List users",
+      "context": "Go CLI message and menu: menu.action.users",
+      "translations": {
+        "en": "List users",
+        "fa": "فهرست کاربران",
+        "fr": "Lister les utilisateurs",
+        "ko": "사용자 목록",
+        "ru": "Список пользователей",
+        "zh": "列出用户"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d59a21e6dabad1413eff717e4cc40f9866d5262276a1e38009a0f5467e3ac1c2"
+    },
+    "menu.action.version": {
+      "source": "View version",
+      "context": "Go CLI message and menu: menu.action.version",
+      "translations": {
+        "en": "View version",
+        "fa": "مشاهدهٔ نسخه",
+        "fr": "Afficher la version",
+        "ko": "버전 보기",
+        "ru": "Показать версию",
+        "zh": "查看版本"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7d87528e7a8336ea3e51bf810c8de880f08c46774e6dc9e35acf64f0f9141db4"
+    },
+    "menu.alert": {
+      "source": "Renewal or schedule alert present",
+      "context": "Go CLI message and menu: menu.alert",
+      "translations": {
+        "en": "Renewal or schedule alert present",
+        "fa": "هشدار تمدید یا زمان‌بندی وجود دارد",
+        "fr": "Alerte de renouvellement ou de planification présente",
+        "ko": "갱신 또는 일정 알림이 있습니다",
+        "ru": "Есть предупреждение о продлении или расписании",
+        "zh": "存在续期或计划告警"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d24f7b82ea8a71e1404e421d2a76124b9718197a930079d4375793b64a345cd7"
+    },
+    "menu.back": {
+      "source": "Back",
+      "context": "Go CLI message and menu: menu.back",
+      "translations": {
+        "en": "Back",
+        "fa": "بازگشت",
+        "fr": "Retour",
+        "ko": "뒤로",
+        "ru": "Назад",
+        "zh": "返回上一级"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b6edc70660bde6d69bf51f87ac5b8f555c7813763bbfe00375d9122db2cf11f9"
+    },
+    "menu.breadcrumb": {
+      "source": "Menu",
+      "context": "Go CLI message and menu: menu.breadcrumb",
+      "translations": {
+        "zh": "菜单",
+        "en": "Menu",
+        "fr": "Menu",
+        "fa": "منو",
+        "ru": "Меню",
+        "ko": "메뉴"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "56ab2980f90d9053b27b46a884c3dd5c93184fe2349da71faf6ad9a293597c54"
+    },
+    "menu.cancel": {
+      "source": "Cancel",
+      "context": "Go CLI message and menu: menu.cancel",
+      "translations": {
+        "en": "Cancel",
+        "fa": "لغو",
+        "fr": "Annuler",
+        "ko": "취소",
+        "ru": "Отмена",
+        "zh": "取消"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d8fd6f453980bfa313605c7b32ffaa9abb3daf4d1b4eec20d1e709bec37aae41"
+    },
+    "menu.cancelled": {
+      "source": "Cancelled; no changes were made.",
+      "context": "Go CLI message and menu: menu.cancelled",
+      "translations": {
+        "en": "Cancelled; no changes were made.",
+        "fa": "لغو شد؛ تغییری انجام نشد.",
+        "fr": "Annulé ; aucune modification effectuée.",
+        "ko": "취소했습니다. 변경 사항은 없습니다.",
+        "ru": "Отменено; изменения не внесены.",
+        "zh": "已取消，未执行更改。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4608cca58402ace30e3e98ac79cb727cfb55a65e06a65f0f50fadc4827cb3a9c"
+    },
+    "menu.catalog.missing": {
+      "source": "This language catalog is incomplete; the current language is unchanged.",
+      "context": "Go CLI message and menu: menu.catalog.missing",
+      "translations": {
+        "en": "This language catalog is incomplete; the current language is unchanged.",
+        "fa": "واژه‌های این زبان کامل نیست؛ زبان فعلی حفظ شد.",
+        "fr": "Le catalogue est incomplet ; la langue actuelle est conservée.",
+        "ko": "이 언어 카탈로그가 완전하지 않아 현재 언어를 유지합니다.",
+        "ru": "Каталог неполон; текущий язык сохранён.",
+        "zh": "此语言的内置词条不完整，保留当前语言。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "98327e19e8c9948eaddc767b43ce94739ec97ba4ecf3d6408432151bdb2fc809"
+    },
+    "menu.category.1": {
+      "source": "Nodes and sharing",
+      "context": "Go CLI message and menu: menu.category.1",
+      "translations": {
+        "en": "Nodes and sharing",
+        "fa": "گره‌ها و اشتراک",
+        "fr": "Nœuds et partage",
+        "ko": "노드 및 공유",
+        "ru": "Узлы и ссылки",
+        "zh": "节点与分享"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5ad4576c49c33b473c8ec6ff1d15368d997bad0175cd5cebe6b989829c60d2fd"
+    },
+    "menu.category.2": {
+      "source": "Users",
+      "context": "Go CLI message and menu: menu.category.2",
+      "translations": {
+        "en": "Users",
+        "fa": "کاربران",
+        "fr": "Utilisateurs",
+        "ko": "사용자 관리",
+        "ru": "Пользователи",
+        "zh": "用户管理"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "43775414e20808ab594cf5b28b3937aa09c3f216ed2ad29ed91938a0aec50405"
+    },
+    "menu.category.3": {
+      "source": "Network and security",
+      "context": "Go CLI message and menu: menu.category.3",
+      "translations": {
+        "en": "Network and security",
+        "fa": "شبکه و امنیت",
+        "fr": "Réseau et sécurité",
+        "ko": "네트워크 및 보안",
+        "ru": "Сеть и безопасность",
+        "zh": "网络与安全"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "49f7f5d2c1a2847fbb28d8356e6199c2d47b83230e94d6fd983ce3f60a0ae40f"
+    },
+    "menu.category.4": {
+      "source": "Certificates",
+      "context": "Go CLI message and menu: menu.category.4",
+      "translations": {
+        "en": "Certificates",
+        "fa": "گواهی‌ها",
+        "fr": "Certificats",
+        "ko": "인증서 관리",
+        "ru": "Сертификаты",
+        "zh": "证书管理"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "56d9102780109c00ff8f48f86d63ceb823461a77e9b365b6a87c9bc24644a815"
+    },
+    "menu.category.5": {
+      "source": "Runtime and diagnostics",
+      "context": "Go CLI message and menu: menu.category.5",
+      "translations": {
+        "en": "Runtime and diagnostics",
+        "fa": "اجرا و عیب‌یابی",
+        "fr": "Exécution et diagnostic",
+        "ko": "실행 및 진단",
+        "ru": "Работа и диагностика",
+        "zh": "运行与诊断"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "20a5966eb6ab5fb54ad33c6bf674a633eeb3e7fe4cab0b33c56dcd114cc535ba"
+    },
+    "menu.category.6": {
+      "source": "Maintenance and updates",
+      "context": "Go CLI message and menu: menu.category.6",
+      "translations": {
+        "en": "Maintenance and updates",
+        "fa": "نگهداری و به‌روزرسانی",
+        "fr": "Maintenance et mises à jour",
+        "ko": "유지 관리 및 업데이트",
+        "ru": "Обслуживание и обновления",
+        "zh": "维护与更新"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "04bc96cc88e7c654193fef212205c63ab28583cd4c649a203226f02b5da0ba69"
+    },
+    "menu.category.7": {
+      "source": "Settings",
+      "context": "Go CLI message and menu: menu.category.7",
+      "translations": {
+        "en": "Settings",
+        "fa": "تنظیمات",
+        "fr": "Paramètres",
+        "ko": "시스템 설정",
+        "ru": "Настройки",
+        "zh": "系统设置"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d660d2c1ffb36ac500cee2de99a1d4a3c241e5503cf65b34dffff39d05797aa1"
+    },
+    "menu.confirm.addUser": {
+      "source": "The Go transaction will add the user and validate the candidate config.",
+      "context": "Go CLI message and menu: menu.confirm.addUser",
+      "translations": {
+        "en": "The Go transaction will add the user and validate the candidate config.",
+        "fa": "تراکنش Go کاربر را اضافه و پیکربندی نامزد را بررسی می‌کند.",
+        "fr": "La transaction Go ajoutera l’utilisateur et vérifiera la configuration candidate.",
+        "ko": "Go 트랜잭션이 사용자를 추가하고 후보 구성을 검증합니다.",
+        "ru": "Транзакция Go добавит пользователя и проверит конфигурацию-кандидат.",
+        "zh": "将通过 Go 事务添加用户并校验候选配置。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b5b353d705c259b3b1f86fb15b8a5a08702877ca7ed3fbe430ad8537eb7a157c"
+    },
+    "menu.confirm.backup": {
+      "source": "This creates a backup containing private keys, saved with product permissions.",
+      "context": "Go CLI message and menu: menu.confirm.backup",
+      "translations": {
+        "en": "This creates a backup containing private keys, saved with product permissions.",
+        "fa": "یک نسخهٔ پشتیبان شامل کلید خصوصی با مجوزهای محصول ایجاد می‌شود.",
+        "fr": "Une sauvegarde contenant les clés privées sera créée avec les droits prévus par le produit.",
+        "ko": "개인 키가 포함된 백업을 제품 권한에 따라 만듭니다.",
+        "ru": "Будет создана резервная копия с закрытыми ключами и правами продукта.",
+        "zh": "将创建包含私钥的备份文件，并按产品权限保存。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d8c366d1555c0e335000ec9bb122b154dcc510360ea6ca10d67c62633a564f86"
+    },
+    "menu.confirm.defaultNo": {
+      "source": "Default is cancel. Choose 1 to continue.",
+      "context": "Go CLI message and menu: menu.confirm.defaultNo",
+      "translations": {
+        "en": "Default is cancel. Choose 1 to continue.",
+        "fa": "گزینهٔ پیش‌فرض لغو است. برای ادامه ۱ را انتخاب کنید.",
+        "fr": "Annulation par défaut. Choisissez 1 pour continuer.",
+        "ko": "기본값은 취소입니다. 계속하려면 1을 선택하세요.",
+        "ru": "По умолчанию отмена. Для продолжения выберите 1.",
+        "zh": "默认取消。选择 1 才会继续。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e0f965dd30c0292724a93c8a1a621f7e580e22e4dc39ad617dbf9a072de9cfb9"
+    },
+    "menu.confirm.heading": {
+      "source": "Confirm action",
+      "context": "Go CLI message and menu: menu.confirm.heading",
+      "translations": {
+        "en": "Confirm action",
+        "fa": "تأیید عملیات",
+        "fr": "Confirmer l’action",
+        "ko": "작업 확인",
+        "ru": "Подтверждение действия",
+        "zh": "操作确认"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e586f4e3093237420ee2ead1fb897d2331909877678da0710dae3175f8fc63fd"
+    },
+    "menu.confirm.removeUser": {
+      "source": "This removes the user and applies the config; new connections cannot use these credentials.",
+      "context": "Go CLI message and menu: menu.confirm.removeUser",
+      "translations": {
+        "en": "This removes the user and applies the config; new connections cannot use these credentials.",
+        "fa": "این کاربر حذف و پیکربندی اعمال می‌شود؛ اتصال‌های جدید نمی‌توانند از این اطلاعات استفاده کنند.",
+        "fr": "L’utilisateur sera supprimé et la configuration appliquée ; les nouvelles connexions ne pourront plus utiliser ces identifiants.",
+        "ko": "사용자를 제거하고 구성을 적용합니다. 새 연결은 이 자격 증명을 사용할 수 없습니다.",
+        "ru": "Пользователь будет удалён, конфигурация применена; новые подключения не смогут использовать эти данные.",
+        "zh": "将移除此用户并应用配置；新连接将无法使用该凭据。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a057a1b134c68c1b6b106c78c15b33d25dbe3a7ae140d3bb3b4cc25f6ac294d"
+    },
+    "menu.confirm.rootUserChange": {
+      "source": "A real-root user change writes system config and restarts a service. Confirm its target and impact before continuing.",
+      "context": "Go CLI message and menu: menu.confirm.rootUserChange",
+      "translations": {
+        "en": "A real-root user change writes system config and restarts a service. Confirm its target and impact before continuing.",
+        "fa": "تغییر کاربر در ریشهٔ واقعی پیکربندی سیستم را می‌نویسد و سرویس را راه‌اندازی مجدد می‌کند. پیش از ادامه هدف و پیامد را تأیید کنید.",
+        "fr": "Une modification sur la racine réelle écrit la configuration système et redémarre un service. Confirmez la cible et l’impact avant de continuer.",
+        "ko": "실제 루트 사용자 변경은 시스템 구성을 쓰고 서비스를 재시작합니다. 계속하기 전에 대상과 영향을 확인하세요.",
+        "ru": "Изменение пользователя в реальной корневой системе записывает конфигурацию и перезапускает службу. Перед продолжением подтвердите цель и последствия.",
+        "zh": "真实根目录用户变更会写入系统配置并重启服务。继续前必须明确确认目标与影响。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c1d0839cb6fe3d92a29eeb133f5f71133f105af23acd0547f4ac28a5a64d0c24"
+    },
+    "menu.confirm.target": {
+      "source": "Target",
+      "context": "Go CLI message and menu: menu.confirm.target",
+      "translations": {
+        "en": "Target",
+        "fa": "هدف",
+        "fr": "Cible",
+        "ko": "대상",
+        "ru": "Объект",
+        "zh": "目标"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12ae6d59bc98ac195eb322a345302cc8367acf4453b91596612dba514b7408e6"
+    },
+    "menu.confirm.yes": {
+      "source": "Continue",
+      "context": "Go CLI message and menu: menu.confirm.yes",
+      "translations": {
+        "en": "Continue",
+        "fa": "ادامه",
+        "fr": "Continuer",
+        "ko": "계속",
+        "ru": "Продолжить",
+        "zh": "继续"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9bff1ced4955d3be95c8e9a5ffa3ca921705ee55368f37d001426db448aaf41e"
+    },
+    "menu.desc.1": {
+      "source": "Config, connection details, and QR",
+      "context": "Go CLI message and menu: menu.desc.1",
+      "translations": {
+        "en": "Config, connection details, and QR",
+        "fa": "پیکربندی، اطلاعات اتصال و QR",
+        "fr": "Configuration, connexion et QR",
+        "ko": "구성, 연결 정보 및 QR",
+        "ru": "Конфигурация, подключение и QR",
+        "zh": "配置、连接信息与二维码"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f7129ef7b53c6f9e33831edcba85085541ffde5c0241fd5aa30bac6b4f2aae8e"
+    },
+    "menu.desc.2": {
+      "source": "Inspect and manage user credentials",
+      "context": "Go CLI message and menu: menu.desc.2",
+      "translations": {
+        "en": "Inspect and manage user credentials",
+        "fa": "مشاهده و مدیریت اطلاعات کاربران",
+        "fr": "Consulter et gérer les identifiants",
+        "ko": "사용자 자격 증명 확인 및 관리",
+        "ru": "Просмотр и управление учётными данными",
+        "zh": "查看与维护用户凭据"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "40ac386cadf20f740341f3e7a52c23f38356813ac8383efa1f53e40a14f4c494"
+    },
+    "menu.desc.3": {
+      "source": "Relay, backends, Guard, firewall",
+      "context": "Go CLI message and menu: menu.desc.3",
+      "translations": {
+        "en": "Relay, backends, Guard, firewall",
+        "fa": "رله، سرورها، Guard و دیوار آتش",
+        "fr": "Relais, backends, Guard, pare-feu",
+        "ko": "중계, 백엔드, Guard, 방화벽",
+        "ru": "Ретрансляция, узлы, Guard, брандмауэр",
+        "zh": "中转、后端、Guard、防火墙"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d58e26721bdf40cff761021b44a4f46895248ebf9811f53821831b002115bd35"
+    },
+    "menu.desc.4": {
+      "source": "Validity and renewal status",
+      "context": "Go CLI message and menu: menu.desc.4",
+      "translations": {
+        "en": "Validity and renewal status",
+        "fa": "اعتبار و وضعیت تمدید",
+        "fr": "Validité et état du renouvellement",
+        "ko": "유효 기간 및 갱신 상태",
+        "ru": "Срок действия и состояние продления",
+        "zh": "有效期与续期状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "958afdbc8e3b1a4b39e97085a17a0a9dff578941db0d3c9569f125773fb79d70"
+    },
+    "menu.desc.5": {
+      "source": "Traffic, logs, services, health checks",
+      "context": "Go CLI message and menu: menu.desc.5",
+      "translations": {
+        "en": "Traffic, logs, services, health checks",
+        "fa": "ترافیک، گزارش‌ها، سرویس‌ها و بررسی سلامت",
+        "fr": "Trafic, journaux, services, contrôles de santé",
+        "ko": "트래픽, 로그, 서비스, 상태 점검",
+        "ru": "Трафик, журналы, службы, проверка состояния",
+        "zh": "流量、日志、服务、健康检查"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1df843aa6eece50153a5a82b470b6ef85af3c6e53aed8db4d9732506a0fd717b"
+    },
+    "menu.desc.6": {
+      "source": "Backup, restore, migration, manual updates",
+      "context": "Go CLI message and menu: menu.desc.6",
+      "translations": {
+        "en": "Backup, restore, migration, manual updates",
+        "fa": "پشتیبان‌گیری، بازیابی، مهاجرت و به‌روزرسانی دستی",
+        "fr": "Sauvegarde, restauration, migration, mises à jour manuelles",
+        "ko": "백업, 복원, 마이그레이션, 수동 업데이트",
+        "ru": "Резервное копирование, восстановление, перенос и ручные обновления",
+        "zh": "备份、恢复、迁移和手动更新"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "778db5e77338ad1160cbc5446a8a665fda727c2e8b56fd289542c60682b0d6cb"
+    },
+    "menu.desc.7": {
+      "source": "Language and CLI help",
+      "context": "Go CLI message and menu: menu.desc.7",
+      "translations": {
+        "en": "Language and CLI help",
+        "fa": "زبان و راهنمای CLI",
+        "fr": "Langue et aide CLI",
+        "ko": "언어 및 CLI 도움말",
+        "ru": "Язык и справка CLI",
+        "zh": "语言与 CLI 帮助"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "10833964c2bbee7390b22e4bca3d6aef3c547253b8bed373e8a3b7a5da8b60fd"
+    },
+    "menu.drift": {
+      "source": "Configuration has unverified changes",
+      "context": "Go CLI message and menu: menu.drift",
+      "translations": {
+        "en": "Configuration has unverified changes",
+        "fa": "پیکربندی تغییرات تأییدنشده دارد",
+        "fr": "La configuration comporte des modifications non vérifiées",
+        "ko": "구성에 검증되지 않은 변경이 있습니다",
+        "ru": "В конфигурации есть непроверенные изменения",
+        "zh": "配置存在未验证变更"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "84e57d501648ab5c78ffc0caa18064abdceb7a17b08671e5b57ff38827ee59e3"
+    },
+    "menu.exit": {
+      "source": "Exit",
+      "context": "Go CLI message and menu: menu.exit",
+      "translations": {
+        "en": "Exit",
+        "fa": "خروج",
+        "fr": "Quitter",
+        "ko": "종료",
+        "ru": "Выход",
+        "zh": "退出"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "460351cc1daf995f4ac891b108431493948e2e0825e2b943a228e6bdd3e05ddf"
+    },
+    "menu.help": {
+      "source": "Help",
+      "context": "Go CLI message and menu: menu.help",
+      "translations": {
+        "en": "Help",
+        "fa": "راهنما",
+        "fr": "Aide",
+        "ko": "도움말",
+        "ru": "Справка",
+        "zh": "帮助"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f51c7ddb503f7010fae92574e1aae6a766360c3a7fb3aaf8899bd798f7521286"
+    },
+    "menu.inputTooLong": {
+      "source": "Input was too long or could not be read; the menu has stopped safely.",
+      "context": "Go CLI message and menu: menu.inputTooLong",
+      "translations": {
+        "en": "Input was too long or could not be read; the menu has stopped safely.",
+        "fa": "ورودی بیش از حد طولانی یا ناخوانا بود؛ منو با ایمنی متوقف شد.",
+        "fr": "Entrée trop longue ou illisible ; le menu s’est arrêté sans risque.",
+        "ko": "입력이 너무 길거나 읽을 수 없어 메뉴를 안전하게 종료했습니다.",
+        "ru": "Ввод слишком длинный или не читается; меню безопасно завершено.",
+        "zh": "输入过长或无法读取；菜单已安全结束。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3538c8f9fb2d14d90be84c121f496f523d3a96cde957a08479f70ccb99419f6a"
+    },
+    "menu.invalid": {
+      "source": "Invalid choice. Enter a menu number.",
+      "context": "Go CLI message and menu: menu.invalid",
+      "translations": {
+        "en": "Invalid choice. Enter a menu number.",
+        "fa": "گزینه نامعتبر است. شمارهٔ منو را وارد کنید.",
+        "fr": "Choix invalide. Saisissez un numéro du menu.",
+        "ko": "잘못된 선택입니다. 메뉴 번호를 입력하세요.",
+        "ru": "Неверный выбор. Введите номер пункта меню.",
+        "zh": "无效选项，请输入菜单编号。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "901b8e1718d13a2b570705aaa8eb3ec9e514c6a2bf6d075e734f2307b1b8be07"
+    },
+    "menu.language": {
+      "source": "Change language",
+      "context": "Go CLI message and menu: menu.language",
+      "translations": {
+        "en": "Change language",
+        "fa": "تغییر زبان",
+        "fr": "Changer de langue",
+        "ko": "언어 변경",
+        "ru": "Сменить язык",
+        "zh": "切换语言"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "714df50d62a373e6dc3ca501673cb0034e5f376300f94fcc3bfb9016ff000e88"
+    },
+    "menu.language.saved": {
+      "source": "Language preference saved.",
+      "context": "Go CLI message and menu: menu.language.saved",
+      "translations": {
+        "en": "Language preference saved.",
+        "fa": "ترجیح زبان ذخیره شد.",
+        "fr": "Préférence de langue enregistrée.",
+        "ko": "언어 설정을 저장했습니다.",
+        "ru": "Языковое предпочтение сохранено.",
+        "zh": "已保存语言偏好。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9780de2045da6ed06bec666b059f7cd57965c45363d05a62e81e7a5f2c709916"
+    },
+    "menu.language.temporary": {
+      "source": "Used for this session only; system settings were not changed.",
+      "context": "Go CLI message and menu: menu.language.temporary",
+      "translations": {
+        "en": "Used for this session only; system settings were not changed.",
+        "fa": "فقط برای این نشست استفاده می‌شود؛ تنظیمات سیستم تغییر نکرد.",
+        "fr": "Utilisée pour cette session ; les paramètres système n’ont pas changé.",
+        "ko": "이번 세션에만 적용되며 시스템 설정은 바뀌지 않았습니다.",
+        "ru": "Только для этого сеанса; системные настройки не изменены.",
+        "zh": "仅本次会话使用；未写入系统设置。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c201ad3578f2ad5604bd984798bd4de2b38484995bb577da5300cb5258090e10"
+    },
+    "menu.nginx": {
+      "source": "Nginx",
+      "context": "Go CLI message and menu: menu.nginx",
+      "translations": {
+        "en": "Nginx",
+        "fa": "Nginx",
+        "fr": "Nginx",
+        "ko": "Nginx",
+        "ru": "Nginx",
+        "zh": "Nginx"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d7b80f52cb7b0e6ad331feb0974e50ad0508db7f182bccc0d0685af12afbba1e"
+    },
+    "menu.notApplicable": {
+      "source": "Not applicable",
+      "context": "Go CLI message and menu: menu.notApplicable",
+      "translations": {
+        "en": "Not applicable",
+        "fa": "قابل اعمال نیست",
+        "fr": "Sans objet",
+        "ko": "해당 없음",
+        "ru": "Не применяется",
+        "zh": "不适用"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2cfd92d80d2834c4ee65c83be68024b50f5e3ebda8edebc0c261936bfbc97dde"
+    },
+    "menu.port": {
+      "source": "Port",
+      "context": "Go CLI message and menu: menu.port",
+      "translations": {
+        "en": "Port",
+        "fa": "درگاه",
+        "fr": "Port",
+        "ko": "포트",
+        "ru": "Порт",
+        "zh": "端口"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4977d142fa4ebf70cf5ae39d4ae0cf07b4862a491b47e6640bdfb02af2447a29"
+    },
+    "menu.prompt": {
+      "source": "Choose an action",
+      "context": "Go CLI message and menu: menu.prompt",
+      "translations": {
+        "en": "Choose an action",
+        "fa": "یک گزینه انتخاب کنید",
+        "fr": "Choisissez une action",
+        "ko": "작업을 선택하세요",
+        "ru": "Выберите действие",
+        "zh": "选择操作"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "80e769d2ed5a31561fa954d91d98b497036a91384f2309b85e2a68de48e0888b"
+    },
+    "menu.prompt.email": {
+      "source": "User email label",
+      "context": "Go CLI message and menu: menu.prompt.email",
+      "translations": {
+        "en": "User email label",
+        "fa": "برچسب ایمیل کاربر",
+        "fr": "Adresse e-mail de l’utilisateur",
+        "ko": "사용자 이메일 레이블",
+        "ru": "Метка электронной почты пользователя",
+        "zh": "用户邮箱标签"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2360750d0ffea3f07c0a8ac7ada279d92250d2a30b47b3ec6d1c3fabdd7242a0"
+    },
+    "menu.prompt.service": {
+      "source": "systemd service manager path (enter 0 to cancel)",
+      "context": "Go CLI message and menu: menu.prompt.service",
+      "translations": {
+        "en": "systemd service manager path (enter 0 to cancel)",
+        "fa": "مسیر مدیر سرویس systemd (برای لغو ۰)",
+        "fr": "Chemin du gestionnaire de services systemd (0 pour annuler)",
+        "ko": "systemd 서비스 관리자 경로(취소는 0)",
+        "ru": "Путь к менеджеру служб systemd (0 — отмена)",
+        "zh": "systemd 服务管理器路径（输入 0 取消）"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "65f9c0e47b0c23afe44000ae544aa17ce546c5e0009cf28bb820075a55c737bd"
+    },
+    "menu.prompt.userIdentity": {
+      "source": "User email label",
+      "context": "Go CLI message and menu: menu.prompt.userIdentity",
+      "translations": {
+        "en": "User email label",
+        "fa": "برچسب ایمیل کاربر",
+        "fr": "Adresse e-mail de l’utilisateur",
+        "ko": "사용자 이메일 레이블",
+        "ru": "Метка электронной почты пользователя",
+        "zh": "用户邮箱标签"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d794815846191999d6ac554e6058a92d5858c4eb3f2ab264d55d62552e20fbd2"
+    },
+    "menu.prompt.uuidOptional": {
+      "source": "UUID (leave blank for core generation; enter 0 to cancel)",
+      "context": "Go CLI message and menu: menu.prompt.uuidOptional",
+      "translations": {
+        "en": "UUID (leave blank for core generation; enter 0 to cancel)",
+        "fa": "UUID (برای تولید خودکار خالی بگذارید؛ برای لغو ۰ را وارد کنید)",
+        "fr": "UUID (vide pour le générer automatiquement ; 0 pour annuler)",
+        "ko": "UUID(자동 생성은 비워 두고, 취소는 0 입력)",
+        "ru": "UUID (оставьте пустым для генерации; 0 — отмена)",
+        "zh": "UUID（留空则由核心生成，输入 0 取消）"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bc443ea0a19c52ea56114b1a7fbd0f7e885b10b85bb092608f4c358d290d803c"
+    },
+    "menu.prompt.validator": {
+      "source": "Xray config validator path (blank for default, 0 to cancel)",
+      "context": "Go CLI message and menu: menu.prompt.validator",
+      "translations": {
+        "en": "Xray config validator path (blank for default, 0 to cancel)",
+        "fa": "مسیر اعتبارسنج پیکربندی Xray (خالی برای پیش‌فرض، ۰ برای لغو)",
+        "fr": "Chemin du validateur de configuration Xray (vide pour la valeur par défaut, 0 pour annuler)",
+        "ko": "Xray 구성 검증기 경로(기본값은 비움, 취소는 0)",
+        "ru": "Путь к проверке конфигурации Xray (пусто — значение по умолчанию, 0 — отмена)",
+        "zh": "Xray 配置校验器路径（留空使用默认值，输入 0 取消）"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "de271ba65060168af6cab42fc2f077e1935d7ea634e987d6db15185dab86a268"
+    },
+    "menu.role": {
+      "source": "Role",
+      "context": "Go CLI message and menu: menu.role",
+      "translations": {
+        "en": "Role",
+        "fa": "نقش",
+        "fr": "Rôle",
+        "ko": "역할",
+        "ru": "Роль",
+        "zh": "角色"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "75099848ee572397cfdbbea2adb3515c8500bb5729db4c1ffa082dbdb13fff68"
+    },
+    "menu.state": {
+      "source": "Status",
+      "context": "Go CLI message and menu: menu.state",
+      "translations": {
+        "en": "Status",
+        "fa": "وضعیت",
+        "fr": "État",
+        "ko": "상태",
+        "ru": "Состояние",
+        "zh": "状态"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "81e9ecbb637c8b252b84a73ba04bfebde76a49b0243a8e59341b49a74937aa44"
+    },
+    "menu.title": {
+      "source": "Idleleo · Xray Manager",
+      "context": "Go CLI message and menu: menu.title",
+      "translations": {
+        "en": "Idleleo · Xray Manager",
+        "fa": "Idleleo · مدیر Xray",
+        "fr": "Idleleo · Gestionnaire Xray",
+        "ko": "Idleleo · Xray 관리자",
+        "ru": "Idleleo · Менеджер Xray",
+        "zh": "Idleleo · Xray 管理器"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "19c39030f139f97685259341a0316b99ee33b0b56fe10b941b0aef058cf6b217"
+    },
+    "menu.transport": {
+      "source": "Transport",
+      "context": "Go CLI message and menu: menu.transport",
+      "translations": {
+        "en": "Transport",
+        "fa": "انتقال",
+        "fr": "Transport",
+        "ko": "전송",
+        "ru": "Транспорт",
+        "zh": "传输"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7ea0fb2daf12b8a70f021f210f291dd4d92ba14237d4fb9c6bf7ff42abdf6d72"
+    },
+    "menu.unavailable": {
+      "source": "Current status is unavailable; no changes were made.",
+      "context": "Go CLI message and menu: menu.unavailable",
+      "translations": {
+        "en": "Current status is unavailable; no changes were made.",
+        "fa": "وضعیت فعلی در دسترس نیست؛ تغییری انجام نشد.",
+        "fr": "État actuel indisponible ; aucune modification effectuée.",
+        "ko": "현재 상태를 읽을 수 없어 변경하지 않았습니다.",
+        "ru": "Текущее состояние недоступно; изменения не выполнялись.",
+        "zh": "当前状态不可读取；未执行修改。"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "29e5d5e54ef965977677941e1115d8438292e96a640ce127320ae61452a5bf9c"
+    },
+    "menu.uninstalled": {
+      "source": "Not installed",
+      "context": "Go CLI message and menu: menu.uninstalled",
+      "translations": {
+        "en": "Not installed",
+        "fa": "نصب نشده",
+        "fr": "Non installé",
+        "ko": "설치되지 않음",
+        "ru": "Не установлено",
+        "zh": "未安装"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "186dcbbaf8309a3e0cd9c41c927dc40cdca3e0f6b2b37bf083b6ee675f756746"
+    },
+    "menu.unknown": {
+      "source": "Unknown",
+      "context": "Go CLI message and menu: menu.unknown",
+      "translations": {
+        "en": "Unknown",
+        "fa": "نامشخص",
+        "fr": "Inconnu",
+        "ko": "알 수 없음",
+        "ru": "Неизвестно",
+        "zh": "未知"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb4b2bd937b51e49e925f2b3a8ce4471456c86d3da3eca3b0defe1409b39f9b2"
+    },
+    "menu.xray": {
+      "source": "Xray",
+      "context": "Go CLI message and menu: menu.xray",
+      "translations": {
+        "en": "Xray",
+        "fa": "Xray",
+        "fr": "Xray",
+        "ko": "Xray",
+        "ru": "Xray",
+        "zh": "Xray"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9832fe8bfb8fb6a31b92fa571ccf1d9cb5e87bf342d83b95043e1cef2b530ec6"
+    },
+    "no_tty": {
+      "source": "no TTY: interactive menu not entered\n",
+      "context": "Go CLI message and menu: no_tty",
+      "translations": {
+        "en": "no TTY: interactive menu not entered\n",
+        "fa": "TTY در دسترس نیست: منوی تعاملی باز نمی‌شود\n",
+        "fr": "aucun TTY : le menu interactif n’est pas ouvert\n",
+        "ko": "TTY가 없어 대화형 메뉴를 열지 않습니다\n",
+        "ru": "TTY отсутствует: интерактивное меню не запущено\n",
+        "zh": "未检测到 TTY：不进入交互菜单\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "626e946d9e3eddf44da83f93f7bfd85094cd9274251090b1040df4a99b594ec4"
+    },
+    "not_implemented": {
+      "source": "this feature is not implemented yet (exit 11)\n",
+      "context": "Go CLI message and menu: not_implemented",
+      "translations": {
+        "en": "this feature is not implemented yet (exit 11)\n",
+        "fa": "این قابلیت هنوز پیاده‌سازی نشده است (کد ۱۱)\n",
+        "fr": "cette fonction n’est pas encore implémentée (code 11)\n",
+        "ko": "이 기능은 아직 구현되지 않았습니다(종료 코드 11)\n",
+        "ru": "эта функция ещё не реализована (код 11)\n",
+        "zh": "该功能尚未实现（退出码 11）\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "31098cccc062ca2a5ee7b91cf90eff89db586c43fcebc49360aa73ecc9477ee6"
+    },
+    "not_installed": {
+      "source": "not installed: manager metadata is missing; read-only commands create no files\n",
+      "context": "Go CLI message and menu: not_installed",
+      "translations": {
+        "en": "not installed: manager metadata is missing; read-only commands create no files\n",
+        "fa": "نصب نشده است: فرادادهٔ مدیر وجود ندارد؛ فرمان‌های فقط‌خواندنی فایلی ایجاد نمی‌کنند\n",
+        "fr": "non installé : métadonnées du gestionnaire absentes ; les commandes en lecture seule ne créent aucun fichier\n",
+        "ko": "설치되지 않음: 관리자 메타데이터가 없습니다. 읽기 전용 명령은 파일을 만들지 않습니다\n",
+        "ru": "не установлено: метаданные менеджера отсутствуют; команды чтения не создают файлы\n",
+        "zh": "未安装：缺少管理器 metadata；只读命令不会创建文件\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c64b2954551a0cb6a28b9b31d1a0763d913937376c048536462366043319089d"
+    },
+    "permission": {
+      "source": "permission denied: %s\n",
+      "context": "Go CLI message and menu: permission",
+      "translations": {
+        "en": "permission denied: %s\n",
+        "fa": "دسترسی رد شد: %s\n",
+        "fr": "accès refusé : %s\n",
+        "ko": "권한이 거부되었습니다: %s\n",
+        "ru": "доступ запрещён: %s\n",
+        "zh": "权限不足：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8067435f63c5e10079717598438214a329059fd3ce1cca806f0a14370241ea71"
+    },
+    "recovery": {
+      "source": "rollback failed; manual recovery required: %s\n",
+      "context": "Go CLI message and menu: recovery",
+      "translations": {
+        "en": "rollback failed; manual recovery required: %s\n",
+        "fa": "بازگردانی ناموفق بود؛ بازیابی دستی لازم است: %s\n",
+        "fr": "échec de la restauration ; récupération manuelle requise : %s\n",
+        "ko": "롤백 실패, 수동 복구가 필요합니다: %s\n",
+        "ru": "откат не выполнен; требуется восстановление вручную: %s\n",
+        "zh": "回滚失败，需要人工恢复：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a40aff144c14dcece81b05d313772863938897d829142ae72ab9afca854fc30"
+    },
+    "root_required": {
+      "source": "this command requires root\n",
+      "context": "Go CLI message and menu: root_required",
+      "translations": {
+        "en": "this command requires root\n",
+        "fa": "این فرمان به دسترسی root نیاز دارد\n",
+        "fr": "cette commande nécessite les droits root\n",
+        "ko": "이 명령에는 root 권한이 필요합니다\n",
+        "ru": "для этой команды требуются права root\n",
+        "zh": "此命令需要 root 权限\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8181883d4829f6f0949803a42164bd072a25c33ac09997a7c937098a975eb318"
+    },
+    "sandbox_required": {
+      "source": "changes require a marked disposable sandbox\n",
+      "context": "Go CLI message and menu: sandbox_required",
+      "translations": {
+        "en": "changes require a marked disposable sandbox\n",
+        "fa": "تغییرات فقط در محیط آزمایشی موقتِ علامت‌گذاری‌شده مجاز است\n",
+        "fr": "les modifications exigent un bac à sable jetable marqué\n",
+        "ko": "변경은 표시된 일회용 샌드박스에서만 허용됩니다\n",
+        "ru": "изменения разрешены только в отмеченной одноразовой песочнице\n",
+        "zh": "变更仅允许在带标记的一次性沙箱中执行\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a614d5bfc7a5bd5acac199d27d38e27ac0758891e2f912d4c1a5a9c657ff14b6"
+    },
+    "schema_high": {
+      "source": "metadata schema is too new: %s\n",
+      "context": "Go CLI message and menu: schema_high",
+      "translations": {
+        "en": "metadata schema is too new: %s\n",
+        "fa": "نسخهٔ طرح‌وارهٔ metadata جدیدتر است: %s\n",
+        "fr": "version du schéma metadata trop récente : %s\n",
+        "ko": "metadata 스키마 버전이 너무 높습니다: %s\n",
+        "ru": "версия схемы metadata слишком новая: %s\n",
+        "zh": "metadata schema 版本过新：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d83661d809d76c9d14cf05899b9f4b506a2120c4b7f879738d52e83f5bcd59a8"
+    },
+    "service_failed": {
+      "source": "service apply failed (exit %d), rolled back: %s\n",
+      "context": "Go CLI message and menu: service_failed",
+      "translations": {
+        "en": "service apply failed (exit %d), rolled back: %s\n",
+        "fa": "اعمال سرویس ناموفق بود (کد %d)، بازگردانی انجام شد: %s\n",
+        "fr": "application du service échouée (code %d), restauration effectuée : %s\n",
+        "ko": "서비스 적용 실패(종료 코드 %d), 롤백됨: %s\n",
+        "ru": "применение службы не удалось (код %d), выполнен откат: %s\n",
+        "zh": "服务应用失败（退出码 %d），已回滚：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "339e905372268371cdd57dc1a492ef2aa63e6e04800c23e44ad7f7a7ddd7cc0d"
+    },
+    "state.active": {
+      "source": "active",
+      "context": "Go CLI message and menu: state.active",
+      "translations": {
+        "en": "active",
+        "fa": "فعال",
+        "fr": "actif",
+        "ko": "실행 중",
+        "ru": "работает",
+        "zh": "运行中"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2e6b098ac56107e947f77b77a1527021b3a2ec4bd041f0e98809e2e790632402"
+    },
+    "state.failed": {
+      "source": "failed",
+      "context": "Go CLI message and menu: state.failed",
+      "translations": {
+        "en": "failed",
+        "fa": "ناموفق",
+        "fr": "échec",
+        "ko": "실패",
+        "ru": "ошибка",
+        "zh": "失败"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a92e61a3ab44cb02d0e9d4554b7ce62d52a079e7c6b5ded877ef2ce225466753"
+    },
+    "state.inactive": {
+      "source": "inactive",
+      "context": "Go CLI message and menu: state.inactive",
+      "translations": {
+        "en": "inactive",
+        "fa": "غیرفعال",
+        "fr": "inactif",
+        "ko": "중지됨",
+        "ru": "остановлена",
+        "zh": "已停止"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6487c2de1b0332c8c8ba73a60360006061fcdf783d23a0c35aefd8f70924e9fe"
+    },
+    "state.running": {
+      "source": "running",
+      "context": "Go CLI message and menu: state.running",
+      "translations": {
+        "en": "running",
+        "fa": "در حال اجرا",
+        "fr": "en cours",
+        "ko": "실행 중",
+        "ru": "работает",
+        "zh": "运行中"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c094e147dd9958d79b322315d94e350520fe7c83ed848fb4afe5e17a0d3f43b8"
+    },
+    "state.stopped": {
+      "source": "stopped",
+      "context": "Go CLI message and menu: state.stopped",
+      "translations": {
+        "en": "stopped",
+        "fa": "متوقف",
+        "fr": "arrêté",
+        "ko": "중지됨",
+        "ru": "остановлена",
+        "zh": "已停止"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6aff8460517991cd70cf163dd6d926afb116463d89f63e0f7e8626bd212907ef"
+    },
+    "state.unavailable": {
+      "source": "unavailable",
+      "context": "Go CLI message and menu: state.unavailable",
+      "translations": {
+        "en": "unavailable",
+        "fa": "در دسترس نیست",
+        "fr": "indisponible",
+        "ko": "사용할 수 없음",
+        "ru": "недоступно",
+        "zh": "不可用"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "648c7ecdc298a78826eb034036976f49b3446eb05f00a17e1804de54fb5b29dc"
+    },
+    "state.unknown": {
+      "source": "unknown",
+      "context": "Go CLI message and menu: state.unknown",
+      "translations": {
+        "en": "unknown",
+        "fa": "نامشخص",
+        "fr": "inconnu",
+        "ko": "알 수 없음",
+        "ru": "неизвестно",
+        "zh": "未知"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a37fac3e95ffe5b6ab6c2440648fee2b5f7452510b6ba08a15f8611af1c836ef"
+    },
+    "unsupported": {
+      "source": "unsupported mode: %s\n",
+      "context": "Go CLI message and menu: unsupported",
+      "translations": {
+        "en": "unsupported mode: %s\n",
+        "fa": "حالت پشتیبانی نمی‌شود: %s\n",
+        "fr": "mode non pris en charge : %s\n",
+        "ko": "지원하지 않는 모드: %s\n",
+        "ru": "неподдерживаемый режим: %s\n",
+        "zh": "不支持的模式：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bb0eb016d917eaac830f28d850e319808a36f9d898ee7f21ec980a25d664fa24"
+    },
+    "usage": {
+      "source": "invalid command or arguments\n",
+      "context": "Go CLI message and menu: usage",
+      "translations": {
+        "en": "invalid command or arguments\n",
+        "fa": "فرمان یا آرگومان نامعتبر است\n",
+        "fr": "commande ou arguments invalides\n",
+        "ko": "잘못된 명령 또는 인수입니다\n",
+        "ru": "Неверная команда или аргументы\n",
+        "zh": "命令或参数无效\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "acbafe555755747dc111785e28883968d5f81daa7c8dd89c5f58f99ec8b2e764"
+    },
+    "validation": {
+      "source": "candidate config validation failed (exit %d): %s\n",
+      "context": "Go CLI message and menu: validation",
+      "translations": {
+        "en": "candidate config validation failed (exit %d): %s\n",
+        "fa": "اعتبارسنجی پیکربندی نامزد ناموفق بود (کد %d): %s\n",
+        "fr": "validation de la configuration candidate échouée (code %d) : %s\n",
+        "ko": "후보 구성 검증 실패(종료 코드 %d): %s\n",
+        "ru": "проверка конфигурации-кандидата не пройдена (код %d): %s\n",
+        "zh": "候选配置校验失败（退出码 %d）：%s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eeb1b8b43739c850c11ed56a89c18664dad62edbe2ded5f990597025e33b0574"
+    },
+    "version": {
+      "source": "idleleo %s (Go)\n",
+      "context": "Go CLI message and menu: version",
+      "translations": {
+        "en": "idleleo %s (Go)\n",
+        "fa": "idleleo %s (Go)\n",
+        "fr": "idleleo %s (Go)\n",
+        "ko": "idleleo %s (Go)\n",
+        "ru": "idleleo %s (Go)\n",
+        "zh": "idleleo %s（Go）\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2868933d542a5224cf28f520b9b01ec8faf9d7d071f9264a29acdca8aa8266e9"
+    }
+  }
+}

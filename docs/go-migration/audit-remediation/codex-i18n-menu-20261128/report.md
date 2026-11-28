@@ -1,0 +1,54 @@
+# Go 六语菜单候选交付报告
+
+日期：2026-11-28 09:25 UTC  
+分支：`work/go-hardening-parity-20261119`  
+基线：`cda24fb64a89a6947f61c54485beb957c0489043`  
+本轮代码尚未提交；因此没有可宣称为冻结候选的 commit SHA。
+
+## 已实现
+
+- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 107 个稳定键、每键六语值；明确标记未完成母语审校，不把 107 键说成所有 Go 人类输出的完整分母。
+- 增加 Go 格式合同检查：参数索引/类型、宽度和精度 `*`、`%%`、参数重排；用真实 `fmt.Sprintf` 样例拒绝 `%!` 异常。目录校验同时检查 UTF-8、命令/协议 token、控制符、bidi 控制和换行结构。
+- 增加 `i18n/tools/translate_go.py`：复用现有 Qwen/LibreTranslate/Google 后端、glossary、provider terms 和 Go override；源文、上下文与格式合同共同参与缓存哈希；只翻译缺失/变化项；全批校验通过后原子写入目录与缓存。增加 fake-provider、坏格式、token、控制字符、过期源和上下文变化测试。
+- 翻译后端支持显式 `source_lang`，避免 Go 英文源文本被错误交给“中文源”翻译器。新增 `i18n/glossary/zh.json`。
+- 增加 `.github/workflows/go-i18n.yml`：PR 上使用只读权限做离线 Python/Go 校验；手动触发时可用已有凭据生成候选 artifact，不推送、不改主线、不自动合并。
+- 增加行式七类菜单，复用现有 `dispatch`；首页从应用状态读取安装、服务、role、transport、drift 与 alerts。用户删除在默认取消下展示对象和风险；语言支持本族名称、即时切换、旧偏好持久化与 `--lang` 临时覆盖。
+- 修复窄屏中文连续文本不换行：按 Unicode 显示列拆分无空格长词。颜色只在 TTY 且 `TERM` 非 dumb、`NO_COLOR` 未设置时输出。
+
+## 验证
+
+所有原始日志/退出码在 `evidence/`，结构化索引见 [evidence-index.json](evidence-index.json)。
+
+| 验证 | 结果 |
+|---|---|
+| `go vet ./...` | rc 0 |
+| `go test -count=1 ./...` | 首次 rc 1：部署包 worker-generation 1 秒超时；目标测试重跑 rc 0，随后全量重跑 rc 0。保留首次失败和重跑 |
+| `go test -race -count=1 ./internal/...` | rc 0 |
+| `go build ./cmd/idleleo ./cmd/idleleo-recover` | rc 0 |
+| `python3 -m unittest discover -s i18n/tests -p 'test_*.py'` | rc 0，14 tests |
+| `python3 i18n/tools/translate_go.py --check` | rc 0，107 个目录键 |
+| `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
+| 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |
+| 终端模式 | `NO_COLOR`、`TERM=dumb` 实际 transcript 不含 ANSI；非 TTY help 验证 6 语输出及 rc=2/no-TTY 提示 |
+| 语言偏好 | 一次性标记沙箱中法语设置写入并在下次启动显示；`--lang en` 会话内切法语未写入偏好文件 |
+| 已安装状态 | metadata fixture 单测展示真实 role/transport 并确认首页未修改根目录 |
+| 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
+
+最终候选 `idleleo` 二进制 SHA-256：`cbb522629838096f92cc1e4b123c8485aba749dfcb79387e6f4183f655cb8338`。它来自缓存镜像 `golang:1.27.4-bookworm` 的 linux/arm64 构建。
+
+## 未完成项与验收判断
+
+1. 词库现为 107 键，目录值全部 `unreviewed`；未完成全部 Go 命令的人类文案盘点、关键安全短语的逐语人工审核，也没有真实 provider 调用。因此不能关闭“完整六语/OPS-30”。
+2. 菜单未提供安装/迁移向导，且 `xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用历史任务没有全部直达菜单。只有用户删除默认取消路径实际走过；没有执行真实新增/删除、端口、备份恢复、证书、更新等业务操作。
+3. 未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
+4. 历史 Bash 只完成安全的菜单启动/退出与 help smoke；没有完成与 Go 同任务的语言持久化、常用操作、可达层数和结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
+5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
+6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
+7. 本轮尚未提交/推送，也未触发 CI。仓库 `.git` 写权限需在提交阶段使用授权提升；工作树候选身份尚未冻结。
+
+```text
+DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
+RELEASE_AUTHORIZED = NO
+```
+
+未达标的强制项已保留，不将菜单/i18n 单元测试通过解释为整体验收通过。
