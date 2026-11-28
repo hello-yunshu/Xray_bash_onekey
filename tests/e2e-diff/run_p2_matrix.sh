@@ -1603,7 +1603,7 @@ ops_simple_job() { # <ops-id> <base-scenario> <go-mode>
                 ;;
             OPS-30)
                 ops_go_language_menu_expect "$gserver" "$gdir" 10-menu-language 120 en 2
-                cp "$gdir/10-menu-language.rc" "$gdir/ops.rc"
+                cp "$gdir/10-menu-language.rc" "$gdir/10-op.rc"
                 ;;
         esac
         ops_snapshot "$gserver" "$gdir" after
