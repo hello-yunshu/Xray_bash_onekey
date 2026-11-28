@@ -308,8 +308,10 @@ def load_catalog(path):
         source_hash = entry.get("sourceHash")
         if not isinstance(source_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", source_hash):
             raise TranslationError("%s: sourceHash must be a SHA-256 digest" % key)
-        if entry.get("reviewStatus") not in ("unreviewed", "reviewed"):
-            raise TranslationError("%s: reviewStatus must be unreviewed or reviewed" % key)
+        if entry.get("reviewStatus") not in ("unreviewed", "reviewed", "owner-accepted"):
+            raise TranslationError(
+                "%s: reviewStatus must be unreviewed, reviewed, or owner-accepted" % key
+            )
         translations = entry.get("translations")
         if not isinstance(translations, dict):
             raise TranslationError("%s: translations must be a JSON object" % key)

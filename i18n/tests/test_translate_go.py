@@ -183,6 +183,29 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         self.assertEqual(second["messages"]["test.message"]["translations"]["fr"], "Idleleo Xray fr")
         self.assertEqual(second["messages"]["test.message"]["reviewStatus"], "unreviewed")
 
+    def test_owner_accepted_catalog_entry_is_valid_and_not_refreshed(self):
+        doc = self.base_doc()
+        entry = doc["messages"]["test.message"]
+        entry["reviewStatus"] = "owner-accepted"
+        for lang in translate_go.LANGUAGES:
+            if lang != "en":
+                entry["translations"][lang] = f"accepted Idleleo Xray {lang}"
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            json.dump(doc, stream)
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message"]}, stream)
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path):
+            translate_go.load_catalog(catalog_path)
+
+        with patch.object(translate_go, "translate", side_effect=AssertionError("accepted text was refreshed")):
+            translate_go.process(doc, refresh_unreviewed=True, cache_dir=tempfile.mkdtemp())
+
+        self.assertEqual(entry["reviewStatus"], "owner-accepted")
+        self.assertEqual(entry["translations"]["fa"], "accepted Idleleo Xray fa")
+
     def test_catalog_write_is_atomic_json(self):
         folder = tempfile.mkdtemp()
         path = os.path.join(folder, "catalog.json")
