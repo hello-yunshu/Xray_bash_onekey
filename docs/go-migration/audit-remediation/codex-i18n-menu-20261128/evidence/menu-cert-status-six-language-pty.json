@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-11-28 UTC",
+  "runId": "cert-menu-six-language-readonly-pty",
+  "candidateCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+  "runtimeSourceDiff": [
+    "docs/go-evolution/hardening/acceptance.json",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+    "tests/e2e-diff/ledger.json",
+    "tests/e2e-diff/matrix.json"
+  ],
+  "target": "darwin/arm64",
+  "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+  "terminal": {
+    "TERM": "dumb",
+    "NO_COLOR": "1",
+    "columns": 80,
+    "tty": true
+  },
+  "input": "4 → 1 (certificate status) → 0 (back) → 0 (exit)",
+  "state": "empty disposable root; no certificate, schedule or service data present",
+  "results": [
+    {
+      "language": "zh",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · Xray 管理器 0.2.0-phase04\r\n状态: 未安装\r\n下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →\r\n旧版安装检查”（只读）。\r\n------------------------------------------------------------------------------\r\n1 节点与分享 · 配置、连接信息与二维码\r\n2 用户管理 · 查看与维护用户凭据\r\n3 网络与安全 · 中转、后端、Guard、防火墙\r\n4 证书管理 · 有效期与续期状态\r\n5 运行与诊断 · 流量、日志、服务、健康检查\r\n6 维护与更新 · 备份、恢复、迁移和手动更新\r\n7 系统设置 · 语言与 CLI 帮助\r\n0  退出    ?  帮助    L  切换语言\r\n选择操作 › 菜单 › 证书管理\r\n1 查看证书状态\r\n2 查看续期计划\r\n0  返回上一级    ?  帮助    L  切换语言\r\n选择操作 › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\n菜单 › 证书管理\r\n1 查看证书状态\r\n2 查看续期计划\r\n0  返回上一级    ?  帮助    L  切换语言\r\n选择操作 › Idleleo · Xray 管理器 0.2.0-phase04\r\n状态: 未安装\r\n下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →\r\n旧版安装检查”（只读）。\r\n------------------------------------------------------------------------------\r\n1 节点与分享 · 配置、连接信息与二维码\r\n2 用户管理 · 查看与维护用户凭据\r\n3 网络与安全 · 中转、后端、Guard、防火墙\r\n4 证书管理 · 有效期与续期状态\r\n5 运行与诊断 · 流量、日志、服务、健康检查\r\n6 维护与更新 · 备份、恢复、迁移和手动更新\r\n7 系统设置 · 语言与 CLI 帮助\r\n0  退出    ?  帮助    L  切换语言\r\n选择操作 › "
+    },
+    {
+      "language": "en",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · Xray Manager 0.2.0-phase04\r\nStatus: Not installed\r\nNext: use the existing install command for a new server; for an existing Bash\r\ninstall, open Maintenance → Legacy install audit first (read-only).\r\n------------------------------------------------------------------------------\r\n1 Nodes and sharing · Config, connection details, and QR\r\n2 Users · Inspect and manage user credentials\r\n3 Network and security · Relay, backends, Guard, firewall\r\n4 Certificates · Validity and renewal status\r\n5 Runtime and diagnostics · Traffic, logs, services, health checks\r\n6 Maintenance and updates · Backup, restore, migration, manual updates\r\n7 Settings · Language and CLI help\r\n0  Exit    ?  Help    L  Change language\r\nChoose an action › Menu › Certificates\r\n1 View certificate status\r\n2 View renewal schedule\r\n0  Back    ?  Help    L  Change language\r\nChoose an action › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\nMenu › Certificates\r\n1 View certificate status\r\n2 View renewal schedule\r\n0  Back    ?  Help    L  Change language\r\nChoose an action › Idleleo · Xray Manager 0.2.0-phase04\r\nStatus: Not installed\r\nNext: use the existing install command for a new server; for an existing Bash\r\ninstall, open Maintenance → Legacy install audit first (read-only).\r\n------------------------------------------------------------------------------\r\n1 Nodes and sharing · Config, connection details, and QR\r\n2 Users · Inspect and manage user credentials\r\n3 Network and security · Relay, backends, Guard, firewall\r\n4 Certificates · Validity and renewal status\r\n5 Runtime and diagnostics · Traffic, logs, services, health checks\r\n6 Maintenance and updates · Backup, restore, migration, manual updates\r\n7 Settings · Language and CLI help\r\n0  Exit    ?  Help    L  Change language\r\nChoose an action › "
+    },
+    {
+      "language": "fr",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · Gestionnaire Xray 0.2.0-phase04\r\nÉtat: Non installé\r\nÉtape suivante : utilisez la commande d’installation existante pour un nouveau\r\nserveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →\r\nVérification de l’installation existante (lecture seule).\r\n------------------------------------------------------------------------------\r\n1 Nœuds et partage · Configuration, connexion et QR\r\n2 Utilisateurs · Consulter et gérer les identifiants\r\n3 Réseau et sécurité · Relais, backends, Guard, pare-feu\r\n4 Certificats · Validité et état du renouvellement\r\n5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé\r\n6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à\r\njour manuelles\r\n7 Paramètres · Langue et aide CLI\r\n0  Quitter    ?  Aide    L  Changer de langue\r\nChoisissez une action › Menu › Certificats\r\n1 Afficher l’état des certificats\r\n2 Afficher le calendrier de renouvellement\r\n0  Retour    ?  Aide    L  Changer de langue\r\nChoisissez une action › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\nMenu › Certificats\r\n1 Afficher l’état des certificats\r\n2 Afficher le calendrier de renouvellement\r\n0  Retour    ?  Aide    L  Changer de langue\r\nChoisissez une action › Idleleo · Gestionnaire Xray 0.2.0-phase04\r\nÉtat: Non installé\r\nÉtape suivante : utilisez la commande d’installation existante pour un nouveau\r\nserveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →\r\nVérification de l’installation existante (lecture seule).\r\n------------------------------------------------------------------------------\r\n1 Nœuds et partage · Configuration, connexion et QR\r\n2 Utilisateurs · Consulter et gérer les identifiants\r\n3 Réseau et sécurité · Relais, backends, Guard, pare-feu\r\n4 Certificats · Validité et état du renouvellement\r\n5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé\r\n6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à\r\njour manuelles\r\n7 Paramètres · Langue et aide CLI\r\n0  Quitter    ?  Aide    L  Changer de langue\r\nChoisissez une action › "
+    },
+    {
+      "language": "fa",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · مدیر Xray 0.2.0-phase04\r\nوضعیت: نصب نشده\r\nگام بعد: برای سرور جدید از فرمان نصب موجود استفاده کنید؛ برای نصب Bash موجود،\r\nابتدا «نگهداری و به‌روزرسانی ← بررسی نصب قدیمی» را باز کنید (فقط خواندنی).\r\n------------------------------------------------------------------------------\r\n1 گره‌ها و اشتراک · پیکربندی، اطلاعات اتصال و QR\r\n2 کاربران · مشاهده و مدیریت اطلاعات کاربران\r\n3 شبکه و امنیت · رله، سرورها، Guard و دیوار آتش\r\n4 گواهی‌ها · اعتبار و وضعیت تمدید\r\n5 اجرا و عیب‌یابی · ترافیک، گزارش‌ها، سرویس‌ها و بررسی سلامت\r\n6 نگهداری و به‌روزرسانی · پشتیبان‌گیری، بازیابی، مهاجرت و به‌روزرسانی دستی\r\n7 تنظیمات · زبان و راهنمای CLI\r\n0  خروج    ?  راهنما    L  تغییر زبان\r\nیک گزینه انتخاب کنید › منو › گواهی‌ها\r\n1 مشاهدهٔ وضعیت گواهی\r\n2 مشاهدهٔ زمان‌بندی تمدید\r\n0  بازگشت    ?  راهنما    L  تغییر زبان\r\nیک گزینه انتخاب کنید › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\nمنو › گواهی‌ها\r\n1 مشاهدهٔ وضعیت گواهی\r\n2 مشاهدهٔ زمان‌بندی تمدید\r\n0  بازگشت    ?  راهنما    L  تغییر زبان\r\nیک گزینه انتخاب کنید › Idleleo · مدیر Xray 0.2.0-phase04\r\nوضعیت: نصب نشده\r\nگام بعد: برای سرور جدید از فرمان نصب موجود استفاده کنید؛ برای نصب Bash موجود،\r\nابتدا «نگهداری و به‌روزرسانی ← بررسی نصب قدیمی» را باز کنید (فقط خواندنی).\r\n------------------------------------------------------------------------------\r\n1 گره‌ها و اشتراک · پیکربندی، اطلاعات اتصال و QR\r\n2 کاربران · مشاهده و مدیریت اطلاعات کاربران\r\n3 شبکه و امنیت · رله، سرورها، Guard و دیوار آتش\r\n4 گواهی‌ها · اعتبار و وضعیت تمدید\r\n5 اجرا و عیب‌یابی · ترافیک، گزارش‌ها، سرویس‌ها و بررسی سلامت\r\n6 نگهداری و به‌روزرسانی · پشتیبان‌گیری، بازیابی، مهاجرت و به‌روزرسانی دستی\r\n7 تنظیمات · زبان و راهنمای CLI\r\n0  خروج    ?  راهنما    L  تغییر زبان\r\nیک گزینه انتخاب کنید › "
+    },
+    {
+      "language": "ru",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · Менеджер Xray 0.2.0-phase04\r\nСостояние: Не установлено\r\nДалее: для нового сервера используйте существующую команду установки; для\r\nимеющейся установки Bash сначала откройте «Обслуживание и обновления → Проверка\r\nпрежней установки» (только чтение).\r\n------------------------------------------------------------------------------\r\n1 Узлы и ссылки · Конфигурация, подключение и QR\r\n2 Пользователи · Просмотр и управление учётными данными\r\n3 Сеть и безопасность · Ретрансляция, узлы, Guard, брандмауэр\r\n4 Сертификаты · Срок действия и состояние продления\r\n5 Работа и диагностика · Трафик, журналы, службы, проверка состояния\r\n6 Обслуживание и обновления · Резервное копирование, восстановление, перенос и\r\nручные обновления\r\n7 Настройки · Язык и справка CLI\r\n0  Выход    ?  Справка    L  Сменить язык\r\nВыберите действие › Меню › Сертификаты\r\n1 Показать состояние сертификатов\r\n2 Показать расписание продления\r\n0  Назад    ?  Справка    L  Сменить язык\r\nВыберите действие › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\nМеню › Сертификаты\r\n1 Показать состояние сертификатов\r\n2 Показать расписание продления\r\n0  Назад    ?  Справка    L  Сменить язык\r\nВыберите действие › Idleleo · Менеджер Xray 0.2.0-phase04\r\nСостояние: Не установлено\r\nДалее: для нового сервера используйте существующую команду установки; для\r\nимеющейся установки Bash сначала откройте «Обслуживание и обновления → Проверка\r\nпрежней установки» (только чтение).\r\n------------------------------------------------------------------------------\r\n1 Узлы и ссылки · Конфигурация, подключение и QR\r\n2 Пользователи · Просмотр и управление учётными данными\r\n3 Сеть и безопасность · Ретрансляция, узлы, Guard, брандмауэр\r\n4 Сертификаты · Срок действия и состояние продления\r\n5 Работа и диагностика · Трафик, журналы, службы, проверка состояния\r\n6 Обслуживание и обновления · Резервное копирование, восстановление, перенос и\r\nручные обновления\r\n7 Настройки · Язык и справка CLI\r\n0  Выход    ?  Справка    L  Сменить язык\r\nВыберите действие › "
+    },
+    {
+      "language": "ko",
+      "columns": 80,
+      "returnCode": 0,
+      "localizedCertMenuLabelObserved": true,
+      "noAnsi": true,
+      "rootEntries": [],
+      "transcript": "4\r\n1\r\n0\r\n0\r\nIdleleo · Xray 관리자 0.2.0-phase04\r\n상태: 설치되지 않음\r\n다음 단계: 새 서버에는 기존 설치 명령을 사용하세요. 기존 Bash 설치가 있다면 먼저\r\n유지 관리 및 업데이트 → 기존 설치 확인(읽기 전용)을 여세요.\r\n------------------------------------------------------------------------------\r\n1 노드 및 공유 · 구성, 연결 정보 및 QR\r\n2 사용자 관리 · 사용자 자격 증명 확인 및 관리\r\n3 네트워크 및 보안 · 중계, 백엔드, Guard, 방화벽\r\n4 인증서 관리 · 유효 기간 및 갱신 상태\r\n5 실행 및 진단 · 트래픽, 로그, 서비스, 상태 점검\r\n6 유지 관리 및 업데이트 · 백업, 복원, 마이그레이션, 수동 업데이트\r\n7 시스템 설정 · 언어 및 CLI 도움말\r\n0  종료    ?  도움말    L  언어 변경\r\n작업을 선택하세요 › 메뉴 › 인증서 관리\r\n1 인증서 상태 보기\r\n2 갱신 일정 보기\r\n0  뒤로    ?  도움말    L  언어 변경\r\n작업을 선택하세요 › \r\ncert state=missing keyPresent=false notBefore= notAfter= elapsedDays=0 remainingDays=0 renewAt=\r\nrenewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false\r\n\r\n메뉴 › 인증서 관리\r\n1 인증서 상태 보기\r\n2 갱신 일정 보기\r\n0  뒤로    ?  도움말    L  언어 변경\r\n작업을 선택하세요 › Idleleo · Xray 관리자 0.2.0-phase04\r\n상태: 설치되지 않음\r\n다음 단계: 새 서버에는 기존 설치 명령을 사용하세요. 기존 Bash 설치가 있다면 먼저\r\n유지 관리 및 업데이트 → 기존 설치 확인(읽기 전용)을 여세요.\r\n------------------------------------------------------------------------------\r\n1 노드 및 공유 · 구성, 연결 정보 및 QR\r\n2 사용자 관리 · 사용자 자격 증명 확인 및 관리\r\n3 네트워크 및 보안 · 중계, 백엔드, Guard, 방화벽\r\n4 인증서 관리 · 유효 기간 및 갱신 상태\r\n5 실행 및 진단 · 트래픽, 로그, 서비스, 상태 점검\r\n6 유지 관리 및 업데이트 · 백업, 복원, 마이그레이션, 수동 업데이트\r\n7 시스템 설정 · 언어 및 CLI 도움말\r\n0  종료    ?  도움말    L  언어 변경\r\n작업을 선택하세요 › "
+    }
+  ],
+  "conclusion": "Six-language PTYs entered the localized certificate submenu, invoked the existing read-only cert status command, navigated back and exited rc=0 without writing to the empty root. This proves route/default-state behavior only; it does not prove certificate lifecycle or external canary behavior."
+}

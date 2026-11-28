@@ -802,6 +802,19 @@
         "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json"
       ],
       "scope": "C3/D4"
+    },
+    {
+      "id": "E057",
+      "kind": "six-language-readonly-certificate-status-menu-pty",
+      "command": "Pinned golang:1.27.4-bookworm, offline cross-build frozen runtime source to darwin/arm64; six independent 80-column PTYs with TERM=dumb, NO_COLOR=1, --lang <locale>, input 4 → 1 → 0 → 0, each using a fresh empty disposable root",
+      "result": "All six PTYs displayed the exact localized certificate menu label, invoked the existing read-only cert status command, observed cert state=missing and renewal timer=not-installed, navigated back and exited rc=0. No ANSI output or root filesystem writes. This verifies menu route and no-install default state only; schedule status was not executed, and certificate lifetime/third-party/clear behavior remain unverified.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+      "target": "darwin/arm64",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json"
+      ],
+      "scope": "B2/B3/D1/A2"
     }
   ],
   "latestTemporaryPtyBinary": {

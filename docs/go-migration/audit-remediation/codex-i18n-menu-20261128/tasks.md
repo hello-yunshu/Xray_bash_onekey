@@ -18,11 +18,11 @@
 | A3 | 命令帮助、状态、人类错误与交互消息 | 部分完成 | 帮助、菜单与公共状态/错误键已接目录；若干命令的人类说明/错误仍未纳入，机器字段保持原样 |
 | B1 | 用户目标信息架构与真实状态首页 | 部分完成 | 7 个固定类别；未安装状态显示本族下一步提示；维护区直达只读旧版 Bash 审计；历史夹具实测 convertible、空 root 实测 blocked；无可执行新安装向导，其他异常状态建议仍不完整 |
 | B2 | 菜单复用统一 Go 命令核心、确认与取消 | 部分完成 | 菜单调用同包 `dispatch`；六语无效输入真实 PTY 后可恢复导航并退出；用户删除与恢复风险确认默认取消均无写入；六语 add/remove 复用统一 Go 事务；恢复 dry-run 与确认执行均调用现有 backup restore 核心；未测试真实 systemd 恢复/重启 |
-| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 旧版审计菜单获得真实 blocked/convertible；六语 add/remove、恢复、错误输入与 CLI 输出矩阵已实测；端口菜单六语取消及英文确认也在临时 Linux/arm64 root 实际运行；恢复和端口修改的真实 Xray -test rc=0、权限 0640、事务和 metadata SHA 可核；仍缺端口完整 HTTP 数据路径、证书写入/第三方 canary、更新/卸载及服务失败回滚代表性验证 |
+| B3 | 常用任务可达、危险操作及状态场景 | 部分完成 | 旧版审计菜单获得真实 blocked/convertible；六语 add/remove、恢复、错误输入、CLI 输出和 cert status 入口已实测；端口菜单六语取消及英文确认也在临时 Linux/arm64 root 实际运行；恢复和端口修改的真实 Xray -test rc=0、权限 0640、事务和 metadata SHA 可核；仍缺端口完整 HTTP 数据路径、证书期限/第三方 canary 与写入、更新/卸载及服务失败回滚代表性验证 |
 | C1 | 复用翻译后端、glossary、overrides、增量 cache | 部分完成 | 增加源语言参数、Go 目录适配器、源/上下文/格式合同缓存哈希、原子生成和 fake-provider 测试；实际 provider 已到达 Google fallback，但 quota 响应无翻译结果，catalog/cache 未变（E055） |
 | C2 | Go fmt 参数顺序、token 与内容安全门禁 | 部分完成 | Go/Python 合同校验支持索引、星号宽精度、转义百分号；负例覆盖；CLI 机器 token allowlist 和人工语义审查仍不完整 |
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | 新工作流只读验证 + 手动候选 artifact；本地回归通过。GitHub CLI token 无效、当前没有可用的 workflow-dispatch 权限；候选 Actions 与 secret-backed 翻译未运行（E056） |
-| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；另有六语 80 列真实无效输入→本地化错误→菜单恢复→退出 PTY（E041）；最新候选六语日志错误菜单调用链通过（E047）；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping |
+| D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）和六语 cert status 空 root 路由/缺省状态输出（E057）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单代码候选 `1a292b52`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级六语 OPS 证据 |
 | D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 全量 Go、vet、CLI/i18n race、Linux/arm64 build、Python 与 135 键目录门禁通过；候选账本重建后 ledger predicate 45 tests、artifact guard 48 tests 与摘要一致性核对均通过。三份正式摘要绑定产品候选 `1a292b52`，严格账本 rc=1；Actions/CI 和完整签收仍缺。代码与证据仅在本地工作分支 |
