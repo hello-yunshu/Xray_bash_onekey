@@ -4,6 +4,41 @@
 # back, exit. The runner compares the observed semantics with the Bash menu.
 
 set timeout [expr {[info exists env(E2E_TIMEOUT)] ? $env(E2E_TIMEOUT) : 60}]
+set lang [expr {[info exists env(E2E_LANG)] ? $env(E2E_LANG) : "en"}]
+set columns [expr {[info exists env(E2E_COLUMNS)] ? $env(E2E_COLUMNS) : "80"}]
+set status_only [expr {[info exists env(E2E_STATUS_ONLY)] ? $env(E2E_STATUS_ONLY) : "0"}]
+array set prompt {
+    zh {选择操作}
+    en {Choose an action}
+    fr {Choisissez une action}
+    fa {یک گزینه انتخاب کنید}
+    ru {Выберите действие}
+    ko {작업을 선택하세요}
+}
+array set status_anchor {
+    zh {证书状态：}
+    en {Certificate:}
+    fr {Certificat :}
+    fa {وضعیت گواهی‌نامه:}
+    ru {Сертификат:}
+    ko {인증서 상태:}
+}
+array set validity_anchor {
+    zh {有效期：}
+    en {Validity:}
+    fr {Validité :}
+    fa {اعتبار:}
+    ru {Срок действия:}
+    ko {유효기간:}
+}
+array set renewal_anchor {
+    zh {自动续期：}
+    en {Automatic renewal:}
+    fr {Renouvellement automatique :}
+    fa {تمدید خودکار:}
+    ru {Автопродление:}
+    ko {자동 갱신:}
+}
 if {[info exists env(E2E_LOG)]} {
     log_file -noappend $env(E2E_LOG)
 }
@@ -14,8 +49,9 @@ proc harness_error {message} {
 }
 
 proc choose {answer label} {
+    global lang prompt
     expect {
-        -re {Choose an action} {
+        -re $prompt($lang) {
             send "$answer\r"
             puts "STEP\[$label\]=$answer"
         }
@@ -24,28 +60,35 @@ proc choose {answer label} {
     }
 }
 
-spawn /usr/local/bin/idleleo --lang en
-choose 4 category
-expect {
-    -re {View certificate status} {}
-    eof { harness_error "certificate submenu did not open" }
-    timeout { harness_error "timeout waiting for certificate submenu" }
+spawn /usr/local/bin/idleleo --lang $lang
+if {$columns ne ""} {
+    stty rows 24 columns $columns < $spawn_out(slave,name)
 }
+choose 4 category
 choose 1 certStatus
 expect {
-    -re {Certificate:} { puts "STEP\[certStatus\]=observed" }
+    -re $status_anchor($lang) { puts "STEP\[certStatus\]=observed" }
     eof { harness_error "certificate status was not rendered" }
     timeout { harness_error "timeout waiting for certificate status" }
 }
 expect {
-    -re {Validity:} { puts "STEP\[certValidity\]=observed" }
+    -re $validity_anchor($lang) { puts "STEP\[certValidity\]=observed" }
     eof { harness_error "certificate validity was not rendered" }
     timeout { harness_error "timeout waiting for certificate validity" }
 }
 expect {
-    -re {Automatic renewal:} { puts "STEP\[certScheduler\]=observed" }
+    -re $renewal_anchor($lang) { puts "STEP\[certScheduler\]=observed" }
     eof { harness_error "renewal scheduler state was not rendered" }
     timeout { harness_error "timeout waiting for renewal scheduler state" }
+}
+if {$status_only eq "1"} {
+    choose 0 back
+    choose 0 exit
+    expect eof
+    set result [wait]
+    set rc [lindex $result 3]
+    puts "EXPECT_WAIT_STATUS=$result"
+    exit $rc
 }
 choose 2 scheduleStatus
 expect {

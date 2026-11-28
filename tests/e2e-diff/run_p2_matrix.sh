@@ -2433,10 +2433,11 @@ ops_bash_expect() { # <server> <dir> <label> <ops-id> <timeout>
     return "$rc"
 }
 
-ops_go_menu_expect() { # <server> <dir> <label> <timeout>
-    local server=$1 dir=$2 label=$3 limit=$4
+ops_go_menu_expect() { # <server> <dir> <label> <timeout> [lang] [columns] [status-only]
+    local server=$1 dir=$2 label=$3 limit=$4 lang=${5:-en} columns=${6:-80} status_only=${7:-0}
     mkdir -p "$dir"
     local -a expect_env=(-e TERM=xterm -e E2E_TIMEOUT="$limit"
+        -e E2E_LANG="$lang" -e E2E_COLUMNS="$columns" -e E2E_STATUS_ONLY="$status_only"
         -e E2E_LOG=/tmp/e2e-go-menu.expect.log)
     docker exec "${expect_env[@]}" "$server" \
         expect -f /src/tests/e2e-diff/drivers/go_ops_menu.exp \
@@ -3347,7 +3348,12 @@ ops_cert_job() {
         run_go_round M4 "$gserver" "$gdir" 1 "" tls "${GO_ARGV[@]}"
         ops_cert_facts "$gserver" "$gdir/cert-facts.txt"
         ops_go_cli "$gserver" "$gdir" 10-op xray cert status --json
-        ops_go_menu_expect "$gserver" "$gdir" menu 60
+        ops_go_menu_expect "$gserver" "$gdir" menu 60 en 80 0
+        for lang in zh en fr fa ru ko; do
+            for columns in 40 80 120; do
+                ops_go_menu_expect "$gserver" "$gdir" "pty-$lang-$columns" 60 "$lang" "$columns" 1
+            done
+        done
         ops_go_cli "$gserver" "$gdir" 11-preflight xray cert renew --dry-run --json \
             --domain "$DOMAIN" --webroot /var/lib/idleleo/acme \
             --cert-out /etc/idleleo/cert/xray.crt --key-out /etc/idleleo/cert/xray.key
@@ -3459,6 +3465,16 @@ bash_status_menu_complete = all(
     )
 )
 go_scheduler_match = "未检测到任何证书续期调度" in bash_menu and "timer=not-installed" in go_menu and "installed=false" in go_menu
+locale_pty_complete = True
+for lang in ("zh", "en", "fr", "fa", "ru", "ko"):
+    for columns in (40, 80, 120):
+        label = "pty-%s-%d" % (lang, columns)
+        output = read(os.path.join(base, "go", label + ".out"))
+        exit_code = rc(os.path.join(base, "go", label + ".rc"))
+        if exit_code != 0 or not all(marker in output for marker in (
+                "STEP[certStatus]=observed", "STEP[certValidity]=observed",
+                "STEP[certScheduler]=observed")):
+            locale_pty_complete = False
 go_hashes_preserved = (
     fact_value(go_facts, "sha256=") is not None and
     fact_value(go_facts, "sha256=") == fact_value(go_facts_after, "sha256=") and
@@ -3471,6 +3487,7 @@ menu_checks = {
     "certificateFactsMatch": facts_match,
     "schedulerAbsenceMatches": go_scheduler_match,
     "goReadPreservedCertificateAndKey": go_hashes_preserved,
+    "sixLocaleWidths18of18": locale_pty_complete,
 }
 bash_rc = rc(os.path.join(base, "bash", "run.rc"))
 go_status_rc = rc(os.path.join(base, "go", "10-op.rc"))
