@@ -151,3 +151,8 @@ PR #182 的 `e901d756` 检查快照为 31 SUCCESS、2 SKIPPED、0 failures（E08
 以候选代码 `2c61e8daadc048d97ddd8a830b13a02abd609570` 对 17 个矩阵根和 16 段连续影响链执行严格 dry run：34 项为 31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN、0 已批准，严格退出码 1。OPS-14 预期差异、OPS-27 Bash 会误删第三方证书而 Go 安全保留、OPS-30 目录/TTY 覆盖差异继续如实保留。没有补造审批、降低门槛或把 Actions 成功当成验收通过。
 
 当前总状态仍为 **DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO**、**RELEASE_AUTHORIZED = NO**。
+
+
+### 正式账本刷新（E089）
+
+正式验收账本、matrix 和 hardening acceptance 已使用相同的 17 个 matrix evidence roots、16 段连续 Git 影响映射及当前候选 SHA 重新生成。三份文件均绑定 `2c61e8daadc048d97ddd8a830b13a02abd609570`，34 项为 31 DUAL、3 FAIL（OPS-14/27/30）、0 BLOCKED、0 NOT_RUN、0 approved。严格生成 rc=1，表明仍有未批准差异。Actions 工作流本身已能在非沙箱认证环境运行；其候选译文质量和人工审校状态继续独立列为未完成项。

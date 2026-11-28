@@ -1238,6 +1238,21 @@
         "evidence/impact-reuse-01dd1891-to-2c61e8da.json"
       ],
       "scope": "D3/D4"
+    },
+    {
+      "id": "E089",
+      "kind": "2c61e8da-formal-strict-acceptance-ledger",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py --code-sha 2c61e8da... with 17 matrix roots, 16 contiguous Git-verified impact maps, --allow-repo-write",
+      "result": "Formal tracked ledger, matrix and hardening acceptance refreshed from the same strict candidate/evidence set. 34 rows: 31 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/27/30), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. All three files bind code SHA 2c61e8daadc048d97ddd8a830b13a02abd609570.",
+      "artifacts": [
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json",
+        "evidence/formal-ledger-2c61e8da.command.json",
+        "evidence/formal-ledger-2c61e8da.log",
+        "evidence/formal-ledger-2c61e8da.rc"
+      ],
+      "scope": "D3/D4"
     }
   ],
   "latestTemporaryPtyBinary": {

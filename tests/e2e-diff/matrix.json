@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "frozenAt": "2026-11-13T17:21:00+08:00",
-  "repoCommit": "01dd1891",
+  "repoCommit": "2c61e8da",
   "branch": "develop/go-native",
   "sourcePlan": "docs/plans/bash-vs-go-docker-differential-impl.md",
   "decisions": {
@@ -42,9 +42,9 @@
   },
   "acceptance": {
     "opsTotal": 34,
-    "dualSideVerifiedOps": 30,
+    "dualSideVerifiedOps": 31,
     "goOnlyOps": 0,
-    "failOps": 4,
+    "failOps": 3,
     "bashOnlyOps": 0,
     "blockedOps": 0,
     "notRunOps": 0,
@@ -65,6 +65,7 @@
       "OPS-12",
       "OPS-13",
       "OPS-15",
+      "OPS-16",
       "OPS-17a",
       "OPS-17b",
       "OPS-17c",
@@ -85,7 +86,6 @@
     "goOnlyIds": [],
     "failIds": [
       "OPS-14",
-      "OPS-16",
       "OPS-27",
       "OPS-30"
     ],
@@ -95,8 +95,8 @@
     "approvedSingleSideIds": [],
     "notRunIds": [],
     "generatedFrom": "tests/e2e-diff/ledger.json",
-    "generatedAt": "2026-11-28T17:06:11+00:00",
-    "codeSha": "01dd1891de1cf0a332deed1d54c547cf4327c49e"
+    "generatedAt": "2026-11-28T19:18:42+00:00",
+    "codeSha": "2c61e8daadc048d97ddd8a830b13a02abd609570"
   },
   "install": [
     {
