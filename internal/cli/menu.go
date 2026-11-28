@@ -101,6 +101,9 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 			return 0
 		}
+		// Do not rely on terminal input echo to terminate the prompt line. This
+		// also keeps page redraws readable when stdin is piped or echo is disabled.
+		fmt.Fprintln(opts.Out)
 		choice := strings.TrimSpace(scanner.Text())
 		switch strings.ToLower(choice) {
 		case "0", "q", "quit", "exit":

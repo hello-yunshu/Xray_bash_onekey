@@ -33,6 +33,20 @@ func TestMenuLanguagesAndStableNavigation(t *testing.T) {
 	}
 }
 
+func TestMenuNavigationTerminatesPromptWithoutTerminalEcho(t *testing.T) {
+	t.Setenv("NO_COLOR", "1")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader("4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), "Choose an action › \nMenu › Certificates") {
+		t.Fatalf("page heading was not separated from the input prompt: %q", out.String())
+	}
+}
+
 func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
 	for _, tc := range []struct {
 		category string
