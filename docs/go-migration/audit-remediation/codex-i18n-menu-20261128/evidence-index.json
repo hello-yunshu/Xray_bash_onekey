@@ -1375,5 +1375,5 @@
     "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
     "note": "candidate 74765d7a; independent Go binary used in OPS-30 menu test"
   },
-  "docsEvidenceCommit": "E096-E097 evidence follow-up is in this working tree; PR head checked was aa56d85d84fa230a678b59b2d74762f356736b29"
+  "docsEvidenceCommit": "a87c56bb (E096-E097 evidence commit; PR checks evaluated at parent head aa56d85d)"
 }
