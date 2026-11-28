@@ -62,6 +62,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.updates", cmd: "update status"},
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
+		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
 		{key: "menu.action.bridge", cmd: "bridge status"},
 	},
 	"7": {
@@ -205,6 +206,7 @@ func renderStatusOverview(opts Options, cfg config) {
 		var stateErr *store.Error
 		if errors.As(err, &stateErr) && stateErr.Kind == store.KindNotFound {
 			fmt.Fprintf(opts.Out, "%s: %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.uninstalled"))
+			renderUninstalledRecommendation(opts, cfg)
 		} else {
 			fmt.Fprintf(opts.Out, "%s: %s · %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.unknown"), i18n.T(cfg.lang, "menu.unavailable"))
 		}
@@ -212,6 +214,7 @@ func renderStatusOverview(opts Options, cfg config) {
 	}
 	if !status.Installed {
 		fmt.Fprintf(opts.Out, "%s: %s\n", i18n.T(cfg.lang, "menu.state"), i18n.T(cfg.lang, "menu.uninstalled"))
+		renderUninstalledRecommendation(opts, cfg)
 		return
 	}
 	writeWrapped(opts.Out, fmt.Sprintf("%s: %s    %s: %s", i18n.T(cfg.lang, "menu.xray"), localizedServiceState(cfg.lang, status.Service.Xray), i18n.T(cfg.lang, "menu.nginx"), localizedServiceState(cfg.lang, status.Service.Nginx)), terminalColumns(opts))
@@ -222,6 +225,10 @@ func renderStatusOverview(opts Options, cfg config) {
 	if len(status.Alerts) > 0 || status.AlertsUnreadable {
 		fmt.Fprintf(opts.Out, "%s\n", menuStyle(menuColor(opts), "33", i18n.T(cfg.lang, "menu.alert")))
 	}
+}
+
+func renderUninstalledRecommendation(opts Options, cfg config) {
+	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.recommend.uninstalled"), terminalColumns(opts))
 }
 
 func localizedServiceState(lang, state string) string {

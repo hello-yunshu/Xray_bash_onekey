@@ -1625,6 +1625,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "2868933d542a5224cf28f520b9b01ec8faf9d7d071f9264a29acdca8aa8266e9"
+    },
+    "menu.action.migrationAudit": {
+      "source": "Inspect legacy Bash install (read-only)",
+      "context": "Go CLI message and menu: menu.action.migrationAudit",
+      "translations": {
+        "en": "Inspect legacy Bash install (read-only)",
+        "zh": "检查旧版 Bash 安装（只读）",
+        "fr": "Vérifier l’installation Bash existante (lecture seule)",
+        "fa": "بررسی نصب قدیمی Bash (فقط خواندنی)",
+        "ru": "Проверить прежнюю установку Bash (только чтение)",
+        "ko": "기존 Bash 설치 확인(읽기 전용)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "09afc646a23e032fb536d4e2f9ec9284e7505b4479e5f4eeb331c26b04301465"
+    },
+    "menu.recommend.uninstalled": {
+      "source": "Next: use the existing install command for a new server; for an existing Bash install, open Maintenance → Legacy install audit first (read-only).",
+      "context": "Go CLI message and menu: menu.recommend.uninstalled",
+      "translations": {
+        "en": "Next: use the existing install command for a new server; for an existing Bash install, open Maintenance → Legacy install audit first (read-only).",
+        "zh": "下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 → 旧版安装检查”（只读）。",
+        "fr": "Étape suivante : utilisez la commande d’installation existante pour un nouveau serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance → Vérification de l’installation existante (lecture seule).",
+        "fa": "گام بعد: برای سرور جدید از فرمان نصب موجود استفاده کنید؛ برای نصب Bash موجود، ابتدا «نگهداری و به‌روزرسانی ← بررسی نصب قدیمی» را باز کنید (فقط خواندنی).",
+        "ru": "Далее: для нового сервера используйте существующую команду установки; для имеющейся установки Bash сначала откройте «Обслуживание и обновления → Проверка прежней установки» (только чтение).",
+        "ko": "다음 단계: 새 서버에는 기존 설치 명령을 사용하세요. 기존 Bash 설치가 있다면 먼저 유지 관리 및 업데이트 → 기존 설치 확인(읽기 전용)을 여세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d6cfdb259b6fd44140e6dcfe122370fee70fcdc1c09b4ec85ff4656085b01675"
     }
   }
 }

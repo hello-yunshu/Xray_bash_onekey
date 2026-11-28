@@ -59,6 +59,31 @@ func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
 	}
 }
 
+func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var out, errOut bytes.Buffer
+		root := t.TempDir()
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("6\n4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 {
+			t.Fatalf("%s migration audit menu exit=%d stderr=%q", language, code, errOut.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		recommendation := strings.Join(strings.Fields(i18n.T(language, "menu.recommend.uninstalled")), " ")
+		if !strings.Contains(normalized, recommendation) {
+			t.Errorf("%s uninstalled home omitted its next-step recommendation: %q", language, out.String())
+		}
+		auditAction := strings.Join(strings.Fields(i18n.T(language, "menu.action.migrationAudit")), " ")
+		if !strings.Contains(normalized, auditAction) || !strings.Contains(normalized, "verdict:") {
+			t.Errorf("%s did not reach the real read-only legacy audit: %q", language, out.String())
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("%s migration audit stderr=%q", language, errOut.String())
+		}
+	}
+}
+
 func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
