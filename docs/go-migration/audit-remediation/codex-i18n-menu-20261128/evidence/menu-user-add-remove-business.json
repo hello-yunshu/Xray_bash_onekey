@@ -1,0 +1,18 @@
+{
+  "menuExitCode": 0,
+  "addAndRemoveTransactionsCommitted": true,
+  "remainingClientEmails": [
+    "primary@example.invalid",
+    "secondary@example.invalid"
+  ],
+  "testUserAbsentAfterRemove": true,
+  "configMode": "0o640",
+  "xrayTestAfterDeleteRc": 0,
+  "xrayTestAfterDeleteOutput": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)\nA unified platform for anti-censorship.\n2026/11/28 10:36:52.024506 [Info] infra/conf/serial: Reading config: &{Name:/sandbox/etc/idleleo/conf/xray/config.json Format:json}\n2026/11/28 10:36:52.025383 [Warning] infra/conf: REAL",
+  "journalStates": [
+    "COMMITTED",
+    "COMMITTED"
+  ],
+  "transcript": "evidence/menu-user-add-remove-business.log",
+  "transcriptRedacted": true
+}

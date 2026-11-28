@@ -3,9 +3,9 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "54dba97f",
+  "candidateCommit": "8e34dbe8",
   "commitStatus": "local only; not pushed; CI not triggered",
-  "candidateBinarySha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
+  "candidateBinarySha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
   "formalLedgerCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
@@ -326,16 +326,106 @@
         "evidence/acceptance-artifact-guard-tty-help-continuation.log"
       ],
       "scope": "A1/A2/C2/D3/D4"
+    },
+    {
+      "id": "E024",
+      "kind": "fixed-go-menu-baseline-and-six-language-current-pty-pair",
+      "command": "Build baseline cda24fb64a89a6947f61c54485beb957c0489043 and current 92f00441 from source with golang:1.27.4-bookworm for darwin/arm64; actual PTY, 80 columns, TERM=dumb, NO_COLOR=1, temporary root; observe prompt then enter 0",
+      "result": "Baseline binary SHA-256 2a5ddf46d722786655a3b9a312e37d5731fe45272e7cfca842d43119c727a816; current binary SHA-256 8b1da12112276f0b8a6850b03cbb2fe809c970d189089f2f06f37e037920a27a. Baseline renders only four numbered English options and exits rc 0. Current candidate renders seven localized task categories and true uninstalled state; six locale PTY runs (zh/en/fr/fa/ru/ko) each observed the prompt and exited rc 0. This is a Go before/after UI comparison, not historical Bash business parity or evidence of a completed business action.",
+      "artifacts": [
+        "evidence/menu-baseline-current-pty.json",
+        "evidence/go-baseline-zh.log",
+        "evidence/go-baseline-zh.rc",
+        "evidence/go-current-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/go-current-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "S0/A2/B1/D1/D2"
+    },
+    {
+      "id": "E025",
+      "kind": "six-language-uninstalled-recommendation-and-migration-audit-menu-pty",
+      "command": "Darwin/arm64 candidate 8e34dbe8; six locales; real PTY 80 columns; TERM=dumb; NO_COLOR=1; input 6,5,0,0",
+      "result": "All six actual runs observed prompts, traversed Maintenance → Inspect legacy Bash install (read-only), returned to home and exited rc=0. Empty temporary roots produced the audit’s actual blocked verdict because legacy metadata was absent; no migration was executed.",
+      "darwinArm64BinarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "artifacts": [
+        "evidence/menu-migration-audit-pty.json",
+        "evidence/menu-migration-audit-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/menu-migration-audit-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "B1/B2/B3/D1"
+    },
+    {
+      "id": "E026",
+      "kind": "legacy-menu-audit-positive-fixture-and-readonly-integrity",
+      "command": "Darwin/arm64 candidate 8e34dbe8; French 80-column PTY; repository tests/fixtures/legacy/reality-direct layout; input 6,5,0,0; before/after recursive file/symlink/mode/hash manifest",
+      "result": "The menu reached the shared bridge audit and reported verdict=convertible for the actual legacy fixture. rc=0 and the 25-entry temporary root manifest was byte/mode/symlink identical after the audit. No migration or write occurred.",
+      "darwinArm64BinarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "artifacts": [
+        "evidence/menu-migration-audit-legacy-fixture.json",
+        "evidence/menu-migration-audit-legacy-fr.log",
+        "evidence/menu-migration-audit-legacy-fr.rc"
+      ],
+      "scope": "B1/B2/B3/D1"
+    },
+    {
+      "id": "E027",
+      "kind": "post-menu-migration-audit-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go test -race -count=1 ./internal/...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash -n tests/e2e-diff/run_p2_matrix.sh",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All commands rc=0. 14 Python i18n tests, 118 catalog entries, 45 ledger tests, and 48 artifact guard tests passed. The strict 34-item formal ledger and matrix were not changed.",
+      "linuxArm64BinarySha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+      "artifacts": [
+        "evidence/go-full-regression-followup.log",
+        "evidence/go-full-regression-followup.rc",
+        "evidence/python-i18n-tests-followup.log",
+        "evidence/python-i18n-tests-followup.rc",
+        "evidence/go-catalog-check-followup.log",
+        "evidence/go-catalog-check-followup.rc",
+        "evidence/ledger-predicate-followup.log",
+        "evidence/ledger-predicate-followup.rc",
+        "evidence/p2-syntax-followup.log",
+        "evidence/p2-syntax-followup.rc",
+        "evidence/acceptance-artifact-guard-followup.log",
+        "evidence/acceptance-artifact-guard-followup.rc"
+      ],
+      "scope": "A1/A2/B1/B2/C2/D3/D4"
+    },
+    {
+      "id": "E028",
+      "kind": "menu-user-add-remove-real-xray-sandbox-business",
+      "commands": [
+        "Darwin host PTY launches Linux/arm64 idleleo candidate 8e34dbe8 inside disposable Docker sandbox via util-linux script PTY",
+        "Menu sequence: Users → Add user → confirm, Users → Remove user → confirm, then back/exit",
+        "Xray 26.11.9 -test against final config"
+      ],
+      "result": "Both user mutations used the shared Go transaction and journal states were COMMITTED. The new test identity was absent after removal; original two fixture users remained; config mode stayed 0640; real Xray -test returned rc=0. Transcript redacts the generated UUID. This config-level business test did not restart a service or exercise an external client/data path.",
+      "idleleoLinuxArm64Sha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/menu-user-add-remove-business.log",
+        "evidence/menu-user-add-remove-business.rc",
+        "evidence/menu-user-add-remove-business.json"
+      ],
+      "scope": "B2/B3/D1/D4"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293",
-    "note": "F23 real PTY candidate with TTY help wrapping"
+    "sha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+    "note": "8e34dbe8 candidate; six-language 80-column migration audit PTYs; existing maintenance numbers preserved"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
-    "note": "latest source build after TTY help wrapping; full regression passed; not frozen for OPS ledger"
+    "sha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+    "note": "built from 8e34dbe8 source after full Go/race regression; not frozen for OPS ledger"
   }
 }
