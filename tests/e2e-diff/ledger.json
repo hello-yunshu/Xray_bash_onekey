@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T12:47:31+00:00",
-  "codeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+  "generatedAt": "2026-11-28T13:20:39+00:00",
+  "codeSha": "b9da1bff55fddf414502e45eacda40266d328796",
   "opsTotal": 34,
   "counts": {
     "DUAL_SIDE_VERIFIED": 29,
@@ -106,7 +106,7 @@
       "finishedAt": "2026-11-27T07:37:44Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -16536,6 +16536,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -16572,7 +16600,7 @@
       "finishedAt": "2026-11-27T07:37:44Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -33002,6 +33030,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -33039,7 +33095,7 @@
       "finishedAt": "2026-11-27T07:37:44Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -49469,6 +49525,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -49506,7 +49590,7 @@
       "finishedAt": "2026-11-27T08:05:00Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -65936,6 +66020,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -65975,7 +66087,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -82405,6 +82517,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -82442,7 +82582,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -98872,6 +99012,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -98910,7 +99078,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -115340,6 +115508,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -115378,7 +115574,7 @@
       "finishedAt": "2026-11-27T07:37:44Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -131808,6 +132004,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -131844,7 +132068,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -148274,6 +148498,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -148312,7 +148564,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -164742,6 +164994,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -164779,7 +165059,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -181209,6 +181489,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -181298,7 +181606,7 @@
       "finishedAt": "2026-11-27T16:11:52Z",
       "evidenceReuse": {
         "sourceCodeSha": "8ff26917e3e381d4023b7319d5405f7ba871f289",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-8ff-to-9e495b38.json",
@@ -197719,6 +198027,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -197831,7 +198167,7 @@
       "finishedAt": "2026-11-27T16:11:52Z",
       "evidenceReuse": {
         "sourceCodeSha": "8ff26917e3e381d4023b7319d5405f7ba871f289",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-8ff-to-9e495b38.json",
@@ -214252,6 +214588,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -214313,7 +214677,7 @@
       "finishedAt": "2026-11-27T20:39:01Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -215337,6 +215701,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -215393,7 +215785,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -231823,6 +232215,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -231868,7 +232288,7 @@
       "finishedAt": "2026-11-27T20:41:20Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -232892,6 +233312,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -232943,7 +233391,7 @@
       "finishedAt": "2026-11-27T20:35:08Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -233967,6 +234415,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -234023,7 +234499,7 @@
       "finishedAt": "2026-11-27T07:29:32Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -250453,6 +250929,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -250503,7 +251007,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -266933,6 +267437,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -266972,7 +267504,7 @@
       "finishedAt": "2026-11-27T21:32:26Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -267996,6 +268528,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -268052,7 +268612,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -284482,6 +285042,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -284519,7 +285107,7 @@
       "finishedAt": "2026-11-27T07:37:44Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -300949,6 +301537,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -300985,7 +301601,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -317415,6 +318031,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -317454,7 +318098,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -333884,6 +334528,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -333923,7 +334595,7 @@
       "finishedAt": "2026-11-27T14:37:28Z",
       "evidenceReuse": {
         "sourceCodeSha": "8ff26917e3e381d4023b7319d5405f7ba871f289",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-8ff-to-9e495b38.json",
@@ -350344,6 +351016,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -350404,7 +351104,7 @@
       "finishedAt": "2026-11-27T13:31:47Z",
       "evidenceReuse": {
         "sourceCodeSha": "8ff26917e3e381d4023b7319d5405f7ba871f289",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-8ff-to-9e495b38.json",
@@ -366825,6 +367525,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -366879,7 +367607,7 @@
       "finishedAt": "2026-11-27T20:36:32Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -367903,6 +368631,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -367963,7 +368719,7 @@
       "finishedAt": "2026-11-27T20:36:32Z",
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-85340-to-2ccbeb3c.json",
@@ -368987,6 +369743,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -369037,7 +369821,7 @@
       "status": "FAIL",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -385467,6 +386251,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -385502,7 +386314,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -401932,6 +402744,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -401971,7 +402811,7 @@
       "finishedAt": "2026-11-27T07:29:32Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -418401,6 +419241,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -418483,7 +419351,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -434913,6 +435781,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },
@@ -434951,7 +435847,7 @@
       "finishedAt": "2026-11-27T08:38:27Z",
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
-        "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+        "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
         "impactChain": [
           {
             "impactEvidence": "docs/go-migration/audit-remediation/codex-final-20261126/evidence/impact-reuse-7d3-to-8ff26917.json",
@@ -451381,6 +452277,34 @@
             "diffSha256": "ad1599dd6585154330f40fa06d6dab3f50039c539c39bae9f3f688da716e2d56",
             "sourceCodeSha": "2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd",
             "targetCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113"
+          },
+          {
+            "impactEvidence": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-menu-redraw-candidate.json",
+            "changedFiles": [
+              "docs/go-evolution/hardening/acceptance.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/coverage.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence-index.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/report.md",
+              "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/tasks.md",
+              "internal/cli/menu.go",
+              "internal/cli/menu_test.go",
+              "tests/e2e-diff/ledger.json",
+              "tests/e2e-diff/matrix.json"
+            ],
+            "diffSha256": "30046cc6fae60c35ac97cc60da354a1fe1717dc0cc821400af78247b9fa724de",
+            "sourceCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+            "targetCodeSha": "b9da1bff55fddf414502e45eacda40266d328796"
           }
         ]
       },

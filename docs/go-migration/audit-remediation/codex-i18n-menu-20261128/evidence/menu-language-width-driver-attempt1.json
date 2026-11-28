@@ -1,0 +1,11 @@
+{
+  "language": "zh",
+  "columns": 40,
+  "input": "7 → 1 → 0 → 4 → 0 → 0",
+  "returnCode": 0,
+  "observed": "The PTY remained in Settings after cancelling the language picker; 4 was an invalid child choice, so certificate submenu did not open. No files were written.",
+  "transcript": "7\r\n1\r\n0\r\n4\r\n0\r\n0\r\nIdleleo · Xray 管理器\r\n0.2.0-phase04\r\n状态: 未安装\r\n下一步：新服务器请使用现有安装命令；若已\r\n有 Bash 安装，请先打开“维护与更新 →\r\n旧版安装检查”（只读）。\r\n1 节点与分享\r\n2 用户管理\r\n3 网络与安全\r\n4 证书管理\r\n5 运行与诊断\r\n6 维护与更新\r\n7 系统设置\r\n0  退出\r\n?  帮助\r\nL  切换语言\r\n选择操作 › 菜单 › 系统设置\r\n1 选择界面语言\r\n2 查看 CLI 命令帮助\r\n3 查看版本\r\n────────────────────────\r\n0  返回上一级\r\n?  帮助\r\nL  切换语言\r\n选择操作 › 1  简体中文\r\n2  English\r\n3  Français\r\n4  فارسی\r\n5  Русский\r\n6  한국어\r\n0  取消\r\n选择操作 › \r\n菜单 › 系统设置\r\n1 选择界面语言\r\n2 查看 CLI 命令帮助\r\n3 查看版本\r\n────────────────────────\r\n0  返回上一级\r\n?  帮助\r\nL  切换语言\r\n选择操作 › 无效选项，请输入菜单编号。\r\n菜单 › 系统设置\r\n1 选择界面语言\r\n2 查看 CLI 命令帮助\r\n3 查看版本\r\n────────────────────────\r\n0  返回上一级\r\n?  帮助\r\nL  切换语言\r\n选择操作 › Idleleo · Xray 管理器\r\n0.2.0-phase04\r\n状态: 未安装\r\n下一步：新服务器请使用现有安装命令；若已\r\n有 Bash 安装，请先打开“维护与更新 →\r\n旧版安装检查”（只读）。\r\n1 节点与分享\r\n2 用户管理\r\n3 网络与安全\r\n4 证书管理\r\n5 运行与诊断\r\n6 维护与更新\r\n7 系统设置\r\n0  退出\r\n?  帮助\r\nL  切换语言\r\n选择操作 › ",
+  "classification": "superseded-test-harness-navigation-error",
+  "supersededBy": "E059",
+  "explanation": "该尝试未执行证书子菜单：驱动在取消语言选择后没有先从设置页返回，随后输入 4 被正确判为无效。不是产品通过证据，也不是产品缺陷；由 prompt-synchronized 18/18 E059 矩阵覆盖并取代。"
+}

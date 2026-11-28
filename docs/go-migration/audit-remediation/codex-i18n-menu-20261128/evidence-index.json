@@ -3,10 +3,10 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
-  "commitStatus": "local only; not pushed; CI_PENDING; existing draft PR #182 remote head remains cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateBinarySha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
-  "formalLedgerCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+  "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
+  "commitStatus": "local only; not pushed; CI_PENDING; explicit push authorization absent; existing draft PR #182 remote head remains cda24fb64a89a6947f61c54485beb957c0489043",
+  "candidateBinarySha256": "230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866",
+  "formalLedgerCodeSha": "b9da1bff55fddf414502e45eacda40266d328796",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
@@ -828,16 +828,52 @@
         "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json"
       ],
       "scope": "B2/B3/D1/A2"
+    },
+    {
+      "id": "E059",
+      "kind": "six-language-menu-prompt-redraw-and-width-pty-matrix",
+      "command": "Pinned golang:1.27.4-bookworm Darwin/arm64 candidate; 18 prompt-synchronized real PTYs across zh/en/fr/fa/ru/ko × 40/80/120 columns, TERM=dumb, NO_COLOR=1; each navigated home → settings → language picker/cancel → home → certificate submenu/back → exit",
+      "result": "18/18 exited rc=0. Each observed the localized certificate action and all six native language names; measured physical display widths fit the requested columns; no ANSI, bidi control or filesystem writes. Added an explicit newline after every accepted top-level menu input so redraw does not rely on terminal echo. Empty disposable roots only. Risk preview at all widths and real font/RTL shaping remain unverified. Two earlier driver/echo diagnostics are explicitly classified as superseded harness observations.",
+      "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
+      "binarySha256": "1d747827172cf5a62e962de20355b434494282c46f2b0d8388a9f979351e0fa8",
+      "artifacts": [
+        "evidence/menu-language-and-certs-width-pty-matrix.json",
+        "evidence/menu-language-width-driver-attempt1.json",
+        "evidence/menu-language-width-en40-investigation.json"
+      ],
+      "scope": "A2/B1/D1/OPS-30"
+    },
+    {
+      "id": "E060",
+      "kind": "menu-redraw-candidate-ledger-and-targeted-gates",
+      "command": "Go CLI/i18n focused tests in pinned offline Docker; rebuild strict 34-row ledger with six Git-verified impact maps; run acceptance artifact guard and ledger predicate suite",
+      "result": "Focused Go CLI/i18n tests rc=0; formal summaries bind candidate b9da1bff55fddf414502e45eacda40266d328796 and agree on 34 OPS: 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN. Strict ledger generator rc=1 because unresolved FAIL rows remain (expected; no acceptance relaxed). Artifact guard rc=0 with 48 tests; ledger predicate suite rc=0 with 45 tests. No approval added.",
+      "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
+      "artifacts": [
+        "evidence/go-menu-prompt-redraw-test.log",
+        "evidence/go-menu-prompt-redraw-test.rc",
+        "evidence/impact-reuse-menu-redraw-candidate.json",
+        "evidence/strict-ledger-menu-redraw-candidate.log",
+        "evidence/strict-ledger-menu-redraw-candidate.rc",
+        "evidence/acceptance-artifact-guard-menu-redraw.log",
+        "evidence/acceptance-artifact-guard-menu-redraw.rc",
+        "evidence/ledger-predicate-tests-menu-redraw.log",
+        "evidence/ledger-predicate-tests-menu-redraw.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
     }
   ],
   "latestTemporaryPtyBinary": {
     "target": "darwin/arm64",
-    "sha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
-    "note": "8e34dbe8 candidate; six-language 80-column migration audit PTYs; existing maintenance numbers preserved"
+    "sha256": "1d747827172cf5a62e962de20355b434494282c46f2b0d8388a9f979351e0fa8",
+    "note": "b9da1bff candidate; six-language 40/80/120-column prompt-synchronized menu and certificate submenu matrix; E059"
   },
   "latestTemporaryLinuxBuild": {
     "target": "linux/arm64",
-    "sha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
-    "note": "fresh 135-message six-language port-menu candidate; seven localized cancel PTYs (including Persian at 40 columns), confirmed shared transaction; E049"
+    "sha256": "230dbf62f3eb095ccf8da418efa8bd84aa09bb0e47f4da3a76b09a2355de1866",
+    "note": "b9da1bff candidate; freshly built linux/arm64 idleleo after prompt redraw fix"
   }
 }
