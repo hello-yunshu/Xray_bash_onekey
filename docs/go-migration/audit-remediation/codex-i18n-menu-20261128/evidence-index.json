@@ -563,6 +563,16 @@
         "evidence/menu-restore-catalog-check.rc"
       ],
       "scope": "A1/C1/C2/C3/OPS-30"
+    },
+    {
+      "id": "E040",
+      "kind": "real-provider-probe-blocked-no-catalog-mutation",
+      "command": "single static Google fallback probe through i18n/tools/translation_backend.py; install declared deep-translator dependency into /private/tmp; inspect only provider configuration presence flags",
+      "result": "The real provider probe could not start because deep-translator is absent. Installing the workflow-declared dependency failed because sandbox DNS could not resolve pypi.org; AI_API_KEY, LIBRETRANSLATE_URL, LIBRETRANSLATE_API_KEY and TRANSLATION_PROVIDER_CHAIN were not configured. No catalog entries changed and no secret values were read. This is a blocked provider attempt, not translation success.",
+      "artifacts": [
+        "evidence/translation-provider-probe-blocked.json"
+      ],
+      "scope": "C1/C3/OPS-30"
     }
   ],
   "latestTemporaryPtyBinary": {

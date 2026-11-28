@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-28 11:35 UTC",
+  "scope": "one static source sentence only; formal catalog unchanged",
+  "providerProbe": {
+    "provider": "Google fallback in existing translation_backend.py",
+    "target": "fr",
+    "source": "Restore from backup",
+    "result": "failed",
+    "errorType": "ProviderError",
+    "error": "google not_installed: deep-translator is not installed"
+  },
+  "dependencyInstallAttempt": {
+    "command": "python3 -m pip install --disable-pip-version-check --target /private/tmp/xray-goal-i18n-deps deep-translator",
+    "result": "failed",
+    "cause": "sandbox DNS could not resolve pypi.org; pip exhausted retries; no package installed"
+  },
+  "environmentConfiguration": {
+    "AI_API_KEY": "not configured",
+    "LIBRETRANSLATE_URL": "not configured",
+    "LIBRETRANSLATE_API_KEY": "not configured",
+    "TRANSLATION_PROVIDER_CHAIN": "not configured"
+  },
+  "credentialHandling": "Only configured/not-configured states were recorded; no secret values were read or logged.",
+  "catalogChanged": false,
+  "conclusion": "Real provider translation remains unverified and externally blocked by missing dependency/network/provider configuration. Fake-provider unit tests remain separate evidence."
+}
