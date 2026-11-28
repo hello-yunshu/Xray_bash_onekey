@@ -25,7 +25,7 @@
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
 | D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证影响映射已覆盖最终代码候选 `91fd33f2`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），生成器 rc=1。未扩张批准；E064 当前候选 OPS-08 窄范围复测在 Bash 安装阶段因公网 IP 探测失败而阻断，未产出 SNI 探测，故不改变 BLOCKED；OPS-30 等待完整 OPS 契约及翻译人工审校 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 最终提交 `3dab229a2f9435e96243bd67307b382d1bf5a9b3` 上，Test Install、安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill 检查均通过；运行摘要见 E063。release-candidate-gate 按策略跳过。严格 OPS 账本仍为 29 DUAL / 3 FAIL / 2 BLOCKED，rc=1，未达到签收门槛 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 候选 `9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa` 上 33 项远端检查为 31 SUCCESS、2 SKIPPED；含安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill（E067）。release-candidate-gate 按策略跳过。最新严格 OPS 账本为 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN，rc=1（E066），未达到签收门槛 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -74,7 +74,7 @@
 1. 六语目录目前是 135 个静态键，不能代表所有 Go CLI 人类输出覆盖；全部 translation `reviewStatus=unreviewed`，没有母语者审校。E055 的 Google fallback 曾遇 quota；E061 的 Actions provider 后续成功生成候选，但抽样发现命令标识被翻译，不予晋升，不能解除 OPS-30。
 2. 菜单尚无新安装向导；复杂安装继续使用既有 CLI。已新增未安装提示和只读旧版 Bash 审计入口并在临时历史夹具上实测 `convertible`，但未执行迁移激活。用户 add/remove 已在六语菜单中完成真实临时事务并以真实 Xray 验证；端口修改已 COMMITTED、配置校验通过，客户端在改后端口认证成功，但 loopback 和内部容器 HTTP 转发均被 Xray finalrule 阻止（E050–E051），因此未证明完整请求转发；备份创建、验证、六语取消、英文确认恢复也已实测。没有服务重启或外部客户端连通性。菜单已有证书状态、stats、日志、service status、Guard 等只读入口；`xray generate/relay/config edit`、证书签发/续期/清理、卸载等写入或高级流程缺少菜单向导/真实运行证据；更新业务结果仍未执行。
 3. 手动 Actions 与 PR checks 已在 E061 实际运行；翻译候选保持未审核，原 PR workflow 的 F09/F10/F19、证据卫生和 ANSI 扫描错误已在本地定向修正，新的远端 CI 待提交触发。
-4. OPS-14/16/27 仍按正式门禁为 FAIL；OPS-08/30 为 BLOCKED。E060 三份正式摘要绑定 `b9da1bff55fddf414502e45eacda40266d328796`，34 项为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN，严格生成 rc=1。E061 运行时改动继续影响 OPS-30；最终候选映射和账本待刷新，没有证据或精确批准将 FAIL/BLOCKED 改绿。
+4. OPS-14/16/27 仍按正式门禁为 FAIL；OPS-08/30 为 BLOCKED。E060 三份正式摘要绑定 `b9da1bff55fddf414502e45eacda40266d328796`，34 项为 29 DUAL / 3 FAIL / 2 BLOCKED / 0 NOT_RUN，严格生成 rc=1。E061 运行时改动继续影响 OPS-30；最新候选账本见 E066：OPS-08 转为 DUAL_SIDE_VERIFIED；OPS-30 的实际 DIFF 在无外部批准下按门禁计 FAIL。最终为 30 DUAL / 4 FAIL（OPS-14/16/27/30）/ 0 BLOCKED / 0 NOT_RUN，严格生成 rc=1；没有证据或精确批准将差异项改绿。
 5. 当前 follow-up 代码尚未提交；上一候选 `7f1c6e0d042cd151ce0579c42e80daf9d0963365` 已推送到现有 PR #182。E059 之前 Linux/arm64 SHA 和固定历史 Bash 用户 add/remove 对照仍有效；其他历史业务和六语旧行为仍未完整对照。
 
 ```text
@@ -112,3 +112,13 @@ RELEASE_AUTHORIZED = NO
 - 网络/沙箱访问已恢复，但产品验收不因此改变：正式账本仍为 29 DUAL、3 FAIL（OPS-14/16/27）、2 BLOCKED（OPS-08/30）、0 NOT_RUN，严格生成 rc=1。OPS-08 缺当前候选级真实 SNI 证据；OPS-30 缺完整契约和人工翻译审校；其余三项需明确外部批准。没有授权或证据可自行解除这些门禁。
 - 最终判断维持 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO` 与 `RELEASE_AUTHORIZED = NO`。本轮未合并、打 tag、发布或操作生产 VPS。
 - E064：尝试在隔离容器中只跑当前候选 OPS-08。Bash 安装器无法探测公网 IP 后回滚，驱动停在菜单提示；没有运行 Go 侧或 SNI 探测。测试容器已清理，部分日志与哈希保存在 `tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/`，尝试摘要为 `attempt.json`。该 harness 阻断未计为产品失败，也没有解除 OPS-08 BLOCKED。
+
+
+## 当前最终复核（E065–E067）
+
+- OPS-08 定向复测在隔离 Docker 内真实运行 Bash 安装器与 Go CLI；RFC5737 地址仅作测试输入，TLS 1.3 本地 decoy 提供 Reality fallback。已知 SNI 两端握手成功，未知 SNI 两端拒绝；OPS-08 现为 `DUAL_SIDE_VERIFIED`。该结果不代表公网连通性。早前 E064 的探测失败尝试被这次成功的严格候选级复测 supersede。
+- OPS-30 最新运行确认持久语言偏好文件一致，但 Go 的目录/TTY 覆盖仍比 Bash 不完整，实际 verdict 为 `DIFF`。未得到外部批准，严格账本按规则标记 FAIL，不把它解释成等价通过。
+- 正式账本和两个摘要现绑定测试/证据候选 `9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa`：34 项为 30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN；严格生成器真实 rc=1。OPS-14/16/27 的明确差异仍需外部审批。
+- 该候选 PR 远端检查 33 项中 31 成功、2 跳过（release-candidate-gate 按策略跳过，翻译候选 job 未在该事件中触发）；`security-regression`、native-core F01–F28、stage parity、Privacy Guard、Go catalog verify 和安装矩阵均通过，原始快照见 E067。
+- 本轮新增原始运行证据完成用户路径、UUID 与 Reality 公钥脱敏；仓库 evidence hygiene 对两个 run 根目录扫描 324 个文件，0 findings。
+- 总体验收仍为 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO`、`RELEASE_AUTHORIZED = NO`。多语母语审校、菜单业务覆盖/完整连接路径及四项 OPS差异仍未完成或批准；本轮没有降低门禁，也未合并、打 tag、发布或操作生产 VPS。

@@ -3,24 +3,22 @@
   "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
-  "candidateCommit": "91fd33f26afd346255e8b707aefb70a39c6830a7",
-  "commitStatus": "Product code candidate 91fd33f26afd346255e8b707aefb70a39c6830a7 and documentation/evidence head 3dab229a2f9435e96243bd67307b382d1bf5a9b3 are pushed to draft PR #182. Final PR workflows on 3dab229a succeeded; strict OPS ledger remains NO_GO. No merge/tag/release/VPS.",
+  "candidateCommit": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+  "commitStatus": "Product/runtime code remains at 91fd33f2; isolated E2E harness/evidence candidate 9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa is pushed to draft PR #182. Strict 34-row OPS ledger refreshed to 30 DUAL / 4 FAIL / 0 BLOCKED / 0 NOT_RUN; overall NO_GO. No merge/tag/release/VPS.",
   "candidateBinarySha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
-  "formalLedgerCodeSha": "91fd33f26afd346255e8b707aefb70a39c6830a7",
+  "formalLedgerCodeSha": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
   "decision": {
     "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
     "RELEASE_AUTHORIZED": "NO",
     "opsTotal": 34,
-    "dualSideVerified": 29,
+    "dualSideVerified": 30,
     "failIds": [
       "OPS-14",
       "OPS-16",
-      "OPS-27"
-    ],
-    "blockedIds": [
-      "OPS-08",
+      "OPS-27",
       "OPS-30"
     ],
+    "blockedIds": [],
     "notRun": 0,
     "strictLedgerExitCode": 1
   },
@@ -941,6 +939,48 @@
         "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/OPS-08/bash/expect.log"
       ],
       "scope": "OPS-08 targeted evidence"
+    },
+    {
+      "id": "E065",
+      "kind": "isolated-current-candidate-ops08-dual-side-tls-handshake",
+      "command": "E2E_RUN_ID=go-menu-final-ops08-5877ca3c-20261128 E2E_ONLY=OPS-08 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "Isolated real Bash installer and Go CLI run in Docker with Xray 26.11.9 and an RFC5737 documentation IP. A local TLS 1.3 decoy supplied the Reality fallback fixture. Known SNI handshake succeeded on both sides (rc=0); unknown SNI was rejected on both (rc=1), with strict handshake facts recorded. The run is evidence of policy behavior, not public reachability. Sanitized captured output; provenance/build inputs retained. OPS-08 is DUAL_SIDE_VERIFIED.",
+      "candidateCommit": "5877ca3c19901f36a769c0acbb848521fa282ad6",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/OPS-08/ops.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/run.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/run.log"
+      ],
+      "scope": "OPS-08 strict TLS handshake predicate"
+    },
+    {
+      "id": "E066",
+      "kind": "ops30-current-candidate-diff-and-strict-ledger-refresh",
+      "command": "E2E_RUN_ID=go-menu-final-ops30-9bf99e9c-20261128 E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh; strict build_ledger.py with 16 matrix roots and 12 contiguous Git-verified impact maps",
+      "result": "OPS-30 reproduced a persistent language preference via explicit CLI --lang on both real implementations with equal persisted files, but the row records DIFF because Go catalog/TTY coverage remains less complete than Bash. There is no external approval; ledger correctly marks OPS-30 FAIL. Strict ledger binds 9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa and reports 30 DUAL, 4 FAIL (OPS-14/16/27/30), 0 BLOCKED, 0 NOT_RUN; generator rc=1 is retained. No threshold or approval was changed.",
+      "candidateCommit": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops30-9bf99e9c-20261128/p2/OPS-30/ops.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops30-9bf99e9c-20261128/p2/run.json",
+        "evidence/impact-reuse-5877ca3c-to-9bf99e9c.json",
+        "evidence/strict-ledger-final-9bf99e9c.log",
+        "evidence/strict-ledger-final-9bf99e9c.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "OPS-30 and strict D3/D4 acceptance ledger"
+    },
+    {
+      "id": "E067",
+      "kind": "current-candidate-remote-pr-checks",
+      "command": "gh pr checks 182 --json name,state,link,workflow",
+      "result": "33 checks recorded on candidate 9bf99e9c: 31 SUCCESS and 2 SKIPPED (release-candidate-gate by policy; translation artifact job not requested on this PR event). This includes security-regression, native-core-release-qualification, stage-parity, Privacy Guard, Go catalog verify and install/bootstrap/stat matrices. OPS acceptance remains independently NO_GO.",
+      "candidateCommit": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+      "artifacts": [
+        "evidence/final-pr-checks-9bf99e9c.json"
+      ],
+      "scope": "D4 remote qualification"
     }
   ],
   "latestTemporaryPtyBinary": {

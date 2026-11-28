@@ -93,3 +93,14 @@ RELEASE_AUTHORIZED = NO
 ## 最新增量（E059–E060）
 
 顶部菜单现在在读取每次输入后显式换行，避免重绘依赖 terminal echo。修复后进行了 18 次真实 PTY（六语×40/80/120 列），18/18 正常完成，物理显示列均在终端宽度内；CLI/i18n 定向 Go 回归通过。两份早期观察因驱动导航错误或 PTY 回显交错被保留并明确标为 superseded，不纳入产品失败。正式 OPS 三份摘要已刷新到当前 SHA，仍为 29 DUAL、3 FAIL、2 BLOCKED，严格生成 rc=1；45 个 ledger 谓词测试及 48 个验收 artifact guard 测试通过。
+
+
+## 最终续作复核（E065–E067，2026-11-28）
+
+针对 E064 OPS-08 安装阶段未探测到公网 IP 的阻断，加入受限 RFC5737 测试 IP 覆盖与隔离 TLS 1.3 decoy fixture 后，使用真实 Bash 安装器与 Go CLI 完成了 OPS-08 严格复测。已知 SNI 两边握手成功（rc=0），未知 SNI 两边拒绝（rc=1）；无 timeout/DNS/连接错误伪装成拒绝。OPS-08 更新为 `DUAL_SIDE_VERIFIED`。此测试不声称公网可达。
+
+OPS-30 在当前运行中真实复现了语言偏好持久化一致，但当前 Go 六语 catalog/TTY 覆盖仍不足以等价 Bash 菜单，verdict 为 `DIFF`。缺少外部审批时，验收生成器将其列为 FAIL。以 12 段连续 Git 影响映射和 16 个 matrix 源重建的 34 项正式账本绑定 `9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa`：30 DUAL、4 FAIL（OPS-14/16/27/30）、0 BLOCKED、0 NOT_RUN，严格生成真实 rc=1。
+
+候选 PR #182 的 33 项远端检查有 31 SUCCESS、2 SKIPPED；安全回归、native F01–F28、stage parity、隐私扫描、Go catalog verify 和安装矩阵通过。`release-candidate-gate` 按策略跳过。检查快照见 E067。
+
+最终结论仍为 **NO_GO**。135 条翻译仍待人工审校；菜单未覆盖全部写入/恢复/安装场景且没有完整端到端流量证据；OPS-14/16/27/30 差异未获批准。未合并主线、打 tag、发布或触碰生产 VPS。
