@@ -3,7 +3,7 @@
 日期：2026-11-28 09:25 UTC  
 分支：`work/go-hardening-parity-20261119`  
 基线：`cda24fb64a89a6947f61c54485beb957c0489043`  
-本轮代码尚未提交；因此没有可宣称为冻结候选的 commit SHA。
+实现已提交到现有工作分支，commit：`cb4b025f196668298357fce8bf0caf4a970dbfdc`。提交仅在本地；未推送，未触发 CI。该提交不是可签收的冻结业务候选，因为下列强制业务/人工审核证据仍缺。
 
 ## 已实现
 
@@ -44,7 +44,7 @@
 4. 历史 Bash 只完成安全的菜单启动/退出与 help smoke；没有完成与 Go 同任务的语言持久化、常用操作、可达层数和结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
-7. 本轮尚未提交/推送，也未触发 CI。仓库 `.git` 写权限需在提交阶段使用授权提升；工作树候选身份尚未冻结。
+7. 实现已本地提交（`cb4b025f196668298357fce8bf0caf4a970dbfdc`），未推送，也未触发 CI。工作树提交干净，但强制验收仍未冻结为可签收候选。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
