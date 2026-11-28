@@ -3,7 +3,7 @@
 日期：2026-11-28 09:25 UTC  
 分支：`work/go-hardening-parity-20261119`  
 基线：`cda24fb64a89a6947f61c54485beb957c0489043`  
-实现已提交到现有工作分支，首轮提交 `cb4b025f196668298357fce8bf0caf4a970dbfdc`；本轮续作提交 `ec58cd15`、`05b3fe6a` 与 `728275a9`。均仅在本地；未推送，未触发 CI。当前候选不是可签收的冻结业务版本，因为下列强制业务/人工审核证据仍缺。
+实现已提交到现有工作分支，首轮提交 `cb4b025f196668298357fce8bf0caf4a970dbfdc`；本轮续作提交 `ec58cd15`、`05b3fe6a`、`728275a9` 与 `54dba97f`。均仅在本地；未推送，未触发 CI。当前候选不是可签收的冻结业务版本，因为下列强制业务/人工审核证据仍缺。
 
 ## 已实现
 
@@ -54,7 +54,7 @@ F23 TTY-help 候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0047901
 4. 历史 Bash 只完成安全的菜单启动/退出与 help smoke；没有完成与 Go 同任务的语言持久化、常用操作、可达层数和结果对照。历史 Bash 从 GitHub 固定 ref 读回并校验 blob，但本地 Git 不含该 commit object。
 5. 新 Actions 工作流未在 GitHub 执行；manual provider job 未调用，PR checks/真实翻译服务链仍待运行。
 6. 正式 `tests/e2e-diff/ledger.json` 当前仍绑定 `2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd`：34 项中 30 DUAL、OPS-14/16/27/30 四项 FAIL。新谓词下 ops-core 的 OPS-08 Go 侧还需重跑确认；没有新鲜的 OPS-14/16/27 真实业务证据、OPS-30 完整六语证据或合法具体审批，因此没有改写 `ledger.json`、`matrix.json` 或 `acceptance.json`。
-7. 实现续作、验收谓词和 F23/help 更新已本地提交（`728275a9`），未推送，也未触发 CI。当前工作树提交干净；正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
+7. 实现续作、验收谓词、F23 和 TTY help 更新已本地提交（`54dba97f`），未推送，也未触发 CI。当前工作树提交干净；正式 OPS ledger 仍绑定先前 SHA，候选尚未成为可签收的冻结业务版本。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO
