@@ -75,9 +75,13 @@ F23 TTY-help 历史候选 Darwin/arm64 SHA-256：`af6a7c636d146d9f23d944c62ec0a0
 2. 菜单未提供新安装向导，复杂安装仍走既有 CLI；已增加只读旧版审计入口并对历史夹具作一次实际正向扫描，但未执行迁移激活。用户新增/删除、端口修改已在菜单实际操作并由真实 Xray 验证；客户端在新端口通过 VLESS/WS 认证，但 loopback 和内部容器 HTTP 转发都被 Xray 安全 finalrule 阻止（E050–E051），因此完整连接数据路径未验收；备份创建/验证和恢复也已实测。没有服务重启或外部客户端连通性。`xray generate/relay/config edit`、证书签发/续期/清理、卸载和其他常用任务尚未全部直达菜单；更新等菜单业务操作仍未执行。
 3. 非 TTY 管道 help 保持原始稳定文本，不按宽度折行（六语最长行 104–193 显示列）；交互式 TTY help 已按 45 列验证折行。未实测 Windows Terminal、SSH 远端、非 UTF-8 字符集、真实波斯语字形 shaping、Ctrl-C/终端异常恢复。PTY transcript 不代表字体或 RTL 渲染认证。
 4. 固定 Go 修改前后的 80 列 PTY 基线对照已补；另按固定历史 Bash pin 实际经独立 Bash 菜单新增/删除同类用户并由真实 Xray 校验，确认菜单可达层数和删除保护改进（E033）。历史服务停止/启动被测试 stub 拦截；未验证服务重启、连通性、历史六语持久化及其他历史操作，不能据此认定完整 parity。
-5. Actions 手动 workflow 已在 7f1c6e0d 成功执行；该候选的 PR 检查中，F09/F10 断言语言不匹配、F19 help 漏列 metadata 子命令，以及新证据日志路径卫生导致资格/扫描失败。F09/F10 现改为明确 `--lang en`，F19 已六语补列 `metadata import|export` 并在容器中 136/136；PTY 与 Xray 摘要路径已脱敏并通过本地范围扫描。修订后的 PR native-core qualification（含 F01–F28）、stage parity、privacy scan、Go catalog verify、安装/启动/状态矩阵通过。security-regression 中只剩归档扫描报告自带的三条 escape 样例；现对保存报告副本作显示级删减，远端重跑待定。原 PR run 的 ANSI 扫描失败经归因与修复：626 条来自显式的彩色 PTY 采集，3 处是菜单源码 ESC 字面量，1 处为未标注测试负例。现改为动态构造 ESC、对 21 个指定 PTY 证据文件使用窄 allowlist 类别、标注测试负例。全库颜色回归 74/74、production-risk=0、未标注=0；新二进制彩色菜单 18/18 六语×40/80/120 PTY 通过。
+5. Actions 手动 workflow 已在 7f1c6e0d 成功执行；该候选的 PR 检查中，F09/F10 断言语言不匹配、F19 help 漏列 metadata 子命令，以及新证据日志路径卫生导致资格/扫描失败。F09/F10 现改为明确 `--lang en`，F19 已六语补列 `metadata import|export` 并在容器中 136/136；PTY 与 Xray 摘要路径已脱敏并通过本地范围扫描。最终提交 `3dab229a` 的 PR 远端检查已全部结束且通过：包括 native-core F01–F28、stage parity、privacy scan、Go catalog verify、安装/启动/状态矩阵与 security-regression；详情见 E063。原 PR run 的 ANSI 扫描失败经归因与修复：626 条来自显式的彩色 PTY 采集，3 处是菜单源码 ESC 字面量，1 处为未标注测试负例。现改为动态构造 ESC、对 21 个指定 PTY 证据文件使用窄 allowlist 类别、标注测试负例。全库颜色回归 74/74、production-risk=0、未标注=0；新二进制彩色菜单 18/18 六语×40/80/120 PTY 通过。
 6. 最终正式 `ledger.json`、`matrix.json` 与 `acceptance.json` 已用七段 Git 影响映射绑定代码候选 `91fd33f26afd346255e8b707aefb70a39c6830a7`。34 项为 29 DUAL、3 FAIL（OPS-14/16/27）、2 BLOCKED（OPS-08/30）、0 NOT_RUN；严格生成真实 rc=1。OPS-08 没有候选级握手证据，OPS-30 仍缺完整契约与翻译审校。无新增批准或状态放宽；详见 E062。
 7. 菜单端口入口及六语文案最初在 `1a292b52ec4827a1811159e0d8ced64642a06113` 实现，只调用共享 CLI 事务；PTY、事务、Xray 校验与受限客户端探针见 E049–E051。工作分支已快进推送至草稿 PR #182 的 7f1c6e0d，E061 记录了实际 Actions 结果。没有合并、打 tag、发布或操作生产 VPS。
+
+## 最终非沙箱复验（E063）
+
+GitHub CLI 在非沙箱环境可访问并操作已授权的工作分支。PR #182 最新提交 `3dab229a2f9435e96243bd67307b382d1bf5a9b3` 的 Test Install、安全回归、F01–F28 native qualification、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill 均通过；GitHub workflow run IDs、结论和链接收录于 [`final-pr-checks-3dab229a.json`](evidence/final-pr-checks-3dab229a.json)。release-candidate-gate 按策略跳过。严格 OPS 账本未变，仍有 3 FAIL 与 2 BLOCKED，故总体资格仍为 NO_GO、未授权发布。
 
 ```text
 DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO

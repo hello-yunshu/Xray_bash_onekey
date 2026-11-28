@@ -2,7 +2,7 @@
 
 当前分支：`work/go-hardening-parity-20261119`  
 本轮基线 HEAD：`cda24fb64a89a6947f61c54485beb957c0489043`  
-首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。菜单/help/ANSI/测试修复已提交 `91fd33f26afd346255e8b707aefb70a39c6830a7` 并推送至 PR #182；账本与最终远端 security 复验见 E062。
+首轮实现提交：`cb4b025f196668298357fce8bf0caf4a970dbfdc`；菜单重绘代码候选：`b9da1bff55fddf414502e45eacda40266d328796`；翻译管线候选：`7f1c6e0d042cd151ce0579c42e80daf9d0963365`（已推送至现有草稿 PR #182）。菜单/help/ANSI/测试修复已提交 `91fd33f26afd346255e8b707aefb70a39c6830a7` 并推送至 PR #182；账本见 E062；最终提交远端复验见 E063。
 历史 Bash：commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c`，`install.sh` blob `6b259f326e311a672779596ac454f027c7731924`。
 
 ## S0 → A → B → C → D 状态
@@ -24,8 +24,8 @@
 | C3 | PR 离线门禁、手动翻译候选 artifact | 部分完成 | `Go CLI catalog` 手动运行 46154488285 的 verify 和 generate-review-artifact 均成功；生成六语候选与五份缓存，artifact 为 77,523 bytes。候选样本出现命令标识被翻译的问题，135 条仍全部 `unreviewed`，没有晋升到产品目录（E061）。
 | D1 | 实际菜单 PTY 与终端状态验证 | 部分完成 | 18/18 六语×40/80/120 PTY 均退出码 0，含用户移除默认取消；六语错误输入恢复（E041）、日志错误调用链（E047）、cert status 与 schedule status 空 root 缺省状态路由（E057–E058）均实跑；持久/临时语言、NO_COLOR、TERM=dumb 通过；未证明 RTL 字体 shaping、证书期限场景与 Ctrl-C |
 | D2 | Go / 固定历史 Bash 独立入口对照 | 部分完成 | 固定 Bash 源 blob 已校验；新增网络关闭 Docker PTY 历史菜单真实 add/remove 与 Go 同类任务对照：Bash 3 次菜单选择、Go 2 次；历史 Bash 删除无独立 default-No 确认，Go 有；最终临时配置通过真实 Xray -test。历史服务调用 stubbed，历史六语持久化及其他任务仍未比较 |
-| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证的复用链已延伸至菜单重绘代码候选 `b9da1bff`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），生成器 rc=1。未扩张批准；OPS-08 等待候选级 SNI 证据，OPS-30 等待候选级 OPS 证据；六语 PTY 矩阵证明部分菜单体验但不足以解除 OPS-30 |
-| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 历史全量 Go/vet/race/build 与业务矩阵复用；本地 Go CLI/i18n、Python i18n 23 项、135 键目录、F19 136 项、颜色 74 项、hygiene、45 项 ledger predicate 与 48 项 artifact guard 均通过。91fd33f2 的 native qualification（含 F01–F28）、stage parity、privacy scan、Go catalog verify 及安装/引导/状态矩阵远端通过。security-regression 因归档扫描报告自带三行转义示例失败；保存报告副本已去除这些展示行，待新远端复验。正式 OPS 账本绑定 91fd33f2，严格 rc=1 且保留未决项 |
+| D3 | OPS-14/16/27/30、旧契约负例与影响映射 | 部分完成 | Git 验证影响映射已覆盖最终代码候选 `91fd33f2`；严格重建账本保留 34 项，29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30），生成器 rc=1。未扩张批准；E064 当前候选 OPS-08 窄范围复测在 Bash 安装阶段因公网 IP 探测失败而阻断，未产出 SNI 探测，故不改变 BLOCKED；OPS-30 等待完整 OPS 契约及翻译人工审校 |
+| D4 | 全量构建、报告、严格签收、提交 | 部分完成 | 最终提交 `3dab229a2f9435e96243bd67307b382d1bf5a9b3` 上，Test Install、安全回归、native F01–F28、stage parity、Privacy Guard、Go catalog verify、realroot、preview 与 Rill 检查均通过；运行摘要见 E063。release-candidate-gate 按策略跳过。严格 OPS 账本仍为 29 DUAL / 3 FAIL / 2 BLOCKED，rc=1，未达到签收门槛 |
 
 ## 本轮继续推进（2026-11-28）
 
@@ -104,3 +104,11 @@ RELEASE_AUTHORIZED = NO
 - 代码候选 `91fd33f26afd346255e8b707aefb70a39c6830a7` 已推送到 PR #182。重新计算 Git 二进制影响摘要；为 `b9da1bff → 91fd33f2` 增加第七段受影响映射，保留 14 个历史 matrix 源目录。最终 `ledger.json`、`matrix.json` 与 `acceptance.json` 均绑定 91fd33f2，34 项为 29 DUAL / 3 FAIL（OPS-14/16/27）/ 2 BLOCKED（OPS-08/30）/ 0 NOT_RUN。严格账本 rc=1；没有新增批准或降级门槛。
 - 验收器谓词 45/45、formal artifact guard 48/48、路径卫生 0 findings。Darwin/arm64 候选 SHA `8b322550d18f4dfdd7ab5217bbaf4539122a0913f44215153fb3c4b0d43f4d3a` 实际 PTY 彩色菜单 18/18（六语×40/80/120）；Linux/arm64 `idleleo` SHA `4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c`。
 - PR 上 91fd33f2 的 F01–F28 qualification、stage parity、privacy scan、Go catalog verify 和安装/引导/状态矩阵已通过。security-regression 仅因被提交的扫描报告自己含三条转义示例而失败；报告副本现省去这些展示行，检查逻辑与数值结果没有改动。新文档提交后的远端复验仍待结果。
+
+## 非沙箱重试与最终 PR 检查（E063）
+
+- 在非沙箱环境重新使用已认证 GitHub CLI，确认现有工作分支可读取、推送并触发 Actions；最终提交为 `3dab229a2f9435e96243bd67307b382d1bf5a9b3`，位于现有草稿 PR #182。
+- 该 SHA 的 Test Install（含安装模式、bootstrap、stats、安全回归）、native-core release qualification、stage parity、Privacy Guard、Go CLI catalog verify、realroot acceptance、preview qualification 与 Rill integration 均 completed/success。运行 ID、URL 与 GitHub 返回状态记录于 `evidence/final-pr-checks-3dab229a.json`。release-candidate-gate 为 skipped；不得将其解释为获准发布。
+- 网络/沙箱访问已恢复，但产品验收不因此改变：正式账本仍为 29 DUAL、3 FAIL（OPS-14/16/27）、2 BLOCKED（OPS-08/30）、0 NOT_RUN，严格生成 rc=1。OPS-08 缺当前候选级真实 SNI 证据；OPS-30 缺完整契约和人工翻译审校；其余三项需明确外部批准。没有授权或证据可自行解除这些门禁。
+- 最终判断维持 `DOCKER_DEVELOPMENT_QUALIFICATION = NO_GO` 与 `RELEASE_AUTHORIZED = NO`。本轮未合并、打 tag、发布或操作生产 VPS。
+- E064：尝试在隔离容器中只跑当前候选 OPS-08。Bash 安装器无法探测公网 IP 后回滚，驱动停在菜单提示；没有运行 Go 侧或 SNI 探测。测试容器已清理，部分日志与哈希保存在 `tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/`，尝试摘要为 `attempt.json`。该 harness 阻断未计为产品失败，也没有解除 OPS-08 BLOCKED。

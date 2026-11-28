@@ -4,7 +4,7 @@
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
   "candidateCommit": "91fd33f26afd346255e8b707aefb70a39c6830a7",
-  "commitStatus": "Code candidate 91fd33f26afd346255e8b707aefb70a39c6830a7 is pushed to draft PR #182; no merge/tag/release/VPS. Native qualification, stage parity and privacy scans passed; security-regression needs one final rerun after evidence-report sanitization.",
+  "commitStatus": "Product code candidate 91fd33f26afd346255e8b707aefb70a39c6830a7 and documentation/evidence head 3dab229a2f9435e96243bd67307b382d1bf5a9b3 are pushed to draft PR #182. Final PR workflows on 3dab229a succeeded; strict OPS ledger remains NO_GO. No merge/tag/release/VPS.",
   "candidateBinarySha256": "4b8af438866825037b7a51eddeda47fbe7015187adcd55a3a2e3c2a40c9c574c",
   "formalLedgerCodeSha": "91fd33f26afd346255e8b707aefb70a39c6830a7",
   "decision": {
@@ -915,6 +915,32 @@
         "docs/go-evolution/hardening/acceptance.json"
       ],
       "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E063",
+      "kind": "final-nonsandbox-pr-checks-and-acceptance-status",
+      "command": "Authenticated GitHub CLI: query final PR checks and workflow runs for commit 3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "result": "All eight recorded workflow runs completed successfully: Test Install (including security-regression), native-core release qualification, stage parity, Privacy Guard, Go CLI catalog verify, Rill integration, preview qualification, and realroot acceptance. The release-candidate-gate job was skipped by policy. The strict OPS ledger is unchanged at 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN; overall qualification remains NO_GO and release is not authorized.",
+      "candidateCommit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "artifacts": [
+        "evidence/final-pr-checks-3dab229a.json",
+        "tasks.md",
+        "report.md"
+      ],
+      "scope": "D4/PR checks/final acceptance"
+    },
+    {
+      "id": "E064",
+      "kind": "targeted-current-candidate-ops08-retry-blocked-by-harness",
+      "command": "E2E_RUN_ID=go-menu-final-ops08-3dab229a-20261128 E2E_ONLY=OPS-08 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "Isolated OPS-08 attempt did not reach business probing. The Bash installer could not detect a public IP and rolled back; the harness remained at its menu prompt. No Go-side action or SNI probe ran. Temporary container/network were removed. This is a harness block, not a product verdict; OPS-08 remains BLOCKED. Partial evidence and artifact hashes are recorded in tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/attempt.json.",
+      "candidateCommit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/attempt.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/OPS-08/bash/install.log",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/OPS-08/bash/expect.log"
+      ],
+      "scope": "OPS-08 targeted evidence"
     }
   ],
   "latestTemporaryPtyBinary": {
