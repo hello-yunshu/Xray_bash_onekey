@@ -660,6 +660,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d660d2c1ffb36ac500cee2de99a1d4a3c241e5503cf65b34dffff39d05797aa1"
     },
+    "menu.command.failed": {
+      "source": "The command ended with exit code %d.\n",
+      "context": "Go CLI menu: report non-zero command outcome after dispatch",
+      "translations": {
+        "en": "The command ended with exit code %d.\n",
+        "zh": "命令结束，退出码为 %d。\n",
+        "fr": "La commande s’est terminée avec le code de sortie %d.\n",
+        "fa": "فرمان با کد خروج %d پایان یافت.\n",
+        "ru": "Команда завершилась с кодом выхода %d.\n",
+        "ko": "명령이 종료되었습니다. 종료 코드: %d.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "10f89c0e68eb154bc5a03180d7700c58f6d61505489faf0fdde8d3b63824e9c7"
+    },
     "menu.confirm.addUser": {
       "source": "The Go transaction will add the user and validate the candidate config.",
       "context": "Go CLI message and menu: menu.confirm.addUser",
@@ -982,6 +996,48 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "c201ad3578f2ad5604bd984798bd4de2b38484995bb577da5300cb5258090e10"
     },
+    "menu.logs.access": {
+      "source": "Access log",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "Access log",
+        "zh": "访问日志",
+        "fr": "Journal des accès",
+        "fa": "گزارش دسترسی",
+        "ru": "Журнал доступа",
+        "ko": "액세스 로그"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fc12d0253664c6674f840bfe517d0f312d7034d770a50e514a9098310b43c9ff"
+    },
+    "menu.logs.error": {
+      "source": "Error log",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "Error log",
+        "zh": "错误日志",
+        "fr": "Journal des erreurs",
+        "fa": "گزارش خطا",
+        "ru": "Журнал ошибок",
+        "ko": "오류 로그"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1bfb4c19b3ae715c6077e68683d4354b61c831457039e1d69294e73154ccef53"
+    },
+    "menu.logs.prompt": {
+      "source": "Choose a log type:",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "Choose a log type:",
+        "zh": "选择日志类型：",
+        "fr": "Choisissez un type de journal :",
+        "fa": "نوع گزارش را انتخاب کنید:",
+        "ru": "Выберите тип журнала:",
+        "ko": "로그 유형을 선택하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "41cd11ae621589f79cdc2d56fd48a8936a7b204dba42eae40e21b74d4c9c527d"
+    },
     "menu.nginx": {
       "source": "Nginx",
       "context": "Go CLI message and menu: menu.nginx",
@@ -1205,6 +1261,76 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "fb4b2bd937b51e49e925f2b3a8ce4471456c86d3da3eca3b0defe1409b39f9b2"
+    },
+    "menu.upstream.grpc": {
+      "source": "gRPC backend",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "gRPC backend",
+        "zh": "gRPC 后端",
+        "fr": "Serveur gRPC",
+        "fa": "بالادست gRPC",
+        "ru": "Сервер gRPC",
+        "ko": "gRPC 백엔드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e6d18af8f286ecda823abe06596085bce099b254d38b90a0da2b0cff893ddc8d"
+    },
+    "menu.upstream.prompt": {
+      "source": "Choose a backend:",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "Choose a backend:",
+        "zh": "选择后端：",
+        "fr": "Choisissez un serveur :",
+        "fa": "یک بالادست را انتخاب کنید:",
+        "ru": "Выберите сервер:",
+        "ko": "백엔드를 선택하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "98689cd87185911ef10531155f61ea540cae8150818a4185e3a433b648bd7209"
+    },
+    "menu.upstream.reality": {
+      "source": "Reality backend",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "Reality backend",
+        "zh": "Reality 后端",
+        "fr": "Serveur Reality",
+        "fa": "بالادست Reality",
+        "ru": "Сервер Reality",
+        "ko": "Reality 백엔드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9475320656efd5dd0e32448184e37a89f72ca480b87edda49d538d9510c9cd8c"
+    },
+    "menu.upstream.ws": {
+      "source": "WebSocket backend",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "WebSocket backend",
+        "zh": "WebSocket 后端",
+        "fr": "Serveur WebSocket",
+        "fa": "بالادست WebSocket",
+        "ru": "Сервер WebSocket",
+        "ko": "WebSocket 백엔드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5985dfda456658f580476a481da03a16614624f2e62f72c83794bf89ca99045d"
+    },
+    "menu.upstream.xhttp": {
+      "source": "HTTP transport backend",
+      "context": "Go CLI menu: localized submenu selection label",
+      "translations": {
+        "en": "HTTP transport backend",
+        "zh": "HTTP 传输后端",
+        "fr": "Serveur de transport HTTP",
+        "fa": "بالادست انتقال HTTP",
+        "ru": "Сервер транспортировки HTTP",
+        "ko": "HTTP 전송 백엔드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4556303ef49a9a2fa09c60d32faedcc464f5cec9142a929b0e62f32c7682636f"
     },
     "menu.xray": {
       "source": "Xray",

@@ -30,6 +30,35 @@ func TestMenuLanguagesAndStableNavigation(t *testing.T) {
 	}
 }
 
+func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
+	for _, tc := range []struct {
+		category string
+		entry    string
+		sequence string
+		wantKey  string
+	}{
+		{category: "network", entry: "balance", sequence: "3\n5\n1\n0\n0\n", wantKey: "menu.upstream.reality"},
+		{category: "diagnostics", entry: "logs", sequence: "5\n5\n1\n0\n0\n", wantKey: "menu.logs.access"},
+	} {
+		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			var out, errOut bytes.Buffer
+			code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", language}, Options{
+				In: strings.NewReader(tc.sequence), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 {
+				t.Fatalf("%s %s menu exit=%d stderr=%q", language, tc.entry, code, errOut.String())
+			}
+			want := i18n.T(language, tc.wantKey)
+			if !strings.Contains(out.String(), want) {
+				t.Errorf("%s %s submenu omitted localized label %q", language, tc.entry, want)
+			}
+			if language != "en" && strings.Contains(out.String(), "Choose a ") {
+				t.Errorf("%s %s submenu leaked English prompt: %q", language, tc.entry, out.String())
+			}
+		}
+	}
+}
+
 func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
@@ -44,6 +73,14 @@ func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {
 	})
 	if code != 0 || eofErr.Len() != 0 || !strings.Contains(eofOut.String(), "Nodes and sharing") {
 		t.Fatalf("EOF: code=%d out=%q err=%q", code, eofOut.String(), eofErr.String())
+	}
+}
+
+func TestMenuReportsNonzeroCommandExitCode(t *testing.T) {
+	var out, errOut bytes.Buffer
+	dispatchMenuCommand(context.Background(), Options{Out: &out, Err: &errOut}, config{root: t.TempDir(), lang: "en"}, "invalid-command", nil)
+	if !strings.Contains(errOut.String(), "exit code 2") {
+		t.Fatalf("menu omitted non-zero command result: %q", errOut.String())
 	}
 }
 

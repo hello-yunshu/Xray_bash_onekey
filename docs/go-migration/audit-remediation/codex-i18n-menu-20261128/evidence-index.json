@@ -12,7 +12,12 @@
     "RELEASE_AUTHORIZED": "NO",
     "opsTotal": 34,
     "dualSideVerified": 30,
-    "failIds": ["OPS-14", "OPS-16", "OPS-27", "OPS-30"]
+    "failIds": [
+      "OPS-14",
+      "OPS-16",
+      "OPS-27",
+      "OPS-30"
+    ]
   },
   "evidence": [
     {
@@ -48,15 +53,30 @@
       "kind": "offline-catalog-validation",
       "command": "python3 -m unittest discover -s i18n/tests -p 'test_*.py'; python3 i18n/tools/translate_go.py --check",
       "result": "rc=0; 14 Python tests; 107 catalog messages validated for six locales, Go fmt contract, glossary and protected tokens; all entries remain reviewStatus=unreviewed",
-      "artifacts": ["evidence/python-i18n-tests.log", "evidence/catalog-check.log"],
+      "artifacts": [
+        "evidence/python-i18n-tests.log",
+        "evidence/catalog-check.log"
+      ],
       "scope": "C1/C2"
     },
     {
       "id": "E006",
       "kind": "go-quality-gates",
-      "commands": ["go vet ./...", "go test -count=1 ./...", "go test -race -count=1 ./internal/...", "go build ./cmd/idleleo ./cmd/idleleo-recover"],
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go test -race -count=1 ./internal/...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover"
+      ],
       "result": "vet/race/build rc=0. First full test run rc=1 on TestNginxWorkerGenerationRequiresANewDirectChild timeout; isolated retry passed, subsequent full run rc=0",
-      "artifacts": ["evidence/go-vet.log", "evidence/go-test-all.log", "evidence/go-test-all-retry.log", "evidence/go-deploy-worker-retry.log", "evidence/go-test-race.log", "evidence/go-build.log"],
+      "artifacts": [
+        "evidence/go-vet.log",
+        "evidence/go-test-all.log",
+        "evidence/go-test-all-retry.log",
+        "evidence/go-deploy-worker-retry.log",
+        "evidence/go-test-race.log",
+        "evidence/go-build.log"
+      ],
       "scope": "D4"
     },
     {
@@ -64,7 +84,10 @@
       "kind": "pty-matrix",
       "command": "Expect + cached Go container; six locales by 40/80/120 columns; category 2, remove-user preview, default cancel, language switch, exit",
       "result": "18/18 rc=0; native locale names and cancellation feedback present in all 18 transcripts; transcript is PTY evidence, not RTL font/shaping certification",
-      "artifacts": ["evidence/menu-{zh,en,fr,fa,ru,ko}-{40,80,120}.log", "evidence/menu-matrix-run.log"],
+      "artifacts": [
+        "evidence/menu-{zh,en,fr,fa,ru,ko}-{40,80,120}.log",
+        "evidence/menu-matrix-run.log"
+      ],
       "scope": "A2/B2/D1"
     },
     {
@@ -72,7 +95,17 @@
       "kind": "terminal-modes-and-language-preference",
       "command": "Actual Expect TTY runs with NO_COLOR, TERM=dumb, persisted French preference, --lang temporary override; plus direct non-TTY help",
       "result": "no ANSI under both plain modes; French persisted and appeared after reopen; explicit --lang session did not persist; no-TTY returns 2 with localized notice; direct help output for all six languages",
-      "artifacts": ["evidence/menu-plain-no-color.log", "evidence/menu-plain-dumb.log", "evidence/menu-persist-language.log", "evidence/menu-persist-reopen.log", "evidence/menu-temporary-lang.log", "evidence/help-{zh,en,fr,fa,ru,ko}.log", "evidence/no-tty.stdout", "evidence/no-tty.stderr", "evidence/no-tty.rc"],
+      "artifacts": [
+        "evidence/menu-plain-no-color.log",
+        "evidence/menu-plain-dumb.log",
+        "evidence/menu-persist-language.log",
+        "evidence/menu-persist-reopen.log",
+        "evidence/menu-temporary-lang.log",
+        "evidence/help-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/no-tty.stdout",
+        "evidence/no-tty.stderr",
+        "evidence/no-tty.rc"
+      ],
       "scope": "A2/A3/D1"
     },
     {
@@ -80,7 +113,10 @@
       "kind": "status-read-only",
       "command": "internal/cli TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot",
       "result": "installed metadata fixture displays role/transport and leaves its root byte-identical; PTY also displayed actual not-installed status",
-      "artifacts": ["internal/cli/menu_test.go", "evidence/go-test-all-retry.log"],
+      "artifacts": [
+        "internal/cli/menu_test.go",
+        "evidence/go-test-all-retry.log"
+      ],
       "scope": "B1"
     },
     {
@@ -90,7 +126,11 @@
       "commit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
       "blob": "6b259f326e311a672779596ac454f027c7731924",
       "result": "fetched remote file SHA matches pin; in network-none read-only Docker ran bash -n, --help, and actual sourced menu() followed by exit choice 0. _TEST_MODE=1 and gettext shim used. No business mutation was tested.",
-      "artifacts": ["evidence/historical-bash-smoke.txt", "evidence/historical-bash-help.log", "evidence/historical-bash-menu.log"],
+      "artifacts": [
+        "evidence/historical-bash-smoke.txt",
+        "evidence/historical-bash-help.log",
+        "evidence/historical-bash-menu.log"
+      ],
       "scope": "D2"
     },
     {
@@ -98,7 +138,10 @@
       "kind": "acceptance-artifact-guard",
       "command": "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh",
       "result": "rc=0; 43 tests pass; tests/e2e-diff/ledger.json, matrix.json and hardening/acceptance.json remained byte-identical",
-      "artifacts": ["evidence/acceptance-artifact-guard.log", "evidence/acceptance-artifact-guard.rc"],
+      "artifacts": [
+        "evidence/acceptance-artifact-guard.log",
+        "evidence/acceptance-artifact-guard.rc"
+      ],
       "scope": "D3/D4"
     },
     {
@@ -120,6 +163,66 @@
       "source": "tests/e2e-diff/ledger.json",
       "result": "still bound to 2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd, 34 total: 30 DUAL_SIDE_VERIFIED and FAIL OPS-14/16/27/30; no current-candidate strict ledger or OPS remediation evidence",
       "scope": "D3/D4"
+    },
+    {
+      "id": "E015",
+      "kind": "localized-menu-submenu-and-command-outcome",
+      "commands": [
+        "docker run --rm -v $PWD:/work -w /work golang:1.27.4-bookworm go test ./internal/cli ./internal/i18n",
+        "python3 i18n/tools/translate_go.py --check"
+      ],
+      "result": "rc=0; six-language submenu labels and nonzero command exit feedback are covered; offline catalog validates 116 message keys. Translation reviewStatus remains unreviewed.",
+      "artifacts": [
+        "internal/cli/menu.go",
+        "internal/cli/menu_test.go",
+        "internal/i18n/catalog.json"
+      ],
+      "scope": "A1/B2/C2"
+    },
+    {
+      "id": "E016",
+      "kind": "pty-submenu-matrix",
+      "command": "Darwin/arm64 temporary build from golang:1.27.4-bookworm; actual PTY; 6 locales x (balance submenu, log submenu); 80 columns; TERM=dumb; NO_COLOR=1",
+      "result": "12/12 runs rc=0; native-language submenu prompts/options appeared; fixed option tokens routed to dispatch; return and exit completed. Empty temp root intentionally exercised uninstalled/read failure paths; this is route/error feedback evidence, not successful Xray/Nginx business evidence. Transcript paths sanitized.",
+      "binarySha256": "ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728",
+      "artifacts": [
+        "evidence/menu-submenu-{zh,en,fr,fa,ru,ko}-{balance,logs}.log",
+        "evidence/menu-submenu-{zh,en,fr,fa,ru,ko}-{balance,logs}.rc"
+      ],
+      "scope": "A2/B2/D1"
+    },
+    {
+      "id": "E017",
+      "kind": "continuation-regression-and-artifact-integrity",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "all six commands rc=0; guard reports 43 tests and formal tracked acceptance files unchanged. Full logs and rc values are stored as evidence/*-menu-continuation.{log,rc}.",
+      "linuxArm64BinarySha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
+      "artifacts": [
+        "evidence/go-vet-menu-continuation.log",
+        "evidence/go-test-all-menu-continuation.log",
+        "evidence/go-build-menu-continuation.log",
+        "evidence/python-i18n-tests-menu-continuation.log",
+        "evidence/go-catalog-check-menu-continuation.log",
+        "evidence/acceptance-artifact-guard-menu-continuation.log"
+      ],
+      "scope": "A1/A2/B2/C2/D4"
     }
-  ]
+  ],
+  "latestTemporaryPtyBinary": {
+    "target": "darwin/arm64",
+    "sha256": "ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728",
+    "note": "temporary PTY candidate for E016; not the linux/arm64 test build"
+  },
+  "latestTemporaryLinuxBuild": {
+    "target": "linux/arm64",
+    "sha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
+    "note": "temporary D4 regression build; not frozen for formal OPS ledger"
+  }
 }

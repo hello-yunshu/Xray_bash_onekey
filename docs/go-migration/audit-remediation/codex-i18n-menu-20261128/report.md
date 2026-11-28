@@ -7,12 +7,13 @@
 
 ## 已实现
 
-- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 107 个稳定键、每键六语值；明确标记未完成母语审校，不把 107 键说成所有 Go 人类输出的完整分母。
+- 将六语内置消息迁移到 `internal/i18n/catalog.json`，由 Go `embed` 编入二进制。当前目录含 116 个稳定键、每键六语值；明确标记未完成母语审校，不把 116 键说成所有 Go 人类输出的完整分母。
 - 增加 Go 格式合同检查：参数索引/类型、宽度和精度 `*`、`%%`、参数重排；用真实 `fmt.Sprintf` 样例拒绝 `%!` 异常。目录校验同时检查 UTF-8、命令/协议 token、控制符、bidi 控制和换行结构。
 - 增加 `i18n/tools/translate_go.py`：复用现有 Qwen/LibreTranslate/Google 后端、glossary、provider terms 和 Go override；源文、上下文与格式合同共同参与缓存哈希；只翻译缺失/变化项；全批校验通过后原子写入目录与缓存。增加 fake-provider、坏格式、token、控制字符、过期源和上下文变化测试。
 - 翻译后端支持显式 `source_lang`，避免 Go 英文源文本被错误交给“中文源”翻译器。新增 `i18n/glossary/zh.json`。
 - 增加 `.github/workflows/go-i18n.yml`：PR 上使用只读权限做离线 Python/Go 校验；手动触发时可用已有凭据生成候选 artifact，不推送、不改主线、不自动合并。
 - 增加行式七类菜单，复用现有 `dispatch`；首页从应用状态读取安装、服务、role、transport、drift 与 alerts。用户删除在默认取消下展示对象和风险；语言支持本族名称、即时切换、旧偏好持久化与 `--lang` 临时覆盖。
+- 本轮继续修复负载均衡与日志二级菜单中的英文残留，并在 `dispatch` 非零时输出本地化退出码摘要。新增六语 PTY 子菜单矩阵，验证选项选择、返回与退出；空 root 的日志错误作为错误反馈路径证据，不作业务成功结论。
 - 修复窄屏中文连续文本不换行：按 Unicode 显示列拆分无空格长词。颜色只在 TTY 且 `TERM` 非 dumb、`NO_COLOR` 未设置时输出。
 
 ## 验证
@@ -23,18 +24,21 @@
 |---|---|
 | `go vet ./...` | rc 0 |
 | `go test -count=1 ./...` | 首次 rc 1：部署包 worker-generation 1 秒超时；目标测试重跑 rc 0，随后全量重跑 rc 0。保留首次失败和重跑 |
+| 本轮 `go vet ./...` / `go test -count=1 ./...` / `go build ./cmd/idleleo ./cmd/idleleo-recover` | 全部 rc 0；日志与 rc 文件使用 `*-menu-continuation` 名称保存 |
 | `go test -race -count=1 ./internal/...` | rc 0 |
 | `go build ./cmd/idleleo ./cmd/idleleo-recover` | rc 0 |
 | `python3 -m unittest discover -s i18n/tests -p 'test_*.py'` | rc 0，14 tests |
-| `python3 i18n/tools/translate_go.py --check` | rc 0，107 个目录键 |
+| `python3 i18n/tools/translate_go.py --check` | rc 0，116 个目录键；目录仍有 `unreviewed` 值 |
 | `guard_acceptance_artifacts.sh` | rc 0，43 tests，三份正式验收文件字节未变 |
 | 菜单 PTY | 18/18：6 语 × 40/80/120 列；实际进入用户删除确认并以默认取消退出 |
 | 终端模式 | `NO_COLOR`、`TERM=dumb` 实际 transcript 不含 ANSI；非 TTY help 验证 6 语输出及 rc=2/no-TTY 提示 |
 | 语言偏好 | 一次性标记沙箱中法语设置写入并在下次启动显示；`--lang en` 会话内切法语未写入偏好文件 |
 | 已安装状态 | metadata fixture 单测展示真实 role/transport 并确认首页未修改根目录 |
+| 菜单子页 PTY | 12/12：六语 × balance/logs；80 列、`TERM=dumb`、`NO_COLOR=1`；成功导航并在子菜单执行选择，log 空 root 错误输出非零退出码摘要 |
+| 既有验收文件保护 | 本轮 `guard_acceptance_artifacts.sh` rc 0，43 tests；正式 ledger/matrix/hardening acceptance 未被修改 |
 | 历史 Bash | 固定 pin/blob SHA 一致；无网络只读容器运行历史 `menu()` 选择退出，另跑 `bash -n` 与 `--help` |
 
-最终候选 `idleleo` 二进制 SHA-256：`cbb522629838096f92cc1e4b123c8485aba749dfcb79387e6f4183f655cb8338`。它来自缓存镜像 `golang:1.27.4-bookworm` 的 linux/arm64 构建。
+本轮 linux/arm64 临时构建 SHA-256：`0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746`；E016 PTY 使用的 Darwin/arm64 临时构建 SHA-256：`ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728`。它们是测试产物，不代表已冻结签收候选。
 
 ## 未完成项与验收判断
 

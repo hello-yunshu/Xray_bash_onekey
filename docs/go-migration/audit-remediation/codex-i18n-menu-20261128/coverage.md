@@ -23,9 +23,9 @@
 |---|---|---|---|
 | 1 节点与分享 | `show`、`xray share`、`config inspect` | 首页与编号导航渲染；没有真实配置根的分享输出 | `xray generate/relay/config edit`、敏感分享值主动查看、操作失败反馈 |
 | 2 用户管理 | `xray user list/add/remove` | 实际走到 `remove` 参数、目标摘要、风险说明和默认取消；未调用变更命令 | list/add 成功、remove 确认执行与失败回滚、UUID/shortId |
-| 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 子菜单路由静态检查；未执行实际路由 | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
+| 3 网络与安全 | `xray guard show`、`net firewall status`、`tcp status`、`fail2ban status`、`xray balance list --upstream` | 实际 PTY 六语到达 balance upstream 子选项，输入 Reality 并返回；空 root 返回未安装状态，未验证真实 upstream | 各命令真实成功/拒绝、balance 四种 upstream、网络变更预览 |
 | 4 证书管理 | `xray cert status`、`schedule status` | 子菜单路由静态检查 | 证书状态、续期、用户托管证书和调度读写边界 |
-| 5 运行与诊断 | `status`、`ops summary`、`doctor`、`stats`、`xray logs show`、`service status`、`rill status` | 已安装/未安装首页状态通过单测；菜单项在 18 组 PTY 首页可见 | 各命令实际输出/错误、服务状态、日志原文和 JSON 消费者 |
+| 5 运行与诊断 | `status`、`ops summary`、`doctor`、`stats`、`xray logs show`、`service status`、`rill status` | 已安装/未安装首页状态通过单测；菜单项在 18 组 PTY 首页可见；实际 PTY 六语到达日志种类选项并输入 access；空 root 的路径错误已显示本地化非零退出码提示 | 各命令真实业务输出、服务状态、日志原文和 JSON 消费者 |
 | 6 维护与更新 | `update status`、`backup create`（确认）、`repair --dry-run`、`bridge status` | 首页与子菜单结构可达；未执行备份/恢复/迁移/更新 | default-No 备份确认、取消/权限拒绝、恢复/卸载安全结果、安装引导 |
 | 7 系统设置 | 语言菜单、`help`、`version` | 六个本族名称、即刻切换、持久化/临时覆盖通过；六语直接 CLI help 均有实际输出 | 语言保存失败恢复、每条 CLI 错误和命令输出完整本地化 |
 
@@ -37,6 +37,8 @@
 - 终端宽度覆盖由 Go 列宽单测和 18 个实际 PTY transcripts 支撑；测试不证明字体覆盖、波斯语 shaping 或 SSH/Windows Terminal 表现。
 
 ## 入口证据分类
+
+E016 是菜单交互/路由证据：Darwin/arm64 候选在 80 列 `TERM=dumb`/`NO_COLOR` PTY 中实际运行 6 语 × 两类子菜单，全部返回 0；它不构成日志或 upstream 业务成功证据。失败命令现在由菜单在 stderr 显示本地化退出码摘要，底层输出保持原样。
 
 - **固定历史 Bash**：远程读取并核实 Git `0fa7052e51b9bd7e6ffb46bc86befb006034da3c` 的 `install.sh` blob `6b259f326e311a672779596ac454f027c7731924`，随后在仅挂载该脚本、无网络、只读 Docker 容器中实际调用历史 `menu()` 并退出；该证据仅涵盖菜单启动/退出和帮助，不覆盖历史业务变更。
 - **当前双入口**：当前 `install.sh` 可能调用 Pebble/Go。其实跑只记 `CURRENT_DUAL_ENTRY` / `BASH_DELEGATES_GO`，不作独立 Bash 实现比较。

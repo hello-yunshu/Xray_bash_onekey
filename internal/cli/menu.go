@@ -139,7 +139,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		if selected.mode == "add-user" || selected.mode == "remove-user" {
 			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, selected.mode); ok {
 				fmt.Fprintln(opts.Out)
-				_ = dispatch(ctx, opts, cfg, cmd, rest)
+				dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 				fmt.Fprintln(opts.Out)
 			}
 			continue
@@ -155,8 +155,14 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		rest = append(rest, args...)
 		fmt.Fprintln(opts.Out)
-		_ = dispatch(ctx, opts, cfg, cmd, rest)
+		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
+	}
+}
+
+func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd string, args []string) {
+	if code := dispatch(ctx, opts, cfg, cmd, args); code != 0 {
+		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 	}
 }
 
@@ -269,7 +275,11 @@ func menuArgs(scanner *bufio.Scanner, opts Options, cfg config, selected menuCho
 		}
 		return []string{"--path", path}, true
 	case "balance":
-		fmt.Fprintln(opts.Out, "1 reality    2 ws    3 grpc    4 xhttp    0", i18n.T(cfg.lang, "menu.back"))
+		fmt.Fprintf(opts.Out, "%s\n", i18n.T(cfg.lang, "menu.upstream.prompt"))
+		for i, key := range []string{"reality", "ws", "grpc", "xhttp"} {
+			fmt.Fprintf(opts.Out, "%d  %s\n", i+1, i18n.T(cfg.lang, "menu.upstream."+key))
+		}
+		fmt.Fprintf(opts.Out, "0  %s\n", i18n.T(cfg.lang, "menu.back"))
 		if !scanner.Scan() {
 			return nil, false
 		}
@@ -280,7 +290,11 @@ func menuArgs(scanner *bufio.Scanner, opts Options, cfg config, selected menuCho
 		}
 		return []string{"--upstream", upstream}, true
 	case "logs":
-		fmt.Fprintln(opts.Out, "1  access    2  error    0", i18n.T(cfg.lang, "menu.back"))
+		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
+			i18n.T(cfg.lang, "menu.logs.prompt"),
+			i18n.T(cfg.lang, "menu.logs.access"),
+			i18n.T(cfg.lang, "menu.logs.error"),
+			i18n.T(cfg.lang, "menu.back"))
 		if !scanner.Scan() {
 			return nil, false
 		}
