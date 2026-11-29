@@ -104,6 +104,37 @@
       "exitCode": 1,
       "result": "Missing certificate domain fixture expected degraded but returned failed; unresolved.",
       "evidence": "evidence/business/phase04-known-failure.log"
+    },
+    {
+      "name": "Remote Test Install on prior pushed commit",
+      "commit": "ab3557f6eaf96a813db7c91c75102ee7563ac2ac",
+      "result": "FAIL: security-regression failed; install matrices succeeded",
+      "evidence": "evidence/business/ci-regression-20261130/test-install-46284885250.log",
+      "evidenceUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46284885250"
+    },
+    {
+      "name": "Ubuntu relay regression repeat after pipefail-safe matcher",
+      "exitCode": 0,
+      "result": "30/30 passed; 112 assertions in final run",
+      "evidence": "evidence/business/ci-regression-20261130/relay-pipefail-stress.log"
+    },
+    {
+      "name": "Ubuntu GeoData native regression after matcher fix",
+      "exitCode": 0,
+      "result": "214 passed, 0 failed, 1 expected skip (no Xray binary)",
+      "evidence": "evidence/business/ci-regression-20261130/test-geodata-native-ubuntu.log"
+    },
+    {
+      "name": "Ubuntu REALITY minClientVer regression after matcher fix",
+      "exitCode": 0,
+      "result": "12 passed, 0 failed",
+      "evidence": "evidence/business/ci-regression-20261130/test-reality-min-client-ubuntu.log"
+    },
+    {
+      "name": "Ubuntu ANSI scanner and terminal runtime regression after evidence classification",
+      "exitCode": 0,
+      "result": "77 passed, 0 failed; production-risk=0",
+      "evidence": "evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"
     }
   ],
   "sourceFiles": [
@@ -328,6 +359,46 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/builds-final.sha256",
       "bytes": 264,
       "sha256": "23761bca1a5f456ac1db6d2ca02c2fa38884abbd445974c05865bcdd66ff335e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/ci-failure-analysis.md",
+      "bytes": 2402,
+      "sha256": "0ec522059636fbdeea2c425f2adee596a10572da484d203eded4f77d13593392"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/focused-linux-results.log",
+      "bytes": 768,
+      "sha256": "3788db4d36ab2c0e8155be156a7676e4362d30d8317aa7b7067f3b3b86066e20"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/relay-pipefail-stress.log",
+      "bytes": 527,
+      "sha256": "e60c6cdc664cd6e488b549b2f778bb48193ce9ca059b39ec88d40b832521d016"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log",
+      "bytes": 8610,
+      "sha256": "77c87e38e946ac9e941742048c72390fb8844a34ae05eb51c8155b63c36490f6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-geodata-native-ubuntu.log",
+      "bytes": 16398,
+      "sha256": "ba67ba4641842e9e20aa9bcc4d7952910da28043d3d1c4632f24d12071b89feb"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-install-46284885250.log",
+      "bytes": 22660,
+      "sha256": "0c9560f28e7e136b80650ae201b8be7e93b36eaee1129fee8b321138615e6c70"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-reality-min-client-ubuntu.log",
+      "bytes": 1139,
+      "sha256": "9147d489947e497be6e60d1e71d3a98d7711a926dbadb1d5ed1a141d39e8ab72"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-relay-node-ubuntu.log",
+      "bytes": 6723,
+      "sha256": "edc2b77a1a4924bb6e465362663c22b3eb95b4ebce2e449a484501d8f7aa7784"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/final-evidence-audit.log",
@@ -1251,8 +1322,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/report.md",
-      "bytes": 6498,
-      "sha256": "47702240342f14cbdc3c3b1015d9300af099429ebcd82db27187bbe4c320c704"
+      "bytes": 8081,
+      "sha256": "7362ad26029ecc74c04d82de3a3dbdd6e9e9245bdbab30432818e67e3ee990fc"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/07-menu-audit.md",
@@ -1314,5 +1385,9 @@
       "bytes": 5559,
       "sha256": "5c458605700a77fa2934b86f97919a66d539c597dfc588312a6081ae9257629b"
     }
-  ]
+  ],
+  "ciFollowup": {
+    "previousRun": "46284885250 on ab3557f6eaf96a813db7c91c75102ee7563ac2ac failed in security-regression; matrix installs passed.",
+    "currentPatch": "Linux test matcher and ANSI evidence classification fixes applied and focused-tested; authoritative remote run pending push."
+  }
 }

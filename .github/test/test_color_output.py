@@ -208,6 +208,17 @@ TERMINAL_EVIDENCE_FILES = frozenset(
     "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-reopen.log",
     "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-temporary-lang.log",
 })
+# Real PTY captures from the current Go menu candidate are first-party evidence.
+TERMINAL_EVIDENCE_PREFIXES = (
+    "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/",
+)
+# The Go terminal renderer is the one intentional production source of ANSI
+# escapes. Its output is guarded by TTY, NO_COLOR and TERM=dumb tests below.
+TERMINAL_RENDERER_FILES = frozenset({"internal/cli/menu_terminal.go"})
+# This captured scanner run contains its own deliberate ANSI counterexamples.
+CAPTURED_TEST_EVIDENCE_FILES = frozenset({
+    "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log",
+})
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
 ANNOTATED_PREFIXES = (".github/test/", "i18n/tests/")
@@ -247,6 +258,12 @@ def ansi_category(rel, line):
         return "historical-evidence"
     if posix in TERMINAL_EVIDENCE_FILES:
         return "terminal-evidence"
+    if posix.startswith(TERMINAL_EVIDENCE_PREFIXES):
+        return "terminal-evidence"
+    if posix in TERMINAL_RENDERER_FILES:
+        return "terminal-renderer"
+    if posix in CAPTURED_TEST_EVIDENCE_FILES:
+        return "test-evidence"
     if posix.startswith(TEST_PREFIXES):
         return "test-fixture"
     if posix == "scripts/rill_xray_agent_manager.sh":
@@ -269,6 +286,8 @@ def ansi_category(rel, line):
             return "tooling"
         return "production-output-risk"
     if suffix == ".py" and ("test" in posix or posix.startswith("i18n/tests/")):
+        return "test-fixture"
+    if suffix == ".go" and posix.endswith("_test.go"):
         return "test-fixture"
     return "production-output-risk"
 
@@ -345,6 +364,10 @@ def test_static():
                   if category == "historical-evidence")
     terminal_evidence = sum(n for (_, category), n in ansi_table.items()
                             if category == "terminal-evidence")
+    terminal_renderer = sum(n for (_, category), n in ansi_table.items()
+                            if category == "terminal-renderer")
+    test_evidence = sum(n for (_, category), n in ansi_table.items()
+                        if category == "test-evidence")
     canonical_non_b = sum(
         1 for path, _, _, _ in non_b_sites
         if path.name == "rill_xray_agent_manager.sh"
@@ -361,6 +384,8 @@ def test_static():
     print(f"  INFO: ANSI inventory: total={sum(ansi_table.values())}, "
           f"production-risk={risk}, docs={docs}, "
           f"test-fixtures={fixtures}, terminal-evidence={terminal_evidence}, "
+          f"terminal-renderer={terminal_renderer}, "
+          f"test-evidence={test_evidence}, "
           f"canonical={canonical}, history={history}")
     print("  INFO: ANSI inventory by file type / category:")
     for (ext, category), count in sorted(ansi_table.items()):
@@ -374,6 +399,12 @@ def test_static():
           "the ANSI scanner flags a Markdown example")
     check(ansi_category(pathlib.Path("install.sh"), 'echo "\\033[31m"') == "production-output-risk",
           "the ANSI scanner flags a plain shell output")
+    check(ansi_category(pathlib.Path("internal/cli/menu_terminal.go"), '"\\x1b["') == "terminal-renderer",
+          "the Go TTY renderer is an explicit ANSI source")
+    check(ansi_category(pathlib.Path("internal/cli/menu_terminal_test.go"), '"\\x1b["') == "test-fixture",
+          "Go terminal renderer assertions are test fixtures")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"), "\\033") == "test-evidence",
+          "captured ANSI scanner run is test evidence")
     check(ansi_category(pathlib.Path("tests/e2e-diff/evidence/run/bash/install.log"), "\x1b[32m") == "historical-evidence",
           "captured differential logs are history, not production output")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-final-20261126/evidence/xhttp-repeat-path-debug.log"), "\\033") == "historical-evidence",

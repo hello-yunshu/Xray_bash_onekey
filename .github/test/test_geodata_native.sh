@@ -49,7 +49,7 @@ check_not() {
     shift
     if "$@"; then bad "${desc}"; else ok "${desc}"; fi
 }
-fn_has() { declare -f "$1" 2>/dev/null | grep -qF -- "$2"; }
+fn_has() { declare -f "$1" 2>/dev/null | grep -F -- "$2" >/dev/null; }
 fn_lacks() { ! fn_has "$1" "$2"; }
 
 [[ -f "${INSTALL_SH}" ]] || {

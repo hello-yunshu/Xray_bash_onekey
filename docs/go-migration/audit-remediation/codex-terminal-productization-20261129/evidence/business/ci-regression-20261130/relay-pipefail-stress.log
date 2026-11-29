@@ -1,0 +1,5 @@
+Date: 2026-11-30
+Environment: Ubuntu 24.04 Docker container; test source mounted from current worktree; bash with pipefail enabled by the test.
+Command: for i in $(seq 1 30); do bash .github/test/test_relay_node.sh; done
+Before fix: 30/30 failed only the `nginx update branches to nginx_update_relay` function-body assertion; 111 other assertions passed per run. The source function already contained the relay branch.
+After fix: 30/30 passed; current single-run output is in test-relay-node-ubuntu.log (112 passed, 0 failed).
