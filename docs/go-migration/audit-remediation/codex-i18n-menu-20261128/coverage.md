@@ -79,3 +79,6 @@ OPS-30 已由固定历史 Bash 菜单与 Go 原生菜单实际选择英语并重
 ## OPS 差异裁定（E098）
 
 用户明确批准 OPS-14/27 按 Go 实现接受。当前 34 项正式账本为 32 项双端验证、2 项用户批准差异、无 FAIL/BLOCKED/NOT_RUN/unresolved，严格账本生成 rc=0。批准绑定了当前差异 evidence 与用户消息来源；状态仍是 `APPROVED_DIFF`，不声称两端等价。总体 Docker 候选仍 NO_GO 的原因转为独立资格缺口，正式发布未授权。
+
+
+PR #182 在含用户差异批准的 head `cc30e083ec0ba39406d9b3fc872419724366b98a` 上检查 31 项成功、2 项策略性跳过、0 失败（E099）。账本裁定已闭合，但 wider Docker qualification/release gates 仍按 Final Audit 保持 NO_GO。

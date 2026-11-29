@@ -194,3 +194,8 @@ OPS-30 旧证据是 Bash 菜单对 Go 直接 CLI `language set`，不能说明 G
 用户明确批准 OPS-14 和 OPS-27 按 Go 的实现接受差异。批准只认定这是可接受的产品差异，不将两边记为等价，也没有修改 Go 行为。用户原话、证据文件指纹及来源摘要分别归档于 `evidence/owner-ops-difference-approval-20261129.json` 和 `evidence/owner-ops-difference-approvals-20261129.json`。
 
 正式 `ledger.json`、`matrix.json` 与 `acceptance.json` 已由严格生成器重新生成，均绑定产品代码候选 `74765d7a35841bfaebd8ad95e61960bb95640aaa`：34 项中 32 项 `DUAL_SIDE_VERIFIED`、OPS-14/27 两项 `APPROVED_DIFF`，0 FAIL、0 BLOCKED、0 NOT_RUN、0 unresolved，严格账本 rc=0。OPS 账本阻塞已解除；Docker 候选的总体资格仍为 **NO_GO**，原因是 Final Audit 列出的独立资格缺口（如独立 VM、ACME/公网环境及未完成候选覆盖项），不是这两项已批准差异。正式发布仍未获授权。
+
+
+### OPS 裁定后的 PR 检查（E099）
+
+PR #182 在包含正式批准与账本刷新的 head `cc30e083ec0ba39406d9b3fc872419724366b98a` 上仍为 draft。检查结果：31 SUCCESS、2 SKIPPED、0 failures。两个 skip 为策略性 release gate 与只在手动 dispatch 时运行的翻译 artifact job；Go CLI catalog 手动 workflow 已另行通过。此 CI 结果不代表其他 Docker 资格条件或发布授权已满足。原始检查快照见 `evidence/final-pr-checks-cc30e083.json`。
