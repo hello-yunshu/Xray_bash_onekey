@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T20:40:21+00:00",
+  "generatedAt": "2026-11-29T07:28:15+00:00",
   "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
   "opsTotal": 34,
   "counts": {
     "DUAL_SIDE_VERIFIED": 32,
     "GO_ONLY": 0,
-    "FAIL": 2,
+    "FAIL": 0,
     "BASH_ONLY": 0,
     "BLOCKED": 0,
     "NOT_RUN": 0,
-    "APPROVED_DIFF": 0,
+    "APPROVED_DIFF": 2,
     "APPROVED_SINGLE_SIDE": 0
   },
   "dualSideVerifiedIds": [
@@ -48,19 +48,16 @@
     "OPS-32"
   ],
   "goOnlyIds": [],
-  "failIds": [
-    "OPS-14",
-    "OPS-27"
-  ],
+  "failIds": [],
   "bashOnlyIds": [],
   "blockedIds": [],
   "notRunIds": [],
-  "approvedDiffIds": [],
-  "approvedSingleSideIds": [],
-  "unresolvedIds": [
+  "approvedDiffIds": [
     "OPS-14",
     "OPS-27"
   ],
+  "approvedSingleSideIds": [],
+  "unresolvedIds": [],
   "sources": {
     "matrixEvidence": [
       "tests/e2e-diff/evidence/ops-core-7d3e19d9-20261127",
@@ -211881,9 +211878,7 @@
       "goExit": null,
       "expectedRc": null,
       "expectedRcEvidence": null,
-      "reasons": [
-        "an expected/allowed difference was declared but no external approval names OPS-14"
-      ],
+      "reasons": [],
       "evidence": "tests/e2e-diff/evidence/codex-ops14-85340b48-20261128/p2/OPS-14/ops.json",
       "runId": "codex-ops14-85340b48-20261128",
       "layer": "L0-L4 driver evidence",
@@ -211896,6 +211891,22 @@
       "fixedByKind": null,
       "startedAt": "2026-11-27T20:37:10Z",
       "finishedAt": "2026-11-27T20:39:01Z",
+      "approval": {
+        "id": "OPS-14",
+        "opId": "OPS-14",
+        "approvedBy": "user",
+        "reason": "Bash 的 iftop 逐 peer 实时交互视图与 Go 的有界 Xray API 速率采样是有意采用的不同产品能力。用户明确批准保留 Go 设计；接受差异，不宣称行为等价。",
+        "scope": "documented-difference:go-bounded-xray-api-rate-sampling",
+        "provenance": {
+          "sourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+          "recordId": "user-message-2026-11-29-ops-difference-approval",
+          "contentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d"
+        },
+        "approvedAt": "2026-11-29",
+        "expiresAt": "2027-11-29",
+        "fingerprint": "cfc42942c2f2112735f471671cc744677a06927a7f9d8486e769f765b21617b5",
+        "fingerprintOf": "tests/e2e-diff/evidence/codex-ops14-85340b48-20261128/p2/OPS-14/ops.json"
+      },
       "evidenceReuse": {
         "sourceCodeSha": "85340b4871fccfac703566a2ce00469e4a8a9371",
         "targetCodeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
@@ -214013,12 +214024,12 @@
           }
         ]
       },
-      "status": "FAIL",
+      "status": "APPROVED_DIFF",
       "id": "OPS-14",
       "history": [
         {
           "runId": "codex-ops14-85340b48-20261128",
-          "status": "FAIL",
+          "status": "APPROVED_DIFF",
           "verdict": "DIFF",
           "evidence": "tests/e2e-diff/evidence/codex-ops14-85340b48-20261128/p2/OPS-14/ops.json"
         },
@@ -381007,13 +381018,28 @@
       "reasons": [
         "Bash backup menu 7>3 deletes the whole certificate directory after one confirm; Go requires managed ownership proof",
         "Bash removed the third-party canary (rm -rf entire cert dir)",
-        "Go kept the third-party canary (no managed ownership)",
-        "cert-clear-difference.json declares a difference but no external approval names OPS-27"
+        "Go kept the third-party canary (no managed ownership)"
       ],
       "evidence": "tests/e2e-diff/evidence/ops27-current-7d3e19d9-20261127/p2/OPS-27/cert-clear-difference.json",
       "runId": "ops27-current-7d3e19d9-20261127",
       "layer": "L0-L4 driver evidence",
-      "status": "FAIL",
+      "status": "APPROVED_DIFF",
+      "approval": {
+        "id": "OPS-27",
+        "opId": "OPS-27",
+        "approvedBy": "user",
+        "reason": "用户明确批准 Go 证书清理要求受管所有权证明并保留第三方证书的行为。接受与 Bash 整目录删除的差异；保留 Go 的安全行为，不宣称行为等价。",
+        "scope": "documented-difference:go-owned-certificate-cleanup",
+        "provenance": {
+          "sourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+          "recordId": "user-message-2026-11-29-ops-difference-approval",
+          "contentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d"
+        },
+        "approvedAt": "2026-11-29",
+        "expiresAt": "2027-11-29",
+        "fingerprint": "ca87ce9683ea6f2825ff90c3498583c5ebe26428fa0837325672cb68c7993aea",
+        "fingerprintOf": "tests/e2e-diff/evidence/ops27-current-7d3e19d9-20261127/p2/OPS-27/cert-clear-difference.json"
+      },
       "evidenceReuse": {
         "sourceCodeSha": "7d3e19d92ce0dc4f70ab90dedc81c13a41403f91",
         "targetCodeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",

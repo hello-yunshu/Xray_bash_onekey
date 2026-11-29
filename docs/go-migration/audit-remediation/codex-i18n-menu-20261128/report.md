@@ -187,3 +187,10 @@ OPS-30 旧证据是 Bash 菜单对 Go 直接 CLI `language set`，不能说明 G
 - E096：手动 `Go CLI catalog` workflow run `46187736283` 在 head `aa56d85d84fa230a678b59b2d74762f356736b29` 完成，`verify` 与 `generate-review-artifact` 均成功。artifact `15280621152` 下载后与正式目录逐字节相同，SHA-256 为 `a10bad85e9d3fa81ec8dd5045ab7a3a49474712c6e4d1619c1a9e606ed20f355`；173 项均为 `owner-accepted`，workflow 没有改写任何文案。母语审校已按用户授权解除，后续问题由使用者开 issue 跟进。
 - E097：PR #182 保持 draft，当前 head `aa56d85d` 的远端检查为 31 SUCCESS、2 SKIPPED、0 failures。两个 skip 是策略性 `release-candidate-gate` 和仅手动触发的 `generate-review-artifact`；后者已由 E096 手动运行并成功。
 - 语言确认已完成，不构成运维差异裁定。正式账本仍为 32 DUAL、2 FAIL（OPS-14/27），所以开发资格仍为 NO_GO，未授权合并、发布或生产操作。
+
+
+### OPS 差异获用户批准并重建账本（E098，2026-11-29）
+
+用户明确批准 OPS-14 和 OPS-27 按 Go 的实现接受差异。批准只认定这是可接受的产品差异，不将两边记为等价，也没有修改 Go 行为。用户原话、证据文件指纹及来源摘要分别归档于 `evidence/owner-ops-difference-approval-20261129.json` 和 `evidence/owner-ops-difference-approvals-20261129.json`。
+
+正式 `ledger.json`、`matrix.json` 与 `acceptance.json` 已由严格生成器重新生成，均绑定产品代码候选 `74765d7a35841bfaebd8ad95e61960bb95640aaa`：34 项中 32 项 `DUAL_SIDE_VERIFIED`、OPS-14/27 两项 `APPROVED_DIFF`，0 FAIL、0 BLOCKED、0 NOT_RUN、0 unresolved，严格账本 rc=0。OPS 账本阻塞已解除；Docker 候选的总体资格仍为 **NO_GO**，原因是 Final Audit 列出的独立资格缺口（如独立 VM、ACME/公网环境及未完成候选覆盖项），不是这两项已批准差异。正式发布仍未获授权。

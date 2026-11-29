@@ -245,26 +245,23 @@
       "OPS-32"
     ],
     "goOnly": 0,
-    "fail": 2,
-    "failIds": [
-      "OPS-14",
-      "OPS-27"
-    ],
+    "fail": 0,
+    "failIds": [],
     "bashOnly": 0,
     "bashOnlyIds": [],
     "blocked": 0,
     "blockedIds": [],
     "notRun": 0,
     "notRunIds": [],
-    "approvedDiff": 0,
-    "approvedDiffIds": [],
-    "approvedSingleSide": 0,
-    "approvedSingleSideIds": [],
-    "unresolvedIds": [
+    "approvedDiff": 2,
+    "approvedDiffIds": [
       "OPS-14",
       "OPS-27"
     ],
-    "generatedAt": "2026-11-28T20:40:21+00:00",
+    "approvedSingleSide": 0,
+    "approvedSingleSideIds": [],
+    "unresolvedIds": [],
+    "generatedAt": "2026-11-29T07:28:15+00:00",
     "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
     "source": "tests/e2e-diff/ledger.json"
   },

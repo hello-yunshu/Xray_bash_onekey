@@ -170,3 +170,10 @@ RELEASE_AUTHORIZED = NO
 - E096：用户授权接受当前六语目录后，手动 `Go CLI catalog` run `46187736283` 的 verify 和候选 artifact 生成均通过。下载目录与仓库正式目录逐字节相同，173 项为 `owner-accepted`；不再把母语审校列作阻塞项。
 - E097：PR #182 head `aa56d85d` 检查结束为 31 SUCCESS、2 SKIPPED、0 failures。跳过的是策略性 release gate 和仅手动触发的 artifact job（已单独手动成功）。
 - 正式账本仍有 OPS-14/27 两项 FAIL，严格 rc=1，NO_GO 保持；它们是独立运维行为差异，不属于翻译授权范围。
+
+
+## OPS-14/27 用户裁定与正式重签收（E098）
+
+- 用户明确批准保留 Go 的特色行为：OPS-14 接受 Go 的有界 Xray API 速率采样与 Bash iftop 交互流量视图不同；OPS-27 接受 Go 只清理受管证书并保留第三方证书。没有把差异改记为等价，也没有修改产品实现。
+- 批准已按仓库规则绑定用户消息来源摘要及两项具体差异 evidence 的 SHA-256 指纹。严格账本现为 32 DUAL / 2 APPROVED_DIFF / 0 FAIL / 0 BLOCKED / 0 NOT_RUN / 0 unresolved，rc=0。
+- OPS 差异门禁已解除。更广泛 Docker 候选仍 NO_GO，Final Audit 的独立 VM/ACME/外部网络与其他未完成覆盖项仍未闭合；正式发布仍未授权。

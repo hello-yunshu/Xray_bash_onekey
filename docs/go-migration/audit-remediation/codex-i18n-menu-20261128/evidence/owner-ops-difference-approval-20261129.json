@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "recordId": "user-message-2026-11-29-ops-difference-approval",
+  "recordedAt": "2026-11-29",
+  "source": "User message in this Codex conversation",
+  "message": "差异是我批准的，go 有 go 的特色和优势，我觉得没问题。",
+  "scope": [
+    "OPS-14",
+    "OPS-27"
+  ],
+  "interpretation": "User explicitly approves the documented Go-specific behavior for both OPS differences. This accepts the divergences; it does not claim Bash/Go equivalence or authorize changing either implementation."
+}

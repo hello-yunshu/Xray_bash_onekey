@@ -74,3 +74,8 @@ OPS-30 已由固定历史 Bash 菜单与 Go 原生菜单实际选择英语并重
 ## 用户授权与远端验证（E096–E097）
 
 当前六语目录由用户授权按 issue-driven 方式接受，母语者确认不再是交付条件。手动 Actions workflow 验证通过，产出的 catalog 与仓库版本 SHA-256 完全一致，173 项均 `owner-accepted`。PR head 检查为 31 成功、2 策略性跳过、0 失败。OPS-14/27 的行为差异仍需单独维护决策；该项维持 NO_GO。
+
+
+## OPS 差异裁定（E098）
+
+用户明确批准 OPS-14/27 按 Go 实现接受。当前 34 项正式账本为 32 项双端验证、2 项用户批准差异、无 FAIL/BLOCKED/NOT_RUN/unresolved，严格账本生成 rc=0。批准绑定了当前差异 evidence 与用户消息来源；状态仍是 `APPROVED_DIFF`，不声称两端等价。总体 Docker 候选仍 NO_GO 的原因转为独立资格缺口，正式发布未授权。

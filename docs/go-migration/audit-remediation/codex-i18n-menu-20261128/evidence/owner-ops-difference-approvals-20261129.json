@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "round": "owner-difference-approval-20261129",
+  "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+  "approvedBy": "user",
+  "approvedAt": "2026-11-29",
+  "decision": "Accept the documented Go-specific behavior for OPS-14 and OPS-27; retain the implementation differences and do not claim dual-side equivalence.",
+  "provenance": {
+    "sourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+    "recordId": "user-message-2026-11-29-ops-difference-approval",
+    "contentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d"
+  },
+  "expiresAt": "2027-11-29",
+  "approved": [
+    {
+      "id": "OPS-14",
+      "opId": "OPS-14",
+      "approvedBy": "user",
+      "reason": "Bash 的 iftop 逐 peer 实时交互视图与 Go 的有界 Xray API 速率采样是有意采用的不同产品能力。用户明确批准保留 Go 设计；接受差异，不宣称行为等价。",
+      "scope": "documented-difference:go-bounded-xray-api-rate-sampling",
+      "provenance": {
+        "sourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+        "recordId": "user-message-2026-11-29-ops-difference-approval",
+        "contentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d"
+      },
+      "approvedAt": "2026-11-29",
+      "expiresAt": "2027-11-29",
+      "fingerprint": "cfc42942c2f2112735f471671cc744677a06927a7f9d8486e769f765b21617b5",
+      "fingerprintOf": "tests/e2e-diff/evidence/codex-ops14-85340b48-20261128/p2/OPS-14/ops.json"
+    },
+    {
+      "id": "OPS-27",
+      "opId": "OPS-27",
+      "approvedBy": "user",
+      "reason": "用户明确批准 Go 证书清理要求受管所有权证明并保留第三方证书的行为。接受与 Bash 整目录删除的差异；保留 Go 的安全行为，不宣称行为等价。",
+      "scope": "documented-difference:go-owned-certificate-cleanup",
+      "provenance": {
+        "sourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+        "recordId": "user-message-2026-11-29-ops-difference-approval",
+        "contentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d"
+      },
+      "approvedAt": "2026-11-29",
+      "expiresAt": "2027-11-29",
+      "fingerprint": "ca87ce9683ea6f2825ff90c3498583c5ebe26428fa0837325672cb68c7993aea",
+      "fingerprintOf": "tests/e2e-diff/evidence/ops27-current-7d3e19d9-20261127/p2/OPS-27/cert-clear-difference.json"
+    }
+  ]
+}
