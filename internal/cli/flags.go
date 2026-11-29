@@ -145,10 +145,10 @@ var commandFlags = map[string]flagSpec{
 	"fail2ban jail disable": specOf([]string{"name"}, "container"),
 	"xray user add": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "flow", "short-id", "level", "path", "fault", "xray", "api-server"},
-		"container", "experimental-hot"),
+		"container", "experimental-hot", "managed-systemd"),
 	"xray user remove": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "flow", "short-id", "level", "path", "fault", "xray", "api-server"},
-		"container", "experimental-hot"),
+		"container", "experimental-hot", "managed-systemd"),
 	"xray api status": specOf([]string{"sandbox", "path", "xray", "api-server"}),
 	"xray api enable": specOf(
 		[]string{"sandbox", "path", "validator", "service", "api-port", "fault", "xray", "api-server"},

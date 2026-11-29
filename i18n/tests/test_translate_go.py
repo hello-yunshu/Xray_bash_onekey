@@ -81,6 +81,7 @@ class GoCatalogGeneratorTest(unittest.TestCase):
     def test_source_change_retranslates_every_stale_locale(self):
         doc = self.base_doc()
         entry = doc["messages"]["test.message"]
+        entry["reviewStatus"] = "owner-accepted"
         entry["sourceHash"] = "stale-source-hash"
         for lang in translate_go.LANGUAGES:
             if lang != "en":
@@ -90,6 +91,30 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         self.assertEqual(provider.call_count, 5)
         self.assertTrue(all(value == entry["source"] for lang, value in entry["translations"].items() if lang != "en"))
         self.assertEqual(entry["sourceHash"], translate_go.source_digest(entry["source"], entry["context"]))
+        self.assertEqual(entry["reviewStatus"], "unreviewed")
+
+    def test_context_change_keeps_manual_override_and_requires_review(self):
+        doc = self.base_doc()
+        entry = doc["messages"]["test.message"]
+        entry["reviewStatus"] = "owner-accepted"
+        entry["context"] = "updated meaning"
+        override_value = "Idleleo Xray fr"
+        with patch.object(translate_go, "load_overrides", return_value={entry["source"]: override_value}), \
+             patch.object(translate_go, "translate", side_effect=AssertionError("override must be preserved")):
+            translate_go.process(doc, cache_dir=tempfile.mkdtemp())
+        self.assertEqual(entry["translations"]["fr"], override_value)
+        self.assertEqual(entry["reviewStatus"], "unreviewed")
+
+    def test_force_refresh_downgrades_previously_accepted_translations(self):
+        doc = self.base_doc()
+        entry = doc["messages"]["test.message"]
+        entry["reviewStatus"] = "owner-accepted"
+        for lang in translate_go.LANGUAGES:
+            if lang != "en":
+                entry["translations"][lang] = f"Idleleo Xray old {lang}"
+        with patch.object(translate_go, "translate", side_effect=lambda text, lang, **kwargs: f"Idleleo Xray new {lang}"):
+            translate_go.process(doc, force=True, cache_dir=tempfile.mkdtemp())
+        self.assertEqual(entry["reviewStatus"], "unreviewed")
 
     def test_context_change_invalidates_cache_key(self):
         doc = self.base_doc()

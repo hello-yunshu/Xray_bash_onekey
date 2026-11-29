@@ -1,0 +1,4 @@
+send: spawn id exp6 not open
+    while executing
+"send "0\r""
+    (file "/tmp/xray-menu-capture.exp" line 15)

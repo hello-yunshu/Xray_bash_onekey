@@ -2423,6 +2423,356 @@
         "ru": "пропущено",
         "ko": "건너뜀"
       }
+    },
+    "menu.overflow": {
+      "source": "Some content is below the terminal height; scroll to review.",
+      "context": "Go CLI menu: visible overflow notice when the page exceeds terminal height",
+      "translations": {
+        "en": "Some content is below the terminal height; scroll to review.",
+        "fa": "بخشی از محتوا پایین‌تر از ارتفاع پایانه است؛ برای دیدن، پیمایش کنید.",
+        "fr": "Du contenu dépasse la hauteur du terminal ; faites défiler pour le consulter.",
+        "ko": "화면 아래에 내용이 더 있습니다. 스크롤하여 확인하세요.",
+        "ru": "Часть содержимого ниже экрана; прокрутите, чтобы посмотреть.",
+        "zh": "终端高度不足，下面还有内容；请向下滚动查看。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "cb6b199905c1554347ef3a2cf2bf44e14198816c1c44f85b30d6bec3a4685cc1"
+    },
+    "menu.summary.publicPort": {
+      "source": "Public entry port: %s",
+      "context": "Go CLI menu: operator-facing entry port recorded in installation metadata",
+      "translations": {
+        "en": "Public entry port: %s",
+        "fa": "درگاه ورودی عمومی: %s",
+        "fr": "Port d’entrée public : %s",
+        "ko": "공개 진입 포트: %s",
+        "ru": "Публичный входной порт: %s",
+        "zh": "对外入口端口：%s"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "0d39b4ca62f8687642c21aa0f179efd309c26e6b12e3a2200d7c3b8d5d07a17d"
+    },
+    "menu.summary.users": {
+      "source": "Users: %d",
+      "context": "Go CLI menu: count of users in the selected/primary VLESS inbound",
+      "translations": {
+        "en": "Users: %d",
+        "fa": "تعداد کاربران: %d",
+        "fr": "Nombre d’utilisateurs : %d",
+        "ko": "사용자 수: %d",
+        "ru": "Пользователей: %d",
+        "zh": "用户数：%d"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "96244ad451052c7fc05d6e66740c5cdce09e0ca63ee4d996204b6de4b8ce0f9a"
+    },
+    "menu.installed": {
+      "source": "Installed",
+      "context": "Go CLI menu: installation is present; service health is shown separately",
+      "translations": {
+        "en": "Installed",
+        "fa": "نصب شده",
+        "fr": "Installé",
+        "ko": "설치됨",
+        "ru": "Установлено",
+        "zh": "已安装"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "f5235fb7418c383fa79a552521b0bd775c0cdf731bcd6346217cd3ec3ef3b137"
+    },
+    "menu.role.node": {
+      "source": "Node",
+      "context": "Go CLI menu: localized stable installation role label",
+      "translations": {
+        "en": "Node",
+        "fa": "گره",
+        "fr": "Nœud",
+        "ko": "노드",
+        "ru": "Узел",
+        "zh": "节点"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "5c79bc6617788f8deb463b2fe3f1b79872eedbeb7129202382377d6ff75d02a0"
+    },
+    "menu.role.relay": {
+      "source": "Relay",
+      "context": "Go CLI menu: localized stable installation role label",
+      "translations": {
+        "en": "Relay",
+        "fa": "مسیریاب",
+        "fr": "Relais",
+        "ko": "중계",
+        "ru": "Ретранслятор",
+        "zh": "中转"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "e7cd9e32fdc87c415a2345142e1978d4bd931c5e98ab5a3d790b6dc48ca005d0"
+    },
+    "menu.inbound.select": {
+      "source": "Select an inbound",
+      "context": "Go CLI menu: heading for selecting among actual VLESS inbounds",
+      "translations": {
+        "en": "Select an inbound",
+        "fa": "یک ورودی را انتخاب کنید",
+        "fr": "Sélectionnez une entrée",
+        "ko": "인바운드를 선택하세요",
+        "ru": "Выберите входящий узел",
+        "zh": "选择入站节点"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "b0b1b5e1c0d3b041a2696836cd6e8e21b9601de55209739a2166e200e5168472"
+    },
+    "menu.inbound.prompt": {
+      "source": "Enter a number to continue, or 0 to cancel.",
+      "context": "Go CLI menu: explicit cancel instruction for inbound selection",
+      "translations": {
+        "en": "Enter a number to continue, or 0 to cancel.",
+        "fa": "برای ادامه شماره‌ای وارد کنید؛ برای انصراف ۰ را بزنید.",
+        "fr": "Saisissez un numéro pour continuer, ou 0 pour annuler.",
+        "ko": "계속하려면 번호를 입력하고, 취소하려면 0을 입력하세요.",
+        "ru": "Введите номер для продолжения или 0 для отмены.",
+        "zh": "输入编号继续，输入 0 取消。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "87ec3b3f27adbd175aaf0694976bd637f6041796bcaed0518dcf59ff2d3aab8f"
+    },
+    "menu.users.hiddenCredentials": {
+      "source": "Credentials and connection links are hidden in this list.",
+      "context": "Go CLI menu: privacy note on user list",
+      "translations": {
+        "en": "Credentials and connection links are hidden in this list.",
+        "fa": "اعتبارنامه‌ها و پیوندهای اتصال در این فهرست پنهان هستند.",
+        "fr": "Les identifiants et liens de connexion sont masqués dans cette liste.",
+        "ko": "이 목록에서는 자격 증명과 연결 링크를 숨깁니다.",
+        "ru": "Учётные данные и ссылки на подключение в этом списке скрыты.",
+        "zh": "此列表隐藏凭据和连接链接。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "c8effa037b4a15f8b0301a8ae9b8e49243f7456ffc80d98aca96f606fac9fb4e"
+    },
+    "menu.users.select": {
+      "source": "Select a user",
+      "context": "Go CLI menu: heading for selecting a real user without exposing credentials",
+      "translations": {
+        "en": "Select a user",
+        "fa": "یک کاربر را انتخاب کنید",
+        "fr": "Sélectionnez un utilisateur",
+        "ko": "사용자를 선택하세요",
+        "ru": "Выберите пользователя",
+        "zh": "选择用户"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "8f047be3b2e6d55eeac57c6504e39a3dc64ff9724142a52d027d4433733c3938"
+    },
+    "menu.users.prompt": {
+      "source": "Enter a number to continue, or 0 to cancel.",
+      "context": "Go CLI menu: explicit cancel instruction for user selection",
+      "translations": {
+        "en": "Enter a number to continue, or 0 to cancel.",
+        "fa": "برای ادامه شماره‌ای وارد کنید؛ برای انصراف ۰ را بزنید.",
+        "fr": "Saisissez un numéro pour continuer, ou 0 pour annuler.",
+        "ko": "계속하려면 번호를 입력하고, 취소하려면 0을 입력하세요.",
+        "ru": "Введите номер для продолжения или 0 для отмены.",
+        "zh": "输入编号继续，输入 0 取消。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "ed63b111c8ec8042ae0254b9bbdc9b405c0ef458f3a28de76392bb275cd71150"
+    },
+    "menu.userChange.transaction": {
+      "source": "Transaction state: %s",
+      "context": "Go CLI menu: safe display of a known transaction state without identifiers",
+      "translations": {
+        "en": "Transaction state: %s",
+        "fa": "وضعیت تراکنش: %s",
+        "fr": "État de la transaction : %s",
+        "ko": "트랜잭션 상태: %s",
+        "ru": "Состояние транзакции: %s",
+        "zh": "事务状态：%s"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "f1d54256da2ecf4ce840408177cf2adb58436499bdb5ea5c5d14f1fece3ba23d"
+    },
+    "menu.userChange.rootAdvanced": {
+      "source": "User changes are unavailable from this menu on the system root because no trusted service adapter is configured. Use the documented advanced CLI route.",
+      "context": "Go CLI menu: honest blocker for real-root user mutations when the core requires an untrusted injected service path",
+      "translations": {
+        "en": "User changes are unavailable from this menu on the system root because no trusted service adapter is configured. Use the documented advanced CLI route.",
+        "fa": "تغییر کاربران از این منو در ریشهٔ سیستم در دسترس نیست، زیرا سازگارکنندهٔ معتبر سرویس پیکربندی نشده است. از مسیر پیشرفتهٔ مستندشده استفاده کنید.",
+        "fr": "La modification des utilisateurs depuis ce menu est indisponible sur la racine système, car aucun adaptateur de service fiable n’est configuré. Utilisez la procédure CLI avancée documentée.",
+        "ko": "신뢰할 수 있는 서비스 어댑터가 구성되지 않아 시스템 루트에서는 이 메뉴로 사용자를 변경할 수 없습니다. 문서화된 고급 CLI 절차를 사용하세요.",
+        "ru": "Изменение пользователей в этом меню недоступно для системного корня: доверенный адаптер службы не настроен. Используйте документированный расширенный интерфейс CLI.",
+        "zh": "系统根目录尚无可信服务适配器，因此不能从此菜单修改用户。请使用文档说明的高级 CLI 流程。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "4d0b1d27a47fff435ec7bb5645b36ab6c81a08a9a1e13a7edb550b282dea1cb7"
+    },
+    "menu.users.primary": {
+      "source": "Primary",
+      "context": "Go CLI menu: marker for the primary client in a selected inbound",
+      "translations": {
+        "en": "Primary",
+        "fa": "اصلی",
+        "fr": "Principal",
+        "ko": "기본",
+        "ru": "Основной",
+        "zh": "主用户"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "790e242a0e4d1e662a64934bba323a7c5fd4ad37dcc5d3711644afec5b276bda"
+    },
+    "menu.home.doctor": {
+      "source": "Check system",
+      "context": "Go CLI menu: concise uninstalled-home action for a read-only environment check",
+      "translations": {
+        "en": "Check system",
+        "fa": "بررسی سیستم",
+        "fr": "Vérifier le système",
+        "ko": "시스템 점검",
+        "ru": "Проверить систему",
+        "zh": "环境检查"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "6190ca9261ba00945005eaaa5938c3762cd0b1be94b7731831715fcd3533942b"
+    },
+    "menu.home.migrationAudit": {
+      "source": "Check previous install",
+      "context": "Go CLI menu: concise uninstalled-home action for a read-only legacy install audit",
+      "translations": {
+        "en": "Check previous install",
+        "fa": "بررسی نصب قبلی",
+        "fr": "Vérifier une installation précédente",
+        "ko": "기존 설치 확인",
+        "ru": "Проверить прежнюю установку",
+        "zh": "检查旧版安装"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "f81dc183bcd4a0dfd07fea12b120c428bcb99d60d3d9bb663fe999841ce769b9"
+    },
+    "menu.action.publicPort": {
+      "source": "Change public entry port",
+      "context": "Go CLI menu: public entry port task distinct from Xray inbound port",
+      "translations": {
+        "en": "Change public entry port",
+        "fa": "تغییر درگاه ورودی عمومی",
+        "fr": "Modifier le port d’entrée public",
+        "ko": "공개 진입 포트 변경",
+        "ru": "Изменить публичный входной порт",
+        "zh": "修改对外入口端口"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "0d9390f1afb4cb492e178427ec686dcd55ed52b7ec39f30f5167c5b669df5800"
+    },
+    "menu.publicPort.prompt": {
+      "source": "Enter the new public port (1–65535). Enter 0 to cancel.",
+      "context": "Go CLI menu: bounded public port input and cancellation",
+      "translations": {
+        "en": "Enter the new public port (1–65535). Enter 0 to cancel.",
+        "fa": "درگاه عمومی جدید را وارد کنید (۱ تا ۶۵۵۳۵)؛ برای انصراف ۰ را بزنید.",
+        "fr": "Saisissez le nouveau port public (1–65535). 0 pour annuler.",
+        "ko": "새 공개 포트(1–65535)를 입력하세요. 취소하려면 0을 입력하세요.",
+        "ru": "Введите новый публичный порт (1–65535). Для отмены введите 0.",
+        "zh": "输入新的对外端口（1–65535），输入 0 取消。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "067675388a512507837bb139631963a5a09d9b014721c172731730114a659ed9"
+    },
+    "menu.publicPort.note": {
+      "source": "This changes the client-facing entry port; it is separate from the Xray inbound port.",
+      "context": "Go CLI menu: distinction between public entry port and Xray inbound port",
+      "translations": {
+        "en": "This changes the client-facing entry port; it is separate from the Xray inbound port.",
+        "fa": "این کار درگاه ورودی اتصال کاربران را تغییر می‌دهد و از درگاه inbound در Xray جداست.",
+        "fr": "Cette action modifie le port d’entrée client, distinct du port inbound de Xray.",
+        "ko": "클라이언트 공개 진입 포트를 변경하며 Xray 인바운드 포트와는 별개입니다.",
+        "ru": "Изменяется публичный порт подключения клиентов, отдельно от входящего порта Xray.",
+        "zh": "此操作修改客户端连接的对外入口端口，与 Xray 入站端口不同。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "8d5ba26bb01de1c996b8033166aba152e357e9e2d40642cea7d188e662c062c8"
+    },
+    "menu.publicPort.confirm": {
+      "source": "Review the validated impact before applying this public-port change.",
+      "context": "Go CLI menu: explicit confirmation before applying a public port change",
+      "translations": {
+        "en": "Review the validated impact before applying this public-port change.",
+        "fa": "پیش از اعمال تغییر درگاه عمومی، پیامدهای تأییدشده را بررسی کنید.",
+        "fr": "Vérifiez l’impact validé avant d’appliquer ce changement de port public.",
+        "ko": "공개 포트를 변경하기 전에 검증된 영향을 확인하세요.",
+        "ru": "Перед применением изменения публичного порта проверьте подтверждённое влияние.",
+        "zh": "应用此对外端口变更前，请先核对已验证的影响。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "b808097120f739b54e687dffd877fce808a3f79cbd58c242d1ed371d69ecfc72"
+    },
+    "menu.publicPort.preview": {
+      "source": "Current public port: %s\nNew public port: %s\nTransport: %s",
+      "context": "Go CLI menu: safe typed public port preview without credential links",
+      "translations": {
+        "en": "Current public port: %s\nNew public port: %s\nTransport: %s",
+        "fa": "درگاه عمومی فعلی: %s\nدرگاه عمومی جدید: %s\nانتقال: %s",
+        "fr": "Port public actuel : %s\nNouveau port public : %s\nTransport : %s",
+        "ko": "현재 공개 포트: %s\n새 공개 포트: %s\n전송 방식: %s",
+        "ru": "Текущий публичный порт: %s\nНовый публичный порт: %s\nТранспорт: %s",
+        "zh": "当前对外端口：%s\n新对外端口：%s\n传输方式：%s"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "4d2392e3903f4233cd3cc26870cba57e63d5ed93c809e508be64259f9771794f"
+    },
+    "menu.publicPort.result": {
+      "source": "Public-port transaction state: %s",
+      "context": "Go CLI menu: public-port transaction result summary",
+      "translations": {
+        "en": "Public-port transaction state: %s",
+        "fa": "وضعیت تراکنش درگاه عمومی: %s",
+        "fr": "État de la transaction du port public : %s",
+        "ko": "공개 포트 트랜잭션 상태: %s",
+        "ru": "Состояние транзакции публичного порта: %s",
+        "zh": "对外端口事务状态：%s"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "48142ba184fe2a06d8891c3ff21e74ce7a7a086f558d36c92a39afc7ca0b3391"
+    },
+    "menu.publicPort.result.unverified": {
+      "source": "Configuration saved; client connectivity has not been verified.",
+      "context": "Go CLI menu: distinguish a committed public-port configuration from an unverified client data path",
+      "translations": {
+        "en": "Configuration saved; client connectivity has not been verified.",
+        "fa": "پیکربندی ذخیره شد؛ اتصال‌پذیری کاربر هنوز بررسی نشده است.",
+        "fr": "Configuration enregistrée ; la connectivité du client n’a pas été vérifiée.",
+        "ko": "구성이 저장되었습니다. 클라이언트 연결은 아직 확인되지 않았습니다.",
+        "ru": "Конфигурация сохранена; подключение клиента не проверено.",
+        "zh": "配置已提交；客户端连通性尚未验证。"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "300cbb182d269b4389b3de5cb236674ac9dc1c7c43ddc86c271eb1a8da0d11ad"
+    },
+    "menu.userChange.inbound": {
+      "source": "Inbound",
+      "context": "Go CLI menu: label the selected inbound in an add/remove user confirmation preview",
+      "translations": {
+        "en": "Inbound",
+        "fa": "ورودی",
+        "fr": "Entrée",
+        "ko": "인바운드",
+        "ru": "Входящее подключение",
+        "zh": "入站节点"
+      },
+      "reviewStatus": "reviewed",
+      "sourceHash": "e466f11e70ac360eb01ddbc0d7e2eda61f7964666f37bae0a7dc3f144e76eb52"
+    },
+    "menu.result.return": {
+      "source": "Return to Users",
+      "context": "Go CLI result page: explicit return from a retained user transaction result",
+      "translations": {
+        "en": "Return to Users",
+        "zh": "返回用户管理",
+        "fr": "Retour aux utilisateurs",
+        "fa": "بازگشت به کاربران",
+        "ru": "Назад к пользователям",
+        "ko": "사용자 관리로 돌아가기"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "f42670aa45fc0d2d2886a9b2fffb2bcbd29aec9073f4490bbcfc8a344501f231"
     }
   },
   "translationAcceptance": {

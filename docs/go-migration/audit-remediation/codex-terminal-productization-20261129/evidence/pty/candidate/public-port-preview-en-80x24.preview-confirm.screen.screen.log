@@ -1,0 +1,17 @@
+
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  › [0m9443
+[1;36mChange public entry port[0m
+
+[48;5;238;1;97m  Current public port: 8443  [0m
+[48;5;238;1;97m  New public port: 9443  [0m
+[48;5;238;1;97m  Transport: raw  [0m
+[48;5;238;37m  This changes the client-facing entry port; it is separate from the Xray inbound[0m
+[48;5;238;37m  port.  [0m
+[48;5;238;97m  Review the validated impact before applying this public-port change.  [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  Continue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action

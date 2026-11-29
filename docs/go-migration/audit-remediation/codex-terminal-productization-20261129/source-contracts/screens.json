@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "kind": "design-reference-not-runtime-evidence",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "title": "健康首页 · 80×24",
+      "description": "核心状态与七类短导航，数据仅示例；真实实现必须从当前报告获取。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / Xray 管理器                            v<version>"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ● Xray 运行中       ● Nginx 运行中"
+        },
+        {
+          "role": "muted",
+          "text": "  Reality + XHTTP     对外端口 443"
+        },
+        {
+          "role": "muted",
+          "text": "  用户 3              证书剩余 67 天"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  节点与分享"
+        },
+        {
+          "role": "normal",
+          "text": "  2  用户管理"
+        },
+        {
+          "role": "normal",
+          "text": "  3  网络与安全"
+        },
+        {
+          "role": "normal",
+          "text": "  4  证书管理"
+        },
+        {
+          "role": "normal",
+          "text": "  5  运行与诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  6  维护与更新"
+        },
+        {
+          "role": "normal",
+          "text": "  7  系统设置"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-narrow",
+      "title": "健康首页 · 40×24",
+      "description": "紧凑单列，保留相同数字和可读性；颜色仅为增强。",
+      "columns": 40,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo  v<version>"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ● Xray / Nginx 运行中"
+        },
+        {
+          "role": "muted",
+          "text": "  Reality + XHTTP · 443"
+        },
+        {
+          "role": "muted",
+          "text": "  用户 3 · 证书 67 天"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  节点与分享"
+        },
+        {
+          "role": "normal",
+          "text": "  2  用户管理"
+        },
+        {
+          "role": "normal",
+          "text": "  3  网络与安全"
+        },
+        {
+          "role": "normal",
+          "text": "  4  证书管理"
+        },
+        {
+          "role": "normal",
+          "text": "  5  运行与诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  6  维护与更新"
+        },
+        {
+          "role": "normal",
+          "text": "  7  系统设置"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出  ? 帮助  L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-new",
+      "title": "首次安装",
+      "description": "未安装专属行动，不用先去 CLI；I/R/M/D 与已安装页数字不冲突。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / 开始使用"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  ○ 尚未安装代理服务"
+        },
+        {
+          "role": "muted",
+          "text": "  当前环境尚无托管安装。可先检查环境。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  I  安装代理节点"
+        },
+        {
+          "role": "normal",
+          "text": "  R  安装中转节点"
+        },
+        {
+          "role": "normal",
+          "text": "  M  检查旧版安装"
+        },
+        {
+          "role": "normal",
+          "text": "  D  环境检查"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-legacy",
+      "title": "发现旧版安装",
+      "description": "只读发现后给迁移预检入口，不自动接管。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / 旧版安装"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  检测到 Bash 管理的安装"
+        },
+        {
+          "role": "muted",
+          "text": "  现有服务暂不修改。迁移前将检查并备份。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  M  查看迁移方案"
+        },
+        {
+          "role": "normal",
+          "text": "  B  创建迁移前备份"
+        },
+        {
+          "role": "normal",
+          "text": "  D  检查现有服务"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-fault",
+      "title": "服务异常首页",
+      "description": "一个主要建议；原七类编号保留，故障信息不遮蔽。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / Xray 管理器"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "error",
+          "text": "  ● Xray 已停止       ● Nginx 运行中"
+        },
+        {
+          "role": "muted",
+          "text": "  Reality · 对外端口 443"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  建议：检查 Xray 启动失败原因"
+        },
+        {
+          "role": "accent",
+          "text": "  D  运行诊断"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  节点与分享"
+        },
+        {
+          "role": "normal",
+          "text": "  2  用户管理"
+        },
+        {
+          "role": "normal",
+          "text": "  3  网络与安全"
+        },
+        {
+          "role": "normal",
+          "text": "  4  证书管理"
+        },
+        {
+          "role": "normal",
+          "text": "  5  运行与诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  6  维护与更新"
+        },
+        {
+          "role": "normal",
+          "text": "  7  系统设置"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-relay",
+      "title": "中转节点首页",
+      "description": "按角色决定适用性；稳定编号保留，但禁用项目不能执行。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / 中转节点"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ● Nginx 运行中"
+        },
+        {
+          "role": "muted",
+          "text": "  中转 · 对外端口 443 · 后端 2"
+        },
+        {
+          "role": "muted",
+          "text": "  本机 Xray 与用户管理不适用"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  节点与分享"
+        },
+        {
+          "role": "muted",
+          "text": "  2  用户管理（不适用）"
+        },
+        {
+          "role": "normal",
+          "text": "  3  网络与安全"
+        },
+        {
+          "role": "normal",
+          "text": "  4  证书管理"
+        },
+        {
+          "role": "normal",
+          "text": "  5  运行与诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  6  维护与更新"
+        },
+        {
+          "role": "normal",
+          "text": "  7  系统设置"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 退出    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "title": "用户管理 · 对象列表",
+      "description": "不默认展示 UUID、私钥、链接；可选择实际对象。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / 用户管理"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  节点：Reality · 共 3 位用户"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  user01"
+        },
+        {
+          "role": "normal",
+          "text": "  2  user02"
+        },
+        {
+          "role": "normal",
+          "text": "  3  user03"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  A  添加用户"
+        },
+        {
+          "role": "normal",
+          "text": "  S  查看所选用户的连接信息"
+        },
+        {
+          "role": "normal",
+          "text": "  U  修改用户凭据"
+        },
+        {
+          "role": "normal",
+          "text": "  R  移除用户"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 返回    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "add-user",
+      "title": "添加用户 · 简化输入",
+      "description": "默认生成 UUID；高级选项单独进入。返回不进入事务。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  用户管理 / 添加用户"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  节点：Reality"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  用户名称：new-user"
+        },
+        {
+          "role": "muted",
+          "text": "  UUID：自动生成（可选高级设置）"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 取消    ? 帮助"
+        },
+        {
+          "role": "accent",
+          "text": "  输入用户名称 > _"
+        }
+      ]
+    },
+    {
+      "id": "remove-preview",
+      "title": "移除用户 · 默认取消",
+      "description": "真实对象、具体后果及确认；不承诺强制断开既有连接。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  用户管理 / 移除用户"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  用户       user02"
+        },
+        {
+          "role": "normal",
+          "text": "  所属节点   Reality"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  移除后，该用户将不能建立新的连接。"
+        },
+        {
+          "role": "muted",
+          "text": "  其他用户与共享 shortId 保持不变。"
+        },
+        {
+          "role": "muted",
+          "text": "  现有会话影响以实际执行方式为准。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  确认移除"
+        },
+        {
+          "role": "accent",
+          "text": "  0  取消（默认）"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  确认 > _"
+        }
+      ]
+    },
+    {
+      "id": "port-preview",
+      "title": "修改对外端口 · 变更预览",
+      "description": "预览对外连接端口，不混同内部 Xray 端口；实际影响由拓扑决定。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  节点与分享 / 修改对外端口"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  节点       Reality + XHTTP"
+        },
+        {
+          "role": "muted",
+          "text": "  当前端口   443"
+        },
+        {
+          "role": "accent",
+          "text": "  新端口     8443"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  客户端需要更新连接端口。"
+        },
+        {
+          "role": "muted",
+          "text": "  变更前检查端口冲突和适用配置。"
+        },
+        {
+          "role": "muted",
+          "text": "  按现有事务执行验证及失败恢复。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  确认变更"
+        },
+        {
+          "role": "accent",
+          "text": "  0  取消（默认）"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  确认 > _"
+        }
+      ]
+    },
+    {
+      "id": "result-ok",
+      "title": "结果页 · 成功",
+      "description": "仅在对应检查真的通过时展示。不能以 COMMITTED 冒充连接成功。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  节点与分享 / 修改对外端口"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 端口修改成功"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  443 → 8443"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 配置校验通过"
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 服务运行检查通过"
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 新端口客户端请求通过"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  请更新客户端连接信息。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  查看新的连接信息"
+        },
+        {
+          "role": "normal",
+          "text": "  2  查看详细执行记录"
+        },
+        {
+          "role": "normal",
+          "text": "  0  返回节点管理"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "result-error",
+      "title": "结果页 · 失败已回滚",
+      "description": "仅在实际回滚校验通过时显示，若未知改成待恢复。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  节点与分享 / 修改对外端口"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "error",
+          "text": "  × 修改未完成"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  原因：新端口已被占用（示例）"
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 已验证原配置和服务已恢复"
+        },
+        {
+          "role": "muted",
+          "text": "  当前对外端口：443"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  重新选择端口"
+        },
+        {
+          "role": "normal",
+          "text": "  2  查看详细诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  0  返回节点管理"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "result-partial",
+      "title": "结果页 · 业务未验证",
+      "description": "配置成功与业务结果分开，不能默认绿色。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  节点与分享 / 修改对外端口"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "warning",
+          "text": "  配置已提交，业务验证未完成"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ✓ 配置校验通过"
+        },
+        {
+          "role": "warning",
+          "text": "  ! 客户端请求超时"
+        },
+        {
+          "role": "muted",
+          "text": "  请先检查当前服务与数据面。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  D  运行诊断"
+        },
+        {
+          "role": "normal",
+          "text": "  2  查看详细执行记录"
+        },
+        {
+          "role": "normal",
+          "text": "  0  返回节点管理"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "result-cancel",
+      "title": "结果页 · 取消",
+      "description": "取消不是失败，明确未写入；若事务已经开始不能照搬。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  用户管理 / 添加用户"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  已取消"
+        },
+        {
+          "role": "muted",
+          "text": "  未执行变更。"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  0  返回用户管理"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "title": "维护与更新",
+      "description": "按任务组织；真实 check 与 apply 区别。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / 维护与更新"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  检查更新"
+        },
+        {
+          "role": "normal",
+          "text": "  2  组件与 GeoData"
+        },
+        {
+          "role": "normal",
+          "text": "  3  备份与恢复"
+        },
+        {
+          "role": "normal",
+          "text": "  4  迁移与修复"
+        },
+        {
+          "role": "normal",
+          "text": "  5  卸载"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 返回    ? 帮助    L 语言"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "title": "六语语言选择",
+      "description": "本族名称，清楚当前项；临时模式与持久化状态区分。",
+      "columns": 80,
+      "rows": 24,
+      "language": "zh",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / Language"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  1  简体中文   ✓ 当前"
+        },
+        {
+          "role": "normal",
+          "text": "  2  English"
+        },
+        {
+          "role": "normal",
+          "text": "  3  Français"
+        },
+        {
+          "role": "normal",
+          "text": "  4  فارسی"
+        },
+        {
+          "role": "normal",
+          "text": "  5  Русский"
+        },
+        {
+          "role": "normal",
+          "text": "  6  한국어"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 取消"
+        },
+        {
+          "role": "accent",
+          "text": "  请选择 > _"
+        }
+      ]
+    },
+    {
+      "id": "home-en",
+      "title": "English · 80×24",
+      "description": "Same semantic route IDs, no translated command names.",
+      "columns": 80,
+      "rows": 24,
+      "language": "en",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo / Xray Manager                         v<version>"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  ● Xray running       ● Nginx running"
+        },
+        {
+          "role": "muted",
+          "text": "  Reality + XHTTP      Public port 443"
+        },
+        {
+          "role": "muted",
+          "text": "  3 users              Certificate: 67 days"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  Nodes and sharing"
+        },
+        {
+          "role": "normal",
+          "text": "  2  Users"
+        },
+        {
+          "role": "normal",
+          "text": "  3  Network and security"
+        },
+        {
+          "role": "normal",
+          "text": "  4  Certificates"
+        },
+        {
+          "role": "normal",
+          "text": "  5  Runtime and diagnostics"
+        },
+        {
+          "role": "normal",
+          "text": "  6  Maintenance and updates"
+        },
+        {
+          "role": "normal",
+          "text": "  7  Settings"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 Exit    ? Help    L Language"
+        },
+        {
+          "role": "accent",
+          "text": "  Choose > _"
+        }
+      ]
+    },
+    {
+      "id": "home-ascii",
+      "title": "ASCII 降级 · 40×24",
+      "description": "非 UTF-8 终端可显式选择英文 ASCII，不改变持久语言偏好；禁 ANSI 时仍清楚。",
+      "columns": 40,
+      "rows": 24,
+      "language": "en",
+      "lines": [
+        {
+          "role": "title",
+          "text": "  Idleleo  v<version>"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "success",
+          "text": "  [OK] Xray / Nginx running"
+        },
+        {
+          "role": "muted",
+          "text": "  Reality + XHTTP / 443"
+        },
+        {
+          "role": "muted",
+          "text": "  3 users / cert: 67 days"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "normal",
+          "text": "  1  Nodes and sharing"
+        },
+        {
+          "role": "normal",
+          "text": "  2  Users"
+        },
+        {
+          "role": "normal",
+          "text": "  3  Network and security"
+        },
+        {
+          "role": "normal",
+          "text": "  4  Certificates"
+        },
+        {
+          "role": "normal",
+          "text": "  5  Runtime and diagnostics"
+        },
+        {
+          "role": "normal",
+          "text": "  6  Maintenance and updates"
+        },
+        {
+          "role": "normal",
+          "text": "  7  Settings"
+        },
+        {
+          "role": "normal",
+          "text": ""
+        },
+        {
+          "role": "muted",
+          "text": "  0 Exit  ? Help  L Language"
+        },
+        {
+          "role": "accent",
+          "text": "  Choose > _"
+        }
+      ]
+    }
+  ]
+}

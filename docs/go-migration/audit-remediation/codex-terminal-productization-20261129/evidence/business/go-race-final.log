@@ -1,0 +1,5 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	1.016s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	5.640s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	1.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	1.240s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	1.010s

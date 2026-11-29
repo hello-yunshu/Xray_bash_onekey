@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-30",
+  "objective": "Xray Go terminal productization and final acceptance; latest layered-background references are the active visual direction.",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "05293fdf27f861117dc5a31e15826954664386ee",
+  "candidate": {
+    "platform": "linux/arm64",
+    "sha256": "e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b",
+    "artifactPathLocalOnly": "/tmp/xray-terminal-productization-20261129/phase02/idleleo-final",
+    "artifactCommitted": false,
+    "buildCommand": "GOOS=linux GOARCH=arm64 go build -o /tmp/xray-terminal-productization-20261129/phase02/idleleo-final ./cmd/idleleo",
+    "toolchain": "golang:1.27.4-bookworm"
+  },
+  "referenceArchive": {
+    "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
+    "sha256": "0707e44839a6dfb496af749fe046a448b15c9882b4ae9048360969f6db822736",
+    "index": "design-reference-layered/REFERENCE_INDEX.md"
+  },
+  "visualEvidence": {
+    "contactSheet": "evidence/pty/candidate/representative-contact-sheet.png",
+    "contactSheetSha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2",
+    "independentQa": "Overall NO_GO; 120-column divider correction PASS; remaining product and evidence gaps remain open."
+  },
+  "gate": "NO_GO",
+  "validations": [
+    {
+      "name": "Focused divider regression",
+      "command": "go test -mod=vendor ./internal/cli -run TestRenderMenuPageDividerUsesDisplayColumns|TestRenderMenuPageWidthsAndScrollNotice -count=1",
+      "exitCode": 0,
+      "evidence": "evidence/business/go-test-divider-targeted.log"
+    },
+    {
+      "name": "Full Go suite after fix",
+      "command": "go test -mod=vendor -count=1 ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/go-test-divider-fix.log"
+    },
+    {
+      "name": "Go vet after fix",
+      "command": "go vet -mod=vendor ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/go-vet-divider-fix.log"
+    },
+    {
+      "name": "CLI race after fix",
+      "command": "go test -race -mod=vendor -count=1 ./internal/cli",
+      "exitCode": 0,
+      "evidence": "evidence/business/go-race-divider-fix.log"
+    },
+    {
+      "name": "Linux arm64 main and recovery builds",
+      "exitCode": 0,
+      "evidence": "evidence/business/builds-final.sha256"
+    },
+    {
+      "name": "Real Docker Phase02 (systemd, Xray, Nginx HTTPS/2, Reality client)",
+      "exitCode": 0,
+      "result": "42 passed, 0 failed",
+      "evidence": "evidence/business/phase02-divider-fix-real-docker.log"
+    },
+    {
+      "name": "Fresh real PTY capture matrix",
+      "exitCode": 0,
+      "result": "44 sessions including 36 home pages in six languages × three widths × two heights plus representative routes.",
+      "evidence": "evidence/business/menu-pty-divider-fix.log"
+    },
+    {
+      "name": "120-column divider",
+      "exitCode": 0,
+      "result": "80 terminal display columns, independently confirmed by visual QA.",
+      "evidence": "evidence/business/final-evidence-audit.log"
+    },
+    {
+      "name": "Python i18n suite",
+      "exitCode": 0,
+      "result": "33 tests passed",
+      "evidence": "evidence/business/i18n-tests-final.log"
+    },
+    {
+      "name": "Go catalog check",
+      "exitCode": 0,
+      "result": "198 messages",
+      "evidence": "evidence/business/i18n-catalog-final.log"
+    },
+    {
+      "name": "Bash syntax checks",
+      "exitCode": 0,
+      "evidence": "evidence/business/bash-syntax-phase02.log"
+    },
+    {
+      "name": "Git diff whitespace check",
+      "exitCode": 0,
+      "evidence": "evidence/business/git-diff-check-final.log"
+    },
+    {
+      "name": "Privacy scan",
+      "exitCode": 0,
+      "result": "184 business/PTY files scanned; no personal paths, share URIs, UUID literals, or private keys.",
+      "evidence": "evidence/business/privacy-scan-final.log"
+    },
+    {
+      "name": "Known Phase04 certificate fixture failure",
+      "exitCode": 1,
+      "result": "Missing certificate domain fixture expected degraded but returned failed; unresolved.",
+      "evidence": "evidence/business/phase04-known-failure.log"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": ".gitattributes",
+      "bytes": 338,
+      "sha256": "12666f93b2825f73e4379f08c9c2930d74ffb00b6b0952316f15daed646618b0"
+    },
+    {
+      "path": ".github/workflows/go-i18n.yml",
+      "bytes": 4975,
+      "sha256": "ca73998e720d2cf8310352cfb08e5c248fd77a85a6fe6043708a07203c5bd9a9"
+    },
+    {
+      "path": "cmd/idleleo/main.go",
+      "bytes": 784,
+      "sha256": "25ebe3d938877c91e3d3fed261974ca360bca5e3cd8cbac6c47d995b7a6b4d33"
+    },
+    {
+      "path": "cmd/idleleo/main_test.go",
+      "bytes": 492,
+      "sha256": "7415d7d15324183360f17cf7d1fdca869096565ab2d1ae5a509f692f43eae3df"
+    },
+    {
+      "path": "i18n/go/catalog_keys.json",
+      "bytes": 5293,
+      "sha256": "a7fa38cbead4cb12b9ce55c09716b34fb167483b8d659fb7e2817139f97ea946"
+    },
+    {
+      "path": "i18n/tests/test_go_i18n_workflow.py",
+      "bytes": 1350,
+      "sha256": "88aec6043aaec8d44643e356d95412fc7208c2a08b4ce03cf78f29658ea9e214"
+    },
+    {
+      "path": "i18n/tests/test_translate_go.py",
+      "bytes": 16380,
+      "sha256": "78f30186799463ce65d7e02001dce09e3ac75373eef297c3fa9f47efddb0b7d2"
+    },
+    {
+      "path": "i18n/tools/check_go_i18n_workflow.py",
+      "bytes": 2700,
+      "sha256": "d1dc69251f2c5789fd3bde02ae539b8d15d64fd3a66cf8fd4cf95a7aa678328b"
+    },
+    {
+      "path": "i18n/tools/requirements-go-translation.txt",
+      "bytes": 122,
+      "sha256": "500cee77031e2b9eeca3ce4e069ae193f8363ac5d536e78b15220e157f2d2d73"
+    },
+    {
+      "path": "i18n/tools/translate_go.py",
+      "bytes": 18900,
+      "sha256": "503ec2e8588f4f637a562b754042cd1c42dca8a900dd760901e33bac61165bec"
+    },
+    {
+      "path": "internal/app/app.go",
+      "bytes": 17227,
+      "sha256": "26fc44b7eec43db395e81a1fdef4a01770f8ade09c757179e2fda886bbb5650c"
+    },
+    {
+      "path": "internal/change/change.go",
+      "bytes": 12169,
+      "sha256": "3036520df2e8af647b1ddb3a92b80478a818e68aea6a89713ba8ec6e0e89a0b0"
+    },
+    {
+      "path": "internal/change/recover.go",
+      "bytes": 5572,
+      "sha256": "2da2aa62938d87242cefb0f14b72c5b2647de6b7db99c62e216a80c77787ed43"
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "bytes": 15474,
+      "sha256": "5a255cf79aa2d98b26f8184e73da642547ae5d1597928ec5a592d063c82e1ec0"
+    },
+    {
+      "path": "internal/cli/cli_test.go",
+      "bytes": 19351,
+      "sha256": "397c0f283d6586d87844592b49584e10a2e160b9e07214686fa17c9843c2a367"
+    },
+    {
+      "path": "internal/cli/flags.go",
+      "bytes": 10847,
+      "sha256": "68c56293d9e2075dc817ea8a8818842b0d9a046acb2f106d15bf5df9477bf15e"
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "bytes": 62576,
+      "sha256": "028dad6173b0d41626dc3e562cf986d68ab60da63924c3dc33667c72dc79e108"
+    },
+    {
+      "path": "internal/cli/menu_daily_data.go",
+      "bytes": 15738,
+      "sha256": "4d88369b16e38f1322b2ecb745b8b80383147663d7ff815301514bea3b5af807"
+    },
+    {
+      "path": "internal/cli/menu_daily_data_test.go",
+      "bytes": 7809,
+      "sha256": "555cd86af5c3499fb546ecb79f3e30e28b72cc57872d92e19424a997281f2727"
+    },
+    {
+      "path": "internal/cli/menu_terminal.go",
+      "bytes": 9983,
+      "sha256": "50208e1b0f0a474f593a9f4e32b196480aef1a088d25815d87f97a5fa7be45af"
+    },
+    {
+      "path": "internal/cli/menu_terminal_test.go",
+      "bytes": 7826,
+      "sha256": "18aac1b0e187e5d2359cdf7e98623fd295114a1c281d198a8e7e868f7042b182"
+    },
+    {
+      "path": "internal/cli/menu_test.go",
+      "bytes": 30724,
+      "sha256": "04a15beab2a14fd7b3791b044214403d5f5e43ef4856ecf1650d76ef107cfe8b"
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "bytes": 39284,
+      "sha256": "470256d63d265f783eaf1ab5e1c9787cb2b741d0b707251a9cd0584b09d42dfc"
+    },
+    {
+      "path": "internal/i18n/catalog.json",
+      "bytes": 146533,
+      "sha256": "1f5528ebad4d82686f0895753097084ddb36ab009073ca3f9e0262f3ae30d1f3"
+    },
+    {
+      "path": "internal/runtime/runtime.go",
+      "bytes": 5289,
+      "sha256": "6fd08ee24c8dd1aa7bfab782cd1cc4a2be63be6e796264c03cde2e9867684563"
+    },
+    {
+      "path": "internal/runtime/systemd_xray.go",
+      "bytes": 2928,
+      "sha256": "967086e7a68761df6e602ce031138021ad355fb695063abd39cc859b97708f2e"
+    },
+    {
+      "path": "internal/runtime/systemd_xray_test.go",
+      "bytes": 2921,
+      "sha256": "1a5e17850d528640ffb2b6339338bc78f000cd0d7ef7e9e6a5e54c855c00adaa"
+    },
+    {
+      "path": "tests/go-parity/phase02/run_phase02.sh",
+      "bytes": 13757,
+      "sha256": "5162022452603a96eba43db06c64d68fc36b4f929185c9ca4da515b235994441"
+    },
+    {
+      "path": "tests/go-parity/phase02/run_phase02_container.sh",
+      "bytes": 4847,
+      "sha256": "d262d3c7a9358db7d78538f9c6ab8ad000d7e1b71bea17af6f3030c2a8f45c62"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/agent-handoffs.md",
+      "bytes": 2978,
+      "sha256": "b988dac6635f717248ebc496ca5050a954f7d12abd959703ebb99c67d67dfac1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/01_首页与安装状态.png",
+      "bytes": 201086,
+      "sha256": "59f0d51b6d2f1568c54825fc8724c23290953fcc7c2f8eab09989679bf70fd22"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/02_终端兼容与中转.png",
+      "bytes": 156180,
+      "sha256": "d1ebbc5ec890516e47276fcbf13fe7f9c9ccb50e414acff5a22ddef1c0870c76"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/03_用户管理与语言.png",
+      "bytes": 161730,
+      "sha256": "8b2fec79e9ed316f1c627eb1dbfb89bec423046b64f153f919e9f634295ce9f5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/04_端口修改与结果反馈.png",
+      "bytes": 192859,
+      "sha256": "674678eea937ff6e6787acb5d75c643e769522390fd95aefc6287c8763dd2f00"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/05_维护与取消反馈.png",
+      "bytes": 76082,
+      "sha256": "4429e9d316e0a8170ceba66a552f53e73feeb88a8cbdac86d7735202e573e78a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/REFERENCE_INDEX.md",
+      "bytes": 2445,
+      "sha256": "fd9d37df7272daa8f3afa493dea9fbcbd75775356aafe192e1634d3551d30171"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/01_home_layered.png",
+      "bytes": 1603652,
+      "sha256": "8e395cec42e139bf611eb55ad2672e22f829386a4b7d5958817118cb8bd2713c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/02_terminal_relay_layered.png",
+      "bytes": 1787720,
+      "sha256": "73ad1a1ce32befae8bd2b967db09cd5c8b84069d007b0c0984352774795fa726"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/03_users_language_layered.png",
+      "bytes": 1677297,
+      "sha256": "753f827be36a128b38faff34b1a7a03b32df636d251190d5cdeefee25fcf7d61"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/04_port_result_layered.png",
+      "bytes": 1710143,
+      "sha256": "aa635da78716cff31b527e212a27bfcf33ef9a1f674f1259850a6cbdd3c3eee9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/05_maintenance_cancel_layered.png",
+      "bytes": 1669972,
+      "sha256": "bc9cfc11068c8e009a66d7d350e20e394a1f591b631cb161b863c0ecfadc64d4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/bash-syntax-phase02.log",
+      "bytes": 29,
+      "sha256": "b704e27095449619e20612dace275069d62a83ca2cde337e3442bc4368f47a2d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/builds-divider-fix.sha256",
+      "bytes": 264,
+      "sha256": "23761bca1a5f456ac1db6d2ca02c2fa38884abbd445974c05865bcdd66ff335e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/builds-final.sha256",
+      "bytes": 264,
+      "sha256": "23761bca1a5f456ac1db6d2ca02c2fa38884abbd445974c05865bcdd66ff335e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/final-evidence-audit.log",
+      "bytes": 353,
+      "sha256": "5e39df6e9095fc0fd4a488ce9aed3529f070e257a6052c0a1566e50efae4eb1e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/git-diff-check-final.log",
+      "bytes": 123,
+      "sha256": "2dfb7d612428edb0d6aeaabd2a195825850f9002f7671c838486e4d40fcf3e66"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-race-divider-fix.log",
+      "bytes": 66,
+      "sha256": "ac29e994ae5fe0e7ca9ff9f0abbbdf89b082e4e2f26ad2da07971a6f44bb94ed"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-race-final.log",
+      "bytes": 336,
+      "sha256": "eaaa4edeeb59654c7cb5df87a5bc26d59e46e3503ec53997857a804fbe8250ba"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-test-divider-fix.log",
+      "bytes": 2536,
+      "sha256": "a2d5fafd3b20302adcba126b44cbfcba6aa893b5769d2b74e3383cbd0da50552"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-test-divider-targeted.log",
+      "bytes": 66,
+      "sha256": "00398b127bc722282326ce6b0b990082a4787d96cfb05d9b65ea4c1812729cb0"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-test-final.log",
+      "bytes": 2535,
+      "sha256": "27c9d879be8c18be3f0925a253e68a836a5be92f7d84dc3cf3b5dc6c16b4c1ec"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-test-parallel-contention-failure.log",
+      "bytes": 2778,
+      "sha256": "241ca09291cb6e5f9cb37cc5da8c81408b06dae5621481be168378e9ac66eba1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-vet-divider-fix.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/go-vet-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/i18n-catalog-final.log",
+      "bytes": 35,
+      "sha256": "831fcc01ffc5094f967ac6c2bbc68ec4dadfcee23404485e5e9f1848ebaad92b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/i18n-tests-final.log",
+      "bytes": 5599,
+      "sha256": "52c61fe31eef729c4a2adc240da89bc08bfe624c3eb5c598d2e08fbd65c334b1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/i18n-tests-no-go-path-first-attempt.log",
+      "bytes": 25081,
+      "sha256": "0d736be302a7e14fac4add927b2d737774616ccfe0d1c6163d927be86edec8ee"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/i18n-workflow-final.log",
+      "bytes": 59,
+      "sha256": "3fa7fcfb4df4ccbcc39ee1cc15304f3d501ddbe0273f51a8ec20f0a5c4ac56d0"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/menu-pty-divider-fix.log",
+      "bytes": 2391,
+      "sha256": "b9f394a4a2aacaf876f717750ad360f659c976c6cb1cc1622e799850ee555479"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/menu-pty-recapture-final.log",
+      "bytes": 2381,
+      "sha256": "badfc2f2aacaa0332097c149c3e1880225b3dc607cedc5f2b3588a048bb6c126"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase02-divider-fix-real-docker.log",
+      "bytes": 4661,
+      "sha256": "7df99acdc839c7b564738c57e2a8483a84ef8fba1e2e0256c1bbd63c027abb80"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase02-final-real-docker-recapture.log",
+      "bytes": 4705,
+      "sha256": "811b744707a4fd6fe895489590bac62f3514ac36dfb70225b5f8e4f8ac8bb777"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase02-final-real-docker.log",
+      "bytes": 4504,
+      "sha256": "06c676af6b884ff727715eb4b7d2bad887012b8f646fb72976c080cdc6f9e181"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase02-real-docker-run-2.log",
+      "bytes": 4677,
+      "sha256": "648a8727a66c4a56c1e33bd8d9e46bd958b1472060afebc16583254808a650fc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase02-real-docker-run.log",
+      "bytes": 4549,
+      "sha256": "b1d8367691366268af578a9334c6fc45e9de19c5bc598e957d3217634e23d342"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase04-known-failure.log",
+      "bytes": 10029,
+      "sha256": "caee1bf200063242147a076d6910b54baf02583b921a7e1f0803e5b0d11a0ca6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/phase04-summary-known-failure.md",
+      "bytes": 2803,
+      "sha256": "ddc4cccf7372c376fb8c9093736b80800bef60b289551ddab7e94df406816001"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/privacy-scan-final.log",
+      "bytes": 206,
+      "sha256": "702f4066271e0fc2601f5bea1c8eae7e06c3d157e8a63ab16f17e1642aaaea48"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/build.sha256",
+      "bytes": 260,
+      "sha256": "bdfd9017081226cde42e2637084bdec0cf16b8715e4d3c72f7a44b2fbe595e0d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/json-tty-unbounded.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/json-tty-unbounded.out",
+      "bytes": 721,
+      "sha256": "4b49eaf5a0ca2aa0e1c1736a91a1985996c0861e23f5238148428eb21fbb657d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/metadata.json",
+      "bytes": 512,
+      "sha256": "2d794f7732b765838c43d7a46508eee3561ae448a9d2facfba3469bf4f32f6ee"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/real-docker-home-zh-80x24.pty.log",
+      "bytes": 111,
+      "sha256": "0a2a564e43511424d0465916d11f7d2f6e10060084fa70a71f02a3cf401fa3cc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-120x24-no-color.txt",
+      "bytes": 1029,
+      "sha256": "f1a077e800a4cca195461f32058fda9b0fcb3454fe3a83189b6428b13b7e37d1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-40x24-color.txt",
+      "bytes": 758,
+      "sha256": "7f2a05678668e557a49fa1b795ff9e8d85b43eb1448d847c8c221581feba869c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-40x24.pty.log",
+      "bytes": 400,
+      "sha256": "e0cf20c35546aace12e3b48643c0657f6edade304cfaeef4b94ae6ec22b3a976"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-80x24-color.txt",
+      "bytes": 1039,
+      "sha256": "621b9120d61598201da70bfaa59b10de34333c0f9dc14b4115082416e3f2be30"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-80x24.pty.log",
+      "bytes": 726,
+      "sha256": "8facda1c92a4d98e5aa1a04975c8efe4b2b1392d7303e491749c43887f18d63b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/add-confirm.png",
+      "bytes": 31916,
+      "sha256": "bf14d3c53bb2169a8673fb7e494e4a75490829705f05c8cc0cd98a04fe7ddc56"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/add-result.png",
+      "bytes": 14064,
+      "sha256": "53610d5c4831ee4acf7f5bd3162b968b40a747ca3f39d872430c9e0d355db0fe"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/capture_live_menu.py",
+      "bytes": 9576,
+      "sha256": "333ef27eca19e658b08bc5ee9a7599fc00e6c83ed3db8328998d147052987d3a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ascii-40x24.home.screen.screen.log",
+      "bytes": 408,
+      "sha256": "e5e223a60d11a7261f7dd99587502fd9c86040fd9a0d3f0bc4d7ec9cd11a1aa8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ascii-40x24.png",
+      "bytes": 28067,
+      "sha256": "a7dc0770534352dadda37a348962352f1fe99bc557aef4a31a2d06f18198ca8b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ascii-40x24.pty.log",
+      "bytes": 414,
+      "sha256": "b08bb3eea40ea964dfd39b0561414e7aed4c20f7dc86c4c2e8bb63c8cd8a2df4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-dumb-80x24.home.screen.screen.log",
+      "bytes": 468,
+      "sha256": "a427e9b5beb8b7af8fdb4a3f28113cfae0f65c90ecc331bfe370b0bc611acd92"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-dumb-80x24.png",
+      "bytes": 35211,
+      "sha256": "c87a0fe6645b104cffa5cfdf48a1929d3931e8a631f5ccaa64ba10ac6ab09a8b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-dumb-80x24.pty.log",
+      "bytes": 476,
+      "sha256": "d822f855e4d3d301be7cb3fd8c11073abc05e619753504164f5643c35675c412"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x24.png",
+      "bytes": 36976,
+      "sha256": "3d1e8a701dcbe73c21a56df62242ef4920cd02e98a1faf2922fe5a9eb12108b8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x24.pty.log",
+      "bytes": 851,
+      "sha256": "24cec1f394d7d107c30f3c426539e102f86517dbaeaed2d063762fcd8cdef921"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x40.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x40.png",
+      "bytes": 39184,
+      "sha256": "7333a8f72de3a9f4789b0408bf0f3a547024713a952dcb0accd353f29e55f0f2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-120x40.pty.log",
+      "bytes": 851,
+      "sha256": "24cec1f394d7d107c30f3c426539e102f86517dbaeaed2d063762fcd8cdef921"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x24.home.screen.screen.log",
+      "bytes": 789,
+      "sha256": "45d2e207163ec900a5831f1044b40af77722f681eacfa62b51f2c45292b77265"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x24.png",
+      "bytes": 30513,
+      "sha256": "420875c209e802e0c7e28cbf51be9af54fdb2887571b8ecdfd56aeb7084be928"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x24.pty.log",
+      "bytes": 801,
+      "sha256": "e65af0aacf7422aa42731cb90402d1451b17514e65d7ec476f6d822009b9de39"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x40.home.screen.screen.log",
+      "bytes": 789,
+      "sha256": "45d2e207163ec900a5831f1044b40af77722f681eacfa62b51f2c45292b77265"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x40.png",
+      "bytes": 32427,
+      "sha256": "f57c70366b750087f114b369d735ab3e44bc71856a53ec0f68ace45717f81ad4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-40x40.pty.log",
+      "bytes": 801,
+      "sha256": "e65af0aacf7422aa42731cb90402d1451b17514e65d7ec476f6d822009b9de39"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x24.png",
+      "bytes": 35990,
+      "sha256": "5e786b898d4715d1b5053cf6729f5547f80dd9c6246b29f9ea5fbaf3405feae4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x24.pty.log",
+      "bytes": 851,
+      "sha256": "24cec1f394d7d107c30f3c426539e102f86517dbaeaed2d063762fcd8cdef921"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x40.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x40.png",
+      "bytes": 38097,
+      "sha256": "d22fd27c30cb327f6f935b8820f449f31400a0d8c0108905989cdfd9209f6588"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-en-80x40.pty.log",
+      "bytes": 851,
+      "sha256": "24cec1f394d7d107c30f3c426539e102f86517dbaeaed2d063762fcd8cdef921"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x24.home.screen.screen.log",
+      "bytes": 1001,
+      "sha256": "783457e592c4cc62dfc1aed4de439cd1a271d002018e5a05e6b3cceea7b4e6df"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x24.png",
+      "bytes": 15513,
+      "sha256": "e6d2c495787f526156874924e7641936311051fdbcd46f6a024e52da4facbc59"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x24.pty.log",
+      "bytes": 1013,
+      "sha256": "d274e14f84ab6359e1e8601bbf7213199dca037531ea37eabdf91bd8e7f42592"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x40.home.screen.screen.log",
+      "bytes": 1001,
+      "sha256": "783457e592c4cc62dfc1aed4de439cd1a271d002018e5a05e6b3cceea7b4e6df"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x40.png",
+      "bytes": 17879,
+      "sha256": "a18399cc8d53ebc4afd1f434d0c840ef8b2c0d98fdfa3cbc678c79e1206c3d1a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-120x40.pty.log",
+      "bytes": 1013,
+      "sha256": "d274e14f84ab6359e1e8601bbf7213199dca037531ea37eabdf91bd8e7f42592"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x24.home.screen.screen.log",
+      "bytes": 951,
+      "sha256": "9579fd70a56ade45968bf967b375e464caa4f7b439d0cf45a18768322720d320"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x24.png",
+      "bytes": 12992,
+      "sha256": "905a50bf76ecb4640f274cf0c80c682b012a596ef22c3727a39d34181bcb0ae5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x24.pty.log",
+      "bytes": 963,
+      "sha256": "e349ac97d87e5559132bf087f5a4bb7c0b2cc44e390b8087cb3f8c12d5f83066"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x40.home.screen.screen.log",
+      "bytes": 951,
+      "sha256": "9579fd70a56ade45968bf967b375e464caa4f7b439d0cf45a18768322720d320"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x40.png",
+      "bytes": 14585,
+      "sha256": "02db3044d25c38d49d5eb3330e13b426e3b14de451d7e6ff61ea0c477a30fc44"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-40x40.pty.log",
+      "bytes": 963,
+      "sha256": "e349ac97d87e5559132bf087f5a4bb7c0b2cc44e390b8087cb3f8c12d5f83066"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x24.home.screen.screen.log",
+      "bytes": 1001,
+      "sha256": "783457e592c4cc62dfc1aed4de439cd1a271d002018e5a05e6b3cceea7b4e6df"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x24.png",
+      "bytes": 14706,
+      "sha256": "b5db7434df7f20b76b99a78b32fa276956d13724271dceb7cba7d3c58cbda21a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x24.pty.log",
+      "bytes": 1013,
+      "sha256": "d274e14f84ab6359e1e8601bbf7213199dca037531ea37eabdf91bd8e7f42592"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x40.home.screen.screen.log",
+      "bytes": 1001,
+      "sha256": "783457e592c4cc62dfc1aed4de439cd1a271d002018e5a05e6b3cceea7b4e6df"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x40.png",
+      "bytes": 16646,
+      "sha256": "adc1c49e396823c0e9dff65c84f6290a7b5e1766f8dda31d391c38326b785134"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fa-80x40.pty.log",
+      "bytes": 1013,
+      "sha256": "d274e14f84ab6359e1e8601bbf7213199dca037531ea37eabdf91bd8e7f42592"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x24.home.screen.screen.log",
+      "bytes": 892,
+      "sha256": "c6706c29126e76b94a14ef6b320c42d7d1a6cfe16232ed6f49160764d2886874"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x24.png",
+      "bytes": 38588,
+      "sha256": "dfc06687739834352c80c560970bec9fce0bb5bfe47cccf14a997f8ce1b199ef"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x24.pty.log",
+      "bytes": 904,
+      "sha256": "b2d15e600ae1f61d8a1a4aa1896903861c9e765de9adbc28fe792d02d4be558e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x40.home.screen.screen.log",
+      "bytes": 892,
+      "sha256": "c6706c29126e76b94a14ef6b320c42d7d1a6cfe16232ed6f49160764d2886874"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x40.png",
+      "bytes": 40849,
+      "sha256": "4491fbed4bf5f6fadf913bc8e3a549871131bebc7cb3eadf74d129c3131f8f43"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-120x40.pty.log",
+      "bytes": 904,
+      "sha256": "b2d15e600ae1f61d8a1a4aa1896903861c9e765de9adbc28fe792d02d4be558e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x24.home.screen.screen.log",
+      "bytes": 842,
+      "sha256": "7f33cf92b5162923f89958ca8b52e9f05deebaa1ec1f543f24bf45a5412f8057"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x24.png",
+      "bytes": 31540,
+      "sha256": "198781f372a6e4696e7144cabd60d869fd3d26e2e11baa607285675890880db6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x24.pty.log",
+      "bytes": 854,
+      "sha256": "6ba6d1801c5fe71c12ad13c7de4af368c5a6fcfe99e611058bec834261c96f9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x40.home.screen.screen.log",
+      "bytes": 842,
+      "sha256": "7f33cf92b5162923f89958ca8b52e9f05deebaa1ec1f543f24bf45a5412f8057"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x40.png",
+      "bytes": 33454,
+      "sha256": "8c7c452f636b71eb0ec896dde58576cd96baf9f05458c687695353e0d73cd528"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-40x40.pty.log",
+      "bytes": 854,
+      "sha256": "6ba6d1801c5fe71c12ad13c7de4af368c5a6fcfe99e611058bec834261c96f9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x24.home.screen.screen.log",
+      "bytes": 892,
+      "sha256": "c6706c29126e76b94a14ef6b320c42d7d1a6cfe16232ed6f49160764d2886874"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x24.png",
+      "bytes": 37558,
+      "sha256": "fb835a893abd4c6c27b01000dbae6ea6731667f30b7dd744f63226cf8429e320"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x24.pty.log",
+      "bytes": 904,
+      "sha256": "b2d15e600ae1f61d8a1a4aa1896903861c9e765de9adbc28fe792d02d4be558e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x40.home.screen.screen.log",
+      "bytes": 892,
+      "sha256": "c6706c29126e76b94a14ef6b320c42d7d1a6cfe16232ed6f49160764d2886874"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x40.png",
+      "bytes": 39372,
+      "sha256": "cfd0e8feaac4258a943f169ec2aba5e1947e3b85589c8a6ffdfca8ef9a9ee15b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-fr-80x40.pty.log",
+      "bytes": 904,
+      "sha256": "b2d15e600ae1f61d8a1a4aa1896903861c9e765de9adbc28fe792d02d4be558e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x24.home.screen.screen.log",
+      "bytes": 897,
+      "sha256": "c207699228f497056b132e48abe6f77ec7afca455b19445954fcf8a4f1b01d9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x24.png",
+      "bytes": 20571,
+      "sha256": "3bb58fea496fdf2bb53b13b55d20896216fc67a508b1ec69c454c5c1ff88bfbd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x24.pty.log",
+      "bytes": 909,
+      "sha256": "9b682bd1c5e1ae41b3cb2913c043c55c4d60417f50bb51ad6de394c1eefc1943"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x40.home.screen.screen.log",
+      "bytes": 897,
+      "sha256": "c207699228f497056b132e48abe6f77ec7afca455b19445954fcf8a4f1b01d9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x40.png",
+      "bytes": 22986,
+      "sha256": "c860e1aacc40974f900c44f3d51575f5bf8ada777683cfe3dcc3a969250fa40f"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-120x40.pty.log",
+      "bytes": 909,
+      "sha256": "9b682bd1c5e1ae41b3cb2913c043c55c4d60417f50bb51ad6de394c1eefc1943"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x24.home.screen.screen.log",
+      "bytes": 847,
+      "sha256": "9f208a7f6ce5f218ca5ea3e3aafd2092d783b261b44b0dd5ae647f7f2482be87"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x24.png",
+      "bytes": 16072,
+      "sha256": "f58ac4305da26d49ad5501b437595effef24beda8a33ff7395164809c4dfdf4c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x24.pty.log",
+      "bytes": 859,
+      "sha256": "f6bf75da2590b92c5a0449c0a7c3bd5a271ba73d125bac8b01a9726c9665ee9a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x40.home.screen.screen.log",
+      "bytes": 847,
+      "sha256": "9f208a7f6ce5f218ca5ea3e3aafd2092d783b261b44b0dd5ae647f7f2482be87"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x40.png",
+      "bytes": 17720,
+      "sha256": "5703c9ea981a500c2c76a7e7b1b0feb0f7dd904edd20bf36055612176a12ed23"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-40x40.pty.log",
+      "bytes": 859,
+      "sha256": "f6bf75da2590b92c5a0449c0a7c3bd5a271ba73d125bac8b01a9726c9665ee9a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x24.home.screen.screen.log",
+      "bytes": 897,
+      "sha256": "c207699228f497056b132e48abe6f77ec7afca455b19445954fcf8a4f1b01d9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x24.png",
+      "bytes": 19509,
+      "sha256": "46fbed7fcf4feeb35ed0569ee0e2cf7c3f3cd0ac600ab61beefcde7c464b2854"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x24.pty.log",
+      "bytes": 909,
+      "sha256": "9b682bd1c5e1ae41b3cb2913c043c55c4d60417f50bb51ad6de394c1eefc1943"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x40.home.screen.screen.log",
+      "bytes": 897,
+      "sha256": "c207699228f497056b132e48abe6f77ec7afca455b19445954fcf8a4f1b01d9e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x40.png",
+      "bytes": 21804,
+      "sha256": "afefed032a25af40be03be39a52debe9067d9d26290daf3415a4afe96465ceeb"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ko-80x40.pty.log",
+      "bytes": 909,
+      "sha256": "9b682bd1c5e1ae41b3cb2913c043c55c4d60417f50bb51ad6de394c1eefc1943"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-no-color-80x24.home.screen.screen.log",
+      "bytes": 468,
+      "sha256": "a427e9b5beb8b7af8fdb4a3f28113cfae0f65c90ecc331bfe370b0bc611acd92"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-no-color-80x24.png",
+      "bytes": 35211,
+      "sha256": "c87a0fe6645b104cffa5cfdf48a1929d3931e8a631f5ccaa64ba10ac6ab09a8b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-no-color-80x24.pty.log",
+      "bytes": 476,
+      "sha256": "d822f855e4d3d301be7cb3fd8c11073abc05e619753504164f5643c35675c412"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x24.home.screen.screen.log",
+      "bytes": 1102,
+      "sha256": "d5926fc93f6fdfc022a07c8eaa042acc09641153cfdc20e1041b9700ce6dcbbf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x24.png",
+      "bytes": 39202,
+      "sha256": "12462126ace8ee4e835d83fdab899f97c26734c40e8e2926043c0bceda86b7c9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x24.pty.log",
+      "bytes": 1114,
+      "sha256": "14aae6a32fda5ca8b579bb89c68476a4e85c9aa0e72a6aa7c45b89ca5c91645e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x40.home.screen.screen.log",
+      "bytes": 1102,
+      "sha256": "d5926fc93f6fdfc022a07c8eaa042acc09641153cfdc20e1041b9700ce6dcbbf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x40.png",
+      "bytes": 41478,
+      "sha256": "f0034b2b87690100c40a0cda6b585fc15d6113e65ab6667aeb5f3d9bcd4ed405"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-120x40.pty.log",
+      "bytes": 1114,
+      "sha256": "14aae6a32fda5ca8b579bb89c68476a4e85c9aa0e72a6aa7c45b89ca5c91645e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x24.home.screen.screen.log",
+      "bytes": 1052,
+      "sha256": "2fec662c45fa4ff7bc35199de81d9d136d46d795e936509cd79acc22d34c39d4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x24.png",
+      "bytes": 32319,
+      "sha256": "ac463d7576b1779c990de0fddb15a3a49b4eafc633824e95df2e81bdaf595ab9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x24.pty.log",
+      "bytes": 1064,
+      "sha256": "fd9cb7ee8bba016a31e1ee4134eab2a4097c7577fc6f3396a31fc577d3d55894"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x40.home.screen.screen.log",
+      "bytes": 1052,
+      "sha256": "2fec662c45fa4ff7bc35199de81d9d136d46d795e936509cd79acc22d34c39d4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x40.png",
+      "bytes": 34236,
+      "sha256": "886716ee3833307fff59c80924930de6ceadca9fbf376022df97fdacff8dc2c8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-40x40.pty.log",
+      "bytes": 1064,
+      "sha256": "fd9cb7ee8bba016a31e1ee4134eab2a4097c7577fc6f3396a31fc577d3d55894"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x24.home.screen.screen.log",
+      "bytes": 1102,
+      "sha256": "d5926fc93f6fdfc022a07c8eaa042acc09641153cfdc20e1041b9700ce6dcbbf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x24.png",
+      "bytes": 38013,
+      "sha256": "58db22bc45536c35241dfd5930907f6000295aacb5440de4ae3e0673be1955bf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x24.pty.log",
+      "bytes": 1114,
+      "sha256": "14aae6a32fda5ca8b579bb89c68476a4e85c9aa0e72a6aa7c45b89ca5c91645e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x40.home.screen.screen.log",
+      "bytes": 1102,
+      "sha256": "d5926fc93f6fdfc022a07c8eaa042acc09641153cfdc20e1041b9700ce6dcbbf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x40.png",
+      "bytes": 39789,
+      "sha256": "773ff10ed3890aa6006e6256c4352142ea05544a1bcc548fb40d13ff10f3979d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-ru-80x40.pty.log",
+      "bytes": 1114,
+      "sha256": "14aae6a32fda5ca8b579bb89c68476a4e85c9aa0e72a6aa7c45b89ca5c91645e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x24.home.screen.screen.log",
+      "bytes": 832,
+      "sha256": "0fb7d348c3add2d23a04d2ef229a0aaafd41023de913e9ec0b4f3c9a4e2148e7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x24.png",
+      "bytes": 41067,
+      "sha256": "48c9429b18d0d8e2948fc69e949f04f36b1153675c81667d22e882666c72e4d3"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x24.pty.log",
+      "bytes": 844,
+      "sha256": "9741c65d34d0f941b204c2e52603cdbebe10a99578504be9a5709bb948fea2d8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x40.home.screen.screen.log",
+      "bytes": 832,
+      "sha256": "0fb7d348c3add2d23a04d2ef229a0aaafd41023de913e9ec0b4f3c9a4e2148e7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x40.png",
+      "bytes": 43390,
+      "sha256": "62eb58c42634a2f58c6710e4ddd9c83c7819c0dcd618ab16c19f11e57337b792"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-120x40.pty.log",
+      "bytes": 844,
+      "sha256": "9741c65d34d0f941b204c2e52603cdbebe10a99578504be9a5709bb948fea2d8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x24.home.screen.screen.log",
+      "bytes": 764,
+      "sha256": "068b536a5cee48c7c02d0295c303637219d59c9013997929d05d9deedf35813c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x24.png",
+      "bytes": 37417,
+      "sha256": "63bc4b1cf813cf8946c47ac5cbbe9f3f190ba385bac9b6ae6a58d21874646a8c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x24.pty.log",
+      "bytes": 776,
+      "sha256": "ea8d919217ad017555e3fa610c36b14c71857b37d6720496ef98df87af7e5d14"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x40.home.screen.screen.log",
+      "bytes": 764,
+      "sha256": "068b536a5cee48c7c02d0295c303637219d59c9013997929d05d9deedf35813c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x40.png",
+      "bytes": 39222,
+      "sha256": "db2a42d7a33264a640c575c0ff72ed0882cd74855eedfec773ba977583090f7c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-40x40.pty.log",
+      "bytes": 776,
+      "sha256": "ea8d919217ad017555e3fa610c36b14c71857b37d6720496ef98df87af7e5d14"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x24.home.screen.screen.log",
+      "bytes": 832,
+      "sha256": "0fb7d348c3add2d23a04d2ef229a0aaafd41023de913e9ec0b4f3c9a4e2148e7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x24.png",
+      "bytes": 39422,
+      "sha256": "69edf90e1cea49e3b781670f96a4bc6ab0048948e2d8c41662a3a2ea05a9e92e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x24.pty.log",
+      "bytes": 844,
+      "sha256": "9741c65d34d0f941b204c2e52603cdbebe10a99578504be9a5709bb948fea2d8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x40.home.screen.screen.log",
+      "bytes": 832,
+      "sha256": "0fb7d348c3add2d23a04d2ef229a0aaafd41023de913e9ec0b4f3c9a4e2148e7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x40.png",
+      "bytes": 41230,
+      "sha256": "dc8935f5963c03b57f09e65f7d165cae6f963aac28f90ac05bb679784bb36de2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/home-zh-80x40.pty.log",
+      "bytes": 844,
+      "sha256": "9741c65d34d0f941b204c2e52603cdbebe10a99578504be9a5709bb948fea2d8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/maintenance-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/maintenance-en-80x24.maintenance.screen.screen.log",
+      "bytes": 762,
+      "sha256": "e0331cdaf973ad92f3086fc5646e491b11d2061ba629dae4b212fe3cec4ff388"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/maintenance-en-80x24.png",
+      "bytes": 34090,
+      "sha256": "b8b979851b788f9bc633df113cf28d9daba374253781ee9309d4acb28fe4981f"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/maintenance-en-80x24.pty.log",
+      "bytes": 2464,
+      "sha256": "84f4f740983dd4d48b2c773d0efe192036ce1fb122611a44eb86e57b0482b971"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/maintenance.png",
+      "bytes": 34104,
+      "sha256": "7c708bfacf528378f6ca0c163799aad7dcd142e34122a1fc95729b3bcc8d11e8"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/port-preview.png",
+      "bytes": 29443,
+      "sha256": "427f0f558201638d78b3b0a2d8e720c1051bc93a6a13adfe2f2bb832fa4e3df1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/public-port-preview-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/public-port-preview-en-80x24.png",
+      "bytes": 30901,
+      "sha256": "7ec8b76dbed152bf84efbc4e6ef1b0346838e1f589642929c199e4fd902ba26c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/public-port-preview-en-80x24.preview-confirm.screen.screen.log",
+      "bytes": 868,
+      "sha256": "84da7928d356186086a72b496564a792297a6e4ebff8b35b720a21a88aaf031d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/public-port-preview-en-80x24.pty.log",
+      "bytes": 3855,
+      "sha256": "34b1aa0a21250712559d3dfd7e7aacc6b75329849af96beb861429dd23601e89"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/real-docker-home-zh-80x24.pty.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/representative-contact-sheet.png",
+      "bytes": 329359,
+      "sha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-confirm-en-80x24.confirm.screen.screen.log",
+      "bytes": 770,
+      "sha256": "792684146fb357549841e3f32e9d3b52930e38aaaca3a66b86cd4aa37fc24252"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-confirm-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-confirm-en-80x24.png",
+      "bytes": 14064,
+      "sha256": "53610d5c4831ee4acf7f5bd3162b968b40a747ca3f39d872430c9e0d355db0fe"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-confirm-en-80x24.pty.log",
+      "bytes": 3659,
+      "sha256": "f4cf2be529ac51cca5aa128ded28fd0a65eca007b1d1c3104d42a840ba3a843a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-confirm-en-80x24.result.screen.screen.log",
+      "bytes": 201,
+      "sha256": "a1c2f0490a010eb03190dc10031aeef8796a3d7732ce2749b09fae1724456841"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-add-result-en-80x24.png",
+      "bytes": 14073,
+      "sha256": "31a761735ac37a0e36003fb85a6880e0a3449e6375b19478442f6f375284aab1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-confirm-en-80x24.confirm.screen.screen.log",
+      "bytes": 1176,
+      "sha256": "faecb7a59f2046295380781250a83de7bb02ac8b32285572c018694f335e1ea1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-confirm-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "f4ad12a2d7161dd06c407d11927b5896e5762a20522925b61f8b12879983dff7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-confirm-en-80x24.png",
+      "bytes": 14403,
+      "sha256": "04a365e0e303c01308b8cc9916100c1bd4ea9e0cccfac2461f21f6ef5f8edc00"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-confirm-en-80x24.pty.log",
+      "bytes": 4072,
+      "sha256": "857dc325cc1c6ffc7925b936b15be13550602ebe80a9a19a1cb40b684ff7f7ab"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-confirm-en-80x24.result.screen.screen.log",
+      "bytes": 204,
+      "sha256": "43f36e064700ba89f1f4a5820c2a971f9e9a17b2893627d08628ffb8383ac4ce"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/user-remove-result-en-80x24.png",
+      "bytes": 14412,
+      "sha256": "2ff7f6c649a54cdc2f814b579b650e5182da00528c5bd4b496ed14eff2c7986a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/users-en-80x24.home.screen.screen.log",
+      "bytes": 839,
+      "sha256": "e2e873fdd565e71a8987f91929001ebb3279ed678480addbbaca433ecf1fbc4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/users-en-80x24.png",
+      "bytes": 22969,
+      "sha256": "814091082b8629588c7ed1b5df6df0a0fffb6b5425f4c7b9ee9770ca24fffa29"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/users-en-80x24.pty.log",
+      "bytes": 3163,
+      "sha256": "74a8845319db474d640933b354c182945d40b8c2d7a19ad37a81b3b6553102e5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/users-en-80x24.users.screen.screen.log",
+      "bytes": 975,
+      "sha256": "84adce504d37aafca6de46002857bee8879de015f7422622854d427345427bcf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/screenshots/baseline/zh-home-80x24-terminal-emulator.png",
+      "bytes": 71508,
+      "sha256": "05ce7d291a937f0f78218754bb390397148c011c10b33f558b8e2e9c892539d9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/menu-coverage.json",
+      "bytes": 7264,
+      "sha256": "c31b1558be13d69264e2d00fa7cc3b810a2b660cea99697bc1aead0744e20f36"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/report.md",
+      "bytes": 6498,
+      "sha256": "47702240342f14cbdc3c3b1015d9300af099429ebcd82db27187bbe4c320c704"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/07-menu-audit.md",
+      "bytes": 10283,
+      "sha256": "bce09e2d9be61845dfeab0f6555f50e33f3e817230f52b4db4036f3c3c0a7d5c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/GOAL.md",
+      "bytes": 22947,
+      "sha256": "fa8a12efd48253d3fe00d40729e3c7022ceb8546319d413dc790299258d34d51"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/SCREEN_SPEC.md",
+      "bytes": 10385,
+      "sha256": "f134bbc43201dd1caf0385fb726be07ad78d5968d263aa7f60f795c820e45518"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/TASK_PACKAGE_README.md",
+      "bytes": 644,
+      "sha256": "f9c8551d567ea8c473b8bae756fd564c04237103841581a656c542e7cbecdba6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/design-preview.html",
+      "bytes": 20838,
+      "sha256": "d5923cd9c1d486f7927c7bda412a349bdcdeb42fecc4ba716a8b247f4461d935"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/i18n-audit.md",
+      "bytes": 7218,
+      "sha256": "d2373946e51bb0b7282de70eae38026fba5114c4d4b4fa67b01e19de937d67e5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/menu-probe.go",
+      "bytes": 1615,
+      "sha256": "d555fad314ced8dbd4cc0654cd6b7e3771ab11dc6952cee66044fbedc4df0950"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/menu-probe.log",
+      "bytes": 380,
+      "sha256": "66e1f450338c245b7d7c32a77daabc4633a95ebbddde93f08210e211c7f0182d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/previous-goal.md",
+      "bytes": 36119,
+      "sha256": "189c5f7ee2a6750eef95f305b9817603c3476c02df81c2081f85ad97cf257819"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/screens.json",
+      "bytes": 26522,
+      "sha256": "75bf161037f8e7143dd6386b8a6eef19a4b351cbb5813950ef2477991186a2c5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/tasks.md",
+      "bytes": 4592,
+      "sha256": "1103a5d2b900a9f6d8c17921b3ef8e2b98a1ba0e3ed88ad2fd20a6892f588f63"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/visual-review.md",
+      "bytes": 5559,
+      "sha256": "5c458605700a77fa2934b86f97919a66d539c597dfc588312a6081ae9257629b"
+    }
+  ]
+}

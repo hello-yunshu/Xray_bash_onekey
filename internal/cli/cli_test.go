@@ -548,4 +548,23 @@ func TestInteractiveMenuExitsOnEOF(t *testing.T) {
 	}
 }
 
+func TestJSONWithoutCommandNeverEntersInteractiveMenu(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--json"}, Options{
+		In:  strings.NewReader(""),
+		Out: &out,
+		Err: &errOut,
+		TTY: true,
+	})
+	if code != 2 {
+		t.Fatalf("Run() code = %d, want 2", code)
+	}
+	if out.Len() != 0 {
+		t.Fatalf("JSON without a command wrote human output to stdout: %q", out.String())
+	}
+	if errOut.Len() == 0 {
+		t.Fatal("JSON without a command did not explain the rejected invocation on stderr")
+	}
+}
+
 var _ io.Writer = (*bytes.Buffer)(nil)

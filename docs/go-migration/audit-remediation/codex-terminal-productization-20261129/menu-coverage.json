@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "candidateSha256": "e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b",
+  "overall": "NO_GO",
+  "sourceContract": "Codex Xray Go Goal 2026-11-29 / SCREEN_SPEC.md / screens.json",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "status": "PARTIAL",
+      "route": "home",
+      "core": "readMenuDailyData",
+      "evidence": [
+        "evidence/pty/candidate/home-zh-80x24.pty.log",
+        "evidence/pty/candidate/home-en-80x24.pty.log",
+        "evidence/pty/candidate/home-en-120x24.pty.log"
+      ],
+      "gap": "健康 Node 安装态真实显示并完成矩阵复采；缺首装/legacy/fault/relay和证书状态路线。"
+    },
+    {
+      "id": "home-narrow",
+      "status": "PARTIAL",
+      "route": "home",
+      "core": "readMenuDailyData",
+      "evidence": [
+        "evidence/pty/candidate/home-en-40x24.pty.log"
+      ],
+      "gap": "40列真实首屏已捕获；底部快捷操作占多行，仍待 QA 判定。"
+    },
+    {
+      "id": "home-new",
+      "status": "NOT_RUN",
+      "route": "home, D/M shortcuts",
+      "core": "doctor / bridge audit",
+      "evidence": [],
+      "gap": "没有安全完整安装入口契约与真实未安装态 PTY。"
+    },
+    {
+      "id": "home-legacy",
+      "status": "NOT_RUN",
+      "route": "maintenance legacy inspection",
+      "core": "legacybridge audit/status",
+      "evidence": [],
+      "gap": "未创建可信 Bash v3.3.6 旧版安装 fixture 与页面。"
+    },
+    {
+      "id": "home-fault",
+      "status": "NOT_RUN",
+      "route": "not implemented",
+      "core": "doctor / service status",
+      "evidence": [],
+      "gap": "故障状态主行动、错误摘要和结果路由尚未组合成页面。"
+    },
+    {
+      "id": "home-relay",
+      "status": "NOT_RUN",
+      "route": "not implemented",
+      "core": "relay metadata adapter",
+      "evidence": [],
+      "gap": "缺真实 relay topology fixture 与不适用状态首页。"
+    },
+    {
+      "id": "users",
+      "status": "PARTIAL",
+      "route": "2 → 1 List users",
+      "core": "Xray user/config read",
+      "evidence": [
+        "evidence/pty/candidate/users-en-80x24.pty.log"
+      ],
+      "gap": "凭据隐藏有效；当前列表页后回到追加式分类菜单，仍缺参考图 A/S/U/R 快捷操作区和列表内用户动作导航。"
+    },
+    {
+      "id": "add-user",
+      "status": "PARTIAL",
+      "route": "2 → 2 Add user",
+      "core": "Xray user add transaction",
+      "evidence": [
+        "evidence/pty/candidate/user-add-confirm-en-80x24.pty.log",
+        "evidence/pty/candidate/user-add-confirm-en-80x24.result.screen.screen.log"
+      ],
+      "gap": "真实提交、配置/服务验证与结果留存已测；结果屏仍只显示事务状态、目标和返回键，缺校验细节/可执行下一步。"
+    },
+    {
+      "id": "remove-preview",
+      "status": "PARTIAL",
+      "route": "2 → 3 Remove user",
+      "core": "Xray user remove transaction",
+      "evidence": [
+        "evidence/pty/candidate/user-remove-confirm-en-80x24.pty.log",
+        "evidence/pty/candidate/user-remove-confirm-en-80x24.result.screen.screen.log"
+      ],
+      "gap": "真实对象选择、目标/入站/影响、确认与结果留存已测；未验证过期快照或同名/多 inbound 矩阵。"
+    },
+    {
+      "id": "port-preview",
+      "status": "PARTIAL",
+      "route": "1 → public entry port",
+      "core": "xray config edit --public-port dry-run/apply",
+      "evidence": [
+        "evidence/pty/candidate/public-port-preview-en-80x24.pty.log"
+      ],
+      "gap": "预览/默认取消真实；无完整旧/新入口、Nginx、客户端和失败恢复数据面。"
+    },
+    {
+      "id": "result-ok",
+      "status": "PARTIAL",
+      "route": "user transaction result",
+      "core": "typed transaction report",
+      "evidence": [
+        "evidence/pty/candidate/user-add-confirm-en-80x24.result.screen.screen.log",
+        "evidence/pty/candidate/user-remove-confirm-en-80x24.result.screen.screen.log"
+      ],
+      "gap": "用户事务成功页真实呈现 COMMITTED、目标及显式返回；不是完整验收结果，未展示校验细节和下一步。"
+    },
+    {
+      "id": "result-error",
+      "status": "NOT_RUN",
+      "route": "not implemented as retained page",
+      "core": "transaction report / recovery",
+      "evidence": [],
+      "gap": "最终候选未实际触发菜单失败回滚并呈现验证恢复结果。"
+    },
+    {
+      "id": "result-partial",
+      "status": "NOT_RUN",
+      "route": "not implemented as retained page",
+      "core": "report state mapping",
+      "evidence": [],
+      "gap": "没有真实 partial/unverified 结果屏；端口 success 不能推出数据面可用。"
+    },
+    {
+      "id": "result-cancel",
+      "status": "PARTIAL",
+      "route": "shared default-no confirmation",
+      "core": "no dispatch on cancel",
+      "evidence": [
+        "evidence/pty/candidate/public-port-preview-en-80x24.pty.log"
+      ],
+      "gap": "端口默认取消路径真实；用户变更结果需显式返回。仍无专属取消结果页和逐字段取消/EOF/Ctrl-C 完整矩阵。"
+    },
+    {
+      "id": "maintenance",
+      "status": "PARTIAL",
+      "route": "6 Maintenance and updates",
+      "core": "update / backup / bridge / repair / uninstall",
+      "evidence": [
+        "evidence/pty/candidate/maintenance-en-80x24.pty.log"
+      ],
+      "gap": "菜单屏已捕获；各任务结果页/真实 check 与 apply 区别尚未覆盖。"
+    },
+    {
+      "id": "language",
+      "status": "NOT_RUN",
+      "route": "L Change language",
+      "core": "language show/set",
+      "evidence": [],
+      "gap": "六语首页已采集，语言选择列表和切换持久化页面未捕获。"
+    },
+    {
+      "id": "home-en",
+      "status": "PARTIAL",
+      "route": "home",
+      "core": "readMenuDailyData",
+      "evidence": [
+        "evidence/pty/candidate/home-en-80x24.pty.log",
+        "evidence/pty/candidate/home-en-120x24.pty.log"
+      ],
+      "gap": "当前候选6×3×2首页矩阵已真实复采；120列分割线实测80显示列。没有历史 Bash 同条件逐任务对照。"
+    },
+    {
+      "id": "home-ascii",
+      "status": "PARTIAL",
+      "route": "home IDLELEO_ASCII=1",
+      "core": "same live data / ASCII presentation",
+      "evidence": [
+        "evidence/pty/candidate/home-ascii-40x24.pty.log"
+      ],
+      "gap": "ASCII 与英文回退在真实 PTY；非 UTF-8 locale、Windows/RTL shaping 未测。"
+    }
+  ],
+  "businessEvidence": [
+    {
+      "name": "Phase 02 real Docker/Xray/Nginx/systemd",
+      "status": "PASS",
+      "evidence": "evidence/business/phase02-divider-fix-real-docker.log",
+      "result": "Latest source binary after display-column fix: 42 passed, 0 failed; Reality client fetched HTTP through SOCKS; managed user transactions; Xray -test; real Nginx HTTPS/2 GeoData origin."
+    },
+    {
+      "name": "Phase 04 certificate fixture",
+      "status": "FAIL_OPEN",
+      "evidence": "evidence/business/phase04-summary-known-failure.md",
+      "result": "1 failure: missing cert domain fixture expected degraded while product returned failed with remediation; not relabeled."
+    }
+  ]
+}

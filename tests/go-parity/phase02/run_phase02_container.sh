@@ -32,6 +32,11 @@ echo "image-id: $IMAGE_ID"
 echo "xray-bin: $XRAY_BIN arch=$ARCH sha256=$(host_sha256 "$XRAY_BIN")"
 
 echo "== building linux/$ARCH idleleo =="
+mkdir -p "$(dirname "$BIN_OUT")"
+if [[ -d "$BIN_OUT" ]]; then
+    echo "binary output path is a directory: $BIN_OUT" >&2
+    exit 2
+fi
 (cd "$ROOT" && GOOS=linux GOARCH="$ARCH" "$GO" build -o "$BIN_OUT" ./cmd/idleleo)
 
 cleanup() {
@@ -111,7 +116,11 @@ fi
 
 echo "== running Phase 02 E2E =="
 set +e
-docker exec -e GEO_ORIGIN_BYTES="$ORIGIN_SIZE" "$NAME" bash /phase02/run_phase02.sh
+docker exec \
+    -e GEO_ORIGIN_BYTES="$ORIGIN_SIZE" \
+    -e IDLELEO_E2E_MENU_HOLD="${IDLELEO_E2E_MENU_HOLD:-0}" \
+    -e IDLELEO_E2E_MENU_HOLD_SECONDS="${IDLELEO_E2E_MENU_HOLD_SECONDS:-300}" \
+    "$NAME" bash /phase02/run_phase02.sh
 rc=$?
 set -e
 echo "phase02-exit=$rc"

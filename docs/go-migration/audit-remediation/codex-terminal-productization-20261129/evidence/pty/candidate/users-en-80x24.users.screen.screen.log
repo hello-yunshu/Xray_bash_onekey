@@ -1,0 +1,19 @@
+1
+[1;36mUsers[0m
+
+[48;5;238;37m  Credentials and connection links are hidden in this list.  [0m
+[48;5;238;37m  Users: 1  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  me@hey.run · Primary  [0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[1;36mMenu › Users[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  List users[0m
+[1m2  Add a user…[0m
+[1m3  Remove a user…[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action

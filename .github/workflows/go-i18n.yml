@@ -15,6 +15,9 @@ on:
       - 'i18n/glossary/**'
       - 'i18n/overrides/go/**'
       - 'i18n/tests/test_translate_go.py'
+      - 'i18n/tests/test_go_i18n_workflow.py'
+      - 'i18n/tools/check_go_i18n_workflow.py'
+      - 'i18n/tools/requirements-go-translation.txt'
       - '.github/workflows/go-i18n.yml'
   workflow_dispatch:
 
@@ -34,8 +37,6 @@ jobs:
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
         with:
           python-version: '3.12'
-      - name: Install translation dependencies
-        run: python -m pip install --disable-pip-version-check deep-translator openai
       - name: Validate Go catalog and existing translation tooling
         run: |
           python -m unittest discover -s i18n/tests -p 'test_*.py'
@@ -43,7 +44,8 @@ jobs:
           go test ./internal/i18n ./internal/cli
 
   generate-review-artifact:
-    if: github.event_name == 'workflow_dispatch'
+    # Provider credentials may only be used by code on a reviewed branch/ruleset.
+    if: github.event_name == 'workflow_dispatch' && github.ref_protected == true
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -57,8 +59,8 @@ jobs:
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
         with:
           python-version: '3.12'
-      - name: Install translation dependencies
-        run: python -m pip install --disable-pip-version-check deep-translator openai
+      - name: Install pinned translation dependencies
+        run: python -m pip install --disable-pip-version-check -r i18n/tools/requirements-go-translation.txt
       - name: Compute translation cache key
         id: cache-key
         run: |

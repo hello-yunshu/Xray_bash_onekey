@@ -19,6 +19,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
@@ -582,10 +583,21 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 		}
 		hot := hasFlag(rest, "--experimental-hot")
 		service := flagValue(rest, "--service")
-		if paths.Root == "/" && service == "" && !hot {
+		managedSystemd := hasFlag(rest, "--managed-systemd")
+		if managedSystemd && (service != "" || hot || paths.Root != "/") {
+			return fail(opts, cfg, &change.UsageError{Msg: "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot"})
+		}
+		if paths.Root == "/" && service == "" && !hot && !managedSystemd {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: "real-root changes require --service, or --experimental-hot for a running API",
+				Msg: "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
 			})
+		}
+		var managedService runtime.SystemdXrayService
+		if managedSystemd {
+			managedService = runtime.NewSystemdXrayService()
+			if err := managedService.RequireActive(ctx); err != nil {
+				return fail(opts, cfg, err)
+			}
 		}
 		if hot {
 			// Serialize hot operations so config order and runtime order cannot
@@ -675,8 +687,13 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				view = xraycfg.UserView{UUID: ident, Email: ident}
 			}
 		} else {
-			entry, view, err = a.ChangeUser(ctx, flagValue(rest, "--path"), inbound, action == "add", ident, spec,
-				validator, changeService, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+			if managedSystemd {
+				entry, view, err = a.ChangeUserWithService(ctx, flagValue(rest, "--path"), inbound, action == "add", ident, spec,
+					validator, managedService, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+			} else {
+				entry, view, err = a.ChangeUser(ctx, flagValue(rest, "--path"), inbound, action == "add", ident, spec,
+					validator, changeService, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+			}
 			if err != nil {
 				if cfg.json {
 					_ = writeJSONNoExit(opts.Out, entry)

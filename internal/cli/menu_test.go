@@ -44,7 +44,7 @@ func TestMenuNavigationTerminatesPromptWithoutTerminalEcho(t *testing.T) {
 		In: strings.NewReader("4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
-		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
 	if !strings.Contains(out.String(), "Choose an action › \nMenu › Certificates") {
 		t.Fatalf("page heading was not separated from the input prompt: %q", out.String())
@@ -86,17 +86,19 @@ func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
 		var out, errOut bytes.Buffer
 		root := t.TempDir()
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("6\n6\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("m\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 {
 			t.Fatalf("%s migration audit menu exit=%d stderr=%q", language, code, errOut.String())
 		}
 		normalized := strings.Join(strings.Fields(out.String()), " ")
-		recommendation := strings.Join(strings.Fields(i18n.T(language, "menu.recommend.uninstalled")), " ")
-		if !strings.Contains(normalized, recommendation) {
-			t.Errorf("%s uninstalled home omitted its next-step recommendation: %q", language, out.String())
+		for _, key := range []string{"menu.home.doctor", "menu.home.migrationAudit"} {
+			shortcut := strings.Join(strings.Fields(i18n.T(language, key)), " ")
+			if !strings.Contains(normalized, shortcut) {
+				t.Errorf("%s uninstalled home omitted safe next-step %q: %q", language, key, out.String())
+			}
 		}
-		auditAction := strings.Join(strings.Fields(i18n.T(language, "menu.action.migrationAudit")), " ")
+		auditAction := strings.Join(strings.Fields(i18n.T(language, "menu.home.migrationAudit")), " ")
 		if !strings.Contains(normalized, auditAction) || !strings.Contains(normalized, "verdict:") {
 			t.Errorf("%s did not reach the real read-only legacy audit: %q", language, out.String())
 		}
@@ -383,96 +385,71 @@ func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T)
 	}
 }
 
-func TestMenuPortChangeIsLocalizedAndDefaultNo(t *testing.T) {
-	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
-		t.Run(language, func(t *testing.T) {
-			root := fixture(t)
-			markSandbox(t, root)
-			configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
-			before, err := os.ReadFile(configPath)
-			if err != nil {
-				t.Fatal(err)
-			}
-			var out, errOut bytes.Buffer
-			input := "1\n4\n\n2443\n/usr/bin/true\n0\n0\n"
-			code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-				In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
-			})
-			if code != 0 {
-				t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
-			}
-			if !strings.Contains(out.String(), "2443") {
-				t.Fatalf("impact prompt omitted requested port: %q", out.String())
-			}
-			if !strings.Contains(out.String(), i18n.T(language, "menu.confirm.defaultNo")) {
-				t.Fatalf("missing default-No guard: %q", out.String())
-			}
-			after, err := os.ReadFile(configPath)
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(before, after) {
-				t.Fatal("default-No changed the config")
-			}
-			if errOut.Len() != 0 {
-				t.Fatalf("unexpected stderr: %q", errOut.String())
+func TestMenuExposesPublicEntryPortWithoutInboundPortShortcut(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+		]},"streamSettings":{"network":"xhttp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.action.publicPort")) {
+		t.Fatalf("public-entry-port action missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.action.changePort")) {
+		t.Fatalf("advanced Xray inbound-port operation is exposed as a normal menu action: %q", out.String())
+	}
+}
+
+func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity(t *testing.T) {
+	for _, tc := range []struct {
+		state string
+		want  string
+	}{
+		{state: "NO_CHANGE", want: "Public-port transaction state: NO_CHANGE"},
+		{state: "FAILED", want: "Public-port transaction state: FAILED"},
+		{state: "ROLLED_BACK", want: "Public-port transaction state: ROLLED_BACK"},
+		{state: "COMMITTED", want: i18n.T("en", "menu.publicPort.result.unverified")},
+	} {
+		var out bytes.Buffer
+		menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "9443", tc.state)
+		if strings.Contains(out.String(), "%s") || !strings.Contains(out.String(), tc.want) {
+			t.Errorf("state %q rendered incorrectly, want %q and no format tokens: %q", tc.state, tc.want, out.String())
+		}
+	}
+}
+
+func TestPublicPortApplyStateUsesChangedFieldsWhenNoChangesFlagIsSet(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		report string
+		want   string
+	}{
+		{name: "public entry changed", report: `{"dryRun":false,"noChanges":true,"changed":["public-port"]}`, want: "COMMITTED"},
+		{name: "actual no-op", report: `{"dryRun":false,"noChanges":true,"changed":[]}`, want: "NO_CHANGE"},
+		{name: "config committed", report: `{"dryRun":false,"noChanges":false,"changed":["config"],"newSha256":"abc"}`, want: "COMMITTED"},
+		{name: "dry run is not committed", report: `{"dryRun":true,"noChanges":false,"changed":["public-port"]}`, want: "UNKNOWN"},
+		{name: "invalid report", report: `{`, want: "UNKNOWN"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := menuPublicPortApplyState([]byte(tc.report)); got != tc.want {
+				t.Fatalf("menuPublicPortApplyState(%s)=%q, want %q", tc.report, got, tc.want)
 			}
 		})
 	}
 }
 
-func TestMenuPortChangeCallsSharedTransactionAfterConfirmation(t *testing.T) {
-	root := fixture(t)
-	markSandbox(t, root)
-	var out, errOut bytes.Buffer
-	input := "1\n4\n\n2443\n/usr/bin/true\n1\n0\n"
-	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
-	})
-	if code != 0 {
-		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
-	}
-	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
-	view, err := store.LoadConfig(configPath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if view.Inbounds[0].Port != "2443" {
-		t.Fatalf("port=%q, want 2443", view.Inbounds[0].Port)
-	}
-	if !strings.Contains(out.String(), "COMMITTED:") {
-		t.Fatalf("shared transaction result missing: %q", out.String())
-	}
-	if errOut.Len() != 0 {
-		t.Fatalf("unexpected stderr: %q", errOut.String())
-	}
-}
-
-func TestMenuPortChangeRejectsInvalidPortWithoutMutation(t *testing.T) {
-	root := fixture(t)
-	markSandbox(t, root)
-	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
-	before, err := os.ReadFile(configPath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var out, errOut bytes.Buffer
-	input := "1\n4\n\n70000\n0\n0\n"
-	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
-	})
-	if code != 0 {
-		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
-	}
-	if !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
-		t.Fatalf("invalid port did not show localized input error: %q", errOut.String())
-	}
-	after, err := os.ReadFile(configPath)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !bytes.Equal(before, after) {
-		t.Fatal("invalid port changed the runtime config")
+func TestUserMutationResultRendersTargetWithoutFormatArtifacts(t *testing.T) {
+	var out bytes.Buffer
+	menuRenderUserMutationResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "menu.action.addUser", "COMMITTED", "menu-qual@idleleo")
+	rendered := out.String()
+	if strings.Contains(rendered, "%!(EXTRA") || !strings.Contains(rendered, "Target: menu-qual@idleleo") || !strings.Contains(rendered, i18n.T("en", "menu.result.return")) {
+		t.Fatalf("user result target rendered incorrectly: %q", rendered)
 	}
 }
 
@@ -573,15 +550,125 @@ func TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot(t *testing.T
 		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
-		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	for _, want := range []string{"Role: node", "Transport: tcp"} {
+	for _, want := range []string{"Role: " + i18n.T("en", "menu.role.node"), "Transport: tcp"} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("menu omitted metadata backed value %q: %s", want, out.String())
 		}
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("read-only home menu changed sandbox files")
+	}
+}
+
+func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}},
+			{"tag":"second","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"ws","security":"none"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	for _, want := range []string{"Select an inbound", "bob", i18n.T("en", "menu.users.hiddenCredentials")} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("user list omitted %q: %s", want, out.String())
+		}
+	}
+	for _, secret := range []string{"11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"} {
+		if strings.Contains(out.String(), secret) {
+			t.Fatalf("menu leaked a UUID: %s", out.String())
+		}
+	}
+}
+
+func TestMenuAddUserUsesDefaultUUIDAndCancelStopsBeforeWrite(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"existing"}
+		]},"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	before := snapshot(t, root)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n2\nalice@example.test\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.cancelled")) {
+		t.Fatalf("cancel feedback missing: %s", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.prompt.uuidOptional")) || strings.Contains(out.String(), "Validator") {
+		t.Fatalf("ordinary add flow exposed advanced UUID or validator input: %s", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("default-no add confirmation changed sandbox files")
+	}
+}
+
+func TestMenuUserAddRendersTransactionWithoutCredentials(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"existing"}
+		]},"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	markSandbox(t, root)
+	validator := filepath.Join(root, "usr/local/bin/xray")
+	if err := os.MkdirAll(filepath.Dir(validator), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(validator, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In:  strings.NewReader("2\n2\nnew-user\n1\n0\n0\n"),
+		Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), "new-user") || !strings.Contains(out.String(), "COMMITTED") {
+		t.Fatalf("safe transaction summary missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.prompt.uuidOptional")) || strings.Contains(out.String(), "Validator") {
+		t.Fatalf("ordinary add flow exposed advanced UUID or validator input: %q", out.String())
+	}
+	for _, secret := range []string{"11111111-1111-4111-8111-111111111111"} {
+		if strings.Contains(out.String(), secret) {
+			t.Fatalf("menu mutation leaked a UUID: %q", out.String())
+		}
+	}
+}
+
+func TestMenuASCIIUsesEphemeralEnglishAndPlainOutput(t *testing.T) {
+	root := t.TempDir()
+	before := snapshot(t, root)
+	t.Setenv("IDLELEO_ASCII", "1")
+	t.Setenv("NO_COLOR", "1")
+	t.Setenv("TERM", "dumb")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "zh"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(out.String(), string(rune(27))+"[") || !strings.Contains(out.String(), "Choose an action >") {
+		t.Fatalf("ASCII override is not plain English output: %q", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("temporary ASCII language changed persistent state")
 	}
 }
 

@@ -111,11 +111,16 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		fmt.Fprint(opts.Err, notice)
 	}
 	if cmd == "" {
-		if opts.TTY {
+		if opts.TTY && !cfg.json {
 			return menu(ctx, opts, cfg)
 		}
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "no_tty"))
-		printHelp(opts, cfg.lang)
+		// JSON is an explicit machine-output request. With no command there is
+		// no JSON report to produce, so reject it on stderr without leaking a
+		// human menu/help page to stdout or waiting for terminal input.
+		if !cfg.json {
+			printHelp(opts, cfg.lang)
+		}
 		return 2
 	}
 	// Subcommand help must never fall through to command execution; without

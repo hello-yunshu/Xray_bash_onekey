@@ -215,6 +215,17 @@ func (a *App) ChangePort(ctx context.Context, override string, inbound, port int
 // transaction as ChangePort. The gate and the metadata drift check are
 // identical.
 func (a *App) ChangeUser(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
+	return a.changeUser(ctx, override, inbound, add, ident, spec, validatorPath,
+		runtime.CommandService{Path: servicePath}, fault, containerAck)
+}
+
+// ChangeUserWithService exposes the same guarded user transaction to trusted
+// in-process service adapters such as the fixed Xray systemd menu adapter.
+func (a *App) ChangeUserWithService(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
+	return a.changeUser(ctx, override, inbound, add, ident, spec, validatorPath, service, fault, containerAck)
+}
+
+func (a *App) changeUser(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
 	if err := a.beginSystemChange(fault, containerAck); err != nil {
 		return change.Entry{}, xraycfg.UserView{}, err
 	}
@@ -251,7 +262,7 @@ func (a *App) ChangeUser(ctx context.Context, override string, inbound int, add 
 		Target:    path,
 		Mutate:    mutate,
 		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
-		Service:   runtime.CommandService{Path: servicePath},
+		Service:   service,
 		Journal:   change.Journal{Path: a.Paths.JournalFile()},
 		LockPath:  a.Paths.LockFile(),
 		Fault:     fault,

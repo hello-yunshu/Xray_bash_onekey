@@ -1,0 +1,337 @@
+test_all_caps_nginx_is_always_rejected (test_glossary.NginxForbiddenRuleTest.test_all_caps_nginx_is_always_rejected) ... ok
+test_brand_source_accepts_brand_target (test_glossary.NginxForbiddenRuleTest.test_brand_source_accepts_brand_target) ... ok
+test_brand_source_rejects_lowercase_target (test_glossary.NginxForbiddenRuleTest.test_brand_source_rejects_lowercase_target) ... ok
+test_lowercase_command_name_is_allowed (test_glossary.NginxForbiddenRuleTest.test_lowercase_command_name_is_allowed) ... ok
+test_lowercase_english_only_is_not_the_mode_name (test_glossary.NginxForbiddenRuleTest.test_lowercase_english_only_is_not_the_mode_name) ... ok
+test_lowercase_only_does_not_satisfy_the_mode_name (test_glossary.NginxForbiddenRuleTest.test_lowercase_only_does_not_satisfy_the_mode_name) ... ok
+test_russian_genitive_inflection_is_allowed (test_glossary.NginxForbiddenRuleTest.test_russian_genitive_inflection_is_allowed) ... ok
+test_provider_secret_in_read_only_job_is_rejected (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_provider_secret_in_read_only_job_is_rejected) ... ok
+test_repository_workflow_has_protected_secret_boundary (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_repository_workflow_has_protected_secret_boundary) ... ok
+test_unprotected_dispatch_ref_is_rejected (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_unprotected_dispatch_ref_is_rejected) ... ok
+test_catalog_loader_enforces_unique_keys_and_canonical_manifest (test_translate_go.GoCatalogGeneratorTest.test_catalog_loader_enforces_unique_keys_and_canonical_manifest) ... ok
+test_catalog_loader_rejects_unknown_locale_and_wrong_english_source (test_translate_go.GoCatalogGeneratorTest.test_catalog_loader_rejects_unknown_locale_and_wrong_english_source) ... ok
+test_catalog_write_is_atomic_json (test_translate_go.GoCatalogGeneratorTest.test_catalog_write_is_atomic_json) ... ok
+test_check_mode_rejects_missing_translation_without_mutating_input (test_translate_go.GoCatalogGeneratorTest.test_check_mode_rejects_missing_translation_without_mutating_input) ... ok
+test_context_change_invalidates_cache_key (test_translate_go.GoCatalogGeneratorTest.test_context_change_invalidates_cache_key) ... ERROR
+test_context_change_keeps_manual_override_and_requires_review (test_translate_go.GoCatalogGeneratorTest.test_context_change_keeps_manual_override_and_requires_review) ... ERROR
+test_force_refresh_downgrades_previously_accepted_translations (test_translate_go.GoCatalogGeneratorTest.test_force_refresh_downgrades_previously_accepted_translations) ... ERROR
+test_format_and_protected_tokens_are_enforced (test_translate_go.GoCatalogGeneratorTest.test_format_and_protected_tokens_are_enforced) ... ERROR
+test_generation_translates_all_locales_and_updates_cache_in_memory (test_translate_go.GoCatalogGeneratorTest.test_generation_translates_all_locales_and_updates_cache_in_memory) ... ERROR
+test_human_override_precedes_cache_and_provider (test_translate_go.GoCatalogGeneratorTest.test_human_override_precedes_cache_and_provider) ... ERROR
+test_owner_accepted_catalog_entry_is_valid_and_not_refreshed (test_translate_go.GoCatalogGeneratorTest.test_owner_accepted_catalog_entry_is_valid_and_not_refreshed) ... ERROR
+test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked (test_translate_go.GoCatalogGeneratorTest.test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked) ... ERROR
+test_provider_partial_failure_does_not_write_catalog_or_cache (test_translate_go.GoCatalogGeneratorTest.test_provider_partial_failure_does_not_write_catalog_or_cache) ... Go catalog error: test.message/zh: Go toolchain is required to verify fmt output
+ok
+test_refresh_unreviewed_retranslates_only_unreviewed_entries (test_translate_go.GoCatalogGeneratorTest.test_refresh_unreviewed_retranslates_only_unreviewed_entries) ... ERROR
+test_refresh_unreviewed_reuses_cache_and_preserves_review_status (test_translate_go.GoCatalogGeneratorTest.test_refresh_unreviewed_reuses_cache_and_preserves_review_status) ... ERROR
+test_source_change_retranslates_every_stale_locale (test_translate_go.GoCatalogGeneratorTest.test_source_change_retranslates_every_stale_locale) ... ERROR
+test_translation_cache_is_reused_without_provider_calls (test_translate_go.GoCatalogGeneratorTest.test_translation_cache_is_reused_without_provider_calls) ... ERROR
+test_default_accept_rule_allows_chinese_only_for_chinese_target (test_translation_backend.TranslationBackendSourceTargetTest.test_default_accept_rule_allows_chinese_only_for_chinese_target) ... ok
+test_english_source_protects_technical_terms_not_regular_prose (test_translation_backend.TranslationBackendSourceTargetTest.test_english_source_protects_technical_terms_not_regular_prose) ... ok
+test_english_technical_token_needs_no_provider_call (test_translation_backend.TranslationBackendSourceTargetTest.test_english_technical_token_needs_no_provider_call) ... ok
+test_google_maps_chinese_target_to_deep_translator_locale (test_translation_backend.TranslationBackendSourceTargetTest.test_google_maps_chinese_target_to_deep_translator_locale) ... ok
+test_qwen_accepts_chinese_as_the_requested_target_language (test_translation_backend.TranslationBackendSourceTargetTest.test_qwen_accepts_chinese_as_the_requested_target_language) ... ok
+test_qwen_residual_lookup_uses_chinese_as_its_source_language (test_translation_backend.TranslationBackendSourceTargetTest.test_qwen_residual_lookup_uses_chinese_as_its_source_language) ... Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+ok
+
+======================================================================
+ERROR: test_context_change_invalidates_cache_key (test_translate_go.GoCatalogGeneratorTest.test_context_change_invalidates_cache_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 124, in test_context_change_invalidates_cache_key
+    translate_go.process(doc, cache_dir=tempfile.mkdtemp())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_context_change_keeps_manual_override_and_requires_review (test_translate_go.GoCatalogGeneratorTest.test_context_change_keeps_manual_override_and_requires_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 409, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 104, in test_context_change_keeps_manual_override_and_requires_review
+    translate_go.process(doc, cache_dir=tempfile.mkdtemp())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 411, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_force_refresh_downgrades_previously_accepted_translations (test_translate_go.GoCatalogGeneratorTest.test_force_refresh_downgrades_previously_accepted_translations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 116, in test_force_refresh_downgrades_previously_accepted_translations
+    translate_go.process(doc, force=True, cache_dir=tempfile.mkdtemp())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_format_and_protected_tokens_are_enforced (test_translate_go.GoCatalogGeneratorTest.test_format_and_protected_tokens_are_enforced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 35, in test_format_and_protected_tokens_are_enforced
+    translate_go.validate_translation("Xray port %d", "Xray port %d", "fr")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_generation_translates_all_locales_and_updates_cache_in_memory (test_translate_go.GoCatalogGeneratorTest.test_generation_translates_all_locales_and_updates_cache_in_memory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 68, in test_generation_translates_all_locales_and_updates_cache_in_memory
+    caches = translate_go.process(doc, cache_dir=cache_dir)
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_human_override_precedes_cache_and_provider (test_translate_go.GoCatalogGeneratorTest.test_human_override_precedes_cache_and_provider)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 409, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 152, in test_human_override_precedes_cache_and_provider
+    translate_go.process(doc, cache_dir=folder)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 411, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_owner_accepted_catalog_entry_is_valid_and_not_refreshed (test_translate_go.GoCatalogGeneratorTest.test_owner_accepted_catalog_entry_is_valid_and_not_refreshed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 390, in process
+    validate_translation(source, existing, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 229, in test_owner_accepted_catalog_entry_is_valid_and_not_refreshed
+    translate_go.process(doc, refresh_unreviewed=True, cache_dir=tempfile.mkdtemp())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 392, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked (test_translate_go.GoCatalogGeneratorTest.test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 60, in test_provider_boundary_newlines_are_restored_but_interior_breaks_are_checked
+    translate_go.validate_translation(source, translated, "zh")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_refresh_unreviewed_retranslates_only_unreviewed_entries (test_translate_go.GoCatalogGeneratorTest.test_refresh_unreviewed_retranslates_only_unreviewed_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 177, in test_refresh_unreviewed_retranslates_only_unreviewed_entries
+    translate_go.process(
+    ~~~~~~~~~~~~~~~~~~~~^
+        doc,
+        ^^^^
+        refresh_unreviewed=True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+        cache_dir=tempfile.mkdtemp(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_refresh_unreviewed_reuses_cache_and_preserves_review_status (test_translate_go.GoCatalogGeneratorTest.test_refresh_unreviewed_reuses_cache_and_preserves_review_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 199, in test_refresh_unreviewed_reuses_cache_and_preserves_review_status
+    caches = translate_go.process(first, refresh_unreviewed=True, cache_dir=cache_dir)
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_source_change_retranslates_every_stale_locale (test_translate_go.GoCatalogGeneratorTest.test_source_change_retranslates_every_stale_locale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 90, in test_source_change_retranslates_every_stale_locale
+    translate_go.process(doc, cache_dir=tempfile.mkdtemp())
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+======================================================================
+ERROR: test_translation_cache_is_reused_without_provider_calls (test_translate_go.GoCatalogGeneratorTest.test_translation_cache_is_reused_without_provider_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 421, in process
+    validate_translation(source, translated, lang)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 251, in validate_translation
+    _go_fmt_output_is_valid(source, translated, format_signature(source))
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 197, in _go_fmt_output_is_valid
+    process = _format_helper()
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 177, in _format_helper
+    raise TranslationError("Go toolchain is required to verify fmt output")
+translation_backend.TranslationError: Go toolchain is required to verify fmt output
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<repo>/i18n/tests/test_translate_go.py", line 131, in test_translation_cache_is_reused_without_provider_calls
+    caches = translate_go.process(first, cache_dir=cache_dir)
+  File "<repo>/i18n/tests/../tools/translate_go.py", line 423, in process
+    raise TranslationError(f"{key}/{lang}: {exc}") from exc
+translation_backend.TranslationError: test.message/zh: Go toolchain is required to verify fmt output
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.017s
+
+FAILED (errors=12)

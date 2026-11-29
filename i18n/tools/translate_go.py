@@ -361,6 +361,7 @@ def atomic_json(path, value):
 
 def process(doc, *, check_only=False, force=False, refresh_unreviewed=False, cache_dir=CACHE_DIR):
     pending_caches = {}
+    changed_by_generation = set()
     stale_by_key = {
         key: entry.get("sourceHash") != source_digest(entry.get("source", ""), entry.get("context", ""))
         for key, entry in doc["messages"].items()
@@ -422,8 +423,14 @@ def process(doc, *, check_only=False, force=False, refresh_unreviewed=False, cac
                     raise TranslationError(f"{key}/{lang}: {exc}") from exc
                 cache[cache_key] = translated
             translations[lang] = translated
+            changed_by_generation.add(key)
     # Update source hashes only after every locale has passed its gates.
-    for entry in doc["messages"].values():
+    for key, entry in doc["messages"].items():
+        # Generated text is a candidate regardless of whether it came from an
+        # override, cache, provider, source change, or explicit refresh. None
+        # of these mechanisms constitute owner approval.
+        if key in changed_by_generation:
+            entry["reviewStatus"] = "unreviewed"
         entry["sourceHash"] = source_digest(entry["source"], entry["context"])
     return pending_caches
 
