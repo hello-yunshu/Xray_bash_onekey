@@ -143,3 +143,12 @@
 - 修复仅限 `internal/cli/menu_terminal.go`、`internal/cli/menu.go`、`internal/cli/menu_terminal_test.go`；未动业务屏。
 - 验证：build/vet/全量 go test PASS；PTY 14 段（六语 40 首页、en/zh 80、ru 120、ru 维护 40、3 个 ASCII 页）；宽度全部 ≤ 上限，ASCII 页无非 ASCII；en 80 字节哈希与上一轮一致。
 - 证据：`evidence/pty/candidate-20261130-9dbb1040/`（含 measure.py）。18 屏与 NO_GO 不变。
+
+## 2026-11-30 Docker 真实屏幕覆盖轮（候选 b23410e0）
+
+- 环境：`ubuntu:24.04` systemd 容器（`--privileged --cgroupns=host`），Xray 26.11.9，nginx 1.24.0；容器内 `/bin/idleleo` SHA 每轮启动时与主机核对为 `b23410e0…`。
+- 源码改动仅 `internal/cli/menu.go`：备份创建/恢复在真实 root 且 InContainer 时补 `--container`。修复前容器内备份返回 exit 2，修复后生成真实归档。
+- 验证：gofmt 干净；golang:1.27.4-bookworm 内 `go vet ./...`、`go test -count=1 ./...` 通过；容器 round1 37/0、round2 60/0、round3 8/0、round4 7/0，共 112 项检查。
+- 证据：68 段 PTY（`evidence/business/terminal-final-20261130/{pty,pty-round2,pty-round3,pty-round4}/`）、`manifest.json`、`logs/round*-run.log`。覆盖 18 屏全部、维护子页、真实签名更新、备份/恢复预览、卸载/重装、证书、doctor、用户 A/S/U/R 数据面、端口应用/回滚、语言持久化、ASCII。
+- 18 屏更新为 18 PARTIAL / 0 NOT_RUN / 0 FULL，仍 **NO_GO**。
+- 阻断：relay 未跑 TCP 转发；legacy 为文件 fixture；仅 arm64；RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；PNG/screen 为 PTY 转录；独立视觉签收与 Phase04 fixture 断言冲突未关闭。

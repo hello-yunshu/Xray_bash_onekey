@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "candidateSha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
+  "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
   "overall": "NO_GO",
   "sourceContract": "Codex Xray Go Goal 2026-11-29 / SCREEN_SPEC.md / screens.json",
   "screens": [
@@ -10,38 +10,23 @@
       "route": "home",
       "core": "readMenuDailyData",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/home-zh-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-zh-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fr-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fr-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fr-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fa-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fa-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fa-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ru-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ru-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ru-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ko-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ko-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ko-120x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-matrix-manifest.json",
-        "evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-zh-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-fr-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-fa-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-ru-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-ko-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/home-ru-120x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/home-zh-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-en-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fr-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fr-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fa-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fa-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ru-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ru-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ko-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ko-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/logs/run.log",
+        "evidence/business/terminal-final-20261130/logs/summary.json"
       ],
-      "gap": "六语 40 列与 zh/en 80、ru 120 首页逐行量宽均 ≤ 上限；fixture 无 systemd 所以服务态为 Unknown；仍未采真实运行服务的健康页。",
-      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
+      "gap": "已用同一容器内 SHA=b23410e0 的二进制在真实 systemd+Xray active 状态下采集六语 40/80 首页（37/0 检查）。仍未做独立视觉签收，未覆盖 120 列与 40 行的新容器矩阵。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；容器内 sha256sum /bin/idleleo 与主机一致；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
       "id": "home-narrow",
@@ -49,35 +34,28 @@
       "route": "home",
       "core": "readMenuDailyData",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/home-zh-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fr-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-fa-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ru-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-ko-40x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/home-zh-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-en-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fr-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fa-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ru-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-ko-40x24.pty.log"
       ],
-      "gap": "六语 40×24 当前候选 PTY；窄屏信息/底栏仍需按规范视觉检查，缺中文窄屏截图。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/home-en-40x24.pty.log"
-      ],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "六语 40×24 均在真实运行服务容器内采集；窄屏信息层级与底栏仍未由独立视觉审查签收。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
       "id": "home-new",
       "status": "PARTIAL",
-      "route": "home, D/M shortcuts",
-      "core": "doctor / bridge audit",
+      "route": "home (not installed), I/R guidance",
+      "core": "doctor / bridge audit / installation state",
       "evidence": [
-        "evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/home-new-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/home-new-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/home-after-uninstall-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：未安装首页含 I/R/M/D 与稳定 1–7 导航，I 明确阻断并指向受控 CLI；设计稿仅列 I/R/M/D，本实现保留数字导航。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/update-status.home.screen.screen.log"
-      ],
-      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
+      "gap": "真实未安装 root 上 zh/en 首页含 I/R 阻断指引；卸载后首页另采。仍未覆盖交互式安装向导（产品明确只做受控 CLI 指引）与 40 列新容器矩阵。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
       "id": "home-legacy",
@@ -85,34 +63,36 @@
       "route": "maintenance legacy inspection",
       "core": "legacybridge audit/status",
       "evidence": [
-        "evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/home-legacy-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/home-legacy-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：Bash 3.3.6 fixture 显示只读发现页与 M/B/D，明确现有服务不修改；迁移执行/备份真实性仍未在真实旧版环境验证。",
-      "historicalEvidence": [],
-      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
+      "gap": "真实二进制读取 Bash 3.3.6 文件夹具（install.sh + install_config.json）并渲染只读发现页；不是活体旧版 Bash 安装，迁移执行仍未验证。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
       "id": "home-fault",
-      "status": "NOT_RUN",
-      "route": "not implemented",
+      "status": "PARTIAL",
+      "route": "home (failed service), D shortcut",
       "core": "doctor / service status",
-      "evidence": [],
-      "gap": "已知 failed/inactive 的服务建议与单测已实现，但本轮仍无真实故障服务 PTY；页面级运行证据缺失。",
-      "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "evidence": [
+        "evidence/business/terminal-final-20261130/pty-round3/home-fault-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round3/home-fault-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-fault-en-80x24.pty.log"
+      ],
+      "gap": "真实端口冲突使 xray.service 进入 failed，zh/en 首页显示恢复建议与 D；故障页未与 40 列/120 列组合，且未采 D 诊断结果页。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；round3 8/0 检查见 logs/round3-run.log。"
     },
     {
       "id": "home-relay",
       "status": "PARTIAL",
-      "route": "not implemented",
+      "route": "home (relay role)",
       "core": "relay metadata adapter",
       "evidence": [
-        "evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round4/home-relay-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round4/home-relay-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：中转首页显示服务/端口未知与“本机 Xray 与用户管理不适用”，2 被拒；真实 Nginx 所有权/后端数未覆盖。",
-      "historicalEvidence": [],
-      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
+      "gap": "role=relay 元数据 + 真实 nginx systemd 服务 active（zh 显示“Nginx: 运行中”，en 显示 active）；本地 Xray/用户标不适用；relay 分支按设计把对外端口显示为未知。未执行 relay TCP 转发（由独立 run_relay_nginx.sh 覆盖）。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
       "id": "users",
@@ -120,36 +100,24 @@
       "route": "2 → 1 List users",
       "core": "Xray user/config read",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/users-list-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/users-share-carol-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/users-share-bob-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：对象列表 + A/S/U/R 任务栏、单一 0 返回、编号选择；U 打开凭据修改并在 0 取消零写入；仍缺多入站逐项矩阵与真实 S/R 业务数据面。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/users-en-80x24.pty.log"
-      ],
-      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
+      "gap": "真实对象列表 + A/S/U/R 任务栏；S 显示所选用户真实连接信息（URI 已脱敏）；U 打开默认 UUID 预览并以 0 取消，零写入。多入站逐项矩阵仍未覆盖。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；容器内二次 SHA 校验见 logs/round2-run.log。"
     },
     {
       "id": "add-user",
       "status": "PARTIAL",
-      "route": "2 → 2 Add user",
+      "route": "2 → A Add user",
       "core": "Xray user add transaction",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-input-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-confirm-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-result-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-cancel-input-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-cancel-preview-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-cancel-result-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/logs/round2-run.log"
       ],
-      "gap": "当前 SHA 真实新增/默认取消路径；仍以 email 为单一必填输入，未完全呈现“名称 + 自动 UUID（高级设置）”的契约表单。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/user-add-confirm-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-update-menu/user-add-confirm-en-80x24.result.screen.screen.log"
-      ],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "菜单输入 email、默认取消确认、真实事务提交；提交后 xray active、xray -test 通过，carol 真实 Reality 客户端可连接。新增用户没有 flow 时分享链接正确省略 flow（本轮修复了测试客户端假定，不是产品缺陷）。仍以 email 为单一必填输入。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；服务与真实客户端证据见 logs/round2-run.log。"
     },
     {
       "id": "remove-preview",
@@ -157,65 +125,64 @@
       "route": "2 → 3 Remove user",
       "core": "Xray user remove transaction",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/remove-user-select-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/remove-preview-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/remove-user-result-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/users-remove-carol-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/users-remove-bob-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实对象选择、目标/inbound/影响预览、默认取消与提交；失败回滚结果专页和同名/过期快照矩阵未覆盖。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/user-remove-confirm-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-update-menu/user-remove-confirm-en-80x24.result.screen.screen.log"
-      ],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "真实对象选择、目标/inbound/影响预览、默认取消与提交；删除后 xray active、xray -test 通过，被删用户客户端被拒绝，主用户仍可用。失败回滚结果与同名/过期快照矩阵未覆盖。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；真实数据面见 logs/round2-run.log 与 logs/run.log。"
     },
     {
       "id": "port-preview",
       "status": "PARTIAL",
-      "route": "1 → public entry port",
+      "route": "1 → 4 Change public entry port",
       "core": "xray config edit --public-port dry-run/apply",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/nodes-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/public-port-preview-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/public-port-cancel-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/port-apply-success-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/port-apply-rollback-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/port-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/port2-apply-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log"
       ],
-      "gap": "已区分直连/ Nginx 拓扑并同时下发 inbound 端口；外网端口变更后的合法客户端数据面、旧端口失效与失败回滚仍未实测。",
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "菜单应用 8443→10443：metadata 与 inbound 同步、服务重启、新端口监听、旧端口关闭；真实 Reality 客户端在新端口成功、旧端口被拒；占用 9555 的失败路径保持 10443 且客户端仍可用。Nginx 前置拓扑与 40/120 列结果页未覆盖。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；PROBE 记录见 logs/run.log 与 logs/round2-run.log。"
     },
     {
       "id": "result-ok",
-      "status": "NOT_RUN",
-      "route": "user transaction result",
+      "status": "PARTIAL",
+      "route": "shared result page",
       "core": "typed transaction report",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-result-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/remove-user-result-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/port-apply-success-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-confirm-en-80x24.pty.log"
       ],
-      "gap": "结果页分离“已提交”与“客户端未验证”；仍未用当前 SHA 重采成功/失败/部分结果 PTY。",
-      "historicalEvidence": [
-        "evidence/pty/candidate-20261130-update-menu/user-add-confirm-en-80x24.result.screen.screen.log",
-        "evidence/pty/candidate-20261130-update-menu/user-remove-confirm-en-80x24.result.screen.screen.log"
-      ],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "成功结果页保留 COMMITTED/已提交、受影响对象、下一步与显式返回，并明确“客户端未验证”；更新 apply 另有真实 0.2.1 安装成功页。仍未做六语×尺寸矩阵。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 manifest.json。"
     },
     {
       "id": "result-error",
-      "status": "NOT_RUN",
-      "route": "not implemented as retained page",
+      "status": "PARTIAL",
+      "route": "shared failure result page",
       "core": "transaction report / recovery",
-      "evidence": [],
-      "gap": "失败/回滚结果页文案与状态分离已实现；当前 SHA 未采集真实失败与回滚 PTY。",
-      "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "evidence": [
+        "evidence/business/terminal-final-20261130/pty/port-apply-rollback-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-confirm-en-80x24.pty.log"
+      ],
+      "gap": "失败页显示旧端口保持、未提交、检查服务后重试，并保留真实退出码；配置字节与服务状态经检查未变。RECOVERY_REQUIRED/部分回滚的专页未实测。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；失败注入为真实端口占用，见 logs/run.log 与 logs/round2-run.log。"
     },
     {
       "id": "result-partial",
-      "status": "NOT_RUN",
-      "route": "not implemented as retained page",
+      "status": "PARTIAL",
+      "route": "unverified client result page",
       "core": "report state mapping",
-      "evidence": [],
-      "gap": "部分成功/未验证结果页未用当前 SHA 采集端到端证据。",
-      "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "evidence": [
+        "evidence/business/terminal-final-20261130/pty/port-apply-success-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log"
+      ],
+      "gap": "结果页明确区分“配置已提交”与“客户端连接未验证”；本轮另用真实 Reality 客户端验证其数据面。部分成功（多对象一半成功）的专页未实测。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；真实客户端 PROBE 见 logs/run.log。"
     },
     {
       "id": "result-cancel",
@@ -223,11 +190,14 @@
       "route": "shared default-no confirmation",
       "core": "no dispatch on cancel",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/add-user-cancel-result-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/public-port-cancel-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/port-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-cancel-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-backup-restore-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-cancel-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log"
       ],
-      "gap": "取消页有“未执行变更”说明；未用当前 SHA 重采带面包屑的取消结果 PTY。",
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "端口、更新、恢复、卸载与 UUID 修改取消均显示“未执行变更”，并核对 metadata/二进制/配置未变。Ctrl-C/EOF 的逐步骤矩阵仍缺。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；卸载取消后 metadata 存在、更新取消后二进制 SHA 不变，见 logs/round2-run.log。"
     },
     {
       "id": "maintenance",
@@ -235,36 +205,32 @@
       "route": "6 Maintenance and updates",
       "core": "update / backup / bridge / repair / uninstall",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-fr-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-fa-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-ru-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/maintenance-ko-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-fr-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-fa-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-ru-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/components-geodata-menu-ko-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-fr-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-fa-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-ru-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/geodata-status-ko-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-fr-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-fa-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-ru-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-return-ko-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/updates-menu-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/update-status-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/maintenance-ru-40x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/maint-updates-menu-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-status-unconfigured-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-check-available-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-confirm-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-check-up-to-date-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-geodata-status-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-backups-menu-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-backup-create-confirm-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-backup-restore-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-repair-dryrun-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-bridge-status-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-bridge-audit-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-cancel-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-confirm-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/cert-status-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/cert-schedule-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/cert-cleanup-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-status-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-doctor-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-stats-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-logs-error-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-services-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round2/diag-rill-zh-80x24.pty.log"
       ],
-      "gap": "ru 40 列维护页长标签已折行且逐行 ≤40；其他语言/宽度组合与真实维护任务执行未覆盖。",
-      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
+      "gap": "维护与诊断子页均在真实 systemd 容器内执行：本地签名 manifest 的真实更新检查/应用（0.2.1 安装并由服务健康检查确认）、取消、up-to-date；GeoData 计划状态；真实备份创建与恢复预览取消；repair dry-run、bridge status/audit；卸载取消/真实卸载/重装；证书状态与无需清理；doctor 8 pass/2 warn；服务/日志/统计/rill。GeoData 实际下载刷新与备份真恢复未执行。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…，update asset 473bd395…；见 logs/round2-run.log（60/0）与 logs/round2-summary.json。"
     },
     {
       "id": "language",
@@ -272,25 +238,25 @@
       "route": "L Change language",
       "core": "language show/set",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/language-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/language-cancel-home-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-52b8badd/language-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round3/language-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty-round3/language-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/language-persist-select-ko-80x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/language-persist-restart-ko-80x24.pty.log"
       ],
-      "gap": "当前 SHA 语言页六语本族名 + 单一 ✓ 当前 标记，显式 --lang 保持会话级；仍未验证选择后持久化并重启生效，也未采六语语言页全矩阵。",
-      "evidenceBinding": "候选二进制 SHA-256 52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83；详见 evidence/pty/candidate-20261130-52b8badd/manifest.json。"
+      "gap": "语言页六语本族名 + 单一当前标记；选择 ko 后写持久偏好，重启菜单无 --lang 仍显示韩语 UI。六语语言页全矩阵与 ASCII 语言页未覆盖。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；持久化检查见 logs/run.log。"
     },
     {
       "id": "home-en",
       "status": "PARTIAL",
-      "route": "home",
+      "route": "home (English)",
       "core": "readMenuDailyData",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/home-en-120x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/home-en-40x24.pty.log",
+        "evidence/business/terminal-final-20261130/pty/home-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 英文首页 80×24 PTY及多尺寸矩阵；专属英文 80×24 PNG缺失，整体健康首页视觉仍与参考有差距。",
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "英文首页 40/80 真实容器 PTY；视觉签收仍未完成。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 manifest.json。"
     },
     {
       "id": "home-ascii",
@@ -298,60 +264,61 @@
       "route": "home IDLELEO_ASCII=1",
       "core": "same live data / ASCII presentation",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/home-ascii-en-40x24.pty.log",
-        "evidence/pty/candidate-20261130-9dbb1040/ascii-home-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round3/home-ascii-en-40x24.pty.log"
       ],
-      "gap": "当前 SHA：ASCII 首页/维护页/语言页（en + IDLELEO_ASCII=1）无任何非 ASCII 残留；ASCII 下本地化非拉丁 UI 仍会退化为 ?，未做英文整体降级，且未覆盖其余页。",
-      "historicalEvidence": [],
-      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
+      "gap": "TERM=dumb + IDLELEO_ASCII=1 + NO_COLOR=1 的 40×24 首页无 ANSI、无任何非 ASCII 字节；其余页面 ASCII 与六语非拉丁降级仍未覆盖。",
+      "evidenceBinding": "candidate SHA-256 b23410e0…；无 ANSI/非 ASCII 断言见 logs/round3-run.log。"
     }
   ],
   "businessEvidence": [
     {
-      "name": "Phase 02 real Docker/Xray/Nginx/systemd/Reality client",
+      "name": "Docker round1: installed home, fault, port data plane, users, language",
       "status": "PASS",
-      "evidence": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4.log",
-      "result": "Exact candidate SHA 59d98ee4…; 42 passed, 0 failed. Real Reality client fetched HTTP over SOCKS; real systemd service/user transactions and Xray -test; two native GeoData refresh cycles against local Nginx HTTPS/2 origin."
+      "evidence": "evidence/business/terminal-final-20261130/logs/run.log",
+      "result": "candidate b23410e0…; 37 passed / 0 failed. Real systemd+Xray+Reality client; 8443→10443 applied, new port works, old port rejected, occupied-target rollback keeps 10443 and client works; user add/remove reflected in runtime config with client accept/reject."
     },
     {
-      "name": "Phase 02 PTY recapture replay",
-      "status": "PENDING_FINAL_LOG",
-      "evidence": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-pty-recapture.log",
-      "result": "This same exact candidate was replayed to create an interactive PTY hold; final test result will be added when the second full run exits."
+      "name": "Docker round2: situational homes, maintenance results, update channel, diagnostics, users",
+      "status": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/logs/round2-run.log",
+      "result": "candidate b23410e0…; 60 passed / 0 failed. Real signed Ed25519 manifest served on loopback replaced /opt/idleleo/bin/idleleo with the 0.2.1 asset (health checked), cancel left it unchanged; backup create produced a real archive; uninstall cancel/real/reinstall; menu user add/share/UUID-cancel/remove with real Reality data plane."
+    },
+    {
+      "name": "Docker round3: fault zh/en, language, ASCII",
+      "status": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/logs/round3-run.log",
+      "result": "candidate b23410e0…; 8 passed / 0 failed. Real port-conflict failure state rendered in zh and en; language selector en/zh; ASCII 40x24 has no ANSI or non-ASCII bytes."
+    },
+    {
+      "name": "Phase 02 real Docker/Xray/Nginx/systemd (historical exact candidate)",
+      "status": "HISTORICAL_REUSED",
+      "evidence": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-exact-binary.log",
+      "result": "42 passed / 0 failed on the prior 59d candidate. This round did not rerun the full Phase 02 matrix; the new rounds above cover the affected menu/ui paths on b23410e0."
     },
     {
       "name": "Phase 04 certificate fixture",
       "status": "FAIL",
       "evidence": "evidence/business/phase04-repro-59d98ee4.log",
-      "result": "Reproduced 42 passed / 1 failed. Runner expects degraded for a short certificate without certDomain; existing Go contract requires failed plus persisted alert. Fixture/assertion mismatch, not product FAIL_OPEN. Failure remains visible; no behavior or threshold changed."
-    },
+      "result": "42 passed / 1 failed: runner expects degraded for a short certificate without certDomain while the Go contract returns failed plus a persisted alert. Fixture/assertion mismatch, not a product FAIL_OPEN; no threshold was changed."
+    }
+  ],
+  "codeChangesThisRound": [
     {
-      "name": "Signed update-menu isolated runtime",
-      "status": "HISTORICAL_REUSED",
-      "evidence": "evidence/business/update-menu-20261130/update-live-run.log",
-      "result": "Prior candidate isolated update status/check/default-No/apply flow and installed Go manager runtime; menu-list-only change in 59d does not affect update core, but this is not a 59d fresh update PTY."
+      "file": "internal/cli/menu.go",
+      "change": "Backup create and restore now pass --container when running on the real root inside a container, matching uninstall/public-port/cert-clear. Before the fix the menu backup create failed with 'container root writes require --container' (exit 2) in the Docker probe.",
+      "evidence": "Round 2 first run captured the exit-2 failure; after rebuild round 2 captured a real archive at /etc/idleleo/backup/manual-*.tar.gz."
     }
   ],
   "evidenceNotes": {
-    "livePtyDirectory": "evidence/pty/candidate-20261130-59d98ee4/",
-    "screenshotDirectory": "evidence/screenshots/candidate-20261130-59d98ee4/",
-    "manifest": "evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json",
-    "homeMatrixManifest": "evidence/pty/candidate-20261130-59d98ee4/home-matrix-manifest.json",
-    "candidateSha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
-    "ptySessions": 96,
-    "homeMatrixSessions": 37,
-    "terminal": "home matrix 40/80/120 columns × 24/40 rows; workflow screens 80×24",
-    "locales": [
-      "zh",
-      "en",
-      "fr",
-      "fa",
-      "ru",
-      "ko"
-    ],
-    "screenshotKind": "Full PTY transcript terminal-cell reconstructions, not physical screenshots; do not use them to certify RTL or system font shaping. Existing primary-user email in transcript is replaced by an equal-length [redacted] token; transcript remains ANSI PTY evidence with that single identity redaction.",
-    "independentQa": "TRAE Bao formal review matched marker XRAY-VISUAL-QA-59D98EE4-20261130: 11 PARTIAL / 7 MISSING / 0 FULL, NO_GO. It confirmed single users-list return and exposed product/design gaps. A later exact Phase04 rerun showed its FAIL_OPEN characterization was incorrect: runner fixture expects degraded while existing Go contract requires failed plus persisted alert; the phase remains a 42/1 test failure."
+    "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+    "manifest": "evidence/business/terminal-final-20261130/manifest.json",
+    "ptySessions": 68,
+    "rounds": ["logs/run.log", "logs/round2-run.log", "logs/round3-run.log", "logs/round4-run.log"],
+    "container": "Ubuntu 24.04 systemd probe, Xray 26.11.9, nginx 1.24.0, privileged cgroupns=host",
+    "redaction": "vless:// URIs and UUIDs are redacted before writing; no private keys, repository absolute paths or share links in the evidence.",
+    "screenshotKind": "Full PTY transcripts (ANSI), not physical screenshots; RTL shaping and system fonts are not certified by them.",
+    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; overall NO_GO pending independent visual sign-off and the listed limits."
   },
-  "latestCandidateSha256": "9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28",
-  "latestEvidenceRound": "2026-11-30 cloud-verify-fix: ASCII wrap + 40/80/120 width fixes under evidence/pty/candidate-20261130-9dbb1040/"
+  "latestCandidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "latestEvidenceRound": "2026-11-30 docker-real-screens: 68 PTY sessions and 112 passed checks on b23410e0 under evidence/business/terminal-final-20261130/"
 }

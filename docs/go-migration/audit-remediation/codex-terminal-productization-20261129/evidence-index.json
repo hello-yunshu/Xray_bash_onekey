@@ -1955,7 +1955,7 @@
       "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
     ]
   },
-  "latestCandidateSha256": "9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28",
+  "latestCandidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
   "integrationRound": {
     "date": "2026-11-30",
     "candidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
@@ -1985,6 +1985,54 @@
     ],
     "widthChecks": "6 langs at 40; en/zh 80; ru 120; ru maintenance 40; all <= limit",
     "asciiChecks": "home/maintenance/language en ASCII: no non-ASCII",
+    "overall": "NO_GO"
+  },
+  "dockerRealScreenRound": {
+    "date": "2026-11-30",
+    "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+    "candidateVersion": "idleleo 0.2.0-phase04 (Go)",
+    "platform": "linux/arm64",
+    "image": "idleleo-phase02-test:24.04 id=sha256:04437febd1d239bf2825054a09eba1ef4ffd86580cfb4fa3f3f9e1669e4f0458",
+    "xray": "Xray 26.11.9 sha256=c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+    "manifest": "evidence/business/terminal-final-20261130/manifest.json",
+    "rounds": {
+      "round1": {"log": "evidence/business/terminal-final-20261130/logs/run.log", "pass": 37, "fail": 0},
+      "round2": {"log": "evidence/business/terminal-final-20261130/logs/round2-run.log", "pass": 60, "fail": 0},
+      "round3": {"log": "evidence/business/terminal-final-20261130/logs/round3-run.log", "pass": 8, "fail": 0},
+      "round4": {"log": "evidence/business/terminal-final-20261130/logs/round4-run.log", "pass": 7, "fail": 0}
+    },
+    "ptySessions": 68,
+    "ptyDirectories": [
+      "evidence/business/terminal-final-20261130/pty/",
+      "evidence/business/terminal-final-20261130/pty-round2/",
+      "evidence/business/terminal-final-20261130/pty-round3/",
+      "evidence/business/terminal-final-20261130/pty-round4/"
+    ],
+    "closed": [
+      "all 18 screen IDs now have real current-candidate PTY evidence (0 NOT_RUN)",
+      "installed home six languages at 40/80 with real systemd/Xray",
+      "not-installed, real failed-service, relay (real nginx) and legacy fixture homes in zh/en",
+      "maintenance submenu result pages incl. real signed update apply 0.2.1 and up-to-date",
+      "real backup archive create and restore preview cancel",
+      "uninstall cancel, real uninstall, reinstall",
+      "certificate status/cleanup, doctor, service status, logs, stats, rill",
+      "users add/share/UUID-cancel/remove with real Reality client accept/reject",
+      "public-port apply with new-port data plane, old-port rejection and occupied-target rollback",
+      "language persistence and ASCII 40x24 without ANSI/non-ASCII"
+    ],
+    "productFix": {
+      "file": "internal/cli/menu.go",
+      "detail": "menu backup create/restore add --container on real root inside a container; round2 first run reproduced exit 2 'container root writes require --container', fixed build produced a real archive",
+      "tests": "gofmt clean; go vet ./... and go test ./... passed in golang:1.27.4-bookworm"
+    },
+    "tally": {"partial": 18, "notRun": 0, "full": 0},
+    "knownLimits": [
+      "relay home uses role metadata + real nginx service, but relay TCP forwarding is not exercised in this round",
+      "legacy home is a Bash 3.3.6 file fixture, not a live legacy installation",
+      "linux/arm64 only; amd64, RTL shaping, Windows Terminal, mobile SSH, standalone VM and public ACME untested",
+      "PNG/screen files are PTY transcripts, not physical screenshots",
+      "independent visual sign-off and Phase04 fixture mismatch remain open"
+    ],
     "overall": "NO_GO"
   }
 }

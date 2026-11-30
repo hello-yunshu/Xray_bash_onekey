@@ -183,3 +183,12 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 - ru 维护页：`3  Резервное копирование и восстановление` 现折为 `3  Резервное копирование и` / `   восстановление`，逐行 ≤40。
 - 80/120：`home-en-80x24` 字节哈希与上一轮完全相同，`home-zh-80x24` 最大 80、`home-ru-120x24` 最大 80（分隔线按 80 限宽），说明宽屏未受折行改动影响。
 - 证据：`evidence/pty/candidate-20261130-9dbb1040/`（14 段，含 measure.py 与宽度/ASCII 报告）。18 屏与 NO_GO 不变。
+
+## 2026-11-30 Docker 真实屏幕轮（候选 b23410e0）
+
+- 已安装首页：六语 40×24 与 80×24 在真实 Xray active 容器内采集；状态、Role/Transport、公共端口与用户数与本轮容器状态一致。
+- 四类首页：未安装（`home-new-zh/en-80x24`，含卸载后首页）、legacy 文件 fixture（`home-legacy-zh/en`，显示 3.3.6 与只读边界）、relay（`home-relay-zh/en`，真实 nginx active，zh 显示“运行中”，本地 Xray/用户不适用）、failed（`home-fault-zh/en`，真实端口冲突进入 failed 后的恢复建议）。
+- 维护与诊断：更新 status/check/apply/cancel/up-to-date、GeoData 状态、备份创建确认与结果、恢复预览取消、repair dry-run、bridge status/audit、卸载取消/真实卸载、证书状态/无需清理、doctor、服务、日志、统计、rill 均有真实结果页转录。
+- 用户与端口：A/S/U/R 全路径真实对象选择；S 显示真实连接信息（URI 脱敏）；U 默认值预览并 0 取消；新增/删除后分别用真实 Reality 客户端验证 accept/reject。端口 8443→10443 的成功、取消、占用失败与回滚均有结果页。
+- 语言与 ASCII：语言页 en/zh 本族名与当前标记；ko 持久化重启；ASCII 40×24 无 ANSI、无非 ASCII 字节。
+- 说明：以上为 68 段完整 PTY 转录（ANSI），不是物理终端照片；仍未由独立视觉审查签收分层设计、RTL 字形、粗体塑造与六语×全尺寸矩阵。18 屏 18 PARTIAL / 0 NOT_RUN / 0 FULL，NO_GO 不变。

@@ -82,3 +82,16 @@
 - [x] 六语 40 列首页 + en/zh 80 + ru 120 逐行量宽全部 ≤ 上限；en 80 字节与上一轮一致。
 - [x] 新增回归测试；build/vet/`go test ./...` 全通过。
 - [ ] 仍按上文待办保留；18 屏与整体 NO_GO 不变。
+
+## 2026-11-30 Docker 真实屏幕覆盖轮（候选 b23410e0）
+
+- [x] 真实容器（ubuntu:24.04 + systemd + Xray 26.11.9 + nginx 1.24.0）内运行候选；三轮启动均校验容器内 `/bin/idleleo` SHA 与主机一致。
+- [x] 修复 `backup create/restore` 在容器真实 root 上漏传 `--container`（exit 2）的缺陷；修复后可生成真实归档。
+- [x] round1 37/0：六语 40/80 已安装首页、真实 failed 服务首页、端口应用/旧端口拒绝/失败回滚的 Reality 数据面、用户增删数据面、ko 持久化。
+- [x] round2 60/0：未安装/legacy/relay（真实 nginx）首页 zh+en；维护全部结果页（真实签名更新检查/应用/取消/up-to-date、GeoData、真实备份创建、恢复预览取消、repair、bridge、卸载取消/卸载/重装、证书、doctor、服务/日志/统计/rill）；菜单用户 A/S/U/R 与真实数据面；端口应用与失败回滚。
+- [x] round3 8/0：failed 首页 zh/en、语言页 en/zh、ASCII 40×24 无 ANSI/非 ASCII。
+- [x] round4 7/0：relay 元数据 + 真实 nginx active，zh/en 显示运行中与不适用。
+- [x] 68 段真实 PTY 会话 + 112 项检查通过；manifest 记录驱动与日志哈希，URI/UUID 已脱敏。
+- [x] gofmt 干净；`go vet ./...`、`go test -count=1 ./...` 在 golang:1.27.4-bookworm 内通过。
+- [x] 18 屏更新为 18 PARTIAL / 0 NOT_RUN / 0 FULL；仍 NO_GO。
+- [ ] 保留：relay 未跑转发；legacy 为文件 fixture；仅 arm64；RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；独立视觉签收与 Phase04 fixture 冲突未关闭。

@@ -1279,7 +1279,7 @@ func menuBackupRestore(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 
 	previewArgs := []string{"restore", "--archive", archive, "--dry-run"}
-	if cfg.root != "/" {
+	if cfg.root != "/" || host.InContainer() {
 		previewArgs = append(previewArgs, "--container")
 	}
 	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.restore.preview"), terminalColumns(opts))
@@ -1298,7 +1298,7 @@ func menuBackupRestore(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 
 	args := []string{"--archive", archive}
-	if cfg.root != "/" {
+	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
 	return args, true
@@ -2376,7 +2376,7 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 			menuRenderCancelled(opts, cfg)
 			return nil, false
 		}
-		if cfg.root != "/" {
+		if cfg.root != "/" || host.InContainer() {
 			return []string{"--container"}, true
 		}
 		return nil, true

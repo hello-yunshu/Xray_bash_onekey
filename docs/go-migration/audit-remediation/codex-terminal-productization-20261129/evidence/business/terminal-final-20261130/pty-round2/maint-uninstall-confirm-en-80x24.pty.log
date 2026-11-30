@@ -1,0 +1,73 @@
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                      [0m
+[48;5;238;32m  Xray: active                           [0m
+[48;5;238;37m  Nginx: Not applicable                  [0m
+[48;5;238;97m  Role: Node  ·  Transport: raw          [0m
+[48;5;238;97m  Public entry port: 10443  ·  Users: 1  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m6
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mUpdates[0m
+[48;5;238;36m 2 [0m  [36mComponents & GeoData[0m
+[48;5;238;36m 3 [0m  [36mBackup & restore[0m
+[48;5;238;36m 4 [0m  [36mMigration & repair[0m
+[48;5;238;36m 5 [0m  [36mUninstall[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m5
+The existing uninstall command stops managed services and removes managed
+binaries and service metadata. Configuration and managed Nginx fragments are
+kept.
+[2J[H[48;5;238;97m  Continue? This removes managed Xray/Nginx services and binaries; Xray  [0m
+[48;5;238;97m  configuration and managed Nginx fragments are kept.                    [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.                               [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mContinue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action › [0m1
+
+Removed managed paths: etc/systemd/system/xray.service,usr/local/bin/xray,etc/idleleo/v1/metadata.json
+Xray configuration preserved: true
+
+
+0  Back
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mUpdates[0m
+[48;5;238;36m 2 [0m  [36mComponents & GeoData[0m
+[48;5;238;36m 3 [0m  [36mBackup & restore[0m
+[48;5;238;36m 4 [0m  [36mMigration & repair[0m
+[2m5  Uninstall  [x][0m
+
+[2m[x] Not applicable[0m
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo / Legacy install[0m
+
+[48;5;238;33m  ! Detected a Bash-managed installation                                    [0m
+[48;5;238;37m  Existing services are not modified. Migration checks and backs up first.  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m M [0m  [36mReview migration plan[0m
+[48;5;238;36m B [0m  [36mCreate pre-migration backup[0m
+[48;5;238;36m D [0m  [36mCheck existing services[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0

@@ -179,3 +179,25 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 ### 结论
 
 云端报告的 1 个 bug 与 3 处 40 列超宽均已关闭；未改动业务屏与正式门禁。18 屏账本与整体资格不变，仍 **NO_GO**。
+
+## Docker 真实屏幕覆盖轮（2026-11-30，候选 b23410e0）
+
+在 `ubuntu:24.04` + systemd（`--privileged --cgroupns=host`）的真实容器里安装并启动 Xray 26.11.9、nginx 1.24.0，用容器内同一二进制 `/bin/idleleo` 在真实 PTY 下逐屏驱动菜单；Reality 客户端走真实 socks→vless→reality 数据面访问 `example.com`。三轮均在启动时于容器内 `sha256sum /bin/idleleo`，与主机候选一致。
+
+### 修复（`internal/cli/menu.go`）
+
+真实容器暴露一个缺陷：备份子菜单在容器内真实 root 上创建备份时返回 `container root writes require --container`（exit 2），因为 `backup-create` 只在 `root != "/"` 时追加 `--container`，而同一文件的卸载/端口/证书清理在 `root=="/" && InContainer()` 时也会追加。恢复预览与执行同样漏传。现已改为 `cfg.root != "/" || host.InContainer()`，与相邻写路径一致。round2 首跑复现该失败，修复后同一路径生成真实归档 `/etc/idleleo/backup/manual-20261130T112248Z.tar.gz`。改动最小，无新特性。
+
+### 真实验证（全部在候选 b23410e0 上）
+
+- 构建：`docker run --rm -v "$PWD":/src -w /src -v /tmp/idleleo-candidate/fix1:/out golang:1.27.4-bookworm sh -c 'CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo'`；候选 SHA-256 `b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c`。
+- `gofmt` 干净；同一镜像内 `go vet ./...`、`go test -count=1 ./...` 全通过。
+- round1 37 PASS / 0 FAIL（`logs/run.log`）：六语 40/80 已安装首页；真实 failed 服务首页；8443→10443 应用、新端口客户端成功、旧端口拒绝、占用 9555 的失败回滚且客户端仍可用；用户新增/删除真实数据面；ko 语言持久化重启。
+- round2 60 PASS / 0 FAIL（`logs/round2-run.log`）：未安装/legacy/relay（真实 nginx active）首页 zh+en；维护全部子页——本地 Ed25519 签名 manifest 的真实检查、取消与 0.2.1 应用（健康检查通过，SHA 与资产一致）、up-to-date、GeoData 状态、真实备份创建、恢复预览取消、repair dry-run、bridge status/audit、卸载取消/真实卸载/重装、证书状态/无需清理、doctor 8 pass/2 warn、服务/日志/统计/rill；菜单新增 carol → 真实客户端连接 → 分享 → UUID 取消零写入 → 删除后客户端拒绝、主用户仍可用；再次端口应用与失败回滚。
+- round3 8 PASS / 0 FAIL（`logs/round3-run.log`）：真实端口冲突 failed 首页 zh/en；语言选择 en/zh；ASCII 40×24 首页无 ANSI、无非 ASCII 字节。
+- round4 7 PASS / 0 FAIL（`logs/round4-run.log`）：relay 元数据 + 真实 nginx active，zh 显示“Nginx: 运行中”、en 显示 active，本地 Xray/用户不适用；relay 分支按设计把对外端口显示为未知。
+- 合计 112 项检查通过；68 段真实 PTY 会话，绑定于 `evidence/business/terminal-final-20261130/{pty,pty-round2,pty-round3,pty-round4}/` 与 `manifest.json`。vless URI 与 UUID 已脱敏。
+
+### 18 屏与结论
+
+18 屏全部有当前候选的真实容器 PTY，现为 18 PARTIAL / 0 NOT_RUN / 0 FULL，整体仍 **NO_GO**。保留的缺口：relay 仅验证真实 nginx 所有权与首页，未跑 relay TCP 转发；legacy 为 Bash 3.3.6 文件 fixture，非活体旧版；仅 linux/arm64，RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；PNG/screen 是 PTT 转录而非物理截图，独立视觉签收与 Phase04 fixture 断言冲突仍未关闭。
