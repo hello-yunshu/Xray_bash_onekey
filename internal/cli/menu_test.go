@@ -965,13 +965,13 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 		state string
 		want  string
 	}{
-		{state: "NO_CHANGE", want: "Public-port transaction state: NO_CHANGE"},
-		{state: "FAILED", want: "Public-port transaction state: FAILED"},
-		{state: "ROLLED_BACK", want: "Public-port transaction state: ROLLED_BACK"},
-		{state: "COMMITTED", want: i18n.T("en", "menu.publicPort.result.unverified")},
+		{state: "NO_CHANGE", want: i18n.T("en", "menu.result.noChange")},
+		{state: "FAILED", want: i18n.T("en", "menu.port.result.uncommitted")},
+		{state: "ROLLED_BACK", want: i18n.T("en", "menu.result.state.rolledBack")},
+		{state: "COMMITTED", want: i18n.T("en", "menu.port.result.committed")},
 	} {
 		var out bytes.Buffer
-		menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "9443", tc.state)
+		menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "8443", "9443", tc.state)
 		if strings.Contains(out.String(), "%s") || !strings.Contains(out.String(), tc.want) {
 			t.Errorf("state %q rendered incorrectly, want %q and no format tokens: %q", tc.state, tc.want, out.String())
 		}
@@ -981,7 +981,7 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 func TestPublicPortConfirmationRetainsValidatedPreviewAndDefaultNo(t *testing.T) {
 	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		preview := fmt.Sprintf(i18n.T(language, "menu.publicPort.preview"), "8443", "9443", "xhttp")
-		page := menuPublicPortConfirmPage(language, preview)
+		page := menuPublicPortConfirmPage(language, preview, false)
 		var out, errOut bytes.Buffer
 		input := strings.NewReader("0\n")
 		if ok := menuConfirmPage(context.Background(), bufio.NewScanner(input), Options{
@@ -1437,5 +1437,85 @@ func TestLanguagePageMarksCurrentChoice(t *testing.T) {
 	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"})
 	if !strings.Contains(out.String(), "✓ "+i18n.T("en", "menu.language.current")) {
 		t.Errorf("language page did not mark the current language: %q", out.String())
+	}
+}
+
+func TestUsersPageShowsUUIDActionAndSelection(t *testing.T) {
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+		Index: 0, Protocol: "vless",
+		Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: []menuDailyUser{{Index: 0, DisplayName: "alice"}}},
+	}}}}
+	var out bytes.Buffer
+	opts := Options{In: strings.NewReader(""), Out: &out}
+	menuRenderUsers(opts, config{lang: "en"}, data, 0)
+	text := out.String()
+	for _, want := range []string{
+		"A  " + i18n.T("en", "menu.action.addUser"),
+		"S  " + i18n.T("en", "menu.users.action.share"),
+		"U  " + i18n.T("en", "menu.users.action.uuid"),
+		"R  " + i18n.T("en", "menu.action.removeUser"),
+		"alice",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("users page missing %q: %q", want, text)
+		}
+	}
+}
+
+func TestLegacyHomeRendersMigrationActions(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.Legacy = menuDataValue[menuLegacyInfo]{State: menuDataKnown, Value: menuLegacyInfo{Version: "3.3.6"}}
+	var out bytes.Buffer
+	renderHomeData(Options{In: strings.NewReader(""), Out: &out}, config{lang: "zh"}, data)
+	text := out.String()
+	for _, want := range []string{
+		i18n.T("zh", "menu.home.title.legacy"),
+		i18n.T("zh", "menu.home.legacyDetected"),
+		"M  " + i18n.T("zh", "menu.home.legacyPlan"),
+		"B  " + i18n.T("zh", "menu.home.legacyBackup"),
+		"D  " + i18n.T("zh", "menu.home.legacyCheck"),
+		"Bash 3.3.6",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("legacy home missing %q: %q", want, text)
+		}
+	}
+}
+
+func TestReadLegacyInfoDetectsBashInstall(t *testing.T) {
+	root := t.TempDir()
+	if _, ok := readLegacyInfo(root); ok {
+		t.Fatal("fresh root was classified as a legacy install")
+	}
+	for rel, body := range map[string]string{
+		"etc/idleleo/conf/install_config.json": `{"shell_version":"3.3.6","xray_version":"25.0","port":443,"role":"node","tls":"Reality"}`,
+		"usr/bin/idleleo":                      "#!/bin/sh\n",
+		"etc/idleleo/install.sh":               "#!/bin/sh\n",
+	} {
+		path := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	info, ok := readLegacyInfo(root)
+	if !ok || info.Version != "3.3.6" {
+		t.Fatalf("legacy info = %+v ok=%t", info, ok)
+	}
+}
+
+func TestInboundSelectionUsesSnapshotIndex(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.Inbounds = menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{
+		{Index: 4, Protocol: "vless"},
+		{Index: 9, Protocol: "vless"},
+	}}
+	in := strings.NewReader("2\n")
+	var out bytes.Buffer
+	idx, ok := menuSelectInbound(context.Background(), bufio.NewScanner(in), Options{In: in, Out: &out}, config{lang: "en"}, data)
+	if !ok || idx != 9 {
+		t.Fatalf("selected index = %d ok=%t; output=%q", idx, ok, out.String())
 	}
 }

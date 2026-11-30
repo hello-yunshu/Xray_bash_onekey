@@ -590,6 +590,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "815b0331a6d0c368c2def35f11c6bc06844cf5954e354e1d75bac61870d3f18b"
     },
+    "menu.action.userUUID": {
+      "source": "Change user credentials",
+      "context": "Go CLI menu: menu.action.userUUID",
+      "translations": {
+        "en": "Change user credentials",
+        "zh": "修改用户凭据",
+        "fr": "Modifier les identifiants de l’utilisateur",
+        "fa": "تغییر اعتبارنامه‌های کاربر",
+        "ru": "Изменить учётные данные пользователя",
+        "ko": "사용자 자격 증명 변경"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d2570844cf9f54885328a48f58f8bdd7a7b1d81318af2c03720e2a9d5d9069f7"
+    },
     "menu.action.users": {
       "source": "List users",
       "context": "Go CLI message and menu: menu.action.users",
@@ -1360,6 +1374,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "7f4f6e255ddc575f9e0e2dddda70f0afe44ba1c75ada18cb4e10ceffaa223dba"
     },
+    "menu.confirm.userUUID": {
+      "source": "Change this user's UUID?",
+      "context": "Go CLI menu: menu.confirm.userUUID",
+      "translations": {
+        "en": "Change this user's UUID?",
+        "zh": "确认修改该用户的 UUID？",
+        "fr": "Modifier l’UUID de cet utilisateur ?",
+        "fa": "UUID این کاربر تغییر کند؟",
+        "ru": "Изменить UUID этого пользователя?",
+        "ko": "이 사용자의 UUID를 변경할까요?"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d689a3cc9fb8e434885d8ae02309ae3f4e75e56f285c874439d2587915aa339c"
+    },
     "menu.confirm.yes": {
       "source": "Continue",
       "context": "Go CLI message and menu: menu.confirm.yes",
@@ -1710,6 +1738,76 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "e66e3a760dccf55820c5f8170df2139dde18b83a2cba1cebf53657c7abdb5c3e"
     },
+    "menu.home.legacyBackup": {
+      "source": "Create pre-migration backup",
+      "context": "Go CLI menu: menu.home.legacyBackup",
+      "translations": {
+        "en": "Create pre-migration backup",
+        "zh": "创建迁移前备份",
+        "fr": "Créer une sauvegarde avant migration",
+        "fa": "ایجاد پشتیبان پیش از مهاجرت",
+        "ru": "Создать резервную копию перед миграцией",
+        "ko": "마이그레이션 전 백업 생성"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "1e7b74f74f5ce2e28b53f7fd54c764bd25487527d32e5f2b60f1c3e56100aed1"
+    },
+    "menu.home.legacyCheck": {
+      "source": "Check existing services",
+      "context": "Go CLI menu: menu.home.legacyCheck",
+      "translations": {
+        "en": "Check existing services",
+        "zh": "检查现有服务",
+        "fr": "Vérifier les services existants",
+        "fa": "بررسی سرویس‌های موجود",
+        "ru": "Проверить существующие службы",
+        "ko": "기존 서비스 확인"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "702d3abcc72e233f755fd9e720885aba50320eeda995253b084ea3c9a8fca373"
+    },
+    "menu.home.legacyDetected": {
+      "source": "Detected a Bash-managed installation",
+      "context": "Go CLI menu: menu.home.legacyDetected",
+      "translations": {
+        "en": "Detected a Bash-managed installation",
+        "zh": "检测到 Bash 管理的安装",
+        "fr": "Installation gérée par Bash détectée",
+        "fa": "یک نصب مدیریت‌شده با Bash شناسایی شد",
+        "ru": "Обнаружена установка под управлением Bash",
+        "ko": "Bash로 관리되는 설치를 감지했습니다"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "463b391d4a85a9eac9cfa61d8bd674268578ee04895d1e94ef2ba1371b426816"
+    },
+    "menu.home.legacyHint": {
+      "source": "Existing services are not modified. Migration checks and backs up first.",
+      "context": "Go CLI menu: menu.home.legacyHint",
+      "translations": {
+        "en": "Existing services are not modified. Migration checks and backs up first.",
+        "zh": "现有服务暂不修改；迁移前将检查并备份。",
+        "fr": "Les services existants ne sont pas modifiés. La migration vérifie et sauvegarde d’abord.",
+        "fa": "سرویس‌های موجود تغییر نمی‌کنند. مهاجرت ابتدا بررسی و پشتیبان‌گیری می‌کند.",
+        "ru": "Существующие службы не изменяются. Перед миграцией выполняется проверка и резервное копирование.",
+        "ko": "기존 서비스는 변경하지 않습니다. 마이그레이션 전에 검사하고 백업합니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d123e09d7a88d016f243983c61395c091a8697214abfc310c61ba72bbd8e214f"
+    },
+    "menu.home.legacyPlan": {
+      "source": "Review migration plan",
+      "context": "Go CLI menu: menu.home.legacyPlan",
+      "translations": {
+        "en": "Review migration plan",
+        "zh": "查看迁移方案",
+        "fr": "Examiner le plan de migration",
+        "fa": "بررسی طرح مهاجرت",
+        "ru": "Просмотреть план миграции",
+        "ko": "마이그레이션 계획 보기"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "175e890f1e93eafa1c11efecc49e99d49ca427e1e280e719a0a8a5e29555a118"
+    },
     "menu.home.migrationAudit": {
       "source": "Check previous install",
       "context": "Go CLI menu: concise uninstalled-home action for a read-only legacy install audit",
@@ -1793,6 +1891,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "d8480d7a667566cc6ad9e871f45df1687c1767f2f6c8fce2ee173d1ac400beaf"
+    },
+    "menu.home.title.legacy": {
+      "source": "Idleleo / Legacy install",
+      "context": "Go CLI menu: menu.home.title.legacy",
+      "translations": {
+        "en": "Idleleo / Legacy install",
+        "zh": "Idleleo / 旧版安装",
+        "fr": "Idleleo / Installation héritée",
+        "fa": "Idleleo / نصب قدیمی",
+        "ru": "Idleleo / Установка прежней версии",
+        "ko": "Idleleo / 레거시 설치"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "21680e698df9c6b2a14d66189496a736ed9a538520f40500b6c635c2e2f34808"
     },
     "menu.home.title.new": {
       "source": "Get started",
@@ -2130,6 +2242,90 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "4d77707619522355305add9ed7fdc59e4511b4d82a251dbfd4f1fb2eeaccec4e"
     },
+    "menu.port.result.change": {
+      "source": "Public port: %s → %s",
+      "context": "Go CLI menu: menu.port.result.change",
+      "translations": {
+        "en": "Public port: %s → %s",
+        "zh": "对外端口：%s → %s",
+        "fr": "Port public : %s → %s",
+        "fa": "درگاه عمومی: %s → %s",
+        "ru": "Публичный порт: %s → %s",
+        "ko": "공용 포트: %s → %s"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "6f439ae6ce3331ad37b999d904e0b25562d1cc02e5a35aa19656953170ae4cb0"
+    },
+    "menu.port.result.committed": {
+      "source": "Configuration committed; client connection not verified.",
+      "context": "Go CLI menu: menu.port.result.committed",
+      "translations": {
+        "en": "Configuration committed; client connection not verified.",
+        "zh": "配置已提交；客户端连接未验证。",
+        "fr": "Configuration validée ; connexion client non vérifiée.",
+        "fa": "پیکربندی ثبت شد؛ اتصال کلاینت تأیید نشد.",
+        "ru": "Конфигурация зафиксирована; подключение клиента не проверено.",
+        "ko": "구성이 반영되었습니다. 클라이언트 연결은 확인되지 않았습니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "85d5cfe02ced7ec9e8fd09a16360a51f71798c0d8885f46ea1ef4e8fac516b6a"
+    },
+    "menu.port.result.failed": {
+      "source": "Change did not complete: %s",
+      "context": "Go CLI menu: menu.port.result.failed",
+      "translations": {
+        "en": "Change did not complete: %s",
+        "zh": "修改未完成：%s",
+        "fr": "Modification non terminée : %s",
+        "fa": "تغییر کامل نشد: %s",
+        "ru": "Изменение не завершено: %s",
+        "ko": "변경이 완료되지 않았습니다: %s"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "81a9d55ff5f7b7718fe184d0071bcf5bec32ce8d5040afd46ba165e6a3332259"
+    },
+    "menu.port.result.next": {
+      "source": "Update the client connection information.",
+      "context": "Go CLI menu: menu.port.result.next",
+      "translations": {
+        "en": "Update the client connection information.",
+        "zh": "请更新客户端连接信息。",
+        "fr": "Mettez à jour les informations de connexion du client.",
+        "fa": "اطلاعات اتصال کلاینت را به‌روزرسانی کنید.",
+        "ru": "Обновите данные подключения клиента.",
+        "ko": "클라이언트 연결 정보를 업데이트하세요."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d847c5650ee391868f85a34cddb69f63f32544f4b056767aef258e27b618442e"
+    },
+    "menu.port.result.return": {
+      "source": "Return to node management",
+      "context": "Go CLI menu: menu.port.result.return",
+      "translations": {
+        "en": "Return to node management",
+        "zh": "返回节点管理",
+        "fr": "Retour à la gestion du nœud",
+        "fa": "بازگشت به مدیریت گره",
+        "ru": "Вернуться к управлению узлом",
+        "ko": "노드 관리로 돌아가기"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d9c058499dee0aa0f528a0681a1260e2c8245142e637b11bf14de0d8311a8c98"
+    },
+    "menu.port.result.uncommitted": {
+      "source": "Nothing was committed; the previous port remains in effect.",
+      "context": "Go CLI menu: menu.port.result.uncommitted",
+      "translations": {
+        "en": "Nothing was committed; the previous port remains in effect.",
+        "zh": "未提交变更；原端口仍然有效。",
+        "fr": "Aucune modification validée ; le port précédent reste actif.",
+        "fa": "هیچ تغییری ثبت نشد؛ درگاه قبلی معتبر است.",
+        "ru": "Изменения не зафиксированы; прежний порт остаётся действующим.",
+        "ko": "변경이 반영되지 않았습니다. 이전 포트가 유지됩니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "5bcb4976bd3e092ef6ccae8d7d5de5cf28d1a4e77562980f65c99410520a1efd"
+    },
     "menu.port.transaction": {
       "source": "The shared transaction validates the candidate config and rolls back on failure.",
       "context": "Go CLI message and menu: menu.port.transaction",
@@ -2185,6 +2381,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "6fc4e293ad4245bcc0d8eb70615ea227dfc87fe9a72bdd39c48d42d6375d6cd1"
+    },
+    "menu.prompt.newUUID": {
+      "source": "New UUID (leave blank to generate one; 0 cancels)",
+      "context": "Go CLI menu: menu.prompt.newUUID",
+      "translations": {
+        "en": "New UUID (leave blank to generate one; 0 cancels)",
+        "zh": "新 UUID（留空自动生成；0 取消）",
+        "fr": "Nouvel UUID (laisser vide pour en générer un ; 0 annule)",
+        "fa": "UUID جدید (برای تولید خودکار خالی بگذارید؛ 0 لغو می‌کند)",
+        "ru": "Новый UUID (пусто — сгенерировать; 0 — отмена)",
+        "ko": "새 UUID(비워 두면 자동 생성, 0은 취소)"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "e1dc8894d0c7728e933b2038728b919e3494d0ba6ced422c3e76f5eb05dca5c3"
     },
     "menu.prompt.service": {
       "source": "systemd service manager path (enter 0 to cancel)",
@@ -2270,6 +2480,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "8d5ba26bb01de1c996b8033166aba152e357e9e2d40642cea7d188e662c062c8"
     },
+    "menu.publicPort.note.direct": {
+      "source": "This moves the direct Xray listener; there is no separate Nginx front.",
+      "context": "Go CLI menu: menu.publicPort.note.direct",
+      "translations": {
+        "en": "This moves the direct Xray listener; there is no separate Nginx front.",
+        "zh": "此操作会移动直连 Xray 监听端口；没有独立的 Nginx 前置。",
+        "fr": "Cela déplace l’écoute directe de Xray ; il n’y a pas de façade Nginx séparée.",
+        "fa": "این کار شنوندهٔ مستقیم Xray را جابه‌جا می‌کند؛ نمای جداگانهٔ Nginx وجود ندارد.",
+        "ru": "Это перемещает прямой слушатель Xray; отдельного фронта Nginx нет.",
+        "ko": "직접 Xray 리스너를 이동합니다. 별도의 Nginx 프런트는 없습니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "672b5a9b9dfbbbd29441eb44e2fa138492fd1b66ae11e02df76473757add3c26"
+    },
     "menu.publicPort.preview": {
       "source": "Current public port: %s\nNew public port: %s\nTransport: %s",
       "context": "Go CLI menu: safe typed public port preview without credential links",
@@ -2283,6 +2507,20 @@
       },
       "reviewStatus": "reviewed",
       "sourceHash": "4d2392e3903f4233cd3cc26870cba57e63d5ed93c809e508be64259f9771794f"
+    },
+    "menu.publicPort.preview.direct": {
+      "source": "Direct topology: the Xray listener moves from %s to %s (%s). The service restarts and existing sessions drop.",
+      "context": "Go CLI menu: menu.publicPort.preview.direct",
+      "translations": {
+        "en": "Direct topology: the Xray listener moves from %s to %s (%s). The service restarts and existing sessions drop.",
+        "zh": "直连拓扑：Xray 监听端口将从 %s 改为 %s（%s）。服务会重启，现有会话会断开。",
+        "fr": "Topologie directe : l’écoute Xray passe de %s à %s (%s). Le service redémarre et les sessions existantes sont coupées.",
+        "fa": "توپولوژی مستقیم: شنوندهٔ Xray از %s به %s (%s) منتقل می‌شود. سرویس راه‌اندازی مجدد و نشست‌ها قطع می‌شوند.",
+        "ru": "Прямая топология: слушатель Xray переходит с %s на %s (%s). Служба перезапускается, сеансы обрываются.",
+        "ko": "직접 토폴로지: Xray 리스너가 %s에서 %s(%s)(으)로 이동합니다. 서비스가 재시작되고 기존 세션이 끊깁니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "d215355db87d5704e2dc7faf166fbee0d466918e428476987d6ad2e4f623d96c"
     },
     "menu.publicPort.prompt": {
       "source": "Enter the new public port (1–65535). Enter 0 to cancel.",
@@ -2424,6 +2662,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d0cf2301d71e46016008525d094a02437709cd6b0fb4a736f2a5340abfb3e4b8"
     },
+    "menu.result.noChange": {
+      "source": "No changes: the requested value is already in effect.",
+      "context": "Go CLI menu: menu.result.noChange",
+      "translations": {
+        "en": "No changes: the requested value is already in effect.",
+        "zh": "无变更：请求的值已生效。",
+        "fr": "Aucune modification : la valeur demandée est déjà active.",
+        "fa": "بدون تغییر: مقدار درخواستی از قبل اعمال شده است.",
+        "ru": "Изменений нет: запрошенное значение уже действует.",
+        "ko": "변경 없음: 요청한 값이 이미 적용되어 있습니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "435c5ddc71923d189147709bae7e32df92b4730189cdfd6c1892595a0bbc4e9d"
+    },
     "menu.result.return": {
       "source": "Return to Users",
       "context": "Go CLI result page: explicit return from a retained user transaction result",
@@ -2521,6 +2773,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "bbd60f9e431655ea2c9ffcbc32038df0434de85c69f4c51cff1c51bad41ee366"
+    },
+    "menu.result.verify.credentials": {
+      "source": "Menu did not verify client connectivity; update client credentials.",
+      "context": "Go CLI menu: menu.result.verify.credentials",
+      "translations": {
+        "en": "Menu did not verify client connectivity; update client credentials.",
+        "zh": "菜单未验证客户端连通性；请更新客户端凭据。",
+        "fr": "Le menu n’a pas vérifié la connectivité client ; mettez à jour les identifiants.",
+        "fa": "منو اتصال کلاینت را تأیید نکرد؛ اعتبارنامه‌های کلاینت را به‌روزرسانی کنید.",
+        "ru": "Меню не проверяло подключение клиента; обновите учётные данные.",
+        "ko": "메뉴는 클라이언트 연결을 확인하지 않았습니다. 클라이언트 자격 증명을 업데이트하세요."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "c84565295ee25c1a3af4aaf08f6e3de8437283387866c7c1af87293e11a48cad"
     },
     "menu.role": {
       "source": "Role",
@@ -3082,6 +3348,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "f1d54256da2ecf4ce840408177cf2adb58436499bdb5ea5c5d14f1fece3ba23d"
     },
+    "menu.userChange.uuidImpact": {
+      "source": "Changing the UUID restarts Xray and disconnects every live session. The old UUID stops working immediately.",
+      "context": "Go CLI menu: menu.userChange.uuidImpact",
+      "translations": {
+        "en": "Changing the UUID restarts Xray and disconnects every live session. The old UUID stops working immediately.",
+        "zh": "修改 UUID 会重启 Xray 并断开所有活动会话；旧 UUID 立即失效。",
+        "fr": "Modifier l’UUID redémarre Xray et coupe toutes les sessions actives. L’ancien UUID cesse immédiatement de fonctionner.",
+        "fa": "تغییر UUID باعث راه‌اندازی مجدد Xray و قطع همهٔ نشست‌های فعال می‌شود. UUID قدیمی فوراً از کار می‌افتد.",
+        "ru": "Смена UUID перезапускает Xray и обрывает все активные сеансы. Старый UUID сразу перестаёт работать.",
+        "ko": "UUID를 변경하면 Xray가 재시작되고 모든 활성 세션이 끊깁니다. 이전 UUID는 즉시 무효화됩니다."
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "55c26123a4c574db8842c05f690b77276cfcea423662f8fdd58ecca1328948df"
+    },
     "menu.users.action.share": {
       "source": "Show selected user's connection info",
       "context": "Go CLI menu: users task bar share action",
@@ -3095,6 +3375,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "4947e18157ac4ff3dfafccd7c129d28ca6b32a375048ee1c226a905bcf29ca6f"
+    },
+    "menu.users.action.uuid": {
+      "source": "Change selected user's credentials (UUID)",
+      "context": "Go CLI menu: menu.users.action.uuid",
+      "translations": {
+        "en": "Change selected user's credentials (UUID)",
+        "zh": "修改所选用户的凭据（UUID）",
+        "fr": "Modifier les identifiants de l’utilisateur sélectionné (UUID)",
+        "fa": "تغییر اعتبارنامه‌های کاربر انتخاب‌شده (UUID)",
+        "ru": "Изменить учётные данные выбранного пользователя (UUID)",
+        "ko": "선택한 사용자의 자격 증명(UUID) 변경"
+      },
+      "reviewStatus": "owner-accepted",
+      "sourceHash": "9150df6564a255cf3882270828635c804cbfcd2be0201b47f172b7167cad2d74"
     },
     "menu.users.hiddenCredentials": {
       "source": "Credentials and connection links are hidden in this list.",

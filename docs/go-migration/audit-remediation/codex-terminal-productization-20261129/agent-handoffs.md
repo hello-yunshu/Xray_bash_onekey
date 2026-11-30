@@ -128,3 +128,11 @@
 - 真实执行：`go vet ./...`、`go test ./...`、`go test -race ./internal/cli`、Python i18n 40 项全部通过；日志 `evidence/business/terminal-final-20261130/`。候选 SHA `52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83`，重建两次 SHA 一致。
 - PTY：`evidence/pty/candidate-20261130-52b8badd/` 含 6 段真实 ANSI transcript 与 manifest（绑定候选 SHA 及文件哈希），覆盖未安装首页/安装指引、40 列未安装、中转首页与分类 2 阻断、语言 ✓ 当前、健康首页、用户页 A/S/R 与选择。
 - 阻断：home-fault 仅单测无故障服务 PTY；home-legacy 缺可信旧版 fixture；result-ok/error/partial 未用新二进制重采；用户 U 未实现；语言持久化重启未验证；端口应用后数据面/回滚未做；Phase04 fixture 预期冲突未关闭。总体验收仍 **NO_GO**。
+
+## 2026-11-30 整合轮（候选 47a39782；并行 worker 产出由主 Agent 接收）
+
+- 16:02–16:37 期间另一 worker 将未提交产出写入同一工作树：`internal/cli/menu.go`、`xray.go`、`menu_daily_data.go`、`menu_test.go`、`internal/app/app.go`、`internal/deploy/edit.go`、`go.mod`、`catalog.json`、`tests/go-parity/phase04/run_phase04.sh`。主 Agent 未在这些文件上并发改写，先等待写入稳定（6 分钟无变化），再做整合验证。
+- 整合验证：`gofmt` 无输出、`go build ./...`、`go vet ./...`、`go test -count=1 ./...`、Python i18n 40 项全部通过；候选 SHA `47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db`。
+- 新能力：旧版只读发现页 M/B/D；用户 U 凭据修改（默认取消、systemd 受信重载）；公有端口直连拓扑同时修改 inbound 端口。
+- 新 PTY：`evidence/pty/candidate-20261130-47a39782/` 8 段，含 legacy 与 U 取消；UUID 已脱敏。18 屏 14 PARTIAL / 4 NOT_RUN / 0 FULL，仍 **NO_GO**。
+- 阻断：home-fault 真实故障、result 端到端、端口数据面/回滚、六语矩阵、Phase04 独立业务复跑与最终 CI 绑定仍未完成。

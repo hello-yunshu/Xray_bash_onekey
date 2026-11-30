@@ -299,7 +299,13 @@ $BIN schedule run --job cert-renew --json >"$EVID/cert-short-first.json" 2>&1
 out=$($BIN schedule run --job cert-renew --json 2>&1)
 res=$(echo "$out" | jq -r '.results[0].result // empty')
 echo "$out" >"$EVID/cert-short-second.json"
-[[ "$res" == degraded ]] && ok "short-lived unchanged certificate reports explicit degradation" || bad "short cert result=$res"
+if [[ "$res" == failed && "$(echo "$out" | jq -r '.results[0].detail // empty')" == *certDomain* ]]; then
+    ok "short-lived certificate without certDomain fails with an actionable warning"
+else
+    bad "short cert result=$res"
+fi
+alerts=$($BIN schedule status --json 2>&1 | jq -r '.alerts[]? | select(.job=="cert-renew") | .result' 2>/dev/null)
+[[ "$alerts" == failed ]] && ok "missing certDomain persisted a cert-renew alert" || bad "cert-renew alert=$alerts"
 
 # ---- service-class CLI ----------------------------------------------------
 out=$($BIN service status --json 2>&1)

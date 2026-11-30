@@ -383,6 +383,18 @@
       "command": "pty capture: home-new, home-relay, language, users task bar, healthy home",
       "result": "6 transcripts",
       "evidence": "evidence/pty/candidate-20261130-52b8badd/manifest.json"
+    },
+    {
+      "name": "Integration round: full go test/vet",
+      "command": "go build ./... && go vet ./... && go test -count=1 ./...",
+      "result": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/go-test.log"
+    },
+    {
+      "name": "Integration round: Python i18n",
+      "command": "python3 -m unittest discover -s i18n/tests",
+      "result": "PASS (40 tests)",
+      "evidence": "evidence/business/terminal-final-20261130/i18n-tests-round2.log"
     }
   ],
   "sourceFiles": [
@@ -1727,6 +1739,101 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.screen.log",
       "bytes": 5563,
       "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/capture2.py",
+      "bytes": 3998,
+      "sha256": "10bd95eb5f8264cee5b6b1ab507bbe53bddba278ba51722aeaa9a2ace2d06e91"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.screen.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.pty.log",
+      "bytes": 879,
+      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.screen.log",
+      "bytes": 879,
+      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.pty.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.screen.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.pty.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.screen.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.pty.log",
+      "bytes": 2003,
+      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.screen.log",
+      "bytes": 2003,
+      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.pty.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.screen.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/manifest.json",
+      "bytes": 4737,
+      "sha256": "90d2d121c0f2d95583fd33dece513a44c6db03f93267d530a0da7e33a8633e1a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.pty.log",
+      "bytes": 5713,
+      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.screen.log",
+      "bytes": 5713,
+      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.pty.log",
+      "bytes": 7018,
+      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.screen.log",
+      "bytes": 7018,
+      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests-round2.log",
+      "bytes": 390,
+      "sha256": "85f8e0cb9bad2280bbbcf7d5079f405735c1aaaaa22d402320cb7fb268354c0c"
     }
   ],
   "ciFollowup": {
@@ -1766,5 +1873,23 @@
       "Phase04 certificate fixture expectation mismatch",
       "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
     ]
+  },
+  "latestCandidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
+  "integrationRound": {
+    "date": "2026-11-30",
+    "candidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
+    "ptyManifest": "evidence/pty/candidate-20261130-47a39782/manifest.json",
+    "closedInCode": [
+      "home-legacy read-only discovery with M/B/D",
+      "users U credential change with default-No confirm",
+      "public-port direct topology changes inbound port too",
+      "ChangeUserUUIDWithService app reload via managed adapter"
+    ],
+    "screenTally": {
+      "partial": 14,
+      "notRun": 4,
+      "full": 0
+    },
+    "overall": "NO_GO"
   }
 }

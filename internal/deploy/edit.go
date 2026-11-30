@@ -406,6 +406,13 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 			if state := waitActive(ctx); state != "active" {
 				return fail(fmt.Errorf("xray did not become active after the edit (state %s)", state))
 			}
+			// systemd can report "active" in the instant before a listener bind
+			// failure kills the process. Re-check after a short settle window so a
+			// committed edit never claims success for a dead service.
+			time.Sleep(750 * time.Millisecond)
+			if state := waitActive(ctx); state != "active" {
+				return fail(fmt.Errorf("xray exited after the edit (state %s)", state))
+			}
 		}
 	}
 	if frontDir != "" && !spec.NoRestart {
@@ -585,8 +592,15 @@ func restoreEditState(ctx context.Context, spec EditSpec, config fileState, ngin
 		}
 	}
 	if !spec.NoRestart && runtimeChanged {
+		// A failed candidate can exhaust systemd's start limit, so a plain
+		// restart of the restored unit is rejected with "start request repeated
+		// too quickly". Clear the failed state first, then require the restored
+		// service to actually become active.
+		_ = service(ctx, "reset-failed", "xray")
 		if err := service(ctx, "restart", "xray"); err != nil {
 			restoreErr = joinRollbackErr(restoreErr, "xray restart", err)
+		} else if state := waitActive(ctx); state != "active" {
+			restoreErr = joinRollbackErr(restoreErr, "xray rollback", fmt.Errorf("xray did not become active after rollback (state %s)", state))
 		}
 	}
 	if nginxDir != "" {
@@ -976,6 +990,19 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	if res.Mode != xraycfg.ModeTLSDirect && meta.Install != nil {
 		// Keep the snapshot describing the live origin, not the pre-edit one.
 		meta.Install.Target, meta.Install.ServerNames = realityOrigin(config)
+	}
+	// A public-port edit (and, in a direct topology, the inbound move that
+	// accompanies it) changes the client-facing entry. Persist it so the home
+	// page, share links and later edits stop describing the old port.
+	changedPublicPort := false
+	for _, field := range rep.Changed {
+		if field == "public-port" {
+			changedPublicPort = true
+			break
+		}
+	}
+	if changedPublicPort && res.PublicPort > 0 && meta.Install != nil {
+		meta.Install.Port = res.PublicPort
 	}
 	// Persist link-only preferences. An empty pair clears the field instead of
 	// writing a meaningless default.

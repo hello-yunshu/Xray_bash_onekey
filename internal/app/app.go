@@ -321,6 +321,18 @@ func (a *App) EnableXrayAPI(ctx context.Context, override string, port int, vali
 // transaction as ChangeUser. All matched inbounds are rewritten inside one
 // mutation, so a failure leaves every user on the old UUID.
 func (a *App) ChangeUserUUID(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
+	return a.changeUserUUID(ctx, override, ident, newUUID, onlyInbound, restrictInbound, validatorPath,
+		runtime.CommandService{Path: servicePath}, fault, containerAck)
+}
+
+// ChangeUserUUIDWithService is the managed-adapter variant used by interactive
+// menus: it applies the same transaction but reloads through the trusted
+// systemd adapter instead of a caller-supplied command path.
+func (a *App) ChangeUserUUIDWithService(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
+	return a.changeUserUUID(ctx, override, ident, newUUID, onlyInbound, restrictInbound, validatorPath, service, fault, containerAck)
+}
+
+func (a *App) changeUserUUID(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
 	if err := a.beginSystemChange(fault, containerAck); err != nil {
 		return change.Entry{}, xraycfg.UserUUIDChange{}, err
 	}
@@ -348,7 +360,7 @@ func (a *App) ChangeUserUUID(ctx context.Context, override, ident, newUUID strin
 			return out, nil
 		},
 		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
-		Service:   runtime.CommandService{Path: servicePath},
+		Service:   service,
 		Journal:   change.Journal{Path: a.Paths.JournalFile()},
 		LockPath:  a.Paths.LockFile(),
 		Fault:     fault,

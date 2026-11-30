@@ -597,3 +597,32 @@ func TestParseRelayConf(t *testing.T) {
 		t.Fatalf("parsed %q %d %q", addr, port, target)
 	}
 }
+
+func TestUpdateMetadataAfterEditPersistsPublicPort(t *testing.T) {
+	root, _, _ := editSandbox(t)
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	metaPath, err := paths.Join(paths.ManagerMetadata(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(metaPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	seed := `{"schemaVersion":1,"activeEngine":"xray","role":"node","tls":"Reality","transport":"raw",` +
+		`"runtimeConfigPath":"etc/idleleo/conf/xray/config.json","install":{"port":8443}}` + "\n"
+	if err := os.WriteFile(metaPath, []byte(seed), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	rep := EditReport{Changed: []string{"public-port", "port"}}
+	updateMetadataAfterEdit(paths, xraycfg.EditResult{Mode: xraycfg.ModeReality, Transport: "raw", PublicPort: 10443}, []byte(`{"inbounds":[]}`), &rep)
+	meta, _, err := store.LoadMetadata(paths)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if meta.Install == nil || meta.Install.Port != 10443 {
+		t.Fatalf("install port = %+v, want 10443", meta.Install)
+	}
+}

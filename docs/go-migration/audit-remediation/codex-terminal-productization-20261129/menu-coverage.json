@@ -60,23 +60,27 @@
       "core": "doctor / bridge audit",
       "evidence": [
         "evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.pty.log",
-        "evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log"
+        "evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log",
+        "evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.pty.log",
+        "evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：未安装首页含 I/R/M/D 与稳定 1–7 导航，I 明确阻断并给出受控 CLI 指引；设计稿仅列 I/R/M/D，本实现保留数字导航以便只读任务可达，仍非完整对齐。",
+      "gap": "当前 SHA 真实 PTY：未安装首页含 I/R/M/D 与稳定 1–7 导航，I 明确阻断并指向受控 CLI；设计稿仅列 I/R/M/D，本实现保留数字导航。",
       "historicalEvidence": [
         "evidence/pty/candidate-20261130-update-menu/update-status.home.screen.screen.log"
       ],
-      "evidenceBinding": "候选二进制 SHA-256 52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83；详见 evidence/pty/candidate-20261130-52b8badd/manifest.json。"
+      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
     },
     {
       "id": "home-legacy",
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "route": "maintenance legacy inspection",
       "core": "legacybridge audit/status",
-      "evidence": [],
-      "gap": "没有可信旧版 Bash 安装 fixture、迁移首页或旧版状态 PTY。",
+      "evidence": [
+        "evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.pty.log"
+      ],
+      "gap": "当前 SHA 真实 PTY：Bash 3.3.6 fixture 显示只读发现页与 M/B/D，明确现有服务不修改；迁移执行/备份真实性仍未在真实旧版环境验证。",
       "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
     },
     {
       "id": "home-fault",
@@ -84,7 +88,7 @@
       "route": "not implemented",
       "core": "doctor / service status",
       "evidence": [],
-      "gap": "服务异常建议已在源码与单测中实现（已知 failed/inactive 才显示建议 + D），但本轮未采集真实故障服务 PTY；仍缺页面级运行证据。",
+      "gap": "已知 failed/inactive 的服务建议与单测已实现，但本轮仍无真实故障服务 PTY；页面级运行证据缺失。",
       "historicalEvidence": [],
       "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
     },
@@ -94,11 +98,12 @@
       "route": "not implemented",
       "core": "relay metadata adapter",
       "evidence": [
-        "evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log"
+        "evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 真实 PTY：中转首页显示 Nginx 状态、中转对外端口（fixture 未知显示 Unknown）、用户管理标（不适用）并拒绝进入 2；真实 Nginx 运行/后端数拓扑未在本轮 fixture 中覆盖。",
+      "gap": "当前 SHA 真实 PTY：中转首页显示服务/端口未知与“本机 Xray 与用户管理不适用”，2 被拒；真实 Nginx 所有权/后端数未覆盖。",
       "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83；详见 evidence/pty/candidate-20261130-52b8badd/manifest.json。"
+      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
     },
     {
       "id": "users",
@@ -107,13 +112,15 @@
       "core": "Xray user/config read",
       "evidence": [
         "evidence/pty/candidate-20261130-59d98ee4/users-list-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log"
+        "evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 用户页同屏对象列表 + A/S/R 任务栏与单一 0 返回，数字选择对象，S 需显式请求连接信息；仍缺 U“修改用户凭据”入口、多入站逐项矩阵及真实 S/R 业务数据面截图。",
+      "gap": "当前 SHA 真实 PTY：对象列表 + A/S/U/R 任务栏、单一 0 返回、编号选择；U 打开凭据修改并在 0 取消零写入；仍缺多入站逐项矩阵与真实 S/R 业务数据面。",
       "historicalEvidence": [
         "evidence/pty/candidate-20261130-update-menu/users-en-80x24.pty.log"
       ],
-      "evidenceBinding": "候选二进制 SHA-256 52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83；详见 evidence/pty/candidate-20261130-52b8badd/manifest.json。"
+      "evidenceBinding": "candidate SHA-256 47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db；详见 evidence/pty/candidate-20261130-47a39782/manifest.json。"
     },
     {
       "id": "add-user",
@@ -162,7 +169,7 @@
         "evidence/pty/candidate-20261130-59d98ee4/public-port-preview-en-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/public-port-cancel-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 单页显示当前/新端口、传输、影响、默认取消；没有 apply 后 Xray/Nginx/客户端数据面与失败回滚验证。",
+      "gap": "已区分直连/ Nginx 拓扑并同时下发 inbound 端口；外网端口变更后的合法客户端数据面、旧端口失效与失败回滚仍未实测。",
       "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
     },
     {
@@ -174,7 +181,7 @@
         "evidence/pty/candidate-20261130-59d98ee4/add-user-result-en-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/remove-user-result-en-80x24.pty.log"
       ],
-      "gap": "结果页已分离“变更已提交”与“客户端连接未验证”，并给出下一步与返回；本轮未用新二进制重采成功结果 PTY，契约屏仍缺端到端证据。",
+      "gap": "结果页分离“已提交”与“客户端未验证”；仍未用当前 SHA 重采成功/失败/部分结果 PTY。",
       "historicalEvidence": [
         "evidence/pty/candidate-20261130-update-menu/user-add-confirm-en-80x24.result.screen.screen.log",
         "evidence/pty/candidate-20261130-update-menu/user-remove-confirm-en-80x24.result.screen.screen.log"
@@ -187,7 +194,7 @@
       "route": "not implemented as retained page",
       "core": "transaction report / recovery",
       "evidence": [],
-      "gap": "没有最终菜单候选触发失败并呈现已回滚/待恢复结果页；Phase02 rollback 只证明业务原子性，不是菜单结果 UI。",
+      "gap": "失败/回滚结果页文案与状态分离已实现；当前 SHA 未采集真实失败与回滚 PTY。",
       "historicalEvidence": [],
       "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
     },
@@ -197,7 +204,7 @@
       "route": "not implemented as retained page",
       "core": "report state mapping",
       "evidence": [],
-      "gap": "没有真实菜单“业务未验证/部分完成”结果页。",
+      "gap": "部分成功/未验证结果页未用当前 SHA 采集端到端证据。",
       "historicalEvidence": [],
       "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
     },
@@ -210,7 +217,7 @@
         "evidence/pty/candidate-20261130-59d98ee4/add-user-cancel-result-en-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/public-port-cancel-en-80x24.pty.log"
       ],
-      "gap": "取消页增加“未执行变更”说明；仍缺带面包屑与返回目标的统一取消结果卡的新候选 PTY。",
+      "gap": "取消页有“未执行变更”说明；未用当前 SHA 重采带面包屑的取消结果 PTY。",
       "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
     },
     {
@@ -334,6 +341,6 @@
     "screenshotKind": "Full PTY transcript terminal-cell reconstructions, not physical screenshots; do not use them to certify RTL or system font shaping. Existing primary-user email in transcript is replaced by an equal-length [redacted] token; transcript remains ANSI PTY evidence with that single identity redaction.",
     "independentQa": "TRAE Bao formal review matched marker XRAY-VISUAL-QA-59D98EE4-20261130: 11 PARTIAL / 7 MISSING / 0 FULL, NO_GO. It confirmed single users-list return and exposed product/design gaps. A later exact Phase04 rerun showed its FAIL_OPEN characterization was incorrect: runner fixture expects degraded while existing Go contract requires failed plus persisted alert; the phase remains a 42/1 test failure."
   },
-  "latestCandidateSha256": "52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83",
-  "latestEvidenceRound": "2026-11-30 terminal-final: home-new/home-relay/users task bar/language marker PTY under evidence/pty/candidate-20261130-52b8badd/"
+  "latestCandidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
+  "latestEvidenceRound": "2026-11-30 integration: home-legacy/home-new/home-relay/users A/S/U/R/language PTY under evidence/pty/candidate-20261130-47a39782/"
 }

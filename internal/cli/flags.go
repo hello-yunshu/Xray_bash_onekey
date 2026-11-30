@@ -155,7 +155,7 @@ var commandFlags = map[string]flagSpec{
 		"container"),
 	"xray user uuid": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "path", "fault"},
-		"container", "dry-run"),
+		"container", "dry-run", "managed-systemd"),
 	"xray cert issue": specOf(
 		[]string{"domain", "webroot", "cert-out", "key-out", "directory", "account-dir", "account-key", "state", "cert-group", "renew-before", "ca-cert", "email", "reload-command"},
 		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force"),

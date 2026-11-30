@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "terminal-pty-evidence",
+  "taskMarker": "XRAY-GO-TERMINAL-FINAL-20261130",
+  "round": "integration-20261130-47a39782",
+  "candidate": {
+    "sha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
+    "version": "0.2.0-phase04（Go）",
+    "build": "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath",
+    "toolchain": "go1.27.4 linux/arm64",
+    "image": "golang:1.27.4-bookworm"
+  },
+  "terminal": {
+    "term": "xterm-256color",
+    "columns": [40, 80],
+    "rows": 24,
+    "color": true,
+    "no_color": false
+  },
+  "sessions": [
+    {
+      "name": "home-new-guidance-zh-80x24",
+      "screen": "home-new",
+      "columns": 80,
+      "language": "zh",
+      "inputs": ["i", "0", "0"],
+      "observed": "First-run home with I/R/M/D and stable 1-7 navigation; I shows the explicit CLI install boundary."
+    },
+    {
+      "name": "home-new-en-40x24",
+      "screen": "home-new",
+      "columns": 40,
+      "language": "en",
+      "inputs": ["0"],
+      "observed": "Narrow first-run home renders within 40 columns."
+    },
+    {
+      "name": "home-legacy-en-80x24",
+      "screen": "home-legacy",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["0"],
+      "observed": "Legacy audit fixture (Bash 3.3.6) renders the read-only discovery page with M/B/D, states existing services are untouched, and never takes over automatically."
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["2", "0", "0"],
+      "observed": "Relay home marks Users (Not applicable); 2 prints Not applicable and does not navigate or write."
+    },
+    {
+      "name": "language-en-80x24",
+      "screen": "language",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["l", "2", "0", "0"],
+      "observed": "Six native names with a single current marker; explicit --lang keeps the choice session-only."
+    },
+    {
+      "name": "home-healthy-node-en-80x24",
+      "screen": "home-healthy",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["0"],
+      "observed": "Installed node home keeps service, role/transport, public port and user count; Xray shows Unknown because the fixture has no systemd runtime."
+    },
+    {
+      "name": "users-taskbar-en-80x24",
+      "screen": "users",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["2", "1", "1", "0", "0", "0"],
+      "observed": "Users page lists three objects and shows one 0 Back footer; selecting 1 marks the object and 0 returns through Users then home."
+    },
+    {
+      "name": "users-uuid-cancel-en-80x24",
+      "screen": "users",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["2", "1", "1", "u", "0", "0", "0", "0"],
+      "observed": "Task bar shows A/S/U/R; U opens the credential change prompt and 0 cancels without a write. Any displayed auto-generated UUID was redacted to <uuid> and was never applied."
+    }
+  ],
+  "files": [
+    {"name": "home-healthy-node-en-80x24.pty.log", "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"},
+    {"name": "home-legacy-en-80x24.pty.log", "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"},
+    {"name": "home-new-en-40x24.pty.log", "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"},
+    {"name": "home-new-guidance-zh-80x24.pty.log", "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"},
+    {"name": "home-relay-en-80x24.pty.log", "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"},
+    {"name": "language-en-80x24.pty.log", "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"},
+    {"name": "users-taskbar-en-80x24.pty.log", "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"},
+    {"name": "users-uuid-cancel-en-80x24.pty.log", "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"},
+    {"name": "capture2.py", "sha256": "10bd95eb5f8264cee5b6b1ab507bbe53bddba278ba51722aeaa9a2ace2d06e91"}
+  ],
+  "notes": [
+    "Raw .pty.log keeps ANSI bytes; .screen.log is a byte-identical copy, not a physical terminal photo.",
+    "The legacy fixture is a synthetic disposable root with install_config.json shell_version 3.3.6 plus idleleo/install.sh markers; it exercises read-only discovery only.",
+    "The node fixture has no systemd, so service state is Unknown rather than invented healthy; public port 443 and 3 users come from metadata/config.",
+    "Not captured here: home-fault PTY, structured result success/failure PTY, public-port apply data plane and rollback, six-language switching matrix."
+  ]
+}

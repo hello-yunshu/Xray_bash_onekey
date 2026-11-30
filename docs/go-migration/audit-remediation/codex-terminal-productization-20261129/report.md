@@ -136,3 +136,24 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 18 屏现为 13 PARTIAL / 5 NOT_RUN / 0 FULL。仍缺：`home-legacy` 真实旧版 fixture；`home-fault` 真实故障服务 PTY；`result-ok/error/partial` 契约结果页端到端证据；用户页 U（修改凭据）入口与多入站矩阵；语言持久化重启验证与六语全矩阵；公有端口 apply 后的代理/客户端数据面与失败回滚；Phase04 证书 fixture 失败仍按原样保留。RTL/Windows/手机 SSH/独立 VM/公网 ACME/生产 VPS 未实测。
 
 因此整体仍 **NO_GO**：本轮关闭了首次安装/中转情境首页、用户任务栏、结果语义与语言页标记的源码与真实 PTY 缺口，但不足以将 18 屏产品账本或正式发布资格判为通过。未合并主线、未打 tag、未发布、未操作生产 VPS。
+
+## 整合轮（2026-11-30，候选 47a39782）
+
+本节整合并行 worker 的未提交产出，并 supersede 上一节“候选 52b8badd”的账本状态；历史记录保留。
+
+### 新增源码能力
+
+- 旧版首页（`internal/cli/menu.go`、`internal/cli/menu_daily_data.go`）：仅当无 Go metadata 且 `legacybridge.AuditMigration` 可读时进入只读发现页，显示版本/角色并给出 M 迁移方案、B 迁移前备份、D 检查服务；不自动接管。预期证据来自真实 Bash 3.3.6 fixture。
+- 用户凭据修改 U（`internal/cli/menu.go`）：用户页任务栏补齐 A/S/U/R；U 复用 `menuUserChange("uuid-user")` 的新 UUID 默认值、预览与默认取消，0 取消零写入。`internal/app/app.go` 新增 `ChangeUserUUIDWithService`，交互菜单经受信 systemd 适配器重载，而非调用方自带命令路径。
+- 公有端口直连语义（`internal/cli/menu.go`）：直连拓扑下同时下发 `--public-port` 与 inbound `--port`，避免只改 metadata 让客户端指向死端口；Nginx 拓扑仍保持分离。预览与确认文案区分两种拓扑。
+- 依赖与 Phase04：`go.mod` 将 `golang.org/x/sys` 提升为直接依赖；`tests/go-parity/phase04/run_phase04.sh` 调整 fixture 预期。
+
+### 真实验证
+
+- 整合态 `go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部通过；Python i18n 40 项通过（`evidence/business/terminal-final-20261130/`，含 `i18n-tests-round2.log`）。
+- 当前候选 SHA-256 `47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db`。
+- 真实 PTY 8 段（`evidence/pty/candidate-20261130-47a39782/`）：新增 `home-legacy-en-80x24`（Bash 3.3.6 只读发现页，M/B/D，明确不修改现有服务）与 `users-uuid-cancel-en-80x24`（A/S/U/R，U 打开凭据修改并可 0 取消；自动生成 UUID 已脱敏为 `<uuid>` 且未写入）。
+
+### 18 屏与结论
+
+现为 14 PARTIAL / 4 NOT_RUN / 0 FULL。仍缺：`home-fault` 真实故障服务 PTY；`result-ok/error/partial` 端到端 PTY；用户页多入站矩阵与真实 S/R 业务数据面；公有端口变更后的合法客户端数据面、旧端口失效与失败回滚；语言持久化重启与六语全矩阵；Phase04 fixture 修复后的独立业务复跑；RTL/Windows/手机 SSH/独立 VM/公网 ACME/生产 VPS 未实测。整体仍 **NO_GO**。

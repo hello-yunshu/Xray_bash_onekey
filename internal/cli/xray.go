@@ -470,10 +470,21 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			return usage(opts, cfg.lang, "help")
 		}
 		service := flagValue(rest, "--service")
-		if a.Paths.Root == "/" && service == "" {
+		managedSystemd := hasFlag(rest, "--managed-systemd")
+		if a.Paths.Root == "/" && service == "" && !managedSystemd {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: "real-root changes require --service so the service reloads the committed config",
+				Msg: "real-root changes require --service or --managed-systemd so the service reloads the committed config",
 			})
+		}
+		var managedService runtime.SystemdXrayService
+		if managedSystemd {
+			if a.Paths.Root != "/" {
+				return usage(opts, cfg.lang, "help")
+			}
+			managedService = runtime.NewSystemdXrayService()
+			if err := managedService.RequireActive(ctx); err != nil {
+				return fail(opts, cfg, err)
+			}
 		}
 		ident := flagValue(rest, "--email")
 		if ident == "" {
@@ -541,8 +552,15 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 			return 0
 		}
 		renderPreview()
-		entry, result, err := a.ChangeUserUUID(ctx, flagValue(rest, "--path"), ident, newUUID, inbound, restrict,
-			validator, service, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+		var entry change.Entry
+		var result xraycfg.UserUUIDChange
+		if managedSystemd {
+			entry, result, err = a.ChangeUserUUIDWithService(ctx, flagValue(rest, "--path"), ident, newUUID, inbound, restrict,
+				validator, managedService, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+		} else {
+			entry, result, err = a.ChangeUserUUID(ctx, flagValue(rest, "--path"), ident, newUUID, inbound, restrict,
+				validator, service, flagValue(rest, "--fault"), hasFlag(rest, "--container"))
+		}
 		if err != nil {
 			if cfg.json {
 				_ = writeJSONNoExit(opts.Out, entry)

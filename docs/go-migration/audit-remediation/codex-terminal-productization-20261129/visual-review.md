@@ -168,3 +168,10 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 - `users`（`users-taskbar-en-80x24`）：同屏对象列表 + A/S/R 任务栏 + 单一 `0 Back`；选择编号后显示 `Selected: alice` 与 `▸` 标记；0 逐级返回 Users → home。契约要求的 U（修改凭据）仍缺。
 - `home-healthy`（`home-healthy-node-en-80x24`）：已安装节点保留服务、Role/Transport、公共端口与用户数字段。
 - 说明：以上为完整 PTY 转录的终端字节，保留 ANSI；不是物理终端照片，不能据此宣称 RTL/字形/粗体塑造已验收。`home-fault` 仅有单测，无故障服务 PTY；结构化成功/失败/取消结果页未用新二进制重采。18 屏仍为 13 PARTIAL / 5 NOT_RUN / 0 FULL，NO_GO 不变。
+
+## 2026-11-30 整合轮候选 47a39782
+
+- `home-legacy`（`home-legacy-en-80x24`）：Bash 3.3.6 fixture 显示 “Legacy install / Detected a Bash-managed installation”，明确现有服务不修改，提供 M 迁移方案、B 迁移前备份、D 检查服务，无自动接管。仍缺真实旧版迁移执行与备份数据面。
+- `users`（`users-uuid-cancel-en-80x24`）：任务栏为 A/S/U/R；U 显示 “Change selected user's credentials (UUID)”，进入新 UUID 提示后 0 取消并零写入。自动生成 UUID 在证据中已替换为 `<uuid>`，未应用。
+- `home-relay`/`home-new`/`language`/`home-healthy` 用新候选重采，行为与上一轮一致；node fixture 无 systemd，Xray 状态如实显示 Unknown。
+- 18 屏更新为 14 PARTIAL / 4 NOT_RUN / 0 FULL。仍未采：home-fault 真实故障、result 成功/失败/部分端到端、端口变更后数据面/回滚、六语矩阵；NO_GO 不变。原生 ANSI 字节见 `evidence/pty/candidate-20261130-47a39782/`。

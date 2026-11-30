@@ -283,9 +283,9 @@ func TestMenuSummaryPairCompactsOnlyWhenItFits(t *testing.T) {
 func TestPublicPortCommittedResultDoesNotClaimConnectivity(t *testing.T) {
 	var out bytes.Buffer
 	opts := Options{In: strings.NewReader(""), Out: &out}
-	menuRenderPublicPortResult(opts, config{lang: "en"}, "8443", "COMMITTED")
+	menuRenderPublicPortResult(opts, config{lang: "en"}, "443", "8443", "COMMITTED")
 	text := out.String()
-	if !strings.Contains(text, i18n.T("en", "menu.publicPort.result.unverified")) {
+	if !strings.Contains(text, i18n.T("en", "menu.port.result.committed")) {
 		t.Fatalf("committed config result omitted unverified-client state: %q", text)
 	}
 	if strings.Contains(text, "ShareURI") || strings.Contains(text, "OldShareURI") {

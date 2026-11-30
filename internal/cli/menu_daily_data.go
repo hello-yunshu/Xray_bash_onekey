@@ -9,6 +9,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
@@ -64,8 +65,17 @@ type menuDailyTask struct {
 	ReasonCode     string
 }
 
+// menuLegacyInfo is the read-only result of the legacy audit. It carries only
+// non-sensitive classification fields; the full audit stays in `bridge audit`.
+type menuLegacyInfo struct {
+	Version string
+	Role    string
+	TLS     string
+}
+
 type menuDailyData struct {
 	Installation menuDataValue[bool]
+	Legacy       menuDataValue[menuLegacyInfo]
 	Role         menuDataValue[string]
 	XrayService  menuDataValue[string]
 	NginxService menuDataValue[string]
@@ -114,6 +124,9 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 	if metadataErr != nil {
 		var stateErr *store.Error
 		if errors.As(metadataErr, &stateErr) && stateErr.Kind == store.KindNotFound {
+			if legacy, ok := readLegacyInfo(root); ok {
+				data.Legacy = menuDataValue[menuLegacyInfo]{State: menuDataKnown, Value: legacy}
+			}
 			markNotInstalled(&data)
 			return data
 		}
@@ -259,6 +272,7 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 func emptyMenuDailyData() menuDailyData {
 	return menuDailyData{
 		Installation: menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		Legacy:       menuDataValue[menuLegacyInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Role:         menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		XrayService:  menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		NginxService: menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
@@ -341,6 +355,20 @@ func markTasks(data *menuDailyData, state menuDataState, reason string) {
 		{ID: menuTaskUsersRemove, State: state, ReasonCode: reason},
 		{ID: menuTaskUsersUUID, State: state, ReasonCode: reason},
 	}
+}
+
+// readLegacyInfo performs the bounded, read-only legacy audit used only when no
+// Go metadata exists. A fresh root yields no legacy evidence and stays on the
+// not-installed page; only a readable legacy script/entry/metadata counts.
+func readLegacyInfo(root string) (menuLegacyInfo, bool) {
+	audit, err := legacybridge.AuditMigration(root)
+	if err != nil {
+		return menuLegacyInfo{}, false
+	}
+	if audit.LegacyVersion == "" && !audit.Entry.Exists && audit.LegacyScript.SHA256 == "" {
+		return menuLegacyInfo{}, false
+	}
+	return menuLegacyInfo{Version: audit.LegacyVersion, Role: audit.Role, TLS: audit.TLS}, true
 }
 
 func ownsManagedNginx(metadata store.Metadata) bool {

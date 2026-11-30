@@ -61,3 +61,14 @@
 - [x] go vet / go test ./... / go test -race ./internal/cli / Python i18n 40 项全部通过；候选 SHA `52b8badd…`；日志 `evidence/business/terminal-final-20261130/`。
 - [ ] 18 屏：13 PARTIAL / 5 NOT_RUN / 0 FULL；仍 NO_GO。
 - [ ] 待办：home-legacy 旧版 fixture、home-fault 真实故障 PTY、result-ok/error/partial 端到端、用户 U、语言持久化与六语矩阵、端口应用后数据面/回滚、Phase04 fixture 预期冲突、最终提交后重建与 CI 绑定。
+
+## 2026-11-30 整合轮（候选 47a39782）
+
+- [x] 旧版首页：无 metadata 且 legacy 审计可读时进入只读发现页（M/B/D），不自动接管；真实 Bash 3.3.6 PTY 已采。
+- [x] 用户 U：A/S/U/R 任务栏，U 复用新 UUID 默认值、预览与默认取消；0 取消零写入；真实 PTY 已采（UUID 脱敏）。
+- [x] `ChangeUserUUIDWithService`：交互菜单经受信 systemd 适配器重载，不信任调用方命令路径。
+- [x] 公有端口直连拓扑同时修改 inbound 端口，避免 metadata 与监听不一致；Nginx 拓扑保持分离。
+- [x] go.mod 直接依赖 x/sys；Phase04 runner 预期调整。
+- [x] 整合态 build/vet/go test/Python i18n 全通过；候选 SHA `47a39782…`。
+- [x] 18 屏：14 PARTIAL / 4 NOT_RUN / 0 FULL。
+- [ ] 待办：home-fault 真实故障 PTY、result-ok/error/partial 端到端、多入站与真实 S/R 数据面、端口变更后客户端数据面与回滚、语言持久化与六语矩阵、Phase04 独立业务复跑、最终提交后重建与 CI 绑定。整体仍 NO_GO。

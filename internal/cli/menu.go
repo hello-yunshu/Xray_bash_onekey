@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/rand"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -165,6 +166,30 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if page == "" {
+			if data.Legacy.State == menuDataKnown {
+				switch strings.ToLower(choice) {
+				case "d":
+					dispatchMenuCommand(ctx, opts, displayCfg, "doctor", nil)
+					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				case "m":
+					dispatchMenuCommand(ctx, opts, displayCfg, "bridge", []string{"audit"})
+					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				case "b":
+					backupChoice := menuChoice{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"}
+					if args, ok := menuArgs(ctx, scanner, opts, displayCfg, backupChoice); ok && ctx.Err() == nil {
+						fmt.Fprintln(opts.Out)
+						dispatchMenuCommand(ctx, opts, displayCfg, "backup", append([]string{"create"}, args...))
+						fmt.Fprintln(opts.Out)
+					}
+					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				default:
+					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
+					continue
+				}
+			}
 			switch strings.ToLower(choice) {
 			case "d":
 				dispatchMenuCommand(ctx, opts, displayCfg, "doctor", nil)
@@ -977,10 +1002,15 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		return
 	}
 	if strconv.Itoa(port) == data.PublicPort.Value {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, "NO_CHANGE")
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, data.PublicPort.Value, "NO_CHANGE")
 		return
 	}
-	args := []string{"config", "edit", "--public-port", strconv.Itoa(port), "--dry-run", "--json"}
+	// A direct topology has no Nginx front: the client-facing port is the Xray
+	// listener itself, so a public-port-only edit is a metadata no-op and would
+	// leave clients pointing at a dead port. In that topology move the inbound
+	// port together with the public port; keep them separate behind Nginx.
+	direct := data.NginxService.State != menuDataKnown
+	args := menuEditPortArgs(port, direct, "--dry-run", "--json")
 	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
@@ -1002,15 +1032,19 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	// config edit reports noChanges for public-port-only metadata commits even
 	// when the public entry point changed. The changed fields are authoritative.
 	if len(preview.Changed) == 0 {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, "NO_CHANGE")
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, data.PublicPort.Value, "NO_CHANGE")
 		return
 	}
 	transport := strings.TrimSpace(preview.Transport)
 	if transport == "" {
 		transport = i18n.T(cfg.lang, "menu.unknown")
 	}
-	previewText := i18n.T(cfg.lang, "menu.publicPort.preview", data.PublicPort.Value, strconv.Itoa(port), transport)
-	page := menuPublicPortConfirmPage(cfg.lang, previewText)
+	previewKey := "menu.publicPort.preview"
+	if direct {
+		previewKey = "menu.publicPort.preview.direct"
+	}
+	previewText := i18n.T(cfg.lang, previewKey, data.PublicPort.Value, strconv.Itoa(port), transport)
+	page := menuPublicPortConfirmPage(cfg.lang, previewText, direct)
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
 		menuRenderCancelled(opts, cfg)
 		return
@@ -1019,7 +1053,7 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		fmt.Fprintln(opts.Out)
 		return
 	}
-	applyArgs := []string{"config", "edit", "--public-port", strconv.Itoa(port), "--yes", "--json"}
+	applyArgs := menuEditPortArgs(port, direct, "--yes", "--json")
 	if cfg.root != "/" || host.InContainer() {
 		applyArgs = append(applyArgs, "--container")
 	}
@@ -1032,19 +1066,31 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		if json.Unmarshal(raw, &failed) == nil && failed.FailurePoint != "" {
 			state += " · " + sanitizeMenuText(failed.FailurePoint)
 		}
-		menuRenderPublicPortResult(opts, cfg, strconv.Itoa(port), state)
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), state)
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		return
 	}
-	menuRenderPublicPortResult(opts, cfg, strconv.Itoa(port), menuPublicPortApplyState(raw))
+	menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw))
 }
 
-func menuPublicPortConfirmPage(lang, previewText string) menuPage {
+func menuEditPortArgs(port int, direct bool, extra ...string) []string {
+	args := []string{"config", "edit", "--public-port", strconv.Itoa(port)}
+	if direct {
+		args = append(args, "--port", strconv.Itoa(port))
+	}
+	return append(args, extra...)
+}
+
+func menuPublicPortConfirmPage(lang, previewText string, direct bool) menuPage {
+	noteKey := "menu.publicPort.note"
+	if direct {
+		noteKey = "menu.publicPort.note.direct"
+	}
 	return menuPage{
 		Title: i18n.T(lang, "menu.action.publicPort"),
 		Summary: []menuRow{
 			{Text: previewText, Wrap: true, Card: true},
-			{Text: i18n.T(lang, "menu.publicPort.note"), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: i18n.T(lang, noteKey), Tone: menuToneMuted, Wrap: true, Card: true},
 			{Text: i18n.T(lang, "menu.publicPort.confirm"), Tone: menuToneNormal, Wrap: true, Card: true},
 			{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
 		},
@@ -1095,34 +1141,70 @@ func menuDispatchJSON(ctx context.Context, opts Options, cfg config, cmd string,
 	return code, stdout.Bytes()
 }
 
-func menuRenderPublicPortResult(opts Options, cfg config, port, state string) {
+func menuRenderPublicPortResult(opts Options, cfg config, oldPort, newPort, state string) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	stateTone := menuToneMuted
-	stateKey := "menu.publicPort.result"
+	upper := strings.ToUpper(state)
+	rows := make([]menuRow, 0, 5)
 	switch {
-	case strings.Contains(strings.ToUpper(state), "COMMITTED"):
-		stateTone = menuToneWarning // Files were committed; a client connection was not verified.
-		stateKey = "menu.publicPort.result.unverified"
-	case strings.Contains(strings.ToUpper(state), "FAILED"), strings.Contains(strings.ToUpper(state), "ROLLED_BACK"):
-		stateTone = menuToneError
-	case strings.Contains(strings.ToUpper(state), "RECOVERY"), strings.Contains(strings.ToUpper(state), "PARTIAL"):
-		stateTone = menuToneWarning
-	}
-	stateText := i18n.T(cfg.lang, stateKey)
-	if stateKey == "menu.publicPort.result" {
-		stateText = fmt.Sprintf(stateText, sanitizeMenuText(state))
+	case strings.Contains(upper, "COMMITTED"):
+		if oldPort != "" && newPort != "" && oldPort != newPort {
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.change"), oldPort, newPort), Tone: menuToneMuted, Card: true})
+		}
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.committed"), Tone: menuToneWarning, Card: true, Wrap: true},
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+	case strings.Contains(upper, "ROLLED_BACK"):
+		if oldPort != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
+		}
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, "menu.result.state.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+	case strings.Contains(upper, "FAILED"):
+		detail := strings.TrimSpace(strings.TrimPrefix(state, "FAILED · "))
+		if oldPort != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
+		}
+		if detail != "" && detail != "FAILED" {
+			rows = append(rows,
+				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.failed"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+			)
+		} else {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneError, Card: true, Wrap: true})
+		}
+	case strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "PARTIAL"):
+		if oldPort != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
+		}
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
+	case strings.Contains(upper, "NO_CHANGE"):
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+	default:
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
 	page := menuPage{
-		Title: i18n.T(cfg.lang, "menu.action.publicPort"),
-		Summary: []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.summary.publicPort", port), Tone: menuToneMuted, Card: true},
-			{Text: stateText, Tone: stateTone, Card: true},
-		},
-		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.result.return"),
+		Title:          i18n.T(cfg.lang, "menu.action.publicPort"),
+		Summary:        rows,
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func newMenuUUID() string {
+	var b [16]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return ""
+	}
+	b[6] = b[6]&0x0f | 0x40
+	b[8] = b[8]&0x3f | 0x80
+	return fmt.Sprintf("%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
 }
 
 func menuRead(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, key string) (string, bool) {
@@ -1204,6 +1286,8 @@ func renderHomeData(opts Options, cfg config, data menuDailyData) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1) // Leave one visible row for the live prompt.
 	switch {
+	case data.Legacy.State == menuDataKnown:
+		renderHomeLegacy(opts, cfg, caps, data)
 	case data.Installation.State == menuDataNotInstalled:
 		renderHomeNotInstalled(opts, cfg, caps)
 	case menuRoleIsRelay(data):
@@ -1307,6 +1391,33 @@ func renderHomeNotInstalled(opts Options, cfg config, caps menuTerminalCaps) {
 			// tasks and diagnostics do not require a separate CLI call.
 			{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)},
 		},
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// renderHomeLegacy is the read-only legacy discovery page. It never takes over
+// an existing install; M opens the audit, B creates a backup and D checks the
+// current services through their existing commands.
+func renderHomeLegacy(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
+	summary := []menuRow{
+		{Text: "! " + i18n.T(cfg.lang, "menu.home.legacyDetected"), Tone: menuToneWarning, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.home.legacyHint"), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+	if data.Legacy.State == menuDataKnown {
+		if version := strings.TrimSpace(sanitizeMenuText(data.Legacy.Value.Version)); version != "" {
+			summary = append(summary, menuRow{Text: "Bash " + version, Tone: menuToneMuted, Card: true})
+		}
+	}
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.home.title.legacy"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
+		Summary:        summary,
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "M  " + i18n.T(cfg.lang, "menu.home.legacyPlan"), Tone: menuToneAction},
+			{Text: "B  " + i18n.T(cfg.lang, "menu.home.legacyBackup"), Tone: menuToneAction},
+			{Text: "D  " + i18n.T(cfg.lang, "menu.home.legacyCheck"), Tone: menuToneAction},
+		}}},
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
@@ -1806,6 +1917,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
 				{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
 				{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+				{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
 				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
 			}})
 		}
@@ -1856,6 +1968,26 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			}
 			user := users[selected].DisplayName
 			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "remove-user", inboundIndex, user); ok && ctx.Err() == nil {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+				fmt.Fprintln(opts.Out)
+			} else {
+				menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			}
+			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+			selected = -1
+			continue
+		case "u":
+			if !known {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+				continue
+			}
+			if selected < 0 {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
+				continue
+			}
+			user := users[selected].DisplayName
+			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "uuid-user", inboundIndex, user); ok && ctx.Err() == nil {
 				fmt.Fprintln(opts.Out)
 				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
 				fmt.Fprintln(opts.Out)
@@ -1928,6 +2060,7 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
 			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
 			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
 			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
 		}})
 	}
@@ -1996,6 +2129,18 @@ func menuSelectUser(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	return strings.TrimSpace(users[index-1].DisplayName), true
 }
 
+func menuUserActionKey(args []string) string {
+	if len(args) > 1 {
+		switch args[1] {
+		case "remove":
+			return "menu.action.removeUser"
+		case "uuid":
+			return "menu.action.userUUID"
+		}
+	}
+	return "menu.action.addUser"
+}
+
 func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, cmd string, args []string, userLabel string) {
 	var raw bytes.Buffer
 	jsonCfg := cfg
@@ -2014,10 +2159,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 		if json.Unmarshal(raw.Bytes(), &failed) == nil && failed.Entry.State == "RECOVERY_REQUIRED" {
 			state = failed.Entry.State
 		}
-		actionKey := "menu.action.addUser"
-		if len(args) > 1 && args[1] == "remove" {
-			actionKey = "menu.action.removeUser"
-		}
+		actionKey := menuUserActionKey(args)
 		menuRenderUserMutationResult(opts, cfg, actionKey, state, userLabel)
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
@@ -2032,16 +2174,21 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 		} `json:"user"`
 	}
 	if err := json.Unmarshal(raw.Bytes(), &report); err != nil || report.Entry.State == "" {
+		var noChange struct {
+			NoChanges bool `json:"noChanges"`
+		}
+		if json.Unmarshal(raw.Bytes(), &noChange) == nil && noChange.NoChanges {
+			menuRenderUserMutationResult(opts, cfg, menuUserActionKey(args), "NO_CHANGE", userLabel)
+			menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+			return
+		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 		return
 	}
 	if report.User.Email != "" {
 		userLabel = report.User.Email
 	}
-	actionKey := "menu.action.addUser"
-	if len(args) > 1 && args[1] == "remove" {
-		actionKey = "menu.action.removeUser"
-	}
+	actionKey := menuUserActionKey(args)
 	menuRenderUserMutationResult(opts, cfg, actionKey, report.Entry.State, userLabel)
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
@@ -2063,6 +2210,9 @@ func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, us
 	case "PREPARED", "APPLYING", "ROLLBACK_REQUIRED":
 		tone = menuToneWarning
 		stateKey = "menu.result.state.pending"
+	case "NO_CHANGE":
+		tone = menuToneMuted
+		stateKey = "menu.result.noChange"
 	}
 	rows := []menuRow{
 		{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
@@ -2076,6 +2226,9 @@ func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, us
 			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Wrap: true, Card: true},
 			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Wrap: true, Card: true},
 		)
+		if actionKey == "menu.action.userUUID" {
+			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.credentials"), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
 	}
 	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true})
 	page := menuPage{
@@ -2207,16 +2360,23 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		identKey, identFlag = "menu.prompt.userIdentity", "--email"
 	}
 	ident, ok := selectedUser, selectedUser != ""
-	if mode != "remove-user" {
+	if mode == "add-user" {
 		ident, ok = read(identKey)
 	}
-	if !ok || ident == "" {
+	if !ok || strings.TrimSpace(ident) == "" {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		return "", nil, false
 	}
 	var args []string
-	if mode == "add-user" {
+	switch mode {
+	case "add-user":
 		args = []string{identFlag, ident}
+	case "uuid-user":
+		newUUID, ok := readDefault(ctx, scanner, opts, cfg, "menu.prompt.newUUID", newMenuUUID())
+		if !ok || newUUID == "" {
+			return "", nil, false
+		}
+		args = []string{"--email", ident, "--new-uuid", newUUID}
 	}
 	args = append(args, "--inbound", strconv.Itoa(inboundIndex))
 	validatorDefault := "/usr/local/bin/xray"
@@ -2272,6 +2432,10 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	}
 	if mode == "remove-user" {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.removeUser.impact"), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if mode == "uuid-user" {
+		verbKey = "menu.action.userUUID"
+		impactKey = "menu.userChange.uuidImpact"
 	}
 	if realRoot {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.rootUserChange"), Tone: menuToneWarning, Card: true, Wrap: true})
