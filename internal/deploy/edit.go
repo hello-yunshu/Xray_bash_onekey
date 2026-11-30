@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -363,8 +364,10 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		// The rollback is only complete if the old credential still works. Run
 		// the same real-client handshake with the pre-edit link.
 		if point == "reality-handshake" && res.OldShareURI != "" && !spec.NoProbe && !spec.NoRestart {
-			if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI,
-				realityProbeAddress(res)); probeErr != nil {
+			oldAddress, addressErr := realityProbeAddressForLink(res, res.OldShareURI)
+			if addressErr != nil {
+				restoreErr = joinRollbackErr(restoreErr, "old-link endpoint", addressErr)
+			} else if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI, oldAddress); probeErr != nil {
 				report.RealityRollbackProbe = "failed: " + probeErr.Error()
 				restoreErr = joinRollbackErr(restoreErr, "old-link handshake probe", probeErr)
 			} else {
@@ -432,7 +435,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	} else {
 		report.UpstreamUnchanged = true
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		if err := realityProbe(g.ShareURI); err != nil {
 			return failAt("reality-handshake", err)
 		}
@@ -511,6 +514,60 @@ func realityProbeAddress(res xraycfg.EditResult) string {
 	return net.JoinHostPort(host, strconv.Itoa(res.Port))
 }
 
+// realityProbeAddressForLink targets the endpoint encoded in a share URI.
+// During rollback the edit result still describes the proposed endpoint, so
+// realityProbeAddress(res) would incorrectly probe the new port after the old
+// configuration has already been restored.
+func realityProbeAddressForLink(res xraycfg.EditResult, shareURI string) (string, error) {
+	u, err := url.Parse(shareURI)
+	if err != nil || u.Scheme != "vless" || u.Hostname() == "" {
+		return "", fmt.Errorf("invalid Reality rollback link endpoint")
+	}
+	port := u.Port()
+	if port == "" {
+		port = "443"
+	}
+	portNumber, err := strconv.Atoi(port)
+	if err != nil || portNumber < 1 || portNumber > 65535 {
+		return "", fmt.Errorf("invalid Reality rollback link port")
+	}
+	host := "127.0.0.1"
+	if res.Mode == xraycfg.ModeReality {
+		host = res.Listen
+		if host == "" || host == "0.0.0.0" || host == "::" || host == "[::]" {
+			host = "127.0.0.1"
+		}
+	}
+	return net.JoinHostPort(host, strconv.Itoa(portNumber)), nil
+}
+
+// needsRealityProbe covers both credential edits and public entry changes.
+// A successful service reload does not prove that the new listener can serve
+// a client: an occupied Nginx port can leave old workers alive while the
+// reload command itself exits successfully. Probe the generated Reality link
+// through the public endpoint before committing metadata for the new port.
+func needsRealityProbe(res xraycfg.EditResult) bool {
+	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+		return true
+	}
+	publicPortChanged := false
+	for _, field := range res.Changed {
+		if field == "public-port" {
+			publicPortChanged = true
+			break
+		}
+	}
+	if !publicPortChanged {
+		return false
+	}
+	switch res.Mode {
+	case xraycfg.ModeReality, xraycfg.ModeRealityNginx, xraycfg.ModeRealityBalance:
+		return true
+	default:
+		return false
+	}
+}
+
 // editPlan describes an edit without exposing any config bytes or credentials.
 // Every listed validation step is one the apply path really performs.
 func editPlan(configPath string, report EditReport, res xraycfg.EditResult, frontDir, schedulePath string, tlsTouched bool) change.Plan {
@@ -525,7 +582,7 @@ func editPlan(configPath string, report EditReport, res xraycfg.EditResult, fron
 	if schedulePath != "" {
 		scope += " + certificate renewal target"
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		steps = append(steps, "vless+reality handshake with the new link")
 	}
 	if tlsTouched {

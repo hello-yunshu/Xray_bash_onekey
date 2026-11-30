@@ -1,0 +1,93 @@
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                          [0m
+[48;5;238;32m  Xray: active                               [0m
+[48;5;238;32m  Nginx: active                              [0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 1443  [0m
+[48;5;238;97m  Users: 2  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m6
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mUpdates[0m
+[48;5;238;36m 2 [0m  [36mComponents & GeoData[0m
+[48;5;238;36m 3 [0m  [36mBackup & restore[0m
+[48;5;238;36m 4 [0m  [36mMigration & repair[0m
+[48;5;238;36m 5 [0m  [36mUninstall[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m3
+[2J[H[1;36mMenu › Maintenance and updates › Backup & restore[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mCreate backup (includes keys)…[0m
+[48;5;238;36m 2 [0m  [36mVerify backup[0m
+[48;5;238;36m 3 [0m  [36mRestore from backup…[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m1
+[2J[H[48;5;238;97m  This creates a backup containing private keys, saved with product permissions.  [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.                                        [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mContinue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action › [0m1
+
+archive=/etc/idleleo/backup/manual-20261130T193708Z.tar.gz sha256=0edeebf83f7aa4f213a4425a2ab7c20a1027118dc6ec2dc5f6cebad01465da94 files=8 bytes=3898
+
+
+0  Back
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates › Backup & restore[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mCreate backup (includes keys)…[0m
+[48;5;238;36m 2 [0m  [36mVerify backup[0m
+[48;5;238;36m 3 [0m  [36mRestore from backup…[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mUpdates[0m
+[48;5;238;36m 2 [0m  [36mComponents & GeoData[0m
+[48;5;238;36m 3 [0m  [36mBackup & restore[0m
+[48;5;238;36m 4 [0m  [36mMigration & repair[0m
+[48;5;238;36m 5 [0m  [36mUninstall[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                          [0m
+[48;5;238;32m  Xray: active                               [0m
+[48;5;238;32m  Nginx: active                              [0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 1443  [0m
+[48;5;238;97m  Users: 2  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m0

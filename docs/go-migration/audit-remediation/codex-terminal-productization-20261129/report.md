@@ -256,3 +256,40 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 - 本轮新增入口目前只有单测与 PTY 路由证据；U 真实凭据变更、公有端口 Nginx 前置拓扑预览/应用/回滚、GeoData 真实刷新、真实备份验证/恢复、六语×40/80/120×24/40 全矩阵与独立视觉签收未在本轮重跑。
 - 未测：amd64、RTL 字形、Windows Terminal/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图。
 - 整体仍 **NO_GO**；已工作的首页事实层与入口可进入下一轮业务数据面补证。
+
+## 2026-12-01 TRAE 完成后的独立复核与定向修复（closeout 03）
+
+本轮检查了分支最新本地提交 `67b69166`、TRAE 分支提交 `80e3fc56`、历史验收账本、PTY 产物和 closeout 02 真实 Docker 日志。仓库未发现适用的 `AGENTS.md`。当前主线保持 NO_GO；不将 TRAE 自评或矩阵采集数量当作独立视觉签收。
+
+### 修复的产品缺陷
+
+- closeout 02 用被占用端口尝试触发失败，但菜单实际显示 COMMITTED、home/metadata 改为新端口，失败断言没有触发真实故障。
+- `internal/deploy.EditConfig` 原来只在 Reality 凭据变化时做真实 Reality 客户端探测。仅改公网端口时，`nginx reload` 即使返回成功但新监听不能接入，也可能提交配置和 metadata。
+- 现在 Reality/Reality-Nginx/Reality-Balance 的公网端口变更会通过新分享链接，对新公网入口完成真实 Reality 握手和 HTTP 请求；失败走现有事务回滚。回滚后的旧链接探测从旧 URI 取得旧端口，不再探测提案端口。新增 `TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure` 覆盖新端口失败、配置原字节恢复及旧入口探测。
+
+### 本轮验证
+
+- 新候选 `8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288`，linux/arm64，Go 1.27.4。全量 `go build ./...`、`go vet ./...`、`go test -count=1 ./...` 和 `-race`（deploy/cli/i18n）通过；40 项 i18n Python 测试与 321 条目录校验通过。日志见 `evidence/business/terminal-final-20261201/logs/`。
+- 使用该 SHA 在真实 Docker + systemd + Xray 26.11.9 + Nginx 环境运行业务收口：菜单 UUID 修改后新客户端连接、旧凭据被拒绝；多 inbound 作用域正确；取消不写配置；GeoData 用本地校验和更新实际文件；备份 create/verify/restore 恢复配置字节并移除后加对象；公网 Nginx 端口 apply 可用，失败时保留旧 metadata、配置和旧端口客户端；服务单元故障回滚后恢复服务并验证用户连接。
+- 原始业务 runner 汇总 **84 PASS / 2 FAIL / 261 captures**。一项 FAIL 是 runner 将 4 个独立用户操作捕获计入 `users` 矩阵，误报 40；依据精确文件名复核后，7 个页面的 6 语言 × 3 列宽 × 2 行高矩阵均为 36/36，修订 runner 计数逻辑并保留原始 FAIL 记录。另一项 FAIL 是备份恢复后访问 example.com 的客户端探针遇到 DoH 超时，Xray fake-IP 触发既有 finalrule 阻断；配置和服务恢复通过，但该域名路径未通过。后续隔离重试保留了两次域名/fake-DNS 被 finalrule 阻断的失败记录，并验证固定公网 IP 的真实 HTTP 请求可经恢复凭证、Reality 与 SOCKS 返回；因此可确认恢复后的 Reality 认证与公网 TCP/HTTP 数据面可用，但不能宣称域名解析链路已通过，也未关闭/绕过 Guard。
+- 3 张本轮 PTY 证据图片已重建为当前候选的终端画面，并附哈希 manifest。它们是 PTY 还原图，不是物理屏幕截图。
+
+### 产品审查与剩余门禁
+
+- 实际首页、用户列表、端口失败页可见层次：顶部标题保持干净；状态摘要、分隔线、菜单、快捷键和输入行已有局部分层；错误页准确显示旧端口仍生效。与新版参考图相比，终端画面仍缺少更明确的状态块边界与结果区层次，页面下半部分留白偏多，产品字体和卡片圆角无法在普通 ANSI TTY 中复现。视觉审查与截图见 `visual-review.md` 及 `evidence/business/terminal-final-20261201/screenshots/`。
+- UX01–13 的正式独立视觉签收仍未完成；本轮主审自评不替代 QA/产品负责人签收。18 屏仍全部 PARTIAL，因此菜单资格 NO_GO。
+- 备份恢复后固定公网 IP 的 Reality 客户端请求已真实通过；example.com/容器 fake-DNS 路径仍被既有 finalrule 阻断，域名解析及服务端 DNS 故障恢复语义未关闭。`result-partial`（多对象部分成功/部分回滚）、恢复必需结果页、EOF/Ctrl-C 全阶段矩阵，以及 add-user 邮箱字段是否应改为普通用户名，尚未按完整契约关闭。
+- 未测边界延续：amd64、fa RTL 实际 shaping、Windows Terminal/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图。没有合并主线、tag、发布或触碰生产 VPS。
+
+
+### Backup restore 恢复客户端的隔离复验
+
+- 真实 Docker/systemd/Xray 复验先安装 Reality、创建并 verify 备份、添加快照后用户、restore、检查配置字节哈希完全相同、确认后加对象消失、Xray active 且 `xray -test` 通过。
+- 域名路径的再次请求仍因客户端/服务器 DNS 被映射到 fake-IP 并命中既有 finalrule 而失败；原始失败和复验分别保留在 `logs/backup-restore-client-retry-domain-path.log` 与 `logs/backup-restore-client-retry-container-dns.log`。
+- 由运行时目标参数给定的固定公网 IPv4 请求，通过同一已恢复分享凭证启动真实 Xray Reality 客户端，再经 SOCKS 请求公网 HTTP，得到 HTTP 状态响应。成功日志为 `logs/backup-restore-client-retry-direct-ip.log`。测试没有修改 Guard、路由、DNS 或服务器防火墙。
+- 结论收窄为“备份恢复 + 凭证/Reality 隧道 + 公网 IP HTTP 数据面通过”；域名 DoH/fake-IP 路径仍是已知 NO_GO 风险。运行时公网地址未写入仓库或日志。
+
+
+### 独立 QA 结论（2026-12-01）
+
+独立只读审查对照五张正式参考图、`SCREEN_SPEC.md`、`screens.json` 与本轮运行证据，结论仍为 **NO_GO**。参考中的多级局部状态/结果块、菜单面板边界、预览/结果分层和结果校验步骤仍未达到；当前用户列表和失败页缺少卡片/校验/后续操作分区，页面下半区留白偏多。三张代表图仅 80×24 PTY 网格还原，不能证明物理终端字体/色彩或可访问性；产品负责人视觉签收仍需完成。QA 同时确认端口提交前 Reality 探测/旧端口回滚有效，并将备份恢复后的结论限定为固定公网 IP 数据面通过、域名 fake-DNS/finalrule 路径仍未通过。详见 `evidence/business/terminal-final-20261201/independent-qa-review.md`。

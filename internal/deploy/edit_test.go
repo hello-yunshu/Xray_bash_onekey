@@ -265,6 +265,55 @@ func TestEditConfigSelfCheckFailureWritesNothing(t *testing.T) {
 	}
 }
 
+func TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	stubEditService(t, func(context.Context, ...string) error { return nil })
+	oldProbe := verifyRealityHandshake
+	probeCalls := 0
+	verifyRealityHandshake = func(_ context.Context, probeRoot, shareURI, addr string) error {
+		if probeRoot != root {
+			t.Fatalf("probe root=%q, want %q", probeRoot, root)
+		}
+		probeCalls++
+		if probeCalls == 1 {
+			if !strings.Contains(shareURI, ":18443?") {
+				t.Fatalf("probe did not use the new public port: %q", shareURI)
+			}
+			if addr != "127.0.0.1:18443" {
+				t.Fatalf("probe address=%q, want new public endpoint", addr)
+			}
+			return errors.New("injected client connection failure")
+		}
+		if !strings.Contains(shareURI, ":443?") || addr != "127.0.0.1:443" {
+			t.Fatalf("rollback probe did not target the prior endpoint: uri=%q addr=%q", shareURI, addr)
+		}
+		return nil
+	}
+	t.Cleanup(func() { verifyRealityHandshake = oldProbe })
+
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, AllowContainerWrites: true,
+		Request: xraycfg.EditRequest{PublicPort: 18443, Port: 18443},
+	})
+	if err == nil || !strings.Contains(err.Error(), "previous configuration restored") {
+		t.Fatalf("failed public endpoint probe must trigger a successful rollback, report=%+v err=%v", report, err)
+	}
+	if report.FailurePoint != "reality-handshake" {
+		t.Fatalf("failure point=%q, want reality-handshake", report.FailurePoint)
+	}
+	if probeCalls != 2 || !strings.Contains(report.RealityRollbackProbe, "ok:") {
+		t.Fatalf("rollback endpoint was not verified: calls=%d report=%q", probeCalls, report.RealityRollbackProbe)
+	}
+	got, readErr := os.ReadFile(configPath)
+	if readErr != nil {
+		t.Fatal(readErr)
+	}
+	if string(got) != string(old) {
+		t.Fatal("failed public endpoint probe left the new runtime config committed")
+	}
+}
+
 func TestEditConfigRefreshesInstallSnapshot(t *testing.T) {
 	root, _, _ := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })

@@ -105,6 +105,19 @@
 - [x] 账本与 manifest 更新：76 段 PTY、163 项终端检查（112+28+23）、Phase04 44/0；relay/legacy 的 PARTIAL 原因改写为“已补数据面，仍缺独立视觉签收/设备矩阵”。
 - [ ] NOT EVALUATED（不冒充通过）：amd64、RTL/字体、Windows/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图；复测步骤见 `menu-coverage.json` 的 `notEvaluated`。
 
+## 2026-12-01 TRAE 后续复核与 closeout 03（候选 8d698d48）
+
+- [x] 对 TRAE 最新菜单提交及遗留 closeout 02 失败项做独立复核；保留原始失败，不把 runner 断言直接判作产品缺陷。
+- [x] 修复 Reality 公网端口提交前缺少新端口客户端验证的问题；失败时沿现有事务回滚，并从旧链接取旧端口验证回滚。新增 deploy 回归测试通过。
+- [x] Docker：用户 UUID 新旧客户端、多 inbound、stale/same-name 拒绝、取消零写入、GeoData 实际刷新、备份 create/verify/restore、Nginx-front public-port 成功/失败/取消、故障注入服务恢复与客户端验证。
+- [x] 按精确文件名纠正 users 矩阵计数；7 个屏幕均为六语 × 40/80/120 列 × 24/40 行 36/36 PTY 还原。
+- [x] 全 Go build/vet/test、deploy/cli/i18n race、i18n 40 项 Python 与 321 catalog check 通过；日志绑定候选 SHA `8d698d48…`。
+- [x] Backup restore 后恢复凭证经真实 Reality/SOCKS 对固定公网 IP 的 HTTP 数据面通过；配置字节、后加用户移除、服务 active 和 Xray config test 均已复核。
+- [ ] example.com/容器 fake-DNS 请求仍被 fake-IP finalrule 阻断；域名解析/DoH 路径未通过，不放宽 Guard/finalrule。失败与通过日志均保留。
+- [ ] UX01–13 仍未获独立 QA/产品负责人视觉签收；当前三张 PTY 还原截图显示分区已建立但状态块边界、结果层级和垂直留白仍弱于参考图。
+- [ ] `result-partial`、恢复必需页、所有输入步骤 EOF/Ctrl-C/取消矩阵未关闭；add-user 邮箱必填体验需产品审定。
+- [ ] amd64、RTL shaping、Windows/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME 与物理截图仍未实测。
+
 
 ## 2026-12-01 终端收口 02（本地未推送，二进制 91ca221d）
 

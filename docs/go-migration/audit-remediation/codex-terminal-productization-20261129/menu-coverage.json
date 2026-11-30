@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "candidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+  "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
   "overall": "NO_GO",
   "sourceContract": "Codex Xray Go Goal 2026-11-29 / SCREEN_SPEC.md / screens.json",
   "screens": [
@@ -102,10 +102,12 @@
       "evidence": [
         "evidence/business/terminal-final-20261130/pty-round2/users-share-carol-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty/users-share-bob-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/users-share-bob-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log"
       ],
-      "gap": "真实对象列表 + A/S/U/R 任务栏；S 显示所选用户真实连接信息（URI 已脱敏）；U 打开默认 UUID 预览并以 0 取消，零写入。多入站逐项矩阵与独立视觉签收仍未覆盖。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；容器内二次 SHA 校验见 logs/round2-run.log。"
+      "gap": "多 inbound UUID 修改后新旧客户端接受/拒绝、其他用户不受影响、取消零写入、stale/same-name 选择拒绝已实测；仍缺独立视觉签收，Add 任务仍要求标签输入，未做 Ctrl-C/EOF 全阶段矩阵。",
+      "evidenceBinding": "本轮候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；实际 Docker + Xray 客户端数据面与 6 语言/3 宽度/2 高度 PTY 矩阵见 evidence/business/terminal-final-20261201/。"
     },
     {
       "id": "add-user",
@@ -141,10 +143,14 @@
         "evidence/business/terminal-final-20261130/pty/port-apply-rollback-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/port-cancel-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/port2-apply-en-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-apply-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-fail-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/logs/matrix-correction.log"
       ],
-      "gap": "菜单应用 8443→10443 的数据面已验证（新端口成功、旧端口拒绝、占用失败回滚）；Nginx 前置拓扑、40/120 列结果页与独立视觉签收仍未覆盖。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；PROBE 记录见 logs/run.log 与 logs/round2-run.log。"
+      "gap": "Nginx-front public-port 预览/取消/成功真实客户端/端口占用失败已实测；新链接探测失败会回滚 metadata 与 Nginx，旧入口客户端仍可用。仍缺独立视觉签收及设备矩阵。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；Docker/Xray/Nginx/systemd 结果见 evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log。"
     },
     {
       "id": "result-ok",
@@ -154,10 +160,12 @@
       "evidence": [
         "evidence/business/terminal-final-20261130/pty/port-apply-success-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-confirm-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-confirm-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x24.pty.log"
       ],
-      "gap": "成功结果页保留 COMMITTED/已提交、受影响对象、下一步与显式返回，并明确“客户端未验证”；更新 apply 另有真实 0.2.1 安装成功页。仍未做六语×尺寸矩阵与独立视觉签收。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；详见 manifest.json。"
+      "gap": "成功 UUID 变更和备份成功状态在本轮 PTY 与真实业务流中覆盖；6 语×3 宽度×2 高度结果状态转录已补。独立视觉签收仍缺。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；成功结果矩阵见 evidence/business/terminal-final-20261201/pty-closeout02-rerun/。"
     },
     {
       "id": "result-error",
@@ -167,10 +175,12 @@
       "evidence": [
         "evidence/business/terminal-final-20261130/pty/port-apply-rollback-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-confirm-en-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-confirm-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-fail-en-80x24.pty.log"
       ],
-      "gap": "失败页显示旧端口保持、未提交、检查服务后重试，并保留真实退出码；RECOVERY_REQUIRED/部分回滚的专页未实测。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；失败注入为真实端口占用，见 logs/run.log 与 logs/round2-run.log。"
+      "gap": "公网端口失败页本轮绑定真实新入口客户端探测失败，准确显示未提交且旧端口生效；用户删除失败恢复页与服务恢复/客户端通过也已实测。RECOVERY_REQUIRED 与多对象部分回滚结果页仍缺。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；真实故障与服务恢复证据见 evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log。"
     },
     {
       "id": "result-partial",
@@ -194,10 +204,12 @@
         "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-cancel-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/maint-backup-restore-cancel-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-cancel-zh-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-cancel-en-80x24.pty.log"
       ],
-      "gap": "端口、更新、恢复、卸载与 UUID 修改取消均显示“未执行变更”，并核对 metadata/二进制/配置未变；Ctrl-C/EOF 的逐步骤矩阵仍缺。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；卸载取消后 metadata 存在、更新取消后二进制 SHA 不变，见 logs/round2-run.log。"
+      "gap": "用户 UUID 取消及端口预览取消均为零写入，六语×尺寸 PTY 矩阵已补；EOF/Ctrl-C 全输入阶段及独立视觉签收仍缺。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；取消路径真实配置哈希及矩阵见 evidence/business/terminal-final-20261201/。"
     },
     {
       "id": "maintenance",
@@ -227,10 +239,17 @@
         "evidence/business/terminal-final-20261130/pty-round2/diag-stats-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/diag-logs-error-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/diag-services-en-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty-round2/diag-rill-zh-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty-round2/diag-rill-zh-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/logs/c02-geodata-run.json",
+        "evidence/business/terminal-final-20261201/logs/c02-backup-verify.json",
+        "evidence/business/terminal-final-20261201/logs/c02-backup-restore.json",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-direct-ip.log",
+        "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-domain-path.log",
+        "evidence/business/terminal-final-20261201/independent-qa-review.md"
       ],
-      "gap": "维护与诊断子页均在真实 systemd 容器内执行；Phase04 以 b23410e0 精确候选复跑 44/0，旧 42/1 已确认是旧 runner 期望 degraded 与产品 fail-closed 契约冲突，runner 已对齐且未放宽断言。GeoData 实际下载刷新、备份真恢复与独立视觉签收仍未覆盖。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…，update asset 473bd395…；见 logs/round2-run.log（60/0）与 logs/round2-summary.json。"
+      "gap": "真实 GeoData、备份 create/verify/restore、恢复配置字节一致与服务 active 已通过；恢复后的 Reality 凭证经 SOCKS 访问固定公网 IP 获得真实 HTTP 响应。域名/fake-DNS 路径仍命中既有 finalrule，未关闭。独立 QA 复核为 NO_GO；产品负责人视觉签收仍缺。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；域名路径失败与固定 IP 数据面通过分别见 closeout03 与 backup-restore-client-retry 日志。"
     },
     {
       "id": "language",
@@ -241,10 +260,12 @@
         "evidence/business/terminal-final-20261130/pty-round3/language-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round3/language-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/language-persist-select-ko-80x24.pty.log",
-        "evidence/business/terminal-final-20261130/pty/language-persist-restart-ko-80x24.pty.log"
+        "evidence/business/terminal-final-20261130/pty/language-persist-restart-ko-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-80x24.pty.log",
+        "evidence/business/terminal-final-20261201/logs/matrix-correction.log"
       ],
-      "gap": "语言页六语本族名 + 单一当前标记；选择 ko 后写持久偏好，重启菜单无 --lang 仍显示韩语 UI。六语语言页全矩阵、ASCII 语言页与独立视觉签收未覆盖。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；持久化检查见 logs/run.log。"
+      "gap": "语言页六语×40/80/120×24/40矩阵已采；全 18 屏的 locale/ASCII/真实字体与 RTL shaping、独立视觉签收仍未完成。",
+      "evidenceBinding": "候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；语言矩阵见 evidence/business/terminal-final-20261201/pty-closeout02-rerun/。"
     },
     {
       "id": "home-en",
@@ -325,6 +346,12 @@
       "status": "PARTIAL",
       "evidence": "evidence/pty/closeout02-20261130/home-node-en-80x24.pty.log, home-node_tls-en-80x24.pty.log, home-relay-en-80x24.pty.log, home-node-zh-40x24.pty.log, home-node-en-40x24-ascii.pty.log",
       "result": "Real container PTY shows layered home facts, certificate lifetime with due advice, relay listener/backend with forwarding explicitly unverified, 40-column readability, and ASCII mode. Missing: U credential data plane, Nginx-front public-port topology preview/apply/rollback, real GeoData refresh, real backup verify/restore, six-language full matrix, independent visual sign-off."
+    },
+    {
+      "name": "Terminal closeout 03: public-port client verification, data-plane tasks, GeoData/backup and six-language screen matrix",
+      "status": "PARTIAL",
+      "evidence": "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log; evidence/business/terminal-final-20261201/logs/matrix-correction.log; evidence/business/terminal-final-20261201/screenshots/manifest.json",
+      "result": "Candidate 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288; original run 84 passed / 2 failed / 261 captures. Exact-name recount proves seven matrix screens 36/36; one broad users glob false FAIL is corrected. Backup restore exact bytes/object removal/service/config checks pass; a restored Reality client returned a real HTTP response to a runtime-supplied public IP via SOCKS. Domain/fake-DNS requests still fail against existing finalrule. Independent QA finds major remaining visual contract gaps; overall NO_GO."
     }
   ],
   "codeChangesThisRound": [
@@ -347,10 +374,20 @@
       "file": "internal/i18n/catalog.json",
       "change": "Added 46 six-language keys for the new home facts and action/prompt/confirm copy; updated i18n/go/catalog_keys.json.",
       "evidence": "internal/i18n format_test/catalog_test and go test ./internal/i18n."
+    },
+    {
+      "file": "internal/deploy/edit.go",
+      "change": "Reality public-port edits now probe the generated client link through the proposed public endpoint before metadata commit; failed probes restore the prior config and probe the old endpoint from the old URI.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/go-regression-after-fix.log; evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log; evidence/business/terminal-final-20261201/logs/matrix-correction.log"
+    },
+    {
+      "file": "internal/deploy/edit_test.go",
+      "change": "Regression covers failed new public endpoint, exact runtime config restoration, and old endpoint rollback probe.",
+      "evidence": "TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure in internal/deploy/edit_test.go"
     }
   ],
   "evidenceNotes": {
-    "candidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+    "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
     "manifest": "evidence/business/terminal-final-20261130/manifest.json",
     "ptySessions": 76,
     "rounds": [
@@ -370,10 +407,19 @@
     "container": "Ubuntu 24.04 systemd probe, Xray 26.11.9, nginx 1.24.0, privileged cgroupns=host",
     "redaction": "vless:// URIs and UUIDs are redacted before writing; no private keys, repository absolute paths or share links in the evidence.",
     "screenshotKind": "Full PTY transcripts (ANSI), not physical screenshots; RTL shaping and system fonts are not certified by them.",
-    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; 76 PTY sessions; 163 terminal checks (112 prior + 28 relay5 + 23 legacy6) all passed; Phase04 44/0; overall NO_GO (device/independent visual sign-off still open)."
+    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; 76 PTY sessions; 163 terminal checks (112 prior + 28 relay5 + 23 legacy6) all passed; Phase04 44/0; overall NO_GO (device/independent visual sign-off still open).",
+    "latestCloseout03": {
+      "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+      "businessRound": "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log",
+      "matrixCorrection": "evidence/business/terminal-final-20261201/logs/matrix-correction.log",
+      "screenshots": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
+      "privacy": "Generated evidence re-scanned after focused retries: evidence hygiene 0 findings; text scan 0 vless URI/UUID/home-path findings.",
+      "visualReview": "Main-agent review only; no independent QA/owner sign-off. 18 screens remain PARTIAL, NO_GO.",
+      "independentQA": "Independent read-only QA reviewed reference images, SCREEN_SPEC/screens.json and current evidence; NO_GO. State/result blocks, menu panel hierarchy, result verification sections and owner sign-off remain incomplete."
+    }
   },
-  "latestCandidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
-  "latestEvidenceRound": "closeout02-20261130",
+  "latestCandidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+  "latestEvidenceRound": "closeout03-20261201",
   "notEvaluated": [
     {
       "item": "amd64 / x86_64",

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-11-30",
+  "createdAt": "2026-12-01",
   "objective": "Xray Go terminal productization and final acceptance; latest layered-background references are the active visual direction.",
   "branch": "work/go-hardening-parity-20261119",
   "baselineHead": "05293fdf27f861117dc5a31e15826954664386ee",
   "candidate": {
     "platform": "linux/arm64",
-    "sha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+    "sha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
     "artifactPathLocalOnly": "<candidate-workspace>/idleleo",
     "artifactCommitted": false,
     "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
     "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
-    "sourceIdentity": "work/go-hardening-parity-20261119 at 5817da63 plus this round's evidence-only commits; rebuild from the final pushed commit for release."
+    "sourceIdentity": "work/go-hardening-parity-20261119 at 67b691661cf09d312c5cf490c0e8711b74b53d90 plus closeout03 port-probe fix; build from final pushed commit before release."
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -21,12 +21,12 @@
   "visualEvidence": {
     "contactSheet": "evidence/pty/candidate/representative-contact-sheet.png",
     "contactSheetSha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2",
-    "independentQa": "Codex daily_routes_audit reviewed exact 59d candidate and confirmed matrix hashes, one users-list Back and actual return flow, Phase02 42/0; it found ASCII width mismatch and overall NO_GO. TRAE Bao request XRAY-VISUAL-QA-59D98EE4-20261130 is accepted/in progress; formal response pending and not counted as sign-off.",
+    "independentQa": "Independent read-only review on 2026-12-01: NO_GO. See evidence/business/terminal-final-20261201/independent-qa-review.md. Product-owner visual sign-off remains pending.",
     "latestCandidate": {
-      "sha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
-      "ptyEvidence": "evidence/business/terminal-final-20261130/",
-      "manifest": "evidence/business/terminal-final-20261130/manifest.json",
-      "note": "76 PTY sessions and 163 terminal checks on b23410e0; relay real forwarding and real Bash migration are covered. Independent visual sign-off for b23410e0 is still pending; the earlier 59d98ee4 TRAE review and the older 42/1 Phase04 repro do not apply to this SHA."
+      "sha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+      "ptyEvidence": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/",
+      "manifest": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
+      "note": "Three screenshots are current-candidate PTY reconstructions, not physical screenshots. Owner/independent QA visual sign-off remains pending."
     }
   },
   "gate": "NO_GO",
@@ -419,6 +419,59 @@
       "command": "IDLELEO_FINAL_BIN=/tmp/idleleo-candidate/fix1/idleleo bash docs/.../final-e2e/run_phase04_exact.sh",
       "result": "PASS 44/0; runner expectation already matches the failed+certDomain contract",
       "evidence": "evidence/business/terminal-final-20261130/phase04/run.log"
+    },
+    {
+      "name": "Full Go build/vet/tests after public-port rollback fix",
+      "command": "go build -mod=vendor ./...; go vet -mod=vendor ./...; go test -mod=vendor -count=1 ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/terminal-final-20261201/logs/go-regression-after-fix.log"
+    },
+    {
+      "name": "Race tests after public-port rollback fix",
+      "command": "go test -mod=vendor -race -count=1 ./internal/deploy ./internal/cli ./internal/i18n",
+      "exitCode": 0,
+      "evidence": "evidence/business/terminal-final-20261201/logs/go-regression-after-fix.log"
+    },
+    {
+      "name": "Go i18n workflow tests and catalog validation",
+      "command": "python3 -m unittest discover -s i18n/tests -p 'test_*.py'; python3 i18n/tools/translate_go.py --check",
+      "exitCode": 0,
+      "result": "40 tests passed; 321 catalog messages validated.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/i18n-validation.log"
+    },
+    {
+      "name": "Real Docker closeout03",
+      "exitCode": 1,
+      "result": "Original runner summary 84 passed / 2 failed / 261 captures. One matrix count assertion is false and corrected by exact file-name recount (all 7 × 36/36); restore-client remains unverified after external DoH timeout + finalrule block.",
+      "evidence": "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log"
+    },
+    {
+      "name": "PTY matrix exact-name correction",
+      "exitCode": 0,
+      "result": "7 screens have exactly 36/36 six-language × 3-width × 2-height captures; no missing files.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/matrix-correction.log"
+    },
+    {
+      "name": "Evidence privacy/hygiene (pre-final refresh)",
+      "exitCode": 0,
+      "result": "Evidence hygiene: 0 findings in 568 files. URI/UUID/home-path text scan: 0 findings in 567 files after final focused retry and independent QA report.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/privacy-scan.log"
+    },
+    {
+      "name": "Focused real backup-restore Reality client retry (fixed public IP)",
+      "command": "IDLELEO_E2E_TARGET_IP=<runtime public IPv4> IDLELEO_CLOSEOUT_BIN=<candidate> bash evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry.sh",
+      "exitCode": 0,
+      "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+      "result": "PASS: clean Reality install; backup create+verify; post-snapshot user added; restore exact config bytes and remove fixture; Xray active/config-valid; recovered Reality client returned real public HTTP response via SOCKS. Does not verify domain DNS path, which remains blocked by existing fake-IP finalrule.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-direct-ip.log"
+    },
+    {
+      "name": "Backup-restore domain path repeat",
+      "command": "IDLELEO_CLOSEOUT_BIN=<candidate> bash evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry.sh with client-side/system resolver path",
+      "exitCode": 1,
+      "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+      "result": "FAIL: host/container resolver returned fake-IP and restored Reality request hit existing finalrule; kept as unresolved domain DNS path, no policy modified.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-container-dns.log"
     }
   ],
   "sourceFiles": [
@@ -536,6 +589,16 @@
       "path": "internal/cli/xray.go",
       "bytes": 39284,
       "sha256": "470256d63d265f783eaf1ab5e1c9787cb2b741d0b707251a9cd0584b09d42dfc"
+    },
+    {
+      "path": "internal/deploy/edit.go",
+      "bytes": 42100,
+      "sha256": "dba6adb099d326c8bb8156622c59229a60a26f3d8a7f45bc43a064154f2b99e8"
+    },
+    {
+      "path": "internal/deploy/edit_test.go",
+      "bytes": 24433,
+      "sha256": "293bb3e900f21453e8e0d57dab236016572dc83ad9f64d40380b998687bc414d"
     },
     {
       "path": "internal/i18n/catalog.json",
@@ -810,6 +873,36 @@
       "sha256": "702f4066271e0fc2601f5bea1c8eae7e06c3d157e8a63ab16f17e1642aaaea48"
     },
     {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/build.sha256",
+      "bytes": 80,
+      "sha256": "b1f255835c2d780e40e28a74a7e3c94ca60b1330ff5ef21eed681fd4ecc40321"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-race-cli.log",
+      "bytes": 76,
+      "sha256": "58131bc09faaa4308a6c1d942eea74e0a8b8ce0f8d07e24ace66f3f7d1cdb497"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-test.log",
+      "bytes": 2699,
+      "sha256": "cfa005181166c254e214c740cb555f4bed9c71be18d89fee00554377fa953908"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-vet.log",
+      "bytes": 9,
+      "sha256": "8bca059b825f95d348c7d502fd9f78a9e9e577407532a7cb8b25be6e0c4a97e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests-round2.log",
+      "bytes": 390,
+      "sha256": "85f8e0cb9bad2280bbbcf7d5079f405735c1aaaaa22d402320cb7fb268354c0c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests.log",
+      "bytes": 400,
+      "sha256": "e38f284a059fce8fab628bcd09b97b55d68db5c36d09fed367ac0640094de5fd"
+    },
+    {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/build.sha256",
       "bytes": 260,
       "sha256": "bdfd9017081226cde42e2637084bdec0cf16b8715e4d3c72f7a44b2fbe595e0d"
@@ -858,6 +951,241 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/baseline/zh-80x24.pty.log",
       "bytes": 726,
       "sha256": "8facda1c92a4d98e5aa1a04975c8efe4b2b1392d7303e491749c43887f18d63b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/capture2.py",
+      "bytes": 3998,
+      "sha256": "10bd95eb5f8264cee5b6b1ab507bbe53bddba278ba51722aeaa9a2ace2d06e91"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.screen.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.pty.log",
+      "bytes": 879,
+      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.screen.log",
+      "bytes": 879,
+      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.pty.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.screen.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.pty.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.screen.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.pty.log",
+      "bytes": 2003,
+      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.screen.log",
+      "bytes": 2003,
+      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.pty.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.screen.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/manifest.json",
+      "bytes": 4737,
+      "sha256": "90d2d121c0f2d95583fd33dece513a44c6db03f93267d530a0da7e33a8633e1a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.pty.log",
+      "bytes": 5713,
+      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.screen.log",
+      "bytes": 5713,
+      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.pty.log",
+      "bytes": 7018,
+      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.screen.log",
+      "bytes": 7018,
+      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/capture.py",
+      "bytes": 3851,
+      "sha256": "8704727e9bf7cf16ccb8a3f0b0da10f4a8656662e2027d3732833655d674d642"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.screen.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.screen.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.pty.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.screen.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log",
+      "bytes": 2000,
+      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.screen.log",
+      "bytes": 2000,
+      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.pty.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.screen.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/manifest.json",
+      "bytes": 3943,
+      "sha256": "132d00370118f1f78652aa34e7873936dd08f8c7df13def2b8ed33ecb1cb5bea"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log",
+      "bytes": 5563,
+      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.screen.log",
+      "bytes": 5563,
+      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-home-en-80x24.pty.log",
+      "bytes": 916,
+      "sha256": "e426a66343e39da2a4c37f184162675b2641e92c21b66020ed6786336cca0987"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-language-en-80x24.pty.log",
+      "bytes": 2382,
+      "sha256": "7f2b9806cf30de44898a5094eebf6ecc5c9ac69dee07a0b291dc796492c6fbd4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-maintenance-en-80x24.pty.log",
+      "bytes": 2330,
+      "sha256": "28938a176a4f9303c5f07d5f7c90d8e443ad2801262f6ce40ef0f106e7d94bee"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-en-40x24.pty.log",
+      "bytes": 1004,
+      "sha256": "71966586a68efb81cf6e7637d37977f2aff106acb856ced8fc1145d0a606a5bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-en-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-fa-40x24.pty.log",
+      "bytes": 1169,
+      "sha256": "c2f8b16a1f718100a1896fa36f98495ce04cc14e7c4f1c49e280cd0ebc5a17c4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-fr-40x24.pty.log",
+      "bytes": 1072,
+      "sha256": "0d7db5160228005a51b62a96671a199ea762e4b9c1cffb9407ca4f13f78585fc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ko-40x24.pty.log",
+      "bytes": 1055,
+      "sha256": "497cb20ff60c55ba410a977bed0864a5825f8dd65426ffb2379a2d76f86e2039"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ru-120x24.pty.log",
+      "bytes": 1393,
+      "sha256": "0981ba0fb369e03bd4fc586a43d80a839c9b44e3bb044e5e91b907081b4937a3"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ru-40x24.pty.log",
+      "bytes": 1284,
+      "sha256": "fd99355b0a40c81414b84de8b0ec7e521f2a0c371d963b85c5233c06837df6e6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-zh-40x24.pty.log",
+      "bytes": 983,
+      "sha256": "6ff7d5b5065ed3dfe0e7b4cfb68ecacf58376964143805b0f3fe978fb7bfbc3d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-zh-80x24.pty.log",
+      "bytes": 1077,
+      "sha256": "544e898669ba86fe3bc2eae5193547933a7d966ec08ad3107cc2772993b0303c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/maintenance-ru-40x24.pty.log",
+      "bytes": 3323,
+      "sha256": "9381a1b9d8ea37827656bf440ac5d044419057e2d33e3e6f675509c48f58c8f7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/manifest.json",
+      "bytes": 4582,
+      "sha256": "b97ac0e11f77a14edff8ed936808ab580b3b42998d7aded102b777936d3bb137"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/measure.py",
+      "bytes": 4677,
+      "sha256": "dc624e373da9d29f946ae7b0167359262576658cc95489bac5f957a34380b559"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/add-confirm.png",
@@ -1670,269 +1998,2859 @@
       "sha256": "5c458605700a77fa2934b86f97919a66d539c597dfc588312a6081ae9257629b"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/build.sha256",
+      "path": "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log",
+      "bytes": 5553,
+      "sha256": "a67568f2dbf5d6f8c6b9b835fa8284b61631cb2e32717024001c33a9001b77e2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/closeout02/nginx-seed/release-manifest.json",
+      "bytes": 1956,
+      "sha256": "d9f6e1628268661541e118fc3d3e1d91371541e2b697617c33eb7331b1572033"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/closeout02/nginx-seed/versions.json",
+      "bytes": 49,
+      "sha256": "332dff7984de8ab153b73200742827d5212c02c2b2e973048b1d4e607f490381"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/pty_capture.py",
+      "bytes": 3465,
+      "sha256": "8b4c2320341784d0b33c2edae70b5eb7885e964f6e953e7597c9a1063a445a3c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/pty_race.py",
+      "bytes": 3292,
+      "sha256": "61f4907d898b4ee8d41a8f3afe07ea8f90fe4e0c5089e2ec5ba4646aaf282dc3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_closeout02.executed-v1.sh",
+      "bytes": 3376,
+      "sha256": "631ed59ae3f2c0eed612015e51ff079850094d0cec940c3f3f51ca3fc911bd88"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_closeout02.sh",
+      "bytes": 3376,
+      "sha256": "631ed59ae3f2c0eed612015e51ff079850094d0cec940c3f3f51ca3fc911bd88"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_closeout02_inside.executed-v1.sh",
+      "bytes": 25700,
+      "sha256": "383c8998dbb4941c8599bc0b800d946290ac8dc5a8d06ce3beeaff9a08c6bca9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_closeout02_inside.sh",
+      "bytes": 25869,
+      "sha256": "52b7de920022c682759ae3ef0d44f6b40f42286c0c82225437cbc7150b7443be"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry.sh",
+      "bytes": 2351,
+      "sha256": "636016a6eb46735d05ef1592474f0adf9c173a7f974c083a595fce6492b6e630"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry_inside.sh",
+      "bytes": 4251,
+      "sha256": "51f2bd831f2db1ccdc707914aef1a450567740e52f71997704d7b0a4f75a6572"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/write_client.py",
+      "bytes": 1778,
+      "sha256": "89cd674223a594a4f51c7914daeb6bc13783ef2683f9d669c509b872b2d55753"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/independent-qa-review.md",
+      "bytes": 1928,
+      "sha256": "9e2c5a2beb945457c0b218499f1921b9a82ca1ca17181f0a920d0c2d2d903371"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-container-dns.log",
+      "bytes": 1092,
+      "sha256": "8c48a1cbbc3a35af8ea520e9ccdf41e9dcdc827ff3d97f85b365415fbc884352"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-direct-ip.log",
+      "bytes": 289,
+      "sha256": "6ce99330be7b87854102160f87811e1cdff29c3a982c5bd5c1bb1f58a8146db5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-domain-path.log",
+      "bytes": 2014,
+      "sha256": "be1de37b979c93d7f193dd3bd791e5b2fd3f1bc23c15ca114c9f74117eae0d85"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry.log",
+      "bytes": 2014,
+      "sha256": "be1de37b979c93d7f193dd3bd791e5b2fd3f1bc23c15ca114c9f74117eae0d85"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/build-host-exec-attempt.log",
+      "bytes": 305,
+      "sha256": "1995cf7cda9b872ff0f3c57aa1d83cb949708b6370a9ab64979dae93bfc90d3d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/build.sha256",
+      "bytes": 310,
+      "sha256": "22164e1284e2a224f04b6be071b6c49c2e0e1e3fa12fc2231ecc925d962dcb08"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-add-carol.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-add-carol.json",
+      "bytes": 543,
+      "sha256": "3cb2721582930b07c3e62215097b7b1203d392efdb0f844fef4912f5cfde399a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-add-dave.json",
+      "bytes": 543,
+      "sha256": "5a11bb9492512675718b4a9ffcf081f0928b938e10a1d7f9edef89f7a41c5b8b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-backup-create.json",
+      "bytes": 270,
+      "sha256": "6d2dcacba3550ae111a1671c6e2eb8e4373ddaa18d1439724879f64e0d8fbad5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-backup-restore.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-backup-restore.json",
+      "bytes": 418,
+      "sha256": "17d45df956c13ae48ab775ab5920efcd790a3f80f637daed3879b942857bbc33"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-backup-verify.json",
+      "bytes": 1110,
+      "sha256": "996a1f517d3261ab763a9edbbc47cec43fc8337b98e7740acbd1c1da1d2b8660"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-front-add-carol.json",
+      "bytes": 544,
+      "sha256": "cf248715d4e6b83ff4cf1c833439826ff495f61baf4db9d83f38f5d8e12e8a2c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-geodata-run.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-geodata-run.json",
+      "bytes": 275,
+      "sha256": "6d5b8287dcedbdf31823b4a877151ba80bc65e265af8b2678f4c0ab1e03995d5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-install.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-install.json",
+      "bytes": 657,
+      "sha256": "ab34ee16ae7d3a13c6f1727063b3634ec66f106cb91ddd834a5b71bfd6b4ac16"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-nginx-install.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-nginx-install.json",
+      "bytes": 1030,
+      "sha256": "8722ae1ec9ef1c5c871ea1bb95402edb87186aa23400a96e17774e9b32dbf6c7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-readd-carol.json",
+      "bytes": 544,
+      "sha256": "7e049a25d963957058bc008da5c424ce91c0db75dd554a387f48fd8d4a755b50"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-schedule-install.json",
+      "bytes": 642,
+      "sha256": "b17270639fdb883f319416476d220176e94205ad53a9ea858b730d58f4215490"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/c02-uninstall.json",
+      "bytes": 221,
+      "sha256": "59cc555eef310f946252aef4e09d7ce81df8f13203a048631fb693db00f63c36"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/capture-closeout02.log",
+      "bytes": 10209,
+      "sha256": "82e46b52a93dbee31032b8ec8e0b871db33f8fa7b74abf4e40cef0fddf14d01f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/closeout02-summary.json",
+      "bytes": 286,
+      "sha256": "4985bdc68b5d5d24d74d1a139d8abdca669b597f014ce95d1e5fcf881da66aba"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/go-regression-after-fix.log",
+      "bytes": 2893,
+      "sha256": "8bfe23ca9e89fa0bed55b0e28a342f4ff4717bebae3f36aaab05d21dc226b6e9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/i18n-validation.log",
+      "bytes": 439,
+      "sha256": "a5c50078ccdcf03d098d67c6ab4813a3e887f0bf711c34127b6b21d6f7d4172d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/matrix-correction.log",
+      "bytes": 563,
+      "sha256": "40685a20b710084d3d297f76c504f737242e850ce73bac0e5cc7ee15c7aaa95b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/privacy-scan.log",
       "bytes": 80,
-      "sha256": "b1f255835c2d780e40e28a74a7e3c94ca60b1330ff5ef21eed681fd4ecc40321"
+      "sha256": "6405a589b9583bf85a71c198b81cd4c5994fa2b2e7d66f361dd954a300ba4eb9"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-race-cli.log",
-      "bytes": 76,
-      "sha256": "58131bc09faaa4308a6c1d942eea74e0a8b8ce0f8d07e24ace66f3f7d1cdb497"
+      "path": "evidence/business/terminal-final-20261201/logs/probe-restore-client.log",
+      "bytes": 2592,
+      "sha256": "2851f7460802021a63d0385ba41a54b52cc418e860ca80af0284f5f409058b73"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-test.log",
-      "bytes": 2699,
-      "sha256": "cfa005181166c254e214c740cb555f4bed9c71be18d89fee00554377fa953908"
+      "path": "evidence/business/terminal-final-20261201/logs/source-format.log",
+      "bytes": 28,
+      "sha256": "a02a0b22c65f45a610071dddc72a1217d204496e4fc0321bdc918a06d9dffe9e"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-vet.log",
-      "bytes": 9,
-      "sha256": "8bca059b825f95d348c7d502fd9f78a9e9e577407532a7cb8b25be6e0c4a97e1"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-120x24.pty.log",
+      "bytes": 5483,
+      "sha256": "80fb805206d38e0b8601c7eb7bdb8762f87cda6bfe83cddb1749b4951fe570df"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests.log",
-      "bytes": 400,
-      "sha256": "e38f284a059fce8fab628bcd09b97b55d68db5c36d09fed367ac0640094de5fd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-120x24.screen.log",
+      "bytes": 5483,
+      "sha256": "80fb805206d38e0b8601c7eb7bdb8762f87cda6bfe83cddb1749b4951fe570df"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/capture.py",
-      "bytes": 3851,
-      "sha256": "8704727e9bf7cf16ccb8a3f0b0da10f4a8656662e2027d3732833655d674d642"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-120x40.pty.log",
+      "bytes": 5483,
+      "sha256": "b85b8be12575c14b03821724b4b4d320f90495d4338db71f6b92a46873445ddc"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log",
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-120x40.screen.log",
+      "bytes": 5483,
+      "sha256": "b85b8be12575c14b03821724b4b4d320f90495d4338db71f6b92a46873445ddc"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-40x24.pty.log",
+      "bytes": 4862,
+      "sha256": "058f9287a55a63b00c0446a8f909c4c66fac97a85883b0152153130592fb3b60"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-40x24.screen.log",
+      "bytes": 4862,
+      "sha256": "058f9287a55a63b00c0446a8f909c4c66fac97a85883b0152153130592fb3b60"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-40x40.pty.log",
+      "bytes": 4862,
+      "sha256": "6c447f00a9a4cf7268064966bddb61f8cc5354598ccc7ef970784b13f77d35ca"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-40x40.screen.log",
+      "bytes": 4862,
+      "sha256": "6c447f00a9a4cf7268064966bddb61f8cc5354598ccc7ef970784b13f77d35ca"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x24.pty.log",
+      "bytes": 5545,
+      "sha256": "e68dc45f28732f8593196dd8b2df1b2d3a6fce02479a1e239d8bc6d902bd253f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x24.screen.log",
+      "bytes": 5545,
+      "sha256": "e68dc45f28732f8593196dd8b2df1b2d3a6fce02479a1e239d8bc6d902bd253f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x40.pty.log",
+      "bytes": 5545,
+      "sha256": "240c8657f41970dae71a65b155ac7655888f8e339515bfc6303aa5525e730a64"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-en-80x40.screen.log",
+      "bytes": 5545,
+      "sha256": "240c8657f41970dae71a65b155ac7655888f8e339515bfc6303aa5525e730a64"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-120x24.pty.log",
+      "bytes": 6481,
+      "sha256": "c31b78ac8f23c0d7e23c8ffbef796e256be25490ee7a6f4bfa2caae3e20e9b01"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-120x24.screen.log",
+      "bytes": 6481,
+      "sha256": "c31b78ac8f23c0d7e23c8ffbef796e256be25490ee7a6f4bfa2caae3e20e9b01"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-120x40.pty.log",
+      "bytes": 6481,
+      "sha256": "697cf9d53588fedd64da33e6144c54ec08646184290cddc99825a42e96a5ede8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-120x40.screen.log",
+      "bytes": 6481,
+      "sha256": "697cf9d53588fedd64da33e6144c54ec08646184290cddc99825a42e96a5ede8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-40x24.pty.log",
+      "bytes": 5771,
+      "sha256": "b0cc4850a1dc187a4a2d8db40219534497a7dbb8d2b3f5d062b214dcec15a6cb"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-40x24.screen.log",
+      "bytes": 5771,
+      "sha256": "b0cc4850a1dc187a4a2d8db40219534497a7dbb8d2b3f5d062b214dcec15a6cb"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-40x40.pty.log",
+      "bytes": 5771,
+      "sha256": "89dff77ebc63df36bc01d9560b90cf18002f1080aebc2e03767fefb55bb48ac8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-40x40.screen.log",
+      "bytes": 5771,
+      "sha256": "89dff77ebc63df36bc01d9560b90cf18002f1080aebc2e03767fefb55bb48ac8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-80x24.pty.log",
+      "bytes": 6481,
+      "sha256": "1eaeaa1ff66473caa89ebdca19691be48cc7761938ecc6212b191e8eeb492c84"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-80x24.screen.log",
+      "bytes": 6481,
+      "sha256": "1eaeaa1ff66473caa89ebdca19691be48cc7761938ecc6212b191e8eeb492c84"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-80x40.pty.log",
+      "bytes": 6481,
+      "sha256": "3a4345702ad84b34a3e8fb3910ba6a6d93cac72d093c452b0442fe2904433aae"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fa-80x40.screen.log",
+      "bytes": 6481,
+      "sha256": "3a4345702ad84b34a3e8fb3910ba6a6d93cac72d093c452b0442fe2904433aae"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-120x24.pty.log",
+      "bytes": 5924,
+      "sha256": "73931d9841167e684bbe8208f809c4d8a1358e5d0d1e031da6f35702490b8c56"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-120x24.screen.log",
+      "bytes": 5924,
+      "sha256": "73931d9841167e684bbe8208f809c4d8a1358e5d0d1e031da6f35702490b8c56"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-120x40.pty.log",
+      "bytes": 5924,
+      "sha256": "525432d51d5c449470a72395a745a066b5051d24b0cebd19865a52295c8f2396"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-120x40.screen.log",
+      "bytes": 5924,
+      "sha256": "525432d51d5c449470a72395a745a066b5051d24b0cebd19865a52295c8f2396"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-40x24.pty.log",
+      "bytes": 5196,
+      "sha256": "79c6ba39f9c121bde1dd480367cf879b9decb0b2e2ac951bcef8a1632a677b47"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-40x24.screen.log",
+      "bytes": 5196,
+      "sha256": "79c6ba39f9c121bde1dd480367cf879b9decb0b2e2ac951bcef8a1632a677b47"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-40x40.pty.log",
+      "bytes": 5196,
+      "sha256": "6c736a98fae64c8346e7f8171b17065fe8d985101ea0700d631ffb53059a7c05"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-40x40.screen.log",
+      "bytes": 5196,
+      "sha256": "6c736a98fae64c8346e7f8171b17065fe8d985101ea0700d631ffb53059a7c05"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-80x24.pty.log",
+      "bytes": 5990,
+      "sha256": "9d0eb32ae5447e5270c443cdb13b462ac342cadb1f0fd1aaa6d39a20ada5acc5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-80x24.screen.log",
+      "bytes": 5990,
+      "sha256": "9d0eb32ae5447e5270c443cdb13b462ac342cadb1f0fd1aaa6d39a20ada5acc5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-80x40.pty.log",
+      "bytes": 5990,
+      "sha256": "4f55e53a9e0d7d8276973ff96a2aaadd4e8d9dc0326a3d763f2334a335881c6c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-fr-80x40.screen.log",
+      "bytes": 5990,
+      "sha256": "4f55e53a9e0d7d8276973ff96a2aaadd4e8d9dc0326a3d763f2334a335881c6c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-120x24.pty.log",
+      "bytes": 5718,
+      "sha256": "4f2564f69410e6f012d040e8b92fef87f4df8afed502aa21c3db8f94d21fe49b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-120x24.screen.log",
+      "bytes": 5718,
+      "sha256": "4f2564f69410e6f012d040e8b92fef87f4df8afed502aa21c3db8f94d21fe49b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-120x40.pty.log",
+      "bytes": 5718,
+      "sha256": "3e4f433f0d02d7877e6b76ca7168795731e3441fd9bdf070025296518719251b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-120x40.screen.log",
+      "bytes": 5718,
+      "sha256": "3e4f433f0d02d7877e6b76ca7168795731e3441fd9bdf070025296518719251b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-40x24.pty.log",
+      "bytes": 5126,
+      "sha256": "11cf94265428c8c5dee19f6285dcb18b7a93b0bb071f8ed9a699c0ce2bdfdcb9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-40x24.screen.log",
+      "bytes": 5126,
+      "sha256": "11cf94265428c8c5dee19f6285dcb18b7a93b0bb071f8ed9a699c0ce2bdfdcb9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-40x40.pty.log",
+      "bytes": 5126,
+      "sha256": "81a2168288a65d36e8208858043445952e62b3fb1c07a0ea0f1e12a1022f7093"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-40x40.screen.log",
+      "bytes": 5126,
+      "sha256": "81a2168288a65d36e8208858043445952e62b3fb1c07a0ea0f1e12a1022f7093"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-80x24.pty.log",
+      "bytes": 5718,
+      "sha256": "5a23c4ae1ed8b8d4dd1c3251490f0f6333b3bf716ccea77337cf49e027621003"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-80x24.screen.log",
+      "bytes": 5718,
+      "sha256": "5a23c4ae1ed8b8d4dd1c3251490f0f6333b3bf716ccea77337cf49e027621003"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-80x40.pty.log",
+      "bytes": 5718,
+      "sha256": "07863bc7b92baba616168164e881fcbdfdee6f25f95e18877c3205aebbd6bf82"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ko-80x40.screen.log",
+      "bytes": 5718,
+      "sha256": "07863bc7b92baba616168164e881fcbdfdee6f25f95e18877c3205aebbd6bf82"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-120x24.pty.log",
+      "bytes": 6997,
+      "sha256": "280f16c27e7ae2272de34f0a812ec9ba67c83796f7bf9c83820bfd264d4002c5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-120x24.screen.log",
+      "bytes": 6997,
+      "sha256": "280f16c27e7ae2272de34f0a812ec9ba67c83796f7bf9c83820bfd264d4002c5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-120x40.pty.log",
+      "bytes": 6997,
+      "sha256": "9c69ccc6c51251dbf139bece04a7cb131a0fcf3860e78394bf96cc5d04ea7ff9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-120x40.screen.log",
+      "bytes": 6997,
+      "sha256": "9c69ccc6c51251dbf139bece04a7cb131a0fcf3860e78394bf96cc5d04ea7ff9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-40x24.pty.log",
+      "bytes": 6392,
+      "sha256": "a82d28c0575720e0b914b32f0e60717250ef11f8b5dd799b23b223d297115d54"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-40x24.screen.log",
+      "bytes": 6392,
+      "sha256": "a82d28c0575720e0b914b32f0e60717250ef11f8b5dd799b23b223d297115d54"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-40x40.pty.log",
+      "bytes": 6392,
+      "sha256": "52f613779642e01d41cb292ffadad4d68a952e9a7c7590838f6e4791dbf75fb7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-40x40.screen.log",
+      "bytes": 6392,
+      "sha256": "52f613779642e01d41cb292ffadad4d68a952e9a7c7590838f6e4791dbf75fb7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-80x24.pty.log",
+      "bytes": 6997,
+      "sha256": "d7fe62718f040c7e3ebad14e8fd5dbe2f8f5189bda929801916d09735e44937c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-80x24.screen.log",
+      "bytes": 6997,
+      "sha256": "d7fe62718f040c7e3ebad14e8fd5dbe2f8f5189bda929801916d09735e44937c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-80x40.pty.log",
+      "bytes": 6997,
+      "sha256": "45802741f1e3b86c0661f27ac602c6e4b91e4df03b35565ea191e7bd7831b6b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-ru-80x40.screen.log",
+      "bytes": 6997,
+      "sha256": "45802741f1e3b86c0661f27ac602c6e4b91e4df03b35565ea191e7bd7831b6b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-120x24.pty.log",
+      "bytes": 5400,
+      "sha256": "48391792edb016996761d38b646dd4b9dc306caf632ff2cb8e5256fdd1214aa6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-120x24.screen.log",
+      "bytes": 5400,
+      "sha256": "48391792edb016996761d38b646dd4b9dc306caf632ff2cb8e5256fdd1214aa6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-120x40.pty.log",
+      "bytes": 5400,
+      "sha256": "111ca285b864657044ee4c56d814af152878b41dfc85548da4e2e59a9ee91e1e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-120x40.screen.log",
+      "bytes": 5400,
+      "sha256": "111ca285b864657044ee4c56d814af152878b41dfc85548da4e2e59a9ee91e1e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-40x24.pty.log",
+      "bytes": 4693,
+      "sha256": "904d426fc5b64ad592635f6b0a04d379ffaff59fb92deeca12b4fc9d74d24322"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-40x24.screen.log",
+      "bytes": 4693,
+      "sha256": "904d426fc5b64ad592635f6b0a04d379ffaff59fb92deeca12b4fc9d74d24322"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-40x40.pty.log",
+      "bytes": 4693,
+      "sha256": "ba9b2090a685f6bfcbff5f114f6d17be55d1e92c8dc7a790f5b271336d4a7c0e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-40x40.screen.log",
+      "bytes": 4693,
+      "sha256": "ba9b2090a685f6bfcbff5f114f6d17be55d1e92c8dc7a790f5b271336d4a7c0e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-80x24.pty.log",
+      "bytes": 5400,
+      "sha256": "4fda60259b14827545f87986f4addd31fc9910a659e83aec6878f1cabe96eedb"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-80x24.screen.log",
+      "bytes": 5400,
+      "sha256": "4fda60259b14827545f87986f4addd31fc9910a659e83aec6878f1cabe96eedb"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-80x40.pty.log",
+      "bytes": 5400,
+      "sha256": "959f76631dda739875a287c2d2821f4f46097814fd3a32dd70d9ea0ac80f5dad"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/backup-ok-zh-80x40.screen.log",
+      "bytes": 5400,
+      "sha256": "959f76631dda739875a287c2d2821f4f46097814fd3a32dd70d9ea0ac80f5dad"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-120x24.pty.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-120x24.screen.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-120x40.pty.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-120x40.screen.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-40x24.pty.log",
+      "bytes": 1016,
+      "sha256": "4431650fe7142167bd6f01f94e397b01dc9416932841644a1fc1d8bf5f01f336"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-40x24.screen.log",
+      "bytes": 1016,
+      "sha256": "4431650fe7142167bd6f01f94e397b01dc9416932841644a1fc1d8bf5f01f336"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-40x40.pty.log",
+      "bytes": 1016,
+      "sha256": "4431650fe7142167bd6f01f94e397b01dc9416932841644a1fc1d8bf5f01f336"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-40x40.screen.log",
+      "bytes": 1016,
+      "sha256": "4431650fe7142167bd6f01f94e397b01dc9416932841644a1fc1d8bf5f01f336"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-80x24.pty.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-80x24.screen.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-80x40.pty.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-en-80x40.screen.log",
+      "bytes": 1093,
+      "sha256": "811f06d472e9ce25c7fa13973628a5c368018fc14d667ecf8be70defb7f119b4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-120x24.pty.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-120x24.screen.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-120x40.pty.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-120x40.screen.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-40x24.pty.log",
+      "bytes": 1148,
+      "sha256": "4f6f00b36b3470a385a4565648943e82e690b172c93de9097b511cd4e37bf35d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-40x24.screen.log",
+      "bytes": 1148,
+      "sha256": "4f6f00b36b3470a385a4565648943e82e690b172c93de9097b511cd4e37bf35d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-40x40.pty.log",
+      "bytes": 1148,
+      "sha256": "4f6f00b36b3470a385a4565648943e82e690b172c93de9097b511cd4e37bf35d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-40x40.screen.log",
+      "bytes": 1148,
+      "sha256": "4f6f00b36b3470a385a4565648943e82e690b172c93de9097b511cd4e37bf35d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-80x24.pty.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-80x24.screen.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-80x40.pty.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fa-80x40.screen.log",
+      "bytes": 1263,
+      "sha256": "c7412917b5a28d6a513c336ed1cb4d41956f62ea750203664ce08ff32088f6e1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-120x24.pty.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-120x24.screen.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-120x40.pty.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-120x40.screen.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-40x24.pty.log",
+      "bytes": 1054,
+      "sha256": "5cc244db60ac3d39f0c413f2e4c813d67f11a727d2df34aeb8f8e024f4038080"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-40x24.screen.log",
+      "bytes": 1054,
+      "sha256": "5cc244db60ac3d39f0c413f2e4c813d67f11a727d2df34aeb8f8e024f4038080"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-40x40.pty.log",
+      "bytes": 1054,
+      "sha256": "5cc244db60ac3d39f0c413f2e4c813d67f11a727d2df34aeb8f8e024f4038080"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-40x40.screen.log",
+      "bytes": 1054,
+      "sha256": "5cc244db60ac3d39f0c413f2e4c813d67f11a727d2df34aeb8f8e024f4038080"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-80x24.pty.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-80x24.screen.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-80x40.pty.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-fr-80x40.screen.log",
+      "bytes": 1191,
+      "sha256": "0ffbee0ca84c381b6764858c5ed7527ac616d027f60663230cef7b2838de6943"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-120x24.pty.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-120x24.screen.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-120x40.pty.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-120x40.screen.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-40x24.pty.log",
+      "bytes": 1080,
+      "sha256": "6b3127c76b94209ffb15abfcc7aa0cfbed050bfafa8ca141d9c37fbe8845f844"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-40x24.screen.log",
+      "bytes": 1080,
+      "sha256": "6b3127c76b94209ffb15abfcc7aa0cfbed050bfafa8ca141d9c37fbe8845f844"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-40x40.pty.log",
+      "bytes": 1080,
+      "sha256": "6b3127c76b94209ffb15abfcc7aa0cfbed050bfafa8ca141d9c37fbe8845f844"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-40x40.screen.log",
+      "bytes": 1080,
+      "sha256": "6b3127c76b94209ffb15abfcc7aa0cfbed050bfafa8ca141d9c37fbe8845f844"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-80x24.pty.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-80x24.screen.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-80x40.pty.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ko-80x40.screen.log",
+      "bytes": 1149,
+      "sha256": "88d0e63f68a3ed5afbc9a6615bddd9a537b221b81f08cc9d50f20601ef9d5cb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-120x24.pty.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-120x24.screen.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-120x40.pty.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-120x40.screen.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-40x24.pty.log",
+      "bytes": 1267,
+      "sha256": "a53e89b6cf00bc64c2a475ef4e0def9350ceb6b17490709bedd008636ba26523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-40x24.screen.log",
+      "bytes": 1267,
+      "sha256": "a53e89b6cf00bc64c2a475ef4e0def9350ceb6b17490709bedd008636ba26523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-40x40.pty.log",
+      "bytes": 1267,
+      "sha256": "a53e89b6cf00bc64c2a475ef4e0def9350ceb6b17490709bedd008636ba26523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-40x40.screen.log",
+      "bytes": 1267,
+      "sha256": "a53e89b6cf00bc64c2a475ef4e0def9350ceb6b17490709bedd008636ba26523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-80x24.pty.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-80x24.screen.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-80x40.pty.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-ru-80x40.screen.log",
+      "bytes": 1367,
+      "sha256": "50982ae05c5aa5352d28fb6a1c1ce5278fa2acd1bf40ad811004a3d0403d8db2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-120x24.pty.log",
       "bytes": 1083,
-      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.screen.log",
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-120x24.screen.log",
       "bytes": 1083,
-      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log",
-      "bytes": 1298,
-      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-120x40.pty.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.screen.log",
-      "bytes": 1298,
-      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-120x40.screen.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.pty.log",
-      "bytes": 3023,
-      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-40x24.pty.log",
+      "bytes": 978,
+      "sha256": "a514a3bde4b742e5c4373c0c20e6e4fa06d2f5d9886a7eae8203bbc218ea34f7"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.screen.log",
-      "bytes": 3023,
-      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-40x24.screen.log",
+      "bytes": 978,
+      "sha256": "a514a3bde4b742e5c4373c0c20e6e4fa06d2f5d9886a7eae8203bbc218ea34f7"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log",
-      "bytes": 2000,
-      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-40x40.pty.log",
+      "bytes": 978,
+      "sha256": "a514a3bde4b742e5c4373c0c20e6e4fa06d2f5d9886a7eae8203bbc218ea34f7"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.screen.log",
-      "bytes": 2000,
-      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-40x40.screen.log",
+      "bytes": 978,
+      "sha256": "a514a3bde4b742e5c4373c0c20e6e4fa06d2f5d9886a7eae8203bbc218ea34f7"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.pty.log",
-      "bytes": 3339,
-      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.screen.log",
-      "bytes": 3339,
-      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-80x24.screen.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/manifest.json",
-      "bytes": 3943,
-      "sha256": "132d00370118f1f78652aa34e7873936dd08f8c7df13def2b8ed33ecb1cb5bea"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-80x40.pty.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log",
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/home-zh-80x40.screen.log",
+      "bytes": 1083,
+      "sha256": "79fc8393e179b4a3e475d47e13d8f38039c8bcfaf1dcbd7ea3f8ba946f11acf8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-120x24.pty.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-120x24.screen.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-120x40.pty.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-120x40.screen.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-40x24.pty.log",
+      "bytes": 1355,
+      "sha256": "660ecb62979910f4c45b1336b8006dee23fd144ebc9aafb654dd1f8bae3a0cea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-40x24.screen.log",
+      "bytes": 1355,
+      "sha256": "660ecb62979910f4c45b1336b8006dee23fd144ebc9aafb654dd1f8bae3a0cea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-40x40.pty.log",
+      "bytes": 1355,
+      "sha256": "660ecb62979910f4c45b1336b8006dee23fd144ebc9aafb654dd1f8bae3a0cea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-40x40.screen.log",
+      "bytes": 1355,
+      "sha256": "660ecb62979910f4c45b1336b8006dee23fd144ebc9aafb654dd1f8bae3a0cea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-80x24.pty.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-80x24.screen.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-80x40.pty.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-en-80x40.screen.log",
+      "bytes": 1552,
+      "sha256": "8b20fbea4603f1f8c988571f3cb1d8816fad514e2ba4c935dc1620dbe89f9933"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-120x24.pty.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-120x24.screen.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-120x40.pty.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-120x40.screen.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-40x24.pty.log",
+      "bytes": 1513,
+      "sha256": "d01db4f2f049eb5d0c839e7b5db4a9d2bd57171ecd404490cf791152a700e2d2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-40x24.screen.log",
+      "bytes": 1513,
+      "sha256": "d01db4f2f049eb5d0c839e7b5db4a9d2bd57171ecd404490cf791152a700e2d2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-40x40.pty.log",
+      "bytes": 1513,
+      "sha256": "d01db4f2f049eb5d0c839e7b5db4a9d2bd57171ecd404490cf791152a700e2d2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-40x40.screen.log",
+      "bytes": 1513,
+      "sha256": "d01db4f2f049eb5d0c839e7b5db4a9d2bd57171ecd404490cf791152a700e2d2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-80x24.pty.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-80x24.screen.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-80x40.pty.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fa-80x40.screen.log",
+      "bytes": 1748,
+      "sha256": "440da1e6051f5ab8bb025bf6634ca03518ca4d67589b9920e96856c6d135df43"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-120x24.pty.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-120x24.screen.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-120x40.pty.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-120x40.screen.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-40x24.pty.log",
+      "bytes": 1402,
+      "sha256": "10931f410f0bb7a9f4cbe1538fe4528912d889035c2cae2afa6b0c07fe898d52"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-40x24.screen.log",
+      "bytes": 1402,
+      "sha256": "10931f410f0bb7a9f4cbe1538fe4528912d889035c2cae2afa6b0c07fe898d52"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-40x40.pty.log",
+      "bytes": 1402,
+      "sha256": "10931f410f0bb7a9f4cbe1538fe4528912d889035c2cae2afa6b0c07fe898d52"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-40x40.screen.log",
+      "bytes": 1402,
+      "sha256": "10931f410f0bb7a9f4cbe1538fe4528912d889035c2cae2afa6b0c07fe898d52"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-80x24.pty.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-80x24.screen.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-80x40.pty.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-fr-80x40.screen.log",
+      "bytes": 1659,
+      "sha256": "375432a4e372fa760dcdd522580d0dd3c5683ab7d2c9d0e884de8fb9226c1d97"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-120x24.pty.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-120x24.screen.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-120x40.pty.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-120x40.screen.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-40x24.pty.log",
+      "bytes": 1425,
+      "sha256": "1c0399a982228debe880c2be9ff323d5f50a97cbced75e04c80e5f09534ea3c2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-40x24.screen.log",
+      "bytes": 1425,
+      "sha256": "1c0399a982228debe880c2be9ff323d5f50a97cbced75e04c80e5f09534ea3c2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-40x40.pty.log",
+      "bytes": 1425,
+      "sha256": "1c0399a982228debe880c2be9ff323d5f50a97cbced75e04c80e5f09534ea3c2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-40x40.screen.log",
+      "bytes": 1425,
+      "sha256": "1c0399a982228debe880c2be9ff323d5f50a97cbced75e04c80e5f09534ea3c2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-80x24.pty.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-80x24.screen.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-80x40.pty.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ko-80x40.screen.log",
+      "bytes": 1614,
+      "sha256": "4c90b564980af777ee7bee0e70d2b98269c003a7a90db5f37a0853a0270ef26a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-120x24.pty.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-120x24.screen.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-120x40.pty.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-120x40.screen.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-40x24.pty.log",
+      "bytes": 1644,
+      "sha256": "a10824583e28313ae072ea43df31f8c75eea1ba8f5cf83b588fce87f32b0edc1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-40x24.screen.log",
+      "bytes": 1644,
+      "sha256": "a10824583e28313ae072ea43df31f8c75eea1ba8f5cf83b588fce87f32b0edc1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-40x40.pty.log",
+      "bytes": 1644,
+      "sha256": "a10824583e28313ae072ea43df31f8c75eea1ba8f5cf83b588fce87f32b0edc1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-40x40.screen.log",
+      "bytes": 1644,
+      "sha256": "a10824583e28313ae072ea43df31f8c75eea1ba8f5cf83b588fce87f32b0edc1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-80x24.pty.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-80x24.screen.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-80x40.pty.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-ru-80x40.screen.log",
+      "bytes": 1864,
+      "sha256": "f05af6cfa567411b1abe5e5cb50e51cc603e3854c119faf237877182d9a59f57"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-120x24.pty.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-120x24.screen.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-120x40.pty.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-120x40.screen.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-40x24.pty.log",
+      "bytes": 1309,
+      "sha256": "259dec36222a489aaa67a6d3c53ba92a4786e01a39a3947af7eb040616462657"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-40x24.screen.log",
+      "bytes": 1309,
+      "sha256": "259dec36222a489aaa67a6d3c53ba92a4786e01a39a3947af7eb040616462657"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-40x40.pty.log",
+      "bytes": 1309,
+      "sha256": "259dec36222a489aaa67a6d3c53ba92a4786e01a39a3947af7eb040616462657"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-40x40.screen.log",
+      "bytes": 1309,
+      "sha256": "259dec36222a489aaa67a6d3c53ba92a4786e01a39a3947af7eb040616462657"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-80x24.pty.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-80x24.screen.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-80x40.pty.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/language-zh-80x40.screen.log",
+      "bytes": 1534,
+      "sha256": "208ed9a3482156024bc1bb4bc623da88a334b9c0e382e42f31b15816efb21b03"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-120x24.pty.log",
+      "bytes": 4170,
+      "sha256": "c032486ad43693ce1f091e1a19a0d9652b15a1f8144dfe27713905d988794dc9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-120x24.screen.log",
+      "bytes": 4170,
+      "sha256": "c032486ad43693ce1f091e1a19a0d9652b15a1f8144dfe27713905d988794dc9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-120x40.pty.log",
+      "bytes": 4170,
+      "sha256": "c032486ad43693ce1f091e1a19a0d9652b15a1f8144dfe27713905d988794dc9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-120x40.screen.log",
+      "bytes": 4170,
+      "sha256": "c032486ad43693ce1f091e1a19a0d9652b15a1f8144dfe27713905d988794dc9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-40x24.pty.log",
+      "bytes": 3912,
+      "sha256": "1e8565fdc0cfee16598970a7aa2e2898c3af5dca6706287b591ebf8656db6d3a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-40x24.screen.log",
+      "bytes": 3912,
+      "sha256": "1e8565fdc0cfee16598970a7aa2e2898c3af5dca6706287b591ebf8656db6d3a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-40x40.pty.log",
+      "bytes": 3912,
+      "sha256": "1e8565fdc0cfee16598970a7aa2e2898c3af5dca6706287b591ebf8656db6d3a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-40x40.screen.log",
+      "bytes": 3912,
+      "sha256": "1e8565fdc0cfee16598970a7aa2e2898c3af5dca6706287b591ebf8656db6d3a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-80x24.pty.log",
+      "bytes": 4242,
+      "sha256": "1dface20fa6b8fc0c86ca2036dc5419d68af8a0155374b4d62d66991aa6bff3c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-80x24.screen.log",
+      "bytes": 4242,
+      "sha256": "1dface20fa6b8fc0c86ca2036dc5419d68af8a0155374b4d62d66991aa6bff3c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-80x40.pty.log",
+      "bytes": 4242,
+      "sha256": "1dface20fa6b8fc0c86ca2036dc5419d68af8a0155374b4d62d66991aa6bff3c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-en-80x40.screen.log",
+      "bytes": 4242,
+      "sha256": "1dface20fa6b8fc0c86ca2036dc5419d68af8a0155374b4d62d66991aa6bff3c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-120x24.pty.log",
+      "bytes": 5018,
+      "sha256": "1504bc441500054d01f7ced5fa0cf3260b44f5682332673cf0abc7b1b62dbeb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-120x24.screen.log",
+      "bytes": 5018,
+      "sha256": "1504bc441500054d01f7ced5fa0cf3260b44f5682332673cf0abc7b1b62dbeb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-120x40.pty.log",
+      "bytes": 5018,
+      "sha256": "1504bc441500054d01f7ced5fa0cf3260b44f5682332673cf0abc7b1b62dbeb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-120x40.screen.log",
+      "bytes": 5018,
+      "sha256": "1504bc441500054d01f7ced5fa0cf3260b44f5682332673cf0abc7b1b62dbeb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-40x24.pty.log",
+      "bytes": 4673,
+      "sha256": "03f2d8342593063c7f38a7573c634e3f95b302f33af83cae939885ad19894143"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-40x24.screen.log",
+      "bytes": 4673,
+      "sha256": "03f2d8342593063c7f38a7573c634e3f95b302f33af83cae939885ad19894143"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-40x40.pty.log",
+      "bytes": 4673,
+      "sha256": "03f2d8342593063c7f38a7573c634e3f95b302f33af83cae939885ad19894143"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-40x40.screen.log",
+      "bytes": 4673,
+      "sha256": "03f2d8342593063c7f38a7573c634e3f95b302f33af83cae939885ad19894143"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-80x24.pty.log",
+      "bytes": 5083,
+      "sha256": "bec6e6ac3178b96a240f043990e92e60c4cdbcaf3b6ca1154c2daff1700149f3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-80x24.screen.log",
+      "bytes": 5083,
+      "sha256": "bec6e6ac3178b96a240f043990e92e60c4cdbcaf3b6ca1154c2daff1700149f3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-80x40.pty.log",
+      "bytes": 5083,
+      "sha256": "bec6e6ac3178b96a240f043990e92e60c4cdbcaf3b6ca1154c2daff1700149f3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fa-80x40.screen.log",
+      "bytes": 5083,
+      "sha256": "bec6e6ac3178b96a240f043990e92e60c4cdbcaf3b6ca1154c2daff1700149f3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-120x24.pty.log",
+      "bytes": 4576,
+      "sha256": "46dd099758f4bb3cd3b99beb5cf91af5cda739ad3edd3b520e44629eb8429178"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-120x24.screen.log",
+      "bytes": 4576,
+      "sha256": "46dd099758f4bb3cd3b99beb5cf91af5cda739ad3edd3b520e44629eb8429178"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-120x40.pty.log",
+      "bytes": 4576,
+      "sha256": "46dd099758f4bb3cd3b99beb5cf91af5cda739ad3edd3b520e44629eb8429178"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-120x40.screen.log",
+      "bytes": 4576,
+      "sha256": "46dd099758f4bb3cd3b99beb5cf91af5cda739ad3edd3b520e44629eb8429178"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-40x24.pty.log",
+      "bytes": 4198,
+      "sha256": "e95efb0dcccbb7d1d9c02efcddc693fa93c6ff3d42eb2e75386c08236cd533d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-40x24.screen.log",
+      "bytes": 4198,
+      "sha256": "e95efb0dcccbb7d1d9c02efcddc693fa93c6ff3d42eb2e75386c08236cd533d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-40x40.pty.log",
+      "bytes": 4198,
+      "sha256": "e95efb0dcccbb7d1d9c02efcddc693fa93c6ff3d42eb2e75386c08236cd533d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-40x40.screen.log",
+      "bytes": 4198,
+      "sha256": "e95efb0dcccbb7d1d9c02efcddc693fa93c6ff3d42eb2e75386c08236cd533d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-80x24.pty.log",
+      "bytes": 4598,
+      "sha256": "5280a1da52f8613eb47274259b29b39dcac94673c0eeb69f95ad56233a8c80d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-80x24.screen.log",
+      "bytes": 4598,
+      "sha256": "5280a1da52f8613eb47274259b29b39dcac94673c0eeb69f95ad56233a8c80d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-80x40.pty.log",
+      "bytes": 4598,
+      "sha256": "5280a1da52f8613eb47274259b29b39dcac94673c0eeb69f95ad56233a8c80d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-fr-80x40.screen.log",
+      "bytes": 4598,
+      "sha256": "5280a1da52f8613eb47274259b29b39dcac94673c0eeb69f95ad56233a8c80d7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-120x24.pty.log",
+      "bytes": 4420,
+      "sha256": "cea67cfdf76783b696341de14cb17e81418958fedfb12f915c930d188cb2363b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-120x24.screen.log",
+      "bytes": 4420,
+      "sha256": "cea67cfdf76783b696341de14cb17e81418958fedfb12f915c930d188cb2363b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-120x40.pty.log",
+      "bytes": 4420,
+      "sha256": "cea67cfdf76783b696341de14cb17e81418958fedfb12f915c930d188cb2363b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-120x40.screen.log",
+      "bytes": 4420,
+      "sha256": "cea67cfdf76783b696341de14cb17e81418958fedfb12f915c930d188cb2363b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-40x24.pty.log",
+      "bytes": 4175,
+      "sha256": "47d20b25068496e616721425b952866ae94120f4ef5cca1824accef138f5eca5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-40x24.screen.log",
+      "bytes": 4175,
+      "sha256": "47d20b25068496e616721425b952866ae94120f4ef5cca1824accef138f5eca5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-40x40.pty.log",
+      "bytes": 4175,
+      "sha256": "47d20b25068496e616721425b952866ae94120f4ef5cca1824accef138f5eca5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-40x40.screen.log",
+      "bytes": 4175,
+      "sha256": "47d20b25068496e616721425b952866ae94120f4ef5cca1824accef138f5eca5"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-80x24.pty.log",
+      "bytes": 4482,
+      "sha256": "42fe9113f0887c3c3d633a1d09d05601c3055d5e22c262ce7c7d4fab510051e0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-80x24.screen.log",
+      "bytes": 4482,
+      "sha256": "42fe9113f0887c3c3d633a1d09d05601c3055d5e22c262ce7c7d4fab510051e0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-80x40.pty.log",
+      "bytes": 4482,
+      "sha256": "42fe9113f0887c3c3d633a1d09d05601c3055d5e22c262ce7c7d4fab510051e0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ko-80x40.screen.log",
+      "bytes": 4482,
+      "sha256": "42fe9113f0887c3c3d633a1d09d05601c3055d5e22c262ce7c7d4fab510051e0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-120x24.pty.log",
+      "bytes": 5461,
+      "sha256": "e73d44c2bc1022dea220502b38574132e26ec5d64f7e75da6a94fe6ebb4ef4ba"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-120x24.screen.log",
+      "bytes": 5461,
+      "sha256": "e73d44c2bc1022dea220502b38574132e26ec5d64f7e75da6a94fe6ebb4ef4ba"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-120x40.pty.log",
+      "bytes": 5461,
+      "sha256": "e73d44c2bc1022dea220502b38574132e26ec5d64f7e75da6a94fe6ebb4ef4ba"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-120x40.screen.log",
+      "bytes": 5461,
+      "sha256": "e73d44c2bc1022dea220502b38574132e26ec5d64f7e75da6a94fe6ebb4ef4ba"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-40x24.pty.log",
+      "bytes": 5122,
+      "sha256": "09ba964ad33ed294be6e9ea8bb3d02961f278f0df85d2caf1c7df1dfb6e22513"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-40x24.screen.log",
+      "bytes": 5122,
+      "sha256": "09ba964ad33ed294be6e9ea8bb3d02961f278f0df85d2caf1c7df1dfb6e22513"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-40x40.pty.log",
+      "bytes": 5122,
+      "sha256": "09ba964ad33ed294be6e9ea8bb3d02961f278f0df85d2caf1c7df1dfb6e22513"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-40x40.screen.log",
+      "bytes": 5122,
+      "sha256": "09ba964ad33ed294be6e9ea8bb3d02961f278f0df85d2caf1c7df1dfb6e22513"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-80x24.pty.log",
+      "bytes": 5496,
+      "sha256": "248f6fe3689f9928bbdcb4972540c6b6ac2ae8de5594deb98ae690129d802bde"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-80x24.screen.log",
+      "bytes": 5496,
+      "sha256": "248f6fe3689f9928bbdcb4972540c6b6ac2ae8de5594deb98ae690129d802bde"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-80x40.pty.log",
+      "bytes": 5496,
+      "sha256": "248f6fe3689f9928bbdcb4972540c6b6ac2ae8de5594deb98ae690129d802bde"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-ru-80x40.screen.log",
+      "bytes": 5496,
+      "sha256": "248f6fe3689f9928bbdcb4972540c6b6ac2ae8de5594deb98ae690129d802bde"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-120x24.pty.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-120x24.screen.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-120x40.pty.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-120x40.screen.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-40x24.pty.log",
+      "bytes": 3738,
+      "sha256": "5023dda7cf40a5a5e82e3d5ef211a7ddcd4786dc1f1f348061f651075fcd2d9e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-40x24.screen.log",
+      "bytes": 3738,
+      "sha256": "5023dda7cf40a5a5e82e3d5ef211a7ddcd4786dc1f1f348061f651075fcd2d9e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-40x40.pty.log",
+      "bytes": 3738,
+      "sha256": "5023dda7cf40a5a5e82e3d5ef211a7ddcd4786dc1f1f348061f651075fcd2d9e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-40x40.screen.log",
+      "bytes": 3738,
+      "sha256": "5023dda7cf40a5a5e82e3d5ef211a7ddcd4786dc1f1f348061f651075fcd2d9e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-80x24.pty.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-80x24.screen.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-80x40.pty.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-error-zh-80x40.screen.log",
+      "bytes": 4057,
+      "sha256": "d4903b94664f53735d05ae231fd707ff776db67101caf8d7ab272c571a088688"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-apply-en-80x24.pty.log",
+      "bytes": 5291,
+      "sha256": "23f726ab514d2684f21cbbdad75328667e33a413fa42ea472702e41639031994"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-apply-en-80x24.screen.log",
+      "bytes": 5291,
+      "sha256": "23f726ab514d2684f21cbbdad75328667e33a413fa42ea472702e41639031994"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-cancel-en-80x24.pty.log",
+      "bytes": 4872,
+      "sha256": "26c2a8b0f8a86e35ebd292c0b7a31222a019f2aa0ee83fdae38519590b9e00c1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-cancel-en-80x24.screen.log",
+      "bytes": 4872,
+      "sha256": "26c2a8b0f8a86e35ebd292c0b7a31222a019f2aa0ee83fdae38519590b9e00c1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-fail-en-80x24.pty.log",
+      "bytes": 5408,
+      "sha256": "60806344ab607228e8a69dfdeb71ffc9dd9fa634da6190d2261dcb16ee7a33cf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/port-front-fail-en-80x24.screen.log",
+      "bytes": 5408,
+      "sha256": "60806344ab607228e8a69dfdeb71ffc9dd9fa634da6190d2261dcb16ee7a33cf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/samename-remove-refusal-en-80x24.pty.log",
+      "bytes": 2790,
+      "sha256": "d7d4c75e1e92d4aa611b44179df5928afb4b4fae32ef5a94f2c1fe975567a41c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/samename-remove-refusal-en-80x24.screen.log",
+      "bytes": 2790,
+      "sha256": "d7d4c75e1e92d4aa611b44179df5928afb4b4fae32ef5a94f2c1fe975567a41c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-120x24.pty.log",
+      "bytes": 9486,
+      "sha256": "5f899fb6cffc657f0edf1ab1fc92e9fb3d0cefd3247a19bf553f43e3c2232806"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-120x24.screen.log",
+      "bytes": 9486,
+      "sha256": "5f899fb6cffc657f0edf1ab1fc92e9fb3d0cefd3247a19bf553f43e3c2232806"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-120x40.pty.log",
+      "bytes": 9486,
+      "sha256": "5f899fb6cffc657f0edf1ab1fc92e9fb3d0cefd3247a19bf553f43e3c2232806"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-120x40.screen.log",
+      "bytes": 9486,
+      "sha256": "5f899fb6cffc657f0edf1ab1fc92e9fb3d0cefd3247a19bf553f43e3c2232806"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-40x24.pty.log",
+      "bytes": 8140,
+      "sha256": "a7b778c8a46fb1d769396020ddcb5bb653db47aeb28d72454788d6b36af1d619"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-40x24.screen.log",
+      "bytes": 8140,
+      "sha256": "a7b778c8a46fb1d769396020ddcb5bb653db47aeb28d72454788d6b36af1d619"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-40x40.pty.log",
+      "bytes": 8140,
+      "sha256": "a7b778c8a46fb1d769396020ddcb5bb653db47aeb28d72454788d6b36af1d619"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-40x40.screen.log",
+      "bytes": 8140,
+      "sha256": "a7b778c8a46fb1d769396020ddcb5bb653db47aeb28d72454788d6b36af1d619"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-80x24.pty.log",
+      "bytes": 9399,
+      "sha256": "37e61832610bf93f328c1ea2a6939841ca06342ccc993648f0af9aff87880ec7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-80x24.screen.log",
+      "bytes": 9399,
+      "sha256": "37e61832610bf93f328c1ea2a6939841ca06342ccc993648f0af9aff87880ec7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-80x40.pty.log",
+      "bytes": 9399,
+      "sha256": "37e61832610bf93f328c1ea2a6939841ca06342ccc993648f0af9aff87880ec7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-en-80x40.screen.log",
+      "bytes": 9399,
+      "sha256": "37e61832610bf93f328c1ea2a6939841ca06342ccc993648f0af9aff87880ec7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-120x24.pty.log",
+      "bytes": 11201,
+      "sha256": "2be7bf4a4062579e008f277158fe96a96c73e4e8e467aeb03a06364b97581382"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-120x24.screen.log",
+      "bytes": 11201,
+      "sha256": "2be7bf4a4062579e008f277158fe96a96c73e4e8e467aeb03a06364b97581382"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-120x40.pty.log",
+      "bytes": 11201,
+      "sha256": "2be7bf4a4062579e008f277158fe96a96c73e4e8e467aeb03a06364b97581382"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-120x40.screen.log",
+      "bytes": 11201,
+      "sha256": "2be7bf4a4062579e008f277158fe96a96c73e4e8e467aeb03a06364b97581382"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-40x24.pty.log",
+      "bytes": 9721,
+      "sha256": "aa8a0bf5da67b90b174f34c3e560b478bf0b09e4000d212cbe05aba65c0dbb6d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-40x24.screen.log",
+      "bytes": 9721,
+      "sha256": "aa8a0bf5da67b90b174f34c3e560b478bf0b09e4000d212cbe05aba65c0dbb6d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-40x40.pty.log",
+      "bytes": 9721,
+      "sha256": "aa8a0bf5da67b90b174f34c3e560b478bf0b09e4000d212cbe05aba65c0dbb6d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-40x40.screen.log",
+      "bytes": 9721,
+      "sha256": "aa8a0bf5da67b90b174f34c3e560b478bf0b09e4000d212cbe05aba65c0dbb6d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-80x24.pty.log",
+      "bytes": 11084,
+      "sha256": "ca147cd3d197a86955fb72c9cf2d66c2ed01161e269704a11b28994e6e1ba089"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-80x24.screen.log",
+      "bytes": 11084,
+      "sha256": "ca147cd3d197a86955fb72c9cf2d66c2ed01161e269704a11b28994e6e1ba089"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-80x40.pty.log",
+      "bytes": 11084,
+      "sha256": "ca147cd3d197a86955fb72c9cf2d66c2ed01161e269704a11b28994e6e1ba089"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fa-80x40.screen.log",
+      "bytes": 11084,
+      "sha256": "ca147cd3d197a86955fb72c9cf2d66c2ed01161e269704a11b28994e6e1ba089"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-120x24.pty.log",
+      "bytes": 10558,
+      "sha256": "215056eb743fcc31b6cb6a5ab3b2af880b74b265e0bd110b1eed3595f99e50f7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-120x24.screen.log",
+      "bytes": 10558,
+      "sha256": "215056eb743fcc31b6cb6a5ab3b2af880b74b265e0bd110b1eed3595f99e50f7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-120x40.pty.log",
+      "bytes": 10558,
+      "sha256": "215056eb743fcc31b6cb6a5ab3b2af880b74b265e0bd110b1eed3595f99e50f7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-120x40.screen.log",
+      "bytes": 10558,
+      "sha256": "215056eb743fcc31b6cb6a5ab3b2af880b74b265e0bd110b1eed3595f99e50f7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-40x24.pty.log",
+      "bytes": 9093,
+      "sha256": "c5950b60db1dee39e93e1a7b4d73bca8e67635003dae24bf3c3eadc073a3a743"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-40x24.screen.log",
+      "bytes": 9093,
+      "sha256": "c5950b60db1dee39e93e1a7b4d73bca8e67635003dae24bf3c3eadc073a3a743"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-40x40.pty.log",
+      "bytes": 9093,
+      "sha256": "c5950b60db1dee39e93e1a7b4d73bca8e67635003dae24bf3c3eadc073a3a743"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-40x40.screen.log",
+      "bytes": 9093,
+      "sha256": "c5950b60db1dee39e93e1a7b4d73bca8e67635003dae24bf3c3eadc073a3a743"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-80x24.pty.log",
+      "bytes": 10257,
+      "sha256": "6547cc384a5b14a3888c41640c7e4aded9db88c407a64c0fa22e25fa94931431"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-80x24.screen.log",
+      "bytes": 10257,
+      "sha256": "6547cc384a5b14a3888c41640c7e4aded9db88c407a64c0fa22e25fa94931431"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-80x40.pty.log",
+      "bytes": 10257,
+      "sha256": "6547cc384a5b14a3888c41640c7e4aded9db88c407a64c0fa22e25fa94931431"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-fr-80x40.screen.log",
+      "bytes": 10257,
+      "sha256": "6547cc384a5b14a3888c41640c7e4aded9db88c407a64c0fa22e25fa94931431"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-120x24.pty.log",
+      "bytes": 9879,
+      "sha256": "8c5ca570f717c2e4fbd266a4bdd0772823c119fe6ee34b3aad5948f1157b3ba1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-120x24.screen.log",
+      "bytes": 9879,
+      "sha256": "8c5ca570f717c2e4fbd266a4bdd0772823c119fe6ee34b3aad5948f1157b3ba1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-120x40.pty.log",
+      "bytes": 9879,
+      "sha256": "8c5ca570f717c2e4fbd266a4bdd0772823c119fe6ee34b3aad5948f1157b3ba1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-120x40.screen.log",
+      "bytes": 9879,
+      "sha256": "8c5ca570f717c2e4fbd266a4bdd0772823c119fe6ee34b3aad5948f1157b3ba1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-40x24.pty.log",
+      "bytes": 8669,
+      "sha256": "85028423085c8e889f3e9c680d897ed65ebbb6e6a7d49c6ea4c0b158f1ee67e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-40x24.screen.log",
+      "bytes": 8669,
+      "sha256": "85028423085c8e889f3e9c680d897ed65ebbb6e6a7d49c6ea4c0b158f1ee67e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-40x40.pty.log",
+      "bytes": 8669,
+      "sha256": "85028423085c8e889f3e9c680d897ed65ebbb6e6a7d49c6ea4c0b158f1ee67e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-40x40.screen.log",
+      "bytes": 8669,
+      "sha256": "85028423085c8e889f3e9c680d897ed65ebbb6e6a7d49c6ea4c0b158f1ee67e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-80x24.pty.log",
+      "bytes": 9918,
+      "sha256": "de492497afa1f58cdec74f1404ae801e953c236f2cbac8f17e1b85d79859f03f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-80x24.screen.log",
+      "bytes": 9918,
+      "sha256": "de492497afa1f58cdec74f1404ae801e953c236f2cbac8f17e1b85d79859f03f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-80x40.pty.log",
+      "bytes": 9918,
+      "sha256": "de492497afa1f58cdec74f1404ae801e953c236f2cbac8f17e1b85d79859f03f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ko-80x40.screen.log",
+      "bytes": 9918,
+      "sha256": "de492497afa1f58cdec74f1404ae801e953c236f2cbac8f17e1b85d79859f03f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-120x24.pty.log",
+      "bytes": 12048,
+      "sha256": "85f93bf21fabd806bcbc7e40125f68141b7418166b4b1df91b5c47474829451c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-120x24.screen.log",
+      "bytes": 12048,
+      "sha256": "85f93bf21fabd806bcbc7e40125f68141b7418166b4b1df91b5c47474829451c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-120x40.pty.log",
+      "bytes": 12048,
+      "sha256": "85f93bf21fabd806bcbc7e40125f68141b7418166b4b1df91b5c47474829451c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-120x40.screen.log",
+      "bytes": 12048,
+      "sha256": "85f93bf21fabd806bcbc7e40125f68141b7418166b4b1df91b5c47474829451c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-40x24.pty.log",
+      "bytes": 10732,
+      "sha256": "e43a1c7b10ab7111539a56e99a75acc0813ded37aeca43edf825f30b5b7e0ec8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-40x24.screen.log",
+      "bytes": 10732,
+      "sha256": "e43a1c7b10ab7111539a56e99a75acc0813ded37aeca43edf825f30b5b7e0ec8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-40x40.pty.log",
+      "bytes": 10732,
+      "sha256": "e43a1c7b10ab7111539a56e99a75acc0813ded37aeca43edf825f30b5b7e0ec8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-40x40.screen.log",
+      "bytes": 10732,
+      "sha256": "e43a1c7b10ab7111539a56e99a75acc0813ded37aeca43edf825f30b5b7e0ec8"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-80x24.pty.log",
+      "bytes": 11979,
+      "sha256": "3055637ab3b40e8910af9a1f3c12649ab89f208bc4bbb7a538e98a5656fabc99"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-80x24.screen.log",
+      "bytes": 11979,
+      "sha256": "3055637ab3b40e8910af9a1f3c12649ab89f208bc4bbb7a538e98a5656fabc99"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-80x40.pty.log",
+      "bytes": 11979,
+      "sha256": "3055637ab3b40e8910af9a1f3c12649ab89f208bc4bbb7a538e98a5656fabc99"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-ru-80x40.screen.log",
+      "bytes": 11979,
+      "sha256": "3055637ab3b40e8910af9a1f3c12649ab89f208bc4bbb7a538e98a5656fabc99"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-120x24.pty.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-120x24.screen.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-120x40.pty.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-120x40.screen.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-40x24.pty.log",
+      "bytes": 7728,
+      "sha256": "f2fb295e18d5cc7d80a4890139b100ba44c2a77312e8570418255d2abbeb6fe0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-40x24.screen.log",
+      "bytes": 7728,
+      "sha256": "f2fb295e18d5cc7d80a4890139b100ba44c2a77312e8570418255d2abbeb6fe0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-40x40.pty.log",
+      "bytes": 7728,
+      "sha256": "f2fb295e18d5cc7d80a4890139b100ba44c2a77312e8570418255d2abbeb6fe0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-40x40.screen.log",
+      "bytes": 7728,
+      "sha256": "f2fb295e18d5cc7d80a4890139b100ba44c2a77312e8570418255d2abbeb6fe0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-80x24.pty.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-80x24.screen.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-80x40.pty.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-cancel-zh-80x40.screen.log",
+      "bytes": 9063,
+      "sha256": "8584364136d9f1acc7e13c1eb8ab6f80870e0a5e43e93aa2967ebb22ed8bc993"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-120x24.pty.log",
+      "bytes": 5331,
+      "sha256": "1c86fdfa494c82cddd6b60052946a8db591dd40e89f7ba702967de9ad1e7edcf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-120x24.screen.log",
+      "bytes": 5331,
+      "sha256": "1c86fdfa494c82cddd6b60052946a8db591dd40e89f7ba702967de9ad1e7edcf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-120x40.pty.log",
+      "bytes": 5331,
+      "sha256": "1c86fdfa494c82cddd6b60052946a8db591dd40e89f7ba702967de9ad1e7edcf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-120x40.screen.log",
+      "bytes": 5331,
+      "sha256": "1c86fdfa494c82cddd6b60052946a8db591dd40e89f7ba702967de9ad1e7edcf"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-40x24.pty.log",
+      "bytes": 4555,
+      "sha256": "fffa3fbfeaf9ed719ab2cf0144c715752c0e8309b0bbe77877b13ddb523546c0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-40x24.screen.log",
+      "bytes": 4555,
+      "sha256": "fffa3fbfeaf9ed719ab2cf0144c715752c0e8309b0bbe77877b13ddb523546c0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-40x40.pty.log",
+      "bytes": 4555,
+      "sha256": "fffa3fbfeaf9ed719ab2cf0144c715752c0e8309b0bbe77877b13ddb523546c0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-40x40.screen.log",
+      "bytes": 4555,
+      "sha256": "fffa3fbfeaf9ed719ab2cf0144c715752c0e8309b0bbe77877b13ddb523546c0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-80x24.pty.log",
+      "bytes": 5331,
+      "sha256": "b5a99afced87e91bd5e1991ea9b049394bc4a4aade06385a471e322dde4f3a41"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-80x24.screen.log",
+      "bytes": 5331,
+      "sha256": "b5a99afced87e91bd5e1991ea9b049394bc4a4aade06385a471e322dde4f3a41"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-80x40.pty.log",
+      "bytes": 5331,
+      "sha256": "b5a99afced87e91bd5e1991ea9b049394bc4a4aade06385a471e322dde4f3a41"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-en-80x40.screen.log",
+      "bytes": 5331,
+      "sha256": "b5a99afced87e91bd5e1991ea9b049394bc4a4aade06385a471e322dde4f3a41"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-120x24.pty.log",
+      "bytes": 6235,
+      "sha256": "8e0f917e6383b8a25bbac8dd5d09df4ea3e41b4ea1d5edc94025df84edd25905"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-120x24.screen.log",
+      "bytes": 6235,
+      "sha256": "8e0f917e6383b8a25bbac8dd5d09df4ea3e41b4ea1d5edc94025df84edd25905"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-120x40.pty.log",
+      "bytes": 6235,
+      "sha256": "8e0f917e6383b8a25bbac8dd5d09df4ea3e41b4ea1d5edc94025df84edd25905"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-120x40.screen.log",
+      "bytes": 6235,
+      "sha256": "8e0f917e6383b8a25bbac8dd5d09df4ea3e41b4ea1d5edc94025df84edd25905"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-40x24.pty.log",
+      "bytes": 5401,
+      "sha256": "952848077ae1d19ab6f8e01958bea88f691fac153804c6c66ca35902d837d8e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-40x24.screen.log",
+      "bytes": 5401,
+      "sha256": "952848077ae1d19ab6f8e01958bea88f691fac153804c6c66ca35902d837d8e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-40x40.pty.log",
+      "bytes": 5401,
+      "sha256": "952848077ae1d19ab6f8e01958bea88f691fac153804c6c66ca35902d837d8e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-40x40.screen.log",
+      "bytes": 5401,
+      "sha256": "952848077ae1d19ab6f8e01958bea88f691fac153804c6c66ca35902d837d8e7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-80x24.pty.log",
+      "bytes": 6235,
+      "sha256": "ec3d9a0483cf1609801180accaea9e52a9704d4837e3ebe7146cfb64de34a66d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-80x24.screen.log",
+      "bytes": 6235,
+      "sha256": "ec3d9a0483cf1609801180accaea9e52a9704d4837e3ebe7146cfb64de34a66d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-80x40.pty.log",
+      "bytes": 6235,
+      "sha256": "ec3d9a0483cf1609801180accaea9e52a9704d4837e3ebe7146cfb64de34a66d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fa-80x40.screen.log",
+      "bytes": 6235,
+      "sha256": "ec3d9a0483cf1609801180accaea9e52a9704d4837e3ebe7146cfb64de34a66d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-120x24.pty.log",
+      "bytes": 5878,
+      "sha256": "0bb7cb76c475fe67b13d98bd5ccbbbb143b7c2c0dbe3c1e35c90ca5058b021c3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-120x24.screen.log",
+      "bytes": 5878,
+      "sha256": "0bb7cb76c475fe67b13d98bd5ccbbbb143b7c2c0dbe3c1e35c90ca5058b021c3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-120x40.pty.log",
+      "bytes": 5878,
+      "sha256": "0bb7cb76c475fe67b13d98bd5ccbbbb143b7c2c0dbe3c1e35c90ca5058b021c3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-120x40.screen.log",
+      "bytes": 5878,
+      "sha256": "0bb7cb76c475fe67b13d98bd5ccbbbb143b7c2c0dbe3c1e35c90ca5058b021c3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-40x24.pty.log",
+      "bytes": 5081,
+      "sha256": "d0ed5b01144571f5e85008da6cb355c934d671e912c59877859d37062a1d2f45"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-40x24.screen.log",
+      "bytes": 5081,
+      "sha256": "d0ed5b01144571f5e85008da6cb355c934d671e912c59877859d37062a1d2f45"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-40x40.pty.log",
+      "bytes": 5081,
+      "sha256": "d0ed5b01144571f5e85008da6cb355c934d671e912c59877859d37062a1d2f45"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-40x40.screen.log",
+      "bytes": 5081,
+      "sha256": "d0ed5b01144571f5e85008da6cb355c934d671e912c59877859d37062a1d2f45"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-80x24.pty.log",
+      "bytes": 5878,
+      "sha256": "af0a6c7dd66730332c54b0f85232126e94a3c5b20be8fc18c161235af7dd23ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-80x24.screen.log",
+      "bytes": 5878,
+      "sha256": "af0a6c7dd66730332c54b0f85232126e94a3c5b20be8fc18c161235af7dd23ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-80x40.pty.log",
+      "bytes": 5878,
+      "sha256": "af0a6c7dd66730332c54b0f85232126e94a3c5b20be8fc18c161235af7dd23ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-fr-80x40.screen.log",
+      "bytes": 5878,
+      "sha256": "af0a6c7dd66730332c54b0f85232126e94a3c5b20be8fc18c161235af7dd23ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-120x24.pty.log",
       "bytes": 5563,
-      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.screen.log",
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-120x24.screen.log",
       "bytes": 5563,
-      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/capture2.py",
-      "bytes": 3998,
-      "sha256": "10bd95eb5f8264cee5b6b1ab507bbe53bddba278ba51722aeaa9a2ace2d06e91"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-120x40.pty.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.pty.log",
-      "bytes": 1083,
-      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-120x40.screen.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-healthy-node-en-80x24.screen.log",
-      "bytes": 1083,
-      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-40x24.pty.log",
+      "bytes": 4773,
+      "sha256": "f6d2c415094683aa08784c35efa3b788e0b85aee10be8d8c00bb9008f1da0975"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.pty.log",
-      "bytes": 879,
-      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-40x24.screen.log",
+      "bytes": 4773,
+      "sha256": "f6d2c415094683aa08784c35efa3b788e0b85aee10be8d8c00bb9008f1da0975"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-legacy-en-80x24.screen.log",
-      "bytes": 879,
-      "sha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-40x40.pty.log",
+      "bytes": 4773,
+      "sha256": "f6d2c415094683aa08784c35efa3b788e0b85aee10be8d8c00bb9008f1da0975"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.pty.log",
-      "bytes": 1298,
-      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-40x40.screen.log",
+      "bytes": 4773,
+      "sha256": "f6d2c415094683aa08784c35efa3b788e0b85aee10be8d8c00bb9008f1da0975"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-en-40x24.screen.log",
-      "bytes": 1298,
-      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-80x24.pty.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.pty.log",
-      "bytes": 3023,
-      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-80x24.screen.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-new-guidance-zh-80x24.screen.log",
-      "bytes": 3023,
-      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-80x40.pty.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.pty.log",
-      "bytes": 2003,
-      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ko-80x40.screen.log",
+      "bytes": 5563,
+      "sha256": "a97c74c2b341f3fca05580b34232a711be0626e10af974e525f98d0152c07144"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/home-relay-en-80x24.screen.log",
-      "bytes": 2003,
-      "sha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-120x24.pty.log",
+      "bytes": 6747,
+      "sha256": "7e2046af027c12b59bf6e827b24a665013fdcda8e8599cf430a57cc757b66064"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.pty.log",
-      "bytes": 3339,
-      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-120x24.screen.log",
+      "bytes": 6747,
+      "sha256": "7e2046af027c12b59bf6e827b24a665013fdcda8e8599cf430a57cc757b66064"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/language-en-80x24.screen.log",
-      "bytes": 3339,
-      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-120x40.pty.log",
+      "bytes": 6747,
+      "sha256": "7e2046af027c12b59bf6e827b24a665013fdcda8e8599cf430a57cc757b66064"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/manifest.json",
-      "bytes": 4737,
-      "sha256": "90d2d121c0f2d95583fd33dece513a44c6db03f93267d530a0da7e33a8633e1a"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-120x40.screen.log",
+      "bytes": 6747,
+      "sha256": "7e2046af027c12b59bf6e827b24a665013fdcda8e8599cf430a57cc757b66064"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.pty.log",
-      "bytes": 5713,
-      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-40x24.pty.log",
+      "bytes": 5891,
+      "sha256": "067228bfcea031d65b45b6a47c85183f24f4df6907d07f84c5bce178e329fed3"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-taskbar-en-80x24.screen.log",
-      "bytes": 5713,
-      "sha256": "43e2813baf574568f5c160242d6ccfa559a772a23f2340b046d2e0b8ea5f8258"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-40x24.screen.log",
+      "bytes": 5891,
+      "sha256": "067228bfcea031d65b45b6a47c85183f24f4df6907d07f84c5bce178e329fed3"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.pty.log",
-      "bytes": 7018,
-      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-40x40.pty.log",
+      "bytes": 5891,
+      "sha256": "067228bfcea031d65b45b6a47c85183f24f4df6907d07f84c5bce178e329fed3"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-47a39782/users-uuid-cancel-en-80x24.screen.log",
-      "bytes": 7018,
-      "sha256": "9a26f1a3f181a34362c01da5a31809b6de34ef646be36b195e72040c939b3c90"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-40x40.screen.log",
+      "bytes": 5891,
+      "sha256": "067228bfcea031d65b45b6a47c85183f24f4df6907d07f84c5bce178e329fed3"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests-round2.log",
-      "bytes": 390,
-      "sha256": "85f8e0cb9bad2280bbbcf7d5079f405735c1aaaaa22d402320cb7fb268354c0c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-80x24.pty.log",
+      "bytes": 6747,
+      "sha256": "0d2dcd5fdde60bf8aa0480e12038d73a65902b9f957582966451282fe8d11571"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-home-en-80x24.pty.log",
-      "bytes": 916,
-      "sha256": "e426a66343e39da2a4c37f184162675b2641e92c21b66020ed6786336cca0987"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-80x24.screen.log",
+      "bytes": 6747,
+      "sha256": "0d2dcd5fdde60bf8aa0480e12038d73a65902b9f957582966451282fe8d11571"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-language-en-80x24.pty.log",
-      "bytes": 2382,
-      "sha256": "7f2b9806cf30de44898a5094eebf6ecc5c9ac69dee07a0b291dc796492c6fbd4"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-80x40.pty.log",
+      "bytes": 6747,
+      "sha256": "0d2dcd5fdde60bf8aa0480e12038d73a65902b9f957582966451282fe8d11571"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/ascii-maintenance-en-80x24.pty.log",
-      "bytes": 2330,
-      "sha256": "28938a176a4f9303c5f07d5f7c90d8e443ad2801262f6ce40ef0f106e7d94bee"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-ru-80x40.screen.log",
+      "bytes": 6747,
+      "sha256": "0d2dcd5fdde60bf8aa0480e12038d73a65902b9f957582966451282fe8d11571"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-en-40x24.pty.log",
-      "bytes": 1004,
-      "sha256": "71966586a68efb81cf6e7637d37977f2aff106acb856ced8fc1145d0a606a5bd"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-120x24.pty.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-en-80x24.pty.log",
-      "bytes": 1083,
-      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-120x24.screen.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-fa-40x24.pty.log",
-      "bytes": 1169,
-      "sha256": "c2f8b16a1f718100a1896fa36f98495ce04cc14e7c4f1c49e280cd0ebc5a17c4"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-120x40.pty.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-fr-40x24.pty.log",
-      "bytes": 1072,
-      "sha256": "0d7db5160228005a51b62a96671a199ea762e4b9c1cffb9407ca4f13f78585fc"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-120x40.screen.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ko-40x24.pty.log",
-      "bytes": 1055,
-      "sha256": "497cb20ff60c55ba410a977bed0864a5825f8dd65426ffb2379a2d76f86e2039"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-40x24.pty.log",
+      "bytes": 4281,
+      "sha256": "51f5a2c0362d5ccce4237fe5dcb8f878297948fb1d71bac73bb584e1dd5392b2"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ru-120x24.pty.log",
-      "bytes": 1393,
-      "sha256": "0981ba0fb369e03bd4fc586a43d80a839c9b44e3bb044e5e91b907081b4937a3"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-40x24.screen.log",
+      "bytes": 4281,
+      "sha256": "51f5a2c0362d5ccce4237fe5dcb8f878297948fb1d71bac73bb584e1dd5392b2"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-ru-40x24.pty.log",
-      "bytes": 1284,
-      "sha256": "fd99355b0a40c81414b84de8b0ec7e521f2a0c371d963b85c5233c06837df6e6"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-40x40.pty.log",
+      "bytes": 4281,
+      "sha256": "51f5a2c0362d5ccce4237fe5dcb8f878297948fb1d71bac73bb584e1dd5392b2"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-zh-40x24.pty.log",
-      "bytes": 983,
-      "sha256": "6ff7d5b5065ed3dfe0e7b4cfb68ecacf58376964143805b0f3fe978fb7bfbc3d"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-40x40.screen.log",
+      "bytes": 4281,
+      "sha256": "51f5a2c0362d5ccce4237fe5dcb8f878297948fb1d71bac73bb584e1dd5392b2"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/home-zh-80x24.pty.log",
-      "bytes": 1077,
-      "sha256": "544e898669ba86fe3bc2eae5193547933a7d966ec08ad3107cc2772993b0303c"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-80x24.pty.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/maintenance-ru-40x24.pty.log",
-      "bytes": 3323,
-      "sha256": "9381a1b9d8ea37827656bf440ac5d044419057e2d33e3e6f675509c48f58c8f7"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-80x24.screen.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/manifest.json",
-      "bytes": 4582,
-      "sha256": "b97ac0e11f77a14edff8ed936808ab580b3b42998d7aded102b777936d3bb137"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-80x40.pty.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-9dbb1040/measure.py",
-      "bytes": 4677,
-      "sha256": "dc624e373da9d29f946ae7b0167359262576658cc95489bac5f957a34380b559"
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/user-preview-zh-80x40.screen.log",
+      "bytes": 5166,
+      "sha256": "5c1dcc97f445e3e097b353f4e651c60100b56147d4c4dad26b2ca8895ebda3b0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-120x24.pty.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-120x24.screen.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-120x40.pty.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-120x40.screen.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-40x24.pty.log",
+      "bytes": 4900,
+      "sha256": "bd8406c935034589c8c4a1d7f0526a18404de49ffb037e8057a6a9a24162c45f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-40x24.screen.log",
+      "bytes": 4900,
+      "sha256": "bd8406c935034589c8c4a1d7f0526a18404de49ffb037e8057a6a9a24162c45f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-40x40.pty.log",
+      "bytes": 4900,
+      "sha256": "bd8406c935034589c8c4a1d7f0526a18404de49ffb037e8057a6a9a24162c45f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-40x40.screen.log",
+      "bytes": 4900,
+      "sha256": "bd8406c935034589c8c4a1d7f0526a18404de49ffb037e8057a6a9a24162c45f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x24.pty.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x24.screen.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x40.pty.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x40.screen.log",
+      "bytes": 5653,
+      "sha256": "c00d18cf8d955d1c6c69e6b6025673883ee27f4005ff1d9b02fd23b77bf339b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-120x24.pty.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-120x24.screen.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-120x40.pty.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-120x40.screen.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-40x24.pty.log",
+      "bytes": 5716,
+      "sha256": "d09412808df3414c2147f9c177315fa83fb2119df78118b16201601ccc9fb705"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-40x24.screen.log",
+      "bytes": 5716,
+      "sha256": "d09412808df3414c2147f9c177315fa83fb2119df78118b16201601ccc9fb705"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-40x40.pty.log",
+      "bytes": 5716,
+      "sha256": "d09412808df3414c2147f9c177315fa83fb2119df78118b16201601ccc9fb705"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-40x40.screen.log",
+      "bytes": 5716,
+      "sha256": "d09412808df3414c2147f9c177315fa83fb2119df78118b16201601ccc9fb705"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-80x24.pty.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-80x24.screen.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-80x40.pty.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fa-80x40.screen.log",
+      "bytes": 6559,
+      "sha256": "9f3900252eddbf156a6ba541066169b0d0d485bc82f61569ef236aae5a1b5156"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-120x24.pty.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-120x24.screen.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-120x40.pty.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-120x40.screen.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-40x24.pty.log",
+      "bytes": 5365,
+      "sha256": "b5ab2700fb864b8ee77b03cf934cc37da3a57b83668b9b70def4ac7dcaa4f28c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-40x24.screen.log",
+      "bytes": 5365,
+      "sha256": "b5ab2700fb864b8ee77b03cf934cc37da3a57b83668b9b70def4ac7dcaa4f28c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-40x40.pty.log",
+      "bytes": 5365,
+      "sha256": "b5ab2700fb864b8ee77b03cf934cc37da3a57b83668b9b70def4ac7dcaa4f28c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-40x40.screen.log",
+      "bytes": 5365,
+      "sha256": "b5ab2700fb864b8ee77b03cf934cc37da3a57b83668b9b70def4ac7dcaa4f28c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-80x24.pty.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-80x24.screen.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-80x40.pty.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-fr-80x40.screen.log",
+      "bytes": 6207,
+      "sha256": "14c8ebd9e8d0e7da3656e3d554c584627bd415a8629941621b3aa234942e35f2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-120x24.pty.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-120x24.screen.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-120x40.pty.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-120x40.screen.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-40x24.pty.log",
+      "bytes": 5187,
+      "sha256": "fbbf76f61991c8a4a4cbb413d26bb298722b535affc57f5f760423220be1bf21"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-40x24.screen.log",
+      "bytes": 5187,
+      "sha256": "fbbf76f61991c8a4a4cbb413d26bb298722b535affc57f5f760423220be1bf21"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-40x40.pty.log",
+      "bytes": 5187,
+      "sha256": "fbbf76f61991c8a4a4cbb413d26bb298722b535affc57f5f760423220be1bf21"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-40x40.screen.log",
+      "bytes": 5187,
+      "sha256": "fbbf76f61991c8a4a4cbb413d26bb298722b535affc57f5f760423220be1bf21"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-80x24.pty.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-80x24.screen.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-80x40.pty.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ko-80x40.screen.log",
+      "bytes": 5940,
+      "sha256": "e3f27b4a15f0e7f1b6663719d220fe46033ed33dd185e4177c943d11a8cd7f2f"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-remove-fault-en-80x24.pty.log",
+      "bytes": 10152,
+      "sha256": "688b30bdcc102b7e93e2dad9c8f36482ea44cf136aff9d128ef7aeb26d9fb6b0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-remove-fault-en-80x24.screen.log",
+      "bytes": 10152,
+      "sha256": "688b30bdcc102b7e93e2dad9c8f36482ea44cf136aff9d128ef7aeb26d9fb6b0"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-120x24.pty.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-120x24.screen.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-120x40.pty.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-120x40.screen.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-40x24.pty.log",
+      "bytes": 6304,
+      "sha256": "a40f1d448b158e6cb537fb005c06ea32b9cc50084135ad38d7e79343a65ee70b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-40x24.screen.log",
+      "bytes": 6304,
+      "sha256": "a40f1d448b158e6cb537fb005c06ea32b9cc50084135ad38d7e79343a65ee70b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-40x40.pty.log",
+      "bytes": 6304,
+      "sha256": "a40f1d448b158e6cb537fb005c06ea32b9cc50084135ad38d7e79343a65ee70b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-40x40.screen.log",
+      "bytes": 6304,
+      "sha256": "a40f1d448b158e6cb537fb005c06ea32b9cc50084135ad38d7e79343a65ee70b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-80x24.pty.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-80x24.screen.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-80x40.pty.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-ru-80x40.screen.log",
+      "bytes": 7139,
+      "sha256": "846231caf660e5a9404ff03afe831c8fd4c17d16795407166e492b08d6c78ae1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-cancel-en-80x24.pty.log",
+      "bytes": 8563,
+      "sha256": "5ec84f52fc4fadde93c50712a734a590ce6e1c855247340a4745085e9bc4f983"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-cancel-en-80x24.screen.log",
+      "bytes": 8563,
+      "sha256": "5ec84f52fc4fadde93c50712a734a590ce6e1c855247340a4745085e9bc4f983"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-change-en-80x24.pty.log",
+      "bytes": 9184,
+      "sha256": "347b345cba53323b52901fe9b66ad42e79807a474a2c71653133fba895f31523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-change-en-80x24.screen.log",
+      "bytes": 9184,
+      "sha256": "347b345cba53323b52901fe9b66ad42e79807a474a2c71653133fba895f31523"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-inbound2-en-80x24.pty.log",
+      "bytes": 9153,
+      "sha256": "8819fb38e58952e49b3d406b76cd23e3ca8b26dbade70e38f12c53251193e183"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-inbound2-en-80x24.screen.log",
+      "bytes": 9153,
+      "sha256": "8819fb38e58952e49b3d406b76cd23e3ca8b26dbade70e38f12c53251193e183"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-stale-en-80x24.pty.log",
+      "bytes": 8801,
+      "sha256": "5929c81dc1563259a331290b1d72c5b5c9f7ba9c6e12e6410d43a2f2a0fdc119"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-stale-en-80x24.race.log",
+      "bytes": 21,
+      "sha256": "e5babaf5f5843db586b0f342a9983995fae155eeca30d7d412a009427715c94e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-uuid-stale-en-80x24.screen.log",
+      "bytes": 8801,
+      "sha256": "5929c81dc1563259a331290b1d72c5b5c9f7ba9c6e12e6410d43a2f2a0fdc119"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-120x24.pty.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-120x24.screen.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-120x40.pty.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-120x40.screen.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-40x24.pty.log",
+      "bytes": 4697,
+      "sha256": "5684bc0970f0f0648068b847a4363e955b0c03b370a1ce8495f115091ef2afd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-40x24.screen.log",
+      "bytes": 4697,
+      "sha256": "5684bc0970f0f0648068b847a4363e955b0c03b370a1ce8495f115091ef2afd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-40x40.pty.log",
+      "bytes": 4697,
+      "sha256": "5684bc0970f0f0648068b847a4363e955b0c03b370a1ce8495f115091ef2afd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-40x40.screen.log",
+      "bytes": 4697,
+      "sha256": "5684bc0970f0f0648068b847a4363e955b0c03b370a1ce8495f115091ef2afd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-80x24.pty.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-80x24.screen.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-80x40.pty.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-zh-80x40.screen.log",
+      "bytes": 5567,
+      "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/01-home-en-80x24.png",
+      "bytes": 26862,
+      "sha256": "12bbad171191207d4eea14178059402e2f4759ec84f79e304cd0ef53add042ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/03-public-port-failure-en-80x24.png",
+      "bytes": 17014,
+      "sha256": "079e7d51c18dca90616dea4648ad27d1f04ec4b2d5c3d5940b60b9c7a785431b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/04-users-list-en-80x24.png",
+      "bytes": 19083,
+      "sha256": "1d929703e76301e42e8a202abdc312cbdf265466013f416d5d71b72872f62bb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
+      "bytes": 971,
+      "sha256": "163e3c511a08cc2d2f3559d64d2fdba9d4d09fd10c58d45ef9a82a3a5eafeafe"
     }
   ],
   "ciFollowup": {
@@ -1973,7 +4891,7 @@
       "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
     ]
   },
-  "latestCandidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+  "latestCandidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
   "integrationRound": {
     "date": "2026-11-30",
     "candidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
@@ -2156,5 +5074,26 @@
       "amd64/RTL/Windows/mobile SSH/VM/public ACME/physical screenshot"
     ],
     "pushed": false
+  },
+  "terminalCloseout03Round": {
+    "date": "2026-12-01",
+    "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+    "platform": "linux/arm64",
+    "toolchain": "golang:1.27.4-bookworm",
+    "ptyDir": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/",
+    "screenshotManifest": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
+    "productFix": "Reality public-port changes require a real new-link client probe before metadata commit; rollback verifies old URI at its old endpoint.",
+    "businessResult": "Raw Docker runner 84 pass / 2 fail / 261 captures; one users matrix count false alarm corrected by exact filenames (7 × 36/36). Backup restore configuration/service checks pass. Restored Reality client receives a real HTTP response to a runtime-supplied public IP via SOCKS. Domain/fake-DNS request still fails on existing fake-IP finalrule; no Guard or DNS policy was weakened.",
+    "matrix": "7 screens × six locales × 40/80/120 columns × 24/40 rows = 36/36 each.",
+    "overall": "NO_GO",
+    "independentVisualSignoff": "Independent QA reviewed and returned NO_GO; product-owner visual sign-off remains pending.",
+    "pushed": false,
+    "remaining": [
+      "domain DoH/fake-DNS path after restore is still blocked by existing finalrule",
+      "independent product-owner visual sign-off after QA NO_GO findings are addressed",
+      "partial/recovery-required result page",
+      "EOF/Ctrl-C at every input phase",
+      "amd64/RTL/Windows/mobile/VM/public ACME/physical screenshots"
+    ]
   }
 }
