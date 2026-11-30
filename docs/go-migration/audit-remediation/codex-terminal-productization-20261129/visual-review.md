@@ -16,13 +16,13 @@
 
 该旧页为真实旧 PTY 输出还原：状态、分类和底部提示呈扁平长行/粗分隔；菜单项目较冗长。基线文件与 hash 留在 `evidence/pty/baseline/`。
 
-### 当前候选
+### 前一轮 divider 候选（非最新）
 
-当前候选的代表页联系表（真实安装态 PTY ANSI 还原）：
+以下联系表只对应旧候选 `e5bc3f68…`，不代表当前工作树：
 
 ![当前候选终端页面联系表](evidence/pty/candidate/representative-contact-sheet.png)
 
-彩色首页单图：
+前一轮彩色首页单图：
 
 ![当前候选中文首页 80×24](evidence/pty/candidate/home-zh-80x24.png)
 
@@ -32,7 +32,7 @@
 |---|---|---|
 | 顶部干净、信息集中 | 标题简洁；版本位于下一行。健康状态经本轮合并为较短行；40 列保留逐行摘要。 | 部分对齐 |
 | 中间核心信息轻度卡片/分层背景 | 真实状态摘要使用内容宽度的局部 256 色背景卡，不再整行填到 80/120 列。 | 改善；真实终端颜色观感仍需维护者目视确认 |
-| 状态块/结果块突出 | 首页关键状态具独立背景；用户结果现在明确 `Transaction state` 与 `Target`。 | 部分对齐；结果仍缺校验项、下一步和显式返回，不能视作成熟结果页 |
+| 状态块/结果块突出 | 首页关键状态具独立背景；用户结果明确显示 `Transaction state`、`Target` 和 `0 Return to Users`。 | 部分对齐；仍缺校验项、可执行下一步及独立错误/部分结果页 |
 | 分隔线清晰但不过重 | 分割线降至单行、最大 80 列；内容仍以行式文本输出。 | 部分对齐 |
 | 菜单简洁，首页不堆解释 | 首页保留七类短标签与编号；普通首页未堆底层参数。 | 对齐主要原则；缺情境路由（首次部署、故障、relay 等） |
 | 底部快捷键栏和输入栏独立 |快捷操作与输入提示采用独立局部背景区；40 列会因空间拆为多行。 | 部分对齐；窄屏纵向紧凑性仍需调整 |
@@ -50,7 +50,121 @@
 
 ## 终端适配与未测范围
 
-- 真 PTY 已捕获 6 语 × 40/80/120 列 × 24/40 行矩阵；QA 识别到至少一个 120 列日志与当前候选不一致，现重采后再确认其余 120 列矩阵新鲜度；另有 `NO_COLOR`、`TERM=dumb` 与 40 列 ASCII 英文回退。
+- 真 PTY 已在候选 `e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b` 上重新捕获 6 语 × 40/80/120 列 × 24/40 行矩阵；独立 QA 确认 120 列首页分隔线为 80 个显示列。此前发现的旧 120 列日志差异已由新候选的完整重采替代；另有 `NO_COLOR`、`TERM=dumb` 与 40 列 ASCII 英文回退。
 - 图片为基于 PTY 原始字节的 ANSI 屏幕重建，不是 HTML 设计稿或模拟数据截图。
 - 终端单元格还原使用主机字体；波斯语视觉 shaping、真实 SSH/Windows Terminal/手机终端没有可用实测证据。
 - `home-new`、`home-legacy`、`home-fault`、`home-relay`、`language`、`result-error`、`result-partial`、完整 `result-ok` 和专属 `result-cancel` 缺运行页面证据，见 `menu-coverage.json`。
+
+
+## 最新工作树复核（2026-11-30，独立只读 QA）
+
+最新工作树 fresh build 的候选 SHA 为 `86be8e2cc0b300ed7f95fee85e9f79947c416c07f1b0ab5f17ce48605b8fadd3`。80×24、120×40 实际 PTY transcript/screen fragments 已在 `evidence/pty/candidate-20261130-update-menu/` 保存。真实更新状态、手动检查、默认否取消、签名 fixture 更新确认与安装后执行路径可从原始 ANSI/PTy 记录核实；截图上的示例用户以外，当前任何对外图片仍须检查是否露出本机账户标识。
+
+独立 QA 指出：此前从分段 `.screen.screen.log` 片段重建的 PNG 字距与行位不忠实，不能用于分享或视觉评定。片段缺进入页前 cursor/context；需使用完整会话 replay 或真实终端截图。`render_pty_screens.py` 的输出只作调试，不能作为最终图像证据。
+
+这次运行证据支持的屏幕是 `home-healthy`、`home-narrow`、`home-new`（更新流程中的未安装首页）、`users`、部分 `add-user`、`remove-preview`、`port-preview`、`maintenance` 与 `home-en`。依旧缺少 `home-legacy`、`home-fault`、`home-relay`、端口 `result-ok`、`result-error`、`result-partial`、用户新增专属 `result-cancel`、`language`、同候选 ASCII 首页。用户流程只有列表页再进入 List/Add/Remove 菜单，没有参考图同页 A/S/U/R 操作条；添加输入状态捕获不完整。更新菜单取消和成功不替代 port/user 的契约结果屏。
+
+此前维护页实际有 9 个项目；52ab1c72 候选已收敛成 5 个短分类。局部背景和状态卡语义可从 ANSI 序列与原始 PTY 文本核对。此前分段 PNG 不忠实，不能用于视觉评定。总体视觉 scope 仍 **NO_GO**，整体验收仍 **NO_GO**。
+
+
+## 候选 52ab1c72 的六语实际 PTY 与完整会话图像还原（2026-11-30）
+
+最新候选 SHA-256 `52ab1c721736aaa4566c3d9d54431e872314651d5643fa8135f5bdc0a256189b` 在 Phase02 安装态容器以 80×24 PTY 运行，记录六语首页、维护五组、Components & GeoData 及其状态结果。波斯语以原始 PTY 字节为准；当前还原器不处理 RTL shaping，不能用波斯语 PNG 证明文字成形。
+
+![最新候选中文首页（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/home-zh-80x24.png)
+
+![最新候选中文维护菜单（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/maintenance-zh-80x24.png)
+
+![最新候选英语更新状态（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/update-status-en-80x24.png)
+
+![最新候选公有端口确认页（真实 PTY 还原；随后已默认取消）](evidence/screenshots/candidate-20261130-52ab1c72/public-port-preview-en-80x24.png)
+
+![最新候选法语维护菜单（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/maintenance-fr-80x24.png)
+
+![最新候选俄语维护菜单（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/maintenance-ru-80x24.png)
+
+![最新候选韩语维护菜单（真实 PTY 还原）](evidence/screenshots/candidate-20261130-52ab1c72/maintenance-ko-80x24.png)
+
+| 视觉契约项 | 当前证据 | 判断 |
+|---|---|---|
+| 标题区干净、菜单区与快捷栏分离 | 首页与 5 组维护页全会话 PTY PNG/日志 | 已改善；菜单项仍主要是平面清单，未达到所有参考页的分区丰富度 |
+| 状态块局部突出 | 首页以灰底状态块呈现实际安装、Xray active、角色、传输、端口和用户数 | 对齐局部强调方向；首页仍缺一句明确的主建议/下一步状态 |
+| 底部操作和输入区分层 | 80×24 多语真实 PTY | 操作栏与提示有独立底色/行；提示文本受终端输入行形式限制 |
+| 更新状态与结果反馈 | `update-status-en-80x24.pty.log` 与 PNG | “无更新频道”事实准确且以结果块显示，但普通用户后续仍被引导至高级 CLI，常用配置动作未打通 |
+| 六语维护标签与 GeoData 状态 | 六语 PTY 原文，共 24 个页面记录 | 六语实际输出已覆盖；本轮尚未进行 6 语×40/80/120 列，也未测语言选择后重启持久化 |
+| 端口变更交互 | 英语预览后默认取消 | 默认取消与影响差异清晰；成功、监听、Nginx/Xray、客户端流量和回滚均未验证 |
+
+改造前联系表仍保留在 `evidence/pty/candidate/representative-contact-sheet.png`，但旧 PNG 来自分段 ANSI 数据，不能与新全会话还原图进行像素对比。可证实的前后变化来自代码和原始 PTY：维护选项从 9 项收敛为 5 个短任务组；嵌套页面按层返回；结果页保留状态与明确返回；真实 CJK 全会话画面修复为可读。其余 18 屏和业务流程差异维持 NO_GO。当前视觉 QA 请求标记 `XRAY-VISUAL-QA-20261130-02` 已在 TRAE 宝直接会话提交，尚未收到该标记对应的反馈，故不记作本次独立通过。
+
+
+## 最新候选 148f1239：返回修复实采与视觉边界（2026-11-30）
+
+- 二进制 SHA-256：`148f1239f1c17b68cd818f7d5c4d53de5715e4dbc4b3563fe2d74c485248a080`；环境、49 份完整 PTY transcript 与 49 张终端单元格还原图由 `evidence/pty/candidate-20261130-148f1239/manifest.json` 逐项绑定。
+- 修复前 A072 的 QA 发现子页 `0 Exit` 标签和实际返回语义冲突，GeoData 结果还重复显示返回项；本候选把子页快捷项显示为 Back/返回，结果页不再额外追加第二个返回条目。
+- 新鲜真实 PTY 用实际按键序列验证：GeoData 状态页仅有一条 `0` 返回提示；输入 `0` 到 Components & GeoData，再输入 `0` 到维护，再输入 `0` 到首页。可查 `geodata-status-zh-80x24.pty.log`、`components-geodata-return-zh-80x24.pty.log`、`maintenance-return-zh-80x24.pty.log`、`home-return-zh-80x24.pty.log`。各六语代表路径也有相应 PTY。
+- 视觉方向上，标题、状态区、菜单和底部快捷区仍延续局部背景方案；本次改动只修导航语义与结果页重复，不声称已经解决此前 QA 指出的首页状态层级、标题/缩进/字重统一、结果页模板、页面操作栏、普通用户任务覆盖和 18 屏缺页问题。完整设计符合性以 TRAE 和独立 QA 对当前 SHA 的只读复核为待处理事项。
+- PNG 为 PTY transcript 解析后的单元格重建，不是物理终端截图；不得以它确认波斯语 RTL 或字体塑形。Windows Terminal、手机 SSH、真实远端终端以及 40/120 列下这些子页均未在本候选重采。
+- 视觉结论仍 **NO_GO**。最新业务回归 42/42 只证明 Phase02 核心路径，不会替代 18-screen、六语、多尺寸和视觉质量门禁。
+
+
+### 指定候选的独立复核补充（XRAY-VISUAL-QA-148F1239-20261130）
+
+`daily_routes_audit` 对 148f1239 的 manifest、PTy transcript、screens.json 和 Phase02 日志作只读复核，判 **NO_GO**。它确认只有一个 GeoData 返回项，六语实际 `0` 输入按层返回；也发现这批 49 份 PTY 仅 80×24。PNG 与源会话内容存在可见不一致：韩语维护 PNG 缺菜单编号且将 `GeoData` 截成 `Ge`；端口预览 PNG 未显示 PTY 中的当前/新端口上下文。故这些 PNG 不可单独作视觉准确性证据，更不可当物理截图。
+
+独立审查据 18 个 screen IDs 记录如下：健康首页、维护、Components & GeoData、状态和返回链、英文更新状态/菜单、英文端口预览取消及中文语言选择可部分核查；home-narrow 需最新候选屏、home-new/legacy/fault/relay、用户列表/新增/移除、完整成功/失败/部分结果、ASCII 等当前候选证据仍缺或仅有相关流程而非契约屏。真实端口操作未应用，业务配置和数据面成功未被此视觉审查声称。
+
+
+## TRAE 宝对 148f1239 的独立对照（XRAY-VISUAL-QA-148F1239-20261130）
+
+该独立审查的消息标记与本轮请求精确匹配。审查者逐项重算 49 个 PTY/49 张 PNG 的哈希，确认其均与 manifest 一致，并核对五张参考图 SHA、真实 Docker Phase02 与 i18n 验证记录。最终结论为视觉 **NO_GO**。
+
+### 18 屏账本结论
+
+| 状态 | screen IDs | 结论 |
+|---|---|---|
+| 部分覆盖（6） | `home-healthy`、`port-preview`、`result-cancel`、`maintenance`、`language`、`home-en` | 仅有局部运行屏或相关路径，不能代替完整 screen 契约 |
+| 当前候选未运行（12） | `home-narrow`、`home-new`、`home-legacy`、`home-fault`、`home-relay`、`users`、`add-user`、`remove-preview`、`result-ok`、`result-error`、`result-partial`、`home-ascii` | 没有 148f1239 对应 PTY；较早候选证据只保留为 historical，不计当前覆盖 |
+
+### 与五张分层参考的主要差距
+
+- 已对齐：标题、状态、菜单、快捷栏、输入提示分区显示；状态/结果/底栏使用局部色块而非全屏同背景；GeoData 返回链真实运行正确；真实运行数据来自容器状态。
+- 未对齐：首页仍是青色 `Idleleo · X` 标题与另起版本行；状态信息是多条宽度不齐的灰条，缺单一等宽状态卡、服务状态点、Reality+XHTTP/安全摘要和证书天数；菜单全粗体且没有参考中的编号徽章/面板感。
+- 操作页：语言页仍为编号列表和 `*` 当前项；端口预览缺 current→new / 影响卡；确认、取消、GeoData 结果没有统一结果卡及完整面包屑/返回目标。普通端口截图实际是确认页，无法显示预览差异。
+- 终端兼容性与证据：49 份 PTY 都是 80×24。韩文维护 PNG 缺少编号并截短 `GeoData`，端口 PNG 截到确认页；波斯语 RTL 和中文宽字符重叠；home-zh PNG 与首页参考图未能目视。图像均为单元格重建，不是物理截图。
+
+因此即使 0 返回修复、Phase02 42/0、哈希绑定都独立通过，分层视觉质量和 12 个 screen 缺证据仍阻断菜单验收。
+
+
+## 59d98ee4 用户列表修复后的复核（2026-11-30）
+
+**真实候选：** Linux/arm64 `idleleo 0.2.0-phase04（Go）`，SHA-256 `59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06`。真实运行原文在 `evidence/pty/candidate-20261130-59d98ee4/`，对应 15 张 PTY 单元格重建图在 `evidence/screenshots/candidate-20261130-59d98ee4/`。图像不是物理终端截图，不用于字体塑形或 RTL 通过结论。
+
+### 本候选新关闭的具体项
+
+- 9c94 候选的用户列表出现两个 `0` 返回提示；新候选页面只显示一个 `0 Back`。
+- PTY 操作流程实际输入 `0`，等待上层“Choose an action”，随后继续增加用户；退出码 0。新增测试对列表页一次且仅一次返回文字作断言。
+- 37 项首页 PTY 矩阵 manifest 中每项哈希均匹配 59d SHA。真实 Docker Phase02 相同 SHA 为 42/42。
+
+### 仍然 NO_GO 的设计差距
+
+`home-ascii` 是 80×24，违反 40×24 契约；`home-new/legacy/fault/relay`、`result-error`、`result-partial` 尚无候选运行证据。用户页缺 A/S/U/R 同页操作条；新增表单和结果、移除失败/回滚结果、语言持久切换、端口应用后结果/data-plane 等仍未达到任务书。现有首页摘要虽清楚且分层，但首页协议/安全/证书信息、成熟结果卡、完整菜单任务信息架构及整组视觉 token 仍和五张正式参考有显著差距。18 屏账本为 12 PARTIAL、6 NOT_RUN、0 PASS。
+
+独立 `daily_routes_audit` 确认上述返回修复与用户按键流程；TRAE 宝收到标记 `XRAY-VISUAL-QA-59D98EE4-20261130` 并确认任务，尚未返回正式审查，不得把“已接单”记成“独立签收”。本候选的截图和说明只展示真实运行结果及限制，改造前后用户列表对照使用 9c94 与 59d 对应 PTY 重建图，不把设计样例冒充实际输出。
+
+
+Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-exact-binary.log` 在容器执行测试前记录 `/bin/idleleo` 的 SHA 与候选一致，并记录版本。42/42 是此精确制品的结果。
+
+## 精确候选 59d 的 TRAE 宝正式审查结论
+
+按唯一任务标记 `XRAY-VISUAL-QA-59D98EE4-20261130` 匹配的正式意见确认：单一 `0 Back` 与实际按键返回正常；但菜单仍未达到分层设计要求。首页缺协议、安全、证书剩余天数摘要；普通菜单层次仍以粗体文本堆叠，缺明确标题/摘要、轻状态块和一致 footer；语言页缺“当前”pill；端口页缺前后值和代理数据面结果；事务缺结构化成功/失败/部分/取消结果。屏幕设计契约 11 部分、7 缺失、0 完整，NO_GO。CJK/RTL PNG 重建不作字形验收证据。TRAE 对 Phase04 的 FAIL_OPEN 定性后续复核不成立：真实 Phase04 仍 42/1 失败，但现有 Go 安全契约要求缺域名时 failed 并写入告警，失败来自 runner 断言期望 degraded；见复跑日志。此测试失败仍未关闭。
+
+补证：ASCII 首页按契约实采 40×24，使用 `TERM=dumb`、`NO_COLOR=1`、`IDLELEO_ASCII=1`，transcript ESC 数量为 0；见 `evidence/pty/candidate-20261130-59d98ee4/home-ascii-en-40x24.pty.log` 与同名 PNG。此只关闭尺寸采集错误，不改变视觉 NO_GO。
+
+## 2026-11-30 候选 52b8badd 新增视觉证据
+
+- `home-new`（`home-new-guidance-zh-80x24`、`home-new-en-40x24`）：未安装首页现在有“○ 尚未安装代理服务”状态、I/R/M/D 主行动和稳定 1–7 导航；按 I 显示明确安装边界并可在 0 返回。仍与设计稿“仅 I/R/M/D”不同，但保留了任务可达性，记为 PARTIAL。
+- `home-relay`（`home-relay-en-80x24`）：显示 Nginx 状态、`Relay · public port Unknown`、`Local Xray and user management are not applicable.`，`2 Users (Not applicable)`；按 2 只输出 Not applicable，不进入、不写配置。fixture 无 Nginx 所有权与端口，未知项如实显示 Unknown。
+- `language`（`language-en-80x24`）：六语本族名，`2 English ✓ Current` 单标记；显式 `--lang` 时提示仅本会话生效。
+- `users`（`users-taskbar-en-80x24`）：同屏对象列表 + A/S/R 任务栏 + 单一 `0 Back`；选择编号后显示 `Selected: alice` 与 `▸` 标记；0 逐级返回 Users → home。契约要求的 U（修改凭据）仍缺。
+- `home-healthy`（`home-healthy-node-en-80x24`）：已安装节点保留服务、Role/Transport、公共端口与用户数字段。
+- 说明：以上为完整 PTY 转录的终端字节，保留 ANSI；不是物理终端照片，不能据此宣称 RTL/字形/粗体塑造已验收。`home-fault` 仅有单测，无故障服务 PTY；结构化成功/失败/取消结果页未用新二进制重采。18 屏仍为 13 PARTIAL / 5 NOT_RUN / 0 FULL，NO_GO 不变。

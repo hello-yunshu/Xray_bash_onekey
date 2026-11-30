@@ -25,17 +25,18 @@ import (
 )
 
 type menuChoice struct {
-	key  string
-	cmd  string
-	args []string
-	mode string
+	key    string
+	cmd    string
+	args   []string
+	mode   string
+	target string
 }
 
 var menuActions = map[string][]menuChoice{
 	"1": {
-		{key: "menu.action.show", cmd: "show"},
+		{key: "menu.action.show", cmd: "show", mode: "local-xray-config"},
 		{key: "menu.action.share", cmd: "xray share", mode: "share"},
-		{key: "menu.action.inspect", cmd: "config inspect"},
+		{key: "menu.action.inspect", cmd: "config inspect", mode: "local-xray-config"},
 		{key: "menu.action.publicPort", cmd: "xray config edit", mode: "public-port"},
 	},
 	"2": {
@@ -44,7 +45,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.removeUser", cmd: "xray user remove", mode: "remove-user"},
 	},
 	"3": {
-		{key: "menu.action.guard", cmd: "xray guard show"},
+		{key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
 		{key: "menu.action.firewall", cmd: "net firewall status"},
 		{key: "menu.action.tcp", cmd: "tcp status"},
 		{key: "menu.action.fail2ban", cmd: "fail2ban status"},
@@ -65,13 +66,28 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.rill", cmd: "rill status"},
 	},
 	"6": {
-		{key: "menu.action.updates", cmd: "update check"},
+		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
+		{key: "menu.group.componentsGeoData", mode: "submenu", target: "6-components"},
+		{key: "menu.group.backupRestore", mode: "submenu", target: "6-backups"},
+		{key: "menu.group.migrationRepair", mode: "submenu", target: "6-migration"},
+		{key: "menu.group.uninstall", cmd: "xray uninstall", mode: "uninstall"},
+	},
+	"6-updates": {
+		{key: "menu.action.updateStatus", cmd: "update status", mode: "update-status"},
+		{key: "menu.action.updates", cmd: "update check", mode: "update-check"},
+		{key: "menu.action.updateApply", cmd: "update apply", mode: "update-apply"},
+	},
+	"6-components": {
+		{key: "menu.action.geodataScheduleStatus", cmd: "schedule status", mode: "geodata-status"},
+	},
+	"6-backups": {
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
 		{key: "menu.action.backupRestore", cmd: "backup restore", mode: "backup-restore"},
+	},
+	"6-migration": {
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
 		{key: "menu.action.bridge", cmd: "bridge status"},
 		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
-		{key: "menu.action.uninstall", cmd: "xray uninstall", mode: "uninstall"},
 	},
 	"7": {
 		{key: "menu.action.language", mode: "language"},
@@ -81,6 +97,13 @@ var menuActions = map[string][]menuChoice{
 }
 
 var menuCategories = []string{"1", "2", "3", "4", "5", "6", "7"}
+
+var menuPageParents = map[string]string{
+	"6-updates":    "6",
+	"6-components": "6",
+	"6-backups":    "6",
+	"6-migration":  "6",
+}
 
 func menu(ctx context.Context, opts Options, cfg config) int {
 	if opts.In == nil {
@@ -125,12 +148,17 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		switch strings.ToLower(choice) {
 		case "0", "q", "quit", "exit":
 			if page != "" {
-				page = ""
+				if parent, ok := menuPageParents[page]; ok {
+					page = parent
+				} else {
+					page = ""
+				}
 				continue
 			}
 			return 0
 		case "?":
 			printHelp(opts, displayCfg.lang)
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		case "l":
 			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
@@ -140,12 +168,30 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			switch strings.ToLower(choice) {
 			case "d":
 				dispatchMenuCommand(ctx, opts, displayCfg, "doctor", nil)
+				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 				continue
 			case "m":
 				dispatchMenuCommand(ctx, opts, displayCfg, "bridge", []string{"audit"})
+				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 				continue
+			case "i":
+				if data.Installation.State == menuDataNotInstalled {
+					menuRenderInstallGuidance(opts, displayCfg, "proxy")
+					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				}
+			case "r":
+				if data.Installation.State == menuDataNotInstalled {
+					menuRenderInstallGuidance(opts, displayCfg, "relay")
+					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					continue
+				}
 			}
 			if _, ok := menuActions[choice]; ok {
+				if choice == "2" && menuRoleIsRelay(data) {
+					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
+					continue
+				}
 				page = choice
 				continue
 			}
@@ -153,7 +199,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if choice == "b" || choice == "back" {
-			page = ""
+			page = menuPageParents[page]
 			continue
 		}
 		choices := menuActions[page]
@@ -163,6 +209,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		selected := choices[index-1]
+		if selected.mode == "submenu" {
+			page = selected.target
+			continue
+		}
 		if !menuActionApplicable(data, selected) {
 			state := menuActionState(data, selected)
 			message := "menu.unavailable"
@@ -189,7 +239,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 		}
 		if selected.mode == "users" {
-			menuRenderUsers(opts, displayCfg, data, *inboundIndex)
+			menuUsersPage(ctx, scanner, opts, displayCfg, data, *inboundIndex)
 			continue
 		}
 		if selected.mode == "language" {
@@ -201,6 +251,8 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				fmt.Fprintln(opts.Out)
 				dispatchMenuUserMutation(ctx, scanner, opts, displayCfg, cmd, rest, flagValue(rest, "--email"))
 				fmt.Fprintln(opts.Out)
+			} else {
+				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			}
 			continue
 		}
@@ -210,6 +262,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				dispatchMenuCommand(ctx, opts, displayCfg, "backup", append([]string{"restore"}, args...))
 				fmt.Fprintln(opts.Out)
 			}
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "uninstall" {
@@ -218,14 +271,34 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				dispatchMenuCommand(ctx, opts, displayCfg, "xray", append([]string{"uninstall"}, args...))
 				fmt.Fprintln(opts.Out)
 			}
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "cert-cleanup" {
 			menuCertCleanup(ctx, scanner, opts, displayCfg)
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, opts, displayCfg)
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "update-status" {
+			menuUpdateStatus(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "update-check" {
+			menuUpdateCheck(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "update-apply" {
+			menuUpdateApply(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "geodata-status" {
+			menuGeodataStatus(ctx, opts, displayCfg)
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "change-port" {
@@ -234,10 +307,12 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				dispatchMenuCommand(ctx, opts, displayCfg, "change", append([]string{"set-inbound-port"}, args...))
 				fmt.Fprintln(opts.Out)
 			}
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "public-port" {
 			menuPublicPortChange(ctx, scanner, opts, displayCfg, data)
+			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		args, ok := menuArgs(ctx, scanner, opts, displayCfg, selected)
@@ -261,6 +336,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		fmt.Fprintln(opts.Out)
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
+		menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 	}
 }
 
@@ -357,13 +433,19 @@ func writeMenuPrompt(out io.Writer, caps menuTerminalCaps, label string) {
 
 func menuRenderCancelled(opts Options, cfg config) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	page := menuPage{Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true}}}
+	page := menuPage{
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
-func menuShortcutRows(lang string, caps menuTerminalCaps, exitKey string) []menuRow {
+func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigationMessage string) []menuRow {
 	items := []string{
-		exitKey + "  " + i18n.T(lang, "menu.exit"),
+		navigationKey + "  " + i18n.T(lang, navigationMessage),
 		"?  " + i18n.T(lang, "menu.help"),
 		"L  " + i18n.T(lang, "menu.language"),
 	}
@@ -478,6 +560,220 @@ func menuCertStatus(ctx context.Context, opts Options, cfg config) {
 	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.renewalLine"),
 		yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
 		stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)), terminalColumns(opts))
+}
+
+type menuUpdateStatusReport struct {
+	SchemaVersion  int    `json:"schemaVersion"`
+	Configured     bool   `json:"configured"`
+	CurrentVersion string `json:"currentVersion"`
+}
+
+type menuUpdateCheckReport struct {
+	SchemaVersion  int    `json:"schemaVersion"`
+	CurrentVersion string `json:"currentVersion"`
+	LatestVersion  string `json:"latestVersion"`
+	State          string `json:"state"`
+	Verified       bool   `json:"verified"`
+}
+
+type menuUpdateApplyReport struct {
+	SchemaVersion   int    `json:"schemaVersion"`
+	Action          string `json:"action"`
+	PreviousVersion string `json:"previousVersion"`
+	NewVersion      string `json:"newVersion"`
+}
+
+type menuScheduleStatusReport struct {
+	SchemaVersion int      `json:"schemaVersion"`
+	Installed     bool     `json:"installed"`
+	Jobs          []string `json:"jobs"`
+}
+
+func menuGeodataStatus(ctx context.Context, opts Options, cfg config) {
+	code, raw := menuDispatchJSON(ctx, opts, cfg, "schedule", []string{"status", "--json"})
+	rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.action.geodataScheduleStatus"), Tone: menuToneNormal, Card: true}}
+	var report menuScheduleStatusReport
+	if code != 0 || json.Unmarshal(raw, &report) != nil || report.SchemaVersion == 0 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Wrap: true, Card: true})
+	} else if !report.Installed {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.geodata.schedule.notInstalled"), Tone: menuToneMuted, Wrap: true, Card: true})
+	} else if !menuHasChangedField(report.Jobs, "geodata-refresh") {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.geodata.schedule.noRefresh"), Tone: menuToneMuted, Wrap: true, Card: true})
+	} else {
+		// A one-shot GeoData run downloads assets and may restart Xray. The menu
+		// deliberately exposes only the read-only schedule status until a
+		// dedicated confirmation contract exists.
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.geodata.schedule.configured"), Tone: menuToneNormal, Wrap: true, Card: true})
+	}
+	menuRenderMaintenanceResult(opts, cfg, "menu.group.componentsGeoData", rows)
+}
+
+func menuRenderMaintenanceResult(opts Options, cfg config, titleKey string, rows []menuRow) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, titleKey),
+		Summary:        rows,
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func menuUpdateStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	code, raw := menuDispatchJSON(ctx, opts, cfg, "update", []string{"status", "--json"})
+	var report menuUpdateStatusReport
+	if code != 0 || json.Unmarshal(raw, &report) != nil || report.SchemaVersion == 0 {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	if !report.Configured {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true}})
+	} else {
+		version := strings.TrimSpace(stripTerminalControls(report.CurrentVersion))
+		if version == "" {
+			version = i18n.T(cfg.lang, "menu.unknown")
+		}
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.update.status.configured"), Tone: menuToneNormal, Wrap: true, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.update.status.summary"), version), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.update.status.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true},
+		})
+	}
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuUpdateCheck(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	code, report, valid := menuReadUpdateCheck(ctx, opts, cfg)
+	if code != 0 || !valid {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updates", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Wrap: true, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	stateKey := ""
+	switch report.State {
+	case "available":
+		stateKey = "menu.update.check.available"
+	case "up-to-date":
+		stateKey = "menu.update.check.upToDate"
+	}
+	current, latest := strings.TrimSpace(report.CurrentVersion), strings.TrimSpace(report.LatestVersion)
+	if stateKey == "" || latest == "" || (report.State == "up-to-date" && current == "") {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updates", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	if current == "" {
+		current = i18n.T(cfg.lang, "menu.update.check.noVersion")
+	}
+	rows := []menuRow{
+		{Text: i18n.T(cfg.lang, stateKey), Tone: menuToneNormal, Wrap: true, Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.update.check.summary"), sanitizeMenuText(current), sanitizeMenuText(latest)), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.update.check.verified"), Tone: menuToneSuccess, Wrap: true, Card: true},
+	}
+	menuRenderUpdateResult(opts, cfg, "menu.action.updates", rows)
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuReadUpdateCheck(ctx context.Context, opts Options, cfg config) (int, menuUpdateCheckReport, bool) {
+	code, raw := menuDispatchJSON(ctx, opts, cfg, "update", []string{"check", "--json"})
+	var report menuUpdateCheckReport
+	if code != 0 || json.Unmarshal(raw, &report) != nil || report.SchemaVersion == 0 || !report.Verified {
+		return code, report, false
+	}
+	return code, report, true
+}
+
+func menuUpdateApply(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	code, check, valid := menuReadUpdateCheck(ctx, opts, cfg)
+	if code != 0 || !valid {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	current, latest := strings.TrimSpace(check.CurrentVersion), strings.TrimSpace(check.LatestVersion)
+	if latest == "" || (check.State != "available" && check.State != "up-to-date") || (check.State == "up-to-date" && current == "") {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	if current == "" {
+		current = i18n.T(cfg.lang, "menu.update.check.noVersion")
+	}
+	versionRow := menuRow{
+		Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.update.check.summary"), sanitizeMenuText(current), sanitizeMenuText(latest)),
+		Tone: menuToneMuted, Wrap: true, Card: true,
+	}
+	if check.State == "up-to-date" {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.update.check.upToDate"), Tone: menuToneNormal, Wrap: true, Card: true},
+			versionRow,
+			{Text: i18n.T(cfg.lang, "menu.update.check.verified"), Tone: menuToneSuccess, Wrap: true, Card: true},
+		})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{
+		{Text: i18n.T(cfg.lang, "menu.update.check.available"), Tone: menuToneWarning, Wrap: true, Card: true},
+		versionRow,
+		{Text: i18n.T(cfg.lang, "menu.update.check.verified"), Tone: menuToneSuccess, Wrap: true, Card: true},
+	})
+	if !menuConfirm(ctx, scanner, opts, cfg, "menu.update.apply.confirm") {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.apply.cancelled"), Tone: menuToneMuted, Wrap: true, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	if ctx.Err() != nil {
+		return
+	}
+	args := []string{"apply", "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	applyCode, raw := menuDispatchJSON(ctx, opts, cfg, "update", args)
+	var report menuUpdateApplyReport
+	if json.Unmarshal(raw, &report) != nil || report.SchemaVersion == 0 {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	if report.Action == "recovery-required" {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.apply.recovery"), Tone: menuToneError, Wrap: true, Card: true}})
+	} else if report.Action == "rolled-back" {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.apply.rollback"), Tone: menuToneWarning, Wrap: true, Card: true}})
+	} else if applyCode != 0 || (report.Action != "applied" && report.Action != "up-to-date") {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Card: true}})
+	} else {
+		previous, currentVersion := strings.TrimSpace(report.PreviousVersion), strings.TrimSpace(report.NewVersion)
+		if previous == "" {
+			previous = i18n.T(cfg.lang, "menu.update.check.noVersion")
+		}
+		if currentVersion == "" {
+			currentVersion = i18n.T(cfg.lang, "menu.unknown")
+		}
+		stateKey, tone := "menu.update.apply.upToDate", menuToneMuted
+		if report.Action == "applied" {
+			stateKey, tone = "menu.update.apply.applied", menuToneSuccess
+		}
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateApply", []menuRow{
+			{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.update.apply.result"), sanitizeMenuText(previous), sanitizeMenuText(currentVersion)), Tone: menuToneMuted, Wrap: true, Card: true},
+		})
+	}
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuRenderUpdateResult(opts Options, cfg config, titleKey string, rows []menuRow) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, titleKey),
+		Summary:        rows,
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
+		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
 // menuCertCleanup previews through the CLI, then requires an explicit default-No
@@ -714,18 +1010,8 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		transport = i18n.T(cfg.lang, "menu.unknown")
 	}
 	previewText := i18n.T(cfg.lang, "menu.publicPort.preview", data.PublicPort.Value, strconv.Itoa(port), transport)
-	page := menuPage{
-		Title: i18n.T(cfg.lang, "menu.action.publicPort"),
-		Summary: []menuRow{
-			{Text: previewText, Wrap: true, Card: true, Tone: menuToneTitle},
-			{Text: i18n.T(cfg.lang, "menu.publicPort.note"), Tone: menuToneMuted, Wrap: true, Card: true},
-		},
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	}
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-2)
-	renderTerminalMenuPage(opts.Out, caps, page)
-	if !menuConfirm(ctx, scanner, opts, cfg, "menu.publicPort.confirm") {
+	page := menuPublicPortConfirmPage(cfg.lang, previewText)
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
 		menuRenderCancelled(opts, cfg)
 		return
 	}
@@ -751,6 +1037,23 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		return
 	}
 	menuRenderPublicPortResult(opts, cfg, strconv.Itoa(port), menuPublicPortApplyState(raw))
+}
+
+func menuPublicPortConfirmPage(lang, previewText string) menuPage {
+	return menuPage{
+		Title: i18n.T(lang, "menu.action.publicPort"),
+		Summary: []menuRow{
+			{Text: previewText, Wrap: true, Card: true},
+			{Text: i18n.T(lang, "menu.publicPort.note"), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: i18n.T(lang, "menu.publicPort.confirm"), Tone: menuToneNormal, Wrap: true, Card: true},
+			{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(lang, "menu.overflow"),
+	}
 }
 
 func menuPublicPortApplyState(raw []byte) string {
@@ -816,7 +1119,7 @@ func menuRenderPublicPortResult(opts Options, cfg config, port, state string) {
 			{Text: i18n.T(cfg.lang, "menu.summary.publicPort", port), Tone: menuToneMuted, Card: true},
 			{Text: stateText, Tone: stateTone, Card: true},
 		},
-		Footer:         menuShortcutRows(cfg.lang, caps, "0"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.result.return"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
@@ -900,10 +1203,23 @@ func renderHome(opts Options, cfg config) {
 func renderHomeData(opts Options, cfg config, data menuDailyData) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1) // Leave one visible row for the live prompt.
+	switch {
+	case data.Installation.State == menuDataNotInstalled:
+		renderHomeNotInstalled(opts, cfg, caps)
+	case menuRoleIsRelay(data):
+		renderHomeRelay(opts, cfg, caps, data)
+	default:
+		renderHomeInstalled(opts, cfg, caps, data)
+	}
+}
+
+// renderHomeInstalled keeps the established healthy-home summary and adds one
+// concrete recovery hint when a managed service is known to be stopped.
+func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
 	page := menuPage{
 		Title:          i18n.T(cfg.lang, "menu.title"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-		Footer:         menuShortcutRows(cfg.lang, caps, "0"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 	}
 	page.Summary = append(page.Summary, menuRow{Text: Version, Tone: menuToneMuted})
 	statusCard := []menuRow{menuStatusRow(cfg.lang, data)}
@@ -912,11 +1228,9 @@ func renderHomeData(opts Options, cfg config, data menuDailyData) {
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
 		xrayRow := menuServiceRow(cfg.lang, "menu.xray", data.XrayService)
 		nginxRow := menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)
-		if caps.Columns >= 80 {
-			statusCard = append(statusCard, menuSummaryPair(xrayRow, nginxRow, caps.Columns)...)
-		} else {
-			statusCard = append(statusCard, xrayRow, nginxRow)
-		}
+		// Keep service states on separate rows so their semantic color remains
+		// visible instead of flattening two different facts into one tone.
+		statusCard = append(statusCard, xrayRow, nginxRow)
 		var roleRow, transportRow menuRow
 		hasRole, hasTransport := false, false
 		if data.Role.State == menuDataKnown && data.Role.Value != "" {
@@ -963,18 +1277,133 @@ func renderHomeData(opts Options, cfg config, data menuDailyData) {
 		statusCard[i].Card = true
 	}
 	page.Summary = append(page.Summary, statusCard...)
-	if data.Installation.State == menuDataNotInstalled {
-		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "D  " + i18n.T(cfg.lang, "menu.home.doctor"), Tone: menuToneAction},
-			{Text: "M  " + i18n.T(cfg.lang, "menu.home.migrationAudit"), Tone: menuToneAction},
-		}})
+	if advice, ok := menuFaultAdvice(cfg.lang, data); ok {
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
 	}
+	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)})
+	page.Prompt = ""
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// renderHomeNotInstalled mirrors the design's first-run page: no managed
+// installation, I/R/M/D actions that do not reuse the installed numeric routes.
+func renderHomeNotInstalled(opts Options, cfg config, caps menuTerminalCaps) {
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.home.title.new"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
+		Summary: []menuRow{
+			{Text: "○ " + i18n.T(cfg.lang, "menu.home.status.uninstalled"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.home.uninstalledHint"), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{
+			{SeparatorBefore: true, Rows: []menuRow{
+				{Text: "I  " + i18n.T(cfg.lang, "menu.home.installProxy"), Tone: menuToneAction},
+				{Text: "R  " + i18n.T(cfg.lang, "menu.home.installRelay"), Tone: menuToneAction},
+				{Text: "M  " + i18n.T(cfg.lang, "menu.home.migrationAudit"), Tone: menuToneAction},
+				{Text: "D  " + i18n.T(cfg.lang, "menu.home.doctor"), Tone: menuToneAction},
+			}},
+			// Keep the stable numbered navigation reachable so read-only status
+			// tasks and diagnostics do not require a separate CLI call.
+			{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)},
+		},
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// renderHomeRelay states the relay role plainly and keeps stable numbering while
+// marking user management as not applicable instead of hiding a whole category.
+func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.home.title.relay"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
+	}
+	page.Summary = append(page.Summary, menuRow{Text: Version, Tone: menuToneMuted})
+	card := []menuRow{menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)}
+	port := i18n.T(cfg.lang, "menu.unknown")
+	if data.PublicPort.State == menuDataKnown {
+		port = data.PublicPort.Value
+	}
+	card = append(card,
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayPort"), port), Tone: menuToneMuted},
+		menuRow{Text: i18n.T(cfg.lang, "menu.home.relayNoXray"), Tone: menuToneMuted, Wrap: true},
+	)
+	for i := range card {
+		card[i].Card = true
+	}
+	page.Summary = append(page.Summary, card...)
+	disabled := map[string]bool{"2": true}
+	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, disabled)})
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// menuCategoryRows renders the stable seven-category navigation. When a
+// category is disabled it keeps its number and label with a Not applicable
+// marker so the navigation does not change shape between roles.
+func menuCategoryRows(lang string, disabled map[string]bool) []menuRow {
 	rows := make([]menuRow, 0, len(menuCategories))
 	for _, id := range menuCategories {
-		rows = append(rows, menuRow{Text: id + "  " + i18n.T(cfg.lang, "menu.category."+id), ASCIIText: id + "  " + i18n.T(cfg.lang, "menu.category."+id), Tone: menuToneAction})
+		label := id + "  " + i18n.T(lang, "menu.category."+id)
+		tone := menuToneAction
+		if disabled[id] {
+			label += " (" + i18n.T(lang, "menu.notApplicable") + ")"
+			tone = menuToneMuted
+		}
+		rows = append(rows, menuRow{Text: label, ASCIIText: label, Tone: tone})
 	}
-	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
-	page.Prompt = ""
+	return rows
+}
+
+// menuFaultAdvice yields one actionable hint when a managed Xray service is
+// known to be stopped. Unknown or not-applicable service states never produce
+// an advice block, because that would invent a failure.
+func menuFaultAdvice(lang string, data menuDailyData) ([]menuRow, bool) {
+	if data.Installation.State != menuDataKnown || !data.Installation.Value {
+		return nil, false
+	}
+	if !menuServiceStopped(data.XrayService) {
+		return nil, false
+	}
+	return []menuRow{
+		{Text: i18n.T(lang, "menu.home.faultAdvice"), Tone: menuToneWarning, Wrap: true},
+		{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
+	}, true
+}
+
+func menuServiceStopped(value menuDataValue[string]) bool {
+	if value.State != menuDataKnown {
+		return false
+	}
+	switch strings.ToLower(strings.TrimSpace(value.Value)) {
+	case "failed", "inactive":
+		return true
+	}
+	return false
+}
+
+func menuRoleIsRelay(data menuDailyData) bool {
+	return data.Role.State == menuDataKnown && strings.EqualFold(data.Role.Value, "relay")
+}
+
+// menuRenderInstallGuidance is an explicit, read-only block: the menu does not
+// implement a second installer. It points at the controlled CLI entry whose
+// preflight, backup and rollback contracts already exist.
+func menuRenderInstallGuidance(opts Options, cfg config, role string) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	titleKey, hintKey := "menu.home.installProxy", "menu.home.installHint"
+	if role == "relay" {
+		titleKey, hintKey = "menu.home.installRelay", "menu.home.relayInstallHint"
+	}
+	page := menuPage{
+		Title: i18n.T(cfg.lang, titleKey),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.home.installBlocked"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, hintKey), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
@@ -1123,14 +1552,35 @@ func renderCategoryData(opts Options, cfg config, id string, data menuDailyData)
 	if needsCheck {
 		footer = append([]menuRow{{Text: "[!] " + i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneMuted, Wrap: true}}, footer...)
 	}
-	footer = append(footer, menuShortcutRows(cfg.lang, caps, "0")...)
+	footer = append(footer, menuShortcutRows(cfg.lang, caps, "0", "menu.back")...)
+	pageLabel := "menu.category." + id
+	breadcrumb := i18n.T(cfg.lang, "menu.breadcrumb") + " › " + i18n.T(cfg.lang, pageLabel)
+	if strings.HasPrefix(id, "6-") {
+		pageLabel = menuMaintenanceGroupKey(id)
+		breadcrumb = i18n.T(cfg.lang, "menu.breadcrumb") + " › " + i18n.T(cfg.lang, "menu.category.6") + " › " + i18n.T(cfg.lang, pageLabel)
+	}
 	page := menuPage{
-		Breadcrumb:     i18n.T(cfg.lang, "menu.breadcrumb") + " › " + i18n.T(cfg.lang, "menu.category."+id),
+		Breadcrumb:     breadcrumb,
 		Sections:       []menuSection{{SeparatorBefore: true, Rows: rows}},
 		Footer:         footer,
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func menuMaintenanceGroupKey(id string) string {
+	switch id {
+	case "6-updates":
+		return "menu.group.updates"
+	case "6-components":
+		return "menu.group.componentsGeoData"
+	case "6-backups":
+		return "menu.group.backupRestore"
+	case "6-migration":
+		return "menu.group.migrationRepair"
+	default:
+		return "menu.category.6"
+	}
 }
 
 func menuActionApplicable(data menuDailyData, action menuChoice) bool {
@@ -1140,6 +1590,10 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
+	case "submenu", "language", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "cert-status", "cert-cleanup":
+		return menuDataKnown
+	case "local-xray-config", "balance":
+		return menuLocalXrayConfigState(data)
 	case "users", "add-user", "remove-user":
 		if data.Tasks == nil {
 			return menuDataUnknown
@@ -1155,9 +1609,53 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 			return menuDataUnknown
 		}
 		return menuTaskState(data, menuTaskPublicPort)
-	default:
-		return menuDataKnown
+	case "uninstall":
+		return menuInstalledManagerState(data)
+	case "backup-create":
+		return menuInstalledManagerState(data)
 	}
+	switch strings.TrimSpace(action.cmd) {
+	case "status", "ops summary", "doctor", "stats", "service status", "rill status", "help", "version",
+		"update status", "update check", "schedule status", "repair --dry-run", "bridge status", "bridge audit",
+		"net firewall status", "tcp status", "fail2ban status", "xray cert status", "xray cert clear", "xray logs show":
+		// These routes are read-only and can provide useful state before a local
+		// Xray installation exists. Their command results remain authoritative.
+		return menuDataKnown
+	default:
+		// Unknown command routes must not be rendered as available. The bounded
+		// menu snapshot only authorizes installation-bound entries when it has
+		// positively observed managed installation metadata.
+		return menuInstalledManagerState(data)
+	}
+}
+
+func menuInstalledManagerState(data menuDailyData) menuDataState {
+	if data.Installation.State != menuDataKnown {
+		if data.Installation.State == "" {
+			return menuDataUnknown
+		}
+		return data.Installation.State
+	}
+	if !data.Installation.Value {
+		return menuDataNotInstalled
+	}
+	return menuDataKnown
+}
+
+func menuLocalXrayConfigState(data menuDailyData) menuDataState {
+	if data.Installation.State != menuDataKnown {
+		return data.Installation.State
+	}
+	if !data.Installation.Value {
+		return menuDataNotInstalled
+	}
+	if data.Role.State != menuDataKnown {
+		return data.Role.State
+	}
+	if strings.EqualFold(data.Role.Value, "relay") {
+		return menuDataNotApplicable
+	}
+	return data.Inbounds.State
 }
 
 func menuTaskID(mode string) string {
@@ -1244,28 +1742,176 @@ func menuRenderSelection(opts Options, cfg config, caps menuTerminalCaps, title,
 	writeMenuPrompt(opts.Out, caps, prompt)
 }
 
+// menuInboundUsers returns the users of one inbound snapshot, or ok=false when
+// the snapshot does not prove a readable user list.
+func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bool) {
+	if data.Inbounds.State != menuDataKnown {
+		return nil, false
+	}
+	for i := range data.Inbounds.Value {
+		inbound := data.Inbounds.Value[i]
+		if inbound.Index == inboundIndex {
+			if inbound.Users.State != menuDataKnown {
+				return nil, false
+			}
+			return inbound.Users.Value, true
+		}
+	}
+	return nil, false
+}
+
+// menuUsersPage is the interactive users task page. It keeps the object list,
+// the A/S/U/R task bar and a single 0 Back footer on one screen, and it never
+// writes unless an explicit action and confirmation both succeed.
+func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, inboundIndex int) {
+	selected := -1
+	for ctx.Err() == nil {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		caps.Rows = max(1, caps.Rows-1)
+		users, known := menuInboundUsers(data, inboundIndex)
+		page := menuPage{
+			Breadcrumb:     i18n.T(cfg.lang, "menu.category.2"),
+			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
+		}
+		if !known {
+			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Card: true})
+		} else {
+			if selected >= len(users) {
+				selected = -1
+			}
+			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
+			page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
+			if selected >= 0 && selected < len(users) {
+				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.selected"), sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Card: true})
+			}
+			rows := make([]menuRow, 0, len(users))
+			for i, user := range users {
+				label := strings.TrimSpace(user.DisplayName)
+				if label == "" {
+					label = "—"
+				}
+				if user.Primary {
+					label += " · " + i18n.T(cfg.lang, "menu.users.primary")
+				}
+				if i == selected {
+					label = "▸ " + label
+				}
+				rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
+			}
+			if len(rows) == 0 {
+				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
+			}
+			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
+			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
+				{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
+			}})
+		}
+		renderTerminalMenuPage(opts.Out, caps, page)
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return
+		}
+		choice := strings.TrimSpace(line)
+		switch strings.ToLower(choice) {
+		case "0", "q", "b", "back":
+			return
+		case "a":
+			if !known {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+				continue
+			}
+			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "add-user", inboundIndex, ""); ok && ctx.Err() == nil {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, flagValue(rest, "--email"))
+				fmt.Fprintln(opts.Out)
+			} else {
+				menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			}
+			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+			selected = -1
+			continue
+		case "s":
+			if !known {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+				continue
+			}
+			if selected < 0 {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
+				continue
+			}
+			menuUsersShare(ctx, scanner, opts, cfg, users[selected].DisplayName, inboundIndex)
+			continue
+		case "r":
+			if !known {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+				continue
+			}
+			if selected < 0 {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
+				continue
+			}
+			user := users[selected].DisplayName
+			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "remove-user", inboundIndex, user); ok && ctx.Err() == nil {
+				fmt.Fprintln(opts.Out)
+				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+				fmt.Fprintln(opts.Out)
+			} else {
+				menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			}
+			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+			selected = -1
+			continue
+		}
+		if n, err := strconv.Atoi(choice); err == nil && known && n >= 1 && n <= len(users) {
+			selected = n - 1
+			continue
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+	}
+}
+
+// menuUsersShare renders one user's connection details only after an explicit
+// request; credentials are never listed by default.
+func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user string, inboundIndex int) {
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return
+	}
+	path, err := store.ResolveRuntimePath(paths, "")
+	if err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return
+	}
+	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user}
+	fmt.Fprintln(opts.Out)
+	dispatchMenuCommand(ctx, opts, cfg, "xray", args)
+	fmt.Fprintln(opts.Out)
+	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+}
+
+// menuRenderUsers is the non-interactive variant used by tests and by
+// append-only streams: list plus task bar, without reading further input.
 func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex int) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	var selected *menuDailyInbound
-	for i := range data.Inbounds.Value {
-		if data.Inbounds.Value[i].Index == inboundIndex {
-			selected = &data.Inbounds.Value[i]
-			break
-		}
-	}
+	users, known := menuInboundUsers(data, inboundIndex)
 	page := menuPage{
 		Breadcrumb:     i18n.T(cfg.lang, "menu.category.2"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-		Footer:         menuShortcutRows(cfg.lang, caps, "0"),
+		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
 	}
-	if selected == nil || selected.Users.State != menuDataKnown {
+	if !known {
 		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Card: true})
 	} else {
 		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
-		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.summary.users", len(selected.Users.Value)), Tone: menuToneMuted, Card: true})
-		rows := make([]menuRow, 0, len(selected.Users.Value))
-		for i, user := range selected.Users.Value {
+		page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
+		rows := make([]menuRow, 0, len(users))
+		for i, user := range users {
 			label := strings.TrimSpace(user.DisplayName)
 			if label == "" {
 				label = "—"
@@ -1276,9 +1922,14 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 			rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
 		}
 		if len(rows) == 0 {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.users", 0), Tone: menuToneMuted, Card: true})
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 		}
-		page.Sections = []menuSection{{SeparatorBefore: true, Rows: rows}}
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
+			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
+		}})
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
@@ -1396,21 +2047,40 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 }
 
 func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, userLabel string) {
+	upper := strings.ToUpper(state)
 	tone := menuToneMuted
-	switch strings.ToUpper(state) {
+	stateKey := "menu.result.state.committed"
+	switch upper {
 	case "COMMITTED":
-		tone = menuToneMuted
-	case "RECOVERY_REQUIRED", "FAILED", "ROLLED_BACK":
+		tone = menuToneSuccess
+		stateKey = "menu.result.state.committed"
+	case "ROLLED_BACK":
 		tone = menuToneError
+		stateKey = "menu.result.state.rolledBack"
+	case "RECOVERY_REQUIRED", "FAILED":
+		tone = menuToneError
+		stateKey = "menu.result.state.failed"
 	case "PREPARED", "APPLYING", "ROLLBACK_REQUIRED":
 		tone = menuToneWarning
+		stateKey = "menu.result.state.pending"
 	}
+	rows := []menuRow{
+		{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
+		{Text: fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
+	}
+	if upper == "COMMITTED" {
+		// A committed transaction is not a proven client connection; keep the
+		// two facts visibly separate so the UI never implies more than it knows.
+		rows = append(rows,
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Wrap: true, Card: true},
+			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Wrap: true, Card: true},
+		)
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true})
 	page := menuPage{
-		Title: i18n.T(cfg.lang, actionKey),
-		Summary: []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: tone, Card: true},
-			{Text: fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
-		},
+		Title:          i18n.T(cfg.lang, actionKey),
+		Summary:        rows,
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.result.return"), Tone: menuToneShortcut}},
 		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
@@ -1433,6 +2103,19 @@ func menuWaitForUserResultReturn(ctx context.Context, scanner *bufio.Scanner, op
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 	}
+}
+
+// menuPauseAfterOutput keeps raw command output or a result page visible until
+// the user returns. It is deliberately TTY-only so non-interactive invocations
+// retain their historical input contract.
+func menuPauseAfterOutput(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	if !caps.TTY || ctx.Err() != nil {
+		return
+	}
+	fmt.Fprintf(opts.Out, "\n0  %s\n", i18n.T(cfg.lang, "menu.back"))
+	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
 func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) ([]string, bool) {
@@ -1553,12 +2236,7 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	if mode == "remove-user" {
 		args = append(args, identFlag, ident)
 	}
-	verbKey := "menu.action.addUser"
-	if mode == "remove-user" {
-		verbKey = "menu.action.removeUser"
-	}
-	writeWrapped(opts.Out, fmt.Sprintf("%s · %s", i18n.T(cfg.lang, "menu.confirm.heading"), i18n.T(cfg.lang, verbKey)), terminalColumns(opts))
-	writeWrapped(opts.Out, fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.confirm.target"), stripTerminalControls(ident)), terminalColumns(opts))
+	inboundSummary := ""
 	for _, inbound := range data.Inbounds.Value {
 		if inbound.Index == inboundIndex {
 			inboundLabel := strings.TrimSpace(inbound.Tag)
@@ -1569,23 +2247,48 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			if inbound.Port != "" {
 				details = strings.TrimSpace(details + " · " + inbound.Port)
 			}
-			writeWrapped(opts.Out, fmt.Sprintf("%s: %s · %s", i18n.T(cfg.lang, "menu.userChange.inbound"), inboundLabel, details), terminalColumns(opts))
+			inboundSummary = fmt.Sprintf("%s · %s", inboundLabel, details)
 			break
 		}
 	}
-	if cfg.root == "/" {
-		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.confirm.rootUserChange"))
-	}
-	if mode == "remove-user" {
-		if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.removeUser") {
-			menuRenderCancelled(opts, cfg)
-			return "", nil, false
-		}
-	} else if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.addUser") {
+	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/")
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
 		menuRenderCancelled(opts, cfg)
 		return "", nil, false
 	}
 	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true
+}
+
+func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoot bool) menuPage {
+	verbKey, impactKey := "menu.action.addUser", "menu.confirm.addUser"
+	if mode == "remove-user" {
+		verbKey, impactKey = "menu.action.removeUser", "menu.confirm.removeUser"
+	}
+	rows := []menuRow{
+		{Text: fmt.Sprintf("%s: %s", i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(ident)), Tone: menuToneTitle, Card: true, Wrap: true},
+	}
+	if inboundSummary != "" {
+		rows = append(rows, menuRow{Text: fmt.Sprintf("%s: %s", i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if mode == "remove-user" {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.removeUser.impact"), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if realRoot {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.rootUserChange"), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	rows = append(rows,
+		menuRow{Text: i18n.T(lang, impactKey), Tone: menuToneNormal, Card: true, Wrap: true},
+		menuRow{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
+	)
+	return menuPage{
+		Title:   i18n.T(lang, verbKey),
+		Summary: rows,
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(lang, "menu.overflow"),
+	}
 }
 
 func readDefault(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, prompt, defaultValue string) (string, bool) {
@@ -1606,8 +2309,6 @@ func readDefault(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 }
 
 func menuConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, messageKey string) bool {
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-1)
 	page := menuPage{
 		Summary: []menuRow{
 			{Text: i18n.T(cfg.lang, messageKey), Tone: menuToneNormal, Wrap: true, Card: true},
@@ -1619,6 +2320,12 @@ func menuConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 		}}},
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
+	return menuConfirmPage(ctx, scanner, opts, cfg, page)
+}
+
+func menuConfirmPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage) bool {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, page)
 	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
 	line, ok := menuReadLine(ctx, scanner, opts, caps)
@@ -1630,6 +2337,10 @@ func menuConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 
 func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) string {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	displayLang := cfg.lang
+	if caps.ASCII {
+		displayLang = "en"
+	}
 	languages := []string{"zh", "en", "fr", "fa", "ru", "ko"}
 	asciiNames := []string{"Chinese", "English", "French", "Persian", "Russian", "Korean"}
 	rows := make([]menuRow, 0, len(languages))
@@ -1638,15 +2349,15 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		if caps.ASCII {
 			name = asciiNames[i]
 		}
-		marker := " "
+		label := fmt.Sprintf("%d  %s", i+1, name)
 		if language == cfg.lang {
-			marker = "*"
+			mark := "✓"
+			if caps.ASCII {
+				mark = "*"
+			}
+			label += "   " + mark + " " + i18n.T(displayLang, "menu.language.current")
 		}
-		rows = append(rows, menuRow{Text: fmt.Sprintf("%d%s  %s", i+1, marker, name)})
-	}
-	displayLang := cfg.lang
-	if caps.ASCII {
-		displayLang = "en"
+		rows = append(rows, menuRow{Text: label})
 	}
 	page := menuPage{
 		Title:          i18n.T(displayLang, "menu.language"),
@@ -1668,15 +2379,18 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	lang := []string{"zh", "en", "fr", "fa", "ru", "ko"}[choice-1]
 	if !i18n.Complete(lang) {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.catalog.missing"))
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
 		return cfg.lang
 	}
 	if cfg.langExplicit {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
+		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
 		return lang
 	}
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		writeWrapped(opts.Err, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
+		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
 		return lang
 	}
 	args := []string{"set", lang}
@@ -1691,7 +2405,13 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		fmt.Fprintln(opts.Err, strings.TrimSpace(errorsOut.String()))
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 	}
+	menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
 	return lang
+}
+
+func configWithLanguage(cfg config, lang string) config {
+	cfg.lang = lang
+	return cfg
 }
 
 func nativeLanguageName(lang string) string {

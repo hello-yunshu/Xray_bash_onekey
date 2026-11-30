@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "terminal-pty-evidence",
+  "taskMarker": "XRAY-GO-TERMINAL-FINAL-20261130",
+  "candidate": {
+    "sha256": "52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83",
+    "version": "0.2.0-phase04（Go）",
+    "build": "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath",
+    "toolchain": "go1.27.4 linux/arm64",
+    "image": "golang:1.27.4-bookworm"
+  },
+  "terminal": {
+    "term": "xterm-256color",
+    "columns": [40, 80],
+    "rows": 24,
+    "color": true,
+    "no_color": false
+  },
+  "fixtures": {
+    "uninstalled": "empty temp root; no managed metadata",
+    "relay": "temp root with sandbox marker and metadata role=relay, no local Xray config",
+    "node": "temp root with sandbox marker, metadata role=node, one VLESS inbound with three labelled users"
+  },
+  "sessions": [
+    {
+      "name": "home-new-guidance-zh-80x24",
+      "screen": "home-new",
+      "columns": 80,
+      "language": "zh",
+      "inputs": ["i", "0", "0"],
+      "observed": "First-run home with I/R/M/D plus stable 1-7 navigation; I shows the explicit CLI install boundary and returns on 0."
+    },
+    {
+      "name": "home-new-en-40x24",
+      "screen": "home-new",
+      "columns": 40,
+      "language": "en",
+      "inputs": ["0"],
+      "observed": "Narrow first-run home renders within 40 columns."
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["2", "0", "0"],
+      "observed": "Relay home marks Users (Not applicable); pressing 2 prints Not applicable to stderr and does not navigate or write."
+    },
+    {
+      "name": "language-en-80x24",
+      "screen": "language",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["l", "2", "0", "0"],
+      "observed": "Language page lists six native names with a single ✓ Current marker; explicit --lang keeps the change session-only."
+    },
+    {
+      "name": "home-healthy-node-en-80x24",
+      "screen": "home-healthy",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["0"],
+      "observed": "Installed node home keeps service, role/transport, public port and user count fields."
+    },
+    {
+      "name": "users-taskbar-en-80x24",
+      "screen": "users",
+      "columns": 80,
+      "language": "en",
+      "inputs": ["2", "1", "1", "0", "0", "0"],
+      "observed": "Users page shows the object list, A/S/R task bar and one 0 Back footer; selecting 1 marks the object; 0 returns through Users then home."
+    }
+  ],
+  "files": [
+    {"name": "home-healthy-node-en-80x24.pty.log", "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"},
+    {"name": "home-new-en-40x24.pty.log", "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"},
+    {"name": "home-new-guidance-zh-80x24.pty.log", "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"},
+    {"name": "home-relay-en-80x24.pty.log", "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"},
+    {"name": "language-en-80x24.pty.log", "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"},
+    {"name": "users-taskbar-en-80x24.pty.log", "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"},
+    {"name": "capture.py", "sha256": "8704727e9bf7cf16ccb8a3f0b0da10f4a8656662e2027d3732833655d674d642"}
+  ],
+  "notes": [
+    "Raw .pty.log files keep the ANSI bytes; .screen.log is a byte-identical copy for convenience, not a physical terminal photo.",
+    "The relay fixture has no managed Nginx ownership or recorded public port, so those fields correctly render as Not applicable / Unknown rather than invented values.",
+    "Not captured in this round: home-fault PTY (fault advice is covered by a unit test), result success/failure/cancel PTY for the new structured result page, and six-language switching persistence."
+  ]
+}

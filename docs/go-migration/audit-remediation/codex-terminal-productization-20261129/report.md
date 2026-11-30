@@ -3,7 +3,7 @@
 日期：2026-11-30
 分支：`work/go-hardening-parity-20261119`
 审计基线：`05293fdf27f861117dc5a31e15826954664386ee`
-产品候选（本轮 PTY fresh build）：arm64/Linux，SHA-256 `e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b`
+上一轮 divider 候选（2026-11-29 PTY fresh build）：arm64/Linux，SHA-256 `e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b`；最新未提交工作树候选另见下文
 结论：**NO_GO（菜单产品验收与整体发布资格均未通过）**。
 
 ## 本轮结果
@@ -34,7 +34,7 @@
 
 原提交 `ab3557f6eaf96a813db7c91c75102ee7563ac2ac` 的远端 `Test Install` 工作流中，真实安装矩阵和 fresh-install 任务成功，但 `security-regression` 在 Phase 1 回归块失败，release gate 因而为红。下载到的失败日志只记录 step 退出码，没有显示静默 Bash 脚本的具体失败。随后在 Ubuntu 24.04 容器按工作流命令顺序复现到 `.github/test/test_relay_node.sh`：Linux `pipefail` 下 `declare -f | grep -q` 会让大函数声明遭遇 SIGPIPE，误报已存在的 `nginx_update_relay` 分支不存在。把三个相关测试脚本的匹配改为完整消费管道，断言内容未变；30 次重复均通过。相同模式在 GeoData 与 Reality 测试中也一并修复。原始复现/判断见 `evidence/business/ci-regression-20261130/ci-failure-analysis.md`。
 
-测试门禁还把本轮的真实 PTY 文本截图与 Go 菜单渲染器 ANSI 字符误归为生产输出。仅明确分类 `internal/cli/menu_terminal.go`、Go `_test.go` 断言、本任务 `evidence/pty/` 转录，以及包含 scanner 自身反例样本的单个捕获日志；其他生产代码仍按原风险规则扫描。修改后 ANSI 回归为 77 passed，scanner `production-risk=0`。上述修复已在 Ubuntu 容器按非 root runner 运行 relay 30 次、GeoData 214 passed/1 expected skip、Reality minClientVer 12 passed。完整 Phase 1 最终仍需由新提交的远端 Actions 权威运行；本地容器对挂载 `/var/log/xray` 的 `chown` 限制不能替代 CI 结果。
+测试门禁还把本轮的真实 PTY 文本截图与 Go 菜单渲染器 ANSI 字符误归为生产输出。仅明确分类 `internal/cli/menu_terminal.go`、Go `_test.go` 断言、本任务 `evidence/pty/` 转录，以及包含 scanner 自身反例样本的单个捕获日志；其他生产代码仍按原风险规则扫描。修改后 ANSI 回归为 77 passed，scanner `production-risk=0`。上述修复已在 Ubuntu 容器按非 root runner 运行 relay 30 次、GeoData 214 passed/1 expected skip、Reality minClientVer 12 passed。新提交 `6e1045db0e1be3ed09f6a6d63963f293bece37e3` 的远端 `Test Install` run `46288615732` 最终为 **success**：`security-regression`、所有 install/true-fresh 模式、Stats Readout、Minimal Bootstrap、Rill qualification 和 release-gate 均 success；`release-candidate-gate` 在这次手动 workflow_dispatch 中为 skipped。结果摘要与 Actions URL 见 `evidence/business/ci-regression-20261130/test-install-46288615732-summary.log`。本地完整 Phase 1 重放曾被容器挂载 `/var/log/xray` 的 `chown` 限制阻断，但以新 SHA 运行的 GitHub workflow 已完整成功，故不将本地重放限制记作当前 CI 阻断。
 
 ## 未通过的门禁与边界
 
@@ -45,6 +45,94 @@
 5. 未对固定 Bash 版本逐任务进行独立产品体验对照；Bash 包装 Go 的路径不冒充独立 Bash 基线。
 6. 多种高风险任务（安装/迁移激活、relay 写操作、UUID 轮换、Guard/防火墙/Fail2ban/TCP 写操作、更新 apply 等）缺少安全任务契约或可信输入，不以猜测补齐写向导。
 7. 未实测 RTL 终端 shaping、Windows Terminal、手机 SSH、独立 VM、公网 ACME、生产 VPS；按任务书边界不接触生产环境。
-8. Phase 04 上述证书 fixture 失败仍打开；本次 CI 脚本修复须以新提交远端 `Test Install` 结果复核；OPS 总账和正式产品批准状态仍须另行对账。
+8. Phase 04 上述证书 fixture 失败仍打开；新 SHA 的 `Test Install` 已通过，但 OPS 总账和正式产品批准状态仍须另行对账。
 
 因此本候选可以作为**有真实 Docker 业务证据的继续开发候选**，不能称作已验收 Docker 开发候选或可发布版本。没有合并主线、tag、release 或操作生产 VPS。
+
+## 较早工作树候选追加验证（已由下方 52ab1c72 候选超越，2026-11-30）
+
+前文记录的 `e5bc3f68…` 是 divider 修复候选。本轮菜单与六语更新继续修改后，Docker Go 1.27.4 fresh build 的候选 SHA 为 `86be8e2cc0b300ed7f95fee85e9f79947c416c07f1b0ab5f17ce48605b8fadd3`（Linux/arm64）。该产物对应当前未提交工作树，不等同于远端 `6e1045d` 提交，后续提交后必须重新构建并验证。
+
+更新菜单完成了一次真实隔离升级：用临时 Ed25519 key 对本地 loopback fixture 清单签名，菜单显示状态、手动检查、默认否取消、版本预览和确认应用；记录到 manifest 与 arm64 资产请求均为 HTTP 200。更新器返回健康检查成功后，另行执行沙箱中的安装文件并确认 `idleleo 0.6.0（Go）`。一次服务未启动时的重试失败原样保留并归因，之后启动服务重新完整运行。临时容器、fixture 和私钥已清理。详细证据在 `evidence/business/update-menu-20261130/` 与 `evidence/pty/candidate-20261130-update-menu/`。
+
+同一最新工作树通过 `go test -mod=vendor -count=1 ./...`、`go vet -mod=vendor ./...`、`go test -race -mod=vendor -count=1 ./internal/cli`、六语/i18n 离线检查，并重新完成真实 Docker Phase02（42/42）。Phase02 实际覆盖 Xray、Nginx、systemd 和 Reality 客户端。更新 PTY 在 80×24 与 120×40 两种尺寸各完成状态、检查、取消及应用路径；原始 PTY 输出已存档。分段输出重建 PNG 因片段边界可能缺失光标上下文，只作为定位材料，不充当忠实整屏截图，也不用于视觉通过判定。
+
+当前 Goal 仍为 **NO_GO**：独立视觉审查尚未完成；18 屏真实覆盖缺口、错误/部分结果屏、语言选择及多项普通用户菜单流程仍未满足契约；公有端口数据面客户端验证、完整任务覆盖和最终提交后的确切 SHA CI 仍需完成。新候选的全套本地测试和 Phase02 通过，不足以替代上述产品与验收门禁。
+
+
+## 最新候选 52ab1c72：真实 PTY 与完整回归（2026-11-30）
+
+- Linux/arm64 Go 候选 SHA-256：`52ab1c721736aaa4566c3d9d54431e872314651d5643fa8135f5bdc0a256189b`。版本 `idleleo 0.2.0-phase04（Go）` 在匹配的 Linux Docker 容器内确认；macOS 直接执行 Linux ELF 的一次尝试报 `exec format error`，未作为版本验证。候选由 Phase02 以只读挂载实际运行。
+- 当前候选完整 `go test ./...`、`go vet ./...`、`go test -race ./...` 均成功；离线 Go i18n suite 为 38 项通过，catalog 226 条，Actions 工作流 secret boundary/pin 校验通过。第一次在 macOS host 缺少 Go 的调用失败，第二次 wrapper 未映射容器源码路径也失败；两次尝试和修正原因已保留在 `evidence/business/update-menu-20261130/i18n-first-attempts.log`，通过日志为 `i18n-final.log`。
+- 此候选真实 Docker Phase02 为 42 passed / 0 failed，包含 Xray 26.11.9、Nginx 1.27 HTTPS/2 GeoData origin、systemd、Reality 客户端 HTTP 流量、用户变更、事务故障回滚、安装/卸载/重装、配置矩阵和两个原生 GeoData 刷新周期。完整日志 `evidence/business/update-menu-20261130/phase02-latest-candidate.log`，退出码 0。后续六语 PTY 采集复用同 SHA 的独立 Docker 容器；完成采集后结束临时 hold sleep，Phase02 继续完成并再次得到 42/42，日志在 `phase02-locale-capture.log`。
+- 新候选 80×24 真 PTY 采集了六语（中文、英语、法语、波斯语、俄语、韩语）的首页、五组维护菜单、Components & GeoData 页面、GeoData 维护状态；另采了英语更新状态页、独立语言选择/取消和公有入口端口预览/默认取消。原始完整 transcript 在 `evidence/pty/candidate-20261130-52ab1c72-rerun/`。端口页仅预览 8443→9443 后默认取消，未执行更改，不作为成功或数据面证据。
+- PNG 是完整 PTY transcript 的终端单元格还原，不是物理终端照片。修正了 CJK 宽字符 continuation cell 擦除半个字形的问题，并将俄语/韩语选择为覆盖其文字的字体；波斯语 shaping/RTL 不能由该还原器可信证明，故波斯语只以原始 PTY transcript 留证。参考改造前状态、页面层级差异及限制作见 `visual-review.md`。同一范围的独立复核请求已发 TRAE 宝，标记 `XRAY-VISUAL-QA-20261130-02`，当前待回复；上一独立 QA 对更早候选总体 NO_GO，且本轮视觉 Agent 跟进因平台 usage limit 未执行，不能冒充本次视觉签收。
+- 结论不变：**NO_GO**。六语 PTY 只证明菜单页面本地化输出，不代表每种语言的全流程持久化/窄屏验收。未安装/旧版/故障/relay 情境首页、错误/部分/专属新增取消结果、ASCII 模式仍缺当前候选真实证据；用户列表动作栏和完整服务任务路由仍未完成；公有端口没有应用后的代理与客户端数据面/失败回滚证据。不得将测试全绿视为 18 屏产品验收通过。
+
+
+## 最新返回导航修复候选（2026-11-30，148f1239）
+
+当前源码构建的 Linux/arm64 候选 SHA-256 为 `148f1239f1c17b68cd818f7d5c4d53de5715e4dbc4b3563fe2d74c485248a080`，版本 `idleleo 0.2.0-phase04（Go）`。它基于分支当前提交 `6e1045db0e1be3ed09f6a6d63963f293bece37e3` 的未提交工作树；最终提交后仍需重新构建绑定 HEAD。
+
+修复了分类页层级返回标签与行为不一致，以及 GeoData 状态结果页重复 `0` 返回提示。真实 PTY 输入序列验证了从 GeoData 状态页按 `0` 回到 Components & GeoData，再按 `0` 回到维护页，再按 `0` 回到首页；六语的完整输出和该链路证据位于 `evidence/pty/candidate-20261130-148f1239/`，manifest 将 49 PTY/49 屏幕重建图和候选 SHA 关联。屏幕图为完整 PTY 的终端单元格还原，不是物理终端截图；波斯语 RTL shaping 仍不能据此签收。
+
+本候选 `go test ./... -count=1`、`go vet ./...`、`go test -race ./...`、Python i18n 38 项、catalog 226 条与 workflow safety checks 均已运行通过。完全相同 SHA 的真实 Docker Phase02 使用 Ubuntu 24.04、systemd、Xray 26.11.9、Nginx 1.27 HTTPS/2 与本地 Reality 客户端，42 项通过、0 项失败；包括事务/回滚、安装生命周期、配置矩阵和两个 GeoData 恢复周期。记录见 `evidence/business/update-menu-20261130/menu-return-fix/`。
+
+整体结论仍 **NO_GO**，不是因这些回归失败，而是任务书中的产品门禁未闭合：18 个 screen ID 多项仍仅部分/未覆盖；home-new/legacy/fault/relay、错误/部分/专属取消结果页、多个常用菜单写任务及数据面验证未满足；真实端口链路/失败回滚、六语多尺寸终端、实际 RTL/Windows/SSH 验证及独立视觉签收不足。TRAE 宝独立审查请求 `XRAY-VISUAL-QA-148F1239-20261130` 已在直接会话提交并显示“正在推进中”，不得将先前旧候选 NO_GO 误记为本 SHA 的独立审查，也不得把其待处理状态记为通过。
+
+
+## 最终候选复核与用户列表返回修复（2026-11-30，候选 59d98ee4）
+
+本节 supersede 上文中“148f1239 为最新候选”的状态记录；历史候选记录保留作审计轨迹。最新工作树仍基于分支 HEAD `6e1045db0e1be3ed09f6a6d63963f293bece37e3`，Go Linux/arm64 候选 SHA-256 为 `59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06`，尚未提交。候选构建使用 `golang:1.27.4-bookworm` / Go 1.27.4。
+
+### 本轮已复现并修复
+
+独立 QA 在前一候选 9c94 的 `users-list-en-80x24.pty.log` 中发现列表页有两个 `0` 返回入口。主 Agent 在 `internal/cli/menu.go` 中将用户页改为单一 footer 与普通操作提示，并保留 TTY 下真实按 `0` 返回上层的交互。新增回归先在旧行为失败，修复后定向用例通过；最终候选 PTY 的用户列表只有一个 `0 Back`，新增/移除操作脚本输入 `0` 后也观察到上层提示，退出码为 0。
+
+最终源码运行 `go test ./...`、`go vet ./...`、`go test -race ./internal/cli` 均通过；完整日志为 `evidence/business/update-menu-20261130/final-candidate/go-test-post-user-footer-fix.log`。真实 Docker Phase02 用预构建候选复跑，并在测试前从容器内 `sha256sum /bin/idleleo` 核验与候选 SHA 完全一致；42 passed / 0 failed：Ubuntu 24.04 + systemd、Xray、Nginx HTTPS/2 GeoData origin、实际 Reality 客户端请求、用户事务/回滚、安装生命周期和原生 GeoData 刷新。主日志 `evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-pty-recapture.log`。Phase04 仍有 1 项测试失败；之后真实复跑确定原有 FAIL_OPEN 标注不准确：runner 的短期无域名 fixture 期望 degraded，而现有 Go 契约要求 failed 并持久化告警。没有改变产品行为或测试门槛，证据见 `evidence/business/phase04-repro-59d98ee4.log`。
+
+### 当前证据与覆盖
+
+`evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json` 汇总并哈希绑定 PTY、重建截图、采集脚本、Go 回归和 Phase02 日志；首页矩阵独立 manifest 的 37/37 transcript hash 匹配当前候选 SHA。候选有 15 张 PTY 单元格重建图，不是物理终端截图；目前 renderer 对字形塑形、粗体与 RTL 的证明力不足。PTY 中的测试账户标识使用等字节长度替换，保持 CRLF/ANSI 字节布局；普通日志中的仓库绝对路径已替换为 `<repo-root>`。
+
+18 个 screen ID 当前为 12 个 `PARTIAL`、6 个 `NOT_RUN`、0 个完整 `PASS`。缺少情境首页 `home-new/legacy/fault/relay` 与 `result-error/result-partial`；`home-ascii` 虽有 PTY，但抓取是 80×24，契约要求 40×24。其余页面仍有契约差距：用户同页 A/S/U/R 操作栏缺失；新增/移除结果没有完整校验详情、下一步、失败/回滚或专属取消结果；语言只有 zh 的交互选择页且未验证持久切换；端口仅预览/取消，没有应用后数据面与客户端结果；状态/维护/结果视觉仍未完全对齐五张分层参考。逐屏账本见 `menu-coverage.json`。
+
+### 独立复核与最终门禁
+
+`daily_routes_audit` 只读复核候选 59d：确认 37 项首页矩阵 SHA 匹配、用户列表单一返回提示与按键返回修复、真实 Phase02 42/0；同时确认 ASCII 宽度错误和 18 屏完整验收仍未通过。TRAE 宝已收到 `XRAY-VISUAL-QA-59D98EE4-20261130` 并确认接单，正式只读审查答复尚未返回；接单确认不作为 QA 结论。完整任务标记、路径与当前回复状态见 `agent-handoffs.md`。
+
+因此本候选仅证明导航修复和真实业务回归通过，不能获得 Docker 开发候选的最终验收资格；整体 **NO_GO**，Goal 保持未完成。没有合并主线、打 tag、正式发布或操作生产 VPS。
+
+
+Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身份不明确，`tests/go-parity/phase02/run_phase02_container.sh` 现支持 `IDLELEO_PREBUILT_BIN` 测试参数并在容器内打印二进制 hash 与 version。使用本轮预构建产物复跑的日志为 `evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-exact-binary.log`；启动 E2E 前容器 hash 与 `59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06` 一致，最终 42/42。旧复采日志仍保留作历史记录。
+
+## TRAE 宝针对 59d 精确候选的正式视觉验收（2026-11-30）
+
+任务标记 `XRAY-VISUAL-QA-59D98EE4-20261130` 与 TRAE 宝正式回复的标题及首行完整一致。TRAE 确认用户列表的单一返回项与 GeoData 返回链路；对 18 屏给出 11 部分、7 缺失、0 完整，结论 NO_GO。缺屏为四类情境首页和成功/失败/部分结果页。反馈还指出旧 PTY 集合跨容器、未在每条采集容器中记录 `/bin/idleleo` 哈希，故其精确二进制绑定尚不充分。它对 Phase04 FAIL_OPEN 的定性随后被真实复跑纠正：是 runner fixture/断言与 Go fail-closed 契约冲突；Phase04 测试仍保持 42/1 失败，见证据索引。完整问题和审查范围见 `agent-handoffs.md`。
+
+收到反馈后按 `screens.json` 修正 ASCII 首页为 40×24，真实精确候选捕获无 ANSI 转义；独立容器内 SHA 已在对应 Phase02 日志验证。36 条其他矩阵 PTY 未重采，且没有采集容器内 SHA 证明，当前账本如实保留此限制。新 ASCII 证据仅修正尺寸覆盖，不关闭信息层级和视觉符合性。18 屏状态与 TRAE 合同审查统一为 11 PARTIAL / 7 NOT_RUN / 0 FULL；整体仍 **NO_GO**。
+
+## 终端产品化收口（2026-11-30，候选 52b8badd）
+
+本节 supersede 上文中“最新候选 59d98ee4”和“148f1239 为最新候选”的状态记录；历史候选与失败记录保留作审计轨迹。
+
+### 本轮源码变更（工作树 → 本地提交）
+
+- 首页情境分流（`internal/cli/menu.go`）：未安装首页改为 I/R/M/D 主行动并保留稳定 1–7 导航；I/R 明确阻断为“此菜单不提供交互式安装”，指向受控 `idleleo xray install`，不实现第二套安装器。中转角色首页显示 Nginx 状态、中转对外端口（未知即 Unknown）、用户管理标“（不适用）”，并拒绝进入分类 2。已安装且 Xray 服务已知 `failed/inactive` 时显示一条建议与 D 运行诊断；未知状态不渲染成故障。
+- 用户页（`internal/cli/menu.go`）：对象列表与 A/S/R 任务栏同屏，保留单一 `0 返回`；数字选择对象，`S` 仅在显式请求时显示所选用户连接信息，`R`/`A` 复用既有事务与默认取消。
+- 结果页与取消页（`internal/cli/menu.go`）：成功结果分离“配置/事务已提交”与“客户端连接未验证”，附下一步与返回；取消页增加“未执行变更”说明。
+- 语言页（`internal/cli/menu.go`）：六语本族名 + 单一 `✓ 当前` 标记；显式 `--lang` 时保持会话级修改。
+- 提示符样式（`internal/cli/menu_terminal.go`）：页面级 prompt 与实时 prompt 统一为同一输入卡片样式。
+- 词条（`internal/i18n/catalog.json`、`i18n/go/catalog_keys.json`）：新增 25 条六语词条，catalog 共 252 条，manifest 同步排序。
+
+### 验证（真实执行）
+
+- `go vet -mod=vendor ./...`、`go test -mod=vendor -count=1 ./...`、`go test -race -mod=vendor -count=1 ./internal/cli` 全部通过；Python i18n 40 项通过。日志在 `evidence/business/terminal-final-20261130/`。
+- 候选 Linux/arm64 SHA-256 `52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83`，容器内 `idleleo 0.2.0-phase04（Go）`，Go 1.27.4。
+- 真实 PTY（`xterm-256color`，40/80×24）采集 6 段：未安装首页与安装指引、40 列未安装首页、中转首页与分类 2 阻断、语言页 ✓ 当前、已安装健康首页、用户页 A/S/R 与对象选择。原始 ANSI 在 `evidence/pty/candidate-20261130-52b8badd/`，manifest 绑定候选 SHA 与文件哈希。
+
+### 18 屏与结论
+
+18 屏现为 13 PARTIAL / 5 NOT_RUN / 0 FULL。仍缺：`home-legacy` 真实旧版 fixture；`home-fault` 真实故障服务 PTY；`result-ok/error/partial` 契约结果页端到端证据；用户页 U（修改凭据）入口与多入站矩阵；语言持久化重启验证与六语全矩阵；公有端口 apply 后的代理/客户端数据面与失败回滚；Phase04 证书 fixture 失败仍按原样保留。RTL/Windows/手机 SSH/独立 VM/公网 ACME/生产 VPS 未实测。
+
+因此整体仍 **NO_GO**：本轮关闭了首次安装/中转情境首页、用户任务栏、结果语义与语言页标记的源码与真实 PTY 缺口，但不足以将 18 屏产品账本或正式发布资格判为通过。未合并主线、未打 tag、未发布、未操作生产 VPS。

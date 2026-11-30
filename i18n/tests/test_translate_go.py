@@ -15,6 +15,115 @@ from translation_backend import TranslationError
 
 
 class GoCatalogGeneratorTest(unittest.TestCase):
+    def test_update_menu_catalog_keys_are_manifested(self):
+        expected = {
+            "menu.action.updateStatus",
+            "menu.action.updateApply",
+            "menu.update.status.notConfigured",
+            "menu.update.status.configured",
+            "menu.update.status.summary",
+            "menu.update.status.nextStep",
+            "menu.update.check.summary",
+            "menu.update.check.verified",
+            "menu.update.check.available",
+            "menu.update.check.upToDate",
+            "menu.update.check.noVersion",
+            "menu.update.apply.confirm",
+            "menu.update.apply.result",
+            "menu.update.apply.applied",
+            "menu.update.apply.upToDate",
+            "menu.update.apply.cancelled",
+            "menu.update.apply.rollback",
+            "menu.update.apply.recovery",
+            "menu.update.error",
+        }
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        with open(translate_go.KEY_MANIFEST, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        self.assertTrue(expected.issubset(catalog["messages"]))
+        self.assertTrue(expected.issubset(set(manifest["keys"])))
+        self.assertEqual(
+            catalog["messages"]["menu.update.status.nextStep"]["source"],
+            "Next: run Check for updates to query the configured release.",
+        )
+
+    def test_maintenance_group_labels_are_manifested_and_unreviewed(self):
+        expected = {
+            "menu.group.updates": "Updates",
+            "menu.group.componentsGeoData": "Components & GeoData",
+            "menu.group.backupRestore": "Backup & restore",
+            "menu.group.migrationRepair": "Migration & repair",
+            "menu.group.uninstall": "Uninstall",
+        }
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        with open(translate_go.KEY_MANIFEST, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        self.assertTrue(set(expected).issubset(set(manifest["keys"])))
+        for key, source in expected.items():
+            entry = catalog["messages"][key]
+            self.assertEqual(entry["source"], source)
+            self.assertEqual(set(entry["translations"]), set(translate_go.LANGUAGES))
+            self.assertEqual(entry["reviewStatus"], "unreviewed")
+            self.assertEqual(
+                entry["sourceHash"],
+                translate_go.source_digest(entry["source"], entry["context"]),
+            )
+
+    def test_geodata_schedule_status_copy_is_manifested_and_unreviewed(self):
+        expected = {
+            "menu.action.geodataScheduleStatus": "View maintenance schedule status",
+            "menu.geodata.schedule.notInstalled": "The maintenance timer is not installed; no change was made.",
+            "menu.geodata.schedule.noRefresh": "This schedule does not include a GeoData refresh job.",
+            "menu.geodata.schedule.configured": "GeoData refresh is included in the maintenance schedule. No immediate refresh was run.",
+        }
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        with open(translate_go.KEY_MANIFEST, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        self.assertTrue(set(expected).issubset(set(manifest["keys"])))
+        for key, source in expected.items():
+            entry = catalog["messages"][key]
+            self.assertEqual(entry["source"], source)
+            self.assertEqual(set(entry["translations"]), set(translate_go.LANGUAGES))
+            self.assertEqual(entry["reviewStatus"], "unreviewed")
+            self.assertEqual(
+                entry["sourceHash"],
+                translate_go.source_digest(entry["source"], entry["context"]),
+            )
+
+    def test_remove_user_impact_copy_is_manifested_and_unreviewed(self):
+        key = "menu.confirm.removeUser.impact"
+        source = (
+            "Other users and shared short IDs stay unchanged; effects on existing "
+            "connection sessions depend on how removal is applied."
+        )
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        with open(translate_go.KEY_MANIFEST, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        self.assertIn(key, manifest["keys"])
+        entry = catalog["messages"][key]
+        self.assertEqual(entry["source"], source)
+        self.assertEqual(set(entry["translations"]), set(translate_go.LANGUAGES))
+        self.assertEqual(entry["reviewStatus"], "unreviewed")
+        self.assertEqual(
+            entry["sourceHash"],
+            translate_go.source_digest(entry["source"], entry["context"]),
+        )
+
+    def test_email_prompt_is_administrator_facing_and_manifested(self):
+        key = "menu.prompt.email"
+        catalog = translate_go.load_catalog(translate_go.CATALOG)
+        with open(translate_go.KEY_MANIFEST, encoding="utf-8") as stream:
+            manifest = json.load(stream)
+        self.assertIn(key, manifest["keys"])
+        entry = catalog["messages"][key]
+        self.assertEqual(entry["source"], "Email address")
+        self.assertEqual(set(entry["translations"]), set(translate_go.LANGUAGES))
+        self.assertEqual(entry["reviewStatus"], "unreviewed")
+        self.assertEqual(
+            entry["sourceHash"],
+            translate_go.source_digest(entry["source"], entry["context"]),
+        )
+
     def base_doc(self):
         source = "Idleleo uses Xray."
         return {
@@ -136,6 +245,92 @@ class GoCatalogGeneratorTest(unittest.TestCase):
         with patch.object(translate_go, "translate", side_effect=AssertionError("cache miss")):
             translate_go.process(second, cache_dir=cache_dir)
         self.assertEqual(set(second["messages"]["test.message"]["translations"]), set(translate_go.LANGUAGES))
+
+    def test_cli_incremental_new_and_changed_entries_are_stable_on_second_run(self):
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        cache_dir = os.path.join(folder, "cache")
+        doc = self.base_doc()
+        changed = doc["messages"]["test.message"]
+        changed["source"] = "Idleleo Xray updated status"
+        changed["translations"] = {"en": changed["source"]}
+        changed["sourceHash"] = translate_go.source_digest("Idleleo Xray old status", changed["context"])
+        changed["reviewStatus"] = "owner-accepted"
+        new_source = "Idleleo Xray apply update"
+        doc["messages"]["test.new-message"] = {
+            "source": new_source,
+            "context": "new test message",
+            "translations": {"en": new_source},
+            "sourceHash": translate_go.source_digest(new_source, "new test message"),
+            "reviewStatus": "unreviewed",
+        }
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            json.dump(doc, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump(
+                {"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message", "test.new-message"]},
+                stream,
+            )
+
+        def provider(text, lang, **kwargs):
+            return f"Idleleo Xray status {lang}"
+
+        original_process = translate_go.process
+
+        def process_with_fixture_cache(catalog, **options):
+            options.setdefault("cache_dir", cache_dir)
+            return original_process(catalog, **options)
+
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path), \
+             patch.object(translate_go, "process", side_effect=process_with_fixture_cache), \
+             patch.object(translate_go, "translate", side_effect=provider) as mocked:
+            self.assertEqual(translate_go.main(["--catalog", catalog_path, "--refresh-unreviewed"]), 0)
+            self.assertEqual(mocked.call_count, 10)
+            with open(catalog_path, "rb") as stream:
+                first_run = stream.read()
+            written = translate_go.load_catalog(catalog_path)
+            self.assertEqual(written["messages"]["test.message"]["reviewStatus"], "unreviewed")
+            self.assertTrue(all(
+                set(entry["translations"]) == set(translate_go.LANGUAGES)
+                for entry in written["messages"].values()
+            ))
+
+            mocked.reset_mock()
+            self.assertEqual(translate_go.main(["--catalog", catalog_path, "--refresh-unreviewed"]), 0)
+            self.assertEqual(mocked.call_count, 0)
+            with open(catalog_path, "rb") as stream:
+                self.assertEqual(stream.read(), first_run)
+
+    def test_incremental_cli_provider_failure_preserves_catalog_and_cache(self):
+        folder = tempfile.mkdtemp()
+        catalog_path = os.path.join(folder, "catalog.json")
+        manifest_path = os.path.join(folder, "keys.json")
+        cache_dir = os.path.join(folder, "cache")
+        doc = self.base_doc()
+        doc["messages"]["test.message"]["translations"] = {"en": doc["messages"]["test.message"]["source"]}
+        with open(catalog_path, "w", encoding="utf-8") as stream:
+            json.dump(doc, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        with open(manifest_path, "w", encoding="utf-8") as stream:
+            json.dump({"schemaVersion": 1, "sourceLanguage": "en", "keys": ["test.message"]}, stream)
+        with open(catalog_path, "rb") as stream:
+            before = stream.read()
+
+        def provider(text, lang, **kwargs):
+            if lang == "ru":
+                raise TranslationError("simulated provider failure")
+            return "Idleleo Xray status " + lang
+
+        with patch.object(translate_go, "KEY_MANIFEST", manifest_path), \
+             patch.object(translate_go, "CACHE_DIR", cache_dir), \
+             patch.object(translate_go, "translate", side_effect=provider):
+            self.assertEqual(translate_go.main(["--catalog", catalog_path, "--refresh-unreviewed"]), 1)
+
+        with open(catalog_path, "rb") as stream:
+            self.assertEqual(stream.read(), before)
+        self.assertFalse(os.path.exists(cache_dir))
 
     def test_human_override_precedes_cache_and_provider(self):
         folder = tempfile.mkdtemp()

@@ -53,6 +53,25 @@ func TestRenderMenuPagePreservesStructureAndWrapsOnlyDescriptions(t *testing.T) 
 	}
 }
 
+func TestRenderMenuPageClearsInteractiveScreenButNotCapturedOutput(t *testing.T) {
+	page := menuPage{Title: "Maintenance", Prompt: "Choose > "}
+	var interactive bytes.Buffer
+	renderMenuPage(&interactive, menuTerminalCaps{Columns: 80, Rows: 24, TTY: true, ScreenControl: true}, page)
+	if !strings.HasPrefix(interactive.String(), "\x1b[2J\x1b[H") {
+		t.Fatalf("interactive page did not clear and home the terminal: %q", interactive.String())
+	}
+	var plain bytes.Buffer
+	renderMenuPage(&plain, menuTerminalCaps{Columns: 80, Rows: 24}, page)
+	if strings.Contains(plain.String(), "\x1b[2J") || !strings.HasPrefix(plain.String(), "Maintenance") {
+		t.Fatalf("non-interactive output changed: %q", plain.String())
+	}
+	var dumb bytes.Buffer
+	renderMenuPage(&dumb, menuTerminalCaps{Columns: 80, Rows: 24, TTY: true}, page)
+	if strings.Contains(dumb.String(), "\x1b[2J") {
+		t.Fatalf("terminal without screen-control capability was cleared: %q", dumb.String())
+	}
+}
+
 func TestRenderMenuPageWidthsAndScrollNotice(t *testing.T) {
 	description := "  " + strings.Repeat("wide ", 30)
 	rowsByWidth := map[int]int{}
@@ -166,6 +185,87 @@ func TestMenuCardsUseLocalBackgroundAndWideDividersStayBounded(t *testing.T) {
 	}
 	if strings.Contains(text, strings.Repeat("─", 81)) {
 		t.Fatalf("wide separator exceeded 80 columns: %q", text)
+	}
+}
+
+func TestAdjacentStatusCardsShareOneLocalPanelWidth(t *testing.T) {
+	page := menuPage{Summary: []menuRow{
+		{Text: "State: installed", Tone: menuToneSuccess, Card: true},
+		{Text: "Xray: active", Tone: menuToneSuccess, Card: true},
+		{Text: "Nginx: running", Tone: menuToneSuccess, Card: true},
+	}}
+	var out bytes.Buffer
+	renderMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, page)
+	var widths []int
+	for _, segment := range strings.Split(out.String(), "\x1b[0m") {
+		segment = strings.TrimLeft(segment, "\n")
+		if !strings.HasPrefix(segment, "\x1b[48;5;238;") {
+			continue
+		}
+		_, body, ok := strings.Cut(segment, "m")
+		if !ok {
+			t.Fatalf("malformed card ANSI segment: %q", segment)
+		}
+		widths = append(widths, displayColumns(body))
+	}
+	if len(widths) != 3 {
+		t.Fatalf("got %d card rows, want 3: %q", len(widths), out.String())
+	}
+	for _, width := range widths[1:] {
+		if width != widths[0] {
+			t.Fatalf("status card edges are uneven: row widths %v", widths)
+		}
+	}
+	if widths[0] >= 80 {
+		t.Fatalf("status panel filled the whole terminal: width=%d", widths[0])
+	}
+}
+
+func TestWrappedCardRowsReservePaddingWithinTerminalWidth(t *testing.T) {
+	page := menuPage{Summary: []menuRow{{
+		Text: "This changes the client-facing entry port; it is separate from the Xray inbound port.",
+		Tone: menuToneMuted, Wrap: true, Card: true,
+	}}}
+	for _, width := range []int{40, 80, 120} {
+		t.Run(strconv.Itoa(width), func(t *testing.T) {
+			for i, row := range pageRows(page, width, false) {
+				if row.Text == "" {
+					continue
+				}
+				if got := displayColumns(row.Text) + 4; got > width {
+					t.Fatalf("card row %d plus four columns of padding is %d columns at width %d: %q", i, got, width, row.Text)
+				}
+			}
+		})
+	}
+}
+
+func TestMenuActionsUseRegularWeightAccent(t *testing.T) {
+	var out bytes.Buffer
+	page := menuPage{Sections: []menuSection{{Rows: []menuRow{
+		{Text: "1  Nodes", Tone: menuToneAction},
+		{Text: "D  Doctor", Tone: menuToneAction},
+	}}}}
+	renderMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, page)
+	text := out.String()
+	for _, want := range []string{
+		"\x1b[48;5;238;36m 1 \x1b[0m  \x1b[36mNodes\x1b[0m",
+		"\x1b[48;5;238;36m D \x1b[0m  \x1b[36mDoctor\x1b[0m",
+	} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("number/letter key badge missing %q in %q", want, text)
+		}
+	}
+	if strings.Contains(text, "\x1b[1m") {
+		t.Fatalf("ordinary menu action is bold, weakening hierarchy: %q", text)
+	}
+	for _, caps := range []menuTerminalCaps{{Columns: 80, Rows: 24}, {Columns: 80, Rows: 24, ASCII: true}} {
+		var plain bytes.Buffer
+		renderMenuPage(&plain, caps, page)
+		plainText := plain.String()
+		if strings.Contains(plainText, "\x1b[") || !strings.Contains(plainText, "1  Nodes") || !strings.Contains(plainText, "D  Doctor") {
+			t.Fatalf("plain/ASCII mode changed action text or emitted ANSI: %q", plainText)
+		}
 	}
 }
 

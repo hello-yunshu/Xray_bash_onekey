@@ -28,14 +28,15 @@ const (
 
 // menuTerminalCaps is a snapshot of the terminal at the start of one menu
 // session. Width is capped for layout; Rows is used only to announce scroll
-// requirements. Rendering never clears the user's terminal or switches to an
-// alternate screen.
+// requirements. Interactive capable terminals are cleared before each new
+// page; output and non-interactive streams remain append-only.
 type menuTerminalCaps struct {
-	Columns int
-	Rows    int
-	TTY     bool
-	Color   bool
-	ASCII   bool
+	Columns       int
+	Rows          int
+	TTY           bool
+	Color         bool
+	ASCII         bool
+	ScreenControl bool
 }
 
 // menuRow is a single semantic row. Wrap should be true only for explanatory
@@ -101,6 +102,7 @@ func detectMenuTerminalCaps(in io.Reader, out io.Writer) menuTerminalCaps {
 	term := strings.TrimSpace(os.Getenv("TERM"))
 	_, noColor := os.LookupEnv("NO_COLOR")
 	caps.Color = term != "" && term != "dumb" && !noColor
+	caps.ScreenControl = term != "" && term != "dumb"
 	caps.ASCII = os.Getenv("IDLELEO_ASCII") == "1"
 	return caps
 }
@@ -125,9 +127,9 @@ func hasTerminalWindow(file *os.File) bool {
 	return err == nil && winsize.Col > 0 && winsize.Row > 0
 }
 
-// renderMenuPage writes a bounded, append-only page. Only rows explicitly
-// marked Wrap are soft-wrapped; other strings are emitted byte-for-byte apart
-// from terminal-control filtering and optional decorative ASCII substitutions.
+// renderMenuPage writes a bounded page. Only rows explicitly marked Wrap are
+// soft-wrapped; other strings are emitted byte-for-byte apart from
+// terminal-control filtering and optional decorative ASCII substitutions.
 func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRenderInfo {
 	if caps.Columns < 20 {
 		caps.Columns = 80
@@ -138,6 +140,11 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 	if caps.Rows < 1 {
 		caps.Rows = 24
 	}
+	if caps.TTY && caps.ScreenControl {
+		if _, err := io.WriteString(out, "\x1b[2J\x1b[H"); err != nil {
+			return menuRenderInfo{}
+		}
+	}
 	rows := pageRows(page, caps.Columns, false)
 	info := menuRenderInfo{RowsWritten: len(rows)}
 	info.NeedsScroll = len(rows) > caps.Rows
@@ -145,18 +152,21 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 		rows = pageRows(page, caps.Columns, true)
 		info.RowsWritten = len(rows)
 	}
-	for _, row := range rows {
-		text := row.Text
-		if caps.ASCII {
-			if row.ASCIIText != "" {
-				text = row.ASCIIText
-			}
-			text = strings.ReplaceAll(text, "─", "-")
-		}
-		text = sanitizeMenuText(text)
+	for i, row := range rows {
+		text := menuRowDisplayText(row.menuRow, caps)
 		if caps.Color {
 			if row.Card || row.Tone == menuToneShortcut || row.Tone == menuToneInput {
-				text = styleMenuCard(row.Tone, text, caps.Columns)
+				cardWidth := min(caps.Columns, displayColumns(text)+4)
+				if row.Card {
+					start := i
+					for start > 0 && rows[start-1].Card {
+						start--
+					}
+					cardWidth = menuCardRunWidth(rows, start, caps)
+				}
+				text = styleMenuCard(row.Tone, text, cardWidth)
+			} else if row.Tone == menuToneAction {
+				text = styleMenuAction(text)
 			} else if row.Tone != menuToneNormal {
 				text = styleMenuRow(row.Tone, text)
 			}
@@ -166,6 +176,28 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 		}
 	}
 	return info
+}
+
+func menuRowDisplayText(row menuRow, caps menuTerminalCaps) string {
+	text := row.Text
+	if caps.ASCII {
+		if row.ASCIIText != "" {
+			text = row.ASCIIText
+		}
+		text = strings.ReplaceAll(text, "─", "-")
+	}
+	return sanitizeMenuText(text)
+}
+
+// menuCardRunWidth gives adjacent status/result rows one shared local panel
+// width. This preserves the layered-card hierarchy without painting a full
+// terminal row or leaving each line with a visibly different right edge.
+func menuCardRunWidth(rows []renderedMenuRow, start int, caps menuTerminalCaps) int {
+	contentWidth := 0
+	for i := start; i < len(rows) && rows[i].Card; i++ {
+		contentWidth = max(contentWidth, displayColumns(menuRowDisplayText(rows[i].menuRow, caps)))
+	}
+	return min(caps.Columns, contentWidth+4)
 }
 
 type renderedMenuRow struct {
@@ -181,7 +213,14 @@ func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow 
 		}
 		text := sanitizeMenuText(row.Text)
 		if row.Wrap {
-			for _, part := range wrapMenuDescription(text, width) {
+			wrapWidth := width
+			if row.Card {
+				// Card styling adds two columns on each side at render time.
+				// Reserve that space before wrapping so the padded line stays
+				// inside the terminal instead of wrapping at its right edge.
+				wrapWidth = max(1, width-4)
+			}
+			for _, part := range wrapMenuDescription(text, wrapWidth) {
 				rows = append(rows, renderedMenuRow{menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
 			}
 			return
@@ -251,7 +290,9 @@ func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow 
 		if len(rows) > 0 && rows[len(rows)-1].Text != "" {
 			rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
 		}
-		add(menuRow{Text: page.Prompt, Tone: menuToneAction})
+		// Page-level prompts share the same input card treatment as the live
+		// prompt written by writeMenuPrompt, so every page reads consistently.
+		add(menuRow{Text: page.Prompt, Tone: menuToneInput})
 	}
 	return rows
 }
@@ -328,7 +369,8 @@ func styleMenuRow(tone menuTone, text string) string {
 	case menuToneTitle:
 		code = "1;36"
 	case menuToneAction:
-		code = "1"
+		// Keep navigation easy to scan without making every menu item bold.
+		code = "36"
 	case menuToneMuted:
 		code = "2"
 	case menuToneSuccess:
@@ -343,6 +385,40 @@ func styleMenuRow(tone menuTone, text string) string {
 		code = "1"
 	}
 	return "\x1b[" + code + "m" + text + "\x1b[0m"
+}
+
+// styleMenuAction accents only a one-character navigation key. The key and
+// label remain the same text; ANSI styling adds a compact visual badge when
+// color is available.
+func styleMenuAction(text string) string {
+	if labelStart := menuActionLabelStart(text); labelStart > 0 {
+		key := text[:1]
+		separator := text[1:labelStart]
+		label := text[labelStart:]
+		return "\x1b[48;5;238;36m " + key + " \x1b[0m" + separator + "\x1b[36m" + label + "\x1b[0m"
+	}
+	return styleMenuRow(menuToneAction, text)
+}
+
+func menuActionLabelStart(text string) int {
+	if len(text) < 3 || !isMenuActionKey(text[0]) {
+		return 0
+	}
+	if text[1] != ' ' && text[1] != '\t' {
+		return 0
+	}
+	end := 1
+	for end < len(text) && (text[end] == ' ' || text[end] == '\t') {
+		end++
+	}
+	if end == len(text) {
+		return 0
+	}
+	return end
+}
+
+func isMenuActionKey(value byte) bool {
+	return value >= '0' && value <= '9' || value >= 'A' && value <= 'Z' || value >= 'a' && value <= 'z'
 }
 
 func styleMenuCard(tone menuTone, text string, width int) string {
@@ -361,7 +437,7 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 	}
 	const sidePadding = 2
 	text = strings.Repeat(" ", sidePadding) + text
-	cardWidth := min(width, displayColumns(text)+sidePadding)
+	cardWidth := width
 	if pad := cardWidth - displayColumns(text); pad > 0 {
 		text += strings.Repeat(" ", pad)
 	}

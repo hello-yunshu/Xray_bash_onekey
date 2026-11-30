@@ -15,6 +15,7 @@ XRAY_BIN=$(ensure_xray_bin "$ARCH")
 IMAGE="${IDLELEO_PHASE02_IMAGE:-idleleo-phase02-test:24.04}"
 NGINX_IMAGE="${IDLELEO_NGINX_IMAGE:-nginx:1.27}"
 BIN_OUT="${IDLELEO_BIN_OUT:-/tmp/idleleo-linux}"
+PREBUILT_BIN="${IDLELEO_PREBUILT_BIN:-}"
 NAME="idleleo-phase02-e2e-$$"
 ORIGIN="idleleo-phase02-origin-$$"
 NET="idleleo-phase02-net-$$"
@@ -33,11 +34,20 @@ echo "xray-bin: $XRAY_BIN arch=$ARCH sha256=$(host_sha256 "$XRAY_BIN")"
 
 echo "== building linux/$ARCH idleleo =="
 mkdir -p "$(dirname "$BIN_OUT")"
-if [[ -d "$BIN_OUT" ]]; then
-    echo "binary output path is a directory: $BIN_OUT" >&2
-    exit 2
+if [[ -n "$PREBUILT_BIN" ]]; then
+    [[ -f "$PREBUILT_BIN" && -x "$PREBUILT_BIN" ]] || {
+        echo "prebuilt idleleo is missing or not executable: $PREBUILT_BIN" >&2
+        exit 2
+    }
+    BIN_OUT="$PREBUILT_BIN"
+    echo "using prebuilt idleleo: sha256=$(host_sha256 "$BIN_OUT")"
+else
+    if [[ -d "$BIN_OUT" ]]; then
+        echo "binary output path is a directory: $BIN_OUT" >&2
+        exit 2
+    fi
+    (cd "$ROOT" && GOOS=linux GOARCH="$ARCH" "$GO" build -o "$BIN_OUT" ./cmd/idleleo)
 fi
-(cd "$ROOT" && GOOS=linux GOARCH="$ARCH" "$GO" build -o "$BIN_OUT" ./cmd/idleleo)
 
 cleanup() {
     docker rm -f "$NAME" "$ORIGIN" >/dev/null 2>&1 || true
@@ -113,6 +123,8 @@ if [[ "$state" != "running" && "$state" != "degraded" ]]; then
     docker logs "$NAME" | tail -20 >&2
     exit 1
 fi
+echo "container idleleo: $(docker exec "$NAME" sha256sum /bin/idleleo)"
+echo "container idleleo version: $(docker exec "$NAME" /bin/idleleo version 2>&1 | head -1)"
 
 echo "== running Phase 02 E2E =="
 set +e

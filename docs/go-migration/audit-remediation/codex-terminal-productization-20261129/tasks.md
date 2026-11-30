@@ -5,7 +5,7 @@
 | ID | 范围 | 本轮状态 | 证据 / 未完成项 |
 |---|---|---|---|
 | UX01 | 首页与层级 | 部分通过 | 36 份真实首页 PTY；局部卡片和紧凑摘要已改善。最新 QA 确认120列 divider 已限制为80显示列；整体状态块/底栏与设计参考仍有差距，未完成视觉签收。 |
-| UX02 | 页面、返回与结果留存 | 部分通过 | 用户增删现在保留 `COMMITTED`/失败状态与目标，并等待显式 `0` 返回；真实 PTY 证据为 `user-add-confirm-en-80x24.pty.log` 和 `user-remove-confirm-en-80x24.pty.log`。其他任务仍为追加式输出，缺完整结果/下一步与路由状态。 |
+| UX02 | 页面、返回与结果留存 | 部分通过 | 用户增删现在保留 `COMMITTED`/失败状态与目标，并等待显式 `0` 返回。最新候选另有 GeoData 状态→Components→维护→首页真实按键 PTY 返回链；仍缺其他任务完整结果/下一步与路由状态。 |
 | UX03 | 安装/旧版/故障/relay 情境 | 未通过 | 只验证安装态 Node + Xray active；未安装、legacy、fault、relay、证书临期、事务残留缺新候选真实 PTY 页面/fixture。 |
 | UX04 | 常用任务可达性 | 部分通过 | 当前七类主导航保留；真实用户与公有入口端口任务可达。安装、迁移激活、relay、服务动作、UUID 轮换等适用任务仍有缺口或无可安全采用的向导契约。 |
 | UX05 | 普通用户输入 | 部分通过 | 新增用户自动 UUID，不再收集 UUID/validator 路径；删除按真实用户选择并显示目标、入站和影响。Email label 仍为自由输入；其他维护/恢复仍可能要求底层参数。 |
@@ -16,7 +16,7 @@
 | UX10 | 结果、错误和敏感数据 | 部分通过 | 用户事务结果明确显示事务状态、目标和显式返回；端口 `COMMITTED` 明确表示未验证客户端连通性且不显示 URI。完整校验细节、可执行下一步、失败/部分/待恢复专页仍未证实。 |
 | UX11 | 六语与 Actions | 部分通过 | 198 条 catalog、33 项 Python i18n tests、workflow 安全检查、六语首页 PTY。人类结果/诊断完整消息覆盖和 issue-driven 增量生成的真实受控 Actions 证据未全。 |
 | UX12 | 终端布局与降级 | 部分通过 | 6×3×2 首页宽高 PTY、`NO_COLOR`、`TERM=dumb`、ASCII 40 列；仅有 ANSI/光标解析的屏幕重建。RTL shaping、Windows、手机 SSH 未测；色彩使用 ANSI 256 色区域背景。 |
-| UX13 | 独立菜单产品验收 | 未通过 | Independent QA 整体仍判 NO_GO；最新 divider 单点复核通过，其他视觉和屏幕缺口仍开放。即使视觉局部差异关闭，缺少屏幕/任务证据仍不能 GO。 |
+| UX13 | 独立菜单产品验收 | 未通过 | 独立审计对 148f1239 确认导航返回链通过，但总体仍判 NO_GO；PNG 与 PTY 有偏差、只跑 80×24，18 屏多项缺失。即使视觉局部差异关闭，缺少屏幕/任务证据仍不能 GO。 |
 
 ## 屏幕 ID 状态
 
@@ -25,3 +25,39 @@
 ## Bash 比较和旧证据复用
 
 本轮真实 Docker E2E 仅用 Go 产品二进制；此前冻结 Bash v3.3.6 是参考版本，但没有足够的新证据支持逐任务、同环境的人类可用性对照，所以不声称 Go 已证明优于 Bash。本轮复用历史 OPS 安全证据前未重写其分类；Phase 02 重新以真实 Docker/Xray/Nginx/systemd 验证。Phase 04 的已知失败保持打开。
+
+
+## 最新候选 59d98ee4（2026-11-30）
+
+- [x] 独立复现用户列表重复 `0` 返回提示，添加回归断言，修复并实际 PTY 验证单一 `0 Back` 和输入返回。
+- [x] 最终源码 `go test ./...`、`go vet ./...`、`go test -race ./internal/cli`。
+- [x] 相同 Go 二进制 SHA 完成真实 Docker Phase02：42 passed / 0 failed（真实 Xray、Nginx HTTPS/2、systemd、Reality 客户端）。
+- [x] 37 项首页矩阵 transcript 的 SHA 与 59d 候选匹配；15 张 PTY 重建图与证据索引归档。
+- [x] 独立路线 QA 已复核返回修复，并确认缺口仍在。
+- [ ] 18 屏产品验收：当前 12 PARTIAL、6 NOT_RUN、0 PASS；保留 NO_GO。
+- [ ] 修正并采集 `home-ascii` 40×24；当前只有 80×24。
+- [ ] 补足情境首页、完整结果页、菜单任务路由/用户同页操作及六语交互验收。
+- [ ] 端口变更应用后的真实客户端数据面与失败回滚证据。
+- [ ] TRAE 宝独立正式审查：请求 `XRAY-VISUAL-QA-59D98EE4-20261130` 已接单；须等答复首行/内容匹配该标记，不能把接单状态记作结果。
+- [ ] Phase04 fixture/断言契约不一致（复跑 42/1；维持 Go fail-closed 产品语义，不将测试失败伪装为通过）。
+- [ ] 完成剩余符合契约的工作、在开发分支提交并推送；不得合并主线/tag/release/VPS。
+
+## 2026-11-30 TRAE 宝反馈后的状态
+
+- 已取得并按完整唯一标记 `XRAY-VISUAL-QA-59D98EE4-20261130` 记录针对 59d 精确二进制的正式 QA 答复；结论 NO_GO。
+- 已重跑精确二进制 Docker Phase02，42 passed / 0 failed；同一 hold 容器捕获 ASCII en 40×24 PTY，无 ANSI 控制序列。
+- 已修正 18 屏账本对成功结果页的过度乐观分类，并标明矩阵中 36 条记录缺少容器内 hash 绑定；当前覆盖 11 PARTIAL / 7 NOT_RUN / 0 FULL。
+- 未完成：四类状态首页、结构化成功/错误/部分结果页、同屏用户操作栏、完整端口/数据面成功与回滚、六语交互和持久切换证明、Phase04 fixture/断言预期冲突（42/1，待处理）、最终提交后二进制重建及完整产物绑定。总体验收 **NO_GO**。
+
+## 2026-11-30 终端收口轮（候选 52b8badd）
+
+- [x] 未安装首页增加 I/R/M/D 主行动（I/R 明确阻断并指向受控 CLI），保留 1–7 导航；真实 PTY 见 `evidence/pty/candidate-20261130-52b8badd/`。
+- [x] 中转首页显示角色/端口/不适用说明，分类 2 标（不适用）并拒绝进入。
+- [x] 服务异常建议：已知 Xray failed/inactive 才显示建议 + D；单测覆盖，未采故障服务 PTY。
+- [x] 用户页同屏对象列表 + A/S/R 任务栏、单一 0 返回、编号选择与 S 显式连接信息；U 仍未实现。
+- [x] 结果页区分“已提交”与“客户端未验证”，取消页说明“未执行变更”；未用新二进制重采结果 PTY。
+- [x] 语言页六语本族名 + 单一 ✓ 当前；持久化重启切换未验证。
+- [x] 新增 25 条六语词条（catalog 252），manifest 同步。
+- [x] go vet / go test ./... / go test -race ./internal/cli / Python i18n 40 项全部通过；候选 SHA `52b8badd…`；日志 `evidence/business/terminal-final-20261130/`。
+- [ ] 18 屏：13 PARTIAL / 5 NOT_RUN / 0 FULL；仍 NO_GO。
+- [ ] 待办：home-legacy 旧版 fixture、home-fault 真实故障 PTY、result-ok/error/partial 端到端、用户 U、语言持久化与六语矩阵、端口应用后数据面/回滚、Phase04 fixture 预期冲突、最终提交后重建与 CI 绑定。

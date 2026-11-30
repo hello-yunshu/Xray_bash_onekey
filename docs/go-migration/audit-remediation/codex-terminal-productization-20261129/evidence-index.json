@@ -6,11 +6,12 @@
   "baselineHead": "05293fdf27f861117dc5a31e15826954664386ee",
   "candidate": {
     "platform": "linux/arm64",
-    "sha256": "e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b",
-    "artifactPathLocalOnly": "/tmp/xray-terminal-productization-20261129/phase02/idleleo-final",
+    "sha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
+    "artifactPathLocalOnly": "<candidate-workspace>/idleleo",
     "artifactCommitted": false,
-    "buildCommand": "GOOS=linux GOARCH=arm64 go build -o /tmp/xray-terminal-productization-20261129/phase02/idleleo-final ./cmd/idleleo",
-    "toolchain": "golang:1.27.4-bookworm"
+    "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
+    "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
+    "sourceIdentity": "dirty worktree based on 6e1045db0e1be3ed09f6a6d63963f293bece37e3; rebuild from final commit required"
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -20,7 +21,16 @@
   "visualEvidence": {
     "contactSheet": "evidence/pty/candidate/representative-contact-sheet.png",
     "contactSheetSha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2",
-    "independentQa": "Overall NO_GO; 120-column divider correction PASS; remaining product and evidence gaps remain open."
+    "independentQa": "Codex daily_routes_audit reviewed exact 59d candidate and confirmed matrix hashes, one users-list Back and actual return flow, Phase02 42/0; it found ASCII width mismatch and overall NO_GO. TRAE Bao request XRAY-VISUAL-QA-59D98EE4-20261130 is accepted/in progress; formal response pending and not counted as sign-off.",
+    "latestCandidate": {
+      "sha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
+      "ptyEvidence": "evidence/pty/candidate-20261130-59d98ee4/",
+      "screenshots": "evidence/screenshots/candidate-20261130-59d98ee4/",
+      "manifest": "evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json",
+      "homeMatrix": "evidence/pty/candidate-20261130-59d98ee4/home-matrix-manifest.json",
+      "phase02": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-ascii-exact.log",
+      "note": "37 home matrix transcript hashes match their manifest; 16 deterministic PTY cell reconstructions (not physical screenshots). ASCII home is now 40x24 with no ANSI escapes. Only this capture has in-container candidate hash verification; the other 36 captures lack that binding. Actual user list has one 0 Back and keypress return verified. Docker Phase02 42/0. Formal TRAE 宝 review XRAY-VISUAL-QA-59D98EE4-20261130 confirmed 11 partial / 7 missing / 0 full and NO_GO, including missing scenario homes and structured result screens, visual hierarchy gaps, and Phase04 certificate-missing FAIL_OPEN. Full acceptance remains NO_GO."
+    }
   },
   "gate": "NO_GO",
   "validations": [
@@ -102,8 +112,8 @@
     {
       "name": "Known Phase04 certificate fixture failure",
       "exitCode": 1,
-      "result": "Missing certificate domain fixture expected degraded but returned failed; unresolved.",
-      "evidence": "evidence/business/phase04-known-failure.log"
+      "result": "Reproduced 42 passed / 1 failed. The harness expects degraded for a short certificate without certDomain; existing Go contract requires failed plus persisted alert. Fixture/assertion mismatch; not product FAIL_OPEN. Gate remains failed.",
+      "evidence": "evidence/business/phase04-repro-59d98ee4.log"
     },
     {
       "name": "Remote Test Install on prior pushed commit",
@@ -135,6 +145,244 @@
       "exitCode": 0,
       "result": "77 passed, 0 failed; production-risk=0",
       "evidence": "evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"
+    },
+    {
+      "name": "Remote Test Install after Linux matcher and privacy-classification fixes",
+      "commit": "6e1045db0e1be3ed09f6a6d63963f293bece37e3",
+      "result": "workflow success; release-candidate-gate skipped on workflow_dispatch",
+      "evidence": "evidence/business/ci-regression-20261130/test-install-46288615732-summary.log",
+      "evidenceUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46288615732"
+    },
+    {
+      "name": "Latest working-tree full Go suite",
+      "command": "go test -mod=vendor -count=1 ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/go-test-all.log"
+    },
+    {
+      "name": "Latest working-tree Go vet",
+      "command": "go vet -mod=vendor ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/go-vet.log"
+    },
+    {
+      "name": "Latest working-tree CLI race suite",
+      "command": "go test -race -mod=vendor -count=1 ./internal/cli",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/go-race-cli.log"
+    },
+    {
+      "name": "Latest working-tree offline six-language/i18n checks",
+      "exitCode": 0,
+      "result": "Python 36 passed; catalog 217 keys checked; Go i18n and workflow safety checks passed.",
+      "evidence": "evidence/business/update-menu-20261130/i18n-final.log"
+    },
+    {
+      "name": "Latest working-tree real Docker Phase02",
+      "exitCode": 0,
+      "result": "42 passed, 0 failed using actual systemd, Xray, Nginx HTTPS/2 origin and Reality client.",
+      "evidence": "evidence/business/update-menu-20261130/phase02-live-docker-xray-nginx-client.log"
+    },
+    {
+      "name": "Latest update menu signed fixture runtime",
+      "exitCode": 0,
+      "result": "80x24 and 120x40 PTY sessions: status/check/cancel/apply; post-install manager --version returned 0.6.0; loopback manifest and asset both HTTP 200. Disposable key/container removed.",
+      "evidence": "evidence/business/update-menu-20261130/update-live-run.log"
+    },
+    {
+      "name": "Latest working-tree candidate build",
+      "exitCode": 0,
+      "result": "Linux/arm64 SHA-256 86be8e2cc0b300ed7f95fee85e9f79947c416c07f1b0ab5f17ce48605b8fadd3 (dirty tree based on 6e1045d).",
+      "evidence": "evidence/business/update-menu-20261130/build.sha256"
+    },
+    {
+      "name": "Current-candidate full Go tests",
+      "command": "docker run ... golang:1.27.4-bookworm go test ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/latest-candidate-verification.log"
+    },
+    {
+      "name": "Current-candidate Go vet",
+      "command": "docker run ... golang:1.27.4-bookworm go vet ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/latest-candidate-verification.log"
+    },
+    {
+      "name": "Current-candidate full Go race suite",
+      "command": "docker run ... golang:1.27.4-bookworm go test -race ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/latest-candidate-verification.log"
+    },
+    {
+      "name": "Go translation catalog tests",
+      "result": "38 tests passed; 226 catalog messages; workflow secret boundary and pins validated",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/i18n-final.log"
+    },
+    {
+      "name": "Current-candidate Linux/arm64 binary",
+      "result": "sha256 52ab1c721736aaa4566c3d9d54431e872314651d5643fa8135f5bdc0a256189b; --version verified in matching Linux container as idleleo 0.2.0-phase04 (Go)",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/build.sha256"
+    },
+    {
+      "name": "Current-candidate Phase02 real Docker",
+      "result": "42 passed, 0 failed; real Xray, Nginx HTTPS/2 GeoData origin, systemd, Reality client and managed user paths",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/phase02-latest-candidate.log"
+    },
+    {
+      "name": "Current-candidate representative live PTY",
+      "result": "Real 80×24 home, maintenance (five groups), read-only GeoData schedule, update status, language selector/cancel and public-port preview/default cancel captured",
+      "exitCode": 0,
+      "evidence": "evidence/pty/candidate-20261130-52ab1c72-rerun/README.md"
+    },
+    {
+      "name": "Current-candidate six-language PTY menu coverage",
+      "result": "Six locales × home, maintenance, Components & GeoData, GeoData status (24 complete PTY sessions); screenshots rendered for zh/en/fr/ru/ko, fa kept as PTY text because RTL shaping is not reproduced.",
+      "exitCode": 0,
+      "evidence": "evidence/pty/candidate-20261130-52ab1c72-rerun/README.md"
+    },
+    {
+      "name": "Repeat Phase02 run for current-candidate locale capture",
+      "result": "42 passed, 0 failed, exit 0. Six-language PTY capture completed during the explicit temporary hold; the hold sleep was then terminated and the Phase02 suite continued to completion.",
+      "evidence": "evidence/business/update-menu-20261130/phase02-locale-capture.log",
+      "exitCode": 0
+    },
+    {
+      "name": "A072 current candidate Linux/arm64 build",
+      "exitCode": 0,
+      "result": "SHA-256 a0725241365c31b34df8c22fc4a87def38249cd72c18cb9237255811d0dc0fa2; version confirmed in Linux Docker as idleleo 0.2.0-phase04 (Go).",
+      "evidence": "evidence/business/update-menu-20261130/final-menu-gate/build.sha256"
+    },
+    {
+      "name": "A072 current candidate Go test/vet/race suite",
+      "command": "go test ./... -count=1; go vet ./...; go test -race ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/final-menu-gate/go-verification.log"
+    },
+    {
+      "name": "A072 current candidate real Docker Phase02",
+      "result": "42 passed, 0 failed; exact arm64 binary SHA listed in build.sha256; Xray 26.11.9, Nginx 1.27 HTTPS/2 origin, systemd, Reality client, transactions/rollback, reinstall and two GeoData repair cycles.",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/final-menu-gate/phase02.log"
+    },
+    {
+      "name": "A072 current candidate six-locale representative PTY",
+      "result": "31 complete 80x24 PTY sessions, six locales across home/maintenance/components/schedule; English update, Chinese language selection/cancel, English public port preview/default cancel.",
+      "exitCode": 0,
+      "evidence": "evidence/pty/candidate-20261130-a0725241/manifest.json"
+    },
+    {
+      "name": "A072 PTY screenshot reconstructions",
+      "result": "31 PNG terminal-cell reconstructions; not physical screenshots. Persian RTL shaping is not established.",
+      "exitCode": 0,
+      "evidence": "evidence/pty/candidate-20261130-a0725241/manifest.json"
+    },
+    {
+      "name": "Latest candidate full Go verification (menu return fix)",
+      "command": "go test ./... -count=1; go vet ./...; go test -race ./...",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/menu-return-fix/go-verification.log"
+    },
+    {
+      "name": "Latest candidate six-language i18n/workflow verification",
+      "exitCode": 0,
+      "result": "Python unittest 38 passed; Go catalog 226 messages checked; translation/workflow safety checks passed.",
+      "evidence": "evidence/business/update-menu-20261130/menu-return-fix/i18n-verification.log"
+    },
+    {
+      "name": "Latest candidate real Docker Phase02 exact SHA",
+      "exitCode": 0,
+      "result": "42 passed, 0 failed; Xray 26.11.9, Nginx 1.27 HTTPS/2, systemd, local Reality client, transactions/rollback, install lifecycle, config matrix and two GeoData repair cycles.",
+      "evidence": "evidence/business/update-menu-20261130/menu-return-fix/phase02.log"
+    },
+    {
+      "name": "Latest candidate real PTY layered return capture",
+      "exitCode": 0,
+      "result": "49 complete PTY sessions, six locales, 80x24; actual 0 inputs return through components, maintenance, home.",
+      "evidence": "evidence/pty/candidate-20261130-148f1239/manifest.json"
+    },
+    {
+      "name": "Latest candidate terminal-cell PNG reconstruction",
+      "exitCode": 0,
+      "result": "49 deterministic reconstructions from complete PTY transcripts; not physical screenshots and not proof of Persian RTL shaping.",
+      "evidence": "evidence/pty/candidate-20261130-148f1239/manifest.json"
+    },
+    {
+      "name": "Latest candidate PTY/Phase02 evidence privacy scan",
+      "exitCode": 0,
+      "result": "463 text evidence files scanned; personal paths, proxy share URIs, UUID literals and private-key assignments absent. Eight earlier Phase02/capture logs normalized to <repo-root>.",
+      "evidence": "evidence/business/update-menu-20261130/menu-return-fix/privacy-scan.log"
+    },
+    {
+      "name": "Full Go suite after users-list footer fix",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/final-candidate/go-test-post-user-footer-fix.log"
+    },
+    {
+      "name": "Go vet after users-list footer fix",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/final-candidate/go-vet-accepted-source.log"
+    },
+    {
+      "name": "Go race CLI after users-list footer fix",
+      "exitCode": 0,
+      "evidence": "evidence/business/update-menu-20261130/final-candidate/go-race-cli-accepted-source.log"
+    },
+    {
+      "name": "Candidate 59d PTY evidence binding",
+      "exitCode": 0,
+      "result": "37/37 home matrix transcript hashes match binary SHA; 15 PTY-derived screenshot reconstructions; single users-list 0 Back and real keypress return observed.",
+      "evidence": "evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json"
+    },
+    {
+      "name": "Latest independent route QA",
+      "exitCode": 0,
+      "result": "Local navigation defect closed; overall NO_GO, home-ascii is 80x24 vs required 40x24; coverage 12 PARTIAL, 6 NOT_RUN.",
+      "evidence": "agent-handoffs.md"
+    },
+    {
+      "name": "Real Docker Phase02 exact candidate binary 59d98ee4",
+      "exitCode": 0,
+      "result": "Container hash of /bin/idleleo matches candidate SHA before E2E; 42 passed, 0 failed.",
+      "evidence": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-exact-binary.log"
+    },
+    {
+      "name": "Terminal final round: go vet",
+      "command": "go vet -mod=vendor ./...",
+      "result": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/go-vet.log"
+    },
+    {
+      "name": "Terminal final round: full go test",
+      "command": "go test -mod=vendor -count=1 ./...",
+      "result": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/go-test.log"
+    },
+    {
+      "name": "Terminal final round: cli race",
+      "command": "go test -race -mod=vendor -count=1 ./internal/cli",
+      "result": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/go-race-cli.log"
+    },
+    {
+      "name": "Terminal final round: Python i18n",
+      "command": "python3 -m unittest discover -s i18n/tests -p 'test_*.py'",
+      "result": "PASS (40 tests)",
+      "evidence": "evidence/business/terminal-final-20261130/i18n-tests.log"
+    },
+    {
+      "name": "Terminal final round: candidate build",
+      "command": "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath ./cmd/idleleo",
+      "result": "PASS sha256=52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83",
+      "evidence": "evidence/business/terminal-final-20261130/build.sha256"
+    },
+    {
+      "name": "Terminal final round: real PTY screens",
+      "command": "pty capture: home-new, home-relay, language, users task bar, healthy home",
+      "result": "6 transcripts",
+      "evidence": "evidence/pty/candidate-20261130-52b8badd/manifest.json"
     }
   ],
   "sourceFiles": [
@@ -160,8 +408,8 @@
     },
     {
       "path": "i18n/go/catalog_keys.json",
-      "bytes": 5293,
-      "sha256": "a7fa38cbead4cb12b9ce55c09716b34fb167483b8d659fb7e2817139f97ea946"
+      "bytes": 5933,
+      "sha256": "7aeae5d0e2a483beb7cc33aa00d4903229834dc8d0ff7f96748500317953215b"
     },
     {
       "path": "i18n/tests/test_go_i18n_workflow.py",
@@ -170,8 +418,8 @@
     },
     {
       "path": "i18n/tests/test_translate_go.py",
-      "bytes": 16380,
-      "sha256": "78f30186799463ce65d7e02001dce09e3ac75373eef297c3fa9f47efddb0b7d2"
+      "bytes": 22130,
+      "sha256": "dee91cd8d5ff04a5424d1d0136d4be2874e05ddc89847dc7640e45a02d2a4f55"
     },
     {
       "path": "i18n/tools/check_go_i18n_workflow.py",
@@ -220,8 +468,8 @@
     },
     {
       "path": "internal/cli/menu.go",
-      "bytes": 62576,
-      "sha256": "028dad6173b0d41626dc3e562cf986d68ab60da63924c3dc33667c72dc79e108"
+      "bytes": 72337,
+      "sha256": "57a5c08dc84393265d8e562a4e6b7bd791731c732d1a7d038aaee39267bc587b"
     },
     {
       "path": "internal/cli/menu_daily_data.go",
@@ -245,8 +493,8 @@
     },
     {
       "path": "internal/cli/menu_test.go",
-      "bytes": 30724,
-      "sha256": "04a15beab2a14fd7b3791b044214403d5f5e43ef4856ecf1650d76ef107cfe8b"
+      "bytes": 45947,
+      "sha256": "2ca54edb473b5e0a6d039d55c642e58d32e23e7f4e9d48fa6fd7fa5c3e09c058"
     },
     {
       "path": "internal/cli/xray.go",
@@ -255,8 +503,8 @@
     },
     {
       "path": "internal/i18n/catalog.json",
-      "bytes": 146533,
-      "sha256": "1f5528ebad4d82686f0895753097084ddb36ab009073ca3f9e0262f3ae30d1f3"
+      "bytes": 165685,
+      "sha256": "86bef12fd66851dfd1b2e57bf2aeaacd11350cbc842174b5d2d94de08e7babe3"
     },
     {
       "path": "internal/runtime/runtime.go",
@@ -291,31 +539,6 @@
       "sha256": "b988dac6635f717248ebc496ca5050a954f7d12abd959703ebb99c67d67dfac1"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/01_首页与安装状态.png",
-      "bytes": 201086,
-      "sha256": "59f0d51b6d2f1568c54825fc8724c23290953fcc7c2f8eab09989679bf70fd22"
-    },
-    {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/02_终端兼容与中转.png",
-      "bytes": 156180,
-      "sha256": "d1ebbc5ec890516e47276fcbf13fe7f9c9ccb50e414acff5a22ddef1c0870c76"
-    },
-    {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/03_用户管理与语言.png",
-      "bytes": 161730,
-      "sha256": "8b2fec79e9ed316f1c627eb1dbfb89bec423046b64f153f919e9f634295ce9f5"
-    },
-    {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/04_端口修改与结果反馈.png",
-      "bytes": 192859,
-      "sha256": "674678eea937ff6e6787acb5d75c643e769522390fd95aefc6287c8763dd2f00"
-    },
-    {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/05_维护与取消反馈.png",
-      "bytes": 76082,
-      "sha256": "4429e9d316e0a8170ceba66a552f53e73feeb88a8cbdac86d7735202e573e78a"
-    },
-    {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/REFERENCE_INDEX.md",
       "bytes": 2445,
       "sha256": "fd9d37df7272daa8f3afa493dea9fbcbd75775356aafe192e1634d3551d30171"
@@ -344,6 +567,31 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png/05_maintenance_cancel_layered.png",
       "bytes": 1669972,
       "sha256": "bc9cfc11068c8e009a66d7d350e20e394a1f591b631cb161b863c0ecfadc64d4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/01_首页与安装状态.png",
+      "bytes": 201086,
+      "sha256": "59f0d51b6d2f1568c54825fc8724c23290953fcc7c2f8eab09989679bf70fd22"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/02_终端兼容与中转.png",
+      "bytes": 156180,
+      "sha256": "d1ebbc5ec890516e47276fcbf13fe7f9c9ccb50e414acff5a22ddef1c0870c76"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/03_用户管理与语言.png",
+      "bytes": 161730,
+      "sha256": "8b2fec79e9ed316f1c627eb1dbfb89bec423046b64f153f919e9f634295ce9f5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/04_端口修改与结果反馈.png",
+      "bytes": 192859,
+      "sha256": "674678eea937ff6e6787acb5d75c643e769522390fd95aefc6287c8763dd2f00"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference/05_维护与取消反馈.png",
+      "bytes": 76082,
+      "sha256": "4429e9d316e0a8170ceba66a552f53e73feeb88a8cbdac86d7735202e573e78a"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/bash-syntax-phase02.log",
@@ -389,6 +637,11 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-install-46284885250.log",
       "bytes": 22660,
       "sha256": "0c9560f28e7e136b80650ae201b8be7e93b36eaee1129fee8b321138615e6c70"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-install-46288615732-summary.log",
+      "bytes": 1816,
+      "sha256": "c291bf1cdacda387042007f66c43901ab2f45dc2943c295d64ee7071a71d1688"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-reality-min-client-ubuntu.log",
@@ -1221,11 +1474,6 @@
       "sha256": "34b1aa0a21250712559d3dfd7e7aacc6b75329849af96beb861429dd23601e89"
     },
     {
-      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/real-docker-home-zh-80x24.pty.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate/representative-contact-sheet.png",
       "bytes": 329359,
       "sha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2"
@@ -1384,10 +1632,139 @@
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/visual-review.md",
       "bytes": 5559,
       "sha256": "5c458605700a77fa2934b86f97919a66d539c597dfc588312a6081ae9257629b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/build.sha256",
+      "bytes": 80,
+      "sha256": "b1f255835c2d780e40e28a74a7e3c94ca60b1330ff5ef21eed681fd4ecc40321"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-race-cli.log",
+      "bytes": 76,
+      "sha256": "58131bc09faaa4308a6c1d942eea74e0a8b8ce0f8d07e24ace66f3f7d1cdb497"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-test.log",
+      "bytes": 2699,
+      "sha256": "cfa005181166c254e214c740cb555f4bed9c71be18d89fee00554377fa953908"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/go-vet.log",
+      "bytes": 9,
+      "sha256": "8bca059b825f95d348c7d502fd9f78a9e9e577407532a7cb8b25be6e0c4a97e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/terminal-final-20261130/i18n-tests.log",
+      "bytes": 400,
+      "sha256": "e38f284a059fce8fab628bcd09b97b55d68db5c36d09fed367ac0640094de5fd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/capture.py",
+      "bytes": 3851,
+      "sha256": "8704727e9bf7cf16ccb8a3f0b0da10f4a8656662e2027d3732833655d674d642"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.screen.log",
+      "bytes": 1083,
+      "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.pty.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-en-40x24.screen.log",
+      "bytes": 1298,
+      "sha256": "1f32562e412145d5f265059a452c89b7307a89ff6257d2eef9351064f66f9d4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.pty.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-new-guidance-zh-80x24.screen.log",
+      "bytes": 3023,
+      "sha256": "2125a90fc229582acfe49a83219398d2c77698fd74a591d86703bbf562c11c3c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.pty.log",
+      "bytes": 2000,
+      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/home-relay-en-80x24.screen.log",
+      "bytes": 2000,
+      "sha256": "b7b519cac0430c4fe5d583c4f86382b7607483fc95c84fb5a96fec024bb35acc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.pty.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/language-en-80x24.screen.log",
+      "bytes": 3339,
+      "sha256": "0734c7a867ffdf6d89ef9ac48de8dc2e302a6327df2ff8774a4a8b5f9ffcc4bd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/manifest.json",
+      "bytes": 3943,
+      "sha256": "132d00370118f1f78652aa34e7873936dd08f8c7df13def2b8ed33ecb1cb5bea"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.pty.log",
+      "bytes": 5563,
+      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/candidate-20261130-52b8badd/users-taskbar-en-80x24.screen.log",
+      "bytes": 5563,
+      "sha256": "1516326d2a33f6ca47fc402644e7a1c52ff44149d46a45bd33e89c179fedbf32"
     }
   ],
   "ciFollowup": {
-    "previousRun": "46284885250 on ab3557f6eaf96a813db7c91c75102ee7563ac2ac failed in security-regression; matrix installs passed.",
-    "currentPatch": "Linux test matcher and ANSI evidence classification fixes applied and focused-tested; authoritative remote run pending push."
+    "previousRun": "46284885250 on ab3557f6eaf96a813db7c91c75102ee7563ac2ac failed in security-regression; install matrices passed.",
+    "currentPatch": "Commit 6e1045db0e1be3ed09f6a6d63963f293bece37e3 fixes Linux pipefail-sensitive matchers and test evidence privacy classification. Remote Test Install run 46288615732 succeeded on this exact HEAD; release-candidate-gate was skipped for manual workflow_dispatch. This is CI evidence only and does not satisfy the open product qualification gate."
+  },
+  "candidateSha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
+  "terminalFinalRound": {
+    "date": "2026-11-30",
+    "candidateSha256": "52b8badd0e0b4b63c1095cdadfce2c76d8f5de53dd4392e412659ef3b17b9c83",
+    "candidateVersion": "0.2.0-phase04（Go）",
+    "toolchain": "go1.27.4 linux/arm64",
+    "ptyManifest": "evidence/pty/candidate-20261130-52b8badd/manifest.json",
+    "screenTally": {
+      "partial": 13,
+      "notRun": 5,
+      "full": 0
+    },
+    "overall": "NO_GO",
+    "closedInCode": [
+      "home-new I/R/M/D + stable navigation",
+      "home-relay role page and blocking of Users",
+      "fault advice for known stopped Xray (unit test)",
+      "users A/S/R task bar and selection",
+      "structured committed-vs-unverified result copy",
+      "language ✓ current marker",
+      "page prompt style unification",
+      "25 six-language catalog keys"
+    ],
+    "stillOpen": [
+      "home-legacy fixture",
+      "home-fault PTY",
+      "result-ok/error/partial end-to-end PTY",
+      "users U credential change",
+      "language persistence and six-language PTY matrix",
+      "public-port applied data plane and rollback",
+      "Phase04 certificate fixture expectation mismatch",
+      "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
+    ]
   }
 }
