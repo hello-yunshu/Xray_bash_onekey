@@ -11,7 +11,7 @@
     "artifactCommitted": false,
     "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
     "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
-    "sourceIdentity": "working tree atop 32f5f336; includes local terminal renderer state-background change pending commit"
+    "sourceIdentity": "Candidate binary c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e was built from renderer source committed in 3159eb19; subsequent ledger-only update does not alter product source."
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -485,6 +485,13 @@
       "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
       "result": "Confirmed improved health-state contrast and user-page section separation, no text/state regression; overall NO_GO because menu/panel hierarchy, whitespace, result cards, screen matrix and owner sign-off remain incomplete.",
       "evidence": "evidence/business/terminal-final-20261201/independent-qa-review.md"
+    },
+    {
+      "name": "Renderer candidate developer-branch push",
+      "exitCode": 0,
+      "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+      "result": "Pushed 3159eb19 to origin/work/go-hardening-parity-20261119. No main merge, tag, release or production VPS operation.",
+      "evidence": "Git push response: 32f5f336..3159eb19 work/go-hardening-parity-20261119 -> work/go-hardening-parity-20261119"
     }
   ],
   "sourceFiles": [
@@ -5182,6 +5189,8 @@
     "independentQa": "Reviewed candidate PTY + PNG; local status contrast improved, no regression; overall NO_GO. Product-owner sign-off pending.",
     "gate": "NO_GO",
     "screenStatus": "No screen promoted; visual review and owner sign-off remain incomplete.",
-    "sourceCommit": "pending commit; candidate built from c279 source with local terminal card palette changes"
+    "sourceCommit": "3159eb19",
+    "pushed": true,
+    "pushedCommit": "3159eb19"
   }
 }
