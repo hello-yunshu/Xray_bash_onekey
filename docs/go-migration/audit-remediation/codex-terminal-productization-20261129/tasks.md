@@ -72,3 +72,13 @@
 - [x] 整合态 build/vet/go test/Python i18n 全通过；候选 SHA `47a39782…`。
 - [x] 18 屏：14 PARTIAL / 4 NOT_RUN / 0 FULL。
 - [ ] 待办：home-fault 真实故障 PTY、result-ok/error/partial 端到端、多入站与真实 S/R 数据面、端口变更后客户端数据面与回滚、语言持久化与六语矩阵、Phase04 独立业务复跑、最终提交后重建与 CI 绑定。整体仍 NO_GO。
+
+## 2026-11-30 云端验证缺陷修复（候选 9dbb1040）
+
+- [x] ASCII `Wrap` 分支沿用 `ASCIIText`，首页状态卡不再出现 `○`；ASCII 首页/维护页/语言页（en）无非 ASCII 残留。
+- [x] 动作徽标预留 2 列，超宽时折行标签；fr 首页 40 列不再 41。
+- [x] 快捷键页脚先扣 4 列卡片 padding；zh 首页 40 列不再 41。
+- [x] ru 维护页长标签 40 列折行；该页逐行 ≤40。
+- [x] 六语 40 列首页 + en/zh 80 + ru 120 逐行量宽全部 ≤ 上限；en 80 字节与上一轮一致。
+- [x] 新增回归测试；build/vet/`go test ./...` 全通过。
+- [ ] 仍按上文待办保留；18 屏与整体 NO_GO 不变。

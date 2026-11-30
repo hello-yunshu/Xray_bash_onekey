@@ -29,10 +29,19 @@
         "evidence/pty/candidate-20261130-59d98ee4/home-ko-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/home-ko-120x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/home-matrix-manifest.json",
-        "evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log"
+        "evidence/pty/candidate-20261130-52b8badd/home-healthy-node-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-zh-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-en-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-fr-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-fa-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-ru-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-ko-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-zh-80x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/home-ru-120x24.pty.log"
       ],
-      "gap": "六语 40/80/120×24 与 40/80/120×40 PTY 矩阵绑定当前 SHA；现有首页信息分组仍未达到单卡状态层级、协议/安全/证书字段与参考稿。",
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "六语 40 列与 zh/en 80、ru 120 首页逐行量宽均 ≤ 上限；fixture 无 systemd 所以服务态为 Unknown；仍未采真实运行服务的健康页。",
+      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
     },
     {
       "id": "home-narrow",
@@ -251,10 +260,11 @@
         "evidence/pty/candidate-20261130-59d98ee4/home-return-ru-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/home-return-ko-80x24.pty.log",
         "evidence/pty/candidate-20261130-59d98ee4/updates-menu-en-80x24.pty.log",
-        "evidence/pty/candidate-20261130-59d98ee4/update-status-en-80x24.pty.log"
+        "evidence/pty/candidate-20261130-59d98ee4/update-status-en-80x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/maintenance-ru-40x24.pty.log"
       ],
-      "gap": "当前 SHA 六语维护/组件/GeoData 页面及按 0 返回链；页面任务说明、产品化层级和更新 apply/维护写操作结果仍未完成。",
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "gap": "ru 40 列维护页长标签已折行且逐行 ≤40；其他语言/宽度组合与真实维护任务执行未覆盖。",
+      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
     },
     {
       "id": "language",
@@ -288,11 +298,12 @@
       "route": "home IDLELEO_ASCII=1",
       "core": "same live data / ASCII presentation",
       "evidence": [
-        "evidence/pty/candidate-20261130-59d98ee4/home-ascii-en-40x24.pty.log"
+        "evidence/pty/candidate-20261130-59d98ee4/home-ascii-en-40x24.pty.log",
+        "evidence/pty/candidate-20261130-9dbb1040/ascii-home-en-80x24.pty.log"
       ],
-      "gap": "当前 SHA 已补采契约要求的 40×24 ASCII 首页且无 ANSI 控制序列；信息层级和缺失状态摘要仍未达到参考稿。",
+      "gap": "当前 SHA：ASCII 首页/维护页/语言页（en + IDLELEO_ASCII=1）无任何非 ASCII 残留；ASCII 下本地化非拉丁 UI 仍会退化为 ?，未做英文整体降级，且未覆盖其余页。",
       "historicalEvidence": [],
-      "evidenceBinding": "候选二进制 SHA-256 59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06；详见 evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json。PNG 为全量 PTY 转录的终端单元格还原，不是物理截图。"
+      "evidenceBinding": "candidate SHA-256 9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28；详见 evidence/pty/candidate-20261130-9dbb1040/manifest.json。"
     }
   ],
   "businessEvidence": [
@@ -341,6 +352,6 @@
     "screenshotKind": "Full PTY transcript terminal-cell reconstructions, not physical screenshots; do not use them to certify RTL or system font shaping. Existing primary-user email in transcript is replaced by an equal-length [redacted] token; transcript remains ANSI PTY evidence with that single identity redaction.",
     "independentQa": "TRAE Bao formal review matched marker XRAY-VISUAL-QA-59D98EE4-20261130: 11 PARTIAL / 7 MISSING / 0 FULL, NO_GO. It confirmed single users-list return and exposed product/design gaps. A later exact Phase04 rerun showed its FAIL_OPEN characterization was incorrect: runner fixture expects degraded while existing Go contract requires failed plus persisted alert; the phase remains a 42/1 test failure."
   },
-  "latestCandidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
-  "latestEvidenceRound": "2026-11-30 integration: home-legacy/home-new/home-relay/users A/S/U/R/language PTY under evidence/pty/candidate-20261130-47a39782/"
+  "latestCandidateSha256": "9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28",
+  "latestEvidenceRound": "2026-11-30 cloud-verify-fix: ASCII wrap + 40/80/120 width fixes under evidence/pty/candidate-20261130-9dbb1040/"
 }

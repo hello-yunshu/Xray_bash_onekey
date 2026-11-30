@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "terminal-pty-evidence",
+  "taskMarker": "XRAY-GO-TERMINAL-FINAL-20261130",
+  "round": "cloud-verify-fix-20261130-9dbb1040",
+  "candidate": {
+    "sha256": "9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28",
+    "version": "0.2.0-phase04（Go）",
+    "build": "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath",
+    "toolchain": "go1.27.4 linux/arm64"
+  },
+  "fixes": [
+    "pageRows now wraps the terminal-only ASCIIText when Row.Wrap is set, so the ASCII status card no longer leaks the Unicode circle glyph.",
+    "Action rows reserve the two columns added by the key badge and wrap only the label when the row would exceed the terminal width.",
+    "Shortcut footer rows budget the four card-padding columns before choosing one, two or three lines.",
+    "renderTerminalMenuPage ASCII map additionally covers check/cross/triangle/bullet glyphs."
+  ],
+  "widthReport": {
+    "method": "PTY winsize set per run; ANSI stripped; display width = East Asian Wide/Full=2, combining=0, else 1",
+    "rows": [
+      {"session": "home-zh-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-en-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-fr-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-fa-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-ru-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-ko-40x24", "limit": 40, "max": 40, "result": "PASS"},
+      {"session": "home-en-80x24", "limit": 80, "max": 80, "result": "PASS"},
+      {"session": "home-zh-80x24", "limit": 80, "max": 80, "result": "PASS"},
+      {"session": "home-ru-120x24", "limit": 120, "max": 80, "result": "PASS"},
+      {"session": "maintenance-ru-40x24", "limit": 40, "max": 40, "result": "PASS"}
+    ]
+  },
+  "asciiReport": [
+    {"session": "ascii-home-en-80x24", "residue": "none", "result": "PASS"},
+    {"session": "ascii-maintenance-en-80x24", "residue": "none", "result": "PASS"},
+    {"session": "ascii-language-en-80x24", "residue": "none", "result": "PASS"}
+  ],
+  "observed": [
+    "ASCII home shows 'Status: Installed' without the circle glyph and splits the shortcut footer into two padded rows.",
+    "French 40-column home wraps without exceeding 40 columns.",
+    "Russian 40-column maintenance wraps 'Резервное копирование и восстановление' onto two indented lines."
+  ],
+  "files": [
+    {"name": "home-zh-40x24.pty.log", "sha256": "6ff7d5b5065ed3dfe0e7b4cfb68ecacf58376964143805b0f3fe978fb7bfbc3d"},
+    {"name": "home-en-40x24.pty.log", "sha256": "71966586a68efb81cf6e7637d37977f2aff106acb856ced8fc1145d0a606a5bd"},
+    {"name": "home-fr-40x24.pty.log", "sha256": "0d7db5160228005a51b62a96671a199ea762e4b9c1cffb9407ca4f13f78585fc"},
+    {"name": "home-fa-40x24.pty.log", "sha256": "c2f8b16a1f718100a1896fa36f98495ce04cc14e7c4f1c49e280cd0ebc5a17c4"},
+    {"name": "home-ru-40x24.pty.log", "sha256": "fd99355b0a40c81414b84de8b0ec7e521f2a0c371d963b85c5233c06837df6e6"},
+    {"name": "home-ko-40x24.pty.log", "sha256": "497cb20ff60c55ba410a977bed0864a5825f8dd65426ffb2379a2d76f86e2039"},
+    {"name": "home-en-80x24.pty.log", "sha256": "252159ce413ab9392b9e25e20fb2460b318d638f8868666dadc521a0ba4128e1"},
+    {"name": "home-zh-80x24.pty.log", "sha256": "544e898669ba86fe3bc2eae5193547933a7d966ec08ad3107cc2772993b0303c"},
+    {"name": "home-ru-120x24.pty.log", "sha256": "0981ba0fb369e03bd4fc586a43d80a839c9b44e3bb044e5e91b907081b4937a3"},
+    {"name": "maintenance-ru-40x24.pty.log", "sha256": "9381a1b9d8ea37827656bf440ac5d044419057e2d33e3e6f675509c48f58c8f7"},
+    {"name": "ascii-home-en-80x24.pty.log", "sha256": "e426a66343e39da2a4c37f184162675b2641e92c21b66020ed6786336cca0987"},
+    {"name": "ascii-maintenance-en-80x24.pty.log", "sha256": "28938a176a4f9303c5f07d5f7c90d8e443ad2801262f6ce40ef0f106e7d94bee"},
+    {"name": "ascii-language-en-80x24.pty.log", "sha256": "7f2b9806cf30de44898a5094eebf6ecc5c9ac69dee07a0b291dc796492c6fbd4"},
+    {"name": "measure.py", "sha256": "dc624e373da9d29f946ae7b0167359262576658cc95489bac5f957a34380b559"}
+  ],
+  "notes": [
+    "Raw .pty.log keeps ANSI bytes; width measurement strips ANSI, so ANSI sequences are not counted as columns.",
+    "ASCII checks use English UI (--lang en, IDLELEO_ASCII=1); localized non-Latin UI under ASCII is converted to '?' by the existing fallback and is not claimed here.",
+    "These captures were requested to close the cloud-found defects only; other screens were not re-run."
+  ]
+}

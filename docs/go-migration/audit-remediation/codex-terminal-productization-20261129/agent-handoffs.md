@@ -136,3 +136,10 @@
 - 新能力：旧版只读发现页 M/B/D；用户 U 凭据修改（默认取消、systemd 受信重载）；公有端口直连拓扑同时修改 inbound 端口。
 - 新 PTY：`evidence/pty/candidate-20261130-47a39782/` 8 段，含 legacy 与 U 取消；UUID 已脱敏。18 屏 14 PARTIAL / 4 NOT_RUN / 0 FULL，仍 **NO_GO**。
 - 阻断：home-fault 真实故障、result 端到端、端口数据面/回滚、六语矩阵、Phase04 独立业务复跑与最终 CI 绑定仍未完成。
+
+## 2026-11-30 云端验证缺陷修复（候选 9dbb1040）
+
+- 输入：云端在 `bb400289` 的六语 × 40/80/120 矩阵报告 1 真 bug（ASCII Wrap 丢 ASCIIText）与 3 处 40 列超宽（zh 页脚 padding、fr 动作徽标、ru 维护长标签）。
+- 修复仅限 `internal/cli/menu_terminal.go`、`internal/cli/menu.go`、`internal/cli/menu_terminal_test.go`；未动业务屏。
+- 验证：build/vet/全量 go test PASS；PTY 14 段（六语 40 首页、en/zh 80、ru 120、ru 维护 40、3 个 ASCII 页）；宽度全部 ≤ 上限，ASCII 页无非 ASCII；en 80 字节哈希与上一轮一致。
+- 证据：`evidence/pty/candidate-20261130-9dbb1040/`（含 measure.py）。18 屏与 NO_GO 不变。

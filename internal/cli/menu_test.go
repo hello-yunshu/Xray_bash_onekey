@@ -1008,6 +1008,43 @@ func TestPublicPortConfirmationRetainsValidatedPreviewAndDefaultNo(t *testing.T)
 	}
 }
 
+func TestMenuShareHostRequiresExplicitDialAddress(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		input string
+		want  string
+		ok    bool
+	}{
+		{name: "host accepted", input: "node.example.net\n", want: "node.example.net", ok: true},
+		{name: "cancel", input: "0\n", want: "", ok: false},
+		{name: "empty rejected", input: "\n", want: "", ok: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			in := strings.NewReader(tc.input)
+			scanner := bufio.NewScanner(in)
+			got, ok := menuShareHost(context.Background(), scanner, Options{
+				In: in, Out: &out, Err: &errOut, TTY: true,
+			}, config{root: "/", lang: "en"})
+			if got != tc.want || ok != tc.ok {
+				t.Fatalf("menuShareHost(%q)=(%q,%t), want (%q,%t); out=%q err=%q",
+					tc.input, got, ok, tc.want, tc.ok, out.String(), errOut.String())
+			}
+		})
+	}
+}
+
+func TestMenuShareHostPromptIsLocalizedInAllLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		if !i18n.Complete(language) {
+			t.Fatalf("%s catalog is incomplete", language)
+		}
+		if got := i18n.T(language, "menu.share.hostPrompt"); strings.Contains(got, "%!") || got == "" {
+			t.Errorf("%s share host prompt is not a plain localized string: %q", language, got)
+		}
+	}
+}
+
 func TestPublicPortApplyStateUsesChangedFieldsWhenNoChangesFlagIsSet(t *testing.T) {
 	for _, tc := range []struct {
 		name   string
@@ -1025,6 +1062,35 @@ func TestPublicPortApplyStateUsesChangedFieldsWhenNoChangesFlagIsSet(t *testing.
 				t.Fatalf("menuPublicPortApplyState(%s)=%q, want %q", tc.report, got, tc.want)
 			}
 		})
+	}
+}
+
+func TestPublicPortFailureStateNamesOnlyStableFailurePoint(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		report string
+		want   string
+	}{
+		{name: "validation point", report: `{"failurePoint":"xray-test"}`, want: "FAILED · xray-test"},
+		{name: "control characters stripped", report: "{\"failurePoint\":\"reload\\u001b[31m\"}", want: "FAILED · reload[31m"},
+		{name: "empty report", report: `{}`, want: "FAILED"},
+		{name: "non-json output", report: `not json`, want: "FAILED"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := menuFailureState([]byte(tc.report)); got != tc.want {
+				t.Fatalf("menuFailureState(%s)=%q, want %q", tc.report, got, tc.want)
+			}
+		})
+	}
+	// A rejected preview must render the old port and the uncommitted notice,
+	// not a bare exit-code line.
+	var out bytes.Buffer
+	menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "8443", "9443", menuFailureState([]byte(`{"failurePoint":"xray-test"}`)))
+	if !strings.Contains(out.String(), "8443") || !strings.Contains(out.String(), "xray-test") {
+		t.Fatalf("rejected preview result lost the retained port or reason: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "Check the service status and logs") {
+		t.Fatalf("failed result page omitted the next step: %q", out.String())
 	}
 }
 

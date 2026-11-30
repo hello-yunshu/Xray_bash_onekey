@@ -175,3 +175,11 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 - `users`（`users-uuid-cancel-en-80x24`）：任务栏为 A/S/U/R；U 显示 “Change selected user's credentials (UUID)”，进入新 UUID 提示后 0 取消并零写入。自动生成 UUID 在证据中已替换为 `<uuid>`，未应用。
 - `home-relay`/`home-new`/`language`/`home-healthy` 用新候选重采，行为与上一轮一致；node fixture 无 systemd，Xray 状态如实显示 Unknown。
 - 18 屏更新为 14 PARTIAL / 4 NOT_RUN / 0 FULL。仍未采：home-fault 真实故障、result 成功/失败/部分端到端、端口变更后数据面/回滚、六语矩阵；NO_GO 不变。原生 ANSI 字节见 `evidence/pty/candidate-20261130-47a39782/`。
+
+## 2026-11-30 云端验证缺陷修复（候选 9dbb1040）
+
+- ASCII：`home-ascii` 状态卡由 `○ No managed proxy service is installed` 改为 `Status: Installed` 语义且无 `○`；`ascii-home-en-80x24`、`ascii-maintenance-en-80x24`、`ascii-language-en-80x24` 剥离 ANSI 后无任何非 ASCII 字符。
+- 40 列：六语首页逐行量宽最大 40；fr 首页动作徽标超宽问题已由“标签折行 + 2 列预留”关闭；zh 页脚由“先扣 4 列 padding”关闭。
+- ru 维护页：`3  Резервное копирование и восстановление` 现折为 `3  Резервное копирование и` / `   восстановление`，逐行 ≤40。
+- 80/120：`home-en-80x24` 字节哈希与上一轮完全相同，`home-zh-80x24` 最大 80、`home-ru-120x24` 最大 80（分隔线按 80 限宽），说明宽屏未受折行改动影响。
+- 证据：`evidence/pty/candidate-20261130-9dbb1040/`（14 段，含 measure.py 与宽度/ASCII 报告）。18 屏与 NO_GO 不变。

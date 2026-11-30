@@ -157,3 +157,25 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 ### 18 屏与结论
 
 现为 14 PARTIAL / 4 NOT_RUN / 0 FULL。仍缺：`home-fault` 真实故障服务 PTY；`result-ok/error/partial` 端到端 PTY；用户页多入站矩阵与真实 S/R 业务数据面；公有端口变更后的合法客户端数据面、旧端口失效与失败回滚；语言持久化重启与六语全矩阵；Phase04 fixture 修复后的独立业务复跑；RTL/Windows/手机 SSH/独立 VM/公网 ACME/生产 VPS 未实测。整体仍 **NO_GO**。
+
+## 云端验证缺陷修复（2026-11-30，候选 9dbb1040）
+
+云端在 `bb400289` 上跑六语 × 40/80/120 矩阵，报告 1 个真 bug 与 3 处 40 列超宽。本轮只修这些，不扩大范围。
+
+### 修复（`internal/cli/menu_terminal.go`、`internal/cli/menu.go`）
+
+- ASCII 降级：`pageRowsForCaps` 在 `Wrap` 分支改为对终端专用 `ASCIIText` 折行，ASCII 首页状态卡不再输出 `○`；非 ASCII 模式不受影响。`renderTerminalMenuPage` 的 ASCII 映射补充 `✓/✗/▸/•`。
+- 动作徽标宽度：动作行按 `styleMenuAction` 实际增加的 2 列预留；超宽时只折行标签并缩进续行，保留键位。
+- 快捷键页脚：`menuShortcutRows` 在选择单行/两行/三行前先扣掉卡片左右各 2 列的 padding，40 列不再 41。
+- 长标签：ru 维护页 `Резервное копирование и восстановление` 在 40 列折为两行。
+
+### 验证
+
+- `gofmt` 干净、`go build ./...`、`go vet ./...`、`go test -count=1 ./...` 全部 PASS；新增两项回归测试（ASCII Wrap 保留 ASCIIText、动作/快捷键行 ≤ 终端宽度）。
+- 候选 SHA-256 `9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28`；真实 PTY 证据 `evidence/pty/candidate-20261130-9dbb1040/`。
+- 逐行量宽（ANSI 剥离，CJK 记 2 列）：六语 40 列首页、en/zh 80 列、ru 120 列、ru 40 列维护页全部 ≤ 上限；ASCII 首页/维护页/语言页（en）无任何非 ASCII 残留。
+- `home-en-80x24` 的 PTY 字节与上一轮完全一致（哈希相同），说明 80 列布局未受影响。
+
+### 结论
+
+云端报告的 1 个 bug 与 3 处 40 列超宽均已关闭；未改动业务屏与正式门禁。18 屏账本与整体资格不变，仍 **NO_GO**。

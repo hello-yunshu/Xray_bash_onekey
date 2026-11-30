@@ -315,3 +315,64 @@ func TestDetectMenuTerminalCapsRejectsDevNullAndUsesNonTTYDimensions(t *testing.
 		t.Fatalf("non-TTY test dimensions = %dx%d, want 40x32", caps.Columns, caps.Rows)
 	}
 }
+
+func stripTestANSI(value string) string {
+	var b strings.Builder
+	for i := 0; i < len(value); i++ {
+		if value[i] == 0x1b && i+1 < len(value) && value[i+1] == '[' {
+			j := i + 2
+			for j < len(value) && !(value[j] >= 'A' && value[j] <= 'Z' || value[j] >= 'a' && value[j] <= 'z') {
+				j++
+			}
+			if j < len(value) {
+				i = j
+				continue
+			}
+		}
+		b.WriteByte(value[i])
+	}
+	return b.String()
+}
+
+func TestWrappedASCIICardKeepsTerminalOnlyGlyph(t *testing.T) {
+	page := menuPage{Summary: []menuRow{{
+		Text:      "○ No managed proxy service is installed",
+		ASCIIText: "[ ] No managed proxy service is installed",
+		Tone:      menuToneWarning,
+		Wrap:      true,
+		Card:      true,
+	}}}
+	var out bytes.Buffer
+	renderMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: true}, page)
+	text := out.String()
+	if strings.Contains(text, "○") {
+		t.Fatalf("ASCII wrap kept the Unicode status glyph: %q", text)
+	}
+	if !strings.Contains(text, "[ ]") {
+		t.Fatalf("ASCII wrap lost the terminal-only alternative: %q", text)
+	}
+}
+
+func TestActionAndShortcutRowsFitTerminalWidth(t *testing.T) {
+	for _, columns := range []int{40, 80} {
+		caps := menuTerminalCaps{Columns: columns, Rows: 24, Color: true}
+		page := menuPage{
+			Title: "Меню",
+			Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+				{Text: "3  Резервное копирование и восстановление", Tone: menuToneAction},
+			}}},
+			Footer: menuShortcutRows("ru", caps, "0", "menu.back"),
+		}
+		var out bytes.Buffer
+		renderMenuPage(&out, caps, page)
+		plain := stripTestANSI(out.String())
+		for _, line := range strings.Split(plain, "\n") {
+			if got := displayColumns(line); got > columns {
+				t.Fatalf("%d-column layout overflowed to %d: %q", columns, got, line)
+			}
+		}
+		if !strings.Contains(plain, "восстановление") {
+			t.Fatalf("%d-column action wrapping lost the label: %q", columns, plain)
+		}
+	}
+}

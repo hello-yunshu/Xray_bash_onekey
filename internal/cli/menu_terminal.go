@@ -145,11 +145,11 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 			return menuRenderInfo{}
 		}
 	}
-	rows := pageRows(page, caps.Columns, false)
+	rows := pageRowsForCaps(page, caps, false)
 	info := menuRenderInfo{RowsWritten: len(rows)}
 	info.NeedsScroll = len(rows) > caps.Rows
 	if info.NeedsScroll && page.OverflowNotice != "" {
-		rows = pageRows(page, caps.Columns, true)
+		rows = pageRowsForCaps(page, caps, true)
 		info.RowsWritten = len(rows)
 	}
 	for i, row := range rows {
@@ -189,6 +189,30 @@ func menuRowDisplayText(row menuRow, caps menuTerminalCaps) string {
 	return sanitizeMenuText(text)
 }
 
+// wrapMenuAction wraps only the label of an action row, preserving the key and
+// its separator on the first line and indenting continuations under the label.
+func wrapMenuAction(text string, width int) []string {
+	labelStart := menuActionLabelStart(text)
+	available := max(1, width-2)
+	prefix, label := "", text
+	if labelStart > 0 {
+		prefix = text[:labelStart]
+		label = text[labelStart:]
+		available = max(1, width-2-displayColumns(prefix))
+	}
+	parts := wrapMenuDescription(label, available)
+	if len(parts) == 0 {
+		return []string{text}
+	}
+	indent := strings.Repeat(" ", displayColumns(prefix))
+	lines := make([]string, 0, len(parts))
+	lines = append(lines, prefix+parts[0])
+	for _, part := range parts[1:] {
+		lines = append(lines, indent+part)
+	}
+	return lines
+}
+
 // menuCardRunWidth gives adjacent status/result rows one shared local panel
 // width. This preserves the layered-card hierarchy without painting a full
 // terminal row or leaving each line with a visibly different right edge.
@@ -205,13 +229,30 @@ type renderedMenuRow struct {
 }
 
 func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow {
+	return pageRowsForCaps(page, menuTerminalCaps{Columns: width}, includeOverflow)
+}
+
+// pageRowsForCaps lays out rows with the same ASCII substitution and width
+// reserves that the renderer will apply. Wrapping the terminal-only ASCII text
+// (rather than the Unicode source) keeps ASCII fallback glyphs from surviving
+// into narrow lines, and reserving the action-badge and card padding columns
+// keeps styled rows inside the terminal.
+func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool) []renderedMenuRow {
+	width := caps.Columns
 	rows := make([]renderedMenuRow, 0, 24)
 	add := func(row menuRow) {
 		if row.Text == "" {
 			rows = append(rows, renderedMenuRow{menuRow{Text: "", Tone: row.Tone}})
 			return
 		}
-		text := sanitizeMenuText(row.Text)
+		source := row.Text
+		if caps.ASCII {
+			if row.ASCIIText != "" {
+				source = row.ASCIIText
+			}
+			source = strings.ReplaceAll(source, "─", "-")
+		}
+		text := sanitizeMenuText(source)
 		if row.Wrap {
 			wrapWidth := width
 			if row.Card {
@@ -225,10 +266,18 @@ func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow 
 			}
 			return
 		}
+		if row.Tone == menuToneAction && displayColumns(text)+2 > width {
+			// styleMenuAction draws the key with one padding space on each
+			// side, so the label must leave two columns for that badge.
+			for _, part := range wrapMenuAction(text, width) {
+				rows = append(rows, renderedMenuRow{menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
+			}
+			return
+		}
 		parts := strings.Split(text, "\n")
 		for i, part := range parts {
 			line := menuRow{Text: part, Tone: row.Tone, Card: row.Card}
-			if len(parts) == 1 || i == 0 {
+			if !caps.ASCII && (len(parts) == 1 || i == 0) {
 				line.ASCIIText = row.ASCIIText
 			}
 			rows = append(rows, renderedMenuRow{line})

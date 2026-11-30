@@ -351,6 +351,13 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		if selected.mode == "share" && inboundIndex != nil {
 			args = append(args, "--inbound", strconv.Itoa(*inboundIndex))
 			args = append(args, "--user", shareUser)
+			// Reality links still need the address clients dial; the SNI is the
+			// camouflage identity, so the menu asks for it instead of inventing it.
+			host, ok := menuShareHost(ctx, scanner, opts, displayCfg)
+			if !ok {
+				continue
+			}
+			args = append(args, "--host", host)
 		}
 		cmd, commandArgs, _ := strings.Cut(selected.cmd, " ")
 		var rest []string
@@ -400,7 +407,7 @@ func menuReadLine(ctx context.Context, scanner *bufio.Scanner, opts Options, cap
 func renderTerminalMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRenderInfo {
 	if caps.ASCII {
 		ascii := func(value string) string {
-			replacer := strings.NewReplacer("·", "-", "›", ">", "…", "...", "–", "-", "—", "-", "×", "x", "→", "->", "←", "<-", "●", "[OK]", "○", "[ ]", "─", "-")
+			replacer := strings.NewReplacer("·", "-", "›", ">", "…", "...", "–", "-", "—", "-", "×", "x", "→", "->", "←", "<-", "●", "[OK]", "○", "[ ]", "✓", "[OK]", "✔", "[OK]", "✗", "x", "▸", ">", "•", "-", "─", "-")
 			value = replacer.Replace(value)
 			var b strings.Builder
 			for _, r := range value {
@@ -475,11 +482,14 @@ func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigat
 		"L  " + i18n.T(lang, "menu.language"),
 	}
 	combined := strings.Join(items, "   ·   ")
-	if displayColumns(combined) <= caps.Columns {
+	// Shortcut rows render as a card with two padding columns on each side;
+	// budget those columns so a 40-column terminal never exceeds its width.
+	limit := max(1, caps.Columns-4)
+	if displayColumns(combined) <= limit {
 		return []menuRow{{Text: combined, Tone: menuToneShortcut}}
 	}
 	first := items[0] + "   ·   " + items[1]
-	if displayColumns(first) <= caps.Columns {
+	if displayColumns(first) <= limit {
 		return []menuRow{{Text: first, Tone: menuToneShortcut}, {Text: items[2], Tone: menuToneShortcut}}
 	}
 	return []menuRow{{Text: items[0], Tone: menuToneShortcut}, {Text: items[1], Tone: menuToneShortcut}, {Text: items[2], Tone: menuToneShortcut}}
@@ -1016,6 +1026,10 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	}
 	code, raw := menuDispatchJSON(ctx, opts, cfg, "xray", args)
 	if code != 0 {
+		// A rejected preview is still a result: keep the old port, name the
+		// failing validation point when the core reported one, and leave the
+		// user on a result page instead of a bare exit-code line.
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		return
 	}
@@ -1059,14 +1073,7 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	}
 	code, raw = menuDispatchJSON(ctx, opts, cfg, "xray", applyArgs)
 	if code != 0 {
-		var failed struct {
-			FailurePoint string `json:"failurePoint"`
-		}
-		state := "FAILED"
-		if json.Unmarshal(raw, &failed) == nil && failed.FailurePoint != "" {
-			state += " · " + sanitizeMenuText(failed.FailurePoint)
-		}
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), state)
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		return
 	}
@@ -1100,6 +1107,20 @@ func menuPublicPortConfirmPage(lang, previewText string, direct bool) menuPage {
 		}}},
 		OverflowNotice: i18n.T(lang, "menu.overflow"),
 	}
+}
+
+// menuFailureState turns a core JSON failure report into the stable state string
+// consumed by menuRenderPublicPortResult. Only the core's failurePoint enum is
+// surfaced; unknown or non-JSON output falls back to a plain FAILED state.
+func menuFailureState(raw []byte) string {
+	state := "FAILED"
+	var failed struct {
+		FailurePoint string `json:"failurePoint"`
+	}
+	if json.Unmarshal(raw, &failed) == nil && failed.FailurePoint != "" {
+		state += " · " + sanitizeMenuText(failed.FailurePoint)
+	}
+	return state
 }
 
 func menuPublicPortApplyState(raw []byte) string {
@@ -1164,6 +1185,7 @@ func menuRenderPublicPortResult(opts Options, cfg config, oldPort, newPort, stat
 		rows = append(rows,
 			menuRow{Text: i18n.T(cfg.lang, "menu.result.state.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
 			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 	case strings.Contains(upper, "FAILED"):
 		detail := strings.TrimSpace(strings.TrimPrefix(state, "FAILED · "))
@@ -1174,9 +1196,13 @@ func menuRenderPublicPortResult(opts Options, cfg config, oldPort, newPort, stat
 			rows = append(rows,
 				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.failed"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true},
 				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 		} else {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneError, Card: true, Wrap: true})
+			rows = append(rows,
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneError, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+			)
 		}
 	case strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "PARTIAL"):
 		if oldPort != "" {
@@ -2019,11 +2045,30 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 		return
 	}
-	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user}
+	hostValue, ok := menuShareHost(ctx, scanner, opts, cfg)
+	if !ok {
+		return
+	}
+	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user, "--host", hostValue}
 	fmt.Fprintln(opts.Out)
 	dispatchMenuCommand(ctx, opts, cfg, "xray", args)
 	fmt.Fprintln(opts.Out)
 	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+}
+
+// menuShareHost collects the address clients dial. A Reality share cannot use
+// the SNI as the dial host, so the value is a task input rather than a hidden
+// default; 0/EOF cancels without dispatching anything.
+func menuShareHost(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	value, ok := menuRead(ctx, scanner, opts, cfg, "menu.share.hostPrompt")
+	if !ok {
+		return "", false
+	}
+	if strings.TrimSpace(value) == "" {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return "", false
+	}
+	return value, true
 }
 
 // menuRenderUsers is the non-interactive variant used by tests and by
@@ -2558,7 +2603,7 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		return lang
 	}
 	args := []string{"set", lang}
-	if cfg.root != "/" {
+	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
 	var output, errorsOut strings.Builder
