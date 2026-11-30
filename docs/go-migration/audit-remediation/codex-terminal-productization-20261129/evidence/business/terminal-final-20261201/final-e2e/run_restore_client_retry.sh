@@ -36,6 +36,7 @@ docker run -d --name "$NAME" --privileged --cgroupns=host \
     -v "$XRAY_BIN:/opt/xray/xray:ro" \
     -v "$EVID:/evid" \
     -v "$HERE/run_restore_client_retry_inside.sh:/final-e2e/run_restore_client_retry_inside.sh:ro" \
+    -v "$HERE/pty_capture.py:/final-e2e/pty_capture.py:ro" \
     -v "$HERE/write_client.py:/final-e2e/write_client.py:ro" \
     "$IMAGE" >/dev/null
 

@@ -1,4 +1,6 @@
 PASS clean Reality install active and config-valid
+CAPTURED home-en-80x24 bytes=1111
+CAPTURED users-en-80x24 bytes=2771
 PASS backup verified, exact config restored, fixture removed, Xray active
 PASS restored Reality credentials returned an HTTP response from a public IP through SOCKS
 RESULT restore-client-retry=PASS

@@ -19,6 +19,12 @@ systemctl is-active --quiet xray || fail "xray not active after install"
 "$XRAY" -test -config "$CONF" >/dev/null 2>&1 || fail "xray config test after install"
 pass "clean Reality install active and config-valid"
 
+# Re-capture representative menu states from the colored candidate while the
+# real systemd/Xray install is active. Raw PTY output is the source of truth.
+mkdir -p /evid/pty-layered-colors
+python3 /final-e2e/pty_capture.py --bin "$BIN" --name home-en-80x24 --root / --lang en --cols 80 --rows 24 --inputs 0 --outdir /evid/pty-layered-colors
+python3 /final-e2e/pty_capture.py --bin "$BIN" --name users-en-80x24 --root / --lang en --cols 80 --rows 24 --inputs $'2\n1' --outdir /evid/pty-layered-colors
+
 sha_before=$(sha "$CONF")
 "$BIN" backup create --container --json >/tmp/retry-backup-create.json
 archive=$(python3 -c 'import json; print(json.load(open("/tmp/retry-backup-create.json"))["archive"])')

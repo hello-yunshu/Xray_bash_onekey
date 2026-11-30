@@ -6,12 +6,12 @@
   "baselineHead": "05293fdf27f861117dc5a31e15826954664386ee",
   "candidate": {
     "platform": "linux/arm64",
-    "sha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
-    "artifactPathLocalOnly": "<candidate-workspace>/idleleo",
+    "sha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+    "artifactPathLocalOnly": "<candidate-workspace>/idleleo-closeout04/idleleo",
     "artifactCommitted": false,
     "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
     "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
-    "sourceIdentity": "Candidate binary source code matches the product changes committed in 9e9dc50a; subsequent ledger-only commit records push status and does not alter product source."
+    "sourceIdentity": "working tree atop 32f5f336; includes local terminal renderer state-background change pending commit"
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -23,10 +23,10 @@
     "contactSheetSha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2",
     "independentQa": "Independent read-only review on 2026-12-01: NO_GO. See evidence/business/terminal-final-20261201/independent-qa-review.md. Product-owner visual sign-off remains pending.",
     "latestCandidate": {
-      "sha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
-      "ptyEvidence": "evidence/business/terminal-final-20261201/pty-closeout02-rerun/",
-      "manifest": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
-      "note": "Three screenshots are current-candidate PTY reconstructions, not physical screenshots. Owner/independent QA visual sign-off remains pending."
+      "sha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+      "ptyEvidence": "evidence/business/terminal-final-20261201/pty-layered-colors/",
+      "manifest": "evidence/business/terminal-final-20261201/screenshots/layered-colors-manifest.json",
+      "note": "Two 80x24 screenshots are current-candidate PTY reconstructions, not physical captures. Independent QA confirms local contrast improvement but keeps NO_GO; owner sign-off remains pending."
     }
   },
   "gate": "NO_GO",
@@ -454,7 +454,7 @@
     {
       "name": "Evidence privacy/hygiene (pre-final refresh)",
       "exitCode": 0,
-      "result": "Evidence hygiene: 0 findings in 568 files. URI/UUID/home-path text scan: 0 findings in 567 files after final focused retry and independent QA report.",
+      "result": "Evidence hygiene: 0 findings in 575 files. URI/UUID/user-home-path/personal-email scan: 0 findings in 573 text files (example.com/test and example.invalid placeholders excluded).",
       "evidence": "evidence/business/terminal-final-20261201/logs/privacy-scan.log"
     },
     {
@@ -478,6 +478,13 @@
       "exitCode": 0,
       "result": "Pushed 9e9dc50a to origin/work/go-hardening-parity-20261119; no main merge, tag, release, or production VPS operation.",
       "evidence": "Git push response: 6e1045db..9e9dc50a work/go-hardening-parity-20261119 -> work/go-hardening-parity-20261119"
+    },
+    {
+      "name": "Independent visual QA follow-up (layered local backgrounds)",
+      "exitCode": 0,
+      "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+      "result": "Confirmed improved health-state contrast and user-page section separation, no text/state regression; overall NO_GO because menu/panel hierarchy, whitespace, result cards, screen matrix and owner sign-off remain incomplete.",
+      "evidence": "evidence/business/terminal-final-20261201/independent-qa-review.md"
     }
   ],
   "sourceFiles": [
@@ -500,6 +507,11 @@
       "path": "cmd/idleleo/main_test.go",
       "bytes": 492,
       "sha256": "7415d7d15324183360f17cf7d1fdca869096565ab2d1ae5a509f692f43eae3df"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/menu-coverage.json",
+      "bytes": 31307,
+      "sha256": "add5b69b009668b08019e7be5068b7b5928fe4663344b69c2f091dfda40ec59f"
     },
     {
       "path": "i18n/go/catalog_keys.json",
@@ -578,13 +590,13 @@
     },
     {
       "path": "internal/cli/menu_terminal.go",
-      "bytes": 9983,
-      "sha256": "50208e1b0f0a474f593a9f4e32b196480aef1a088d25815d87f97a5fa7be45af"
+      "bytes": 14564,
+      "sha256": "403a80236b89d60dd523a08f20a521c3edb5d55d513353126943b5864421b894"
     },
     {
       "path": "internal/cli/menu_terminal_test.go",
-      "bytes": 7826,
-      "sha256": "18aac1b0e187e5d2359cdf7e98623fd295114a1c281d198a8e7e868f7042b182"
+      "bytes": 13940,
+      "sha256": "2746d93c9debdf3c8aefa7b16e28ac55018d2a9e15d7ec3797a4c1ac763710ca"
     },
     {
       "path": "internal/cli/menu_test.go",
@@ -2019,9 +2031,14 @@
       "sha256": "332dff7984de8ab153b73200742827d5212c02c2b2e973048b1d4e607f490381"
     },
     {
+      "path": "evidence/business/terminal-final-20261201/final-e2e/__pycache__/pty_capture.cpython-314.pyc",
+      "bytes": 6497,
+      "sha256": "4601836a35e56b4c2cefd287e9dd9c5f49e11fe1d18e2117a9040332bd0a5873"
+    },
+    {
       "path": "evidence/business/terminal-final-20261201/final-e2e/pty_capture.py",
-      "bytes": 3465,
-      "sha256": "8b4c2320341784d0b33c2edae70b5eb7885e964f6e953e7597c9a1063a445a3c"
+      "bytes": 3597,
+      "sha256": "b56f665a8593d985fb4cfb0ed13f25779e7d394c73266d7b42fd1c9650e94d44"
     },
     {
       "path": "evidence/business/terminal-final-20261201/final-e2e/pty_race.py",
@@ -2050,13 +2067,13 @@
     },
     {
       "path": "evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry.sh",
-      "bytes": 2351,
-      "sha256": "636016a6eb46735d05ef1592474f0adf9c173a7f974c083a595fce6492b6e630"
+      "bytes": 2412,
+      "sha256": "6e69989e120a1b2816f70a2d0c5ac05c0fd5a1da5bfe6c36068345c087a76fc6"
     },
     {
       "path": "evidence/business/terminal-final-20261201/final-e2e/run_restore_client_retry_inside.sh",
-      "bytes": 4251,
-      "sha256": "51f2bd831f2db1ccdc707914aef1a450567740e52f71997704d7b0a4f75a6572"
+      "bytes": 4752,
+      "sha256": "e15d147c5355501c90b7405a7c6e66e271e13cd0ebaa45097b4e6edcf4184171"
     },
     {
       "path": "evidence/business/terminal-final-20261201/final-e2e/write_client.py",
@@ -2065,8 +2082,8 @@
     },
     {
       "path": "evidence/business/terminal-final-20261201/independent-qa-review.md",
-      "bytes": 1928,
-      "sha256": "9e2c5a2beb945457c0b218499f1921b9a82ca1ca17181f0a920d0c2d2d903371"
+      "bytes": 2641,
+      "sha256": "7d7eb1c1520b4bfc59c082dbf39308aa7892bda8a2647ff26b3e75dded625506"
     },
     {
       "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-container-dns.log",
@@ -2075,8 +2092,8 @@
     },
     {
       "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-direct-ip.log",
-      "bytes": 289,
-      "sha256": "6ce99330be7b87854102160f87811e1cdff29c3a982c5bd5c1bb1f58a8146db5"
+      "bytes": 358,
+      "sha256": "92d09bc89bb64af7a4372ca9f1d4e23fdf4468bbf787e6958ec78e9979a85c4c"
     },
     {
       "path": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-domain-path.log",
@@ -2092,6 +2109,11 @@
       "path": "evidence/business/terminal-final-20261201/logs/build-host-exec-attempt.log",
       "bytes": 305,
       "sha256": "1995cf7cda9b872ff0f3c57aa1d83cb949708b6370a9ab64979dae93bfc90d3d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/logs/build-layered-colors.sha256",
+      "bytes": 98,
+      "sha256": "5ad054c70efe72f575242820b299ab6e720178c342bcbe072c09796b938d16fa"
     },
     {
       "path": "evidence/business/terminal-final-20261201/logs/build.sha256",
@@ -2199,6 +2221,11 @@
       "sha256": "8bfe23ca9e89fa0bed55b0e28a342f4ff4717bebae3f36aaab05d21dc226b6e9"
     },
     {
+      "path": "evidence/business/terminal-final-20261201/logs/go-regression-layered-colors.log",
+      "bytes": 2849,
+      "sha256": "8d6bd1b4436a97c02a7fc8217350c4165a5a6682e4cda466abffd0971c6fe28a"
+    },
+    {
       "path": "evidence/business/terminal-final-20261201/logs/i18n-validation.log",
       "bytes": 439,
       "sha256": "a5c50078ccdcf03d098d67c6ab4813a3e887f0bf711c34127b6b21d6f7d4172d"
@@ -2211,7 +2238,7 @@
     {
       "path": "evidence/business/terminal-final-20261201/logs/privacy-scan.log",
       "bytes": 80,
-      "sha256": "6405a589b9583bf85a71c198b81cd4c5994fa2b2e7d66f361dd954a300ba4eb9"
+      "sha256": "e6ac55c37ea52eeb9dfc4574f8c6dce6a66f39df832dc6e89e502451863074df"
     },
     {
       "path": "evidence/business/terminal-final-20261201/logs/probe-restore-client.log",
@@ -4839,9 +4866,34 @@
       "sha256": "eafedfabfbda32f80c304be02943513e44819619254233c4024ad5f103699d8a"
     },
     {
+      "path": "evidence/business/terminal-final-20261201/pty-layered-colors/home-en-80x24.pty.log",
+      "bytes": 1111,
+      "sha256": "33756edd7ff9d9f018e9998235597a9665fcad940b99b7f6486118b833cab069"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-layered-colors/home-en-80x24.screen.log",
+      "bytes": 1111,
+      "sha256": "33756edd7ff9d9f018e9998235597a9665fcad940b99b7f6486118b833cab069"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-layered-colors/users-en-80x24.pty.log",
+      "bytes": 2771,
+      "sha256": "fdbd6c968b8f7d3ae01946f68811e997261c66e679667faa3673db0b511565a3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/pty-layered-colors/users-en-80x24.screen.log",
+      "bytes": 2771,
+      "sha256": "fdbd6c968b8f7d3ae01946f68811e997261c66e679667faa3673db0b511565a3"
+    },
+    {
       "path": "evidence/business/terminal-final-20261201/screenshots/01-home-en-80x24.png",
       "bytes": 26862,
       "sha256": "12bbad171191207d4eea14178059402e2f4759ec84f79e304cd0ef53add042ea"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/01-home-layered-colors-en-80x24.png",
+      "bytes": 26637,
+      "sha256": "cc5f36c1aa7d2c8c4d0685b130f92527b33a4f71beddec15e57eadda6571e2c9"
     },
     {
       "path": "evidence/business/terminal-final-20261201/screenshots/03-public-port-failure-en-80x24.png",
@@ -4849,9 +4901,19 @@
       "sha256": "079e7d51c18dca90616dea4648ad27d1f04ec4b2d5c3d5940b60b9c7a785431b"
     },
     {
+      "path": "evidence/business/terminal-final-20261201/screenshots/04-users-layered-colors-en-80x24.png",
+      "bytes": 18340,
+      "sha256": "4d8f470e6c2cc1127d361e5bca9768c1a53d0adfb695bd6d991b545983ac9924"
+    },
+    {
       "path": "evidence/business/terminal-final-20261201/screenshots/04-users-list-en-80x24.png",
       "bytes": 19083,
       "sha256": "1d929703e76301e42e8a202abdc312cbdf265466013f416d5d71b72872f62bb6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261201/screenshots/layered-colors-manifest.json",
+      "bytes": 821,
+      "sha256": "eaf76a836883c0d0e91081855889573bd4908e4e500b99797bf3996cc90a0eea"
     },
     {
       "path": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
@@ -4897,7 +4959,7 @@
       "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
     ]
   },
-  "latestCandidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+  "latestCandidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
   "integrationRound": {
     "date": "2026-11-30",
     "candidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
@@ -5102,5 +5164,24 @@
       "amd64/RTL/Windows/mobile/VM/public ACME/physical screenshots"
     ],
     "pushedCommit": "9e9dc50a"
+  },
+  "terminalCloseout04Round": {
+    "date": "2026-12-01",
+    "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+    "change": "Distinct local ANSI backgrounds for success/warning/error versus neutral status; shortcut and input regions remain separate.",
+    "validations": [
+      "gofmt clean",
+      "go build -mod=vendor ./... PASS",
+      "go vet -mod=vendor ./... PASS",
+      "go test -mod=vendor -count=1 ./... PASS",
+      "go test -race -count=1 ./internal/cli ./internal/i18n PASS",
+      "three targeted renderer tests PASS",
+      "real systemd/Xray PTY captured for home/users; restored Reality client received public HTTP response via SOCKS"
+    ],
+    "evidence": "evidence/business/terminal-final-20261201/logs/go-regression-layered-colors.log; evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-direct-ip.log; evidence/business/terminal-final-20261201/screenshots/layered-colors-manifest.json",
+    "independentQa": "Reviewed candidate PTY + PNG; local status contrast improved, no regression; overall NO_GO. Product-owner sign-off pending.",
+    "gate": "NO_GO",
+    "screenStatus": "No screen promoted; visual review and owner sign-off remain incomplete.",
+    "sourceCommit": "pending commit; candidate built from c279 source with local terminal card palette changes"
   }
 }

@@ -17,11 +17,13 @@ import time
 
 UUID_RE = re.compile(rb"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 URI_RE = re.compile(rb"vless://[^\s\x1b]+")
+EMAIL_RE = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
 def redact(data):
     data = URI_RE.sub(b"vless://<redacted>", data)
-    return UUID_RE.sub(b"<uuid>", data)
+    data = UUID_RE.sub(b"<uuid>", data)
+    return EMAIL_RE.sub(b"primary@example.invalid", data)
 
 
 def main():

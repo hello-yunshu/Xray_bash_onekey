@@ -133,8 +133,17 @@ func TestRenderMenuPageLayeredCardsAndASCIISeparator(t *testing.T) {
 	}
 	var color bytes.Buffer
 	renderMenuPage(&color, menuTerminalCaps{Columns: 40, Rows: 24, Color: true}, page)
-	if !strings.Contains(color.String(), "\x1b[48;5;238;32m  Xray: running  ") {
+	if !strings.Contains(color.String(), "\x1b[48;5;22;92m  Xray: running  ") {
 		t.Fatalf("status card background/semantic tone missing: %q", color.String())
+	}
+	for _, tc := range []struct {
+		tone menuTone
+		ansi string
+	}{{menuToneSuccess, "48;5;22;92m"}, {menuToneWarning, "48;5;58;93m"}, {menuToneError, "48;5;52;91m"}} {
+		got := styleMenuCard(tc.tone, "status", 16)
+		if !strings.Contains(got, "\x1b["+tc.ansi) {
+			t.Errorf("tone %d lacks its local state background: %q", tc.tone, got)
+		}
 	}
 	var plain bytes.Buffer
 	renderMenuPage(&plain, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: true}, page)
@@ -180,7 +189,7 @@ func TestMenuCardsUseLocalBackgroundAndWideDividersStayBounded(t *testing.T) {
 	var out bytes.Buffer
 	renderMenuPage(&out, menuTerminalCaps{Columns: 120, Rows: 40, Color: true}, page)
 	text := out.String()
-	if strings.Contains(text, "\x1b[48;5;238;32m  Xray: active"+strings.Repeat(" ", 60)) {
+	if strings.Contains(text, "\x1b[48;5;22;92m  Xray: active"+strings.Repeat(" ", 60)) {
 		t.Fatalf("local status card expanded to the full terminal width: %q", text)
 	}
 	if strings.Contains(text, strings.Repeat("─", 81)) {
@@ -199,7 +208,7 @@ func TestAdjacentStatusCardsShareOneLocalPanelWidth(t *testing.T) {
 	var widths []int
 	for _, segment := range strings.Split(out.String(), "\x1b[0m") {
 		segment = strings.TrimLeft(segment, "\n")
-		if !strings.HasPrefix(segment, "\x1b[48;5;238;") {
+		if !strings.HasPrefix(segment, "\x1b[48;5;22;") {
 			continue
 		}
 		_, body, ok := strings.Cut(segment, "m")

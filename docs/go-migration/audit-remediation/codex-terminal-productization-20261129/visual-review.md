@@ -236,3 +236,8 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 适配处：普通 ANSI TTY 使用方形局部底色和细分隔线；不使用网页式圆角/阴影或大量图标；屏幕内容宽度跟随终端而不拉满 120 列。界面不伪造参考图中的示例运行数据。
 
 未对齐处：局部层级仍较弱，状态/结果块的辨识度、菜单页面的纵向节奏与留白尚未达到设计样例。当前仅有主审观察，没有独立 QA/owner 签收；不能标菜单视觉验收 GO。也未验证颜色对比度、屏幕阅读器顺序或真实字体 shaping，不能据截图宣称无障碍合格。
+
+
+## 局部状态底色改进复核材料（候选 `c2796d97`）
+
+真实 Docker/systemd + Xray 安装态重新采集首页与用户菜单。成功状态现在使用暗绿局部底色，普通信息维持灰底，输入栏和快捷键栏分别独立；没有全屏铺色。图像为 PTY 网格还原。前后截图与 hashes 在 `evidence/business/terminal-final-20261201/screenshots/layered-colors-manifest.json`。测试用户标签已统一脱敏为 `primary@example.invalid`。本次只解决状态区同色的问题；菜单面板/编号、用户行芯片、失败/恢复结果卡、纵向留白及其余尺寸/平台仍待改。独立 QA follow-up 已完成：确认配色改进有限、没有回归，但整体视觉仍 NO_GO；复核记录见 `evidence/business/terminal-final-20261201/independent-qa-review.md`。

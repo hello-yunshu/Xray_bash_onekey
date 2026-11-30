@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+  "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
   "overall": "NO_GO",
   "sourceContract": "Codex Xray Go Goal 2026-11-29 / SCREEN_SPEC.md / screens.json",
   "screens": [
@@ -23,10 +23,11 @@
         "evidence/business/terminal-final-20261130/pty/home-ko-40x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/home-ko-80x24.pty.log",
         "evidence/business/terminal-final-20261130/logs/run.log",
-        "evidence/business/terminal-final-20261130/logs/summary.json"
+        "evidence/business/terminal-final-20261130/logs/summary.json",
+        "evidence/business/terminal-final-20261201/pty-layered-colors/home-en-80x24.pty.log"
       ],
-      "gap": "六语 40/80 真实容器 PTY 已覆盖；仍缺 120 列/40 行矩阵、独立视觉签收与物理终端。",
-      "evidenceBinding": "candidate SHA-256 b23410e0…；容器内 sha256sum /bin/idleleo 与主机一致；详见 evidence/business/terminal-final-20261130/manifest.json。"
+      "gap": "Real Docker/systemd/Xray candidate c279 PTY confirms local success backgrounds improve health distinction; still lacks 120/40 row coverage, complete design panel hierarchy, independent owner sign-off and physical terminal evidence.",
+      "evidenceBinding": "Candidate SHA-256 c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e; fresh installed state captured in terminal-final-20261201/pty-layered-colors/."
     },
     {
       "id": "home-narrow",
@@ -104,10 +105,11 @@
         "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/users-share-bob-en-80x24.pty.log",
         "evidence/business/terminal-final-20261201/pty-closeout02-rerun/users-en-80x24.pty.log",
-        "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log"
+        "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log",
+        "evidence/business/terminal-final-20261201/pty-layered-colors/users-en-80x24.pty.log"
       ],
-      "gap": "多 inbound UUID 修改后新旧客户端接受/拒绝、其他用户不受影响、取消零写入、stale/same-name 选择拒绝已实测；仍缺独立视觉签收，Add 任务仍要求标签输入，未做 Ctrl-C/EOF 全阶段矩阵。",
-      "evidenceBinding": "本轮候选 SHA-256 8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288；实际 Docker + Xray 客户端数据面与 6 语言/3 宽度/2 高度 PTY 矩阵见 evidence/business/terminal-final-20261201/。"
+      "gap": "Real Xray user list and A/S/U/R menu recaptured with c279; identity label redacted. The user row remains a flat neutral band without status chip/card; full visual contract, owner sign-off and EOF/Ctrl-C matrix remain open.",
+      "evidenceBinding": "Candidate SHA-256 c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e; raw PTY and reconstructed image in terminal-final-20261201/."
     },
     {
       "id": "add-user",
@@ -384,42 +386,16 @@
       "file": "internal/deploy/edit_test.go",
       "change": "Regression covers failed new public endpoint, exact runtime config restoration, and old endpoint rollback probe.",
       "evidence": "TestPublicPortChangeProbesRealityClientAndRollsBackOnFailure in internal/deploy/edit_test.go"
+    },
+    {
+      "path": "internal/cli/menu_terminal.go",
+      "change": "Use distinct low-level local ANSI backgrounds for success, warning, error, normal, shortcut and input card tones; no full-screen background.",
+      "evidence": "evidence/business/terminal-final-20261201/logs/go-regression-layered-colors.log"
     }
   ],
-  "evidenceNotes": {
-    "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
-    "manifest": "evidence/business/terminal-final-20261130/manifest.json",
-    "ptySessions": 76,
-    "rounds": [
-      "evidence/business/terminal-final-20261130/logs/run.log",
-      "evidence/business/terminal-final-20261130/logs/round2-run.log",
-      "evidence/business/terminal-final-20261130/logs/round3-run.log",
-      "evidence/business/terminal-final-20261130/logs/round4-run.log",
-      "evidence/business/terminal-final-20261130/relay-round5/logs/backend-run.log",
-      "evidence/business/terminal-final-20261130/relay-round5/logs/success-run.log",
-      "evidence/business/terminal-final-20261130/relay-round5/logs/failure-upstream-run.log",
-      "evidence/business/terminal-final-20261130/relay-round5/logs/failure-run.log",
-      "evidence/business/terminal-final-20261130/legacy-round6/logs/bash-install-run.log",
-      "evidence/business/terminal-final-20261130/legacy-round6/logs/migration-run.log",
-      "evidence/business/terminal-final-20261130/phase04/run.log",
-      "evidence/pty/closeout02-20261130/"
-    ],
-    "container": "Ubuntu 24.04 systemd probe, Xray 26.11.9, nginx 1.24.0, privileged cgroupns=host",
-    "redaction": "vless:// URIs and UUIDs are redacted before writing; no private keys, repository absolute paths or share links in the evidence.",
-    "screenshotKind": "Full PTY transcripts (ANSI), not physical screenshots; RTL shaping and system fonts are not certified by them.",
-    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; 76 PTY sessions; 163 terminal checks (112 prior + 28 relay5 + 23 legacy6) all passed; Phase04 44/0; overall NO_GO (device/independent visual sign-off still open).",
-    "latestCloseout03": {
-      "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
-      "businessRound": "evidence/business/terminal-final-20261201/closeout02/logs/closeout02-run.log",
-      "matrixCorrection": "evidence/business/terminal-final-20261201/logs/matrix-correction.log",
-      "screenshots": "evidence/business/terminal-final-20261201/screenshots/manifest.json",
-      "privacy": "Generated evidence re-scanned after focused retries: evidence hygiene 0 findings; text scan 0 vless URI/UUID/home-path findings.",
-      "visualReview": "Main-agent review only; no independent QA/owner sign-off. 18 screens remain PARTIAL, NO_GO.",
-      "independentQA": "Independent read-only QA reviewed reference images, SCREEN_SPEC/screens.json and current evidence; NO_GO. State/result blocks, menu panel hierarchy, result verification sections and owner sign-off remain incomplete."
-    }
-  },
-  "latestCandidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
-  "latestEvidenceRound": "closeout03-20261201",
+  "evidenceNotes": "Current candidate c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e. Local state color hierarchy updated; screenshots/PTy re-captured. No UX screen status promoted; independent QA follow-up pending; overall NO_GO.",
+  "latestCandidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+  "latestEvidenceRound": "layered-colors-20261201",
   "notEvaluated": [
     {
       "item": "amd64 / x86_64",

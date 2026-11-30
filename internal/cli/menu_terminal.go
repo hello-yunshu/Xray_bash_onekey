@@ -472,17 +472,22 @@ func isMenuActionKey(value byte) bool {
 
 func styleMenuCard(tone menuTone, text string, width int) string {
 	fg := "97"
+	bg := "238"
 	switch tone {
 	case menuToneTitle, menuToneInput:
 		fg = "1;97"
+		bg = "236"
 	case menuToneSuccess:
-		fg = "32"
+		fg, bg = "92", "22"
 	case menuToneWarning:
-		fg = "33"
+		fg, bg = "93", "58"
 	case menuToneError:
-		fg = "31"
+		fg, bg = "91", "52"
 	case menuToneMuted, menuToneShortcut:
 		fg = "37"
+		if tone == menuToneShortcut {
+			bg = "235"
+		}
 	}
 	const sidePadding = 2
 	text = strings.Repeat(" ", sidePadding) + text
@@ -490,5 +495,5 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 	if pad := cardWidth - displayColumns(text); pad > 0 {
 		text += strings.Repeat(" ", pad)
 	}
-	return "\x1b[48;5;238;" + fg + "m" + text + "\x1b[0m"
+	return "\x1b[48;5;" + bg + ";" + fg + "m" + text + "\x1b[0m"
 }

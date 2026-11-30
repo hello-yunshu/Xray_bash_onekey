@@ -299,3 +299,16 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 
 - 修复与本轮验收证据提交 `9e9dc50a` 已推送至 `origin/work/go-hardening-parity-20261119`。仅推送当前开发分支；未合并主线、未打 tag、未发布、未操作生产 VPS。
 - 独立 QA 与本轮真实验证后，总体验收仍为 **NO_GO**，不可据此作为 Docker 开发候选版本放行。
+
+
+## 局部状态底色改进（候选 `c2796d97`）
+
+- 独立 QA 指出所有状态卡底色相同。本轮让成功、警告、失败、常规状态、快捷栏和输入栏使用不同的局部 ANSI 256 色底；未改变交互/业务语义，不扩大为全屏背景。
+- 回归：gofmt、`go build ./...`、`go vet ./...`、`go test -count=1 ./...`、CLI/i18n race 及三项终端渲染目标测试通过；完整日志 `evidence/business/terminal-final-20261201/logs/go-regression-layered-colors.log`。候选 SHA-256 `c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e`。
+- 在真实 Docker/systemd + Xray 26.11.9 安装态重新采集首页和用户菜单 PTY；真实备份/恢复固定公网 IP Reality 客户端复验也通过。截图对比：之前 [首页](evidence/business/terminal-final-20261201/screenshots/01-home-en-80x24.png) 与现在 [分层配色首页](evidence/business/terminal-final-20261201/screenshots/01-home-layered-colors-en-80x24.png)；新 [用户菜单](evidence/business/terminal-final-20261201/screenshots/04-users-layered-colors-en-80x24.png)。完整 PTY 与图像哈希见 `screenshots/layered-colors-manifest.json`。
+- 这仅改善局部状态的视觉区分，尚未补足 QA 所列编号菜单面板、卡片/结果结构、18 屏差距、结果校验步骤或产品负责人签收；总体仍 **NO_GO**。
+
+
+### 独立 QA 对局部配色候选的复看
+
+独立 QA 核对候选 `c2796d97` 的 PTY 原文与两张新图，确认健康状态和中性信息对比更清晰，用户页分区更明确，未发现文案截断或运行状态回归。仍判 **NO_GO**：首页普通状态信息和用户行仍较平、编号/面板层级缺失、留白多；结果页未完成评估；多语言多尺寸、真实物理终端显示和产品负责人签收仍缺。详见 `evidence/business/terminal-final-20261201/independent-qa-review.md` follow-up。
