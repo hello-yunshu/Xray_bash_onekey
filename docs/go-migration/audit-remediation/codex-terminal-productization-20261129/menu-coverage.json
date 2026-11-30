@@ -297,9 +297,10 @@
     },
     {
       "name": "Phase 04 certificate fixture",
-      "status": "FAIL",
+      "status": "HISTORICAL_SUPERSEDED",
       "evidence": "evidence/business/phase04-repro-59d98ee4.log",
-      "result": "42 passed / 1 failed: runner expects degraded for a short certificate without certDomain while the Go contract returns failed plus a persisted alert. Fixture/assertion mismatch, not a product FAIL_OPEN; no threshold was changed."
+      "result": "42 passed / 1 failed: runner expects degraded for a short certificate without certDomain while the Go contract returns failed plus a persisted alert. Fixture/assertion mismatch, not a product FAIL_OPEN; no threshold was changed. Superseded by the b23410e0 rerun: the old 42/1 was the previous runner expectation (degraded), not a product defect.",
+      "supersededBy": "Phase04 runner/contract conflict closed by rerun"
     },
     {
       "name": "Relay real forwarding and failure data plane (round5)",
