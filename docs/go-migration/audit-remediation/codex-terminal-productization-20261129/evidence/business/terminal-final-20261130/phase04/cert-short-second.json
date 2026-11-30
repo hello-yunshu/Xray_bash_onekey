@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-11-30T12:26:14Z",
+  "results": [
+    {
+      "job": "cert-renew",
+      "result": "failed",
+      "detail": "fullchain.pem expires in 9 days; certDomain is not configured; run 'idleleo schedule install --cert-domain <domain>'",
+      "at": "2026-11-30T12:26:14Z"
+    }
+  ]
+}

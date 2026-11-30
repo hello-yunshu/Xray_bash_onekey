@@ -57,6 +57,46 @@
       "pass": 7,
       "fail": 0,
       "scope": "relay home zh+en with a real active nginx service and relay ownership metadata; the relay branch reports the public port as unknown by design"
+    },
+    {
+      "name": "relay5-backend",
+      "log": "relay-round5/logs/backend-run.log",
+      "summary": "relay-round5/backend-summary.json",
+      "pass": 6,
+      "fail": 0,
+      "scope": "real Reality backend container on 8443 used as the relay upstream"
+    },
+    {
+      "name": "relay5-success",
+      "log": "relay-round5/logs/success-run.log",
+      "summary": "relay-round5/success-summary.json",
+      "pass": 12,
+      "fail": 0,
+      "scope": "product relay with managed nginx on 9443; real Reality client succeeds through relay -> backend -> example.com"
+    },
+    {
+      "name": "relay5-upstream-down",
+      "log": "relay-round5/logs/failure-upstream-run.log",
+      "summary": "relay-round5/upstream-down-summary.json",
+      "pass": 5,
+      "fail": 0,
+      "scope": "backend listener stopped while container/DNS stay up: data plane fails, shallow doctor stays healthy, deep client probe fails"
+    },
+    {
+      "name": "relay5-container-down",
+      "log": "relay-round5/logs/failure-run.log",
+      "summary": "relay-round5/fail-summary.json",
+      "pass": 5,
+      "fail": 0,
+      "scope": "backend container removed: nginx -t/doctor and real client report the broken forwarding"
+    },
+    {
+      "name": "legacy6",
+      "log": "legacy-round6/logs/migration-run.log",
+      "summary": "legacy-round6/summary.json",
+      "pass": 23,
+      "fail": 0,
+      "scope": "real install.sh M1 Reality install; bridge audit/prepare/validate/activate; xray service and real Reality client after migration"
     }
   ],
   "terminal": {
@@ -543,9 +583,65 @@
       "pty": "pty-round4/home-relay-zh-80x24.pty.log",
       "ptySha256": "9b8cc22e71fbce2cde37e11ceaad2c945dec131340b01d679e2c4457730f04b0",
       "screenFile": "pty-round4/home-relay-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-zh-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-zh-80x24.pty.log",
+      "ptySha256": "1849774b97d398951ac0607f8e709fd57c1b182a94bda6bddd8c4740a6ad2a67",
+      "screenFile": "relay-round5/pty/home-relay-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-upstream-down-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-upstream-down-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-upstream-down-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-down-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-down-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-down-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-down-zh-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-down-zh-80x24.pty.log",
+      "ptySha256": "1849774b97d398951ac0607f8e709fd57c1b182a94bda6bddd8c4740a6ad2a67",
+      "screenFile": "relay-round5/pty/home-relay-down-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-real-en-80x24",
+      "screen": "home-legacy",
+      "pty": "legacy-round6/pty/home-legacy-real-en-80x24.pty.log",
+      "ptySha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5",
+      "screenFile": "legacy-round6/pty/home-legacy-real-en-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-real-zh-80x24",
+      "screen": "home-legacy",
+      "pty": "legacy-round6/pty/home-legacy-real-zh-80x24.pty.log",
+      "ptySha256": "576ea3f1dcfde1fa72c1571466f11a282feb9bb3eb982928eb9a21053edd56d1",
+      "screenFile": "legacy-round6/pty/home-legacy-real-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-after-migration-en-80x24",
+      "screen": "home-healthy",
+      "pty": "legacy-round6/pty/home-after-migration-en-80x24.pty.log",
+      "ptySha256": "a648e6dd5e564e244dd253592f1b45ee2232d6bbd56704b10ef7a963f9e4c3ab",
+      "screenFile": "legacy-round6/pty/home-after-migration-en-80x24.screen.log"
     }
   ],
-  "sessionsCount": 68,
+  "sessionsCount": 76,
   "logs": {
     "logs/run.log": "2b933eca442190f197d550156767067c025f96c9f0dc03bc336a8b1c3ca855c1",
     "logs/summary.json": "c5b7ded6c50fabe61353a7f9da7f022dc07522c514abd414617faaeed045039c",
@@ -558,7 +654,13 @@
     "logs/round2-install.json": "eba6adb58d89a618c64659bac1f6b7a604059324a30f5233b4a3e18954df76c8",
     "logs/round3-install.json": "6c4b319b0157f0b27ec47f29b34972380a5eb822aecbcdb0e4cf262661c6ba0a",
     "logs/round4-install.json": "2d24f4d645725da3ac3a974d1f65d6a6f99fa389967a49eb517e91f9b55e541e",
-    "logs/update-configure.json": "31954d9bd2c0f0f36ff2fd7a32995a1ed25d95238444370e70e84ba3d2815ff2"
+    "logs/update-configure.json": "31954d9bd2c0f0f36ff2fd7a32995a1ed25d95238444370e70e84ba3d2815ff2",
+    "relay-round5/logs/backend-run.log": "f96acec1ad8f692d0a400d9440a1b3f061b771da50e99740e6f7fef18fb5f65a",
+    "relay-round5/logs/success-run.log": "49befc5e0f4f2ea5529d8f846d58cdf17af4cf1617cd6dfe4cb40d138659a0f7",
+    "relay-round5/logs/failure-upstream-run.log": "f8a5b116c55d4a3168944d644825dda28695efa65f33269b7d6b5e3fd85e336a",
+    "relay-round5/logs/failure-run.log": "09fc0254fb42ccd8a8171a131bd6c15d0b93404442eb6cfce9231dc4a050134d",
+    "legacy-round6/logs/bash-install-run.log": "2dfb19e5cba6df41f29579c99f885eb262d36ea4a65fc572eb5d7d30c32c7be8",
+    "legacy-round6/logs/migration-run.log": "59bfe72353ff35a1598e464f75c05676defb0b8107e80f19da3541ccb96acc09"
   },
   "drivers": {
     "ptyCapture": "final-e2e/pty_capture.py sha256=8b4c2320341784d0b33c2edae70b5eb7885e964f6e953e7597c9a1063a445a3c",
@@ -566,14 +668,23 @@
     "round1Inside": "final-e2e/run_inside.sh sha256=59b543d0d10ccb6e85c518601386c8368cdf7fb99945ca341bd5cff262ea43ac",
     "round2Inside": "final-e2e/run_round2_inside.sh sha256=3c0f99bb7f223270e8400e5b4be40df1d6001de9449937f16e19bf3cb201bb2a",
     "round3Inside": "final-e2e/run_round3_inside.sh sha256=3b10f36736c2ef27ed5df8965d5e67c020dc78337aa7d3c31e83a33c16010469",
-    "round4Inside": "final-e2e/run_round4_inside.sh sha256=b7864324cbdc8865442930b310f6d61cc0a9c23e614f5e8e9d0303ce52805cda"
+    "round4Inside": "final-e2e/run_round4_inside.sh sha256=b7864324cbdc8865442930b310f6d61cc0a9c23e614f5e8e9d0303ce52805cda",
+    "relay5Launcher": "final-e2e/run_relay5.sh sha256=ef2d137160d06272a8707ca155798548fb25532e945bbc26abd9365467d342ce",
+    "relay5Backend": "final-e2e/run_relay5_backend.sh sha256=8e23ea85019117daa2884facdcf9df4225daffed2b9a79f1b70cfb0a3c4df4eb",
+    "relay5Success": "final-e2e/run_relay5_success.sh sha256=f147f97c3711f5272f0e878a9c108a384300d0e9bbd13cde13532f6c9fe282a5",
+    "relay5Failure": "final-e2e/run_relay5_failure.sh sha256=addde0a94c20166a64258800b883813c4674416417fdfbd45c7fe20b8ddee645",
+    "relay5Upstream": "final-e2e/run_relay5_failure_upstream.sh sha256=c2f3757cd8e694fd2c0d3209dcf4ad762dea2d5cba5c4c96cae1b2f70d164329",
+    "legacy6Launcher": "final-e2e/run_legacy6.sh sha256=1a673c991526ef4851a82c4971e0af5b8bd186c486e3cbf56fd16cb8510defef",
+    "legacy6Inside": "final-e2e/run_legacy6_inside.sh sha256=26ab83b8ee917548c98a48e165895da0802098d626470e55bd7080f3289452d1",
+    "phase04Runner": "final-e2e/run_phase04_exact.sh sha256=fedb68d850b0429c5832350cb16dca3ecca664dd769a02b9acffcf8c0b22b52e"
   },
   "redaction": "vless:// URIs and UUIDs are replaced before writing; transcripts contain no repository absolute paths, private keys or share links.",
   "knownLimits": [
-    "Relay home uses a role=relay metadata fixture plus a real nginx systemd unit; relay traffic forwarding is not exercised here (run_relay_nginx.sh covers stream forwarding separately).",
-    "Legacy home uses a frozen Bash 3.3.6 file fixture (install.sh + install_config.json), not a live legacy Bash installation.",
-    "Only linux/arm64 was executed; amd64, RTL shaping, Windows Terminal, mobile SSH and public ACME remain untested.",
+    "Relay forwarding IS exercised on b23410e0: real Reality client relay:9443 -> backend:8443, plus upstream-listener-down and container-down failures. Shallow doctor/home cannot detect a dead upstream (shows Nginx active); only --deep --client-probe reports it.",
+    "Legacy IS a live Bash installation on b23410e0 (real install.sh M1 Reality), then migrated with the Go bridge; it is no longer a file fixture. Only one Reality profile and one version were exercised.",
+    "Only linux/arm64 was executed; amd64, RTL shaping, Windows Terminal, mobile SSH, standalone VM and public ACME remain NOT EVALUATED with retest steps in menu-coverage.json.",
     "PNG/screen files are complete PTY transcripts (ANSI), not physical screenshots.",
-    "Round 1/2/3 were separate disposable containers; the candidate SHA was printed inside every container before the run."
+    "Round 1/2/3 and relay5/legacy6 were separate disposable containers; the candidate SHA was printed inside every container before the run.",
+    "The relay backend share JSON held a real UUID/URI and was deleted before commit; only redacted transcripts and counts are stored."
   ]
 }

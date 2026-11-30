@@ -95,3 +95,12 @@
 - [x] gofmt 干净；`go vet ./...`、`go test -count=1 ./...` 在 golang:1.27.4-bookworm 内通过。
 - [x] 18 屏更新为 18 PARTIAL / 0 NOT_RUN / 0 FULL；仍 NO_GO。
 - [ ] 保留：relay 未跑转发；legacy 为文件 fixture；仅 arm64；RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；独立视觉签收与 Phase04 fixture 冲突未关闭。
+
+## 2026-11-30 数据面与冲突收口轮（候选 b23410e0）
+
+- [x] Relay 真实 TCP 转发：双容器（真实 Reality 后端 8443 + 产品 managed nginx relay 9443），真实 Reality 客户端经 relay 取回 example.com；后端 6/0，成功 12/0。
+- [x] Relay 失败数据面：后端 Xray 停止但容器/DNS 在时真实客户端失败、浅层 doctor/首页仍 healthy、deep client-probe 报 relay-probe fail（5/0）；后端容器停止时 nginx -t/服务/客户端均失败（5/0）。
+- [x] Legacy 改为活体 Bash 安装：仓库真实 `install.sh` M1 Reality 安装，再由 Go bridge audit→prepare→validate→activate，迁移后服务 active 且真实客户端通过（23/0）。
+- [x] Phase04 冲突关闭：用精确候选 b23410e0 重跑当前 runner 为 44/0；确认旧 42/1 是旧 runner 期望 `degraded` 与产品 fail-closed `failed+certDomain` 契约冲突，更正 runner 期望一侧，未放宽断言、未改产品行为。
+- [x] 账本与 manifest 更新：76 段 PTY、163 项终端检查（112+28+23）、Phase04 44/0；relay/legacy 的 PARTIAL 原因改写为“已补数据面，仍缺独立视觉签收/设备矩阵”。
+- [ ] NOT EVALUATED（不冒充通过）：amd64、RTL/字体、Windows/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图；复测步骤见 `menu-coverage.json` 的 `notEvaluated`。

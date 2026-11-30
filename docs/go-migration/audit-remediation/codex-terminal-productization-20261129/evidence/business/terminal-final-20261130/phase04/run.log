@@ -1,0 +1,52 @@
+phase04-start 2026-11-30T12:26:12Z arch=arm64
+old=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c new3=657967ecf8b1367072588a597257e44e79c09d297c62ca63368f92282efb3960 new4=aabd421ba1228d5ee070c08ed3c1b138186006a11c8eb781e6359e024a718df5
+installed: idleleo 0.2.0-phase04（Go）
+PASS installed old candidate 0.2.0-phase04
+PASS update configure rc=0
+PASS update check available verified latest=0.3.0-phase04
+PASS manual update check left the installed binary unchanged
+PASS update apply action=applied health=idleleo 0.3.0-phase04（Go） version=idleleo 0.3.0-phase04（Go）
+installed-binary-sha=657967ecf8b1367072588a597257e44e79c09d297c62ca63368f92282efb3960 expected=657967ecf8b1367072588a597257e44e79c09d297c62ca63368f92282efb3960
+PASS installed sha matches manifest
+PASS second apply is up-to-date
+PASS bad sha rejected rc=1
+PASS bad sha kept old binary
+PASS interrupted download rejected rc=1
+PASS interrupted download kept old binary
+PASS non-ELF asset rejected rc=1
+PASS non-ELF kept old binary
+PASS downgrade refused exit=4
+PASS downgrade kept old binary
+PASS disk full rejected rc=1
+PASS disk full kept old binary (idleleo 0.3.0-phase04（Go）)
+umount: /mnt/full: target is busy.
+job=auto-update result=ok at=2026-11-30T12:26:13Z detail=updated 0.3.0-phase04 -> 0.4.0-phase04 sha256=aabd421ba1228d5ee070c08ed3c1b138186006a11c8eb781e6359e024a718df5 health=idleleo 0.4.0-phase04（Go）
+PASS scheduled auto-update applied 0.4.0 at=2026-11-30T12:26:13Z
+schedule-log: 2026-11-30T12:26:13Z job=auto-update result=ok detail=updated 0.3.0-phase04 -> 0.4.0-phase04 sha256=aabd421ba1228d5ee070c08ed3c1b138186006a11c8eb781e6359e024a718df5 health=idleleo 0.4.0-phase04（Go）
+PASS schedule log recorded the real run
+PASS schedule status sees the release channel
+PASS unconfigured auto-update is an explicit degradation
+PASS degraded run kept binary
+PASS cert baseline recorded without restart
+PASS changed certificate restarted xray once and reloaded nginx
+PASS unchanged certificate did not restart services
+PASS world-readable private key blocked the reload
+PASS short-lived certificate without certDomain fails with an actionable warning
+PASS missing certDomain persisted a cert-renew alert
+PASS service status xray=active nginx=active
+PASS service restart restarted xray (starts 2->3)
+PASS service stop left xray inactive
+PASS service start restored xray
+PASS service logs returned journal lines
+PASS unmanaged unit rejected rc=2
+PASS service status refuses a sandbox root rc=2
+PASS rill status reports absent on a clean system
+PASS rill status active mode=observe-only
+PASS rill status detects a stale observation
+PASS help lists the new commands
+PASS stats --json returned a real inbound counter
+PASS show reads the runtime config
+PASS read-only commands wrote nothing under /etc/idleleo
+PASS non-root stats preserves the legacy exit 5
+PASS stats with API down reports exit 8
+phase04-end 2026-11-30T12:26:17Z pass=44 fail=0

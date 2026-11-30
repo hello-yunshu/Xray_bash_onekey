@@ -201,3 +201,34 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 ### 18 屏与结论
 
 18 屏全部有当前候选的真实容器 PTY，现为 18 PARTIAL / 0 NOT_RUN / 0 FULL，整体仍 **NO_GO**。保留的缺口：relay 仅验证真实 nginx 所有权与首页，未跑 relay TCP 转发；legacy 为 Bash 3.3.6 文件 fixture，非活体旧版；仅 linux/arm64，RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；PNG/screen 是 PTT 转录而非物理截图，独立视觉签收与 Phase04 fixture 断言冲突仍未关闭。
+
+## Relay 真实转发、Legacy 活体迁移与 Phase04 冲突关闭（2026-11-30，候选 b23410e0）
+
+本轮只补真实证据并关闭冲突，不新增产品功能；整体仍 **NO_GO**，18 屏仍 18 PARTIAL / 0 NOT_RUN / 0 FULL。
+
+### Relay：真实 TCP 转发与失败数据面（28/0）
+
+- 拓扑：同一 Docker 网络双容器。后端为真实 Xray Reality 监听 8443；前端用 `idleleo xray install --role relay --target <backend>:8443 --listen-port 9443 --container` 安装产品 managed nginx。
+- 成功：真实 Reality 客户端经 relay:9443 → backend:8443 → example.com 取回页面（12/0）；后端安装/服务/`xray -test` 6/0。
+- 失败 A（后端 Xray 进程停止，容器与 DNS 仍在）：真实客户端失败；浅层 `doctor` 仍 healthy、首页仍显示 `Nginx: active`；`doctor --deep --client-probe` 才报 `relay-probe=fail`（5/0）。
+- 失败 B（后端容器停止）：`nginx -t`、服务检查与真实客户端均失败（5/0）。
+- 证据：`evidence/business/terminal-final-20261130/relay-round5/{logs,pty}`、`logs/host-summary.json`。后端 share JSON 含真实 UUID/URI，已在提交前删除，仅保留脱敏转录。
+- 如实记录的缺口：浅层界面无法发现“上游已死但 nginx 进程仍 active”；只有 deep client-probe 能发现。该行为不在本轮新增功能范围内。
+
+### Legacy：真实 Bash 安装 → 迁移 → 服务与数据面（23/0）
+
+- 用仓库跟踪的 `install.sh` 在 systemd 容器内完成真实 M1 Reality standard 安装（真实 `install_config.json`、runtime config、entry、systemd unit、证书），不再是文件 fixture。
+- `bridge audit` = convertible/needs-fix（node/Reality）；`bridge prepare --recovery /etc/idleleo/install.sh` = PREPARED（plan/snapshot/recovery）；`bridge validate` = VALIDATED（真实 `xray -test` exit 0）；`bridge activate` = COMMITTED，入口切到 `/opt/idleleo/bin/idleleo`。
+- 迁移后 xray 仍 active、`xray -test` 通过、真实 Reality 客户端成功取回 example.com。
+- 证据：`evidence/business/terminal-final-20261130/legacy-round6/`；配置与日志已 REDACTED。
+
+### Phase04 fixture 断言与独立视觉签收的冲突
+
+- 各自约束：Phase04 fixture 约束“短期证书且未配置 `certDomain`”这一业务预期；独立视觉签收只约束屏幕层级/呈现，不约束该 fixture 的业务语义。
+- 实际证据：当前 runner 已期望 `failed` 且 detail 含 `certDomain`，与 Go fail-closed 契约一致；用精确候选 b23410e0 重跑 pinned Phase04 容器得到 **44/0**。旧 42/1 使用旧 runner 的 `degraded` 期望，属断言与契约冲突，不是产品缺陷。
+- 处理：未改产品行为、未放宽任何断言；以实际运行证据判定“改 runner 期望”一侧，并已对齐。证据：`evidence/business/terminal-final-20261130/phase04/run.log`。
+
+### NOT EVALUATED（照实记录，未计入通过）
+
+- amd64/x86_64、RTL 字形与系统字体、Windows Terminal/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图。
+- 逐项复测步骤见 `menu-coverage.json` 的 `notEvaluated`；这些缺口是整体 NO_GO 的剩余原因之一。

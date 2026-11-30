@@ -1,0 +1,11 @@
+{
+  "host": "240e:3a0:4050:3439:8069:aa7f:d8af:9bf4",
+  "net": "raw",
+  "port": 8443,
+  "role": null,
+  "shell_mode": "Reality",
+  "shell_version": "3.3.6",
+  "tls": "Reality",
+  "transport_mode": "None",
+  "xray_version": "26.11.9"
+}

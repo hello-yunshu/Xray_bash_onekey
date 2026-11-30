@@ -192,3 +192,10 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 - 用户与端口：A/S/U/R 全路径真实对象选择；S 显示真实连接信息（URI 脱敏）；U 默认值预览并 0 取消；新增/删除后分别用真实 Reality 客户端验证 accept/reject。端口 8443→10443 的成功、取消、占用失败与回滚均有结果页。
 - 语言与 ASCII：语言页 en/zh 本族名与当前标记；ko 持久化重启；ASCII 40×24 无 ANSI、无非 ASCII 字节。
 - 说明：以上为 68 段完整 PTY 转录（ANSI），不是物理终端照片；仍未由独立视觉审查签收分层设计、RTL 字形、粗体塑造与六语×全尺寸矩阵。18 屏 18 PARTIAL / 0 NOT_RUN / 0 FULL，NO_GO 不变。
+
+## 2026-11-30 补证轮：relay 失败态与 legacy 活体安装（候选 b23410e0）
+
+- 新增 relay 屏幕：`home-relay-en/zh-80x24`（真实转发成功态）、`home-relay-upstream-down-en`（上游进程停止）、`home-relay-down-en/zh`（后端容器停止）。三者在 PTY 层级都保留 Nginx active；失败态只有 deep client-probe 能指出 relay-probe fail，首页本身不呈现该失败。
+- 新增 legacy 屏幕：`home-legacy-real-en/zh`（真实 Bash 安装的只读发现页）、`home-after-migration-en`（迁移后首页不再显示 legacy 状态）。
+- 这些仍是 ANSI PTY 转录，不是物理截图；新增屏幕没有独立视觉签收，因此不改变 18 屏 PARTIAL / 0 FULL 与整体 NO_GO。
+- Phase04 冲突：独立视觉签收不约束 Phase04 fixture 的业务断言。以 b23410e0 重跑当前 runner 为 44/0，确认旧 42/1 来自旧 runner 的 `degraded` 期望；该冲突按 runner 期望一侧关闭，视觉签收范围不变。

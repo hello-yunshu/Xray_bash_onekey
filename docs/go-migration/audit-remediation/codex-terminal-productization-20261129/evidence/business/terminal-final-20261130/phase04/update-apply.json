@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "action": "applied",
+  "manifestUrl": "http://127.0.0.1:18080/go/manifest.json",
+  "platform": "linux-arm64",
+  "newVersion": "0.3.0-phase04",
+  "previousSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "newSha256": "657967ecf8b1367072588a597257e44e79c09d297c62ca63368f92282efb3960",
+  "installPath": "/opt/idleleo/bin/idleleo",
+  "backupPath": "/opt/idleleo/bin/idleleo.previous",
+  "healthOutput": "idleleo 0.3.0-phase04（Go）"
+}

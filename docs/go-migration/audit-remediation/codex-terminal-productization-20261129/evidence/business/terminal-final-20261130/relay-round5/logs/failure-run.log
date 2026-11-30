@@ -1,0 +1,23 @@
+== relay5 relay failure (backend stopped) ==
+candidate=idleleo 0.2.0-phase04（Go）
+PASS nginx still active (it only forwards)
+PASS 9443 still accepts connections
+PROBE tag=relay-down socks=1092 expect=fail got=fail bytes=0
+PASS real client is rejected while backend is down
+doctor-shallow-rc=1
+doctor-deep-rc=1
+doctor-clientprobe-rc=1
+== fail-doctor-shallow.json healthy=False evidence=FILE_AND_SERVICE
+  relay-config=ok evidence=ok detail=listen 0.0.0.0:9443
+  services=ok evidence=ok detail=
+== fail-doctor-deep.json healthy=False evidence=FILE_AND_SERVICE
+  relay-config=ok evidence=ok detail=listen 0.0.0.0:9443
+  services=ok evidence=ok detail=
+== fail-doctor-clientprobe.json healthy=False evidence=FILE_AND_SERVICE
+  relay-config=ok evidence=ok detail=listen 0.0.0.0:9443
+  services=ok evidence=ok detail=
+  relay-probe=fail evidence=REAL_CLIENT_PASS detail=unexpected origin response "" (read error: read tcp 127.0.0.1:48418->127.0.0.1:9443: read: connection reset by peer)
+PASS deep client probe reports relay-probe failure
+shallow-healthy=False
+PASS relay home still renders nginx active (backed by a real but blind probe)
+== relay failure pass=5 fail=0 shallow=1 deep=1 clientprobe=1 ==

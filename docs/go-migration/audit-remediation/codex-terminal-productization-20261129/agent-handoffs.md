@@ -152,3 +152,12 @@
 - 证据：68 段 PTY（`evidence/business/terminal-final-20261130/{pty,pty-round2,pty-round3,pty-round4}/`）、`manifest.json`、`logs/round*-run.log`。覆盖 18 屏全部、维护子页、真实签名更新、备份/恢复预览、卸载/重装、证书、doctor、用户 A/S/U/R 数据面、端口应用/回滚、语言持久化、ASCII。
 - 18 屏更新为 18 PARTIAL / 0 NOT_RUN / 0 FULL，仍 **NO_GO**。
 - 阻断：relay 未跑 TCP 转发；legacy 为文件 fixture；仅 arm64；RTL/Windows/手机 SSH/独立 VM/公网 ACME 未测；PNG/screen 为 PTY 转录；独立视觉签收与 Phase04 fixture 断言冲突未关闭。
+
+## 2026-11-30 数据面与冲突收口轮（候选 b23410e0）
+
+- 状态：整体仍 NO_GO；18 屏仍 18 PARTIAL / 0 NOT_RUN / 0 FULL。本轮未改产品功能，只补证据并关闭 Phase04 冲突。
+- Relay：双容器真实转发（后端 Reality 8443，前端产品 managed nginx relay 9443）。真实 Reality 客户端成功；后端进程停止时数据面失败但浅层 doctor/首页仍显示 Nginx active，只有 `doctor --deep --client-probe` 报 relay-probe fail；后端容器停止时 nginx -t/服务/客户端均失败。28/0，证据 `evidence/business/terminal-final-20261130/relay-round5/`。
+- Legacy：仓库真实 `install.sh` M1 Reality 活体安装；`bridge audit` convertible、`prepare` PREPARED（recovery=install.sh）、`validate` VALIDATED、`activate` COMMITTED；迁移后 xray active 且真实客户端通过。23/0，证据 `evidence/business/terminal-final-20261130/legacy-round6/`。
+- Phase04：当前 runner 期望 `failed+certDomain`，与 Go fail-closed 契约一致；精确候选 b23410e0 重跑 44/0。旧 42/1 来自旧 runner 的 `degraded` 期望，按 runner 期望一侧关闭；未放宽断言。证据 `evidence/business/terminal-final-20261130/phase04/run.log`。
+- 账本：76 段 PTY、163 项终端检查（112+28+23）+ Phase04 44；`menu-coverage.json` 新增 3 条 businessEvidence 与 `notEvaluated`（amd64/RTL/Windows/手机 SSH/独立 VM/公网 ACME/物理截图，含复测步骤）。
+- 提交前已删除含真实 UUID/URI 的 relay backend share JSON；其余日志已 REDACTED。未合 main、未打 tag、未发布。

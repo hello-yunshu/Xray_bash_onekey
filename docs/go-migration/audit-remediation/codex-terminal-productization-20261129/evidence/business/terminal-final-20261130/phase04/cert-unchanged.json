@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-11-30T12:26:13Z",
+  "results": [
+    {
+      "job": "cert-renew",
+      "result": "ok",
+      "detail": "fullchain.pem unchanged; expires in 364 days; no restart",
+      "at": "2026-11-30T12:26:13Z"
+    }
+  ]
+}

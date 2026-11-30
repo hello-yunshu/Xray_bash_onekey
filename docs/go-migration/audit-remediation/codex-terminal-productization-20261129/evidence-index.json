@@ -6,12 +6,12 @@
   "baselineHead": "05293fdf27f861117dc5a31e15826954664386ee",
   "candidate": {
     "platform": "linux/arm64",
-    "sha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
+    "sha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
     "artifactPathLocalOnly": "<candidate-workspace>/idleleo",
     "artifactCommitted": false,
     "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
     "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
-    "sourceIdentity": "dirty worktree based on 6e1045db0e1be3ed09f6a6d63963f293bece37e3; rebuild from final commit required"
+    "sourceIdentity": "work/go-hardening-parity-20261119 at 5817da63 plus this round's evidence-only commits; rebuild from the final pushed commit for release."
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -23,13 +23,10 @@
     "contactSheetSha256": "d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2",
     "independentQa": "Codex daily_routes_audit reviewed exact 59d candidate and confirmed matrix hashes, one users-list Back and actual return flow, Phase02 42/0; it found ASCII width mismatch and overall NO_GO. TRAE Bao request XRAY-VISUAL-QA-59D98EE4-20261130 is accepted/in progress; formal response pending and not counted as sign-off.",
     "latestCandidate": {
-      "sha256": "59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06",
-      "ptyEvidence": "evidence/pty/candidate-20261130-59d98ee4/",
-      "screenshots": "evidence/screenshots/candidate-20261130-59d98ee4/",
-      "manifest": "evidence/pty/candidate-20261130-59d98ee4/final-evidence-manifest.json",
-      "homeMatrix": "evidence/pty/candidate-20261130-59d98ee4/home-matrix-manifest.json",
-      "phase02": "evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-ascii-exact.log",
-      "note": "37 home matrix transcript hashes match their manifest; 16 deterministic PTY cell reconstructions (not physical screenshots). ASCII home is now 40x24 with no ANSI escapes. Only this capture has in-container candidate hash verification; the other 36 captures lack that binding. Actual user list has one 0 Back and keypress return verified. Docker Phase02 42/0. Formal TRAE 宝 review XRAY-VISUAL-QA-59D98EE4-20261130 confirmed 11 partial / 7 missing / 0 full and NO_GO, including missing scenario homes and structured result screens, visual hierarchy gaps, and Phase04 certificate-missing FAIL_OPEN. Full acceptance remains NO_GO."
+      "sha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+      "ptyEvidence": "evidence/business/terminal-final-20261130/",
+      "manifest": "evidence/business/terminal-final-20261130/manifest.json",
+      "note": "76 PTY sessions and 163 terminal checks on b23410e0; relay real forwarding and real Bash migration are covered. Independent visual sign-off for b23410e0 is still pending; the earlier 59d98ee4 TRAE review and the older 42/1 Phase04 repro do not apply to this SHA."
     }
   },
   "gate": "NO_GO",
@@ -401,6 +398,27 @@
       "command": "go build ./... && go vet ./... && go test -count=1 ./...",
       "result": "PASS",
       "candidateSha256": "9dbb1040fbdfaf0a6fa550d2a066c96e2e9f5b0f0578d40c2b2bbdfb34811e28"
+    },
+    {
+      "name": "Relay round5: real TCP forwarding + failure",
+      "candidateSha256": "b23410e0",
+      "command": "bash docs/.../final-e2e/run_relay5.sh",
+      "result": "PASS: backend 6/0, success 12/0, upstream-down 5/0, container-down 5/0",
+      "evidence": "evidence/business/terminal-final-20261130/relay-round5/logs/host-summary.json"
+    },
+    {
+      "name": "Legacy round6: real Bash install + bridge migration",
+      "candidateSha256": "b23410e0",
+      "command": "bash docs/.../final-e2e/run_legacy6.sh",
+      "result": "PASS 23/0: audit convertible, prepare PREPARED, validate VALIDATED, activate COMMITTED, real client after migration",
+      "evidence": "evidence/business/terminal-final-20261130/legacy-round6/logs/migration-run.log"
+    },
+    {
+      "name": "Phase04 exact candidate rerun",
+      "candidateSha256": "b23410e0",
+      "command": "IDLELEO_FINAL_BIN=/tmp/idleleo-candidate/fix1/idleleo bash docs/.../final-e2e/run_phase04_exact.sh",
+      "result": "PASS 44/0; runner expectation already matches the failed+certDomain contract",
+      "evidence": "evidence/business/terminal-final-20261130/phase04/run.log"
     }
   ],
   "sourceFiles": [
@@ -1996,10 +2014,26 @@
     "xray": "Xray 26.11.9 sha256=c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
     "manifest": "evidence/business/terminal-final-20261130/manifest.json",
     "rounds": {
-      "round1": {"log": "evidence/business/terminal-final-20261130/logs/run.log", "pass": 37, "fail": 0},
-      "round2": {"log": "evidence/business/terminal-final-20261130/logs/round2-run.log", "pass": 60, "fail": 0},
-      "round3": {"log": "evidence/business/terminal-final-20261130/logs/round3-run.log", "pass": 8, "fail": 0},
-      "round4": {"log": "evidence/business/terminal-final-20261130/logs/round4-run.log", "pass": 7, "fail": 0}
+      "round1": {
+        "log": "evidence/business/terminal-final-20261130/logs/run.log",
+        "pass": 37,
+        "fail": 0
+      },
+      "round2": {
+        "log": "evidence/business/terminal-final-20261130/logs/round2-run.log",
+        "pass": 60,
+        "fail": 0
+      },
+      "round3": {
+        "log": "evidence/business/terminal-final-20261130/logs/round3-run.log",
+        "pass": 8,
+        "fail": 0
+      },
+      "round4": {
+        "log": "evidence/business/terminal-final-20261130/logs/round4-run.log",
+        "pass": 7,
+        "fail": 0
+      }
     },
     "ptySessions": 68,
     "ptyDirectories": [
@@ -2025,7 +2059,11 @@
       "detail": "menu backup create/restore add --container on real root inside a container; round2 first run reproduced exit 2 'container root writes require --container', fixed build produced a real archive",
       "tests": "gofmt clean; go vet ./... and go test ./... passed in golang:1.27.4-bookworm"
     },
-    "tally": {"partial": 18, "notRun": 0, "full": 0},
+    "tally": {
+      "partial": 18,
+      "notRun": 0,
+      "full": 0
+    },
     "knownLimits": [
       "relay home uses role metadata + real nginx service, but relay TCP forwarding is not exercised in this round",
       "legacy home is a Bash 3.3.6 file fixture, not a live legacy installation",
@@ -2034,5 +2072,42 @@
       "independent visual sign-off and Phase04 fixture mismatch remain open"
     ],
     "overall": "NO_GO"
-  }
+  },
+  "notEvaluated": [
+    {
+      "item": "amd64 / x86_64",
+      "reason": "only linux/arm64 containers were executed",
+      "retest": "Build GOARCH=amd64, rerun run_relay5.sh and run_legacy6.sh with an amd64 image and xray binary."
+    },
+    {
+      "item": "RTL shaping (fa) and system fonts",
+      "reason": "PTY transcripts do not certify shaping or font metrics",
+      "retest": "Capture physical terminal screenshots on a real Linux/macOS terminal for fa home, users and results; have independent QA sign off."
+    },
+    {
+      "item": "Windows Terminal / PuTTY",
+      "reason": "not executed",
+      "retest": "Run the same PTY input scripts in Windows Terminal and PuTTY at 40x24/120x24; record escape handling."
+    },
+    {
+      "item": "Mobile SSH clients",
+      "reason": "not executed",
+      "retest": "Connect from iOS/Android SSH at 40x24 and 80x24; capture screens and verify input/paging."
+    },
+    {
+      "item": "Standalone VM / production VPS",
+      "reason": "only disposable Docker+systemd was used",
+      "retest": "Run relay5/legacy6 on a fresh VM with real systemd, real network and real DNS; rerun the same assertions."
+    },
+    {
+      "item": "Public ACME certificate issuance",
+      "reason": "no public domain/HTTP-01 path was exercised",
+      "retest": "Use a public domain pointing at the host, run schedule install --cert-domain and cert-renew; verify issuance and reload."
+    },
+    {
+      "item": "Physical screenshots",
+      "reason": "PNG/screen evidence is terminal-cell reconstruction of PTY bytes",
+      "retest": "Capture OS-level screenshots of the same states and replace the reconstructed contact sheet."
+    }
+  ]
 }

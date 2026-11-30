@@ -25,7 +25,7 @@
         "evidence/business/terminal-final-20261130/logs/run.log",
         "evidence/business/terminal-final-20261130/logs/summary.json"
       ],
-      "gap": "已用同一容器内 SHA=b23410e0 的二进制在真实 systemd+Xray active 状态下采集六语 40/80 首页（37/0 检查）。仍未做独立视觉签收，未覆盖 120 列与 40 行的新容器矩阵。",
+      "gap": "六语 40/80 真实容器 PTY 已覆盖；仍缺 120 列/40 行矩阵、独立视觉签收与物理终端。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；容器内 sha256sum /bin/idleleo 与主机一致；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
@@ -66,7 +66,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/home-legacy-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/home-legacy-en-80x24.pty.log"
       ],
-      "gap": "真实二进制读取 Bash 3.3.6 文件夹具（install.sh + install_config.json）并渲染只读发现页；不是活体旧版 Bash 安装，迁移执行仍未验证。",
+      "gap": "已用仓库真实 install.sh 完成 M1 Reality 活体安装，并由 Go bridge 完整走完 audit→prepare→validate→activate（23/0，迁移后真实客户端通过）；仍缺独立视觉签收、40 列与多个旧版版本矩阵。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
@@ -91,7 +91,7 @@
         "evidence/business/terminal-final-20261130/pty-round4/home-relay-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round4/home-relay-en-80x24.pty.log"
       ],
-      "gap": "role=relay 元数据 + 真实 nginx systemd 服务 active（zh 显示“Nginx: 运行中”，en 显示 active）；本地 Xray/用户标不适用；relay 分支按设计把对外端口显示为未知。未执行 relay TCP 转发（由独立 run_relay_nginx.sh 覆盖）。",
+      "gap": "双容器真实 relay：managed nginx 监听 9443 转发到 8443 Reality 后端，真实客户端成功；上游进程停止时数据面失败、浅层 doctor/首页仍显示 nginx active，而 deep client-probe 报 relay-probe fail（28/0，见 businessEvidence）；仍缺独立视觉签收、40 列与多设备矩阵。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；详见 evidence/business/terminal-final-20261130/manifest.json。"
     },
     {
@@ -104,7 +104,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/users-share-bob-en-80x24.pty.log"
       ],
-      "gap": "真实对象列表 + A/S/U/R 任务栏；S 显示所选用户真实连接信息（URI 已脱敏）；U 打开默认 UUID 预览并以 0 取消，零写入。多入站逐项矩阵仍未覆盖。",
+      "gap": "真实对象列表 + A/S/U/R 任务栏；S 显示所选用户真实连接信息（URI 已脱敏）；U 打开默认 UUID 预览并以 0 取消，零写入。多入站逐项矩阵与独立视觉签收仍未覆盖。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；容器内二次 SHA 校验见 logs/round2-run.log。"
     },
     {
@@ -116,7 +116,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/logs/round2-run.log"
       ],
-      "gap": "菜单输入 email、默认取消确认、真实事务提交；提交后 xray active、xray -test 通过，carol 真实 Reality 客户端可连接。新增用户没有 flow 时分享链接正确省略 flow（本轮修复了测试客户端假定，不是产品缺陷）。仍以 email 为单一必填输入。",
+      "gap": "菜单输入 email、默认取消确认、真实事务提交；提交后 xray active、xray -test 通过，carol 真实 Reality 客户端可连接。仍以 email 为单一必填输入，且缺独立视觉签收。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；服务与真实客户端证据见 logs/round2-run.log。"
     },
     {
@@ -128,7 +128,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/users-remove-carol-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/users-remove-bob-en-80x24.pty.log"
       ],
-      "gap": "真实对象选择、目标/inbound/影响预览、默认取消与提交；删除后 xray active、xray -test 通过，被删用户客户端被拒绝，主用户仍可用。失败回滚结果与同名/过期快照矩阵未覆盖。",
+      "gap": "真实对象选择、目标/inbound/影响预览、默认取消与提交；删除后客户端拒绝、主用户仍可用。失败回滚结果与同名/过期快照矩阵仍未覆盖。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；真实数据面见 logs/round2-run.log 与 logs/run.log。"
     },
     {
@@ -143,7 +143,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/port2-apply-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log"
       ],
-      "gap": "菜单应用 8443→10443：metadata 与 inbound 同步、服务重启、新端口监听、旧端口关闭；真实 Reality 客户端在新端口成功、旧端口被拒；占用 9555 的失败路径保持 10443 且客户端仍可用。Nginx 前置拓扑与 40/120 列结果页未覆盖。",
+      "gap": "菜单应用 8443→10443 的数据面已验证（新端口成功、旧端口拒绝、占用失败回滚）；Nginx 前置拓扑、40/120 列结果页与独立视觉签收仍未覆盖。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；PROBE 记录见 logs/run.log 与 logs/round2-run.log。"
     },
     {
@@ -156,7 +156,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/maint-update-apply-confirm-en-80x24.pty.log"
       ],
-      "gap": "成功结果页保留 COMMITTED/已提交、受影响对象、下一步与显式返回，并明确“客户端未验证”；更新 apply 另有真实 0.2.1 安装成功页。仍未做六语×尺寸矩阵。",
+      "gap": "成功结果页保留 COMMITTED/已提交、受影响对象、下一步与显式返回，并明确“客户端未验证”；更新 apply 另有真实 0.2.1 安装成功页。仍未做六语×尺寸矩阵与独立视觉签收。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；详见 manifest.json。"
     },
     {
@@ -169,7 +169,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/port2-fail-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-confirm-en-80x24.pty.log"
       ],
-      "gap": "失败页显示旧端口保持、未提交、检查服务后重试，并保留真实退出码；配置字节与服务状态经检查未变。RECOVERY_REQUIRED/部分回滚的专页未实测。",
+      "gap": "失败页显示旧端口保持、未提交、检查服务后重试，并保留真实退出码；RECOVERY_REQUIRED/部分回滚的专页未实测。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；失败注入为真实端口占用，见 logs/run.log 与 logs/round2-run.log。"
     },
     {
@@ -181,7 +181,7 @@
         "evidence/business/terminal-final-20261130/pty/port-apply-success-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/users-add-carol-zh-80x24.pty.log"
       ],
-      "gap": "结果页明确区分“配置已提交”与“客户端连接未验证”；本轮另用真实 Reality 客户端验证其数据面。部分成功（多对象一半成功）的专页未实测。",
+      "gap": "结果页明确区分“配置已提交”与“客户端连接未验证”；部分成功（多对象一半成功）的专页未实测。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；真实客户端 PROBE 见 logs/run.log。"
     },
     {
@@ -196,7 +196,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/maint-uninstall-cancel-zh-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/users-uuid-cancel-zh-80x24.pty.log"
       ],
-      "gap": "端口、更新、恢复、卸载与 UUID 修改取消均显示“未执行变更”，并核对 metadata/二进制/配置未变。Ctrl-C/EOF 的逐步骤矩阵仍缺。",
+      "gap": "端口、更新、恢复、卸载与 UUID 修改取消均显示“未执行变更”，并核对 metadata/二进制/配置未变；Ctrl-C/EOF 的逐步骤矩阵仍缺。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；卸载取消后 metadata 存在、更新取消后二进制 SHA 不变，见 logs/round2-run.log。"
     },
     {
@@ -229,7 +229,7 @@
         "evidence/business/terminal-final-20261130/pty-round2/diag-services-en-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty-round2/diag-rill-zh-80x24.pty.log"
       ],
-      "gap": "维护与诊断子页均在真实 systemd 容器内执行：本地签名 manifest 的真实更新检查/应用（0.2.1 安装并由服务健康检查确认）、取消、up-to-date；GeoData 计划状态；真实备份创建与恢复预览取消；repair dry-run、bridge status/audit；卸载取消/真实卸载/重装；证书状态与无需清理；doctor 8 pass/2 warn；服务/日志/统计/rill。GeoData 实际下载刷新与备份真恢复未执行。",
+      "gap": "维护与诊断子页均在真实 systemd 容器内执行；Phase04 以 b23410e0 精确候选复跑 44/0，旧 42/1 已确认是旧 runner 期望 degraded 与产品 fail-closed 契约冲突，runner 已对齐且未放宽断言。GeoData 实际下载刷新、备份真恢复与独立视觉签收仍未覆盖。",
       "evidenceBinding": "candidate SHA-256 b23410e0…，update asset 473bd395…；见 logs/round2-run.log（60/0）与 logs/round2-summary.json。"
     },
     {
@@ -243,7 +243,7 @@
         "evidence/business/terminal-final-20261130/pty/language-persist-select-ko-80x24.pty.log",
         "evidence/business/terminal-final-20261130/pty/language-persist-restart-ko-80x24.pty.log"
       ],
-      "gap": "语言页六语本族名 + 单一当前标记；选择 ko 后写持久偏好，重启菜单无 --lang 仍显示韩语 UI。六语语言页全矩阵与 ASCII 语言页未覆盖。",
+      "gap": "语言页六语本族名 + 单一当前标记；选择 ko 后写持久偏好，重启菜单无 --lang 仍显示韩语 UI。六语语言页全矩阵、ASCII 语言页与独立视觉签收未覆盖。",
       "evidenceBinding": "candidate SHA-256 b23410e0…；持久化检查见 logs/run.log。"
     },
     {
@@ -300,6 +300,24 @@
       "status": "FAIL",
       "evidence": "evidence/business/phase04-repro-59d98ee4.log",
       "result": "42 passed / 1 failed: runner expects degraded for a short certificate without certDomain while the Go contract returns failed plus a persisted alert. Fixture/assertion mismatch, not a product FAIL_OPEN; no threshold was changed."
+    },
+    {
+      "name": "Relay real forwarding and failure data plane (round5)",
+      "status": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/relay-round5/logs/host-summary.json",
+      "result": "Two disposable containers on one network: a real Reality node on 8443 and a product `xray install --role relay` with managed nginx on 9443. A real Reality client reached example.com through relay:9443 -> backend:8443 (12/0). With the backend Xray listener stopped but DNS/container alive, the client failed (data plane), shallow doctor stayed healthy and the home still showed Nginx active, while `doctor --deep --client-probe` reported relay-probe fail (5/0). Stopping the backend container made nginx -t fail and the client fail (5/0). Backend install checks 6/0. Candidate b23410e0."
+    },
+    {
+      "name": "Real Bash install migrated by the Go bridge (round6)",
+      "status": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/legacy-round6/logs/migration-run.log",
+      "result": "The tracked install.sh performed a real M1 Reality standard install in a systemd container (real install_config.json, runtime config, entry, unit, certificates). `bridge audit` = convertible/needs-fix (node, Reality); `bridge prepare` = PREPARED with plan, snapshot and install.sh recovery; `bridge validate` = VALIDATED with real `xray -test` exit 0; `bridge activate` = COMMITTED and /usr/bin/idleleo switched to /opt/idleleo/bin/idleleo. After migration xray stayed active, `xray -test` passed and a real Reality client reached example.com. 23/0. Candidate b23410e0."
+    },
+    {
+      "name": "Phase04 runner/contract conflict closed by rerun",
+      "status": "PASS",
+      "evidence": "evidence/business/terminal-final-20261130/phase04/run.log",
+      "result": "The current runner already expects the product's fail-closed contract (result=failed and detail contains certDomain) for a short-lived certificate without certDomain. Rerunning the pinned Phase04 container with the exact b23410e0 candidate gave 44 passed / 0 failed. The older 42/1 repro used the previous runner expectation (degraded); the product was not changed and no assertion was relaxed."
     }
   ],
   "codeChangesThisRound": [
@@ -312,13 +330,62 @@
   "evidenceNotes": {
     "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
     "manifest": "evidence/business/terminal-final-20261130/manifest.json",
-    "ptySessions": 68,
-    "rounds": ["logs/run.log", "logs/round2-run.log", "logs/round3-run.log", "logs/round4-run.log"],
+    "ptySessions": 76,
+    "rounds": [
+      "evidence/business/terminal-final-20261130/logs/run.log",
+      "evidence/business/terminal-final-20261130/logs/round2-run.log",
+      "evidence/business/terminal-final-20261130/logs/round3-run.log",
+      "evidence/business/terminal-final-20261130/logs/round4-run.log",
+      "evidence/business/terminal-final-20261130/relay-round5/logs/backend-run.log",
+      "evidence/business/terminal-final-20261130/relay-round5/logs/success-run.log",
+      "evidence/business/terminal-final-20261130/relay-round5/logs/failure-upstream-run.log",
+      "evidence/business/terminal-final-20261130/relay-round5/logs/failure-run.log",
+      "evidence/business/terminal-final-20261130/legacy-round6/logs/bash-install-run.log",
+      "evidence/business/terminal-final-20261130/legacy-round6/logs/migration-run.log",
+      "evidence/business/terminal-final-20261130/phase04/run.log"
+    ],
     "container": "Ubuntu 24.04 systemd probe, Xray 26.11.9, nginx 1.24.0, privileged cgroupns=host",
     "redaction": "vless:// URIs and UUIDs are redacted before writing; no private keys, repository absolute paths or share links in the evidence.",
     "screenshotKind": "Full PTY transcripts (ANSI), not physical screenshots; RTL shaping and system fonts are not certified by them.",
-    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; overall NO_GO pending independent visual sign-off and the listed limits."
+    "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; 76 PTY sessions; 163 terminal checks (112 prior + 28 relay5 + 23 legacy6) all passed; Phase04 44/0; overall NO_GO (device/independent visual sign-off still open)."
   },
   "latestCandidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
-  "latestEvidenceRound": "2026-11-30 docker-real-screens: 68 PTY sessions and 112 passed checks on b23410e0 under evidence/business/terminal-final-20261130/"
+  "latestEvidenceRound": "2026-11-30 docker-real-screens + relay5 + legacy6 + phase04: 76 PTY sessions, 163 terminal checks (112+28 relay+23 legacy) all passed, Phase04 44/0 on b23410e0; relay real forwarding and real Bash migration now covered.",
+  "notEvaluated": [
+    {
+      "item": "amd64 / x86_64",
+      "reason": "only linux/arm64 containers were executed",
+      "retest": "Build GOARCH=amd64, rerun run_relay5.sh and run_legacy6.sh with an amd64 image and xray binary."
+    },
+    {
+      "item": "RTL shaping (fa) and system fonts",
+      "reason": "PTY transcripts do not certify shaping or font metrics",
+      "retest": "Capture physical terminal screenshots on a real Linux/macOS terminal for fa home, users and results; have independent QA sign off."
+    },
+    {
+      "item": "Windows Terminal / PuTTY",
+      "reason": "not executed",
+      "retest": "Run the same PTY input scripts in Windows Terminal and PuTTY at 40x24/120x24; record escape handling."
+    },
+    {
+      "item": "Mobile SSH clients",
+      "reason": "not executed",
+      "retest": "Connect from iOS/Android SSH at 40x24 and 80x24; capture screens and verify input/paging."
+    },
+    {
+      "item": "Standalone VM / production VPS",
+      "reason": "only disposable Docker+systemd was used",
+      "retest": "Run relay5/legacy6 on a fresh VM with real systemd, real network and real DNS; rerun the same assertions."
+    },
+    {
+      "item": "Public ACME certificate issuance",
+      "reason": "no public domain/HTTP-01 path was exercised",
+      "retest": "Use a public domain pointing at the host, run schedule install --cert-domain and cert-renew; verify issuance and reload."
+    },
+    {
+      "item": "Physical screenshots",
+      "reason": "PNG/screen evidence is terminal-cell reconstruction of PTY bytes",
+      "retest": "Capture OS-level screenshots of the same states and replace the reconstructed contact sheet."
+    }
+  ]
 }
