@@ -11,7 +11,7 @@
     "artifactCommitted": false,
     "buildCommand": "docker run --rm --network=none -v \"$PWD:/src\" -v <candidate-workspace>:/out -w /src -e GOOS=linux -e GOARCH=arm64 golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
     "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
-    "sourceIdentity": "work/go-hardening-parity-20261119 at 67b691661cf09d312c5cf490c0e8711b74b53d90 plus closeout03 port-probe fix; build from final pushed commit before release."
+    "sourceIdentity": "Candidate binary source code matches the product changes committed in 9e9dc50a; subsequent ledger-only commit records push status and does not alter product source."
   },
   "referenceArchive": {
     "name": "Idleleo_终端视觉参考图_局部分层背景_5张.zip",
@@ -472,6 +472,12 @@
       "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
       "result": "FAIL: host/container resolver returned fake-IP and restored Reality request hit existing finalrule; kept as unresolved domain DNS path, no policy modified.",
       "evidence": "evidence/business/terminal-final-20261201/logs/backup-restore-client-retry-container-dns.log"
+    },
+    {
+      "name": "Developer branch push",
+      "exitCode": 0,
+      "result": "Pushed 9e9dc50a to origin/work/go-hardening-parity-20261119; no main merge, tag, release, or production VPS operation.",
+      "evidence": "Git push response: 6e1045db..9e9dc50a work/go-hardening-parity-20261119 -> work/go-hardening-parity-20261119"
     }
   ],
   "sourceFiles": [
@@ -5087,13 +5093,14 @@
     "matrix": "7 screens × six locales × 40/80/120 columns × 24/40 rows = 36/36 each.",
     "overall": "NO_GO",
     "independentVisualSignoff": "Independent QA reviewed and returned NO_GO; product-owner visual sign-off remains pending.",
-    "pushed": false,
+    "pushed": true,
     "remaining": [
       "domain DoH/fake-DNS path after restore is still blocked by existing finalrule",
       "independent product-owner visual sign-off after QA NO_GO findings are addressed",
       "partial/recovery-required result page",
       "EOF/Ctrl-C at every input phase",
       "amd64/RTL/Windows/mobile/VM/public ACME/physical screenshots"
-    ]
+    ],
+    "pushedCommit": "9e9dc50a"
   }
 }
