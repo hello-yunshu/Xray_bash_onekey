@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "candidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
   "overall": "NO_GO",
   "sourceContract": "Codex Xray Go Goal 2026-11-29 / SCREEN_SPEC.md / screens.json",
   "screens": [
@@ -319,17 +319,38 @@
       "status": "PASS",
       "evidence": "evidence/business/terminal-final-20261130/phase04/run.log",
       "result": "The current runner already expects the product's fail-closed contract (result=failed and detail contains certDomain) for a short-lived certificate without certDomain. Rerunning the pinned Phase04 container with the exact b23410e0 candidate gave 44 passed / 0 failed. The older 42/1 repro used the previous runner expectation (degraded); the product was not changed and no assertion was relaxed."
+    },
+    {
+      "name": "Terminal closeout 02: layered home facts + missing execution routes",
+      "status": "PARTIAL",
+      "evidence": "evidence/pty/closeout02-20261130/home-node-en-80x24.pty.log, home-node_tls-en-80x24.pty.log, home-relay-en-80x24.pty.log, home-node-zh-40x24.pty.log, home-node-en-40x24-ascii.pty.log",
+      "result": "Real container PTY shows layered home facts, certificate lifetime with due advice, relay listener/backend with forwarding explicitly unverified, 40-column readability, and ASCII mode. Missing: U credential data plane, Nginx-front public-port topology preview/apply/rollback, real GeoData refresh, real backup verify/restore, six-language full matrix, independent visual sign-off."
     }
   ],
   "codeChangesThisRound": [
     {
+      "file": "internal/cli/menu_daily_data.go",
+      "change": "Home snapshot now carries TLS/transport, certificate lifetime and applicability, residual transactions, and relay listener/backend/forwarding state without running network probes or writes.",
+      "evidence": "MenuItem tests cover Reality N/A, TLS missing/valid/due certificate, committed-vs-residual transaction, and relay listener/backend/port derivation."
+    },
+    {
       "file": "internal/cli/menu.go",
-      "change": "Backup create and restore now pass --container when running on the real root inside a container, matching uninstall/public-port/cert-clear. Before the fix the menu backup create failed with 'container root writes require --container' (exit 2) in the Docker probe.",
-      "evidence": "Round 2 first run captured the exit-2 failure; after rebuild round 2 captured a real archive at /etc/idleleo/backup/manual-*.tar.gz."
+      "change": "Installed home renders layered service/protocol/port/user/certificate rows with 80-column pairing and 40-column fallback; one actionable hint for service outage, residual transaction, or certificate attention. Relay home separates local Nginx state from explicitly unverified forwarding.",
+      "evidence": "evidence/pty/closeout02-20261130/ transcripts for node, TLS-due, relay, legacy, uninstalled, 40/80/120 columns and ASCII."
+    },
+    {
+      "file": "internal/cli/menu.go",
+      "change": "Added menu execution routes for guard policy, firewall apply/revert, TCP preview/apply/rollback, Fail2ban install, certificate renewal check/issue, service start/stop/restart, log follow, GeoData refresh and backup verify, reusing existing CLI dispatch and confirmation pages.",
+      "evidence": "menu_test.go route presence and applicability/cancel tests; full go test suite."
+    },
+    {
+      "file": "internal/i18n/catalog.json",
+      "change": "Added 46 six-language keys for the new home facts and action/prompt/confirm copy; updated i18n/go/catalog_keys.json.",
+      "evidence": "internal/i18n format_test/catalog_test and go test ./internal/i18n."
     }
   ],
   "evidenceNotes": {
-    "candidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+    "candidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
     "manifest": "evidence/business/terminal-final-20261130/manifest.json",
     "ptySessions": 76,
     "rounds": [
@@ -343,15 +364,16 @@
       "evidence/business/terminal-final-20261130/relay-round5/logs/failure-run.log",
       "evidence/business/terminal-final-20261130/legacy-round6/logs/bash-install-run.log",
       "evidence/business/terminal-final-20261130/legacy-round6/logs/migration-run.log",
-      "evidence/business/terminal-final-20261130/phase04/run.log"
+      "evidence/business/terminal-final-20261130/phase04/run.log",
+      "evidence/pty/closeout02-20261130/"
     ],
     "container": "Ubuntu 24.04 systemd probe, Xray 26.11.9, nginx 1.24.0, privileged cgroupns=host",
     "redaction": "vless:// URIs and UUIDs are redacted before writing; no private keys, repository absolute paths or share links in the evidence.",
     "screenshotKind": "Full PTY transcripts (ANSI), not physical screenshots; RTL shaping and system fonts are not certified by them.",
     "tally": "18 PARTIAL / 0 NOT_RUN / 0 FULL; 76 PTY sessions; 163 terminal checks (112 prior + 28 relay5 + 23 legacy6) all passed; Phase04 44/0; overall NO_GO (device/independent visual sign-off still open)."
   },
-  "latestCandidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
-  "latestEvidenceRound": "2026-11-30 docker-real-screens + relay5 + legacy6 + phase04: 76 PTY sessions, 163 terminal checks (112+28 relay+23 legacy) all passed, Phase04 44/0 on b23410e0; relay real forwarding and real Bash migration now covered.",
+  "latestCandidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+  "latestEvidenceRound": "closeout02-20261130",
   "notEvaluated": [
     {
       "item": "amd64 / x86_64",

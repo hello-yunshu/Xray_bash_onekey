@@ -104,3 +104,14 @@
 - [x] Phase04 冲突关闭：用精确候选 b23410e0 重跑当前 runner 为 44/0；确认旧 42/1 是旧 runner 期望 `degraded` 与产品 fail-closed `failed+certDomain` 契约冲突，更正 runner 期望一侧，未放宽断言、未改产品行为。
 - [x] 账本与 manifest 更新：76 段 PTY、163 项终端检查（112+28+23）、Phase04 44/0；relay/legacy 的 PARTIAL 原因改写为“已补数据面，仍缺独立视觉签收/设备矩阵”。
 - [ ] NOT EVALUATED（不冒充通过）：amd64、RTL/字体、Windows/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图；复测步骤见 `menu-coverage.json` 的 `notEvaluated`。
+
+
+## 2026-12-01 终端收口 02（本地未推送，二进制 91ca221d）
+
+- [x] 首页数据层补齐证书/事务/relay 事实，并区分未知/未检测/不适用；relay 转发未验证。
+- [x] 首页 40/80 分层渲染，证书临期/缺失与事务残留各给一条建议和入口。
+- [x] 菜单补安全策略、防火墙应用/回滚、TCP 预览/应用/回滚、Fail2ban 安装、证书续期检查/签发、服务启动/停止/重启、日志跟随、GeoData 刷新、备份验证入口。
+- [x] 46 条六语词条 + manifest；gofmt/build/vet/全量 test/race 通过。
+- [x] 9 段真实 PTY transcript + PNG（首页分层、证书 due、relay 未验证、legacy、未安装、ASCII）。
+- [ ] U 真实凭据变更、端口前置拓扑预览/应用/回滚、GeoData 真实刷新、真实备份验证/恢复、六语全矩阵、独立视觉签收。
+- [ ] 18 屏未重评，仍 PARTIAL/NO_GO。

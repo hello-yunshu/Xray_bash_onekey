@@ -82,9 +82,9 @@ func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
 		sequence string
 		wantKey  string
 	}{
-		{category: "network", entry: "balance", sequence: "3\n5\n1\n0\n0\n", wantKey: "menu.upstream.reality"},
+		{category: "network", entry: "balance", sequence: "3\n12\n1\n0\n0\n", wantKey: "menu.upstream.reality"},
 		{category: "diagnostics", entry: "logs", sequence: "5\n5\n1\n0\n0\n", wantKey: "menu.logs.access"},
-		{category: "maintenance", entry: "backupRestore", sequence: "6\n3\n2\n0\n0\n0\n", wantKey: "menu.restore.archivePrompt"},
+		{category: "maintenance", entry: "backupRestore", sequence: "6\n3\n3\n0\n0\n0\n", wantKey: "menu.restore.archivePrompt"},
 	} {
 		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 			var out, errOut bytes.Buffer
@@ -147,8 +147,8 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	}
 	wantRoutes := map[string]map[string]string{
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
-		"6-components": {"schedule status": "geodata-status"},
-		"6-backups":    {"backup create": "backup-create", "backup restore": "backup-restore"},
+		"6-components": {"schedule status": "geodata-status", "schedule run --jobs geodata-refresh": "geodata-refresh"},
+		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore"},
 		"6-migration":  {"repair --dry-run": "", "bridge status": "", "bridge audit": ""},
 	}
 	for page, want := range wantRoutes {
@@ -260,10 +260,10 @@ func TestMenuLocalConfigActionsRemainAvailableForInstalledNode(t *testing.T) {
 func TestMenuUnknownStateNeverMarksInstallationBoundActionsAvailable(t *testing.T) {
 	data := emptyMenuDailyData()
 	for _, action := range []menuChoice{
-		menuActions["3"][0], // Xray guard depends on a local Xray config.
-		menuActions["3"][4], // Balance data depends on a local Xray config.
-		menuActions["6-backups"][0],
-		menuActions["6"][4], // Uninstall.
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+		menuActionByCmd(t, "6-backups", "backup create"),
+		menuActionByCmd(t, "6", "xray uninstall"),
 	} {
 		if menuActionApplicable(data, action) {
 			t.Errorf("unknown install state incorrectly enabled %q", action.cmd)
@@ -273,18 +273,18 @@ func TestMenuUnknownStateNeverMarksInstallationBoundActionsAvailable(t *testing.
 		}
 	}
 	for _, action := range []menuChoice{
-		menuActions["5"][2], // Doctor remains useful before installation.
-		menuActions["6-updates"][0],
-		menuActions["6-updates"][1],
-		menuActions["6-components"][0],
-		menuActions["6-migration"][0],
-		menuActions["6-updates"][2], // Go manager updater has its own verified preflight.
-		menuActions["6-backups"][1], // Restore has its own archive preview/confirmation.
-		menuActions["3"][1],         // Read-only host security status.
-		menuActions["3"][2],
-		menuActions["3"][3],
-		menuActions["4"][0], // Certificate status/cleanup use ownership-aware core paths.
-		menuActions["4"][2],
+		menuActionByCmd(t, "5", "doctor"),
+		menuActionByCmd(t, "6-updates", "update status"),
+		menuActionByCmd(t, "6-updates", "update check"),
+		menuActionByCmd(t, "6-components", "schedule status"),
+		menuActionByCmd(t, "6-migration", "repair --dry-run"),
+		menuActionByCmd(t, "6-updates", "update apply"),
+		menuActionByCmd(t, "6-backups", "backup restore"),
+		menuActionByCmd(t, "3", "net firewall status"),
+		menuActionByCmd(t, "3", "tcp status"),
+		menuActionByCmd(t, "3", "fail2ban status"),
+		menuActionByCmd(t, "4", "xray cert status"),
+		menuActionByCmd(t, "4", "xray cert clear"),
 	} {
 		if !menuActionApplicable(data, action) {
 			t.Errorf("read-only diagnostic %q should remain reachable with unknown install state", action.cmd)
@@ -296,10 +296,10 @@ func TestMenuInstallationBoundActionsDisabledWhenNotInstalled(t *testing.T) {
 	data := emptyMenuDailyData()
 	markNotInstalled(&data)
 	for _, action := range []menuChoice{
-		menuActions["3"][0],
-		menuActions["3"][4],
-		menuActions["6-backups"][0],
-		menuActions["6"][4],
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+		menuActionByCmd(t, "6-backups", "backup create"),
+		menuActionByCmd(t, "6", "xray uninstall"),
 	} {
 		if menuActionApplicable(data, action) {
 			t.Errorf("not-installed state incorrectly enabled %q", action.cmd)
@@ -309,9 +309,16 @@ func TestMenuInstallationBoundActionsDisabledWhenNotInstalled(t *testing.T) {
 		}
 	}
 	for _, action := range []menuChoice{
-		menuActions["5"][2], menuActions["6-updates"][0], menuActions["6-updates"][1],
-		menuActions["3"][1], menuActions["3"][2], menuActions["3"][3], menuActions["4"][0], menuActions["4"][2],
-		menuActions["6-updates"][2], menuActions["6-backups"][1],
+		menuActionByCmd(t, "5", "doctor"),
+		menuActionByCmd(t, "6-updates", "update status"),
+		menuActionByCmd(t, "6-updates", "update check"),
+		menuActionByCmd(t, "3", "net firewall status"),
+		menuActionByCmd(t, "3", "tcp status"),
+		menuActionByCmd(t, "3", "fail2ban status"),
+		menuActionByCmd(t, "4", "xray cert status"),
+		menuActionByCmd(t, "4", "xray cert clear"),
+		menuActionByCmd(t, "6-updates", "update apply"),
+		menuActionByCmd(t, "6-backups", "backup restore"),
 	} {
 		if !menuActionApplicable(data, action) {
 			t.Errorf("read-only diagnostic %q should remain reachable before install", action.cmd)
@@ -325,7 +332,10 @@ func TestMenuLocalXrayActionsDisabledForRelayRole(t *testing.T) {
 		Role:         menuDataValue[string]{State: menuDataKnown, Value: "relay"},
 		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataNotApplicable},
 	}
-	for _, action := range []menuChoice{menuActions["3"][0], menuActions["3"][4]} {
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+	} {
 		if menuActionApplicable(data, action) {
 			t.Errorf("relay role incorrectly enabled local-Xray action %q", action.cmd)
 		}
@@ -706,7 +716,7 @@ func TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages(t *testing.T) {
 		root := menuCertCleanupFixture(t)
 		var out, errOut bytes.Buffer
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("4\n3\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("4\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 || errOut.Len() != 0 {
 			t.Fatalf("%s certificate cleanup cancellation exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
@@ -737,7 +747,7 @@ func TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles(t *testing
 		root := menuCertCleanupFixture(t)
 		var out, errOut bytes.Buffer
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("4\n3\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("4\n5\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 || errOut.Len() != 0 {
 			t.Fatalf("%s confirmed certificate cleanup exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
@@ -763,6 +773,17 @@ func TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles(t *testing
 func menuComparableText(value string) string {
 	clean := stripTerminalControls(value)
 	return strings.Join(strings.Fields(clean), "")
+}
+
+func menuActionByCmd(t *testing.T, page, cmd string) menuChoice {
+	t.Helper()
+	for _, action := range menuActions[page] {
+		if action.cmd == cmd {
+			return action
+		}
+	}
+	t.Fatalf("menu action %q is missing from page %q", cmd, page)
+	return menuChoice{}
 }
 
 func menuCertCleanupFixture(t *testing.T) string {
@@ -917,7 +938,7 @@ func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T)
 	}
 
 	var out, errOut bytes.Buffer
-	input := fmt.Sprintf("6\n3\n2\n%s\n0\n0\n0\n", archive)
+	input := fmt.Sprintf("6\n3\n3\n%s\n0\n0\n0\n", archive)
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
 		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
 	})
@@ -1149,7 +1170,7 @@ func TestMenuBackupRestoreConfirmationUsesSharedRestoreCore(t *testing.T) {
 	}
 
 	var out, errOut bytes.Buffer
-	input := fmt.Sprintf("6\n3\n2\n%s\n1\n0\n0\n", archive)
+	input := fmt.Sprintf("6\n3\n3\n%s\n1\n0\n0\n", archive)
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
 		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
 	})
@@ -1220,7 +1241,7 @@ func TestTTYHelpWrapsByDisplayColumnsAndPreservesNonTTYOutput(t *testing.T) {
 	}
 }
 
-func TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot(t *testing.T) {
+func TestMenuShowsMetadataBackedProtocolWithoutMutatingRoot(t *testing.T) {
 	root := fixture(t)
 	before := snapshot(t, root)
 	var out, errOut bytes.Buffer
@@ -1230,7 +1251,9 @@ func TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot(t *testing.T
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	for _, want := range []string{"Role: " + i18n.T("en", "menu.role.node"), "Transport: tcp"} {
+	// The design home shows the security mode and transport as one line instead
+	// of separate "Role:"/"Transport:" labels; both still come from metadata.
+	for _, want := range []string{"Reality + tcp", "Status: " + i18n.T("en", "menu.installed")} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("menu omitted metadata backed value %q: %s", want, out.String())
 		}
@@ -1471,15 +1494,15 @@ func TestHomeFaultAdviceOnlyForKnownStoppedService(t *testing.T) {
 		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
 	}
 	base.XrayService = menuDataValue[string]{State: menuDataKnown, Value: "failed"}
-	if _, ok := menuFaultAdvice("en", base); !ok {
+	if _, ok := menuHomeAdvice("en", base); !ok {
 		t.Fatal("a known failed Xray service should produce one advice block")
 	}
 	base.XrayService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
-	if _, ok := menuFaultAdvice("en", base); ok {
+	if _, ok := menuHomeAdvice("en", base); ok {
 		t.Fatal("an active Xray service must not produce fault advice")
 	}
 	base.XrayService = menuDataValue[string]{State: menuDataUnknown}
-	if _, ok := menuFaultAdvice("en", base); ok {
+	if _, ok := menuHomeAdvice("en", base); ok {
 		t.Fatal("an unknown service state must not be rendered as a fault")
 	}
 }

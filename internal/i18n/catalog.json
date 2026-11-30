@@ -3851,6 +3851,650 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "49e9dce775145ea2f7482f8871070d8ad5144fb2493161387f44591893498e67"
+    },
+    "menu.summary.certDays": {
+      "source": "Certificate: %d days",
+      "context": "Menu home: certificate lifetime in days when a managed X.509 certificate applies",
+      "translations": {
+        "en": "Certificate: %d days",
+        "zh": "证书剩余 %d 天",
+        "fr": "Certificat : %d jours",
+        "fa": "گواهی: %d روز",
+        "ru": "Сертификат: %d дн.",
+        "ko": "인증서: %d일"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0429bc389ded68a40eca18c79652be1153e5be8c2c5b857069aedfb96ff3bc21"
+    },
+    "menu.summary.certExpired": {
+      "source": "Certificate: expired",
+      "context": "Menu home: managed certificate has expired",
+      "translations": {
+        "en": "Certificate: expired",
+        "zh": "证书：已过期",
+        "fr": "Certificat : expiré",
+        "fa": "گواهی: منقضی شده",
+        "ru": "Сертификат: истёк",
+        "ko": "인증서: 만료됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "033904e191c3c0edb1ff9dd7660e04c9d61dab92a686f48ea40e5c3dd2a9e4ef"
+    },
+    "menu.summary.certMissing": {
+      "source": "Certificate: missing",
+      "context": "Menu home: a TLS mode expects a certificate but the file is absent",
+      "translations": {
+        "en": "Certificate: missing",
+        "zh": "证书：缺失",
+        "fr": "Certificat : absent",
+        "fa": "گواهی: یافت نشد",
+        "ru": "Сертификат: отсутствует",
+        "ko": "인증서: 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c058c3b0b277390f9074e9a9e5000e18a240ad65fb5fe90ac4231be15ed039a3"
+    },
+    "menu.summary.certNotApplicable": {
+      "source": "Certificate: not applicable",
+      "context": "Menu home: role or security mode does not use an X.509 certificate",
+      "translations": {
+        "en": "Certificate: not applicable",
+        "zh": "证书：不适用",
+        "fr": "Certificat : sans objet",
+        "fa": "گواهی: قابل اعمال نیست",
+        "ru": "Сертификат: не применяется",
+        "ko": "인증서: 해당 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "59965fa11c04818a2e423ebf23ff1447e9b77b835a784cf3bbad11178d852799"
+    },
+    "menu.summary.certUnknown": {
+      "source": "Certificate: unknown",
+      "context": "Menu home: certificate state could not be read",
+      "translations": {
+        "en": "Certificate: unknown",
+        "zh": "证书：未知",
+        "fr": "Certificat : inconnu",
+        "fa": "گواهی: نامشخص",
+        "ru": "Сертификат: неизвестно",
+        "ko": "인증서: 알 수 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3024d685fa25ca71b4bb0b9a6a7cddb856b6a064bc50103310875c85ee9d7f99"
+    },
+    "menu.summary.certUserManaged": {
+      "source": "Certificate: externally managed · %d days left",
+      "context": "Menu home: certificate is user-managed and renews externally",
+      "translations": {
+        "en": "Certificate: externally managed · %d days left",
+        "zh": "证书：外部管理 · 剩余 %d 天",
+        "fr": "Certificat : géré en externe · %d jours restants",
+        "fa": "گواهی: مدیریت خارجی · %d روز باقی‌مانده",
+        "ru": "Сертификат: внешнее управление · осталось %d дн.",
+        "ko": "인증서: 외부 관리 · %d일 남음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "47aeb8e0b4b74bd14a5c4c1d640635f68d74973d50648020fb4109ba07ef3e60"
+    },
+    "menu.home.txnAdvice": {
+      "source": "An unfinished transaction was found. Confirm the recovery state before continuing.",
+      "context": "Menu home: one actionable hint when a transaction journal entry is not committed or rolled back",
+      "translations": {
+        "en": "An unfinished transaction was found. Confirm the recovery state before continuing.",
+        "zh": "检测到未完成的事务，请先确认恢复状态。",
+        "fr": "Une transaction inachevée a été détectée. Vérifiez l’état de récupération avant de continuer.",
+        "fa": "یک تراکنش ناتمام یافت شد. پیش از ادامه وضعیت بازیابی را بررسی کنید.",
+        "ru": "Обнаружена незавершённая транзакция. Перед продолжением проверьте состояние восстановления.",
+        "ko": "완료되지 않은 트랜잭션이 있습니다. 계속하기 전에 복구 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23f5b690f1f48fec189c8f9a1f0a400893c52b896f676cbf584872600756e63b"
+    },
+    "menu.home.certDueAdvice": {
+      "source": "The certificate is due or expired. Check renewal before continuing.",
+      "context": "Menu home: one actionable hint when the managed certificate is due or expired",
+      "translations": {
+        "en": "The certificate is due or expired. Check renewal before continuing.",
+        "zh": "证书即将到期或已过期，请检查续期。",
+        "fr": "Le certificat arrive à échéance ou a expiré. Vérifiez le renouvellement.",
+        "fa": "گواهی نزدیک به انقضا یا منقضی شده است. تمدید را بررسی کنید.",
+        "ru": "Срок сертификата истекает или истёк. Проверьте продление.",
+        "ko": "인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "322a77f23434d6a633b00a5431735c2e8adb159bb023935b90def0731fee7dee"
+    },
+    "menu.home.certMissingAdvice": {
+      "source": "No managed certificate was found. Issue one or check the certificate mode.",
+      "context": "Menu home: one actionable hint when a certificate file is missing",
+      "translations": {
+        "en": "No managed certificate was found. Issue one or check the certificate mode.",
+        "zh": "未找到托管证书，请签发或检查证书模式。",
+        "fr": "Aucun certificat géré trouvé. Émettez-en un ou vérifiez le mode.",
+        "fa": "گواهی مدیریت‌شده‌ای یافت نشد. یکی صادر کنید یا حالت گواهی را بررسی کنید.",
+        "ru": "Управляемый сертификат не найден. Выпустите его или проверьте режим.",
+        "ko": "관리되는 인증서가 없습니다. 발급하거나 인증서 모드를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f4b18ffa4678415d52b45aeaa35ede5679c4a70fc0203f756aa3e2429808dc29"
+    },
+    "menu.home.relayListen": {
+      "source": "Listen: %s",
+      "context": "Menu relay home: local listener address of the managed relay",
+      "translations": {
+        "en": "Listen: %s",
+        "zh": "监听：%s",
+        "fr": "Écoute : %s",
+        "fa": "شنود: %s",
+        "ru": "Слушает: %s",
+        "ko": "수신: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ae738bf09d8b657519e2307c270ff74a859c00d96af1ea17def41581485b8584"
+    },
+    "menu.home.relayTarget": {
+      "source": "Relay target: %s",
+      "context": "Menu relay home: upstream target of the managed relay",
+      "translations": {
+        "en": "Relay target: %s",
+        "zh": "中转目标：%s",
+        "fr": "Cible du relais : %s",
+        "fa": "هدف رله: %s",
+        "ru": "Цель ретрансляции: %s",
+        "ko": "릴레이 대상: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a0e357b15869910c1ead40633fed5b7a16cc515983ae901ed57cee03becd46e8"
+    },
+    "menu.home.relayForwardUnverified": {
+      "source": "Forwarding: unverified (needs a real client check)",
+      "context": "Menu relay home: no real client probe was run, so forwarding must not be shown healthy",
+      "translations": {
+        "en": "Forwarding: unverified (needs a real client check)",
+        "zh": "转发：未验证（需真实客户端检查）",
+        "fr": "Transfert : non vérifié (nécessite un vrai client)",
+        "fa": "انتقال: تأیید نشده (نیازمند بررسی مشتری واقعی)",
+        "ru": "Пересылка: не проверена (нужен реальный клиент)",
+        "ko": "전달: 검증되지 않음 (실제 클라이언트 확인 필요)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4d16f60bafa06ddc6a1d93c6036a1e76bd5a90b007c809d495d5703955637bc9"
+    },
+    "menu.home.relayForwardStopped": {
+      "source": "Forwarding: unavailable (local Nginx is not running)",
+      "context": "Menu relay home: local Nginx is known stopped",
+      "translations": {
+        "en": "Forwarding: unavailable (local Nginx is not running)",
+        "zh": "转发：不可用（本机 Nginx 未运行）",
+        "fr": "Transfert : indisponible (Nginx local arrêté)",
+        "fa": "انتقال: در دسترس نیست (Nginx محلی اجرا نمی‌شود)",
+        "ru": "Пересылка: недоступна (локальный Nginx не запущен)",
+        "ko": "전달: 사용할 수 없음 (로컬 Nginx 중지됨)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71c5248c0fd462461697cdb89bb8c515ce047f58467a129b38a5cba396a048ad"
+    },
+    "menu.home.relayConfigMissing": {
+      "source": "Relay configuration: not detected",
+      "context": "Menu relay home: managed relay fragment is missing or unreadable",
+      "translations": {
+        "en": "Relay configuration: not detected",
+        "zh": "中转配置：未检测",
+        "fr": "Configuration du relais : non détectée",
+        "fa": "پیکربندی رله: شناسایی نشد",
+        "ru": "Конфигурация ретрансляции: не обнаружена",
+        "ko": "릴레이 구성: 감지되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5801d277b644a4b697c157025377ca95719d2093034c57061fd17091a547bdcf"
+    },
+    "menu.action.guardPolicy": {
+      "source": "Change security policy",
+      "context": "Menu action: change the online unknown-SNI security policy",
+      "translations": {
+        "en": "Change security policy",
+        "zh": "变更安全策略",
+        "fr": "Modifier la politique de sécurité",
+        "fa": "تغییر سیاست امنیتی",
+        "ru": "Изменить политику безопасности",
+        "ko": "보안 정책 변경"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3546f32cf4669ee7693f500c4c5ce7b817596c5ba11235b383c3d1fce7e0a170"
+    },
+    "menu.action.firewallApply": {
+      "source": "Apply firewall rules",
+      "context": "Menu action: apply managed firewall rules",
+      "translations": {
+        "en": "Apply firewall rules",
+        "zh": "应用防火墙规则",
+        "fr": "Appliquer les règles de pare-feu",
+        "fa": "اعمال قواعد فایروال",
+        "ru": "Применить правила брандмауэра",
+        "ko": "방화벽 규칙 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a160c2ba1b97f5711cd78de5dbc58671e7dffd55c412d28497f5622a804e25e6"
+    },
+    "menu.action.firewallRevert": {
+      "source": "Revert firewall rules",
+      "context": "Menu action: revert managed firewall rules",
+      "translations": {
+        "en": "Revert firewall rules",
+        "zh": "回滚防火墙规则",
+        "fr": "Annuler les règles de pare-feu",
+        "fa": "بازگرداندن قواعد فایروال",
+        "ru": "Откатить правила брандмауэра",
+        "ko": "방화벽 규칙 되돌리기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d25bbded59d96059554bbf7a69e40ce613ce23f13b37dc34bc252bab7ad150f4"
+    },
+    "menu.action.tcpPlan": {
+      "source": "Preview TCP tuning",
+      "context": "Menu action: read-only TCP tuning preview",
+      "translations": {
+        "en": "Preview TCP tuning",
+        "zh": "TCP 优化预览",
+        "fr": "Aperçu de l’optimisation TCP",
+        "fa": "پیش‌نمایش بهینه‌سازی TCP",
+        "ru": "Предпросмотр настройки TCP",
+        "ko": "TCP 최적화 미리보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d5244d7e5fc1e3148c4fd24029f626c8aceb86f71e9b141c787726fdbc0af231"
+    },
+    "menu.action.tcpApply": {
+      "source": "Apply TCP tuning",
+      "context": "Menu action: apply the managed TCP tuning profile",
+      "translations": {
+        "en": "Apply TCP tuning",
+        "zh": "应用 TCP 优化",
+        "fr": "Appliquer l’optimisation TCP",
+        "fa": "اعمال بهینه‌سازی TCP",
+        "ru": "Применить настройку TCP",
+        "ko": "TCP 최적화 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24ba3ce8a82261cbb6710f539c0d6657880d86cde4c81dea2c74f5af6d7abc8f"
+    },
+    "menu.action.tcpRollback": {
+      "source": "Roll back TCP tuning",
+      "context": "Menu action: roll back the managed TCP tuning profile",
+      "translations": {
+        "en": "Roll back TCP tuning",
+        "zh": "回滚 TCP 优化",
+        "fr": "Annuler l’optimisation TCP",
+        "fa": "بازگرداندن بهینه‌سازی TCP",
+        "ru": "Откатить настройку TCP",
+        "ko": "TCP 최적화 되돌리기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "887d76dfbc3b4b888ed317a025f787f22ff62544e83f12d27f004ea74ec99607"
+    },
+    "menu.action.fail2banInstall": {
+      "source": "Install Fail2ban rules",
+      "context": "Menu action: install managed Fail2ban jails",
+      "translations": {
+        "en": "Install Fail2ban rules",
+        "zh": "安装 Fail2ban 规则",
+        "fr": "Installer les règles Fail2ban",
+        "fa": "نصب قواعد Fail2ban",
+        "ru": "Установить правила Fail2ban",
+        "ko": "Fail2ban 규칙 설치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2177dbf5b192a9de2b42c472fb03c5d1dee7479953cdefab4dd6dcf0cbd2c779"
+    },
+    "menu.action.certRenewCheck": {
+      "source": "Check certificate renewal",
+      "context": "Menu action: read-only certificate renewal window check",
+      "translations": {
+        "en": "Check certificate renewal",
+        "zh": "证书续期检查",
+        "fr": "Vérifier le renouvellement du certificat",
+        "fa": "بررسی تمدید گواهی",
+        "ru": "Проверить продление сертификата",
+        "ko": "인증서 갱신 확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d9ee8666c052f3803780d59f95312cb6d0911ef7887209980df7242a43e5fe6e"
+    },
+    "menu.action.certIssue": {
+      "source": "Issue or renew certificate",
+      "context": "Menu action: request or renew a managed certificate",
+      "translations": {
+        "en": "Issue or renew certificate",
+        "zh": "签发/续期证书",
+        "fr": "Émettre ou renouveler le certificat",
+        "fa": "صدور یا تمدید گواهی",
+        "ru": "Выпустить или продлить сертификат",
+        "ko": "인증서 발급/갱신"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f98c61858670906a3594986becea0a1c85e6b625656b6275ecb80ff30a0c29a0"
+    },
+    "menu.action.serviceStart": {
+      "source": "Start service",
+      "context": "Menu action: start a managed service",
+      "translations": {
+        "en": "Start service",
+        "zh": "启动服务",
+        "fr": "Démarrer le service",
+        "fa": "راه‌اندازی سرویس",
+        "ru": "Запустить службу",
+        "ko": "서비스 시작"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "90eedfdb8d5a2b6d6e10d156bfa4c02fc76ac3564007ab8b620c246728247df6"
+    },
+    "menu.action.serviceStop": {
+      "source": "Stop service",
+      "context": "Menu action: stop a managed service",
+      "translations": {
+        "en": "Stop service",
+        "zh": "停止服务",
+        "fr": "Arrêter le service",
+        "fa": "توقف سرویس",
+        "ru": "Остановить службу",
+        "ko": "서비스 중지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ffe7980ece7eddd70a90208de399ab045f72ce9eb7a3fb0194f1e42af8ce73cd"
+    },
+    "menu.action.serviceRestart": {
+      "source": "Restart service",
+      "context": "Menu action: restart a managed service",
+      "translations": {
+        "en": "Restart service",
+        "zh": "重启服务",
+        "fr": "Redémarrer le service",
+        "fa": "راه‌اندازی مجدد سرویس",
+        "ru": "Перезапустить службу",
+        "ko": "서비스 재시작"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c5c519b34fead2b4ca69fe802f3208e4f70402bd9a51b700d008e9734c8c956"
+    },
+    "menu.action.logsFollow": {
+      "source": "Follow logs",
+      "context": "Menu action: follow a log file until the user stops it",
+      "translations": {
+        "en": "Follow logs",
+        "zh": "跟随日志",
+        "fr": "Suivre les journaux",
+        "fa": "دنبال‌کردن گزارش‌ها",
+        "ru": "Следить за журналом",
+        "ko": "로그 따라가기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a0bbb7f46cf6e4dab643e3a61e9c1aeada3678f5f8b76422621d362ad77ff98a"
+    },
+    "menu.action.geodataRefresh": {
+      "source": "Refresh GeoData",
+      "context": "Menu action: run the GeoData refresh job now",
+      "translations": {
+        "en": "Refresh GeoData",
+        "zh": "刷新 GeoData",
+        "fr": "Actualiser GeoData",
+        "fa": "به‌روزرسانی GeoData",
+        "ru": "Обновить GeoData",
+        "ko": "GeoData 새로 고침"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71a235578ad97d7a8cbc21b02294c5255c6f90d37653273334239aadfa42432d"
+    },
+    "menu.action.backupVerify": {
+      "source": "Verify backup",
+      "context": "Menu action: verify a backup archive",
+      "translations": {
+        "en": "Verify backup",
+        "zh": "验证备份",
+        "fr": "Vérifier la sauvegarde",
+        "fa": "بررسی پشتیبان",
+        "ru": "Проверить резервную копию",
+        "ko": "백업 검증"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7cdfebe0cec52347217185c40773d8b18bac59a3824b4cbffbc2a915234adc3"
+    },
+    "menu.prompt.certDomain": {
+      "source": "Certificate domain",
+      "context": "Menu prompt: DNS domain for certificate issuance",
+      "translations": {
+        "en": "Certificate domain",
+        "zh": "证书域名",
+        "fr": "Domaine du certificat",
+        "fa": "دامنه گواهی",
+        "ru": "Домен сертификата",
+        "ko": "인증서 도메인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9689fb1c3f11250d22e1c3718729d8b3f824b5aca8697ad043feb1d86c8af4f1"
+    },
+    "menu.prompt.webroot": {
+      "source": "Webroot directory",
+      "context": "Menu prompt: HTTP-01 webroot directory",
+      "translations": {
+        "en": "Webroot directory",
+        "zh": "Webroot 目录",
+        "fr": "Répertoire webroot",
+        "fa": "پوشه webroot",
+        "ru": "Каталог webroot",
+        "ko": "웹루트 디렉터리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "89748116456aa2e12f4229798d668588954899f7b2b609eae5294875f9fa1b59"
+    },
+    "menu.prompt.archive": {
+      "source": "Backup archive path",
+      "context": "Menu prompt: path to a backup archive to verify",
+      "translations": {
+        "en": "Backup archive path",
+        "zh": "备份文件路径",
+        "fr": "Chemin de l’archive",
+        "fa": "مسیر بایگانی پشتیبان",
+        "ru": "Путь к архиву",
+        "ko": "백업 아카이브 경로"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "26d94a6103801851e07e83410cf63449717e065531342f16b7bb802641cd187d"
+    },
+    "menu.prompt.policy": {
+      "source": "Choose a security policy",
+      "context": "Menu prompt: choose the unknown-SNI security policy",
+      "translations": {
+        "en": "Choose a security policy",
+        "zh": "选择安全策略",
+        "fr": "Choisir une politique de sécurité",
+        "fa": "یک سیاست امنیتی انتخاب کنید",
+        "ru": "Выберите политику безопасности",
+        "ko": "보안 정책 선택"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fa3417a98f788e8b4d11285850249716f4ffb25308d4e8bd3bcacef71459b307"
+    },
+    "menu.policy.isolate": {
+      "source": "Isolate (reject silently)",
+      "context": "Menu choice: isolate policy",
+      "translations": {
+        "en": "Isolate (reject silently)",
+        "zh": "隔离（静默拒绝）",
+        "fr": "Isoler (rejet silencieux)",
+        "fa": "جداسازی (رد بی‌صدا)",
+        "ru": "Изолировать (тихий отказ)",
+        "ko": "격리 (조용히 거부)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c42e774a92d21d96891de8e26c13dee97bd0d92add84473b7fd746fc7ba8701a"
+    },
+    "menu.policy.reject": {
+      "source": "Reject",
+      "context": "Menu choice: reject policy",
+      "translations": {
+        "en": "Reject",
+        "zh": "拒绝",
+        "fr": "Rejeter",
+        "fa": "رد",
+        "ru": "Отклонить",
+        "ko": "거부"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "03ac32484cbd7f5077ecc0f89a2fb95913bd092a1b17e49edb42adde5ccb6119"
+    },
+    "menu.policy.decoy": {
+      "source": "Decoy",
+      "context": "Menu choice: decoy policy",
+      "translations": {
+        "en": "Decoy",
+        "zh": "诱饵",
+        "fr": "Leurre",
+        "fa": "فریب",
+        "ru": "Приманка",
+        "ko": "미끼"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fc3ddd0e570aa04bd85ce656c54b29960b5274e795ab2d775df8806650b5951d"
+    },
+    "menu.prompt.serviceUnit": {
+      "source": "Choose a service",
+      "context": "Menu prompt: choose xray or nginx",
+      "translations": {
+        "en": "Choose a service",
+        "zh": "选择服务",
+        "fr": "Choisir un service",
+        "fa": "یک سرویس انتخاب کنید",
+        "ru": "Выберите службу",
+        "ko": "서비스 선택"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6d50561fa9ea74a11fa5722440a874a2b1e4f285d387ea06aa95072266b88bc1"
+    },
+    "menu.confirm.firewallApply": {
+      "source": "Apply managed firewall rules now?",
+      "context": "Menu confirm: apply firewall",
+      "translations": {
+        "en": "Apply managed firewall rules now?",
+        "zh": "现在应用托管防火墙规则？",
+        "fr": "Appliquer maintenant les règles de pare-feu gérées ?",
+        "fa": "اکنون قواعد فایروال مدیریت‌شده اعمال شود؟",
+        "ru": "Применить управляемые правила брандмауэра сейчас?",
+        "ko": "지금 관리 방화벽 규칙을 적용할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "75750f28964116359a13eaacc092364b0f0c6cb231e1b4a5f963f65dd9f44b5f"
+    },
+    "menu.confirm.firewallRevert": {
+      "source": "Revert managed firewall rules now?",
+      "context": "Menu confirm: revert firewall",
+      "translations": {
+        "en": "Revert managed firewall rules now?",
+        "zh": "现在回滚托管防火墙规则？",
+        "fr": "Annuler maintenant les règles de pare-feu gérées ?",
+        "fa": "اکنون قواعد فایروال مدیریت‌شده بازگردانی شود؟",
+        "ru": "Откатить управляемые правила брандмауэра сейчас?",
+        "ko": "지금 관리 방화벽 규칙을 되돌릴까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eef4668685735fe72d0f53c6f300897aff4d4b09918d4c076001eb73074cacdc"
+    },
+    "menu.confirm.tcpApply": {
+      "source": "Apply the TCP tuning profile now?",
+      "context": "Menu confirm: apply TCP tuning",
+      "translations": {
+        "en": "Apply the TCP tuning profile now?",
+        "zh": "现在应用 TCP 优化配置？",
+        "fr": "Appliquer maintenant le profil d’optimisation TCP ?",
+        "fa": "اکنون پروفایل بهینه‌سازی TCP اعمال شود؟",
+        "ru": "Применить профиль настройки TCP сейчас?",
+        "ko": "지금 TCP 최적화 프로필을 적용할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "72b1ecb93b4c7a82ab6c6b69c466bbcce1864d8ab2b5b6281d2c42e524688738"
+    },
+    "menu.confirm.fail2banInstall": {
+      "source": "Install the managed Fail2ban jails now?",
+      "context": "Menu confirm: install Fail2ban jails",
+      "translations": {
+        "en": "Install the managed Fail2ban jails now?",
+        "zh": "现在安装托管 Fail2ban 规则？",
+        "fr": "Installer maintenant les jails Fail2ban gérées ?",
+        "fa": "اکنون jailهای مدیریت‌شده Fail2ban نصب شود؟",
+        "ru": "Установить управляемые правила Fail2ban сейчас?",
+        "ko": "지금 관리 Fail2ban 규칙을 설치할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c37d75a2ba3e722cd6cf3aeb234453f037e0224fe2b1c73cfdda61c1aa627143"
+    },
+    "menu.confirm.certIssue": {
+      "source": "Request a certificate for this domain now?",
+      "context": "Menu confirm: issue certificate",
+      "translations": {
+        "en": "Request a certificate for this domain now?",
+        "zh": "现在为该域名申请证书？",
+        "fr": "Demander maintenant un certificat pour ce domaine ?",
+        "fa": "اکنون برای این دامنه گواهی درخواست شود؟",
+        "ru": "Запросить сертификат для этого домена сейчас?",
+        "ko": "지금 이 도메인의 인증서를 요청할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9069526777a511a8af4c83233a199e6da590d174016b1e764255390814b2afcb"
+    },
+    "menu.confirm.serviceStart": {
+      "source": "Start the service now?",
+      "context": "Menu confirm: start service",
+      "translations": {
+        "en": "Start the service now?",
+        "zh": "现在启动该服务？",
+        "fr": "Démarrer le service maintenant ?",
+        "fa": "اکنون سرویس راه‌اندازی شود؟",
+        "ru": "Запустить службу сейчас?",
+        "ko": "지금 서비스를 시작할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5c734acf02c6ab3c35efe11b622f7511b2c15392f0ddebc83bdef17d7a535843"
+    },
+    "menu.confirm.serviceStop": {
+      "source": "Stop the service now?",
+      "context": "Menu confirm: stop service",
+      "translations": {
+        "en": "Stop the service now?",
+        "zh": "现在停止该服务？",
+        "fr": "Arrêter le service maintenant ?",
+        "fa": "اکنون سرویس متوقف شود؟",
+        "ru": "Остановить службу сейчас?",
+        "ko": "지금 서비스를 중지할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "42a8c00d007d944fb541afa0255c7df059bcd718e4075304d086e16c17bf74c4"
+    },
+    "menu.confirm.serviceRestart": {
+      "source": "Restart the service now?",
+      "context": "Menu confirm: restart service",
+      "translations": {
+        "en": "Restart the service now?",
+        "zh": "现在重启该服务？",
+        "fr": "Redémarrer le service maintenant ?",
+        "fa": "اکنون سرویس دوباره راه‌اندازی شود؟",
+        "ru": "Перезапустить службу сейчас?",
+        "ko": "지금 서비스를 재시작할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "142df752e5d39ac9a5698d5306185547f0cf881dd7b94af6f0add3c86342016d"
+    },
+    "menu.confirm.geodataRefresh": {
+      "source": "Refresh GeoData now? This may download assets and restart Xray.",
+      "context": "Menu confirm: run GeoData refresh job",
+      "translations": {
+        "en": "Refresh GeoData now? This may download assets and restart Xray.",
+        "zh": "现在刷新 GeoData？可能下载资源并重启 Xray。",
+        "fr": "Actualiser GeoData maintenant ? Cela peut télécharger des fichiers et redémarrer Xray.",
+        "fa": "اکنون GeoData به‌روزرسانی شود؟ ممکن است فایل دانلود و Xray بازراه‌اندازی شود.",
+        "ru": "Обновить GeoData сейчас? Это может скачать файлы и перезапустить Xray.",
+        "ko": "지금 GeoData를 새로 고칠까요? 파일을 내려받고 Xray를 재시작할 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0aa93ab31c588b047e0dd368af0226fab3d1518e0775ea564f1b22a67370e30a"
     }
   },
   "translationAcceptance": {

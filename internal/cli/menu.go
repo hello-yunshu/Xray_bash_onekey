@@ -47,13 +47,22 @@ var menuActions = map[string][]menuChoice{
 	},
 	"3": {
 		{key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
+		{key: "menu.action.guardPolicy", cmd: "xray guard set", mode: "guard-policy"},
 		{key: "menu.action.firewall", cmd: "net firewall status"},
+		{key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
+		{key: "menu.action.firewallRevert", cmd: "net firewall revert", mode: "confirm-net"},
 		{key: "menu.action.tcp", cmd: "tcp status"},
+		{key: "menu.action.tcpPlan", cmd: "tcp plan"},
+		{key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"},
+		{key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"},
 		{key: "menu.action.fail2ban", cmd: "fail2ban status"},
+		{key: "menu.action.fail2banInstall", cmd: "fail2ban install", mode: "confirm-system"},
 		{key: "menu.action.balance", cmd: "xray balance list", mode: "balance"},
 	},
 	"4": {
 		{key: "menu.action.certs", cmd: "xray cert status", mode: "cert-status"},
+		{key: "menu.action.certRenewCheck", cmd: "xray cert renew", mode: "cert-renew-check"},
+		{key: "menu.action.certIssue", cmd: "xray cert issue", mode: "cert-issue"},
 		{key: "menu.action.schedule", cmd: "schedule status"},
 		{key: "menu.action.certCleanup", cmd: "xray cert clear", mode: "cert-cleanup"},
 	},
@@ -63,7 +72,11 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.doctor", cmd: "doctor"},
 		{key: "menu.action.stats", cmd: "stats"},
 		{key: "menu.action.logs", cmd: "xray logs show", mode: "logs"},
+		{key: "menu.action.logsFollow", cmd: "xray logs show", mode: "logs-follow"},
 		{key: "menu.action.services", cmd: "service status"},
+		{key: "menu.action.serviceStart", cmd: "service start", mode: "service-start"},
+		{key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
+		{key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
 		{key: "menu.action.rill", cmd: "rill status"},
 	},
 	"6": {
@@ -80,9 +93,11 @@ var menuActions = map[string][]menuChoice{
 	},
 	"6-components": {
 		{key: "menu.action.geodataScheduleStatus", cmd: "schedule status", mode: "geodata-status"},
+		{key: "menu.action.geodataRefresh", cmd: "schedule run --jobs geodata-refresh", mode: "geodata-refresh"},
 	},
 	"6-backups": {
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
+		{key: "menu.action.backupVerify", cmd: "backup verify", mode: "backup-verify"},
 		{key: "menu.action.backupRestore", cmd: "backup restore", mode: "backup-restore"},
 	},
 	"6-migration": {
@@ -1336,58 +1351,47 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 	statusCard[0].Card = true
 	statusCard[0].Wrap = true
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
-		xrayRow := menuServiceRow(cfg.lang, "menu.xray", data.XrayService)
-		nginxRow := menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)
-		// Keep service states on separate rows so their semantic color remains
-		// visible instead of flattening two different facts into one tone.
-		statusCard = append(statusCard, xrayRow, nginxRow)
-		var roleRow, transportRow menuRow
-		hasRole, hasTransport := false, false
-		if data.Role.State == menuDataKnown && data.Role.Value != "" {
-			role := i18n.T(cfg.lang, "menu.role."+data.Role.Value)
-			roleRow = menuRow{Text: i18n.T(cfg.lang, "menu.role") + ": " + role}
-			hasRole = true
-		}
-		if data.Inbounds.State == menuDataKnown && len(data.Inbounds.Value) == 1 && data.Inbounds.Value[0].Network != "" {
-			transportRow = menuRow{Text: i18n.T(cfg.lang, "menu.transport") + ": " + data.Inbounds.Value[0].Network}
-			hasTransport = true
-		}
-		if hasRole && hasTransport && caps.Columns >= 80 {
-			statusCard = append(statusCard, menuSummaryPair(roleRow, transportRow, caps.Columns)...)
-		} else {
-			if hasRole {
-				statusCard = append(statusCard, roleRow)
-			}
-			if hasTransport {
-				statusCard = append(statusCard, transportRow)
+		// Keep each service state on its own row so a running and a stopped
+		// service keep distinct semantic colors instead of one flattened tone.
+		statusCard = append(statusCard,
+			menuServiceRow(cfg.lang, "menu.xray", data.XrayService),
+			menuServiceRow(cfg.lang, "menu.nginx", data.NginxService),
+		)
+		hasProtocol := false
+		if protocol := menuProtocolText(data); protocol != "" {
+			hasProtocol = true
+			if data.PublicPort.State == menuDataKnown {
+				statusCard = append(statusCard, menuSummaryPair(
+					menuRow{Text: protocol},
+					menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)},
+					caps.Columns)...)
+			} else {
+				statusCard = append(statusCard, menuRow{Text: protocol})
 			}
 		}
-		var portRow, usersRow menuRow
-		hasPort, hasUsers := false, false
-		if data.PublicPort.State == menuDataKnown {
-			portRow = menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", data.PublicPort.Value)}
-			hasPort = true
+		if !hasProtocol && data.PublicPort.State == menuDataKnown {
+			statusCard = append(statusCard, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)})
 		}
+		usersRow, hasUsers := menuRow{}, false
 		if count, ok := menuKnownUserCount(data); ok {
 			usersRow = menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), count)}
 			hasUsers = true
 		}
-		if hasPort && hasUsers && caps.Columns >= 80 {
-			statusCard = append(statusCard, menuSummaryPair(portRow, usersRow, caps.Columns)...)
-		} else {
-			if hasPort {
-				statusCard = append(statusCard, portRow)
-			}
-			if hasUsers {
-				statusCard = append(statusCard, usersRow)
-			}
+		certRow, hasCert := menuCertificateRow(cfg.lang, data)
+		switch {
+		case hasUsers && hasCert:
+			statusCard = append(statusCard, menuSummaryPair(usersRow, certRow, caps.Columns)...)
+		case hasUsers:
+			statusCard = append(statusCard, usersRow)
+		case hasCert:
+			statusCard = append(statusCard, certRow)
 		}
 	}
 	for i := range statusCard {
 		statusCard[i].Card = true
 	}
 	page.Summary = append(page.Summary, statusCard...)
-	if advice, ok := menuFaultAdvice(cfg.lang, data); ok {
+	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
 	}
 	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)})
@@ -1458,6 +1462,25 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 	}
 	page.Summary = append(page.Summary, menuRow{Text: Version, Tone: menuToneMuted})
 	card := []menuRow{menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)}
+	if data.Relay.State == menuDataKnown {
+		card = append(card,
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), data.Relay.Value.Listener), Tone: menuToneMuted, Wrap: true},
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayTarget"), data.Relay.Value.Backend), Tone: menuToneMuted, Wrap: true},
+		)
+	} else {
+		tone := menuToneMuted
+		if data.Relay.State == menuDataError {
+			tone = menuToneWarning
+		}
+		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayConfigMissing"), Tone: tone, Wrap: true})
+	}
+	// Forwarding is only healthy when a real client verified it. A stopped local
+	// Nginx is a known outage; everything else stays explicitly unverified.
+	if data.Forwarding.State == menuDataKnown && !data.Forwarding.Value {
+		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayForwardStopped"), Tone: menuToneError, Wrap: true})
+	} else {
+		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayForwardUnverified"), Tone: menuToneWarning, Wrap: true})
+	}
 	port := i18n.T(cfg.lang, "menu.unknown")
 	if data.PublicPort.State == menuDataKnown {
 		port = data.PublicPort.Value
@@ -1492,20 +1515,88 @@ func menuCategoryRows(lang string, disabled map[string]bool) []menuRow {
 	return rows
 }
 
-// menuFaultAdvice yields one actionable hint when a managed Xray service is
-// known to be stopped. Unknown or not-applicable service states never produce
-// an advice block, because that would invent a failure.
-func menuFaultAdvice(lang string, data menuDailyData) ([]menuRow, bool) {
+// menuProtocolText renders the security and transport facts that the design
+// home shows as one line (for example "Reality + xhttp"). It returns "" when
+// neither fact has been read, so an unknown state is not invented.
+func menuProtocolText(data menuDailyData) string {
+	tls, transport := "", ""
+	if data.TLS.State == menuDataKnown {
+		tls = data.TLS.Value
+	}
+	if data.Transport.State == menuDataKnown {
+		transport = data.Transport.Value
+	}
+	switch {
+	case tls != "" && transport != "":
+		return tls + " + " + transport
+	case tls != "":
+		return tls
+	case transport != "":
+		return transport
+	}
+	return ""
+}
+
+// menuCertificateRow distinguishes applicable lifetime, not-applicable modes,
+// and unreadable/unknown states rather than collapsing them into one value.
+func menuCertificateRow(lang string, data menuDailyData) (menuRow, bool) {
+	switch data.Certificate.State {
+	case menuDataKnown:
+		info := data.Certificate.Value
+		switch {
+		case info.Missing:
+			return menuRow{Text: i18n.T(lang, "menu.summary.certMissing"), Tone: menuToneWarning}, true
+		case info.Expired:
+			return menuRow{Text: i18n.T(lang, "menu.summary.certExpired"), Tone: menuToneError}, true
+		case info.UserManaged:
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certUserManaged"), info.RemainingDays), Tone: menuToneMuted}, true
+		case info.Due:
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certDays"), info.RemainingDays), Tone: menuToneWarning}, true
+		default:
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certDays"), info.RemainingDays), Tone: menuToneNormal}, true
+		}
+	case menuDataNotApplicable:
+		return menuRow{Text: i18n.T(lang, "menu.summary.certNotApplicable"), Tone: menuToneMuted}, true
+	default:
+		return menuRow{Text: i18n.T(lang, "menu.summary.certUnknown"), Tone: menuToneWarning}, true
+	}
+}
+
+// menuHomeAdvice yields at most one actionable suggestion. Service outage wins
+// over a residual transaction, which wins over a certificate that needs
+// attention; unknown facts never produce a fabricated fault.
+func menuHomeAdvice(lang string, data menuDailyData) ([]menuRow, bool) {
 	if data.Installation.State != menuDataKnown || !data.Installation.Value {
 		return nil, false
 	}
-	if !menuServiceStopped(data.XrayService) {
-		return nil, false
+	if menuServiceStopped(data.XrayService) {
+		return []menuRow{
+			{Text: i18n.T(lang, "menu.home.faultAdvice"), Tone: menuToneWarning, Wrap: true},
+			{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
+		}, true
 	}
-	return []menuRow{
-		{Text: i18n.T(lang, "menu.home.faultAdvice"), Tone: menuToneWarning, Wrap: true},
-		{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
-	}, true
+	if data.PendingTxn.State == menuDataKnown {
+		return []menuRow{
+			{Text: i18n.T(lang, "menu.home.txnAdvice"), Tone: menuToneWarning, Wrap: true},
+			{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
+		}, true
+	}
+	if data.Certificate.State == menuDataKnown {
+		info := data.Certificate.Value
+		switch {
+		case info.Missing:
+			return []menuRow{
+				{Text: i18n.T(lang, "menu.home.certMissingAdvice"), Tone: menuToneWarning, Wrap: true},
+				{Text: "4  " + i18n.T(lang, "menu.category.4"), Tone: menuToneAction},
+			}, true
+		case info.Expired || info.Due:
+			return []menuRow{
+				{Text: i18n.T(lang, "menu.home.certDueAdvice"), Tone: menuToneWarning, Wrap: true},
+				{Text: "4  " + i18n.T(lang, "menu.category.4"), Tone: menuToneAction},
+			}, true
+		}
+	}
+	return nil, false
 }
 
 func menuServiceStopped(value menuDataValue[string]) bool {
@@ -1729,6 +1820,8 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
 	case "submenu", "language", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "cert-status", "cert-cleanup":
 		return menuDataKnown
+	case "logs-follow":
+		return menuInstalledManagerState(data)
 	case "local-xray-config", "balance":
 		return menuLocalXrayConfigState(data)
 	case "users", "add-user", "remove-user":
@@ -2371,6 +2464,155 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 			return nil, false
 		}
 		return []string{"--kind", kind}, true
+	case "logs-follow":
+		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
+			i18n.T(cfg.lang, "menu.logs.prompt"),
+			i18n.T(cfg.lang, "menu.logs.access"),
+			i18n.T(cfg.lang, "menu.logs.error"),
+			i18n.T(cfg.lang, "menu.back"))
+		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		if !ok {
+			return nil, false
+		}
+		kind := map[string]string{"1": "access", "2": "error"}[strings.TrimSpace(line)]
+		if kind == "" {
+			return nil, false
+		}
+		return []string{"--kind", kind, "--follow"}, true
+	case "guard-policy":
+		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n3  %s\n0  %s\n",
+			i18n.T(cfg.lang, "menu.prompt.policy"),
+			i18n.T(cfg.lang, "menu.policy.isolate"),
+			i18n.T(cfg.lang, "menu.policy.reject"),
+			i18n.T(cfg.lang, "menu.policy.decoy"),
+			i18n.T(cfg.lang, "menu.cancel"))
+		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		if !ok {
+			return nil, false
+		}
+		policy := map[string]string{"1": "isolate", "2": "reject", "3": "decoy"}[strings.TrimSpace(line)]
+		if policy == "" {
+			return nil, false
+		}
+		if !menuConfirmText(ctx, scanner, opts, cfg, fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.prompt.policy"), i18n.T(cfg.lang, "menu.policy."+policy))) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		args := []string{"--policy", policy}
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+		return args, true
+	case "confirm-net":
+		key := "menu.confirm.firewallApply"
+		if strings.Contains(selected.cmd, "revert") {
+			key = "menu.confirm.firewallRevert"
+		}
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, key)) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		var args []string
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+		return args, true
+	case "tcp-confirm":
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.tcpApply")) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		var args []string
+		if strings.Contains(selected.cmd, "apply") {
+			args = append(args, "--confirm")
+		}
+		return args, true
+	case "confirm-system":
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.fail2banInstall")) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		var args []string
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+		return args, true
+	case "geodata-refresh":
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.geodataRefresh")) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		var args []string
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+		return args, true
+	case "service-start", "service-stop", "service-restart":
+		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
+			i18n.T(cfg.lang, "menu.prompt.serviceUnit"),
+			i18n.T(cfg.lang, "menu.xray"),
+			i18n.T(cfg.lang, "menu.nginx"),
+			i18n.T(cfg.lang, "menu.cancel"))
+		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		if !ok {
+			return nil, false
+		}
+		unit := map[string]string{"1": "xray", "2": "nginx"}[strings.TrimSpace(line)]
+		if unit == "" {
+			return nil, false
+		}
+		key := "menu.confirm.serviceStart"
+		switch selected.mode {
+		case "service-stop":
+			key = "menu.confirm.serviceStop"
+		case "service-restart":
+			key = "menu.confirm.serviceRestart"
+		}
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, key)) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		args := []string{"--unit", unit}
+		if host.InContainer() {
+			args = append(args, "--container")
+		}
+		return args, true
+	case "backup-verify":
+		archive, ok := readDefault(ctx, scanner, opts, cfg, "menu.prompt.archive", "")
+		if !ok {
+			return nil, false
+		}
+		if strings.TrimSpace(archive) == "" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			return nil, false
+		}
+		return []string{"--archive", archive}, true
+	case "cert-renew-check", "cert-issue":
+		domain, ok := readDefault(ctx, scanner, opts, cfg, "menu.prompt.certDomain", "")
+		if !ok {
+			return nil, false
+		}
+		if strings.TrimSpace(domain) == "" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			return nil, false
+		}
+		webroot, ok := readDefault(ctx, scanner, opts, cfg, "menu.prompt.webroot", "/etc/idleleo/conf")
+		if !ok {
+			return nil, false
+		}
+		args := []string{
+			"--domain", domain, "--webroot", webroot,
+			"--cert-out", "/etc/idleleo/cert/xray.crt", "--key-out", "/etc/idleleo/cert/xray.key",
+		}
+		if selected.mode == "cert-renew-check" {
+			args = append(args, "--dry-run")
+			return args, true
+		}
+		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.certIssue")) {
+			menuRenderCancelled(opts, cfg)
+			return nil, false
+		}
+		return args, true
 	case "backup-create":
 		if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.backup") {
 			menuRenderCancelled(opts, cfg)
@@ -2515,6 +2757,23 @@ func readDefault(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 		return defaultValue, true
 	}
 	return stripTerminalControls(value), true
+}
+
+// menuConfirmText asks a single explicit yes/no question with the same default
+// No semantics as menuConfirm, using an already-localized message.
+func menuConfirmText(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, message string) bool {
+	page := menuPage{
+		Summary: []menuRow{
+			{Text: message, Tone: menuToneNormal, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	return menuConfirmPage(ctx, scanner, opts, cfg, page)
 }
 
 func menuConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, messageKey string) bool {

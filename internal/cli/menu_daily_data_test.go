@@ -2,12 +2,21 @@ package cli
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
+	"crypto/x509"
+	"crypto/x509/pkix"
 	"encoding/json"
+	"encoding/pem"
+	"math/big"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
@@ -182,4 +191,143 @@ func menuDailyTaskByID(data menuDailyData, id string) menuDailyTask {
 		}
 	}
 	return menuDailyTask{}
+}
+
+func menuDailyTLSNodeFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	config := []byte(`{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}]},"streamSettings":{"network":"tcp","security":"tls"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	writeMenuDailyFixture(t, root, "etc/idleleo/conf/xray/config.json", config, 0o600)
+	metadata, err := json.Marshal(store.Metadata{
+		SchemaVersion: 1, ActiveEngine: "xray", Role: "node", TLS: "TLS", Transport: "tcp",
+		RuntimeConfigPath: "etc/idleleo/conf/xray/config.json", RuntimeSHA256: store.HashBytes(config),
+		OwnedResources: []string{"etc/idleleo/conf/nginx/00-xray.conf"},
+		UpdatedAt:      "2026-11-30T00:00:00Z", Install: &store.InstallSnapshot{Port: 443},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeMenuDailyFixture(t, root, "etc/idleleo/v1/metadata.json", metadata, 0o600)
+	return root
+}
+
+func writeMenuDailyCertificate(t *testing.T, root string, notAfter time.Time) {
+	t.Helper()
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmpl := &x509.Certificate{
+		SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "menu-fixture.invalid"},
+		DNSNames: []string{"menu-fixture.invalid"}, NotBefore: time.Now().Add(-48 * time.Hour), NotAfter: notAfter,
+		KeyUsage: x509.KeyUsageDigitalSignature,
+	}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	keyDER, err := x509.MarshalPKCS8PrivateKey(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeMenuDailyFixture(t, root, "etc/idleleo/cert/xray.crt", pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}), 0o644)
+	writeMenuDailyFixture(t, root, "etc/idleleo/cert/xray.key", pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyDER}), 0o600)
+}
+
+func TestReadMenuDailyDataReportsCertificateApplicability(t *testing.T) {
+	realityRoot := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"xhttp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	if data := readMenuDailyData(context.Background(), realityRoot, "en"); data.Certificate.State != menuDataNotApplicable {
+		t.Fatalf("Reality certificate state = %#v, want not-applicable", data.Certificate)
+	}
+
+	tlsRoot := menuDailyTLSNodeFixture(t)
+	if data := readMenuDailyData(context.Background(), tlsRoot, "en"); data.Certificate.State != menuDataKnown || !data.Certificate.Value.Missing {
+		t.Fatalf("missing certificate state = %#v, want known/missing", data.Certificate)
+	}
+	writeMenuDailyCertificate(t, tlsRoot, time.Now().Add(45*24*time.Hour))
+	data := readMenuDailyData(context.Background(), tlsRoot, "en")
+	if data.Certificate.State != menuDataKnown || data.Certificate.Value.Missing || data.Certificate.Value.Due {
+		t.Fatalf("valid certificate state = %#v", data.Certificate)
+	}
+	if data.Certificate.Value.RemainingDays < 40 || data.Certificate.Value.RemainingDays > 45 {
+		t.Fatalf("remaining days = %d, want about 45", data.Certificate.Value.RemainingDays)
+	}
+}
+
+func TestReadMenuDailyDataReportsOnlyResidualTransactions(t *testing.T) {
+	root := menuDailyTLSNodeFixture(t)
+	writeMenuDailyFixture(t, root, "var/lib/idleleo/transactions/phase01.json", []byte(`[{"id":"tx-done","state":"COMMITTED","oldSha256":"a"},{"id":"tx-residual","state":"RECOVERY_REQUIRED","oldSha256":"b","updatedAt":"2026-11-30T01:00:00Z"}]`), 0o600)
+	data := readMenuDailyData(context.Background(), root, "en")
+	if data.PendingTxn.State != menuDataKnown || data.PendingTxn.Value.State != "RECOVERY_REQUIRED" || data.PendingTxn.Value.ID != "tx-residual" {
+		t.Fatalf("residual transaction = %#v", data.PendingTxn)
+	}
+
+	cleanRoot := menuDailyTLSNodeFixture(t)
+	writeMenuDailyFixture(t, cleanRoot, "var/lib/idleleo/transactions/phase01.json", []byte(`[{"id":"tx-done","state":"COMMITTED","oldSha256":"a","updatedAt":"2026-11-30T01:00:00Z"}]`), 0o600)
+	clean := readMenuDailyData(context.Background(), cleanRoot, "en")
+	if clean.PendingTxn.State != menuDataNotApplicable {
+		t.Fatalf("committed transaction must not be residual: %#v", clean.PendingTxn)
+	}
+	if advice, ok := menuHomeAdvice("en", clean); ok {
+		for _, row := range advice {
+			if strings.Contains(row.Text, i18n.T("en", "menu.home.txnAdvice")) {
+				t.Fatalf("a committed transaction must not produce transaction advice: %#v", advice)
+			}
+		}
+	}
+}
+
+func TestReadMenuDailyDataRelayForwardsUnverifiedWithTarget(t *testing.T) {
+	root := t.TempDir()
+	writeMenuDailyFixture(t, root, "etc/idleleo/conf/nginx/relay-stream.conf", []byte("stream {\n  server {\n    listen 0.0.0.0:8443;\n    proxy_pass 10.0.0.5:443;\n  }\n}\n"), 0o600)
+	metadata, err := json.Marshal(store.Metadata{
+		SchemaVersion: 1, ActiveEngine: "xray", Role: "relay", TLS: "None",
+		OwnedResources: []string{"etc/idleleo/conf/nginx/relay-stream.conf"},
+		UpdatedAt:      "2026-11-30T00:00:00Z",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeMenuDailyFixture(t, root, "etc/idleleo/v1/metadata.json", metadata, 0o600)
+	data := readMenuDailyData(context.Background(), root, "en")
+	if data.Relay.State != menuDataKnown || data.Relay.Value.Listener != "0.0.0.0:8443" || data.Relay.Value.Backend != "10.0.0.5:443" {
+		t.Fatalf("relay fragment = %#v", data.Relay)
+	}
+	if data.PublicPort.State != menuDataKnown || data.PublicPort.Value != "8443" {
+		t.Fatalf("relay public port = %#v", data.PublicPort)
+	}
+	if data.Forwarding.State != menuDataUnknown {
+		t.Fatalf("forwarding must stay unverified without a real client: %#v", data.Forwarding)
+	}
+	if data.Certificate.State != menuDataNotApplicable {
+		t.Fatalf("relay certificate = %#v, want not-applicable", data.Certificate)
+	}
+}
+
+func TestRenderRelayHomeDistinguishesNginxFromForwarding(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.Installation = menuDataValue[bool]{State: menuDataKnown, Value: true}
+	data.Role = menuDataValue[string]{State: menuDataKnown, Value: "relay"}
+	data.NginxService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	data.Relay = menuDataValue[menuRelayInfo]{State: menuDataKnown, Value: menuRelayInfo{Listener: "0.0.0.0:8443", Backend: "10.0.0.5:443"}}
+	data.Forwarding = menuValueUnverified()
+	data.PublicPort = menuDataValue[string]{State: menuDataKnown, Value: "8443"}
+	var out strings.Builder
+	renderHomeData(Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"}, data)
+	text := out.String()
+	for _, want := range []string{
+		"10.0.0.5:443", "0.0.0.0:8443",
+		i18n.T("en", "menu.home.relayForwardUnverified"),
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("relay home omitted %q: %q", want, text)
+		}
+	}
+	if strings.Contains(text, i18n.T("en", "menu.home.relayForwardStopped")) {
+		t.Errorf("running Nginx must not be shown as a forwarding outage: %q", text)
+	}
+}
+
+func menuValueUnverified() menuDataValue[bool] {
+	return menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "forwarding-not-verified"}
 }

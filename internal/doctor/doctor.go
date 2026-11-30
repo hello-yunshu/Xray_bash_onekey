@@ -747,6 +747,13 @@ func checkRelayConfig(paths host.Paths) Check {
 	return Check{ID: id, Status: StatusOK, Message: "relay forwards to " + backend, Detail: "listen " + listen}
 }
 
+// ParseRelayConf exposes the bounded relay-fragment reader used by the doctor
+// checks so read-only presentation layers can show the same listen/backend
+// facts without re-implementing the parser.
+func ParseRelayConf(body string) (listen, backend string, err error) {
+	return parseRelayConf(body)
+}
+
 // parseRelayConf extracts the first listen and proxy_pass of the managed
 // stream{} fragment written by xraycfg.RelayConf.
 func parseRelayConf(body string) (listen, backend string, err error) {

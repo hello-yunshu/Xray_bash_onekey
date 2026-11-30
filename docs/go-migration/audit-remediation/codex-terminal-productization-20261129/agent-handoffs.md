@@ -161,3 +161,12 @@
 - Phase04：当前 runner 期望 `failed+certDomain`，与 Go fail-closed 契约一致；精确候选 b23410e0 重跑 44/0。旧 42/1 来自旧 runner 的 `degraded` 期望，按 runner 期望一侧关闭；未放宽断言。证据 `evidence/business/terminal-final-20261130/phase04/run.log`。
 - 账本：76 段 PTY、163 项终端检查（112+28+23）+ Phase04 44；`menu-coverage.json` 新增 3 条 businessEvidence 与 `notEvaluated`（amd64/RTL/Windows/手机 SSH/独立 VM/公网 ACME/物理截图，含复测步骤）。
 - 提交前已删除含真实 UUID/URI 的 relay backend share JSON；其余日志已 REDACTED。未合 main、未打 tag、未发布。
+
+
+## 2026-12-01 终端收口 02（二进制 91ca221d；源码本地未推送）
+
+- 主 Agent 直接完成；改动：`internal/cli/menu.go`、`internal/cli/menu_daily_data.go`、`internal/cli/menu_daily_data_test.go`、`internal/cli/menu_test.go`、`internal/doctor/doctor.go`（导出 `ParseRelayConf`）、`internal/i18n/catalog.json`、`i18n/go/catalog_keys.json`。
+- 验证：gofmt 干净；build/vet/全量 test/race 通过；linux/arm64 二进制 `idleleo` SHA `91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3`，`idleleo-recover` SHA `cd2b12187192612d03fd35753dbfdccb1c9c6dd2836d937395250b3e6509371c`。
+- PTY：`evidence/pty/closeout02-20261130/` 9 段 transcript + PNG；覆盖首页分层、证书 due、relay 未验证、legacy、未安装、ASCII 40×24。
+- 未闭合：U 数据面、端口前置拓扑、GeoData 刷新、备份验证/恢复、六语全矩阵、独立视觉签收；整体 NO_GO。
+- 未推送；工作树 26 个历史未跟踪证据目录保留。

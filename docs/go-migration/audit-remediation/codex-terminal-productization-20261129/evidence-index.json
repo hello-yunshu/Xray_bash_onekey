@@ -1973,7 +1973,7 @@
       "RTL/Windows/mobile SSH/standalone VM/public ACME/production VPS"
     ]
   },
-  "latestCandidateSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "latestCandidateSha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
   "integrationRound": {
     "date": "2026-11-30",
     "candidateSha256": "47a3978223e7a9d82bcccb8c8103ff4aa80c359cd82c41442c7fb3ad959968db",
@@ -2109,5 +2109,52 @@
       "reason": "PNG/screen evidence is terminal-cell reconstruction of PTY bytes",
       "retest": "Capture OS-level screenshots of the same states and replace the reconstructed contact sheet."
     }
-  ]
+  ],
+  "terminalCloseout02Round": {
+    "candidateBinarySha256": {
+      "idleleo": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+      "idleleo-recover": "cd2b12187192612d03fd35753dbfdccb1c9c6dd2836d937395250b3e6509371c"
+    },
+    "sourceChanges": [
+      "internal/cli/menu.go",
+      "internal/cli/menu_daily_data.go",
+      "internal/cli/menu_daily_data_test.go",
+      "internal/cli/menu_test.go",
+      "internal/doctor/doctor.go",
+      "internal/i18n/catalog.json",
+      "i18n/go/catalog_keys.json"
+    ],
+    "validations": [
+      "gofmt clean",
+      "go build ./...",
+      "go vet ./...",
+      "go test ./...",
+      "go test -race ./internal/cli ./internal/i18n",
+      "linux/arm64 rebuild",
+      "version in idleleo-phase02-test:24.04"
+    ],
+    "ptyDir": "evidence/pty/closeout02-20261130",
+    "ptyTranscripts": [
+      "home-empty-en-80x24.pty.log",
+      "home-legacy-zh-80x24.pty.log",
+      "home-node-en-40x24-ascii.pty.log",
+      "home-node-en-80x24.pty.log",
+      "home-node-zh-120x24.pty.log",
+      "home-node-zh-40x24.pty.log",
+      "home-node_tls-en-80x24.pty.log",
+      "home-relay-en-80x24.pty.log",
+      "home-relay-zh-40x24.pty.log"
+    ],
+    "verdict": "NO_GO",
+    "remaining": [
+      "U credential data plane",
+      "Nginx-front public-port topology preview/apply/rollback",
+      "real GeoData refresh",
+      "real backup verify/restore",
+      "six-language 40/80/120 matrix",
+      "independent visual sign-off",
+      "amd64/RTL/Windows/mobile SSH/VM/public ACME/physical screenshot"
+    ],
+    "pushed": false
+  }
 }

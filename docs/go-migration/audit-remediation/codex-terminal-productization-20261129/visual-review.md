@@ -199,3 +199,13 @@ Phase02 的精确二进制身份已补证：新日志 `evidence/business/update-
 - 新增 legacy 屏幕：`home-legacy-real-en/zh`（真实 Bash 安装的只读发现页）、`home-after-migration-en`（迁移后首页不再显示 legacy 状态）。
 - 这些仍是 ANSI PTY 转录，不是物理截图；新增屏幕没有独立视觉签收，因此不改变 18 屏 PARTIAL / 0 FULL 与整体 NO_GO。
 - Phase04 冲突：独立视觉签收不约束 Phase04 fixture 的业务断言。以 b23410e0 重跑当前 runner 为 44/0，确认旧 42/1 来自旧 runner 的 `degraded` 期望；该冲突按 runner 期望一侧关闭，视觉签收范围不变。
+
+
+## 2026-12-01 终端收口 02（候选 91ca221d）
+
+- `home-node-en-80x24`：状态、Xray/Nginx 服务行、`Reality + xhttp`、`Public port: 443`、`Users: 2`、`Certificate: not applicable`；分层为服务 / 协议与端口 / 用户与证书。
+- `home-node_tls-en-80x24`：`Certificate: 19 days` 且给出证书临期建议与 `4  Certificate management` 入口。
+- `home-relay-en-80x24`：Nginx 行、`Listen: 0.0.0.0:8443`、`Relay target: 10.0.0.5:443`、`Forwarding: unverified (needs a real client check)`；未把转发显示为健康。
+- `home-node-zh-40x24`、`home-relay-zh-40x24`：40 列单列可读；`home-node-en-40x24-ascii` 无 ANSI、无非 ASCII。
+- `home-legacy-zh-80x24`、`home-empty-en-80x24` 保持只读边界。
+- 仍为 PTY 转录 PNG，非物理截图；六语全尺寸矩阵与独立视觉签收未做，18 屏不重评，NO_GO 不变。

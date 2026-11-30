@@ -232,3 +232,27 @@ Phase02 精确制品绑定补证：为避免 runner 隐式重建导致产物身�
 
 - amd64/x86_64、RTL 字形与系统字体、Windows Terminal/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图。
 - 逐项复测步骤见 `menu-coverage.json` 的 `notEvaluated`；这些缺口是整体 NO_GO 的剩余原因之一。
+
+
+## 终端收口 02：首页事实分层、缺失执行入口与 PTY 补证（2026-12-01，二进制 91ca221d）
+
+本轮为本地增量，未推送、未合 main、未打 tag。
+
+### 源码变更
+
+- 首页数据层新增 TLS/Transport、证书（剩余天数/到期/缺失/外部管理/不适用）、事务残留（仅 PREPARED/FAILED/CONFLICT/RECOVERY_REQUIRED）、relay 监听/后端/转发状态；relay 转发在无真实客户端证据时固定“未验证”，本机 Nginx 已知停止时才显示不可用。
+- 首页已安装分层：服务行独立着色；协议+安全（如 `Reality + xhttp`）与端口、用户与证书在 80 列并排、40 列自动单列；证书临期/缺失、事务残留各给一条可操作建议与入口（4 证书 / D 诊断）。
+- 菜单新增可执行入口：安全策略、防火墙应用/回滚、TCP 预览/应用/回滚、Fail2ban 安装、证书续期检查/签发、服务启动/停止/重启、日志跟随、GeoData 刷新、备份验证；复用现有 CLI 与确认页，不要求普通用户填写 validator/systemd/sandbox；容器内自动补 `--container`。
+- i18n 新增 46 条六语词条并更新 key manifest；`format_test`/`catalog_test` 通过。
+
+### 验证
+
+- golang:1.27.4-bookworm：gofmt 无差异；`go build ./...`、`go vet`、`go test ./...`、`go test -race ./internal/cli ./internal/i18n` 全部通过。
+- linux/arm64 重建：`idleleo` sha256 `91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3`；`idleleo-recover` sha256 `cd2b12187192612d03fd35753dbfdccb1c9c6dd2836d937395250b3e6509371c`；在 `idleleo-phase02-test:24.04` 内 `version` 正常。
+- 新增真实 PTY（`evidence/pty/closeout02-20261130/`，9 段 transcript + PNG）：已安装 Reality（80/40/120 列，zh/en）、TLS 证书剩余 19 天且给出 due 建议、relay 监听/后端/转发未验证、legacy、未安装、ASCII 40×24。
+
+### 结论与缺口
+
+- 本轮新增入口目前只有单测与 PTY 路由证据；U 真实凭据变更、公有端口 Nginx 前置拓扑预览/应用/回滚、GeoData 真实刷新、真实备份验证/恢复、六语×40/80/120×24/40 全矩阵与独立视觉签收未在本轮重跑。
+- 未测：amd64、RTL 字形、Windows Terminal/PuTTY、手机 SSH、独立 VM/生产 VPS、公网 ACME、物理截图。
+- 整体仍 **NO_GO**；已工作的首页事实层与入口可进入下一轮业务数据面补证。

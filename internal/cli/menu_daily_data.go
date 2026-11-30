@@ -2,15 +2,22 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"net"
+	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
@@ -73,15 +80,48 @@ type menuLegacyInfo struct {
 	TLS     string
 }
 
+// menuCertificateInfo is the advisory, credential-free certificate summary for
+// the home status card. It never carries the certificate body or private key.
+type menuCertificateInfo struct {
+	RemainingDays int
+	Expired       bool
+	Due           bool
+	Missing       bool
+	UserManaged   bool
+}
+
+// menuPendingTxn is the latest transaction record that still needs attention.
+// It carries only the bounded journal state and id, never config bytes.
+type menuPendingTxn struct {
+	State string
+	ID    string
+}
+
+// menuRelayInfo is the parsed managed relay fragment: where the local listener
+// binds and which upstream it forwards to. It is not evidence that forwarding
+// currently works.
+type menuRelayInfo struct {
+	Listener string
+	Backend  string
+}
+
 type menuDailyData struct {
 	Installation menuDataValue[bool]
 	Legacy       menuDataValue[menuLegacyInfo]
 	Role         menuDataValue[string]
+	TLS          menuDataValue[string]
+	Transport    menuDataValue[string]
 	XrayService  menuDataValue[string]
 	NginxService menuDataValue[string]
 	PublicPort   menuDataValue[string]
-	Inbounds     menuDataValue[[]menuDailyInbound]
-	Tasks        []menuDailyTask
+	Certificate  menuDataValue[menuCertificateInfo]
+	PendingTxn   menuDataValue[menuPendingTxn]
+	Relay        menuDataValue[menuRelayInfo]
+	// Forwarding is only ever Known when a real client verified the relay. The
+	// home snapshot never runs a network probe, so it stays Unknown/NotApplicable.
+	Forwarding menuDataValue[bool]
+	Inbounds   menuDataValue[[]menuDailyInbound]
+	Tasks      []menuDailyTask
 }
 
 // menuDailyTaskIDs are the read-only facts and common daily actions this
@@ -135,6 +175,9 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 		markTasks(&data, menuDataError, "metadata-unavailable")
 		return data
 	}
+	data.TLS = menuKnownOrNotApplicable(metadata.TLS, "tls-mode-not-recorded")
+	data.Transport = menuKnownOrNotApplicable(metadata.Transport, "transport-not-recorded")
+	data.PendingTxn = readMenuPendingTxn(paths)
 	if metadata.Role == "relay" {
 		// A relay intentionally has no local Xray config. App.Status currently
 		// resolves a fallback runtime path before checking runtimeSha256, so load
@@ -149,7 +192,13 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 		} else {
 			data.NginxService = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "nginx-not-managed"}
 		}
+		data.Certificate = menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable, ReasonCode: "relay-has-no-local-certificate"}
+		data.Relay = readMenuRelayInfo(paths)
+		data.Forwarding = menuRelayForwardingState(data.NginxService, data.Relay)
 		data.PublicPort = menuDataValue[string]{State: menuDataUnknown, ReasonCode: "relay-port-not-in-status"}
+		if port := menuRelayListenerPort(data.Relay); port != "" {
+			data.PublicPort = menuDataValue[string]{State: menuDataKnown, Value: port}
+		}
 		data.Inbounds = menuDataValue[[]menuDailyInbound]{State: menuDataNotApplicable, ReasonCode: "relay-has-no-local-xray"}
 		markRelayTasks(&data)
 		return data
@@ -182,6 +231,7 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 	}
 	data.Installation = menuDataValue[bool]{State: menuDataKnown, Value: true}
 	data.Role = menuDataValue[string]{State: menuDataKnown, Value: status.Role}
+	data.Certificate = readMenuCertificate(paths, metadata.TLS)
 
 	data.XrayService = serviceMenuValue(status.Service.Xray)
 	if ownsManagedNginx(metadata) {
@@ -274,9 +324,15 @@ func emptyMenuDailyData() menuDailyData {
 		Installation: menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Legacy:       menuDataValue[menuLegacyInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Role:         menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		TLS:          menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		Transport:    menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		XrayService:  menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		NginxService: menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		PublicPort:   menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		PendingTxn:   menuDataValue[menuPendingTxn]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		Relay:        menuDataValue[menuRelayInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		Forwarding:   menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 	}
 }
@@ -284,9 +340,15 @@ func emptyMenuDailyData() menuDailyData {
 func markNotInstalled(data *menuDailyData) {
 	data.Installation = menuDataValue[bool]{State: menuDataNotInstalled, Value: false, ReasonCode: "manager-not-installed"}
 	data.Role = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.TLS = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.Transport = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
 	data.XrayService = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
 	data.NginxService = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
 	data.PublicPort = menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.Certificate = menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.PendingTxn = menuDataValue[menuPendingTxn]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.Relay = menuDataValue[menuRelayInfo]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
+	data.Forwarding = menuDataValue[bool]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
 	data.Inbounds = menuDataValue[[]menuDailyInbound]{State: menuDataNotApplicable, ReasonCode: "manager-not-installed"}
 	markTasks(data, menuDataNotInstalled, "manager-not-installed")
 }
@@ -390,4 +452,131 @@ func serviceMenuValue(value string) menuDataValue[string] {
 	default:
 		return menuDataValue[string]{State: menuDataUnknown, ReasonCode: "service-state-unavailable"}
 	}
+}
+
+func menuKnownOrNotApplicable(value, reason string) menuDataValue[string] {
+	trimmed := strings.TrimSpace(value)
+	if trimmed == "" {
+		return menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: reason}
+	}
+	return menuDataValue[string]{State: menuDataKnown, Value: trimmed}
+}
+
+// readMenuCertificate is a read-only lifetime summary. Reality and None modes
+// do not use an X.509 certificate, so they stay NotApplicable instead of being
+// rendered as a missing file.
+func readMenuCertificate(paths host.Paths, tls string) menuDataValue[menuCertificateInfo] {
+	if !strings.EqualFold(strings.TrimSpace(tls), "TLS") {
+		return menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable, ReasonCode: "certificate-not-used"}
+	}
+	certRel := "etc/idleleo/cert/xray.crt"
+	if schedulePath, err := paths.Join(schedule.ConfigRel, false); err == nil {
+		if raw, _, readErr := store.ReadRegular(schedulePath, "schedule config"); readErr == nil {
+			var saved struct {
+				CertFile string `json:"certFile"`
+			}
+			if json.Unmarshal(raw, &saved) == nil && strings.TrimSpace(saved.CertFile) != "" {
+				certRel = strings.TrimPrefix(filepath.Clean(saved.CertFile), string(filepath.Separator))
+			}
+		}
+	}
+	certPath, err := paths.Join(certRel, false)
+	if err != nil {
+		certPath = filepath.Join(paths.Root, filepath.FromSlash(certRel))
+		if _, statErr := os.Stat(certPath); statErr != nil && os.IsNotExist(statErr) {
+			return menuDataValue[menuCertificateInfo]{State: menuDataKnown, Value: menuCertificateInfo{Missing: true, Due: true}}
+		}
+		if err != nil && !os.IsNotExist(err) {
+			return menuDataValue[menuCertificateInfo]{State: menuDataError, ReasonCode: "certificate-path-unavailable"}
+		}
+	}
+	ins, inspErr := acme.Inspect(certPath, schedule.CertRenewWindow)
+	if inspErr != nil {
+		return menuDataValue[menuCertificateInfo]{State: menuDataError, ReasonCode: "certificate-unreadable"}
+	}
+	return menuDataValue[menuCertificateInfo]{State: menuDataKnown, Value: menuCertificateInfo{
+		RemainingDays: ins.RemainingDays, Expired: ins.Expired, Due: ins.Due,
+		Missing: ins.Missing, UserManaged: ins.UserManaged,
+	}}
+}
+
+// readMenuPendingTxn surfaces only a transaction that still needs attention.
+// Committed, rolled-back or rejected histories are not residual state.
+func readMenuPendingTxn(paths host.Paths) menuDataValue[menuPendingTxn] {
+	entries, err := change.Journal{Path: paths.JournalFile()}.Read()
+	if err != nil {
+		if os.IsNotExist(err) {
+			return menuDataValue[menuPendingTxn]{State: menuDataNotApplicable, ReasonCode: "no-transaction-history"}
+		}
+		return menuDataValue[menuPendingTxn]{State: menuDataError, ReasonCode: "transaction-journal-unreadable"}
+	}
+	if len(entries) == 0 {
+		return menuDataValue[menuPendingTxn]{State: menuDataNotApplicable, ReasonCode: "no-transaction-history"}
+	}
+	latest := entries[0]
+	for _, entry := range entries[1:] {
+		if entry.UpdatedAt >= latest.UpdatedAt {
+			latest = entry
+		}
+	}
+	if !menuTxnNeedsRecovery(latest.State) {
+		return menuDataValue[menuPendingTxn]{State: menuDataNotApplicable, ReasonCode: "no-pending-transaction"}
+	}
+	return menuDataValue[menuPendingTxn]{State: menuDataKnown, Value: menuPendingTxn{State: latest.State, ID: latest.ID}}
+}
+
+func menuTxnNeedsRecovery(state string) bool {
+	switch state {
+	case change.StatePrepared, change.StateFailed, change.StateConflict, change.StateRecoveryRequired:
+		return true
+	}
+	return false
+}
+
+// readMenuRelayInfo parses the managed stream fragment for display. A missing
+// fragment is Unknown (the file may be managed elsewhere) rather than a healthy
+// forwarding claim.
+func readMenuRelayInfo(paths host.Paths) menuDataValue[menuRelayInfo] {
+	relayPath, err := paths.Join(paths.RelayConfig(), false)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return menuDataValue[menuRelayInfo]{State: menuDataUnknown, ReasonCode: "relay-config-missing"}
+		}
+		return menuDataValue[menuRelayInfo]{State: menuDataError, ReasonCode: "relay-config-unavailable"}
+	}
+	raw, _, readErr := store.ReadRegular(relayPath, "relay fragment")
+	if readErr != nil {
+		return menuDataValue[menuRelayInfo]{State: menuDataError, ReasonCode: "relay-config-unreadable"}
+	}
+	listen, backend, parseErr := doctor.ParseRelayConf(string(raw))
+	if parseErr != nil {
+		return menuDataValue[menuRelayInfo]{State: menuDataError, ReasonCode: "relay-config-invalid"}
+	}
+	return menuDataValue[menuRelayInfo]{State: menuDataKnown, Value: menuRelayInfo{
+		Listener: stripTerminalControls(listen), Backend: stripTerminalControls(backend),
+	}}
+}
+
+// menuRelayForwardingState never claims healthy forwarding without a real
+// client check. A stopped local Nginx is a known outage; otherwise the state is
+// explicitly unverified.
+func menuRelayForwardingState(nginx menuDataValue[string], relay menuDataValue[menuRelayInfo]) menuDataValue[bool] {
+	if menuServiceStopped(nginx) {
+		return menuDataValue[bool]{State: menuDataKnown, Value: false, ReasonCode: "relay-nginx-stopped"}
+	}
+	return menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "forwarding-not-verified"}
+}
+
+func menuRelayListenerPort(relay menuDataValue[menuRelayInfo]) string {
+	if relay.State != menuDataKnown {
+		return ""
+	}
+	_, port, err := net.SplitHostPort(relay.Value.Listener)
+	if err != nil || port == "" {
+		return ""
+	}
+	if n, convErr := strconv.Atoi(port); convErr != nil || n < 1 || n > 65535 {
+		return ""
+	}
+	return port
 }
