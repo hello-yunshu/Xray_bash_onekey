@@ -38,7 +38,7 @@
 
 ## TRAE 宝直接会话反馈关联（2026-11-30）
 
-- 对应项按同一 TRAE 宝直接会话中的任务标题 `Xray Go 菜单只读产品审查` 匹配；原请求消息时间为 01:37，明确给出项目路径 `/Users/yunshu/Documents/GitHub/Xray_bash_onekey`、本轮主契约与只读要求。未把邻近的 `PM-B02-R33 只读 B02/B05 审计` 回复当作本轮反馈。
+- 对应项按同一 TRAE 宝直接会话中的任务标题 `Xray Go 菜单只读产品审查` 匹配；原请求消息时间为 01:37，明确给出项目路径 `<redacted-host-path>`、本轮主契约与只读要求。未把邻近的 `PM-B02-R33 只读 B02/B05 审计` 回复当作本轮反馈。
 - TRAE 回复的范围是基于工作树的源码/文档只读审查，明确未构建、未运行 Go 二进制、未启 Docker/PTY，也未联网；因此仅将其作为审计意见，不作为任何 runtime 测试或验收通过证据。
 - 该回复指出未安装/relay 的 show/inspect 适用性误导、菜单常用任务可达性缺口、结果和证书/更新文案问题、7屏无真实运行证据等。主 Agent 只采纳可由源码和现有证据独立复核的 finding，尤其把用户 `add/remove` 实际可达事实与其较宽泛表述区分开。下一次发往 TRAE 宝的请求会在正文附唯一任务标记，便于将多条反馈精确关联。
 
@@ -106,10 +106,10 @@
 
 ## 最终候选 59d98ee4：独立审查记录（2026-11-30）
 
-- `/root/daily_routes_audit` 对二进制 SHA-256 `59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06` 做只读复核：37/37 首页矩阵文件 SHA 匹配；`home-ascii` 实际 80×24、不符合契约 40×24；用户列表仅一条 `0 Back`，脚本实际输入 `0` 后观察到上层菜单；相同候选 Phase02 为 42 passed / 0 failed。结论仍 **NO_GO**，并逐屏列明 12 部分、6 未运行、无完整通过页。
-- `/root/independent_qa` 对前一候选 9c94 复核了 18 屏缺口与用户操作栏/结果闭环等 NO_GO。对应发现已用于用户列表补丁和最终 QA 口径；它不是 59d 的第二份正式整体验收。
-- `/root/i18n_actions_audit` 本轮对六语 catalog 与自动翻译 workflow 相关修改运行 40 项 Python i18n tests、catalog 校验、`go test ./internal/i18n` 与 workflow safety check；报告其结果通过。已纳入 Go 总测试后，仍未解决所有六语菜单交互/持久化视觉验收缺口。
-- `/root/visual_qa` follow-up 因 agent 使用额度限制未执行；没有把此项记为通过。
+- `<redacted-host-path>` 对二进制 SHA-256 `59d98ee46f52c2306c1b1e3688b4187a58afe219c7aa76fd78fa04b021ec5a06` 做只读复核：37/37 首页矩阵文件 SHA 匹配；`home-ascii` 实际 80×24、不符合契约 40×24；用户列表仅一条 `0 Back`，脚本实际输入 `0` 后观察到上层菜单；相同候选 Phase02 为 42 passed / 0 failed。结论仍 **NO_GO**，并逐屏列明 12 部分、6 未运行、无完整通过页。
+- `<redacted-host-path>` 对前一候选 9c94 复核了 18 屏缺口与用户操作栏/结果闭环等 NO_GO。对应发现已用于用户列表补丁和最终 QA 口径；它不是 59d 的第二份正式整体验收。
+- `<redacted-host-path>` 本轮对六语 catalog 与自动翻译 workflow 相关修改运行 40 项 Python i18n tests、catalog 校验、`go test ./internal/i18n` 与 workflow safety check；报告其结果通过。已纳入 Go 总测试后，仍未解决所有六语菜单交互/持久化视觉验收缺口。
+- `<redacted-host-path>` follow-up 因 agent 使用额度限制未执行；没有把此项记为通过。
 - TRAE 宝通过其 TRAE 宝工作台 composer 收到任务 `XRAY-VISUAL-QA-59D98EE4-20261130`。TRAE 回复中确认同一完整标记，并说明会继续核对 candidate SHA、用户列表单一返回项和证据绑定；随后显示“已派出去审 59d98ee4”。截至账本更新时正式审查仍在进行中，未看到带完整标记的最终审查正文，故状态是 **PENDING**。历史 9c94 和 148f 的 TRAE NO_GO 只属旧 SHA，未转记为 59d 的独立正式判定。
 
 - 为确保业务证据绑定确切产物，主 Agent 修改 Phase02 runner 支持只读预构建二进制参数；实际容器内 hash 在 E2E 前核对为 59d SHA，版本匹配，42/42。Bash `-n` 检查通过；新日志 `evidence/business/update-menu-20261130/final-candidate/phase02-59d98ee4-exact-binary.log`。

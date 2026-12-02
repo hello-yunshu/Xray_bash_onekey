@@ -7,7 +7,7 @@ PASS legacy /usr/bin/idleleo entry present
 PASS legacy install.sh present
 PASS legacy xray service active before migration
 {
-  "host": "240e:3a0:4050:3439:8069:aa7f:d8af:9bf4",
+  "host": "<redacted-ipv6>",
   "net": "raw",
   "port": 8443,
   "role": null,

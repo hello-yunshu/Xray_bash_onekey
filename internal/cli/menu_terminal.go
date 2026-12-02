@@ -103,7 +103,7 @@ func detectMenuTerminalCaps(in io.Reader, out io.Writer) menuTerminalCaps {
 	term := strings.TrimSpace(os.Getenv("TERM"))
 	_, noColor := os.LookupEnv("NO_COLOR")
 	caps.Color = term != "" && term != "dumb" && !noColor
-	caps.ScreenControl = term != "" && term != "dumb"
+	caps.ScreenControl = caps.Color
 	caps.ASCII = os.Getenv("IDLELEO_ASCII") == "1"
 	return caps
 }

@@ -260,6 +260,30 @@ def ansi_category(rel, line):
         return "terminal-evidence"
     if posix.startswith(TERMINAL_EVIDENCE_PREFIXES):
         return "terminal-evidence"
+    audit_root = "docs/go-migration/audit-remediation/"
+    old_runs = audit_root + "codex-terminal-productization-20261129/evidence/business/"
+    new_runs = audit_root + "codex-terminal-productization-go-20261201/evidence/"
+    capture_roots = (
+        old_runs + "terminal-final-20261130/",
+        old_runs + "terminal-final-20261201/",
+        new_runs + "business/terminal-final-20261202-confirmed/",
+        new_runs + "business/terminal-final-20261202-homegroup/home-targeted/",
+    )
+    if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):
+        return "terminal-evidence"
+    if posix in {
+        old_runs + "terminal-final-20261130/legacy-round6/bash-install/" + name
+        for name in ("expect.log", "install.log")
+    } or posix == new_runs + "invalidated-attempts/backup-confirmation-regression-pty.txt":
+        return "terminal-evidence"
+    if posix in {
+        old_runs + "terminal-final-20261130/final-e2e/pty_capture.py",
+        old_runs + "terminal-final-20261201/final-e2e/pty_capture.py",
+        old_runs + "terminal-final-20261201/final-e2e/pty_race.py",
+        new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_capture.py",
+        new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_race.py",
+    }:
+        return "test-fixture"
     if posix in TERMINAL_RENDERER_FILES:
         return "terminal-renderer"
     if posix in CAPTURED_TEST_EVIDENCE_FILES:
