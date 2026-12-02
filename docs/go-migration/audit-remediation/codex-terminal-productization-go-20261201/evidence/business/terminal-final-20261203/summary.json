@@ -3,12 +3,20 @@
   "date": "2026-12-03",
   "branch": "work/go-hardening-parity-20261119",
   "sourceHeadBeforeCommit": "b6d7a61e",
-  "history": "This run continues the productization handoff. The worktree carried the uncommitted traffic-sample applicability change before this run; every result below is bound to the candidate built from that tree.",
+  "history": "This run continues the productization handoff. A first pass was captured at candidate dd335f66 built from b6d7a61e plus the worktree diff; that tree embedded vcs.revision b6d7a61e with vcs.modified=true, so the artifact could not be tied to a commit. The changes were committed as 367474fe and every result below was re-captured from a clean checkout of that commit, whose binary stamps vcs.revision=367474fe and vcs.modified=false.",
   "candidate": {
-    "sha256": "dd335f66e3b0444a569815e14adf5d7a1d031fbd7a3db9c9b26c3b82b0dcf049",
+    "sha256": "68f06cdde2ca532eb2e813f861e66e564f78ae2e1edb08c4e4de569e7e6c38c1",
     "buildCommand": "docker run --rm -e HOME=/tmp -v <repo>:/src -v <out>:/out -w /src golang:1.27.4 bash -c 'CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo'",
     "toolchain": "go version go1.27.4 linux/amd64 (golang:1.27.4 image)",
-    "arch": "linux/amd64"
+    "arch": "linux/amd64",
+    "commit": "367474fef5fad00aeac346b451cbbaeb71b4ea34",
+    "vcsRevision": "367474fef5fad00aeac346b451cbbaeb71b4ea34",
+    "vcsModified": false,
+    "supersededFirstPass": {
+      "sha256": "dd335f66e3b0444a569815e14adf5d7a1d031fbd7a3db9c9b26c3b82b0dcf049",
+      "whySuperseded": "built from a dirty worktree at b6d7a61e; the embedded VCS stamp named the old commit, so the artifact could not be reproduced from a commit"
+    },
+    "reproducible": "Two independent container builds of 367474fe produced 68f06cdd identically. Builds are only stable when CGO_ENABLED=0 is passed explicitly: the default cgo build produced a different binary (6641e559) from the same source, which is why tools/go_gates_inside.sh now carries CGO_ENABLED=0 on the build line."
   },
   "host": {
     "address": "192.168.3.223",
@@ -44,7 +52,8 @@
         "menu add-user commits to the runtime config and the user list reports it",
         "a second Xray instance dials the node over Reality and fetches a page through its SOCKS front",
         "uninstall confirmation defaults to cancel and writes nothing"
-      ]
+      ],
+      "evidence": "logs/first-install-summary.json, raw-pty/, screens-text/, screens/"
     },
     {
       "name": "relay-install",
@@ -57,6 +66,34 @@
         "Nginx front active, relay listener on 18443, status --json works on a relay",
         "a plain TCP client on the public port receives the upstream backend body",
         "traffic sample is refused as not applicable on a relay"
+      ],
+      "evidence": "logs/relay-install-summary.json, raw-pty/install-relay.pty.log, raw-pty/relay-traffic-sample.pty.log"
+    },
+    {
+      "name": "relay-home",
+      "pass": 5,
+      "fail": 0,
+      "summary": "logs/relay-home-summary.json",
+      "evidence": "logs/relay-home-summary.json, raw-pty/home-relay*.pty.log, screens-text/home-relay*.render.txt, screens/home-relay*.png",
+      "proves": [
+        "home-relay is a real screen with its own capture at 80x24, 40x24 and in Chinese",
+        "the home reports the relay role, the listen address, the relay target and that forwarding is unverified",
+        "the home states that local Xray and user management do not apply, and the user entry is marked Not applicable",
+        "the home does not claim a running local Xray or a user count on a relay"
+      ]
+    },
+    {
+      "name": "negative-cases",
+      "pass": 6,
+      "fail": 0,
+      "summary": "logs/negative-summary.json",
+      "evidence": "logs/negative-summary.json, raw-pty/{cancel-case,eof-case,control-add,preinstall}.pty.log, snapshots in logs/",
+      "proves": [
+        "cancel at the confirmation page writes nothing: config, metadata and unit are unchanged",
+        "Ctrl-D at the confirmation page writes nothing",
+        "the cancelled names never reach the runtime config",
+        "a following real add still commits, so the negative cases were not no-ops",
+        "every negative case really reached the confirmation page before exiting"
       ]
     },
     {
@@ -70,7 +107,8 @@
         "six-language home and confirmation/result copy",
         "real failure page naming the real cause, real success page, real cancel page",
         "real home-fault, home-new and home-legacy states"
-      ]
+      ],
+      "evidence": "logs/screen-matrix-summary.json, raw-pty/, screens-text/, screens/"
     },
     {
       "name": "gates",
@@ -118,8 +156,26 @@
       "fix": "internal/cli/menu.go: menuSummaryColumns renders two aligned columns when the localized copy fits, and falls back to the compact stacked card otherwise; internal/cli/menu_terminal.go widens the section rule to the content width and maps the column separator for ASCII",
       "after": "120x40 shows Xray/Nginx beside Reality/port/users/certificate with the bars aligned at the same column; 40x24 stays stacked",
       "evidence": "screens-text/home-healthy-120x40.render.txt, screens-text/home-healthy-40x24.render.txt, screens-text/home-ascii-80x24.render.txt"
+    },
+    {
+      "id": "D5",
+      "title": "the first-run preflight treated a busy host port as a failed check even for a sandbox root",
+      "before": "TestUninstalledHomeShowsFirstRunActionsAndGuidance failed on a runner already serving 443: the guided install looked unavailable",
+      "cause": "menuInstallPreflight probed the host port regardless of the target root, but a sandbox root never binds a host port",
+      "fix": "internal/cli/menu_install.go: report the port as unknown when cfg.root != \"/\" and the host port is busy; a real root install still fails the check",
+      "after": "the preflight no longer blocks a sandbox install on a busy host port and still refuses a real root install",
+      "evidence": "internal/cli/menu_test.go TestUninstalledHomeShowsFirstRunActionsAndGuidance"
+    },
+    {
+      "id": "D6",
+      "title": "the gate script built a different artifact from the one under test",
+      "before": "run_gates.sh reported candidate 6641e559 while the E2E suites ran 68f06cdd from the same commit",
+      "cause": "the deployed copy of go_gates_inside.sh had drifted and its build line lacked CGO_ENABLED=0, so the gate build linked cgo",
+      "fix": "restore the committed go_gates_inside.sh onto the host; it now passes CGO_ENABLED=0",
+      "after": "gates and E2E both report 68f06cdd from commit 367474fe"
     }
   ],
   "toolingNote": "pty_capture.py writes the same raw bytes to both .pty.log and .screen.log, so .screen.log is not a reconstructed screen. This run keeps .pty.log as the raw record and adds pty_render.py (pyte + pillow) to produce screens-text/*.render.txt and screens/*.png. Only the render shows what an operator saw.",
-  "redaction": "UUIDs, share URIs and public keys were removed from logs/ (share-redacted.json, users-redacted.json). The account name me@hey.run visible in user screens is the installer's default primary account, not a real address."
+  "redaction": "UUIDs, share URIs and public keys were removed from logs/ (share-redacted.json, users-redacted.json). The account name me@hey.run visible in user screens is the installer's default primary account, not a real address.",
+  "commit": "367474fef5fad00aeac346b451cbbaeb71b4ea34"
 }

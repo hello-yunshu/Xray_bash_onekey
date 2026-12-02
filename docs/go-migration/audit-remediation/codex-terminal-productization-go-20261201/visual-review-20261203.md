@@ -5,7 +5,7 @@
 对照基准：`design-reference-layered/idleleo_refined_png/01_home_layered.png`（健康首页 / 首次安装）与其余四张参考图；
 契约：`SCREEN_SPEC.md`、`screens.json`。
 
-候选 `dd335f66…`（本轮）与基线 `840dadca…`（`b6d7a61e` 干净构建）在同一镜像、同一 Xray、同一容器规格下各自真实运行后截图对比。
+候选 `68f06cdd…`（提交 `367474fe`，干净检出）与基线 `840dadca…`（`b6d7a61e` 干净构建）在同一镜像、同一 Xray、同一容器规格下各自真实运行后截图对比。
 
 ## 1. 首页：状态与连接摘要
 
@@ -73,7 +73,29 @@ Idleleo · Xray Manager  0.2.0-phase04
 
 未对齐：失败页只有“返回节点管理”，没有参考图意义上的独立重试动作。
 
-## 5. 六语与降级
+## 5. 中转首页（home-relay）
+
+本轮新增的真实采集（`screens-text/home-relay.render.txt`，80×24）：
+
+```
+Idleleo / Relay node  0.2.0-phase04
+
+  ● Nginx: active
+  Listen: 0.0.0.0:18443
+  Relay target: 127.0.0.1:19443
+  Forwarding: unverified (needs a real client check)
+  Relay · public port 18443
+  Local Xray and user management are not applicable.
+```
+
+- 角色决定内容：只报 Nginx 状态、监听、中转目标与转发验证状态，不出现本机 Xray 与用户数。
+- 用户项标为 `Users (Not applicable)`，编号保留但明示不可执行，符合契约“稳定编号保留，禁用项目不能执行”。
+- 业务结论明确写成 `unverified`，不冒充健康；与结果页“配置成功 / 业务未验证分开”的规则一致。
+- 40×24 下自动折行仍不超 40 列（`home-relay-40x24.render.txt`），中文版同步（`home-relay-zh.render.txt`）。
+
+未对齐：中转首页仍无参考图意义上的连接摘要分栏（内容量不足以分两列），本轮按单列呈现。
+
+## 6. 六语与降级
 
 - 六语首页：`screens-text/home-{zh,fr,fa,ru,ko}-80x24.render.txt`（en 另有 `home-en-80x24`）。
 - 六语取消/结果文案：`screens-text/result-cancel-{en,zh,fr,fa,ru,ko}-80x24.render.txt`。
@@ -88,6 +110,7 @@ Idleleo · Xray Manager  0.2.0-phase04
 | 窄屏紧凑 | 保持，未回归 |
 | 确认页默认取消与影响陈述 | 已对齐 |
 | 结果页诊断 | 已对齐（失败页能说明真实原因） |
+| 中转首页角色适用性 | 已对齐（转发标未验证、用户项标不适用） |
 | 用户列表对象区/选择态 | 部分对齐，卡片化未做 |
 | 标题/徽标/输入栏分层 | 未对齐 |
 | 六语与降级 | 页面文案已对齐；RTL 未测 |

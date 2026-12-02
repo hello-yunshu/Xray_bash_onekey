@@ -1,3 +1,3 @@
-{"pass": 8, "fail": 0, "candidateSha256": "dd335f66e3b0444a569815e14adf5d7a1d031fbd7a3db9c9b26c3b82b0dcf049",
+{"pass": 8, "fail": 0, "candidateSha256": "68f06cdde2ca532eb2e813f861e66e564f78ae2e1edb08c4e4de569e7e6c38c1",
  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
  "xrayVersion": "/opt/xray/xray Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)"}

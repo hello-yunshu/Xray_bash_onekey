@@ -2,9 +2,9 @@
 # Host launcher: install a proxy node entirely through the menu, then prove the
 # installed node serves a real client. Runs on the Ubuntu test host only.
 set -uo pipefail
-ROOT=/home/ubuntu/xray-go-work/repo
-BIN=/home/ubuntu/xray-go-work/build/idleleo
-EVID=/home/ubuntu/xray-go-work/evidence/first-install
+ROOT=${XRAY_WORK:-$HOME/xray-go-work}/repo
+BIN=${XRAY_WORK:-$HOME/xray-go-work}/build/idleleo
+EVID=${XRAY_WORK:-$HOME/xray-go-work}/evidence/first-install
 IMAGE=${IDLELEO_PHASE02_IMAGE:-idleleo-e2e:24.04}
 XRAY_BIN=$ROOT/tests/go-parity/.cache/xray-linux-amd64/xray
 NGINX_CACHE=$HOME/.cache/xray-audit/nginx/2026.10.15.7679
