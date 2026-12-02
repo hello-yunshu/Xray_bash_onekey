@@ -3254,6 +3254,26 @@
       "path": "evidence/screenshots/add-user-zh-80x24.png",
       "bytes": 35323,
       "sha256": "2ef67036003b490cf1c5a1273fae4c323346e27300bd29afa27d6172b813316b"
+    },
+    {
+      "path": "evidence/business/traffic-sample/build.sha256",
+      "bytes": 74,
+      "sha256": "c20d511f70017c449d6cc6ef53226043c4aeb84ce1b15c5eaa18157ef328de3d"
+    },
+    {
+      "path": "evidence/business/traffic-sample/verify.sh",
+      "bytes": 1207,
+      "sha256": "7740a23315fafe394c8f51b5e320566c9ea0e81e1b004e999b9df7612a8b0e1c"
+    },
+    {
+      "path": "evidence/business/traffic-sample/traffic-en-80x24.pty.log",
+      "bytes": 2005,
+      "sha256": "decb4f0b124896c305145c247fcc7907cd5bcaa1f1c12ca1575aad3776cdf79b"
+    },
+    {
+      "path": "evidence/business/traffic-sample/traffic-fixed-path-first-attempt.pty.log",
+      "bytes": 1622,
+      "sha256": "0c9a756703489288bf7a187a59a15ff094fbe1b47a94f64b6bb0b1092d436c9e"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"

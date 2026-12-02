@@ -4971,6 +4971,20 @@
       },
       "sourceHash": "dbe0d98ac8e622055378f1a531a0b43597622939551daea8d4f92e0a6814fe0c",
       "reviewStatus": "unreviewed"
+    },
+    "menu.action.statsSample": {
+      "source": "Sample traffic (3 readings)",
+      "context": "Diagnostics menu: collect three traffic readings and return automatically",
+      "translations": {
+        "en": "Sample traffic (3 readings)",
+        "zh": "采样流量（3 次）",
+        "fr": "Échantillonner le trafic (3 relevés)",
+        "fa": "نمونه‌گیری ترافیک (3 خوانش)",
+        "ru": "Измерить трафик (3 замера)",
+        "ko": "트래픽 샘플링 (3회 측정)"
+      },
+      "sourceHash": "a80b57a504e623c3bfd17a8bdee02dd41c4e511bc66e5b5cbb072494a9636883",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

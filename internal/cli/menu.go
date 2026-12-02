@@ -78,6 +78,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
 		{key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
 		{key: "menu.action.rill", cmd: "rill status"},
+		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},

@@ -78,6 +78,7 @@
     "menu.action.share",
     "menu.action.show",
     "menu.action.stats",
+    "menu.action.statsSample",
     "menu.action.status",
     "menu.action.tcp",
     "menu.action.tcpApply",
