@@ -4985,6 +4985,76 @@
       },
       "sourceHash": "a80b57a504e623c3bfd17a8bdee02dd41c4e511bc66e5b5cbb072494a9636883",
       "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.sampling": {
+      "source": "Collecting three readings…",
+      "context": "Traffic sample result or progress in the Go diagnostic menu",
+      "translations": {
+        "en": "Collecting three readings…",
+        "zh": "正在采集三次读数…",
+        "fr": "Collecte de trois relevés…",
+        "fa": "در حال جمع‌آوری سه خوانش…",
+        "ru": "Выполняются три замера…",
+        "ko": "세 번 측정하는 중…"
+      },
+      "sourceHash": "7be5788dbb8865b76848c0072c83bed1874a1f8ac0394753ec776e27d7e5784e",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.unavailable": {
+      "source": "Traffic readings are unavailable. Check the Xray service and its statistics settings.",
+      "context": "Traffic sample result or progress in the Go diagnostic menu",
+      "translations": {
+        "en": "Traffic readings are unavailable. Check the Xray service and its statistics settings.",
+        "zh": "无法读取流量。请检查 Xray 服务及统计设置。",
+        "fr": "Relevés indisponibles. Vérifiez le service Xray et ses paramètres de statistiques.",
+        "fa": "خوانش ترافیک در دسترس نیست. سرویس Xray و تنظیمات آمار را بررسی کنید.",
+        "ru": "Замеры недоступны. Проверьте службу Xray и настройки статистики.",
+        "ko": "트래픽을 읽을 수 없습니다. Xray 서비스와 통계 설정을 확인하세요."
+      },
+      "sourceHash": "ea97b418b8a07ca29eb7a5fe28c8a91a202fb5c6704033d8f62c3645ad877d20",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.empty": {
+      "source": "No inbound traffic counters were reported.",
+      "context": "Traffic sample result or progress in the Go diagnostic menu",
+      "translations": {
+        "en": "No inbound traffic counters were reported.",
+        "zh": "未返回入站流量计数。",
+        "fr": "Aucun compteur de trafic entrant signalé.",
+        "fa": "هیچ شمارندهٔ ترافیک ورودی گزارش نشد.",
+        "ru": "Счётчики входящего трафика отсутствуют.",
+        "ko": "인바운드 트래픽 카운터가 보고되지 않았습니다."
+      },
+      "sourceHash": "09bd6fa0d075ae3ee628dc98f1060bc5bc1032920678378965e0c123570909d0",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.sent": {
+      "source": "%s · Uplink: %.0f B",
+      "context": "Traffic sample result or progress in the Go diagnostic menu",
+      "translations": {
+        "en": "%s · Uplink: %.0f B",
+        "zh": "%s · 上行：%.0f B",
+        "fr": "%s · Montant : %.0f B",
+        "fa": "%s · بالارونده: %.0f B",
+        "ru": "%s · Исходящий: %.0f B",
+        "ko": "%s · 업링크: %.0f B"
+      },
+      "sourceHash": "82c29afe243e0ace33dbc5c8937b3db197829d4a7f82f1c6f33c7e672af8dd61",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.traffic.received": {
+      "source": "%s · Downlink: %.0f B",
+      "context": "Traffic sample result or progress in the Go diagnostic menu",
+      "translations": {
+        "en": "%s · Downlink: %.0f B",
+        "zh": "%s · 下行：%.0f B",
+        "fr": "%s · Descendant : %.0f B",
+        "fa": "%s · پایین‌رونده: %.0f B",
+        "ru": "%s · Входящий: %.0f B",
+        "ko": "%s · 다운링크: %.0f B"
+      },
+      "sourceHash": "9f9cebdc587eded08ae649ab9afefc961e2153179c684f7b14757d7b9bc2c8df",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

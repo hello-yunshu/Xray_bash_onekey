@@ -78,7 +78,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
 		{key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
 		{key: "menu.action.rill", cmd: "rill status"},
-		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3"},
+		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3", mode: "traffic-sample"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
@@ -396,6 +396,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		rest = append(rest, args...)
 		fmt.Fprintln(opts.Out)
+		if selected.mode == "traffic-sample" {
+			menuTrafficSample(ctx, scanner, opts, displayCfg, rest)
+			continue
+		}
 		dispatchMenuCommand(ctx, opts, cfg, cmd, rest)
 		fmt.Fprintln(opts.Out)
 		menuPauseAfterOutput(ctx, scanner, opts, displayCfg)

@@ -3274,6 +3274,21 @@
       "path": "evidence/business/traffic-sample/traffic-fixed-path-first-attempt.pty.log",
       "bytes": 1622,
       "sha256": "0c9a756703489288bf7a187a59a15ff094fbe1b47a94f64b6bb0b1092d436c9e"
+    },
+    {
+      "path": "evidence/business/traffic-result/build.sha256",
+      "bytes": 74,
+      "sha256": "ec87af475c281adbbcb30274347a0e83cedc11c7ec023605b5e6e6b926a0a279"
+    },
+    {
+      "path": "evidence/business/traffic-result/traffic-en-80x24.pty.log",
+      "bytes": 1733,
+      "sha256": "4e060f601861f05a333ea3dd3c2833484fadf4af0250ac26a5b9d9e269c29119"
+    },
+    {
+      "path": "evidence/screenshots/traffic-result-en-80x24.png",
+      "bytes": 11574,
+      "sha256": "a434d69bc86010e0b18087129d2bc1e510112f536cce17274d59bcd4e3dbbed2"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"
