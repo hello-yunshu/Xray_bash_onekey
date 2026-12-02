@@ -3034,6 +3034,226 @@
       "path": "evidence/screenshots/first-run-zh-80x24.png",
       "bytes": 27683,
       "sha256": "18126cdb1701e99f7ba92732b6084f35923792cc91607fa41f3482c32966432d"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-40x40.pty.log",
+      "bytes": 5273,
+      "sha256": "e8b8b784122a331c53d91d957e1cb39aabff2648329d4e5cd68b2cdabba7cee1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-120x24.pty.log",
+      "bytes": 5385,
+      "sha256": "178f93c43202fe917e4cfe61e9390d05db2bfeb2f16463ff8b411c479874e660"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-40x40.pty.log",
+      "bytes": 5849,
+      "sha256": "a13cf019c67d964c0af1a7199da736d5588291afa7af71648dbdf2e71dd672b7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-40x40.pty.log",
+      "bytes": 4579,
+      "sha256": "7154aa98bf4ecc7d61b9cca1c99a27fd17da46b1386c6dd7f91752dfdb3508a9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-120x40.pty.log",
+      "bytes": 4262,
+      "sha256": "85f80e9b73f0beaad6ed703d7024eae0002a669149bc23a2d8b3b8f233af317b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-40x24.pty.log",
+      "bytes": 3990,
+      "sha256": "e070422fb8cb307fce63ed83d1a8a66b94fe8fa5d465775863ec265ff7b2dedc"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-80x40.pty.log",
+      "bytes": 5723,
+      "sha256": "890fce5f27ed7ce6a94fc59979e71acea366767e263a7060ae16db058f098c17"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-80x40.pty.log",
+      "bytes": 5270,
+      "sha256": "ca7ac66bd903c974a29c83bf0cdf1d25bac28832912fc8baba45b0dc37630cd3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-80x24.pty.log",
+      "bytes": 3926,
+      "sha256": "6f998e8c361dad28016611479b56cd522cdbc23450806bd8ed1e67800a080bd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-80x40.pty.log",
+      "bytes": 4517,
+      "sha256": "f1f2669d7a4bec35852797bc13787fe80529e0baa86585bfe0501d0ff43d362b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-120x40.pty.log",
+      "bytes": 5790,
+      "sha256": "6e624b91940e5702b2ed2bafbc43b857fafe1901ed8504b3c6c81505b0df1a7c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-120x40.pty.log",
+      "bytes": 4886,
+      "sha256": "8e09242895a885b2aa9fbaa3d2dcf23d89617a64baba08e6aaece52945e92185"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-80x24.pty.log",
+      "bytes": 4586,
+      "sha256": "d4aee70c39947a6759834d159b3adcfa27c739a1dff7c91055c3ddcf51071ebd"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-120x40.pty.log",
+      "bytes": 4477,
+      "sha256": "f4d5d2c31a90e0c2707c51dec28fc471f9ece56ffc18f84ebb375777182257c6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-80x24.pty.log",
+      "bytes": 4177,
+      "sha256": "d6cf8c5113ad3b4c081cfbf5ea54203157e3ce4bfe75ff3f44b3ac172158550e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-40x24.pty.log",
+      "bytes": 4815,
+      "sha256": "e3206f708bdfe36baade7054b71cda6c2beed4b6f99c2f4c8a0e11c424ee78b1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-40x24.pty.log",
+      "bytes": 4232,
+      "sha256": "a45eac37353497f464cf316083b63b635bf805fb5acafd6ce8706d4722af954e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-120x24.pty.log",
+      "bytes": 3926,
+      "sha256": "6f998e8c361dad28016611479b56cd522cdbc23450806bd8ed1e67800a080bd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-80x24.pty.log",
+      "bytes": 5723,
+      "sha256": "890fce5f27ed7ce6a94fc59979e71acea366767e263a7060ae16db058f098c17"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-80x24.pty.log",
+      "bytes": 5270,
+      "sha256": "ca7ac66bd903c974a29c83bf0cdf1d25bac28832912fc8baba45b0dc37630cd3"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-120x24.pty.log",
+      "bytes": 5790,
+      "sha256": "6e624b91940e5702b2ed2bafbc43b857fafe1901ed8504b3c6c81505b0df1a7c"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-80x40.pty.log",
+      "bytes": 3926,
+      "sha256": "6f998e8c361dad28016611479b56cd522cdbc23450806bd8ed1e67800a080bd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-80x24.pty.log",
+      "bytes": 4517,
+      "sha256": "f1f2669d7a4bec35852797bc13787fe80529e0baa86585bfe0501d0ff43d362b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-40x24.pty.log",
+      "bytes": 5273,
+      "sha256": "e8b8b784122a331c53d91d957e1cb39aabff2648329d4e5cd68b2cdabba7cee1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ru-40x24.pty.log",
+      "bytes": 5849,
+      "sha256": "a13cf019c67d964c0af1a7199da736d5588291afa7af71648dbdf2e71dd672b7"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fa-120x40.pty.log",
+      "bytes": 5385,
+      "sha256": "178f93c43202fe917e4cfe61e9390d05db2bfeb2f16463ff8b411c479874e660"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-40x24.pty.log",
+      "bytes": 4579,
+      "sha256": "7154aa98bf4ecc7d61b9cca1c99a27fd17da46b1386c6dd7f91752dfdb3508a9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-40x40.pty.log",
+      "bytes": 3990,
+      "sha256": "e070422fb8cb307fce63ed83d1a8a66b94fe8fa5d465775863ec265ff7b2dedc"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-120x24.pty.log",
+      "bytes": 4262,
+      "sha256": "85f80e9b73f0beaad6ed703d7024eae0002a669149bc23a2d8b3b8f233af317b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-40x40.pty.log",
+      "bytes": 4815,
+      "sha256": "e3206f708bdfe36baade7054b71cda6c2beed4b6f99c2f4c8a0e11c424ee78b1"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-40x40.pty.log",
+      "bytes": 4232,
+      "sha256": "a45eac37353497f464cf316083b63b635bf805fb5acafd6ce8706d4722af954e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-zh-120x40.pty.log",
+      "bytes": 3926,
+      "sha256": "6f998e8c361dad28016611479b56cd522cdbc23450806bd8ed1e67800a080bd9"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-80x40.pty.log",
+      "bytes": 4586,
+      "sha256": "d4aee70c39947a6759834d159b3adcfa27c739a1dff7c91055c3ddcf51071ebd"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-fr-120x24.pty.log",
+      "bytes": 4886,
+      "sha256": "8e09242895a885b2aa9fbaa3d2dcf23d89617a64baba08e6aaece52945e92185"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-ko-120x24.pty.log",
+      "bytes": 4477,
+      "sha256": "f4d5d2c31a90e0c2707c51dec28fc471f9ece56ffc18f84ebb375777182257c6"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/user-preview-en-80x40.pty.log",
+      "bytes": 4177,
+      "sha256": "d6cf8c5113ad3b4c081cfbf5ea54203157e3ce4bfe75ff3f44b3ac172158550e"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/confirmation-check.log",
+      "bytes": 25,
+      "sha256": "49ca0d171c44517c67a2f622d4093e7bfb6764e8af9f4f0ffad2966ba8deb8b2"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py",
+      "bytes": 1360,
+      "sha256": "9937d114bf0dccd27d7b6c5200552fb9ae23e9634cde6ea52ba2f503dda8fae8"
+    },
+    {
+      "path": "evidence/screenshots/confirmation-simple-en-80x24.png",
+      "bytes": 24906,
+      "sha256": "a2339aaa165618a14f8d02fe75ba47f74f9a060d631bc34b3ffcc0bf996c7aa2"
+    },
+    {
+      "path": "evidence/ci-8b93b6df.json",
+      "bytes": 1529,
+      "sha256": "f6163b4db6b138cfe08806def8984da7c57661eb7e37cdc91326cf0e4373068b"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/logs/closeout02-summary.json",
+      "bytes": 286,
+      "sha256": "611159b26979ed475a7e2f3257b47e62b67fade0851a565e5c98148095fa7d8a"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/add-user-zh-80x24.pty.log",
+      "bytes": 2026,
+      "sha256": "2c69a5aee8fa2ea4fc1cdb957724b07a434d03fe54b39050f1e0acec679742f4"
+    },
+    {
+      "path": "evidence/business/terminal-final-20261202-confirmation-simple/targeted/add-user-cancel-zh-80x24.pty.log",
+      "bytes": 2210,
+      "sha256": "8559dec163b27a9ea53eefb572b67f16d2c0670adc383a8630e37d249cfc257b"
+    },
+    {
+      "path": "evidence/screenshots/add-user-zh-80x24.png",
+      "bytes": 35323,
+      "sha256": "2ef67036003b490cf1c5a1273fae4c323346e27300bd29afa27d6172b813316b"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"

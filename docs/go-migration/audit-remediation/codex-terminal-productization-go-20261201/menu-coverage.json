@@ -72,8 +72,8 @@
     {
       "id": "add-user",
       "title": "添加用户 · 简化输入",
-      "status": "OPEN",
-      "evidence": "没有可证明添加用户全步骤的独立确认、结果 PTY 屏幕证据。"
+      "status": "PARTIAL",
+      "evidence": "候选 8169579f… 在真实 Nginx/Xray Docker 中进入中文 80×24 添加用户确认页，显示目标、入站、重启影响及默认取消。采集停在输入处，菜单实际提交与新增用户客户端仍待验证。"
     },
     {
       "id": "remove-preview",
