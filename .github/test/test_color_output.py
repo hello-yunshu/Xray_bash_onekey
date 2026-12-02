@@ -282,6 +282,7 @@ def ansi_category(rel, line):
         old_runs + "terminal-final-20261201/final-e2e/pty_race.py",
         new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_capture.py",
         new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_race.py",
+        new_runs + "business/terminal-final-20261202-homegroup/home-targeted/pty_capture_fixed.py",
     }:
         return "test-fixture"
     if posix in TERMINAL_RENDERER_FILES:

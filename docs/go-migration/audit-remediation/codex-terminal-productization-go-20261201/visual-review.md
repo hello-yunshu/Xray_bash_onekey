@@ -27,3 +27,9 @@ QA 已确认备份默认取消/结构化结果、端口失败页和事务回滚�
 ## 80×24 首页分组复核
 
 [改前画面](evidence/screenshots/terminal-final-20261202-confirmed/home-zh-80x24.png) 与 [改后画面](evidence/screenshots/homegroup-zh-80x24.png) 均来自真实 Docker 内的中文 80×24 PTY。改后候选的容器内二进制 SHA-256 为 `5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31`。[改后转录](evidence/business/terminal-final-20261202-homegroup/home-targeted/home-independent-zh-80x24.pty.log) 显示服务健康与连接账户摘要分区，七类导航、快捷键与输入提示均在首屏。两次采样的用户数来自各自容器的实时状态。新版采用上下分区，和参考图的并排编组仍有差距。PNG 中个别中文标点呈方框，真实终端显示须另行核对。本项为主 Agent 目视核对，最新候选仍待独立复审。
+
+兼容终端补测使用候选 `5c5cdb07…`。英文 ASCII 40×24 首屏保留七类导航与输入提示，转录只含 ASCII 字节且没有 ANSI 转义。[PTY 重建图](evidence/screenshots/homegroup-ascii-en-40x24.png)
+
+UUID 预览矩阵的旧采集器使用 `rstrip("\n")`，丢掉了最后的空输入，因此 36 份 `user-preview` 捕获不能计作确认页覆盖。补测采集器只移除一个分隔换行。候选 `5c5cdb07…` 的英文 80×24 补测到达默认取消确认，未输入肯定值。[补测转录](evidence/business/terminal-final-20261202-homegroup/home-targeted/uuid-preview-en-80x24.pty.log)。
+
+修正采集器后已在同一候选上补采六语 × 40/80/120 列 × 24/40 行，共 36 份 UUID 预览 PTY。逐份核对本地化确认标题及默认取消提示，36/36 均到达目标页。序列停在确认输入，没有提交变更。

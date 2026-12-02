@@ -132,8 +132,8 @@
     {
       "id": "home-ascii",
       "title": "ASCII 降级 · 40×24",
-      "status": "OPEN",
-      "evidence": "当前候选没有与该契约屏 ID 对应的最新 ASCII 模式捕获。"
+      "status": "PARTIAL",
+      "evidence": "后续首页候选 5c5cdb07… 的真实 Docker 英文 ASCII 40×24 PTY 已捕获。首屏包含服务、连接摘要、七类导航与输入提示，待独立复核。"
     }
   ],
   "overall": "NO_GO"
