@@ -103,7 +103,12 @@ func menuInstallPreflight(cfg config, port int) []menuInstallCheck {
 
 	if port > 0 {
 		free := xraycfg.PortAvailable("", port)
-		checks = append(checks, menuInstallCheck{labelKey: "menu.install.check.port", ok: free})
+		// A sandbox root never binds a host port, so host occupancy is not a
+		// precondition for it. Reporting it as unknown keeps a dry run from
+		// being blocked by a port this install will not use, without claiming
+		// the port is free when it is not.
+		unknownPort := cfg.root != "/" && !free
+		checks = append(checks, menuInstallCheck{labelKey: "menu.install.check.port", ok: free, unknown: unknownPort})
 	}
 	return checks
 }

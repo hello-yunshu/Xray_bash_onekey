@@ -273,6 +273,7 @@ def ansi_category(rel, line):
         new_runs + "business/traffic-result/",
         new_runs + "business/traffic-rate/",
         new_runs + "business/terminal-final-20261202-confirmation-simple/targeted/",
+        new_runs + "business/terminal-final-20261203/",
     )
     if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):
         return "terminal-evidence"
@@ -288,6 +289,7 @@ def ansi_category(rel, line):
         new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_capture.py",
         new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_race.py",
         new_runs + "business/terminal-final-20261202-homegroup/home-targeted/pty_capture_fixed.py",
+        new_runs + "business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py",
     }:
         return "test-fixture"
     if posix in TERMINAL_RENDERER_FILES:
@@ -435,6 +437,10 @@ def test_static():
           "Go terminal renderer assertions are test fixtures")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"), "\\033") == "test-evidence",
           "captured ANSI scanner run is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
+          "the 2026-12-03 run is first-party terminal evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",
+          "the confirmation checker consumes ESC sequences from captured logs instead of emitting them")
     check(ansi_category(pathlib.Path("tests/e2e-diff/evidence/run/bash/install.log"), "\x1b[32m") == "historical-evidence",
           "captured differential logs are history, not production output")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-final-20261126/evidence/xhttp-repeat-path-debug.log"), "\\033") == "historical-evidence",
