@@ -61,3 +61,5 @@ recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba
 运行诊断新增六语流量采样入口，复用 Go 的只读统计查询。Docker 内真实 Xray HTTP 代理承载本地客户端请求后，在 80×24 PTY 通过菜单读取 3 次，上下行计数非零。后两次采样之间未继续送流，所以速率为 0。首次运行的固定 PATH 挂载错误及修复后转录均保留。结果仍沿用原 CLI 文本，产品化结果页与波斯语实际显示仍须复核。
 
 后续流量结果页已改为六语进度、上/下行累计字节和返回操作。[英文 80×24 PTY 重建](evidence/screenshots/traffic-result-en-80x24.png) 显示真实 Xray 转发后的读数 159 B / 395 B。Go CLI、i18n 包及 361 条目录检查通过。当前页面仍未展示采样间速率。
+
+后续候选接入现有采样间速率。隔离 Docker 内持续发送本地真实 Xray 代理请求，英文 80×24 PTY 显示上行 317.48 B/s、下行 788.72 B/s，验证脚本断言两项均为正值。Go CLI 测试及候选构建通过。[验证脚本](evidence/business/traffic-rate/verify.sh)与[转录](evidence/business/traffic-rate/traffic-en-80x24.pty.log)。

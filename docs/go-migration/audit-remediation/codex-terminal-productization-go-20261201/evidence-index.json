@@ -3289,6 +3289,21 @@
       "path": "evidence/screenshots/traffic-result-en-80x24.png",
       "bytes": 11574,
       "sha256": "a434d69bc86010e0b18087129d2bc1e510112f536cce17274d59bcd4e3dbbed2"
+    },
+    {
+      "path": "evidence/business/traffic-rate/build.sha256",
+      "bytes": 74,
+      "sha256": "a9e01014b445b4d07fcfa340da2106d5cbf1081566056d7722621d28755de475"
+    },
+    {
+      "path": "evidence/business/traffic-rate/verify.sh",
+      "bytes": 1613,
+      "sha256": "7f858f4c42155866e5893c17c5979c922aef9cd24ba2ef92a90a982ea527ae3c"
+    },
+    {
+      "path": "evidence/business/traffic-rate/traffic-en-80x24.pty.log",
+      "bytes": 1763,
+      "sha256": "db494a0d39abda41d9aedfd2c003811bcf0f565b4d4af61b5243eba8a83a9b8c"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"

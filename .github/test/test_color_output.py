@@ -271,6 +271,7 @@ def ansi_category(rel, line):
         new_runs + "business/first-run-ff3851f4/",
         new_runs + "business/traffic-sample/",
         new_runs + "business/traffic-result/",
+        new_runs + "business/traffic-rate/",
         new_runs + "business/terminal-final-20261202-confirmation-simple/targeted/",
     )
     if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):

@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"fmt"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -32,7 +33,11 @@ func menuTrafficSample(ctx context.Context, scanner *bufio.Scanner, opts Options
 			if direction == "uplink" {
 				key = "menu.traffic.sent"
 			}
-			rows = append(rows, menuRow{Text: i18nText(key, sanitizeMenuText(name), value), Wrap: true, Card: true})
+			label := i18nText(key, sanitizeMenuText(name), value)
+			if stat.BytesPerSec != nil {
+				label += fmt.Sprintf(" · %.2f B/s", *stat.BytesPerSec)
+			}
+			rows = append(rows, menuRow{Text: label, Wrap: true, Card: true})
 		}
 		if len(rows) == 0 {
 			rows = append(rows, menuRow{Text: i18nText("menu.traffic.empty"), Wrap: true, Card: true})
