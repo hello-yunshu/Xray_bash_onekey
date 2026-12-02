@@ -5055,6 +5055,762 @@
       },
       "sourceHash": "9f9cebdc587eded08ae649ab9afefc961e2153179c684f7b14757d7b9bc2c8df",
       "reviewStatus": "unreviewed"
+    },
+    "menu.install.alreadyInstalled": {
+      "source": "A managed installation already exists; this menu only starts a first install.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "A managed installation already exists; this menu only starts a first install.",
+        "zh": "已存在受管安装；此菜单只用于首次安装。",
+        "fr": "Une installation gérée existe déjà ; ce menu ne sert qu’à la première installation.",
+        "fa": "یک نصب مدیریت‌شده از قبل وجود دارد؛ این منو فقط برای نصب اولیه است.",
+        "ru": "Управляемая установка уже существует; это меню только для первой установки.",
+        "ko": "관리 설치가 이미 있습니다. 이 메뉴는 최초 설치에만 사용합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7fb6b615c2dc5a703cbd62c629c3dfa77719217c4473db6a9e4e445899e42371"
+    },
+    "menu.install.artifact.failed": {
+      "source": "The verified Xray runtime could not be prepared.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "The verified Xray runtime could not be prepared.",
+        "zh": "无法准备受信 Xray 运行文件。",
+        "fr": "Le runtime Xray vérifié n’a pas pu être préparé.",
+        "fa": "اجرای تأییدشده Xray آماده نشد.",
+        "ru": "Не удалось подготовить проверенный runtime Xray.",
+        "ko": "검증된 Xray 런타임을 준비하지 못했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "72fb21868a41be27f77b3613ebcf607cd49eef361c84e691acf55ae458de1681"
+    },
+    "menu.install.artifact.resolving": {
+      "source": "Resolving the verified Xray runtime…",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Resolving the verified Xray runtime…",
+        "zh": "正在准备受信 Xray 运行文件…",
+        "fr": "Préparation du runtime Xray vérifié…",
+        "fa": "آماده‌سازی اجرای تأییدشده Xray…",
+        "ru": "Подготовка проверенного runtime Xray…",
+        "ko": "검증된 Xray 런타임을 준비하는 중…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0ec62bcc1218130e6501080cd7f54f94027310b17ab74c41451a97c1532804e0"
+    },
+    "menu.install.artifact.source": {
+      "source": "Runtime: %s %s sha256=%s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Runtime: %s %s sha256=%s",
+        "zh": "运行文件：%s %s sha256=%s",
+        "fr": "Runtime : %s %s sha256=%s",
+        "fa": "اجرا: %s %s sha256=%s",
+        "ru": "Runtime: %s %s sha256=%s",
+        "ko": "런타임: %s %s sha256=%s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "32c3fb1f4ad552ca2403f6df1bc1ccf49f0e59fae1841502468a4d5dc96ab270"
+    },
+    "menu.install.blocked": {
+      "source": "Installation cannot start: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Installation cannot start: %s",
+        "zh": "无法开始安装：%s",
+        "fr": "Impossible de démarrer l’installation : %s",
+        "fa": "شروع نصب ممکن نیست: %s",
+        "ru": "Установку нельзя начать: %s",
+        "ko": "설치를 시작할 수 없습니다: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e16ff03b5a1e21b1fe161c60e6691c74f3eade92dd952e377a7173605fb3eb3d"
+    },
+    "menu.install.blockedNext": {
+      "source": "Fix the failing check first; the advanced CLI keeps the same guard.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Fix the failing check first; the advanced CLI keeps the same guard.",
+        "zh": "请先修复失败项；高级 CLI 保持同一门禁。",
+        "fr": "Corrigez d’abord le contrôle en échec ; la CLI avancée applique la même garde.",
+        "fa": "ابتدا بررسی ناموفق را برطرف کنید؛ CLI پیشرفته همان محافظ را دارد.",
+        "ru": "Сначала устраните неудачную проверку; расширенный CLI использует ту же защиту.",
+        "ko": "실패한 확인 항목을 먼저 해결하세요. 고급 CLI도 같은 보호를 적용합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "75fd040ff68cf68fff9530b33492b4cc5969121151a3a8f75c3dc84f1ae85fc4"
+    },
+    "menu.install.check.containerWrite": {
+      "source": "Container root writes are acknowledged",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Container root writes are acknowledged",
+        "zh": "容器根写入已确认",
+        "fr": "Écritures dans la racine du conteneur confirmées",
+        "fa": "نوشتن در ریشه کانتینر تأیید شده است",
+        "ru": "Запись в корень контейнера подтверждена",
+        "ko": "컨테이너 루트 쓰기 확인됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0f343c6b9179003687419c83a15a419b9f5e12f3aaff559b907573662e838da9"
+    },
+    "menu.install.check.heading": {
+      "source": "Environment check",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Environment check",
+        "zh": "环境检查",
+        "fr": "Vérification de l’environnement",
+        "fa": "بررسی محیط",
+        "ru": "Проверка окружения",
+        "ko": "환경 확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "acc56cd5ab4f62aa46b912f12ea40bd22efc72bd00ff2a8054c8f29e13dea701"
+    },
+    "menu.install.check.port": {
+      "source": "Public port is free",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Public port is free",
+        "zh": "对外端口可用",
+        "fr": "Le port public est libre",
+        "fa": "پورت عمومی آزاد است",
+        "ru": "Публичный порт свободен",
+        "ko": "공용 포트 사용 가능"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2155eea9218e5a7004891c5d95e02a8fbd06f1f438a01d54378573dcc2fa71d3"
+    },
+    "menu.install.check.service": {
+      "source": "Service manager available",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Service manager available",
+        "zh": "服务管理器可用",
+        "fr": "Gestionnaire de services disponible",
+        "fa": "مدیر سرویس در دسترس است",
+        "ru": "Менеджер служб доступен",
+        "ko": "서비스 관리자 사용 가능"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eca138603ecef3773cd4a213968a36539810398815dbf6edaa21acc87f4eed2e"
+    },
+    "menu.install.check.write": {
+      "source": "Managed root is writable",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Managed root is writable",
+        "zh": "受管根目录可写",
+        "fr": "La racine gérée est accessible en écriture",
+        "fa": "ریشه مدیریت‌شده قابل نوشتن است",
+        "ru": "Управляемый корень доступен для записи",
+        "ko": "관리 루트에 쓰기 가능"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "530b6b506240660f7c8dffc49b8e9f0d8b8e6dbc3fea8669fa36a95f6bf3cb03"
+    },
+    "menu.install.confirm": {
+      "source": "Install the proxy node now?",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Install the proxy node now?",
+        "zh": "现在安装代理节点？",
+        "fr": "Installer le nœud proxy maintenant ?",
+        "fa": "اکنون گره پروکسی نصب شود؟",
+        "ru": "Установить прокси-узел сейчас?",
+        "ko": "지금 프록시 노드를 설치할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8afa53dc7c674c769a37ac38e6054977783d2aa05064237b48be69e3b9a2b50b"
+    },
+    "menu.install.containerWriteHint": {
+      "source": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Set IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY for a disposable container, as the shipped container entrypoint does.",
+        "zh": "临时容器请设置 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY，与随附容器入口一致。",
+        "fr": "Définissez IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY pour un conteneur jetable, comme le fait l’entrée du conteneur fournie.",
+        "fa": "برای یک کانتینر موقت IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY را تنظیم کنید، مانند ورودی کانتینر ارائه‌شده.",
+        "ru": "Задайте IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY для одноразового контейнера, как это делает поставляемая точка входа.",
+        "ko": "일회용 컨테이너에서는 제공되는 컨테이너 진입점처럼 IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY를 설정하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ce9385565d8a35c6aa7426064c251f84903ef8bdc112f6d685d6c8e59ce7cc78"
+    },
+    "menu.install.domainPrompt": {
+      "source": "Domain",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Domain",
+        "zh": "域名",
+        "fr": "Domaine",
+        "fa": "دامنه",
+        "ru": "Домен",
+        "ko": "도메인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "98a08ac0ead2d226ca19be020334ba60b7b1a22c1b97bf9295988cafff6a0d0d"
+    },
+    "menu.install.invalidDomain": {
+      "source": "Enter a domain name such as example.com.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Enter a domain name such as example.com.",
+        "zh": "请输入域名，例如 example.com。",
+        "fr": "Saisissez un nom de domaine, par exemple example.com.",
+        "fa": "نام دامنه مانند example.com را وارد کنید.",
+        "ru": "Введите доменное имя, например example.com.",
+        "ko": "example.com 같은 도메인 이름을 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3c8644f9efbb600f6a83458bc9cdc7f0e79a061febfe0ad977b7563c4e02c766"
+    },
+    "menu.install.invalidPort": {
+      "source": "Enter a port between 1 and 65535.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Enter a port between 1 and 65535.",
+        "zh": "请输入 1 到 65535 之间的端口。",
+        "fr": "Saisissez un port entre 1 et 65535.",
+        "fa": "پورتی بین 1 و 65535 وارد کنید.",
+        "ru": "Введите порт от 1 до 65535.",
+        "ko": "1에서 65535 사이의 포트를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "54c4a14775baa1a28acd06b16b71fb7bcbdf08b98cd1b65010ab1dde96cf7fc0"
+    },
+    "menu.install.invalidServerName": {
+      "source": "Enter a host name such as www.microsoft.com.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Enter a host name such as www.microsoft.com.",
+        "zh": "请输入主机名，例如 www.microsoft.com。",
+        "fr": "Saisissez un nom d’hôte, par exemple www.microsoft.com.",
+        "fa": "نام میزبانی مانند www.microsoft.com وارد کنید.",
+        "ru": "Введите имя хоста, например www.microsoft.com.",
+        "ko": "www.microsoft.com 같은 호스트 이름을 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "51d5edc6676e378c4d0bdad160e3a7fc24259cbb049e89dd185e029c00454552"
+    },
+    "menu.install.invalidTarget": {
+      "source": "Enter the upstream as host:port.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Enter the upstream as host:port.",
+        "zh": "请按 host:port 填写上游。",
+        "fr": "Saisissez l’amont sous la forme hôte:port.",
+        "fa": "upstream را به شکل میزبان:پورت وارد کنید.",
+        "ru": "Укажите upstream в виде хост:порт.",
+        "ko": "업스트림을 호스트:포트 형식으로 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f5d875bb53f5a82513dcd3f7c36a58c0cf5f63bfe8c5b7d74db0401aebf6032b"
+    },
+    "menu.install.portBusy": {
+      "source": "Port %d is already in use; choose another port.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Port %d is already in use; choose another port.",
+        "zh": "端口 %d 已被占用；请换一个端口。",
+        "fr": "Le port %d est déjà utilisé ; choisissez un autre port.",
+        "fa": "پورت %d در حال استفاده است؛ پورت دیگری انتخاب کنید.",
+        "ru": "Порт %d уже занят; выберите другой порт.",
+        "ko": "포트 %d이(가) 이미 사용 중입니다. 다른 포트를 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0a7c11704c0284637f40e03eb9520febe4ae61f9d386c90eab4428c321fac7db"
+    },
+    "menu.install.portPrompt": {
+      "source": "Public port",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Public port",
+        "zh": "对外端口",
+        "fr": "Port public",
+        "fa": "پورت عمومی",
+        "ru": "Публичный порт",
+        "ko": "공용 포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e722d781d9ad9e71641412bcc9f4ee8948874faaa1258921cb8846879bef38ae"
+    },
+    "menu.install.preview.domain": {
+      "source": "Domain: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Domain: %s",
+        "zh": "域名：%s",
+        "fr": "Domaine : %s",
+        "fa": "دامنه: %s",
+        "ru": "Домен: %s",
+        "ko": "도메인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8cfa65a86d20a8a17d549c70ae2906e86e82fbca2a72638675443de84343bc98"
+    },
+    "menu.install.preview.heading": {
+      "source": "Change preview",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Change preview",
+        "zh": "变更预览",
+        "fr": "Aperçu du changement",
+        "fa": "پیش‌نمایش تغییر",
+        "ru": "Предпросмотр изменения",
+        "ko": "변경 미리보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b7aa8f94efff83b34793769dac9eba960141761503e0346876d2b7a5e15c190e"
+    },
+    "menu.install.preview.impact": {
+      "source": "A managed Xray service will be installed and started. Clients need the new connection information.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "A managed Xray service will be installed and started. Clients need the new connection information.",
+        "zh": "将安装并启动受管 Xray 服务。客户端需要使用新的连接信息。",
+        "fr": "Un service Xray géré sera installé et démarré. Les clients ont besoin des nouvelles informations de connexion.",
+        "fa": "یک سرویس Xray مدیریت‌شده نصب و راه‌اندازی می‌شود. کلاینت‌ها به اطلاعات اتصال جدید نیاز دارند.",
+        "ru": "Управляемая служба Xray будет установлена и запущена. Клиентам нужны новые данные подключения.",
+        "ko": "관리 Xray 서비스를 설치하고 시작합니다. 클라이언트는 새 연결 정보가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "271c32d66823c7d0a102fec3b3260682a66da6fd94c500a14fd489face50d4ff"
+    },
+    "menu.install.preview.port": {
+      "source": "Public port: %d",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Public port: %d",
+        "zh": "对外端口：%d",
+        "fr": "Port public : %d",
+        "fa": "پورت عمومی: %d",
+        "ru": "Публичный порт: %d",
+        "ko": "공용 포트: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c6cd1e38a3978014a05570c9ef39c53660ac74d5e3382e37cf9fb4b299a2ca9e"
+    },
+    "menu.install.preview.rollback": {
+      "source": "The existing transaction, service check and rollback contract applies.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "The existing transaction, service check and rollback contract applies.",
+        "zh": "沿用现有事务、服务检查与回滚约定。",
+        "fr": "Le contrat existant de transaction, de contrôle du service et d’annulation s’applique.",
+        "fa": "قرارداد موجود تراکنش، بررسی سرویس و بازگردانی اعمال می‌شود.",
+        "ru": "Действует существующий контракт транзакции, проверки службы и отката.",
+        "ko": "기존 트랜잭션, 서비스 확인, 롤백 규약이 적용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7d1d4d84892b0e87aa63953449e715b851955f2211ba9cc59bcfc68cd8b58cd1"
+    },
+    "menu.install.preview.serverName": {
+      "source": "Camouflage server name: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Camouflage server name: %s",
+        "zh": "伪装域名：%s",
+        "fr": "Nom de serveur imité : %s",
+        "fa": "نام سرور پوششی: %s",
+        "ru": "Имя маскировочного сервера: %s",
+        "ko": "위장 서버 이름: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d098191a6a8192498f0ffc4ef71d4dcc77772f7fd769a319f726eed850bd891"
+    },
+    "menu.install.preview.target": {
+      "source": "Target: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Target: %s",
+        "zh": "目标：%s",
+        "fr": "Cible : %s",
+        "fa": "هدف: %s",
+        "ru": "Цель: %s",
+        "ko": "대상: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e0d3e5814f4d270a000b07d68714064567d5ba81a11ec6cc509dbd77dbd70ade"
+    },
+    "menu.install.relay.confirm": {
+      "source": "Install the relay node now?",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Install the relay node now?",
+        "zh": "现在安装中转节点？",
+        "fr": "Installer le nœud relais maintenant ?",
+        "fa": "اکنون گره رله نصب شود؟",
+        "ru": "Установить транзитный узел сейчас?",
+        "ko": "지금 중계 노드를 설치할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d3e5f7359c18da40fc1aaf8283ecd66e74c05c49e41b04ee7b832e00888f25c3"
+    },
+    "menu.install.relay.impact": {
+      "source": "A managed Nginx stream forwarder will be installed. No local Xray or users are created.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "A managed Nginx stream forwarder will be installed. No local Xray or users are created.",
+        "zh": "将安装受管 Nginx stream 转发。不会创建本机 Xray 或用户。",
+        "fr": "Un redirecteur Nginx stream géré sera installé. Aucun Xray local ni utilisateur n’est créé.",
+        "fa": "یک هدایت‌کننده Nginx stream مدیریت‌شده نصب می‌شود. هیچ Xray محلی یا کاربری ساخته نمی‌شود.",
+        "ru": "Будет установлен управляемый пересыльщик Nginx stream. Локальный Xray и пользователи не создаются.",
+        "ko": "관리 Nginx stream 전달기를 설치합니다. 로컬 Xray나 사용자는 만들지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "410a89e7e5cc8f55cb0bdcab3fbfce3db7ba6d407097e37c8e7628896bb2ee2b"
+    },
+    "menu.install.relay.preview": {
+      "source": "Listen %d → upstream %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Listen %d → upstream %s",
+        "zh": "监听 %d → 上游 %s",
+        "fr": "Écoute %d → amont %s",
+        "fa": "شنود %d ← upstream %s",
+        "ru": "Прослушивание %d → upstream %s",
+        "ko": "수신 %d → 업스트림 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5e2b65d1c46330c9bc34927cdaefc22505b108bad7b09494c91cc4071a13ff8f"
+    },
+    "menu.install.relay.result.ok": {
+      "source": "Relay node installed",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Relay node installed",
+        "zh": "中转节点已安装",
+        "fr": "Nœud relais installé",
+        "fa": "گره رله نصب شد",
+        "ru": "Транзитный узел установлен",
+        "ko": "중계 노드가 설치되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "39382ca349a67f9e4060dd7596329e0b252e81189119678def8c7007a631512a"
+    },
+    "menu.install.relay.result.route": {
+      "source": "Listen %s → upstream %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Listen %s → upstream %s",
+        "zh": "监听 %s → 上游 %s",
+        "fr": "Écoute %s → amont %s",
+        "fa": "شنود %s ← upstream %s",
+        "ru": "Прослушивание %s → upstream %s",
+        "ko": "수신 %s → 업스트림 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c6dea82b90325e21960526229e6fb5d77eb17f04391ef54c73973eb2379c2560"
+    },
+    "menu.install.relay.result.unverified": {
+      "source": "Forwarding is not verified yet; test it from a real client.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Forwarding is not verified yet; test it from a real client.",
+        "zh": "转发尚未验证；请用真实客户端测试。",
+        "fr": "Le transfert n’est pas encore vérifié ; testez-le depuis un vrai client.",
+        "fa": "ارسال هنوز تأیید نشده است؛ با یک کلاینت واقعی آزمایش کنید.",
+        "ru": "Пересылка ещё не подтверждена; проверьте реальным клиентом.",
+        "ko": "전달은 아직 검증되지 않았습니다. 실제 클라이언트로 시험하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "364982b8e2bbb4b6b7056fb13d35528749e838a0faf5b1d582eabe26d06dc5f8"
+    },
+    "menu.install.relay.targetPrompt": {
+      "source": "Upstream host:port",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Upstream host:port",
+        "zh": "上游 host:port",
+        "fr": "Hôte:port amont",
+        "fa": "میزبان:پورت upstream",
+        "ru": "upstream хост:порт",
+        "ko": "업스트림 호스트:포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5deacd38060e4494865c16cad9b12e3aa2fe40d62eb1b01ed6f51b178d62f930"
+    },
+    "menu.install.result.config": {
+      "source": "Config: %s sha256=%s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Config: %s sha256=%s",
+        "zh": "配置：%s sha256=%s",
+        "fr": "Configuration : %s sha256=%s",
+        "fa": "پیکربندی: %s sha256=%s",
+        "ru": "Конфигурация: %s sha256=%s",
+        "ko": "설정: %s sha256=%s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "52f9461f382800b510d0b5c8c34630ce0bf3987ae7e6043bad55a69b7587012f"
+    },
+    "menu.install.result.fail": {
+      "source": "Installation did not complete",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Installation did not complete",
+        "zh": "安装未完成",
+        "fr": "L’installation ne s’est pas terminée",
+        "fa": "نصب کامل نشد",
+        "ru": "Установка не завершена",
+        "ko": "설치가 완료되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d694162f12275d4a7795d3020a1660e8ae19b6971885c09f0065320ba402de01"
+    },
+    "menu.install.result.failNext": {
+      "source": "Nothing is left half-installed: the installer rolls back or reports what still needs recovery.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Nothing is left half-installed: the installer rolls back or reports what still needs recovery.",
+        "zh": "安装器会回滚或说明仍需恢复的内容，不会留下半成品。",
+        "fr": "Rien ne reste à moitié installé : l’installateur annule ou indique ce qui doit être récupéré.",
+        "fa": "هیچ چیز نیمه‌نصب باقی نمی‌ماند: نصب‌کننده بازمی‌گرداند یا موارد نیازمند بازیابی را گزارش می‌کند.",
+        "ru": "Полуустановленного состояния не остаётся: установщик откатывает изменения или сообщает, что требует восстановления.",
+        "ko": "반쯤 설치된 상태를 남기지 않습니다. 설치기는 롤백하거나 복구가 필요한 항목을 알려 줍니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4cde8ba7233e96af341ef206aa1546441432760a14594aa4299f1c2b5d4f369a"
+    },
+    "menu.install.result.invalidReport": {
+      "source": "The installer did not return a readable report.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "The installer did not return a readable report.",
+        "zh": "安装器没有返回可读报告。",
+        "fr": "L’installateur n’a pas renvoyé de rapport lisible.",
+        "fa": "نصب‌کننده گزارش خواندنی برنگرداند.",
+        "ru": "Установщик не вернул читаемый отчёт.",
+        "ko": "설치기가 읽을 수 있는 보고서를 반환하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "98538438fedf5c67ceaac1693ccb71437ce60b67070e23bda81e6a0d781775a2"
+    },
+    "menu.install.result.next": {
+      "source": "Next: add a user, then hand out the connection information.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Next: add a user, then hand out the connection information.",
+        "zh": "下一步：添加用户，然后分发连接信息。",
+        "fr": "Ensuite : ajoutez un utilisateur, puis transmettez les informations de connexion.",
+        "fa": "گام بعد: یک کاربر اضافه کنید و سپس اطلاعات اتصال را بدهید.",
+        "ru": "Далее: добавьте пользователя и передайте данные подключения.",
+        "ko": "다음: 사용자를 추가한 뒤 연결 정보를 전달하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bda0970c4ae76751899ab105b5dce571e55b3aa2031cc37467b1da2d235bda5e"
+    },
+    "menu.install.result.nginx": {
+      "source": "Nginx front verified: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Nginx front verified: %s",
+        "zh": "Nginx 前置校验：%s",
+        "fr": "Front Nginx vérifié : %s",
+        "fa": "بررسی فرانت Nginx: %s",
+        "ru": "Проверка фронта Nginx: %s",
+        "ko": "Nginx 프런트 검증: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ae824c7b166ca60aadd83ac3ab66d3ac135500724a13584fc9e9a6acfbd4c426"
+    },
+    "menu.install.result.ok": {
+      "source": "Proxy node installed",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Proxy node installed",
+        "zh": "代理节点已安装",
+        "fr": "Nœud proxy installé",
+        "fa": "گره پروکسی نصب شد",
+        "ru": "Прокси-узел установлен",
+        "ko": "프록시 노드가 설치되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "44499ec608728cd41b008098d9048cf5fee407376a93aaf67c91d7b8b1559c76"
+    },
+    "menu.install.result.service": {
+      "source": "Service: %s, enabled: %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Service: %s, enabled: %s",
+        "zh": "服务：%s，已启用：%s",
+        "fr": "Service : %s, activé : %s",
+        "fa": "سرویس: %s، فعال: %s",
+        "ru": "Служба: %s, включена: %s",
+        "ko": "서비스: %s, 활성화: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cfcaa0c9d79e520758ca479cd7183d46390fb1f833cf50810df110399459e995"
+    },
+    "menu.install.result.target": {
+      "source": "Mode: %s / %s / %s",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Mode: %s / %s / %s",
+        "zh": "模式：%s / %s / %s",
+        "fr": "Mode : %s / %s / %s",
+        "fa": "حالت: %s / %s / %s",
+        "ru": "Режим: %s / %s / %s",
+        "ko": "모드: %s / %s / %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "31c154d30276e356cc4f132f4652abdfe506c7f55b8ead317bd0d7246b731da2"
+    },
+    "menu.install.result.title.proxy": {
+      "source": "Proxy node installation",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Proxy node installation",
+        "zh": "代理节点安装",
+        "fr": "Installation du nœud proxy",
+        "fa": "نصب گره پروکسی",
+        "ru": "Установка прокси-узла",
+        "ko": "프록시 노드 설치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7a67edaab7de5d57f455b0e9ad469565912b62ba0e843a50801a703808e468d"
+    },
+    "menu.install.result.title.relay": {
+      "source": "Relay node installation",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Relay node installation",
+        "zh": "中转节点安装",
+        "fr": "Installation du nœud relais",
+        "fa": "نصب گره رله",
+        "ru": "Установка транзитного узла",
+        "ko": "중계 노드 설치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5b44fb90836f2813329c4a051fc0f38a96aba340565ed0412419f4caa63ab646"
+    },
+    "menu.install.result.unverified": {
+      "source": "Installation finished, but the service is not confirmed running",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Installation finished, but the service is not confirmed running",
+        "zh": "安装已结束，但服务未确认运行",
+        "fr": "L’installation est terminée, mais le service n’est pas confirmé actif",
+        "fa": "نصب پایان یافت، اما اجرای سرویس تأیید نشد",
+        "ru": "Установка завершена, но работа службы не подтверждена",
+        "ko": "설치가 끝났지만 서비스 실행이 확인되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7c0682aea576d059ffa21611b27e8c424c972076072e3666422fc116524bf03"
+    },
+    "menu.install.running": {
+      "source": "Installing; this can take a minute.",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Installing; this can take a minute.",
+        "zh": "正在安装；可能需要一分钟。",
+        "fr": "Installation en cours ; cela peut prendre une minute.",
+        "fa": "در حال نصب؛ ممکن است یک دقیقه طول بکشد.",
+        "ru": "Установка выполняется; это может занять минуту.",
+        "ko": "설치 중입니다. 1분 정도 걸릴 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "177263f2de445a111e85ab1b6def141ffc48bbee7f4cb2808760ab02bd6d3af8"
+    },
+    "menu.install.serverNamePrompt": {
+      "source": "Camouflage server name",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Camouflage server name",
+        "zh": "伪装域名",
+        "fr": "Nom de serveur imité",
+        "fa": "نام سرور پوششی",
+        "ru": "Имя маскировочного сервера",
+        "ko": "위장 서버 이름"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "66595f264e81de739960920c4de9bdad41dfa137b5694aaf64d1a693b0d10b3e"
+    },
+    "menu.install.title.proxy": {
+      "source": "Install proxy node",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Install proxy node",
+        "zh": "安装代理节点",
+        "fr": "Installer un nœud proxy",
+        "fa": "نصب گره پروکسی",
+        "ru": "Установить прокси-узел",
+        "ko": "프록시 노드 설치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b8a16ada23622522f5124898cd3fdba711a64931d65b12ea85fb0da89ec60872"
+    },
+    "menu.install.title.relay": {
+      "source": "Install relay node",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Install relay node",
+        "zh": "安装中转节点",
+        "fr": "Installer un nœud relais",
+        "fa": "نصب گره رله",
+        "ru": "Установить транзитный узел",
+        "ko": "중계 노드 설치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cc1fcac06f10b7d131d45158498446c82f38e1bcb7d89cafe5b67b6c22359b7e"
+    },
+    "menu.install.type.heading": {
+      "source": "Node type",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Node type",
+        "zh": "节点类型",
+        "fr": "Type de nœud",
+        "fa": "نوع گره",
+        "ru": "Тип узла",
+        "ko": "노드 유형"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "beadec3d9508736c1cd5885d8a4043d9493b9c6c649b0c92391f97fe0a19f5ca"
+    },
+    "menu.install.type.prompt": {
+      "source": "Choose a node type",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Choose a node type",
+        "zh": "选择节点类型",
+        "fr": "Choisir un type de nœud",
+        "fa": "نوع گره را انتخاب کنید",
+        "ru": "Выберите тип узла",
+        "ko": "노드 유형 선택"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9ec50837fa67af925c4a1535f37b9cbe38caec06c144dd5b4ee44ac23e51f0ed"
+    },
+    "menu.install.type.reality": {
+      "source": "Reality, no domain needed",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "Reality, no domain needed",
+        "zh": "Reality，无需域名",
+        "fr": "Reality, sans domaine",
+        "fa": "Reality، بدون نیاز به دامنه",
+        "ru": "Reality, домен не нужен",
+        "ko": "Reality, 도메인 불필요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fa1e40eb4c62e0c482dbe6eaf7d5e0c0bd9d6c61bad6a57fd3c0136ecef21243"
+    },
+    "menu.install.type.tls": {
+      "source": "TLS + xHTTP, needs a domain",
+      "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
+      "translations": {
+        "en": "TLS + xHTTP, needs a domain",
+        "zh": "TLS + xHTTP，需要域名",
+        "fr": "TLS + xHTTP, domaine requis",
+        "fa": "TLS + xHTTP، نیازمند دامنه",
+        "ru": "TLS + xHTTP, нужен домен",
+        "ko": "TLS + xHTTP, 도메인 필요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7d1d44fd7cf1e6d8e6b88bd2f86fadbb8e511686bec8b15c4f06c6ea4cf50605"
     }
   },
   "translationAcceptance": {

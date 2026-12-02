@@ -1645,8 +1645,9 @@ func TestLocalizedMenuAndRiskCopyFitSupportedWidths(t *testing.T) {
 }
 
 func TestUninstalledHomeShowsFirstRunActionsAndGuidance(t *testing.T) {
+	root := t.TempDir()
 	var out, errOut bytes.Buffer
-	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
 		In: strings.NewReader("i\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
@@ -1656,11 +1657,21 @@ func TestUninstalledHomeShowsFirstRunActionsAndGuidance(t *testing.T) {
 	for _, want := range []string{
 		i18n.T("en", "menu.home.installProxy"),
 		i18n.T("en", "menu.home.installRelay"),
-		i18n.T("en", "menu.home.installBlocked"),
+		// Choosing I now runs the real first-install flow instead of pointing at
+		// the CLI, so the environment check and the node type are both visible.
+		i18n.T("en", "menu.install.check.heading"),
+		i18n.T("en", "menu.install.check.write"),
+		i18n.T("en", "menu.install.type.heading"),
+		i18n.T("en", "menu.install.type.reality"),
+		i18n.T("en", "menu.cancelled"),
 	} {
 		if !strings.Contains(normalized, menuComparableText(want)) {
 			t.Errorf("uninstalled home omitted %q: %q", want, out.String())
 		}
+	}
+	// Cancelling the node-type question must not create a managed installation.
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/v1/metadata.json")); err == nil {
+		t.Fatal("cancelled first install wrote installation metadata")
 	}
 	for _, inapplicable := range []string{
 		"1  " + i18n.T("en", "menu.category.1"),

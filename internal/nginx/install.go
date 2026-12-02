@@ -1161,8 +1161,11 @@ func ensureService(ctx context.Context, root string, noService, changed bool, re
 	if rep.ServiceActive != "active" {
 		return fmt.Errorf("nginx.service is %q after start", rep.ServiceActive)
 	}
-	if out := runVersion(ctx, filepath.Join(root, InstallDirRel, "sbin", "nginx")); out != "" {
-		rep.Warnings = append(rep.Warnings, "nginx version: "+out)
+	// runVersion already prints "<binary>: nginx version: nginx/1.30.6"; the
+	// label is part of the tool output, so prefixing it again would read
+	// "nginx version: nginx version: ...".
+	if out := strings.TrimSpace(runVersion(ctx, filepath.Join(root, InstallDirRel, "sbin", "nginx"))); out != "" {
+		rep.Warnings = append(rep.Warnings, out)
 	}
 	return nil
 }

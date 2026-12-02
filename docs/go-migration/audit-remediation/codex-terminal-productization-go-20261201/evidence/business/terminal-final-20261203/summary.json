@@ -1,0 +1,125 @@
+{
+  "runId": "terminal-final-20261203",
+  "date": "2026-12-03",
+  "branch": "work/go-hardening-parity-20261119",
+  "sourceHeadBeforeCommit": "b6d7a61e",
+  "history": "This run continues the productization handoff. The worktree carried the uncommitted traffic-sample applicability change before this run; every result below is bound to the candidate built from that tree.",
+  "candidate": {
+    "sha256": "dd335f66e3b0444a569815e14adf5d7a1d031fbd7a3db9c9b26c3b82b0dcf049",
+    "buildCommand": "docker run --rm -e HOME=/tmp -v <repo>:/src -v <out>:/out -w /src golang:1.27.4 bash -c 'CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo'",
+    "toolchain": "go version go1.27.4 linux/amd64 (golang:1.27.4 image)",
+    "arch": "linux/amd64"
+  },
+  "host": {
+    "address": "192.168.3.223",
+    "account": "ubuntu (passwordless sudo, used only for host-side container control)",
+    "os": "Ubuntu 26.04.1 LTS",
+    "arch": "x86_64",
+    "cpuCores": 6,
+    "memoryMB": 3870,
+    "docker": "29.10.1 (serverArch amd64)",
+    "git": "2.53.0",
+    "python": "3.14.4 (venv with pyte + pillow 13.0.0 for screen reconstruction)",
+    "jq": "1.8.1"
+  },
+  "components": {
+    "e2eImage": "idleleo-e2e:24.04 sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+    "xray": {
+      "version": "Xray 26.11.9 (go1.27.3 linux/amd64, 676eaf6)",
+      "binarySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+      "zipSha256": "b651f7e1 (verified against the published .dgst)"
+    },
+    "nginxBuild": "2026.10.15.7679 (release-manifest.json + versions.json + x86 tarball sha256 verified by ResolveFromCache)"
+  },
+  "runs": [
+    {
+      "name": "first-install",
+      "pass": 13,
+      "fail": 0,
+      "summary": "logs/first-install-summary.json",
+      "insideLog": "The launcher writes logs/inside.log on the test host",
+      "proves": [
+        "menu I flow: environment check, node type, port, camouflage SNI, change preview, default-cancel confirm, artifact resolve, install result page",
+        "metadata role=node tls=Reality transport=raw, unit active, listener on 443, xray -test on the real config",
+        "menu add-user commits to the runtime config and the user list reports it",
+        "a second Xray instance dials the node over Reality and fetches a page through its SOCKS front",
+        "uninstall confirmation defaults to cancel and writes nothing"
+      ]
+    },
+    {
+      "name": "relay-install",
+      "pass": 8,
+      "fail": 0,
+      "summary": "logs/relay-install-summary.json",
+      "proves": [
+        "menu R flow: upstream host:port, listen port, change preview, default-cancel confirm, result page",
+        "metadata role=relay with no runtime config and no local Xray unit",
+        "Nginx front active, relay listener on 18443, status --json works on a relay",
+        "a plain TCP client on the public port receives the upstream backend body",
+        "traffic sample is refused as not applicable on a relay"
+      ]
+    },
+    {
+      "name": "screen-matrix",
+      "pass": 32,
+      "fail": 0,
+      "summary": "logs/screen-matrix-summary.json",
+      "proves": [
+        "18 contracted screens captured from the real candidate in a real PTY",
+        "home at 40x24, 80x24 and 120x40 plus ASCII and NO_COLOR variants",
+        "six-language home and confirmation/result copy",
+        "real failure page naming the real cause, real success page, real cancel page",
+        "real home-fault, home-new and home-legacy states"
+      ]
+    },
+    {
+      "name": "gates",
+      "pass": 1,
+      "fail": 0,
+      "summary": "logs/go-gates.log",
+      "proves": [
+        "gofmt clean, go build ok, go vet ok, go test ./... ok",
+        "i18n catalog validated (415 messages)",
+        "static user-message scan still reports 411 GAPs (unchanged from baseline, 0 added)"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "title": "status --json failed on a relay install",
+      "before": "relay: status --json exited 1 with lstat /etc/idleleo/conf/xray: no such file or directory",
+      "cause": "app.Status resolved the runtime config path before the relay early-return, and a relay never creates etc/idleleo/conf/xray",
+      "fix": "internal/app/app.go: return the relay report before resolving the path",
+      "after": "status --json returns installed=true role=relay serviceNginx=active warnings=[metadata-has-no-runtime-sha]",
+      "evidence": "logs/status-relay.json"
+    },
+    {
+      "id": "D2",
+      "title": "duplicated Nginx version warning",
+      "before": "warning text read 'nginx version: nginx version: nginx/1.30.6'",
+      "cause": "internal/nginx/install.go prefixed 'nginx version: ' to output that already starts with it",
+      "fix": "append the tool output as-is (trimmed)",
+      "after": "warning text reads once"
+    },
+    {
+      "id": "D3",
+      "title": "port failure page did not name the cause",
+      "before": "result page said only 'Nothing was committed; the previous port remains in effect.'",
+      "cause": "menuDispatchJSON discarded stderr, so menuFailureState had no detail when the CLI exited before writing JSON",
+      "fix": "internal/cli/menu.go: use the stderr-capturing dispatch and menuFailureStateWithStderr",
+      "after": "result page reads 'Change did not complete: Operation failed: port 9443 is reserved for Reality internals (9403, 9404, 9443, 9444)'",
+      "evidence": "screens-text/result-error-80x24.render.txt"
+    },
+    {
+      "id": "D4",
+      "title": "wide home did not put status and connection summary side by side",
+      "before": "status card and connection summary were stacked at every width",
+      "fix": "internal/cli/menu.go: menuSummaryColumns renders two aligned columns when the localized copy fits, and falls back to the compact stacked card otherwise; internal/cli/menu_terminal.go widens the section rule to the content width and maps the column separator for ASCII",
+      "after": "120x40 shows Xray/Nginx beside Reality/port/users/certificate with the bars aligned at the same column; 40x24 stays stacked",
+      "evidence": "screens-text/home-healthy-120x40.render.txt, screens-text/home-healthy-40x24.render.txt, screens-text/home-ascii-80x24.render.txt"
+    }
+  ],
+  "toolingNote": "pty_capture.py writes the same raw bytes to both .pty.log and .screen.log, so .screen.log is not a reconstructed screen. This run keeps .pty.log as the raw record and adds pty_render.py (pyte + pillow) to produce screens-text/*.render.txt and screens/*.png. Only the render shows what an operator saw.",
+  "redaction": "UUIDs, share URIs and public keys were removed from logs/ (share-redacted.json, users-redacted.json). The account name me@hey.run visible in user screens is the installer's default primary account, not a real address."
+}

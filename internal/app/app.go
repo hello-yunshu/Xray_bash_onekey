@@ -68,14 +68,9 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 	if err != nil {
 		return withAlerts(StatusReport{SchemaVersion: 1, Installed: false}), err
 	}
-	path, err := a.runtimePath(meta)
-	if err != nil {
-		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
-	}
 	report := StatusReport{
 		SchemaVersion: 1, Installed: true, Engine: meta.ActiveEngine,
 		Role: meta.Role, TLS: meta.TLS, Transport: meta.Transport,
-		Config:  ConfigStatus{Path: path},
 		Service: runtime.InspectServices(ctx, a.Paths.Root),
 		Drift:   []string{}, Warnings: []string{}, Alerts: alerts,
 	}
@@ -84,11 +79,18 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		report.AlertsError = alertsErr.Error()
 	}
 	// Relay installations have no Xray runtime config; status must still work
-	// so the bridge can pre-validate a converted relay metadata.
+	// so the bridge can pre-validate a converted relay metadata. The check has
+	// to run before the config path is resolved, because a relay never creates
+	// etc/idleleo/conf/xray and resolving it would fail with ENOENT.
 	if meta.RuntimeSHA256 == "" {
 		report.Warnings = append(report.Warnings, "metadata-has-no-runtime-sha")
 		return report, nil
 	}
+	path, err := a.runtimePath(meta)
+	if err != nil {
+		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
+	}
+	report.Config.Path = path
 	view, err := store.LoadConfig(path)
 	if err != nil {
 		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err

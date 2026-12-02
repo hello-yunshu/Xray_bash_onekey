@@ -1,0 +1,17 @@
+{
+  "count": 2,
+  "entries": [
+    {
+      "index": 0,
+      "email": "e2e-first-user",
+      "primary": true,
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "index": 1,
+      "email": "e2e-first-user",
+      "primary": false,
+      "flow": null
+    }
+  ]
+}

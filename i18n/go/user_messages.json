@@ -23,6 +23,7 @@
     "internal/cli/language.go",
     "internal/cli/menu.go",
     "internal/cli/menu_daily_data.go",
+    "internal/cli/menu_install.go",
     "internal/cli/menu_terminal.go",
     "internal/cli/metadata.go",
     "internal/cli/net.go",

@@ -186,6 +186,7 @@ func menuRowDisplayText(row menuRow, caps menuTerminalCaps) string {
 			text = row.ASCIIText
 		}
 		text = strings.ReplaceAll(text, "─", "-")
+		text = strings.ReplaceAll(text, "│", "|")
 	}
 	return sanitizeMenuText(text)
 }
@@ -241,6 +242,22 @@ func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow 
 func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool) []renderedMenuRow {
 	width := caps.Columns
 	rows := make([]renderedMenuRow, 0, 24)
+	// A section rule spans the content it groups, the way the layered reference
+	// separates blocks inside one panel. Measuring the page keeps a 28-column
+	// stub from floating under a wide two-column status card, and the cap keeps
+	// the rule from ever outgrowing the terminal.
+	contentWidth := 0
+	measure := func(list []menuRow) {
+		for _, row := range list {
+			contentWidth = max(contentWidth, displayColumns(menuRowDisplayText(row, caps)))
+		}
+	}
+	measure(page.Summary)
+	measure(page.Footer)
+	for _, section := range page.Sections {
+		measure(section.Rows)
+	}
+	dividerWidth := min(max(1, width-2), max(28, contentWidth))
 	add := func(row menuRow) {
 		if row.Text == "" {
 			rows = append(rows, renderedMenuRow{menuRow{Text: "", Tone: row.Tone}})
@@ -313,9 +330,9 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 				rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
 			}
 			// Keep section boundaries visible without turning a compact terminal
-			// menu into a table. A short rule groups related content while leaving
-			// the unused terminal width quiet, as in the reference screens.
-			divider := strings.Repeat("─", min(width, 28))
+			// menu into a table. The rule tracks the content width measured
+			// above so it frames the block it separates.
+			divider := strings.Repeat("─", dividerWidth)
 			if displayColumns(divider) > width {
 				divider = strings.Repeat("-", width)
 			}

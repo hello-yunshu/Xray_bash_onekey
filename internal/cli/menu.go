@@ -217,14 +217,12 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				continue
 			case "i":
 				if data.Installation.State == menuDataNotInstalled {
-					menuRenderInstallGuidance(opts, displayCfg, "proxy")
-					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					menuInstallProxy(ctx, scanner, opts, displayCfg)
 					continue
 				}
 			case "r":
 				if data.Installation.State == menuDataNotInstalled {
-					menuRenderInstallGuidance(opts, displayCfg, "relay")
-					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					menuInstallRelay(ctx, scanner, opts, displayCfg)
 					continue
 				}
 			}
@@ -441,7 +439,7 @@ func menuReadLine(ctx context.Context, scanner *bufio.Scanner, opts Options, cap
 func renderTerminalMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRenderInfo {
 	if caps.ASCII {
 		ascii := func(value string) string {
-			replacer := strings.NewReplacer("·", "-", "›", ">", "…", "...", "–", "-", "—", "-", "×", "x", "→", "->", "←", "<-", "●", "[OK]", "○", "[ ]", "✓", "[OK]", "✔", "[OK]", "✗", "x", "▸", ">", "•", "-", "─", "-")
+			replacer := strings.NewReplacer("·", "-", "›", ">", "…", "...", "–", "-", "—", "-", "×", "x", "→", "->", "←", "<-", "●", "[OK]", "○", "[ ]", "✓", "[OK]", "✔", "[OK]", "✗", "x", "▸", ">", "•", "-", "─", "-", "│", "|")
 			value = replacer.Replace(value)
 			var b strings.Builder
 			for _, r := range value {
@@ -1058,12 +1056,12 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
-	code, raw := menuDispatchJSON(ctx, opts, cfg, "xray", args)
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", args)
 	if code != 0 {
 		// A rejected preview is still a result: keep the old port, name the
 		// failing validation point when the core reported one, and leave the
 		// user on a result page instead of a bare exit-code line.
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw))
 		return
 	}
 	var preview struct {
@@ -1104,9 +1102,9 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	if cfg.root != "/" || host.InContainer() {
 		applyArgs = append(applyArgs, "--container")
 	}
-	code, raw = menuDispatchJSON(ctx, opts, cfg, "xray", applyArgs)
+	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, cfg, "xray", applyArgs)
 	if code != 0 {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
+		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw))
 		return
 	}
 	menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw))
@@ -1151,6 +1149,26 @@ func menuFailureState(raw []byte) string {
 	}
 	if json.Unmarshal(raw, &failed) == nil && failed.FailurePoint != "" {
 		state += " · " + sanitizeMenuText(failed.FailurePoint)
+	}
+	return state
+}
+
+// menuFailureStateWithStderr keeps a failed result page explanatory. The core's
+// JSON failurePoint wins; when the command exited before writing JSON - a
+// rejected flag or a port the CLI refused to take - the captured stderr is the
+// only real reason available, and a page that only says "nothing was committed"
+// leaves the operator without a next step.
+func menuFailureStateWithStderr(raw, errRaw []byte) string {
+	state := menuFailureState(raw)
+	if state != "FAILED" {
+		return state
+	}
+	for _, line := range strings.Split(string(errRaw), "\n") {
+		detail := strings.TrimSpace(sanitizeMenuText(line))
+		if detail == "" {
+			continue
+		}
+		return "FAILED · " + detail
 	}
 	return state
 }
@@ -1417,27 +1435,28 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 	statusCard := []menuRow{menuStatusRow(cfg.lang, data)}
 	statusCard[0].Card = true
 	statusCard[0].Wrap = true
+	var serviceRows, summaryRows []menuRow
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
 		// Keep each service state on its own row so a running and a stopped
 		// service keep distinct semantic colors instead of one flattened tone.
-		statusCard = append(statusCard,
+		serviceRows = []menuRow{
 			menuServiceRow(cfg.lang, "menu.xray", data.XrayService),
 			menuServiceRow(cfg.lang, "menu.nginx", data.NginxService),
-		)
+		}
 		hasProtocol := false
 		if protocol := menuProtocolText(data); protocol != "" {
 			hasProtocol = true
 			if data.PublicPort.State == menuDataKnown {
-				statusCard = append(statusCard, menuSummaryPair(
+				summaryRows = append(summaryRows, menuSummaryPair(
 					menuRow{Text: protocol},
 					menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)},
 					caps.Columns)...)
 			} else {
-				statusCard = append(statusCard, menuRow{Text: protocol})
+				summaryRows = append(summaryRows, menuRow{Text: protocol})
 			}
 		}
 		if !hasProtocol && data.PublicPort.State == menuDataKnown {
-			statusCard = append(statusCard, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)})
+			summaryRows = append(summaryRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)})
 		}
 		usersRow, hasUsers := menuRow{}, false
 		if count, ok := menuKnownUserCount(data); ok {
@@ -1447,30 +1466,30 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 		certRow, hasCert := menuCertificateRow(cfg.lang, data)
 		switch {
 		case hasUsers && hasCert:
-			statusCard = append(statusCard, menuSummaryPair(usersRow, certRow, caps.Columns)...)
+			summaryRows = append(summaryRows, menuSummaryPair(usersRow, certRow, caps.Columns)...)
 		case hasUsers:
-			statusCard = append(statusCard, usersRow)
+			summaryRows = append(summaryRows, usersRow)
 		case hasCert:
-			statusCard = append(statusCard, certRow)
+			summaryRows = append(summaryRows, certRow)
 		}
-	}
-	var detailCard []menuRow
-	if caps.Columns >= 80 && len(statusCard) > 3 {
-		// Keep live service health visually distinct from connection and
-		// account summaries on wider terminals. Compact terminals retain one
-		// dense status card so navigation and the prompt stay visible.
-		detailCard = append(detailCard, statusCard[3:]...)
-		statusCard = statusCard[:3]
-	}
-	for i := range statusCard {
-		statusCard[i].Card = true
 	}
 	page.Summary = append(page.Summary, statusCard...)
-	if len(detailCard) > 0 {
-		for i := range detailCard {
-			detailCard[i].Card = true
+	// The layered reference puts live service health next to the connection and
+	// account summary on wide terminals, and keeps one dense card when the
+	// localized copy cannot fit two aligned columns.
+	if columns, ok := menuSummaryColumns(serviceRows, summaryRows, caps.Columns); ok {
+		for i := range columns {
+			columns[i].Card = true
 		}
-		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: detailCard})
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: columns})
+	} else {
+		stacked := append(append([]menuRow{}, serviceRows...), summaryRows...)
+		for i := range stacked {
+			stacked[i].Card = true
+			statusCard = append(statusCard, stacked[i])
+		}
+		page.Summary = page.Summary[:0]
+		page.Summary = append(page.Summary, statusCard...)
 	}
 	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
@@ -1745,6 +1764,54 @@ func menuSummaryPair(a, b menuRow, width int) []menuRow {
 	return []menuRow{a, b}
 }
 
+// menuSummaryColumns renders live service health and the connection summary as
+// two aligned columns inside one local card, which is how the wide reference
+// lays the home page out. It reports false when the localized copy cannot fit
+// both columns; callers then keep the compact stacked card instead of wrapping
+// a column in half.
+func menuSummaryColumns(left, right []menuRow, width int) ([]menuRow, bool) {
+	if len(left) == 0 || len(right) == 0 {
+		return nil, false
+	}
+	leftWidth := 0
+	for _, row := range left {
+		leftWidth = max(leftWidth, displayColumns(row.Text))
+	}
+	rightWidth := 0
+	for _, row := range right {
+		rightWidth = max(rightWidth, displayColumns(row.Text))
+	}
+	// " │ " costs three columns and the card style adds two padding columns on
+	// each side, so the two columns must fit inside width-7 to stay unstyled
+	// on a narrow terminal.
+	if leftWidth+rightWidth+7 > width {
+		return nil, false
+	}
+	count := max(len(left), len(right))
+	rows := make([]menuRow, 0, count)
+	for i := 0; i < count; i++ {
+		leftText, rightText := "", ""
+		tone := menuToneMuted
+		if i < len(left) {
+			leftText = left[i].Text
+			tone = left[i].Tone
+		}
+		if i < len(right) {
+			rightText = right[i].Text
+		}
+		pad := strings.Repeat(" ", max(0, leftWidth-displayColumns(leftText)))
+		if rightText == "" {
+			rows = append(rows, menuRow{Text: leftText, Tone: tone, Card: true})
+			continue
+		}
+		if leftText == "" {
+			pad = strings.Repeat(" ", leftWidth)
+		}
+		rows = append(rows, menuRow{Text: leftText + pad + " │ " + rightText, Tone: tone, Card: true})
+	}
+	return rows, true
+}
+
 func menuStatusRow(lang string, data menuDailyData) menuRow {
 	label := i18n.T(lang, "menu.state")
 	switch data.Installation.State {
@@ -1928,7 +1995,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		return menuDataKnown
 	case "logs-follow":
 		return menuInstalledManagerState(data)
-	case "local-xray-config", "balance":
+	case "local-xray-config", "balance", "traffic-sample":
 		return menuLocalXrayConfigState(data)
 	case "users", "add-user", "remove-user":
 		if data.Tasks == nil {

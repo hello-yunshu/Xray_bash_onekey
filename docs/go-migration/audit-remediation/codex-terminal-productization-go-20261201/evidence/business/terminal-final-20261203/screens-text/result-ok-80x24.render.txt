@@ -1,0 +1,24 @@
+Change public entry port
+
+  Public port: 443 → 8443
+  Configuration committed; client connection not verified.
+  ✓ Configuration committed.
+  ! Client connection was not verified.
+  Update the client connection information.
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
