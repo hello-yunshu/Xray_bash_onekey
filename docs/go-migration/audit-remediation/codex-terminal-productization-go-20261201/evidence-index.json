@@ -3304,6 +3304,41 @@
       "path": "evidence/business/traffic-rate/traffic-en-80x24.pty.log",
       "bytes": 1763,
       "sha256": "db494a0d39abda41d9aedfd2c003811bcf0f565b4d4af61b5243eba8a83a9b8c"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/en.pty.log",
+      "bytes": 2411,
+      "sha256": "5fcfbb6ff2c91e80304cd7be5a288f22b242d0ec2fd2d3db5840d0ce94c36e9b"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/fa.pty.log",
+      "bytes": 3193,
+      "sha256": "3ed7bd16804399984e09e885c24f54d81084c47417687890d16f1833f34e424f"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/fr.pty.log",
+      "bytes": 2725,
+      "sha256": "4817081729e293028398890cf8864974c0d35a7d6cc465ad0fe9c33a570ce962"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/ko.pty.log",
+      "bytes": 2554,
+      "sha256": "8ac0bf7f6ee6535a3b5da1ca12dee1937985baffe495226cded0de2114adb384"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/ru.pty.log",
+      "bytes": 3352,
+      "sha256": "8ed8b6e20a8c8c4dd2dc1fdb263e2f4f9f881132547a2a108be75e4d28cf7d89"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/verify.sh",
+      "bytes": 1537,
+      "sha256": "3cce727adf0ead7eeaf1b07f163b4e02a33dbe0aee250ccb50dc8f7a138c8674"
+    },
+    {
+      "path": "evidence/business/traffic-rate/six-languages/zh.pty.log",
+      "bytes": 2339,
+      "sha256": "b9f1d86a5309623b8b4970076a2e196a2cbfa63c3985518bb7da389b12ea87ad"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"
