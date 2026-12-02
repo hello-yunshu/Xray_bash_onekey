@@ -3014,6 +3014,26 @@
       "path": "evidence/business/terminal-final-20261202-homegroup/home-targeted/uuid-preview-en-40x40.pty.log",
       "bytes": 4869,
       "sha256": "360f71c82bfd759d698ecc9e8f91df2e0f4abfe0aed6ec132b58fc05179e9922"
+    },
+    {
+      "path": "evidence/screenshots/homegroup-uuid-confirm-en-80x24.png",
+      "bytes": 25475,
+      "sha256": "50dd4965c2ba2c5e5b47f0bec851e9b38d1188984c7f72dbfc933177df1586a4"
+    },
+    {
+      "path": "evidence/business/first-run-ff3851f4/build.sha256",
+      "bytes": 102,
+      "sha256": "be7015632659e82c3ceb0b73b9ebbaa630bec682a251c962e0a7e987c6acd147"
+    },
+    {
+      "path": "evidence/business/first-run-ff3851f4/first-run-zh-80x24.pty.log",
+      "bytes": 526,
+      "sha256": "bc44563936cae4cb93daa631b02f2b523ee51977818036955a53e28755e37528"
+    },
+    {
+      "path": "evidence/screenshots/first-run-zh-80x24.png",
+      "bytes": 27683,
+      "sha256": "18126cdb1701e99f7ba92732b6084f35923792cc91607fa41f3482c32966432d"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"

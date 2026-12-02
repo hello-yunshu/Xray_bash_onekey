@@ -42,8 +42,8 @@
     {
       "id": "home-new",
       "title": "首次安装",
-      "status": "OPEN",
-      "evidence": "当前候选没有最新真实首次安装首页/完整 I/R 操作捕获。"
+      "status": "PARTIAL",
+      "evidence": "NO_COLOR 修复后构建已在全新 Docker 根目录采集中文 80×24 首页，实时显示未安装及 I/R/M/D。I/R 仍为引导，安装工作流未通过。"
     },
     {
       "id": "home-legacy",

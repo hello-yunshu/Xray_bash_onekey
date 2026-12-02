@@ -2834,11 +2834,10 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			if inboundLabel == "" {
 				inboundLabel = i18n.T(cfg.lang, "menu.unknown")
 			}
-			details := strings.TrimSpace(strings.Join([]string{inbound.Protocol, inbound.Network, inbound.Security}, " · "))
+			inboundSummary = inboundLabel
 			if inbound.Port != "" {
-				details = strings.TrimSpace(details + " · " + inbound.Port)
+				inboundSummary += " · " + inbound.Port
 			}
-			inboundSummary = fmt.Sprintf("%s · %s", inboundLabel, details)
 			break
 		}
 	}

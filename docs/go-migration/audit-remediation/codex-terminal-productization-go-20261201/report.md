@@ -49,3 +49,5 @@ recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba
 候选 `5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31` 在 80 列及以上分开服务健康和连接摘要，窄屏保留紧凑单卡。布局定向测试、全量 Go 测试、vet、关键包 race 和 355 条目录校验通过。该候选真实 Docker 回归已记录 Ubuntu ARM64 包索引下载失败，导致 jq 安装检查失败。后续已验证双入站、UUID 轮换、备份恢复和客户端连通，最终汇总为 85 通过、1 失败、261 份捕获。上文 86/0 与独立视觉判定对应 `01a7553e…`，本候选的最终结论单独记录。
 
 开发分支已推送菜单改进 `7486f7c9` 与终端兼容及证据门禁修复 `ff3851f4`。后者另做六语真实 PTY 验证，6/6 在 NO_COLOR 模式下无 ESC。原色彩扫描器本地生产输出风险计数为 0。远程门禁结果以各提交的 Actions 为准。
+
+提交 `461ffdd2` 的两个 Privacy Guard、Go parity stage gate、Go CLI catalog、预览资格与 Rill 作业已通过。查询时 Test Install、生产对等资格和容器变更验收继续运行。

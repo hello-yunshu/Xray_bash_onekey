@@ -18,13 +18,15 @@
 | Guard/服务安全、回滚及隐私 | PARTIAL | 修复 `MainPID` 被输出脱敏器误删造成的误判；systemd restart 健康门禁有真实 Docker 回归；测试证据中的临时 UUID/测试邮箱已在入库前脱敏。完整安全/隐私门禁集未在本轮全部重跑。 |
 | Go build / full tests / vet / race | PASS | 最新代码 Docker Go 1.27.4：`go test ./... -count=1`、`go vet ./...`、关键包 `go test -race` 均成功，详见 evidence logs。 |
 | 真实 Docker、Xray、Nginx、客户端数据面 | PASS | 最新候选 86/0；Xray 26.11.9、systemd、Nginx、Reality/SOCKS 数据面真实验证；细节见业务日志和 summary。 |
-| 真实 PTY/尺寸矩阵 | PARTIAL | 261 捕获；六语×40/80/120×24/40 的 7 场景矩阵 252/252。不是 18 屏全覆盖，也非物理终端照片。 |
+| 真实 PTY/尺寸矩阵 | PARTIAL | 261 捕获；六语×40/80/120×24/40 的 7 场景矩阵共生成 252 份。旧采集器的 UUID 预览 36 份未到确认页。首页候选已修正并补测 36/36，18 屏逐屏及物理终端验证仍开放。 |
 | RTL 与物理终端字体/顺序 | OPEN | 没有物理终端或可证明 shaping/双向顺序的真实终端证据；不能用渲染图代替。 |
 | 产品负责人视觉签收 | OPEN | 本轮只有独立 QA 只读结论 NO_GO；无产品负责人签收。 |
 | 独立 QA | PASS（独立审查已执行） | 对最新 SHA `01a7553e…` 复审；确认三项局部修复，整体建议 NO_GO，见 `visual-review.md` / `agent-handoffs.md`。 |
 | 公开发布/生产环境操作边界 | PASS | 本轮没有合并主线、tag、正式发布或操作生产 VPS。 |
-| 当前开发分支提交/推送 | OPEN | 待当前轮文件/证据审阅后 commit/push，并回填远程核验 SHA。 |
+| 当前开发分支提交/推送 | PASS | 远程开发分支已收到 `461ffdd2`，包含 `7486f7c9` 菜单改动与 `ff3851f4` 终端兼容修复。该提交的 CI 验收仍在运行。 |
 
 ## 无效尝试记录
 
 候选 `6e7ae1c8…` 的临时诊断运行发现备份流程绕过默认取消确认，后续输入因此错位；该候选和不完整的 249 PTY 目录不被计为通过。修复确认门禁、加上默认拒绝零写入测试后，以 `01a7553e…` 重跑全量 Go 检查和 Docker closeout，结果 86/0、261 captures。记录见 `evidence/invalidated-backup-confirmation-attempt-20261202.md`。
+
+首次安装接口复核：代理节点直接调用需要受信 Xray 文件及完整配置输入的 Go 部署入口，当前菜单未实现受信制品选择。中转已有独立 Go 部署入口，接受上游 host:port 和监听端口，仍缺菜单输入、默认取消预览及运行验证。两者均不能以首次使用页可见作为安装通过。

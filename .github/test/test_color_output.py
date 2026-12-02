@@ -268,6 +268,7 @@ def ansi_category(rel, line):
         old_runs + "terminal-final-20261201/",
         new_runs + "business/terminal-final-20261202-confirmed/",
         new_runs + "business/terminal-final-20261202-homegroup/home-targeted/",
+        new_runs + "business/first-run-ff3851f4/",
     )
     if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):
         return "terminal-evidence"
