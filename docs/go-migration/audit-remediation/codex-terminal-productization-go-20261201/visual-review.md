@@ -1,0 +1,29 @@
+# 真实 PTY 视觉复核与参考图对照
+
+候选：`01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a`  
+设计依据：`../codex-terminal-productization-20261129/source-contracts/SCREEN_SPEC.md`、`screens.json`、`../codex-terminal-productization-20261129/design-reference-layered/REFERENCE_INDEX.md`  
+独立 QA：NO_GO。复审只针对本候选真实 PTY transcript 和由其重建的截图，不以设计图冒充运行画面。
+
+## 本轮修复后表现
+
+| 参考图/屏幕 | 当前候选证据 | 已对齐 | 仍有差距 |
+|---|---|---|---|
+| `01_home_layered.png` / 健康首页 | `evidence/screenshots/terminal-final-20261202-confirmed/home-zh-80x24.png` | 短标题、真实运行状态、局部中性灰状态区、健康状态绿点、七类短导航、独立快捷键与输入区；窄屏也有首页实测。 | 状态摘要缺少参考图内部的协议/端口、用户/证书分组；菜单编号和输入栏层级弱；主内容留白较大。QA 判 NO_GO。 |
+| `03_users_language_layered.png` / 用户列表 | `users-zh-80x24.png` | 显示真实用户数和选中对象；UUID/分享 URI 隐藏；A/S/U/R 操作清楚。 | 用户项仍是简单横条，缺少独立卡片和有事实来源的启用/暂停 chip；本轮矩阵不是全 18 屏覆盖。QA 判 NO_GO。 |
+| 添加/变更确认 | `backup-confirm-before-create-en-80x24.png`；用户变更确认见 `pty-closeout02-rerun/user-preview-en-80x24.screen.log` | 风险说明、默认取消、明确继续/取消，写操作确认门禁保留。 | 本轮缺少添加用户完整实际菜单工作流的逐屏证据。 |
+| 备份结果 | `backup-created-en-80x24.png` | 成功状态块、文件数/字节、归档路径、SHA-256 和唯一返回操作；现经本地化 JSON 结构呈现。 | 归档路径/hash仍是技术细节；下一步只提示可在菜单验证，没有直接的一键验证操作；结果页的信息编组仍可进一步接近参考。 |
+| `04_port_result_layered.png` / 端口错误结果 | `port-error-en-80x24.png` | 错误状态、当前仍有效旧端口、下一步建议、单一返回；不再显示退出码或重复返回。 | 没有直接的“重试/打开诊断”动作，错误后可操作路径仍弱于参考。 |
+| 回滚结果 | `users-remove-rollback-en-80x24.png`；原始日志 `pty-closeout02-rerun/users-remove-fault-en-80x24.screen.log` | 清楚显示 `ROLLED_BACK`、目标和下一步，真实配置字节恢复并经客户端验证。 | 其他部分成功/待恢复状态未完整覆盖。 |
+| 旧候选备份结果（改前） | `backup-old-candidate-raw-result-en-80x24.png` | 用作对比：直接显示原始 `archive=... sha256=... files=...` 输出。 | 该图属于旧候选 `8dcd44be…`，不得用来描述当前候选。 |
+
+## PTY 截图说明
+
+目录 `evidence/screenshots/terminal-final-20261202-confirmed/` 中 PNG 是完整 PTY transcript 的终端网格重建，终端列行尺寸与文件名一致。它们能用于审查 ANSI 分区与换行，但不是物理终端拍照；CJK 和 RTL 字体 shaping 不能由此证明。底层 transcript 先对 UUID、测试邮箱和分享 URI 脱敏，报告注明此证据处理。
+
+## 独立 QA 结论
+
+QA 已确认备份默认取消/结构化结果、端口失败页和事务回滚状态在 `01a7553e…` 候选上符合相应局部交互要求；并撤回把旧候选改前图误当作当前备份缺陷的意见。整体仍为 NO_GO：当前首页及用户页层级未达到选定参考，18 屏逐屏覆盖未完成，RTL 真实显示、物理终端与产品负责人签收均缺失。QA 逐项复审交接记录见 `agent-handoffs.md`。
+
+## 80×24 首页分组复核
+
+[改前画面](evidence/screenshots/terminal-final-20261202-confirmed/home-zh-80x24.png) 与 [改后画面](evidence/screenshots/homegroup-zh-80x24.png) 均来自真实 Docker 内的中文 80×24 PTY。改后候选的容器内二进制 SHA-256 为 `5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31`。[改后转录](evidence/business/terminal-final-20261202-homegroup/home-targeted/home-independent-zh-80x24.pty.log) 显示服务健康与连接账户摘要分区，七类导航、快捷键与输入提示均在首屏。两次采样的用户数来自各自容器的实时状态。新版采用上下分区，和参考图的并排编组仍有差距。PNG 中个别中文标点呈方框，真实终端显示须另行核对。本项为主 Agent 目视核对，最新候选仍待独立复审。

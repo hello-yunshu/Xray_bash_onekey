@@ -227,6 +227,13 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 					continue
 				}
 			}
+			if data.Installation.State == menuDataNotInstalled {
+				// The first-run page intentionally offers only I/R/M/D. Keep the
+				// stable numeric categories for managed installations; accepting
+				// them here would route newcomers into pages that are all disabled.
+				fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
+				continue
+			}
 			if _, ok := menuActions[choice]; ok {
 				if choice == "2" && menuRoleIsRelay(data) {
 					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
@@ -305,6 +312,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
+		if selected.mode == "backup-create" {
+			menuBackupCreate(ctx, scanner, opts, displayCfg)
+			continue
+		}
 		if selected.mode == "uninstall" {
 			if args, ok := menuUninstall(ctx, scanner, opts, displayCfg); ok && ctx.Err() == nil {
 				fmt.Fprintln(opts.Out)
@@ -352,7 +363,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "public-port" {
 			menuPublicPortChange(ctx, scanner, opts, displayCfg, data)
-			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+			// The task renders its own result page and return shortcut; a second
+			// generic pause would duplicate the Back affordance and append a raw
+			// command exit code after that page.
+			menuWaitForUserResultReturn(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		args, ok := menuArgs(ctx, scanner, opts, displayCfg, selected)
@@ -1045,7 +1059,6 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		// failing validation point when the core reported one, and leave the
 		// user on a result page instead of a bare exit-code line.
 		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
-		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		return
 	}
 	var preview struct {
@@ -1089,7 +1102,6 @@ func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	code, raw = menuDispatchJSON(ctx, opts, cfg, "xray", applyArgs)
 	if code != 0 {
 		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw))
-		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
 		return
 	}
 	menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw))
@@ -1276,6 +1288,57 @@ func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd stri
 	}
 }
 
+// menuBackupCreate keeps the CLI backup implementation as the single business
+// core while presenting its typed JSON report as a product result page.
+func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.backup") {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	if ctx.Err() != nil {
+		return
+	}
+	args := []string{"create", "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	var out, errOut bytes.Buffer
+	commandOpts := opts
+	commandOpts.Out, commandOpts.Err = &out, &errOut
+	code := dispatch(ctx, commandOpts, cfg, "backup", args)
+	if code != 0 {
+		message := strings.TrimSpace(errOut.String())
+		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.backup.result.failed"), Tone: menuToneError, Card: true}}
+		if message != "" {
+			rows = append(rows, menuRow{Text: sanitizeMenuText(message), Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+		menuRenderUpdateResult(opts, cfg, "menu.action.backupCreate", rows)
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	var report struct {
+		Archive       string `json:"archive"`
+		ArchiveSHA256 string `json:"archiveSha256"`
+		Bytes         int64  `json:"bytes"`
+		Files         int    `json:"files"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+		menuRenderUpdateResult(opts, cfg, "menu.action.backupCreate", []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.backup.result.failed"), Tone: menuToneError, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.backup.result.invalidReport"), Tone: menuToneMuted, Wrap: true, Card: true},
+		})
+		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		return
+	}
+	menuRenderUpdateResult(opts, cfg, "menu.action.backupCreate", []menuRow{
+		{Text: i18n.T(cfg.lang, "menu.backup.result.created"), Tone: menuToneHealthy, Wrap: true, Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.files"), report.Files, report.Bytes), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.archive"), sanitizeMenuText(report.Archive)), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.sha256"), report.ArchiveSHA256), Tone: menuToneMuted, Wrap: true, Card: true},
+	})
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
 func menuBackupRestore(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
 	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.restore.archivePrompt"), terminalColumns(opts))
 	fmt.Fprintf(opts.Out, "%s ", menuPromptCursor(opts))
@@ -1342,11 +1405,10 @@ func renderHomeData(opts Options, cfg config, data menuDailyData) {
 // concrete recovery hint when a managed service is known to be stopped.
 func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
 	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.title"),
+		Title:          menuHomeTitle(cfg.lang, caps.Columns, "menu.title", false),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 	}
-	page.Summary = append(page.Summary, menuRow{Text: Version, Tone: menuToneMuted})
 	statusCard := []menuRow{menuStatusRow(cfg.lang, data)}
 	statusCard[0].Card = true
 	statusCard[0].Wrap = true
@@ -1387,10 +1449,24 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 			statusCard = append(statusCard, certRow)
 		}
 	}
+	var detailCard []menuRow
+	if caps.Columns >= 80 && len(statusCard) > 3 {
+		// Keep live service health visually distinct from connection and
+		// account summaries on wider terminals. Compact terminals retain one
+		// dense status card so navigation and the prompt stay visible.
+		detailCard = append(detailCard, statusCard[3:]...)
+		statusCard = statusCard[:3]
+	}
 	for i := range statusCard {
 		statusCard[i].Card = true
 	}
 	page.Summary = append(page.Summary, statusCard...)
+	if len(detailCard) > 0 {
+		for i := range detailCard {
+			detailCard[i].Card = true
+		}
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: detailCard})
+	}
 	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
 	}
@@ -1403,7 +1479,7 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 // installation, I/R/M/D actions that do not reuse the installed numeric routes.
 func renderHomeNotInstalled(opts Options, cfg config, caps menuTerminalCaps) {
 	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.home.title.new"),
+		Title:          menuHomeLabel(cfg.lang, "menu.home.title.new"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 		Summary: []menuRow{
@@ -1417,9 +1493,6 @@ func renderHomeNotInstalled(opts Options, cfg config, caps menuTerminalCaps) {
 				{Text: "M  " + i18n.T(cfg.lang, "menu.home.migrationAudit"), Tone: menuToneAction},
 				{Text: "D  " + i18n.T(cfg.lang, "menu.home.doctor"), Tone: menuToneAction},
 			}},
-			// Keep the stable numbered navigation reachable so read-only status
-			// tasks and diagnostics do not require a separate CLI call.
-			{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)},
 		},
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
@@ -1439,7 +1512,7 @@ func renderHomeLegacy(opts Options, cfg config, caps menuTerminalCaps, data menu
 		}
 	}
 	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.home.title.legacy"),
+		Title:          menuHomeLabel(cfg.lang, "menu.home.title.legacy"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 		Summary:        summary,
@@ -1456,11 +1529,10 @@ func renderHomeLegacy(opts Options, cfg config, caps menuTerminalCaps, data menu
 // marking user management as not applicable instead of hiding a whole category.
 func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
 	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.home.title.relay"),
+		Title:          menuHomeTitle(cfg.lang, caps.Columns, "menu.home.title.relay", true),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 	}
-	page.Summary = append(page.Summary, menuRow{Text: Version, Tone: menuToneMuted})
 	card := []menuRow{menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)}
 	if data.Relay.State == menuDataKnown {
 		card = append(card,
@@ -1496,6 +1568,31 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 	disabled := map[string]bool{"2": true}
 	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, disabled)})
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// menuHomeTitle keeps the product version in the title region without spending
+// a separate status row. At compact widths, use the short product name so the
+// title remains within the terminal while status and navigation stay visible.
+func menuHomeTitle(lang string, columns int, titleKey string, relay bool) string {
+	if columns <= 48 {
+		compact := "Idleleo "
+		if relay {
+			compact += "relay "
+		}
+		compact += Version
+		if displayColumns(compact) <= columns {
+			return compact
+		}
+	}
+	return menuHomeLabel(lang, titleKey) + "  " + Version
+}
+
+func menuHomeLabel(lang, titleKey string) string {
+	label := i18n.T(lang, titleKey)
+	if strings.HasPrefix(strings.TrimSpace(label), "Idleleo") {
+		return label
+	}
+	return "Idleleo / " + label
 }
 
 // menuCategoryRows renders the stable seven-category navigation. When a
@@ -1650,7 +1747,7 @@ func menuStatusRow(lang string, data menuDailyData) menuRow {
 		return menuRow{Text: label + ": " + i18n.T(lang, "menu.uninstalled"), Tone: menuToneWarning}
 	case menuDataKnown:
 		if data.Installation.Value {
-			return menuRow{Text: label + ": " + i18n.T(lang, "menu.installed"), Tone: menuToneSuccess}
+			return menuRow{Text: "● " + label + ": " + i18n.T(lang, "menu.installed"), ASCIIText: "* " + label + ": " + i18n.T(lang, "menu.installed"), Tone: menuToneHealthy}
 		}
 	case menuDataError, menuDataAmbiguous:
 		return menuRow{Text: label + ": " + i18n.T(lang, "menu.unavailable"), Tone: menuToneError}
@@ -1665,9 +1762,13 @@ func menuServiceRow(lang, labelKey string, value menuDataValue[string]) menuRow 
 		state := localizedServiceState(lang, value.Value)
 		tone := menuToneWarning
 		if strings.EqualFold(value.Value, "running") || strings.EqualFold(value.Value, "active") {
-			tone = menuToneSuccess
+			tone = menuToneHealthy
 		}
-		return menuRow{Text: label + ": " + state, Tone: tone}
+		text, ascii := label+": "+state, label+": "+state
+		if tone == menuToneHealthy {
+			text, ascii = "● "+text, "* "+ascii
+		}
+		return menuRow{Text: text, ASCIIText: ascii, Tone: tone}
 	case menuDataNotApplicable:
 		return menuRow{Text: label + ": " + i18n.T(lang, "menu.notApplicable"), Tone: menuToneMuted}
 	case menuDataError:
@@ -1943,22 +2044,25 @@ func menuSelectInbound(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.inbound.select"), i18n.T(cfg.lang, "menu.inbound.prompt"), choices)
-	line, ok := menuReadLine(ctx, scanner, opts, caps)
-	if !ok {
-		return 0, false
-	}
-	choice := strings.TrimSpace(line)
-	if choice == "0" {
-		menuRenderCancelled(opts, cfg)
-		return 0, false
-	}
-	selected, err := strconv.Atoi(choice)
-	if err != nil || selected < 1 || selected > len(candidates) {
+	title, prompt := i18n.T(cfg.lang, "menu.inbound.select"), i18n.T(cfg.lang, "menu.inbound.prompt")
+	menuRenderSelection(opts, cfg, caps, title, prompt, choices)
+	for {
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return 0, false
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "0" {
+			menuRenderCancelled(opts, cfg)
+			return 0, false
+		}
+		selected, err := strconv.Atoi(choice)
+		if err == nil && selected >= 1 && selected <= len(candidates) {
+			return candidates[selected-1].Index, true
+		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return 0, false
+		writeMenuPrompt(opts.Out, caps, prompt)
 	}
-	return candidates[selected-1].Index, true
 }
 
 func menuRenderSelection(opts Options, cfg config, caps menuTerminalCaps, title, prompt string, choices []menuRow) {
@@ -2153,15 +2257,24 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // the SNI as the dial host, so the value is a task input rather than a hidden
 // default; 0/EOF cancels without dispatching anything.
 func menuShareHost(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
-	value, ok := menuRead(ctx, scanner, opts, cfg, "menu.share.hostPrompt")
-	if !ok {
-		return "", false
-	}
-	if strings.TrimSpace(value) == "" {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	for {
+		writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.share.hostPrompt"), terminalColumns(opts))
+		writeMenuPrompt(opts.Out, caps, "")
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "", false
+		}
+		value := stripTerminalControls(strings.TrimSpace(line))
+		if value == "0" {
+			menuRenderCancelled(opts, cfg)
+			return "", false
+		}
+		if value != "" {
+			return value, true
+		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return "", false
 	}
-	return value, true
 }
 
 // menuRenderUsers is the non-interactive variant used by tests and by
@@ -2249,22 +2362,25 @@ func menuSelectUser(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.users.select"), i18n.T(cfg.lang, "menu.users.prompt"), choices)
-	line, ok := menuReadLine(ctx, scanner, opts, caps)
-	if !ok {
-		return "", false
-	}
-	choice := strings.TrimSpace(line)
-	if choice == "0" {
-		menuRenderCancelled(opts, cfg)
-		return "", false
-	}
-	index, err := strconv.Atoi(choice)
-	if err != nil || index < 1 || index > len(users) {
+	prompt := i18n.T(cfg.lang, "menu.users.prompt")
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.users.select"), prompt, choices)
+	for {
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "", false
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "0" {
+			menuRenderCancelled(opts, cfg)
+			return "", false
+		}
+		index, err := strconv.Atoi(choice)
+		if err == nil && index >= 1 && index <= len(users) {
+			return strings.TrimSpace(users[index-1].DisplayName), true
+		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return "", false
+		writeMenuPrompt(opts.Out, caps, prompt)
 	}
-	return strings.TrimSpace(users[index-1].DisplayName), true
 }
 
 func menuUserActionKey(args []string) string {
@@ -2288,15 +2404,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 	privateOpts.Err = io.Discard
 	code := dispatch(ctx, privateOpts, jsonCfg, cmd, args)
 	if code != 0 {
-		var failed struct {
-			Entry struct {
-				State string `json:"state"`
-			} `json:"entry"`
-		}
-		state := "FAILED"
-		if json.Unmarshal(raw.Bytes(), &failed) == nil && failed.Entry.State == "RECOVERY_REQUIRED" {
-			state = failed.Entry.State
-		}
+		state := menuUserMutationFailureState(raw.Bytes())
 		actionKey := menuUserActionKey(args)
 		menuRenderUserMutationResult(opts, cfg, actionKey, state, userLabel)
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
@@ -2329,6 +2437,28 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 	actionKey := menuUserActionKey(args)
 	menuRenderUserMutationResult(opts, cfg, actionKey, report.Entry.State, userLabel)
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuUserMutationFailureState(raw []byte) string {
+	var result struct {
+		State string `json:"state"`
+		Entry struct {
+			State string `json:"state"`
+		} `json:"entry"`
+	}
+	if json.Unmarshal(raw, &result) != nil {
+		return "FAILED"
+	}
+	state := result.Entry.State
+	if state == "" {
+		state = result.State
+	}
+	switch state {
+	case "ROLLED_BACK", "RECOVERY_REQUIRED":
+		return state
+	default:
+		return "FAILED"
+	}
 }
 
 func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, userLabel string) {
@@ -2434,64 +2564,51 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 		}
 		return []string{"--path", path}, true
 	case "balance":
-		fmt.Fprintf(opts.Out, "%s\n", i18n.T(cfg.lang, "menu.upstream.prompt"))
+		prompt := i18n.T(cfg.lang, "menu.upstream.prompt")
+		fmt.Fprintf(opts.Out, "%s\n", prompt)
 		for i, key := range []string{"reality", "ws", "grpc", "xhttp"} {
 			fmt.Fprintf(opts.Out, "%d  %s\n", i+1, i18n.T(cfg.lang, "menu.upstream."+key))
 		}
 		fmt.Fprintf(opts.Out, "0  %s\n", i18n.T(cfg.lang, "menu.back"))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
-		if !ok {
-			return nil, false
-		}
-		upstreams := map[string]string{"1": "reality", "2": "ws", "3": "grpc", "4": "xhttp"}
-		upstream, ok := upstreams[strings.TrimSpace(line)]
+		upstream, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{"1": "reality", "2": "ws", "3": "grpc", "4": "xhttp"})
 		if !ok {
 			return nil, false
 		}
 		return []string{"--upstream", upstream}, true
 	case "logs":
+		prompt := i18n.T(cfg.lang, "menu.logs.prompt")
 		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
-			i18n.T(cfg.lang, "menu.logs.prompt"),
+			prompt,
 			i18n.T(cfg.lang, "menu.logs.access"),
 			i18n.T(cfg.lang, "menu.logs.error"),
 			i18n.T(cfg.lang, "menu.back"))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		kind, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{"1": "access", "2": "error"})
 		if !ok {
-			return nil, false
-		}
-		kind := map[string]string{"1": "access", "2": "error"}[strings.TrimSpace(line)]
-		if kind == "" {
 			return nil, false
 		}
 		return []string{"--kind", kind}, true
 	case "logs-follow":
+		prompt := i18n.T(cfg.lang, "menu.logs.prompt")
 		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
-			i18n.T(cfg.lang, "menu.logs.prompt"),
+			prompt,
 			i18n.T(cfg.lang, "menu.logs.access"),
 			i18n.T(cfg.lang, "menu.logs.error"),
 			i18n.T(cfg.lang, "menu.back"))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		kind, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{"1": "access", "2": "error"})
 		if !ok {
-			return nil, false
-		}
-		kind := map[string]string{"1": "access", "2": "error"}[strings.TrimSpace(line)]
-		if kind == "" {
 			return nil, false
 		}
 		return []string{"--kind", kind, "--follow"}, true
 	case "guard-policy":
+		prompt := i18n.T(cfg.lang, "menu.prompt.policy")
 		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n3  %s\n0  %s\n",
-			i18n.T(cfg.lang, "menu.prompt.policy"),
+			prompt,
 			i18n.T(cfg.lang, "menu.policy.isolate"),
 			i18n.T(cfg.lang, "menu.policy.reject"),
 			i18n.T(cfg.lang, "menu.policy.decoy"),
 			i18n.T(cfg.lang, "menu.cancel"))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		policy, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{"1": "isolate", "2": "reject", "3": "decoy"})
 		if !ok {
-			return nil, false
-		}
-		policy := map[string]string{"1": "isolate", "2": "reject", "3": "decoy"}[strings.TrimSpace(line)]
-		if policy == "" {
 			return nil, false
 		}
 		if !menuConfirmText(ctx, scanner, opts, cfg, fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.prompt.policy"), i18n.T(cfg.lang, "menu.policy."+policy))) {
@@ -2548,17 +2665,14 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 		}
 		return args, true
 	case "service-start", "service-stop", "service-restart":
+		prompt := i18n.T(cfg.lang, "menu.prompt.serviceUnit")
 		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",
-			i18n.T(cfg.lang, "menu.prompt.serviceUnit"),
+			prompt,
 			i18n.T(cfg.lang, "menu.xray"),
 			i18n.T(cfg.lang, "menu.nginx"),
 			i18n.T(cfg.lang, "menu.cancel"))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+		unit, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{"1": "xray", "2": "nginx"})
 		if !ok {
-			return nil, false
-		}
-		unit := map[string]string{"1": "xray", "2": "nginx"}[strings.TrimSpace(line)]
-		if unit == "" {
 			return nil, false
 		}
 		key := "menu.confirm.serviceStart"
@@ -2626,20 +2740,50 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 	return nil, true
 }
 
-func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, mode string, inboundIndex int, selectedUser string) (string, []string, bool) {
-	read := func(prompt string) (string, bool) {
-		writeWrapped(opts.Out, i18n.T(cfg.lang, prompt)+":", terminalColumns(opts))
-		fmt.Fprintf(opts.Out, "%s ", menuPromptCursor(opts))
-		line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
+// menuReadMappedOption retries an invalid selection without leaving the
+// current task. The caller has already rendered the available choices; after
+// an invalid value we show only the contextual prompt again.
+func menuReadMappedOption(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, prompt string, choices map[string]string) (string, bool) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	for {
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
 			return "", false
 		}
-		value := strings.TrimSpace(line)
-		if value == "0" {
+		choice := strings.TrimSpace(line)
+		if choice == "0" {
 			menuRenderCancelled(opts, cfg)
 			return "", false
 		}
-		return stripTerminalControls(value), true
+		if selected, exists := choices[choice]; exists {
+			return selected, true
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		writeWrapped(opts.Out, prompt, terminalColumns(opts))
+		writeMenuPrompt(opts.Out, caps, "")
+	}
+}
+
+func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, mode string, inboundIndex int, selectedUser string) (string, []string, bool) {
+	read := func(prompt string) (string, bool) {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		for {
+			writeWrapped(opts.Out, i18n.T(cfg.lang, prompt)+":", terminalColumns(opts))
+			writeMenuPrompt(opts.Out, caps, "")
+			line, ok := menuReadLine(ctx, scanner, opts, caps)
+			if !ok {
+				return "", false
+			}
+			value := strings.TrimSpace(line)
+			if value == "0" {
+				menuRenderCancelled(opts, cfg)
+				return "", false
+			}
+			if value != "" {
+				return stripTerminalControls(value), true
+			}
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		}
 	}
 	identKey := "menu.prompt.email"
 	identFlag := "--email"

@@ -1,0 +1,140 @@
+{
+  "candidateSha256": "01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a",
+  "sourceContract": "../codex-terminal-productization-20261129/source-contracts/screens.json",
+  "matrix": {
+    "sceneCount": 7,
+    "locales": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
+    "columns": [
+      40,
+      80,
+      120
+    ],
+    "rows": [
+      24,
+      40
+    ],
+    "capturesPerScene": 36,
+    "matrixCaptures": 252,
+    "additionalCaptures": 9,
+    "totalCaptures": 261,
+    "summary": "evidence/business/terminal-final-20261202-confirmed/logs/closeout02-summary.json"
+  },
+  "screens": [
+    {
+      "id": "home-healthy",
+      "title": "健康首页 · 80×24",
+      "status": "PARTIAL",
+      "evidence": "home-zh-80x24; 真实数据、七类菜单和状态行通过，内部信息分组与参考图仍有差距。"
+    },
+    {
+      "id": "home-narrow",
+      "title": "健康首页 · 40×24",
+      "status": "PARTIAL",
+      "evidence": "home-zh-40x24 PTY；首页紧凑宽度覆盖，但全 18 屏矮屏布局没有逐屏检查。"
+    },
+    {
+      "id": "home-new",
+      "title": "首次安装",
+      "status": "OPEN",
+      "evidence": "当前候选没有最新真实首次安装首页/完整 I/R 操作捕获。"
+    },
+    {
+      "id": "home-legacy",
+      "title": "发现旧版安装",
+      "status": "OPEN",
+      "evidence": "当前候选没有最新 Bash 旧版发现与迁移操作页证据。"
+    },
+    {
+      "id": "home-fault",
+      "title": "服务异常首页",
+      "status": "PARTIAL",
+      "evidence": "systemd/Xray 故障注入与真实恢复通过；未形成完整首页故障态独立截图与逐屏检查。"
+    },
+    {
+      "id": "home-relay",
+      "title": "中转节点首页",
+      "status": "OPEN",
+      "evidence": "没有最新候选的 relay 角色真实首页/操作流程捕获。"
+    },
+    {
+      "id": "users",
+      "title": "用户管理 · 对象列表",
+      "status": "PARTIAL",
+      "evidence": "users-zh-80x24 及六语尺寸矩阵；真实用户数与对象、凭据隐藏已核验，卡片/状态标识仍不足。"
+    },
+    {
+      "id": "add-user",
+      "title": "添加用户 · 简化输入",
+      "status": "OPEN",
+      "evidence": "没有可证明添加用户全步骤的独立确认、结果 PTY 屏幕证据。"
+    },
+    {
+      "id": "remove-preview",
+      "title": "移除用户 · 默认取消",
+      "status": "PARTIAL",
+      "evidence": "用户故障删除场景触及删除目标/确认及回滚；没有完整的正常删除预览页独立逐屏验收。"
+    },
+    {
+      "id": "port-preview",
+      "title": "修改对外端口 · 变更预览",
+      "status": "PARTIAL",
+      "evidence": "Docker 真实预览/取消/提交/失败回滚通过；最新 PTY 矩阵主要捕获错误结果页，预览屏幕设计未逐屏验收。"
+    },
+    {
+      "id": "result-ok",
+      "title": "结果页 · 成功",
+      "status": "PARTIAL",
+      "evidence": "users-uuid-change-en-80x24 与备份成功页真实捕获；其他操作成功/校验状态未全覆盖。"
+    },
+    {
+      "id": "result-error",
+      "title": "结果页 · 失败已回滚",
+      "status": "PARTIAL",
+      "evidence": "users-remove-fault-en-80x24 和 port-error-en-80x24；健康回滚/端口保留已验证。"
+    },
+    {
+      "id": "result-partial",
+      "title": "结果页 · 业务未验证",
+      "status": "OPEN",
+      "evidence": "未见本轮候选部分成功状态的真实菜单流程与截图。"
+    },
+    {
+      "id": "result-cancel",
+      "title": "结果页 · 取消",
+      "status": "PARTIAL",
+      "evidence": "user-cancel 和 users-uuid-cancel PTY 真实显式取消；未覆盖所有任务步骤的 EOF/Ctrl-C/取消矩阵。"
+    },
+    {
+      "id": "maintenance",
+      "title": "维护与更新",
+      "status": "PARTIAL",
+      "evidence": "backup-ok 在维护路径真实导航/确认/结果；更新、迁移、修复等维护全流程未覆盖。"
+    },
+    {
+      "id": "language",
+      "title": "六语语言选择",
+      "status": "PARTIAL",
+      "evidence": "language 六语 × 尺寸 PTY 捕获；RTL shaping 和物理字体/阅读顺序未验证。"
+    },
+    {
+      "id": "home-en",
+      "title": "English · 80×24",
+      "status": "PARTIAL",
+      "evidence": "home-en 6语言矩阵之一；真实安装态英文首页。"
+    },
+    {
+      "id": "home-ascii",
+      "title": "ASCII 降级 · 40×24",
+      "status": "OPEN",
+      "evidence": "当前候选没有与该契约屏 ID 对应的最新 ASCII 模式捕获。"
+    }
+  ],
+  "overall": "NO_GO"
+}

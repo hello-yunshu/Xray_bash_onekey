@@ -4495,6 +4495,482 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "0aa93ab31c588b047e0dd368af0226fab3d1518e0775ea564f1b22a67370e30a"
+    },
+    "cli.component.update.errorSummary": {
+      "source": "The %s component operation did not complete. Details: %s",
+      "context": "Localized summary for a failed update operation; the second value preserves the raw diagnostic.",
+      "translations": {
+        "en": "The %s component operation did not complete. Details: %s",
+        "zh": "%s 组件操作未完成。详情：%s",
+        "fr": "L’opération sur le composant %s n’a pas abouti. Détails : %s",
+        "fa": "عملیات مؤلفهٔ %s کامل نشد. جزئیات: %s",
+        "ru": "Операция с компонентом %s не завершена. Подробности: %s",
+        "ko": "%s 구성 요소 작업을 완료하지 못했습니다. 자세한 내용: %s"
+      },
+      "sourceHash": "ed7014a369c446188daf0fa8923e1755d8dc4af7a85142f0c3eb0642cf7b1794",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.component.update.manifestRequired": {
+      "source": "--manifest <path|http(s) URL> is required.",
+      "context": "Usage error when an update manifest is omitted.",
+      "translations": {
+        "en": "--manifest <path|http(s) URL> is required.",
+        "zh": "必须提供 --manifest <path|http(s) URL>。",
+        "fr": "--manifest <path|http(s) URL> est obligatoire.",
+        "fa": "ارائهٔ --manifest <path|http(s) URL> الزامی است.",
+        "ru": "Необходимо указать --manifest <path|http(s) URL>.",
+        "ko": "--manifest <path|http(s) URL>을 지정해야 합니다."
+      },
+      "sourceHash": "fbfe90e01f30cd1376d21e5771b86ee0e8ff9554346a245b331ce2426a9b4efc",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.component.update.preflightRequired": {
+      "source": "Choose a supported component and provide a manifest.",
+      "context": "Usage error when update preflight arguments are missing.",
+      "translations": {
+        "en": "Choose a supported component and provide a manifest.",
+        "zh": "请选择受支持的组件并提供清单文件。",
+        "fr": "Choisissez un composant pris en charge et fournissez un manifeste.",
+        "fa": "یک مؤلفهٔ پشتیبانی‌شده انتخاب کنید و یک manifest ارائه دهید.",
+        "ru": "Выберите поддерживаемый компонент и укажите манифест.",
+        "ko": "지원되는 구성 요소를 선택하고 매니페스트를 제공하세요."
+      },
+      "sourceHash": "d10396e8ea15a291ef6187ceb2ae2882a8fe09f37e6aff2279a9f5d65162da93",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.cancelled": {
+      "source": "Cancelled. Nothing was changed.",
+      "context": "Result after an operator declines an Xray edit.",
+      "translations": {
+        "en": "Cancelled. Nothing was changed.",
+        "zh": "已取消，未执行更改。",
+        "fr": "Opération annulée. Aucune modification effectuée.",
+        "fa": "لغو شد. هیچ تغییری انجام نشد.",
+        "ru": "Отменено. Изменения не внесены.",
+        "ko": "취소했습니다. 변경 사항은 적용되지 않았습니다."
+      },
+      "sourceHash": "26cb561802db4b0ef5c416f9ab865db562bf713862cbbf08c742b10b0f0778ab",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.disconnectPrompt": {
+      "source": "This edit changes %s and will drop live client sessions.",
+      "context": "Interactive impact prompt before disconnecting clients.",
+      "translations": {
+        "en": "This edit changes %s and will drop live client sessions.",
+        "zh": "此更改会修改 %s，并断开正在连接的客户端。",
+        "fr": "Cette modification change %s et déconnectera les clients actuellement connectés.",
+        "fa": "این تغییر %s را تغییر می‌دهد و کلاینت‌های متصل را قطع می‌کند.",
+        "ru": "Изменение затронет %s и отключит подключенных клиентов.",
+        "ko": "이 변경은 %s을(를) 수정하고 현재 연결된 클라이언트의 연결을 끊습니다."
+      },
+      "sourceHash": "0eeb11b861ac3dab1e3dcf5b9216b02f62bf22e12cde67655adf2e5786c3899e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.disconnectRequired": {
+      "source": "This edit changes %s and drops live connections. Re-run with --yes to confirm.",
+      "context": "Non-interactive confirmation requirement; %s is the changed field list.",
+      "translations": {
+        "en": "This edit changes %s and drops live connections. Re-run with --yes to confirm.",
+        "zh": "此更改会修改 %s 并断开现有连接。请使用 --yes 重新运行以确认。",
+        "fr": "Cette modification change %s et interrompt les connexions actives. Relancez avec --yes pour confirmer.",
+        "fa": "این تغییر %s را تغییر می‌دهد و اتصال‌های فعال را قطع می‌کند. برای تأیید، فرمان را با --yes دوباره اجرا کنید.",
+        "ru": "Изменение затронет %s и разорвет активные соединения. Для подтверждения повторите команду с --yes.",
+        "ko": "이 변경은 %s을(를) 수정하고 활성 연결을 끊습니다. 확인하려면 --yes를 사용해 다시 실행하세요."
+      },
+      "sourceHash": "cc6b5b160dff2e54c84b9ee1fe20e2ec6bd0ee833959f3b826c752d02862c1e6",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.dryRunNoWrite": {
+      "source": "Dry run complete. No files were changed.",
+      "context": "Result note for a read-only Xray edit preview.",
+      "translations": {
+        "en": "Dry run complete. No files were changed.",
+        "zh": "预览完成，未更改任何文件。",
+        "fr": "Aperçu terminé. Aucun fichier n’a été modifié.",
+        "fa": "پیش‌نمایش پایان یافت. هیچ فایلی تغییر نکرد.",
+        "ru": "Предпросмотр завершен. Файлы не изменялись.",
+        "ko": "미리보기가 완료되었습니다. 파일은 변경되지 않았습니다."
+      },
+      "sourceHash": "d1425d31f470d2c0f4e64569b43d8002003a7c9e806eb6f273d1258df30d95ff",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.noChanges": {
+      "source": "No changes: the requested values already match the running config.",
+      "context": "Summary shown when an Xray configuration edit is an exact no-op.",
+      "translations": {
+        "en": "No changes: the requested values already match the running config.",
+        "zh": "未发生更改：请求的值与当前运行配置一致。",
+        "fr": "Aucune modification : les valeurs demandées correspondent déjà à la configuration active.",
+        "fa": "تغییری انجام نشد: مقادیر درخواستی با پیکربندی در حال اجرا یکسان هستند.",
+        "ru": "Изменений нет: запрошенные значения уже совпадают с текущей рабочей конфигурацией.",
+        "ko": "변경 사항이 없습니다. 요청한 값이 현재 실행 중인 설정과 이미 일치합니다."
+      },
+      "sourceHash": "05fa2dec80849c0a9dabc6cfd55773a265d9c798ee9e07a63624b7ade1da5442",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.nothingToEdit": {
+      "source": "Nothing to edit. Pass at least one supported edit option; --host only changes how share links are displayed.",
+      "context": "Validation message when no edit option was supplied.",
+      "translations": {
+        "en": "Nothing to edit. Pass at least one supported edit option; --host only changes how share links are displayed.",
+        "zh": "没有要编辑的内容。请至少提供一个支持的编辑选项；--host 仅影响分享链接的显示方式。",
+        "fr": "Aucune modification à effectuer. Indiquez au moins une option de modification prise en charge ; --host ne change que l’affichage des liens de partage.",
+        "fa": "موردی برای ویرایش نیست. دست‌کم یک گزینهٔ ویرایش پشتیبانی‌شده وارد کنید؛ --host فقط نحوهٔ نمایش پیوندهای اشتراک‌گذاری را تغییر می‌دهد.",
+        "ru": "Нет параметров для изменения. Укажите хотя бы один поддерживаемый параметр; --host меняет только отображение ссылок общего доступа.",
+        "ko": "수정할 항목이 없습니다. 지원되는 수정 옵션을 하나 이상 지정하세요. --host는 공유 링크 표시 방식만 변경합니다."
+      },
+      "sourceHash": "4cb552793be35f6b87a6cdb36a2ace4a0c2c8f67a7ce1bf4bb310b86e204732d",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.oldShare": {
+      "source": "Old share link (stops working after rotation): %s",
+      "context": "Warning shown before Reality private-key rotation; %s is the existing share URI.",
+      "translations": {
+        "en": "Old share link (stops working after rotation): %s",
+        "zh": "旧分享链接（轮换后将失效）：%s",
+        "fr": "Ancien lien de partage (invalide après la rotation) : %s",
+        "fa": "پیوند اشتراک‌گذاری قدیمی (پس از چرخش نامعتبر می‌شود): %s",
+        "ru": "Старая ссылка общего доступа (перестанет работать после смены ключа): %s",
+        "ko": "기존 공유 링크(키를 교체하면 사용할 수 없음): %s"
+      },
+      "sourceHash": "13c593532660f50d3aeae6e71845440b364685f932beac2be9493ac65bc97fef",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.portRange": {
+      "source": "%s must be an integer between 1 and 65535.",
+      "context": "Validation message for a port flag; %s is the flag.",
+      "translations": {
+        "en": "%s must be an integer between 1 and 65535.",
+        "zh": "%s 必须是 1 到 65535 之间的整数。",
+        "fr": "%s doit être un entier compris entre 1 et 65535.",
+        "fa": "%s باید عددی صحیح بین ۱ و ۶۵۵۳۵ باشد.",
+        "ru": "%s должно быть целым числом от 1 до 65535.",
+        "ko": "%s은(는) 1~65535 사이의 정수여야 합니다."
+      },
+      "sourceHash": "848589cee4e3d0183c0fd0296934386868b49b478c7e679cca3a5e9653ffc21a",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayConfirmPrompt": {
+      "source": "This relay edit changes %s:%d and will restart the front.",
+      "context": "Interactive impact prompt; %s is target and %d is listen port.",
+      "translations": {
+        "en": "This relay edit changes %s:%d and will restart the front.",
+        "zh": "此中继更改将把 %s:%d 设为新配置，并重启前端服务。",
+        "fr": "Cette modification du relais définit %s:%d et redémarre le frontal.",
+        "fa": "این تغییر رله، %s:%d را تنظیم می‌کند و سرویس جلویی را راه‌اندازی مجدد می‌کند.",
+        "ru": "Изменение ретранслятора установит %s:%d и перезапустит фронтенд.",
+        "ko": "이 릴레이 변경은 %s:%d을(를) 설정하고 프런트 서비스를 재시작합니다."
+      },
+      "sourceHash": "9c30707d28ea409a5f2ce3254249645080264434ad2f40b21765ff469618fcfc",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayConfirmRequired": {
+      "source": "Changing the relay target or listen port restarts the front. Re-run with --yes to confirm.",
+      "context": "Non-interactive confirmation requirement for relay edits.",
+      "translations": {
+        "en": "Changing the relay target or listen port restarts the front. Re-run with --yes to confirm.",
+        "zh": "更改中继目标或监听端口会重启前端服务。请使用 --yes 重新运行以确认。",
+        "fr": "Modifier la cible du relais ou son port d’écoute redémarre le frontal. Relancez avec --yes pour confirmer.",
+        "fa": "تغییر مقصد رله یا درگاه شنود، سرویس جلویی را راه‌اندازی مجدد می‌کند. برای تأیید با --yes دوباره اجرا کنید.",
+        "ru": "Изменение цели ретранслятора или порта прослушивания перезапустит фронтенд. Для подтверждения повторите команду с --yes.",
+        "ko": "릴레이 대상이나 수신 포트를 변경하면 프런트 서비스가 재시작됩니다. 확인하려면 --yes를 사용해 다시 실행하세요."
+      },
+      "sourceHash": "a1d8cea5c1e27ddf9888aaec380c3618fd7f45d8b30cd0d0337da6481a48948e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayNeedsTargetOrPort": {
+      "source": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+      "context": "Validation message when relay edit has no target or listen port.",
+      "translations": {
+        "en": "Relay edit requires --relay-target, --relay-listen-port, or both.",
+        "zh": "中继编辑需要 --relay-target、--relay-listen-port，或两者都提供。",
+        "fr": "La modification du relais nécessite --relay-target, --relay-listen-port, ou les deux.",
+        "fa": "برای ویرایش رله، --relay-target یا --relay-listen-port یا هر دو لازم است.",
+        "ru": "Для изменения ретранслятора требуется --relay-target, --relay-listen-port или оба параметра.",
+        "ko": "릴레이를 수정하려면 --relay-target, --relay-listen-port 또는 두 옵션이 모두 필요합니다."
+      },
+      "sourceHash": "d5e5bac4ab59cc924a91603de393299f940cb973837c31f2cd95904aa84d15aa",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayNoChanges": {
+      "source": "No changes: the relay already forwards to this target.",
+      "context": "Summary shown when a relay edit is an exact no-op.",
+      "translations": {
+        "en": "No changes: the relay already forwards to this target.",
+        "zh": "未发生更改：中继已转发到此目标。",
+        "fr": "Aucune modification : le relais transmet déjà vers cette cible.",
+        "fa": "تغییری انجام نشد: رله از قبل به همین مقصد هدایت می‌کند.",
+        "ru": "Изменений нет: ретранслятор уже передает данные на эту цель.",
+        "ko": "변경 사항이 없습니다. 릴레이가 이미 이 대상으로 전달하고 있습니다."
+      },
+      "sourceHash": "5d6dbe6bdd459097cc08d1fac883f2cd51da95dec1729f2490ba4cb328e85159",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayPortRange": {
+      "source": "--relay-listen-port must be an integer between 1 and 65535.",
+      "context": "Validation message for relay listen port.",
+      "translations": {
+        "en": "--relay-listen-port must be an integer between 1 and 65535.",
+        "zh": "--relay-listen-port 必须是 1 到 65535 之间的整数。",
+        "fr": "--relay-listen-port doit être un entier compris entre 1 et 65535.",
+        "fa": "--relay-listen-port باید عددی صحیح بین ۱ و ۶۵۵۳۵ باشد.",
+        "ru": "--relay-listen-port должно быть целым числом от 1 до 65535.",
+        "ko": "--relay-listen-port는 1~65535 사이의 정수여야 합니다."
+      },
+      "sourceHash": "8ca59520e752456b0110490cae98c8d6ffd04985d5ec2c318eae57a9bb56e889",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayPreview": {
+      "source": "Relay preview: %s -> %s",
+      "context": "Read-only relay preview; values are listen endpoint and target.",
+      "translations": {
+        "en": "Relay preview: %s -> %s",
+        "zh": "中继预览：%s -> %s",
+        "fr": "Aperçu du relais : %s -> %s",
+        "fa": "پیش‌نمایش رله: %s -> %s",
+        "ru": "Предпросмотр ретрансляции: %s -> %s",
+        "ko": "릴레이 미리보기: %s -> %s"
+      },
+      "sourceHash": "ef22d7419b4275cea1c54171fb1e01cdf6266dbd9367e1adb3215f99eb9ff59e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayRestartDeferred": {
+      "source": "Relay restart was deferred (--no-restart).",
+      "context": "Result note when relay restart was explicitly deferred.",
+      "translations": {
+        "en": "Relay restart was deferred (--no-restart).",
+        "zh": "已按要求延后重启中继（--no-restart）。",
+        "fr": "Le redémarrage du relais a été différé (--no-restart).",
+        "fa": "راه‌اندازی مجدد رله به تعویق افتاد (--no-restart).",
+        "ru": "Перезапуск ретранслятора отложен (--no-restart).",
+        "ko": "릴레이 재시작을 연기했습니다(--no-restart)."
+      },
+      "sourceHash": "3e5d1f68be8973868681a7a7c037a6923b65fcb74a97696faa6139febb65b94e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.relayResult": {
+      "source": "Relay updated: %s -> %s",
+      "context": "Summary after a successful relay edit.",
+      "translations": {
+        "en": "Relay updated: %s -> %s",
+        "zh": "中继已更新：%s -> %s",
+        "fr": "Relais mis à jour : %s -> %s",
+        "fa": "رله به‌روزرسانی شد: %s -> %s",
+        "ru": "Ретранслятор обновлен: %s -> %s",
+        "ko": "릴레이가 업데이트되었습니다: %s -> %s"
+      },
+      "sourceHash": "89c01e1b3f294cdca0877960ad5bfc784bd6290b3bb0f45269e77ae83ac61f0e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.rewriteInstead": {
+      "source": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+      "context": "Explanation shown when a rewrite option is rejected for config editing.",
+      "translations": {
+        "en": "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+        "zh": "xray config edit 会就地修补配置；如需完整重写，请使用“idleleo xray install --rewrite-config”。",
+        "fr": "xray config edit modifie la configuration sur place ; pour une réécriture complète, utilisez « idleleo xray install --rewrite-config ».",
+        "fa": "xray config edit پیکربندی را درجا اصلاح می‌کند؛ برای بازنویسی کامل از «idleleo xray install --rewrite-config» استفاده کنید.",
+        "ru": "xray config edit изменяет конфигурацию на месте; для полной перезаписи используйте «idleleo xray install --rewrite-config».",
+        "ko": "xray config edit은 설정을 제자리에서 수정합니다. 전체 재작성에는 “idleleo xray install --rewrite-config”을 사용하세요."
+      },
+      "sourceHash": "968df30791e7ad41788e250bc3c71653537f0ae5f6c9dacc172674c98fed393d",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.rotateImpact": {
+      "source": "Rotating the Reality private key disconnects every client until it switches to the new link. The old link cannot be kept alive.",
+      "context": "Impact warning shown before rotating a Reality private key.",
+      "translations": {
+        "en": "Rotating the Reality private key disconnects every client until it switches to the new link. The old link cannot be kept alive.",
+        "zh": "轮换 Reality 私钥会断开所有客户端，直到客户端切换到新链接。旧链接无法继续使用。",
+        "fr": "La rotation de la clé privée Reality déconnecte tous les clients jusqu’à leur passage au nouveau lien. L’ancien lien ne peut pas rester actif.",
+        "fa": "با چرخاندن کلید خصوصی Reality، همهٔ کلاینت‌ها تا زمان استفاده از پیوند جدید قطع می‌شوند. پیوند قبلی قابل حفظ نیست.",
+        "ru": "Смена закрытого ключа Reality отключит все клиенты, пока они не перейдут на новую ссылку. Старую ссылку сохранить нельзя.",
+        "ko": "Reality 개인 키를 교체하면 모든 클라이언트가 새 링크로 전환할 때까지 연결이 끊깁니다. 기존 링크는 유지할 수 없습니다."
+      },
+      "sourceHash": "0c114f1dcc7b66deea0da7b13f6d74e7eb1985f0c506d912e449b601539895d9",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.rotatePrompt": {
+      "source": "Type %q to confirm: ",
+      "context": "Typed confirmation prompt for a Reality private-key rotation.",
+      "translations": {
+        "en": "Type %q to confirm: ",
+        "zh": "请输入 %q 以确认：",
+        "fr": "Saisissez %q pour confirmer :",
+        "fa": "برای تأیید، %q را وارد کنید:",
+        "ru": "Введите %q для подтверждения:",
+        "ko": "확인하려면 %q을(를) 입력하세요:"
+      },
+      "sourceHash": "b0c8c5826b89f1775f81149491a5d2fec65c6dc4e4b90b21b3b2bd866d26fd5e",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.rotateRequired": {
+      "source": "Private-key rotation requires the exact confirmation phrase %q. Use --confirm-reality-rotation in non-interactive mode; --yes is not sufficient.",
+      "context": "Usage explanation when Reality key-rotation confirmation is missing.",
+      "translations": {
+        "en": "Private-key rotation requires the exact confirmation phrase %q. Use --confirm-reality-rotation in non-interactive mode; --yes is not sufficient.",
+        "zh": "轮换私钥必须输入完全一致的确认短语 %q。非交互模式请使用 --confirm-reality-rotation；仅使用 --yes 不足以确认。",
+        "fr": "La rotation de la clé privée exige la phrase exacte %q. En mode non interactif, utilisez --confirm-reality-rotation ; --yes seul ne suffit pas.",
+        "fa": "چرخاندن کلید خصوصی به عبارت تأیید دقیق %q نیاز دارد. در حالت غیرتعاملی از --confirm-reality-rotation استفاده کنید؛ --yes به‌تنهایی کافی نیست.",
+        "ru": "Для смены закрытого ключа требуется точная фраза %q. В неинтерактивном режиме используйте --confirm-reality-rotation; одного --yes недостаточно.",
+        "ko": "개인 키 교체에는 정확히 %q라는 확인 문구가 필요합니다. 비대화형 모드에서는 --confirm-reality-rotation을 사용하세요. --yes만으로는 확인할 수 없습니다."
+      },
+      "sourceHash": "d63142b6c7917522bbbe0dbda8bad2fb8ca9b206950412e6c34574f4780cfbc9",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.scheduleUpdated": {
+      "source": "Certificate renewal schedule target updated (%s).",
+      "context": "Result note after the certificate renewal schedule target is updated.",
+      "translations": {
+        "en": "Certificate renewal schedule target updated (%s).",
+        "zh": "证书续期计划目标已更新（%s）。",
+        "fr": "La cible du calendrier de renouvellement du certificat a été mise à jour (%s).",
+        "fa": "مقصد زمان‌بندی تمدید گواهی به‌روزرسانی شد (%s).",
+        "ru": "Цель расписания продления сертификата обновлена (%s).",
+        "ko": "인증서 갱신 예약 대상이 업데이트되었습니다(%s)."
+      },
+      "sourceHash": "c11df162588969e7e6a4750e5956aa432040c06a82aac20c79b48e9662e3c444",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.continuePrompt": {
+      "source": "Continue? [y/N]: ",
+      "context": "Default-no confirmation prompt for configuration and relay edits.",
+      "translations": {
+        "en": "Continue? [y/N]: ",
+        "zh": "继续吗？[y/N]：",
+        "fr": "Continuer ? [y/N] :",
+        "fa": "ادامه می‌دهید؟ [y/N]:",
+        "ru": "Продолжить? [y/N]:",
+        "ko": "계속할까요? [y/N]:"
+      },
+      "sourceHash": "c9534fa6a852014a7004f87a25a1b0323299a0b7b84a9fc698c13799a7bbe7bb",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.component.update.applied": {
+      "source": "%s component files were updated. Runtime activation status is reported below.",
+      "context": "Human summary preceding stable machine-readable update report fields.",
+      "translations": {
+        "en": "%s component files were updated. Runtime activation status is reported below.",
+        "zh": "%s 组件文件已更新。运行时是否已启用见下方状态。",
+        "fr": "Les fichiers du composant %s ont été mis à jour. L’état d’activation est indiqué ci-dessous.",
+        "fa": "فایل‌های مؤلفهٔ %s به‌روزرسانی شدند. وضعیت فعال‌سازی در زمان اجرا در ادامه آمده است.",
+        "ru": "Файлы компонента %s обновлены. Состояние его активации указано ниже.",
+        "ko": "%s 구성 요소 파일이 업데이트되었습니다. 런타임 활성화 상태는 아래에 표시됩니다."
+      },
+      "sourceHash": "dedc405d30bcadcd76d1bc41bda1fabecaa18addfaa6411ba61d5a2a4acf19b4",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.component.update.preflightSummary": {
+      "source": "%s update preflight completed. Technical details follow.",
+      "context": "Human summary preceding stable machine-readable preflight report fields.",
+      "translations": {
+        "en": "%s update preflight completed. Technical details follow.",
+        "zh": "%s 更新预检已完成。技术详情如下。",
+        "fr": "La pré-vérification de la mise à jour de %s est terminée. Détails techniques ci-dessous.",
+        "fa": "پیش‌بررسی به‌روزرسانی %s انجام شد. جزئیات فنی در ادامه آمده است.",
+        "ru": "Предварительная проверка обновления %s завершена. Технические сведения приведены ниже.",
+        "ko": "%s 업데이트 사전 검사가 완료되었습니다. 기술 세부 정보는 다음과 같습니다."
+      },
+      "sourceHash": "25c6f3cbf8b26ed7f6ef0d67848d7a7b419ef4929edcbde6687675b2ef069df2",
+      "reviewStatus": "unreviewed"
+    },
+    "cli.xray.edit.rollbackProbe": {
+      "source": "Rollback verification: %s",
+      "context": "Technical verification diagnostic for the recovery probe after rollback.",
+      "translations": {
+        "en": "Rollback verification: %s",
+        "zh": "回滚验证：%s",
+        "fr": "Vérification du retour arrière : %s",
+        "fa": "راستی‌آزمایی بازگردانی: %s",
+        "ru": "Проверка отката: %s",
+        "ko": "롤백 확인: %s"
+      },
+      "sourceHash": "f95c882a066d71db48c06af65e8b0389d00dfb133635c3e866ebd97d76f39032",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.created": {
+      "source": "Backup created. Verification is available from this menu.",
+      "context": "Go CLI menu: backup creation success summary",
+      "translations": {
+        "en": "Backup created. Verification is available from this menu.",
+        "zh": "备份已创建。可在当前菜单中校验备份。",
+        "fr": "Sauvegarde créée. Vous pouvez la vérifier dans ce menu.",
+        "fa": "نسخهٔ پشتیبان ایجاد شد. می‌توانید آن را از همین منو بررسی کنید.",
+        "ru": "Резервная копия создана. Проверить её можно в этом меню.",
+        "ko": "백업을 만들었습니다. 이 메뉴에서 백업을 확인할 수 있습니다."
+      },
+      "sourceHash": "ca63f64364e48e6563eee76b3eb4b5ee3c64f60a0a567e4c7a7d2c15f283da20",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.failed": {
+      "source": "Backup could not be created.",
+      "context": "Go CLI menu: backup creation failure heading",
+      "translations": {
+        "en": "Backup could not be created.",
+        "zh": "无法创建备份。",
+        "fr": "La sauvegarde n’a pas pu être créée.",
+        "fa": "ایجاد نسخهٔ پشتیبان انجام نشد.",
+        "ru": "Не удалось создать резервную копию.",
+        "ko": "백업을 만들지 못했습니다."
+      },
+      "sourceHash": "8b3b5a2311b9fed59f3fcfca404b833614026cdaa232a1cea0ff84a25320787d",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.invalidReport": {
+      "source": "The backup result could not be displayed. Check the maintenance logs before retrying.",
+      "context": "Go CLI menu: backup result JSON could not be parsed after creation",
+      "translations": {
+        "en": "The backup result could not be displayed. Check the maintenance logs before retrying.",
+        "zh": "备份结果无法显示。重试前请先检查维护日志。",
+        "fr": "Le résultat de la sauvegarde ne peut pas être affiché. Consultez les journaux de maintenance avant de réessayer.",
+        "fa": "نمایش نتیجهٔ پشتیبان‌گیری ممکن نشد. پیش از تلاش دوباره، گزارش‌های نگهداری را بررسی کنید.",
+        "ru": "Не удалось отобразить результат резервного копирования. Перед повторной попыткой проверьте журнал обслуживания.",
+        "ko": "백업 결과를 표시할 수 없습니다. 다시 시도하기 전에 유지 관리 로그를 확인하세요."
+      },
+      "sourceHash": "4eb6752fe6e3993a43038b33134cfd17ad469353d2c3d89a145bf3119200380b",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.files": {
+      "source": "%d files · %d bytes",
+      "context": "Go CLI menu: backup report file count and size",
+      "translations": {
+        "en": "%d files · %d bytes",
+        "zh": "%d 个文件 · %d 字节",
+        "fr": "%d fichiers · %d octets",
+        "fa": "%d فایل · %d بایت",
+        "ru": "Файлов: %d · Размер: %d байт",
+        "ko": "파일 %d개 · %d바이트"
+      },
+      "sourceHash": "23efa88f1323d63dba114a9984d8b36e57aa52b9654d11163c2b877a08716c55",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.archive": {
+      "source": "Archive: %s",
+      "context": "Go CLI menu: backup archive path required for later verification or restore",
+      "translations": {
+        "en": "Archive: %s",
+        "zh": "备份文件：%s",
+        "fr": "Archive : %s",
+        "fa": "پروندهٔ پشتیبان: %s",
+        "ru": "Архив: %s",
+        "ko": "백업 파일: %s"
+      },
+      "sourceHash": "7b139331d9f6bafac2015540c7a55d318090662a5c1c2891f983daa7f7a14a0b",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.backup.result.sha256": {
+      "source": "SHA-256: %s",
+      "context": "Go CLI menu: backup archive integrity digest",
+      "translations": {
+        "en": "SHA-256: %s",
+        "zh": "SHA-256：%s",
+        "fr": "SHA-256 : %s",
+        "fa": "SHA-256: %s",
+        "ru": "SHA-256: %s",
+        "ko": "SHA-256: %s"
+      },
+      "sourceHash": "dbe0d98ac8e622055378f1a531a0b43597622939551daea8d4f92e0a6814fe0c",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

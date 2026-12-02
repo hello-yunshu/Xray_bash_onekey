@@ -96,7 +96,7 @@ func TestMenuCertificateStatusLocalizesExpiredAndMissingStates(t *testing.T) {
 
 func menuCertificateStatusFixture(t *testing.T, notAfter time.Time) string {
 	t.Helper()
-	root := t.TempDir()
+	root := menuInstalledTestRoot(t)
 	write := func(relative string, body []byte, mode os.FileMode) {
 		t.Helper()
 		path := filepath.Join(root, relative)

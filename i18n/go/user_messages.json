@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "locales": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "sources": [
+    "internal/cli/backup.go",
+    "internal/cli/balance.go",
+    "internal/cli/bridge.go",
+    "internal/cli/cert.go",
+    "internal/cli/cli.go",
+    "internal/cli/componentupdate.go",
+    "internal/cli/container.go",
+    "internal/cli/doctor.go",
+    "internal/cli/fail2ban.go",
+    "internal/cli/flags.go",
+    "internal/cli/guard.go",
+    "internal/cli/language.go",
+    "internal/cli/menu.go",
+    "internal/cli/menu_daily_data.go",
+    "internal/cli/menu_terminal.go",
+    "internal/cli/metadata.go",
+    "internal/cli/net.go",
+    "internal/cli/nginxtls.go",
+    "internal/cli/ops.go",
+    "internal/cli/repair.go",
+    "internal/cli/rill.go",
+    "internal/cli/schedule.go",
+    "internal/cli/service.go",
+    "internal/cli/speedtest.go",
+    "internal/cli/stats.go",
+    "internal/cli/tcp.go",
+    "internal/cli/update.go",
+    "internal/cli/xray.go",
+    "internal/cli/xrayblock.go",
+    "internal/cli/xrayedit.go",
+    "internal/cli/xraylogs.go"
+  ],
+  "rawOutputAllowlist": [
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "short-id=%q share: %s\n",
+      "kind": "machine",
+      "reason": "Structured identifier and share-URI output retained as a stable technical report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "nginx verified=%t\n",
+      "kind": "machine",
+      "reason": "Boolean front-health diagnostic retained in the CLI report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "backup: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw backup directory path; machine/diagnostic detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "mode=%s transport=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-oriented configuration fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "changed=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-oriented list of changed configuration fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "diff=%s\n",
+      "kind": "machine",
+      "reason": "Raw configuration diff; diagnostic detail may contain operator configuration."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "config: %s sha256=%s -> %s\n",
+      "kind": "machine",
+      "reason": "Raw config path and hashes; technical audit detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "origin: %s ok\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw origin probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "short-ids=%s\n",
+      "kind": "machine",
+      "reason": "Raw Reality short-ID values; technical credential detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "link-preferences: fp=%s spx=%s (share link only; server config unchanged)\n",
+      "kind": "machine",
+      "reason": "Raw share-link preferences and their scope, retained as technical detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "reality-probe: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw Reality client probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "failurePoint=%s\n",
+      "kind": "machine",
+      "reason": "Stable transaction failure-point field."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "upstream: sha256=%s unchanged=%t\n",
+      "kind": "machine",
+      "reason": "Raw upstream digest and integrity result."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls: domain=%s cert=%s key=%s\n",
+      "kind": "machine",
+      "reason": "Raw TLS names and filesystem paths; technical detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "cert: notAfter=%s sans=%s\n",
+      "kind": "machine",
+      "reason": "Raw certificate validity metadata."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls-probe: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw TLS probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls-probe: %s sni=%s version=%s systemTrusted=%t\n",
+      "kind": "machine",
+      "reason": "Raw TLS handshake diagnostic fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "nginx: updated verified=%t\n",
+      "kind": "machine",
+      "reason": "Raw front update verification field."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "share: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw share URI explicitly requested by the edit report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Raw implementation warning; preserved as diagnostic detail."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "component=%s action=%s %s -> %s\n",
+      "kind": "machine",
+      "reason": "Stable key/value update record retained for scripts and audit inspection."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "sha256=%s size=%d verified=%t health=%t restarted=%t rolledBack=%t\n",
+      "kind": "machine",
+      "reason": "Stable digest, health, restart, and rollback fields."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "backup=%s\n",
+      "kind": "machine",
+      "reason": "Raw backup path; technical diagnostic detail."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Raw implementation warning; preserved as diagnostic detail."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "component=%s action=%s %s -> %s compatible=%t readiness=%s\n",
+      "kind": "machine",
+      "reason": "Stable key/value preflight record retained for scripts and audit inspection."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "sha256=%s size=%d verified=%t\n",
+      "kind": "machine",
+      "reason": "Stable candidate digest and verification fields."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "%-15s %-9s %s\n",
+      "kind": "machine",
+      "reason": "Raw preflight level, status, and detail columns."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "config: %s sha256=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw config path and new hash retained as technical audit detail."
+    }
+  ]
+}

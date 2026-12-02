@@ -10,6 +10,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
@@ -34,13 +35,13 @@ func xrayConfig(ctx context.Context, opts Options, cfg config, args []string) in
 func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string) int {
 	if hasFlag(args, "--rewrite-config") {
 		return fail(opts, cfg, &change.UsageError{
-			Msg: "xray config edit patches in place; use 'idleleo xray install --rewrite-config' for a full rewrite",
+			Msg: i18n.T(cfg.lang, "cli.xray.edit.rewriteInstead"),
 		})
 	}
 	if flagValue(args, "--relay-target") != "" || flagValue(args, "--relay-listen-port") != "" {
 		return xrayConfigEditRelay(ctx, opts, cfg, args)
 	}
-	req, err := editRequestFromFlags(args)
+	req, err := editRequestFromFlags(args, cfg.lang)
 	if err != nil {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}
@@ -73,7 +74,7 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		if cfg.json {
 			return writeJSON(opts, preview)
 		}
-		fmt.Fprintln(opts.Out, "no changes: the requested values already match the runtime config")
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.noChanges"))
 		return 0
 	}
 	if !dryRun && req.RotatePrivateKey {
@@ -85,12 +86,12 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 			notice = opts.Err
 		}
 		if preview.OldShareURI != "" {
-			fmt.Fprintf(notice, "old share (stops working after rotation): %s\n", preview.OldShareURI)
+			fmt.Fprintf(notice, i18n.T(cfg.lang, "cli.xray.edit.oldShare"), preview.OldShareURI)
 		}
-		fmt.Fprintln(notice, "rotating the Reality private key disconnects every client until it switches to the new link; the old link cannot be kept alive.")
+		fmt.Fprintln(notice, i18n.T(cfg.lang, "cli.xray.edit.rotateImpact"))
 		phrase := strings.TrimSpace(flagValue(args, "--confirm-reality-rotation"))
 		if phrase == "" && opts.TTY {
-			fmt.Fprintf(notice, "Type %q to confirm: ", rotateConfirmPhrase)
+			fmt.Fprintf(notice, i18n.T(cfg.lang, "cli.xray.edit.rotatePrompt"), rotateConfirmPhrase)
 			scanner := bufio.NewScanner(opts.In)
 			if scanner.Scan() {
 				phrase = strings.TrimSpace(scanner.Text())
@@ -98,7 +99,7 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		}
 		if phrase != rotateConfirmPhrase {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: fmt.Sprintf("private-key rotation needs the typed phrase %q (--confirm-reality-rotation in non-interactive mode); --yes is not enough", rotateConfirmPhrase),
+				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.rotateRequired"), rotateConfirmPhrase),
 			})
 		}
 		spec.RotationConfirmed = true
@@ -106,13 +107,12 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 	if !dryRun && !req.RotatePrivateKey && preview.Disconnect && !hasFlag(args, "--yes") {
 		if !opts.TTY {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: "this edit changes " + strings.Join(preview.Changed, ", ") +
-					" and will drop live connections; re-run with --yes to confirm",
+				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.disconnectRequired"), strings.Join(preview.Changed, ", ")),
 			})
 		}
-		fmt.Fprintf(opts.Out, "This edit changes %s and will drop live client sessions.\n", strings.Join(preview.Changed, ", "))
-		if !confirmEdit(opts) {
-			fmt.Fprintln(opts.Out, "aborted; nothing was changed")
+		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.disconnectPrompt"), strings.Join(preview.Changed, ", "))
+		if !confirmEditLocalized(opts, cfg.lang) {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.cancelled"))
 			return 1
 		}
 	}
@@ -120,7 +120,7 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		if cfg.json {
 			return writeJSON(opts, preview)
 		}
-		printEditPreview(opts, preview)
+		printEditPreview(opts, preview, cfg.lang)
 		return 0
 	}
 	spec.DryRun = false
@@ -136,7 +136,7 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	printEditReport(opts, report)
+	printEditReport(opts, report, cfg.lang)
 	return 0
 }
 
@@ -145,13 +145,13 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 	if raw := flagValue(args, "--relay-listen-port"); raw != "" {
 		v, err := strconv.Atoi(raw)
 		if err != nil || v < 1 || v > 65535 {
-			return fail(opts, cfg, &change.UsageError{Msg: "--relay-listen-port must be an integer between 1 and 65535"})
+			return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayPortRange")})
 		}
 		port = v
 	}
 	target := flagValue(args, "--relay-target")
 	if target == "" && port == 0 {
-		return fail(opts, cfg, &change.UsageError{Msg: "relay edit needs --relay-target and/or --relay-listen-port"})
+		return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayNeedsTargetOrPort")})
 	}
 	dryRun := hasFlag(args, "--dry-run")
 	spec := deploy.RelayEditSpec{
@@ -171,18 +171,18 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 		if cfg.json {
 			return writeJSON(opts, preview)
 		}
-		fmt.Fprintln(opts.Out, "no changes: the relay already forwards to that target")
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayNoChanges"))
 		return 0
 	}
 	if !dryRun && !hasFlag(args, "--yes") {
 		if !opts.TTY {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: "changing the relay target or listen port restarts the front; re-run with --yes to confirm",
+				Msg: i18n.T(cfg.lang, "cli.xray.edit.relayConfirmRequired"),
 			})
 		}
-		fmt.Fprintf(opts.Out, "This relay edit changes %s:%d and will restart the front.\n", preview.Target, preview.ListenPort)
-		if !confirmEdit(opts) {
-			fmt.Fprintln(opts.Out, "aborted; nothing was changed")
+		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayConfirmPrompt"), preview.Target, preview.ListenPort)
+		if !confirmEditLocalized(opts, cfg.lang) {
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.cancelled"))
 			return 1
 		}
 	}
@@ -190,7 +190,7 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 		if cfg.json {
 			return writeJSON(opts, preview)
 		}
-		fmt.Fprintf(opts.Out, "would relay: %s -> %s\n", relayListenLabel(preview), preview.Target)
+		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayPreview"), relayListenLabel(preview), preview.Target)
 		return 0
 	}
 	spec.DryRun = false
@@ -201,13 +201,13 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	fmt.Fprintf(opts.Out, "relay: %s -> %s\n", relayListenLabel(report), report.Target)
+	fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayResult"), relayListenLabel(report), report.Target)
 	fmt.Fprintf(opts.Out, "nginx verified=%t\n", report.NginxVerified)
 	if report.BackupDir != "" {
 		fmt.Fprintf(opts.Out, "backup: %s\n", report.BackupDir)
 	}
 	if report.NoRestart {
-		fmt.Fprintln(opts.Out, "restart: deferred (--no-restart)")
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayRestartDeferred"))
 	}
 	return 0
 }
@@ -218,7 +218,7 @@ func relayListenLabel(r deploy.RelayEditReport) string {
 
 // editRequestFromFlags maps the CLI vocabulary onto the patch request. Every
 // value is optional; omitted flags mean keep.
-func editRequestFromFlags(args []string) (xraycfg.EditRequest, error) {
+func editRequestFromFlags(args []string, lang string) (xraycfg.EditRequest, error) {
 	req := xraycfg.EditRequest{
 		Listen:           flagValue(args, "--listen"),
 		Transport:        flagValue(args, "--transport"),
@@ -267,7 +267,7 @@ func editRequestFromFlags(args []string) (xraycfg.EditRequest, error) {
 		}
 		v, err := strconv.Atoi(raw)
 		if err != nil || v < 1 || v > 65535 {
-			return xraycfg.EditRequest{}, fmt.Errorf("%s must be an integer between 1 and 65535", port.flag)
+			return xraycfg.EditRequest{}, errors.New(fmt.Sprintf(i18n.T(lang, "cli.xray.edit.portRange"), port.flag))
 		}
 		*port.dst = v
 	}
@@ -278,7 +278,7 @@ func editRequestFromFlags(args []string) (xraycfg.EditRequest, error) {
 		req.Domain == "" && req.CertFile == "" && req.KeyFile == "" &&
 		req.Port == 0 && req.PublicPort == 0 && req.WSPort == 0 && req.GRPCPort == 0 && req.XHTTPPort == 0 &&
 		!realityFlag {
-		return xraycfg.EditRequest{}, fmt.Errorf("nothing to edit: pass at least one of --listen, --port, --public-port, --transport, --ws-path, --xhttp-path, --grpc-service-name, --target, --server-names, --uuid, --domain, --cert, --cert-key, --short-id, --short-id-auto, --short-id-remove, --short-id-list, --rotate-reality-private-key, --fp, --spx (--host only changes how share links are rendered)")
+		return xraycfg.EditRequest{}, errors.New(i18n.T(lang, "cli.xray.edit.nothingToEdit"))
 	}
 	return req, nil
 }
@@ -301,7 +301,11 @@ func flagPresent(args []string, name string) bool {
 const rotateConfirmPhrase = "rotate-reality-key"
 
 func confirmEdit(opts Options) bool {
-	fmt.Fprint(opts.Out, "Continue? [y/N]: ")
+	return confirmEditLocalized(opts, "en")
+}
+
+func confirmEditLocalized(opts Options, lang string) bool {
+	fmt.Fprint(opts.Out, i18n.T(lang, "cli.xray.edit.continuePrompt"))
 	scanner := bufio.NewScanner(opts.In)
 	if !scanner.Scan() {
 		return false
@@ -310,25 +314,25 @@ func confirmEdit(opts Options) bool {
 	return answer == "y" || answer == "yes"
 }
 
-func printEditPreview(opts Options, preview deploy.EditReport) {
+func printEditPreview(opts Options, preview deploy.EditReport, lang string) {
 	fmt.Fprintf(opts.Out, "mode=%s transport=%s\n", preview.Mode, preview.Transport)
 	fmt.Fprintf(opts.Out, "changed=%s\n", strings.Join(preview.Changed, ","))
 	for _, d := range preview.Diff {
 		fmt.Fprintf(opts.Out, "diff=%s\n", d)
 	}
-	printTLSReport(opts, preview)
+	printTLSReport(opts, preview, lang)
 	fmt.Fprintf(opts.Out, "config: %s sha256=%s -> %s\n", preview.ConfigPath, preview.OldSHA256, preview.NewSHA256)
 	if preview.OriginProbe != "" {
 		fmt.Fprintf(opts.Out, "origin: %s ok\n", preview.OriginProbe)
 	}
-	printRealityReport(opts, preview)
-	fmt.Fprintln(opts.Out, "dry-run: nothing was written")
+	printRealityReport(opts, preview, lang)
+	fmt.Fprintln(opts.Out, i18n.T(lang, "cli.xray.edit.dryRunNoWrite"))
 }
 
 // printRealityReport prints the Reality credential state. The fp/spx line
 // states its scope because it is the one setting that looks like server
 // configuration but is not.
-func printRealityReport(opts Options, r deploy.EditReport) {
+func printRealityReport(opts Options, r deploy.EditReport, lang string) {
 	if len(r.ShortIDs) > 0 || r.LinkPrefsUpdated {
 		fmt.Fprintf(opts.Out, "short-ids=%s\n", strings.Join(r.ShortIDs, ","))
 	}
@@ -340,7 +344,7 @@ func printRealityReport(opts Options, r deploy.EditReport) {
 		fmt.Fprintf(opts.Out, "reality-probe: %s\n", r.RealityProbe)
 	}
 	if r.RealityRollbackProbe != "" {
-		fmt.Fprintf(opts.Out, "reality-probe-rollback: %s\n", r.RealityRollbackProbe)
+		fmt.Fprintf(opts.Out, i18n.T(lang, "cli.xray.edit.rollbackProbe"), r.RealityRollbackProbe)
 	}
 	if r.FailurePoint != "" {
 		fmt.Fprintf(opts.Out, "failurePoint=%s\n", r.FailurePoint)
@@ -352,7 +356,7 @@ func printRealityReport(opts Options, r deploy.EditReport) {
 
 // printTLSReport surfaces the front-owned TLS values and the handshake
 // verdict. "skipped" is never printed as a pass.
-func printTLSReport(opts Options, r deploy.EditReport) {
+func printTLSReport(opts Options, r deploy.EditReport, lang string) {
 	if r.Domain == "" && r.CertFile == "" {
 		return
 	}
@@ -369,17 +373,17 @@ func printTLSReport(opts Options, r deploy.EditReport) {
 		}
 	}
 	if r.ScheduleUpdated {
-		fmt.Fprintf(opts.Out, "schedule: cert-renew target updated (%s)\n", r.SchedulePath)
+		fmt.Fprintf(opts.Out, i18n.T(lang, "cli.xray.edit.scheduleUpdated"), r.SchedulePath)
 	}
 }
 
-func printEditReport(opts Options, report deploy.EditReport) {
+func printEditReport(opts Options, report deploy.EditReport, lang string) {
 	fmt.Fprintf(opts.Out, "mode=%s transport=%s\n", report.Mode, report.Transport)
 	fmt.Fprintf(opts.Out, "changed=%s\n", strings.Join(report.Changed, ","))
 	for _, d := range report.Diff {
 		fmt.Fprintf(opts.Out, "diff=%s\n", d)
 	}
-	printTLSReport(opts, report)
+	printTLSReport(opts, report, lang)
 	fmt.Fprintf(opts.Out, "config: %s sha256=%s\n", report.ConfigPath, report.NewSHA256)
 	if report.OriginProbe != "" {
 		fmt.Fprintf(opts.Out, "origin: %s ok\n", report.OriginProbe)
@@ -390,12 +394,12 @@ func printEditReport(opts Options, report deploy.EditReport) {
 	if report.ShareURI != "" {
 		fmt.Fprintf(opts.Out, "share: %s\n", report.ShareURI)
 	}
-	printRealityReport(opts, report)
+	printRealityReport(opts, report, lang)
 	if report.BackupDir != "" {
 		fmt.Fprintf(opts.Out, "backup: %s\n", report.BackupDir)
 	}
 	if report.NoRestart {
-		fmt.Fprintln(opts.Out, "restart: deferred (--no-restart)")
+		fmt.Fprintln(opts.Out, i18n.T(lang, "cli.xray.edit.relayRestartDeferred"))
 	}
 	for _, w := range report.Warnings {
 		fmt.Fprintf(opts.Out, "warning=%s\n", w)

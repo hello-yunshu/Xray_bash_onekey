@@ -543,7 +543,7 @@ func TestUnknownCommand(t *testing.T) {
 func TestInteractiveMenuExitsOnEOF(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), nil, Options{In: strings.NewReader(""), Out: &out, Err: &errOut, TTY: true})
-	if code != 0 || !strings.Contains(out.String(), "节点与分享") {
+	if code != 0 || !strings.Contains(out.String(), "开始使用") {
 		t.Fatalf("menu: %d %q", code, out.String())
 	}
 }

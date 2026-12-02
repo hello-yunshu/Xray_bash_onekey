@@ -1,0 +1,49 @@
+# Xray Go 终端产品化收尾审计报告
+
+日期：2026-12-02  
+分支：`work/go-hardening-parity-20261119`  
+起始 HEAD / 当时远程分支 HEAD：`d2151fa40981724edac398ebdc893687b86844e8`（本轮 `git fetch` 后仍一致）  
+当前候选 Go 二进制 SHA-256：`01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a`  
+recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba966031d4ff7d6`  
+结论：**NO_GO（本轮实现与业务回归有实质进展，但整体验收仍不满足终端产品化主契约）**。
+
+## 执行摘要
+
+本轮继续在现有开发分支工作，未回退到任务包审计基线。逐项确认主分支/远程分支、分支名和工作树后继续集成。任务包中已归档的 `GOAL.md` 为主契约；局部分层背景参考图及 `SCREEN_SPEC.md`、`screens.json` 作为视觉/交互验收依据。旧工作树包含大量未跟踪历史审计材料，本轮只拟提交本目录新证据与本轮源文件，不纳入相邻旧目录。
+
+本轮确认并修复了三项可复现体验问题：
+
+1. 健康状态使用中性局部背景配绿色状态标志，避免整块高饱和绿底；标题重复已消除。
+2. 备份操作保留默认取消确认，再调用现有 Go `backup create --json` 业务核心；结果重组为本地化状态、文件数/大小、归档路径和 SHA-256，并保留明确返回。默认拒绝不创建归档有回归测试覆盖。
+3. 对外入口端口错误页不再输出内部命令退出码或叠加第二个通用返回提示；结果页等待用户明确输入返回键。
+
+另外修复了命令输出敏感字段脱敏误伤 `MainPID` 的问题，以及 Xray systemd 重启健康检查、回滚状态渲染和六语消息问题。菜单只通过既有 Go CLI 报告/事务入口执行；没有另建业务核心。
+
+## 验证结论
+
+- `go test ./... -count=1`：通过；`go vet ./...`：通过；`go test -race ./internal/host ./internal/runtime ./internal/change ./internal/cli -count=1`：通过。日志在 `evidence/logs-go-*.log`。
+- `python3 i18n/tools/translate_go.py --check`：通过，Go catalog 校验 355 条；i18n Python 单测 44 项通过，日志在 `evidence/logs-i18n-*.log`。
+- `python3 i18n/tools/check_go_user_messages.py`：失败，报告 411 个 GAP。审计确认其中既有静态人类可见消息，也含机器格式和扫描器误报；未批量豁免。全 CLI 六语用户可见文本覆盖仍未关闭。
+- 最新候选在真实 Docker/systemd、Xray `26.11.9`、Nginx 和 SOCKS 客户端环境执行 closeout：**86 PASS / 0 FAIL**；真实客户端验证 UUID 旋转、用户范围隔离、回滚后继续连接、Nginx 公有端口变更/失败回滚、备份恢复和 GeoData 本地签名源刷新。汇总 `evidence/business/terminal-final-20261202-confirmed/logs/closeout02-summary.json`。
+- 六语 × 40/80/120 列 × 24/40 行，7 个真实菜单场景均 36/36，共 252 个 PTY 捕获；另有故障回滚等场景，总计 261 个捕获。候选 SHA 与矩阵的绑定依据为同一次 closeout 的候选哈希、容器内 SHA 校验、summary 及 PTY 文件位于同一 `terminal-final-20261202-confirmed` 运行目录。矩阵不等价于 18 屏逐屏通过。
+- 本轮曾构建诊断候选 `6e7ae1c8…`，新备份页面一度绕过默认取消确认。发现后即将其标为无效尝试，补回确认与取消零写入测试，再构建/运行最终候选 `01a7553e…`。该无效尝试不作为通过证据；摘要见 `evidence/invalidated-backup-confirmation-attempt-20261202.md`。
+
+## 独立视觉复审
+
+独立 QA 对候选 `01a7553e…` 的 PTY 屏幕及参考图复核后仍判 **NO_GO**。QA 确认备份确认/结果页、端口错误页和故障回滚结果的本轮缺陷已修复。当前真实 PTY 重建图及旧候选对比图见 `evidence/screenshots/terminal-final-20261202-confirmed/`；这些是由完整 PTY transcript 重建的图像，不是物理终端拍照。
+
+仍未达到设计参考的主要差距：
+
+- 首页状态摘要还缺参考图的内部信息分组与更清晰的状态/菜单层级；用户列表仍是普通行条，缺少参考图式用户卡片/状态标识。
+- `screens.json` 定义 18 屏；本轮矩阵只覆盖若干通用页面/交互，不能代替 18 屏逐屏实现、真实路由和验收。首页首次安装、旧版、故障、relay，以及部分成功/错误/部分结果页面仍没有本候选的完整逐屏证据。
+- 没有真实物理终端、RTL shaping/阅读顺序验证或产品负责人视觉签收。PTy 字符流、渲染器截图不能证明真实终端字体与波斯语布局质量。
+- 菜单路由仍有产品缺口：首次安装 I/R 仅为说明/引导，旧版迁移执行流程不完整；常用传输/域名编辑缺菜单路径；证书续期仍以 dry-run 检查为主；组件更新和测速/流量监控的常用菜单能力不足。
+- 六语 catalog 完整性检查通过，但 411 GAP 审计未解决；不能以 355 条 catalog 验证或 252 个 PTY 捕获推断所有用户可见消息均已本地化。
+
+## 交付状态与发布边界
+
+最终任务账本见 `tasks.md`，18 屏矩阵见 `menu-coverage.json`，逐图对照见 `visual-review.md`，子 Agent 交接见 `agent-handoffs.md`，命令和文件映射见 `evidence-index.json`。此结论不是 Docker 开发候选版本通过声明。已按既有授权准备提交当前开发分支；不合并主线、不打 tag、不发布、不访问生产 VPS。待提交/推送后回填提交号和远程确认结果。
+
+## 后续首页布局候选
+
+候选 `5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31` 在 80 列及以上分开服务健康和连接摘要，窄屏保留紧凑单卡。布局定向测试、全量 Go 测试、vet、关键包 race 和 355 条目录校验通过。该候选真实 Docker 回归已记录 Ubuntu ARM64 包索引下载失败，导致 jq 安装检查失败。后续已验证双入站、UUID 轮换、备份恢复和客户端连通，最终汇总仍待落盘。上文 86/0 与独立视觉判定对应 `01a7553e…`，本候选的最终结论单独记录。

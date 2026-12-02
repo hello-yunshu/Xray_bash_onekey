@@ -147,7 +147,7 @@ func TestRenderMenuPageLayeredCardsAndASCIISeparator(t *testing.T) {
 	}
 	var plain bytes.Buffer
 	renderMenuPage(&plain, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: true}, page)
-	if strings.Contains(plain.String(), "\x1b[") || !strings.Contains(plain.String(), strings.Repeat("-", 40)) {
+	if strings.Contains(plain.String(), "\x1b[") || !strings.Contains(plain.String(), strings.Repeat("-", 28)) {
 		t.Fatalf("ASCII/plain layout lost semantic separator or emitted ANSI: %q", plain.String())
 	}
 }
@@ -172,11 +172,18 @@ func TestRenderMenuPageDividerUsesDisplayColumns(t *testing.T) {
 			if divider == "" {
 				t.Fatalf("separator missing:\n%s", out.String())
 			}
-			want := min(width, 80)
+			want := min(width, 28)
 			if got := displayColumns(divider); got != want {
 				t.Fatalf("divider display width=%d, want %d: %q", got, want, divider)
 			}
 		})
+	}
+}
+
+func TestHealthyStatusCardUsesNeutralBackgroundWithGreenText(t *testing.T) {
+	got := styleMenuCard(menuToneHealthy, "● Xray: active", 32)
+	if !strings.Contains(got, "48;5;238;92m") || strings.Contains(got, "48;5;22;") {
+		t.Fatalf("healthy status should use a neutral local card and green text: %q", got)
 	}
 }
 
@@ -249,7 +256,7 @@ func TestWrappedCardRowsReservePaddingWithinTerminalWidth(t *testing.T) {
 	}
 }
 
-func TestMenuActionsUseRegularWeightAccent(t *testing.T) {
+func TestMenuActionsUseLightKeyAccentWithoutRowCards(t *testing.T) {
 	var out bytes.Buffer
 	page := menuPage{Sections: []menuSection{{Rows: []menuRow{
 		{Text: "1  Nodes", Tone: menuToneAction},
@@ -258,15 +265,15 @@ func TestMenuActionsUseRegularWeightAccent(t *testing.T) {
 	renderMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, page)
 	text := out.String()
 	for _, want := range []string{
-		"\x1b[48;5;238;36m 1 \x1b[0m  \x1b[36mNodes\x1b[0m",
-		"\x1b[48;5;238;36m D \x1b[0m  \x1b[36mDoctor\x1b[0m",
+		"\x1b[36m1\x1b[0m  Nodes",
+		"\x1b[36mD\x1b[0m  Doctor",
 	} {
 		if !strings.Contains(text, want) {
-			t.Fatalf("number/letter key badge missing %q in %q", want, text)
+			t.Fatalf("number/letter key accent missing %q in %q", want, text)
 		}
 	}
-	if strings.Contains(text, "\x1b[1m") {
-		t.Fatalf("ordinary menu action is bold, weakening hierarchy: %q", text)
+	if strings.Contains(text, "\x1b[48;5;238;36m") {
+		t.Fatalf("ordinary menu action became a separate card: %q", text)
 	}
 	for _, caps := range []menuTerminalCaps{{Columns: 80, Rows: 24}, {Columns: 80, Rows: 24, ASCII: true}} {
 		var plain bytes.Buffer

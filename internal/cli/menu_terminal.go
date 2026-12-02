@@ -20,6 +20,7 @@ const (
 	menuToneAction
 	menuToneMuted
 	menuToneSuccess
+	menuToneHealthy
 	menuToneWarning
 	menuToneError
 	menuToneShortcut
@@ -311,7 +312,10 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			if rows[len(rows)-1].Text != "" {
 				rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
 			}
-			divider := strings.Repeat("─", min(width, 80))
+			// Keep section boundaries visible without turning a compact terminal
+			// menu into a table. A short rule groups related content while leaving
+			// the unused terminal width quiet, as in the reference screens.
+			divider := strings.Repeat("─", min(width, 28))
 			if displayColumns(divider) > width {
 				divider = strings.Repeat("-", width)
 			}
@@ -424,6 +428,8 @@ func styleMenuRow(tone menuTone, text string) string {
 		code = "2"
 	case menuToneSuccess:
 		code = "32"
+	case menuToneHealthy:
+		code = "32;1"
 	case menuToneWarning:
 		code = "33"
 	case menuToneError:
@@ -436,15 +442,13 @@ func styleMenuRow(tone menuTone, text string) string {
 	return "\x1b[" + code + "m" + text + "\x1b[0m"
 }
 
-// styleMenuAction accents only a one-character navigation key. The key and
-// label remain the same text; ANSI styling adds a compact visual badge when
-// color is available.
+// styleMenuAction accents only a one-character navigation key. Keeping the
+// label on the terminal's default plane avoids making every navigation row a
+// card while preserving a clear scan target in color terminals.
 func styleMenuAction(text string) string {
 	if labelStart := menuActionLabelStart(text); labelStart > 0 {
 		key := text[:1]
-		separator := text[1:labelStart]
-		label := text[labelStart:]
-		return "\x1b[48;5;238;36m " + key + " \x1b[0m" + separator + "\x1b[36m" + label + "\x1b[0m"
+		return "\x1b[36m" + key + "\x1b[0m" + text[1:]
 	}
 	return styleMenuRow(menuToneAction, text)
 }
@@ -479,6 +483,10 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 		bg = "236"
 	case menuToneSuccess:
 		fg, bg = "92", "22"
+	case menuToneHealthy:
+		// Service health is a compact fact inside the neutral summary panel;
+		// color the status marker and text without turning the whole panel green.
+		fg, bg = "92", "238"
 	case menuToneWarning:
 		fg, bg = "93", "58"
 	case menuToneError:
