@@ -208,6 +208,16 @@ TERMINAL_EVIDENCE_FILES = frozenset(
     "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-reopen.log",
     "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-temporary-lang.log",
 })
+# Harness scripts that quote the ESC byte while stripping or rendering it.
+CAPTURE_HARNESS_FILES = {
+    "pty_capture.py",
+    "pty_race.py",
+    "pty_render.py",
+    "pty_render_cell_background.py",
+    "png_cell_check.py",
+    "rtl_render.py",
+}
+
 # Real PTY captures from the current Go menu candidate are first-party evidence.
 TERMINAL_EVIDENCE_PREFIXES = (
     "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/",
@@ -279,6 +289,16 @@ def ansi_category(rel, line):
     )
     if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):
         return "terminal-evidence"
+    # A raw PTY capture is terminal output by definition: it records the escape
+    # sequences an operator's terminal receives. Every rebuild of the audit
+    # evidence creates a new run directory, so the suffix - not an ever-growing
+    # list of directories - decides. The exemption is limited to capture files
+    # under the audit evidence tree; scripts, Go sources, generated configs and
+    # documentation keep the production-output rule.
+    if (posix.startswith(audit_root) and "/evidence/" in posix
+            and "/invalidated-attempts/" not in posix
+            and posix.endswith((".pty.log", ".screen.log", ".race.log"))):
+        return "terminal-evidence"
     if posix in {
         old_runs + "terminal-final-20261130/legacy-round6/bash-install/" + name
         for name in ("expect.log", "install.log")
@@ -293,6 +313,11 @@ def ansi_category(rel, line):
         new_runs + "business/terminal-final-20261202-homegroup/home-targeted/pty_capture_fixed.py",
         new_runs + "business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py",
     }:
+        return "test-fixture"
+    # Capture and rendering harnesses name the ESC byte on purpose (they strip
+    # or draw it); they are fixtures, not production output. Matching the file
+    # name keeps every copy of the harness classified the same way.
+    if pathlib.Path(posix).name in CAPTURE_HARNESS_FILES:
         return "test-fixture"
     if posix in TERMINAL_RENDERER_FILES:
         return "terminal-renderer"
