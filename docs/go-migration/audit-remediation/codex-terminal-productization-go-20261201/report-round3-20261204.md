@@ -15,8 +15,8 @@
 
 ## 一、接管与基线（§1）
 
-- 本地仓库 `/Users/yunshu/Documents/GitHub/Xray_bash_onekey` 与远端 `origin/work/go-hardening-parity-20261119` 对齐，接管时 HEAD = `a1e0838bd`，工作区只有 42 条**他人**未跟踪证据（`…-20261129/` 下），本轮全程未 `git add`、未改动、未清理。
-- 独立工作目录 `/Users/yunshu/r3-raw-frames`（原始裸转录，刻意不进仓）与仓库内 `evidence/business/terminal-round3-20261204/`（脱敏后交付树）分离。
+- 本地仓库 `~/Documents/GitHub/Xray_bash_onekey` 与远端 `origin/work/go-hardening-parity-20261119` 对齐，接管时 HEAD = `a1e0838bd`，工作区只有 42 条**他人**未跟踪证据（`…-20261129/` 下），本轮全程未 `git add`、未改动、未清理。
+- 独立工作目录 `~/r3-raw-frames`（原始裸转录，刻意不进仓）与仓库内 `evidence/business/terminal-round3-20261204/`（脱敏后交付树）分离。
 - 历史冻结对象保留：`3e45358f…` 的源码与 `3c6e0226…`/`f3f2480a…` 两个历史二进制哈希在第二、三阶段文档中均可查，本轮未删除、未覆盖。
 - **AGENTS.md 不存在**：检索范围为仓库根、`docs/`、`internal/`、`.github/`、`.trae/`，以及 `~/xray-go-work`、`~/r3-freeze/src` 两个远端工作副本，均无该文件。结论记录于此，不阻塞。
 - 契约对齐顺序：以 `GOAL.md`、`SCREEN_SPEC.md`、`screens.json`（18 屏）、第二轮 `handoff`/`defects`/`screen-semantics`/`reverify`/i18n 账本为输入，5 张「局部分层背景」参考图作为版式参考（`design-reference-layered/`，非像素目标）。

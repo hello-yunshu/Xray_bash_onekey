@@ -78,7 +78,7 @@
   "containerName": "idleleo-r3c",
   "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
   "mounts": [
-   "/home/ubuntu/r3-freeze5/out/idleleo:/opt/candidate/idleleo:ro"
+   "~/r3-freeze5/out/idleleo:/opt/candidate/idleleo:ro"
   ],
   "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
  },

@@ -47,7 +47,7 @@
 - 证据根：`evidence/business/terminal-round3-20261204/`，109 个文件、1,497,475 字节。
 - 索引：`evidence-index-round3-20261204.json`（逐文件 SHA-256 + 脱敏复扫结论）。
 - 所有 36 张屏幕、47 条转录、6 张改前/改后、7 份业务证据都来自同一个挂载：容器内 `/opt/candidate/idleleo`（只读）指向 `~/r3-freeze5/out/idleleo`，即上表的 `ccf4154c…`；容器名 `idleleo-r3c`。
-- 原始未脱敏转录只留在宿主机 `~/r3-evidence/frames` 与 `/Users/yunshu/r3-raw-frames`，**不进仓库**；仓库里只有脱敏后的 `redacted/`。
+- 原始未脱敏转录只留在宿主机 `~/r3-evidence/frames` 与 `~/r3-raw-frames`，**不进仓库**；仓库里只有脱敏后的 `redacted/`。
 
 ## 五、被取代的候选
 

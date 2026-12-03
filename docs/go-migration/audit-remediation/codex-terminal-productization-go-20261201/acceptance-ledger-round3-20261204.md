@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | A1 | 检查本地与 Ubuntu 工作副本、远端分支、最新提交 | PASS | 本报告 §1；`git log --oneline -6` = `47032bdc5…a1e0838bd` | `origin/work/go-hardening-parity-20261119` 接管时为 `a1e0838bd` |
 | A2 | 保护他人未跟踪证据与改动 | PASS | 42 条 `…-20261129/` 未跟踪路径全程未 `add`、未修改 | 本轮所有提交只含本轮文件 |
-| A3 | 从授权分支实际最新提交建独立工作区 | PASS | `/Users/yunshu/r3-raw-frames`（裸转录）、`~/r3-freeze3/src`（干净导出） | 两处均独立于工作树 |
+| A3 | 从授权分支实际最新提交建独立工作区 | PASS | `~/r3-raw-frames`（裸转录）、`~/r3-freeze3/src`（干净导出） | 两处均独立于工作树 |
 | A4 | 记录相对 `a1e0838bd` 的改动 | PASS | `candidate-round3-20261204.json` 的 `productCommits`（5 条） | 产品 4 条 + manifest 1 条 |
 | A5 | 保留历史冻结对象 | PASS | `3e45358f…`、`3c6e0226…`、`f3f2480a…` 在第二/三阶段文档均可查 | 未删除、未覆盖 |
 | A6 | AGENTS.md 检索并记录范围与结果 | PASS | 本报告 §1（5 处范围，均不存在） | 记录即闭合 |
@@ -18,7 +18,7 @@
 | A8 | 与 GOAL/SCREEN_SPEC/screens.json/验收契约/5 张参考图对齐 | PASS | `source-contracts/GOAL.md`、`SCREEN_SPEC.md`、`screens.json`、`design-reference-layered/idleleo_refined_png/`（5 张） | `screens.json` 自标 `design-reference-not-runtime-evidence` |
 | A9 | 复用既有 PTY 驱动/还原工具/fixture | PASS | `harness/r3_capture.py`（driving）、`harness/build_frames.py`（渲染）、复用第二轮 `phase-h/pty/*.pty.log` 作「改前」 | 未新造第二套渲染口径 |
 | A10 | 构建/集成/批量 PTY 渲染只在 `.223` | PASS | `candidate-round3-20261204.json` 的 `runtime.host` | 本地只做轻量复核与渲染 |
-| A11 | 缺失依赖用隔离目录 | PASS | `~/r3-freeze*`、`/Users/yunshu/r3-raw-frames` | 不污染仓库与系统路径 |
+| A11 | 缺失依赖用隔离目录 | PASS | `~/r3-freeze*`、`~/r3-raw-frames` | 不污染仓库与系统路径 |
 | A12 | 入口替换/端口/证书/更新/服务重启只在一次性容器 | PASS | 容器 `idleleo-r3c`，`IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY` | 宿主服务与生产 VPS 未触碰 |
 | A13 | `.87` 仅在确有不同架构/终端能力时使用 | PASS | 本轮未使用 `.87` | 容器已覆盖所需能力 |
 
