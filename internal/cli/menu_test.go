@@ -155,11 +155,14 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 			t.Errorf("maintenance entry %d key=%q, want %q", i+1, groups[i].key, key)
 		}
 	}
+	// Component updates and GeoData updates are separate tasks, each with its own
+	// reachable entry and result page; the migration group exposes one ladder
+	// page plus the read-only repair preview and legacy audit.
 	wantRoutes := map[string]map[string]string{
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
-		"6-components": {"schedule status": "geodata-status", "schedule run --jobs geodata-refresh": "geodata-refresh"},
+		"6-components": {"update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore"},
-		"6-migration":  {"repair --dry-run": "", "bridge status": "", "bridge audit": ""},
+		"6-migration":  {"repair --dry-run": "", "bridge audit": "", "": "migration"},
 	}
 	for page, want := range wantRoutes {
 		if len(menuActions[page]) != len(want) {
@@ -199,7 +202,7 @@ func TestMaintenanceComponentsRouteShowsNotInstalledWithoutRunningGeodataJob(t *
 	root := menuInstalledTestRoot(t)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("6\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("6\n2\n4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("components status route rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
@@ -1519,8 +1522,13 @@ func TestMenuAddUserBlankNameRetriesWithoutLeavingTask(t *testing.T) {
 	if code != 0 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
 		t.Fatalf("invalid name did not retry cleanly; exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	if got := strings.Count(out.String(), i18n.T("en", "menu.prompt.email")); got < 2 {
-		t.Fatalf("email prompt should remain in context after blank input, shown %d times: %q", got, out.String())
+	// The add-user task owns a dedicated input page; a blank answer retries the
+	// same field in place instead of dropping back to the category menu.
+	if got := strings.Count(out.String(), i18n.T("en", "menu.addUser.prompt")); got < 2 {
+		t.Fatalf("add-user prompt should remain in context after blank input, shown %d times: %q", got, out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.addUser.uuidAuto")) {
+		t.Fatalf("add-user page did not state that the UUID is generated: %q", out.String())
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("default-no confirmation after retried input changed sandbox files")

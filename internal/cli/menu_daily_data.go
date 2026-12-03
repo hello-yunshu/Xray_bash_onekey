@@ -116,7 +116,11 @@ type menuDailyData struct {
 	PublicPort   menuDataValue[string]
 	Certificate  menuDataValue[menuCertificateInfo]
 	PendingTxn   menuDataValue[menuPendingTxn]
-	Relay        menuDataValue[menuRelayInfo]
+	// BridgeState is the legacy-migration journal state. A staged but
+	// uncommitted state means the Bash entry and the Go metadata coexist, which
+	// the home page has to say out loud instead of showing a finished install.
+	BridgeState menuDataValue[string]
+	Relay       menuDataValue[menuRelayInfo]
 	// Forwarding is only ever Known when a real client verified the relay. The
 	// home snapshot never runs a network probe, so it stays Unknown/NotApplicable.
 	Forwarding menuDataValue[bool]
@@ -178,6 +182,11 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 	data.TLS = menuKnownOrNotApplicable(metadata.TLS, "tls-mode-not-recorded")
 	data.Transport = menuKnownOrNotApplicable(metadata.Transport, "transport-not-recorded")
 	data.PendingTxn = readMenuPendingTxn(paths)
+	if state, err := legacybridge.StateOf(root); err != nil {
+		data.BridgeState = menuDataValue[string]{State: menuDataError, ReasonCode: "bridge-journal-unreadable"}
+	} else if state != "" {
+		data.BridgeState = menuDataValue[string]{State: menuDataKnown, Value: state}
+	}
 	if metadata.Role == "relay" {
 		// A relay intentionally has no local Xray config. App.Status currently
 		// resolves a fallback runtime path before checking runtimeSha256, so load
@@ -331,6 +340,7 @@ func emptyMenuDailyData() menuDailyData {
 		PublicPort:   menuDataValue[string]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		PendingTxn:   menuDataValue[menuPendingTxn]{State: menuDataUnknown, ReasonCode: "not-inspected"},
+		BridgeState:  menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "no-bridge-journal"},
 		Relay:        menuDataValue[menuRelayInfo]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Forwarding:   menuDataValue[bool]{State: menuDataUnknown, ReasonCode: "not-inspected"},
 		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataUnknown, ReasonCode: "not-inspected"},

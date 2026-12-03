@@ -22,6 +22,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
@@ -39,6 +40,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.share", cmd: "xray share", mode: "share"},
 		{key: "menu.action.inspect", cmd: "config inspect", mode: "local-xray-config"},
 		{key: "menu.action.publicPort", cmd: "xray config edit", mode: "public-port"},
+		{key: "menu.action.editConfig", cmd: "xray config edit", mode: "config-edit"},
 	},
 	"2": {
 		{key: "menu.action.users", cmd: "xray user list", mode: "users"},
@@ -95,8 +97,10 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.updateApply", cmd: "update apply", mode: "update-apply"},
 	},
 	"6-components": {
+		{key: "menu.action.componentXray", cmd: "update xray", mode: "component-xray"},
+		{key: "menu.action.componentNginx", cmd: "update nginx", mode: "component-nginx"},
+		{key: "menu.action.geodataUpdate", cmd: "schedule run --jobs geodata-refresh", mode: "geodata-update"},
 		{key: "menu.action.geodataScheduleStatus", cmd: "schedule status", mode: "geodata-status"},
-		{key: "menu.action.geodataRefresh", cmd: "schedule run --jobs geodata-refresh", mode: "geodata-refresh"},
 	},
 	"6-backups": {
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
@@ -104,8 +108,8 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.backupRestore", cmd: "backup restore", mode: "backup-restore"},
 	},
 	"6-migration": {
+		{key: "menu.action.migrationLadder", mode: "migration"},
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
-		{key: "menu.action.bridge", cmd: "bridge status"},
 		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
 	},
 	"7": {
@@ -191,8 +195,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 					continue
 				case "m":
-					dispatchMenuCommand(ctx, opts, displayCfg, "bridge", []string{"audit"})
-					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					// The legacy page reviews the migration plan, so it opens the
+					// ladder that owns preflight, validation, activation and the
+					// rollback instead of a bare read-only audit.
+					menuMigrationTask(ctx, scanner, opts, displayCfg, data)
 					continue
 				case "b":
 					backupChoice := menuChoice{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"}
@@ -363,11 +369,34 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "public-port" {
-			menuPublicPortChange(ctx, scanner, opts, displayCfg, data)
-			// The task renders its own result page and return shortcut; a second
-			// generic pause would duplicate the Back affordance and append a raw
-			// command exit code after that page.
-			menuWaitForUserResultReturn(ctx, scanner, opts, displayCfg)
+			// The task owns its result page, retry and return shortcut; a generic
+			// pause here would duplicate the Back affordance and append a raw
+			// command exit code after the page.
+			menuPublicPortTask(ctx, scanner, opts, displayCfg, data)
+			continue
+		}
+		if selected.mode == "config-edit" {
+			menuConfigEditTask(ctx, scanner, opts, displayCfg, data)
+			continue
+		}
+		if selected.mode == "migration" {
+			menuMigrationTask(ctx, scanner, opts, displayCfg, data)
+			continue
+		}
+		if selected.mode == "component-xray" || selected.mode == "component-nginx" {
+			component := "xray"
+			if selected.mode == "component-nginx" {
+				component = "nginx"
+			}
+			menuComponentUpdateTask(ctx, scanner, opts, displayCfg, component)
+			continue
+		}
+		if selected.mode == "geodata-update" {
+			menuGeoDataTask(ctx, scanner, opts, displayCfg, data)
+			continue
+		}
+		if selected.mode == "cert-renew-now" {
+			menuCertRenewTask(ctx, scanner, opts, displayCfg, data)
 			continue
 		}
 		args, ok := menuArgs(ctx, scanner, opts, displayCfg, selected)
@@ -1035,87 +1064,6 @@ func menuChangePort(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	return args, true
 }
 
-func menuPublicPortChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
-	if data.PublicPort.State != menuDataKnown {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-		return
-	}
-	portRaw, ok := menuRead(ctx, scanner, opts, cfg, "menu.publicPort.prompt")
-	if !ok {
-		return
-	}
-	port, err := strconv.Atoi(portRaw)
-	if err != nil || port < 1 || port > 65535 {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return
-	}
-	if strconv.Itoa(port) == data.PublicPort.Value {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, data.PublicPort.Value, "NO_CHANGE")
-		return
-	}
-	// A direct topology has no Nginx front: the client-facing port is the Xray
-	// listener itself, so a public-port-only edit is a metadata no-op and would
-	// leave clients pointing at a dead port. In that topology move the inbound
-	// port together with the public port; keep them separate behind Nginx.
-	direct := data.NginxService.State != menuDataKnown
-	args := menuEditPortArgs(port, direct, "--dry-run", "--json")
-	if cfg.root != "/" || host.InContainer() {
-		args = append(args, "--container")
-	}
-	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", args)
-	if code != 0 {
-		// A rejected preview is still a result: keep the old port, name the
-		// failing validation point when the core reported one, and leave the
-		// user on a result page instead of a bare exit-code line.
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw))
-		return
-	}
-	var preview struct {
-		DryRun    bool     `json:"dryRun"`
-		NoChanges bool     `json:"noChanges"`
-		Changed   []string `json:"changed"`
-		Transport string   `json:"transport"`
-	}
-	if json.Unmarshal(raw, &preview) != nil || !preview.DryRun || (!preview.NoChanges && len(preview.Changed) == 0) {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-		return
-	}
-	// config edit reports noChanges for public-port-only metadata commits even
-	// when the public entry point changed. The changed fields are authoritative.
-	if len(preview.Changed) == 0 {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, data.PublicPort.Value, "NO_CHANGE")
-		return
-	}
-	transport := strings.TrimSpace(preview.Transport)
-	if transport == "" {
-		transport = i18n.T(cfg.lang, "menu.unknown")
-	}
-	previewKey := "menu.publicPort.preview"
-	if direct {
-		previewKey = "menu.publicPort.preview.direct"
-	}
-	previewText := i18n.T(cfg.lang, previewKey, data.PublicPort.Value, strconv.Itoa(port), transport)
-	page := menuPublicPortConfirmPage(cfg.lang, previewText, direct)
-	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
-		menuRenderCancelled(opts, cfg)
-		return
-	}
-	if ctx.Err() != nil {
-		fmt.Fprintln(opts.Out)
-		return
-	}
-	applyArgs := menuEditPortArgs(port, direct, "--yes", "--json")
-	if cfg.root != "/" || host.InContainer() {
-		applyArgs = append(applyArgs, "--container")
-	}
-	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, cfg, "xray", applyArgs)
-	if code != 0 {
-		menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw))
-		return
-	}
-	menuRenderPublicPortResult(opts, cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw))
-}
-
 func menuEditPortArgs(port int, direct bool, extra ...string) []string {
 	args := []string{"config", "edit", "--public-port", strconv.Itoa(port)}
 	if direct {
@@ -1216,67 +1164,6 @@ func menuDispatchJSON(ctx context.Context, opts Options, cfg config, cmd string,
 	jsonCfg.json = true
 	code := dispatch(ctx, privateOpts, jsonCfg, cmd, args)
 	return code, stdout.Bytes()
-}
-
-func menuRenderPublicPortResult(opts Options, cfg config, oldPort, newPort, state string) {
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-1)
-	upper := strings.ToUpper(state)
-	rows := make([]menuRow, 0, 5)
-	switch {
-	case strings.Contains(upper, "COMMITTED"):
-		if oldPort != "" && newPort != "" && oldPort != newPort {
-			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.change"), oldPort, newPort), Tone: menuToneMuted, Card: true})
-		}
-		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.committed"), Tone: menuToneWarning, Card: true, Wrap: true},
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
-			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-	case strings.Contains(upper, "ROLLED_BACK"):
-		if oldPort != "" {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
-		}
-		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.result.state.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-	case strings.Contains(upper, "FAILED"):
-		detail := strings.TrimSpace(strings.TrimPrefix(state, "FAILED · "))
-		if oldPort != "" {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
-		}
-		if detail != "" && detail != "FAILED" {
-			rows = append(rows,
-				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.failed"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
-			)
-		} else {
-			rows = append(rows,
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneError, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
-			)
-		}
-	case strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "PARTIAL"):
-		if oldPort != "" {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", oldPort), Tone: menuToneMuted, Card: true})
-		}
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
-	case strings.Contains(upper, "NO_CHANGE"):
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
-	default:
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
-	}
-	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.action.publicPort"),
-		Summary:        rows,
-		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	}
-	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
 func newMenuUUID() string {
@@ -1500,6 +1387,15 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
 	}
+	// A staged migration means metadata exists while the entry may still be the
+	// Bash script: two entries, one product. Never present that as a finished
+	// install; point at the ladder that finishes or rolls it back.
+	if state, ok := menuStagedBridgeState(data); ok {
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.dualEntry"), sanitizeMenuText(state)), Tone: menuToneWarning, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.home.dualEntryHint"), Tone: menuToneMuted, Wrap: true},
+		}})
+	}
 	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)})
 	page.Prompt = ""
 	renderTerminalMenuPage(opts.Out, caps, page)
@@ -1687,6 +1583,22 @@ func menuCertificateRow(lang string, data menuDailyData) (menuRow, bool) {
 	default:
 		return menuRow{Text: i18n.T(lang, "menu.summary.certUnknown"), Tone: menuToneWarning}, true
 	}
+}
+
+// menuStagedBridgeState reports the bridge journal state only while a migration
+// is genuinely unfinished. COMMITTED and ROLLED_BACK are settled outcomes: the
+// first is the normal migrated host, the second is back to the Bash entry, and
+// neither is a dual-entry condition.
+func menuStagedBridgeState(data menuDailyData) (string, bool) {
+	if data.BridgeState.State != menuDataKnown {
+		return "", false
+	}
+	state := strings.ToUpper(strings.TrimSpace(data.BridgeState.Value))
+	switch state {
+	case "", legacybridge.StateCommitted, legacybridge.StateRolledBack, legacybridge.StateDiscovered:
+		return "", false
+	}
+	return state, true
 }
 
 // menuHomeAdvice yields at most one actionable suggestion. Service outage wins
@@ -1997,8 +1909,14 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
-	case "submenu", "language", "speedtest", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "cert-status", "cert-cleanup":
+	case "submenu", "language", "speedtest", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "cert-status", "cert-cleanup", "migration":
 		return menuDataKnown
+	case "config-edit":
+		// A transport/domain edit only makes sense where a local managed Xray
+		// config exists; a relay manages forwarding instead.
+		return menuLocalXrayConfigState(data)
+	case "cert-renew-now", "component-xray", "component-nginx", "geodata-update":
+		return menuInstalledManagerState(data)
 	case "logs-follow":
 		return menuInstalledManagerState(data)
 	case "local-xray-config", "balance", "traffic-sample":
@@ -2843,34 +2761,46 @@ func menuReadMappedOption(ctx context.Context, scanner *bufio.Scanner, opts Opti
 }
 
 func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, mode string, inboundIndex int, selectedUser string) (string, []string, bool) {
-	read := func(prompt string) (string, bool) {
-		caps := detectMenuTerminalCaps(opts.In, opts.Out)
-		for {
-			writeWrapped(opts.Out, i18n.T(cfg.lang, prompt)+":", terminalColumns(opts))
-			writeMenuPrompt(opts.Out, caps, "")
-			line, ok := menuReadLine(ctx, scanner, opts, caps)
-			if !ok {
-				return "", false
+	inboundSummary := ""
+	for _, inbound := range data.Inbounds.Value {
+		if inbound.Index == inboundIndex {
+			inboundLabel := strings.TrimSpace(inbound.Tag)
+			if inboundLabel == "" {
+				inboundLabel = i18n.T(cfg.lang, "menu.unknown")
 			}
-			value := strings.TrimSpace(line)
-			if value == "0" {
-				menuRenderCancelled(opts, cfg)
-				return "", false
+			inboundSummary = inboundLabel
+			if inbound.Port != "" {
+				inboundSummary += " · " + inbound.Port
 			}
-			if value != "" {
-				return stripTerminalControls(value), true
-			}
-			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			break
 		}
 	}
-	identKey := "menu.prompt.email"
 	identFlag := "--email"
-	if mode == "remove-user" {
-		identKey, identFlag = "menu.prompt.userIdentity", "--email"
-	}
 	ident, ok := selectedUser, selectedUser != ""
 	if mode == "add-user" {
-		ident, ok = read(identKey)
+		// The add-user page is its own simplified input page: the node it will
+		// attach to, the fact that the UUID is generated by the core, and a
+		// one-key cancel are all visible before the first keystroke.
+		summary := make([]menuRow, 0, 3)
+		if inboundSummary != "" {
+			summary = append(summary, menuRow{Text: i18n.T(cfg.lang, "menu.addUser.node", sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		summary = append(summary,
+			menuRow{Text: i18n.T(cfg.lang, "menu.addUser.nameLabel"), Tone: menuToneNormal, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.addUser.uuidAuto"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		ident, ok = menuReadInputPage(ctx, scanner, opts, cfg, menuInputPage{
+			Title:      i18n.T(cfg.lang, "menu.action.users"),
+			Breadcrumb: i18n.T(cfg.lang, "menu.action.addUser"),
+			Summary:    summary,
+			Prompt:     i18n.T(cfg.lang, "menu.addUser.prompt"),
+			Validate: func(value string) string {
+				if strings.ContainsAny(value, " \t/\\") {
+					return i18n.T(cfg.lang, "menu.addUser.invalid")
+				}
+				return ""
+			},
+		})
 	}
 	if !ok || strings.TrimSpace(ident) == "" {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
@@ -2904,20 +2834,6 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	args = append(args, "--validator", validator)
 	if mode == "remove-user" {
 		args = append(args, identFlag, ident)
-	}
-	inboundSummary := ""
-	for _, inbound := range data.Inbounds.Value {
-		if inbound.Index == inboundIndex {
-			inboundLabel := strings.TrimSpace(inbound.Tag)
-			if inboundLabel == "" {
-				inboundLabel = i18n.T(cfg.lang, "menu.unknown")
-			}
-			inboundSummary = inboundLabel
-			if inbound.Port != "" {
-				inboundSummary += " · " + inbound.Port
-			}
-			break
-		}
 	}
 	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/")
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {

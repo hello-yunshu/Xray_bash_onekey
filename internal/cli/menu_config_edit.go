@@ -1,0 +1,381 @@
+package cli
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	"strconv"
+	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+)
+
+// menuConfigEditField is one editable common transport field. The menu offers
+// only the fields the recorded topology actually uses; high-risk editing
+// (private keys, short IDs, fingerprints) stays on the documented CLI path.
+type menuConfigEditField struct {
+	Key      string
+	LabelKey string
+	Flag     string
+	Prompt   string
+	Current  string
+}
+
+// menuConfigEditTask implements "edit common transport and domain" on top of
+// the existing `xray config edit` transaction: typed preview, explicit
+// confirmation with a default cancel, and a result page that separates the
+// committed configuration from an unverified client connection.
+func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
+	if data.Installation.State != menuDataKnown {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return
+	}
+	if data.Transport.State != menuDataKnown && data.TLS.State != menuDataKnown {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return
+	}
+	fields := menuConfigEditFields(data)
+	if len(fields) == 0 {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.edit.unsupported"))
+		return
+	}
+	for {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		caps.Rows = max(1, caps.Rows-1)
+		rows := make([]menuRow, 0, len(fields)+1)
+		if data.Transport.State == menuDataKnown {
+			rows = append(rows, menuLocalizedFieldRow(cfg.lang, "menu.transport", sanitizeMenuText(data.Transport.Value), menuToneMuted))
+		}
+		for i, field := range fields {
+			label := fmt.Sprintf("%d  %s", i+1, i18n.T(cfg.lang, field.LabelKey))
+			if field.Current != "" {
+				label += "  ·  " + sanitizeMenuText(field.Current)
+			}
+			rows = append(rows, menuRow{Text: label, Tone: menuToneAction})
+		}
+		renderTerminalMenuPage(opts.Out, caps, menuPage{
+			Title:          i18n.T(cfg.lang, "menu.action.editConfig"),
+			Summary:        []menuRow{{Text: i18n.T(cfg.lang, "menu.edit.choose"), Tone: menuToneNormal, Card: true, Wrap: true}},
+			Sections:       []menuSection{{SeparatorBefore: true, Rows: rows}},
+			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.cancel"),
+			Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		})
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "0" || choice == "b" || choice == "back" {
+			return
+		}
+		index, err := strconv.Atoi(choice)
+		if err != nil || index < 1 || index > len(fields) {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			continue
+		}
+		field := fields[index-1]
+		if !menuConfigEditRun(ctx, scanner, opts, cfg, field) {
+			return
+		}
+		return
+	}
+}
+
+// menuConfigEditFields reports the fields this topology can change from the
+// menu. A Reality install has no X.509 domain: its client-visible name is the
+// camouflage SNI, so that is what the domain entry edits there.
+func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
+	transport := ""
+	if data.Transport.State == menuDataKnown {
+		transport = strings.ToLower(strings.TrimSpace(data.Transport.Value))
+	}
+	tls := ""
+	if data.TLS.State == menuDataKnown {
+		tls = strings.ToLower(strings.TrimSpace(data.TLS.Value))
+	}
+	fields := make([]menuConfigEditField, 0, 4)
+	fields = append(fields, menuConfigEditField{
+		Key: "transport", LabelKey: "menu.transport", Flag: "--transport",
+		Prompt: "menu.edit.transportPrompt", Current: transport,
+	})
+	switch {
+	case tls == "tls":
+		fields = append(fields, menuConfigEditField{
+			Key: "domain", LabelKey: "menu.edit.field.domain", Flag: "--domain",
+			Prompt: "menu.edit.domainPrompt",
+		})
+	case strings.Contains(tls, "reality"):
+		fields = append(fields, menuConfigEditField{
+			Key: "domain", LabelKey: "menu.edit.field.serverName", Flag: "--server-names",
+			Prompt: "menu.edit.serverNamePrompt",
+		})
+	}
+	if strings.Contains(transport, "ws") || transport == "" {
+		fields = append(fields, menuConfigEditField{
+			Key: "ws-path", LabelKey: "menu.edit.field.wsPath", Flag: "--ws-path",
+			Prompt: "menu.edit.pathPrompt",
+		})
+	}
+	if strings.Contains(transport, "xhttp") || transport == "" {
+		fields = append(fields, menuConfigEditField{
+			Key: "xhttp-path", LabelKey: "menu.edit.field.xhttpPath", Flag: "--xhttp-path",
+			Prompt: "menu.edit.pathPrompt",
+		})
+	}
+	return fields
+}
+
+func menuConfigEditValidate(field menuConfigEditField, lang string) func(string) string {
+	return func(value string) string {
+		switch field.Key {
+		case "transport":
+			switch strings.ToLower(value) {
+			case "ws", "grpc", "xhttp", "raw":
+				return ""
+			}
+			return i18n.T(lang, "menu.edit.transportInvalid")
+		case "domain", "server-name":
+			return menuValidateDomain(value, lang)
+		default:
+			if !strings.HasPrefix(value, "/") {
+				return i18n.T(lang, "menu.edit.pathInvalid")
+			}
+			return ""
+		}
+	}
+}
+
+func menuValidateDomain(value, lang string) string {
+	if len(value) < 3 || len(value) > 253 || !strings.Contains(value, ".") || strings.ContainsAny(value, " /:@") {
+		return i18n.T(lang, "menu.edit.domainInvalid")
+	}
+	return ""
+}
+
+// menuConfigEditRun performs one field change and returns true when the caller
+// should stay on the task loop (retry after a failed apply).
+func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, field menuConfigEditField) bool {
+	summary := []menuRow{}
+	if field.Current != "" {
+		summary = append(summary, menuLocalizedFieldRow(cfg.lang, field.LabelKey, sanitizeMenuText(field.Current), menuToneMuted))
+	}
+	summary = append(summary, menuRow{Text: i18n.T(cfg.lang, "menu.edit.impact"), Tone: menuToneMuted, Wrap: true, Card: true})
+	value, ok := menuReadInputPage(ctx, scanner, opts, cfg, menuInputPage{
+		Title:      i18n.T(cfg.lang, "menu.action.editConfig"),
+		Breadcrumb: i18n.T(cfg.lang, field.LabelKey),
+		Summary:    summary,
+		Prompt:     i18n.T(cfg.lang, field.Prompt),
+		Validate:   menuConfigEditValidate(field, cfg.lang),
+	})
+	if !ok {
+		return false
+	}
+	dryArgs := menuConfigEditArgs(cfg, field, value, true)
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", dryArgs)
+	var preview menuConfigEditReport
+	if code != 0 {
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: menuFailureDetail(raw, errRaw)}, false)
+		return true
+	}
+	if err := json.Unmarshal(raw, &preview); err != nil {
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: i18n.T(cfg.lang, "menu.unavailable")}, false)
+		return true
+	}
+	if preview.NoChanges || len(preview.Changed) == 0 {
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, preview, true)
+		return true
+	}
+	page := menuPage{
+		Title: i18n.T(cfg.lang, "menu.action.editConfig"),
+		Summary: []menuRow{
+			{Text: fmt.Sprintf("%s → %s", i18n.T(cfg.lang, field.LabelKey), sanitizeMenuText(value)), Tone: menuToneTitle, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.edit.changed", strings.Join(menuSanitizeList(preview.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.edit.previewImpact"), Tone: menuToneNormal, Card: true, Wrap: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.edit.confirm"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if preview.Disconnect {
+		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.edit.disconnect"), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	if hasWarning(preview.Warnings) {
+		page.Summary = append(page.Summary, menuRow{Text: "! " + menuSanitizeJoined(preview.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
+		menuRenderCancelled(opts, cfg)
+		return false
+	}
+	if ctx.Err() != nil {
+		fmt.Fprintln(opts.Out)
+		return false
+	}
+	applyArgs := menuConfigEditArgs(cfg, field, value, false)
+	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, cfg, "xray", applyArgs)
+	var report menuConfigEditReport
+	if code != 0 {
+		if json.Unmarshal(raw, &report) != nil {
+			report = menuConfigEditReport{FailurePoint: menuFailureDetail(raw, errRaw)}
+		}
+		if report.FailurePoint == "" {
+			report.FailurePoint = menuFailureDetail(raw, errRaw)
+		}
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, report, false)
+		return true
+	}
+	if err := json.Unmarshal(raw, &report); err != nil {
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: i18n.T(cfg.lang, "menu.unavailable")}, false)
+		return true
+	}
+	menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, report, true)
+	return true
+}
+
+// menuConfigEditReport is the bounded subset of the shared edit report the
+// result page needs. It never carries config bytes or credentials.
+type menuConfigEditReport struct {
+	DryRun       bool     `json:"dryRun"`
+	NoChanges    bool     `json:"noChanges"`
+	Changed      []string `json:"changed"`
+	Transport    string   `json:"transport"`
+	Domain       string   `json:"domain"`
+	NewSHA256    string   `json:"newSha256"`
+	BackupDir    string   `json:"backupDir"`
+	Disconnect   bool     `json:"disconnect"`
+	FailurePoint string   `json:"failurePoint"`
+	Warnings     []string `json:"warnings"`
+	CertNotAfter string   `json:"certNotAfter"`
+}
+
+func menuConfigEditArgs(cfg config, field menuConfigEditField, value string, dryRun bool) []string {
+	args := []string{"config", "edit", field.Flag, value, "--json"}
+	if dryRun {
+		args = append(args, "--dry-run")
+	} else {
+		args = append(args, "--yes")
+	}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	return args
+}
+
+func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, field menuConfigEditField, value string, report menuConfigEditReport, ok bool) {
+	rows := []menuRow{
+		{Text: fmt.Sprintf("%s → %s", i18n.T(cfg.lang, field.LabelKey), sanitizeMenuText(value)), Tone: menuToneMuted, Card: true, Wrap: true},
+	}
+	options := []menuResultOption{}
+	switch {
+	case ok && report.NoChanges:
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+	case ok:
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.committed"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuServiceReadinessRow(ctx, cfg),
+			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+	case report.FailurePoint != "" && strings.Contains(strings.ToUpper(report.FailurePoint), "ROLLBACK"):
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
+			menuRow{Text: menuFirstLine(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
+	default:
+		detail := menuFirstLine(report.FailurePoint)
+		if detail == "" {
+			detail = i18n.T(cfg.lang, "menu.unknown")
+		}
+		rows = append(rows,
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.edit.result.failed"), detail), Tone: menuToneError, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
+	}
+	if hasWarning(report.Warnings) {
+		rows = append(rows, menuRow{Text: "! " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	for {
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:   i18n.T(cfg.lang, "menu.action.editConfig"),
+			Summary: rows,
+		}, options, "menu.back")
+		switch action {
+		case "1":
+			return
+		case "2":
+			detail := []menuRow{
+				{Text: i18n.T(cfg.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
+				{Text: menuLocalizedFieldRow(cfg.lang, "menu.transport", sanitizeMenuText(report.Transport), menuToneMuted).Text, Tone: menuToneMuted, Card: true},
+			}
+			if report.NewSHA256 != "" {
+				detail = append(detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
+			}
+			if report.BackupDir != "" {
+				detail = append(detail, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
+			}
+			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", detail)
+		default:
+			return
+		}
+	}
+}
+
+// menuServiceReadinessRow separates "the config was accepted" from "the service
+// is actually running". It re-reads the existing status snapshot instead of
+// assuming that a committed transaction implies a healthy unit.
+func menuServiceReadinessRow(ctx context.Context, cfg config) menuRow {
+	fresh := readMenuDailyData(ctx, cfg.root, cfg.lang)
+	active := func(value menuDataValue[string]) bool {
+		return value.State == menuDataKnown && strings.EqualFold(strings.TrimSpace(value.Value), "active")
+	}
+	switch {
+	case active(fresh.XrayService):
+		return menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.service.ok", "Xray"), Tone: menuToneSuccess, Card: true, Wrap: true}
+	case active(fresh.NginxService):
+		return menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.service.ok", "Nginx"), Tone: menuToneSuccess, Card: true, Wrap: true}
+	default:
+		return menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.service.unknown"), Tone: menuToneWarning, Card: true, Wrap: true}
+	}
+}
+
+func hasWarning(values []string) bool {
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return true
+		}
+	}
+	return false
+}
+
+func menuSanitizeList(values []string) []string {
+	out := make([]string, 0, len(values))
+	for _, value := range values {
+		out = append(out, sanitizeMenuText(value))
+	}
+	return out
+}
+
+func menuSanitizeJoined(values []string) string {
+	return strings.Join(menuSanitizeList(values), "; ")
+}
+
+// menuFailureDetail prefers the core's machine failure point and falls back to
+// the first captured stderr line, so a rejected change still explains itself.
+func menuFailureDetail(raw, errRaw []byte) string {
+	state := menuFailureStateWithStderr(raw, errRaw)
+	detail := strings.TrimPrefix(state, "FAILED · ")
+	if detail == "FAILED" {
+		return ""
+	}
+	return detail
+}

@@ -5895,6 +5895,1770 @@
       },
       "sourceHash": "f29607996f32240432fd828a96fa306eb43ae17538e905c753ec691d80099d8b",
       "reviewStatus": "unreviewed"
+    },
+    "menu.action.componentNginx": {
+      "source": "Update the managed Nginx component…",
+      "context": "Go terminal menu: component entry",
+      "translations": {
+        "en": "Update the managed Nginx component…",
+        "zh": "更新受管 Nginx 组件…",
+        "fr": "Mettre à jour le composant Nginx géré…",
+        "fa": "به‌روزرسانی مؤلفهٔ Nginx مدیریت‌شده…",
+        "ru": "Обновить управляемый компонент Nginx…",
+        "ko": "관리되는 Nginx 구성 요소 업데이트…"
+      },
+      "sourceHash": "738ae6e40e3eab592cdabdddea88c2fcd3424d23aae9b321d01f4ea96672e521",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.action.componentXray": {
+      "source": "Update the managed Xray component…",
+      "context": "Go terminal menu: component entry",
+      "translations": {
+        "en": "Update the managed Xray component…",
+        "zh": "更新受管 Xray 组件…",
+        "fr": "Mettre à jour le composant Xray géré…",
+        "fa": "به‌روزرسانی مؤلفهٔ Xray مدیریت‌شده…",
+        "ru": "Обновить управляемый компонент Xray…",
+        "ko": "관리되는 Xray 구성 요소 업데이트…"
+      },
+      "sourceHash": "bd537765b2add264c8ce0f7b3e68784f642ededde40fadd6837a497ce9614899",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.action.editConfig": {
+      "source": "Edit transport and domain…",
+      "context": "Go terminal menu: common transport editing entry",
+      "translations": {
+        "en": "Edit transport and domain…",
+        "zh": "编辑传输与域名…",
+        "fr": "Modifier le transport et le domaine…",
+        "fa": "ویرایش انتقال و دامنه…",
+        "ru": "Изменить транспорт и домен…",
+        "ko": "전송 및 도메인 편집…"
+      },
+      "sourceHash": "916b90111512fd9190ecde7e38bd7515458a4e0dad4c57ea619127529c4229b8",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.action.geodataUpdate": {
+      "source": "Update GeoData files…",
+      "context": "Go terminal menu: geodata entry",
+      "translations": {
+        "en": "Update GeoData files…",
+        "zh": "更新 GeoData 文件…",
+        "fr": "Mettre à jour les fichiers GeoData…",
+        "fa": "به‌روزرسانی فایل‌های GeoData…",
+        "ru": "Обновить файлы GeoData…",
+        "ko": "GeoData 파일 업데이트…"
+      },
+      "sourceHash": "3b94b3ae9e37b8e4401892a3d1a945c52da7e8134eef2a37b02a9223990c4971",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.action.migrationLadder": {
+      "source": "Legacy migration steps…",
+      "context": "Go terminal menu: migration entry",
+      "translations": {
+        "en": "Legacy migration steps…",
+        "zh": "旧版迁移步骤…",
+        "fr": "Étapes de migration de l’ancienne version…",
+        "fa": "مراحل مهاجرت نسخهٔ قدیمی…",
+        "ru": "Шаги миграции старой установки…",
+        "ko": "구버전 마이그레이션 단계…"
+      },
+      "sourceHash": "523794b96594215c8b29b98d9b7d61dd115099514b5edeb861f4666b5d993bfb",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.addUser.invalid": {
+      "source": "The name must not contain spaces or slashes.",
+      "context": "Go terminal menu: add-user validation",
+      "translations": {
+        "en": "The name must not contain spaces or slashes.",
+        "zh": "名称不能包含空格或斜杠。",
+        "fr": "Le nom ne doit contenir ni espace ni barre oblique.",
+        "fa": "نام نباید شامل فاصله یا اسلش باشد.",
+        "ru": "Имя не должно содержать пробелов и косых черт.",
+        "ko": "이름에 공백이나 슬래시를 포함할 수 없습니다."
+      },
+      "sourceHash": "c1454776079f92903f75e2d6ff7a7841b0515412c72264781bd7cc6c44e02038",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.addUser.nameLabel": {
+      "source": "User name",
+      "context": "Go terminal menu: add-user page",
+      "translations": {
+        "en": "User name",
+        "zh": "用户名称",
+        "fr": "Nom de l’utilisateur",
+        "fa": "نام کاربر",
+        "ru": "Имя пользователя",
+        "ko": "사용자 이름"
+      },
+      "sourceHash": "23e56bf4b2e4d8240dcb81a9b74fa6ab1a8902b5404b106d5c7c3300bc7723e0",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.addUser.node": {
+      "source": "Node: %s",
+      "context": "Go terminal menu: add-user page",
+      "translations": {
+        "en": "Node: %s",
+        "zh": "节点：%s",
+        "fr": "Nœud : %s",
+        "fa": "گره: %s",
+        "ru": "Узел: %s",
+        "ko": "노드: %s"
+      },
+      "sourceHash": "2a2bca28b76beab194cbfbe41e6b595970a4bb82a59c8679d83524d6b181559b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.addUser.prompt": {
+      "source": "Enter the user name",
+      "context": "Go terminal menu: add-user page",
+      "translations": {
+        "en": "Enter the user name",
+        "zh": "输入用户名称",
+        "fr": "Saisissez le nom de l’utilisateur",
+        "fa": "نام کاربر را وارد کنید",
+        "ru": "Введите имя пользователя",
+        "ko": "사용자 이름 입력"
+      },
+      "sourceHash": "25eaf92664af9828ffa1c9cb42f88ac863e55d23c3c26a0a09c5cb30bcda6f7a",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.addUser.uuidAuto": {
+      "source": "UUID: generated automatically by the core",
+      "context": "Go terminal menu: add-user page",
+      "translations": {
+        "en": "UUID: generated automatically by the core",
+        "zh": "UUID：由核心自动生成",
+        "fr": "UUID : généré automatiquement par le cœur",
+        "fa": "UUID: به‌طور خودکار توسط هسته تولید می‌شود",
+        "ru": "UUID: создаётся ядром автоматически",
+        "ko": "UUID: 코어에서 자동 생성"
+      },
+      "sourceHash": "e3a564c7e4829649dd8e31a906dfae6bedd45b793aaed5817afc88adfd87c9a1",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.impact": {
+      "source": "Runs the configured renewal job. Inside the window it contacts the certificate authority, replaces the pair and reloads managed services.",
+      "context": "Go terminal menu: renewal confirmation",
+      "translations": {
+        "en": "Runs the configured renewal job. Inside the window it contacts the certificate authority, replaces the pair and reloads managed services.",
+        "zh": "运行已配置的续期任务。处于窗口内时它会联系证书颁发机构、替换证书对并重载受管服务。",
+        "fr": "Exécute la tâche de renouvellement configurée. Dans la fenêtre, elle contacte l’autorité de certification, remplace la paire et recharge les services gérés.",
+        "fa": "وظیفهٔ تمدید پیکربندی‌شده را اجرا می‌کند. درون پنجره با مرجع گواهی تماس می‌گیرد، جفت گواهی را جایگزین و سرویس‌های مدیریت‌شده را بازخوانی می‌کند.",
+        "ru": "Запускает настроенную задачу продления. В окне она обращается к удостоверяющему центру, заменяет пару и перезагружает управляемые службы.",
+        "ko": "구성된 갱신 작업을 실행합니다. 갱신 기간에는 인증 기관에 연결해 인증서 쌍을 교체하고 관리 서비스를 다시 읽습니다."
+      },
+      "sourceHash": "3c4a77068f8a8e92ddc40706cee2f30d0fd5172f66ae93d6e80ddb918e4f3eb4",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.changed": {
+      "source": "Certificate fingerprint %s → %s",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "Certificate fingerprint %s → %s",
+        "zh": "证书指纹 %s → %s",
+        "fr": "Empreinte du certificat %s → %s",
+        "fa": "اثر انگشت گواهی %s → %s",
+        "ru": "Отпечаток сертификата %s → %s",
+        "ko": "인증서 지문 %s → %s"
+      },
+      "sourceHash": "1d8ac0abc6b5ecccd62212f92ed836f0bf0670b53b54dc4b69f978ff8ad6f16c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.dryRunNotRenewal": {
+      "source": "A check or dry run is not a renewal; nothing was replaced.",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "A check or dry run is not a renewal; nothing was replaced.",
+        "zh": "检查或 dry-run 不等于续期；没有替换任何内容。",
+        "fr": "Une vérification ou un essai à blanc n’est pas un renouvellement ; rien n’a été remplacé.",
+        "fa": "بررسی یا اجرای آزمایشی تمدید نیست؛ چیزی جایگزین نشد.",
+        "ru": "Проверка или пробный запуск не является продлением; ничего не заменено.",
+        "ko": "검사나 모의 실행은 갱신이 아니며 아무것도 교체되지 않았습니다."
+      },
+      "sourceHash": "b6056a1a8780d85de9969bdaa86f5931e54f0f6a7725aa52954ec913dc900165",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.failed": {
+      "source": "Renewal failed: %s",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "Renewal failed: %s",
+        "zh": "续期失败：%s",
+        "fr": "Échec du renouvellement : %s",
+        "fa": "تمدید ناموفق بود: %s",
+        "ru": "Продление не удалось: %s",
+        "ko": "갱신 실패: %s"
+      },
+      "sourceHash": "a2a01670a7b130a1cae676b612450622d31526e18558a30b5394c8e6fd6e951c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.fingerprint": {
+      "source": "Fingerprint before %s · after %s",
+      "context": "Go terminal menu: renewal detail",
+      "translations": {
+        "en": "Fingerprint before %s · after %s",
+        "zh": "指纹 变更前 %s · 变更后 %s",
+        "fr": "Empreinte avant %s · après %s",
+        "fa": "اثر انگشت پیش %s · پس %s",
+        "ru": "Отпечаток до %s · после %s",
+        "ko": "지문 이전 %s · 이후 %s"
+      },
+      "sourceHash": "0e2af34b60ed1c6509000b53fb4acd997387f682e86d4a3e3bd3211ed4cc4fc4",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.jobState": {
+      "source": "Job result: %s",
+      "context": "Go terminal menu: renewal detail",
+      "translations": {
+        "en": "Job result: %s",
+        "zh": "任务结果：%s",
+        "fr": "Résultat de la tâche : %s",
+        "fa": "نتیجهٔ وظیفه: %s",
+        "ru": "Результат задачи: %s",
+        "ko": "작업 결과: %s"
+      },
+      "sourceHash": "e7bbe823dbb595cd23b7f70818da723f1ea84438e879b175cfe91dc563de1291",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.notDue": {
+      "source": "The job finished without renewing the certificate.",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "The job finished without renewing the certificate.",
+        "zh": "任务结束，但证书并未续期。",
+        "fr": "La tâche s’est terminée sans renouveler le certificat.",
+        "fa": "وظیفه بدون تمدید گواهی پایان یافت.",
+        "ru": "Задача завершилась без продления сертификата.",
+        "ko": "작업이 인증서를 갱신하지 않은 채 종료되었습니다."
+      },
+      "sourceHash": "c318b5175abee25319290ae03e8fdde55649cbca5f1cf29264ad1679e2f17d61",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.ok": {
+      "source": "Certificate renewed",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "Certificate renewed",
+        "zh": "证书已续期",
+        "fr": "Certificat renouvelé",
+        "fa": "گواهی تمدید شد",
+        "ru": "Сертификат продлён",
+        "ko": "인증서 갱신됨"
+      },
+      "sourceHash": "3089b2b95cf0bbd9952eedd31b0d82aeef7fde45426f296f1f2260f75c5b77e7",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.skipped": {
+      "source": "Renewal was skipped: %s",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "Renewal was skipped: %s",
+        "zh": "续期被跳过：%s",
+        "fr": "Renouvellement ignoré : %s",
+        "fa": "تمدید نادیده گرفته شد: %s",
+        "ru": "Продление пропущено: %s",
+        "ko": "갱신 건너뜀: %s"
+      },
+      "sourceHash": "6e591c71463e385302dc00a7149a720b3e62ce62bf27305d9faea9dc9d1c08ae",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.tlsUnverified": {
+      "source": "TLS and client verification were not run from the menu.",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "TLS and client verification were not run from the menu.",
+        "zh": "菜单未执行 TLS 与客户端验证。",
+        "fr": "La vérification TLS et client n’a pas été exécutée depuis le menu.",
+        "fa": "بررسی TLS و مشتری از منو اجرا نشد.",
+        "ru": "Проверка TLS и клиента из меню не выполнялась.",
+        "ko": "메뉴에서 TLS 및 클라이언트 검증을 실행하지 않았습니다."
+      },
+      "sourceHash": "223852fbeeb8d49fe4ee1d63b33113b09ac3945281c28bfd4ee4d6af689ff67a",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.result.validity": {
+      "source": "New certificate valid until %s (%d days)",
+      "context": "Go terminal menu: renewal result",
+      "translations": {
+        "en": "New certificate valid until %s (%d days)",
+        "zh": "新证书有效期至 %s（%d 天）",
+        "fr": "Nouveau certificat valide jusqu’au %s (%d jours)",
+        "fa": "گواهی جدید تا %s معتبر است (%d روز)",
+        "ru": "Новый сертификат действителен до %s (%d дн.)",
+        "ko": "새 인증서 유효 기한 %s(%d일)"
+      },
+      "sourceHash": "2d3640b64e79c0000d15804c846a08e50374540876b618dfc835c6aab3e746c8",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.state.due": {
+      "source": "The certificate expires in %d days; the renewal window is open.",
+      "context": "Go terminal menu: renewal state",
+      "translations": {
+        "en": "The certificate expires in %d days; the renewal window is open.",
+        "zh": "证书将在 %d 天后到期；续期窗口已开启。",
+        "fr": "Le certificat expire dans %d jours ; la fenêtre de renouvellement est ouverte.",
+        "fa": "گواهی تا %d روز دیگر منقضی می‌شود؛ پنجرهٔ تمدید باز است.",
+        "ru": "Сертификат истекает через %d дн.; окно продления открыто.",
+        "ko": "인증서가 %d일 후 만료되며 갱신 기간이 열려 있습니다."
+      },
+      "sourceHash": "c28a0a735e65a4c500c998e4cfb02783a89880b5eb42389609540d6d48b29e48",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.state.missing": {
+      "source": "No managed certificate was found; renewal has nothing to replace.",
+      "context": "Go terminal menu: renewal state",
+      "translations": {
+        "en": "No managed certificate was found; renewal has nothing to replace.",
+        "zh": "未找到受管证书；续期没有可替换的对象。",
+        "fr": "Aucun certificat géré n’a été trouvé ; le renouvellement n’a rien à remplacer.",
+        "fa": "هیچ گواهی مدیریت‌شده‌ای یافت نشد؛ تمدید چیزی برای جایگزینی ندارد.",
+        "ru": "Управляемый сертификат не найден; продлению нечего заменять.",
+        "ko": "관리되는 인증서가 없어 갱신할 대상이 없습니다."
+      },
+      "sourceHash": "2bfbac668cc7743ad082602b34bce802b51a7bf535a0ca4f01fb55b48efffca9",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.state.notDue": {
+      "source": "The certificate is valid for %d more days; renewal is not due.",
+      "context": "Go terminal menu: renewal state",
+      "translations": {
+        "en": "The certificate is valid for %d more days; renewal is not due.",
+        "zh": "证书还有 %d 天有效期；尚未到续期时间。",
+        "fr": "Le certificat est valide encore %d jours ; le renouvellement n’est pas dû.",
+        "fa": "گواهی %d روز دیگر معتبر است؛ تمدید هنوز لازم نیست.",
+        "ru": "Сертификат действителен ещё %d дн.; продление пока не требуется.",
+        "ko": "인증서가 %d일 더 유효하며 아직 갱신 시점이 아닙니다."
+      },
+      "sourceHash": "4880880cbc5e260672a4c3a51c72828526b119ebbc0698e06f14447feb74dbd0",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.state.userManaged": {
+      "source": "This certificate is managed outside Idleleo; native renewal does not replace it.",
+      "context": "Go terminal menu: renewal state",
+      "translations": {
+        "en": "This certificate is managed outside Idleleo; native renewal does not replace it.",
+        "zh": "该证书由 Idleleo 之外管理；原生续期不会替换它。",
+        "fr": "Ce certificat est géré hors d’Idleleo ; le renouvellement natif ne le remplace pas.",
+        "fa": "این گواهی بیرون از Idleleo مدیریت می‌شود؛ تمدید بومی آن را جایگزین نمی‌کند.",
+        "ru": "Этот сертификат управляется вне Idleleo; встроенное продление его не заменяет.",
+        "ko": "이 인증서는 Idleleo 외부에서 관리되므로 기본 갱신이 교체하지 않습니다."
+      },
+      "sourceHash": "e9a67261f239bb1f80254fb65646dff8beecd5ea1b56b08c8874cc144f2c38cc",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.certRenew.title": {
+      "source": "Certificate renewal",
+      "context": "Go terminal menu: renewal title",
+      "translations": {
+        "en": "Certificate renewal",
+        "zh": "证书续期",
+        "fr": "Renouvellement du certificat",
+        "fa": "تمدید گواهی",
+        "ru": "Продление сертификата",
+        "ko": "인증서 갱신"
+      },
+      "sourceHash": "8a5223ad9ba1d9f29869507172816d5bc0bdd680f9aa899c4380e1889ca5a0dd",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.applied": {
+      "source": "%s updated",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "%s updated",
+        "zh": "%s 已更新",
+        "fr": "%s mis à jour",
+        "fa": "%s به‌روزرسانی شد",
+        "ru": "%s обновлён",
+        "ko": "%s 업데이트됨"
+      },
+      "sourceHash": "71c6a3aab82683393887aac39b514bfcb7f1e147365892a9c7f3e1947009fac0",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.apply": {
+      "source": "Update %s now",
+      "context": "Go terminal menu: component confirmation",
+      "translations": {
+        "en": "Update %s now",
+        "zh": "立即更新 %s",
+        "fr": "Mettre à jour %s maintenant",
+        "fa": "اکنون %s را به‌روزرسانی کنید",
+        "ru": "Обновить %s сейчас",
+        "ko": "지금 %s 업데이트"
+      },
+      "sourceHash": "47f78b48536649cd4843e3ab764c34edde66bdd43947efc00c39ef23fae5e34a",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.backup": {
+      "source": "Backup: %s",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Backup: %s",
+        "zh": "备份：%s",
+        "fr": "Sauvegarde : %s",
+        "fa": "پشتیبان: %s",
+        "ru": "Резервная копия: %s",
+        "ko": "백업: %s"
+      },
+      "sourceHash": "1db07c80de87588827fd377c7a8e6f13094a5e8df0b5b4951dd7f55335c3d117",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.digest": {
+      "source": "SHA-256 %s · %d bytes",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "SHA-256 %s · %d bytes",
+        "zh": "SHA-256 %s · %d 字节",
+        "fr": "SHA-256 %s · %d octets",
+        "fa": "SHA-256 %s · %d بایت",
+        "ru": "SHA-256 %s · %d байт",
+        "ko": "SHA-256 %s · %d바이트"
+      },
+      "sourceHash": "17fe5db5e4fc39a128f8b6c1959c6634f8e62083f77de0eec02e381a41f46317",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.failed": {
+      "source": "%s update failed: %s",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "%s update failed: %s",
+        "zh": "%s 更新失败：%s",
+        "fr": "Échec de la mise à jour de %s : %s",
+        "fa": "به‌روزرسانی %s ناموفق بود: %s",
+        "ru": "Обновление %s не удалось: %s",
+        "ko": "%s 업데이트 실패: %s"
+      },
+      "sourceHash": "3f52bd75b7739b751fe6d60a92a0d791ff04f3b3d7c96398a49d46d0cdf5a891",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.incompatible": {
+      "source": "The candidate is not compatible with the installed configuration; review the preflight levels.",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "The candidate is not compatible with the installed configuration; review the preflight levels.",
+        "zh": "候选与已安装配置不兼容；请查看预检各级结论。",
+        "fr": "Le candidat n’est pas compatible avec la configuration installée ; consultez les niveaux de pré-vérification.",
+        "fa": "نامزد با پیکربندی نصب‌شده سازگار نیست؛ سطوح پیش‌بررسی را بررسی کنید.",
+        "ru": "Кандидат несовместим с установленной конфигурацией; изучите уровни предварительной проверки.",
+        "ko": "후보가 설치된 구성과 호환되지 않습니다. 사전 검사 단계를 확인하십시오."
+      },
+      "sourceHash": "c3f80cb522a96188629dbc584a641c58fb9607a96a35f3642527b0db5e17deba",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.manifestHint": {
+      "source": "Configure the channel with the documented command line, then retry. The menu never downloads a component without a manifest.",
+      "context": "Go terminal menu: component precondition",
+      "translations": {
+        "en": "Configure the channel with the documented command line, then retry. The menu never downloads a component without a manifest.",
+        "zh": "请用文档中的命令行配置通道后重试。菜单不会在没有清单的情况下下载组件。",
+        "fr": "Configurez le canal avec la ligne de commande documentée, puis réessayez. Le menu ne télécharge jamais un composant sans manifeste.",
+        "fa": "کانال را با خط فرمان مستند پیکربندی کنید و سپس دوباره تلاش کنید. منو هرگز مؤلفه را بدون مانیفست دانلود نمی‌کند.",
+        "ru": "Настройте канал документированной командной строкой и повторите попытку. Меню никогда не загружает компонент без манифеста.",
+        "ko": "문서화된 명령줄로 채널을 구성한 뒤 다시 시도하십시오. 메뉴는 매니페스트 없이 구성 요소를 내려받지 않습니다."
+      },
+      "sourceHash": "e0512f055619aef508ca0f8b3ad1b163e173beb9475d0e3ce3ef6ca897223df6",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.manifestMissing": {
+      "source": "No release channel is configured, so no component manifest is available.",
+      "context": "Go terminal menu: component precondition",
+      "translations": {
+        "en": "No release channel is configured, so no component manifest is available.",
+        "zh": "尚未配置发布通道，因此没有可用的组件清单。",
+        "fr": "Aucun canal de publication n’est configuré : aucun manifeste de composant n’est disponible.",
+        "fa": "هیچ کانال انتشاری پیکربندی نشده است، بنابراین مانیفست مؤلفه در دسترس نیست.",
+        "ru": "Канал выпуска не настроен, поэтому манифест компонента недоступен.",
+        "ko": "릴리스 채널이 구성되지 않아 구성 요소 매니페스트를 사용할 수 없습니다."
+      },
+      "sourceHash": "748df2a32c1b01c0c004876f57f2dca75fb0f769bf6e147f20449220527adc0e",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.nothingChanged": {
+      "source": "Nothing was replaced.",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Nothing was replaced.",
+        "zh": "没有替换任何内容。",
+        "fr": "Rien n’a été remplacé.",
+        "fa": "هیچ چیزی جایگزین نشد.",
+        "ru": "Ничего не заменено.",
+        "ko": "교체된 항목이 없습니다."
+      },
+      "sourceHash": "2dfee55a80849d00184ad367325823e01ad761bf40ed5a12c2aaf000476f6720",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.preflightFailed": {
+      "source": "Preflight failed: %s",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Preflight failed: %s",
+        "zh": "预检失败：%s",
+        "fr": "Échec de la pré-vérification : %s",
+        "fa": "پیش‌بررسی ناموفق بود: %s",
+        "ru": "Предварительная проверка не удалась: %s",
+        "ko": "사전 검사 실패: %s"
+      },
+      "sourceHash": "da618024e5f2012666e5d6ea1c6423072882ab8742783e7bd1136e9c6ff852f3",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.preflightOk": {
+      "source": "Preflight passed for %s",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Preflight passed for %s",
+        "zh": "%s 预检通过",
+        "fr": "Pré-vérification réussie pour %s",
+        "fa": "پیش‌بررسی برای %s موفق بود",
+        "ru": "Предварительная проверка для %s пройдена",
+        "ko": "%s 사전 검사 통과"
+      },
+      "sourceHash": "7f718ad9848760c72cf7782d4651e557361b2235252bf4dd2c3d47f5b85d2e22",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.rolledBack": {
+      "source": "The previous component was restored.",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "The previous component was restored.",
+        "zh": "已恢复之前的组件。",
+        "fr": "Le composant précédent a été restauré.",
+        "fa": "مؤلفهٔ قبلی بازگردانده شد.",
+        "ru": "Предыдущий компонент восстановлен.",
+        "ko": "이전 구성 요소가 복원되었습니다."
+      },
+      "sourceHash": "a67f085f4a61657638f23dc5d357898d278c67e1559863b0483857ff58e38655",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.title": {
+      "source": "Component update",
+      "context": "Go terminal menu: component title",
+      "translations": {
+        "en": "Component update",
+        "zh": "组件更新",
+        "fr": "Mise à jour des composants",
+        "fa": "به‌روزرسانی مؤلفه",
+        "ru": "Обновление компонента",
+        "ko": "구성 요소 업데이트"
+      },
+      "sourceHash": "71e1ce1968e50c22ca71246086289bb43205f95ce343c5e41cde1b0fc0eab2dd",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.verified": {
+      "source": "Signature and digest verified: %t · health check: %t · restarted: %t",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Signature and digest verified: %t · health check: %t · restarted: %t",
+        "zh": "签名与摘要校验：%t · 健康检查：%t · 已重启：%t",
+        "fr": "Signature et empreinte vérifiées : %t · contrôle de santé : %t · redémarré : %t",
+        "fa": "امضا و چکیده تأیید شد: %t · بررسی سلامت: %t · راه‌اندازی مجدد: %t",
+        "ru": "Подпись и дайджест проверены: %t · проверка работоспособности: %t · перезапуск: %t",
+        "ko": "서명과 다이제스트 검증: %t · 상태 확인: %t · 재시작: %t"
+      },
+      "sourceHash": "a3d1c0288dbcab1d0dd40da9089bd6df607d63168f2ea58c74cef904e0ed195b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.component.versions": {
+      "source": "Version %s → %s",
+      "context": "Go terminal menu: component result",
+      "translations": {
+        "en": "Version %s → %s",
+        "zh": "版本 %s → %s",
+        "fr": "Version %s → %s",
+        "fa": "نسخهٔ %s → %s",
+        "ru": "Версия %s → %s",
+        "ko": "버전 %s → %s"
+      },
+      "sourceHash": "dab549a68cdf7bd863745bebd5c4606bc1e55180a693f32b070310ed5ce112b9",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.changed": {
+      "source": "Changed fields: %s",
+      "context": "Go terminal menu: preview",
+      "translations": {
+        "en": "Changed fields: %s",
+        "zh": "变更字段：%s",
+        "fr": "Champs modifiés : %s",
+        "fa": "فیلدهای تغییرکرده: %s",
+        "ru": "Изменённые поля: %s",
+        "ko": "변경된 필드: %s"
+      },
+      "sourceHash": "43dd798e5363c2c397d10c09287648f8266862362502b35aae0446a28d33d72b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.choose": {
+      "source": "Choose what to change",
+      "context": "Go terminal menu: field selection",
+      "translations": {
+        "en": "Choose what to change",
+        "zh": "选择要修改的项目",
+        "fr": "Choisissez l’élément à modifier",
+        "fa": "موردی را که باید تغییر کند انتخاب کنید",
+        "ru": "Выберите, что изменить",
+        "ko": "변경할 항목 선택"
+      },
+      "sourceHash": "e2798c5f39fb098adc01f79d9b5d560a8d484cd6f493528ee4dbeac5e5ee7763",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.confirm": {
+      "source": "Apply this change",
+      "context": "Go terminal menu: confirmation",
+      "translations": {
+        "en": "Apply this change",
+        "zh": "确认应用修改",
+        "fr": "Appliquer cette modification",
+        "fa": "اعمال این تغییر",
+        "ru": "Применить изменение",
+        "ko": "변경 적용"
+      },
+      "sourceHash": "1bda6f7908da7f1a30561182126981accdb8e2cbce948954bb7a2f63f1d6157b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.disconnect": {
+      "source": "Existing sessions drop while the service restarts.",
+      "context": "Go terminal menu: confirmation",
+      "translations": {
+        "en": "Existing sessions drop while the service restarts.",
+        "zh": "服务重启期间现有会话会中断。",
+        "fr": "Les sessions existantes sont interrompues pendant le redémarrage du service.",
+        "fa": "در طول راه‌اندازی مجدد سرویس، نشست‌های موجود قطع می‌شوند.",
+        "ru": "Во время перезапуска службы существующие сеансы прерываются.",
+        "ko": "서비스가 재시작되는 동안 기존 세션이 끊깁니다."
+      },
+      "sourceHash": "d2eeeb503b7bda7b4b28b625a133d0dbf689acdd414356eb8c02b263a15070a4",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.domainInvalid": {
+      "source": "Enter a domain name such as example.com.",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Enter a domain name such as example.com.",
+        "zh": "请输入形如 example.com 的域名。",
+        "fr": "Saisissez un nom de domaine tel que example.com.",
+        "fa": "نام دامنه‌ای مانند example.com وارد کنید.",
+        "ru": "Введите доменное имя, например example.com.",
+        "ko": "example.com과 같은 도메인 이름을 입력하십시오."
+      },
+      "sourceHash": "db15415b7cbeb004f98095dd86fdab0f3c9bce01590fe88da0e31dea62baf189",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.domainPrompt": {
+      "source": "New domain (0 cancels)",
+      "context": "Go terminal menu: input prompt",
+      "translations": {
+        "en": "New domain (0 cancels)",
+        "zh": "新域名（0 取消）",
+        "fr": "Nouveau domaine (0 annule)",
+        "fa": "دامنهٔ جدید (۰ لغو می‌کند)",
+        "ru": "Новый домен (0 — отмена)",
+        "ko": "새 도메인(0은 취소)"
+      },
+      "sourceHash": "c5f8c9357c9471094ca67f314ae9d715f10b5f2f8d0ab194d3cc3f9f8e384f41",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.field.domain": {
+      "source": "Domain",
+      "context": "Go terminal menu: field label",
+      "translations": {
+        "en": "Domain",
+        "zh": "域名",
+        "fr": "Domaine",
+        "fa": "دامنه",
+        "ru": "Домен",
+        "ko": "도메인"
+      },
+      "sourceHash": "c757617bbf3c16be0c97c87f7d056db5d6808d4426ed367c52dc85d9f7441638",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.field.serverName": {
+      "source": "Camouflage domain (SNI)",
+      "context": "Go terminal menu: field label",
+      "translations": {
+        "en": "Camouflage domain (SNI)",
+        "zh": "伪装域名（SNI）",
+        "fr": "Domaine de camouflage (SNI)",
+        "fa": "دامنهٔ پوششی (SNI)",
+        "ru": "Маскировочный домен (SNI)",
+        "ko": "위장 도메인(SNI)"
+      },
+      "sourceHash": "78b1aba52ee2d3582bc4eee0a9de226397d378fdde98815464c698265fcbee19",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.field.wsPath": {
+      "source": "WebSocket path",
+      "context": "Go terminal menu: field label",
+      "translations": {
+        "en": "WebSocket path",
+        "zh": "WebSocket 路径",
+        "fr": "Chemin WebSocket",
+        "fa": "مسیر WebSocket",
+        "ru": "Путь WebSocket",
+        "ko": "WebSocket 경로"
+      },
+      "sourceHash": "3203c00036bc21b8b7183bda851144ea2395b10e4b007318a9d63fd1ee52cf99",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.field.xhttpPath": {
+      "source": "xHTTP path",
+      "context": "Go terminal menu: field label",
+      "translations": {
+        "en": "xHTTP path",
+        "zh": "xHTTP 路径",
+        "fr": "Chemin xHTTP",
+        "fa": "مسیر xHTTP",
+        "ru": "Путь xHTTP",
+        "ko": "xHTTP 경로"
+      },
+      "sourceHash": "69afdbf9ede78683558d9b5dbfe3860a79620cf87e48c82ddfc67ffdb5254b62",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.impact": {
+      "source": "The change goes through the shared transaction: the candidate configuration is validated, managed services restart, and a failure rolls back to the previous files.",
+      "context": "Go terminal menu: impact",
+      "translations": {
+        "en": "The change goes through the shared transaction: the candidate configuration is validated, managed services restart, and a failure rolls back to the previous files.",
+        "zh": "修改走共享事务：先校验候选配置，再重启受管服务；失败会回滚到原有文件。",
+        "fr": "La modification passe par la transaction partagée : la configuration candidate est validée, les services gérés redémarrent et un échec restaure les fichiers précédents.",
+        "fa": "این تغییر از تراکنش مشترک عبور می‌کند: پیکربندی نامزد اعتبارسنجی می‌شود، سرویس‌های مدیریت‌شده دوباره راه‌اندازی می‌شوند و در صورت خطا فایل‌های قبلی بازگردانده می‌شوند.",
+        "ru": "Изменение проходит через общую транзакцию: кандидатная конфигурация проверяется, управляемые службы перезапускаются, а при сбое файлы возвращаются к прежним.",
+        "ko": "변경은 공유 트랜잭션을 거칩니다. 후보 구성이 검증되고 관리 서비스가 재시작되며, 실패하면 이전 파일로 롤백합니다."
+      },
+      "sourceHash": "ad1a0429ca8a9b3d4590d0f84fb89c06bbe5dd91be217f7b6649cd193e805f78",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.pathInvalid": {
+      "source": "Enter a path starting with /.",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Enter a path starting with /.",
+        "zh": "请输入以 / 开头的路径。",
+        "fr": "Saisissez un chemin commençant par /.",
+        "fa": "مسیری وارد کنید که با / شروع شود.",
+        "ru": "Введите путь, начинающийся с /.",
+        "ko": "/로 시작하는 경로를 입력하십시오."
+      },
+      "sourceHash": "f23ad6e49d288878f6bd3da547cd24a5f665d8f4d62b0bed4d0bd53e5aaf5fa2",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.pathPrompt": {
+      "source": "New path starting with / (0 cancels)",
+      "context": "Go terminal menu: input prompt",
+      "translations": {
+        "en": "New path starting with / (0 cancels)",
+        "zh": "以 / 开头的新路径（0 取消）",
+        "fr": "Nouveau chemin commençant par / (0 annule)",
+        "fa": "مسیر جدید با شروع از / (۰ لغو می‌کند)",
+        "ru": "Новый путь, начинающийся с / (0 — отмена)",
+        "ko": "/로 시작하는 새 경로(0은 취소)"
+      },
+      "sourceHash": "65bdc4a0891a3e50bc14d7f14176c7f71de3bd0fc2cb31da626089df4412bc0e",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.previewImpact": {
+      "source": "Clients may need new connection information after this change.",
+      "context": "Go terminal menu: preview",
+      "translations": {
+        "en": "Clients may need new connection information after this change.",
+        "zh": "修改后客户端可能需要更新连接信息。",
+        "fr": "Les clients peuvent avoir besoin de nouvelles informations de connexion après cette modification.",
+        "fa": "پس از این تغییر ممکن است مشتری‌ها به اطلاعات اتصال جدید نیاز داشته باشند.",
+        "ru": "После этого изменения клиентам может понадобиться новая информация о подключении.",
+        "ko": "이 변경 후 클라이언트에 새 연결 정보가 필요할 수 있습니다."
+      },
+      "sourceHash": "128554a39fc33f8ae9dc2f21d4767b9050af28da79df84b9c6648ab7e876cac3",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.committed": {
+      "source": "Configuration committed",
+      "context": "Go terminal menu: result",
+      "translations": {
+        "en": "Configuration committed",
+        "zh": "配置已提交",
+        "fr": "Configuration validée",
+        "fa": "پیکربندی ثبت شد",
+        "ru": "Конфигурация зафиксирована",
+        "ko": "구성이 커밋됨"
+      },
+      "sourceHash": "50266c72ac9b6f04438843faf9cd2306198111e8ca9185a7991d84b8db270be6",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.failed": {
+      "source": "Change did not complete: %s",
+      "context": "Go terminal menu: result",
+      "translations": {
+        "en": "Change did not complete: %s",
+        "zh": "修改未完成：%s",
+        "fr": "La modification n’a pas abouti : %s",
+        "fa": "تغییر کامل نشد: %s",
+        "ru": "Изменение не завершено: %s",
+        "ko": "변경이 완료되지 않음: %s"
+      },
+      "sourceHash": "d1c18d30d38aec756df47a26221d39b68e4f986e1ed26935e2f0ec87600703d9",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.next": {
+      "source": "Update the client connection information before handing it out.",
+      "context": "Go terminal menu: result",
+      "translations": {
+        "en": "Update the client connection information before handing it out.",
+        "zh": "分发前请先更新客户端连接信息。",
+        "fr": "Mettez à jour les informations de connexion des clients avant de les distribuer.",
+        "fa": "پیش از توزیع، اطلاعات اتصال مشتری را به‌روزرسانی کنید.",
+        "ru": "Обновите информацию о подключении клиентов, прежде чем выдавать её.",
+        "ko": "배포 전에 클라이언트 연결 정보를 갱신하십시오."
+      },
+      "sourceHash": "152440b1dedfcecf1ad6a09b69afc395e8ffd0b6c69aeabb856c396dca0f7a8d",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.rolledBack": {
+      "source": "Change failed; the previous configuration was restored",
+      "context": "Go terminal menu: result",
+      "translations": {
+        "en": "Change failed; the previous configuration was restored",
+        "zh": "修改失败；已恢复原有配置",
+        "fr": "Échec de la modification ; la configuration précédente a été restaurée",
+        "fa": "تغییر ناموفق بود؛ پیکربندی قبلی بازگردانده شد",
+        "ru": "Изменение не удалось; прежняя конфигурация восстановлена",
+        "ko": "변경 실패, 이전 구성이 복원됨"
+      },
+      "sourceHash": "f8026f21345d754aee8707dcd9be31149625562c5a14eab3dfefb9602b1c0829",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.retry": {
+      "source": "Choose another value",
+      "context": "Go terminal menu: result action",
+      "translations": {
+        "en": "Choose another value",
+        "zh": "重新选择取值",
+        "fr": "Choisir une autre valeur",
+        "fa": "مقدار دیگری انتخاب کنید",
+        "ru": "Выбрать другое значение",
+        "ko": "다른 값 선택"
+      },
+      "sourceHash": "c308e447c562fb0d59eaacdb236998c23fcf1c97a6796fa15811204c96119c7b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.serverNamePrompt": {
+      "source": "New camouflage domain for SNI (0 cancels)",
+      "context": "Go terminal menu: input prompt",
+      "translations": {
+        "en": "New camouflage domain for SNI (0 cancels)",
+        "zh": "新的 SNI 伪装域名（0 取消）",
+        "fr": "Nouveau domaine de camouflage pour le SNI (0 annule)",
+        "fa": "دامنهٔ پوششی جدید برای SNI (۰ لغو می‌کند)",
+        "ru": "Новый маскировочный домен для SNI (0 — отмена)",
+        "ko": "새 SNI 위장 도메인(0은 취소)"
+      },
+      "sourceHash": "3ba6013595390aae3bb28103e869ef13556ff44b6f49c1c2531728a096a945ee",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.transportInvalid": {
+      "source": "Enter one of: ws, grpc, xhttp, raw.",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Enter one of: ws, grpc, xhttp, raw.",
+        "zh": "请输入以下之一：ws、grpc、xhttp、raw。",
+        "fr": "Saisissez l’un de : ws, grpc, xhttp, raw.",
+        "fa": "یکی از این‌ها را وارد کنید: ws، grpc، xhttp، raw.",
+        "ru": "Введите одно из: ws, grpc, xhttp, raw.",
+        "ko": "다음 중 하나를 입력하십시오: ws, grpc, xhttp, raw."
+      },
+      "sourceHash": "0ef02de9afb4dcf12a90243f5296d4ce1808a90fba34e43e43f5cbe44fcec37b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.transportPrompt": {
+      "source": "New transport (ws, grpc, xhttp, raw; 0 cancels)",
+      "context": "Go terminal menu: input prompt",
+      "translations": {
+        "en": "New transport (ws, grpc, xhttp, raw; 0 cancels)",
+        "zh": "新传输（ws、grpc、xhttp、raw；0 取消）",
+        "fr": "Nouveau transport (ws, grpc, xhttp, raw ; 0 annule)",
+        "fa": "انتقال جدید (ws، grpc، xhttp، raw؛ ۰ لغو می‌کند)",
+        "ru": "Новый транспорт (ws, grpc, xhttp, raw; 0 — отмена)",
+        "ko": "새 전송(ws, grpc, xhttp, raw, 0은 취소)"
+      },
+      "sourceHash": "deeb42efdee5770a37aa47915c749764982839f8d0ab202fc91f2e24f9a1d69f",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.unsupported": {
+      "source": "This topology has no menu-editable transport or domain. Use the documented command line instead.",
+      "context": "Go terminal menu: unsupported topology",
+      "translations": {
+        "en": "This topology has no menu-editable transport or domain. Use the documented command line instead.",
+        "zh": "当前拓扑没有可在菜单中修改的传输或域名。请改用文档中的命令行。",
+        "fr": "Cette topologie n’a ni transport ni domaine modifiable depuis le menu. Utilisez la ligne de commande documentée.",
+        "fa": "این توپولوژی انتقال یا دامنهٔ قابل ویرایش در منو ندارد. از خط فرمان مستند استفاده کنید.",
+        "ru": "В этой топологии нет транспорта или домена, изменяемого из меню. Используйте документированную командную строку.",
+        "ko": "이 구성에서는 메뉴에서 편집할 수 있는 전송이나 도메인이 없습니다. 문서화된 명령줄을 사용하십시오."
+      },
+      "sourceHash": "c9c113bb5928b374c118778ce253339d11422806a32f6e04a8dcc908af66cf11",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.failed": {
+      "source": "GeoData refresh failed: %s",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "GeoData refresh failed: %s",
+        "zh": "GeoData 刷新失败：%s",
+        "fr": "Échec de l’actualisation GeoData : %s",
+        "fa": "به‌روزرسانی GeoData ناموفق بود: %s",
+        "ru": "Обновление GeoData не удалось: %s",
+        "ko": "GeoData 새로 고침 실패: %s"
+      },
+      "sourceHash": "8034a9d8b01c91ab44ba5510a8eaa9526423af8ba29e7b684fc5c0ce8704f5df",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.file": {
+      "source": "%s · %d bytes · sha256=%s",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "%s · %d bytes · sha256=%s",
+        "zh": "%s · %d 字节 · sha256=%s",
+        "fr": "%s · %d octets · sha256=%s",
+        "fa": "%s · %d بایت · sha256=%s",
+        "ru": "%s · %d байт · sha256=%s",
+        "ko": "%s · %d바이트 · sha256=%s"
+      },
+      "sourceHash": "274f8a30ee6c99e8f2792034c73326169dfb62f658eb173798b26fb7c8fd45c6",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.impact": {
+      "source": "Downloads GeoData assets from the configured source, verifies their checksums and replaces the managed files. Xray restarts to pick them up.",
+      "context": "Go terminal menu: geodata confirmation",
+      "translations": {
+        "en": "Downloads GeoData assets from the configured source, verifies their checksums and replaces the managed files. Xray restarts to pick them up.",
+        "zh": "从已配置的来源下载 GeoData 资源，校验摘要后替换受管文件。Xray 会重启以加载新文件。",
+        "fr": "Télécharge les ressources GeoData depuis la source configurée, vérifie leurs empreintes et remplace les fichiers gérés. Xray redémarre pour les charger.",
+        "fa": "دارایی‌های GeoData را از منبع پیکربندی‌شده دانلود می‌کند، چکیده‌ها را تأیید می‌کند و فایل‌های مدیریت‌شده را جایگزین می‌سازد. Xray برای بارگذاری دوباره راه‌اندازی می‌شود.",
+        "ru": "Загружает ресурсы GeoData из настроенного источника, проверяет их контрольные суммы и заменяет управляемые файлы. Xray перезапускается, чтобы их подхватить.",
+        "ko": "구성된 원본에서 GeoData 자산을 내려받아 체크섬을 검증한 뒤 관리 파일을 교체합니다. Xray가 재시작되어 이를 읽습니다."
+      },
+      "sourceHash": "53557bcc54b670e35b93190e582e2e480638c55ad038845d22d9a79edec7280d",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.noFiles": {
+      "source": "No GeoData file changed on disk.",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "No GeoData file changed on disk.",
+        "zh": "磁盘上没有 GeoData 文件发生变化。",
+        "fr": "Aucun fichier GeoData n’a changé sur le disque.",
+        "fa": "هیچ فایل GeoData روی دیسک تغییر نکرد.",
+        "ru": "Ни один файл GeoData на диске не изменился.",
+        "ko": "디스크에서 변경된 GeoData 파일이 없습니다."
+      },
+      "sourceHash": "aac9c0e7216ea437ae10a738a270a80333211e62122d9d06f05cd0f25a2452ff",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.ok": {
+      "source": "GeoData refresh finished.",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "GeoData refresh finished.",
+        "zh": "GeoData 刷新已完成。",
+        "fr": "Actualisation GeoData terminée.",
+        "fa": "به‌روزرسانی GeoData پایان یافت.",
+        "ru": "Обновление GeoData завершено.",
+        "ko": "GeoData 새로 고침 완료."
+      },
+      "sourceHash": "be52e40fbe24db85fc689de01c7c4e131134c83e941c287a285f136fb1b0efa6",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.partial": {
+      "source": "The job reported an error after the files were replaced; check the service state before relying on them.",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "The job reported an error after the files were replaced; check the service state before relying on them.",
+        "zh": "文件已被替换后任务仍报告错误；在依赖这些文件前请先检查服务状态。",
+        "fr": "La tâche a signalé une erreur après le remplacement des fichiers ; vérifiez l’état du service avant de vous y fier.",
+        "fa": "پس از جایگزینی فایل‌ها، وظیفه خطا گزارش کرد؛ پیش از اتکا به آن‌ها وضعیت سرویس را بررسی کنید.",
+        "ru": "Задача сообщила об ошибке после замены файлов; проверьте состояние службы, прежде чем полагаться на них.",
+        "ko": "파일이 교체된 뒤 작업이 오류를 보고했습니다. 이 파일에 의존하기 전에 서비스 상태를 확인하십시오."
+      },
+      "sourceHash": "1abea3add2745c739adb35bdd0d19bd0db2be0759bc0b3e16b821927eb43ddc3",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.skipped": {
+      "source": "GeoData refresh did not run: %s",
+      "context": "Go terminal menu: geodata result",
+      "translations": {
+        "en": "GeoData refresh did not run: %s",
+        "zh": "GeoData 刷新未执行：%s",
+        "fr": "L’actualisation GeoData n’a pas été exécutée : %s",
+        "fa": "به‌روزرسانی GeoData اجرا نشد: %s",
+        "ru": "Обновление GeoData не выполнялось: %s",
+        "ko": "GeoData 새로 고침이 실행되지 않음: %s"
+      },
+      "sourceHash": "9f1ee7c4002ad144a723b3f35bda44e8a4a6f78bf2412d888588f771973077fc",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.geodata.title": {
+      "source": "GeoData update",
+      "context": "Go terminal menu: geodata title",
+      "translations": {
+        "en": "GeoData update",
+        "zh": "GeoData 更新",
+        "fr": "Mise à jour GeoData",
+        "fa": "به‌روزرسانی GeoData",
+        "ru": "Обновление GeoData",
+        "ko": "GeoData 업데이트"
+      },
+      "sourceHash": "db10ea6fc2ff07f25c5814ac633961dab65ee16a763175d9f9d614305f958b69",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.cron": {
+      "source": "Removed project cron lines: %d · deferred tasks: %d",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Removed project cron lines: %d · deferred tasks: %d",
+        "zh": "移除的项目 cron 行：%d · 延后任务：%d",
+        "fr": "Lignes cron du projet supprimées : %d · tâches différées : %d",
+        "fa": "خطوط cron حذف‌شدهٔ پروژه: %d · وظایف به‌تعویق‌افتاده: %d",
+        "ru": "Удалено строк cron проекта: %d · отложенных задач: %d",
+        "ko": "제거된 프로젝트 cron 줄: %d · 연기된 작업: %d"
+      },
+      "sourceHash": "a2a80b56d0b767d6c27e704da9ee34c0cfb9aea9eab75dd682e87e1ebd91ec56",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.entry": {
+      "source": "Entry: %s",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Entry: %s",
+        "zh": "入口：%s",
+        "fr": "Entrée : %s",
+        "fa": "ورودی: %s",
+        "ru": "Точка входа: %s",
+        "ko": "진입점: %s"
+      },
+      "sourceHash": "e0318a9a8c8c3c0467e04f025acefc447abc74b646c77f7de1cb82775253456f",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.failed": {
+      "source": "Activation did not complete: %s",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Activation did not complete: %s",
+        "zh": "激活未完成：%s",
+        "fr": "L’activation n’a pas abouti : %s",
+        "fa": "فعال‌سازی کامل نشد: %s",
+        "ru": "Активация не завершена: %s",
+        "ko": "활성화가 완료되지 않음: %s"
+      },
+      "sourceHash": "f5f2cea562702b36d0122e60aa8eb17fcc1f6681d83f10a624e1715ae3ee7d19",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.impact": {
+      "source": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Switches the entry to the Go manager, removes project cron lines that have a native replacement and restarts managed services.",
+        "zh": "把入口切换为 Go 管理器，移除已有原生替代的项目 cron 行，并重启受管服务。",
+        "fr": "Bascule l’entrée vers le gestionnaire Go, supprime les lignes cron du projet ayant un équivalent natif et redémarre les services gérés.",
+        "fa": "ورودی را به مدیر Go تغییر می‌دهد، خطوط cron پروژه که جایگزین بومی دارند را حذف می‌کند و سرویس‌های مدیریت‌شده را دوباره راه‌اندازی می‌کند.",
+        "ru": "Переключает точку входа на менеджер Go, удаляет строки cron проекта с нативной заменой и перезапускает управляемые службы.",
+        "ko": "진입점을 Go 관리자로 전환하고, 네이티브 대체가 있는 프로젝트 cron 줄을 제거하며 관리 서비스를 재시작합니다."
+      },
+      "sourceHash": "951ad99bd945a76e914a1e44da3d40da13bb054a1a4b30e5cd4affcff410e035",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.ok": {
+      "source": "Migration activated",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Migration activated",
+        "zh": "迁移已激活",
+        "fr": "Migration activée",
+        "fa": "مهاجرت فعال شد",
+        "ru": "Миграция активирована",
+        "ko": "마이그레이션 활성화됨"
+      },
+      "sourceHash": "b75c3547ef0a6ffad837656b40b8e33e89d62e744703c17fbf12421c91a9a120",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.recoverHint": {
+      "source": "Check the migration state, then run recovery if the journal says it is required.",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Check the migration state, then run recovery if the journal says it is required.",
+        "zh": "先查看迁移状态；如果日志要求恢复，再执行恢复。",
+        "fr": "Vérifiez l’état de la migration, puis lancez la récupération si le journal l’exige.",
+        "fa": "وضعیت مهاجرت را بررسی کنید و اگر ژورنال لازم دانست، بازیابی را اجرا کنید.",
+        "ru": "Проверьте состояние миграции и запустите восстановление, если журнал этого требует.",
+        "ko": "마이그레이션 상태를 확인한 뒤 저널이 요구하면 복구를 실행하십시오."
+      },
+      "sourceHash": "f34caf4c088ab4ae03d5d142ca445ee598dc08452a4c626aa71a74042075b732",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.activate.services": {
+      "source": "Services: Xray %s · Nginx %s",
+      "context": "Go terminal menu: activation",
+      "translations": {
+        "en": "Services: Xray %s · Nginx %s",
+        "zh": "服务：Xray %s · Nginx %s",
+        "fr": "Services : Xray %s · Nginx %s",
+        "fa": "سرویس‌ها: Xray %s · Nginx %s",
+        "ru": "Службы: Xray %s · Nginx %s",
+        "ko": "서비스: Xray %s · Nginx %s"
+      },
+      "sourceHash": "ac6126cf65546494902deb5e329bbc3325763578a25998ca852de535c571bca5",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.candidateLine": {
+      "source": "Candidate %s sha256=%s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Candidate %s sha256=%s",
+        "zh": "候选 %s sha256=%s",
+        "fr": "Candidat %s sha256=%s",
+        "fa": "نامزد %s sha256=%s",
+        "ru": "Кандидат %s sha256=%s",
+        "ko": "후보 %s sha256=%s"
+      },
+      "sourceHash": "fa299e6d3f8c858b2fa1943528c9f041518211ac6311cea97bd7b8bf54542191",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.customLine": {
+      "source": "Custom items: %d · acknowledged: %s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Custom items: %d · acknowledged: %s",
+        "zh": "自定义项：%d · 已确认：%s",
+        "fr": "Éléments personnalisés : %d · acceptés : %s",
+        "fa": "موارد سفارشی: %d · تأییدشده: %s",
+        "ru": "Пользовательские элементы: %d · подтверждено: %s",
+        "ko": "사용자 지정 항목: %d · 확인됨: %s"
+      },
+      "sourceHash": "d35ace60b1da589fa0b4933e29c25b4ae598482999e02dfbce142462b51a9f15",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.nothingSwitched": {
+      "source": "No service was switched and no configuration was replaced.",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "No service was switched and no configuration was replaced.",
+        "zh": "没有切换任何服务，也没有替换任何配置。",
+        "fr": "Aucun service n’a été basculé et aucune configuration n’a été remplacée.",
+        "fa": "هیچ سرویسی جابه‌جا نشد و هیچ پیکربندی‌ای جایگزین نگردید.",
+        "ru": "Ни одна служба не переключена и ни одна конфигурация не заменена.",
+        "ko": "어떤 서비스도 전환되지 않았고 어떤 구성도 교체되지 않았습니다."
+      },
+      "sourceHash": "47f548ab24f70cc26ebc0b02dd5d95caae575daafa232ea7fd7cbaa6feeb51b3",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.planLine": {
+      "source": "Plan: %s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Plan: %s",
+        "zh": "计划：%s",
+        "fr": "Plan : %s",
+        "fa": "طرح: %s",
+        "ru": "План: %s",
+        "ko": "계획: %s"
+      },
+      "sourceHash": "07a4021c0b205e97830e93cd55ae23b0c69beb1ce284975dccd5fdd9b7a5fd4c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.candidate": {
+      "source": "Candidate manager: %s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Candidate manager: %s",
+        "zh": "候选管理器：%s",
+        "fr": "Gestionnaire candidat : %s",
+        "fa": "مدیر نامزد: %s",
+        "ru": "Кандидат-менеджер: %s",
+        "ko": "후보 관리자: %s"
+      },
+      "sourceHash": "64969f4d7a0238e8638e14e31b726509318e77db4031c9c6e500ae637274daca",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.failed": {
+      "source": "Preflight failed: %s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Preflight failed: %s",
+        "zh": "预检失败：%s",
+        "fr": "Échec de la pré-vérification : %s",
+        "fa": "پیش‌بررسی ناموفق بود: %s",
+        "ru": "Предварительная проверка не удалась: %s",
+        "ko": "사전 검사 실패: %s"
+      },
+      "sourceHash": "848dcf0be9123a9cece0f1431ee301b35d1358ad07daa6f6eea563b9480a13f8",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.impact": {
+      "source": "Checks the legacy install, writes a backup and stages a migration plan. Nothing is switched and no service is restarted.",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Checks the legacy install, writes a backup and stages a migration plan. Nothing is switched and no service is restarted.",
+        "zh": "检查旧版安装、写入备份并暂存迁移计划。不会切换入口，也不会重启服务。",
+        "fr": "Vérifie l’installation héritée, écrit une sauvegarde et prépare un plan de migration. Rien n’est basculé et aucun service ne redémarre.",
+        "fa": "نصب قدیمی بررسی می‌شود، پشتیبان نوشته می‌شود و طرح مهاجرت آماده می‌گردد. هیچ چیز جابه‌جا نمی‌شود و سرویسی راه‌اندازی مجدد نمی‌شود.",
+        "ru": "Проверяет старую установку, создаёт резервную копию и готовит план миграции. Ничего не переключается и службы не перезапускаются.",
+        "ko": "구버전 설치를 확인하고 백업을 만든 뒤 마이그레이션 계획을 준비합니다. 전환도, 서비스 재시작도 하지 않습니다."
+      },
+      "sourceHash": "fb702b1456504c784f5b1132c8aa49d6e77abb66bfbf487061681bcb577a6b46",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.ok": {
+      "source": "Migration plan staged",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Migration plan staged",
+        "zh": "迁移计划已暂存",
+        "fr": "Plan de migration préparé",
+        "fa": "طرح مهاجرت آماده شد",
+        "ru": "План миграции подготовлен",
+        "ko": "마이그레이션 계획 준비됨"
+      },
+      "sourceHash": "f7a268c7562026122fa16e8ba4f28365c66d0bca8f74eb5043068133e27442d7",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.return": {
+      "source": "Return to migration",
+      "context": "Go terminal menu: navigation",
+      "translations": {
+        "en": "Return to migration",
+        "zh": "返回迁移",
+        "fr": "Retour à la migration",
+        "fa": "بازگشت به مهاجرت",
+        "ru": "Вернуться к миграции",
+        "ko": "마이그레이션으로 돌아가기"
+      },
+      "sourceHash": "9b37c2833bb6ade83caf1b09586295fa08831d49b5b2d342f86fc16640367d9c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.archive": {
+      "source": "Metadata archive: %s",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "Metadata archive: %s",
+        "zh": "元数据归档：%s",
+        "fr": "Archive des métadonnées : %s",
+        "fa": "بایگانی فراداده: %s",
+        "ru": "Архив метаданных: %s",
+        "ko": "메타데이터 보관 파일: %s"
+      },
+      "sourceHash": "6d30667ed40e2f9812027729651fef0a392d1b9c7f20acca0c807e3cc0a5494e",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.export": {
+      "source": "Export: %s",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "Export: %s",
+        "zh": "导出：%s",
+        "fr": "Export : %s",
+        "fa": "برون‌بری: %s",
+        "ru": "Экспорт: %s",
+        "ko": "내보내기: %s"
+      },
+      "sourceHash": "b40140b7853563c42bdc981ce8b709865a210a0f60652d9d2b5678fc96bf0f30",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.failed": {
+      "source": "Rollback did not complete: %s",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "Rollback did not complete: %s",
+        "zh": "回退未完成：%s",
+        "fr": "Le retour arrière n’a pas abouti : %s",
+        "fa": "بازگشت کامل نشد: %s",
+        "ru": "Откат не завершён: %s",
+        "ko": "롤백이 완료되지 않음: %s"
+      },
+      "sourceHash": "204b6cfcd62f827106fa49a06ee66bee87747e61f79a73af304afd946edd9719",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.impact": {
+      "source": "Deactivates the Go manager, restores the legacy entry and restarts services with the previous runtime.",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "Deactivates the Go manager, restores the legacy entry and restarts services with the previous runtime.",
+        "zh": "停用 Go 管理器，恢复旧版入口，并用原有运行时重启服务。",
+        "fr": "Désactive le gestionnaire Go, restaure l’entrée héritée et redémarre les services avec l’exécutable précédent.",
+        "fa": "مدیر Go را غیرفعال می‌کند، ورودی قدیمی را بازمی‌گرداند و سرویس‌ها را با زمان‌اجرای قبلی دوباره راه‌اندازی می‌کند.",
+        "ru": "Отключает менеджер Go, восстанавливает старую точку входа и перезапускает службы с прежней средой выполнения.",
+        "ko": "Go 관리자를 비활성화하고 구버전 진입점을 복원하며 이전 런타임으로 서비스를 재시작합니다."
+      },
+      "sourceHash": "f5a4aa84e55f79769d9bed95ff486a0cb0378a1116c0524d0361e82d6ecbeb08",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.ok": {
+      "source": "Migration rolled back",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "Migration rolled back",
+        "zh": "迁移已回退",
+        "fr": "Migration annulée",
+        "fa": "مهاجرت بازگردانده شد",
+        "ru": "Миграция отменена",
+        "ko": "마이그레이션 롤백됨"
+      },
+      "sourceHash": "a1de3a57e26859b062ac830c098ca03aaedc6cc660220b0300c00f8ca461585a",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.state": {
+      "source": "State: %s",
+      "context": "Go terminal menu: rollback",
+      "translations": {
+        "en": "State: %s",
+        "zh": "状态：%s",
+        "fr": "État : %s",
+        "fa": "وضعیت: %s",
+        "ru": "Состояние: %s",
+        "ko": "상태: %s"
+      },
+      "sourceHash": "9e999153fecb34ad24a852313713e12d694439e3eacf8d8c958286cd2a230a7a",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.snapshotLine": {
+      "source": "Snapshot: %s",
+      "context": "Go terminal menu: preparation",
+      "translations": {
+        "en": "Snapshot: %s",
+        "zh": "快照：%s",
+        "fr": "Instantané : %s",
+        "fa": "عکس فوری: %s",
+        "ru": "Снимок: %s",
+        "ko": "스냅숏: %s"
+      },
+      "sourceHash": "79e78d3a2df8a4f09ab6dfd4014824fdae96594e403e53f564f6e288791ee3f4",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.state.none": {
+      "source": "no plan staged",
+      "context": "Go terminal menu: migration state",
+      "translations": {
+        "en": "no plan staged",
+        "zh": "尚未暂存迁移计划",
+        "fr": "aucun plan préparé",
+        "fa": "هیچ طرحی آماده نشده است",
+        "ru": "план не подготовлен",
+        "ko": "준비된 계획 없음"
+      },
+      "sourceHash": "443cf23ad4dbcea8d744b63c8605411f7eb5aaf26e649494f495feabe7abddbe",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.stateLine": {
+      "source": "Migration state: %s",
+      "context": "Go terminal menu: migration state",
+      "translations": {
+        "en": "Migration state: %s",
+        "zh": "迁移状态：%s",
+        "fr": "État de la migration : %s",
+        "fa": "وضعیت مهاجرت: %s",
+        "ru": "Состояние миграции: %s",
+        "ko": "마이그레이션 상태: %s"
+      },
+      "sourceHash": "ba621c420a4ac56fa1f7ce8442ec8b57edc5cebdd9be8eb2f94709c717b42e85",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusDeferred": {
+      "source": "Deferred tasks: %s",
+      "context": "Go terminal menu: status",
+      "translations": {
+        "en": "Deferred tasks: %s",
+        "zh": "延后任务：%s",
+        "fr": "Tâches différées : %s",
+        "fa": "وظایف به‌تعویق‌افتاده: %s",
+        "ru": "Отложенные задачи: %s",
+        "ko": "연기된 작업: %s"
+      },
+      "sourceHash": "06e3d892762b4f4cd00d70c2ca3ecb886ce986b180f841a20b4681937a4b2510",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusDegraded": {
+      "source": "Degraded jobs: %s",
+      "context": "Go terminal menu: status",
+      "translations": {
+        "en": "Degraded jobs: %s",
+        "zh": "降级任务：%s",
+        "fr": "Tâches dégradées : %s",
+        "fa": "وظایف تنزل‌یافته: %s",
+        "ru": "Деградировавшие задачи: %s",
+        "ko": "저하된 작업: %s"
+      },
+      "sourceHash": "f71a1b590de4ab28c8671741cf560f2e04bb34a58357d7d049d50daaf3e4f6b5",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusJobs": {
+      "source": "Scheduled jobs: %s",
+      "context": "Go terminal menu: status",
+      "translations": {
+        "en": "Scheduled jobs: %s",
+        "zh": "计划任务：%s",
+        "fr": "Tâches planifiées : %s",
+        "fa": "وظایف زمان‌بندی‌شده: %s",
+        "ru": "Запланированные задачи: %s",
+        "ko": "예약 작업: %s"
+      },
+      "sourceHash": "1eda095d00fe44473f8cd863d0de08687110dbff397a653caca8d53ca1f7009c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusUnavailable": {
+      "source": "The migration journal could not be read.",
+      "context": "Go terminal menu: migration state",
+      "translations": {
+        "en": "The migration journal could not be read.",
+        "zh": "无法读取迁移日志。",
+        "fr": "Le journal de migration n’a pas pu être lu.",
+        "fa": "ژورنال مهاجرت خوانده نشد.",
+        "ru": "Журнал миграции не удалось прочитать.",
+        "ko": "마이그레이션 저널을 읽을 수 없습니다."
+      },
+      "sourceHash": "e491099f3d3cc88dd7fe2938b08b6774c7fbd67035a74739a4470568754cb260",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusUnavailableDetail": {
+      "source": "The migration journal could not be read: %s",
+      "context": "Go terminal menu: migration state",
+      "translations": {
+        "en": "The migration journal could not be read: %s",
+        "zh": "无法读取迁移日志：%s",
+        "fr": "Le journal de migration n’a pas pu être lu : %s",
+        "fa": "ژورنال مهاجرت خوانده نشد: %s",
+        "ru": "Журнал миграции не удалось прочитать: %s",
+        "ko": "마이그레이션 저널을 읽을 수 없음: %s"
+      },
+      "sourceHash": "a024ab87c628774a3ec31c3acc02a8c5f032a0828bbe30467b668e45c5690587",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.statusVerdict": {
+      "source": "Verdict: %s",
+      "context": "Go terminal menu: status",
+      "translations": {
+        "en": "Verdict: %s",
+        "zh": "判定：%s",
+        "fr": "Verdict : %s",
+        "fa": "حکم: %s",
+        "ru": "Вердикт: %s",
+        "ko": "판정: %s"
+      },
+      "sourceHash": "c630f9dc91dd0744f1ef650af6f36b2b305ddf53d21b3cd79cc1e50b0e2e24de",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.step.activate": {
+      "source": "Activate the migration…",
+      "context": "Go terminal menu: migration step",
+      "translations": {
+        "en": "Activate the migration…",
+        "zh": "激活迁移…",
+        "fr": "Activer la migration…",
+        "fa": "فعال‌سازی مهاجرت…",
+        "ru": "Активировать миграцию…",
+        "ko": "마이그레이션 활성화…"
+      },
+      "sourceHash": "187b18e8a935afafc56aea053ed58bab748b6d9b6d45f4a2984f8b5d93f77d53",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.step.prepare": {
+      "source": "Check and stage the migration…",
+      "context": "Go terminal menu: migration step",
+      "translations": {
+        "en": "Check and stage the migration…",
+        "zh": "检查并暂存迁移…",
+        "fr": "Vérifier et préparer la migration…",
+        "fa": "بررسی و آماده‌سازی مهاجرت…",
+        "ru": "Проверить и подготовить миграцию…",
+        "ko": "마이그레이션 확인 및 준비…"
+      },
+      "sourceHash": "7312fe82be20b666ff591974fe714ee7e0184cf9c4a2f8d5e2e8468416142aaa",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.step.rollback": {
+      "source": "Roll back to the legacy entry…",
+      "context": "Go terminal menu: migration step",
+      "translations": {
+        "en": "Roll back to the legacy entry…",
+        "zh": "回退到旧版入口…",
+        "fr": "Revenir à l’entrée de l’ancienne version…",
+        "fa": "بازگشت به ورودی نسخهٔ قدیمی…",
+        "ru": "Вернуться к старой точке входа…",
+        "ko": "구버전 진입점으로 롤백…"
+      },
+      "sourceHash": "abbf192106ca3bd423fb83511868d5830ccdb5b927937cf471a2c5c84170b1cd",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.step.status": {
+      "source": "View migration state",
+      "context": "Go terminal menu: migration step",
+      "translations": {
+        "en": "View migration state",
+        "zh": "查看迁移状态",
+        "fr": "Voir l’état de la migration",
+        "fa": "مشاهدهٔ وضعیت مهاجرت",
+        "ru": "Посмотреть состояние миграции",
+        "ko": "마이그레이션 상태 보기"
+      },
+      "sourceHash": "26cdf45b45ae88ba14276f1a65657ee6b4e7b573f710db82e0ce8f6cf2af7468",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.step.validate": {
+      "source": "Validate the staged candidate",
+      "context": "Go terminal menu: migration step",
+      "translations": {
+        "en": "Validate the staged candidate",
+        "zh": "验证暂存候选",
+        "fr": "Valider le candidat préparé",
+        "fa": "اعتبارسنجی نامزد آماده‌شده",
+        "ru": "Проверить подготовленного кандидата",
+        "ko": "준비된 후보 검증"
+      },
+      "sourceHash": "ecea4ed748488cfe2ec8f1223ff19a93b39f7b4fdaadf2dbc04d38cd3d6e4943",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.title": {
+      "source": "Legacy migration",
+      "context": "Go terminal menu: migration title",
+      "translations": {
+        "en": "Legacy migration",
+        "zh": "旧版迁移",
+        "fr": "Migration de l’ancienne version",
+        "fa": "مهاجرت نسخهٔ قدیمی",
+        "ru": "Миграция старой установки",
+        "ko": "구버전 마이그레이션"
+      },
+      "sourceHash": "bf3b4e51fb10ee9ab85854c666885059d5f672f7cbc45e72db9cc42b77fdafac",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.confirm": {
+      "source": "Validate the staged candidate against the installed configuration and services?",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Validate the staged candidate against the installed configuration and services?",
+        "zh": "用已安装的配置和服务验证暂存候选？",
+        "fr": "Valider le candidat préparé avec la configuration et les services installés ?",
+        "fa": "نامزد آماده‌شده با پیکربندی و سرویس‌های نصب‌شده اعتبارسنجی شود؟",
+        "ru": "Проверить подготовленного кандидата на установленной конфигурации и службах?",
+        "ko": "준비된 후보를 설치된 구성과 서비스로 검증하시겠습니까?"
+      },
+      "sourceHash": "96c2691810462023fd1f12402c5bc61bb2c85c6300285733d4a9aaa95db41651",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.exits": {
+      "source": "Xray exit %d · Nginx exit %d · candidate exit %d",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Xray exit %d · Nginx exit %d · candidate exit %d",
+        "zh": "Xray 退出码 %d · Nginx 退出码 %d · 候选退出码 %d",
+        "fr": "Code de sortie Xray %d · Nginx %d · candidat %d",
+        "fa": "کد خروج Xray %d · Nginx %d · نامزد %d",
+        "ru": "Код выхода Xray %d · Nginx %d · кандидат %d",
+        "ko": "Xray 종료 코드 %d · Nginx %d · 후보 %d"
+      },
+      "sourceHash": "b5167e2ae92840f4e3cffe3638014c55f49a99da7d549f284eeb8127324524e4",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.failed": {
+      "source": "Validation failed: %s",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Validation failed: %s",
+        "zh": "验证失败：%s",
+        "fr": "Échec de la validation : %s",
+        "fa": "اعتبارسنجی ناموفق بود: %s",
+        "ru": "Проверка не удалась: %s",
+        "ko": "검증 실패: %s"
+      },
+      "sourceHash": "be3d51dd0b22bb8b9d1c979900dc2445b42a177fd205f5763617ae79f6cd19d8",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.ok": {
+      "source": "Staged candidate validated",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Staged candidate validated",
+        "zh": "暂存候选已通过验证",
+        "fr": "Candidat préparé validé",
+        "fa": "نامزد آماده‌شده اعتبارسنجی شد",
+        "ru": "Подготовленный кандидат проверен",
+        "ko": "준비된 후보 검증됨"
+      },
+      "sourceHash": "e83e9dbeeb78c441c27e240b5d535721d4c67cbc21d30870110cbe8302ad9e6c",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.state": {
+      "source": "Validation state: %s",
+      "context": "Go terminal menu: validation",
+      "translations": {
+        "en": "Validation state: %s",
+        "zh": "验证状态：%s",
+        "fr": "État de la validation : %s",
+        "fa": "وضعیت اعتبارسنجی: %s",
+        "ru": "Состояние проверки: %s",
+        "ko": "검증 상태: %s"
+      },
+      "sourceHash": "59279c9a7567505a8f6e41b1ba3a6ea383d83f39086e1fb4c2afcf7168f0cf33",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.no": {
+      "source": "no",
+      "context": "Go terminal menu: shared boolean",
+      "translations": {
+        "en": "no",
+        "zh": "否",
+        "fr": "non",
+        "fa": "خیر",
+        "ru": "нет",
+        "ko": "아니요"
+      },
+      "sourceHash": "0fd22819e2ec5444c8d00afca97cf25a0ea30b741d861ac728760a2121955640",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.port.result.retry": {
+      "source": "Choose another port",
+      "context": "Go terminal menu: result action",
+      "translations": {
+        "en": "Choose another port",
+        "zh": "重新选择端口",
+        "fr": "Choisir un autre port",
+        "fa": "درگاه دیگری انتخاب کنید",
+        "ru": "Выбрать другой порт",
+        "ko": "다른 포트 선택"
+      },
+      "sourceHash": "8dfdaf3723aa943cf7c99079c1ce463fb01df3153d3025c14281267ebfcf91a6",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.result.details": {
+      "source": "Execution details",
+      "context": "Go terminal menu: result action",
+      "translations": {
+        "en": "Execution details",
+        "zh": "执行详情",
+        "fr": "Détails d’exécution",
+        "fa": "جزئیات اجرا",
+        "ru": "Детали выполнения",
+        "ko": "실행 세부 정보"
+      },
+      "sourceHash": "72e9367259c69820534d5451b67fd0787575a4c93d0204d6801b00cde83bb112",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.result.verify.service.ok": {
+      "source": "%s service is running",
+      "context": "Go terminal menu: result verification",
+      "translations": {
+        "en": "%s service is running",
+        "zh": "%s 服务运行中",
+        "fr": "Le service %s est en cours d’exécution",
+        "fa": "سرویس %s در حال اجراست",
+        "ru": "Служба %s работает",
+        "ko": "%s 서비스가 실행 중"
+      },
+      "sourceHash": "dd6fc8df0ae38705db920237a93939699597c1bed7bb7bdaa4ee89ee9bc917da",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.result.verify.service.unknown": {
+      "source": "Service state was not confirmed; open Runtime and diagnostics.",
+      "context": "Go terminal menu: result verification",
+      "translations": {
+        "en": "Service state was not confirmed; open Runtime and diagnostics.",
+        "zh": "服务状态未被确认；请打开运行与诊断。",
+        "fr": "L’état du service n’a pas été confirmé ; ouvrez Exécution et diagnostic.",
+        "fa": "وضعیت سرویس تأیید نشد؛ «اجرا و عیب‌یابی» را باز کنید.",
+        "ru": "Состояние службы не подтверждено; откройте «Работа и диагностика».",
+        "ko": "서비스 상태가 확인되지 않았습니다. 실행 및 진단을 여십시오."
+      },
+      "sourceHash": "39a8c08d26cb04619bd83a862e7c28e7da84337711d4653db0b2185be1624742",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.yes": {
+      "source": "yes",
+      "context": "Go terminal menu: shared boolean",
+      "translations": {
+        "en": "yes",
+        "zh": "是",
+        "fr": "oui",
+        "fa": "بله",
+        "ru": "да",
+        "ko": "예"
+      },
+      "sourceHash": "d962933ce425578826880389bd71d4e112f975be19fc51e99788d4d4b0ac8065",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.home.dualEntry": {
+      "source": "Migration staged: the manager and the Bash entry coexist (%s).",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "Migration staged: the manager and the Bash entry coexist (%s).",
+        "zh": "迁移已暂存：管理器与 Bash 入口同时存在（%s）。",
+        "fr": "Migration préparée : le gestionnaire et l’entrée Bash coexistent (%s).",
+        "fa": "مهاجرت آماده شده است: مدیر و ورودی Bash هم‌زمان وجود دارند (%s).",
+        "ru": "Миграция подготовлена: менеджер и Bash-вход существуют одновременно (%s).",
+        "ko": "마이그레이션이 준비되었습니다: 관리자와 Bash 진입점이 함께 있습니다(%s)."
+      },
+      "sourceHash": "a0338170c08b1dd886d36a04ddf119eba235809bc40a33eb9b28d68513d06712",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.home.dualEntryHint": {
+      "source": "Finish or roll back in Maintenance, Migration and repair so only one entry remains.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "Finish or roll back in Maintenance, Migration and repair so only one entry remains.",
+        "zh": "请在“维护 → 迁移与修复”完成或回滚，只保留一个入口。",
+        "fr": "Terminez ou annulez dans Maintenance, Migration et réparation pour ne garder qu’une entrée.",
+        "fa": "برای باقی ماندن تنها یک ورودی، در نگهداری، مهاجرت و تعمیر کار را کامل یا بازگردانی کنید.",
+        "ru": "Завершите или откатйте миграцию в разделе «Обслуживание → Миграция и восстановление», чтобы остался один вход.",
+        "ko": "유지 관리 → 마이그레이션 및 복구에서 완료하거나 되돌려 진입점을 하나만 남기세요."
+      },
+      "sourceHash": "e586999030b828c8630c5bccbe979f52789564fcd1dcd71539fecb88b1a6ceae",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.recovery": {
+      "source": "Recovery entry: %s",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "Recovery entry: %s",
+        "zh": "恢复入口：%s",
+        "fr": "Entrée de secours : %s",
+        "fa": "ورودی بازیابی: %s",
+        "ru": "Вход восстановления: %s",
+        "ko": "복구 진입점: %s"
+      },
+      "sourceHash": "fc09e6d1423eef93f1a713b752717cc840722e42ced39b9502ff079481b42151",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.prepare.noRecovery": {
+      "source": "The independent recovery entry is missing at %s, so activation would fail. Install idleleo-recover there or beside the manager, then retry.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "The independent recovery entry is missing at %s, so activation would fail. Install idleleo-recover there or beside the manager, then retry.",
+        "zh": "%s 缺少独立恢复入口，激活会失败。请在该路径或管理器同级安装 idleleo-recover 后重试。",
+        "fr": "L’entrée de secours indépendante manque dans %s : l’activation échouerait. Installez idleleo-recover à cet emplacement ou à côté du gestionnaire, puis réessayez.",
+        "fa": "ورودی بازیابی مستقل در %s وجود ندارد، بنابراین فعال‌سازی شکست می‌خورد. idleleo-recover را همان‌جا یا کنار مدیر نصب کنید و دوباره تلاش کنید.",
+        "ru": "Независимый вход восстановления отсутствует в %s, поэтому активация завершится ошибкой. Установите idleleo-recover туда или рядом с менеджером и повторите.",
+        "ko": "%s에 독립 복구 진입점이 없어 활성화가 실패합니다. 해당 경로나 관리자 옆에 idleleo-recover를 설치한 뒤 다시 시도하세요."
+      },
+      "sourceHash": "968c81119ae16cd490c82c6632f63464fe93c1b2f75e1e9ca76b0040b0dfb09b",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.validate.noValidator": {
+      "source": "The Xray validator is missing at %s, so the staged candidate cannot be checked. Install it, then retry.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "The Xray validator is missing at %s, so the staged candidate cannot be checked. Install it, then retry.",
+        "zh": "%s 缺少 Xray 校验程序，无法校验已暂存的候选二进制。请安装后重试。",
+        "fr": "Le validateur Xray manque dans %s : le candidat préparé ne peut pas être vérifié. Installez-le, puis réessayez.",
+        "fa": "اعتبارسنج Xray در %s وجود ندارد، بنابراین نامزد آماده‌شده بررسی نمی‌شود. آن را نصب کنید و دوباره تلاش کنید.",
+        "ru": "Валидатор Xray отсутствует в %s, поэтому подготовленный кандидат нельзя проверить. Установите его и повторите.",
+        "ko": "%s에 Xray 검증기가 없어 준비된 후보를 확인할 수 없습니다. 설치한 뒤 다시 시도하세요."
+      },
+      "sourceHash": "99535dee999a405ff568944fb6fe5f877e505a96c6083f8c0b597726efdc0551",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.migrate.rollback.exportFailed": {
+      "source": "The pre-rollback metadata export failed (%s); the entry is unchanged.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "The pre-rollback metadata export failed (%s); the entry is unchanged.",
+        "zh": "回滚前的元数据导出失败（%s）；入口未改变。",
+        "fr": "L’export des métadonnées avant retour arrière a échoué (%s) ; l’entrée est inchangée.",
+        "fa": "برون‌بری فراداده پیش از بازگردانی ناموفق بود (%s)؛ ورودی تغییری نکرد.",
+        "ru": "Экспорт метаданных перед откатом не удался (%s); вход не изменён.",
+        "ko": "되돌리기 전 메타데이터 내보내기가 실패했습니다(%s). 진입점은 변경되지 않았습니다."
+      },
+      "sourceHash": "67f896926407c5b5c9ec74ed8265ea1a2661f1cc38e849aa491770fec53453e3",
+      "reviewStatus": "owner-accepted"
     }
   },
   "translationAcceptance": {
