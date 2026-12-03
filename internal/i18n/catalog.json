@@ -8695,6 +8695,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "08267b12241fa2b6fa0c89975565f8d7ce13355d9651be50958b16fa19c12013"
+    },
+    "menu.label.pair": {
+      "source": "%s: %s",
+      "context": "Go CLI menu: a localized label and its value on one line.",
+      "translations": {
+        "en": "%s: %s",
+        "zh": "%s：%s",
+        "fr": "%s : %s",
+        "fa": "%s: %s",
+        "ru": "%s: %s",
+        "ko": "%s: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0544cb5b49f0e7f758ec8699256c6728de2d4ae2b05ae2eb2eb1eb588c98ba53"
     }
   },
   "translationAcceptance": {

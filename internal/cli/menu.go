@@ -2496,7 +2496,7 @@ func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, us
 	rows := []menuRow{
 		{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
 		{Text: i18n.T(cfg.lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
-		{Text: fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.label.pair"), i18n.T(cfg.lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
 	}
 	if upper == "COMMITTED" {
 		// A committed transaction is not a proven client connection; keep the
@@ -2622,7 +2622,7 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 		if !ok {
 			return nil, false
 		}
-		if !menuConfirmText(ctx, scanner, opts, cfg, fmt.Sprintf("%s: %s", i18n.T(cfg.lang, "menu.prompt.policy"), i18n.T(cfg.lang, "menu.policy."+policy))) {
+		if !menuConfirmText(ctx, scanner, opts, cfg, fmt.Sprintf(i18n.T(cfg.lang, "menu.label.pair"), i18n.T(cfg.lang, "menu.prompt.policy"), i18n.T(cfg.lang, "menu.policy."+policy))) {
 			menuRenderCancelled(opts, cfg)
 			return nil, false
 		}
@@ -2864,10 +2864,10 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 		verbKey, impactKey = "menu.action.removeUser", "menu.confirm.removeUser"
 	}
 	rows := []menuRow{
-		{Text: fmt.Sprintf("%s: %s", i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(ident)), Tone: menuToneTitle, Card: true, Wrap: true},
+		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(ident)), Tone: menuToneTitle, Card: true, Wrap: true},
 	}
 	if inboundSummary != "" {
-		rows = append(rows, menuRow{Text: fmt.Sprintf("%s: %s", i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if mode == "remove-user" {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.removeUser.impact"), Tone: menuToneMuted, Card: true, Wrap: true})

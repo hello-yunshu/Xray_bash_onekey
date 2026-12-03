@@ -384,6 +384,7 @@
     "menu.install.type.tls",
     "menu.installed",
     "menu.invalid",
+    "menu.label.pair",
     "menu.label.separator",
     "menu.language",
     "menu.language.current",
