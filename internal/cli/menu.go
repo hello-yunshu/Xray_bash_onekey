@@ -549,7 +549,7 @@ func menuRenderCancelled(opts Options, cfg config) {
 
 // menuRenderTaskCancelled keeps the task's own frame, so the cancel page reads
 // "Users / Add a user" and returns to that task instead of a generic back.
-func menuRenderTaskCancelled(opts Options, cfg config, page menuPage, returnKey string) {
+func menuRenderTaskCancelled(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, returnKey string) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, menuPage{
@@ -563,6 +563,10 @@ func menuRenderTaskCancelled(opts Options, cfg config, page menuPage, returnKey 
 		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
+	// Wait for the return key before the caller re-renders its own page,
+	// otherwise the cancel frame and the parent page stack and the screen shows
+	// two action bars ("0 Return to Users" above "0 Back").
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
 func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigationMessage string) []menuRow {
@@ -2858,7 +2862,7 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	}
 	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/")
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
-		menuRenderTaskCancelled(opts, cfg, page, "menu.result.return")
+		menuRenderTaskCancelled(ctx, scanner, opts, cfg, page, "menu.result.return")
 		return "", nil, false
 	}
 	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true

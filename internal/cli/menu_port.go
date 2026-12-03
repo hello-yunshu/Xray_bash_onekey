@@ -168,7 +168,7 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		inbound:   inboundIndex,
 		users:     users,
 	}) {
-		menuRenderTaskCancelled(opts, cfg, page, "menu.result.return.nodes")
+		menuRenderTaskCancelled(ctx, scanner, opts, cfg, page, "menu.result.return.nodes")
 		return menuPortResult{}, false
 	}
 	if ctx.Err() != nil {
