@@ -286,7 +286,7 @@ func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		rows = append(rows,
 			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
 			menuRow{Text: menuFirstLine(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
 	default:
@@ -296,8 +296,8 @@ func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		}
 		rows = append(rows,
 			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.edit.result.failed"), detail), Tone: menuToneError, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
 	}

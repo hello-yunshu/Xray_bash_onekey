@@ -7659,6 +7659,34 @@
       },
       "sourceHash": "67f896926407c5b5c9ec74ed8265ea1a2661f1cc38e849aa491770fec53453e3",
       "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.uncommitted": {
+      "source": "Nothing was committed; the previous configuration remains in effect.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "Nothing was committed; the previous configuration remains in effect.",
+        "zh": "没有提交任何更改；原配置仍然生效。",
+        "fr": "Rien n’a été validé ; la configuration précédente reste en vigueur.",
+        "fa": "هیچ تغییری ثبت نشد؛ پیکربندی قبلی همچنان معتبر است.",
+        "ru": "Ничего не применено; прежняя конфигурация продолжает действовать.",
+        "ko": "아무것도 커밋되지 않았으며 이전 구성이 그대로 적용됩니다."
+      },
+      "sourceHash": "5b815477d9571a8b3e718d7efb40487f25ab20569d0a044e7bd6e6f2c7a4982f",
+      "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.failedNext": {
+      "source": "Check the service status and logs, then retry; the previous configuration is still active.",
+      "context": "Go terminal menu: legacy migration ladder",
+      "translations": {
+        "en": "Check the service status and logs, then retry; the previous configuration is still active.",
+        "zh": "请检查服务状态和日志后重试；原配置仍然生效。",
+        "fr": "Vérifiez l’état du service et les journaux, puis réessayez ; la configuration précédente reste active.",
+        "fa": "وضعیت سرویس و گزارش‌ها را بررسی کنید و دوباره تلاش کنید؛ پیکربندی قبلی فعال است.",
+        "ru": "Проверьте состояние службы и журналы, затем повторите; прежняя конфигурация активна.",
+        "ko": "서비스 상태와 로그를 확인한 뒤 다시 시도하세요. 이전 구성은 계속 활성 상태입니다."
+      },
+      "sourceHash": "8436cbb6e30a000d6a0cc42f0cd9927bde3937c0746f448c3440a215d073d758",
+      "reviewStatus": "owner-accepted"
     }
   },
   "translationAcceptance": {

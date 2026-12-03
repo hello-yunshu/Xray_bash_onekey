@@ -2,6 +2,7 @@ package xraycfg
 
 import (
 	"bytes"
+	"encoding/json"
 	"regexp"
 	"strings"
 	"testing"
@@ -246,6 +247,46 @@ func TestValidShortIDAcceptsEmptyAndHex(t *testing.T) {
 	for _, bad := range []string{"a", "abc", "zz", "0123456789abcdef00"} {
 		if validShortID(bad) {
 			t.Fatalf("%q should be invalid", bad)
+		}
+	}
+}
+
+// TestEditKeepsUsersAddedAfterInstall is the regression that mattered in
+// service: the generator renders one client per inbound from the spec, so an
+// edit on a node with users added later either dropped them or tripped the
+// drift guard and refused to run at all.
+func TestEditKeepsUsersAddedAfterInstall(t *testing.T) {
+	raw := editBase(t)
+	root, err := parseRuntime(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, in := range asSlice(root["inbounds"]) {
+		settings := asMap(asMap(in)["settings"])
+		clients := asSlice(settings["clients"])
+		settings["clients"] = append(clients, map[string]any{
+			"id": "11111111-2222-3333-4444-555555555555", "email": "added-later", "level": json.Number("0"),
+		})
+	}
+	withUsers := encode(root)
+
+	g, _, err := EditRuntime(withUsers, EditDefaults{Mode: ModeReality, PublicPort: 443},
+		EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatalf("an edit on a multi-user node must not be refused: %v", err)
+	}
+	merged, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, in := range asSlice(merged["inbounds"]) {
+		clients := asSlice(asMap(asMap(in)["settings"])["clients"])
+		if len(clients) != 2 {
+			t.Fatalf("inbound %d kept %d clients, want 2", i, len(clients))
+		}
+		emails := []string{asString(asMap(clients[0])["email"]), asString(asMap(clients[1])["email"])}
+		if emails[1] != "added-later" {
+			t.Fatalf("inbound %d lost the added user: %v", i, emails)
 		}
 	}
 }

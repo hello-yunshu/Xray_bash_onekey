@@ -47,6 +47,22 @@ ENTRIES = {
         "ru": "Независимый вход восстановления отсутствует в %s, поэтому активация завершится ошибкой. Установите idleleo-recover туда или рядом с менеджером и повторите.",
         "ko": "%s에 독립 복구 진입점이 없어 활성화가 실패합니다. 해당 경로나 관리자 옆에 idleleo-recover를 설치한 뒤 다시 시도하세요.",
     },
+    "menu.edit.result.uncommitted": {
+        "source": "Nothing was committed; the previous configuration remains in effect.",
+        "zh": "没有提交任何更改；原配置仍然生效。",
+        "fr": "Rien n’a été validé ; la configuration précédente reste en vigueur.",
+        "fa": "هیچ تغییری ثبت نشد؛ پیکربندی قبلی همچنان معتبر است.",
+        "ru": "Ничего не применено; прежняя конфигурация продолжает действовать.",
+        "ko": "아무것도 커밋되지 않았으며 이전 구성이 그대로 적용됩니다.",
+    },
+    "menu.edit.result.failedNext": {
+        "source": "Check the service status and logs, then retry; the previous configuration is still active.",
+        "zh": "请检查服务状态和日志后重试；原配置仍然生效。",
+        "fr": "Vérifiez l’état du service et les journaux, puis réessayez ; la configuration précédente reste active.",
+        "fa": "وضعیت سرویس و گزارش‌ها را بررسی کنید و دوباره تلاش کنید؛ پیکربندی قبلی فعال است.",
+        "ru": "Проверьте состояние службы и журналы, затем повторите; прежняя конфигурация активна.",
+        "ko": "서비스 상태와 로그를 확인한 뒤 다시 시도하세요. 이전 구성은 계속 활성 상태입니다.",
+    },
     "menu.migrate.rollback.exportFailed": {
         "source": "The pre-rollback metadata export failed (%s); the entry is unchanged.",
         "zh": "回滚前的元数据导出失败（%s）；入口未改变。",

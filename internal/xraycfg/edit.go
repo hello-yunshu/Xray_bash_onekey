@@ -227,6 +227,17 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
+	// The generator renders exactly one client per inbound from the spec, but a
+	// node that has been in service carries every user added since install. An
+	// edit must never drop them (and must not refuse to run just because they
+	// exist), so the live client list wins for every inbound this edit did not
+	// ask to rewrite.
+	identityChange := req.UUID != ""
+	if merged, mergeErr := preserveLiveClients(raw, g.Config, identityChange, spec); mergeErr != nil {
+		return Generated{}, EditResult{}, mergeErr
+	} else {
+		g.Config = merged
+	}
 	diffs, err := diffRuntime(raw, g.Config)
 	if err != nil {
 		return Generated{}, EditResult{}, err
@@ -1021,4 +1032,95 @@ func asInt(v any) int {
 	default:
 		return 0
 	}
+}
+
+// preserveLiveClients keeps the user list the live config already has.
+//
+// Generate renders one client per inbound from the single-user spec. Replacing
+// the live list wholesale is fine for a fresh install and wrong for a node in
+// service: it silently drops every user added later, and the drift guard then
+// refuses the edit rather than corrupting data. This copies the live clients
+// for every inbound whose tag matches, and only rewrites the primary client
+// when the edit itself changed the identity fields.
+func preserveLiveClients(liveRaw, newRaw []byte, identityChange bool, spec Spec) ([]byte, error) {
+	liveRoot, err := parseRuntime(liveRaw)
+	if err != nil {
+		return nil, err
+	}
+	newRoot, err := parseRuntime(newRaw)
+	if err != nil {
+		return nil, err
+	}
+	liveInbounds, _ := liveRoot["inbounds"].([]any)
+	newInbounds, _ := newRoot["inbounds"].([]any)
+	for i := range newInbounds {
+		if i >= len(liveInbounds) {
+			break
+		}
+		ni, _ := newInbounds[i].(map[string]any)
+		li, _ := liveInbounds[i].(map[string]any)
+		if ni == nil || li == nil {
+			continue
+		}
+		// Auxiliary inbounds are re-tagged by the generator as transports are
+		// added or reordered, so the stable identity is the protocol plus the
+		// position, not the tag. Users belong to every VLESS inbound of the
+		// node, so all of them keep the live client list.
+		if fmt.Sprint(ni["protocol"]) != "vless" || fmt.Sprint(li["protocol"]) != "vless" {
+			continue
+		}
+		liveSettings, _ := li["settings"].(map[string]any)
+		newSettings, _ := ni["settings"].(map[string]any)
+		if liveSettings == nil || newSettings == nil {
+			continue
+		}
+		if _, ok := newSettings["clients"]; !ok {
+			continue
+		}
+		liveClients, _ := liveSettings["clients"].([]any)
+		if len(liveClients) == 0 {
+			continue
+		}
+		preserved := make([]any, len(liveClients))
+		for k := range liveClients {
+			preserved[k] = cloneJSON(liveClients[k])
+		}
+		// The identity lives on the node's primary user only. Auxiliary
+		// inbounds keep their own address (ws@, xhttp@) and rewriting it would
+		// both break those users and trip the drift guard.
+		if identityChange && i == 0 {
+			if first, ok := preserved[0].(map[string]any); ok {
+				if spec.UUID != "" {
+					first["id"] = spec.UUID
+				}
+				if spec.Email != "" {
+					first["email"] = spec.Email
+				}
+				if spec.Flow != "" {
+					first["flow"] = spec.Flow
+				}
+			}
+		}
+		newSettings["clients"] = preserved
+	}
+	return encode(newRoot), nil
+}
+
+// cloneJSON deep-copies one decoded JSON value so mutations never reach the
+// live document we are comparing against.
+func cloneJSON(v any) any {
+	raw, err := json.Marshal(v)
+	if err != nil {
+		return v
+	}
+	// Keep numeric literals as written: the drift guard compares scalars by
+	// their text, so a float64 round-trip could turn 443 into 443 and looked
+	// equal while turning a large int64 into scientific notation.
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.UseNumber()
+	var out any
+	if err := dec.Decode(&out); err != nil {
+		return v
+	}
+	return out
 }
