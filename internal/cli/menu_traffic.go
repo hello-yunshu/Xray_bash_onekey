@@ -46,3 +46,28 @@ func menuTrafficSample(ctx context.Context, scanner *bufio.Scanner, opts Options
 	menuRenderUpdateResult(opts, cfg, title, rows)
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
+
+func menuSpeedtest(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	const title = "menu.action.speedtest"
+	if !menuConfirm(ctx, scanner, opts, cfg, "menu.speedtest.confirm") {
+		if ctx.Err() == nil {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		}
+		return
+	}
+	code, raw := menuDispatchJSON(ctx, opts, cfg, "speedtest", []string{"--samples", "1"})
+	if ctx.Err() != nil {
+		return
+	}
+	var result struct {
+		DownMbps float64 `json:"downMbps"`
+	}
+	row := menuRow{Text: i18n.T(cfg.lang, "menu.speedtest.failed"), Tone: menuToneError, Card: true, Wrap: true}
+	if code == 0 && json.Unmarshal(raw, &result) == nil && result.DownMbps > 0 {
+		row.Text = i18n.T(cfg.lang, "menu.speedtest.result", result.DownMbps)
+		row.Tone = menuToneHealthy
+	}
+	menuRenderUpdateResult(opts, cfg, title, []menuRow{row})
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}

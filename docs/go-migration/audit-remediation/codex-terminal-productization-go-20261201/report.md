@@ -65,3 +65,5 @@ recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba
 后续候选接入现有采样间速率。隔离 Docker 内持续发送本地真实 Xray 代理请求，英文 80×24 PTY 显示上行 317.48 B/s、下行 788.72 B/s，验证脚本断言两项均为正值。Go CLI 测试及候选构建通过。[验证脚本](evidence/business/traffic-rate/verify.sh)与[转录](evidence/business/traffic-rate/traffic-en-80x24.pty.log)。
 
 速率结果页在同一候选中复测 zh、en、fr、fa、ru、ko。六份真实 Xray PTY 转录均包含本地化采样提示、上下行累计量与正速率，按 0 后重新显示诊断菜单。波斯语转录只验证文案和交互，字形与书写方向仍待终端复核。
+
+测速菜单已接入六语确认和结果。Ubuntu 隔离 Docker 的英文 80×24 PTY 验证默认取消、断网错误以及实际 Cloudflare 下载，结果 16.25 Mbps。候选由 367474fe 加源码补丁构建，哈希和转录见 evidence/business/speedtest-menu。Go CLI、i18n、测速包和 419 条目录校验通过。

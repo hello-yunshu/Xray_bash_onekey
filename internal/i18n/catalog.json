@@ -5811,6 +5811,62 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "7d1d44fd7cf1e6d8e6b88bd2f86fadbb8e511686bec8b15c4f06c6ea4cf50605"
+    },
+    "menu.action.speedtest": {
+      "source": "Measure download speed",
+      "context": "Go diagnostics menu: bounded host download speed test",
+      "translations": {
+        "en": "Measure download speed",
+        "zh": "测量下载速度",
+        "fr": "Mesurer le débit descendant",
+        "fa": "اندازه‌گیری سرعت دانلود",
+        "ru": "Измерить скорость загрузки",
+        "ko": "다운로드 속도 측정"
+      },
+      "sourceHash": "3d48c3f6de4f9500ffa75964aa925494db1d5756c4a035dc73f14b3baa226d9f",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.speedtest.confirm": {
+      "source": "Run a host download test via Cloudflare using up to 10 MB?",
+      "context": "Go diagnostics menu: bounded host download speed test",
+      "translations": {
+        "en": "Run a host download test via Cloudflare using up to 10 MB?",
+        "zh": "通过 Cloudflare 测量本机下载速度，最多使用 10 MB 流量。继续？",
+        "fr": "Mesurer le débit de cet hôte via Cloudflare avec au plus 10 MB ?",
+        "fa": "سرعت دانلود میزبان از طریق Cloudflare با حداکثر 10 MB اندازه‌گیری شود؟",
+        "ru": "Измерить скорость загрузки хоста через Cloudflare, используя до 10 MB?",
+        "ko": "Cloudflare를 통해 최대 10 MB를 사용해 호스트 다운로드 속도를 측정할까요?"
+      },
+      "sourceHash": "c5fb2fe4d832646cf9c452b31a098e416de8ecaafc394890089405acd955220f",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.speedtest.failed": {
+      "source": "Speed test failed. Check network connectivity and retry.",
+      "context": "Go diagnostics menu: bounded host download speed test",
+      "translations": {
+        "en": "Speed test failed. Check network connectivity and retry.",
+        "zh": "测速失败。请检查网络连接后重试。",
+        "fr": "La mesure a échoué. Vérifiez la connexion et réessayez.",
+        "fa": "آزمون سرعت ناموفق بود. اتصال شبکه را بررسی کنید و دوباره تلاش کنید.",
+        "ru": "Не удалось измерить скорость. Проверьте подключение и повторите попытку.",
+        "ko": "속도 측정에 실패했습니다. 네트워크 연결을 확인하고 다시 시도하세요."
+      },
+      "sourceHash": "aac50259a0d6a38eeba413054b59a4ca3ba7aba719f1e122eb7ca2329a8f7ddb",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.speedtest.result": {
+      "source": "Host download: %.2f Mbps",
+      "context": "Go diagnostics menu: bounded host download speed test",
+      "translations": {
+        "en": "Host download: %.2f Mbps",
+        "zh": "本机下载：%.2f Mbps",
+        "fr": "Débit descendant de l’hôte : %.2f Mbps",
+        "fa": "دانلود میزبان: %.2f Mbps",
+        "ru": "Загрузка хоста: %.2f Mbps",
+        "ko": "호스트 다운로드: %.2f Mbps"
+      },
+      "sourceHash": "5357919feefe7e00885ecd3b3c8f9aeac5f765cfb2f9a7283b0e7ff0204d54a1",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

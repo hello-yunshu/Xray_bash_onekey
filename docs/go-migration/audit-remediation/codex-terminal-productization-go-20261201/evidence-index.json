@@ -3339,6 +3339,26 @@
       "path": "evidence/business/traffic-rate/six-languages/zh.pty.log",
       "bytes": 2339,
       "sha256": "b9f1d86a5309623b8b4970076a2e196a2cbfa63c3985518bb7da389b12ea87ad"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/build.sha256",
+      "bytes": 159,
+      "sha256": "0851c841fce81c26ddb9a39526e4e3a78d8c24c8630f222bd890acec90b106e0"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/cancel.pty.log",
+      "bytes": 2384,
+      "sha256": "cb4514dad189e4e21b45afde7f64b7f8e68a0c8e6ae0aeb0eb32774cf103132e"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/offline.pty.log",
+      "bytes": 2411,
+      "sha256": "36f6c56ea9fdf69fe6cb1ed0c6d71e87e9c365a8406871cb0ea8113c24a4e6b0"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/online.pty.log",
+      "bytes": 2381,
+      "sha256": "e5d0bda9827360194e6cf31bb422a26ea3a7f78bdb176059e12349288eb32d45"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"
