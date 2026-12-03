@@ -107,7 +107,8 @@
 | G4 | 所有截图/探针/日志可追溯到该候选 | PASS | `frame-manifest.json` 与 `candidate` 段绑定；容器挂载只读候选 |
 | G5 | 保留失败/重跑记录 | PASS | `result-error-*`（保留端口被拒）、`redacted/` 内 47 条含重跑转录 |
 | G6 | 脱敏后产出 SHA-256 索引并复扫 | PASS | `evidence-index-round3-20261204.json`：110 文件，复扫 0 命中 |
-| G7 | 重跑受影响门禁 | PASS | `check_go_user_messages.py` 0 findings；`check_go_i18n_workflow.py` 通过；`go build`/`go vet` 在 `.223` 通过 |
+| G7 | 重跑受影响门禁 | PASS | `check_go_user_messages.py` 0 findings；`check_go_i18n_workflow.py` 通过；`go build`/`go vet` 在 `.223` 通过；`test_color_output.py` 79/0（见右栏说明） |
+| G7a | ANSI 门禁把 `build_frames.py` 从 `production-output-risk` 改判为 `test-fixture` | 说明 | `.github/test/test_color_output.py` 的 `CAPTURE_HARNESS_FILES` | 该文件是本轮渲染器，必须写出 ESC 才能剥掉「下一页清屏」，输出是 PNG 不是生产输出路径。门禁自带这条扩展点（注释写明渲染 harness 属 fixture），加入文件名后 `production-risk` 由 1 归 0；生产侧规则未放宽，`install.sh` 那条自检仍要求判定为 `production-output-risk` |
 | G8 | 记录最终推送 SHA 的全部相关 workflow 链接/事件/结论 | PASS | 见 `handoff-round3-20261204.md` 的 CI 段 |
 | G9 | 中文主入口串联全部交付物 | PASS | `README-round3-20261204.md` |
 | G10 | 业主可在 `.223` 独立目录校验哈希并重跑关键路径 | PASS | `reverify-round3-20261204.md` 提供逐条命令 |

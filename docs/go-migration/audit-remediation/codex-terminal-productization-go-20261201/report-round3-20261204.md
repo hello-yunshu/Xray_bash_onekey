@@ -133,6 +133,7 @@
 - 从 `git archive 3acfc6206`（干净导出，无 `.git`）在 `golang:1.27.4@sha256:6c84d962…` 内构建，`CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false`。两次独立构建（`~/r3-freeze7/out`、`~/r3-freeze7b/out`，两次都从 `git archive 3acfc6206` 的干净导出开始，互不复用中间产物）哈希完全一致。
 - 产品提交与证据提交分离：产品 = `0aedde29d`、`b27c44389`、`5b870cfc8`、`f55f060e7`、`57acd0cdd`（仅 manifest）、`41ef929c4`、`47032bdc5`、`4dfb018e6`、`3acfc6206`；证据在本提交之后单独入库。
 - 证据索引：`evidence-index-round3-20261204.json`，110 个文件、1,481,651 字节，逐文件 SHA-256；**脱敏复扫 0 命中**（规则含 UUID、`vless://` 未脱敏串、`pbk=`、`sid=`、`shortIds` 数组、`shareUri` JSON、私钥 PEM）。
+- 门禁侧一处说明：`Test Install` 的 `security-regression` 曾红在 `no production output path carries a literal ANSI escape (found 1)`，命中的是本轮渲染器 `harness/build_frames.py`（它必须写出 ESC 才能剥掉转录尾部「下一页清屏」，输出是 PNG）。该门禁自带 `CAPTURE_HARNESS_FILES` 扩展点并在注释里写明「渲染 harness 属 fixture」，按此加入文件名后复跑 79/0；生产侧规则未放宽（同一门禁仍要求 `install.sh` 的 `\033[31m` 判为 `production-output-risk`）。
 - 复扫本身抓到两处真问题并已修：`business/revert-to-443.json` 里残留的真实 `shareUri` 与 `shortIds`。这一轮起 `build_frames.py` 自己负责 `business/` 的脱敏（规则与命中次数写进 `frame-manifest.json` 的 `businessRedaction`），不再依赖手工改文件。
 
 ## 五、未闭合项与外部阻断

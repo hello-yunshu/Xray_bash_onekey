@@ -216,6 +216,10 @@ CAPTURE_HARNESS_FILES = {
     "pty_render_cell_background.py",
     "png_cell_check.py",
     "rtl_render.py",
+    # Round-3 renderer: it replays a captured transcript into a PNG and has to
+    # name the ESC byte to strip the next page's trailing clear-screen. Its output
+    # is an image, never a production output path.
+    "build_frames.py",
 }
 
 # Real PTY captures from the current Go menu candidate are first-party evidence.
