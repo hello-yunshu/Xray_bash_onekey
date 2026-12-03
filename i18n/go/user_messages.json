@@ -2160,6 +2160,18 @@
       "literal": "stats query failed (exit %d): %s\n",
       "kind": "raw-diagnostic",
       "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite (F14) asserts this exact English token alongside the JSON body it emits; localizing it would change the stderr contract the suite pins, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "invalid --timeout",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity suite asserts this exact English token; localizing it would change the stderr contract the suite pins, which needs owner approval."
     }
   ],
   "dynamicKeyAllowlist": [

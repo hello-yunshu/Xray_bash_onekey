@@ -37,7 +37,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	if v := flagValue(args, "--timeout"); v != "" {
 		d, err := time.ParseDuration(v)
 		if err != nil || d <= 0 {
-			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badTimeout"))
+			fmt.Fprintln(opts.Err, "invalid --timeout")
 			return 2
 		}
 		timeout = d

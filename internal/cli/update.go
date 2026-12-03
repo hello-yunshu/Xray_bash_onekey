@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
@@ -99,7 +98,9 @@ func updateFail(opts Options, cfg config, rep any, err error) int {
 	}
 	switch {
 	case errors.Is(err, release.ErrNotConfigured):
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.update.nochannel"))
+		// The go-parity suite (F14) pins this English token together with the JSON
+		// body; localizing it changes the stderr contract the suite asserts.
+		fmt.Fprint(opts.Err, "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n")
 		return 3
 	case errors.Is(err, release.ErrDowngrade):
 		fmt.Fprint(opts.Err, err.Error()+"\n")
