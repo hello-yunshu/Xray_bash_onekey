@@ -240,3 +240,5 @@ cd ~/xray-go-work/repo && python3 ~/xray-go-work/round2/gap_classify.py \
 2. **Test Install / security-regression：ANSI 扫描**。`test_color_output.py` 用**硬编码的目录清单**判断哪些文件是 PTY 证据；每新增一轮证据目录都要改这个清单，漏改就把 `.pty.log` 当成"生产输出里带转义序列"。当时 141321 处命中，其中还包括两个**更早**的证据目录（`terminal-final-20261201/pty-closeout02/`、`terminal-final-20261202-confirmation-simple/pty-closeout02-rerun/`），也就是说这条检查在本轮之前就已经是红的。
 
    修法不是放宽规则，而是把判据从"目录白名单"换成"审计证据树下的抓取文件后缀"（`.pty.log`/`.screen.log`/`.race.log`，并排除 `invalidated-attempts/`），外加按文件名把抓取/渲染工具归为夹具（它们本来就要引用 ESC 字节）。改完 `production-risk=0`、`terminal-evidence=235297`，脚本、Go 源码、生成的配置与文档仍然受原规则约束。
+
+最终 HEAD `704f33e66`（仅文档改动）上同样跑了全部 7 条工作流：6 条首跑即绿，`Test Install` 首跑在 `security-regression` 第一步 `test_install_top_level_refusal.sh` 上**无任何输出直接退出 1**，同一 SHA 用 `gh run rerun --failed` 重跑后该作业与 `release-gate` 均转绿（run `47152894860`）。前一个 SHA `df10677a8` 的同一作业首跑即绿，两个提交之间只有报告文字差异，因此判定为 runner 抖动，不是代码或证据问题；这一点如实记录，不用重跑掩盖首跑失败。
