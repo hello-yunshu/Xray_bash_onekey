@@ -5,12 +5,12 @@
 | 项 | 值 |
 | --- | --- |
 | 分支 | `work/go-hardening-parity-20261119` |
-| 产品提交 | `4dfb018e6a02613f0f15c8c6cb51323022e6839d` |
-| 产品树 | `9067bb17a17c47d22fc1e1396c919112116f8fa2` |
-| 提交时间 | 2026-12-04 02:40:27 +0800 |
+| 产品提交 | `3acfc620692a8e38d0c4458a0e1fee1d27fd357f` |
+| 产品树 | `4e6cfbb9cc55ebc6a2d3a2579e0ee0d3344d4be1` |
+| 提交时间 | 2026-12-04 03:34:01 +0800 |
 | 上一阶段交付 | `a1e0838bdf2521f9e5e628ad9411c2527afae61e` |
 | 历史冻结源码 | `3e45358f4530143769224897a56184275bdef7e4` |
-| `idleleo` SHA-256 | `0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a`（18,064,226 字节） |
+| `idleleo` SHA-256 | `5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a`（18,064,426 字节） |
 | `idleleo-recover` SHA-256 | `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`（8,535,910 字节） |
 | Go 版本 | `go1.27.4 linux/amd64` |
 | 构建镜像 | `golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5` |
@@ -28,9 +28,10 @@
 | `57acd0cdd` | 把 `linksHostHint` / `linksHostPrompt` 两键补进 `i18n/go/catalog_keys.json`（只动 manifest，不改二进制） |
 | `41ef929c4` | 取消确认后只保留一套操作栏；端口详情页返回节点管理 |
 | `47032bdc5` | 任务取消页等返回键再返回，避免与父页叠成两套操作栏 |
-| `4dfb018e6` | 六条被 go-parity 英文断言的 stderr 文案还原英文（最终候选） |
+| `4dfb018e6` | 四条被 go-parity 英文断言的 stderr 文案还原英文 |
+| `3acfc6206` | 再还原 `no Go release channel…` 与 `invalid --timeout`（最终候选） |
 
-`57acd0cdd` 只改 manifest（离线校验用），不改二进制：从该提交的干净导出重建与 `f55f060e7` 哈希相同，已实测（`~/r3-freeze3`）。`41ef929c4`、`47032bdc5` 是独立 QA 之后的两轮修复（页面渲染与导航）；`4dfb018e6` 是推送后 CI 变红引出的第三轮（stderr 文案还原）。二进制随之变化：`b2fdff85…` → `6eaffcca…` → `0539f315…`。
+`57acd0cdd` 只改 manifest（离线校验用），不改二进制：从该提交的干净导出重建与 `f55f060e7` 哈希相同，已实测（`~/r3-freeze3`）。`41ef929c4`、`47032bdc5` 是独立 QA 之后的两轮修复（页面渲染与导航）；`4dfb018e6`、`3acfc6206` 是推送后 CI 变红引出的第三轮（stderr 文案还原，分两批：先四条，`4dfb018e6` 之后 F14 仍红，再补两条）。二进制随之变化：`b2fdff85…` → `6eaffcca…` → `ccf4154c…` → `0539f315…` → `5d2f27ce…`。
 
 ## 三、构建可复现性
 
@@ -38,21 +39,21 @@
 
 | 目录 | 来源 | 结果 |
 | --- | --- | --- |
-| `~/r3-freeze6/out` | `git archive 4dfb018e6` 干净导出（无 `.git`） | `0539f315…` / `60a5accf…` |
-| `~/r3-freeze6b/out` | 同一提交第二次干净导出 | 同上 |
+| `~/r3-freeze7/out` | `git archive 3acfc6206` 干净导出（无 `.git`） | `5d2f27ce…` / `60a5accf…` |
+| `~/r3-freeze7b/out` | 同一提交第二次干净导出 | 同上 |
 
 命令：`CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o out/<bin> ./cmd/<bin>`。`-buildvcs=false` 是必要的：导出目录没有 `.git`，容器内 root 读宿主 uid 的 `.git` 会直接失败；VCS 信息改用 `candidate-round3-20261204.json` 显式记录。
 
 ## 四、证据归属
 
-- 证据根：`evidence/business/terminal-round3-20261204/`，107 个文件、1,475,942 字节。
+- 证据根：`evidence/business/terminal-round3-20261204/`，110 个文件、1,481,651 字节。
 - 索引：`evidence-index-round3-20261204.json`（逐文件 SHA-256 + 脱敏复扫结论）。
-- 所有 36 张屏幕、47 条转录、6 张改前/改后、7 份业务证据都来自同一个挂载：容器内 `/opt/candidate/idleleo`（只读）指向 `~/r3-freeze6/out/idleleo`，即上表的 `0539f315…`；容器名 `idleleo-r3d`。
-- 原始未脱敏转录只留在宿主机 `~/r3-evidence/frames` 与 `~/r3-raw-frames`，**不进仓库**；仓库里只有脱敏后的 `redacted/`。
+- 所有 36 张屏幕、47 条转录、6 张改前/改后、7 份业务证据都来自同一个挂载：容器内 `/opt/candidate/idleleo`（只读）指向 `~/r3-freeze7/out/idleleo`，即上表的 `5d2f27ce…`；容器名 `idleleo-r3e`。
+- 原始未脱敏转录只留在宿主机 `~/r3-evidence-e/frames` 与 `~/r3-raw-frames-e`，**不进仓库**；仓库里只有脱敏后的 `redacted/`。
 
 ## 五、被取代的候选
 
-`57acd0cdd` / `b2fdff85…` 是独立 QA 之前的候选。QA 指出移除用户取消页双操作栏、链接帧看不到链接两条问题后，产品再改三轮（`41ef929c4`、`47032bdc5`、`4dfb018e6`）并整批重跑，最终候选为 `4dfb018e6`。旧候选的哈希留在 `candidate-round3-20261204.json` 的 `superseded` 段，可追溯。
+`57acd0cdd` / `b2fdff85…` 是独立 QA 之前的候选。QA 指出移除用户取消页双操作栏、链接帧看不到链接两条问题后，产品再改四轮（`41ef929c4`、`47032bdc5`、`4dfb018e6`、`3acfc6206`）并每轮整批重跑，最终候选为 `3acfc6206`。旧候选的哈希留在 `candidate-round3-20261204.json` 的 `superseded` 段，可追溯。
 
 ## 六、CI 与推送
 
@@ -64,7 +65,7 @@
 
 ## 七、交接给业主的三件事
 
-1. **技术验收建议**：接受 `4dfb018e6`。
+1. **技术验收建议**：接受 `3acfc6206`。
 2. **独立 QA**：见 `report-round3-20261204.md` 第六节（只读复核，非签收）。
 3. **签署状态**：未签署。视觉最终裁定与下列两项留白交业主：
    - 契约屏文本与真实页面措辞的差异（`screens.json` 自标为设计参考，这些措辞自 `a1e0838bd` 起未变）；

@@ -2,9 +2,9 @@
  "schemaVersion": 1,
  "kind": "round-3 frozen candidate",
  "branch": "work/go-hardening-parity-20261119",
- "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
- "productTree": "e44a5ca4bb4d5a135d5e82fec3d4011fadfb7c0d",
- "productCommitTime": "2026-12-04 03:22:41 +0800",
+ "productCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+ "productTree": "4e6cfbb9cc55ebc6a2d3a2579e0ee0d3344d4be1",
+ "productCommitTime": "2026-12-04 03:34:01 +0800",
  "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
  "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
  "productCommits": [
@@ -57,12 +57,17 @@
    "commit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
    "subject": "fix(i18n): keep the stderr tokens the parity suite pins",
    "time": "2026-12-04 03:22:41 +0800"
+  },
+  {
+   "commit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+   "subject": "fix(i18n): keep the update-channel stderr token English too",
+   "time": "2026-12-04 03:34:01 +0800"
   }
  ],
  "binaries": {
   "idleleo": {
-   "sha256": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
-   "bytes": 18064226
+   "sha256": "5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a",
+   "bytes": 18064426
   },
   "idleleo-recover": {
    "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
@@ -77,10 +82,10 @@
   "independentBuilds": 1,
   "independentBuildsIdentical": true,
   "buildDirs": [
-   "~/r3-freeze6/out (git archive 4dfb018e6)",
-   "~/r3-freeze5/out (git archive 47032bdc5, superseded)"
+   "~/r3-freeze7/out (git archive 3acfc6206)",
+   "~/r3-freeze6/out (git archive 4dfb018e6, superseded)"
   ],
-  "note": "The build starts from a clean `git archive 4dfb018e6` export, not from the working tree. Two earlier commits in this round were built the same way and produced b2fdff85... and ccf4154c...; all three runs came from clean exports."
+  "note": "The build starts from a clean `git archive 3acfc6206` export, not from the working tree. Four earlier commits in this round were built the same way and produced b2fdff85..., ccf4154c..., 0539f315... and 5d2f27ce...; every run came from a clean export."
  },
  "superseded": [
   {
@@ -92,15 +97,26 @@
    "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
    "idleleo": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
    "reason": "The go-parity suite went red on 12 assertions: localizing six stats/flag/metadata/qrencode messages changed the English stderr tokens the suite pins. Those six are back to English."
+  },
+  {
+   "productCommit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+   "idleleo": "6eaffcca0f7a33308948b802c4fcf9af8945da1c25fb274b01bf39e656a1c490",
+   "reason": "Built and captured, then superseded within the same QA pass by 47032bdc5: the cancel notice still let the parent page draw a second action bar.",
+   "bytes": 18064418
+  },
+  {
+   "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+   "idleleo": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
+   "reason": "The go-parity suite still went red on F14: the update-channel message was localized too. 3acfc6206 restores that token and `invalid --timeout`, both of which the suite asserts verbatim."
   }
  ],
  "runtime": {
   "host": "ubuntu@192.168.3.223",
   "containerImage": "idleleo-r3-base:20261204",
-  "containerName": "idleleo-r3d",
+  "containerName": "idleleo-r3e",
   "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
   "mounts": [
-   "~/r3-freeze6/out/idleleo:/opt/candidate/idleleo:ro"
+   "~/r3-freeze7/out/idleleo:/opt/candidate/idleleo:ro"
   ],
   "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
  },
@@ -111,7 +127,7 @@
   "checkerFindingsNow": 0,
   "gapsReplaced": 43,
   "gapsKeptEnglish": 40,
-  "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English"
+  "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English (4 restored in 4dfb018e6, 2 in 3acfc6206)"
  },
  "frames": {
   "contractScreens": 18,

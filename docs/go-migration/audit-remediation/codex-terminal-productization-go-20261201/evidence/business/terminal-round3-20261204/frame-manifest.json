@@ -504,5 +504,77 @@
       "name": "users-return-en-80x24",
       "redaction": []
     }
+  ],
+  "businessRedaction": [
+    {
+      "name": "apply-8443.json",
+      "rules": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 2,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 2,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 2,
+          "replacement": "sid=REDACTED"
+        },
+        {
+          "pattern": "\"shortIds\":\\s*\\[[^\\]]*\\]",
+          "matches": 1,
+          "replacement": "\"shortIds\": [\"REDACTED\"]"
+        },
+        {
+          "pattern": "\"shareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"shareUri\": \"REDACTED\""
+        },
+        {
+          "pattern": "\"oldShareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"oldShareUri\": \"REDACTED\""
+        }
+      ]
+    },
+    {
+      "name": "revert-to-443.json",
+      "rules": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 2,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 2,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 2,
+          "replacement": "sid=REDACTED"
+        },
+        {
+          "pattern": "\"shortIds\":\\s*\\[[^\\]]*\\]",
+          "matches": 1,
+          "replacement": "\"shortIds\": [\"REDACTED\"]"
+        },
+        {
+          "pattern": "\"shareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"shareUri\": \"REDACTED\""
+        },
+        {
+          "pattern": "\"oldShareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"oldShareUri\": \"REDACTED\""
+        }
+      ]
+    }
   ]
 }

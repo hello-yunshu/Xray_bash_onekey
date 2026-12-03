@@ -5,18 +5,18 @@
 约定：
 - `REPO` = 仓库路径（本机或独立克隆），`EV` = 证据目录
 - `EV="$REPO/docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round3-20261204"`
-- 期望值（两处独立来源一致）：`idleleo` = `0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a`，`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`
+- 期望值（三处独立来源一致：`candidate-round3-20261204.json`、`evidence-index-round3-20261204.json` 的 `candidate` 段、本页）：`idleleo` = `5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a`（18,064,426 字节），`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`（8,535,910 字节）
 
 ## 1. 校验已冻结二进制
 
 ```bash
-mkdir -p ~/r3-verify && cd ~/r3-verify
-sha256sum ~/r3-freeze/out/idleleo ~/r3-freeze/out/idleleo-recover \
-          ~/r3-freeze/out-verify/idleleo ~/r3-freeze/out-verify/idleleo-recover \
-          ~/r3-freeze3/out/idleleo ~/r3-freeze3/out/idleleo-recover
+sha256sum ~/r3-freeze7/out/idleleo ~/r3-freeze7/out/idleleo-recover \
+          ~/r3-freeze7b/out/idleleo ~/r3-freeze7b/out/idleleo-recover
 ```
 
-六行里应只有两个不同值，分别等于上面的期望值（三份构建目录 × 两个二进制）。
+四行里应只有两个不同值（两份独立构建 × 两个二进制），分别等于上面的期望值；同一二进制的两份构建必须**逐字节相同**。
+
+> 旧目录的哈希不同是正常的：`~/r3-freeze*` 中 `3`=`b2fdff85…`、`4`=`6eaffcca…`、`5`/`5b`=`ccf4154c…`、`6`=`0539f315…`，都属于被取代的候选，见 `candidate-round3-20261204.json` 的 `superseded`。
 
 ## 2. 从产品提交重新构建（不复用任何已有产物）
 
@@ -24,9 +24,11 @@ sha256sum ~/r3-freeze/out/idleleo ~/r3-freeze/out/idleleo-recover \
 cd ~/r3-verify
 rm -rf src out && mkdir -p src out
 # 方式 A：从仓库取精确提交
-git -C "$REPO" archive 4dfb018e6a02613f0f15c8c6cb51323022e6839d | tar -x -C src
+git -C "$REPO" archive 3acfc620692a8e38d0c4458a0e1fee1d27fd357f | tar -x -C src
 # 方式 B：从 GitHub 取同一提交
-# curl -L https://github.com/hello-yunshu/Xray_bash_onekey/archive/4dfb018e6a02613f0f15c8c6cb51323022e6839d.tar.gz | tar -xz --strip-components=1 -C src
+# curl -L https://github.com/hello-yunshu/Xray_bash_onekey/archive/3acfc620692a8e38d0c4458a0e1fee1d27fd357f.tar.gz | tar -xz --strip-components=1 -C src
+# 完整导出约 2 GB（仓库内 tests/ 占 2.1 GB 且不参与构建）；只想快验可加路径限制：
+# git -C "$REPO" archive 3acfc6206 -- . ':(exclude)tests' | tar -x -C src
 
 docker run --rm \
   -v "$PWD/src:/src:ro" -v "$PWD/out:/out" -w /src \
@@ -70,7 +72,7 @@ python3 harness/index_round3.py --root . \
 docker rm -f r3-recheck 2>/dev/null
 docker run -d --name r3-recheck --privileged --network bridge \
   -e IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY \
-  -v ~/r3-freeze/out/idleleo:/opt/candidate/idleleo:ro \
+  -v ~/r3-freeze7/out/idleleo:/opt/candidate/idleleo:ro \
   idleleo-r3-base:20261204 sleep infinity
 
 # 端口预览 + 取消（零写入）
@@ -113,7 +115,7 @@ EOF
 ## 7. 对照参考图看帧
 
 ```bash
-open "$EV/screens"        # 35 张真实帧
+open "$EV/screens"        # 36 张真实帧
 open "$EV/before-after"   # 6 张改前/改后
 open "$REPO/docs/go-migration/audit-remediation/codex-terminal-productization-20261129/design-reference-layered/idleleo_refined_png"
 ```

@@ -2,15 +2,16 @@
  "schemaVersion": 1,
  "kind": "round-3 evidence index with redaction rescan",
  "root": "evidence/business/terminal-round3-20261204",
- "fileCount": 107,
- "totalBytes": 1475942,
+ "fileCount": 110,
+ "totalBytes": 1481651,
  "bySuffix": {
-  ".err": 2,
+  ".err": 3,
   ".json": 4,
   ".log": 47,
   ".png": 48,
   ".py": 4,
-  ".txt": 2
+  ".sh": 1,
+  ".txt": 3
  },
  "redactionRescan": {
   "scannedSuffixes": [
@@ -24,7 +25,7 @@
    ".sh",
    ".txt"
   ],
-  "scannedFiles": 59,
+  "scannedFiles": 62,
   "patterns": [
    "vless-uuid",
    "vless-uri",
@@ -100,48 +101,63 @@
   },
   {
    "path": "business/apply-8443.err",
-   "bytes": 0,
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "bytes": 13,
+   "sha256": "5084f8cbb6034b51dded4615b501e177d2cb311efe036c6152c55b4b8e6d2bf9"
   },
   {
    "path": "business/apply-8443.json",
-   "bytes": 2048,
-   "sha256": "c353d569618d2df22a0de58f077803c1805777bf99700087a7717368adb6e6c9"
+   "bytes": 1615,
+   "sha256": "db9f14d5856525088aee371281495a3d25682b5cf0cf7f953a52b741ec563ce6"
   },
   {
    "path": "business/listeners-after-port-change.txt",
-   "bytes": 95,
-   "sha256": "44549fccd38462f06cf010831da50825148250bd545f15ec2784f8a4fc01440c"
+   "bytes": 96,
+   "sha256": "acae02fb2bc28d9a48213a22a6cc1745552db699e4f7c44a3b6129a25e395c71"
+  },
+  {
+   "path": "business/listeners-after-revert.txt",
+   "bytes": 185,
+   "sha256": "ccc316c96806c00313a8e785145aa9e3612df16e64fa691a20e8d9c1beece99e"
   },
   {
    "path": "business/port-cancel-zero-write.txt",
-   "bytes": 193,
-   "sha256": "94579265df4426ff1e4665dc1f7a48803721c47d3738da10e5fbd4ed5b3e79df"
+   "bytes": 220,
+   "sha256": "736e91135b508bdb58939e136fe8c76023ca464003e5fded2918169840acf3a7"
   },
   {
    "path": "business/revert-to-443.err",
-   "bytes": 0,
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "bytes": 14,
+   "sha256": "3ff391952f7d32f216c39fbff02d8ba459b00fb1ffe4eed74fcb68d522e36000"
   },
   {
    "path": "business/revert-to-443.json",
-   "bytes": 2047,
-   "sha256": "e0cfc4fb2f69bba469b3cc1268d822aabeda1c92f62284bda5cff838f7493560"
+   "bytes": 1614,
+   "sha256": "3308ffba47be3bdbabe63bf3cebe5d3a2ff7be54eb776d7947a99f1f927c621e"
   },
   {
-   "path": "business/status-after-port-change.json",
+   "path": "business/status-after-port-change.err",
    "bytes": 0,
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
+   "path": "business/status-after-port-change.json",
+   "bytes": 537,
+   "sha256": "2f72f02dfbd6b35a285bfe4348bd29a338c2065097d37f360b25ac493b7e5443"
+  },
+  {
    "path": "frame-manifest.json",
-   "bytes": 14031,
-   "sha256": "e7b90a1fba7d9b98b2088e7f9b86507564247bb6deb8787e1c8989fcfcaa31d5"
+   "bytes": 16027,
+   "sha256": "7a3288447a3dd14e76134579d1e6c589b6cd3d6a86f4ebd44f8b17a3b03ad091"
   },
   {
    "path": "harness/build_frames.py",
-   "bytes": 11985,
-   "sha256": "7ac82d291f35fdfdd084b26df3c01df3d7e509f64601befa0a3c6c40c81dead0"
+   "bytes": 12736,
+   "sha256": "099d11ca640fa661eb37da4b262feb3feb6345de62db9ac4194a38cd3c65c07c"
+  },
+  {
+   "path": "harness/business_capture.sh",
+   "bytes": 3051,
+   "sha256": "1bc0616f5250f2d8188abc2734d153d66ed224dfcf71279ed9649eec3451faf9"
   },
   {
    "path": "harness/index_round3.py",
@@ -578,9 +594,9 @@
   "schemaVersion": 1,
   "kind": "round-3 frozen candidate",
   "branch": "work/go-hardening-parity-20261119",
-  "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
-  "productTree": "e44a5ca4bb4d5a135d5e82fec3d4011fadfb7c0d",
-  "productCommitTime": "2026-12-04 03:22:41 +0800",
+  "productCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+  "productTree": "4e6cfbb9cc55ebc6a2d3a2579e0ee0d3344d4be1",
+  "productCommitTime": "2026-12-04 03:34:01 +0800",
   "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
   "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
   "productCommits": [
@@ -633,12 +649,17 @@
     "commit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
     "subject": "fix(i18n): keep the stderr tokens the parity suite pins",
     "time": "2026-12-04 03:22:41 +0800"
+   },
+   {
+    "commit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+    "subject": "fix(i18n): keep the update-channel stderr token English too",
+    "time": "2026-12-04 03:34:01 +0800"
    }
   ],
   "binaries": {
    "idleleo": {
-    "sha256": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
-    "bytes": 18064226
+    "sha256": "5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a",
+    "bytes": 18064426
    },
    "idleleo-recover": {
     "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
@@ -653,10 +674,10 @@
    "independentBuilds": 1,
    "independentBuildsIdentical": true,
    "buildDirs": [
-    "~/r3-freeze6/out (git archive 4dfb018e6)",
-    "~/r3-freeze5/out (git archive 47032bdc5, superseded)"
+    "~/r3-freeze7/out (git archive 3acfc6206)",
+    "~/r3-freeze6/out (git archive 4dfb018e6, superseded)"
    ],
-   "note": "The build starts from a clean `git archive 4dfb018e6` export, not from the working tree. Two earlier commits in this round were built the same way and produced b2fdff85... and ccf4154c...; all three runs came from clean exports."
+   "note": "The build starts from a clean `git archive 3acfc6206` export, not from the working tree. Four earlier commits in this round were built the same way and produced b2fdff85..., ccf4154c..., 0539f315... and 5d2f27ce...; every run came from a clean export."
   },
   "superseded": [
    {
@@ -668,15 +689,26 @@
     "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
     "idleleo": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
     "reason": "The go-parity suite went red on 12 assertions: localizing six stats/flag/metadata/qrencode messages changed the English stderr tokens the suite pins. Those six are back to English."
+   },
+   {
+    "productCommit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+    "idleleo": "6eaffcca0f7a33308948b802c4fcf9af8945da1c25fb274b01bf39e656a1c490",
+    "reason": "Built and captured, then superseded within the same QA pass by 47032bdc5: the cancel notice still let the parent page draw a second action bar.",
+    "bytes": 18064418
+   },
+   {
+    "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+    "idleleo": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
+    "reason": "The go-parity suite still went red on F14: the update-channel message was localized too. 3acfc6206 restores that token and `invalid --timeout`, both of which the suite asserts verbatim."
    }
   ],
   "runtime": {
    "host": "ubuntu@192.168.3.223",
    "containerImage": "idleleo-r3-base:20261204",
-   "containerName": "idleleo-r3d",
+   "containerName": "idleleo-r3e",
    "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
    "mounts": [
-    "~/r3-freeze6/out/idleleo:/opt/candidate/idleleo:ro"
+    "~/r3-freeze7/out/idleleo:/opt/candidate/idleleo:ro"
    ],
    "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
   },
@@ -687,7 +719,7 @@
    "checkerFindingsNow": 0,
    "gapsReplaced": 43,
    "gapsKeptEnglish": 40,
-   "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English"
+   "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English (4 restored in 4dfb018e6, 2 in 3acfc6206)"
   },
   "frames": {
    "contractScreens": 18,

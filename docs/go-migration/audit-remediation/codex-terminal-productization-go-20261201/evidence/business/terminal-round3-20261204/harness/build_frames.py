@@ -240,6 +240,20 @@ def main() -> int:
             "output": str(out.relative_to(args.out)),
         })
 
+    # The business artefacts come from the same container and carry the same
+    # credential material in their JSON output. Round 3 originally relied on a
+    # hand edit here; that is exactly the step that silently rots, so the pass is
+    # part of the build now and every substitution is recorded in the manifest.
+    for source in sorted((args.out / "business").glob("*")):
+        if not source.is_file() or source.suffix.lower() not in (".json", ".txt", ".err", ".out", ".log"):
+            continue
+        raw, applied = redact(source.read_bytes())
+        if applied:
+            source.write_bytes(raw)
+            manifest.setdefault("businessRedaction", []).append({
+                "name": source.name, "rules": applied,
+            })
+
     (args.out / "frame-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("frames=%d comparisons=%d redacted=%d" % (len(manifest["frames"]), len(manifest["comparisons"]), len(manifest["redacted"])))
     return 0

@@ -9,31 +9,29 @@
     "inbounds[0].port"
   ],
   "configPath": "/etc/idleleo/conf/xray/config.json",
-  "oldSha256": "61885b325476c96c31d6cc411292ead16d34b1a467ffb4adcde2e3364fcea9ec",
-  "newSha256": "2bb4d716457cd8ff9fd82deb8c138ac76f4be0c30e5e21a1d198768106fc9839",
-  "backupDir": "/etc/idleleo/backup/edit-20261203T192650",
+  "oldSha256": "2571f76267008945b18bcf0a87b2a49be178970f00dd32255beada548775bbed",
+  "newSha256": "635ea0cce298855cb919c4e40d71071bdd6e6f944ab23408a09f6c69170309ce",
+  "backupDir": "/etc/idleleo/backup/edit-20261203T194228",
   "noChanges": false,
   "noRestart": false,
   "dryRun": false,
   "nginxUpdated": false,
   "nginxVerified": false,
-  "shareUri": "vless://00000000-0000-4000-8000-000000000000@REDACTED_HOST:PORT?security=reality&pbk=REDACTED&sid=REDACTED#REDACTED",
+  "shareUri": "REDACTED",
   "tlsSystemTrusted": false,
   "disconnect": true,
   "warnings": [
     "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
   ],
-  "shortIds": [
-    "REDACTED"
-  ],
-  "oldShareUri": "vless://00000000-0000-4000-8000-000000000000@REDACTED_HOST:PORT?security=reality&pbk=REDACTED&sid=REDACTED#REDACTED",
+  "shortIds": ["REDACTED"],
+  "oldShareUri": "REDACTED",
   "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
   "upstreamUnchanged": true,
   "plan": {
     "operation": "edit-runtime-config",
     "resource": "/etc/idleleo/conf/xray/config.json",
-    "oldSha256": "61885b325476c96c31d6cc411292ead16d34b1a467ffb4adcde2e3364fcea9ec",
-    "newSha256": "2bb4d716457cd8ff9fd82deb8c138ac76f4be0c30e5e21a1d198768106fc9839",
+    "oldSha256": "2571f76267008945b18bcf0a87b2a49be178970f00dd32255beada548775bbed",
+    "newSha256": "635ea0cce298855cb919c4e40d71071bdd6e6f944ab23408a09f6c69170309ce",
     "changed": [
       "port",
       "public-port"
@@ -48,14 +46,6 @@
     ],
     "rollbackScope": "runtime config",
     "ownership": "idleleo-managed",
-    "fingerprint": "5c05eb1b9e97c5b2"
-  },
-  "_redaction": {
-    "note": "shareUri, UUID, Reality public key and short id replaced before delivery; the rest is verbatim",
-    "fields": [
-      "shareUri",
-      "oldShareUri",
-      "shortIds"
-    ]
+    "fingerprint": "5c87b3c99b0b81a0"
   }
 }
