@@ -1,0 +1,147 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé                                       [0m
+[48;5;238;92m  ● Xray: actif                                          [0m
+[48;5;238;92m  ● Nginx: actif                                         [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m2
+[2J[H[1;36mMenu › Utilisateurs[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Lister les utilisateurs
+[36m2[0m  Ajouter un utilisateur…
+[36m3[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  1  primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                   [0m
+
+[2m────────────────────────────[0m
+[36mA[0m  Ajouter un utilisateur…
+[36mS[0m  Afficher les infos de connexion de l'utilisateur sélectionné
+[36mU[0m  Modifier les identifiants de l’utilisateur sélectionné (UUID)
+[36mR[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+[48;5;238;37m  Sélectionné : primary@example.invalid                                               [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  1  ▸ primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                     [0m
+
+[2m────────────────────────────[0m
+[36mA[0m  Ajouter un utilisateur…
+[36mS[0m  Afficher les infos de connexion de l'utilisateur sélectionné
+[36mU[0m  Modifier les identifiants de l’utilisateur sélectionné (UUID)
+[36mR[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+[48;5;238;37m  Sélectionné : primary@example.invalid                                               [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  1  ▸ primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                     [0m
+
+[2m────────────────────────────[0m
+[36mA[0m  Ajouter un utilisateur…
+[36mS[0m  Afficher les infos de connexion de l'utilisateur sélectionné
+[36mU[0m  Modifier les identifiants de l’utilisateur sélectionné (UUID)
+[36mR[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0mu
+Nouvel UUID (laisser vide pour en générer un ; 0 annule) [<uuid>]:
+› 
+[2J[H[1;36mModifier les identifiants de l’utilisateur[0m
+
+[48;5;236;1;97m  Cible: primary@example.invalid                                                                                                    [0m
+[48;5;238;37m  Entrée: VLESS-Reality-in · vless · raw · reality · 9443                                                              [0m
+[48;5;58;93m  Une modification sur la racine réelle écrit la configuration système et redémarre un service. Confirmez la cible et  [0m
+[48;5;58;93m  l’impact avant de continuer.                                                                                         [0m
+[48;5;238;97m  Modifier l’UUID redémarre Xray et coupe toutes les sessions actives. L’ancien UUID cesse immédiatement de            [0m
+[48;5;238;97m  fonctionner.                                                                                                         [0m
+[48;5;58;93m  Annulation par défaut. Choisissez 1 pour continuer.                                                                  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Continuer
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  Confirmer l’action › [0m0
+[2J[H[48;5;238;37m  Annulé ; aucune modification effectuée.  [0m
+[48;5;238;37m  Aucune modification n'a été écrite.      [0m
+
+0  Retour
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  1  primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                   [0m
+
+[2m────────────────────────────[0m
+[36mA[0m  Ajouter un utilisateur…
+[36mS[0m  Afficher les infos de connexion de l'utilisateur sélectionné
+[36mU[0m  Modifier les identifiants de l’utilisateur sélectionné (UUID)
+[36mR[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Utilisateurs[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Lister les utilisateurs
+[36m2[0m  Ajouter un utilisateur…
+[36m3[0m  Supprimer un utilisateur…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé                                       [0m
+[48;5;238;92m  ● Xray: actif                                          [0m
+[48;5;238;92m  ● Nginx: actif                                         [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m

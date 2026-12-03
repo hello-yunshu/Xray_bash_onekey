@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Host launcher for phase H: the contracted visual surface.
 set -uo pipefail
-ROOT=/home/ubuntu/xray-go-work/repo
-BIN=${PHASE_BIN:-/home/ubuntu/xray-go-work/build/idleleo}
-EVID=/home/ubuntu/xray-go-work/evidence/round2/phase-h
+ROOT=$HOME/xray-go-work/repo
+BIN=${PHASE_BIN:-$HOME/xray-go-work/build/idleleo}
+EVID=$HOME/xray-go-work/evidence/round2/phase-h
 IMAGE=${IDLELEO_PHASE02_IMAGE:-idleleo-e2e:24.04}
 XRAY_BIN=$ROOT/tests/go-parity/.cache/xray-linux-amd64/xray
 NGINX_CACHE=$HOME/.cache/xray-audit/nginx/2026.10.15.7679

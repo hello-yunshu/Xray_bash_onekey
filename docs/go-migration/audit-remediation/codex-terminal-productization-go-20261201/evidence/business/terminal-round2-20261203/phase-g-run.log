@@ -1,4 +1,4 @@
-host: candidate=/home/ubuntu/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: candidate=/home/<user>/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
 host: pebble=ghcr.io/letsencrypt/pebble:latest challenge-validation=real
 host: systemd=running
 Pebble 2026/12/03 16:03:32 Management interface listening on: 0.0.0.0:15000
@@ -62,8 +62,8 @@ PASS the failure was recorded as an alert
 PASS the ACME directory is restored
 PASS=33 FAIL=0
 host: inside rc=0
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-g/pty/cert-renew.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-g/pty/install-node.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-g/pty/install-node.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-g/pty/install-node.png

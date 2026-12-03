@@ -33,6 +33,7 @@ URI_RE = re.compile(rb"vless://[^\s\"']+")
 MAIL_RE = re.compile(rb"[A-Za-z0-9._%+-]+@hey\.run")
 # Reality public material: not a secret on its own, but evidence should not
 # carry a usable-looking profile either.
+HOST_RE = re.compile(rb"/(?:home|Users|root)/[A-Za-z0-9._-]+")
 REALITY_RE = re.compile(rb"(public-key:\s*|pbk=|publicKey[\"']?\s*[:=]\s*[\"']?|short-id:\s*|sid=)[A-Za-z0-9_\-]{6,}")
 
 
@@ -60,6 +61,7 @@ def main():
                 new = URI_RE.sub(b"vless://<redacted>", new)
                 new = MAIL_RE.sub(b"<email>", new)
                 new = REALITY_RE.sub(lambda m: m.group(1) + b"<redacted>", new)
+                new = HOST_RE.sub(b"/home/<user>", new)
                 if new != raw:
                     open(path, "wb").write(new)
                     redacted.append({"path": os.path.relpath(path, args.root),
@@ -84,7 +86,7 @@ def main():
             if name in PATTERN_SOURCES:
                 pass
             elif os.path.splitext(name)[1].lower() in TEXT_SUFFIXES:
-                for pattern, label in FORBIDDEN + [(REALITY_RE, "reality public key")] if name not in PATTERN_SOURCES else FORBIDDEN:
+                for pattern, label in FORBIDDEN + [(REALITY_RE, "reality public key"), (HOST_RE, "host home path")]:
                     if pattern.search(data):
                         violations.append({"path": rel, "reason": label})
             files.append(entry)

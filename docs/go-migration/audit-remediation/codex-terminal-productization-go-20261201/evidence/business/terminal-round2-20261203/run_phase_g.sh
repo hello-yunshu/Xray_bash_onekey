@@ -8,14 +8,14 @@
 # entry, which is what lets the CA resolve the name without touching DNS.
 # No public CA and no production VPS is involved.
 set -uo pipefail
-ROOT=/home/ubuntu/xray-go-work/repo
-BIN=${PHASE_BIN:-/home/ubuntu/xray-go-work/build/idleleo}
-REC=/home/ubuntu/xray-go-work/build/idleleo-recover
-EVID=/home/ubuntu/xray-go-work/evidence/round2/phase-g
+ROOT=$HOME/xray-go-work/repo
+BIN=${PHASE_BIN:-$HOME/xray-go-work/build/idleleo}
+REC=$HOME/xray-go-work/build/idleleo-recover
+EVID=$HOME/xray-go-work/evidence/round2/phase-g
 IMAGE=${IDLELEO_PHASE02_IMAGE:-idleleo-e2e:24.04}
 XRAY_BIN=$ROOT/tests/go-parity/.cache/xray-linux-amd64/xray
 PEBBLE_IMAGE=${E2E_PEBBLE_IMAGE:-ghcr.io/letsencrypt/pebble:latest}
-PEBBLE_TEST=/home/ubuntu/xray-go-work/pebble-test
+PEBBLE_TEST=$HOME/xray-go-work/pebble-test
 PEBBLE_CONFIG=$ROOT/tests/go-parity/acme/pebble-config.json
 HERE=$(cd "$(dirname "$0")" && pwd)
 SUFFIX=$$

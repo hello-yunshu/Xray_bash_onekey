@@ -2,43 +2,35 @@
   "schemaVersion": 1,
   "runId": "terminal-round2-20261203",
   "fileCount": 381,
-  "totalBytes": 3137681,
+  "totalBytes": 3137643,
   "redactedFiles": [
     {
       "path": "phase-a-run.log",
       "bytes": 4985
     },
     {
-      "path": "phase-ef/logs/share.json",
-      "bytes": 563
+      "path": "phase-bcd-run.log",
+      "bytes": 7251
     },
     {
-      "path": "phase-h/logs/share.json",
-      "bytes": 565
+      "path": "phase-ef-run.log",
+      "bytes": 4675
     },
     {
-      "path": "phase-a/logs/inside.log",
-      "bytes": 2729
+      "path": "phase-g-run.log",
+      "bytes": 4537
     },
     {
-      "path": "phase-g/logs/share.json",
-      "bytes": 563
-    },
-    {
-      "path": "phase-bcd/logs/share-default-user.json",
-      "bytes": 572
-    },
-    {
-      "path": "phase-bcd/logs/share-e2e-bob.json",
-      "bytes": 517
+      "path": "phase-h-run.log",
+      "bytes": 12899
     }
   ],
   "redactionViolations": [],
   "files": [
     {
       "path": "build_index.py",
-      "bytes": 4755,
-      "sha256": "4c7e1706aae1780321cedb54ea83263f980939c1e094c483a218b7922b6d73ca"
+      "bytes": 4857,
+      "sha256": "0becca992af1d3d21076ba51a16e370b39739de64c9b806ae287afbec2ddb19b"
     },
     {
       "path": "gap_classify.py",
@@ -53,27 +45,27 @@
     {
       "path": "phase-a-run.log",
       "bytes": 4985,
-      "sha256": "147757f3e807a7c594f7476a646e0a2f3b246972e3ba91e127a6129eeb04022b"
+      "sha256": "27b7ed8fc2c1742a90a3b1e7fb617647bce26517e66c764ba1950cd014322dd2"
     },
     {
       "path": "phase-bcd-run.log",
       "bytes": 7251,
-      "sha256": "47b1c1b7f41c148a4b6bcb73a9173228b7066afe607dacb106a99f684194e125"
+      "sha256": "174a68b79d751337da64a1be86b3e3cf8678b067a58c472829a11b14ae7f0c1d"
     },
     {
       "path": "phase-ef-run.log",
       "bytes": 4675,
-      "sha256": "1014c0ba0efd6e9dc87c54de30b268be5dcbc66c98160c752dc0fdde1a9d5920"
+      "sha256": "ee2d8c0df8dbfb754351942fb47b59268860b8fb988230f657aadb0dda0ba129"
     },
     {
       "path": "phase-g-run.log",
       "bytes": 4537,
-      "sha256": "974acc095f03fe9c3e1d814409820c9117b183777e9f4a75a4948daf0fd1863f"
+      "sha256": "c598ec2cec1c77efc18ecb8120d590ab25349360ef5915af383a2db76623c5e2"
     },
     {
       "path": "phase-h-run.log",
       "bytes": 12899,
-      "sha256": "71513bd9047dd1c1d36de861a56493e87db1a7eb0f61cf4d2ff5d7310bed86c5"
+      "sha256": "d3656eed376d4fd7eaba3f8b4f357bd3b47a03d971791a31915b2b2894c0bac1"
     },
     {
       "path": "phase_a_inside.sh",
@@ -122,28 +114,28 @@
     },
     {
       "path": "run_phase_a.sh",
-      "bytes": 2374,
-      "sha256": "eabd326c9825777a8dde0691376d932da48fd131b5e13bb94f98a442629ef06d"
+      "bytes": 2346,
+      "sha256": "4cf3503db0e9d0742ea195a2065843784322aecfe158ae0ec5419cacba9dc210"
     },
     {
       "path": "run_phase_bcd.sh",
-      "bytes": 2396,
-      "sha256": "37ac641d1243ac5e4d76af2d60490f78ffa46ef7d7f3386a5771fe7dd7391097"
+      "bytes": 2368,
+      "sha256": "7eb45c9639bf91d60d5ca4b3c3057062ea465acd5dd823541c0c068976b3d6e8"
     },
     {
       "path": "run_phase_ef.sh",
-      "bytes": 2390,
-      "sha256": "8e772c9648021892b593014de6327ffa1401d4b3375b953650ca001435b479bb"
+      "bytes": 2362,
+      "sha256": "282eb1cea0d2952bfa632c6bb1b074c4429aaa538d339a0d790d4cda650fffc6"
     },
     {
       "path": "run_phase_g.sh",
-      "bytes": 4098,
-      "sha256": "bdbbf32cc95d3aefe775e6927f441c4fb6909f85767bb7200f4c5f66c8b005e6"
+      "bytes": 4063,
+      "sha256": "73abc037148cad9df3903edf0d73e2ad64286f082a159e774adae3b139c39947"
     },
     {
       "path": "run_phase_h.sh",
-      "bytes": 2579,
-      "sha256": "eae9a438c3ae763081948dd2711b84e8461acd01a88fb10369449c7428e15569"
+      "bytes": 2558,
+      "sha256": "ddc7c95f5f92c8cb5cb4322fe8bcd581d1633ba96d8aa0e95ea97b65b3239f8b"
     },
     {
       "path": "gates/go-gates.log",

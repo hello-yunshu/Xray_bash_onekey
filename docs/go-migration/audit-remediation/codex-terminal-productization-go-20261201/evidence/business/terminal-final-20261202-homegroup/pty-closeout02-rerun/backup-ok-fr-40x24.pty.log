@@ -1,0 +1,116 @@
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé             [0m
+[48;5;238;92m  ● Xray: actif                [0m
+[48;5;238;92m  ● Nginx: actif               [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m6
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Mises à jour
+[36m2[0m  Composants et GeoData
+[36m3[0m  Sauvegarde et restauration
+[36m4[0m  Migration et réparation
+[36m5[0m  Désinstallation
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m3
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Créer une sauvegarde (clés
+[36m   incluses)…[0m
+[36m2[0m  Vérifier la sauvegarde
+[36m3[0m  Restaurer depuis une sauvegarde…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[48;5;238;97m  Une sauvegarde contenant les clés    [0m
+[48;5;238;97m  privées sera créée avec les droits   [0m
+[48;5;238;97m  prévus par le produit.               [0m
+[48;5;58;93m  Annulation par défaut. Choisissez 1  [0m
+[48;5;58;93m  pour continuer.                      [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Continuer
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  Confirmer l’action › [0m1
+[2J[H[1;36mCréer une sauvegarde (clés incluses)…[0m
+
+[48;5;238;92m  Sauvegarde créée. Vous pouvez la      [0m
+[48;5;238;92m  vérifier dans ce menu.                [0m
+[48;5;238;37m  8 fichiers · 3899 octets              [0m
+[48;5;238;37m  Archive :                             [0m
+[48;5;238;37m  /etc/idleleo/backup/manual-20261202T  [0m
+[48;5;238;37m  063351Z.tar.gz                        [0m
+[48;5;238;37m  SHA-256 :                             [0m
+[48;5;238;37m  12867d9ffcee9fe14549a41beeedefc76adb  [0m
+[48;5;238;37m  ede7d1db185951902ee5ebb9f876          [0m
+
+[48;5;235;37m  0  Retour  [0m
+
+[48;5;236;1;97m  Choisissez une action  [0m
+0
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Créer une sauvegarde (clés
+[36m   incluses)…[0m
+[36m2[0m  Vérifier la sauvegarde
+[36m3[0m  Restaurer depuis une sauvegarde…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Mises à jour
+[36m2[0m  Composants et GeoData
+[36m3[0m  Sauvegarde et restauration
+[36m4[0m  Migration et réparation
+[36m5[0m  Désinstallation
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé             [0m
+[48;5;238;92m  ● Xray: actif                [0m
+[48;5;238;92m  ● Nginx: actif               [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Host launcher for phase E/F (GeoData, component update) on the Ubuntu test host.
 set -uo pipefail
-ROOT=/home/ubuntu/xray-go-work/repo
-BIN=${PHASE_BIN:-/home/ubuntu/xray-go-work/build/idleleo}
-REC=/home/ubuntu/xray-go-work/build/idleleo-recover
-EVID=/home/ubuntu/xray-go-work/evidence/round2/phase-ef
+ROOT=$HOME/xray-go-work/repo
+BIN=${PHASE_BIN:-$HOME/xray-go-work/build/idleleo}
+REC=$HOME/xray-go-work/build/idleleo-recover
+EVID=$HOME/xray-go-work/evidence/round2/phase-ef
 IMAGE=${IDLELEO_PHASE02_IMAGE:-idleleo-e2e:24.04}
 XRAY_BIN=$ROOT/tests/go-parity/.cache/xray-linux-amd64/xray
 HERE=$(cd "$(dirname "$0")" && pwd)

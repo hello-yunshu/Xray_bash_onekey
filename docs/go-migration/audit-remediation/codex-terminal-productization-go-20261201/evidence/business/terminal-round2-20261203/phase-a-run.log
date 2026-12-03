@@ -1,6 +1,6 @@
-host: candidate=/home/ubuntu/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
-host: recovery=/home/ubuntu/xray-go-work/build/idleleo-recover sha256=f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449
-host: xray=/home/ubuntu/xray-go-work/repo/tests/go-parity/.cache/xray-linux-amd64/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+host: candidate=/home/<user>/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: recovery=/home/<user>/xray-go-work/build/idleleo-recover sha256=f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449
+host: xray=/home/<user>/xray-go-work/repo/tests/go-parity/.cache/xray-linux-amd64/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
 host: systemd=running
 runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
 === step 0: seed a Bash-managed root ===
@@ -58,10 +58,10 @@ probe: http=301 bytes=167
 PASS client still reaches the internet after rollback
 PASS=15 FAIL=0
 host: inside rc=0
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-page.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-page.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-page.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.png
-render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.png
