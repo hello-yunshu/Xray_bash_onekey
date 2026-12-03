@@ -501,6 +501,8 @@
     "menu.publicPort.linksFailed",
     "menu.publicPort.linksHeading",
     "menu.publicPort.linksHint",
+    "menu.publicPort.linksHostHint",
+    "menu.publicPort.linksHostPrompt",
     "menu.publicPort.new",
     "menu.publicPort.node",
     "menu.publicPort.note",
