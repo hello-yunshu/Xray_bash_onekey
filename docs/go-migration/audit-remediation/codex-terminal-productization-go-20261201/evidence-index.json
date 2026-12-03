@@ -3359,6 +3359,56 @@
       "path": "evidence/business/speedtest-menu/online.pty.log",
       "bytes": 2381,
       "sha256": "e5d0bda9827360194e6cf31bb422a26ea3a7f78bdb176059e12349288eb32d45"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/fa-0.pty.log",
+      "bytes": 2997,
+      "sha256": "366577fd336176b1fd85029fba07d25b850c7c5a77d0a7a25ab3ddcc65d743b3"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/fa-1.pty.log",
+      "bytes": 3088,
+      "sha256": "af4612f7eb8681144e6cca4596d6c7dbc9d3aa79564ff7fd16a4334108dc80ea"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/fr-0.pty.log",
+      "bytes": 2631,
+      "sha256": "439b5decb5596b933a69a75758889663fc62b36e722ad2d9e8ed1de6f7375d92"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/fr-1.pty.log",
+      "bytes": 2648,
+      "sha256": "336f428a717e17c1f359ee5ad959d14fb8a8fcfa91732ba235675a257693fe90"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/ko-0.pty.log",
+      "bytes": 2556,
+      "sha256": "4b09b205fc9e993de576bf8b0af15615177725b58736df22085a362e0a4ad70d"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/ko-1.pty.log",
+      "bytes": 2592,
+      "sha256": "3fedb927d4c96dcde2a7785fc8b9bddcf372b2d70546bd68996e6ba0862381ad"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/ru-0.pty.log",
+      "bytes": 3263,
+      "sha256": "b170ae128fab3f56b2978ee62a033e0b49e35ee554f52ebd903814e887aff8d6"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/ru-1.pty.log",
+      "bytes": 3353,
+      "sha256": "0b213afb1a6681b1c50e42c6c1852a72a4a50666ea173693d90e5e077089bc15"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/zh-0.pty.log",
+      "bytes": 2251,
+      "sha256": "1cd54273f3c5f38877bf87d8267f2191dcc43d314f9d427d43950118c2edef1b"
+    },
+    {
+      "path": "evidence/business/speedtest-menu/zh-1.pty.log",
+      "bytes": 2274,
+      "sha256": "7f7c0403bf7cdfcde20c2de740d7db704bc11728e414efcee8e9ccebc13107dc"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"
