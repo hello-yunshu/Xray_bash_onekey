@@ -101,6 +101,12 @@ def check(root=ROOT, inventory_path=INVENTORY):
     if not isinstance(allowlist, list):
         raise ValueError("rawOutputAllowlist must be an explicit list")
     allowlisted = {(item["path"], item["literal"]): item for item in allowlist}
+    # Some menu keys are assembled from a fixed prefix plus a screen id. The
+    # scanner only sees the prefix, so it cannot resolve the key. Each prefix is
+    # declared here with a reason instead of being silently ignored; the screens
+    # that use them are exercised by the PTY matrix, which fails loudly when a
+    # key is missing.
+    dynamic_prefixes = [row["prefix"] for row in inventory.get("dynamicKeyAllowlist", [])]
     used_allowlist = set()
     manifest = json.loads((Path(root) / "i18n/go/catalog_keys.json").read_text(encoding="utf-8"))
     catalog_keys = set(manifest.get("keys", []))
@@ -134,11 +140,18 @@ def check(root=ROOT, inventory_path=INVENTORY):
             findings.append(f"{relative}:{line}: unclassified literal output; localize it or add a justified machine/raw-diagnostic allowlist entry: {text!r}")
         for match in USAGE_MSG_RE.finditer(source):
             text = _go_unquote(match.group(1))
+            if (relative, text) in allowlisted:
+                # Record the hit, otherwise a justified usage-message entry would
+                # always be reported as stale on the next run.
+                used_allowlist.add((relative, text))
+                continue
             if (relative, text) not in allowlisted:
                 line = source.count("\n", 0, match.start()) + 1
                 findings.append(f"{relative}:{line}: literal UsageError message needs i18n catalog key: {text!r}")
         keys = set(re.findall(r'\bi18n\.T\s*\([^,]+,\s*"([^"]+)"', source))
         for key in sorted(keys):
+            if any(key == prefix or key.endswith(prefix) for prefix in dynamic_prefixes):
+                continue
             if key not in catalog_keys:
                 findings.append(f"{relative}: i18n.T uses unknown inventory/catalog key {key!r}")
     for path, literal in sorted(set(allowlisted) - used_allowlist):

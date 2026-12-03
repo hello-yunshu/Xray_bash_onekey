@@ -7,6 +7,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int {
@@ -51,11 +52,11 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 			fmt.Fprintf(opts.Out, "truncated: %s\n", path)
 		}
 		for _, failure := range report.Failed {
-			fmt.Fprintf(opts.Out, "warning: could not truncate %s (%s)\n", failure.Path, failure.Error)
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.logs.truncateFailed", failure.Path, failure.Error))
 		}
 		fmt.Fprintf(opts.Out, "freedBytes=%d\n", report.Freed)
 		if len(report.Failed) > 0 {
-			fmt.Fprintf(opts.Out, "warning: %d log file(s) were not cleaned\n", len(report.Failed))
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.logs.notCleaned", len(report.Failed)))
 		}
 		return 0
 	case "rotate":

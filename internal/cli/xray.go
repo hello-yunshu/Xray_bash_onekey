@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -260,7 +261,7 @@ func xrayShare(opts Options, cfg config, args []string) int {
 	// qrencode cannot leave a half-printed report behind.
 	var qr string
 	if hasFlag(args, "--qr") {
-		qr, err = terminalQR(info.ShareURI)
+		qr, err = terminalQR(info.ShareURI, cfg.lang)
 		if err != nil {
 			return fail(opts, cfg, err)
 		}
@@ -354,9 +355,9 @@ func applyShareMetadataDefaults(opts *xraycfg.ShareOptions, meta store.Metadata)
 // `echo -n "$link" | qrencode -o - -t utf8`. Shelling out to qrencode keeps
 // the two managers byte-identical and avoids a new Go dependency; the flag is
 // opt-in so the text and JSON contracts stay unchanged.
-func terminalQR(link string) (string, error) {
+func terminalQR(link, lang string) (string, error) {
 	if _, err := exec.LookPath("qrencode"); err != nil {
-		return "", fmt.Errorf("qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)")
+		return "", errors.New(i18n.T(lang, "cli.qr.missing"))
 	}
 	cmd := exec.Command("qrencode", "-o", "-", "-t", "utf8")
 	cmd.Stdin = strings.NewReader(link)
@@ -535,13 +536,13 @@ func xrayUser(ctx context.Context, opts Options, cfg config, a *app.App, args []
 				fmt.Fprintf(opts.Out, "unchanged: inbound %d client %d (%s) keeps the old uuid %s\n",
 					ref.Inbound, ref.User.Index, ref.User.Email, ref.User.UUID)
 			}
-			fmt.Fprintf(opts.Out, "warning: this restarts the Xray service; every live connection drops for a few seconds (all users, not only %s)\n", preview.Ident)
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.user.restartWarning", preview.Ident))
 		}
 		if preview.NoChanges {
 			if cfg.json {
 				return writeJSON(opts, map[string]any{"change": preview, "noChanges": true})
 			}
-			fmt.Fprintf(opts.Out, "no changes: %s already uses %s\n", preview.Ident, newUUID)
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.user.nochange", preview.Ident, newUUID))
 			return 0
 		}
 		if hasFlag(rest, "--dry-run") {
@@ -909,8 +910,8 @@ func xrayUninstall(ctx context.Context, opts Options, cfg config, args []string)
 	if cfg.json {
 		return writeJSON(opts, report)
 	}
-	fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "xray.uninstall.removed"), strings.Join(report.Removed, ","))
-	fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "xray.uninstall.configPreserved"), report.ConfigPreserved)
+	fmt.Fprint(opts.Out, i18n.T(cfg.lang, "xray.uninstall.removed", strings.Join(report.Removed, ",")))
+	fmt.Fprint(opts.Out, i18n.T(cfg.lang, "xray.uninstall.configPreserved", report.ConfigPreserved))
 	return 0
 }
 
@@ -1127,17 +1128,17 @@ func xrayAPICommand(ctx context.Context, opts Options, cfg config, a *app.App, a
 			_ = writeJSONNoExit(opts.Out, report)
 		}
 		if err != nil {
-			fmt.Fprintf(opts.Err, "API config committed but not reachable: %v\n", err)
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.api.commitUnreachable", err))
 			return 1
 		}
 		if cfg.json {
 			return 0
 		}
 		if !changed {
-			fmt.Fprintln(opts.Out, "API already enabled")
+			fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.api.already"))
 			return 0
 		}
-		fmt.Fprintf(opts.Out, "API enabled at %s (inbound %s)\n", endpoint.Server, endpoint.InboundTag)
+		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.api.enabled", endpoint.Server, endpoint.InboundTag))
 		return 0
 	default:
 		return usage(opts, cfg.lang, "help")
@@ -1163,7 +1164,7 @@ func hotApplyFailure(opts Options, cfg config, entry change.Entry, view xraycfg.
 	}
 	fmt.Fprintf(opts.Err, "persisted=%t applied=false: %v\n", persisted, err)
 	if persisted {
-		fmt.Fprint(opts.Err, "the committed config is the source of truth; run `idleleo xray api enable` if needed, then retry\n")
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.api.configTruth"))
 	}
 	return 8
 }

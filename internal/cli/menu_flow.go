@@ -129,12 +129,19 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // and waits for a plain return, so diagnostics never displace the result state
 // itself.
 func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, rows []menuRow) {
+	menuDetailPageBack(ctx, scanner, opts, cfg, titleKey, "menu.result.return", rows)
+}
+
+// menuDetailPageBack keeps the same single-frame detail layout but lets the
+// caller name where "0" actually goes, so a certificate page does not offer to
+// return to the user list.
+func menuDetailPageBack(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, backKey string, rows []menuRow) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, menuPage{
 		Title:          i18n.T(cfg.lang, titleKey),
 		Summary:        rows,
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.result.return"), Tone: menuToneShortcut}},
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, backKey), Tone: menuToneShortcut}},
 		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
@@ -145,7 +152,7 @@ func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // Values are sanitized by the caller; only prose rows wrap so identifiers and
 // paths stay copyable.
 func menuLocalizedFieldRow(lang, labelKey, value string, tone menuTone) menuRow {
-	return menuRow{Text: i18n.T(lang, labelKey) + ": " + value, Tone: tone, Card: true, Wrap: true}
+	return menuRow{Text: i18n.T(lang, labelKey) + i18n.T(lang, "menu.label.separator") + value, Tone: tone, Card: true, Wrap: true}
 }
 
 func menuLocalizedCountRow(lang, key string, args ...any) menuRow {

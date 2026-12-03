@@ -257,7 +257,7 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 			return 1
 		}
 		if err := json.Unmarshal(b, &saved); err != nil {
-			fmt.Fprintln(opts.Err, "schedule config is not valid JSON")
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.cert.schedulejson"))
 			return 1
 		}
 		if flagValue(args, "--cert") == "" && saved.CertFile != "" {
@@ -275,7 +275,7 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 	certPath, err := paths.Join(certRel, false)
 	if err != nil {
 		if !os.IsNotExist(err) {
-			fmt.Fprintf(opts.Err, "certificate path is unsafe or unavailable: %v\n", err)
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.cert.path.unsafe", err))
 			return 1
 		}
 		certPath = filepath.Join(paths.Root, certRel)
@@ -283,12 +283,12 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 	_, err = paths.Join(keyRel, false)
 	keyPresent := err == nil
 	if err != nil && !os.IsNotExist(err) {
-		fmt.Fprintf(opts.Err, "key path is unsafe or unavailable: %v\n", err)
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.cert.key.unsafe", err))
 		return 1
 	}
 	inspection, err := acme.Inspect(certPath, schedule.CertRenewWindow)
 	if err != nil {
-		fmt.Fprintf(opts.Err, "certificate status unavailable: %v\n", err)
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.cert.status.unavailable", err))
 		return 1
 	}
 	inspection.Key = filepath.Join(paths.Root, keyRel)
@@ -300,7 +300,7 @@ func xrayCertStatus(ctx context.Context, opts Options, cfg config, args []string
 	if scheduleExists {
 		report, statusErr := schedule.Status(ctx, cfg.root)
 		if statusErr != nil {
-			fmt.Fprintf(opts.Err, "renewal schedule status unavailable: %v\n", statusErr)
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.cert.renew.unavailable", statusErr))
 			return 1
 		}
 		status.Renewal.Configured = report.Installed
@@ -377,7 +377,7 @@ func xrayCertClear(ctx context.Context, opts Options, cfg config, args []string)
 		return writeJSON(opts, report)
 	}
 	if report.Missing {
-		fmt.Fprintf(opts.Out, "cert clear: %s does not exist; nothing to remove\n", report.Dir)
+		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.cert.clear.missing", report.Dir))
 		return 0
 	}
 	fmt.Fprintf(opts.Out, "cert clear: dir=%s dryRun=%t removed=%d kept=%d recovered=%t\n",

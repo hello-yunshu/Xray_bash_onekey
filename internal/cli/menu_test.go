@@ -1062,8 +1062,8 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 	}{
 		{state: "NO_CHANGE", want: i18n.T("en", "menu.result.noChange")},
 		{state: "FAILED", want: i18n.T("en", "menu.port.result.uncommitted")},
-		{state: "ROLLED_BACK", want: i18n.T("en", "menu.result.state.rolledBack")},
-		{state: "COMMITTED", want: i18n.T("en", "menu.port.result.committed")},
+		{state: "ROLLED_BACK", want: i18n.T("en", "menu.port.result.rollbackUnknown")},
+		{state: "COMMITTED", want: i18n.T("en", "menu.port.result.partialTitle")},
 	} {
 		var out bytes.Buffer
 		menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "8443", "9443", tc.state)
@@ -1073,36 +1073,45 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 	}
 }
 
-func TestPublicPortConfirmationRetainsValidatedPreviewAndDefaultNo(t *testing.T) {
+func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
 	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
-		preview := fmt.Sprintf(i18n.T(language, "menu.publicPort.preview"), "8443", "9443", "xhttp")
-		page := menuPublicPortConfirmPage(language, preview, false)
-		var out, errOut bytes.Buffer
-		input := strings.NewReader("0\n")
-		if ok := menuConfirmPage(context.Background(), bufio.NewScanner(input), Options{
-			In: input, Out: &out, Err: &errOut,
-		}, config{lang: language}, page); ok {
-			t.Fatalf("%s confirmation accepted a default-No response", language)
-		}
+		page := menuPublicPortPreviewPage(config{lang: language}, "8443", "9443", "xhttp", false)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 40}, page)
 		got := menuComparableText(out.String())
 		for _, expected := range []string{
 			"8443", "9443", "xhttp",
-			i18n.T(language, "menu.publicPort.note"),
-			i18n.T(language, "menu.publicPort.confirm"),
-			i18n.T(language, "menu.confirm.defaultNo"),
-			i18n.T(language, "menu.confirm.yes"),
-			i18n.T(language, "menu.cancel"),
+			i18n.T(language, "menu.publicPort.clientWarn"),
+			i18n.T(language, "menu.publicPort.precheck"),
+			i18n.T(language, "menu.publicPort.showLinks"),
+			i18n.T(language, "menu.publicPort.confirmAction"),
+			i18n.T(language, "menu.cancel.default"),
+			i18n.T(language, "menu.publicPort.linksHint"),
 		} {
 			if !strings.Contains(got, menuComparableText(expected)) {
-				t.Errorf("%s public-port confirmation omitted %q: %q", language, expected, out.String())
+				t.Errorf("%s public-port preview omitted %q: %q", language, expected, out.String())
 			}
 		}
-		if errOut.Len() != 0 {
-			t.Errorf("%s confirmation wrote stderr: %q", language, errOut.String())
+		// The preview must never print a credential link before the user asks.
+		if strings.Contains(out.String(), "vless://") {
+			t.Errorf("%s public-port preview leaked a connection link: %q", language, out.String())
 		}
 	}
 }
 
+func TestPublicPortPreviewCancelDoesNotConfirm(t *testing.T) {
+	page := menuPublicPortPreviewPage(config{lang: "en"}, "8443", "9443", "xhttp", false)
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("0\n")
+	if ok := menuPublicPortConfirm(context.Background(), bufio.NewScanner(input), Options{
+		In: input, Out: &out, Err: &errOut, TTY: true,
+	}, config{lang: "en"}, page, menuPortResult{oldPort: "8443", newPort: "9443"}); ok {
+		t.Fatalf("public-port preview accepted a default-cancel response")
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.publicPort.confirmPrompt")) {
+		t.Fatalf("preview did not render its confirm prompt: %q", out.String())
+	}
+}
 func TestMenuShareHostRequiresExplicitDialAddress(t *testing.T) {
 	for _, tc := range []struct {
 		name  string

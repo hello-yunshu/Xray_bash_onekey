@@ -301,8 +301,13 @@ func TestPublicPortCommittedResultDoesNotClaimConnectivity(t *testing.T) {
 	opts := Options{In: strings.NewReader(""), Out: &out}
 	menuRenderPublicPortResult(opts, config{lang: "en"}, "443", "8443", "COMMITTED")
 	text := out.String()
-	if !strings.Contains(text, i18n.T("en", "menu.port.result.committed")) {
-		t.Fatalf("committed config result omitted unverified-client state: %q", text)
+	// A committed config without a probe verdict is a partial result: the page
+	// must say the client request was not verified and must not claim it passed.
+	if !strings.Contains(text, i18n.T("en", "menu.port.result.partialTitle")) {
+		t.Fatalf("committed config result omitted the unverified business state: %q", text)
+	}
+	if strings.Contains(text, i18n.T("en", "menu.port.result.clientOK")) {
+		t.Fatalf("committed config result claimed a verified client request: %q", text)
 	}
 	if strings.Contains(text, "ShareURI") || strings.Contains(text, "OldShareURI") {
 		t.Fatalf("public-port result exposed URI fields: %q", text)

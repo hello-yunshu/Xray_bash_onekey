@@ -2,6 +2,7 @@ package cli
 
 import (
 	"fmt"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"path/filepath"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
@@ -23,7 +24,7 @@ func metadataCommand(opts Options, cfg config, args []string) int {
 		if from := flagValue(rest, "--from"); from != "" {
 			want := filepath.Join(cfg.root, "etc/idleleo/conf/install_config.json")
 			if from != "install_config.json" && from != want {
-				fmt.Fprintf(opts.Err, "metadata import only reads %s; it never imports an arbitrary file\n", want)
+				fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.metadata.importonly", want))
 				return 2
 			}
 		}

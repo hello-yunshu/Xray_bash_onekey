@@ -310,14 +310,18 @@ func menuCertRenewTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 	rows = append(rows,
 		menuRow{Text: i18n.T(cfg.lang, "menu.certRenew.impact"), Tone: menuToneNormal, Card: true, Wrap: true},
+		menuRow{Text: i18n.T(cfg.lang, "menu.confirm.certRenewNow"), Tone: menuToneNormal, Card: true, Wrap: true},
 		menuRow{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
 	)
+	// The question belongs to the impact block; the option stays one short word
+	// so "0  Cancel" keeps its alignment on a narrow terminal.
 	page := menuPage{
-		Title:   i18n.T(cfg.lang, "menu.certRenew.title"),
-		Summary: rows,
+		Title:      i18n.T(cfg.lang, "menu.category.4"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.certRenew.title"),
+		Summary:    rows,
 		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.certRenewNow"), Tone: menuToneAction},
-			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel.default"), Tone: menuToneShortcut},
 		}}},
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}

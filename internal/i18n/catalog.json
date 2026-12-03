@@ -7687,6 +7687,1014 @@
       },
       "sourceHash": "8436cbb6e30a000d6a0cc42f0cd9927bde3937c0746f448c3440a215d073d758",
       "reviewStatus": "owner-accepted"
+    },
+    "menu.publicPort.node": {
+      "source": "Node: %s",
+      "context": "Go CLI menu: public port preview field naming the node transport",
+      "translations": {
+        "en": "Node: %s",
+        "zh": "节点：%s",
+        "fr": "Nœud : %s",
+        "fa": "گره: %s",
+        "ru": "Узел: %s",
+        "ko": "노드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5be942eb83955635fea67995092a431772b2fc1223b940fb936456244bc4d3c6"
+    },
+    "menu.publicPort.current": {
+      "source": "Current port: %s",
+      "context": "Go CLI menu: public port preview field with the port in effect now",
+      "translations": {
+        "en": "Current port: %s",
+        "zh": "当前端口：%s",
+        "fr": "Port actuel : %s",
+        "fa": "درگاه فعلی: %s",
+        "ru": "Текущий порт: %s",
+        "ko": "현재 포트: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5d5f65da564903a84c24ab16106d6bb0fd8e1b4c20330385a2645467c81de2b3"
+    },
+    "menu.publicPort.new": {
+      "source": "New port: %s",
+      "context": "Go CLI menu: public port preview field with the requested port",
+      "translations": {
+        "en": "New port: %s",
+        "zh": "新端口：%s",
+        "fr": "Nouveau port : %s",
+        "fa": "درگاه جدید: %s",
+        "ru": "Новый порт: %s",
+        "ko": "새 포트: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d6837843f2de29c714675a9584786ce437522dee97c5f7b94bb6db11fed96a4a"
+    },
+    "menu.publicPort.clientWarn": {
+      "source": "Clients must update the connection port.",
+      "context": "Go CLI menu: public port preview warning that client settings change",
+      "translations": {
+        "en": "Clients must update the connection port.",
+        "zh": "客户端需要更新连接端口。",
+        "fr": "Les clients doivent mettre à jour le port de connexion.",
+        "fa": "کلاینت‌ها باید درگاه اتصال را به‌روزرسانی کنند.",
+        "ru": "Клиентам нужно обновить порт подключения.",
+        "ko": "클라이언트의 연결 포트를 갱신해야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "87518c323929bdb866d7533eb80e2ac3195718dd08843319ffd52f82c71e03d1"
+    },
+    "menu.publicPort.precheck": {
+      "source": "Checks for port conflicts and applicable config before the change.",
+      "context": "Go CLI menu: public port preview pre-check note",
+      "translations": {
+        "en": "Checks for port conflicts and applicable config before the change.",
+        "zh": "变更前检查端口冲突和适用配置。",
+        "fr": "Vérifie les conflits de port et la configuration applicable avant le changement.",
+        "fa": "پیش از تغییر، تداخل درگاه و پیکربندی مربوط بررسی می‌شود.",
+        "ru": "Перед изменением проверяются конфликты портов и применимая конфигурация.",
+        "ko": "변경 전에 포트 충돌과 적용 가능한 구성을 확인합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fdb5788c833daed3b8906a80f2b41d076a87fb7088196678baba5e422a9f8ab4"
+    },
+    "menu.publicPort.transactionNote": {
+      "source": "Validation and failure recovery run through the existing transaction.",
+      "context": "Go CLI menu: public port preview note that the change is transactional",
+      "translations": {
+        "en": "Validation and failure recovery run through the existing transaction.",
+        "zh": "按现有事务执行验证及失败恢复。",
+        "fr": "La validation et la reprise sur échec passent par la transaction existante.",
+        "fa": "اعتبارسنجی و بازیابی خطا از طریق تراکنش موجود انجام می‌شود.",
+        "ru": "Проверка и откат выполняются в рамках существующей транзакции.",
+        "ko": "검증과 실패 복구는 기존 트랜잭션으로 수행됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "deeea1f45bede6bb10b844e04859d7462425f1bc0db6645c5ba144811badc7f9"
+    },
+    "menu.publicPort.linksHint": {
+      "source": "Connection links are hidden; press S to show them in this terminal.",
+      "context": "Go CLI menu: public port preview hint that credential links need an explicit key",
+      "translations": {
+        "en": "Connection links are hidden; press S to show them in this terminal.",
+        "zh": "连接信息已隐藏，按 S 在本终端显示。",
+        "fr": "Les liens de connexion sont masqués ; appuyez sur S pour les afficher dans ce terminal.",
+        "fa": "پیوندهای اتصال پنهان است؛ برای نمایش در همین ترمینال S را بزنید.",
+        "ru": "Ссылки подключения скрыты; нажмите S, чтобы показать их в этом терминале.",
+        "ko": "연결 링크는 숨겨져 있습니다. 이 터미널에서 보려면 S를 누르세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "424af9d80ccd6353904a9eda8dde281adc9cc16302f5f97c343c88c526b6259e"
+    },
+    "menu.publicPort.showLinks": {
+      "source": "Show old/new connection links",
+      "context": "Go CLI menu: public port preview action that reveals credential links",
+      "translations": {
+        "en": "Show old/new connection links",
+        "zh": "查看旧/新连接信息",
+        "fr": "Afficher les liens de connexion avant/après",
+        "fa": "نمایش پیوندهای اتصال قدیم/جدید",
+        "ru": "Показать старые и новые ссылки подключения",
+        "ko": "이전/새 연결 링크 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "36c55ebc1f47b75ddd498d0e6bee9530126b3f266f7444dd3a607d6e381b22b7"
+    },
+    "menu.publicPort.linksHeading": {
+      "source": "Connection links (sensitive)",
+      "context": "Go CLI menu: public port preview heading for the on-demand link block",
+      "translations": {
+        "en": "Connection links (sensitive)",
+        "zh": "连接信息（敏感）",
+        "fr": "Liens de connexion (sensibles)",
+        "fa": "پیوندهای اتصال (حساس)",
+        "ru": "Ссылки подключения (конфиденциально)",
+        "ko": "연결 링크(민감)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e32a94e4b0aeed87d8ad34c7d7daa94968f99274ab4adf0269eb3cd7d370f469"
+    },
+    "menu.publicPort.linkOld": {
+      "source": "Before: %s",
+      "context": "Go CLI menu: public port preview label for the link with the current port",
+      "translations": {
+        "en": "Before: %s",
+        "zh": "变更前：%s",
+        "fr": "Avant : %s",
+        "fa": "پیش از تغییر: %s",
+        "ru": "До: %s",
+        "ko": "변경 전: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e4de70ca69b59359913792dabf09b1a74988cc89b18917c04965179cd2ad3100"
+    },
+    "menu.publicPort.linkNew": {
+      "source": "After: %s",
+      "context": "Go CLI menu: public port preview label for the link with the new port",
+      "translations": {
+        "en": "After: %s",
+        "zh": "变更后：%s",
+        "fr": "Après : %s",
+        "fa": "پس از تغییر: %s",
+        "ru": "После: %s",
+        "ko": "변경 후: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "319fb95e5403a4e7544a9a97b0e6a83c38639ab6f6bc3677879c137cbccc4df2"
+    },
+    "menu.publicPort.linkOwner": {
+      "source": "User: %s",
+      "context": "Go CLI menu: public port preview label naming which user a link belongs to",
+      "translations": {
+        "en": "User: %s",
+        "zh": "用户：%s",
+        "fr": "Utilisateur : %s",
+        "fa": "کاربر: %s",
+        "ru": "Пользователь: %s",
+        "ko": "사용자: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "22be02d395b9f8170ca3976002f33268d783d29c67ca9a8d3dec01a9df8366ee"
+    },
+    "menu.publicPort.linksFailed": {
+      "source": "Connection links unavailable: %s",
+      "context": "Go CLI menu: public port preview when the link cannot be rendered",
+      "translations": {
+        "en": "Connection links unavailable: %s",
+        "zh": "连接信息不可用：%s",
+        "fr": "Liens de connexion indisponibles : %s",
+        "fa": "پیوندهای اتصال در دسترس نیست: %s",
+        "ru": "Ссылки подключения недоступны: %s",
+        "ko": "연결 링크를 사용할 수 없습니다: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eb2335f30a67a265ecb4977f26f018786614efd9b7e132398b0ed756d409adbc"
+    },
+    "menu.publicPort.confirmAction": {
+      "source": "Confirm change",
+      "context": "Go CLI menu: public port preview primary action",
+      "translations": {
+        "en": "Confirm change",
+        "zh": "确认变更",
+        "fr": "Confirmer le changement",
+        "fa": "تأیید تغییر",
+        "ru": "Подтвердить изменение",
+        "ko": "변경 확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "875d451138938a1b5dc8053f1f6096cba84c600537d9851f9749f0a9d75491b8"
+    },
+    "menu.cancel.default": {
+      "source": "Cancel (default)",
+      "context": "Go CLI menu: cancel action marked as the default choice",
+      "translations": {
+        "en": "Cancel (default)",
+        "zh": "取消（默认）",
+        "fr": "Annuler (par défaut)",
+        "fa": "لغو (پیش‌فرض)",
+        "ru": "Отмена (по умолчанию)",
+        "ko": "취소(기본값)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3b7ad31d391250487240164c83d88eaf3ef8d99c2866c948168917f6c07b4378"
+    },
+    "menu.publicPort.confirmPrompt": {
+      "source": "Confirm",
+      "context": "Go CLI menu: input prompt on the public port confirmation page",
+      "translations": {
+        "en": "Confirm",
+        "zh": "确认",
+        "fr": "Confirmer",
+        "fa": "تأیید",
+        "ru": "Подтверждение",
+        "ko": "확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7bf21939653a21957d6155aa3fa1555d660f02ad09172bb8537eb91534458628"
+    },
+    "menu.port.result.okTitle": {
+      "source": "Public port changed successfully",
+      "context": "Go CLI menu: port result page title when every check really passed",
+      "translations": {
+        "en": "Public port changed successfully",
+        "zh": "端口修改成功",
+        "fr": "Port public modifié avec succès",
+        "fa": "درگاه عمومی با موفقیت تغییر کرد",
+        "ru": "Публичный порт успешно изменён",
+        "ko": "공개 포트가 변경되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a211435a28b599061e3037b276de474d0a6d88e246b5e92e7be6a10cf0e61aca"
+    },
+    "menu.port.result.arrow": {
+      "source": "%s → %s",
+      "context": "Go CLI menu: port result change line, old arrow new",
+      "translations": {
+        "en": "%s → %s",
+        "zh": "%s → %s",
+        "fr": "%s → %s",
+        "fa": "%s → %s",
+        "ru": "%s → %s",
+        "ko": "%s → %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "274079ea56176613bd22730c4e76c02b36fc26ee15aa260a1d4ecb4e8bc88368"
+    },
+    "menu.port.result.validated": {
+      "source": "Configuration validated",
+      "context": "Go CLI menu: port result check row for config validation",
+      "translations": {
+        "en": "Configuration validated",
+        "zh": "配置校验通过",
+        "fr": "Configuration validée",
+        "fa": "پیکربندی اعتبارسنجی شد",
+        "ru": "Конфигурация проверена",
+        "ko": "구성 검증 통과"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7fb24f9e925aa2fa8b8cf9b8d76dba182e31cf3c178df07cef7ac67d4d69da50"
+    },
+    "menu.port.result.clientOK": {
+      "source": "Client request on the new port succeeded",
+      "context": "Go CLI menu: port result check row, only shown after a real client request passed",
+      "translations": {
+        "en": "Client request on the new port succeeded",
+        "zh": "新端口客户端请求通过",
+        "fr": "La requête client sur le nouveau port a réussi",
+        "fa": "درخواست کلاینت روی درگاه جدید موفق بود",
+        "ru": "Клиентский запрос на новом порту выполнен",
+        "ko": "새 포트의 클라이언트 요청 성공"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d8eee955dd371f0382b649fc859025d61b2ed83a61633f328582d3610fdfded1"
+    },
+    "menu.port.result.partialTitle": {
+      "source": "Configuration committed; business check incomplete",
+      "context": "Go CLI menu: port result title when the config committed but the client check did not pass",
+      "translations": {
+        "en": "Configuration committed; business check incomplete",
+        "zh": "配置已提交，业务验证未完成",
+        "fr": "Configuration validée ; vérification métier incomplète",
+        "fa": "پیکربندی ثبت شد؛ بررسی کارکرد کامل نشد",
+        "ru": "Конфигурация применена; проверка работы не завершена",
+        "ko": "구성이 반영되었으나 업무 검증이 완료되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2e12b99ab7884a3031913fed92c88cf99c6df2d83e2f5cdd9b5bc5dbc0462f34"
+    },
+    "menu.port.result.partialNext": {
+      "source": "Check the running service and data plane first.",
+      "context": "Go CLI menu: port result next step when the business check is incomplete",
+      "translations": {
+        "en": "Check the running service and data plane first.",
+        "zh": "请先检查当前服务与数据面。",
+        "fr": "Vérifiez d'abord le service en cours et le plan de données.",
+        "fa": "نخست سرویس در حال اجرا و مسیر داده را بررسی کنید.",
+        "ru": "Сначала проверьте работающую службу и плоскость данных.",
+        "ko": "먼저 실행 중인 서비스와 데이터 경로를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aa8214bd84033733fd9007d5185a1a230a6197b8778a07f2a7047cb6336fa100"
+    },
+    "menu.port.result.showLinks": {
+      "source": "View the new connection information",
+      "context": "Go CLI menu: port result action that opens the new connection links",
+      "translations": {
+        "en": "View the new connection information",
+        "zh": "查看新的连接信息",
+        "fr": "Voir les nouvelles informations de connexion",
+        "fa": "نمایش اطلاعات اتصال جدید",
+        "ru": "Посмотреть новые данные подключения",
+        "ko": "새 연결 정보 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7a569e934c2cd688446a960661e1a254d39d2d67ec559e1f66016f0ef9722939"
+    },
+    "menu.port.result.errorTitle": {
+      "source": "Change did not complete",
+      "context": "Go CLI menu: port result title for a failed change",
+      "translations": {
+        "en": "Change did not complete",
+        "zh": "修改未完成",
+        "fr": "Le changement n'a pas abouti",
+        "fa": "تغییر کامل نشد",
+        "ru": "Изменение не выполнено",
+        "ko": "변경이 완료되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "159c60f7a612ae4b5af38f683fb7ba9eded5dcc8454ff679e1090f7a6a054e8e"
+    },
+    "menu.port.result.reason": {
+      "source": "Reason: %s",
+      "context": "Go CLI menu: port result row naming the failure reason",
+      "translations": {
+        "en": "Reason: %s",
+        "zh": "原因：%s",
+        "fr": "Raison : %s",
+        "fa": "دلیل: %s",
+        "ru": "Причина: %s",
+        "ko": "원인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d2ded9bd9175839c6be2568a1c5ffd1bb204deb0cd511c78e267b3f8e8df405d"
+    },
+    "menu.port.result.rollbackVerified": {
+      "source": "Previous configuration and service verified as restored",
+      "context": "Go CLI menu: port result row, only shown after the old link was re-probed",
+      "translations": {
+        "en": "Previous configuration and service verified as restored",
+        "zh": "已验证原配置和服务已恢复",
+        "fr": "Configuration et service précédents vérifiés comme restaurés",
+        "fa": "پیکربندی و سرویس پیشین بازگردانده و تأیید شد",
+        "ru": "Прежняя конфигурация и служба проверены как восстановленные",
+        "ko": "이전 구성과 서비스 복구가 검증되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "945d8892f534fb3397814ec47edb2b0b0f5098692b2050d43f69117b7a1552d6"
+    },
+    "menu.port.result.rollbackUnknown": {
+      "source": "Rollback requested but not verified",
+      "context": "Go CLI menu: port result row when the rollback could not be proven",
+      "translations": {
+        "en": "Rollback requested but not verified",
+        "zh": "已请求回滚，但未验证",
+        "fr": "Retour arrière demandé mais non vérifié",
+        "fa": "بازگردانی درخواست شد اما تأیید نشد",
+        "ru": "Откат запрошен, но не проверен",
+        "ko": "롤백을 요청했으나 검증되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "790b6e62023a866077c04eed8829ec7f16f0df4e3dba5e76e166d4522727b9d6"
+    },
+    "menu.port.result.diagnostics": {
+      "source": "View diagnostic details",
+      "context": "Go CLI menu: port result action that opens the bounded failure detail",
+      "translations": {
+        "en": "View diagnostic details",
+        "zh": "查看详细诊断",
+        "fr": "Voir les détails de diagnostic",
+        "fa": "نمایش جزئیات تشخیصی",
+        "ru": "Посмотреть диагностику",
+        "ko": "진단 상세 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb23f92424ec9f5568731058d6296ab1ba0c55cd5ac90e23112ec582fc57622b"
+    },
+    "menu.port.result.runDiagnostics": {
+      "source": "Run diagnostics",
+      "context": "Go CLI menu: port result action that dispatches the doctor command",
+      "translations": {
+        "en": "Run diagnostics",
+        "zh": "运行诊断",
+        "fr": "Lancer le diagnostic",
+        "fa": "اجرای تشخیص",
+        "ru": "Запустить диагностику",
+        "ko": "진단 실행"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e01aa86f908a089d6d76c607a309090e9f7c4a656be4285d2a7de2a9d58a9433"
+    },
+    "menu.certStatus.heading": {
+      "source": "Certificate status",
+      "context": "Go CLI menu: certificate status page title",
+      "translations": {
+        "en": "Certificate status",
+        "zh": "证书状态",
+        "fr": "État du certificat",
+        "fa": "وضعیت گواهی",
+        "ru": "Состояние сертификата",
+        "ko": "인증서 상태"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "67756b46487f029bc2dc64b507c7c670b4e914cb051c59975f6db7e2ed134f3c"
+    },
+    "menu.state.line": {
+      "source": "Status: %s",
+      "context": "Go CLI menu: home status line; the separator must stay locale-correct",
+      "translations": {
+        "en": "Status: %s",
+        "zh": "状态：%s",
+        "fr": "État : %s",
+        "fa": "وضعیت: %s",
+        "ru": "Состояние: %s",
+        "ko": "상태: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d30e54c02fc6e11c2b0c661200d60a48616bbe7537402be178aab4e17557612b"
+    },
+    "menu.result.return.nodes": {
+      "source": "Return to node management",
+      "context": "Go CLI menu: result page footer for node tasks",
+      "translations": {
+        "en": "Return to node management",
+        "zh": "返回节点管理",
+        "fr": "Retour à la gestion des nœuds",
+        "fa": "بازگشت به مدیریت گره",
+        "ru": "Вернуться к управлению узлами",
+        "ko": "노드 관리로 돌아가기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aa82e788db741d01081ae29b587f7a3c4be71f08dceaad1bf1733cec46531e33"
+    },
+    "menu.label.separator": {
+      "source": ": ",
+      "context": "Go CLI menu: separator between a localized label and its value",
+      "translations": {
+        "en": ": ",
+        "zh": "：",
+        "fr": " : ",
+        "fa": ": ",
+        "ru": ": ",
+        "ko": ": "
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "737caeb54940a3923b429cbe011aeaa47367057108a6e0e09e17513c4b547c0b"
+    },
+    "menu.port.result.probeMissing": {
+      "source": "no probe verdict was reported",
+      "context": "Go CLI menu: reason shown when the core returned no client-probe verdict",
+      "translations": {
+        "en": "no probe verdict was reported",
+        "zh": "未返回探测结论",
+        "fr": "aucun verdict de sonde n'a été rapporté",
+        "fa": "هیچ نتیجه‌ای از بررسی گزارش نشد",
+        "ru": "результат проверки не получен",
+        "ko": "검증 결과가 보고되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71c5e8a5eb15c9a70ddcc5e22210f503425fe661d25643b530789ee4d5fea555"
+    },
+    "menu.port.result.probeSkipped": {
+      "source": "the client probe did not run",
+      "context": "Go CLI menu: reason shown when the core skipped the client probe",
+      "translations": {
+        "en": "the client probe did not run",
+        "zh": "客户端探测未执行",
+        "fr": "la sonde client n'a pas été exécutée",
+        "fa": "بررسی کلاینت اجرا نشد",
+        "ru": "проверка клиента не выполнялась",
+        "ko": "클라이언트 검증이 실행되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4e1fbe58dc41e82d2c5e625e606941c6bc1ee317ee10551e4ef7c15b46ec16f8"
+    },
+    "menu.port.result.probeFailed": {
+      "source": "the client probe failed",
+      "context": "Go CLI menu: reason shown when the client probe ran and failed",
+      "translations": {
+        "en": "the client probe failed",
+        "zh": "客户端探测失败",
+        "fr": "la sonde client a échoué",
+        "fa": "بررسی کلاینت ناموفق بود",
+        "ru": "проверка клиента не удалась",
+        "ko": "클라이언트 검증 실패"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "015068865f974f52ea7bdfcd5b3644f3e6b97a9c7fdc913613b487640c55e0dd"
+    },
+    "cli.cert.clear.missing": {
+      "source": "cert clear: %s does not exist; nothing to remove\n",
+      "context": "Go CLI cert clear: the cleanup target directory is already gone.",
+      "translations": {
+        "en": "cert clear: %s does not exist; nothing to remove\n",
+        "zh": "证书清理：%s 不存在，无需删除\n",
+        "fr": "cert clear : %s n'existe pas ; rien à supprimer\n",
+        "fa": "پاک‌سازی گواهی: %s وجود ندارد؛ چیزی برای حذف نیست\n",
+        "ru": "очистка сертификатов: %s не существует; удалять нечего\n",
+        "ko": "인증서 정리: %s이(가) 없어 삭제할 항목이 없습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8cac642e97789066a51874ebc44d4a2bbf814bc0cbfe4853e990808fd2b4030c"
+    },
+    "cli.cert.schedulejson": {
+      "source": "schedule config is not valid JSON",
+      "context": "Go CLI cert status: the renewal schedule file could not be parsed.",
+      "translations": {
+        "en": "schedule config is not valid JSON",
+        "zh": "续期计划配置不是合法的 JSON",
+        "fr": "la configuration du planificateur n'est pas un JSON valide",
+        "fa": "پیکربندی زمان‌بندی JSON معتبری نیست",
+        "ru": "конфигурация расписания не является корректным JSON",
+        "ko": "일정 구성이 올바른 JSON이 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f52492d9ca1fd931c77639117f2b186c27abfeeb580248b6ec5a177ccb75d447"
+    },
+    "cli.cert.path.unsafe": {
+      "source": "certificate path is unsafe or unavailable: %v\n",
+      "context": "Go CLI cert status: the certificate path failed the safety check.",
+      "translations": {
+        "en": "certificate path is unsafe or unavailable: %v\n",
+        "zh": "证书路径不安全或不可用：%v\n",
+        "fr": "chemin du certificat non sûr ou indisponible : %v\n",
+        "fa": "مسیر گواهی ناامن یا در دسترس نیست: %v\n",
+        "ru": "путь сертификата небезопасен или недоступен: %v\n",
+        "ko": "인증서 경로가 안전하지 않거나 사용할 수 없습니다: %v\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3838772a55c7201fb021cde8e6d8fa8a965f51be8d88a81f751f139431b7a795"
+    },
+    "cli.cert.key.unsafe": {
+      "source": "key path is unsafe or unavailable: %v\n",
+      "context": "Go CLI cert status: the private key path failed the safety check.",
+      "translations": {
+        "en": "key path is unsafe or unavailable: %v\n",
+        "zh": "私钥路径不安全或不可用：%v\n",
+        "fr": "chemin de la clé non sûr ou indisponible : %v\n",
+        "fa": "مسیر کلید ناامن یا در دسترس نیست: %v\n",
+        "ru": "путь ключа небезопасен или недоступен: %v\n",
+        "ko": "키 경로가 안전하지 않거나 사용할 수 없습니다: %v\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cce7e40fa9f42ec670afa924eb81d4fa432c0d6cc6bed9c9a4624fa5d2a4e85a"
+    },
+    "cli.cert.status.unavailable": {
+      "source": "certificate status unavailable: %v\n",
+      "context": "Go CLI cert status: the certificate inspector returned an error.",
+      "translations": {
+        "en": "certificate status unavailable: %v\n",
+        "zh": "无法获取证书状态：%v\n",
+        "fr": "état du certificat indisponible : %v\n",
+        "fa": "وضعیت گواهی در دسترس نیست: %v\n",
+        "ru": "состояние сертификата недоступно: %v\n",
+        "ko": "인증서 상태를 가져올 수 없습니다: %v\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c3e16317d4ff2ccbfc626e65a00f8e7bbe99c640b006519118da663002f1800d"
+    },
+    "cli.cert.renew.unavailable": {
+      "source": "renewal schedule status unavailable: %v\n",
+      "context": "Go CLI cert status: the renewal scheduler status could not be read.",
+      "translations": {
+        "en": "renewal schedule status unavailable: %v\n",
+        "zh": "无法获取续期计划状态：%v\n",
+        "fr": "état du planificateur de renouvellement indisponible : %v\n",
+        "fa": "وضعیت زمان‌بندی تمدید در دسترس نیست: %v\n",
+        "ru": "состояние планировщика продления недоступно: %v\n",
+        "ko": "갱신 일정 상태를 가져올 수 없습니다: %v\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fff2ffd8d3deb08bf4cae6ccef7c3db46a6cc2df8bd277058d46409134eed03b"
+    },
+    "cli.fail2ban.manifest.missing": {
+      "source": "no Idleleo fail2ban manifest found; candidates:",
+      "context": "Go CLI fail2ban: no owned manifest, the following jails are shown as candidates.",
+      "translations": {
+        "en": "no Idleleo fail2ban manifest found; candidates:",
+        "zh": "未找到 Idleleo 的 fail2ban 清单；候选条目：",
+        "fr": "aucun manifeste fail2ban Idleleo trouvé ; candidats :",
+        "fa": "هیچ فهرست fail2ban مربوط به Idleleo یافت نشد؛ گزینه‌ها:",
+        "ru": "манифест fail2ban Idleleo не найден; кандидаты:",
+        "ko": "Idleleo fail2ban 매니페스트를 찾지 못했습니다. 후보:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb43bc7dc25de0fcdce595c421d66392915852ad346403f9207f4f3008333071"
+    },
+    "cli.flags.unknown": {
+      "source": "unknown flag: %s\n",
+      "context": "Go CLI flag parser: an argument used a flag this command does not accept.",
+      "translations": {
+        "en": "unknown flag: %s\n",
+        "zh": "未知选项：%s\n",
+        "fr": "option inconnue : %s\n",
+        "fa": "گزینهٔ ناشناخته: %s\n",
+        "ru": "неизвестный флаг: %s\n",
+        "ko": "알 수 없는 옵션: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e029b67fb95e8f99edcec5a03b02d76364fa51c5d824278dc494cdb1eabd267"
+    },
+    "cli.metadata.importonly": {
+      "source": "metadata import only reads %s; it never imports an arbitrary file\n",
+      "context": "Go CLI metadata import: the path must be the managed metadata file.",
+      "translations": {
+        "en": "metadata import only reads %s; it never imports an arbitrary file\n",
+        "zh": "metadata import 只读取 %s；不会导入任意文件\n",
+        "fr": "metadata import ne lit que %s ; il n'importe jamais un fichier arbitraire\n",
+        "fa": "metadata import تنها %s را می‌خواند؛ هرگز فایل دلخواه وارد نمی‌کند\n",
+        "ru": "metadata import читает только %s; произвольный файл не импортируется\n",
+        "ko": "metadata import는 %s만 읽으며 임의 파일은 가져오지 않습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3426096a51d735ad2744f09e887b6b62ab69bb7ce983f6514909cb47e6bd35ba"
+    },
+    "cli.schedule.badInterval": {
+      "source": "invalid --interval\n",
+      "context": "Go CLI schedule: the interval argument is not a valid duration.",
+      "translations": {
+        "en": "invalid --interval\n",
+        "zh": "--interval 无效\n",
+        "fr": "--interval non valide\n",
+        "fa": "--interval نامعتبر است\n",
+        "ru": "недопустимый --interval\n",
+        "ko": "--interval 값이 올바르지 않습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1b53282303962ef9c9635544d47eb157a50acbc46eee128bd1ea22d88db8ce4b"
+    },
+    "cli.schedule.logWarning": {
+      "source": "log warning: %s\n",
+      "context": "Go CLI schedule: the scheduler reported a warning while applying.",
+      "translations": {
+        "en": "log warning: %s\n",
+        "zh": "日志警告：%s\n",
+        "fr": "avertissement du journal : %s\n",
+        "fa": "هشدار گزارش: %s\n",
+        "ru": "предупреждение журнала: %s\n",
+        "ko": "로그 경고: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cad0d65108ba7e45937a70105d38442b3e518d4c305a3eb119f036d6518b7b8c"
+    },
+    "cli.stats.notroot": {
+      "source": "stats query requires root\n",
+      "context": "Go CLI stats: the query needs privileged access to the Xray API.",
+      "translations": {
+        "en": "stats query requires root\n",
+        "zh": "统计查询需要 root 权限\n",
+        "fr": "la requête de statistiques nécessite root\n",
+        "fa": "پرس‌وجوی آمار به root نیاز دارد\n",
+        "ru": "для запроса статистики нужен root\n",
+        "ko": "통계 조회에는 root 권한이 필요합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d86f78af9e4b4c2530083d5478489c52daf36043ec77f200d40692e0c0f762e2"
+    },
+    "cli.stats.badTimeout": {
+      "source": "invalid --timeout\n",
+      "context": "Go CLI stats: the timeout argument is not a valid duration.",
+      "translations": {
+        "en": "invalid --timeout\n",
+        "zh": "--timeout 无效\n",
+        "fr": "--timeout non valide\n",
+        "fa": "--timeout نامعتبر است\n",
+        "ru": "недопустимый --timeout\n",
+        "ko": "--timeout 값이 올바르지 않습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2167ef6440388c9373d3c910c3b64765d4fa5ec1f2d30e8cd1fd19dbe88c763b"
+    },
+    "cli.stats.runtimejson": {
+      "source": "runtime config is not valid JSON\n",
+      "context": "Go CLI stats: the runtime config could not be parsed.",
+      "translations": {
+        "en": "runtime config is not valid JSON\n",
+        "zh": "运行时配置不是合法的 JSON\n",
+        "fr": "la configuration d'exécution n'est pas un JSON valide\n",
+        "fa": "پیکربندی زمان اجرا JSON معتبری نیست\n",
+        "ru": "конфигурация времени выполнения не является корректным JSON\n",
+        "ko": "런타임 구성이 올바른 JSON이 아닙니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "179a7712e20293ba1160cceaea811e2a8409cef25939ac5b8cee12fd06c9a3af"
+    },
+    "cli.stats.nolisten": {
+      "source": "stats unavailable: stats/api.listen is not configured\n",
+      "context": "Go CLI stats: the runtime config does not expose the stats API.",
+      "translations": {
+        "en": "stats unavailable: stats/api.listen is not configured\n",
+        "zh": "统计不可用：未配置 stats/api.listen\n",
+        "fr": "statistiques indisponibles : stats/api.listen n'est pas configuré\n",
+        "fa": "آمار در دسترس نیست: stats/api.listen پیکربندی نشده است\n",
+        "ru": "статистика недоступна: stats/api.listen не настроен\n",
+        "ko": "통계를 사용할 수 없습니다: stats/api.listen이 구성되지 않았습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5f4b6cdfc0097772b810f5c723641c7c0ba8ee79c7146616db7f3f27a3637d71"
+    },
+    "cli.stats.failed": {
+      "source": "stats query failed: %s\n",
+      "context": "Go CLI stats: the query itself failed, with the underlying reason appended.",
+      "translations": {
+        "en": "stats query failed: %s\n",
+        "zh": "统计查询失败：%s\n",
+        "fr": "échec de la requête de statistiques : %s\n",
+        "fa": "پرس‌وجوی آمار ناموفق بود: %s\n",
+        "ru": "запрос статистики не выполнен: %s\n",
+        "ko": "통계 조회 실패: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0ea9ce11c78727e9804540dac47175b2e114b66d2442df8a3a29385d9bea59e4"
+    },
+    "cli.stats.failedExit": {
+      "source": "stats query failed (exit %d): %s\n",
+      "context": "Go CLI stats: the query helper exited non-zero; the code and stderr tail follow.",
+      "translations": {
+        "en": "stats query failed (exit %d): %s\n",
+        "zh": "统计查询失败（退出码 %d）：%s\n",
+        "fr": "échec de la requête de statistiques (code %d) : %s\n",
+        "fa": "پرس‌وجوی آمار ناموفق بود (کد خروج %d): %s\n",
+        "ru": "запрос статистики не выполнен (код %d): %s\n",
+        "ko": "통계 조회 실패(종료 코드 %d): %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e998a732fe9c62b14de63e0ff3a362c7e3ad675602cf3168c3273f531fde1cd1"
+    },
+    "cli.stats.badjson": {
+      "source": "stats query returned invalid JSON\n",
+      "context": "Go CLI stats: the API reply was not parseable.",
+      "translations": {
+        "en": "stats query returned invalid JSON\n",
+        "zh": "统计查询返回了不合法的 JSON\n",
+        "fr": "la requête de statistiques a renvoyé un JSON invalide\n",
+        "fa": "پرس‌وجوی آمار JSON نامعتبر برگرداند\n",
+        "ru": "запрос статистики вернул некорректный JSON\n",
+        "ko": "통계 조회가 올바르지 않은 JSON을 반환했습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "affb2c939812c40f2e97a150839ed2964e28e51c2f29d07e97ce39c18aa1e878"
+    },
+    "cli.stats.watchInterrupted": {
+      "source": "stats watch interrupted\n",
+      "context": "Go CLI stats watch: the sampling loop stopped because of an interrupt.",
+      "translations": {
+        "en": "stats watch interrupted\n",
+        "zh": "统计监视已中断\n",
+        "fr": "surveillance des statistiques interrompue\n",
+        "fa": "پایش آمار قطع شد\n",
+        "ru": "наблюдение за статистикой прервано\n",
+        "ko": "통계 모니터링이 중단되었습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0f53050a85a2ec9f26e08576d30ea41ff39ed37b9bdc167ba32b17e1be00c81b"
+    },
+    "cli.stats.usage.watch": {
+      "source": "--interval and --samples require --watch\n",
+      "context": "Go CLI stats usage: sampling options without watch mode.",
+      "translations": {
+        "en": "--interval and --samples require --watch\n",
+        "zh": "--interval 与 --samples 需要配合 --watch 使用\n",
+        "fr": "--interval et --samples nécessitent --watch\n",
+        "fa": "--interval و --samples به --watch نیاز دارند\n",
+        "ru": "--interval и --samples требуют --watch\n",
+        "ko": "--interval과 --samples는 --watch와 함께 사용해야 합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71dcc96b1be8648aa7b2c0efc547c4551d3bcab28ae44ab6a8260bc2163018f0"
+    },
+    "cli.stats.usage.path": {
+      "source": "stats --path must be a relative path inside --root (%s)\n",
+      "context": "Go CLI stats usage: the config path escaped the managed root.",
+      "translations": {
+        "en": "stats --path must be a relative path inside --root (%s)\n",
+        "zh": "stats --path 必须是 --root 内的相对路径（%s）\n",
+        "fr": "stats --path doit être un chemin relatif dans --root (%s)\n",
+        "fa": "stats --path باید مسیری نسبی درون --root باشد (%s)\n",
+        "ru": "stats --path должен быть относительным путём внутри --root (%s)\n",
+        "ko": "stats --path는 --root 내부의 상대 경로여야 합니다(%s)\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6445ea490c7f6d75dcfaeb876e7602fcaa98912e88fd2ec9adaed3bec072dc32"
+    },
+    "cli.stats.usage.interval": {
+      "source": "--interval must be between 250ms and 5m\n",
+      "context": "Go CLI stats usage: interval outside the accepted sampling range.",
+      "translations": {
+        "en": "--interval must be between 250ms and 5m\n",
+        "zh": "--interval 必须在 250ms 与 5m 之间\n",
+        "fr": "--interval doit être compris entre 250ms et 5m\n",
+        "fa": "--interval باید بین 250ms و 5m باشد\n",
+        "ru": "--interval должен быть от 250ms до 5m\n",
+        "ko": "--interval은 250ms에서 5m 사이여야 합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b44cc21107285d4f0edc40e8d79431135c0a3c6d72233c647e84cf8f1fda1989"
+    },
+    "cli.stats.usage.samples": {
+      "source": "--samples must be an integer from 2 to 120\n",
+      "context": "Go CLI stats usage: sample count outside the accepted range.",
+      "translations": {
+        "en": "--samples must be an integer from 2 to 120\n",
+        "zh": "--samples 必须是 2 到 120 之间的整数\n",
+        "fr": "--samples doit être un entier de 2 à 120\n",
+        "fa": "--samples باید عددی صحیح از ۲ تا ۱۲۰ باشد\n",
+        "ru": "--samples должно быть целым числом от 2 до 120\n",
+        "ko": "--samples는 2에서 120 사이의 정수여야 합니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fca99e17494827c8cbc0b2323fc659a67c724588517f6c259b2dc030733b31dd"
+    },
+    "cli.tcp.apply.prompt": {
+      "source": "Apply TCP profile %s? [y/N] ",
+      "context": "Go CLI tcp: interactive confirmation before applying a profile.",
+      "translations": {
+        "en": "Apply TCP profile %s? [y/N] ",
+        "zh": "应用 TCP 配置 %s？[y/N] ",
+        "fr": "Appliquer le profil TCP %s ? [y/N] ",
+        "fa": "پروفایل TCP %s اعمال شود؟ [y/N] ",
+        "ru": "Применить профиль TCP %s? [y/N] ",
+        "ko": "TCP 프로필 %s을(를) 적용할까요? [y/N] "
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "993fb1f7d6f80e99e4112b4f237d37d543f0c0b5becf968c5af86fc35ed25534"
+    },
+    "cli.tcp.current": {
+      "source": "current:",
+      "context": "Go CLI tcp: heading for the values in effect before the change.",
+      "translations": {
+        "en": "current:",
+        "zh": "当前：",
+        "fr": "actuel :",
+        "fa": "فعلی:",
+        "ru": "текущее:",
+        "ko": "현재:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d9d515a6cb67cb8380b7ff1d1d75d248c1012ec80f3ff353b931434bd3651f4c"
+    },
+    "cli.update.nochannel": {
+      "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+      "context": "Go CLI update: no release manifest URL is configured yet.",
+      "translations": {
+        "en": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+        "zh": "未配置 Go 发布通道；请运行 `idleleo update configure --manifest-url URL`\n",
+        "fr": "aucun canal de publication Go configuré ; exécutez `idleleo update configure --manifest-url URL`\n",
+        "fa": "هیچ کانال انتشار Go پیکربندی نشده است؛ `idleleo update configure --manifest-url URL` را اجرا کنید\n",
+        "ru": "канал выпуска Go не настроен; выполните `idleleo update configure --manifest-url URL`\n",
+        "ko": "Go 릴리스 채널이 구성되지 않았습니다. `idleleo update configure --manifest-url URL`을(를) 실행하세요\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6b177d44d1b38bb30990f0278febb4777d8026fbf7dc32ffe89695b72d89f7ca"
+    },
+    "cli.user.nochange": {
+      "source": "no changes: %s already uses %s\n",
+      "context": "Go CLI user: the requested identifier already matches the stored value.",
+      "translations": {
+        "en": "no changes: %s already uses %s\n",
+        "zh": "无变化：%s 已在使用 %s\n",
+        "fr": "aucun changement : %s utilise déjà %s\n",
+        "fa": "بدون تغییر: %s از قبل از %s استفاده می‌کند\n",
+        "ru": "без изменений: %s уже использует %s\n",
+        "ko": "변경 없음: %s이(가) 이미 %s을(를) 사용 중입니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "edac872b2a39491e4aa348d495e20eb9c7a06a22b595fb7f88d18c3df6e03964"
+    },
+    "cli.api.already": {
+      "source": "API already enabled",
+      "context": "Go CLI xray api: the API inbound was enabled before this run.",
+      "translations": {
+        "en": "API already enabled",
+        "zh": "API 已启用",
+        "fr": "API déjà activée",
+        "fa": "API از قبل فعال است",
+        "ru": "API уже включён",
+        "ko": "API가 이미 활성화되어 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b65682e17c783e668e68afc1b7aff6a353b41429ca87bb530c9ba6326799b9f4"
+    },
+    "cli.api.enabled": {
+      "source": "API enabled at %s (inbound %s)\n",
+      "context": "Go CLI xray api: the API is now reachable at the given endpoint.",
+      "translations": {
+        "en": "API enabled at %s (inbound %s)\n",
+        "zh": "API 已在 %s 启用（入站 %s）\n",
+        "fr": "API activée sur %s (inbound %s)\n",
+        "fa": "API روی %s فعال شد (ورودی %s)\n",
+        "ru": "API включён на %s (inbound %s)\n",
+        "ko": "API가 %s에서 활성화되었습니다(인바운드 %s)\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c298e928cdc0ab1fd046d4136d5cedbdfc1e3c20e14d330defdd67f360d66cca"
+    },
+    "cli.api.commitUnreachable": {
+      "source": "API config committed but not reachable: %v\n",
+      "context": "Go CLI xray api: the config was written but the endpoint did not answer.",
+      "translations": {
+        "en": "API config committed but not reachable: %v\n",
+        "zh": "API 配置已提交，但无法连通：%v\n",
+        "fr": "configuration de l'API validée mais injoignable : %v\n",
+        "fa": "پیکربندی API ثبت شد اما در دسترس نیست: %v\n",
+        "ru": "конфигурация API применена, но недоступна: %v\n",
+        "ko": "API 구성은 반영되었으나 연결할 수 없습니다: %v\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "87d8bb5992ac11beaf05d964ddf02d0c972a8ea13b8a35151149db62248735e6"
+    },
+    "cli.api.configTruth": {
+      "source": "the committed config is the source of truth; run `idleleo xray api enable` if needed, then retry\n",
+      "context": "Go CLI xray: a hot apply failed because the on-disk config is authoritative.",
+      "translations": {
+        "en": "the committed config is the source of truth; run `idleleo xray api enable` if needed, then retry\n",
+        "zh": "已提交的配置是唯一依据；如需要请运行 `idleleo xray api enable`，然后重试\n",
+        "fr": "la configuration validée fait foi ; exécutez `idleleo xray api enable` si nécessaire, puis réessayez\n",
+        "fa": "پیکربندی ثبت‌شده مرجع است؛ در صورت نیاز `idleleo xray api enable` را اجرا و دوباره تلاش کنید\n",
+        "ru": "применённая конфигурация является источником истины; при необходимости выполните `idleleo xray api enable` и повторите\n",
+        "ko": "반영된 구성이 기준입니다. 필요하면 `idleleo xray api enable`을(를) 실행한 뒤 다시 시도하세요\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "92d80bf2946e4fe9aa516b8162e96590143dbb95a4889cee95f19f6d634b6be1"
+    },
+    "cli.block.aborted": {
+      "source": "aborted; nothing was changed",
+      "context": "Go CLI xray block: the operator declined the confirmation prompt.",
+      "translations": {
+        "en": "aborted; nothing was changed",
+        "zh": "已中止，未执行任何更改",
+        "fr": "interrompu ; aucun changement effectué",
+        "fa": "لغو شد؛ هیچ تغییری اعمال نشد",
+        "ru": "прервано; ничего не изменено",
+        "ko": "중단되었습니다. 변경된 사항이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6fa424f8c570d4e180d526f7d088b82fc796aca34e5ce5184891922d00f0c1b1"
+    },
+    "cli.qr.missing": {
+      "source": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+      "context": "Go CLI share --qr: the terminal QR encoder is missing; names the package per distro.",
+      "translations": {
+        "en": "qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+        "zh": "未安装 qrencode；--qr 需要它（Debian/Ubuntu：apt-get install qrencode，RHEL：dnf install qrencode，Alpine：apk add libqrencode-tools）",
+        "fr": "qrencode n'est pas installé ; --qr en a besoin (Debian/Ubuntu : apt-get install qrencode, RHEL : dnf install qrencode, Alpine : apk add libqrencode-tools)",
+        "fa": "qrencode نصب نشده است؛ --qr به آن نیاز دارد (Debian/Ubuntu: apt-get install qrencode، RHEL: dnf install qrencode، Alpine: apk add libqrencode-tools)",
+        "ru": "qrencode не установлен; он нужен для --qr (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)",
+        "ko": "qrencode가 설치되어 있지 않습니다. --qr에는 이것이 필요합니다(Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5e86735955a88fb50f38704167a0ede9bf1fe4780aa5b719200b8053d959feb8"
+    },
+    "cli.user.restartWarning": {
+      "source": "warning: this restarts the Xray service; every live connection drops for a few seconds (all users, not only %s)\n",
+      "context": "Go CLI user uuid: the change needs a service restart, so all live sessions drop.",
+      "translations": {
+        "en": "warning: this restarts the Xray service; every live connection drops for a few seconds (all users, not only %s)\n",
+        "zh": "警告：这会重启 Xray 服务；所有活跃连接都会中断数秒（不仅是 %s，而是所有用户）\n",
+        "fr": "avertissement : cela redémarre le service Xray ; toutes les connexions actives tombent pendant quelques secondes (tous les utilisateurs, pas seulement %s)\n",
+        "fa": "هشدار: این کار سرویس Xray را دوباره راه‌اندازی می‌کند؛ همهٔ اتصال‌های فعال چند ثانیه قطع می‌شوند (همهٔ کاربران، نه فقط %s)\n",
+        "ru": "внимание: это перезапустит службу Xray; все активные подключения прервутся на несколько секунд (все пользователи, не только %s)\n",
+        "ko": "경고: Xray 서비스가 재시작되어 모든 활성 연결이 몇 초간 끊깁니다(%s뿐 아니라 모든 사용자)\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ef53f3cdb0bbdcf554c2f66ef15d1b1f3f7af7e08491285081af882fcf8aabe8"
+    },
+    "cli.logs.truncateFailed": {
+      "source": "warning: could not truncate %s (%s)\n",
+      "context": "Go CLI xray logs clean: one log file could not be truncated.",
+      "translations": {
+        "en": "warning: could not truncate %s (%s)\n",
+        "zh": "警告：无法清空 %s（%s）\n",
+        "fr": "avertissement : impossible de tronquer %s (%s)\n",
+        "fa": "هشدار: %s پاک نشد (%s)\n",
+        "ru": "внимание: не удалось очистить %s (%s)\n",
+        "ko": "경고: %s을(를) 비울 수 없습니다(%s)\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aa1657eda7e87e8bc46e87dfb0dcbbd1d1b6d4e2f984e6298eded0f6ae3590c0"
+    },
+    "cli.logs.notCleaned": {
+      "source": "warning: %d log file(s) were not cleaned\n",
+      "context": "Go CLI xray logs clean: how many log files were left untouched.",
+      "translations": {
+        "en": "warning: %d log file(s) were not cleaned\n",
+        "zh": "警告：%d 个日志文件未被清理\n",
+        "fr": "avertissement : %d fichier(s) journal non nettoyé(s)\n",
+        "fa": "هشدار: %d فایل گزارش پاک نشد\n",
+        "ru": "внимание: файлов журнала не очищено: %d\n",
+        "ko": "경고: 로그 파일 %d개가 정리되지 않았습니다\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08267b12241fa2b6fa0c89975565f8d7ce13355d9651be50958b16fa19c12013"
     }
   },
   "translationAcceptance": {

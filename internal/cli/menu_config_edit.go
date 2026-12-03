@@ -250,6 +250,12 @@ type menuConfigEditReport struct {
 	FailurePoint string   `json:"failurePoint"`
 	Warnings     []string `json:"warnings"`
 	CertNotAfter string   `json:"certNotAfter"`
+	// The core runs a real client through the edited entry point and reports the
+	// verdict here; the menu may only claim a verified data plane when this is
+	// "ok:". Rollback gets its own verdict because restoring files is not proof
+	// that the old link still works.
+	RealityProbe         string `json:"realityProbe"`
+	RealityRollbackProbe string `json:"realityRollbackProbe"`
 }
 
 func menuConfigEditArgs(cfg config, field menuConfigEditField, value string, dryRun bool) []string {

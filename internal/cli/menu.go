@@ -338,8 +338,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "cert-status" {
-			menuCertStatus(ctx, opts, displayCfg)
-			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+			menuCertStatus(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "update-status" {
@@ -530,16 +529,38 @@ func writeMenuPrompt(out io.Writer, caps menuTerminalCaps, label string) {
 	_, _ = io.WriteString(out, prefix)
 }
 
+// menuRenderCancelled is the default "nothing was written" frame. It keeps a
+// title and a return footer so a cancel never renders as an untitled fragment
+// with no way back; task flows that know their own breadcrumb should call
+// menuRenderTaskCancelled instead.
 func menuRenderCancelled(opts Options, cfg config) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	page := menuPage{
+	renderTerminalMenuPage(opts.Out, caps, menuPage{
+		Title: i18n.T(cfg.lang, "menu.cancelled"),
 		Summary: []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true},
 			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
 		},
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	}
-	renderTerminalMenuPage(opts.Out, caps, page)
+	})
+}
+
+// menuRenderTaskCancelled keeps the task's own frame, so the cancel page reads
+// "Users / Add a user" and returns to that task instead of a generic back.
+func menuRenderTaskCancelled(opts Options, cfg config, page menuPage, returnKey string) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	renderTerminalMenuPage(opts.Out, caps, menuPage{
+		Title:      page.Title,
+		Breadcrumb: page.Breadcrumb,
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, returnKey), Tone: menuToneShortcut}},
+		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
 }
 
 func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigationMessage string) []menuRow {
@@ -564,7 +585,7 @@ func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigat
 
 // menuCertStatus renders the shared certificate/scheduler status JSON as
 // localized menu copy. It is read-only and leaves CLI machine output unchanged.
-func menuCertStatus(ctx context.Context, opts Options, cfg config) {
+func menuCertStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
 	var raw bytes.Buffer
 	readOpts := opts
 	readOpts.Out, readOpts.Err = &raw, &bytes.Buffer{}
@@ -597,8 +618,11 @@ func menuCertStatus(ctx context.Context, opts Options, cfg config) {
 		}
 		return i18n.T(cfg.lang, "menu.certStatus.no")
 	}
-	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.statusLine"),
-		i18n.T(cfg.lang, stateKey), yesNo(status.KeyPresent)), terminalColumns(opts))
+	rows := []menuRow{{
+		Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.statusLine"),
+			i18n.T(cfg.lang, stateKey), yesNo(status.KeyPresent)),
+		Tone: menuToneNormal, Card: true, Wrap: true,
+	}}
 	if !inspection.Missing {
 		notBefore, notAfter, renewAt := inspection.NotBefore, inspection.NotAfter, inspection.RenewAt
 		if notBefore == "" {
@@ -621,9 +645,12 @@ func menuCertStatus(ctx context.Context, opts Options, cfg config) {
 			}
 			window = fmt.Sprintf(i18n.T(cfg.lang, key), count)
 		}
-		writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.validityLine"),
-			notBefore, notAfter, inspection.ElapsedDays, inspection.RemainingDays,
-			renewAt, window), terminalColumns(opts))
+		rows = append(rows, menuRow{
+			Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.validityLine"),
+				notBefore, notAfter, inspection.ElapsedDays, inspection.RemainingDays,
+				renewAt, window),
+			Tone: menuToneMuted, Card: true, Wrap: true,
+		})
 	}
 	renewal := status.Renewal
 	timer := renewal.Timer
@@ -659,9 +686,15 @@ func menuCertStatus(ctx context.Context, opts Options, cfg config) {
 			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultSkipped")
 		}
 	}
-	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.renewalLine"),
-		yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
-		stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)), terminalColumns(opts))
+	rows = append(rows, menuRow{
+		Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.renewalLine"),
+			yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
+			stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)),
+		Tone: menuToneMuted, Card: true, Wrap: true,
+	})
+	// One frame, one footer: the status is the page body, not a trailing block
+	// printed after the menu, and the caller no longer appends a second prompt.
+	menuDetailPageBack(ctx, scanner, opts, cfg, "menu.certStatus.heading", "menu.back", rows)
 }
 
 type menuUpdateStatusReport struct {
@@ -1072,30 +1105,6 @@ func menuEditPortArgs(port int, direct bool, extra ...string) []string {
 	return append(args, extra...)
 }
 
-func menuPublicPortConfirmPage(lang, previewText string, direct bool) menuPage {
-	noteKey := "menu.publicPort.note"
-	if direct {
-		noteKey = "menu.publicPort.note.direct"
-	}
-	return menuPage{
-		Title: i18n.T(lang, "menu.action.publicPort"),
-		Summary: []menuRow{
-			{Text: previewText, Wrap: true, Card: true},
-			{Text: i18n.T(lang, noteKey), Tone: menuToneMuted, Wrap: true, Card: true},
-			{Text: i18n.T(lang, "menu.publicPort.confirm"), Tone: menuToneNormal, Wrap: true, Card: true},
-			{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
-		},
-		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "1  " + i18n.T(lang, "menu.confirm.yes"), Tone: menuToneAction},
-			{Text: "0  " + i18n.T(lang, "menu.cancel"), Tone: menuToneShortcut},
-		}}},
-		OverflowNotice: i18n.T(lang, "menu.overflow"),
-	}
-}
-
-// menuFailureState turns a core JSON failure report into the stable state string
-// consumed by menuRenderPublicPortResult. Only the core's failurePoint enum is
-// surfaced; unknown or non-JSON output falls back to a plain FAILED state.
 func menuFailureState(raw []byte) string {
 	state := "FAILED"
 	var failed struct {
@@ -1730,23 +1739,29 @@ func menuSummaryColumns(left, right []menuRow, width int) ([]menuRow, bool) {
 	return rows, true
 }
 
+// menuLabel builds "label<separator>value" with the locale's own separator.
+// A hardcoded ASCII colon reads wrong next to full-width Chinese punctuation, so
+// the separator lives in the catalog with the label.
+func menuLabel(lang, labelKey, value string) string {
+	return i18n.T(lang, labelKey) + i18n.T(lang, "menu.label.separator") + value
+}
+
 func menuStatusRow(lang string, data menuDailyData) menuRow {
-	label := i18n.T(lang, "menu.state")
 	switch data.Installation.State {
 	case menuDataNotInstalled:
-		return menuRow{Text: label + ": " + i18n.T(lang, "menu.uninstalled"), Tone: menuToneWarning}
+		return menuRow{Text: menuLabel(lang, "menu.state", i18n.T(lang, "menu.uninstalled")), Tone: menuToneWarning}
 	case menuDataKnown:
 		if data.Installation.Value {
-			return menuRow{Text: "● " + label + ": " + i18n.T(lang, "menu.installed"), ASCIIText: "* " + label + ": " + i18n.T(lang, "menu.installed"), Tone: menuToneHealthy}
+			value := i18n.T(lang, "menu.installed")
+			return menuRow{Text: "● " + menuLabel(lang, "menu.state", value), ASCIIText: "* " + menuLabel(lang, "menu.state", value), Tone: menuToneHealthy}
 		}
 	case menuDataError, menuDataAmbiguous:
-		return menuRow{Text: label + ": " + i18n.T(lang, "menu.unavailable"), Tone: menuToneError}
+		return menuRow{Text: menuLabel(lang, "menu.state", i18n.T(lang, "menu.unavailable")), Tone: menuToneError}
 	}
-	return menuRow{Text: label + ": " + i18n.T(lang, "menu.unknown"), Tone: menuToneWarning}
+	return menuRow{Text: menuLabel(lang, "menu.state", i18n.T(lang, "menu.unknown")), Tone: menuToneWarning}
 }
 
 func menuServiceRow(lang, labelKey string, value menuDataValue[string]) menuRow {
-	label := i18n.T(lang, labelKey)
 	switch value.State {
 	case menuDataKnown:
 		state := localizedServiceState(lang, value.Value)
@@ -1754,17 +1769,17 @@ func menuServiceRow(lang, labelKey string, value menuDataValue[string]) menuRow 
 		if strings.EqualFold(value.Value, "running") || strings.EqualFold(value.Value, "active") {
 			tone = menuToneHealthy
 		}
-		text, ascii := label+": "+state, label+": "+state
+		text, ascii := menuLabel(lang, labelKey, state), menuLabel(lang, labelKey, state)
 		if tone == menuToneHealthy {
 			text, ascii = "● "+text, "* "+ascii
 		}
 		return menuRow{Text: text, ASCIIText: ascii, Tone: tone}
 	case menuDataNotApplicable:
-		return menuRow{Text: label + ": " + i18n.T(lang, "menu.notApplicable"), Tone: menuToneMuted}
+		return menuRow{Text: menuLabel(lang, labelKey, i18n.T(lang, "menu.notApplicable")), Tone: menuToneMuted}
 	case menuDataError:
-		return menuRow{Text: label + ": " + i18n.T(lang, "menu.unavailable"), Tone: menuToneError}
+		return menuRow{Text: menuLabel(lang, labelKey, i18n.T(lang, "menu.unavailable")), Tone: menuToneError}
 	default:
-		return menuRow{Text: label + ": " + i18n.T(lang, "menu.unknown"), Tone: menuToneWarning}
+		return menuRow{Text: menuLabel(lang, labelKey, i18n.T(lang, "menu.unknown")), Tone: menuToneWarning}
 	}
 }
 
@@ -2837,7 +2852,7 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	}
 	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/")
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
-		menuRenderCancelled(opts, cfg)
+		menuRenderTaskCancelled(opts, cfg, page, "menu.result.return")
 		return "", nil, false
 	}
 	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true

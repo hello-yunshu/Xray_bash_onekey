@@ -23,21 +23,21 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	if !hasFlag(args, "--watch") && (flagValue(args, "--interval") != "" || flagValue(args, "--samples") != "") {
-		fmt.Fprint(opts.Err, "--interval and --samples require --watch\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.watch"))
 		return 2
 	}
 	// The legacy `--stats` flag required root; keeping the same exit code and
 	// boundary avoids silently widening what a non-root caller can query on a
 	// real installation.
 	if cfg.root == "/" && os.Geteuid() != 0 {
-		fmt.Fprint(opts.Err, "stats query requires root\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.notroot"))
 		return 5
 	}
 	timeout := 30 * time.Second
 	if v := flagValue(args, "--timeout"); v != "" {
 		d, err := time.ParseDuration(v)
 		if err != nil || d <= 0 {
-			fmt.Fprint(opts.Err, "invalid --timeout\n")
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badTimeout"))
 			return 2
 		}
 		timeout = d
@@ -58,7 +58,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "stats.configUnavailable", filepath.Join(cfg.root, filepath.Clean(rel))))
 			return 3
 		}
-		fmt.Fprintf(opts.Err, "stats --path must be a relative path inside --root (%s)\n", err)
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.path", err))
 		return 2
 	}
 	b, err := os.ReadFile(cfgPath)
@@ -72,12 +72,12 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	}
 	var doc map[string]any
 	if err := json.Unmarshal(b, &doc); err != nil {
-		fmt.Fprint(opts.Err, "runtime config is not valid JSON\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.runtimejson"))
 		return 3
 	}
 	server := statsListen(doc)
 	if server == "" {
-		fmt.Fprint(opts.Err, "stats unavailable: stats/api.listen is not configured\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.nolisten"))
 		return 3
 	}
 	pattern := flagValue(args, "--pattern")
@@ -89,7 +89,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		if raw := flagValue(args, "--interval"); raw != "" {
 			d, parseErr := time.ParseDuration(raw)
 			if parseErr != nil || d < 250*time.Millisecond || d > 5*time.Minute {
-				fmt.Fprint(opts.Err, "--interval must be between 250ms and 5m\n")
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.interval"))
 				return 2
 			}
 			interval = d
@@ -98,7 +98,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		if raw := flagValue(args, "--samples"); raw != "" {
 			n, parseErr := strconv.Atoi(raw)
 			if parseErr != nil || n < 2 || n > 120 {
-				fmt.Fprint(opts.Err, "--samples must be an integer from 2 to 120\n")
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.usage.samples"))
 				return 2
 			}
 			samples = n
@@ -111,17 +111,17 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		Timeout: timeout,
 	})
 	if err != nil {
-		fmt.Fprint(opts.Err, "stats query failed: "+err.Error()+"\n")
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failed", err.Error()))
 		return 8
 	}
 	if res.ExitCode != 0 {
-		fmt.Fprintf(opts.Err, "stats query failed (exit %d): %s\n", res.ExitCode, strings.TrimSpace(res.Stderr))
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failedExit", res.ExitCode, strings.TrimSpace(res.Stderr)))
 		return 8
 	}
 	if cfg.json {
 		var parsed any
 		if err := json.Unmarshal([]byte(res.Stdout), &parsed); err != nil {
-			fmt.Fprint(opts.Err, "stats query returned invalid JSON\n")
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badjson"))
 			return 8
 		}
 		return writeJSON(opts, parsed)
@@ -133,7 +133,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		} `json:"stat"`
 	}
 	if err := json.Unmarshal([]byte(res.Stdout), &out); err != nil {
-		fmt.Fprint(opts.Err, "stats query returned invalid JSON\n")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badjson"))
 		return 8
 	}
 	if len(out.Stat) == 0 {
@@ -173,11 +173,11 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 			Timeout: timeout,
 		})
 		if err != nil {
-			fmt.Fprint(opts.Err, "stats query failed: "+err.Error()+"\n")
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failed", err.Error()))
 			return 8
 		}
 		if res.ExitCode != 0 {
-			fmt.Fprintf(opts.Err, "stats query failed (exit %d): %s\n", res.ExitCode, strings.TrimSpace(res.Stderr))
+			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failedExit", res.ExitCode, strings.TrimSpace(res.Stderr)))
 			return 8
 		}
 		var response struct {
@@ -187,7 +187,7 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 			} `json:"stat"`
 		}
 		if err := json.Unmarshal([]byte(res.Stdout), &response); err != nil {
-			fmt.Fprint(opts.Err, "stats query returned invalid JSON\n")
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.badjson"))
 			return 8
 		}
 		at := time.Now().UTC()
@@ -226,7 +226,7 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 				if !timer.Stop() {
 					<-timer.C
 				}
-				fmt.Fprint(opts.Err, "stats watch interrupted\n")
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.watchInterrupted"))
 				return 8
 			case <-timer.C:
 			}
