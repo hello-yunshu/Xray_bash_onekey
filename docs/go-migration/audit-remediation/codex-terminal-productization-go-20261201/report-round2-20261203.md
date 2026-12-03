@@ -211,4 +211,32 @@ cd ~/xray-go-work/repo && python3 ~/xray-go-work/round2/gap_classify.py \
 
 ## 11. 推送与 CI
 
-见文末「推送与 CI 结果」一节（在推送后补记）。
+推送（快进，无 force push）：
+
+| 提交 | 内容 |
+|---|---|
+| `c2c7146f4 → b76bc3dd8` | 迁移阶梯可执行（D1） |
+| `3dffc0db1` | 端口/传输编辑保留用户（D2） |
+| `3e45358f4` | GeoData 目录取证（D3） |
+| `11a6dbb59` | 第二轮全部证据 + 报告 + 台账 + 覆盖表 + 视觉复核 + 证据索引 |
+| `d9ba304a0` | 证据脱敏（主机路径、凭据） |
+| `df10677a8` | ANSI 扫描把 PTY 捕获与抓取工具归类为证据 |
+
+`df10677a8` 上 7 条工作流全绿：
+
+| 工作流 | 结果 |
+|---|---|
+| Privacy Guard | ✅ success |
+| Go parity stage gate | ✅ success |
+| Go preview qualification (NOT FOR RELEASE) | ✅ success |
+| Go real-root change acceptance (container) | ✅ success |
+| Go CLI catalog | ✅ success |
+| Go production parity release qualification | ✅ success |
+| Test Install（含 security-regression） | ✅ success |
+
+第一次推送（`11a6dbb59`）是红的，两个失败都值得记下来，因为它们暴露的是流程问题而不是"环境抖动"：
+
+1. **Privacy Guard / Go parity stage gate：`/home/ubuntu` 路径**。242 处命中，全部是我写的启动脚本与它们自己的日志。改成 `$HOME` 并在证据索引器里把主机家目录统一脱敏成 `/home/<user>`，复扫 0 命中。
+2. **Test Install / security-regression：ANSI 扫描**。`test_color_output.py` 用**硬编码的目录清单**判断哪些文件是 PTY 证据；每新增一轮证据目录都要改这个清单，漏改就把 `.pty.log` 当成"生产输出里带转义序列"。当时 141321 处命中，其中还包括两个**更早**的证据目录（`terminal-final-20261201/pty-closeout02/`、`terminal-final-20261202-confirmation-simple/pty-closeout02-rerun/`），也就是说这条检查在本轮之前就已经是红的。
+
+   修法不是放宽规则，而是把判据从"目录白名单"换成"审计证据树下的抓取文件后缀"（`.pty.log`/`.screen.log`/`.race.log`，并排除 `invalidated-attempts/`），外加按文件名把抓取/渲染工具归为夹具（它们本来就要引用 ESC 字节）。改完 `production-risk=0`、`terminal-evidence=235297`，脚本、Go 源码、生成的配置与文档仍然受原规则约束。
