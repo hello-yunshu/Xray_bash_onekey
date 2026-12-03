@@ -1,6 +1,12 @@
 # 第二阶段交接：冻结候选与独立验收
 
-交付 HEAD `673546ca9c9222d9f854bc2f9e18b01f533a6688`（分支 `work/go-hardening-parity-20261119`）。本文件是交接主入口；三份配套文档各自成篇，不重复正文。
+| 边界 | SHA |
+| --- | --- |
+| 产品源码（冻结，不可动） | `3e45358f4530143769224897a56184275bdef7e4` |
+| 原始产品交付 HEAD（第一阶段） | `673546ca9c9222d9f854bc2f9e18b01f533a6688` |
+| 新验收交付 HEAD（第二阶段，仅证据/工具/说明） | `505c1f8bf`（`505c1f8bf` 之后若还有提交，也只是本文件的承载提交，产品源码与候选哈希不变） |
+
+分支：`work/go-hardening-parity-20261119`（唯一授权分支）。本文件是交接主入口；四份配套文档各自成篇，不重复正文。
 
 | 配套文档 | 内容 |
 | --- | --- |
@@ -192,3 +198,20 @@ docker run --rm -v "$PWD:/src:ro" -v "$WORK/out:/out" -w /src \
 | `evidence/…/terminal-round2-20261203/evidence-index-round2-20261203.json` | 重建，385 文件、脱敏干净 |
 | `menu-coverage-round2-20261203.json` | 修改，纠正 3 处屏名语义 + 补 `gaps`（`port-preview` 由 PASS 改 GAP） |
 | `handoff-round2-20261203.md` | 新增，本文件 |
+
+## 11. 新验收交付 HEAD 的 CI（`505c1f8bf`）
+
+这一轮是纯文档/工具改动（`git diff --stat 673546ca9 505c1f8bf -- . ':!docs'` 为空），产品源码与两个候选哈希不变。8 条运行记录 = 7 个 workflow + Privacy Guard 的 `push` 事件，全部 success：
+
+| workflow | 事件 | run |
+| --- | --- | --- |
+| Privacy Guard | push | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160189215 |
+| Privacy Guard | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228842 |
+| Go parity stage gate | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228860 |
+| Go real-root change acceptance (container) | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228785 |
+| Go preview qualification (NOT FOR RELEASE) | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228796 |
+| Go CLI catalog | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228798 |
+| Test Install | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228913 |
+| Go production parity release qualification | pull_request | https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47160228920 |
+
+一个可观察的差异（不是问题，但交接要说清）：纯文档推送时，除 Privacy Guard 外的 workflow 没有产生 `push` 运行（路径过滤），而 `pull_request` 侧 7 个全部触发。所以"7 workflow / 8 run 记录"这个结构在两次提交上一致，只是多出来的那条从 `pull_request` 换成了 `push`。
