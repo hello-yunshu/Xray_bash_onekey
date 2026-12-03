@@ -70,9 +70,14 @@ def main():
     files = []
     violations = []
     total = 0
+    # The index must not list itself: it is written after this walk, so any
+    # self-entry would carry the previous run's hash and fail verification.
+    out_abs = os.path.abspath(args.out)
     for dirpath, _dirnames, filenames in os.walk(args.root):
         for name in sorted(filenames):
             path = os.path.join(dirpath, name)
+            if os.path.abspath(path) == out_abs:
+                continue
             rel = os.path.relpath(path, args.root)
             if rel.endswith(".pyc") or "/__pycache__/" in rel:
                 continue

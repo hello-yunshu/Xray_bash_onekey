@@ -9,10 +9,28 @@
   "canonicalScreens": 18,
   "matrix": {
     "locale": "en for the canonical eighteen",
-    "columns": [40, 80, 120],
-    "rows": [24, 40],
-    "colourModes": ["colour", "NO_COLOR", "ASCII"],
-    "languages": ["en", "zh", "fr", "fa", "ru", "ko"],
+    "columns": [
+      40,
+      80,
+      120
+    ],
+    "rows": [
+      24,
+      40
+    ],
+    "colourModes": [
+      "colour",
+      "NO_COLOR",
+      "ASCII"
+    ],
+    "languages": [
+      "en",
+      "zh",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
     "totalCaptures": 37,
     "backgroundChecks": "phase-h/png-backgrounds.json",
     "summary": "phase-h/summary.json"
@@ -62,17 +80,20 @@
     },
     {
       "id": "add-user",
-      "title": "加用户输入页",
+      "title": "加用户确认页（用户名已输入、执行前）",
       "status": "PASS",
       "capture": "add-user-80x24",
-      "proves": "target, inbound and impact are shown before the confirmation, default is cancel"
+      "proves": "target, inbound and impact are shown before the confirmation, default is cancel",
+      "gaps": [
+        "captured frame is the confirmation page, not the name-input prompt; the input step is exercised by the same PTY run but is not itself a screenshot"
+      ]
     },
     {
       "id": "add-user-confirm",
-      "title": "加用户结果页",
+      "title": "加用户结果页（COMMITTED，客户端未验证）",
       "status": "PASS",
       "capture": "add-user-confirm-80x24",
-      "proves": "COMMITTED transaction state; the added user is present in the live config afterwards"
+      "proves": "transaction state COMMITTED, impacted target, explicit \"Client connection was not verified\" and a next step"
     },
     {
       "id": "remove-preview",
@@ -84,30 +105,36 @@
     {
       "id": "port-preview",
       "title": "端口变更预览",
-      "status": "PASS",
+      "status": "GAP",
       "capture": "port-preview-80x24",
-      "proves": "validated preview of 443 -> 8443 with impact text, default cancel"
+      "proves": "validated preview of 443 -> 8443 with impact text, default cancel",
+      "gaps": [
+        "GOAL.md line 68 asks the preview to show the public port and the old/new connection URIs; this frame states 443->8443 only inside prose and shows no URI at all"
+      ]
     },
     {
       "id": "result-ok",
-      "title": "成功结果页（客户端已复验）",
+      "title": "端口变更成功结果页（产品声明客户端未验证）",
       "status": "PASS",
       "capture": "result-ok-80x24",
-      "proves": "page reports commit + service running and honestly says the client connection is not verified; the run independently proves the client carries traffic on 8443"
+      "proves": "committed state, old->new port, service running, explicit \"client connection not verified\" plus next step; the harness separately proved client traffic on the new port",
+      "gaps": [
+        "the page itself performs no client verification; the \"client-verified\" claim exists only in the acceptance harness log, not on screen"
+      ]
     },
     {
       "id": "result-error",
-      "title": "失败结果页（已回滚 + 恢复指引）",
+      "title": "端口变更失败结果页（服务失败后回滚）",
       "status": "PASS",
       "capture": "result-error-80x24",
-      "proves": "a real apply failure (port held by a listener) reports the rollback, states that nothing was committed and offers choose-another-port / details / return"
+      "proves": "failure reason, \"previous configuration restored\", \"Nothing was committed\", retry guidance; config port unchanged and node still serving in the same run"
     },
     {
       "id": "result-error-reserved",
-      "title": "失败结果页（预检拒绝）",
+      "title": "端口变更失败结果页（预检拒绝，未提交）",
       "status": "PASS",
       "capture": "result-error-reserved-80x24",
-      "proves": "a port reserved for Reality internals is refused before confirmation and still lands on a result page"
+      "proves": "pre-check refusal names the reserved Reality ports before any commit and keeps the node serving"
     },
     {
       "id": "result-cancel",
@@ -132,10 +159,14 @@
     },
     {
       "id": "cert-status",
-      "title": "证书页与状态",
+      "title": "证书页与状态（状态文本追加在菜单正文之后）",
       "status": "PASS",
       "capture": "cert-status-80x24",
-      "proves": "real certificate state (missing, no key, scheduler/timer absent) plus the six certificate entries"
+      "proves": "real certificate state (missing, no key, scheduler/timer absent) plus the six certificate entries",
+      "gaps": [
+        "status lines are appended under the menu body without a page frame or title",
+        "the page then prints a second, differently styled footer (\"0  Back\" + prompt) after the first one"
+      ]
     },
     {
       "id": "cert-renew-confirm",
@@ -146,31 +177,91 @@
     }
   ],
   "responsive": [
-    {"capture": "home-responsive-40x24", "proves": "40 columns: seven categories and the footer fit without truncation"},
-    {"capture": "home-responsive-40x40", "proves": "40x40: extra rows do not break the card or the footer"},
-    {"capture": "home-responsive-80x40", "proves": "80x40: tall screen keeps the layout anchored"},
-    {"capture": "home-responsive-120x24", "proves": "120 columns: no overflow, content stays in one column"},
-    {"capture": "home-responsive-120x40", "proves": "120x40: the widest/tallest matrix cell renders cleanly"}
+    {
+      "capture": "home-responsive-40x24",
+      "proves": "40 columns: seven categories and the footer fit without truncation"
+    },
+    {
+      "capture": "home-responsive-40x40",
+      "proves": "40x40: extra rows do not break the card or the footer"
+    },
+    {
+      "capture": "home-responsive-80x40",
+      "proves": "80x40: tall screen keeps the layout anchored"
+    },
+    {
+      "capture": "home-responsive-120x24",
+      "proves": "120 columns: no overflow, content stays in one column"
+    },
+    {
+      "capture": "home-responsive-120x40",
+      "proves": "120x40: the widest/tallest matrix cell renders cleanly"
+    }
   ],
   "modes": [
-    {"capture": "home-nocolor", "proves": "NO_COLOR emits no ANSI colour sequences"},
-    {"capture": "home-ascii-80x24", "proves": "ASCII mode replaces box drawing with text markers and never emits non-ASCII glyphs"},
-    {"capture": "home-ascii-40x24", "proves": "ASCII mode at the narrow width still fits"}
+    {
+      "capture": "home-nocolor",
+      "proves": "NO_COLOR emits no ANSI colour sequences"
+    },
+    {
+      "capture": "home-ascii-80x24",
+      "proves": "ASCII mode replaces box drawing with text markers and never emits non-ASCII glyphs"
+    },
+    {
+      "capture": "home-ascii-40x24",
+      "proves": "ASCII mode at the narrow width still fits"
+    }
   ],
   "languages": [
-    {"capture": "home-zh", "proves": "Chinese home page fully localised"},
-    {"capture": "home-fr", "proves": "French home page fully localised"},
-    {"capture": "home-fa", "proves": "Persian home page: all seven labels complete; logical order is what a non-bidi terminal shows"},
-    {"capture": "home-ru", "proves": "Russian home page fully localised"},
-    {"capture": "home-ko", "proves": "Korean home page fully localised"},
-    {"capture": "result-cancel-zh", "proves": "Chinese result copy"},
-    {"capture": "result-cancel-fr", "proves": "French result copy"},
-    {"capture": "result-cancel-fa", "proves": "Persian result copy"},
-    {"capture": "result-cancel-ru", "proves": "Russian result copy"},
-    {"capture": "result-cancel-ko", "proves": "Korean result copy"}
+    {
+      "capture": "home-zh",
+      "proves": "Chinese home page fully localised"
+    },
+    {
+      "capture": "home-fr",
+      "proves": "French home page fully localised"
+    },
+    {
+      "capture": "home-fa",
+      "proves": "Persian home page: all seven labels complete; logical order is what a non-bidi terminal shows"
+    },
+    {
+      "capture": "home-ru",
+      "proves": "Russian home page fully localised"
+    },
+    {
+      "capture": "home-ko",
+      "proves": "Korean home page fully localised"
+    },
+    {
+      "capture": "result-cancel-zh",
+      "proves": "Chinese result copy"
+    },
+    {
+      "capture": "result-cancel-fr",
+      "proves": "French result copy"
+    },
+    {
+      "capture": "result-cancel-fa",
+      "proves": "Persian result copy"
+    },
+    {
+      "capture": "result-cancel-ru",
+      "proves": "Russian result copy"
+    },
+    {
+      "capture": "result-cancel-ko",
+      "proves": "Korean result copy"
+    }
   ],
   "rtlReferences": [
-    {"capture": "fa-rtl-reference-home", "proves": "reference rendering (libraqm bidi + shaping) of the same captured text, so a reviewer can read the Persian; labelled so it is never mistaken for the PTY screen"},
-    {"capture": "fa-rtl-reference-result", "proves": "same for the Persian cancel result page"}
+    {
+      "capture": "fa-rtl-reference-home",
+      "proves": "reference rendering (libraqm bidi + shaping) of the same captured text, so a reviewer can read the Persian; labelled so it is never mistaken for the PTY screen"
+    },
+    {
+      "capture": "fa-rtl-reference-result",
+      "proves": "same for the Persian cancel result page"
+    }
   ]
 }
