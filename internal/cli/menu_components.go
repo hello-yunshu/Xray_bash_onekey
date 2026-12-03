@@ -239,7 +239,13 @@ func menuGeoDataSnapshot(cfg config) []menuGeoDataFile {
 	if err != nil {
 		return nil
 	}
-	dir := filepathJoinRoot(paths, "usr/local/share/xray")
+	// The refresh job writes wherever the scheduler is configured to write.
+	// Guessing a stock path made every successful refresh look like a no-op.
+	rel := schedule.GeodataDirRel
+	if installed, loadErr := schedule.LoadConfig(cfg.root); loadErr == nil && installed.GeodataDir != "" {
+		rel = installed.GeodataDir
+	}
+	dir := filepathJoinRoot(paths, rel)
 	files := []menuGeoDataFile{}
 	for _, name := range []string{"geoip.dat", "geosite.dat"} {
 		path := dir + "/" + name
