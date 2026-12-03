@@ -3409,6 +3409,21 @@
       "path": "evidence/business/speedtest-menu/zh-1.pty.log",
       "bytes": 2274,
       "sha256": "7f7c0403bf7cdfcde20c2de740d7db704bc11728e414efcee8e9ccebc13107dc"
+    },
+    {
+      "path": "evidence/business/cert-renew-menu/first-attempt.pty.log",
+      "bytes": 2226,
+      "sha256": "05849cade54eae88dee8cc1b8a23e3129ac1127a22180739ffce3a8e599e3a17"
+    },
+    {
+      "path": "evidence/business/cert-renew-menu/renew-configured-marked.pty.log",
+      "bytes": 2246,
+      "sha256": "0f3626a54c34060a16c10b6560abf4cc426f40889fbbc042fec3253851e3e130"
+    },
+    {
+      "path": "evidence/business/cert-renew-menu/unmarked-sandbox.pty.log",
+      "bytes": 2291,
+      "sha256": "0f076987655588e208a111f2233ff6305ceedc1c28fee4b67ed3f90f1d88f955"
     }
   ],
   "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"

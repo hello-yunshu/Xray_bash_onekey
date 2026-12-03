@@ -65,6 +65,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.certIssue", cmd: "xray cert issue", mode: "cert-issue"},
 		{key: "menu.action.schedule", cmd: "schedule status"},
 		{key: "menu.action.certCleanup", cmd: "xray cert clear", mode: "cert-cleanup"},
+		{key: "menu.action.certRenewNow", cmd: "schedule run --jobs cert-renew", mode: "cert-renew-now"},
 	},
 	"5": {
 		{key: "menu.action.status", cmd: "status"},
@@ -2731,16 +2732,16 @@ func menuArgs(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg con
 			args = append(args, "--container")
 		}
 		return args, true
-	case "geodata-refresh":
-		if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.geodataRefresh")) {
+	case "geodata-refresh", "cert-renew-now":
+		key := "menu.confirm.geodataRefresh"
+		if selected.mode == "cert-renew-now" {
+			key = "menu.confirm.certRenewNow"
+		}
+		if !menuConfirm(ctx, scanner, opts, cfg, key) {
 			menuRenderCancelled(opts, cfg)
 			return nil, false
 		}
-		var args []string
-		if host.InContainer() {
-			args = append(args, "--container")
-		}
-		return args, true
+		return nil, true
 	case "service-start", "service-stop", "service-restart":
 		prompt := i18n.T(cfg.lang, "menu.prompt.serviceUnit")
 		fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n0  %s\n",

@@ -273,6 +273,7 @@ def ansi_category(rel, line):
         new_runs + "business/traffic-result/",
         new_runs + "business/traffic-rate/",
         new_runs + "business/speedtest-menu/",
+        new_runs + "business/cert-renew-menu/",
         new_runs + "business/terminal-final-20261202-confirmation-simple/targeted/",
         new_runs + "business/terminal-final-20261203/",
     )

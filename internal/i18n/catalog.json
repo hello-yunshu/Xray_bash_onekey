@@ -5867,6 +5867,34 @@
       },
       "sourceHash": "5357919feefe7e00885ecd3b3c8f9aeac5f765cfb2f9a7283b0e7ff0204d54a1",
       "reviewStatus": "unreviewed"
+    },
+    "menu.action.certRenewNow": {
+      "source": "Run configured certificate renewal",
+      "context": "Certificate menu: manually run the existing scheduled renewal job",
+      "translations": {
+        "en": "Run configured certificate renewal",
+        "zh": "运行已配置的证书续期",
+        "fr": "Lancer le renouvellement de certificat configuré",
+        "fa": "اجرای تمدید پیکربندی‌شدهٔ گواهی",
+        "ru": "Запустить настроенное продление сертификата",
+        "ko": "설정된 인증서 갱신 실행"
+      },
+      "sourceHash": "562ab4287208792a9a06abb657e3c807f84afd0d1731bdcf59668f8f53b2925a",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.confirm.certRenewNow": {
+      "source": "Run the configured certificate renewal job? If renewal is due, it may contact the certificate authority and reload managed services.",
+      "context": "Certificate menu: manually run the existing scheduled renewal job",
+      "translations": {
+        "en": "Run the configured certificate renewal job? If renewal is due, it may contact the certificate authority and reload managed services.",
+        "zh": "运行已配置的证书续期任务？证书到期需要续期时，可能联系证书颁发机构并重新加载托管服务。",
+        "fr": "Lancer le renouvellement configuré ? Si le certificat doit être renouvelé, cette tâche peut contacter l’autorité de certification et recharger les services gérés.",
+        "fa": "تمدید پیکربندی‌شدهٔ گواهی اجرا شود؟ در زمان تمدید ممکن است با مرجع صدور گواهی تماس گرفته شود و سرویس‌های مدیریت‌شده بازخوانی شوند.",
+        "ru": "Запустить настроенное продление сертификата? Если пора продлевать сертификат, задание может обратиться в центр сертификации и перезагрузить управляемые службы.",
+        "ko": "설정된 인증서 갱신 작업을 실행할까요? 갱신 시기가 되면 인증 기관에 연결하고 관리 서비스를 다시 불러올 수 있습니다."
+      },
+      "sourceHash": "f29607996f32240432fd828a96fa306eb43ae17538e905c753ec691d80099d8b",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

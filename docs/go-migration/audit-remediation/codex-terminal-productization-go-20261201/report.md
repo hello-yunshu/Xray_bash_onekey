@@ -69,3 +69,5 @@ recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba
 测速菜单已接入六语确认和结果。Ubuntu 隔离 Docker 的英文 80×24 PTY 验证默认取消、断网错误以及实际 Cloudflare 下载，结果 16.25 Mbps。候选由 367474fe 加源码补丁构建，哈希和转录见 evidence/business/speedtest-menu。Go CLI、i18n、测速包和 419 条目录校验通过。
 
 测速菜单的 zh/fr/fa/ru/ko 已在 Ubuntu 断网容器真实 PTY 补测，10 份转录分别验证取消及确认后失败。连同英文，六语的确认、默认取消和错误反馈均有运行证据。实际联网测速成功证据为英文。
+
+手动续期菜单复用现有调度器。候选 SHA-256 86d1694d9bc0776f4c88712e9445e5a36b399a3a1d99b7fdbbcfa58c111296e0，Ubuntu 真实 PTY 确认同时配置两任务时只执行 cert-renew。缺少证书时跳过；未标记沙箱被拒绝。首轮错误传入 --container 的失败转录保留。实际 ACME 签发及服务重载待验证。
