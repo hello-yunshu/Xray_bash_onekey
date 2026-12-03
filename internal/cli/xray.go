@@ -357,7 +357,7 @@ func applyShareMetadataDefaults(opts *xraycfg.ShareOptions, meta store.Metadata)
 // opt-in so the text and JSON contracts stay unchanged.
 func terminalQR(link, lang string) (string, error) {
 	if _, err := exec.LookPath("qrencode"); err != nil {
-		return "", errors.New(i18n.T(lang, "cli.qr.missing"))
+		return "", errors.New("qrencode is not installed; --qr needs it (Debian/Ubuntu: apt-get install qrencode, RHEL: dnf install qrencode, Alpine: apk add libqrencode-tools)")
 	}
 	cmd := exec.Command("qrencode", "-o", "-", "-t", "utf8")
 	cmd.Stdin = strings.NewReader(link)

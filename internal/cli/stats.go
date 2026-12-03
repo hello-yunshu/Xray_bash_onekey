@@ -30,7 +30,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	// boundary avoids silently widening what a non-root caller can query on a
 	// real installation.
 	if cfg.root == "/" && os.Geteuid() != 0 {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.notroot"))
+		fmt.Fprintln(opts.Err, "stats query requires root")
 		return 5
 	}
 	timeout := 30 * time.Second
@@ -72,7 +72,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 	}
 	var doc map[string]any
 	if err := json.Unmarshal(b, &doc); err != nil {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.stats.runtimejson"))
+		fmt.Fprintln(opts.Err, "runtime config is not valid JSON")
 		return 3
 	}
 	server := statsListen(doc)
@@ -111,11 +111,11 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		Timeout: timeout,
 	})
 	if err != nil {
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failed", err.Error()))
+		fmt.Fprintf(opts.Err, "stats query failed: %s\n", err.Error())
 		return 8
 	}
 	if res.ExitCode != 0 {
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failedExit", res.ExitCode, strings.TrimSpace(res.Stderr)))
+		fmt.Fprintf(opts.Err, "stats query failed (exit %d): %s\n", res.ExitCode, strings.TrimSpace(res.Stderr))
 		return 8
 	}
 	if cfg.json {
@@ -173,11 +173,11 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 			Timeout: timeout,
 		})
 		if err != nil {
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failed", err.Error()))
+			fmt.Fprintf(opts.Err, "stats query failed: %s\n", err.Error())
 			return 8
 		}
 		if res.ExitCode != 0 {
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.stats.failedExit", res.ExitCode, strings.TrimSpace(res.Stderr)))
+			fmt.Fprintf(opts.Err, "stats query failed (exit %d): %s\n", res.ExitCode, strings.TrimSpace(res.Stderr))
 			return 8
 		}
 		var response struct {

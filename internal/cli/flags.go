@@ -2,7 +2,6 @@ package cli
 
 import (
 	"fmt"
-	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"strings"
 )
 
@@ -236,7 +235,10 @@ func checkFlags(opts Options, cfg config, args []string, key string) (rc int, ok
 		return 0, false
 	}
 	if bad := spec.checkUnknown(args); bad != "" {
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "cli.flags.unknown", bad))
+		// The parity suite (F08/F18/F19) pins this exact English token; localizing
+		// it is a stderr-contract change that needs the owner's approval, so the
+		// literal stays and the entry is justified in user_messages.json.
+		fmt.Fprintf(opts.Err, "unknown flag: %s\n", bad)
 		return 2, true
 	}
 	return 0, true

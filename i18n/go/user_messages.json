@@ -2124,6 +2124,42 @@
       "literal": "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/flags.go",
+      "literal": "unknown flag: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "metadata import only reads %s; it never imports an arbitrary file\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query requires root",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "runtime config is not valid JSON",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query failed: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query failed (exit %d): %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
     }
   ],
   "dynamicKeyAllowlist": [
