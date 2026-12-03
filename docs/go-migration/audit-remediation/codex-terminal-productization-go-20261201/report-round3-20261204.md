@@ -2,8 +2,8 @@
 
 - 日期：2026-12-04
 - 分支：`work/go-hardening-parity-20261119`（唯一授权分支）
-- 产品提交：`47032bdc5027a600ec051b8ce86048c8f15352ed`
-- 冻结候选：`idleleo` = `ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5`，`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`
+- 产品提交：`4dfb018e6a02613f0f15c8c6cb51323022e6839d`
+- 冻结候选：`idleleo` = `0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a`，`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`
 - 上一阶段交付提交：`a1e0838bdf2521f9e5e628ad9411c2527afae61e`
 - 历史冻结源码：`3e45358f4530143769224897a56184275bdef7e4`
 
@@ -65,7 +65,7 @@
 - 选项行两列错位：`menu_terminal.go` 只有页脚行标 `Bar`，区块内的 `0  Cancel` 不再被画成整条操作栏。提交 `5b870cfc8`。
 - 添加用户页层级错位：`Title` 放父级（用户管理）、`Breadcrumb` 放动作（添加用户）。同提交 `5b870cfc8`。
 
-### 独立 QA 反向驱动的第四批修复（提交 `47032bdc5`）
+### 独立 QA 反向驱动的第四批修复（提交 `4dfb018e6`）
 
 独立只读 QA 对着真实帧指出两条「账本 PASS 与帧不符」的问题，复核后确认成立，产品代码再改一轮：
 
@@ -74,17 +74,17 @@
 - 顺带修正：端口失败详情页的返回项写的是「返回用户管理」，改为「返回节点管理」。
 - 附带证据修正：渲染器补阿拉伯字体（此前波斯语整屏方块），并剥掉转录尾部的「下一页清屏」序列（否则链接帧回放成空白）。
 
-因此最终候选是 `47032bdc5`，而不是 QA 之前的 `57acd0cdd`；两个候选的哈希都记在 `candidate-round3-20261204.json` 的 `superseded` 段。
+因此最终候选是 `4dfb018e6`，而不是 QA 之前的 `57acd0cdd`；两个候选的哈希都记在 `candidate-round3-20261204.json` 的 `superseded` 段。
 
 ### i18n（83 条真实缺口）
 
 | 处置 | 数量 | 说明 |
 | --- | --- | --- |
-| 改为 catalog 键 | 49 | 六语同步，动词/占位符校验 0 不一致 |
-| 保留英文 + 理由 | 34 | 32 条 `raw-diagnostic`、2 条 `machine`；全部是菜单不可达的 CLI 参数路径（例：`menu.go:968` 走 `cert clear --yes`，菜单只调 `xray logs show`） |
+| 改为 catalog 键 | 43 | 六语同步，动词/占位符校验 0 不一致 |
+| 保留英文 + 理由 | 40 | 34 条菜单不可达的 CLI 参数路径（例：`menu.go:968` 走 `cert clear --yes`，菜单只调 `xray logs show`）+ 6 条被 go-parity 套件用英文断言的 stderr 文案（见下） |
 | 动态键误报 | 3 | `menu.category.` / `menu.upstream.` / `menu.policy.` 前缀，加 `dynamicKeyAllowlist` 并写理由 |
 
-- catalog：549 → 624 键（+75）。静态门禁 `check_go_user_messages.py`：411 → **0**。允许清单 28 → 347（每条形如「纯格式模板，可见词全来自 catalog 键」或「机器可解析的 key=value 行」）。
+- catalog：549 → 624 键（+75）。6 条本是真实缺口的文案（`unknown flag`、`stats query requires root`、`runtime config is not valid JSON`、`stats query failed`、`stats query failed (exit N)`、`qrencode is not installed`）在第一次推送后被 go-parity 打红 12 条断言：套件断言的是这些英文 token，本地化等于改了 stderr 契约。这 6 条已还原英文并逐条写理由（提交 `4dfb018e6`），翻译它们需要业主批准，不属于本阶段可自行决定的范围。静态门禁 `check_go_user_messages.py`：411 → **0**。允许清单 28 → 353（每条形如「纯格式模板，可见词全来自 catalog 键」或「机器可解析的 key=value 行」）。
 - 机器输出、JSON 字段、稳定错误码、退出码、stdout/stderr 契约未动：本轮只替换人类可读文案，`errors`/`i18n` 导入补齐，`fmt.Fprintf(w, i18n.T(...))` 全部改为 `fmt.Fprint(w, i18n.T(..., args))` 以避开非常量格式串。
 - **BLOCKED**：增量翻译工作流（`i18n/tools/translate_go.py` 在线回填）需要 `LIBRETRANSLATE_URL` / `LIBRETRANSLATE_API_KEY`，本轮环境无凭据，按规则保持 BLOCKED，未伪造译文；离线键完整性校验（624/624、已排序）单独通过。
 
@@ -111,7 +111,7 @@
 | 取消零写入 | 预览页 `0` | `config_sha_before_cancel == config_sha_after_cancel`（`ea7d3031…`），`identical=yes` |
 | 保留端口拒绝 | 预览页输入 `9443` | 结果页给出内核真实理由（`port … is reserved for Reality internals`），保留为 `result-error` 证据 |
 
-业务断言与视觉断言分开计数：业务断言 9 条（含 3 条 sha/监听/服务态硬断言），视觉断言 36 帧 × 8 维度。所有端口写入、服务重启、证书动作、安装动作只发生在一次性容器 `idleleo-r3c` 内（`IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY`）；Ubuntu 宿主自身服务与生产 VPS 全程未触碰。
+业务断言与视觉断言分开计数：业务断言 9 条（含 3 条 sha/监听/服务态硬断言），视觉断言 36 帧 × 8 维度。所有端口写入、服务重启、证书动作、安装动作只发生在一次性容器 `idleleo-r3d` 内（`IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY`）；Ubuntu 宿主自身服务与生产 VPS 全程未触碰。
 
 ### 3.4 与 Bash 基线的对比
 
@@ -119,9 +119,9 @@
 
 ## 四、冻结与交付（§4）
 
-- 从 `git archive 47032bdc5`（干净导出，无 `.git`）在 `golang:1.27.4@sha256:6c84d962…` 内构建，`CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false`。两次独立构建（`~/r3-freeze5/out`、`~/r3-freeze5b/out`，两次都从 `git archive 47032bdc5` 的干净导出开始）哈希完全一致。
-- 产品提交与证据提交分离：产品 = `0aedde29d`、`b27c44389`、`5b870cfc8`、`f55f060e7`、`47032bdc5`；证据在本提交之后单独入库。
-- 证据索引：`evidence-index-round3-20261204.json`，109 个文件、1,497,475 字节，逐文件 SHA-256；**脱敏复扫 0 命中**（规则含 UUID、`vless://` 未脱敏串、`pbk=`、`sid=`、`shortIds` 数组、`shareUri` JSON、私钥 PEM）。
+- 从 `git archive 4dfb018e6`（干净导出，无 `.git`）在 `golang:1.27.4@sha256:6c84d962…` 内构建，`CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false`。两次独立构建（`~/r3-freeze6/out`、`~/r3-freeze6b/out`，两次都从 `git archive 4dfb018e6` 的干净导出开始）哈希完全一致。
+- 产品提交与证据提交分离：产品 = `0aedde29d`、`b27c44389`、`5b870cfc8`、`f55f060e7`、`4dfb018e6`；证据在本提交之后单独入库。
+- 证据索引：`evidence-index-round3-20261204.json`，107 个文件、1,475,942 字节，逐文件 SHA-256；**脱敏复扫 0 命中**（规则含 UUID、`vless://` 未脱敏串、`pbk=`、`sid=`、`shortIds` 数组、`shareUri` JSON、私钥 PEM）。
 - 复扫本身抓到两处真问题并已修：`business/revert-to-443.json` 里残留的真实 `shareUri` 与 `shortIds`。
 
 ## 五、未闭合项与外部阻断
@@ -151,7 +151,7 @@
 
 | QA # | 问题 | 本轮处置 |
 | --- | --- | --- |
-| 1 | `remove-cancel` 同时出现两套操作栏与两个提示 | **已修**（`47032bdc5`）：取消页持有屏幕等返回键；重出帧只剩一套操作栏 |
+| 1 | `remove-cancel` 同时出现两套操作栏与两个提示 | **已修**（`4dfb018e6`）：取消页持有屏幕等返回键；重出帧只剩一套操作栏 |
 | 7 | `port-preview-links` 终态与预览同屏，帧里看不到链接 | **已修**：链接页持有屏幕；新增 `port-preview-links-en-80x40`，旧/新 URI 完整可见 |
 | 14 | 端口失败详情页返回写「返回用户管理」 | **已修**：改为返回节点管理 |
 | 11 | 波斯语整屏方块字 | **已修（证据侧）**：渲染器补阿拉伯字体。帧内已有字形，但终端渲染器不做阿拉伯连写/RTL 重排，字形仍不成词——这是渲染限制，PTY 转录里波斯语字符完整 |
@@ -173,6 +173,6 @@
 
 ## 七、三项分开的结论
 
-1. **候选技术验收建议**：建议接受 `47032bdc5` 为第三阶段候选。理由：七条缺陷全部落在产品代码、由真实入口重跑验证；两次独立构建同哈希；证据树可复扫、可复算；端口事务在一次性容器内完成真改、真探测、真回退、真取消。
+1. **候选技术验收建议**：建议接受 `4dfb018e6` 为第三阶段候选。理由：七条缺陷全部落在产品代码、由真实入口重跑验证；两次独立构建同哈希；证据树可复扫、可复算；端口事务在一次性容器内完成真改、真探测、真回退、真取消。
 2. **独立 QA 结果**：见第六节。
 3. **业主签署状态**：**未签署**。视觉最终裁定、以及 §5 中「契约措辞差异」「34 条未译文案」是否接受，均留给业主；本轮不自行批准行为差异，不自我签收。

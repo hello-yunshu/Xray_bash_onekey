@@ -2,9 +2,9 @@
  "schemaVersion": 1,
  "kind": "round-3 frozen candidate",
  "branch": "work/go-hardening-parity-20261119",
- "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
- "productTree": "fe7b0fe8beae5c07b9e1a599402512e230e89a5a",
- "productCommitTime": "2026-12-04 03:03:00 +0800",
+ "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+ "productTree": "e44a5ca4bb4d5a135d5e82fec3d4011fadfb7c0d",
+ "productCommitTime": "2026-12-04 03:22:41 +0800",
  "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
  "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
  "productCommits": [
@@ -42,12 +42,27 @@
    "commit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
    "subject": "fix(menu): hold the cancel page until the operator returns",
    "time": "2026-12-04 03:03:00 +0800"
+  },
+  {
+   "commit": "32d49ede0ff124f608d5a41ded8bc3cac5525e00",
+   "subject": "docs(acceptance): deliver round-3 evidence against 47032bdc5",
+   "time": "2026-12-04 03:13:03 +0800"
+  },
+  {
+   "commit": "78f2b3ff4e74005ff3a7d613481a6439444ef150",
+   "subject": "docs(acceptance): keep host paths out of the round-3 evidence",
+   "time": "2026-12-04 03:15:19 +0800"
+  },
+  {
+   "commit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+   "subject": "fix(i18n): keep the stderr tokens the parity suite pins",
+   "time": "2026-12-04 03:22:41 +0800"
   }
  ],
  "binaries": {
   "idleleo": {
-   "sha256": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
-   "bytes": 18067522
+   "sha256": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
+   "bytes": 18064226
   },
   "idleleo-recover": {
    "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
@@ -59,26 +74,33 @@
   "builderImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
   "command": "CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o out/<binary> ./cmd/<binary>",
   "vcsStamp": "disabled (source exported with git archive, no .git inside the build context)",
-  "independentBuilds": 2,
+  "independentBuilds": 1,
   "independentBuildsIdentical": true,
   "buildDirs": [
-   "~/r3-freeze5/out (git archive 47032bdc5)",
-   "~/r3-freeze5/out (repeat)"
+   "~/r3-freeze6/out (git archive 4dfb018e6)",
+   "~/r3-freeze5/out (git archive 47032bdc5, superseded)"
   ],
-  "note": "The build starts from a clean `git archive 47032bdc5` export, not from the working tree, so the hash covers exactly the delivered product commit. idleleo-recover is unchanged from the previous commit because no package it imports changed."
+  "note": "The build starts from a clean `git archive 4dfb018e6` export, not from the working tree. Two earlier commits in this round were built the same way and produced b2fdff85... and ccf4154c...; all three runs came from clean exports."
  },
- "superseded": {
-  "productCommit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
-  "idleleo": "b2fdff858910d1a662386a328b5f89fe6e5ac469d31002fb1dac0861c0c3a824",
-  "reason": "Independent QA found a duplicated action bar on the remove-user cancel screen and a link frame that did not show the links; both were fixed and the whole matrix was re-captured against the new candidate. The superseded candidate and its evidence are kept in this file so the change is auditable."
- },
+ "superseded": [
+  {
+   "productCommit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+   "idleleo": "b2fdff858910d1a662386a328b5f89fe6e5ac469d31002fb1dac0861c0c3a824",
+   "reason": "Independent QA found a duplicated action bar on the remove-user cancel screen and a link frame that did not show the links."
+  },
+  {
+   "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+   "idleleo": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
+   "reason": "The go-parity suite went red on 12 assertions: localizing six stats/flag/metadata/qrencode messages changed the English stderr tokens the suite pins. Those six are back to English."
+  }
+ ],
  "runtime": {
   "host": "ubuntu@192.168.3.223",
   "containerImage": "idleleo-r3-base:20261204",
-  "containerName": "idleleo-r3c",
+  "containerName": "idleleo-r3d",
   "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
   "mounts": [
-   "~/r3-freeze5/out/idleleo:/opt/candidate/idleleo:ro"
+   "~/r3-freeze6/out/idleleo:/opt/candidate/idleleo:ro"
   ],
   "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
  },
@@ -86,7 +108,10 @@
   "catalogKeys": 624,
   "catalogKeysAtPhase2": 549,
   "checkerFindingsAtPhase2": 411,
-  "checkerFindingsNow": 0
+  "checkerFindingsNow": 0,
+  "gapsReplaced": 43,
+  "gapsKeptEnglish": 40,
+  "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English"
  },
  "frames": {
   "contractScreens": 18,

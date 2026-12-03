@@ -2,13 +2,13 @@
 
 判定口径：**PASS** = 有本轮候选产生的可复算证据；**FAIL** = 实测未达要求；**OPEN** = 环境不可构造或 UI 不可触发，已留下实际产物但不算已验证；**BLOCKED** = 缺凭据/依赖；**复用** = 按影响分析沿用第二轮证据，并给出新代码边界与复用理由。
 
-候选：`47032bdc5` / `idleleo` `ccf4154c…` / `idleleo-recover` `60a5accf…`。证据根：`evidence/business/terminal-round3-20261204/`。
+候选：`4dfb018e6` / `idleleo` `0539f315…` / `idleleo-recover` `60a5accf…`。证据根：`evidence/business/terminal-round3-20261204/`。
 
 ## A. 接管与基线（§1）
 
 | # | 要求 | 判定 | 证据 | 说明 |
 | --- | --- | --- | --- | --- |
-| A1 | 检查本地与 Ubuntu 工作副本、远端分支、最新提交 | PASS | 本报告 §1；`git log --oneline -6` = `47032bdc5…a1e0838bd` | `origin/work/go-hardening-parity-20261119` 接管时为 `a1e0838bd` |
+| A1 | 检查本地与 Ubuntu 工作副本、远端分支、最新提交 | PASS | 本报告 §1；`git log --oneline -6` = `4dfb018e6…a1e0838bd` | `origin/work/go-hardening-parity-20261119` 接管时为 `a1e0838bd` |
 | A2 | 保护他人未跟踪证据与改动 | PASS | 42 条 `…-20261129/` 未跟踪路径全程未 `add`、未修改 | 本轮所有提交只含本轮文件 |
 | A3 | 从授权分支实际最新提交建独立工作区 | PASS | `~/r3-raw-frames`（裸转录）、`~/r3-freeze3/src`（干净导出） | 两处均独立于工作树 |
 | A4 | 记录相对 `a1e0838bd` 的改动 | PASS | `candidate-round3-20261204.json` 的 `productCommits`（5 条） | 产品 4 条 + manifest 1 条 |
@@ -19,7 +19,7 @@
 | A9 | 复用既有 PTY 驱动/还原工具/fixture | PASS | `harness/r3_capture.py`（driving）、`harness/build_frames.py`（渲染）、复用第二轮 `phase-h/pty/*.pty.log` 作「改前」 | 未新造第二套渲染口径 |
 | A10 | 构建/集成/批量 PTY 渲染只在 `.223` | PASS | `candidate-round3-20261204.json` 的 `runtime.host` | 本地只做轻量复核与渲染 |
 | A11 | 缺失依赖用隔离目录 | PASS | `~/r3-freeze*`、`~/r3-raw-frames` | 不污染仓库与系统路径 |
-| A12 | 入口替换/端口/证书/更新/服务重启只在一次性容器 | PASS | 容器 `idleleo-r3c`，`IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY` | 宿主服务与生产 VPS 未触碰 |
+| A12 | 入口替换/端口/证书/更新/服务重启只在一次性容器 | PASS | 容器 `idleleo-r3d`，`IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY` | 宿主服务与生产 VPS 未触碰 |
 | A13 | `.87` 仅在确有不同架构/终端能力时使用 | PASS | 本轮未使用 `.87` | 容器已覆盖所需能力 |
 
 ## B. 产品缺陷修复（§2）
@@ -44,10 +44,10 @@
 
 | # | 要求 | 判定 | 证据 |
 | --- | --- | --- | --- |
-| C1 | 处理 83 条真实 CLI 文本缺口 | PASS | 49 条改为 catalog 键；34 条保留英文并逐条给理由（32 `raw-diagnostic` + 2 `machine`） |
+| C1 | 处理 83 条真实 CLI 文本缺口 | PASS | 43 条改为 catalog 键；40 条保留英文并逐条给理由（34 条菜单不可达 + 6 条被 go-parity 英文断言） |
 | C2 | 聚焦菜单可达失败路径 | PASS | 34 条残留均为 CLI 参数路径（`cert clear --yes` at `menu.go:968`；菜单只调 `xray logs show`） |
 | C3 | 六语一致 | PASS | 624 键 × 6 语言，动词/占位符校验 0 不一致 |
-| C4 | 保留机器输出/JSON 字段/错误码/退出码/stdout-stderr 契约 | PASS | 只替换人类可读文案；`go vet` 格式串问题通过 `fmt.Fprint(w, i18n.T(...))` 消除 |
+| C4 | 保留机器输出/JSON 字段/错误码/退出码/stdout-stderr 契约 | PASS | 首次推送被 go-parity 打红 12 条（6 条 stderr 文案被本地化），已还原英文（`4dfb018e6`）；`go vet` 格式串问题通过 `fmt.Fprint(w, i18n.T(...))` 消除 |
 | C5 | 复核剩余分桶与 3 条动态键抱怨 | PASS | 263 `machine-key-value`、33 `format-only-template`、29 `usage-error`、3 `dynamic-key-false-positive` 全部有处置 |
 | C6 | 静态门禁归零 | PASS | `python3 i18n/tools/check_go_user_messages.py` → `Go user-message source scan passed` |
 | C7 | 增量翻译工作流可按当前 YAML/凭据名跑通 | BLOCKED | 缺 `LIBRETRANSLATE_URL`/`LIBRETRANSLATE_API_KEY`；未伪造译文 |
@@ -80,7 +80,7 @@
 
 | # | 要求 | 判定 | 证据 |
 | --- | --- | --- | --- |
-| E1 | 真 Docker + Bash 基线 + Go 候选 + Xray + Nginx + 客户端 | PASS | 容器 `idleleo-r3c`；`business/` 七份产物 |
+| E1 | 真 Docker + Bash 基线 + Go 候选 + Xray + Nginx + 客户端 | PASS | 容器 `idleleo-r3d`；`business/` 七份产物 |
 | E2 | 端口事务端到端 | PASS | 443→8443 真改（`*:8443 LISTEN`、`xray active`、sha `5a969a77…`）；回退 443（`realityProbe: ok`、sha `a57f529d…`） |
 | E3 | 受影响确认/结果路径 | PASS | 端口结果、添加用户结果、移除取消、续期取消四帧 |
 | E4 | 证书菜单改动影响的续期入口 | PASS | `cert-renew-confirm-zh`、`cert-renew-cancel-zh` |
@@ -101,12 +101,12 @@
 
 | # | 要求 | 判定 | 证据 |
 | --- | --- | --- | --- |
-| G1 | 从精确产品提交的干净检出构建两个二进制 | PASS | `git archive 47032bdc5` → `~/r3-freeze3/src` |
+| G1 | 从精确产品提交的干净检出构建两个二进制 | PASS | `git archive 4dfb018e6` → `~/r3-freeze6/src` |
 | G2 | 记录源码 SHA / 二进制 SHA-256 / Go 版本 / 镜像 digest / 构建命令与参数 / VCS 戳 / 环境 | PASS | `candidate-round3-20261204.json` |
 | G3 | 产品提交与后续证据提交分离 | PASS | 产品 5 提交；证据单独入库 |
 | G4 | 所有截图/探针/日志可追溯到该候选 | PASS | `frame-manifest.json` 与 `candidate` 段绑定；容器挂载只读候选 |
 | G5 | 保留失败/重跑记录 | PASS | `result-error-*`（保留端口被拒）、`redacted/` 内 47 条含重跑转录 |
-| G6 | 脱敏后产出 SHA-256 索引并复扫 | PASS | `evidence-index-round3-20261204.json`：109 文件，复扫 0 命中 |
+| G6 | 脱敏后产出 SHA-256 索引并复扫 | PASS | `evidence-index-round3-20261204.json`：107 文件，复扫 0 命中 |
 | G7 | 重跑受影响门禁 | PASS | `check_go_user_messages.py` 0 findings；`check_go_i18n_workflow.py` 通过；`go build`/`go vet` 在 `.223` 通过 |
 | G8 | 记录最终推送 SHA 的全部相关 workflow 链接/事件/结论 | PASS | 见 `handoff-round3-20261204.md` 的 CI 段 |
 | G9 | 中文主入口串联全部交付物 | PASS | `README-round3-20261204.md` |
@@ -121,4 +121,4 @@
 - 视觉断言：36 帧 × 8 维度 = 288 项观察，其中 6 张改前/改后对照
 - fixture：47 条 PTY 转录（36 有契约屏 + 11 过程帧）
 - 契约屏：18（15 PASS / 3 OPEN）
-- 复扫：109 文件、59 文本文件、6 类凭据规则、0 命中
+- 复扫：107 文件、59 文本文件、6 类凭据规则、0 命中

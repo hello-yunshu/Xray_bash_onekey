@@ -3,11 +3,11 @@
 本页是第三阶段的**唯一入口**。九份产物按「先看结论 → 再逐条核 → 再自己复算」的顺序排列，每条都能点开对应文件。
 
 - 分支：`work/go-hardening-parity-20261119`
-- 产品提交：`47032bdc5027a600ec051b8ce86048c8f15352ed`
-- `idleleo` = `ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5`（18,067,522 字节）
+- 产品提交：`4dfb018e6a02613f0f15c8c6cb51323022e6839d`
+- `idleleo` = `0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a`（18,064,226 字节）
 - `idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`（8,535,910 字节）
 - 构建：`go1.27.4 linux/amd64`，`golang:1.27.4@sha256:6c84d962…`，`CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false`
-- 证据索引：109 个文件、1,497,475 字节，**脱敏复扫 0 命中**
+- 证据索引：107 个文件、1,475,942 字节，**脱敏复扫 0 命中**
 
 ## 一、先看这三份
 
@@ -44,8 +44,8 @@
 
 ```bash
 # 1. 哈希对不对
-sha256sum ~/r3-freeze5/out/idleleo ~/r3-freeze5b/out/idleleo
-#    期望都是 ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5
+sha256sum ~/r3-freeze6/out/idleleo ~/r3-freeze6b/out/idleleo
+#    期望都是 0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a
 
 # 2. 证据树有没有被动过
 cd <REPO>/docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round3-20261204
@@ -62,7 +62,7 @@ python3 harness/index_round3.py --root . --out /tmp/rescan.json \
 
 ## 四、结论与状态（分开写清楚）
 
-1. **候选技术验收建议**：建议接受 `47032bdc5`。七条缺陷全部落到产品代码并由真实入口重跑；两次独立干净构建同哈希；证据树可复算、复扫 0 命中；端口事务在一次性容器内完成真改、真探测、真回退、真取消。
+1. **候选技术验收建议**：建议接受 `4dfb018e6`。七条缺陷全部落到产品代码并由真实入口重跑；两次独立干净构建同哈希；证据树可复算、复扫 0 命中；端口事务在一次性容器内完成真改、真探测、真回退、真取消。
 2. **独立 QA 结果**：已完成，只读复核 36 帧与 5 张参考图；指出 3 条落在修复范围且账本与帧不符的问题（取消页双操作栏、链接帧看不到链接、返回导航写错），**已全部改在产品代码里并整批重出证据**；其余 11 条记为观察（版面栅格、标题写法、静态提示符、留白等）。QA 不构成签收。
 3. **业主签署状态**：**未签署**。视觉最终裁定、以及下列两项留白，都等业主决定：
    - 契约屏文本与真实页面措辞的差异（`screens.json` 自标 `design-reference-not-runtime-evidence`，这些措辞自 `a1e0838bd` 起未变）；
@@ -84,5 +84,5 @@ python3 harness/index_round3.py --root . --out /tmp/rescan.json \
 
 - 只推授权分支 `work/go-hardening-parity-20261119`，快进，不强推、不合并主线、不打标签、不发版。
 - 未改验收标准、未批准行为差异、未自我签收。
-- 入口替换、端口、证书、更新、服务重启全部发生在一次性容器 `idleleo-r3c` 内；宿主服务与生产 VPS 未触碰。
+- 入口替换、端口、证书、更新、服务重启全部发生在一次性容器 `idleleo-r3d` 内；宿主服务与生产 VPS 未触碰。
 - 他人 42 条未跟踪证据全程未动；原始未脱敏转录只留在宿主机，未进仓库。

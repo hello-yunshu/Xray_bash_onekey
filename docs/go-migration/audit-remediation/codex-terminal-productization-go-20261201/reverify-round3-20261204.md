@@ -5,7 +5,7 @@
 约定：
 - `REPO` = 仓库路径（本机或独立克隆），`EV` = 证据目录
 - `EV="$REPO/docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round3-20261204"`
-- 期望值（两处独立来源一致）：`idleleo` = `ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5`，`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`
+- 期望值（两处独立来源一致）：`idleleo` = `0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a`，`idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`
 
 ## 1. 校验已冻结二进制
 
@@ -24,9 +24,9 @@ sha256sum ~/r3-freeze/out/idleleo ~/r3-freeze/out/idleleo-recover \
 cd ~/r3-verify
 rm -rf src out && mkdir -p src out
 # 方式 A：从仓库取精确提交
-git -C "$REPO" archive 47032bdc5027a600ec051b8ce86048c8f15352ed | tar -x -C src
+git -C "$REPO" archive 4dfb018e6a02613f0f15c8c6cb51323022e6839d | tar -x -C src
 # 方式 B：从 GitHub 取同一提交
-# curl -L https://github.com/hello-yunshu/Xray_bash_onekey/archive/47032bdc5027a600ec051b8ce86048c8f15352ed.tar.gz | tar -xz --strip-components=1 -C src
+# curl -L https://github.com/hello-yunshu/Xray_bash_onekey/archive/4dfb018e6a02613f0f15c8c6cb51323022e6839d.tar.gz | tar -xz --strip-components=1 -C src
 
 docker run --rm \
   -v "$PWD/src:/src:ro" -v "$PWD/out:/out" -w /src \
