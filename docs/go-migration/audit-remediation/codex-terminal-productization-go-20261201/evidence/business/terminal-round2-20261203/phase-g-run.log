@@ -1,0 +1,69 @@
+host: candidate=/home/ubuntu/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: pebble=ghcr.io/letsencrypt/pebble:latest challenge-validation=real
+host: systemd=running
+Pebble 2026/12/03 16:03:32 Management interface listening on: 0.0.0.0:15000
+Pebble 2026/12/03 16:03:32 Root CA certificate available at: https://0.0.0.0:15000/roots/0
+Pebble 2026/12/03 16:03:32 Listening on: 0.0.0.0:14000
+Pebble 2026/12/03 16:03:32 ACME directory available at: https://0.0.0.0:14000/dir
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: install a node so a certificate has an owner ===
+pty: CAPTURED install-node bytes=3032
+PASS manager metadata written
+PASS xray active
+probe: http=301 bytes=167
+PASS baseline: client carries traffic
+=== step 1: HTTP-01 webroot and CA trust ===
+PASS the HTTP-01 webroot answers
+PASS the isolated CA publishes its root
+PASS the CA root is a usable certificate
+=== step 2: an ageing certificate is on disk ===
+old cert: sha=1740B4C8BD30C0FB serial=13DE20E2836B4F53D422CEF373BBC37009207C66 issuer=CN = node.local notAfter=Dec 23 16:04:38 2026 GMT
+old cert: xray restarts=0 started=Thu 2026-12-03 16:03:35 UTC
+PASS the scheduler is configured for a native ACME renewal
+PASS the renewal job is enabled
+PASS the ACME directory is the isolated CA
+=== step 3: a dry run reports due and is not a renewal ===
+dry run: cert renew (dry-run): domain=node.local state=due
+PASS the dry run reports the certificate as due
+PASS the dry run left the certificate untouched
+pty: CAPTURED cert-due-page bytes=3541
+=== step 4: renewal from the menu ===
+pty: CAPTURED cert-renew bytes=4747
+new cert: sha=5134C6787AEB5CD0 serial=0D40960A84064DA8 issuer=CN = Pebble Intermediate CA 394bdf notAfter=Mar  3 16:04:50 2027 GMT
+new cert: xray restarts=0 started=Thu 2026-12-03 16:04:51 UTC
+PASS the certificate fingerprint changed
+PASS the certificate serial changed
+PASS the new certificate was issued by the isolated CA
+PASS the new certificate is not self-signed any more
+PASS the new certificate is valid for about 90 days
+PASS the issuer changed from the local self-signed CN
+PASS the managed certificate marker records ownership
+PASS xray was restarted by the renewal
+PASS xray is active after the renewal
+probe: http=301 bytes=167
+PASS client still carries traffic after the renewal
+=== step 5: the renewed pair really serves TLS ===
+PASS the renewed pair completes a verified TLS handshake
+served fingerprint: 5134C6787AEB5CD0 expected: 5134C6787AEB5CD0
+PASS the served certificate is the renewed one
+PASS the handshake verified against the isolated CA root
+=== step 6: renewal when it is not due must not renew ===
+pty: CAPTURED cert-not-due bytes=3757
+PASS an unnecessary renewal left the certificate alone
+PASS an unnecessary renewal did not restart xray
+PASS xray is still active
+=== step 7: an unreachable CA must be reported, not hidden ===
+PASS the renewal window is reached again
+pty: CAPTURED cert-renew-failed bytes=3939
+PASS the failed renewal kept the previous certificate
+PASS the failed renewal kept the previous serial
+PASS xray is still active after the failed renewal
+PASS the failure was recorded as an alert
+PASS the ACME directory is restored
+PASS=33 FAIL=0
+host: inside rc=0
+render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-due-page.png
+render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-not-due.png
+render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew-failed.png
+render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/cert-renew.png
+render: rendered /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.pty.log -> /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.render.txt , /home/ubuntu/xray-go-work/evidence/round2/phase-g/pty/install-node.png

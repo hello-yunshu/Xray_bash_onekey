@@ -1,0 +1,107 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: active        │ Reality + raw                             [0m
+[48;5;238;37m  Nginx: Not applicable │ Users: 1  ·  Certificate: not applicable  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m6
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[1;36mMenu › Maintenance and updates › Migration & repair[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Legacy migration steps…
+[36m2[0m  Preview directory and permission repair
+[36m3[0m  Inspect legacy Bash install (read-only)
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mMigration & repair / Legacy migration[0m
+
+[48;5;238;37m  Migration state: COMMITTED  [0m
+[2m1  Check and stage the migration…  [Not applicable][0m
+[2m2  Validate the staged candidate  [Not applicable][0m
+[2m3  Activate the migration…  [Not applicable][0m
+[36m4[0m  Roll back to the legacy entry…
+[36m5[0m  View migration state
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+
+[48;5;236;1;97m  Choose an action  [0m
+4
+[2J[H[1;36mRoll back to the legacy entry…[0m
+
+[48;5;238;97m  Deactivates the Go manager, restores the legacy entry and restarts services with the previous  [0m
+[48;5;238;97m  runtime.                                                                                       [0m
+[48;5;58;93m  Default is cancel. Choose 1 to continue.                                                       [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Continue
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  Confirm action › [0m1
+[2J[H[1;36mRoll back to the legacy entry…[0m
+
+[48;5;22;92m  Migration rolled back                                                         [0m
+[48;5;238;37m  State: ROLLED_BACK                                                            [0m
+[48;5;238;37m  Entry: /usr/bin/idleleo                                                       [0m
+[48;5;238;37m  Export: /var/lib/idleleo/bridge/rollback-export.json                          [0m
+[48;5;238;37m  Metadata archive: /var/lib/idleleo/bridge/snapshot/metadata.deactivated.json  [0m
+[48;5;58;93m  ! Client connection was not verified.                                         [0m
+
+[48;5;235;37m  0  Return to migration  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates › Migration & repair[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Legacy migration steps…
+[36m2[0m  Preview directory and permission repair
+[36m3[0m  Inspect legacy Bash install (read-only)
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[2m5  Uninstall  [x][0m
+
+[2m[x] Not applicable[0m
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo / Legacy install[0m
+
+[48;5;58;93m  ! Detected a Bash-managed installation                                    [0m
+[48;5;238;37m  Existing services are not modified. Migration checks and backs up first.  [0m
+[48;5;238;37m  Bash 3.3.6                                                                [0m
+
+[2m────────────────────────────────────────────────────────────────────────[0m
+[36mM[0m  Review migration plan
+[36mB[0m  Create pre-migration backup
+[36mD[0m  Check existing services
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

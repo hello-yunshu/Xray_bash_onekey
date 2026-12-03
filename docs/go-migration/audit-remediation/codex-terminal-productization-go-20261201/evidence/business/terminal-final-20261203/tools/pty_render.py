@@ -12,6 +12,7 @@ Usage:
 """
 import argparse
 import os
+import re
 import sys
 
 import pyte
@@ -30,13 +31,20 @@ PALETTE = {
 }
 
 
-def fg_of(screen, x, y, default):
-    char = screen.buffer[y][x]
-    if char.fg in PALETTE:
-        return PALETTE[char.fg][0]
-    if char.fg and char.fg.startswith("#"):
-        return char.fg
+def cell_color(value, default):
+    if value == "default":
+        return default
+    if value in PALETTE:
+        return PALETTE[value][0]
+    if value and re.fullmatch(r"#?[0-9a-fA-F]{6}", value):
+        return "#" + value.lstrip("#")
     return default
+
+
+def cell_colors(cell):
+    fg = cell_color(cell.fg, PALETTE["default"][0])
+    bg = cell_color(cell.bg, PALETTE["default"][1])
+    return (bg, fg) if cell.reverse else (fg, bg)
 
 
 def main():
@@ -85,11 +93,16 @@ def main():
     draw = ImageDraw.Draw(img)
     for y in range(args.rows):
         for x in range(args.cols):
-            char = screen.buffer[y][x].data
-            if not char or char == " ":
+            _, bg = cell_colors(screen.buffer[y][x])
+            left, top = pad + x * cw, pad + y * ch
+            draw.rectangle((left, top, left + cw - 1, top + ch - 1), fill=bg)
+    for y in range(args.rows):
+        for x in range(args.cols):
+            cell = screen.buffer[y][x]
+            if not cell.data or cell.data == " ":
                 continue
-            draw.text((pad + x * cw, pad + y * ch), char, font=font,
-                      fill=fg_of(screen, x, y, PALETTE["default"][0]))
+            fg, _ = cell_colors(cell)
+            draw.text((pad + x * cw, pad + y * ch), cell.data, font=font, fill=fg)
     png_path = os.path.join(args.outdir, base + ".png")
     img.save(png_path)
 

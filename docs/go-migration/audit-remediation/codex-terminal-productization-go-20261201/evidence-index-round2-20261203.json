@@ -1,0 +1,1946 @@
+{
+  "schemaVersion": 1,
+  "runId": "terminal-round2-20261203",
+  "fileCount": 381,
+  "totalBytes": 3137681,
+  "redactedFiles": [
+    {
+      "path": "phase-a-run.log",
+      "bytes": 4985
+    },
+    {
+      "path": "phase-ef/logs/share.json",
+      "bytes": 563
+    },
+    {
+      "path": "phase-h/logs/share.json",
+      "bytes": 565
+    },
+    {
+      "path": "phase-a/logs/inside.log",
+      "bytes": 2729
+    },
+    {
+      "path": "phase-g/logs/share.json",
+      "bytes": 563
+    },
+    {
+      "path": "phase-bcd/logs/share-default-user.json",
+      "bytes": 572
+    },
+    {
+      "path": "phase-bcd/logs/share-e2e-bob.json",
+      "bytes": 517
+    }
+  ],
+  "redactionViolations": [],
+  "files": [
+    {
+      "path": "build_index.py",
+      "bytes": 4755,
+      "sha256": "4c7e1706aae1780321cedb54ea83263f980939c1e094c483a218b7922b6d73ca"
+    },
+    {
+      "path": "gap_classify.py",
+      "bytes": 7292,
+      "sha256": "1ae0e84951a251f030d6697c16eec0085204a62195670ae8e4060321f2a582d1"
+    },
+    {
+      "path": "go_gates_inside.sh",
+      "bytes": 1093,
+      "sha256": "3dd80668ef5b543fc0b63e4453238a4170d8133104491cdf94aa3aacf6c72c06"
+    },
+    {
+      "path": "phase-a-run.log",
+      "bytes": 4985,
+      "sha256": "147757f3e807a7c594f7476a646e0a2f3b246972e3ba91e127a6129eeb04022b"
+    },
+    {
+      "path": "phase-bcd-run.log",
+      "bytes": 7251,
+      "sha256": "47b1c1b7f41c148a4b6bcb73a9173228b7066afe607dacb106a99f684194e125"
+    },
+    {
+      "path": "phase-ef-run.log",
+      "bytes": 4675,
+      "sha256": "1014c0ba0efd6e9dc87c54de30b268be5dcbc66c98160c752dc0fdde1a9d5920"
+    },
+    {
+      "path": "phase-g-run.log",
+      "bytes": 4537,
+      "sha256": "974acc095f03fe9c3e1d814409820c9117b183777e9f4a75a4948daf0fd1863f"
+    },
+    {
+      "path": "phase-h-run.log",
+      "bytes": 12899,
+      "sha256": "71513bd9047dd1c1d36de861a56493e87db1a7eb0f61cf4d2ff5d7310bed86c5"
+    },
+    {
+      "path": "phase_a_inside.sh",
+      "bytes": 13271,
+      "sha256": "9b95609eb4755a6948354972f063b8b2ed0ee3225b3dcf59b569fb1c32d584d5"
+    },
+    {
+      "path": "phase_bcd_inside.sh",
+      "bytes": 11231,
+      "sha256": "168c2001c83de06569aa1839e1aaca259ae1b45ec8e3da85e770bde99feee536"
+    },
+    {
+      "path": "phase_ef_inside.sh",
+      "bytes": 9994,
+      "sha256": "675c9e570d33968772f585a1f42c18fdc99cfd30c661de948966583a6e299b81"
+    },
+    {
+      "path": "phase_g_inside.sh",
+      "bytes": 13349,
+      "sha256": "88766cb1d4f291ec170ca28f05665177567bafc5f71368c3b8684468e4bd61d2"
+    },
+    {
+      "path": "phase_h_inside.sh",
+      "bytes": 9279,
+      "sha256": "61b01874d7941abea85b25847832a69d0366aacbbea0b2d576555aaf21095687"
+    },
+    {
+      "path": "png_cell_check.py",
+      "bytes": 4220,
+      "sha256": "69387b01232892e57a385b94b61aeacd2e8075050f66db89e00ce065903a148e"
+    },
+    {
+      "path": "pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "pty_render.py",
+      "bytes": 5031,
+      "sha256": "cb05fad6eb9e92bae7bb091e6dce40de83d3d66a1f8fda8dcd517524150e16f9"
+    },
+    {
+      "path": "rtl_render.py",
+      "bytes": 2575,
+      "sha256": "42dfcc523f5e5a053d42cd1aaf2f0c04c536faea0929da9fec176946a9688531"
+    },
+    {
+      "path": "run_phase_a.sh",
+      "bytes": 2374,
+      "sha256": "eabd326c9825777a8dde0691376d932da48fd131b5e13bb94f98a442629ef06d"
+    },
+    {
+      "path": "run_phase_bcd.sh",
+      "bytes": 2396,
+      "sha256": "37ac641d1243ac5e4d76af2d60490f78ffa46ef7d7f3386a5771fe7dd7391097"
+    },
+    {
+      "path": "run_phase_ef.sh",
+      "bytes": 2390,
+      "sha256": "8e772c9648021892b593014de6327ffa1401d4b3375b953650ca001435b479bb"
+    },
+    {
+      "path": "run_phase_g.sh",
+      "bytes": 4098,
+      "sha256": "bdbbf32cc95d3aefe775e6927f441c4fb6909f85767bb7200f4c5f66c8b005e6"
+    },
+    {
+      "path": "run_phase_h.sh",
+      "bytes": 2579,
+      "sha256": "eae9a438c3ae763081948dd2711b84e8461acd01a88fb10369449c7428e15569"
+    },
+    {
+      "path": "gates/go-gates.log",
+      "bytes": 3081,
+      "sha256": "cc71bfed660ce2b505c6ebbdf86bb47a04ee70d246fb61ab6051227ea355f39d"
+    },
+    {
+      "path": "phase-ef/phase_ef_inside.sh",
+      "bytes": 9994,
+      "sha256": "675c9e570d33968772f585a1f42c18fdc99cfd30c661de948966583a6e299b81"
+    },
+    {
+      "path": "phase-ef/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-ef/summary.json",
+      "bytes": 403,
+      "sha256": "7321c6368d327ffddd8951093e42cb95ac050804e87f1856de2a417a7da8aa80"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.png",
+      "bytes": 19081,
+      "sha256": "f8d1be7907015f04cbf70b0d269867e134fa195a3bdc097eb8f7fab0bcd90a60"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.pty.log",
+      "bytes": 3704,
+      "sha256": "d8c1d1c595e90872ba20e6f693deff00d2f1e7de916cb5b53723dddfec5a140d"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.render.txt",
+      "bytes": 357,
+      "sha256": "3ecc0fbe743ad4e47cb6e3eac769cabdbef6f6eb5428728a5fd633e98e1cb38c"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.screen.log",
+      "bytes": 3704,
+      "sha256": "d8c1d1c595e90872ba20e6f693deff00d2f1e7de916cb5b53723dddfec5a140d"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.png",
+      "bytes": 19081,
+      "sha256": "f8d1be7907015f04cbf70b0d269867e134fa195a3bdc097eb8f7fab0bcd90a60"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.pty.log",
+      "bytes": 3481,
+      "sha256": "0cd38625c196444b929c0dcd51227b5b22ff69b3c9096bff6b21eb5ff90077d8"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.render.txt",
+      "bytes": 357,
+      "sha256": "3ecc0fbe743ad4e47cb6e3eac769cabdbef6f6eb5428728a5fd633e98e1cb38c"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.screen.log",
+      "bytes": 3481,
+      "sha256": "0cd38625c196444b929c0dcd51227b5b22ff69b3c9096bff6b21eb5ff90077d8"
+    },
+    {
+      "path": "phase-ef/pty/component-page.png",
+      "bytes": 21474,
+      "sha256": "7826975c82d509eeb7f1bf1bef0f0caeebe984c4f5c5d852e08256b74d0ed2e8"
+    },
+    {
+      "path": "phase-ef/pty/component-page.pty.log",
+      "bytes": 2013,
+      "sha256": "deee792b2a5ff16cabda420c9dc61706c583c67097c956107a8ad402e8d1034a"
+    },
+    {
+      "path": "phase-ef/pty/component-page.render.txt",
+      "bytes": 437,
+      "sha256": "1891deb8fbb2127d29da08b41f9a511622572e2887384aa82ada8781f60fa8b7"
+    },
+    {
+      "path": "phase-ef/pty/component-page.screen.log",
+      "bytes": 2013,
+      "sha256": "deee792b2a5ff16cabda420c9dc61706c583c67097c956107a8ad402e8d1034a"
+    },
+    {
+      "path": "phase-ef/pty/component-update.png",
+      "bytes": 19081,
+      "sha256": "f8d1be7907015f04cbf70b0d269867e134fa195a3bdc097eb8f7fab0bcd90a60"
+    },
+    {
+      "path": "phase-ef/pty/component-update.pty.log",
+      "bytes": 5268,
+      "sha256": "667d8c78b43ff9742754ce6efe6e939b06a8b627be7f0d542434ccc3baee2c2a"
+    },
+    {
+      "path": "phase-ef/pty/component-update.render.txt",
+      "bytes": 357,
+      "sha256": "3ecc0fbe743ad4e47cb6e3eac769cabdbef6f6eb5428728a5fd633e98e1cb38c"
+    },
+    {
+      "path": "phase-ef/pty/component-update.screen.log",
+      "bytes": 5268,
+      "sha256": "667d8c78b43ff9742754ce6efe6e939b06a8b627be7f0d542434ccc3baee2c2a"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.png",
+      "bytes": 19081,
+      "sha256": "f8d1be7907015f04cbf70b0d269867e134fa195a3bdc097eb8f7fab0bcd90a60"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.pty.log",
+      "bytes": 4492,
+      "sha256": "38db65f70a4d096567d34500ad77c307e9549d507f0cfcb55c09f23510a8ba32"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.render.txt",
+      "bytes": 357,
+      "sha256": "3ecc0fbe743ad4e47cb6e3eac769cabdbef6f6eb5428728a5fd633e98e1cb38c"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.screen.log",
+      "bytes": 4492,
+      "sha256": "38db65f70a4d096567d34500ad77c307e9549d507f0cfcb55c09f23510a8ba32"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.png",
+      "bytes": 21474,
+      "sha256": "7826975c82d509eeb7f1bf1bef0f0caeebe984c4f5c5d852e08256b74d0ed2e8"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.pty.log",
+      "bytes": 2013,
+      "sha256": "deee792b2a5ff16cabda420c9dc61706c583c67097c956107a8ad402e8d1034a"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.render.txt",
+      "bytes": 437,
+      "sha256": "1891deb8fbb2127d29da08b41f9a511622572e2887384aa82ada8781f60fa8b7"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.screen.log",
+      "bytes": 2013,
+      "sha256": "deee792b2a5ff16cabda420c9dc61706c583c67097c956107a8ad402e8d1034a"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.png",
+      "bytes": 19081,
+      "sha256": "f8d1be7907015f04cbf70b0d269867e134fa195a3bdc097eb8f7fab0bcd90a60"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.pty.log",
+      "bytes": 4199,
+      "sha256": "7aadbcf6a886b8db5dc523e5c3c3cc1a52b7f7e853a23b74f1b69394b11a6a4b"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.render.txt",
+      "bytes": 357,
+      "sha256": "3ecc0fbe743ad4e47cb6e3eac769cabdbef6f6eb5428728a5fd633e98e1cb38c"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.screen.log",
+      "bytes": 4199,
+      "sha256": "7aadbcf6a886b8db5dc523e5c3c3cc1a52b7f7e853a23b74f1b69394b11a6a4b"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.png",
+      "bytes": 25244,
+      "sha256": "ba0a09c754d19af0faa9237132fb93de7e361e2201795be5ae9766bbc8e731ff"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.pty.log",
+      "bytes": 3032,
+      "sha256": "99f2d547a3199a20944aed0490d315b0e7e1ee4fff88a2b22617e24f5fe8eb95"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.render.txt",
+      "bytes": 350,
+      "sha256": "eee7eeff07cd317ad86539efeb9df21f86d208b7be198aea0d43b196214f1e15"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.screen.log",
+      "bytes": 3032,
+      "sha256": "99f2d547a3199a20944aed0490d315b0e7e1ee4fff88a2b22617e24f5fe8eb95"
+    },
+    {
+      "path": "phase-ef/logs/client-before.log",
+      "bytes": 513,
+      "sha256": "be8a20c55694b99ee7b05e1261e837dbd8a4edd9667865e56f30dada08982c0f"
+    },
+    {
+      "path": "phase-ef/logs/inside.log",
+      "bytes": 2128,
+      "sha256": "451099a4578ea8f151734260203363184789690bef24e217785b9f833e8f8660"
+    },
+    {
+      "path": "phase-ef/logs/origin.log",
+      "bytes": 1106,
+      "sha256": "746a58a48ca48ad8c1b19caf387666088022932b994ef2d2c240b05420c83fee"
+    },
+    {
+      "path": "phase-ef/logs/schedule-configure.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "phase-ef/logs/share.json",
+      "bytes": 563,
+      "sha256": "dc79f7de893c4ac4f7791ed10db89bdeb122a3f57c3491f6f9aac1be1a9f8ea7"
+    },
+    {
+      "path": "phase-ef/logs/update-configure.log",
+      "bytes": 93,
+      "sha256": "b4b6af24fdaeb4bd190ddec4b80f9d930a0ad3e0bf5c1cc230dec1dc595c3a37"
+    },
+    {
+      "path": "phase-h/phase_h_inside.sh",
+      "bytes": 9279,
+      "sha256": "61b01874d7941abea85b25847832a69d0366aacbbea0b2d576555aaf21095687"
+    },
+    {
+      "path": "phase-h/png-backgrounds.json",
+      "bytes": 587617,
+      "sha256": "9c9153b681b965e4344f20c7393d90a365fe4f29ed3bd451a52318f19a813cdd"
+    },
+    {
+      "path": "phase-h/png_cell_check.py",
+      "bytes": 4220,
+      "sha256": "69387b01232892e57a385b94b61aeacd2e8075050f66db89e00ce065903a148e"
+    },
+    {
+      "path": "phase-h/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-h/pty_render.py",
+      "bytes": 5031,
+      "sha256": "cb05fad6eb9e92bae7bb091e6dce40de83d3d66a1f8fda8dcd517524150e16f9"
+    },
+    {
+      "path": "phase-h/summary.json",
+      "bytes": 143,
+      "sha256": "7e28b296d197742f9b5288bf73130117644b8d6864ddf07f8007a5c377bb280d"
+    },
+    {
+      "path": "phase-h/pty/add-user-80x24.png",
+      "bytes": 24244,
+      "sha256": "e351323e31e521bc8dd47e6eacd8ab12aa035e0badd5c60f55f3554d3ac32034"
+    },
+    {
+      "path": "phase-h/pty/add-user-80x24.pty.log",
+      "bytes": 2765,
+      "sha256": "87d2a27ef7104a7553341b9f57076af5d10ca83a898dd4ab301ca3522def3e89"
+    },
+    {
+      "path": "phase-h/pty/add-user-80x24.render.txt",
+      "bytes": 603,
+      "sha256": "0d9c5af5d90833c4449be57b6aba9c6746206191c4b17fe6d293f9423efa649a"
+    },
+    {
+      "path": "phase-h/pty/add-user-80x24.screen.log",
+      "bytes": 2765,
+      "sha256": "87d2a27ef7104a7553341b9f57076af5d10ca83a898dd4ab301ca3522def3e89"
+    },
+    {
+      "path": "phase-h/pty/add-user-confirm-80x24.png",
+      "bytes": 21055,
+      "sha256": "f8ca38aef0d10249c813e8df4b69bcd5feb638426b1cf2113d2a8734a5f24623"
+    },
+    {
+      "path": "phase-h/pty/add-user-confirm-80x24.pty.log",
+      "bytes": 3372,
+      "sha256": "d17d02288589d48a0d205a05bd3fa1f6f20bdbf65360fb5f4f6b02e660f84e79"
+    },
+    {
+      "path": "phase-h/pty/add-user-confirm-80x24.render.txt",
+      "bytes": 271,
+      "sha256": "a1034c9cb9d17333f59669e669027588fcb0d9f5cc888a39e0b7bd549cab3e25"
+    },
+    {
+      "path": "phase-h/pty/add-user-confirm-80x24.screen.log",
+      "bytes": 3372,
+      "sha256": "d17d02288589d48a0d205a05bd3fa1f6f20bdbf65360fb5f4f6b02e660f84e79"
+    },
+    {
+      "path": "phase-h/pty/cert-renew-confirm-80x24.png",
+      "bytes": 26042,
+      "sha256": "3bb03a9d8fd2213f6ed14792dbdb60e74a5510689e0667de7e6a3e9b1d92a713"
+    },
+    {
+      "path": "phase-h/pty/cert-renew-confirm-80x24.pty.log",
+      "bytes": 2477,
+      "sha256": "0719ae84f4ed56c41e8d891a6def9f3dea302ba557f9482cae1e552097035535"
+    },
+    {
+      "path": "phase-h/pty/cert-renew-confirm-80x24.render.txt",
+      "bytes": 694,
+      "sha256": "8f8f9fc2ca0c38546446f175468b532c8476a2e3bc51447bd44de1a20b7e944d"
+    },
+    {
+      "path": "phase-h/pty/cert-renew-confirm-80x24.screen.log",
+      "bytes": 2477,
+      "sha256": "0719ae84f4ed56c41e8d891a6def9f3dea302ba557f9482cae1e552097035535"
+    },
+    {
+      "path": "phase-h/pty/cert-status-80x24.png",
+      "bytes": 31986,
+      "sha256": "03d64103516c251da26e1243a245a128904165e104b99291f9314dab05d53cf7"
+    },
+    {
+      "path": "phase-h/pty/cert-status-80x24.pty.log",
+      "bytes": 1802,
+      "sha256": "62983dba2a3bfed5416149538e4d047da6162adbc318c3b810453c560e7bf1f9"
+    },
+    {
+      "path": "phase-h/pty/cert-status-80x24.render.txt",
+      "bytes": 628,
+      "sha256": "17546c8287de9505a56de5518f9a27ecd4223166a62665c4d17d9774b3821ce7"
+    },
+    {
+      "path": "phase-h/pty/cert-status-80x24.screen.log",
+      "bytes": 1802,
+      "sha256": "62983dba2a3bfed5416149538e4d047da6162adbc318c3b810453c560e7bf1f9"
+    },
+    {
+      "path": "phase-h/pty/fa-rtl-reference-home.png",
+      "bytes": 36436,
+      "sha256": "94b396363db2f5510c25b3d3eea878b436349706f20ae9d9fd1906d7d556042b"
+    },
+    {
+      "path": "phase-h/pty/fa-rtl-reference-result.png",
+      "bytes": 15494,
+      "sha256": "a493ec5c3bde174e5463bde9d088bc6ab0c33456beb7cec9d601c9c79bbfbd0a"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-40x24.png",
+      "bytes": 27074,
+      "sha256": "fda7375a10630d3925ce0349eede0aa7360ef8c70e8b51491b90cfec0df63679"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-40x24.pty.log",
+      "bytes": 412,
+      "sha256": "505700de7e283e12792ee340a948036873e46674197d0b7c54636e1cc51d7c4e"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-40x24.render.txt",
+      "bytes": 392,
+      "sha256": "c11798492017deb932f9c073cb8f4be4b8e1ccdc38dd5bdd13575a3c6cb07bb7"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-40x24.screen.log",
+      "bytes": 412,
+      "sha256": "505700de7e283e12792ee340a948036873e46674197d0b7c54636e1cc51d7c4e"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-80x24.png",
+      "bytes": 31716,
+      "sha256": "9204a2e09da92dde785e0f2e54bd6e58618a915c3d346cfcd2ff7bafe0b06a1a"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-80x24.pty.log",
+      "bytes": 560,
+      "sha256": "11f1c54dd4bf5c42565fab841cd8ec05107cb6d017b93fb9d3ba4c05d4ce832e"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-80x24.render.txt",
+      "bytes": 546,
+      "sha256": "2822435d4aeffad3059e765ff8f91896fde60fd4c6b36bafa5928768898841a9"
+    },
+    {
+      "path": "phase-h/pty/home-ascii-80x24.screen.log",
+      "bytes": 560,
+      "sha256": "11f1c54dd4bf5c42565fab841cd8ec05107cb6d017b93fb9d3ba4c05d4ce832e"
+    },
+    {
+      "path": "phase-h/pty/home-fa-80x24.png",
+      "bytes": 31530,
+      "sha256": "83c7619a7c7fc1e50881d0e02843c802684887546f724acbc90389b2c741df8a"
+    },
+    {
+      "path": "phase-h/pty/home-fa-80x24.pty.log",
+      "bytes": 1221,
+      "sha256": "a031cd385b91261d48742bc28e9291d4bc3eba778f12ec0973029f34266ae8f8"
+    },
+    {
+      "path": "phase-h/pty/home-fa-80x24.render.txt",
+      "bytes": 996,
+      "sha256": "0748bbe7604247b4ca866bc887ef47708aec2a231bde2e4f7cea61b1e17c9bb4"
+    },
+    {
+      "path": "phase-h/pty/home-fa-80x24.screen.log",
+      "bytes": 1221,
+      "sha256": "a031cd385b91261d48742bc28e9291d4bc3eba778f12ec0973029f34266ae8f8"
+    },
+    {
+      "path": "phase-h/pty/home-fault-80x24.png",
+      "bytes": 35962,
+      "sha256": "631d3acde6a8409f719ab031d28c7363f67602f155e37f477723f6b4e1ff4fe0"
+    },
+    {
+      "path": "phase-h/pty/home-fault-80x24.pty.log",
+      "bytes": 1306,
+      "sha256": "5080e508be425bf77a6911f59c5cd26a57dbe164dc44256a64303721c3b71345"
+    },
+    {
+      "path": "phase-h/pty/home-fault-80x24.render.txt",
+      "bytes": 1062,
+      "sha256": "562f17c799e55c1ff9b0ff4948faf568cb5d0879a097ec8be095aa1870b0ae1d"
+    },
+    {
+      "path": "phase-h/pty/home-fault-80x24.screen.log",
+      "bytes": 1306,
+      "sha256": "5080e508be425bf77a6911f59c5cd26a57dbe164dc44256a64303721c3b71345"
+    },
+    {
+      "path": "phase-h/pty/home-fr-80x24.png",
+      "bytes": 32359,
+      "sha256": "41459b68863dc8b90d704c2bd4679df45ee9f9adccd45204137a7edbb5d77e65"
+    },
+    {
+      "path": "phase-h/pty/home-fr-80x24.pty.log",
+      "bytes": 1130,
+      "sha256": "43a3596bb79f9f90e0d2b58bc7ade84bf7eeb5645558bf8574ef95eff70a1c10"
+    },
+    {
+      "path": "phase-h/pty/home-fr-80x24.render.txt",
+      "bytes": 911,
+      "sha256": "8e79a6525fea9452840934b56090388bb78549697735e988e3a1ff3580f3de59"
+    },
+    {
+      "path": "phase-h/pty/home-fr-80x24.screen.log",
+      "bytes": 1130,
+      "sha256": "43a3596bb79f9f90e0d2b58bc7ade84bf7eeb5645558bf8574ef95eff70a1c10"
+    },
+    {
+      "path": "phase-h/pty/home-healthy-80x24.png",
+      "bytes": 30990,
+      "sha256": "13c60d04bea18ac547af1dbb6d165925be90fb2f99e2d2b7516dffe23f2ff017"
+    },
+    {
+      "path": "phase-h/pty/home-healthy-80x24.pty.log",
+      "bytes": 1023,
+      "sha256": "ff701800a5eac21143a9cb3bc271af0d64ec2de93830bb468409e3b1a06377e6"
+    },
+    {
+      "path": "phase-h/pty/home-healthy-80x24.render.txt",
+      "bytes": 812,
+      "sha256": "dc0ae1d87941462c8095d37429a522760da7aec2282c1aad5c3545172bc87cf1"
+    },
+    {
+      "path": "phase-h/pty/home-healthy-80x24.screen.log",
+      "bytes": 1023,
+      "sha256": "ff701800a5eac21143a9cb3bc271af0d64ec2de93830bb468409e3b1a06377e6"
+    },
+    {
+      "path": "phase-h/pty/home-ko-80x24.png",
+      "bytes": 13511,
+      "sha256": "99772f50a1650a16078bce4efc18e81e3178e317f2c080babe46766314b167bd"
+    },
+    {
+      "path": "phase-h/pty/home-ko-80x24.pty.log",
+      "bytes": 1034,
+      "sha256": "a66644e3f0cef0d63d08242baea17c6e920af0f5f841db5a97ae84e722229b37"
+    },
+    {
+      "path": "phase-h/pty/home-ko-80x24.render.txt",
+      "bytes": 819,
+      "sha256": "344bd9e3a58626df90b26c30efa068379c1469d632f89793c1ee94255da58f31"
+    },
+    {
+      "path": "phase-h/pty/home-ko-80x24.screen.log",
+      "bytes": 1034,
+      "sha256": "a66644e3f0cef0d63d08242baea17c6e920af0f5f841db5a97ae84e722229b37"
+    },
+    {
+      "path": "phase-h/pty/home-legacy-80x24.png",
+      "bytes": 22796,
+      "sha256": "d36009d1288972ee9bb7a9bbb7111c50b653bfc5f95942d7abcdee9c7ad28010"
+    },
+    {
+      "path": "phase-h/pty/home-legacy-80x24.pty.log",
+      "bytes": 698,
+      "sha256": "5d145355e9ee610000640fa5e7dbe5185d65ad72f100b44c6209f8337841d715"
+    },
+    {
+      "path": "phase-h/pty/home-legacy-80x24.render.txt",
+      "bytes": 532,
+      "sha256": "322894f4695c587ee369be0149b8813ccb0c90e5fb226de88d603fc24245bbde"
+    },
+    {
+      "path": "phase-h/pty/home-legacy-80x24.screen.log",
+      "bytes": 698,
+      "sha256": "5d145355e9ee610000640fa5e7dbe5185d65ad72f100b44c6209f8337841d715"
+    },
+    {
+      "path": "phase-h/pty/home-new-80x24.png",
+      "bytes": 23434,
+      "sha256": "bf0fcde50413ca1428b9ebfbf64b66df3fea059c1cc6f3f2b88c0988d7b9aa98"
+    },
+    {
+      "path": "phase-h/pty/home-new-80x24.pty.log",
+      "bytes": 635,
+      "sha256": "3f30a31e03f20154277c58077dff8b13d787ba966ab5248e061eb8a8b97571a8"
+    },
+    {
+      "path": "phase-h/pty/home-new-80x24.render.txt",
+      "bytes": 474,
+      "sha256": "4b0e87dc3e9e9a6ef7a71073d37a13aa00f1bee7b8cc4d7357a71f11af65079f"
+    },
+    {
+      "path": "phase-h/pty/home-new-80x24.screen.log",
+      "bytes": 635,
+      "sha256": "3f30a31e03f20154277c58077dff8b13d787ba966ab5248e061eb8a8b97571a8"
+    },
+    {
+      "path": "phase-h/pty/home-nocolor-80x24.png",
+      "bytes": 31049,
+      "sha256": "e8b0a3d5a1dddc28a80bb99d268282f1935474ec2f25eab59031d591f8e2ec71"
+    },
+    {
+      "path": "phase-h/pty/home-nocolor-80x24.pty.log",
+      "bytes": 823,
+      "sha256": "14ca83fb835345f71fed999c1adab06f6f59590e944e6dd58af32a6b50f3f2bc"
+    },
+    {
+      "path": "phase-h/pty/home-nocolor-80x24.render.txt",
+      "bytes": 809,
+      "sha256": "e48588bcbd288355d6ba78da9556f7f053f0125b426644fb0bbde2f2a198ac03"
+    },
+    {
+      "path": "phase-h/pty/home-nocolor-80x24.screen.log",
+      "bytes": 823,
+      "sha256": "14ca83fb835345f71fed999c1adab06f6f59590e944e6dd58af32a6b50f3f2bc"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x24.png",
+      "bytes": 32526,
+      "sha256": "c6453ed8b8b19b0940b9953deacaa7eefb2714b3c4a970c7f83ad530ae7a9401"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x24.pty.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x24.render.txt",
+      "bytes": 819,
+      "sha256": "7c93fb6371a930847975e7ae0ac41970c6dfefaa64145b82e54185326162fc5e"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x24.screen.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x40.png",
+      "bytes": 34770,
+      "sha256": "62b904f2cd5d210e42c756a0db0df982083300b269cf78173be7fb16d840dd44"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x40.pty.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x40.render.txt",
+      "bytes": 835,
+      "sha256": "1235ae82eb04efa7e8bb756d7e6a4ac6c5b5f940c72dd3a8a769e621eec06169"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-120x40.screen.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x24.png",
+      "bytes": 28048,
+      "sha256": "6a60b322bcc89d8b71f2c7da5ea8e4df954614be5c8f47de70757287c1ea028e"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x24.pty.log",
+      "bytes": 842,
+      "sha256": "ad2a6f562fb7b22a2c3318b9f9bfd382302d406d68db5cd7572d471f0238e0a9"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x24.render.txt",
+      "bytes": 469,
+      "sha256": "f99929b2477dafbf2d502285848c0880c95cef3f217461c92c2cc67e0d604c89"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x24.screen.log",
+      "bytes": 842,
+      "sha256": "ad2a6f562fb7b22a2c3318b9f9bfd382302d406d68db5cd7572d471f0238e0a9"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x40.png",
+      "bytes": 29660,
+      "sha256": "f2788aaf41cd43befebf1105f010c6b993f9d238630dfb7993bf2c9f6a46b585"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x40.pty.log",
+      "bytes": 842,
+      "sha256": "ad2a6f562fb7b22a2c3318b9f9bfd382302d406d68db5cd7572d471f0238e0a9"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x40.render.txt",
+      "bytes": 485,
+      "sha256": "50ba17733c6922bd6ec6de1f8923f744174b8fe8d7b6f8c18ad9c7da2e569360"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-40x40.screen.log",
+      "bytes": 842,
+      "sha256": "ad2a6f562fb7b22a2c3318b9f9bfd382302d406d68db5cd7572d471f0238e0a9"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-80x40.png",
+      "bytes": 33514,
+      "sha256": "6beb5e3bc4124dac11b576ca36de33be7308282714ae6f58cebef080d403f750"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-80x40.pty.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-80x40.render.txt",
+      "bytes": 835,
+      "sha256": "1235ae82eb04efa7e8bb756d7e6a4ac6c5b5f940c72dd3a8a769e621eec06169"
+    },
+    {
+      "path": "phase-h/pty/home-responsive-80x40.screen.log",
+      "bytes": 1031,
+      "sha256": "420917592e575d6765088d48a5d920a96f888bbd1a86ef785ccbab06af8f153d"
+    },
+    {
+      "path": "phase-h/pty/home-ru-80x24.png",
+      "bytes": 33519,
+      "sha256": "04de2a3f91301806fb5d1280ff8e97c026d0befc053eab5de8c5e5679a338a02"
+    },
+    {
+      "path": "phase-h/pty/home-ru-80x24.pty.log",
+      "bytes": 1333,
+      "sha256": "f5f36e36d738b78424cf6fabe85b71d8c0cc606a864e04a97912aaeff91ae996"
+    },
+    {
+      "path": "phase-h/pty/home-ru-80x24.render.txt",
+      "bytes": 1121,
+      "sha256": "fff984c9288730631c757255a3061c9765261ad169ac574b738c930fac991642"
+    },
+    {
+      "path": "phase-h/pty/home-ru-80x24.screen.log",
+      "bytes": 1333,
+      "sha256": "f5f36e36d738b78424cf6fabe85b71d8c0cc606a864e04a97912aaeff91ae996"
+    },
+    {
+      "path": "phase-h/pty/home-zh-80x24.png",
+      "bytes": 13302,
+      "sha256": "cdd617efe992c8cbe475dae2b6cc3daccb63072b06d8809bc0488598478573da"
+    },
+    {
+      "path": "phase-h/pty/home-zh-80x24.pty.log",
+      "bytes": 945,
+      "sha256": "caecfea4f94880810b3eb70430a4e5a4530b1bec669851c02943b1de73305751"
+    },
+    {
+      "path": "phase-h/pty/home-zh-80x24.render.txt",
+      "bytes": 724,
+      "sha256": "7d6b30f9527a3b11465d90c691c727385732ebefe461703ceb279548e9228b88"
+    },
+    {
+      "path": "phase-h/pty/home-zh-80x24.screen.log",
+      "bytes": 945,
+      "sha256": "caecfea4f94880810b3eb70430a4e5a4530b1bec669851c02943b1de73305751"
+    },
+    {
+      "path": "phase-h/pty/install-node-80x24.png",
+      "bytes": 23774,
+      "sha256": "78478c3d1e78492926b9356311882a1484b5954460e5681fd6c69d4290d02570"
+    },
+    {
+      "path": "phase-h/pty/install-node-80x24.pty.log",
+      "bytes": 3032,
+      "sha256": "797f7327a33d6974eef089d4328d3beb3f20b56ca4e84a9bf4e221948b1b8d50"
+    },
+    {
+      "path": "phase-h/pty/install-node-80x24.render.txt",
+      "bytes": 344,
+      "sha256": "613f03dc8f0b5965756de5e3c257a8eccd13e018fccec1e0be1667ccfab7843e"
+    },
+    {
+      "path": "phase-h/pty/install-node-80x24.screen.log",
+      "bytes": 3032,
+      "sha256": "797f7327a33d6974eef089d4328d3beb3f20b56ca4e84a9bf4e221948b1b8d50"
+    },
+    {
+      "path": "phase-h/pty/language-80x24.png",
+      "bytes": 12507,
+      "sha256": "5fc8586523d49f0076be06606130dafe32348d9ccc9a0de2df9094797a835bae"
+    },
+    {
+      "path": "phase-h/pty/language-80x24.pty.log",
+      "bytes": 1742,
+      "sha256": "aaafcdacd4e77581f81cefeeb8e3d501488bd2343091b4639a387dde7bd449bf"
+    },
+    {
+      "path": "phase-h/pty/language-80x24.render.txt",
+      "bytes": 249,
+      "sha256": "c651cfbaa8ac13a9852dcff109c8c2b7d15fbce7209206b5b263c2d483993578"
+    },
+    {
+      "path": "phase-h/pty/language-80x24.screen.log",
+      "bytes": 1742,
+      "sha256": "aaafcdacd4e77581f81cefeeb8e3d501488bd2343091b4639a387dde7bd449bf"
+    },
+    {
+      "path": "phase-h/pty/maintenance-80x24.png",
+      "bytes": 17865,
+      "sha256": "4cb3241e7f0eece94aab3d749f116ffadf0b489cc82362856a6a2f8d0eee2a1b"
+    },
+    {
+      "path": "phase-h/pty/maintenance-80x24.pty.log",
+      "bytes": 1482,
+      "sha256": "4f5661fabf4988d0f9c9a5b5e261a523966677ad04db884b3a7cba0f43d13424"
+    },
+    {
+      "path": "phase-h/pty/maintenance-80x24.render.txt",
+      "bytes": 351,
+      "sha256": "a37cd90d5160bf82d69283ae42f39485dc0ae926c7eff6b7a2fd6842244d1afb"
+    },
+    {
+      "path": "phase-h/pty/maintenance-80x24.screen.log",
+      "bytes": 1482,
+      "sha256": "4f5661fabf4988d0f9c9a5b5e261a523966677ad04db884b3a7cba0f43d13424"
+    },
+    {
+      "path": "phase-h/pty/port-preview-80x24.png",
+      "bytes": 25701,
+      "sha256": "2612cf8fde02d7bad521113417a3382f5eb3986a7290279663ef98ec64ef633b"
+    },
+    {
+      "path": "phase-h/pty/port-preview-80x24.pty.log",
+      "bytes": 2584,
+      "sha256": "b974afb5bc3611252571d94516e61cf3d320c090790f50f8b3c65a1e94b6afad"
+    },
+    {
+      "path": "phase-h/pty/port-preview-80x24.render.txt",
+      "bytes": 624,
+      "sha256": "0daee2e0e7bb6c8ea861a6c1325404451eda8502bb37c69641e617763f988593"
+    },
+    {
+      "path": "phase-h/pty/port-preview-80x24.screen.log",
+      "bytes": 2584,
+      "sha256": "b974afb5bc3611252571d94516e61cf3d320c090790f50f8b3c65a1e94b6afad"
+    },
+    {
+      "path": "phase-h/pty/remove-preview-80x24.png",
+      "bytes": 31807,
+      "sha256": "08ea8d2d90050776b9d4764a77b7f4f6045b4edfe37c99dd594d269c53552bff"
+    },
+    {
+      "path": "phase-h/pty/remove-preview-80x24.pty.log",
+      "bytes": 4627,
+      "sha256": "306d7ca0a95dbe4b7b16357f56f1f55d296d3b01164f1b9388bc314c9b585a37"
+    },
+    {
+      "path": "phase-h/pty/remove-preview-80x24.render.txt",
+      "bytes": 748,
+      "sha256": "0d33e296948403ae37630db3359a2a507caf0a029f31caf2c92de8a2aba7b907"
+    },
+    {
+      "path": "phase-h/pty/remove-preview-80x24.screen.log",
+      "bytes": 4627,
+      "sha256": "306d7ca0a95dbe4b7b16357f56f1f55d296d3b01164f1b9388bc314c9b585a37"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-80x24.png",
+      "bytes": 10043,
+      "sha256": "542840f06701a8403b331d54591cfa12f59597a90b58a6d51bfea8532d9a8c05"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-80x24.pty.log",
+      "bytes": 2448,
+      "sha256": "042126fdf5f9c46191e2c6896b245481138bd0e24c8d3c73b9de605c316537cc"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-80x24.render.txt",
+      "bytes": 113,
+      "sha256": "138ed9138f30e50b2f932646926817c7caf4c946cf19de93382d133967128772"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-80x24.screen.log",
+      "bytes": 2448,
+      "sha256": "042126fdf5f9c46191e2c6896b245481138bd0e24c8d3c73b9de605c316537cc"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fa-80x24.png",
+      "bytes": 10815,
+      "sha256": "9f70202b571f199970576a03290c3ac5578f65890fc53678f5ffa457c71ae19a"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fa-80x24.pty.log",
+      "bytes": 3099,
+      "sha256": "f124524d4d84b7495b59a577efe84bd4e4875f1d30a1db7f49a5331fdb12aee8"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fa-80x24.render.txt",
+      "bytes": 169,
+      "sha256": "30047736c24bcced3c13469921146370741a9d659bb19d15dbdce09e506e7d23"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fa-80x24.screen.log",
+      "bytes": 3099,
+      "sha256": "f124524d4d84b7495b59a577efe84bd4e4875f1d30a1db7f49a5331fdb12aee8"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fr-80x24.png",
+      "bytes": 10357,
+      "sha256": "6690b5023aa4e297d5d1e115cb3ef696f837f99aa5b33797f3511cb9785d07d8"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fr-80x24.pty.log",
+      "bytes": 2712,
+      "sha256": "56468e3742d3d9d4904abba078143dbbb05625839215138eb02d4cf1a66f2835"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fr-80x24.render.txt",
+      "bytes": 143,
+      "sha256": "a0dc9aa54b1bcd6a2293a2404795bbf875b8abe40887510da429fc1294d10363"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-fr-80x24.screen.log",
+      "bytes": 2712,
+      "sha256": "56468e3742d3d9d4904abba078143dbbb05625839215138eb02d4cf1a66f2835"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ko-80x24.png",
+      "bytes": 3359,
+      "sha256": "412b02e70b30c212f672a792bed949eea53f033c7562f396dd5ece1be5664151"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ko-80x24.pty.log",
+      "bytes": 2656,
+      "sha256": "e25815a979182572e82e4a3b02696f68d240a94bea825807735ec05ea44d6136"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ko-80x24.render.txt",
+      "bytes": 164,
+      "sha256": "62cd038a275c5466d3485bbd9d429cfbfbb180df3adbc5225514338abb15787e"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ko-80x24.screen.log",
+      "bytes": 2656,
+      "sha256": "e25815a979182572e82e4a3b02696f68d240a94bea825807735ec05ea44d6136"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ru-80x24.png",
+      "bytes": 9148,
+      "sha256": "121c1481a8915136429a5dc79dcc1c92a78843fd6d9069cf06618a2ca87b381f"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ru-80x24.pty.log",
+      "bytes": 3351,
+      "sha256": "02fa847345e7fb57b8057fb96a4fc416d6f3a30f4ac3073c4672c088b67de42c"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ru-80x24.render.txt",
+      "bytes": 178,
+      "sha256": "0cb8a234919f3031b30270f30e93909e81ab2c2d67180f43732cc14a5fbc13a0"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-ru-80x24.screen.log",
+      "bytes": 3351,
+      "sha256": "02fa847345e7fb57b8057fb96a4fc416d6f3a30f4ac3073c4672c088b67de42c"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-zh-80x24.png",
+      "bytes": 3201,
+      "sha256": "9e791b94de8f4ede82729ee83ef42da7fdedf5b8b2cc2bfb0b0a243291915da6"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-zh-80x24.pty.log",
+      "bytes": 2413,
+      "sha256": "9d5fb54fba1346875d6807e74c63cae59b9efb3a2b76b1b73cc2290fec409407"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-zh-80x24.render.txt",
+      "bytes": 112,
+      "sha256": "d855ee70cd1512e43aa52da04485eab2a12bed4396e5633045ba30a833cd5228"
+    },
+    {
+      "path": "phase-h/pty/result-cancel-zh-80x24.screen.log",
+      "bytes": 2413,
+      "sha256": "9d5fb54fba1346875d6807e74c63cae59b9efb3a2b76b1b73cc2290fec409407"
+    },
+    {
+      "path": "phase-h/pty/result-error-80x24.png",
+      "bytes": 29167,
+      "sha256": "6e496597d5a0e0c2b83edd863a2eba41f1b2330432396a74d89b9099115614ac"
+    },
+    {
+      "path": "phase-h/pty/result-error-80x24.pty.log",
+      "bytes": 3638,
+      "sha256": "15fe6bb481cd178674c9dd3de73ce421e7ddf436e3dd9c857401d6b94117f37a"
+    },
+    {
+      "path": "phase-h/pty/result-error-80x24.render.txt",
+      "bytes": 665,
+      "sha256": "668185bd3ec914e151b25654b6ac561d4ae9bb3bebbbfe25a5c72bfac37d0780"
+    },
+    {
+      "path": "phase-h/pty/result-error-80x24.screen.log",
+      "bytes": 3638,
+      "sha256": "15fe6bb481cd178674c9dd3de73ce421e7ddf436e3dd9c857401d6b94117f37a"
+    },
+    {
+      "path": "phase-h/pty/result-error-reserved-80x24.png",
+      "bytes": 29279,
+      "sha256": "b1dbb1db29d0feb6507aa9bdb0e8ca9976a7cbac786426a26b286aac8b335552"
+    },
+    {
+      "path": "phase-h/pty/result-error-reserved-80x24.pty.log",
+      "bytes": 2748,
+      "sha256": "c184aa6fce624b2b89c2185021fe9d7927f825359fb69557bc37ed668de7f9f3"
+    },
+    {
+      "path": "phase-h/pty/result-error-reserved-80x24.render.txt",
+      "bytes": 659,
+      "sha256": "f156e78781e7fdbe3ce5bdcb13c065d68af11d2704f25d141e7dd87368c561ef"
+    },
+    {
+      "path": "phase-h/pty/result-error-reserved-80x24.screen.log",
+      "bytes": 2748,
+      "sha256": "c184aa6fce624b2b89c2185021fe9d7927f825359fb69557bc37ed668de7f9f3"
+    },
+    {
+      "path": "phase-h/pty/result-ok-80x24.png",
+      "bytes": 20289,
+      "sha256": "ec360b7ae6496448e25a6581f2e84375470d1069b44e471a9dce7b4373d3b61e"
+    },
+    {
+      "path": "phase-h/pty/result-ok-80x24.pty.log",
+      "bytes": 3263,
+      "sha256": "13d580807008c64493df11264767c7d0825c37657fb4a0390a743488c3bb74e0"
+    },
+    {
+      "path": "phase-h/pty/result-ok-80x24.render.txt",
+      "bytes": 445,
+      "sha256": "edd4bb141f7511fa7ae8dd294087b18e6c73d006e7bba7396c197fe4934bbbe3"
+    },
+    {
+      "path": "phase-h/pty/result-ok-80x24.screen.log",
+      "bytes": 3263,
+      "sha256": "13d580807008c64493df11264767c7d0825c37657fb4a0390a743488c3bb74e0"
+    },
+    {
+      "path": "phase-h/pty/users-80x24.png",
+      "bytes": 21050,
+      "sha256": "e6f423504fdc538f3fa1af769b3b0c5f487efe351c5c0a809c84aaa82a21d142"
+    },
+    {
+      "path": "phase-h/pty/users-80x24.pty.log",
+      "bytes": 2287,
+      "sha256": "c6bc37870ce93ee4a070c824d435d6944e7e8f43f76e7739335308992e30b27c"
+    },
+    {
+      "path": "phase-h/pty/users-80x24.render.txt",
+      "bytes": 653,
+      "sha256": "71c5680d41b7856a6beb4ce4b547e209937f066142a06f1737701169c8ab9175"
+    },
+    {
+      "path": "phase-h/pty/users-80x24.screen.log",
+      "bytes": 2287,
+      "sha256": "c6bc37870ce93ee4a070c824d435d6944e7e8f43f76e7739335308992e30b27c"
+    },
+    {
+      "path": "phase-h/pty/users-selected-80x24.png",
+      "bytes": 22907,
+      "sha256": "dba49204a1d422b483d4bddfdbbd67d59fffb7dc7f13d7800c6fbd7fce7dea1b"
+    },
+    {
+      "path": "phase-h/pty/users-selected-80x24.pty.log",
+      "bytes": 3251,
+      "sha256": "5dcdfd69c8caf036d171f25ca8c19c61617e9351f78a03833351fb43c71a5a0c"
+    },
+    {
+      "path": "phase-h/pty/users-selected-80x24.render.txt",
+      "bytes": 676,
+      "sha256": "8c15f02d111f204e053dbe8004d901bca0247ebcd558292bba9abcfc2787410c"
+    },
+    {
+      "path": "phase-h/pty/users-selected-80x24.screen.log",
+      "bytes": 3251,
+      "sha256": "5dcdfd69c8caf036d171f25ca8c19c61617e9351f78a03833351fb43c71a5a0c"
+    },
+    {
+      "path": "phase-h/logs/blocker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-h/logs/client.log",
+      "bytes": 361,
+      "sha256": "7661945c0376f0ceeb3d8cf6a25592723e32e5a98df3a88c7e04009803667608"
+    },
+    {
+      "path": "phase-h/logs/inside.log",
+      "bytes": 2398,
+      "sha256": "43063f93fb772f911b4be1296c67bf1d4dbcf2f278729ff2b397f7ee0e7f2794"
+    },
+    {
+      "path": "phase-h/logs/png-backgrounds.log",
+      "bytes": 2252,
+      "sha256": "ac81faaf5a2d64d01ae3e7ab69cff32862adce21769bb57a7b1a17281dc99945"
+    },
+    {
+      "path": "phase-h/logs/share.json",
+      "bytes": 565,
+      "sha256": "41f1d59dd13cd9951f522f1aade692f60833495e51498794d30289a65f035962"
+    },
+    {
+      "path": "phase-h/logs/uninstall.log",
+      "bytes": 138,
+      "sha256": "4ac27b9eee22a0a265272cbbebcee79b6439f34bf8aa2708222b8b4d002adb76"
+    },
+    {
+      "path": "phase-a/phase_a_inside.sh",
+      "bytes": 13271,
+      "sha256": "9b95609eb4755a6948354972f063b8b2ed0ee3225b3dcf59b569fb1c32d584d5"
+    },
+    {
+      "path": "phase-a/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-a/summary.json",
+      "bytes": 321,
+      "sha256": "0c530ddafe77a1245e29eb56b54817e30fc1815062ee23396beb052db6406dc3"
+    },
+    {
+      "path": "phase-a/pty/home-after-migration.png",
+      "bytes": 31090,
+      "sha256": "4f30291464c070f3466af35fc8baefe8459316b9cd87ca3a188d4336afa9c4a4"
+    },
+    {
+      "path": "phase-a/pty/home-after-migration.pty.log",
+      "bytes": 1022,
+      "sha256": "569dd3293ec4fef8569fdd6cf66334a7384bb6a408e0ed6e33e04fd820c4436a"
+    },
+    {
+      "path": "phase-a/pty/home-after-migration.render.txt",
+      "bytes": 790,
+      "sha256": "e2de27b68f06f134529ce272540b70bdc6e490b3c0164c3117d31c3c41c4d65e"
+    },
+    {
+      "path": "phase-a/pty/home-after-migration.screen.log",
+      "bytes": 1022,
+      "sha256": "569dd3293ec4fef8569fdd6cf66334a7384bb6a408e0ed6e33e04fd820c4436a"
+    },
+    {
+      "path": "phase-a/pty/home-after-prepare.png",
+      "bytes": 38325,
+      "sha256": "04e02782be7e4aa547458799ae60156b1dea7562739dd4fbdb63fe7e8c8a3cf0"
+    },
+    {
+      "path": "phase-a/pty/home-after-prepare.pty.log",
+      "bytes": 1569,
+      "sha256": "86e0309402b4f0c3b61dba53678d482d5ce27755009908d1da756af2ae9247b9"
+    },
+    {
+      "path": "phase-a/pty/home-after-prepare.render.txt",
+      "bytes": 1304,
+      "sha256": "4a5cecdc03423eb7606fced3b59b2309ac9e36512b954b78765fefdd77c15816"
+    },
+    {
+      "path": "phase-a/pty/home-after-prepare.screen.log",
+      "bytes": 1569,
+      "sha256": "86e0309402b4f0c3b61dba53678d482d5ce27755009908d1da756af2ae9247b9"
+    },
+    {
+      "path": "phase-a/pty/ladder-activate.png",
+      "bytes": 30818,
+      "sha256": "b822c9d7c71a583099967e67c596eb1ed60b2a7f4067784ce0372c52d6c8e259"
+    },
+    {
+      "path": "phase-a/pty/ladder-activate.pty.log",
+      "bytes": 6262,
+      "sha256": "6a3b880d4e21bcb333f1c268f60e8a95f4b9f62439d10008e041fa43b9d239f9"
+    },
+    {
+      "path": "phase-a/pty/ladder-activate.render.txt",
+      "bytes": 788,
+      "sha256": "4946c86c9a83df9cfbb621f4a19f749f84687d4f93678f7cf1d49293073a1dc8"
+    },
+    {
+      "path": "phase-a/pty/ladder-activate.screen.log",
+      "bytes": 6262,
+      "sha256": "6a3b880d4e21bcb333f1c268f60e8a95f4b9f62439d10008e041fa43b9d239f9"
+    },
+    {
+      "path": "phase-a/pty/ladder-page.png",
+      "bytes": 25267,
+      "sha256": "39c9a3acec1a4076b0fc24f19f0e05ef90d5138f295df0c095c877ebf77033ac"
+    },
+    {
+      "path": "phase-a/pty/ladder-page.pty.log",
+      "bytes": 2082,
+      "sha256": "aae4378cdf618fbed3b26bc8b4a7034fbe014452268eb18cfad1dbc165dc2cc1"
+    },
+    {
+      "path": "phase-a/pty/ladder-page.render.txt",
+      "bytes": 550,
+      "sha256": "4c99f385091f9c9ab47381043632324ae4f9c098bdebd0dd18d088cdf0b0fea8"
+    },
+    {
+      "path": "phase-a/pty/ladder-page.screen.log",
+      "bytes": 2082,
+      "sha256": "aae4378cdf618fbed3b26bc8b4a7034fbe014452268eb18cfad1dbc165dc2cc1"
+    },
+    {
+      "path": "phase-a/pty/ladder-prepare.png",
+      "bytes": 38325,
+      "sha256": "04e02782be7e4aa547458799ae60156b1dea7562739dd4fbdb63fe7e8c8a3cf0"
+    },
+    {
+      "path": "phase-a/pty/ladder-prepare.pty.log",
+      "bytes": 5735,
+      "sha256": "9e0c10a3e53de3607d4255f857cab236735bbf5cb9c3931a5f1f245ad86294ac"
+    },
+    {
+      "path": "phase-a/pty/ladder-prepare.render.txt",
+      "bytes": 1304,
+      "sha256": "4a5cecdc03423eb7606fced3b59b2309ac9e36512b954b78765fefdd77c15816"
+    },
+    {
+      "path": "phase-a/pty/ladder-prepare.screen.log",
+      "bytes": 5735,
+      "sha256": "9e0c10a3e53de3607d4255f857cab236735bbf5cb9c3931a5f1f245ad86294ac"
+    },
+    {
+      "path": "phase-a/pty/ladder-rollback.png",
+      "bytes": 25001,
+      "sha256": "824494a7b3d01255e36351aed2eca4da1733a64c1b6060d744674b8418ec8515"
+    },
+    {
+      "path": "phase-a/pty/ladder-rollback.pty.log",
+      "bytes": 5793,
+      "sha256": "b5033c944911a9f854a02939b3e0f7fb3f3f871e5f60c09e8da9395040ef6767"
+    },
+    {
+      "path": "phase-a/pty/ladder-rollback.render.txt",
+      "bytes": 548,
+      "sha256": "b2dda7d440bf5338dade36dfe9a4accfb4b1f6ac8824fca47f12e668cc94682d"
+    },
+    {
+      "path": "phase-a/pty/ladder-rollback.screen.log",
+      "bytes": 5793,
+      "sha256": "b5033c944911a9f854a02939b3e0f7fb3f3f871e5f60c09e8da9395040ef6767"
+    },
+    {
+      "path": "phase-a/pty/ladder-validate.png",
+      "bytes": 38173,
+      "sha256": "a9b5154ff55afbd7dd2abce388ba0dc3810eda3f28bfa6f1011360508b841ec3"
+    },
+    {
+      "path": "phase-a/pty/ladder-validate.pty.log",
+      "bytes": 6424,
+      "sha256": "59d1bcb961420ca5139533deb651d3e6544a83273b3f134e0060a45e5c700f1f"
+    },
+    {
+      "path": "phase-a/pty/ladder-validate.render.txt",
+      "bytes": 1303,
+      "sha256": "6467fcc4d436444e1c74ffa2960fc59b02ade8a4498def2e62dd9a1118e5ffae"
+    },
+    {
+      "path": "phase-a/pty/ladder-validate.screen.log",
+      "bytes": 6424,
+      "sha256": "59d1bcb961420ca5139533deb651d3e6544a83273b3f134e0060a45e5c700f1f"
+    },
+    {
+      "path": "phase-a/logs/audit-before.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-a/logs/audit-before.json",
+      "bytes": 1581,
+      "sha256": "08a4bb08aa90a587a499e9228b54f17bf3bd5add8278f099e150cb9b94f0aed7"
+    },
+    {
+      "path": "phase-a/logs/inside.log",
+      "bytes": 2729,
+      "sha256": "12ca87087387ddc512daee8ec4b5576eb160f2ecd3bdf1da7a5609efb49970ea"
+    },
+    {
+      "path": "phase-a/logs/legacy-client.log",
+      "bytes": 368,
+      "sha256": "cf0ae030b0d8171a9aab7288368d51d9148d6b9e3399f3bb9b20eb3e7e20c83f"
+    },
+    {
+      "path": "phase-a/logs/origin.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-a/logs/post-client.log",
+      "bytes": 368,
+      "sha256": "9e8db8464a07d87a0a389b2783a0e1c2c6ed0a17390deefb010333577d34123b"
+    },
+    {
+      "path": "phase-a/logs/rollback-client.log",
+      "bytes": 368,
+      "sha256": "f8016d282420345ea5044c790a14a8138a630ec295329b22b10c79e055b63714"
+    },
+    {
+      "path": "phase-a/logs/status-after-activate.json",
+      "bytes": 526,
+      "sha256": "eacdd366d21825f251289b6013a53428a93b18811958d065c9b9b4cf4ebe76ea"
+    },
+    {
+      "path": "phase-a/logs/status-after-prepare.json",
+      "bytes": 525,
+      "sha256": "ae41c28e66c7673d3b9e57c2553a49fd7c8220162e92a481d023b63f0bc1241c"
+    },
+    {
+      "path": "phase-a/logs/status-after-rollback.json",
+      "bytes": 528,
+      "sha256": "db2bf47f2ed2934c9a0b48c9efc1c85dc69e9eca8e4fdc4835f3658121d261eb"
+    },
+    {
+      "path": "phase-a/logs/status-after-validate.json",
+      "bytes": 526,
+      "sha256": "bb954477591ae3779aa72cf3c696ab02fa09e6ac3ac4ed46453775ae93ac6e9c"
+    },
+    {
+      "path": "i18n/check-user-messages.log",
+      "bytes": 65738,
+      "sha256": "8844c0a5aff6b019bb7d1511b4f4d5e4c0d0982cf65ebc0f9457b2d8c51059b5"
+    },
+    {
+      "path": "i18n/gap-classification.json",
+      "bytes": 4783,
+      "sha256": "62d5f12e4a59f2fe787ffe86dd2af4b4603c450ff744068786104ce9e1d054e5"
+    },
+    {
+      "path": "i18n/translate-check.log",
+      "bytes": 35,
+      "sha256": "0566f9a3edd89b3965d05d0226af8728ee0187d80101ea29bd15eefc835b917b"
+    },
+    {
+      "path": "phase-g/phase_g_inside.sh",
+      "bytes": 13349,
+      "sha256": "88766cb1d4f291ec170ca28f05665177567bafc5f71368c3b8684468e4bd61d2"
+    },
+    {
+      "path": "phase-g/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-g/summary.json",
+      "bytes": 689,
+      "sha256": "a4916c30a35ccfaf1cbb8031d9eaed9984d401720b5d2060c077de0e4aa8a6b4"
+    },
+    {
+      "path": "phase-g/pty/cert-due-page.png",
+      "bytes": 32226,
+      "sha256": "7510e5c47a20228ca1a7756672cf82bd42de9690c0ad4ec8cbe3067a035987f1"
+    },
+    {
+      "path": "phase-g/pty/cert-due-page.pty.log",
+      "bytes": 3541,
+      "sha256": "eec8bb7df811b1820b43da1510876eba0ca38292816c4cdeb205c750726fa910"
+    },
+    {
+      "path": "phase-g/pty/cert-due-page.render.txt",
+      "bytes": 816,
+      "sha256": "384690cefb540f944330608143bc7938909f0913cdd02a75be973a4d994c0ff9"
+    },
+    {
+      "path": "phase-g/pty/cert-due-page.screen.log",
+      "bytes": 3541,
+      "sha256": "eec8bb7df811b1820b43da1510876eba0ca38292816c4cdeb205c750726fa910"
+    },
+    {
+      "path": "phase-g/pty/cert-not-due.png",
+      "bytes": 22990,
+      "sha256": "1cc0c0a2b5ed8bb4ef9efea4efb6d5dd03ff5a2e898267357d1ab1893600b5ef"
+    },
+    {
+      "path": "phase-g/pty/cert-not-due.pty.log",
+      "bytes": 3757,
+      "sha256": "c162dade8dfd64cbdc66fc30abd6dcf414efcec2f329fe84cf6a87521d7cde4c"
+    },
+    {
+      "path": "phase-g/pty/cert-not-due.render.txt",
+      "bytes": 444,
+      "sha256": "516740ad6ade3973c39aee630afe23a0e672a11b5f933b4d4cc4098dae02b2a4"
+    },
+    {
+      "path": "phase-g/pty/cert-not-due.screen.log",
+      "bytes": 3757,
+      "sha256": "c162dade8dfd64cbdc66fc30abd6dcf414efcec2f329fe84cf6a87521d7cde4c"
+    },
+    {
+      "path": "phase-g/pty/cert-renew-failed.png",
+      "bytes": 22990,
+      "sha256": "1cc0c0a2b5ed8bb4ef9efea4efb6d5dd03ff5a2e898267357d1ab1893600b5ef"
+    },
+    {
+      "path": "phase-g/pty/cert-renew-failed.pty.log",
+      "bytes": 3939,
+      "sha256": "954444c6314e0c187ef3da1f96b36c7dfcad19f03961384a919e061982a2dcf9"
+    },
+    {
+      "path": "phase-g/pty/cert-renew-failed.render.txt",
+      "bytes": 444,
+      "sha256": "516740ad6ade3973c39aee630afe23a0e672a11b5f933b4d4cc4098dae02b2a4"
+    },
+    {
+      "path": "phase-g/pty/cert-renew-failed.screen.log",
+      "bytes": 3939,
+      "sha256": "954444c6314e0c187ef3da1f96b36c7dfcad19f03961384a919e061982a2dcf9"
+    },
+    {
+      "path": "phase-g/pty/cert-renew.png",
+      "bytes": 22990,
+      "sha256": "1cc0c0a2b5ed8bb4ef9efea4efb6d5dd03ff5a2e898267357d1ab1893600b5ef"
+    },
+    {
+      "path": "phase-g/pty/cert-renew.pty.log",
+      "bytes": 4747,
+      "sha256": "b0c3f09ac51f8c4a4df399ec086fa09bee2498e14e6c9a3a062ac452f528fc6c"
+    },
+    {
+      "path": "phase-g/pty/cert-renew.render.txt",
+      "bytes": 444,
+      "sha256": "516740ad6ade3973c39aee630afe23a0e672a11b5f933b4d4cc4098dae02b2a4"
+    },
+    {
+      "path": "phase-g/pty/cert-renew.screen.log",
+      "bytes": 4747,
+      "sha256": "b0c3f09ac51f8c4a4df399ec086fa09bee2498e14e6c9a3a062ac452f528fc6c"
+    },
+    {
+      "path": "phase-g/pty/install-node.png",
+      "bytes": 25038,
+      "sha256": "bf9c126028fe1e898798a7c728e510cc7893a0805163df5ffb1fd76767954433"
+    },
+    {
+      "path": "phase-g/pty/install-node.pty.log",
+      "bytes": 3032,
+      "sha256": "a322023234391f53eef07a97bd3890966498177c1adadb3590452d1e057e906d"
+    },
+    {
+      "path": "phase-g/pty/install-node.render.txt",
+      "bytes": 350,
+      "sha256": "65b6b9d1dec93a6f8409b64fb6bf12f923892e4824566266d0edcd3ac38a6a89"
+    },
+    {
+      "path": "phase-g/pty/install-node.screen.log",
+      "bytes": 3032,
+      "sha256": "a322023234391f53eef07a97bd3890966498177c1adadb3590452d1e057e906d"
+    },
+    {
+      "path": "phase-g/logs/cert-renew-dry-run.log",
+      "bytes": 428,
+      "sha256": "5834c91871b00bd458bc881ba29d3d33e459921672eb64bb8a669c39b4c87db2"
+    },
+    {
+      "path": "phase-g/logs/client.log",
+      "bytes": 437,
+      "sha256": "156665e9d13223e1ba5638242719b1e528ae160d820a76bdff58a56c1401c5f8"
+    },
+    {
+      "path": "phase-g/logs/inside.log",
+      "bytes": 2750,
+      "sha256": "1c4b915f79df73cbc046dfe48304bbde7b99a8e53c346b1ffb504bad7488e202"
+    },
+    {
+      "path": "phase-g/logs/pebble.log",
+      "bytes": 3571,
+      "sha256": "722bebe7bb4887a909d093d9c0054beeed4eeb6c1a87e8aa417393c8c02b4f0a"
+    },
+    {
+      "path": "phase-g/logs/schedule-install-dead.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "phase-g/logs/schedule-install-restored.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "phase-g/logs/schedule-install.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "phase-g/logs/share.json",
+      "bytes": 563,
+      "sha256": "dc79f7de893c4ac4f7791ed10db89bdeb122a3f57c3491f6f9aac1be1a9f8ea7"
+    },
+    {
+      "path": "phase-g/logs/tls-client.log",
+      "bytes": 1691,
+      "sha256": "9fc650e603bc9af20ef6f41ef9c5e8ecb2dfccdd917629945e1be62e53e4b7eb"
+    },
+    {
+      "path": "phase-g/logs/tls-inbound.log",
+      "bytes": 290,
+      "sha256": "6e5c8f4bf4d334af84a5b2fa6347b2f97ebca30fcfdbbedd2a06f540909b7d60"
+    },
+    {
+      "path": "phase-g/logs/webroot.log",
+      "bytes": 468,
+      "sha256": "da6f51c0269ca5f16987f096768cca531cbc025f11be74b8bd727cf5fd725366"
+    },
+    {
+      "path": "phase-bcd/phase_bcd_inside.sh",
+      "bytes": 11231,
+      "sha256": "168c2001c83de06569aa1839e1aaca259ae1b45ec8e3da85e770bde99feee536"
+    },
+    {
+      "path": "phase-bcd/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-bcd/summary.json",
+      "bytes": 339,
+      "sha256": "2f5bb353c4dffc05f90c7fdd2788dd167a86b1514dc42755d7b8bc2397b5b589"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-cancel.png",
+      "bytes": 13181,
+      "sha256": "c6402bd8cd4b5e9437ef4f8c5e44634b4702ac13a7f40b722c361188a835cf5b"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-cancel.pty.log",
+      "bytes": 3475,
+      "sha256": "d3fd01f3ee8402c00d2dc57208074c39396ef1fbba0c8d560f020e26ab8ccc1d"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-cancel.render.txt",
+      "bytes": 302,
+      "sha256": "390584b90ae4afc0d01ce7aee602de6fdc5e3a14ae7821d6d37cc7f1f383177c"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-cancel.screen.log",
+      "bytes": 3475,
+      "sha256": "d3fd01f3ee8402c00d2dc57208074c39396ef1fbba0c8d560f020e26ab8ccc1d"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-confirm.png",
+      "bytes": 32380,
+      "sha256": "cc93f743eacc0674f8c5243944a76565e2718052615a8edcc2203340443dcb72"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-confirm.pty.log",
+      "bytes": 4928,
+      "sha256": "15e8313cdc7c77cdcc8f7d1bbcc508872286da3b9168c0e9ee4816914d5fc87e"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-confirm.render.txt",
+      "bytes": 816,
+      "sha256": "261bef824600f5a23376e51ab2ae9f7eb529e5a4dd05e6da9cfffd686bc73f91"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-confirm.screen.log",
+      "bytes": 4928,
+      "sha256": "15e8313cdc7c77cdcc8f7d1bbcc508872286da3b9168c0e9ee4816914d5fc87e"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-ctrlc.png",
+      "bytes": 18405,
+      "sha256": "516ef38a8fb81edd6d153c82771eeedfa948c085ec4cb12794e0ea688a547f62"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-ctrlc.pty.log",
+      "bytes": 1819,
+      "sha256": "e43d62318bb68b3e9c7d4f2e22927a9ba0d82b3fc707480d2d43dfb992624450"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-ctrlc.render.txt",
+      "bytes": 252,
+      "sha256": "88c57b248a7422a2fee66261c7929fbab775fcc4d7cf33984ab75dbf0453824f"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-ctrlc.screen.log",
+      "bytes": 1819,
+      "sha256": "e43d62318bb68b3e9c7d4f2e22927a9ba0d82b3fc707480d2d43dfb992624450"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-eof.png",
+      "bytes": 13181,
+      "sha256": "c6402bd8cd4b5e9437ef4f8c5e44634b4702ac13a7f40b722c361188a835cf5b"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-eof.pty.log",
+      "bytes": 2374,
+      "sha256": "6db5f631c6e1a4b05ddb32fc317cec2addd8ea080feb8936d7849d636f14ee79"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-eof.render.txt",
+      "bytes": 302,
+      "sha256": "390584b90ae4afc0d01ce7aee602de6fdc5e3a14ae7821d6d37cc7f1f383177c"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-eof.screen.log",
+      "bytes": 2374,
+      "sha256": "6db5f631c6e1a4b05ddb32fc317cec2addd8ea080feb8936d7849d636f14ee79"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-100x30.png",
+      "bytes": 15893,
+      "sha256": "32de4d8f97c60db909623e4d7560e9aacbf6681e3cf6c00095a353c5cef97ec7"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-100x30.pty.log",
+      "bytes": 1775,
+      "sha256": "c57af5cf63c5454e3b53823bf6161319ce05e4b62119563e92a8b9c862fd2cc9"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-100x30.render.txt",
+      "bytes": 214,
+      "sha256": "d30418f6c6bac1e1a8e1a5f4e0a2fab841d702f6ddce4894d259b3c2127e1357"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-100x30.screen.log",
+      "bytes": 1775,
+      "sha256": "c57af5cf63c5454e3b53823bf6161319ce05e4b62119563e92a8b9c862fd2cc9"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-80x24.png",
+      "bytes": 14699,
+      "sha256": "7af58fb3c97e2ada41dd283b3a91a193aeb1e56bfeb55e72585b516a141a496b"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-80x24.pty.log",
+      "bytes": 1775,
+      "sha256": "c57af5cf63c5454e3b53823bf6161319ce05e4b62119563e92a8b9c862fd2cc9"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-80x24.render.txt",
+      "bytes": 208,
+      "sha256": "cdee1d6793cf9707fe047399ff1153ece7b2b7d36cfe85de4aed8900ac7d41db"
+    },
+    {
+      "path": "phase-bcd/pty/add-user-page-80x24.screen.log",
+      "bytes": 1775,
+      "sha256": "c57af5cf63c5454e3b53823bf6161319ce05e4b62119563e92a8b9c862fd2cc9"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-apply.png",
+      "bytes": 32380,
+      "sha256": "cc93f743eacc0674f8c5243944a76565e2718052615a8edcc2203340443dcb72"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-apply.pty.log",
+      "bytes": 6475,
+      "sha256": "9e3766315606e66f12560c35dc62d14e2c9be84e26351df5f6e7c91ee5024f45"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-apply.render.txt",
+      "bytes": 816,
+      "sha256": "261bef824600f5a23376e51ab2ae9f7eb529e5a4dd05e6da9cfffd686bc73f91"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-apply.screen.log",
+      "bytes": 6475,
+      "sha256": "9e3766315606e66f12560c35dc62d14e2c9be84e26351df5f6e7c91ee5024f45"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-cancel.png",
+      "bytes": 32380,
+      "sha256": "cc93f743eacc0674f8c5243944a76565e2718052615a8edcc2203340443dcb72"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-cancel.pty.log",
+      "bytes": 5200,
+      "sha256": "7906c2ae1cbf0af58295519035db30d6450c98ea2c9156943f25012a725f4280"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-cancel.render.txt",
+      "bytes": 816,
+      "sha256": "261bef824600f5a23376e51ab2ae9f7eb529e5a4dd05e6da9cfffd686bc73f91"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-cancel.screen.log",
+      "bytes": 5200,
+      "sha256": "7906c2ae1cbf0af58295519035db30d6450c98ea2c9156943f25012a725f4280"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-fields.png",
+      "bytes": 19692,
+      "sha256": "68104ea2d343a4c84d598ab6a3ed8c88745b507c93ade3643687704184404830"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-fields.pty.log",
+      "bytes": 2575,
+      "sha256": "5cd21fe8a7a8158fbce2077f4c0ef5f3d9c67bf6cd6819004002560b28bd87f2"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-fields.render.txt",
+      "bytes": 353,
+      "sha256": "e0358edfef054d9552a552eb5f04582c97bfc90678b10f071d0c487a8b1b7864"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-fields.screen.log",
+      "bytes": 2575,
+      "sha256": "5cd21fe8a7a8158fbce2077f4c0ef5f3d9c67bf6cd6819004002560b28bd87f2"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-page.png",
+      "bytes": 17025,
+      "sha256": "99370459f0a68d55fceb9129609cc3a97b9f3b4b6e9f1784ef437b396858efa2"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-page.pty.log",
+      "bytes": 2020,
+      "sha256": "1eaee0a6f0414882f6b3929a549244a173de763ee77bc4b42e8dc0d9a21b066c"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-page.render.txt",
+      "bytes": 358,
+      "sha256": "1aec4563f67023dc5f6ac9e4dd76a82c929cecfed048f311a55cd69940a51dac"
+    },
+    {
+      "path": "phase-bcd/pty/config-edit-page.screen.log",
+      "bytes": 2020,
+      "sha256": "1eaee0a6f0414882f6b3929a549244a173de763ee77bc4b42e8dc0d9a21b066c"
+    },
+    {
+      "path": "phase-bcd/pty/install-proxy.png",
+      "bytes": 25360,
+      "sha256": "c790782991bf45aa8197cbc6ef56ff009020b507890f56b6b80a519ad5aa7e5a"
+    },
+    {
+      "path": "phase-bcd/pty/install-proxy.pty.log",
+      "bytes": 3032,
+      "sha256": "b2658c88537c105cc64149d7865557b3f11af2b21e1b8fc0ef6ec441d630c08b"
+    },
+    {
+      "path": "phase-bcd/pty/install-proxy.render.txt",
+      "bytes": 350,
+      "sha256": "1275cff646fcb3a1323f52527861baf998e3fe927ed13e162d9a3d7447fcb116"
+    },
+    {
+      "path": "phase-bcd/pty/install-proxy.screen.log",
+      "bytes": 3032,
+      "sha256": "b2658c88537c105cc64149d7865557b3f11af2b21e1b8fc0ef6ec441d630c08b"
+    },
+    {
+      "path": "phase-bcd/pty/port-apply.png",
+      "bytes": 32618,
+      "sha256": "c4fbf8eee75f5080588851ff86ae3d890ceea5a9ecb6595c7b67497650c3c781"
+    },
+    {
+      "path": "phase-bcd/pty/port-apply.pty.log",
+      "bytes": 4938,
+      "sha256": "8d3286be95335e74c01adc9b712015b1601073221617c0f01626ec4061606686"
+    },
+    {
+      "path": "phase-bcd/pty/port-apply.render.txt",
+      "bytes": 823,
+      "sha256": "72be606da5536a2281c84ab3af7a8ecd787faf2cd1f1f1071f34065ecd9561ae"
+    },
+    {
+      "path": "phase-bcd/pty/port-apply.screen.log",
+      "bytes": 4938,
+      "sha256": "8d3286be95335e74c01adc9b712015b1601073221617c0f01626ec4061606686"
+    },
+    {
+      "path": "phase-bcd/pty/port-busy-apply.png",
+      "bytes": 32618,
+      "sha256": "c4fbf8eee75f5080588851ff86ae3d890ceea5a9ecb6595c7b67497650c3c781"
+    },
+    {
+      "path": "phase-bcd/pty/port-busy-apply.pty.log",
+      "bytes": 4622,
+      "sha256": "cfec2f44f7f74c91bf8de78e86c8cd36ee0ab216ad4bdc5ad7157e9bf7b1958a"
+    },
+    {
+      "path": "phase-bcd/pty/port-busy-apply.render.txt",
+      "bytes": 823,
+      "sha256": "72be606da5536a2281c84ab3af7a8ecd787faf2cd1f1f1071f34065ecd9561ae"
+    },
+    {
+      "path": "phase-bcd/pty/port-busy-apply.screen.log",
+      "bytes": 4622,
+      "sha256": "cfec2f44f7f74c91bf8de78e86c8cd36ee0ab216ad4bdc5ad7157e9bf7b1958a"
+    },
+    {
+      "path": "phase-bcd/pty/port-noop.png",
+      "bytes": 32380,
+      "sha256": "cc93f743eacc0674f8c5243944a76565e2718052615a8edcc2203340443dcb72"
+    },
+    {
+      "path": "phase-bcd/pty/port-noop.pty.log",
+      "bytes": 3458,
+      "sha256": "713bae89b468a40226cfefba4007e3989d28dddcf93e5c3115de2561ffb27883"
+    },
+    {
+      "path": "phase-bcd/pty/port-noop.render.txt",
+      "bytes": 816,
+      "sha256": "261bef824600f5a23376e51ab2ae9f7eb529e5a4dd05e6da9cfffd686bc73f91"
+    },
+    {
+      "path": "phase-bcd/pty/port-noop.screen.log",
+      "bytes": 3458,
+      "sha256": "713bae89b468a40226cfefba4007e3989d28dddcf93e5c3115de2561ffb27883"
+    },
+    {
+      "path": "phase-bcd/pty/port-page.png",
+      "bytes": 8658,
+      "sha256": "3630b3c320e64dc38a2d5200836e06cef9f72b30197770390d71a865dab636ea"
+    },
+    {
+      "path": "phase-bcd/pty/port-page.pty.log",
+      "bytes": 1691,
+      "sha256": "1b8e0243b9765a5351f1d4a7fa5e5762a18de6443144f0cb5f0495d4d6370415"
+    },
+    {
+      "path": "phase-bcd/pty/port-page.render.txt",
+      "bytes": 105,
+      "sha256": "2407d67866f56209c452bc94cce90e4b41e8c1a4b94b9a83bcd4f52863495a29"
+    },
+    {
+      "path": "phase-bcd/pty/port-page.screen.log",
+      "bytes": 1691,
+      "sha256": "1b8e0243b9765a5351f1d4a7fa5e5762a18de6443144f0cb5f0495d4d6370415"
+    },
+    {
+      "path": "phase-bcd/logs/blocker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-bcd/logs/client-8443.log",
+      "bytes": 366,
+      "sha256": "aedcf7c951186adfa2a07b04f80619fbcd266327f6ff3ac8cf658097f6808c5f"
+    },
+    {
+      "path": "phase-bcd/logs/client-after-busy.log",
+      "bytes": 366,
+      "sha256": "f8b77fda9cf3458a2e1844879c295578333d9acca18afc3f99e55a0a952e2e8d"
+    },
+    {
+      "path": "phase-bcd/logs/client-bob.log",
+      "bytes": 365,
+      "sha256": "811e4aae3730295c1c536c6080cc273a65a578752b58144360d591323c48556b"
+    },
+    {
+      "path": "phase-bcd/logs/client-first-after.log",
+      "bytes": 367,
+      "sha256": "8eaf0666e0418b5264de9009ae2a8a5b0bcee2b8465b97bb8fcc9bea31688493"
+    },
+    {
+      "path": "phase-bcd/logs/client-first.log",
+      "bytes": 367,
+      "sha256": "6534e20d5f6e6fa6303cb3005cd2bdef9a1bacbfcbfcd458cbac9af2cbf8c205"
+    },
+    {
+      "path": "phase-bcd/logs/client-new-sni.log",
+      "bytes": 369,
+      "sha256": "8d44dd21ac73d75bc6491b6479a6a84c1a57a4bc4b6ce0b080c08645c973c7ae"
+    },
+    {
+      "path": "phase-bcd/logs/client-old-sni.log",
+      "bytes": 1082,
+      "sha256": "204c17d550002f3d7448102d1b4fa29adb4eb0f526f8b1e04d3b422587e6af56"
+    },
+    {
+      "path": "phase-bcd/logs/inside.log",
+      "bytes": 2886,
+      "sha256": "8739c19813c7c246c9ac9184873087838613d8e2e8a333b65b1638c073dd422d"
+    },
+    {
+      "path": "phase-bcd/logs/share-default-user.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-bcd/logs/share-default-user.json",
+      "bytes": 572,
+      "sha256": "d9744e7652084ad066b4af1671ba9147b617c6bcc7b5887988f56f1a9aae8c01"
+    },
+    {
+      "path": "phase-bcd/logs/share-e2e-bob.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "phase-bcd/logs/share-e2e-bob.json",
+      "bytes": 517,
+      "sha256": "c1ce3e102b4bad705570f8326bdbea5d778e8c09a6bd76ae6803bea2c389c9df"
+    }
+  ],
+  "sourceCommit": "3e45358f4530143769224897a56184275bdef7e4",
+  "candidateSha256": "3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7"
+}
