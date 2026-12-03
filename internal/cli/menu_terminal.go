@@ -371,6 +371,8 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 		}
 		// Page-level prompts share the same input card treatment as the live
 		// prompt written by writeMenuPrompt, so every page reads consistently.
+		// The caller owns the exact string (including whether it carries the
+		// cursor): menuTerminal tests pin the prompt as the final output row.
 		add(menuRow{Text: page.Prompt, Tone: menuToneInput})
 	}
 	return rows

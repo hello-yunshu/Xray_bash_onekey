@@ -529,18 +529,20 @@ func writeMenuPrompt(out io.Writer, caps menuTerminalCaps, label string) {
 	_, _ = io.WriteString(out, prefix)
 }
 
-// menuRenderCancelled is the default "nothing was written" frame. It keeps a
-// title and a return footer so a cancel never renders as an untitled fragment
-// with no way back; task flows that know their own breadcrumb should call
-// menuRenderTaskCancelled instead.
+// menuRenderCancelled is the "nothing was written" notice for a declined
+// confirmation inside a menu list. It deliberately renders only the notice: the
+// caller re-renders its own page right after this returns, so a title, footer or
+// prompt here would stack a second action bar under the page's own one (the
+// remove-user screen showed "0 Return to Users" directly above "0 Back"). Task
+// flows that end on the cancel page itself use menuRenderTaskCancelled, which
+// owns a complete frame.
 func menuRenderCancelled(opts Options, cfg config) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title: i18n.T(cfg.lang, "menu.cancelled"),
 		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Wrap: true, Card: true},
 			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
 		},
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
 }

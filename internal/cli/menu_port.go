@@ -60,7 +60,9 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 				data = fresh
 			}
 		case "details":
-			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", result.detail)
+			// The port flow belongs to the node page; offering "Return to Users"
+			// here sent the operator to a screen they never came from.
+			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", result.detail)
 		case "links":
 			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
 		case "doctor":
