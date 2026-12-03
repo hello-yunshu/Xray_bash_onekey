@@ -156,7 +156,7 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 	for i, row := range rows {
 		text := menuRowDisplayText(row.menuRow, caps)
 		if caps.Color {
-			if row.Card || row.Tone == menuToneShortcut || row.Tone == menuToneInput {
+			if row.Bar || row.Card || row.Tone == menuToneInput {
 				cardWidth := min(caps.Columns, displayColumns(text)+4)
 				if row.Card {
 					start := i
@@ -228,6 +228,11 @@ func menuCardRunWidth(rows []renderedMenuRow, start int, caps menuTerminalCaps) 
 
 type renderedMenuRow struct {
 	menuRow
+	// Bar marks a row that came from page.Footer. Footer rows are drawn as a
+	// full-width bar; a shortcut-toned row inside a section (the "0  Cancel"
+	// option) must stay a plain row, otherwise the option list reads as if the
+	// cancel choice were indented two columns relative to "1".
+	Bar bool
 }
 
 func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow {
@@ -260,7 +265,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 	dividerWidth := min(max(1, width-2), max(28, contentWidth))
 	add := func(row menuRow) {
 		if row.Text == "" {
-			rows = append(rows, renderedMenuRow{menuRow{Text: "", Tone: row.Tone}})
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: "", Tone: row.Tone}})
 			return
 		}
 		source := row.Text
@@ -280,7 +285,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 				wrapWidth = max(1, width-4)
 			}
 			for _, part := range wrapMenuDescription(text, wrapWidth) {
-				rows = append(rows, renderedMenuRow{menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
 			}
 			return
 		}
@@ -288,7 +293,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			// styleMenuAction draws the key with one padding space on each
 			// side, so the label must leave two columns for that badge.
 			for _, part := range wrapMenuAction(text, width) {
-				rows = append(rows, renderedMenuRow{menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
 			}
 			return
 		}
@@ -298,7 +303,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			if !caps.ASCII && (len(parts) == 1 || i == 0) {
 				line.ASCIIText = row.ASCIIText
 			}
-			rows = append(rows, renderedMenuRow{line})
+			rows = append(rows, renderedMenuRow{menuRow: line})
 		}
 	}
 	if page.Title != "" || page.Breadcrumb != "" {
@@ -310,7 +315,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			title += page.Breadcrumb
 		}
 		add(menuRow{Text: title, Tone: menuToneTitle})
-		rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+		rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 	}
 	if includeOverflow && page.OverflowNotice != "" {
 		add(menuRow{Text: page.OverflowNotice, Tone: menuToneMuted, Wrap: true})
@@ -319,7 +324,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 		add(row)
 	}
 	if len(page.Summary) > 0 && len(page.Sections) > 0 {
-		rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+		rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 	}
 	for i, section := range page.Sections {
 		if len(section.Rows) == 0 {
@@ -327,7 +332,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 		}
 		if section.SeparatorBefore && len(rows) > 0 {
 			if rows[len(rows)-1].Text != "" {
-				rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 			}
 			// Keep section boundaries visible without turning a compact terminal
 			// menu into a table. The rule tracks the content width measured
@@ -336,13 +341,13 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			if displayColumns(divider) > width {
 				divider = strings.Repeat("-", width)
 			}
-			rows = append(rows, renderedMenuRow{menuRow{Text: divider, Tone: menuToneMuted}})
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: divider, Tone: menuToneMuted}})
 		} else if section.BlankBefore && len(rows) > 0 {
 			if rows[len(rows)-1].Text != "" {
-				rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 			}
 		} else if i > 0 && len(rows) > 0 && rows[len(rows)-1].Text != "" {
-			rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 		}
 		for _, row := range section.Rows {
 			add(row)
@@ -350,15 +355,19 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 	}
 	if len(page.Footer) > 0 {
 		if len(rows) > 0 && rows[len(rows)-1].Text != "" {
-			rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 		}
+		footerStart := len(rows)
 		for _, row := range page.Footer {
 			add(row)
+		}
+		for i := footerStart; i < len(rows); i++ {
+			rows[i].Bar = true
 		}
 	}
 	if page.Prompt != "" {
 		if len(rows) > 0 && rows[len(rows)-1].Text != "" {
-			rows = append(rows, renderedMenuRow{menuRow{Text: ""}})
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 		}
 		// Page-level prompts share the same input card treatment as the live
 		// prompt written by writeMenuPrompt, so every page reads consistently.

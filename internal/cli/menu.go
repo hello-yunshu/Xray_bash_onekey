@@ -2805,7 +2805,11 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			menuRow{Text: i18n.T(cfg.lang, "menu.addUser.uuidAuto"), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		ident, ok = menuReadInputPage(ctx, scanner, opts, cfg, menuInputPage{
-			Title:      i18n.T(cfg.lang, "menu.action.users"),
+			// Title carries the parent (the users page) and the breadcrumb the
+			// action, which is the order every other page uses. Using the
+			// sibling action as the parent read "List users / Add a user" -- a
+			// path the operator never took.
+			Title:      i18n.T(cfg.lang, "menu.category.2"),
 			Breadcrumb: i18n.T(cfg.lang, "menu.action.addUser"),
 			Summary:    summary,
 			Prompt:     i18n.T(cfg.lang, "menu.addUser.prompt"),
