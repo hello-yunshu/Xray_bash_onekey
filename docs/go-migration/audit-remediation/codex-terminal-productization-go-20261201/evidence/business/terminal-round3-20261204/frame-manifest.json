@@ -1,0 +1,508 @@
+{
+  "frames": [
+    {
+      "name": "home-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-zh-80x24.pty.log",
+      "png": "screens/home-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-en-80x24.pty.log",
+      "png": "screens/home-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-fr-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fr-80x24.pty.log",
+      "png": "screens/home-fr-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-fa-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fa-80x24.pty.log",
+      "png": "screens/home-fa-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-ru-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-ru-80x24.pty.log",
+      "png": "screens/home-ru-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-ko-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-ko-80x24.pty.log",
+      "png": "screens/home-ko-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-zh-40x24",
+      "columns": 40,
+      "rows": 24,
+      "transcript": "redacted/home-zh-40x24.pty.log",
+      "png": "screens/home-zh-40x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-zh-120x40",
+      "columns": 120,
+      "rows": 40,
+      "transcript": "redacted/home-zh-120x40.pty.log",
+      "png": "screens/home-zh-120x40.png",
+      "redaction": []
+    },
+    {
+      "name": "home-ascii-40x24",
+      "columns": 40,
+      "rows": 24,
+      "transcript": "redacted/home-ascii-40x24.pty.log",
+      "png": "screens/home-ascii-40x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-nocolor-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-nocolor-en-80x24.pty.log",
+      "png": "screens/home-nocolor-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-new-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-new-zh-80x24.pty.log",
+      "png": "screens/home-new-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "home-fault-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fault-zh-80x24.pty.log",
+      "png": "screens/home-fault-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "users-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/users-en-80x24.pty.log",
+      "png": "screens/users-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "add-user-input-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-input-en-80x24.pty.log",
+      "png": "screens/add-user-input-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "add-user-confirm-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-confirm-en-80x24.pty.log",
+      "png": "screens/add-user-confirm-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "add-user-result-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-result-en-80x24.pty.log",
+      "png": "screens/add-user-result-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "remove-select-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-select-en-80x24.pty.log",
+      "png": "screens/remove-select-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "remove-preview-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-preview-en-80x24.pty.log",
+      "png": "screens/remove-preview-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "remove-cancel-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-cancel-en-80x24.pty.log",
+      "png": "screens/remove-cancel-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "nodes-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-en-80x24.pty.log",
+      "png": "screens/nodes-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "port-preview-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/port-preview-en-80x24.pty.log",
+      "png": "screens/port-preview-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "port-preview-links-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/port-preview-links-en-80x24.pty.log",
+      "png": "screens/port-preview-links-en-80x24.png",
+      "redaction": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "port-preview-links-en-80x40",
+      "columns": 80,
+      "rows": 40,
+      "transcript": "redacted/port-preview-links-en-80x40.pty.log",
+      "png": "screens/port-preview-links-en-80x40.png",
+      "redaction": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "result-error-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-error-en-80x24.pty.log",
+      "png": "screens/result-error-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "result-error-details-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-error-details-en-80x24.pty.log",
+      "png": "screens/result-error-details-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "result-cancel-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-cancel-en-80x24.pty.log",
+      "png": "screens/result-cancel-en-80x24.png",
+      "redaction": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "result-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-apply-en-80x24.pty.log",
+      "png": "screens/result-apply-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "nodes-after-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-after-apply-en-80x24.pty.log",
+      "png": "screens/nodes-after-apply-en-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "cert-menu-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-menu-zh-80x24.pty.log",
+      "png": "screens/cert-menu-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "cert-status-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-status-zh-80x24.pty.log",
+      "png": "screens/cert-status-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "cert-renew-confirm-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-renew-confirm-zh-80x24.pty.log",
+      "png": "screens/cert-renew-confirm-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "cert-renew-cancel-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-renew-cancel-zh-80x24.pty.log",
+      "png": "screens/cert-renew-cancel-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "maintenance-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/maintenance-zh-80x24.pty.log",
+      "png": "screens/maintenance-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "updates-menu-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/updates-menu-zh-80x24.pty.log",
+      "png": "screens/updates-menu-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "language-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/language-zh-80x24.pty.log",
+      "png": "screens/language-zh-80x24.png",
+      "redaction": []
+    },
+    {
+      "name": "language-cancel-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/language-cancel-zh-80x24.pty.log",
+      "png": "screens/language-cancel-zh-80x24.png",
+      "redaction": []
+    }
+  ],
+  "comparisons": [
+    {
+      "page": "home-zh",
+      "before": "before/home-zh.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/home-zh-80x24.pty.log",
+      "after": "screens/home-zh-80x24.png",
+      "output": "before-after/home-zh.png"
+    },
+    {
+      "page": "port-preview",
+      "before": "before/port-preview.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/port-preview-80x24.pty.log",
+      "after": "screens/port-preview-en-80x24.png",
+      "output": "before-after/port-preview.png"
+    },
+    {
+      "page": "cert-status",
+      "before": "before/cert-status.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/cert-status-80x24.pty.log",
+      "after": "screens/cert-status-zh-80x24.png",
+      "output": "before-after/cert-status.png"
+    },
+    {
+      "page": "cert-renew-confirm",
+      "before": "before/cert-renew-confirm.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/cert-renew-confirm-80x24.pty.log",
+      "after": "screens/cert-renew-confirm-zh-80x24.png",
+      "output": "before-after/cert-renew-confirm.png"
+    },
+    {
+      "page": "result-cancel",
+      "before": "before/result-cancel.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/result-cancel-80x24.pty.log",
+      "after": "screens/result-cancel-en-80x24.png",
+      "output": "before-after/result-cancel.png"
+    },
+    {
+      "page": "add-user-confirm",
+      "before": "before/add-user-confirm.png",
+      "before_transcript": "../terminal-round2-20261203/phase-h/pty/add-user-confirm-80x24.pty.log",
+      "after": "screens/add-user-result-en-80x24.png",
+      "output": "before-after/add-user-confirm.png"
+    }
+  ],
+  "redacted": [
+    {
+      "name": "port-preview-links-en-80x24",
+      "rules": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "port-preview-links-en-80x40",
+      "rules": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "result-cancel-en-80x24",
+      "rules": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    }
+  ],
+  "transcriptsOnly": [
+    {
+      "name": "cert-menu-renew-zh-80x24",
+      "redaction": []
+    },
+    {
+      "name": "cert-menu-return-zh-80x24",
+      "redaction": []
+    },
+    {
+      "name": "cert-menu-return2-zh-80x24",
+      "redaction": []
+    },
+    {
+      "name": "home-return-zh-80x24",
+      "redaction": []
+    },
+    {
+      "name": "maintenance-return-zh-80x24",
+      "redaction": []
+    },
+    {
+      "name": "nodes-after-cancel-en-80x24",
+      "redaction": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "nodes-before-apply-en-80x24",
+      "redaction": []
+    },
+    {
+      "name": "nodes-error-en-80x24",
+      "redaction": []
+    },
+    {
+      "name": "port-preview-apply-en-80x24",
+      "redaction": []
+    },
+    {
+      "name": "users-after-add-en-80x24",
+      "redaction": []
+    },
+    {
+      "name": "users-return-en-80x24",
+      "redaction": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "kind": "round-3 frozen candidate",
+ "branch": "work/go-hardening-parity-20261119",
+ "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+ "productTree": "fe7b0fe8beae5c07b9e1a599402512e230e89a5a",
+ "productCommitTime": "2026-12-04 03:03:00 +0800",
+ "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
+ "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
+ "productCommits": [
+  {
+   "commit": "0aedde29db0cdbf2aa470fd4bc5ea837df6e5487",
+   "subject": "fix(menu): preview both endpoints, unify result states, localize CLI copy",
+   "time": "2026-12-04 02:00:47 +0800"
+  },
+  {
+   "commit": "b27c44389fb28eb9aa0e1d28fb08096285bfee71",
+   "subject": "fix(menu): use the catalog separator in the remaining label pairs",
+   "time": "2026-12-04 02:06:03 +0800"
+  },
+  {
+   "commit": "5b870cfc854427156696ff6ccd9b4ff765440a11",
+   "subject": "fix(menu): keep option rows aligned and fix the add-user page hierarchy",
+   "time": "2026-12-04 02:17:54 +0800"
+  },
+  {
+   "commit": "f55f060e70b918016c0104fdb875288ac730c58a",
+   "subject": "fix(menu): render the preview links against a real address",
+   "time": "2026-12-04 02:28:35 +0800"
+  },
+  {
+   "commit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+   "subject": "chore(i18n): register the public-port link host prompt keys",
+   "time": "2026-12-04 02:40:27 +0800"
+  },
+  {
+   "commit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+   "subject": "fix(menu): keep one action bar after a cancelled confirm",
+   "time": "2026-12-04 02:54:49 +0800"
+  },
+  {
+   "commit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+   "subject": "fix(menu): hold the cancel page until the operator returns",
+   "time": "2026-12-04 03:03:00 +0800"
+  }
+ ],
+ "binaries": {
+  "idleleo": {
+   "sha256": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
+   "bytes": 18067522
+  },
+  "idleleo-recover": {
+   "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
+   "bytes": 8535910
+  }
+ },
+ "build": {
+  "goVersion": "go1.27.4 linux/amd64",
+  "builderImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "command": "CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o out/<binary> ./cmd/<binary>",
+  "vcsStamp": "disabled (source exported with git archive, no .git inside the build context)",
+  "independentBuilds": 2,
+  "independentBuildsIdentical": true,
+  "buildDirs": [
+   "~/r3-freeze5/out (git archive 47032bdc5)",
+   "~/r3-freeze5/out (repeat)"
+  ],
+  "note": "The build starts from a clean `git archive 47032bdc5` export, not from the working tree, so the hash covers exactly the delivered product commit. idleleo-recover is unchanged from the previous commit because no package it imports changed."
+ },
+ "superseded": {
+  "productCommit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+  "idleleo": "b2fdff858910d1a662386a328b5f89fe6e5ac469d31002fb1dac0861c0c3a824",
+  "reason": "Independent QA found a duplicated action bar on the remove-user cancel screen and a link frame that did not show the links; both were fixed and the whole matrix was re-captured against the new candidate. The superseded candidate and its evidence are kept in this file so the change is auditable."
+ },
+ "runtime": {
+  "host": "ubuntu@192.168.3.223",
+  "containerImage": "idleleo-r3-base:20261204",
+  "containerName": "idleleo-r3c",
+  "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
+  "mounts": [
+   "/home/ubuntu/r3-freeze5/out/idleleo:/opt/candidate/idleleo:ro"
+  ],
+  "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
+ },
+ "i18n": {
+  "catalogKeys": 624,
+  "catalogKeysAtPhase2": 549,
+  "checkerFindingsAtPhase2": 411,
+  "checkerFindingsNow": 0
+ },
+ "frames": {
+  "contractScreens": 18,
+  "renderedFrames": 36,
+  "transcripts": 47,
+  "beforeAfterSheets": 6,
+  "references": 5
+ }
+}

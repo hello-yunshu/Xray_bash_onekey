@@ -1,0 +1,61 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port",
+    "public-port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "c469ebaa225bea7c81aaa103ab256ae11964a128ba76a3f578a8cd4a754b743b",
+  "newSha256": "a4253863ef0c278300615c5f1ca3372200a46d92aebe387a718f9188c34bddb2",
+  "backupDir": "/etc/idleleo/backup/edit-20261203T190805",
+  "noChanges": false,
+  "noRestart": false,
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://00000000-0000-4000-8000-000000000000@REDACTED_HOST:PORT?security=reality&pbk=REDACTED_PUBLIC_KEY&sid=REDACTED#REDACTED",
+  "tlsSystemTrusted": false,
+  "disconnect": true,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+  ],
+  "shortIds": [
+    "REDACTED"
+  ],
+  "oldShareUri": "vless://00000000-0000-4000-8000-000000000000@REDACTED_HOST:PORT?security=reality&pbk=REDACTED_PUBLIC_KEY&sid=REDACTED#REDACTED",
+  "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "c469ebaa225bea7c81aaa103ab256ae11964a128ba76a3f578a8cd4a754b743b",
+    "newSha256": "a4253863ef0c278300615c5f1ca3372200a46d92aebe387a718f9188c34bddb2",
+    "changed": [
+      "port",
+      "public-port"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "drops live client sessions until clients reconnect",
+    "validationSteps": [
+      "xray -test",
+      "vless+reality handshake with the new link"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "4030356f655edf09"
+  },
+  "_redaction": {
+    "note": "shareUri, UUID, Reality public key and short id replaced before delivery; the rest is verbatim",
+    "fields": [
+      "shareUri",
+      "oldShareUri",
+      "shortIds"
+    ]
+  }
+}
