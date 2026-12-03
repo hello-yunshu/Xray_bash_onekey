@@ -8709,6 +8709,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "0544cb5b49f0e7f758ec8699256c6728de2d4ae2b05ae2eb2eb1eb588c98ba53"
+    },
+    "menu.publicPort.linksHostHint": {
+      "source": "This install has no public address recorded, so a dialable link needs one. It is used for this screen only and is never saved.",
+      "context": "Go CLI menu: public port preview, why the link page asks for a host",
+      "translations": {
+        "en": "This install has no public address recorded, so a dialable link needs one. It is used for this screen only and is never saved.",
+        "zh": "该安装未记录公网地址，生成可拨号链接需要它。仅在本次显示中使用，不会保存。",
+        "fr": "Cette installation n'a pas d'adresse publique enregistrée ; un lien composable en a besoin. Elle ne sert qu'à cet écran et n'est jamais enregistrée.",
+        "fa": "برای این نصب نشانی عمومی ثبت نشده است، بنابراین پیوند قابل اتصال به آن نیاز دارد. فقط برای همین صفحه استفاده می‌شود و ذخیره نمی‌شود.",
+        "ru": "У этой установки не записан публичный адрес, а он нужен для рабочей ссылки. Он используется только на этом экране и не сохраняется.",
+        "ko": "이 설치에는 공인 주소가 기록되어 있지 않아 연결 가능한 링크에 필요합니다. 이 화면에서만 사용되며 저장되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6b22ceaed9f02a8b4a2d198d9e0b7607ce14cb5fb66a64c25a483c1b0d715228"
+    },
+    "menu.publicPort.linksHostPrompt": {
+      "source": "Public address for these links (0 to cancel)",
+      "context": "Go CLI menu: public port preview, prompt for the in-memory host",
+      "translations": {
+        "en": "Public address for these links (0 to cancel)",
+        "zh": "这些链接使用的公网地址（0 取消）",
+        "fr": "Adresse publique pour ces liens (0 pour annuler)",
+        "fa": "نشانی عمومی برای این پیوندها (0 برای لغو)",
+        "ru": "Публичный адрес для этих ссылок (0 — отмена)",
+        "ko": "이 링크에 사용할 공인 주소(0: 취소)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2d50e948e072eefffdf04ec0f968b7e30db3d7f8433521f9cb67eec9f015ea3f"
     }
   },
   "translationAcceptance": {

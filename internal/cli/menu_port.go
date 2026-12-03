@@ -17,12 +17,18 @@ import (
 // the state, whether the core's real client probe passed, the bounded detail
 // the core reported, and whether re-selecting a port is a legitimate next step.
 type menuPortResult struct {
-	oldPort    string
-	newPort    string
-	state      string
-	transport  string
-	inbound    int
-	users      []string
+	oldPort   string
+	newPort   string
+	state     string
+	transport string
+	inbound   int
+	users     []string
+	// host is only ever an in-memory value typed by the operator for this
+	// terminal session. A preview must render a dialable URI, and the install
+	// metadata does not always carry a public address, so the links page asks
+	// once instead of writing anything.
+	host       string
+	linksFail  bool
 	probe      string
 	rollback   string
 	detail     []menuRow
@@ -56,7 +62,7 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		case "details":
 			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", result.detail)
 		case "links":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, result, true)
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
 		case "doctor":
 			fmt.Fprintln(opts.Out)
 			dispatchMenuCommand(ctx, opts, cfg, "doctor", nil)
@@ -227,7 +233,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		case "0", "":
 			return false
 		case "s":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, result, false)
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, false)
 		default:
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		}
@@ -238,8 +244,22 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 // menuPublicPortLinksPage renders the old and new connection links for every
 // user on the node. It is the only place the menu prints a credential URI, and
 // it is reached only by an explicit key press inside the user's own terminal.
-func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result menuPortResult, standalone bool) {
-	rows := menuPublicPortLinksRows(ctx, opts, cfg, result)
+func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult, standalone bool) {
+	rows, failedLinks := menuPublicPortLinksRows(ctx, opts, cfg, *result)
+	if failedLinks && result.host == "" {
+		// The install has no public address recorded, so a dialable URI needs one
+		// from the operator. It is used for this render only and never persisted.
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.publicPort.linksHostHint"), terminalColumns(opts))
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.publicPort.linksHostPrompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if ok {
+			if host := stripTerminalControls(strings.TrimSpace(line)); host != "" && host != "0" {
+				result.host = host
+				rows, _ = menuPublicPortLinksRows(ctx, opts, cfg, *result)
+			}
+		}
+	}
 	page := menuPage{
 		Title:          i18n.T(cfg.lang, "menu.category.1"),
 		Breadcrumb:     i18n.T(cfg.lang, "menu.action.publicPort"),
@@ -251,9 +271,9 @@ func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts O
 	if !standalone {
 		// Inside the preview the block is printed under the page so the user can
 		// still confirm; the raw URIs are never stored anywhere.
-		caps := detectMenuTerminalCaps(opts.In, opts.Out)
-		caps.Rows = max(1, caps.Rows-1)
-		renderTerminalMenuPage(opts.Out, caps, page)
+		capsx := detectMenuTerminalCaps(opts.In, opts.Out)
+		capsx.Rows = max(1, capsx.Rows-1)
+		renderTerminalMenuPage(opts.Out, capsx, page)
 		fmt.Fprintln(opts.Out)
 		return
 	}
@@ -262,7 +282,8 @@ func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts O
 
 // menuPublicPortLinksRows asks the core to render the share link for each user
 // twice: once with the port in effect and once with the requested port.
-func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, result menuPortResult) []menuRow {
+func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, result menuPortResult) ([]menuRow, bool) {
+	failed := false
 	rows := []menuRow{
 		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHeading"), Tone: menuToneWarning, Card: true},
 		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHint"), Tone: menuToneMuted, Card: true, Wrap: true},
@@ -282,20 +303,21 @@ func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, resu
 			{"menu.publicPort.linkOld", result.oldPort},
 			{"menu.publicPort.linkNew", result.newPort},
 		} {
-			uri, err := menuShareURI(ctx, opts, cfg, result.inbound, pair.port, user)
+			uri, err := menuShareURI(ctx, opts, cfg, result.inbound, pair.port, user, result.host)
 			if err != nil {
+				failed = true
 				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.linksFailed"), sanitizeMenuText(err.Error())), Tone: menuToneWarning, Card: true, Wrap: true})
 				continue
 			}
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, pair.key), stripTerminalControls(uri)), Tone: menuToneNormal, Card: true, Wrap: true})
 		}
 	}
-	return rows
+	return rows, failed
 }
 
 // menuShareURI renders one user's share link for a specific public port without
 // touching the config, so a preview never depends on applying the change.
-func menuShareURI(ctx context.Context, opts Options, cfg config, inbound int, port, user string) (string, error) {
+func menuShareURI(ctx context.Context, opts Options, cfg config, inbound int, port, user, publicHost string) (string, error) {
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		return "", err
@@ -307,6 +329,9 @@ func menuShareURI(ctx context.Context, opts Options, cfg config, inbound int, po
 	args := []string{"share", "--json", "--path", path, "--inbound", strconv.Itoa(inbound), "--public-port", port}
 	if user != "" {
 		args = append(args, "--user", user)
+	}
+	if publicHost != "" {
+		args = append(args, "--host", publicHost)
 	}
 	var raw strings.Builder
 	readOpts := opts
