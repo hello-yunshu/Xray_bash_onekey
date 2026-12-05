@@ -227,10 +227,13 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	}
 
 	menuInstallProxyPreview(opts, cfg, choice, port, domain)
+	// A confirmation page accepts only an explicit "1"; it must not advertise
+	// "? Help"/"L Language", because anything that is not "1" is a No here and
+	// asking for help would silently cancel the install.
 	if !menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
 		Title:   i18n.T(cfg.lang, titleKey),
 		Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.install.confirm"), Tone: menuToneWarning, Card: true, Wrap: true}},
-		Footer:  menuShortcutRows(cfg.lang, detectMenuTerminalCaps(opts.In, opts.Out), "0", "menu.confirm.defaultNo"),
+		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
 		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
 	}) {
 		menuRenderCancelled(opts, cfg)
@@ -454,7 +457,7 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	if !menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
 		Title:   i18n.T(cfg.lang, titleKey),
 		Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.install.relay.confirm"), Tone: menuToneWarning, Card: true, Wrap: true}},
-		Footer:  menuShortcutRows(cfg.lang, caps, "0", "menu.confirm.defaultNo"),
+		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
 		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
 	}) {
 		menuRenderCancelled(opts, cfg)

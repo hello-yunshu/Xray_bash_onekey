@@ -140,6 +140,15 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			fmt.Fprintln(opts.Out)
 			return 130
 		}
+		// A task page can change the language through its own "L" key; the
+		// chooser persists the preference with the same command the main menu
+		// uses, so re-read it before painting the next frame rather than
+		// keeping a copy that silently reverts the operator's choice.
+		if !cfg.langExplicit && !cfg.langPinned {
+			if paths, err := host.NewPaths(cfg.root); err == nil {
+				cfg.lang = readLanguagePreference(paths)
+			}
+		}
 		data := readMenuDailyData(ctx, cfg.root, cfg.lang)
 		caps := detectMenuTerminalCaps(opts.In, opts.Out)
 		displayCfg := cfg
@@ -184,7 +193,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		case "l":
-			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
+			cfg.lang, cfg.langPinned = chooseMenuLanguage(ctx, scanner, opts, cfg)
 			continue
 		}
 		if page == "" {
@@ -297,7 +306,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "language" {
-			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
+			cfg.lang, cfg.langPinned = chooseMenuLanguage(ctx, scanner, opts, cfg)
 			continue
 		}
 		if selected.mode == "add-user" || selected.mode == "remove-user" {
@@ -549,24 +558,24 @@ func menuRenderCancelled(opts Options, cfg config) {
 
 // menuRenderTaskCancelled keeps the task's own frame, so the cancel page reads
 // "Users / Add a user" and returns to that task instead of a generic back.
+// menuRenderTaskCancelled keeps the task's own frame, so the cancel page reads
+// "Users / Add a user" and returns to that task instead of a generic back. It is
+// read-only, so it advertises and honours the same ?/L keys as every other
+// navigation-level page.
 func menuRenderTaskCancelled(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, returnKey string) {
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-1)
-	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title:      page.Title,
-		Breadcrumb: page.Breadcrumb,
-		Summary: []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true},
-			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
-		},
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, returnKey), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		return menuPage{
+			Title:      page.Title,
+			Breadcrumb: page.Breadcrumb,
+			Summary: []menuRow{
+				{Text: i18n.T(c.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true},
+				{Text: i18n.T(c.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
+			},
+			Footer:         menuShortcutRows(c.lang, caps, "0", returnKey),
+			OverflowNotice: i18n.T(c.lang, "menu.overflow"),
+		}
 	})
-	// Wait for the return key before the caller re-renders its own page,
-	// otherwise the cancel frame and the parent page stack and the screen shows
-	// two action bars ("0 Return to Users" above "0 Back").
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
 func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigationMessage string) []menuRow {
@@ -606,101 +615,106 @@ func menuCertStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 		return
 	}
-	inspection := status.Certificate
-	stateKey := "menu.certStatus.state.valid"
-	switch {
-	case inspection.Missing:
-		stateKey = "menu.certStatus.state.missing"
-	case inspection.Expired:
-		stateKey = "menu.certStatus.state.expired"
-	case inspection.UserManaged:
-		stateKey = "menu.certStatus.state.userManaged"
-	case inspection.Due:
-		stateKey = "menu.certStatus.state.due"
-	}
-	yesNo := func(value bool) string {
-		if value {
-			return i18n.T(cfg.lang, "menu.certStatus.yes")
+	// The certificate page is read-only prose: build it from the language the
+	// page is currently showing so "L" repaints every row, not only the footer.
+	buildRows := func(c config) []menuRow {
+		inspection := status.Certificate
+		stateKey := "menu.certStatus.state.valid"
+		switch {
+		case inspection.Missing:
+			stateKey = "menu.certStatus.state.missing"
+		case inspection.Expired:
+			stateKey = "menu.certStatus.state.expired"
+		case inspection.UserManaged:
+			stateKey = "menu.certStatus.state.userManaged"
+		case inspection.Due:
+			stateKey = "menu.certStatus.state.due"
 		}
-		return i18n.T(cfg.lang, "menu.certStatus.no")
-	}
-	rows := []menuRow{{
-		Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.statusLine"),
-			i18n.T(cfg.lang, stateKey), yesNo(status.KeyPresent)),
-		Tone: menuToneNormal, Card: true, Wrap: true,
-	}}
-	if !inspection.Missing {
-		notBefore, notAfter, renewAt := inspection.NotBefore, inspection.NotAfter, inspection.RenewAt
-		if notBefore == "" {
-			notBefore = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-		}
-		if notAfter == "" {
-			notAfter = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-		}
-		if renewAt == "" {
-			renewAt = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-		}
-		window := i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-		if duration, err := time.ParseDuration(inspection.RenewBefore); err == nil && duration > 0 {
-			key, count := "menu.certStatus.durationMinutes", int(duration/time.Minute)
-			switch {
-			case duration%(24*time.Hour) == 0:
-				key, count = "menu.certStatus.durationDays", int(duration/(24*time.Hour))
-			case duration%time.Hour == 0:
-				key, count = "menu.certStatus.durationHours", int(duration/time.Hour)
+		yesNo := func(value bool) string {
+			if value {
+				return i18n.T(c.lang, "menu.certStatus.yes")
 			}
-			window = fmt.Sprintf(i18n.T(cfg.lang, key), count)
+			return i18n.T(c.lang, "menu.certStatus.no")
+		}
+		rows := []menuRow{{
+			Text: fmt.Sprintf(i18n.T(c.lang, "menu.certStatus.statusLine"),
+				i18n.T(c.lang, stateKey), yesNo(status.KeyPresent)),
+			Tone: menuToneNormal, Card: true, Wrap: true,
+		}}
+		if !inspection.Missing {
+			notBefore, notAfter, renewAt := inspection.NotBefore, inspection.NotAfter, inspection.RenewAt
+			if notBefore == "" {
+				notBefore = i18n.T(c.lang, "menu.certStatus.notRecorded")
+			}
+			if notAfter == "" {
+				notAfter = i18n.T(c.lang, "menu.certStatus.notRecorded")
+			}
+			if renewAt == "" {
+				renewAt = i18n.T(c.lang, "menu.certStatus.notRecorded")
+			}
+			window := i18n.T(c.lang, "menu.certStatus.notRecorded")
+			if duration, err := time.ParseDuration(inspection.RenewBefore); err == nil && duration > 0 {
+				key, count := "menu.certStatus.durationMinutes", int(duration/time.Minute)
+				switch {
+				case duration%(24*time.Hour) == 0:
+					key, count = "menu.certStatus.durationDays", int(duration/(24*time.Hour))
+				case duration%time.Hour == 0:
+					key, count = "menu.certStatus.durationHours", int(duration/time.Hour)
+				}
+				window = fmt.Sprintf(i18n.T(c.lang, key), count)
+			}
+			rows = append(rows, menuRow{
+				Text: fmt.Sprintf(i18n.T(c.lang, "menu.certStatus.validityLine"),
+					notBefore, notAfter, inspection.ElapsedDays, inspection.RemainingDays,
+					renewAt, window),
+				Tone: menuToneMuted, Card: true, Wrap: true,
+			})
+		}
+		renewal := status.Renewal
+		timer := renewal.Timer
+		if timer == "" {
+			timer = i18n.T(c.lang, "menu.certStatus.notRecorded")
+		} else if timer == "not-installed" {
+			timer = i18n.T(c.lang, "menu.certStatus.timerNotInstalled")
+		} else if timer == "installed" {
+			timer = i18n.T(c.lang, "menu.certStatus.timerInstalled")
+		} else {
+			switch strings.ToLower(timer) {
+			case "active":
+				timer = i18n.T(c.lang, "menu.certStatus.timerActive")
+			case "inactive":
+				timer = i18n.T(c.lang, "menu.certStatus.timerInactive")
+			case "failed":
+				timer = i18n.T(c.lang, "menu.certStatus.timerFailed")
+			}
+		}
+		lastRun, lastResult := renewal.LastRun, renewal.LastResult
+		if lastRun == "" {
+			lastRun = i18n.T(c.lang, "menu.certStatus.notRecorded")
+		}
+		if lastResult == "" {
+			lastResult = i18n.T(c.lang, "menu.certStatus.notRecorded")
+		} else {
+			switch strings.ToLower(lastResult) {
+			case "ok", "success":
+				lastResult = i18n.T(c.lang, "menu.certStatus.resultOK")
+			case "failed", "failure":
+				lastResult = i18n.T(c.lang, "menu.certStatus.resultFailed")
+			case "skipped":
+				lastResult = i18n.T(c.lang, "menu.certStatus.resultSkipped")
+			}
 		}
 		rows = append(rows, menuRow{
-			Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.validityLine"),
-				notBefore, notAfter, inspection.ElapsedDays, inspection.RemainingDays,
-				renewAt, window),
+			Text: fmt.Sprintf(i18n.T(c.lang, "menu.certStatus.renewalLine"),
+				yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
+				stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)),
 			Tone: menuToneMuted, Card: true, Wrap: true,
 		})
+		// One frame, one footer: the status is the page body, not a trailing block
+		// printed after the menu, and the caller no longer appends a second prompt.
+		return rows
 	}
-	renewal := status.Renewal
-	timer := renewal.Timer
-	if timer == "" {
-		timer = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-	} else if timer == "not-installed" {
-		timer = i18n.T(cfg.lang, "menu.certStatus.timerNotInstalled")
-	} else if timer == "installed" {
-		timer = i18n.T(cfg.lang, "menu.certStatus.timerInstalled")
-	} else {
-		switch strings.ToLower(timer) {
-		case "active":
-			timer = i18n.T(cfg.lang, "menu.certStatus.timerActive")
-		case "inactive":
-			timer = i18n.T(cfg.lang, "menu.certStatus.timerInactive")
-		case "failed":
-			timer = i18n.T(cfg.lang, "menu.certStatus.timerFailed")
-		}
-	}
-	lastRun, lastResult := renewal.LastRun, renewal.LastResult
-	if lastRun == "" {
-		lastRun = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-	}
-	if lastResult == "" {
-		lastResult = i18n.T(cfg.lang, "menu.certStatus.notRecorded")
-	} else {
-		switch strings.ToLower(lastResult) {
-		case "ok", "success":
-			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultOK")
-		case "failed", "failure":
-			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultFailed")
-		case "skipped":
-			lastResult = i18n.T(cfg.lang, "menu.certStatus.resultSkipped")
-		}
-	}
-	rows = append(rows, menuRow{
-		Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certStatus.renewalLine"),
-			yesNo(renewal.Configured), yesNo(renewal.JobEnabled), stripTerminalControls(timer),
-			stripTerminalControls(lastRun), stripTerminalControls(lastResult), yesNo(renewal.Alert)),
-		Tone: menuToneMuted, Card: true, Wrap: true,
-	})
-	// One frame, one footer: the status is the page body, not a trailing block
-	// printed after the menu, and the caller no longer appends a second prompt.
-	menuDetailPageBack(ctx, scanner, opts, cfg, "menu.certStatus.heading", "menu.back", rows)
+	menuDetailPageRows(ctx, scanner, opts, cfg, "menu.certStatus.heading", "menu.back", buildRows)
 }
 
 type menuUpdateStatusReport struct {
@@ -2171,6 +2185,13 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		switch strings.ToLower(choice) {
 		case "0", "q", "b", "back":
 			return
+		case "?", "l":
+			// The footer above advertises "? Help" and "L Language"; answering
+			// them here keeps the page's promise and stays on the same task.
+			cfg, _ = menuNavKeys(ctx, scanner, opts, cfg, choice)
+			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+			selected = -1
+			continue
 		case "a":
 			if !known {
 				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2425,7 +2446,9 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 		actionKey := menuUserActionKey(args)
 		menuRenderUserMutationResult(opts, cfg, actionKey, state, userLabel)
 		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
-		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+		menuReadonlyPageAfterPaint(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
+		})
 		return
 	}
 	var report struct {
@@ -2441,8 +2464,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 			NoChanges bool `json:"noChanges"`
 		}
 		if json.Unmarshal(raw.Bytes(), &noChange) == nil && noChange.NoChanges {
-			menuRenderUserMutationResult(opts, cfg, menuUserActionKey(args), "NO_CHANGE", userLabel)
-			menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+			menuShowUserMutationResult(ctx, scanner, opts, cfg, menuUserActionKey(args), "NO_CHANGE", userLabel)
 			return
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2452,8 +2474,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 		userLabel = report.User.Email
 	}
 	actionKey := menuUserActionKey(args)
-	menuRenderUserMutationResult(opts, cfg, actionKey, report.Entry.State, userLabel)
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	menuShowUserMutationResult(ctx, scanner, opts, cfg, actionKey, report.Entry.State, userLabel)
 }
 
 func menuUserMutationFailureState(raw []byte) string {
@@ -2478,7 +2499,11 @@ func menuUserMutationFailureState(raw []byte) string {
 	}
 }
 
-func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, userLabel string) {
+// menuUserMutationResultPage is the single source of the result frame, so the
+// interactive page (which repaints itself after ?/L) and the render-only
+// variant used by tests cannot drift apart.
+func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) menuPage {
+	lang := cfg.lang
 	upper := strings.ToUpper(state)
 	tone := menuToneMuted
 	stateKey := "menu.result.state.committed"
@@ -2500,29 +2525,47 @@ func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, us
 		stateKey = "menu.result.noChange"
 	}
 	rows := []menuRow{
-		{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
-		{Text: i18n.T(cfg.lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
-		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.label.pair"), i18n.T(cfg.lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
+		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
+		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
 	}
 	if upper == "COMMITTED" {
 		// A committed transaction is not a proven client connection; keep the
 		// two facts visibly separate so the UI never implies more than it knows.
 		rows = append(rows,
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Wrap: true, Card: true},
-			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Wrap: true, Card: true},
+			menuRow{Text: "✓ " + i18n.T(lang, "menu.result.verify.config"), Tone: menuToneSuccess, Wrap: true, Card: true},
+			menuRow{Text: "! " + i18n.T(lang, "menu.result.verify.client"), Tone: menuToneWarning, Wrap: true, Card: true},
 		)
 		if actionKey == "menu.action.userUUID" {
-			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.credentials"), Tone: menuToneWarning, Wrap: true, Card: true})
+			rows = append(rows, menuRow{Text: "! " + i18n.T(lang, "menu.result.verify.credentials"), Tone: menuToneWarning, Wrap: true, Card: true})
 		}
 	}
-	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true})
-	page := menuPage{
-		Title:          i18n.T(cfg.lang, actionKey),
+	rows = append(rows, menuRow{Text: i18n.T(lang, "menu.result.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true})
+	return menuPage{
+		Title:          i18n.T(lang, actionKey),
 		Summary:        rows,
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.result.return"), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+		Footer:         []menuRow{{Text: "0  " + i18n.T(lang, "menu.result.return"), Tone: menuToneShortcut}},
+		OverflowNotice: i18n.T(lang, "menu.overflow"),
 	}
+}
+
+// menuShowUserMutationResult keeps the result frame on screen until the
+// operator returns and honours ?/L like the rest of the navigation-level pages.
+func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) {
+	menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+		return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
+	})
+}
+
+func menuUserMutationResultFrame(cfg config, opts Options, actionKey, state, userLabel string) menuPage {
+	page := menuUserMutationResultPage(cfg, actionKey, state, userLabel)
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.result.return")
+	return page
+}
+
+func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, userLabel string) {
+	page := menuUserMutationResultPage(cfg, actionKey, state, userLabel)
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, page)
@@ -2965,7 +3008,9 @@ func menuConfirmPage(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 	return strings.TrimSpace(line) == "1"
 }
 
-func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) string {
+// chooseMenuLanguage returns the language the operator settled on and whether
+// the session had to pin it because the preference could not be written.
+func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	displayLang := cfg.lang
 	if caps.ASCII {
@@ -3000,28 +3045,28 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	writeMenuPrompt(opts.Out, caps, i18n.T(displayLang, "menu.prompt"))
 	line, ok := menuReadLine(ctx, scanner, opts, caps)
 	if !ok {
-		return cfg.lang
+		return cfg.lang, false
 	}
 	choice, _ := strconv.Atoi(strings.TrimSpace(line))
 	if choice < 1 || choice > 6 {
-		return cfg.lang
+		return cfg.lang, false
 	}
 	lang := []string{"zh", "en", "fr", "fa", "ru", "ko"}[choice-1]
 	if !i18n.Complete(lang) {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.catalog.missing"))
 		menuPauseAfterOutput(ctx, scanner, opts, cfg)
-		return cfg.lang
+		return cfg.lang, false
 	}
 	if cfg.langExplicit {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-		return lang
+		return lang, false
 	}
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		writeWrapped(opts.Err, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-		return lang
+		return lang, true
 	}
 	args := []string{"set", lang}
 	if cfg.root != "/" || host.InContainer() {
@@ -3029,14 +3074,18 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	}
 	var output, errorsOut strings.Builder
 	code := languageCommand(Options{In: strings.NewReader(""), Out: &output, Err: &errorsOut}, cfg, paths, args)
+	pinned := false
 	if code == 0 {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.saved"), terminalColumns(opts))
 	} else {
+		// The store kept the old language; pin the session so the main menu
+		// does not re-read it and contradict the "temporary" notice.
+		pinned = true
 		fmt.Fprintln(opts.Err, strings.TrimSpace(errorsOut.String()))
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 	}
 	menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-	return lang
+	return lang, pinned
 }
 
 func configWithLanguage(cfg config, lang string) config {

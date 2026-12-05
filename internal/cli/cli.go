@@ -39,6 +39,10 @@ type config struct {
 	lang         string
 	json         bool
 	langExplicit bool
+	// langPinned keeps a language chosen in a session where the preference
+	// could not be written: the menu must not re-read the store and silently
+	// revert to the old language after the operator was told it is temporary.
+	langPinned bool
 }
 
 // Run returns a stable Phase 01 exit code.

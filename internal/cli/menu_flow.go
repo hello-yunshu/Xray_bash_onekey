@@ -24,6 +24,73 @@ type menuInputPage struct {
 	Validate func(string) string
 }
 
+// menuNavKeys answers the two keys every page that shows "? Help" and
+// "L Language" must honour. Both reuse the main menu's own help printer and
+// language chooser, so a task page can never promise behaviour the product does
+// not already have; the returned config carries the language the chooser
+// settled on so the page repaints itself in it. handled=false means the key is
+// not a navigation key and the caller owns it.
+func menuNavKeys(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, choice string) (config, bool) {
+	switch strings.ToLower(strings.TrimSpace(choice)) {
+	case "?":
+		printHelp(opts, cfg.lang)
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return cfg, true
+	case "l":
+		lang, pinned := chooseMenuLanguage(ctx, scanner, opts, cfg)
+		next := configWithLanguage(cfg, lang)
+		next.langPinned = pinned
+		return next, true
+	}
+	return cfg, false
+}
+
+// menuReadonlyPage keeps one read-only frame on screen (detail, result or
+// cancel notice) and owns 0/?/L so the footer and the accepted keys always
+// agree. Invalid input retries locally; it never repaints the whole page.
+// paint is a function rather than a page because "L" has to rebuild every
+// localized row, not just the footer.
+func menuReadonlyPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
+	return menuReadonlyPageLoop(ctx, scanner, opts, cfg, paint, false)
+}
+
+// menuReadonlyPageAfterPaint is the same loop when the caller has already drawn
+// the frame (a result page renders, then prints the failing command's reason,
+// then waits); it must not draw a second copy on top.
+func menuReadonlyPageAfterPaint(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
+	return menuReadonlyPageLoop(ctx, scanner, opts, cfg, paint, true)
+}
+
+func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage, firstDrawn bool) config {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	rendered := firstDrawn
+	for ctx.Err() == nil {
+		if !rendered {
+			renderTerminalMenuPage(opts.Out, caps, paint(cfg))
+			rendered = true
+		}
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return cfg
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back") {
+			return cfg
+		}
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+			cfg = next
+			// Help scrolled the frame away and a language change relabels it,
+			// so both need a full repaint rather than a bare prompt.
+			rendered = false
+			continue
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+	}
+	return cfg
+}
+
 // menuReadInputPage renders the page once and then reads one required value.
 // Cancel ("0"), EOF and interrupt all return ok=false so the caller can never
 // continue into a transaction; invalid input retries locally and does not
@@ -63,6 +130,14 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		if value == "0" {
 			menuRenderCancelled(opts, cfg)
 			return "", false
+		}
+		// The footer advertises "? Help" and "L Language", so both keys are
+		// answered before the value is validated: a bare "?" used to be taken
+		// as the user name and reached the confirmation page as a target.
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, value); handled {
+			cfg = next
+			rendered = false
+			continue
 		}
 		if value == "" {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
@@ -134,18 +209,25 @@ func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 
 // menuDetailPageBack keeps the same single-frame detail layout but lets the
 // caller name where "0" actually goes, so a certificate page does not offer to
-// return to the user list.
+// return to the user list. The page is read-only, so it honours the global
+// "?/L" keys like every other navigation-level page instead of taking only "0".
 func menuDetailPageBack(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, backKey string, rows []menuRow) {
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-1)
-	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title:          i18n.T(cfg.lang, titleKey),
-		Summary:        rows,
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, backKey), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	menuDetailPageRows(ctx, scanner, opts, cfg, titleKey, backKey, func(config) []menuRow { return rows })
+}
+
+// menuDetailPageRows is menuDetailPageBack for pages whose body is localized
+// prose: the builder is re-run after "L" so the whole frame changes language,
+// not only its footer.
+func menuDetailPageRows(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, backKey string, rows func(config) []menuRow) config {
+	return menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		return menuPage{
+			Title:          i18n.T(c.lang, titleKey),
+			Summary:        rows(c),
+			Footer:         menuShortcutRows(c.lang, caps, "0", backKey),
+			OverflowNotice: i18n.T(c.lang, "menu.overflow"),
+		}
 	})
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
 // menuLocalizedFieldRow is one "label: value" fact in the requested language.

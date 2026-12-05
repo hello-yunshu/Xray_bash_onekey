@@ -71,6 +71,12 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		if choice == "0" || choice == "b" || choice == "back" {
 			return
 		}
+		// The footer advertises "? Help" and "L Language"; both return to this
+		// same chooser so the field list survives the detour.
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+			cfg = next
+			continue
+		}
 		index, err := strconv.Atoi(choice)
 		if err != nil || index < 1 || index > len(fields) {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))

@@ -53,67 +53,77 @@ func menuMigrationTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	rows := make([]menuRow, 0, len(steps)+2)
-	if statusErr != nil {
-		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.migrate.statusUnavailable"), Tone: menuToneWarning, Card: true, Wrap: true})
-	} else {
-		stateLabel := state
-		if stateLabel == "" {
-			stateLabel = i18n.T(cfg.lang, "menu.migrate.state.none")
+	// The footer advertises "? Help" and "L Language", so the page loops instead
+	// of reading one key: both must return to this same ladder, not drop the
+	// operator out of the migration task.
+	for {
+		rows := make([]menuRow, 0, len(steps)+2)
+		if statusErr != nil {
+			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.migrate.statusUnavailable"), Tone: menuToneWarning, Card: true, Wrap: true})
+		} else {
+			stateLabel := state
+			if stateLabel == "" {
+				stateLabel = i18n.T(cfg.lang, "menu.migrate.state.none")
+			}
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.migrate.stateLine"), sanitizeMenuText(stateLabel)), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
-		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.migrate.stateLine"), sanitizeMenuText(stateLabel)), Tone: menuToneMuted, Card: true, Wrap: true})
-	}
-	for _, step := range steps {
-		label := step.Key + "  " + i18n.T(cfg.lang, step.LabelKey)
-		tone := menuToneAction
-		if !step.Allowed {
-			label += "  [" + i18n.T(cfg.lang, "menu.notApplicable") + "]"
-			tone = menuToneMuted
+		for _, step := range steps {
+			label := step.Key + "  " + i18n.T(cfg.lang, step.LabelKey)
+			tone := menuToneAction
+			if !step.Allowed {
+				label += "  [" + i18n.T(cfg.lang, "menu.notApplicable") + "]"
+				tone = menuToneMuted
+			}
+			rows = append(rows, menuRow{Text: label, Tone: tone})
 		}
-		rows = append(rows, menuRow{Text: label, Tone: tone})
-	}
-	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title:          i18n.T(cfg.lang, "menu.group.migrationRepair"),
-		Breadcrumb:     i18n.T(cfg.lang, "menu.migrate.title"),
-		Summary:        rows,
-		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	})
-	line, ok := menuReadLine(ctx, scanner, opts, caps)
-	if !ok {
-		return
-	}
-	choice := strings.TrimSpace(line)
-	if choice == "" || choice == "0" || choice == "b" || choice == "back" {
-		return
-	}
-	var selected *menuMigrationStep
-	for i := range steps {
-		if steps[i].Key == choice {
-			selected = &steps[i]
-			break
+		renderTerminalMenuPage(opts.Out, caps, menuPage{
+			Title:          i18n.T(cfg.lang, "menu.group.migrationRepair"),
+			Breadcrumb:     i18n.T(cfg.lang, "menu.migrate.title"),
+			Summary:        rows,
+			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
+			Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		})
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return
 		}
-	}
-	if selected == nil {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		choice := strings.TrimSpace(line)
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+			cfg = next
+			continue
+		}
+		if choice == "" || choice == "0" || choice == "b" || choice == "back" {
+			return
+		}
+		var selected *menuMigrationStep
+		for i := range steps {
+			if steps[i].Key == choice {
+				selected = &steps[i]
+				break
+			}
+		}
+		if selected == nil {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+			return
+		}
+		if !selected.Allowed {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.notApplicable"))
+			return
+		}
+		switch selected.Mode {
+		case "prepare":
+			menuMigrationPrepare(ctx, scanner, opts, cfg)
+		case "validate":
+			menuMigrationValidate(ctx, scanner, opts, cfg)
+		case "activate":
+			menuMigrationActivate(ctx, scanner, opts, cfg)
+		case "rollback":
+			menuMigrationRollback(ctx, scanner, opts, cfg)
+		case "status":
+			menuMigrationShowStatus(ctx, scanner, opts, cfg, status, statusErr)
+		}
 		return
-	}
-	if !selected.Allowed {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.notApplicable"))
-		return
-	}
-	switch selected.Mode {
-	case "prepare":
-		menuMigrationPrepare(ctx, scanner, opts, cfg)
-	case "validate":
-		menuMigrationValidate(ctx, scanner, opts, cfg)
-	case "activate":
-		menuMigrationActivate(ctx, scanner, opts, cfg)
-	case "rollback":
-		menuMigrationRollback(ctx, scanner, opts, cfg)
-	case "status":
-		menuMigrationShowStatus(ctx, scanner, opts, cfg, status, statusErr)
 	}
 }
 
