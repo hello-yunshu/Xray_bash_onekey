@@ -62,7 +62,7 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		case "details":
 			// The port flow belongs to the node page; offering "Return to Users"
 			// here sent the operator to a screen they never came from.
-			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", result.detail)
+			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(config) []menuRow { return result.detail })
 		case "links":
 			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
 		case "doctor":
@@ -168,7 +168,9 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		inbound:   inboundIndex,
 		users:     users,
 	}) {
-		menuRenderTaskCancelled(ctx, scanner, opts, cfg, page, "menu.result.return.nodes")
+		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuPublicPortPreviewPage(c, data.PublicPort.Value, strconv.Itoa(port), transport, direct)
+		}, "menu.result.return.nodes")
 		return menuPortResult{}, false
 	}
 	if ctx.Err() != nil {
@@ -279,7 +281,7 @@ func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts O
 		fmt.Fprintln(opts.Out)
 		return
 	}
-	menuDetailPage(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", rows)
+	menuDetailPage(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", func(config) []menuRow { return rows })
 }
 
 // menuPublicPortLinksRows asks the core to render the share link for each user

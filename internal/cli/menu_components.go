@@ -388,12 +388,13 @@ func menuCertRenewTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 		if action != "2" {
 			return
 		}
-		detailRows := []menuRow{
-			menuLocalizedCountRow(cfg.lang, "menu.certRenew.result.jobState", sanitizeMenuText(result.Result)),
-			menuRow{Text: menuFirstLine(result.Detail), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuLocalizedCountRow(cfg.lang, "menu.certRenew.result.fingerprint", menuShortHash(before), menuShortHash(after)),
-		}
-		menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", detailRows)
+		menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", func(c config) []menuRow {
+			return []menuRow{
+				menuLocalizedCountRow(c.lang, "menu.certRenew.result.jobState", sanitizeMenuText(result.Result)),
+				{Text: menuFirstLine(result.Detail), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuLocalizedCountRow(c.lang, "menu.certRenew.result.fingerprint", menuShortHash(before), menuShortHash(after)),
+			}
+		})
 	}
 }
 

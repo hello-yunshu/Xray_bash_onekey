@@ -42,6 +42,7 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		return
 	}
 	for {
+		cfg = menuSessionConfig(cfg)
 		caps := detectMenuTerminalCaps(opts.In, opts.Out)
 		caps.Rows = max(1, caps.Rows-1)
 		rows := make([]menuRow, 0, len(fields)+1)
@@ -164,21 +165,26 @@ func menuValidateDomain(value, lang string) string {
 // menuConfigEditRun performs one field change and returns true when the caller
 // should stay on the task loop (retry after a failed apply).
 func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, field menuConfigEditField) bool {
-	summary := []menuRow{}
-	if field.Current != "" {
-		summary = append(summary, menuLocalizedFieldRow(cfg.lang, field.LabelKey, sanitizeMenuText(field.Current), menuToneMuted))
-	}
-	summary = append(summary, menuRow{Text: i18n.T(cfg.lang, "menu.edit.impact"), Tone: menuToneMuted, Wrap: true, Card: true})
-	value, ok := menuReadInputPage(ctx, scanner, opts, cfg, menuInputPage{
-		Title:      i18n.T(cfg.lang, "menu.action.editConfig"),
-		Breadcrumb: i18n.T(cfg.lang, field.LabelKey),
-		Summary:    summary,
-		Prompt:     i18n.T(cfg.lang, field.Prompt),
-		Validate:   menuConfigEditValidate(field, cfg.lang),
+	// Rebuilt per frame: the footer offers "L Change language", so the field
+	// label, impact note and prompt have to follow the chosen language.
+	value, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		summary := []menuRow{}
+		if field.Current != "" {
+			summary = append(summary, menuLocalizedFieldRow(c.lang, field.LabelKey, sanitizeMenuText(field.Current), menuToneMuted))
+		}
+		summary = append(summary, menuRow{Text: i18n.T(c.lang, "menu.edit.impact"), Tone: menuToneMuted, Wrap: true, Card: true})
+		return menuInputPage{
+			Title:      i18n.T(c.lang, "menu.action.editConfig"),
+			Breadcrumb: i18n.T(c.lang, field.LabelKey),
+			Summary:    summary,
+			Prompt:     i18n.T(c.lang, field.Prompt),
+			Validate:   menuConfigEditValidate(field, c.lang),
+		}
 	})
 	if !ok {
 		return false
 	}
+	cfg = menuSessionConfig(cfg)
 	dryArgs := menuConfigEditArgs(cfg, field, value, true)
 	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", dryArgs)
 	var preview menuConfigEditReport
@@ -325,17 +331,19 @@ func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		case "1":
 			return
 		case "2":
-			detail := []menuRow{
-				{Text: i18n.T(cfg.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
-				{Text: menuLocalizedFieldRow(cfg.lang, "menu.transport", sanitizeMenuText(report.Transport), menuToneMuted).Text, Tone: menuToneMuted, Card: true},
-			}
-			if report.NewSHA256 != "" {
-				detail = append(detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
-			}
-			if report.BackupDir != "" {
-				detail = append(detail, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
-			}
-			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", detail)
+			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", func(c config) []menuRow {
+				detail := []menuRow{
+					{Text: i18n.T(c.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
+					{Text: menuLocalizedFieldRow(c.lang, "menu.transport", sanitizeMenuText(report.Transport), menuToneMuted).Text, Tone: menuToneMuted, Card: true},
+				}
+				if report.NewSHA256 != "" {
+					detail = append(detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
+				}
+				if report.BackupDir != "" {
+					detail = append(detail, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
+				}
+				return detail
+			})
 		default:
 			return
 		}

@@ -57,6 +57,7 @@ func menuMigrationTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 	// of reading one key: both must return to this same ladder, not drop the
 	// operator out of the migration task.
 	for {
+		cfg = menuSessionConfig(cfg)
 		rows := make([]menuRow, 0, len(steps)+2)
 		if statusErr != nil {
 			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.migrate.statusUnavailable"), Tone: menuToneWarning, Card: true, Wrap: true})

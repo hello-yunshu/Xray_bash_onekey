@@ -63,6 +63,7 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	caps.Rows = max(1, caps.Rows-1)
 	rendered := firstDrawn
 	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
 		if !rendered {
 			renderTerminalMenuPage(opts.Out, caps, paint(cfg))
 			rendered = true
@@ -88,11 +89,17 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	return cfg
 }
 
-// menuReadInputPage renders the page once and then reads one required value.
-// Cancel ("0"), EOF and interrupt all return ok=false so the caller can never
-// continue into a transaction; invalid input retries locally and does not
-// repaint the whole menu.
-func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuInputPage) (string, bool) {
+// menuReadInputPage renders the page and then reads one required value. Cancel
+// ("0"), EOF and interrupt all return ok=false so the caller can never continue
+// into a transaction; invalid input retries locally and does not repaint the
+// whole menu.
+//
+// build receives the live config rather than a finished page because the footer
+// advertises "L Change language": after the operator switches language the body
+// has to be rebuilt in the new one. Passing a page built once with the old
+// language leaves an English footer under Chinese rows, which is worse than not
+// offering the key at all.
+func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, build func(config) menuInputPage) (string, bool) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	rendered := false
@@ -100,6 +107,8 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		if ctx.Err() != nil {
 			return "", false
 		}
+		cfg = menuSessionConfig(cfg)
+		page := build(cfg)
 		if !rendered {
 			renderTerminalMenuPage(opts.Out, caps, menuPage{
 				Title:          page.Title,
@@ -200,7 +209,7 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // menuDetailPage shows the raw-but-sanitized execution detail for one result
 // and waits for a plain return, so diagnostics never displace the result state
 // itself.
-func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, rows []menuRow) {
+func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, rows func(config) []menuRow) {
 	menuDetailPageBack(ctx, scanner, opts, cfg, titleKey, "menu.result.return", rows)
 }
 
@@ -208,8 +217,10 @@ func menuDetailPage(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // caller name where "0" actually goes, so a certificate page does not offer to
 // return to the user list. The page is read-only, so it honours the global
 // "?/L" keys like every other navigation-level page instead of taking only "0".
-func menuDetailPageBack(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, backKey string, rows []menuRow) {
-	menuDetailPageRows(ctx, scanner, opts, cfg, titleKey, backKey, func(config) []menuRow { return rows })
+// rows is a builder for the same reason: after "L" the frame is rebuilt, and a
+// slice captured once would keep the old language's labels under a new footer.
+func menuDetailPageBack(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, backKey string, rows func(config) []menuRow) {
+	menuDetailPageRows(ctx, scanner, opts, cfg, titleKey, backKey, rows)
 }
 
 // menuDetailPageRows is menuDetailPageBack for pages whose body is localized
