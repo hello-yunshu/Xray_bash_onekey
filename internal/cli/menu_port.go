@@ -45,6 +45,7 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 	var result menuPortResult
 	have := false
 	for {
+		cfg = menuSessionConfig(cfg)
 		if !have {
 			next, ok := menuPublicPortAttempt(ctx, scanner, opts, cfg, data)
 			if !ok {
@@ -53,6 +54,7 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 			result, have = next, true
 		}
 		action := menuShowPublicPortResult(ctx, scanner, opts, cfg, result)
+		cfg = menuSessionConfig(cfg)
 		switch action {
 		case "retry":
 			have = false
@@ -421,10 +423,109 @@ func probeReason(cfg config, verdict string) string {
 	}
 }
 
-// menuShowPublicPortResult renders the result family. A committed change splits
-// into "verified" and "committed but unverified" instead of one green page, so
-// the menu never claims a working data plane it did not observe.
+// menuShowPublicPortResult keeps the completed transaction on screen while
+// help or language selection runs, and repaints it in the session language.
 func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result menuPortResult) string {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	cfg = menuSessionConfig(cfg)
+	var options []menuResultOption
+	var primary string
+	rendered := false
+	for ctx.Err() == nil {
+		if !rendered {
+			var page menuPage
+			page, options, primary = menuPublicPortResultPage(ctx, cfg, result)
+			page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return")
+			renderTerminalMenuPage(opts.Out, caps, menuResultPage(cfg, page, options))
+			rendered = true
+		}
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "done"
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "" || choice == "0" {
+			return "done"
+		}
+		if choice == "?" {
+			menuPublicPortResultHelp(ctx, scanner, opts, cfg, caps, result, options, primary)
+			rendered = false
+			continue
+		}
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+			cfg = next
+			rendered = false
+			continue
+		}
+		for _, option := range options {
+			if choice != option.Key {
+				continue
+			}
+			switch option.Key {
+			case "1":
+				return primary
+			case "D":
+				return "doctor"
+			case "2":
+				return "details"
+			}
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+	}
+	return "done"
+}
+
+// menuPublicPortResultHelp guides the operator based on the verdict and
+// lists only follow-up actions available on this result.
+func menuPublicPortResultHelp(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, caps menuTerminalCaps, result menuPortResult, options []menuResultOption, primary string) {
+	guidance := "menu.port.result.uncommitted"
+	switch primary {
+	case "links":
+		guidance = "menu.port.result.next"
+	case "doctor":
+		guidance = "menu.port.result.partialNext"
+	case "retry":
+		guidance = menuPublicPortFailureGuidance(result)
+	default:
+		if strings.Contains(strings.ToUpper(result.state), "NO_CHANGE") {
+			guidance = "menu.result.noChange"
+		}
+	}
+	page := menuPage{
+		Title:      i18n.T(cfg.lang, "menu.help"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.action.publicPort"),
+		Summary:    []menuRow{{Text: i18n.T(cfg.lang, guidance), Tone: menuToneMuted, Card: true, Wrap: true}},
+		Footer:     []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
+	}
+	page = menuResultPage(cfg, page, options)
+	// These rows explain shortcuts on the result; only Back acts here.
+	for i := range page.Sections {
+		for j := range page.Sections[i].Rows {
+			page.Sections[i].Rows[j].Tone = menuToneMuted
+		}
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuPublicPortFailureGuidance(result menuPortResult) string {
+	if !menuPublicPortRecoveryUnverified(result) {
+		return "menu.port.result.failedNext"
+	}
+	return "menu.port.result.partialNext"
+}
+
+func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
+	state := strings.ToUpper(result.state)
+	return !result.rollbackOK && (strings.Contains(state, "RECOVERY") || strings.Contains(state, "ROLLED_BACK"))
+}
+
+// menuPublicPortResultPage keeps configuration commit and client verification
+// distinct, and formats both from the actual transaction report.
+func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortResult) (menuPage, []menuResultOption, string) {
 	upper := strings.ToUpper(result.state)
 	if !result.committed && strings.Contains(upper, "COMMITTED") {
 		result.committed = true
@@ -484,9 +585,11 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		if result.oldPort != "" {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", result.oldPort), Tone: menuToneMuted, Card: true})
 		}
+		if !menuPublicPortRecoveryUnverified(result) {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
 		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		options = append(options,
 			menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"},
@@ -509,28 +612,11 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		}
 		options = filtered
 	}
-	if result.committed && len(result.users) == 0 {
-		// No user list was captured; the links page can still render the default
-		// identity, so the action stays available.
-		action = "links"
-	}
-	choice := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+	return menuPage{
 		Title:      i18n.T(cfg.lang, "menu.category.1"),
 		Breadcrumb: i18n.T(cfg.lang, "menu.action.publicPort"),
 		Summary:    rows,
-	}, options, "menu.port.result.return")
-	if choice == "" {
-		return "done"
-	}
-	switch choice {
-	case "1":
-		return action
-	case "D":
-		return "doctor"
-	case "2":
-		return "details"
-	}
-	return "done"
+	}, options, action
 }
 
 // menuRenderPublicPortResult renders one port result page without a task loop.

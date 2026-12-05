@@ -173,18 +173,8 @@ type menuResultOption struct {
 func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, options []menuResultOption, backKey string) string {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	page.Sections = append([]menuSection{}, page.Sections...)
-	if len(options) > 0 {
-		rows := make([]menuRow, 0, len(options))
-		for _, option := range options {
-			rows = append(rows, menuRow{Text: option.Key + "  " + i18n.T(cfg.lang, option.LabelKey), Tone: menuToneAction})
-		}
-		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
-	}
 	page.Footer = []menuRow{{Text: "0  " + i18n.T(cfg.lang, backKey), Tone: menuToneShortcut}}
-	if page.OverflowNotice == "" {
-		page.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
-	}
+	page = menuResultPage(cfg, page, options)
 	renderTerminalMenuPage(opts.Out, caps, page)
 	for ctx.Err() == nil {
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
@@ -204,6 +194,22 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 	}
 	return ""
+}
+
+// menuResultPage adds localized follow-up actions to a result frame.
+func menuResultPage(cfg config, page menuPage, options []menuResultOption) menuPage {
+	page.Sections = append([]menuSection{}, page.Sections...)
+	if len(options) > 0 {
+		rows := make([]menuRow, 0, len(options))
+		for _, option := range options {
+			rows = append(rows, menuRow{Text: option.Key + "  " + i18n.T(cfg.lang, option.LabelKey), Tone: menuToneAction})
+		}
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
+	}
+	if page.OverflowNotice == "" {
+		page.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
+	}
+	return page
 }
 
 // menuDetailPage shows the raw-but-sanitized execution detail for one result
