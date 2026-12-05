@@ -1,0 +1,7 @@
+{
+  "pass": 5,
+  "fail": 0,
+  "doctorShallowRc": 1,
+  "doctorDeepRc": 1,
+  "doctorClientProbeRc": 1
+}

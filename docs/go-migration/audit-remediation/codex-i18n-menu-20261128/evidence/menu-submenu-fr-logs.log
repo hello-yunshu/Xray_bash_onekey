@@ -1,0 +1,57 @@
+# sanitized PTY transcript; locale=fr; width=80; TERM=dumb; NO_COLOR=1
+5
+5
+1
+0
+0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › Menu › Exécution et diagnostic
+1 Afficher l’état d’exécution
+2 Afficher le résumé opérationnel
+3 Exécuter les contrôles de santé
+4 Afficher les statistiques de trafic
+5 Afficher les journaux Xray
+6 Afficher l’état des services
+7 Afficher l’état de Rill
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Choisissez un type de journal :
+1  Journal des accès
+2  Journal des erreurs
+0  Retour
+
+lstat <TEMP_ROOT>/var: no such file or directory
+La commande s’est terminée avec le code de sortie 1.
+
+Menu › Exécution et diagnostic
+1 Afficher l’état d’exécution
+2 Afficher le résumé opérationnel
+3 Exécuter les contrôles de santé
+4 Afficher les statistiques de trafic
+5 Afficher les journaux Xray
+6 Afficher l’état des services
+7 Afficher l’état de Rill
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

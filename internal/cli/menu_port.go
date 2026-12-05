@@ -1,0 +1,629 @@
+package cli
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	"strconv"
+	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+)
+
+// menuPortResult is what one public-port attempt actually produced. It keeps
+// the state, whether the core's real client probe passed, the bounded detail
+// the core reported, and whether re-selecting a port is a legitimate next step.
+type menuPortResult struct {
+	oldPort   string
+	newPort   string
+	state     string
+	transport string
+	inbound   int
+	users     []string
+	// host is only ever an in-memory value typed by the operator for this
+	// terminal session. A preview must render a dialable URI, and the install
+	// metadata does not always carry a public address, so the links page asks
+	// once instead of writing anything.
+	host       string
+	linksFail  bool
+	probe      string
+	rollback   string
+	detail     []menuRow
+	retryable  bool
+	committed  bool
+	clientOK   bool
+	rollbackOK bool
+}
+
+// menuPublicPortTask owns the port-change task loop so a rejected port can be
+// retried, the new links can be opened, and the execution detail can be read
+// without losing the result.
+func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
+	var result menuPortResult
+	have := false
+	for {
+		cfg = menuSessionConfig(cfg)
+		if !have {
+			next, ok := menuPublicPortAttempt(ctx, scanner, opts, cfg, data)
+			if !ok {
+				return
+			}
+			result, have = next, true
+		}
+		action := menuShowPublicPortResult(ctx, scanner, opts, cfg, result)
+		cfg = menuSessionConfig(cfg)
+		switch action {
+		case "retry":
+			have = false
+			if fresh, ok := menuRefreshPortData(ctx, cfg); ok {
+				data = fresh
+			}
+		case "details":
+			// The port flow belongs to the node page; offering "Return to Users"
+			// here sent the operator to a screen they never came from.
+			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(config) []menuRow { return result.detail })
+		case "links":
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
+		case "doctor":
+			fmt.Fprintln(opts.Out)
+			dispatchMenuCommand(ctx, opts, cfg, "doctor", nil)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+// menuRefreshPortData re-reads the bounded snapshot so a retry after a failed
+// change starts from the current public port instead of a stale one.
+func menuRefreshPortData(ctx context.Context, cfg config) (menuDailyData, bool) {
+	fresh := readMenuDailyData(ctx, cfg.root, cfg.lang)
+	if fresh.PublicPort.State != menuDataKnown {
+		return menuDailyData{}, false
+	}
+	return fresh, true
+}
+
+// menuPortInbound picks the inbound a public-port change actually moves and
+// collects the user identities whose links will change, so a multi-user node
+// names each link's owner instead of printing one anonymous URI.
+func menuPortInbound(data menuDailyData) (int, []string) {
+	if data.Inbounds.State != menuDataKnown {
+		return 0, nil
+	}
+	for i, inbound := range data.Inbounds.Value {
+		if inbound.Protocol != "" && !strings.EqualFold(inbound.Protocol, "vless") {
+			continue
+		}
+		var users []string
+		if inbound.Users.State == menuDataKnown {
+			for _, user := range inbound.Users.Value {
+				if name := strings.TrimSpace(user.DisplayName); name != "" {
+					users = append(users, name)
+				}
+			}
+		}
+		return i, users
+	}
+	return 0, nil
+}
+
+// menuPublicPortAttempt runs one preview-then-apply attempt. It returns ok=false
+// only when nothing should be shown: cancel, EOF, interrupt, or a snapshot that
+// cannot support the task at all.
+func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) (menuPortResult, bool) {
+	if data.PublicPort.State != menuDataKnown {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return menuPortResult{}, false
+	}
+	portRaw, ok := menuRead(ctx, scanner, opts, cfg, "menu.publicPort.prompt")
+	if !ok {
+		return menuPortResult{}, false
+	}
+	port, err := strconv.Atoi(portRaw)
+	if err != nil || port < 1 || port > 65535 {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		return menuPortResult{oldPort: data.PublicPort.Value, state: "NO_CHANGE", retryable: false}, true
+	}
+	if strconv.Itoa(port) == data.PublicPort.Value {
+		return menuPortResult{oldPort: data.PublicPort.Value, newPort: data.PublicPort.Value, state: "NO_CHANGE"}, true
+	}
+	// A direct topology has no Nginx front: the client-facing port is the Xray
+	// listener itself, so a public-port-only edit is a metadata no-op and would
+	// leave clients pointing at a dead port. In that topology move the inbound
+	// port together with the public port; keep them separate behind Nginx.
+	direct := data.NginxService.State != menuDataKnown
+	args := menuEditPortArgs(port, direct, "--dry-run", "--json")
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", args)
+	if code != 0 {
+		// A rejected preview is still a result: keep the old port, name the
+		// failing validation point when the core reported one, and leave the
+		// user on a result page instead of a bare exit-code line.
+		return menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw), raw, errRaw), true
+	}
+	var preview menuConfigEditReport
+	if json.Unmarshal(raw, &preview) != nil || !preview.DryRun || (!preview.NoChanges && len(preview.Changed) == 0) {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+		return menuPortResult{}, false
+	}
+	// config edit reports noChanges for public-port-only metadata commits even
+	// when the public entry point changed. The changed fields are authoritative.
+	if len(preview.Changed) == 0 {
+		return menuPortResult{oldPort: data.PublicPort.Value, newPort: data.PublicPort.Value, state: "NO_CHANGE"}, true
+	}
+	transport := strings.TrimSpace(preview.Transport)
+	if transport == "" {
+		transport = i18n.T(cfg.lang, "menu.unknown")
+	}
+	inboundIndex, users := menuPortInbound(data)
+	page := menuPublicPortPreviewPage(cfg, data.PublicPort.Value, strconv.Itoa(port), transport, direct)
+	if !menuPublicPortConfirm(ctx, scanner, opts, cfg, page, menuPortResult{
+		oldPort:   data.PublicPort.Value,
+		newPort:   strconv.Itoa(port),
+		transport: transport,
+		inbound:   inboundIndex,
+		users:     users,
+	}) {
+		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuPublicPortPreviewPage(c, data.PublicPort.Value, strconv.Itoa(port), transport, direct)
+		}, "menu.result.return.nodes")
+		return menuPortResult{}, false
+	}
+	if ctx.Err() != nil {
+		fmt.Fprintln(opts.Out)
+		return menuPortResult{}, false
+	}
+	applyArgs := menuEditPortArgs(port, direct, "--yes", "--json")
+	if cfg.root != "/" || host.InContainer() {
+		applyArgs = append(applyArgs, "--container")
+	}
+	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, cfg, "xray", applyArgs)
+	result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw), raw, errRaw)
+	result.transport, result.inbound, result.users = transport, inboundIndex, users
+	if code != 0 {
+		return result, true
+	}
+	return result, true
+}
+
+// menuPublicPortPreviewPage is the change preview: the node, the port in effect,
+// the requested port, what it does to clients, and the actions. Credential links
+// stay behind an explicit key so a screenshot or a scrollback never leaks them.
+func menuPublicPortPreviewPage(cfg config, oldPort, newPort, transport string, direct bool) menuPage {
+	noteKey := "menu.publicPort.note"
+	if direct {
+		noteKey = "menu.publicPort.note.direct"
+	}
+	return menuPage{
+		Title:          i18n.T(cfg.lang, "menu.category.1"),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.action.publicPort"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+		Summary: []menuRow{
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.node"), stripTerminalControls(transport)), Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.current"), oldPort), Tone: menuToneMuted, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.new"), newPort), Tone: menuToneAction, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.publicPort.clientWarn"), Tone: menuToneWarning, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, noteKey), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.publicPort.precheck"), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.publicPort.transactionNote"), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.publicPort.linksHint"), Tone: menuToneMuted, Card: true, Wrap: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "S  " + i18n.T(cfg.lang, "menu.publicPort.showLinks"), Tone: menuToneAction},
+			{Text: "1  " + i18n.T(cfg.lang, "menu.publicPort.confirmAction"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel.default"), Tone: menuToneShortcut},
+		}}},
+	}
+}
+
+// menuPublicPortConfirm reads the preview actions. S shows the credential links
+// and returns to the same page; 1 applies; 0/EOF cancels without writing.
+func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, result menuPortResult) bool {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	for ctx.Err() == nil {
+		renderTerminalMenuPage(opts.Out, caps, page)
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.publicPort.confirmPrompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return false
+		}
+		switch strings.ToLower(strings.TrimSpace(line)) {
+		case "1":
+			return true
+		case "0", "":
+			return false
+		case "s":
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, false)
+		default:
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		}
+	}
+	return false
+}
+
+// menuPublicPortLinksPage renders the old and new connection links for every
+// user on the node. It is the only place the menu prints a credential URI, and
+// it is reached only by an explicit key press inside the user's own terminal.
+func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult, standalone bool) {
+	rows, failedLinks := menuPublicPortLinksRows(ctx, opts, cfg, *result)
+	if failedLinks && result.host == "" {
+		// The install has no public address recorded, so a dialable URI needs one
+		// from the operator. It is used for this render only and never persisted.
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.publicPort.linksHostHint"), terminalColumns(opts))
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.publicPort.linksHostPrompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if ok {
+			if host := stripTerminalControls(strings.TrimSpace(line)); host != "" && host != "0" {
+				result.host = host
+				rows, _ = menuPublicPortLinksRows(ctx, opts, cfg, *result)
+			}
+		}
+	}
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.category.1"),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.action.publicPort"),
+		Summary:        rows,
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.port.result.return"), Tone: menuToneShortcut}},
+		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if !standalone {
+		// Inside the preview the block is printed under the page so the user can
+		// still confirm; the raw URIs are never stored anywhere.
+		capsx := detectMenuTerminalCaps(opts.In, opts.Out)
+		capsx.Rows = max(1, capsx.Rows-1)
+		renderTerminalMenuPage(opts.Out, capsx, page)
+		fmt.Fprintln(opts.Out)
+		return
+	}
+	menuDetailPage(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", func(config) []menuRow { return rows })
+}
+
+// menuPublicPortLinksRows asks the core to render the share link for each user
+// twice: once with the port in effect and once with the requested port.
+func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, result menuPortResult) ([]menuRow, bool) {
+	failed := false
+	rows := []menuRow{
+		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHeading"), Tone: menuToneWarning, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHint"), Tone: menuToneMuted, Card: true, Wrap: true},
+	}
+	users := result.users
+	if len(users) == 0 {
+		users = []string{""}
+	}
+	for _, user := range users {
+		if user != "" {
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.linkOwner"), stripTerminalControls(user)), Tone: menuToneMuted, Card: true})
+		}
+		for _, pair := range []struct {
+			key  string
+			port string
+		}{
+			{"menu.publicPort.linkOld", result.oldPort},
+			{"menu.publicPort.linkNew", result.newPort},
+		} {
+			uri, err := menuShareURI(ctx, opts, cfg, result.inbound, pair.port, user, result.host)
+			if err != nil {
+				failed = true
+				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.linksFailed"), sanitizeMenuText(err.Error())), Tone: menuToneWarning, Card: true, Wrap: true})
+				continue
+			}
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, pair.key), stripTerminalControls(uri)), Tone: menuToneNormal, Card: true, Wrap: true})
+		}
+	}
+	return rows, failed
+}
+
+// menuShareURI renders one user's share link for a specific public port without
+// touching the config, so a preview never depends on applying the change.
+func menuShareURI(ctx context.Context, opts Options, cfg config, inbound int, port, user, publicHost string) (string, error) {
+	paths, err := host.NewPaths(cfg.root)
+	if err != nil {
+		return "", err
+	}
+	path, err := store.ResolveRuntimePath(paths, "")
+	if err != nil {
+		return "", err
+	}
+	args := []string{"share", "--json", "--path", path, "--inbound", strconv.Itoa(inbound), "--public-port", port}
+	if user != "" {
+		args = append(args, "--user", user)
+	}
+	if publicHost != "" {
+		args = append(args, "--host", publicHost)
+	}
+	var raw strings.Builder
+	readOpts := opts
+	readOpts.Out, readOpts.Err = &raw, &raw
+	readCfg := cfg
+	readCfg.json = true
+	if code := dispatch(ctx, readOpts, readCfg, "xray", args); code != 0 {
+		return "", fmt.Errorf("%s", strings.TrimSpace(menuFirstLine(raw.String())))
+	}
+	var info struct {
+		ShareURI string `json:"shareUri"`
+	}
+	if err := json.Unmarshal([]byte(raw.String()), &info); err != nil || strings.TrimSpace(info.ShareURI) == "" {
+		return "", fmt.Errorf("%s", i18n.T(cfg.lang, "menu.unavailable"))
+	}
+	return strings.TrimSpace(info.ShareURI), nil
+}
+
+// menuNewPortResult assembles the state plus the bounded detail rows a result
+// page can open on demand. The core reports its own real client probe, so the
+// result page never has to guess whether the business path works.
+func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw []byte) menuPortResult {
+	result := menuPortResult{oldPort: oldPort, newPort: newPort, state: state}
+	upper := strings.ToUpper(state)
+	result.retryable = strings.Contains(upper, "FAILED") || strings.Contains(upper, "ROLLED_BACK") || strings.Contains(upper, "RECOVERY")
+	result.committed = strings.Contains(upper, "COMMITTED")
+	var report menuConfigEditReport
+	if json.Unmarshal(raw, &report) == nil {
+		result.probe = strings.TrimSpace(report.RealityProbe)
+		result.rollback = strings.TrimSpace(report.RealityRollbackProbe)
+		if report.Transport != "" {
+			result.transport = report.Transport
+		}
+		if len(report.Changed) > 0 {
+			result.detail = append(result.detail, menuRow{Text: i18n.T(cfg.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		if report.NewSHA256 != "" {
+			result.detail = append(result.detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
+		}
+		if report.BackupDir != "" {
+			result.detail = append(result.detail, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
+		}
+		if report.FailurePoint != "" {
+			result.detail = append(result.detail, menuRow{Text: "failurePoint: " + sanitizeMenuText(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		if report.RealityProbe != "" {
+			result.detail = append(result.detail, menuRow{Text: "realityProbe: " + sanitizeMenuText(report.RealityProbe), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		if report.RealityRollbackProbe != "" {
+			result.detail = append(result.detail, menuRow{Text: "realityRollbackProbe: " + sanitizeMenuText(report.RealityRollbackProbe), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		if len(report.Warnings) > 0 {
+			result.detail = append(result.detail, menuRow{Text: "warning: " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+		}
+	}
+	if detail := menuFirstLine(string(errRaw)); detail != "" {
+		result.detail = append(result.detail, menuRow{Text: "stderr: " + detail, Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	result.clientOK = probePassed(result.probe)
+	result.rollbackOK = probePassed(result.rollback)
+	return result
+}
+
+// probePassed reads the core's probe verdict. Only an explicit "ok:" counts:
+// skipped, failed and missing verdicts are all "not verified".
+func probePassed(verdict string) bool {
+	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(verdict)), "ok:")
+}
+
+// probeReason turns the core verdict into something a person can act on without
+// leaking the probe's internal endpoint or error text verbatim.
+func probeReason(cfg config, verdict string) string {
+	lower := strings.ToLower(strings.TrimSpace(verdict))
+	switch {
+	case lower == "":
+		return i18n.T(cfg.lang, "menu.port.result.probeMissing")
+	case strings.HasPrefix(lower, "skipped"):
+		return i18n.T(cfg.lang, "menu.port.result.probeSkipped")
+	case strings.HasPrefix(lower, "failed"):
+		return i18n.T(cfg.lang, "menu.port.result.probeFailed")
+	default:
+		return sanitizeMenuText(verdict)
+	}
+}
+
+// menuShowPublicPortResult keeps the completed transaction on screen while
+// help or language selection runs, and repaints it in the session language.
+func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result menuPortResult) string {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	cfg = menuSessionConfig(cfg)
+	var options []menuResultOption
+	var primary string
+	rendered := false
+	for ctx.Err() == nil {
+		if !rendered {
+			var page menuPage
+			page, options, primary = menuPublicPortResultPage(ctx, cfg, result)
+			page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return")
+			renderTerminalMenuPage(opts.Out, caps, menuResultPage(cfg, page, options))
+			rendered = true
+		}
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "done"
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "" || choice == "0" {
+			return "done"
+		}
+		if choice == "?" {
+			menuPublicPortResultHelp(ctx, scanner, opts, cfg, caps, result, options, primary)
+			rendered = false
+			continue
+		}
+		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+			cfg = next
+			rendered = false
+			continue
+		}
+		for _, option := range options {
+			if choice != option.Key {
+				continue
+			}
+			switch option.Key {
+			case "1":
+				return primary
+			case "D":
+				return "doctor"
+			case "2":
+				return "details"
+			}
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+	}
+	return "done"
+}
+
+// menuPublicPortResultHelp guides the operator based on the verdict and
+// lists only follow-up actions available on this result.
+func menuPublicPortResultHelp(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, caps menuTerminalCaps, result menuPortResult, options []menuResultOption, primary string) {
+	guidance := "menu.port.result.uncommitted"
+	switch primary {
+	case "links":
+		guidance = "menu.port.result.next"
+	case "doctor":
+		guidance = "menu.port.result.partialNext"
+	case "retry":
+		guidance = menuPublicPortFailureGuidance(result)
+	default:
+		if strings.Contains(strings.ToUpper(result.state), "NO_CHANGE") {
+			guidance = "menu.result.noChange"
+		}
+	}
+	page := menuPage{
+		Title:      i18n.T(cfg.lang, "menu.help"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.action.publicPort"),
+		Summary:    []menuRow{{Text: i18n.T(cfg.lang, guidance), Tone: menuToneMuted, Card: true, Wrap: true}},
+		Footer:     []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
+	}
+	page = menuResultPage(cfg, page, options)
+	// These rows explain shortcuts on the result; only Back acts here.
+	for i := range page.Sections {
+		for j := range page.Sections[i].Rows {
+			page.Sections[i].Rows[j].Tone = menuToneMuted
+		}
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuPublicPortFailureGuidance(result menuPortResult) string {
+	if !menuPublicPortRecoveryUnverified(result) {
+		return "menu.port.result.failedNext"
+	}
+	return "menu.port.result.partialNext"
+}
+
+func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
+	state := strings.ToUpper(result.state)
+	return !result.rollbackOK && (strings.Contains(state, "RECOVERY") || strings.Contains(state, "ROLLED_BACK"))
+}
+
+// menuPublicPortResultPage keeps configuration commit and client verification
+// distinct, and formats both from the actual transaction report.
+func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortResult) (menuPage, []menuResultOption, string) {
+	upper := strings.ToUpper(result.state)
+	if !result.committed && strings.Contains(upper, "COMMITTED") {
+		result.committed = true
+	}
+	rows := make([]menuRow, 0, 6)
+	options := make([]menuResultOption, 0, 3)
+	action := "done"
+	switch {
+	case result.committed:
+		titleKey := "menu.port.result.partialTitle"
+		titleTone := menuToneWarning
+		if result.clientOK {
+			titleKey, titleTone = "menu.port.result.okTitle", menuToneSuccess
+		}
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, titleKey), Tone: titleTone, Card: true, Wrap: true},
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.arrow"), result.oldPort, result.newPort), Card: true},
+		)
+		// Same status labels as every other task's result page: "committed" and
+		// "client not verified" read identically here and on the user screens.
+		// Only the next step is task-specific, because what to do next differs.
+		rows = append(rows,
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true},
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.validated"), Tone: menuToneSuccess, Card: true})
+		rows = append(rows, menuServiceReadinessRow(ctx, cfg))
+		if result.clientOK {
+			rows = append(rows,
+				menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.clientOK"), Tone: menuToneSuccess, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.next"), Tone: menuToneWarning, Card: true, Wrap: true},
+			)
+			options = append(options,
+				menuResultOption{Key: "1", LabelKey: "menu.port.result.showLinks"},
+				menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+			action = "links"
+		} else {
+			rows = append(rows,
+				menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
+				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.partialNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+			)
+			options = append(options,
+				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+				menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+			action = "doctor"
+		}
+	case strings.Contains(upper, "ROLLED_BACK"), strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "FAILED"):
+		detail := strings.TrimSpace(strings.TrimPrefix(result.state, "FAILED · "))
+		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
+		if detail != "" && !strings.EqualFold(detail, "FAILED") {
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
+		}
+		if result.rollbackOK {
+			rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.rollbackVerified"), Tone: menuToneSuccess, Card: true, Wrap: true})
+		} else if strings.Contains(upper, "ROLLED_BACK") {
+			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.rollbackUnknown"), Tone: menuToneWarning, Card: true, Wrap: true})
+		}
+		if result.oldPort != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", result.oldPort), Tone: menuToneMuted, Card: true})
+		}
+		if !menuPublicPortRecoveryUnverified(result) {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options,
+			menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"},
+			menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})
+		action = "retry"
+	case strings.Contains(upper, "NO_CHANGE"):
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+		action = "done"
+	default:
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
+		action = "done"
+	}
+	if len(result.detail) == 0 {
+		// Keep "2" only when there is something to show behind it.
+		filtered := options[:0]
+		for _, option := range options {
+			if option.Key != "2" {
+				filtered = append(filtered, option)
+			}
+		}
+		options = filtered
+	}
+	return menuPage{
+		Title:      i18n.T(cfg.lang, "menu.category.1"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.action.publicPort"),
+		Summary:    rows,
+	}, options, action
+}
+
+// menuRenderPublicPortResult renders one port result page without a task loop.
+// It is the page-level entry point the unit tests exercise; the interactive
+// flow is menuShowPublicPortResult, which also owns the follow-up actions.
+func menuRenderPublicPortResult(opts Options, cfg config, oldPort, newPort, state string) {
+	menuShowPublicPortResult(context.Background(), bufio.NewScanner(opts.In), opts, cfg, menuPortResult{
+		oldPort: oldPort, newPort: newPort, state: state,
+	})
+}

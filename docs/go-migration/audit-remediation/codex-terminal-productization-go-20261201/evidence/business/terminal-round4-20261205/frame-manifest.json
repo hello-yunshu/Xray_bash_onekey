@@ -1,0 +1,782 @@
+{
+  "renderer": "build_frames_r4.py",
+  "cell": [
+    8,
+    22,
+    18
+  ],
+  "frames": [
+    {
+      "name": "add-user-confirm-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-confirm-en-80x24.pty.log",
+      "png": "screens/add-user-confirm-en-80x24.png"
+    },
+    {
+      "name": "add-user-input-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-input-en-80x24.pty.log",
+      "png": "screens/add-user-input-en-80x24.png"
+    },
+    {
+      "name": "add-user-result-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/add-user-result-en-80x24.pty.log",
+      "png": "screens/add-user-result-en-80x24.png"
+    },
+    {
+      "name": "cert-menu-renew-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-menu-renew-zh-80x24.pty.log",
+      "png": "screens/cert-menu-renew-zh-80x24.png"
+    },
+    {
+      "name": "cert-menu-return-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-menu-return-zh-80x24.pty.log",
+      "png": "screens/cert-menu-return-zh-80x24.png"
+    },
+    {
+      "name": "cert-menu-return2-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-menu-return2-zh-80x24.pty.log",
+      "png": "screens/cert-menu-return2-zh-80x24.png"
+    },
+    {
+      "name": "cert-menu-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-menu-zh-80x24.pty.log",
+      "png": "screens/cert-menu-zh-80x24.png"
+    },
+    {
+      "name": "cert-renew-cancel-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-renew-cancel-zh-80x24.pty.log",
+      "png": "screens/cert-renew-cancel-zh-80x24.png"
+    },
+    {
+      "name": "cert-renew-confirm-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-renew-confirm-zh-80x24.pty.log",
+      "png": "screens/cert-renew-confirm-zh-80x24.png"
+    },
+    {
+      "name": "cert-status-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/cert-status-zh-80x24.pty.log",
+      "png": "screens/cert-status-zh-80x24.png"
+    },
+    {
+      "name": "home-ascii-40x24",
+      "columns": 40,
+      "rows": 24,
+      "transcript": "redacted/home-ascii-40x24.pty.log",
+      "png": "screens/home-ascii-40x24.png"
+    },
+    {
+      "name": "home-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-en-80x24.pty.log",
+      "png": "screens/home-en-80x24.png"
+    },
+    {
+      "name": "home-fa-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fa-80x24.pty.log",
+      "png": "screens/home-fa-80x24.png"
+    },
+    {
+      "name": "home-fault-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fault-zh-80x24.pty.log",
+      "png": "screens/home-fault-zh-80x24.png"
+    },
+    {
+      "name": "home-fr-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-fr-80x24.pty.log",
+      "png": "screens/home-fr-80x24.png"
+    },
+    {
+      "name": "home-ko-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-ko-80x24.pty.log",
+      "png": "screens/home-ko-80x24.png"
+    },
+    {
+      "name": "home-new-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-new-zh-80x24.pty.log",
+      "png": "screens/home-new-zh-80x24.png"
+    },
+    {
+      "name": "home-nocolor-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-nocolor-en-80x24.pty.log",
+      "png": "screens/home-nocolor-en-80x24.png"
+    },
+    {
+      "name": "home-return-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-return-zh-80x24.pty.log",
+      "png": "screens/home-return-zh-80x24.png"
+    },
+    {
+      "name": "home-ru-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-ru-80x24.pty.log",
+      "png": "screens/home-ru-80x24.png"
+    },
+    {
+      "name": "home-zh-120x40",
+      "columns": 120,
+      "rows": 40,
+      "transcript": "redacted/home-zh-120x40.pty.log",
+      "png": "screens/home-zh-120x40.png"
+    },
+    {
+      "name": "home-zh-40x24",
+      "columns": 40,
+      "rows": 24,
+      "transcript": "redacted/home-zh-40x24.pty.log",
+      "png": "screens/home-zh-40x24.png"
+    },
+    {
+      "name": "home-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/home-zh-80x24.pty.log",
+      "png": "screens/home-zh-80x24.png"
+    },
+    {
+      "name": "input-page-after-cancel-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-after-cancel-en.pty.log",
+      "png": "screens/input-page-after-cancel-en.png"
+    },
+    {
+      "name": "input-page-after-language-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-after-language-en.pty.log",
+      "png": "screens/input-page-after-language-en.png"
+    },
+    {
+      "name": "input-page-cancel-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-cancel-en.pty.log",
+      "png": "screens/input-page-cancel-en.png"
+    },
+    {
+      "name": "input-page-help-return-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-help-return-zh.pty.log",
+      "png": "screens/input-page-help-return-zh.png"
+    },
+    {
+      "name": "input-page-help-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-help-zh.pty.log",
+      "png": "screens/input-page-help-zh.png"
+    },
+    {
+      "name": "input-page-language-saved-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-language-saved-zh.pty.log",
+      "png": "screens/input-page-language-saved-zh.png"
+    },
+    {
+      "name": "input-page-language-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-language-zh.pty.log",
+      "png": "screens/input-page-language-zh.png"
+    },
+    {
+      "name": "input-page-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-page-zh.pty.log",
+      "png": "screens/input-page-zh.png"
+    },
+    {
+      "name": "input-users-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/input-users-zh.pty.log",
+      "png": "screens/input-users-zh.png"
+    },
+    {
+      "name": "language-cancel-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/language-cancel-zh-80x24.pty.log",
+      "png": "screens/language-cancel-zh-80x24.png"
+    },
+    {
+      "name": "language-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/language-zh-80x24.pty.log",
+      "png": "screens/language-zh-80x24.png"
+    },
+    {
+      "name": "maintenance-return-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/maintenance-return-zh-80x24.pty.log",
+      "png": "screens/maintenance-return-zh-80x24.png"
+    },
+    {
+      "name": "maintenance-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/maintenance-zh-80x24.pty.log",
+      "png": "screens/maintenance-zh-80x24.png"
+    },
+    {
+      "name": "nodes-after-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-after-apply-en-80x24.pty.log",
+      "png": "screens/nodes-after-apply-en-80x24.png"
+    },
+    {
+      "name": "nodes-after-cancel-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-after-cancel-en-80x24.pty.log",
+      "png": "screens/nodes-after-cancel-en-80x24.png",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "nodes-before-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-before-apply-en-80x24.pty.log",
+      "png": "screens/nodes-before-apply-en-80x24.png"
+    },
+    {
+      "name": "nodes-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-en-80x24.pty.log",
+      "png": "screens/nodes-en-80x24.png"
+    },
+    {
+      "name": "nodes-error-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/nodes-error-en-80x24.pty.log",
+      "png": "screens/nodes-error-en-80x24.png"
+    },
+    {
+      "name": "port-preview-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/port-preview-apply-en-80x24.pty.log",
+      "png": "screens/port-preview-apply-en-80x24.png"
+    },
+    {
+      "name": "port-preview-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/port-preview-en-80x24.pty.log",
+      "png": "screens/port-preview-en-80x24.png"
+    },
+    {
+      "name": "port-preview-links-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/port-preview-links-en-80x24.pty.log",
+      "png": "screens/port-preview-links-en-80x24.png",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "port-preview-links-en-80x40",
+      "columns": 80,
+      "rows": 40,
+      "transcript": "redacted/port-preview-links-en-80x40.pty.log",
+      "png": "screens/port-preview-links-en-80x40.png",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "remove-cancel-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-cancel-en-80x24.pty.log",
+      "png": "screens/remove-cancel-en-80x24.png"
+    },
+    {
+      "name": "remove-preview-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-preview-en-80x24.pty.log",
+      "png": "screens/remove-preview-en-80x24.png"
+    },
+    {
+      "name": "remove-select-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/remove-select-en-80x24.pty.log",
+      "png": "screens/remove-select-en-80x24.png"
+    },
+    {
+      "name": "result-apply-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-apply-en-80x24.pty.log",
+      "png": "screens/result-apply-en-80x24.png"
+    },
+    {
+      "name": "result-cancel-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-cancel-en-80x24.pty.log",
+      "png": "screens/result-cancel-en-80x24.png",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 6,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 4,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 6,
+          "replacement": "sid=REDACTED"
+        }
+      ]
+    },
+    {
+      "name": "result-error-details-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-error-details-en-80x24.pty.log",
+      "png": "screens/result-error-details-en-80x24.png"
+    },
+    {
+      "name": "result-error-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/result-error-en-80x24.pty.log",
+      "png": "screens/result-error-en-80x24.png"
+    },
+    {
+      "name": "updates-menu-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/updates-menu-zh-80x24.pty.log",
+      "png": "screens/updates-menu-zh-80x24.png"
+    },
+    {
+      "name": "users-after-add-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/users-after-add-en-80x24.pty.log",
+      "png": "screens/users-after-add-en-80x24.png"
+    },
+    {
+      "name": "users-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/users-en-80x24.pty.log",
+      "png": "screens/users-en-80x24.png"
+    },
+    {
+      "name": "users-return-en-80x24",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/users-return-en-80x24.pty.log",
+      "png": "screens/users-return-en-80x24.png"
+    },
+    {
+      "name": "verify-cert-menu-return-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-menu-return-en.pty.log",
+      "png": "screens/verify-cert-menu-return-en.png"
+    },
+    {
+      "name": "verify-cert-menu-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-menu-zh.pty.log",
+      "png": "screens/verify-cert-menu-zh.png"
+    },
+    {
+      "name": "verify-cert-status-after-language-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-after-language-en.pty.log",
+      "png": "screens/verify-cert-status-after-language-en.png"
+    },
+    {
+      "name": "verify-cert-status-help-return-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-help-return-zh.pty.log",
+      "png": "screens/verify-cert-status-help-return-zh.png"
+    },
+    {
+      "name": "verify-cert-status-help-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-help-zh.pty.log",
+      "png": "screens/verify-cert-status-help-zh.png"
+    },
+    {
+      "name": "verify-cert-status-invalid-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-invalid-zh.pty.log",
+      "png": "screens/verify-cert-status-invalid-zh.png"
+    },
+    {
+      "name": "verify-cert-status-language-saved-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-language-saved-zh.pty.log",
+      "png": "screens/verify-cert-status-language-saved-zh.png"
+    },
+    {
+      "name": "verify-cert-status-language-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-language-zh.pty.log",
+      "png": "screens/verify-cert-status-language-zh.png"
+    },
+    {
+      "name": "verify-cert-status-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-cert-status-zh.pty.log",
+      "png": "screens/verify-cert-status-zh.png"
+    },
+    {
+      "name": "verify-users-after-language-back-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-after-language-back-en.pty.log",
+      "png": "screens/verify-users-after-language-back-en.png"
+    },
+    {
+      "name": "verify-users-after-language-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-after-language-en.pty.log",
+      "png": "screens/verify-users-after-language-en.png"
+    },
+    {
+      "name": "verify-users-help-return-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-help-return-zh.pty.log",
+      "png": "screens/verify-users-help-return-zh.png"
+    },
+    {
+      "name": "verify-users-help-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-help-zh.pty.log",
+      "png": "screens/verify-users-help-zh.png"
+    },
+    {
+      "name": "verify-users-language-saved-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-language-saved-zh.pty.log",
+      "png": "screens/verify-users-language-saved-zh.png"
+    },
+    {
+      "name": "verify-users-language-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-language-zh.pty.log",
+      "png": "screens/verify-users-language-zh.png"
+    },
+    {
+      "name": "verify-users-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/verify-users-zh.pty.log",
+      "png": "screens/verify-users-zh.png"
+    },
+    {
+      "name": "zero-cert-menu-return-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/zero-cert-menu-return-en.pty.log",
+      "png": "screens/zero-cert-menu-return-en.png"
+    },
+    {
+      "name": "zero-cert-menu-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/zero-cert-menu-zh.pty.log",
+      "png": "screens/zero-cert-menu-zh.png"
+    },
+    {
+      "name": "zero-cert-status-after-language-en",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/zero-cert-status-after-language-en.pty.log",
+      "png": "screens/zero-cert-status-after-language-en.png"
+    },
+    {
+      "name": "zero-cert-status-help-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/zero-cert-status-help-zh.pty.log",
+      "png": "screens/zero-cert-status-help-zh.png"
+    },
+    {
+      "name": "zero-cert-status-language-saved-zh",
+      "columns": 80,
+      "rows": 24,
+      "transcript": "redacted/zero-cert-status-language-saved-zh.pty.log",
+      "png": "screens/zero-cert-status-language-saved-zh.png"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "users page: ? must show help and stay on the page",
+      "before": "before/repro-users-question-zh.png",
+      "after": "screens/verify-users-help-zh.png",
+      "output": "before-after/verify-users-help-zh.png"
+    },
+    {
+      "label": "users page: L must return to the same task page",
+      "before": "before/repro-users-language-zh.png",
+      "after": "screens/verify-users-language-zh.png",
+      "output": "before-after/verify-users-language-zh.png"
+    },
+    {
+      "label": "certificate status: ? was an invalid option",
+      "before": "before/probe-cert-q.png",
+      "after": "screens/verify-cert-status-help-zh.png",
+      "output": "before-after/verify-cert-status-help-zh.png"
+    },
+    {
+      "label": "add-user field: ? was taken as the user name",
+      "before": "before/probe-adduser-question-as-name.png",
+      "after": "screens/input-page-help-zh.png",
+      "output": "before-after/input-page-help-zh.png"
+    },
+    {
+      "label": "certificate status: footer now advertises what it honours",
+      "before": "../terminal-round3-20261204/screens/cert-status-zh-80x24.png",
+      "after": "screens/cert-status-zh-80x24.png",
+      "output": "before-after/cert-status-zh-80x24.png"
+    }
+  ],
+  "flows": [
+    {
+      "slug": "users-shortcuts",
+      "title": "users page: ? then L",
+      "output": "flows/users-shortcuts.png",
+      "steps": [
+        "verify-users-zh",
+        "verify-users-help-zh",
+        "verify-users-help-return-zh",
+        "verify-users-language-zh",
+        "verify-users-after-language-en",
+        "verify-users-after-language-back-en"
+      ]
+    },
+    {
+      "slug": "cert-detail-shortcuts",
+      "title": "certificate status: ?, invalid input, L, 0",
+      "output": "flows/cert-detail-shortcuts.png",
+      "steps": [
+        "verify-cert-status-zh",
+        "verify-cert-status-help-zh",
+        "verify-cert-status-invalid-zh",
+        "verify-cert-status-language-zh",
+        "verify-cert-status-after-language-en",
+        "verify-cert-menu-return-en"
+      ]
+    },
+    {
+      "slug": "input-page-shortcuts",
+      "title": "add-user field: ?, L, cancel",
+      "output": "flows/input-page-shortcuts.png",
+      "steps": [
+        "input-page-zh",
+        "input-page-help-zh",
+        "input-page-help-return-zh",
+        "input-page-after-language-en",
+        "input-page-cancel-en",
+        "input-page-after-cancel-en"
+      ]
+    }
+  ],
+  "artefactRedactions": [
+    {
+      "path": "business/apply-8443.json",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 2,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 2,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 2,
+          "replacement": "sid=REDACTED"
+        },
+        {
+          "pattern": "\"shortIds\":\\s*\\[[^\\]]*\\]",
+          "matches": 1,
+          "replacement": "\"shortIds\": [\"REDACTED\"]"
+        },
+        {
+          "pattern": "\"shareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"shareUri\": \"REDACTED\""
+        },
+        {
+          "pattern": "\"oldShareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"oldShareUri\": \"REDACTED\""
+        }
+      ]
+    },
+    {
+      "path": "business/revert-to-443.json",
+      "redactions": [
+        {
+          "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+          "matches": 2,
+          "replacement": "00000000-0000-4000-8000-000000000000"
+        },
+        {
+          "pattern": "pbk=[A-Za-z0-9_-]+",
+          "matches": 2,
+          "replacement": "pbk=REDACTED_PUBLIC_KEY"
+        },
+        {
+          "pattern": "sid=[A-Za-z0-9]+",
+          "matches": 2,
+          "replacement": "sid=REDACTED"
+        },
+        {
+          "pattern": "\"shortIds\":\\s*\\[[^\\]]*\\]",
+          "matches": 1,
+          "replacement": "\"shortIds\": [\"REDACTED\"]"
+        },
+        {
+          "pattern": "\"shareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"shareUri\": \"REDACTED\""
+        },
+        {
+          "pattern": "\"oldShareUri\":\\s*\"[^\"]*\"",
+          "matches": 1,
+          "replacement": "\"oldShareUri\": \"REDACTED\""
+        }
+      ]
+    },
+    {
+      "path": "business/status-after-port-change.json",
+      "redactions": []
+    },
+    {
+      "path": "business/listeners-after-port-change.txt",
+      "redactions": []
+    },
+    {
+      "path": "business/listeners-after-revert.txt",
+      "redactions": []
+    },
+    {
+      "path": "business/port-cancel-zero-write.txt",
+      "redactions": []
+    },
+    {
+      "path": "cli-i18n/cli-i18n-check.txt",
+      "redactions": []
+    }
+  ]
+}

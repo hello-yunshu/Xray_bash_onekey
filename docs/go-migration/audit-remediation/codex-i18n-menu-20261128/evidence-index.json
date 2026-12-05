@@ -1,0 +1,1412 @@
+{
+  "schemaVersion": 1,
+  "goal": "Codex_Xray_Go_六语国际化与现代终端菜单_20261128",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "cda24fb64a89a6947f61c54485beb957c0489043",
+  "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+  "commitStatus": "OPS-14/27 owner differences approved; strict OPS ledger resolved and CI passed at PR head cc30e083; broader Docker candidate and release remain NO_GO",
+  "candidateBinarySha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+  "formalLedgerCodeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+  "decision": {
+    "DOCKER_DEVELOPMENT_QUALIFICATION": "NO_GO",
+    "RELEASE_AUTHORIZED": "NO",
+    "opsTotal": 34,
+    "dualSideVerified": 32,
+    "failIds": [],
+    "blockedIds": [],
+    "notRun": 0,
+    "strictLedgerExitCode": 0,
+    "approvedDiffIds": [
+      "OPS-14",
+      "OPS-27"
+    ],
+    "unresolvedIds": []
+  },
+  "evidence": [
+    {
+      "id": "E001",
+      "kind": "repository-state",
+      "command": "git status --short; git branch --show-current; git rev-parse HEAD",
+      "result": "started clean at work/go-hardening-parity-20261119, HEAD cda24fb64a89a6947f61c54485beb957c0489043; candidate changes are uncommitted",
+      "scope": "S0"
+    },
+    {
+      "id": "E002",
+      "kind": "toolchain",
+      "command": "docker run --rm golang:1.27.4-bookworm go version",
+      "result": "go1.27.4 linux/arm64; host has no Go; local Docker 29.8.2, Python 3.14.7, Expect and msgfmt",
+      "scope": "S0/D4"
+    },
+    {
+      "id": "E003",
+      "kind": "baseline-test",
+      "command": "docker run --rm -v $PWD:/work -w /work golang:1.27.4-bookworm go test ./internal/i18n ./internal/cli",
+      "result": "rc=0 before edits; i18n initially had no tests, CLI tests passed",
+      "scope": "S0"
+    },
+    {
+      "id": "E004",
+      "kind": "attached-audit-probes",
+      "source": "/tmp/xray-goal-20261128/{Xray_第六轮独立审计报告_20261128.md,Xray_Go_多语言专项审计_20261128.md}",
+      "result": "attached probes show shell translation cleaner strips newlines/quotes and misclassifies standard Go formats; SNI timeout and OPS20 arbitrary-positive predicate need current-candidate review",
+      "scope": "S0/C/D3"
+    },
+    {
+      "id": "E005",
+      "kind": "offline-catalog-validation",
+      "command": "python3 -m unittest discover -s i18n/tests -p 'test_*.py'; python3 i18n/tools/translate_go.py --check",
+      "result": "rc=0; 14 Python tests; 107 catalog messages validated for six locales, Go fmt contract, glossary and protected tokens; all entries remain reviewStatus=unreviewed",
+      "artifacts": [
+        "evidence/python-i18n-tests.log",
+        "evidence/catalog-check.log"
+      ],
+      "scope": "C1/C2"
+    },
+    {
+      "id": "E006",
+      "kind": "go-quality-gates",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go test -race -count=1 ./internal/...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover"
+      ],
+      "result": "vet/race/build rc=0. First full test run rc=1 on TestNginxWorkerGenerationRequiresANewDirectChild timeout; isolated retry passed, subsequent full run rc=0",
+      "artifacts": [
+        "evidence/go-vet.log",
+        "evidence/go-test-all.log",
+        "evidence/go-test-all-retry.log",
+        "evidence/go-deploy-worker-retry.log",
+        "evidence/go-test-race.log",
+        "evidence/go-build.log"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E007",
+      "kind": "pty-matrix",
+      "command": "Expect + cached Go container; six locales by 40/80/120 columns; category 2, remove-user preview, default cancel, language switch, exit",
+      "result": "18/18 rc=0; native locale names and cancellation feedback present in all 18 transcripts; transcript is PTY evidence, not RTL font/shaping certification",
+      "artifacts": [
+        "evidence/menu-{zh,en,fr,fa,ru,ko}-{40,80,120}.log",
+        "evidence/menu-matrix-run.log"
+      ],
+      "scope": "A2/B2/D1"
+    },
+    {
+      "id": "E008",
+      "kind": "terminal-modes-and-language-preference",
+      "command": "Actual Expect TTY runs with NO_COLOR, TERM=dumb, persisted French preference, --lang temporary override; plus direct non-TTY help",
+      "result": "no ANSI under both plain modes; French persisted and appeared after reopen; explicit --lang session did not persist; no-TTY returns 2 with localized notice; direct help output for all six languages",
+      "artifacts": [
+        "evidence/menu-plain-no-color.log",
+        "evidence/menu-plain-dumb.log",
+        "evidence/menu-persist-language.log",
+        "evidence/menu-persist-reopen.log",
+        "evidence/menu-temporary-lang.log",
+        "evidence/help-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/no-tty.stdout",
+        "evidence/no-tty.stderr",
+        "evidence/no-tty.rc"
+      ],
+      "scope": "A2/A3/D1"
+    },
+    {
+      "id": "E009",
+      "kind": "status-read-only",
+      "command": "internal/cli TestMenuShowsMetadataBackedRoleAndTransportWithoutMutatingRoot",
+      "result": "installed metadata fixture displays role/transport and leaves its root byte-identical; PTY also displayed actual not-installed status",
+      "artifacts": [
+        "internal/cli/menu_test.go",
+        "evidence/go-test-all-retry.log"
+      ],
+      "scope": "B1"
+    },
+    {
+      "id": "E010",
+      "kind": "historical-bash-smoke",
+      "source": "https://github.com/hello-yunshu/Xray_bash_onekey/blob/0fa7052e/install.sh",
+      "commit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+      "blob": "6b259f326e311a672779596ac454f027c7731924",
+      "result": "fetched remote file SHA matches pin; in network-none read-only Docker ran bash -n, --help, and actual sourced menu() followed by exit choice 0. _TEST_MODE=1 and gettext shim used. No business mutation was tested.",
+      "artifacts": [
+        "evidence/historical-bash-smoke.txt",
+        "evidence/historical-bash-help.log",
+        "evidence/historical-bash-menu.log"
+      ],
+      "scope": "D2"
+    },
+    {
+      "id": "E011",
+      "kind": "acceptance-artifact-guard",
+      "command": "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh",
+      "result": "rc=0; 43 tests pass; tests/e2e-diff/ledger.json, matrix.json and hardening/acceptance.json remained byte-identical",
+      "artifacts": [
+        "evidence/acceptance-artifact-guard.log",
+        "evidence/acceptance-artifact-guard.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E012",
+      "kind": "candidate-build",
+      "command": "docker run --rm -v $PWD:/work -v /private/tmp/xray-go-menu-20261128/bin:/out -w /work golang:1.27.4-bookworm go build -trimpath -o /out/idleleo ./cmd/idleleo",
+      "result": "linux/arm64 idleleo SHA-256 cbb522629838096f92cc1e4b123c8485aba749dfcb79387e6f4183f655cb8338",
+      "scope": "D4"
+    },
+    {
+      "id": "E013",
+      "kind": "actions-status",
+      "result": "new PR-read-only verify/manual artifact workflow has only been YAML-parsed locally; no GitHub workflow, provider secret, or real translation job was executed",
+      "scope": "C3"
+    },
+    {
+      "id": "E014",
+      "kind": "formal-ops-ledger",
+      "source": "tests/e2e-diff/ledger.json",
+      "result": "still bound to 2ccbeb3ca56bed006d85c7fa4f582f96a145ccfd, 34 total: 30 DUAL_SIDE_VERIFIED and FAIL OPS-14/16/27/30; no current-candidate strict ledger or OPS remediation evidence",
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E015",
+      "kind": "localized-menu-submenu-and-command-outcome",
+      "commands": [
+        "docker run --rm -v $PWD:/work -w /work golang:1.27.4-bookworm go test ./internal/cli ./internal/i18n",
+        "python3 i18n/tools/translate_go.py --check"
+      ],
+      "result": "rc=0; six-language submenu labels and nonzero command exit feedback are covered; offline catalog validates 116 message keys. Translation reviewStatus remains unreviewed.",
+      "artifacts": [
+        "internal/cli/menu.go",
+        "internal/cli/menu_test.go",
+        "internal/i18n/catalog.json"
+      ],
+      "scope": "A1/B2/C2"
+    },
+    {
+      "id": "E016",
+      "kind": "pty-submenu-matrix",
+      "command": "Darwin/arm64 temporary build from golang:1.27.4-bookworm; actual PTY; 6 locales x (balance submenu, log submenu); 80 columns; TERM=dumb; NO_COLOR=1",
+      "result": "12/12 runs rc=0; native-language submenu prompts/options appeared; fixed option tokens routed to dispatch; return and exit completed. Empty temp root intentionally exercised uninstalled/read failure paths; this is route/error feedback evidence, not successful Xray/Nginx business evidence. Transcript paths sanitized.",
+      "binarySha256": "ab8b3e4fa6205bb341250d6535a726d99d31b7a83b6ffb950585de4d0338d728",
+      "artifacts": [
+        "evidence/menu-submenu-{zh,en,fr,fa,ru,ko}-{balance,logs}.log",
+        "evidence/menu-submenu-{zh,en,fr,fa,ru,ko}-{balance,logs}.rc"
+      ],
+      "scope": "A2/B2/D1"
+    },
+    {
+      "id": "E017",
+      "kind": "continuation-regression-and-artifact-integrity",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "all six commands rc=0; guard reports 43 tests and formal tracked acceptance files unchanged. Full logs and rc values are stored as evidence/*-menu-continuation.{log,rc}.",
+      "linuxArm64BinarySha256": "0502ed477d4d3c92710f149be980655266e358677dbc341c73866d0cae381746",
+      "artifacts": [
+        "evidence/go-vet-menu-continuation.log",
+        "evidence/go-test-all-menu-continuation.log",
+        "evidence/go-build-menu-continuation.log",
+        "evidence/python-i18n-tests-menu-continuation.log",
+        "evidence/go-catalog-check-menu-continuation.log",
+        "evidence/acceptance-artifact-guard-menu-continuation.log"
+      ],
+      "scope": "A1/A2/B2/C2/D4"
+    },
+    {
+      "id": "E018",
+      "kind": "sni-and-ops20-business-predicate-hardening",
+      "commands": [
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash -n tests/e2e-diff/run_p2_matrix.sh",
+        "direct business_problems review of ops-core-7d3e19d9-20261127, ops20-23fa585f-20261127, and guard-ops08-final-bc409b5d-20261127"
+      ],
+      "result": "45 ledger tests rc=0; p2 shell syntax rc=0. Actual raw OpenSSL captures: guard-ops08-final both sides show a TLS rejection and pass. ops-core Go unknown-SNI output is write:errno=104 and is rejected as connection failure. Two OPS-20 runs pass only when actual 1MiB HTTP bytes/hash and Reality inbound deltas are consistent. Formal summaries were not written.",
+      "artifacts": [
+        "tests/e2e-diff/collect/build_ledger.py",
+        "tests/e2e-diff/collect/test_build_ledger.py",
+        "tests/e2e-diff/run_p2_matrix.sh",
+        "evidence/ledger-business-predicates-menu-continuation.log",
+        "evidence/p2-syntax-menu-continuation.log",
+        "evidence/real-business-evidence-review-menu-continuation.log"
+      ],
+      "scope": "D3"
+    },
+    {
+      "id": "E019",
+      "kind": "updated-f23-six-language-probe",
+      "command": "Darwin/arm64 build; tests/go-parity/parity/features/F23_test.py --go-bin ... --bash-repo <BASH_CATALOG_SOURCE_REPO>; real 45-column PTY for six languages; NO_COLOR=1",
+      "result": "137 passed, 0 failed, rc=0. Verifies six complete Go help/version catalogs, invalid language handling, environment precedence, persisted language.conf, no-TTY behavior, localized 45-column task menu, and six repository Bash .mo sample translations. This is catalog/CLI fixture evidence, not independent historical Bash business parity.",
+      "darwinArm64BinarySha256": "3596289e7e147b632376edbbbf487b3a1de62b53ba3d8acdcb3aafa49d1f0405",
+      "artifacts": [
+        "evidence/f23-current/summary.log",
+        "evidence/f23-current/rc",
+        "evidence/f23-current/commands.log",
+        "evidence/f23-current/language-matrix.json",
+        "evidence/f23-current/tty.json",
+        "evidence/f23-current/baseline-compare.json"
+      ],
+      "scope": "A1/A2/A3/C2/D2"
+    },
+    {
+      "id": "E020",
+      "kind": "post-f23-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All seven commands rc=0. Go catalog is 116 entries; formal artifacts remain protected.",
+      "latestLinuxArm64BinarySha256": "139d8f6f7363b8ae8bd761b93e973705db443e56221c459f8ca05b07e70cc669",
+      "artifacts": [
+        "evidence/go-vet-f23-continuation.log",
+        "evidence/go-test-all-f23-continuation.log",
+        "evidence/go-build-f23-continuation.log",
+        "evidence/python-i18n-tests-f23-continuation.log",
+        "evidence/go-catalog-check-f23-continuation.log",
+        "evidence/ledger-business-predicates-f23-continuation.log",
+        "evidence/acceptance-artifact-guard-f23-continuation.log"
+      ],
+      "scope": "A1/A2/C2/D3/D4"
+    },
+    {
+      "id": "E021",
+      "kind": "f23-tty-help-width-counter-diagnostic",
+      "command": "F23 real PTY help check at 45 columns, initial width counter counted Persian ZWNJ as one column",
+      "result": "160 passed, 1 failed due to the probe counting U+200C as a display column although the Go width logic correctly treated it as zero-width. This preserved diagnostic led to correcting the probe width calculation; it did not indicate product overflow.",
+      "artifacts": [
+        "evidence/f23-tty-help/summary.log",
+        "evidence/f23-tty-help/rc",
+        "evidence/f23-tty-help/commands.log",
+        "evidence/f23-tty-help/tty-help.json"
+      ],
+      "scope": "A2/D2"
+    },
+    {
+      "id": "E022",
+      "kind": "f23-tty-help-width-corrected",
+      "command": "Darwin/arm64 F23 fixture with corrected combining-mark/ZWNJ width measurement; six locales on real 45-column PTY for menu and --help",
+      "result": "161 passed, 0 failed, rc=0. TTY help lines fit 45 display columns in all six locales; usage command remains intact after normalizing wrapped whitespace. Plain/non-TTY outputs remain unchanged.",
+      "darwinArm64BinarySha256": "af6a7c636d146d9f23d944c62ec0a0047901561102138a9f1a45ea0b09127293",
+      "artifacts": [
+        "evidence/f23-tty-help-final/summary.log",
+        "evidence/f23-tty-help-final/rc",
+        "evidence/f23-tty-help-final/commands.log",
+        "evidence/f23-tty-help-final/tty-help.json",
+        "evidence/f23-tty-help-final/tty.json"
+      ],
+      "scope": "A2/C2/D2"
+    },
+    {
+      "id": "E023",
+      "kind": "post-tty-help-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All seven commands rc=0; Go catalog remains 116 messages.",
+      "linuxArm64BinarySha256": "a3979c281526f3f05ce389e6f6673e88bbb8818a73f7ddfeb2c7bd1db215f059",
+      "artifacts": [
+        "evidence/go-vet-tty-help-continuation.log",
+        "evidence/go-test-all-tty-help-continuation.log",
+        "evidence/go-build-tty-help-continuation.log",
+        "evidence/python-i18n-tests-tty-help-continuation.log",
+        "evidence/go-catalog-check-tty-help-continuation.log",
+        "evidence/ledger-business-predicates-tty-help-continuation.log",
+        "evidence/acceptance-artifact-guard-tty-help-continuation.log"
+      ],
+      "scope": "A1/A2/C2/D3/D4"
+    },
+    {
+      "id": "E024",
+      "kind": "fixed-go-menu-baseline-and-six-language-current-pty-pair",
+      "command": "Build baseline cda24fb64a89a6947f61c54485beb957c0489043 and current 92f00441 from source with golang:1.27.4-bookworm for darwin/arm64; actual PTY, 80 columns, TERM=dumb, NO_COLOR=1, temporary root; observe prompt then enter 0",
+      "result": "Baseline binary SHA-256 2a5ddf46d722786655a3b9a312e37d5731fe45272e7cfca842d43119c727a816; current binary SHA-256 8b1da12112276f0b8a6850b03cbb2fe809c970d189089f2f06f37e037920a27a. Baseline renders only four numbered English options and exits rc 0. Current candidate renders seven localized task categories and true uninstalled state; six locale PTY runs (zh/en/fr/fa/ru/ko) each observed the prompt and exited rc 0. This is a Go before/after UI comparison, not historical Bash business parity or evidence of a completed business action.",
+      "artifacts": [
+        "evidence/menu-baseline-current-pty.json",
+        "evidence/go-baseline-zh.log",
+        "evidence/go-baseline-zh.rc",
+        "evidence/go-current-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/go-current-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "S0/A2/B1/D1/D2"
+    },
+    {
+      "id": "E025",
+      "kind": "six-language-uninstalled-recommendation-and-migration-audit-menu-pty",
+      "command": "Darwin/arm64 candidate 8e34dbe8; six locales; real PTY 80 columns; TERM=dumb; NO_COLOR=1; input 6,5,0,0",
+      "result": "All six actual runs observed prompts, traversed Maintenance → Inspect legacy Bash install (read-only), returned to home and exited rc=0. Empty temporary roots produced the audit’s actual blocked verdict because legacy metadata was absent; no migration was executed.",
+      "darwinArm64BinarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "artifacts": [
+        "evidence/menu-migration-audit-pty.json",
+        "evidence/menu-migration-audit-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/menu-migration-audit-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "B1/B2/B3/D1"
+    },
+    {
+      "id": "E026",
+      "kind": "legacy-menu-audit-positive-fixture-and-readonly-integrity",
+      "command": "Darwin/arm64 candidate 8e34dbe8; French 80-column PTY; repository tests/fixtures/legacy/reality-direct layout; input 6,5,0,0; before/after recursive file/symlink/mode/hash manifest",
+      "result": "The menu reached the shared bridge audit and reported verdict=convertible for the actual legacy fixture. rc=0 and the 25-entry temporary root manifest was byte/mode/symlink identical after the audit. No migration or write occurred.",
+      "darwinArm64BinarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+      "artifacts": [
+        "evidence/menu-migration-audit-legacy-fixture.json",
+        "evidence/menu-migration-audit-legacy-fr.log",
+        "evidence/menu-migration-audit-legacy-fr.rc"
+      ],
+      "scope": "B1/B2/B3/D1"
+    },
+    {
+      "id": "E027",
+      "kind": "post-menu-migration-audit-full-regression",
+      "commands": [
+        "go vet ./...",
+        "go test -count=1 ./...",
+        "go test -race -count=1 ./internal/...",
+        "go build ./cmd/idleleo ./cmd/idleleo-recover",
+        "python3 -m unittest discover -s i18n/tests -p test_*.py",
+        "python3 i18n/tools/translate_go.py --check",
+        "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+        "bash -n tests/e2e-diff/run_p2_matrix.sh",
+        "bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh"
+      ],
+      "result": "All commands rc=0. 14 Python i18n tests, 118 catalog entries, 45 ledger tests, and 48 artifact guard tests passed. The strict 34-item formal ledger and matrix were not changed.",
+      "linuxArm64BinarySha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+      "artifacts": [
+        "evidence/go-full-regression-followup.log",
+        "evidence/go-full-regression-followup.rc",
+        "evidence/python-i18n-tests-followup.log",
+        "evidence/python-i18n-tests-followup.rc",
+        "evidence/go-catalog-check-followup.log",
+        "evidence/go-catalog-check-followup.rc",
+        "evidence/ledger-predicate-followup.log",
+        "evidence/ledger-predicate-followup.rc",
+        "evidence/p2-syntax-followup.log",
+        "evidence/p2-syntax-followup.rc",
+        "evidence/acceptance-artifact-guard-followup.log",
+        "evidence/acceptance-artifact-guard-followup.rc"
+      ],
+      "scope": "A1/A2/B1/B2/C2/D3/D4"
+    },
+    {
+      "id": "E028",
+      "kind": "menu-user-add-remove-real-xray-sandbox-business",
+      "commands": [
+        "Darwin host PTY launches Linux/arm64 idleleo candidate 8e34dbe8 inside disposable Docker sandbox via util-linux script PTY",
+        "Menu sequence: Users → Add user → confirm, Users → Remove user → confirm, then back/exit",
+        "Xray 26.11.9 -test against final config"
+      ],
+      "result": "The single-language exploratory menu run recorded two COMMITTED transactions in its temp root, but its REALITY private-key fixture was not validated by the real Xray binary in that run. A later six-language recheck with the same placeholder key produced REJECTED transactions, proving that E028 must not be used as Xray business-validation acceptance. Retained as an exploratory menu/transaction transcript only; see E029 diagnostic and E030 corrected run.",
+      "idleleoLinuxArm64Sha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/menu-user-add-remove-business.log",
+        "evidence/menu-user-add-remove-business.rc",
+        "evidence/menu-user-add-remove-business.json"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E029",
+      "kind": "six-language-menu-business-invalid-real-xray-fixture-diagnostic",
+      "command": "8e34dbe8 Linux/arm64 idleleo candidate; six isolated 80-column PTYs; actual Xray 26.11.9 validator; original synthetic fixture key from legacy test config",
+      "result": "All six menu processes exited 0 as interactive shells, but the new-user transactions were REJECTED by the actual Xray validator with invalid REALITY privateKey; subsequent removal correctly failed because no new user committed. These operations are FAIL, not business acceptance. Transcripts are sanitized. This also supersedes E028 as proof of Xray validation for that fixture.",
+      "artifacts": [
+        "evidence/menu-user-six-language-attempt1.json",
+        "evidence/menu-user-add-remove-{zh,en,fr,fa,ru,ko}-attempt1.log",
+        "evidence/menu-user-add-remove-{zh,en,fr,fa,ru,ko}-attempt1.rc"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E030",
+      "kind": "six-language-menu-user-business-real-xray-validation",
+      "command": "8e34dbe8 Linux/arm64 idleleo candidate; six independent real 80-column PTYs with TERM=dumb/NO_COLOR=1; menu Users → Add → confirm → Remove → confirm; Xray 26.11.9 -test after each run; ephemeral key generated by the same Xray binary",
+      "result": "All six locales: process rc=0; localized add/remove labels matched each catalog translation; two Go journal entries COMMITTED; temporary user absent after deletion; the two original fixture clients remain; runtime config mode 0640; final Xray -test reports Configuration OK; canonical JSON SHA-256 is identical to the initial config in all six locales; explicit --lang wrote no language preference. The generated private key and user UUID are not present in committed evidence; only the ephemeral key SHA is recorded. No service or external client was started.",
+      "linuxArm64IdleleoSha256": "a6ebe7b2e3d2349d96da439d505892e20d57012e4133b72b3c2397ef5d89d6d7",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "ephemeralPrivateKeySha256": "20f9eb78719c16334200221c469b4c0a4ca28171a3f5d67ba7d70c3f46e12610",
+      "artifacts": [
+        "evidence/menu-user-six-language-business.json",
+        "evidence/menu-user-add-remove-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/menu-user-add-remove-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E031",
+      "kind": "six-language-menu-business-harness-setup-error",
+      "command": "Initial result-collection script before any menu PTY launch",
+      "result": "Harness stopped because the baseline JSON fixture file had not yet been written. No PTY process ran and no sandbox was mutated. Preserved separately from the subsequent real-Xray fixture rejection (E029) and corrected six-language acceptance (E030).",
+      "artifacts": [
+        "evidence/menu-user-six-language-setup-failure.log",
+        "evidence/menu-user-six-language-setup-failure.rc"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E032",
+      "kind": "six-language-menu-user-remove-default-no-cancel",
+      "command": "Linux/arm64 candidate 8e34dbe8; six real 80-column PTYs; TERM=dumb; NO_COLOR=1; Users → Remove user; enter primary fixture user; accept default-No cancel",
+      "result": "All six locales rendered the matching localized removal-risk and default-No strings. Each run exited rc=0; runtime config semantic SHA remained unchanged and no transaction journal was created. This is actual cancellation behavior, not a cancellation unit test.",
+      "artifacts": [
+        "evidence/menu-user-remove-cancel-six-language.json",
+        "evidence/menu-user-remove-cancel-{zh,en,fr,fa,ru,ko}.log",
+        "evidence/menu-user-remove-cancel-{zh,en,fr,fa,ru,ko}.rc"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E033",
+      "kind": "historical-bash-independent-user-business-parity",
+      "command": "Fixed 0fa7052e51b9bd7e6ffb46bc86befb006034da3c install.sh (blob 6b259f326e311a672779596ac454f027c7731924), real Bash 5.2.21 menu in network-none Docker PTY; disposable /test configuration only; service_stop/service_start and host status header stubbed to prevent system interaction; add temporary VLESS/WS user and remove by displayed list index; then actual Xray 26.11.9 run -test",
+      "result": "Historical independent Bash implementation (not current wrapper) completed add/remove, retained primary@local.test, removed parity@local.test, final Xray config validated rc=0 and Configuration OK. Historical menu requires 3 numbered choices to reach user add/remove (home 2 → config 1 → user action); Go menu requires 2 (home user category → action). Historical remove did not show a separate default-No delete confirmation after user selection; Go preview/default-No protection is evidenced separately by E032. The service functions were intentionally stubbed; no service restart or client connectivity is claimed. One-time generated UUID was redacted from transcript.",
+      "historicalCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+      "historicalInstallShBlob": "6b259f326e311a672779596ac454f027c7731924",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/historical-bash-user-add-remove-0fa7052e.log",
+        "evidence/historical-bash-user-add-remove-0fa7052e.rc",
+        "evidence/historical-bash-user-add-remove-0fa7052e.json",
+        "evidence/historical-bash-xray-validation.log",
+        "evidence/historical-bash-xray-validation.rc"
+      ],
+      "scope": "D2/B2/B3"
+    },
+    {
+      "id": "E034",
+      "kind": "historical-menu-pty-driver-setup-error",
+      "command": "Initial expect driver sent literal backslash-r sequences instead of carriage returns; run timed out before reaching a menu operation",
+      "result": "Driver/setup failure only; no user add/remove occurred and no business assertion is inferred. The corrected prompt-driven PTY run is E033.",
+      "artifacts": [
+        "evidence/historical-bash-menu-driver-failure.log"
+      ],
+      "scope": "D2"
+    },
+    {
+      "id": "E035",
+      "kind": "menu-backup-create-cancel-and-verify",
+      "command": "a9b1ce1f Linux/arm64 candidate; disposable root; actual 80-column English PTYs for backup create cancel and confirmation; backup verify",
+      "result": "Default-No cancel exited rc=0 without creating an archive. Explicit confirmation created an actual archive (0600, 788 bytes, SHA-256 aca3ece4cec76715f9eee73647598a3e9e00a52e9751f32218374f4220c82dc5); backup verify reported files=2 and rc=0. Archive stayed outside committed evidence.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/menu-backup-cancel-en.log",
+        "evidence/menu-backup-cancel-en.rc",
+        "evidence/menu-backup-create-confirm-en.log",
+        "evidence/menu-backup-create-confirm-en.rc",
+        "evidence/menu-backup-create-six-language-summary.json",
+        "evidence/menu-backup-verify.log",
+        "evidence/menu-backup-verify.rc"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E036",
+      "kind": "six-language-menu-restore-preview-default-no",
+      "command": "a9b1ce1f Linux/arm64 candidate; six independent 80-column real PTYs; TERM=dumb; restore dry-run against fixed synthetic archive; choose default-No",
+      "result": "zh/en/fr/fa/ru/ko all displayed actual dry-run unchanged/replace entries then canceled with rc=0. Canonical config stayed at modified SHA c170cd6723d90efc895512659fbf43d6b2656e641e10536fb9535f834df55555; no pre-restore archive was created.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "archiveSha256": "9c3d445701762493711c4b42d7a9fb9c437c53d71954ad7e2c6a23ce3afb8b63",
+      "artifacts": [
+        "evidence/menu-restore-cancel-six-language.log",
+        "evidence/menu-restore-six-language-cancel-and-confirm.json"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E037",
+      "kind": "menu-backup-restore-confirm-and-xray-validation",
+      "command": "a9b1ce1f Linux/arm64 candidate; one English 80-column real PTY; confirm backup restore; validate restored config with Xray 26.11.9 linux/arm64 -test",
+      "result": "Shared restore transaction exited rc=0, restored two managed files, produced one pre-restore archive, restored canonical config SHA f94e50c4832a6be680f5846f8ef23066cefd403a370933ad228fcf7719311187 with mode 0640. Xray -test rc=0: Configuration OK. Service restart was skipped for the disposable root.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+      "artifacts": [
+        "evidence/menu-restore-confirm-en.log",
+        "evidence/menu-restore-confirm-en.rc",
+        "evidence/menu-restore-xray-validation.log",
+        "evidence/menu-restore-xray-validation.rc",
+        "evidence/menu-restore-six-language-cancel-and-confirm.json"
+      ],
+      "scope": "B2/B3/D1/D4"
+    },
+    {
+      "id": "E038",
+      "kind": "menu-restore-test-setup-failures-preserved",
+      "command": "Initial PTY collector and Xray validation setup attempts before corrected reruns",
+      "result": "The first Expect batch failed in its log-file handling; a separate Xray validation attempt lacked /var/log/xray in the disposable container and returned rc=23. These are preserved as harness/environment setup failures, not product acceptance or product failure. Corrected six-language and Xray runs are E036/E037.",
+      "artifacts": [
+        "evidence/menu-restore-setup-driver-failure.log",
+        "evidence/menu-restore-xray-test-setup-failure.log",
+        "evidence/menu-restore-xray-test-setup-failure.rc"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E039",
+      "kind": "current-go-catalog-machine-quality-census",
+      "command": "python3 i18n/tools/translate_go.py --check; deterministic catalog census from internal/i18n/catalog.json",
+      "result": "Current catalog has 126 keys; all six locales have missing=0 and empty=0; invalid source hashes=0; all 126 entries remain unreviewed; no live provider call or native review is claimed. Current catalog SHA-256 021e74db246e484319f27260a61b89ea3974653d3a175a7bee3ed082ab61d0f7.",
+      "artifacts": [
+        "evidence/catalog-quality.json",
+        "evidence/menu-restore-catalog-check.log",
+        "evidence/menu-restore-catalog-check.rc"
+      ],
+      "scope": "A1/C1/C2/C3/OPS-30"
+    },
+    {
+      "id": "E040",
+      "kind": "real-provider-probe-blocked-no-catalog-mutation",
+      "command": "single static Google fallback probe through i18n/tools/translation_backend.py; install declared deep-translator dependency into /private/tmp; inspect only provider configuration presence flags",
+      "result": "The real provider probe could not start because deep-translator is absent. Installing the workflow-declared dependency failed because sandbox DNS could not resolve pypi.org; AI_API_KEY, LIBRETRANSLATE_URL, LIBRETRANSLATE_API_KEY and TRANSLATION_PROVIDER_CHAIN were not configured. No catalog entries changed and no secret values were read. This is a blocked provider attempt, not translation success.",
+      "artifacts": [
+        "evidence/translation-provider-probe-blocked.json"
+      ],
+      "scope": "C1/C3/OPS-30"
+    },
+    {
+      "id": "E041",
+      "kind": "six-language-real-pty-invalid-input-recovery",
+      "command": "Linux/arm64 candidate a9b1ce1f; six independent network-none Docker PTYs; COLUMNS=80; TERM=dumb; input 99, assert localized invalid-choice message and redraw, then input 0",
+      "result": "All six locales matched their exact catalog invalid-choice sentence, redrew the home menu, accepted exit, and returned process rc=0. The disposable empty root had no configuration side effects. This is real interactive recovery evidence, separate from unit tests.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/menu-invalid-input-zh.log",
+        "evidence/menu-invalid-input-en.log",
+        "evidence/menu-invalid-input-fr.log",
+        "evidence/menu-invalid-input-fa.log",
+        "evidence/menu-invalid-input-ru.log",
+        "evidence/menu-invalid-input-ko.log",
+        "evidence/menu-invalid-input-zh.rc",
+        "evidence/menu-invalid-input-en.rc",
+        "evidence/menu-invalid-input-fr.rc",
+        "evidence/menu-invalid-input-fa.rc",
+        "evidence/menu-invalid-input-ru.rc",
+        "evidence/menu-invalid-input-ko.rc",
+        "evidence/menu-invalid-input-six-language.json"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E042",
+      "kind": "invalid-input-pty-initial-docker-permission-failure",
+      "command": "Initial Docker PTY attempt under the default sandbox before elevated retry",
+      "result": "Docker socket permission was denied before the product process launched; Expect reported spawn id not open. No product operation ran. The corrected isolated run is E041.",
+      "artifacts": [
+        "evidence/menu-invalid-input-setup-failure.json"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E043",
+      "kind": "six-language-cli-output-gap-discovery",
+      "command": "Previous a9b1ce1f Linux/arm64 candidate; six locales; network-none non-TTY invocations for help, status/show, certificate, stats, update, access logs, and backup verify",
+      "result": "The matrix showed `status` had a localized not-installed summary and JSON-producing certificate/update/backup verification commands returned valid outputs. `show`, missing stats config, and missing log directory emitted English-only OS/error text in all locales. These observed gaps motivated E044; no success is claimed for the failing commands.",
+      "linuxArm64IdleleoSha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+      "artifacts": [
+        "evidence/cli-six-language-output-smoke.json"
+      ],
+      "scope": "A3/D2/OPS-30"
+    },
+    {
+      "id": "E044",
+      "kind": "six-language-cli-errors-localized-and-machine-output-stable",
+      "command": "Candidate 1071196f Linux/arm64; six independent network-none non-TTY Docker invocations per command against disposable roots; read-only synthetic archive for backup verify",
+      "result": "All six languages: help rc=0; status JSON mode reports localized not-installed error rc=3; show reports localized operation summary plus original lstat diagnostic rc=1; stats reports localized missing-config summary and path rc=3; log read reports localized operation summary plus original lstat diagnostic rc=1. No error text leaked to JSON stdout. Certificate status, update status, and backup verify returned rc=0, valid JSON and byte-identical stdout across locales. Candidate binary SHA-256 d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "artifacts": [
+        "evidence/cli-six-language-output-smoke-localized-errors.json"
+      ],
+      "scope": "A3/C2/D2/OPS-30"
+    },
+    {
+      "id": "E045",
+      "kind": "localized-cli-error-regression-validation",
+      "command": "Fixed golang:1.27.4-bookworm image, no network; go test -count=1 ./...; go vet ./...; go test -race -count=1 ./internal/cli ./internal/i18n; Linux/arm64 builds; translate_go.py --check; git diff --check",
+      "result": "Full Go tests, vet, CLI/i18n race tests, Linux/arm64 CLI/recovery builds, focused CLI/i18n tests, 126-message catalog check, and diff check all returned rc=0. Full suite and vet logs preserve output; race/build hashes and focused evidence are indexed.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "linuxArm64RecoverSha256": "e5e304ad19f4e225336ee47ed489c0ceec134525d40c4f3afa2bffe8bd47e3ea",
+      "artifacts": [
+        "evidence/go-localized-errors-test-all.log",
+        "evidence/go-localized-errors-test-all.rc",
+        "evidence/go-localized-errors-vet-all.log",
+        "evidence/go-localized-errors-vet-all.rc",
+        "evidence/go-localized-errors-race-cli-i18n.log",
+        "evidence/go-localized-errors-race-cli-i18n.rc",
+        "evidence/go-localized-errors-build-linux-arm64.log",
+        "evidence/go-localized-errors-build-linux-arm64.rc",
+        "evidence/go-localized-errors-targeted-tests.log",
+        "evidence/go-localized-errors-targeted-tests.rc",
+        "evidence/go-localized-errors-catalog-check.log",
+        "evidence/go-localized-errors-catalog-check.rc",
+        "evidence/go-localized-errors-diff-check.rc",
+        "evidence/go-localized-errors-regression-summary.json",
+        "evidence/catalog-quality.json"
+      ],
+      "scope": "A1/A3/C2/D2/D4"
+    },
+    {
+      "id": "E046",
+      "kind": "cli-output-matrix-harness-assertion-correction",
+      "command": "Initial six-language CLI smoke assertion followed by targeted output inspection and corrected full matrix",
+      "result": "The initial test driver constructed a bad expected prefix by dropping the `%s` placeholder and retaining its newline; the product output correctly filled the placeholder with the raw diagnostic. The failure was in the assertion, not the CLI. Preserved separately; corrected six-language matrix passed as E044.",
+      "artifacts": [
+        "evidence/cli-six-language-smoke-driver-failure.json"
+      ],
+      "scope": "D2/D4"
+    },
+    {
+      "id": "E047",
+      "kind": "latest-candidate-six-language-menu-localized-error-pty",
+      "command": "Candidate 1071196f Linux/arm64; six independent network-none Docker PTYs; COLUMNS=80; TERM=dumb; NO_COLOR=1; Runtime/Diagnostics → logs → access log in empty disposable root",
+      "result": "All six locales rendered the localized operation-failed summary, preserved `lstat /test/var: no such file or directory`, rendered the locale-specific command exit-code-1 notice, then returned to the category and exited normally. Interactive process rc=0 in all six; the dispatched logs command result was rc=1. No application files were created in the empty root. This confirms the shared dispatch path displays localized error context without hiding the underlying diagnostic or exit result.",
+      "linuxArm64IdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+      "artifacts": [
+        "evidence/menu-cli-localized-error-zh.log",
+        "evidence/menu-cli-localized-error-en.log",
+        "evidence/menu-cli-localized-error-fr.log",
+        "evidence/menu-cli-localized-error-fa.log",
+        "evidence/menu-cli-localized-error-ru.log",
+        "evidence/menu-cli-localized-error-ko.log",
+        "evidence/menu-cli-localized-error-zh.rc",
+        "evidence/menu-cli-localized-error-en.rc",
+        "evidence/menu-cli-localized-error-fr.rc",
+        "evidence/menu-cli-localized-error-fa.rc",
+        "evidence/menu-cli-localized-error-ru.rc",
+        "evidence/menu-cli-localized-error-ko.rc",
+        "evidence/menu-cli-localized-error-six-language.json"
+      ],
+      "scope": "A3/B2/D1/D2/OPS-30"
+    },
+    {
+      "id": "E048",
+      "kind": "latest-menu-error-pty-initial-matcher-driver-failure",
+      "command": "Initial latest-candidate PTY driver waiting on translated prompt strings",
+      "result": "Driver stalled before sending the first selection; only the home menu rendered, no menu operation ran, and no state changed. The corrected driver matched the stable arrow prompt and completed all six PTYs in E047.",
+      "artifacts": [
+        "evidence/menu-cli-localized-error-driver-failure.json"
+      ],
+      "scope": "D1/D4"
+    },
+    {
+      "id": "E049",
+      "kind": "six-language-port-change-menu-pty-and-xray-validation",
+      "command": "Fresh Linux/arm64 candidate in disposable Docker PTYs; TERM=dumb; NO_COLOR=1; six locales at 80 columns, Persian at 40 columns; default-No cancellation, then English confirmation using the shared change set-inbound-port command; independent Xray 26.11.9 -test",
+      "result": "All seven cancellation PTYs reached the localized object/current-port summary, impact text, and localized confirmation/default-No prompts; all returned rc=0 with byte-identical before/after config SHA and no transaction journal. English confirmation committed the shared transaction; displayed inbound 1 maps to internal index 0 and changed port 10086 to 2443, config mode is 0640, metadata runtime SHA matches the new config SHA, and independent Xray -test returned Configuration OK. No service restart or public connectivity was attempted. Candidate idleleo SHA-256 ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534; validator SHA-256 c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-pty-matrix.json",
+        "evidence/menu-port-change-xray-validation.log"
+      ],
+      "scope": "A1/A3/B2/C2/D1/D2/D4/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
+    },
+    {
+      "id": "E050",
+      "kind": "updated-port-vless-client-handshake-and-loopback-forwarding-block",
+      "command": "Docker network=none; Xray 26.11.9 server and client in one disposable container; VLESS over WebSocket to changed inbound port 2443, then curl through local SOCKS to 127.0.0.1:18080",
+      "result": "Both client and server configs passed Xray -test. Xray access log observed an authenticated inbound VLESS/WS connection on the changed port, but forwarding the HTTP request to 127.0.0.1:18080 was rejected by the fixture Xray freedom finalrule; curl returned rc=28 after timeout. No full HTTP response or client-connectivity PASS is claimed. The failure preserves the Xray SSRF/local-target guard; no network egress was enabled.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-local-client-probe.json"
+      ],
+      "scope": "D2/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
+    },
+    {
+      "id": "E051",
+      "kind": "internal-network-port-client-forwarding-blocked-by-xray-finalrule",
+      "command": "Disposable internal-only Docker network; Xray 26.11.9 VLESS/WS client → changed inbound 2443 → separate local HTTP container at 192.168.155.2:18080",
+      "result": "Both Xray configs passed -test and Xray access log recorded the authenticated VLESS/WS session on the changed inbound. Forwarding to the separate private target was blocked by the existing freedom finalrule; curl rc=28, no HTTP body. No internet egress was enabled, and the temporary network/target were removed. Full end-to-end response remains unproven.",
+      "linuxArm64IdleleoSha256": "ff3f841ef0456c244799e29822fa4ca029e09b954d6fb2a7fcc08997c7bc4534",
+      "artifacts": [
+        "evidence/menu-port-change-internal-client-probe.json"
+      ],
+      "scope": "D2/OPS-04",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113"
+    },
+    {
+      "id": "E052",
+      "kind": "candidate-bound-strict-ops-ledger-and-impact-reuse",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py --code-sha 1a292b52ec4827a1811159e0d8ced64642a06113 --allow-incomplete --allow-repo-write; all matrix source directories from the prior ledger and five ancestor-to-candidate Git-verified impact maps supplied",
+      "result": "The generator updated ledger.json, matrix.json and hardening acceptance.json at the frozen menu code candidate. It preserved the 34-row denominator and returned rc=1: 29 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN. OPS-08 lacks candidate-level evidence satisfying the strengthened SNI handshake predicate. OPS-30 is marked affected by the menu/i18n diff and lacks a resolved OPS run at this candidate SHA. No approval was added and no FAIL/BLOCKED row was promoted.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "formalLedgerCodeSha": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/impact-reuse-2cc-to-go-menu.json",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/strict-ledger-menu-candidate.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E053",
+      "kind": "candidate-ledger-summary-consistency-and-artifact-guard",
+      "command": "Cross-check codeSha, 34-row denominator, status counts and IDs across ledger.json, matrix.json and hardening acceptance.json; then run bash tests/e2e-diff/collect/guard_acceptance_artifacts.sh",
+      "result": "All three formal summaries match candidate SHA 1a292b52, 34 OPS, 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), and 0 NOT_RUN. Artifact guard returned rc=0 with 48 tests after the candidate-ledger rewrite.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/acceptance-artifact-guard-candidate-ledger.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E054",
+      "kind": "strict-ledger-negative-and-contract-predicate-tests",
+      "command": "python3 tests/e2e-diff/collect/test_build_ledger.py -q",
+      "result": "rc=0; 45 tests passed, including strict-ledger predicate and adversarial negative cases. Run after regenerating the candidate-bound formal ledger; the test suite did not promote any formal result.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.log",
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/ledger-predicate-tests-candidate.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E055",
+      "kind": "real-google-provider-quota-response-no-catalog-write",
+      "command": "Install workflow-declared deep-translator 1.11.4 into /private/tmp; invoke google_translate through i18n/tools/translation_backend.py for source=en \"Restore from backup\" to target=fr",
+      "result": "Temporary dependency installation succeeded. The real Google fallback was reached but returned ProviderError(kind=quota): too many requests. No translation was generated and catalog/cache remained unchanged. The probe sent only one static catalog sentence; no user configuration, logs, secrets or UUIDs were sent.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/translation-provider-probe-quota.json"
+      ],
+      "scope": "C1/C3/OPS-30"
+    },
+    {
+      "id": "E056",
+      "kind": "actions-workflow-dispatch-auth-and-branch-boundary",
+      "command": "gh auth status; inspect .github/workflows/go-i18n.yml; read connected GitHub branch/PR state",
+      "result": "The local GitHub CLI token is invalid, so no authenticated workflow dispatch is available. Existing draft PR #182 targets develop/go-native and its remote branch head remains cda24fb64a89a6947f61c54485beb957c0489043. No push or remote mutation was performed because the task requires explicit push authorization, which is not present. Candidate Actions/secret-backed translation remains CI_PENDING.",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/actions-dispatch-auth-check.json"
+      ],
+      "scope": "C3/D4"
+    },
+    {
+      "id": "E057",
+      "kind": "six-language-readonly-certificate-status-menu-pty",
+      "command": "Pinned golang:1.27.4-bookworm, offline cross-build frozen runtime source to darwin/arm64; six independent 80-column PTYs with TERM=dumb, NO_COLOR=1, --lang <locale>, input 4 → 1 → 0 → 0, each using a fresh empty disposable root",
+      "result": "All six PTYs displayed the exact localized certificate menu label, invoked the existing read-only cert status command, observed cert state=missing and renewal timer=not-installed, navigated back and exited rc=0. No ANSI output or root filesystem writes. This verifies menu route and no-install default state only; schedule status was not executed, and certificate lifetime/third-party/clear behavior remain unverified.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+      "target": "darwin/arm64",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-cert-status-six-language-pty.json"
+      ],
+      "scope": "B2/B3/D1/A2"
+    },
+    {
+      "id": "E058",
+      "kind": "six-language-readonly-renewal-schedule-menu-pty",
+      "command": "Reuse pinned-candidate darwin/arm64 idleleo SHA ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc; six fresh 80-column PTYs, TERM=dumb, NO_COLOR=1, --lang <locale>, input 4 → 2 → 0 → 0, empty disposable root",
+      "result": "All six PTYs observed the localized renewal-schedule menu label, invoked the existing read-only schedule status command, returned and exited rc=0. No ANSI or filesystem writes. Empty-root routing/default state only; no configured/failing schedule lifecycle was tested.",
+      "candidateCommit": "1a292b52ec4827a1811159e0d8ced64642a06113",
+      "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+      "target": "darwin/arm64",
+      "artifacts": [
+        "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-schedule-status-six-language-pty.json"
+      ],
+      "scope": "B2/B3/D1/A2"
+    },
+    {
+      "id": "E059",
+      "kind": "six-language-menu-prompt-redraw-and-width-pty-matrix",
+      "command": "Pinned golang:1.27.4-bookworm Darwin/arm64 candidate; 18 prompt-synchronized real PTYs across zh/en/fr/fa/ru/ko × 40/80/120 columns, TERM=dumb, NO_COLOR=1; each navigated home → settings → language picker/cancel → home → certificate submenu/back → exit",
+      "result": "18/18 exited rc=0. Each observed the localized certificate action and all six native language names; measured physical display widths fit the requested columns; no ANSI, bidi control or filesystem writes. Added an explicit newline after every accepted top-level menu input so redraw does not rely on terminal echo. Empty disposable roots only. Risk preview at all widths and real font/RTL shaping remain unverified. Two earlier driver/echo diagnostics are explicitly classified as superseded harness observations.",
+      "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
+      "binarySha256": "1d747827172cf5a62e962de20355b434494282c46f2b0d8388a9f979351e0fa8",
+      "artifacts": [
+        "evidence/menu-language-and-certs-width-pty-matrix.json",
+        "evidence/menu-language-width-driver-attempt1.json",
+        "evidence/menu-language-width-en40-investigation.json"
+      ],
+      "scope": "A2/B1/D1/OPS-30"
+    },
+    {
+      "id": "E060",
+      "kind": "menu-redraw-candidate-ledger-and-targeted-gates",
+      "command": "Go CLI/i18n focused tests in pinned offline Docker; rebuild strict 34-row ledger with six Git-verified impact maps; run acceptance artifact guard and ledger predicate suite",
+      "result": "Focused Go CLI/i18n tests rc=0; formal summaries bind candidate b9da1bff55fddf414502e45eacda40266d328796 and agree on 34 OPS: 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN. Strict ledger generator rc=1 because unresolved FAIL rows remain (expected; no acceptance relaxed). Artifact guard rc=0 with 48 tests; ledger predicate suite rc=0 with 45 tests. No approval added.",
+      "candidateCommit": "b9da1bff55fddf414502e45eacda40266d328796",
+      "artifacts": [
+        "evidence/go-menu-prompt-redraw-test.log",
+        "evidence/go-menu-prompt-redraw-test.rc",
+        "evidence/impact-reuse-menu-redraw-candidate.json",
+        "evidence/strict-ledger-menu-redraw-candidate.log",
+        "evidence/strict-ledger-menu-redraw-candidate.rc",
+        "evidence/acceptance-artifact-guard-menu-redraw.log",
+        "evidence/acceptance-artifact-guard-menu-redraw.rc",
+        "evidence/ledger-predicate-tests-menu-redraw.log",
+        "evidence/ledger-predicate-tests-menu-redraw.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E061",
+      "kind": "authenticated-actions-translation-candidate-and-targeted-help-parity",
+      "command": "workflow_dispatch Go CLI catalog; download go-i18n-review-candidate; inspect locale coverage/change counts/review status; run targeted F19 in pinned offline Go container",
+      "result": "Actions run 46154488285 on 7f1c6e0d succeeded: verify and generate-review-artifact both passed. Artifact 15266933451 contains a valid 135-message, six-locale candidate and five locale caches; comparison shows zh 81, fr 87, fa 108, ru 99 and ko 86 changed values. All 135 entries remain unreviewed. Candidate sampling found command identifiers mistranslated as prose, so no generated translation was accepted. Follow-up help correction documents metadata import|export; F09/F10 language-specific gates pass with rc=3 and the expected English error; the affected F19 fixture passes 136/136. The original PR ANSI scanner found 630 production-risk records: 626 ANSI sequences were in explicit PTY captures, three were Go source literals and one was a test fixture literal. The menu now constructs ESC dynamically, those 21 exact transcripts have a dedicated terminal-evidence category, and the fixture is annotated. Full color suite passes 74/74 with 0 production-risk and 0 unannotated fixtures; updated colored PTY matrix passes 18/18. Follow-up offline gates: Go CLI/i18n tests pass, Python i18n 23 tests pass, catalog check validates 135 messages, scoped hygiene is clean, and git diff check passes. Host paths in 20 archived lines were normalized, and scoped hygiene scan is 0 findings.",
+      "candidateCommit": "7f1c6e0d042cd151ce0579c42e80daf9d0963365 (Actions candidate); follow-up source fix pending commit",
+      "artifacts": [
+        "evidence/actions-go-i18n-46154488285.json",
+        "evidence/f19-targeted-candidate.log",
+        "evidence/redaction-manifest.json",
+        "evidence/f09-f10-language-gates.log",
+        "evidence/menu-style-redraw-pty-matrix.json",
+        "evidence/ansi-scan-after-terminal-capture-fix.log",
+        "evidence/ansi-scan-after-terminal-capture-fix.rc",
+        "evidence/go-cli-i18n-followup.log",
+        "evidence/go-cli-i18n-followup.rc",
+        "evidence/python-i18n-followup.log",
+        "evidence/python-i18n-followup.rc",
+        "evidence/catalog-check-followup.log",
+        "evidence/catalog-check-followup.rc",
+        "evidence/hygiene-followup.log",
+        "evidence/hygiene-followup.rc",
+        "evidence/diff-check-followup.log",
+        "evidence/diff-check-followup.rc"
+      ],
+      "scope": "C1/C3/D3/D4/OPS-30"
+    },
+    {
+      "id": "E062",
+      "kind": "final-code-candidate-ledger-rebuild-and-pr-qualification",
+      "command": "Rebuild strict 34-row OPS ledger from 14 existing matrix evidence trees and seven contiguous Git-verified impact maps through 91fd33f2; run ledger predicates, artifact guard, color suite, and PR qualification",
+      "result": "Strict ledger regenerated for 91fd33f26afd346255e8b707aefb70a39c6830a7: 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN; rc=1 is retained. No approval or status promotion. Ledger predicate suite 45/45, artifact guard 48/48, scoped evidence hygiene 0 findings. PR checks on 91fd33f2: native-core-release-qualification, F01-F28, stage-parity, privacy scan, Go catalog verify, install/bootstrap/stat matrices passed. security-regression 73/74 initially failed only because the saved color-test report contained its own escaped ANSI examples; those report-only lines are now elided, and the local color suite passes 74/74 with zero production-risk and zero unannotated fixtures. A documentation/evidence-only commit will trigger final remote rerun.",
+      "candidateCommit": "91fd33f26afd346255e8b707aefb70a39c6830a7",
+      "artifacts": [
+        "evidence/impact-reuse-b9-to-91fd33f2.json",
+        "evidence/strict-ledger-followup.log",
+        "evidence/strict-ledger-followup.rc",
+        "evidence/ledger-predicate-followup.log",
+        "evidence/ledger-predicate-followup.rc",
+        "evidence/acceptance-artifact-guard-followup.log",
+        "evidence/acceptance-artifact-guard-followup.rc",
+        "evidence/hygiene-followup.log",
+        "evidence/hygiene-followup.rc",
+        "evidence/menu-style-redraw-pty-matrix.json",
+        "evidence/ansi-scan-after-terminal-capture-fix.log",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "D3/D4/OPS-08/OPS-14/OPS-16/OPS-27/OPS-30"
+    },
+    {
+      "id": "E063",
+      "kind": "final-nonsandbox-pr-checks-and-acceptance-status",
+      "command": "Authenticated GitHub CLI: query final PR checks and workflow runs for commit 3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "result": "All eight recorded workflow runs completed successfully: Test Install (including security-regression), native-core release qualification, stage parity, Privacy Guard, Go CLI catalog verify, Rill integration, preview qualification, and realroot acceptance. The release-candidate-gate job was skipped by policy. The strict OPS ledger is unchanged at 29 DUAL, 3 FAIL (OPS-14/16/27), 2 BLOCKED (OPS-08/30), 0 NOT_RUN; overall qualification remains NO_GO and release is not authorized.",
+      "candidateCommit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "artifacts": [
+        "evidence/final-pr-checks-3dab229a.json",
+        "tasks.md",
+        "report.md"
+      ],
+      "scope": "D4/PR checks/final acceptance"
+    },
+    {
+      "id": "E064",
+      "kind": "targeted-current-candidate-ops08-retry-blocked-by-harness",
+      "command": "E2E_RUN_ID=go-menu-final-ops08-3dab229a-20261128 E2E_ONLY=OPS-08 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "Isolated OPS-08 attempt did not reach business probing. The Bash installer could not detect a public IP and rolled back; the harness remained at its menu prompt. No Go-side action or SNI probe ran. Temporary container/network were removed. This is a harness block, not a product verdict; OPS-08 remains BLOCKED. Partial evidence and artifact hashes are recorded in tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/attempt.json.",
+      "candidateCommit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/attempt.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/OPS-08/bash/install.log",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-3dab229a-20261128/p2/OPS-08/bash/expect.log"
+      ],
+      "scope": "OPS-08 targeted evidence"
+    },
+    {
+      "id": "E065",
+      "kind": "isolated-current-candidate-ops08-dual-side-tls-handshake",
+      "command": "E2E_RUN_ID=go-menu-final-ops08-5877ca3c-20261128 E2E_ONLY=OPS-08 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "Isolated real Bash installer and Go CLI run in Docker with Xray 26.11.9 and an RFC5737 documentation IP. A local TLS 1.3 decoy supplied the Reality fallback fixture. Known SNI handshake succeeded on both sides (rc=0); unknown SNI was rejected on both (rc=1), with strict handshake facts recorded. The run is evidence of policy behavior, not public reachability. Sanitized captured output; provenance/build inputs retained. OPS-08 is DUAL_SIDE_VERIFIED.",
+      "candidateCommit": "5877ca3c19901f36a769c0acbb848521fa282ad6",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/OPS-08/ops.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/run.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops08-5877ca3c-20261128/p2/run.log"
+      ],
+      "scope": "OPS-08 strict TLS handshake predicate"
+    },
+    {
+      "id": "E066",
+      "kind": "ops30-current-candidate-diff-and-strict-ledger-refresh",
+      "command": "E2E_RUN_ID=go-menu-final-ops30-9bf99e9c-20261128 E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh; strict build_ledger.py with 16 matrix roots and 12 contiguous Git-verified impact maps",
+      "result": "OPS-30 reproduced a persistent language preference via explicit CLI --lang on both real implementations with equal persisted files, but the row records DIFF because Go catalog/TTY coverage remains less complete than Bash. There is no external approval; ledger correctly marks OPS-30 FAIL. Strict ledger binds 9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa and reports 30 DUAL, 4 FAIL (OPS-14/16/27/30), 0 BLOCKED, 0 NOT_RUN; generator rc=1 is retained. No threshold or approval was changed.",
+      "candidateCommit": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-final-ops30-9bf99e9c-20261128/p2/OPS-30/ops.json",
+        "tests/e2e-diff/evidence/go-menu-final-ops30-9bf99e9c-20261128/p2/run.json",
+        "evidence/impact-reuse-5877ca3c-to-9bf99e9c.json",
+        "evidence/strict-ledger-final-9bf99e9c.log",
+        "evidence/strict-ledger-final-9bf99e9c.rc",
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json"
+      ],
+      "scope": "OPS-30 and strict D3/D4 acceptance ledger"
+    },
+    {
+      "id": "E067",
+      "kind": "current-candidate-remote-pr-checks",
+      "command": "gh pr checks 182 --json name,state,link,workflow",
+      "result": "33 checks recorded on candidate 9bf99e9c: 31 SUCCESS and 2 SKIPPED (release-candidate-gate by policy; translation artifact job not requested on this PR event). This includes security-regression, native-core-release-qualification, stage-parity, Privacy Guard, Go catalog verify and install/bootstrap/stat matrices. OPS acceptance remains independently NO_GO.",
+      "candidateCommit": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+      "artifacts": [
+        "evidence/final-pr-checks-9bf99e9c.json"
+      ],
+      "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E068",
+      "kind": "six-locale-menu-uninstall-pty",
+      "command": "Darwin/arm64 PTY, TERM=dumb NO_COLOR=1, 80 columns; six locales × cancel/confirm through menu",
+      "result": "12/12 rc=0. Default cancel caused no mutation. Confirmed shared-core uninstall removed managed binaries/metadata while preserving Xray configuration and Nginx fragment. Binary SHA 651e5ae58d93fb05133238f0db626455b0ec6581de1ec40035af0815f9043486; sandbox fixtures only.",
+      "artifacts": [
+        "evidence/menu-uninstall-pty-20261129/summary.json",
+        "evidence/menu-uninstall-pty-20261129/zh-cancel.txt",
+        "evidence/menu-uninstall-pty-20261129/en-cancel.txt",
+        "evidence/menu-uninstall-pty-20261129/fr-cancel.txt",
+        "evidence/menu-uninstall-pty-20261129/fa-cancel.txt",
+        "evidence/menu-uninstall-pty-20261129/ru-cancel.txt",
+        "evidence/menu-uninstall-pty-20261129/ko-cancel.txt"
+      ],
+      "scope": "B3/A3"
+    },
+    {
+      "id": "E069",
+      "kind": "a6f5c742-ops30-and-strict-ledger",
+      "command": "E2E_RUN_ID=go-menu-uninstall-ops30-a6f5c742-20261129 E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh; strict build_ledger.py with 16 matrix roots and 14 contiguous Git-verified impact maps",
+      "result": "OPS-30 remains DIFF; strict 34-row ledger rc=1: 30 DUAL, 4 FAIL (OPS-14/16/27/30), 0 BLOCKED, 0 NOT_RUN.",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-uninstall-ops30-a6f5c742-20261129",
+        "evidence/impact-reuse-9bf99e9c-to-99d43de6.json",
+        "evidence/impact-reuse-99d43de6-to-a6f5c742.json",
+        "evidence/strict-ledger-final-a6f5c742.log",
+        "evidence/strict-ledger-final-a6f5c742.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E070",
+      "kind": "authenticated-nonsandbox-actions-dispatch",
+      "command": "gh workflow run \"Go CLI catalog\" --ref work/go-hardening-parity-20261119; gh run view 46164249574",
+      "result": "GitHub access works from non-sandbox authenticated CLI. Run 46164249574 completed success; verify and generate-review-artifact succeeded. Artifact 15271256850 (83,314 bytes), catalog SHA-256 b8cf3d72f596d752fb9366da20557cb0beed7ddae61ab2eb1c87c01a36586473, 143 messages, all remain unreviewed. Retranslated field counts vs 99d43de6: zh 82, fr 89, fa 108, ru 99, ko 87. Persian uninstall action wording is semantically suspect; artifact remains candidate-only and is not promoted.",
+      "artifacts": [
+        "evidence/actions-go-i18n-46164249574.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46164249574"
+      ],
+      "scope": "A1/D4"
+    },
+    {
+      "id": "E071",
+      "kind": "a6f5c742-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,link,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED. release-candidate-gate skipped by policy; no release authorization.",
+      "artifacts": [
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E072",
+      "kind": "c650d390-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,link,workflow; gh pr view 182 --json headRefOid,isDraft",
+      "result": "Draft PR #182 head c650d3904698f75b4d3f21d2495f5a8e5aaaeee5; 31 SUCCESS, 2 SKIPPED, 0 failures. release-candidate-gate skipped by policy.",
+      "artifacts": [
+        "evidence/final-pr-checks-c650d390.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E073",
+      "kind": "six-locale-certificate-cleanup-menu-pty",
+      "command": "Darwin/arm64 PTY, TERM=dumb, NO_COLOR=1, 80 columns; six locales × cancel/confirm; full Go suite/vet, Python i18n, catalog check and ledger predicates",
+      "result": "12/12 menu runs rc=0. Cancel leaves managed cert pair untouched; confirm removes only ownership-hash-bound unused pair and preserves third-party file. Plan SHA is revalidated under the shared update lock; deploy negative test rejects changed plan without mutation.",
+      "artifacts": [
+        "evidence/cert-cleanup-pty-20261129/summary.json",
+        "evidence/cert-cleanup-validation-20261129/go-test-all.log",
+        "evidence/cert-cleanup-validation-20261129/go-vet.log",
+        "evidence/cert-cleanup-validation-20261129/python-i18n.log",
+        "evidence/cert-cleanup-validation-20261129/catalog-check.log",
+        "evidence/cert-cleanup-validation-20261129/ledger-predicates.log"
+      ],
+      "scope": "B3/A1/D1"
+    },
+    {
+      "id": "E074",
+      "kind": "01dd1891-ops30-and-strict-ledger",
+      "command": "E2E_RUN_ID=go-menu-cert-cleanup-ops30-01dd1891-20261129 E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh; strict build_ledger.py with 16 matrix roots and 15 contiguous Git-verified impact maps",
+      "result": "OPS-30 remains DIFF; both installs and ops rc=0; language preference matches. Official strict 34-row ledger rc=1: 30 DUAL, 4 FAIL (OPS-14/16/27/30), 0 BLOCKED, 0 NOT_RUN. Evidence output was secret/host sanitized and build inputs rechecked against manifest hashes.",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-cert-cleanup-ops30-01dd1891-20261129",
+        "evidence/impact-reuse-a6f5c742-to-01dd1891.json",
+        "evidence/strict-ledger-final-01dd1891.log",
+        "evidence/strict-ledger-final-01dd1891.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E075",
+      "kind": "authenticated-nonsandbox-actions-catalog-151",
+      "command": "gh workflow run \"Go CLI catalog\" --ref work/go-hardening-parity-20261119; gh run view 46168611824",
+      "result": "Non-sandbox authenticated GitHub CLI dispatch succeeded for 01dd1891. verify and generate-review-artifact both succeeded; candidate artifact 15272657787 downloaded and inspected. It contains 151 complete six-locale entries, all unreviewed; candidate check rc=0. No translation was promoted.",
+      "artifacts": [
+        "evidence/actions-go-i18n-46168611824.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46168611824"
+      ],
+      "scope": "A1/C1/C3"
+    },
+    {
+      "id": "E076",
+      "kind": "01dd1891-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures. Release-candidate-gate skipped by policy; no release authorization.",
+      "artifacts": [
+        "evidence/final-pr-checks-01dd1891.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E077",
+      "kind": "151-message-actions-translation-candidate",
+      "command": "gh run download 46168611824 --name go-i18n-review-candidate; python3 i18n/tools/translate_go.py --check --catalog <downloaded candidate>",
+      "result": "Artifact 15272657787 succeeded and downloaded (89,427 bytes); candidate SHA-256 9e2027f028511e3fd27377fb29e059a295c7eeb9e4cf3d5709583807e517d710. Candidate has 151/151 non-empty values in each of zh/en/fr/fa/ru/ko, all 151 reviewStatus=unreviewed; Go catalog validation rc=0. Eight keys added since a6f5c742 are present; all remain candidates. One Persian phrase in cert.clear.planChanged is flagged for human semantic review. No generated text was promoted.",
+      "artifacts": [
+        "evidence/actions-go-i18n-46168611824.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46168611824",
+        "evidence/actions-candidates/go-i18n-review-candidate-46168611824/catalog.json"
+      ],
+      "scope": "A1/C1/C2/C3"
+    },
+    {
+      "id": "E078",
+      "kind": "562a521f-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures on 562a521f. release-candidate-gate was policy-skipped and generate-review-artifact is manual-dispatch-only; strict OPS ledger remains NO_GO and release is not authorized.",
+      "artifacts": [
+        "evidence/final-pr-checks-562a521f.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E079",
+      "kind": "aba7f228-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures on aba7f228. Go CLI catalog verify also succeeded; generate-review-artifact is manual-dispatch-only, release-candidate-gate is policy-skipped. Strict OPS ledger remains NO_GO.",
+      "artifacts": [
+        "evidence/final-pr-checks-aba7f228.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "C3/D4"
+    },
+    {
+      "id": "E080",
+      "kind": "six-locale-menu-share-pty",
+      "command": "Darwin/arm64 PTY: menu 1 → share action 2 → back → exit; compare URI with direct xray share --json on an identical temporary root",
+      "result": "6/6 locales passed. Localized category/action observed; per-locale share URI SHA-256 matches the shared CLI core; temporary root file-tree hash is unchanged. Transcript credential values redacted. Evidence hygiene reported 0 findings in 7 files. This verifies a read-only isolated fixture only, not external connectivity or production configuration.",
+      "artifacts": [
+        "evidence/menu-share-pty-20261129/summary.json",
+        "evidence/menu-share-pty-20261129/zh.txt",
+        "evidence/menu-share-pty-20261129/en.txt",
+        "evidence/menu-share-pty-20261129/fr.txt",
+        "evidence/menu-share-pty-20261129/fa.txt",
+        "evidence/menu-share-pty-20261129/ru.txt",
+        "evidence/menu-share-pty-20261129/ko.txt",
+        "evidence/menu-share-pty-20261129/evidence-hygiene.log",
+        "evidence/menu-share-pty-20261129/evidence-hygiene.rc"
+      ],
+      "scope": "B3/D1/D2"
+    },
+    {
+      "id": "E081",
+      "kind": "non-native-semantic-preflight-i18n-candidate",
+      "command": "Independent model-assisted review of the eight new certificate-cleanup keys in the downloaded Actions candidate",
+      "result": "Found Persian wording for “review the plan” that means supervise/monitor, awkward Russian plural/order, Korean particle mismatch, and Persian active-reference/ZWNJ terminology concerns. Candidate suggestions are advisory only. Native-speaker review remains required; no entry changed to reviewed or was promoted.",
+      "artifacts": [
+        "evidence/actions-go-i18n-candidate-review.json"
+      ],
+      "scope": "A1/C2"
+    },
+    {
+      "id": "E082",
+      "kind": "e901d756-pr-check-snapshot",
+      "command": "gh pr checks 182 --json name,state,workflow",
+      "result": "31 SUCCESS, 2 SKIPPED, 0 failures on e901d756. Go CLI catalog verify succeeded; generate-review-artifact is manual-only, release-candidate-gate is policy-skipped. Strict OPS ledger remains NO_GO.",
+      "artifacts": [
+        "evidence/final-pr-checks-e901d756.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4"
+    },
+    {
+      "id": "E083",
+      "kind": "six-locale-certificate-status-menu",
+      "command": "Darwin/arm64 PTY; menu category 4 → certificate status; compare displayed state with xray cert status --json",
+      "result": "24/24 PTY runs passed across zh/en/fr/fa/ru/ko. Valid fixture exercised 40/80/120 columns in every locale; missing-certificate fixture exercised every locale at 80 columns. Localized state/key/expiry/renewal fields and humanized 30-day window matched the read-only CLI JSON core; temp-root file-tree hashes stayed unchanged. Unit tests additionally cover due and expired states. Evidence hygiene 0 findings in 27 files. No issuance/renewal or scheduler mutation.",
+      "artifacts": [
+        "evidence/cert-status-pty-20261129/summary.json",
+        "evidence/cert-status-pty-20261129/evidence-hygiene.log",
+        "evidence/cert-status-pty-20261129/evidence-hygiene.rc"
+      ],
+      "scope": "A1/A2/B3/C2/D1"
+    },
+    {
+      "id": "E084",
+      "kind": "certificate-status-follow-up-validation",
+      "command": "go test -count=1 ./...; go vet ./...; python3 -m unittest discover -s i18n/tests -p test_*.py; python3 i18n/tools/translate_go.py --check",
+      "result": "Full Go tests rc=0, go vet rc=0, Python i18n 23 tests rc=0, Go catalog check rc=0 with 173 message keys. Logs and return codes are saved; all 173 catalog entries remain unreviewed.",
+      "artifacts": [
+        "evidence/cert-status-validation-20261129/summary.json",
+        "evidence/cert-status-validation-20261129/go-test-all.log",
+        "evidence/cert-status-validation-20261129/go-vet.log",
+        "evidence/cert-status-validation-20261129/python-i18n.log",
+        "evidence/cert-status-validation-20261129/go-catalog-check.log"
+      ],
+      "scope": "C1/C2/D4"
+    },
+    {
+      "id": "E085",
+      "kind": "model-assisted-certificate-status-copy-preflight",
+      "command": "Read-only review of the 13 new certificate status menu messages in internal/i18n/catalog.json",
+      "result": "No obvious safety-semantic reversal found in fa/fr/ru/ko; Russian not-recorded wording changed to не указано; renewal-window wording was made explicit and the 720h policy window is now displayed as localized 30 days. This was model-assisted, not native review; no review status was promoted.",
+      "artifacts": [
+        "evidence/certificate-status-translation-preflight.json"
+      ],
+      "scope": "A1/C2"
+    },
+    {
+      "id": "E086",
+      "kind": "ops16-fixed-historical-bash-vs-independent-go-menu",
+      "command": "E2E_RUN_ID=ops16historic-2c61e8da E2E_ONLY=OPS-16 bash tests/e2e-diff/run_p2_matrix.sh; Go PTY matrix zh/en/fr/fa/ru/ko × 40/80/120 columns",
+      "result": "PASS. Historical Bash source is pinned to v3.3.6 commit 0fa7052e51b9bd7e6ffb46bc86befb006034da3c (install.sh blob 6b259f326e311a672779596ac454f027c7731924; SHA-256 a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c). Go was built as an independent native binary (SHA-256 4d630c4762068f2a59ad193e30b1feba3bca8ea21339e2f77841164cd8414957). Both menus returned 0; status/validity/scheduler facts and cert/key hashes matched; no writes. Go PTY 18/18 passed. This closes OPS-16 for this tested contract only.",
+      "artifacts": [
+        "tests/e2e-diff/evidence/ops16historic-2c61e8da/p2/"
+      ],
+      "scope": "B3/D2/D3"
+    },
+    {
+      "id": "E087",
+      "kind": "authenticated-actions-go-i18n-candidate-46177470206",
+      "command": "gh run view 46177470206; gh run download 46177470206 --name go-i18n-review-candidate; inspect candidate catalog and caches",
+      "result": "Authenticated non-sandbox GitHub CLI access succeeded. verify and generate-review-artifact succeeded; artifact 15276468890 (99,173 bytes) contains 173 keys with all six locales populated, all 173 remain unreviewed. Candidate catalog SHA-256 6168fc4854754209ca3dec7d0aaaf81c7893ecfe2efa168fa6a876a48e7fe052. Farsi menu.certStatus.resultSkipped is semantically wrong (“was filled”), so candidate was not promoted. Host validation could not run because Go compiler is absent locally; workflow validation itself succeeded.",
+      "artifacts": [
+        "evidence/actions-go-i18n-46177470206.json",
+        "evidence/actions-go-i18n-candidate-review-46177470206.json",
+        "evidence/actions-candidates/go-i18n-review-candidate-46177470206/",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46177470206"
+      ],
+      "scope": "A1/C2/C3"
+    },
+    {
+      "id": "E088",
+      "kind": "2c61e8da-strict-ledger-dry-run",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py with 17 matrix roots and 16 contiguous Git-verified impact maps; no repo writes",
+      "result": "Strict dry run: 34 OPS rows, 31 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/27/30), 0 BLOCKED, 0 NOT_RUN, 0 approved; exit code 1. No approval or threshold was changed. OPS-16 is now verified using the fixed historical Bash menu.",
+      "artifacts": [
+        "evidence/current-ledger-dryrun-2c61.command.json",
+        "evidence/current-ledger-dryrun-2c61.json",
+        "evidence/current-ledger-dryrun-2c61.log",
+        "evidence/current-ledger-dryrun-2c61.rc",
+        "evidence/impact-reuse-01dd1891-to-2c61e8da.json"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E089",
+      "kind": "2c61e8da-formal-strict-acceptance-ledger",
+      "command": "python3 tests/e2e-diff/collect/build_ledger.py --code-sha 2c61e8da... with 17 matrix roots, 16 contiguous Git-verified impact maps, --allow-repo-write",
+      "result": "Formal tracked ledger, matrix and hardening acceptance refreshed from the same strict candidate/evidence set. 34 rows: 31 DUAL_SIDE_VERIFIED, 3 FAIL (OPS-14/27/30), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. All three files bind code SHA 2c61e8daadc048d97ddd8a830b13a02abd609570.",
+      "artifacts": [
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json",
+        "evidence/formal-ledger-2c61e8da.command.json",
+        "evidence/formal-ledger-2c61e8da.log",
+        "evidence/formal-ledger-2c61e8da.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E090",
+      "kind": "68e7dda0-final-pr-check-snapshot",
+      "command": "gh pr view 182 --json headRefOid,isDraft,headRefName; gh pr checks 182 --json name,state,link,workflow",
+      "result": "Draft PR #182 head is 68e7dda00f9f10bfe3eca5164baa462eb38c7437. 33 checks: 31 SUCCESS, 2 SKIPPED, 0 failures. release-candidate-gate is policy-skipped and generate-review-artifact is manual-dispatch-only. This documents CI status only; strict OPS ledger remains NO_GO and no release is authorized.",
+      "candidateCommit": "68e7dda00f9f10bfe3eca5164baa462eb38c7437",
+      "artifacts": [
+        "evidence/final-pr-checks-68e7dda.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E091",
+      "kind": "07d21463-final-product-and-docs-head-pr-checks",
+      "command": "gh pr view 182 --json headRefOid,isDraft; gh pr checks 182 --json name,state,link,workflow",
+      "result": "Draft PR #182 head 07d2146300b5bd43068d93d050c2a608708d9a19: 33 checks, 31 SUCCESS, 2 SKIPPED, 0 failures. The skipped checks are release-candidate-gate (policy) and generate-review-artifact (manual-dispatch-only). This head includes the current product candidate 2c61e8da and formal ledger/docs commit 68e7dda0. No release authorization; strict OPS remains NO_GO.",
+      "candidateCommit": "07d2146300b5bd43068d93d050c2a608708d9a19",
+      "artifacts": [
+        "evidence/final-pr-checks-07d21463.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E092",
+      "kind": "user-authorized-issue-driven-translation-acceptance",
+      "command": "Update internal/i18n catalog status after explicit user authorization; retain fmt/protected-token/terminal-control checks",
+      "result": "The user explicitly waived native-speaker sign-off and authorized issue-driven corrections. All 173 current product catalog entries are marked owner-accepted, not reviewed; source and translation text remain unchanged. Candidate artifact 15276468890 was not promoted wholesale because its CLI help translates command identifiers and its Persian skipped translation is wrong.",
+      "artifacts": [
+        "internal/i18n/catalog.json",
+        "i18n/tools/translate_go.py",
+        "i18n/tests/test_translate_go.py",
+        "evidence/translation-owner-acceptance-20261129.json",
+        "evidence/owner-acceptance-validation-20261129/summary.txt",
+        "evidence/owner-acceptance-validation-20261129/python-i18n.log",
+        "evidence/owner-acceptance-validation-20261129/catalog-check.log",
+        "evidence/owner-acceptance-validation-20261129/go-i18n.log"
+      ],
+      "scope": "A1/C1/C2"
+    },
+    {
+      "id": "E093",
+      "kind": "ops30-fixed-bash-vs-go-language-menu-persistence",
+      "command": "E2E_RUN_ID=go-menu-language7-74765d7a E2E_ONLY=OPS-30 E2E_TEST_PUBLIC_IP=203.0.113.10 bash tests/e2e-diff/run_p2_matrix.sh",
+      "result": "PASS. Fixed Bash and Go menus independently selected English and persisted identical language.conf SHA-256 5d09c6dfe73bbab8d74f1a283f1a35adc392265338d4bf0a6afa5af51d409303; Go selection was made through menu hotkey L, then the process exited and reopened in English. Both operation return codes were 0. Go is an independent binary; no Bash wrapper.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/ops.json",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/bash/expect.log",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/go/10-menu-language.log",
+        "tests/e2e-diff/evidence/go-menu-language7-74765d7a/p2/OPS-30/go/10-menu-language.out"
+      ],
+      "scope": "B3/D1/D2/D3/OPS-30"
+    },
+    {
+      "id": "E094",
+      "kind": "74765d7a-strict-ledger-dry-run",
+      "command": "build_ledger.py with 18 matrix roots and 17 Git-verified contiguous impact maps; dry run only",
+      "result": "34 rows: 32 DUAL_SIDE_VERIFIED, 2 FAIL (OPS-14/27), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. OPS-30 now passes. No OPS difference approval was added.",
+      "artifacts": [
+        "evidence/current-ledger-dryrun-74765d7a.command.json",
+        "evidence/current-ledger-dryrun-74765d7a.log",
+        "evidence/current-ledger-dryrun-74765d7a.rc",
+        "evidence/impact-reuse-2c61e8da-to-74765d7a.json"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E095",
+      "kind": "74765d7a-formal-strict-acceptance-ledger",
+      "command": "tests/e2e-diff/collect/build_ledger.py using 18 matrix evidence roots and 17 contiguous Git-verified impact maps; --allow-repo-write",
+      "result": "Formal ledger.json, matrix.json, and hardening acceptance.json all bind code candidate 74765d7a35841bfaebd8ad95e61960bb95640aaa. The 34-row ledger is 32 DUAL_SIDE_VERIFIED, 2 FAIL (OPS-14/27), 0 BLOCKED, 0 NOT_RUN, 0 approved; strict exit code 1. OPS-30 is PASS on an actual Go menu language selection/persistence run. No OPS difference approval was added.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json",
+        "evidence/formal-ledger-74765d7a.command.json",
+        "evidence/formal-ledger-74765d7a.log",
+        "evidence/formal-ledger-74765d7a.rc"
+      ],
+      "scope": "D3/D4"
+    },
+    {
+      "id": "E096",
+      "kind": "owner-accepted-catalog-actions-validation",
+      "command": "gh workflow run Go CLI catalog --ref work/go-hardening-parity-20261119; gh run view 46187736283; compare downloaded artifact catalog.json with internal/i18n/catalog.json",
+      "result": "Run 46187736283 completed success on aa56d85d84fa230a678b59b2d74762f356736b29. verify and generate-review-artifact succeeded. Artifact 15280621152 (go-i18n-review-candidate, 35547 bytes) downloaded; candidate catalog is byte-identical to repository catalog, SHA-256 a10bad85e9d3fa81ec8dd5045ab7a3a49474712c6e4d1619c1a9e606ed20f355, 173 entries all owner-accepted; no translation text changed.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "evidence/actions-go-i18n-46187736283-run.json",
+        "evidence/actions-go-i18n-46187736283-artifacts.json",
+        "evidence/actions-candidates/go-i18n-review-candidate-46187736283/catalog.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46187736283"
+      ],
+      "scope": "C1/C2/D4"
+    },
+    {
+      "id": "E097",
+      "kind": "aa56d85d-final-pr-check-snapshot",
+      "command": "gh pr view 182 --json headRefOid,isDraft,url,title; gh pr checks 182 --json name,state,link,workflow,startedAt,completedAt",
+      "result": "Draft PR #182 head aa56d85d84fa230a678b59b2d74762f356736b29; 31 SUCCESS, 2 SKIPPED, 0 IN_PROGRESS, 0 FAILURE. The two skips are release-candidate-gate by policy and Go CLI catalog generate-review-artifact (manual-dispatch-only); manual dispatch E096 completed successfully. No check failed. CI status does not override strict OPS ledger: OPS-14/27 remain FAIL and release is not authorized.",
+      "candidateCommit": "aa56d85d84fa230a678b59b2d74762f356736b29",
+      "artifacts": [
+        "evidence/final-pr-head-aa56d85d.json",
+        "evidence/final-pr-checks-aa56d85d.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
+    },
+    {
+      "id": "E098",
+      "kind": "user-approved-ops14-ops27-differences-formal-ledger",
+      "command": "tests/e2e-diff/collect/build_ledger.py with explicit evidence-bound user approvals for OPS-14 and OPS-27; 18 matrix roots, 17 contiguous Git-verified impact maps; --allow-repo-write",
+      "result": "User explicitly approved the Go-specific behavior for OPS-14 and OPS-27. Each approval is bound to the current documented difference artifact fingerprint and a hashed record of the user message. Formal ledger remains 32 DUAL_SIDE_VERIFIED + 2 APPROVED_DIFF (OPS-14/27), 0 FAIL/BLOCKED/NOT_RUN/unresolved, strict rc=0; the differences are not misreported as Bash/Go equivalence. The Go implementation is unchanged. Overall Docker candidate remains NO_GO for independent non-OPS qualification gaps; release remains unauthorized.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "tests/e2e-diff/ledger.json",
+        "tests/e2e-diff/matrix.json",
+        "docs/go-evolution/hardening/acceptance.json",
+        "evidence/owner-ops-difference-approval-20261129.json",
+        "evidence/owner-ops-difference-approvals-20261129.json",
+        "evidence/formal-ledger-approved-differences-74765d7a.command.json",
+        "evidence/formal-ledger-approved-differences-74765d7a.log",
+        "evidence/formal-ledger-approved-differences-74765d7a.rc"
+      ],
+      "scope": "B4/D3/D4"
+    },
+    {
+      "id": "E099",
+      "kind": "cc30e083-owner-approved-ledger-pr-checks",
+      "command": "gh pr view 182 --json headRefOid,isDraft,url,title; gh pr checks 182 --json name,state,link,workflow,startedAt,completedAt",
+      "result": "Draft PR #182 head cc30e083ec0ba39406d9b3fc872419724366b98a: 31 SUCCESS, 2 SKIPPED, 0 IN_PROGRESS, 0 FAILURE. Skipped checks: Test Install/release-candidate-gate, Go CLI catalog/generate-review-artifact. All executable checks passed after the formal OPS-14/27 approval and ledger refresh. This does not satisfy unrelated Docker candidate qualification or authorize release.",
+      "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "artifacts": [
+        "evidence/final-pr-head-cc30e083.json",
+        "evidence/final-pr-checks-cc30e083.json",
+        "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+      ],
+      "scope": "D4 remote qualification"
+    }
+  ],
+  "latestTemporaryPtyBinary": {
+    "target": "linux/arm64",
+    "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+    "note": "candidate 74765d7a; OPS-30 Go native menu selected/persisted English after reopen; fixed v3.3.6 Bash menu independently verified in the same run (E093)"
+  },
+  "latestTemporaryLinuxBuild": {
+    "target": "linux/arm64",
+    "sha256": "0b2da726f05102ec3d3293c481a1f6363a6d32c46a9820e1740b9d1995aec1af",
+    "note": "candidate 74765d7a; independent Go binary used in OPS-30 menu test"
+  },
+  "docsEvidenceCommit": "OPS approval/ledger source committed as cc30e083; this follow-up records its passing PR checks"
+}

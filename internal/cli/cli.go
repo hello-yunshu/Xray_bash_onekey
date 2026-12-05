@@ -2,7 +2,6 @@
 package cli
 
 import (
-	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
@@ -36,9 +35,10 @@ type Options struct {
 }
 
 type config struct {
-	root string
-	lang string
-	json bool
+	root         string
+	lang         string
+	json         bool
+	langExplicit bool
 }
 
 // Run returns a stable Phase 01 exit code.
@@ -50,8 +50,10 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		opts.Err = os.Stderr
 	}
 	cfg := config{root: "/", lang: "zh"}
+	langExplicit := false
 	var cmd string
 	var rest []string
+	helpRequested, versionRequested := false, false
 	for i := 0; i < len(args); i++ {
 		switch args[i] {
 		case "--root":
@@ -66,20 +68,41 @@ func Run(ctx context.Context, args []string, opts Options) int {
 			}
 			i++
 			cfg.lang = args[i]
+			langExplicit = true
 		case "--json":
 			cfg.json = true
 		case "--help", "-h":
-			announceFallback(opts, cfg.lang)
-			printHelp(opts, cfg.lang)
-			return 0
+			helpRequested = true
 		case "--version":
-			announceFallback(opts, cfg.lang)
-			fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), Version)
-			return 0
+			versionRequested = true
 		default:
 			cmd, rest = args[i], args[i+1:]
 			i = len(args)
 		}
+	}
+	cfg.langExplicit = langExplicit
+	if !langExplicit {
+		if paths, err := host.NewPaths(cfg.root); err == nil {
+			cfg.lang = readLanguagePreference(paths)
+		}
+	}
+	if helpRequested {
+		lang := cfg.lang
+		if !i18n.Supported(lang) {
+			lang = "en"
+		}
+		announceFallback(opts, lang)
+		printHelp(opts, lang)
+		return 0
+	}
+	if versionRequested {
+		lang := cfg.lang
+		if !i18n.Supported(lang) {
+			lang = "en"
+		}
+		announceFallback(opts, lang)
+		fmt.Fprintf(opts.Out, i18n.T(lang, "version"), Version)
+		return 0
 	}
 	if !i18n.Supported(cfg.lang) {
 		return usage(opts, "en", "help")
@@ -88,11 +111,16 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		fmt.Fprint(opts.Err, notice)
 	}
 	if cmd == "" {
-		if opts.TTY {
+		if opts.TTY && !cfg.json {
 			return menu(ctx, opts, cfg)
 		}
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "no_tty"))
-		printHelp(opts, cfg.lang)
+		// JSON is an explicit machine-output request. With no command there is
+		// no JSON report to produce, so reject it on stderr without leaking a
+		// human menu/help page to stdout or waiting for terminal input.
+		if !cfg.json {
+			printHelp(opts, cfg.lang)
+		}
 		return 2
 	}
 	// Subcommand help must never fall through to command execution; without
@@ -172,6 +200,8 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		return 0
 	case "config":
 		return configCommand(opts, cfg, a, args)
+	case "language":
+		return languageCommand(opts, cfg, paths, args)
 	case "change":
 		return changeCommand(ctx, opts, cfg, a, args)
 	case "xray":
@@ -327,30 +357,6 @@ func changeRecover(ctx context.Context, opts Options, cfg config, a *app.App, ar
 	return 0
 }
 
-func menu(ctx context.Context, opts Options, cfg config) int {
-	sc := bufio.NewScanner(opts.In)
-	for {
-		fmt.Fprint(opts.Out, "\n1) status  2) show  3) config inspect  4) help  0) exit\n> ")
-		if !sc.Scan() {
-			return 0
-		}
-		switch strings.TrimSpace(sc.Text()) {
-		case "0", "q", "quit", "exit":
-			return 0
-		case "1":
-			_ = dispatch(ctx, opts, cfg, "status", nil)
-		case "2":
-			_ = dispatch(ctx, opts, cfg, "show", nil)
-		case "3":
-			_ = dispatch(ctx, opts, cfg, "config", []string{"inspect"})
-		case "4":
-			printHelp(opts, cfg.lang)
-		default:
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "usage"))
-		}
-	}
-}
-
 func printAlerts(out io.Writer, alerts []schedule.Alert) {
 	for _, a := range alerts {
 		fmt.Fprintf(out, "alert: job=%s result=%s at=%s %s\n", a.Job, a.Result, a.At, a.Detail)
@@ -432,7 +438,11 @@ func fail(opts Options, cfg config, err error) int {
 		}
 		return store.ExitCode(err)
 	case errors.As(err, new(*change.UsageError)):
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		// A malformed command is read by a person fixing their own invocation,
+		// so the prose follows their language while the exit code and the
+		// stderr stream stay exactly as before. Messages the parity suite pins
+		// are not mapped and pass through unchanged (see usage_i18n.go).
+		fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, err.Error())+"\n")
 		return 2
 	case errors.As(err, new(*change.ConflictError)):
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
@@ -457,7 +467,7 @@ func fail(opts Options, cfg config, err error) int {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
 		return 7
 	default:
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "operation_failed", err.Error()))
 		return 1
 	}
 }
@@ -474,7 +484,18 @@ func usage(opts Options, lang, key string) int {
 // printHelp renders the help text with the same version string that
 // `idleleo version` prints, so the help header cannot drift from the binary.
 func printHelp(opts Options, lang string) {
-	fmt.Fprint(opts.Out, i18n.T(lang, "help", Version))
+	help := i18n.T(lang, "help", Version)
+	if !opts.TTY {
+		fmt.Fprint(opts.Out, help)
+		return
+	}
+	for _, line := range strings.Split(strings.TrimSuffix(help, "\n"), "\n") {
+		if line == "" {
+			fmt.Fprintln(opts.Out)
+			continue
+		}
+		writeWrapped(opts.Out, line, terminalColumns(opts))
+	}
 }
 
 // announceFallback tells the operator that the requested language has no Go

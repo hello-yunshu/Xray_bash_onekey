@@ -1,0 +1,13 @@
+== relay5 relay failure A (backend process down, DNS still resolves) ==
+PASS nginx still active
+PASS 9443 still accepts connections
+PROBE tag=relay-upstream-down socks=1093 expect=fail got=fail bytes=0
+PASS real client is rejected while the backend listener is down
+doctor-shallow-rc=0 doctor-clientprobe-rc=1
+shallow healthy=True summary={'ok': 7, 'warn': 2, 'fail': 0, 'skip': 1, 'unknown': 0} evidence=FILE_AND_SERVICE
+  relay-config=ok evidence=ok detail=listen 0.0.0.0:9443
+  nginx=ok evidence=ok detail=
+  services=ok evidence=ok detail=
+PASS shallow doctor stays healthy while the deep probe catches the dead upstream
+PASS home still shows nginx active while forwarding is dead
+== relay upstream-down pass=5 fail=0 shallow=0 clientprobe=1 ==

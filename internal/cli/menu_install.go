@@ -1,0 +1,570 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net"
+	"os"
+	"strconv"
+	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
+)
+
+// The first-run menu owns only the interaction: every write still goes through
+// `xray install`, which keeps the preflight, lock, transaction, service and
+// rollback contract of the CLI. This file resolves the trusted runtime source,
+// collects the two parameters a fresh node actually needs, shows the impact and
+// renders the real result.
+
+type menuInstallChoice struct {
+	mode      string // xraycfg mode: reality or tls
+	transport string // xraycfg transport
+	label     string // i18n key of the human option label
+	needs     bool   // whether a real certificate domain is required
+	// camouflage marks Reality: the value is the SNI the node imitates, not a
+	// domain the operator owns, so it gets a safe default and different copy.
+	camouflage bool
+}
+
+var (
+	menuInstallReality = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
+	menuInstallTLSX    = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
+)
+
+// menuInstallDefaultCamouflage is a well-known TLS site used as the Reality SNI
+// when the operator does not name one. It is a display identity, not a secret.
+const menuInstallDefaultCamouflage = "www.microsoft.com"
+
+// menuInstallCheck is one preflight fact. Unknown is a distinct outcome: a
+// check that could not run must not be rendered as passing.
+type menuInstallCheck struct {
+	labelKey string
+	ok       bool
+	unknown  bool
+	detail   string
+}
+
+func menuInstallCheckTone(c menuInstallCheck) menuTone {
+	switch {
+	case c.unknown:
+		return menuToneWarning
+	case c.ok:
+		return menuToneHealthy
+	default:
+		return menuToneError
+	}
+}
+
+// menuInstallPreflight runs bounded, read-only environment checks. It never
+// installs anything and never touches a service.
+func menuInstallPreflight(cfg config, port int) []menuInstallCheck {
+	checks := make([]menuInstallCheck, 0, 4)
+
+	writable := false
+	unknown := true
+	if paths, err := host.NewPaths(cfg.root); err == nil {
+		// Probe the root itself: creating the managed directory here would be
+		// mistaken for an existing legacy installation by the discovery pass.
+		if f, createErr := os.CreateTemp(paths.Root, ".idleleo-preflight-*"); createErr == nil {
+			writable = true
+			unknown = false
+			name := f.Name()
+			_ = f.Close()
+			_ = os.Remove(name)
+		}
+	}
+	checks = append(checks, menuInstallCheck{labelKey: "menu.install.check.write", ok: writable, unknown: unknown && !writable && cfg.root != "/"})
+
+	// A service manager or the explicit container-only write mode is required
+	// for the installed unit to be controllable at all.
+	_, systemctlErr := os.Stat("/run/systemd/system")
+	container := host.InContainer() || cfg.root != "/"
+	checks = append(checks, menuInstallCheck{
+		labelKey: "menu.install.check.service",
+		ok:       systemctlErr == nil || container,
+		unknown:  false,
+	})
+
+	// A container root additionally needs the explicit write acknowledgement the
+	// shipped container entrypoint sets; report it before the operator confirms
+	// instead of failing after the transaction started.
+	if host.InContainer() && cfg.root == "/" {
+		acked := os.Getenv("IDLELEO_ALLOW_SYSTEM_WRITES") == "I_ACCEPT_CONTAINER_ONLY"
+		checks = append(checks, menuInstallCheck{labelKey: "menu.install.check.containerWrite", ok: acked})
+	}
+
+	if port > 0 {
+		free := xraycfg.PortAvailable("", port)
+		// A sandbox root never binds a host port, so host occupancy is not a
+		// precondition for it. Reporting it as unknown keeps a dry run from
+		// being blocked by a port this install will not use, without claiming
+		// the port is free when it is not.
+		unknownPort := cfg.root != "/" && !free
+		checks = append(checks, menuInstallCheck{labelKey: "menu.install.check.port", ok: free, unknown: unknownPort})
+	}
+	return checks
+}
+
+// menuInstallBlocked reports whether a failing check prevents installation.
+func menuInstallBlocked(checks []menuInstallCheck) (menuInstallCheck, bool) {
+	for _, c := range checks {
+		if !c.ok && !c.unknown {
+			return c, true
+		}
+	}
+	return menuInstallCheck{}, false
+}
+
+func menuRenderInstallPreflight(opts Options, cfg config, titleKey string, checks []menuInstallCheck, port int) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	rows := make([]menuRow, 0, len(checks))
+	for _, c := range checks {
+		mark := "✓ "
+		switch {
+		case c.unknown:
+			mark = "! "
+		case !c.ok:
+			mark = "× "
+		}
+		label := i18n.T(cfg.lang, c.labelKey)
+		if c.detail != "" {
+			label = fmt.Sprintf(label, c.detail)
+		}
+		rows = append(rows, menuRow{Text: mark + label, Tone: menuInstallCheckTone(c), Wrap: true})
+	}
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, titleKey),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.install.check.heading"),
+		Sections:       []menuSection{{Rows: rows}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// menuInstallResolveArtifact resolves the trusted runtime and prints the source
+// before the install runs, so the operator sees where the bytes came from.
+func menuInstallResolveArtifact(ctx context.Context, opts Options, cfg config) (xrayartifact.Artifact, error) {
+	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.install.artifact.resolving"))
+	art, err := xrayartifact.Resolve(ctx, xrayartifact.Options{Root: cfg.root})
+	if err != nil {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.artifact.failed"))
+		return xrayartifact.Artifact{}, err
+	}
+	fmt.Fprintln(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.artifact.source"),
+		art.Source, art.Version, art.SHA256))
+	return art, nil
+}
+
+func menuInstallRenderFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, err error) {
+	rows := []menuRow{
+		{Text: "× " + i18n.T(cfg.lang, "menu.install.result.fail"), Tone: menuToneError, Card: true, Wrap: true},
+		{Text: sanitizeMenuText(err.Error()), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, "menu.install.result.failNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+	}
+	menuRenderUpdateResult(opts, cfg, titleKey, rows)
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+// menuInstallProxy implements the first-run proxy install: environment check,
+// node type, port (and domain when TLS is chosen), impact preview, default-cancel
+// confirmation, then the real `xray install` transaction and a typed result.
+func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	titleKey := "menu.install.title.proxy"
+	if data := readMenuDailyData(ctx, cfg.root, cfg.lang); data.Installation.State == menuDataKnown && data.Installation.Value {
+		// Re-installing over a managed node keeps the CLI's adopt semantics but
+		// is a different risk; the menu only offers first install.
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.alreadyInstalled"))
+		return
+	}
+
+	// The default is the port a fresh node would bind, so the preflight can
+	// answer the question that most often blocks a first install.
+	checks := menuInstallPreflight(cfg, 443)
+	menuRenderInstallPreflight(opts, cfg, titleKey, checks, 443)
+	if blocked, ok := menuInstallBlocked(checks); ok {
+		fmt.Fprintln(opts.Err, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.blocked"),
+			i18n.T(cfg.lang, blocked.labelKey)))
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.blockedNext"))
+		if blocked.labelKey == "menu.install.check.containerWrite" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.containerWriteHint"))
+		}
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+
+	choice, ok := menuInstallChooseType(ctx, scanner, opts, cfg)
+	if !ok {
+		return
+	}
+	port, ok := menuInstallReadPort(ctx, scanner, opts, cfg)
+	if !ok {
+		return
+	}
+	if !xraycfg.PortAvailable("", port) {
+		fmt.Fprintln(opts.Err, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.portBusy"), port))
+		return
+	}
+	domain := ""
+	if choice.needs {
+		domain, ok = menuInstallReadDomain(ctx, scanner, opts, cfg)
+		if !ok {
+			return
+		}
+	} else if choice.camouflage {
+		domain, ok = menuInstallReadServerName(ctx, scanner, opts, cfg)
+		if !ok {
+			return
+		}
+	}
+
+	menuInstallProxyPreview(opts, cfg, choice, port, domain)
+	// A confirmation page accepts only an explicit "1"; it must not advertise
+	// "? Help"/"L Language", because anything that is not "1" is a No here and
+	// asking for help would silently cancel the install.
+	if !menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
+		Title:   i18n.T(cfg.lang, titleKey),
+		Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.install.confirm"), Tone: menuToneWarning, Card: true, Wrap: true}},
+		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
+		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
+	}) {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	if ctx.Err() != nil {
+		return
+	}
+
+	art, err := menuInstallResolveArtifact(ctx, opts, cfg)
+	if err != nil {
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, err)
+		return
+	}
+
+	args := []string{
+		"--mode", choice.mode,
+		"--transport", choice.transport,
+		"--port", strconv.Itoa(port),
+		"--binary", art.Path,
+	}
+	if domain != "" {
+		args = append(args, "--domain", domain)
+	}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.install.running"))
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
+	if code != 0 {
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(fmt.Sprintf("%s (exit %d)", menuInstallReportError(raw, errRaw), code)))
+		return
+	}
+	var report struct {
+		Mode           string   `json:"mode"`
+		Transport      string   `json:"transport"`
+		TLS            string   `json:"tls"`
+		ConfigPath     string   `json:"configPath"`
+		ConfigSHA256   string   `json:"configSha256"`
+		ServiceActive  string   `json:"serviceActive"`
+		ServiceEnabled string   `json:"serviceEnabled"`
+		NginxManaged   bool     `json:"nginxManaged"`
+		NginxVerified  bool     `json:"nginxVerified"`
+		Warnings       []string `json:"warnings"`
+	}
+	if err := json.Unmarshal(raw, &report); err != nil {
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
+		return
+	}
+
+	// The service state decides the headline: a committed transaction that left
+	// the unit inactive is not a working node and must not be green.
+	healthy := strings.EqualFold(report.ServiceActive, "active")
+	rows := make([]menuRow, 0, 8)
+	if healthy {
+		rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.install.result.ok"), Tone: menuToneHealthy, Card: true, Wrap: true})
+	} else {
+		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.install.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	rows = append(rows,
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.target"), report.Mode, report.Transport, report.TLS), Tone: menuToneMuted, Card: true, Wrap: true},
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.service"), report.ServiceActive, report.ServiceEnabled), Tone: menuToneMuted, Card: true, Wrap: true},
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.config"), sanitizeMenuText(report.ConfigPath), report.ConfigSHA256), Tone: menuToneMuted, Card: true, Wrap: true},
+	)
+	if report.NginxManaged {
+		mark := "!"
+		if report.NginxVerified {
+			mark = "✓"
+		}
+		rows = append(rows, menuRow{Text: fmt.Sprintf("%s %s", mark, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.nginx"), menuLocalizedBool(cfg.lang, report.NginxVerified))), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	for _, w := range report.Warnings {
+		rows = append(rows, menuRow{Text: "! " + sanitizeMenuText(w), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.install.result.next"), Tone: menuToneMuted, Card: true, Wrap: true})
+	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.proxy", rows)
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuInstallProxyPreview(opts Options, cfg config, choice menuInstallChoice, port int, domain string) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	rows := []menuRow{
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.preview.target"), i18n.T(cfg.lang, choice.label)), Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.preview.port"), port), Card: true},
+	}
+	if domain != "" {
+		key := "menu.install.preview.domain"
+		if choice.camouflage {
+			key = "menu.install.preview.serverName"
+		}
+		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, key), sanitizeMenuText(domain)), Card: true})
+	}
+	rows = append(rows,
+		menuRow{Text: i18n.T(cfg.lang, "menu.install.preview.impact"), Tone: menuToneWarning, Card: true, Wrap: true},
+		menuRow{Text: i18n.T(cfg.lang, "menu.install.preview.rollback"), Tone: menuToneMuted, Card: true, Wrap: true},
+	)
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.install.title.proxy"),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.install.preview.heading"),
+		Summary:        rows,
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (menuInstallChoice, bool) {
+	choices := map[string]string{
+		"1": menuInstallReality.label,
+		"2": menuInstallTLSX.label,
+	}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	menuRenderSelection(opts, cfg, caps, i18n.T(cfg.lang, "menu.install.type.heading"),
+		i18n.T(cfg.lang, "menu.install.type.prompt"), []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, menuInstallReality.label)},
+			{Text: "2  " + i18n.T(cfg.lang, menuInstallTLSX.label)},
+		})
+	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
+	if !ok {
+		return menuInstallChoice{}, false
+	}
+	if value == menuInstallTLSX.label {
+		return menuInstallTLSX, true
+	}
+	return menuInstallReality, true
+}
+
+func menuInstallReadPort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (int, bool) {
+	raw, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.portPrompt"), "443")
+	if !ok {
+		return 0, false
+	}
+	port, err := strconv.Atoi(strings.TrimSpace(raw))
+	if err != nil || port < 1 || port > 65535 {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidPort"))
+		return 0, false
+	}
+	return port, true
+}
+
+func menuInstallReadDomain(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	for {
+		domain, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.domainPrompt"), "")
+		if !ok {
+			return "", false
+		}
+		domain = strings.TrimSpace(domain)
+		if domain == "" || strings.ContainsAny(domain, " /\\") || !strings.Contains(domain, ".") {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidDomain"))
+			continue
+		}
+		return domain, true
+	}
+}
+
+// menuInstallReadServerName collects the Reality camouflage SNI. It defaults to
+// a public TLS site so a first install never guesses a value silently.
+func menuInstallReadServerName(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	for {
+		value, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.serverNamePrompt"), menuInstallDefaultCamouflage)
+		if !ok {
+			return "", false
+		}
+		value = strings.TrimSpace(value)
+		if value == "" || strings.ContainsAny(value, " /\\") || !strings.Contains(value, ".") {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidServerName"))
+			continue
+		}
+		return value, true
+	}
+}
+
+// menuInstallRelay implements the first-run relay install. A relay needs no
+// runtime artifact: it is a managed Nginx stream forwarder.
+func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	titleKey := "menu.install.title.relay"
+	if data := readMenuDailyData(ctx, cfg.root, cfg.lang); data.Installation.State == menuDataKnown && data.Installation.Value {
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.alreadyInstalled"))
+		return
+	}
+
+	checks := menuInstallPreflight(cfg, 443)
+	menuRenderInstallPreflight(opts, cfg, titleKey, checks, 443)
+	if blocked, ok := menuInstallBlocked(checks); ok {
+		fmt.Fprintln(opts.Err, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.blocked"),
+			i18n.T(cfg.lang, blocked.labelKey)))
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.blockedNext"))
+		if blocked.labelKey == "menu.install.check.containerWrite" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.containerWriteHint"))
+		}
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+
+	target, ok := menuInstallReadUpstream(ctx, scanner, opts, cfg)
+	if !ok {
+		return
+	}
+	listen, ok := menuInstallReadPort(ctx, scanner, opts, cfg)
+	if !ok {
+		return
+	}
+	if !xraycfg.PortAvailable("", listen) {
+		fmt.Fprintln(opts.Err, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.portBusy"), listen))
+		return
+	}
+
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	renderTerminalMenuPage(opts.Out, caps, menuPage{
+		Title:      i18n.T(cfg.lang, titleKey),
+		Breadcrumb: i18n.T(cfg.lang, "menu.install.preview.heading"),
+		Summary: []menuRow{
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.relay.preview"), listen, sanitizeMenuText(target)), Card: true},
+			{Text: i18n.T(cfg.lang, "menu.install.relay.impact"), Tone: menuToneWarning, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.install.preview.rollback"), Tone: menuToneMuted, Card: true, Wrap: true},
+		},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
+	if !menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
+		Title:   i18n.T(cfg.lang, titleKey),
+		Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.install.relay.confirm"), Tone: menuToneWarning, Card: true, Wrap: true}},
+		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
+		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
+	}) {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	if ctx.Err() != nil {
+		return
+	}
+
+	args := []string{"--role", "relay", "--target", target, "--listen-port", strconv.Itoa(listen)}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
+	if code != 0 {
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(fmt.Sprintf("%s (exit %d)", menuInstallReportError(raw, errRaw), code)))
+		return
+	}
+	var report struct {
+		Listen        string   `json:"listen"`
+		Backend       string   `json:"backend"`
+		NginxManaged  bool     `json:"nginxManaged"`
+		NginxVerified bool     `json:"nginxVerified"`
+		Warnings      []string `json:"warnings"`
+	}
+	if err := json.Unmarshal(raw, &report); err != nil {
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
+		return
+	}
+	rows := []menuRow{
+		{Text: "✓ " + i18n.T(cfg.lang, "menu.install.relay.result.ok"), Tone: menuToneHealthy, Card: true, Wrap: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.relay.result.route"), sanitizeMenuText(report.Listen), sanitizeMenuText(report.Backend)), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: fmt.Sprintf("%s %s", menuInstallMark(report.NginxVerified), fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.nginx"), menuLocalizedBool(cfg.lang, report.NginxVerified))), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, "menu.install.relay.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true},
+	}
+	for _, w := range report.Warnings {
+		rows = append(rows, menuRow{Text: "! " + sanitizeMenuText(w), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.relay", rows)
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+// menuLocalizedBool keeps a boolean readable in the operator's language instead
+// of printing a raw Go %t value.
+func menuLocalizedBool(lang string, value bool) string {
+	if value {
+		return i18n.T(lang, "menu.certStatus.yes")
+	}
+	return i18n.T(lang, "menu.certStatus.no")
+}
+
+func menuInstallMark(ok bool) string {
+	if ok {
+		return "✓"
+	}
+	return "!"
+}
+
+func menuInstallReadUpstream(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	for {
+		raw, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.relay.targetPrompt"), "")
+		if !ok {
+			return "", false
+		}
+		raw = strings.TrimSpace(raw)
+		host, port, err := net.SplitHostPort(raw)
+		if err != nil || strings.TrimSpace(host) == "" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidTarget"))
+			continue
+		}
+		if n, convErr := strconv.Atoi(port); convErr != nil || n < 1 || n > 65535 {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidTarget"))
+			continue
+		}
+		return raw, true
+	}
+}
+
+// menuInstallReportError extracts the localized failure reason from a JSON
+// error report, falling back to the raw stream for a plain-text failure.
+func menuInstallReportError(raw, errRaw []byte) string {
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) > 0 {
+		var payload struct {
+			Error string `json:"error"`
+		}
+		if err := json.Unmarshal(trimmed, &payload); err == nil && strings.TrimSpace(payload.Error) != "" {
+			return sanitizeMenuText(payload.Error)
+		}
+	}
+	if reason := strings.TrimSpace(string(errRaw)); reason != "" {
+		return sanitizeMenuText(reason)
+	}
+	if len(trimmed) > 0 {
+		return sanitizeMenuText(string(trimmed))
+	}
+	return ""
+}
+
+// menuDispatchJSONErr is menuDispatchJSON plus the captured stderr, so a failure
+// page can name the real reason instead of only the exit code.
+func menuDispatchJSONErr(ctx context.Context, opts Options, cfg config, cmd string, args []string) (int, []byte, []byte) {
+	var stdout, stderr bytes.Buffer
+	privateOpts := opts
+	privateOpts.Out, privateOpts.Err = &stdout, &stderr
+	jsonCfg := cfg
+	jsonCfg.json = true
+	code := dispatch(ctx, privateOpts, jsonCfg, cmd, args)
+	return code, stdout.Bytes(), stderr.Bytes()
+}

@@ -1,0 +1,58 @@
+{
+  "runId": "go-menu-final-ops08-3dab229a-20261128",
+  "scope": [
+    "OPS-08"
+  ],
+  "headCommit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+  "imageId": "sha256:64542b4d1c603bd0494ec5cce04d715c7871e49f57157492b1dbede2b158ab38",
+  "build": {
+    "xraySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+    "idleleoSha256": "122f4f72752abf886ffcae8a02a201e51a2b0eb88adc6b64b7052802c4cd83bd"
+  },
+  "status": "BLOCKED_HARNESS",
+  "productVerdict": null,
+  "observed": "The Bash-side installer in the isolated OPS-08 container failed public-IP detection and rolled back. The PTY driver then remained at the menu prompt without reaching a completed install; no OPS-08 SNI probe ran and the Go side did not run. The runner was stopped and its temporary container/network cleaned up. This is not a product pass/fail; current ledger status remains BLOCKED.",
+  "cause": "Public-IP detection failure observed; underlying network/provider cause was not established.",
+  "transcriptNormalization": [
+    {
+      "path": "OPS-08/bash/install.log",
+      "beforeSha256": "591c4dd52066c28d29a0e037dc39925acee1526f0fb504362f2962839177d2b6",
+      "afterSha256": "f14498adee441add8cac9a45ead80b1f8c3401689a630335178c68552eebbc6b",
+      "operation": "normalize line endings and remove terminal trailing padding only"
+    },
+    {
+      "path": "OPS-08/bash/expect.log",
+      "beforeSha256": "8060f0f373ca33cfb41a60c106286e5654d11f76d6713fb68e6be2386cf4b77d",
+      "afterSha256": "bafef8c65269dbde634167b040656f8b40d81e723ca1459a5eb724513753d8b3",
+      "operation": "normalize line endings and remove terminal trailing padding only"
+    },
+    {
+      "path": "OPS-08/bash/capture.log",
+      "beforeSha256": "d4c4e95485eb00027af98fe12a738b4e0164a77d9acfe58aa8913f422a9da08e",
+      "afterSha256": "d4c4e95485eb00027af98fe12a738b4e0164a77d9acfe58aa8913f422a9da08e",
+      "operation": "normalize line endings and remove terminal trailing padding only"
+    }
+  ],
+  "files": [
+    {
+      "path": "run.log",
+      "sha256": "95d998005fe566610557d7c94c836a108fb6d52ff1aa1d84884bcafe6ea7958e",
+      "bytes": 1037
+    },
+    {
+      "path": "OPS-08/bash/install.log",
+      "sha256": "f14498adee441add8cac9a45ead80b1f8c3401689a630335178c68552eebbc6b",
+      "bytes": 2877
+    },
+    {
+      "path": "OPS-08/bash/expect.log",
+      "sha256": "bafef8c65269dbde634167b040656f8b40d81e723ca1459a5eb724513753d8b3",
+      "bytes": 2991
+    },
+    {
+      "path": "OPS-08/bash/capture.log",
+      "sha256": "d4c4e95485eb00027af98fe12a738b4e0164a77d9acfe58aa8913f422a9da08e",
+      "bytes": 254
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+== round4 inside container ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+systemd=running
+PASS installed nginx nginx version: nginx/1.24.0 (Ubuntu)
+PASS nginx active
+PASS base node install
+PASS relay zh shows real active nginx
+PASS relay en shows real active nginx
+PASS relay zh reports port as unknown (relay branch)
+PASS relay en marks local xray/users not applicable
+== summary ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+pass=7 fail=0

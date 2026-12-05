@@ -1,0 +1,77 @@
+{
+  "candidateCommit": "8e34dbe8",
+  "platform": "Linux/arm64 disposable container",
+  "columns": 80,
+  "term": "dumb",
+  "noColor": true,
+  "input": [
+    "2",
+    "3",
+    "primary@example.invalid",
+    "",
+    "0",
+    "0",
+    "0"
+  ],
+  "locales": 6,
+  "allProcessRc0": true,
+  "allRiskAndDefaultNoLocalized": true,
+  "allConfigsUnchanged": true,
+  "noMutationJournalCreated": true,
+  "runs": [
+    {
+      "lang": "zh",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-zh.log"
+    },
+    {
+      "lang": "en",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-en.log"
+    },
+    {
+      "lang": "fr",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-fr.log"
+    },
+    {
+      "lang": "fa",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-fa.log"
+    },
+    {
+      "lang": "ru",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-ru.log"
+    },
+    {
+      "lang": "ko",
+      "rc": 0,
+      "localizedRiskTextPresent": true,
+      "localizedDefaultNoPresent": true,
+      "configUnchanged": true,
+      "transactionJournalCreated": false,
+      "transcript": "evidence/menu-user-remove-cancel-ko.log"
+    }
+  ]
+}

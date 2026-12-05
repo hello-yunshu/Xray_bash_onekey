@@ -1,0 +1,92 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: active        │ Reality + raw  ·  Public entry port: 443  [0m
+[48;5;238;37m  Nginx: Not applicable │ Users: 3  ·  Certificate: not applicable  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+[36m5[0m  Edit transport and domain…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[48;5;238;97m  Enter the new public port (1–65535). Enter 0 to cancel.  [0m
+
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  › [0m8443
+[2J[H[1;36mNodes and sharing / Change public entry port[0m
+
+[48;5;238;97m  Node: raw                                                               [0m
+[48;5;238;37m  Current port: 443                                                       [0m
+[48;5;238;97m  New port: 8443                                                          [0m
+[48;5;58;93m  Clients must update the connection port.                                [0m
+[48;5;238;37m  This moves the direct Xray listener; there is no separate Nginx front.  [0m
+[48;5;238;37m  Checks for port conflicts and applicable config before the change.      [0m
+[48;5;238;37m  Validation and failure recovery run through the existing transaction.   [0m
+[48;5;238;37m  Connection links are hidden; press S to show them in this terminal.     [0m
+
+[2m──────────────────────────────────────────────────────────────────────[0m
+[36mS[0m  Show old/new connection links
+[36m1[0m  Confirm change
+[2m0  Cancel (default)[0m
+[48;5;236;1;97m  Confirm › [0ms
+This install has no public address recorded, so a dialable link needs one. It is
+used for this screen only and is never saved.
+[48;5;236;1;97m  Public address for these links (0 to cancel) › [0m203.0.113.10
+[2J[H[1;36mNodes and sharing / Change public entry port[0m
+
+[48;5;58;93m  Connection links (sensitive)                                                  [0m
+[48;5;238;37m  Connection links are hidden; press S to show them in this terminal.           [0m
+[48;5;238;37m  User: me@hey.run                                                              [0m
+[48;5;238;97m  Before:                                                                       [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:443?encryption=non  [0m
+[48;5;238;97m  e&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk  [0m
+[48;5;238;97m  =QlZpQVtt67vCeYbjSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-r  [0m
+[48;5;238;97m  eality                                                                        [0m
+[48;5;238;97m  After:                                                                        [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:8443?encryption=no  [0m
+[48;5;238;97m  ne&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pb  [0m
+[48;5;238;97m  k=QlZpQVtt67vCeYbjSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-  [0m
+[48;5;238;97m  reality                                                                       [0m
+[48;5;238;37m  User: visual-user                                                             [0m
+[48;5;238;97m  Before:                                                                       [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:443?encryption=non  [0m
+[48;5;238;97m  e&flow=&security=reality&sni=www.microsoft.com&fp=chrome&pbk=REDACTED  [0m
+[48;5;238;97m  jSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-reality            [0m
+[48;5;238;97m  After:                                                                        [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:8443?encryption=no  [0m
+[48;5;238;97m  ne&flow=&security=reality&sni=www.microsoft.com&fp=chrome&pbk=REDACTED  [0m
+[48;5;238;97m  bjSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-reality           [0m
+[48;5;238;37m  User: r3probe                                                                 [0m
+[48;5;238;97m  Before:                                                                       [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:443?encryption=non  [0m
+[48;5;238;97m  e&flow=&security=reality&sni=www.microsoft.com&fp=chrome&pbk=REDACTED  [0m
+[48;5;238;97m  jSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-reality            [0m
+[48;5;238;97m  After:                                                                        [0m
+[48;5;238;97m  vless://00000000-0000-4000-8000-000000000000@203.0.113.10:8443?encryption=no  [0m
+[48;5;238;97m  ne&flow=&security=reality&sni=www.microsoft.com&fp=chrome&pbk=REDACTED  [0m
+[48;5;238;97m  bjSRb-cQtwLABR3U6uIEakACsyeBk&sid=REDACTED&type=raw#idleleo-reality           [0m
+
+[48;5;235;37m  0  Return to node management  [0m
+
+[48;5;236;1;97m  Choose an action  [0m
+
+[2J[H

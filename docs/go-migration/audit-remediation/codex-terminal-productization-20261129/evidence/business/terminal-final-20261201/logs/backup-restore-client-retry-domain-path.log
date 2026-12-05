@@ -1,0 +1,25 @@
+PASS clean Reality install active and config-valid
+PASS backup verified, exact config restored, fixture removed, Xray active
+--- client log ---
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/30 20:04:44.593141 [Info] infra/conf/serial: Reading config: &{Name:/tmp/retry-client.json Format:json}
+2026/11/30 20:04:44.593329 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:04:44.798337 from tcp:127.0.0.1:40070 accepted tcp:198.18.0.159:80
+2026/11/30 20:04:58.806419 from tcp:127.0.0.1:54214 accepted tcp:198.18.0.159:80
+2026/11/30 20:05:12.813218 from tcp:127.0.0.1:60690 accepted tcp:198.18.0.159:80
+2026/11/30 20:05:26.822570 from tcp:127.0.0.1:49980 accepted tcp:198.18.0.159:80
+2026/11/30 20:05:40.828113 from tcp:127.0.0.1:48984 accepted tcp:198.18.0.159:80
+--- curl error ---
+curl: (28) Operation timed out after 12003 milliseconds with 0 bytes received
+--- server error ---
+2026/11/30 20:04:44.051015 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:04:44.512507 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:04:44.556704 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:04:50.156690 [Warning] [3707352984] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 1m19s
+2026/11/30 20:04:59.140351 [Warning] [428859689] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 1m26s
+2026/11/30 20:05:13.187273 [Warning] [2188681491] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 1m0s
+2026/11/30 20:05:27.183397 [Warning] [3201609236] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 1m21s
+2026/11/30 20:05:41.263285 [Warning] [3704597640] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 30s
+FAIL real Reality client request to example.com did not return Example Domain
+host: focused restore-client retry rc=1

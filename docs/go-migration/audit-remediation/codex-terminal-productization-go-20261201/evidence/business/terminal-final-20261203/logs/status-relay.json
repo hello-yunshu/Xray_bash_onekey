@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "relay",
+  "tls": "None",
+  "transport": "None",
+  "config": {
+    "path": "",
+    "sha256": "",
+    "matchesMetadata": false
+  },
+  "service": {
+    "xray": "inactive",
+    "nginx": "active",
+    "enabled": "disabled-or-unknown",
+    "source": "systemctl",
+    "sandbox": false
+  },
+  "drift": [],
+  "warnings": [
+    "metadata-has-no-runtime-sha"
+  ]
+}

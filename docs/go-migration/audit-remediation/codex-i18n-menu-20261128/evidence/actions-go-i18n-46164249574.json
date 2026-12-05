@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "workflow": "Go CLI catalog",
+  "runId": 46164249574,
+  "runUrl": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46164249574",
+  "headSha": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+  "verify": "success",
+  "generateReviewArtifact": "success",
+  "artifact": {
+    "name": "go-i18n-review-candidate",
+    "id": 15271256850,
+    "sizeBytes": 83314,
+    "archiveSha256": "2457699770706bc8e142c7884c81bd8f5fe4890e72334e5285cf7d818b318952",
+    "catalogSha256": "b8cf3d72f596d752fb9366da20557cb0beed7ddae61ab2eb1c87c01a36586473",
+    "catalogBytes": 108953,
+    "messages": 143,
+    "expiresAt": "2027-02-26T16:16:20Z"
+  },
+  "retranslatedFieldsComparedTo": "99d43de6 internal/i18n/catalog.json",
+  "retranslatedFieldCounts": {
+    "zh": 82,
+    "fr": 89,
+    "fa": 108,
+    "ru": 99,
+    "ko": 87
+  },
+  "addedKeysFromBaseline": {
+    "menu.action.uninstall": {
+      "source": "Uninstall managed Xray (keep configuration)…",
+      "translations": {
+        "en": "Uninstall managed Xray (keep configuration)…",
+        "zh": "卸载受管的 Xray（保留配置）…",
+        "fr": "Désinstaller Xray géré (conserver la configuration)…",
+        "fa": "غیرفعال کردن مدیریت شدهٔ Xray (با حفظ تنظیمات)…",
+        "ru": "Удалить управляемый Xray (сохранить конфигурацию)…",
+        "ko": "관리되는 Xray 제거(구성 유지)…"
+      }
+    },
+    "menu.confirm.uninstall": {
+      "source": "Continue? This removes managed Xray/Nginx services and binaries; Xray configuration and managed Nginx fragments are kept.",
+      "translations": {
+        "en": "Continue? This removes managed Xray/Nginx services and binaries; Xray configuration and managed Nginx fragments are kept.",
+        "zh": "继续吗？这将移除受管理的 Xray/Nginx 服务及二进制文件；Xray 配置和受管理的 Nginx 片段将保留。",
+        "fr": "Continuer ? Cela supprime les services et les fichiers binaires gérés par Xray/Nginx ; la configuration de Xray et les fragments gérés de Nginx sont conservés.",
+        "fa": "ادامه دهید؟ این عملیات خدمات و فایل‌های اجراپذیر مدیریت‌شده Xray/Nginx را حذف می‌کند؛ تنظیمات Xray و قطعات مدیریت‌شده Nginx نگهداری می‌شوند.",
+        "ru": "Продолжить? Это удалит управляемые сервисы и исполняемые файлы Xray/Nginx; конфигурация Xray и управляемые фрагменты Nginx будут сохранены.",
+        "ko": "계속하시겠습니까? 이 작업은 관리되는 Xray/Nginx 서비스와 바이너리를 제거하며, Xray 구성과 관리되는 Nginx 조각은 유지됩니다."
+      }
+    },
+    "menu.uninstall.impactSandbox": {
+      "source": "This removes managed Xray/Nginx files inside this sandbox. Configuration and managed Nginx fragments are kept; system services are untouched.",
+      "translations": {
+        "en": "This removes managed Xray/Nginx files inside this sandbox. Configuration and managed Nginx fragments are kept; system services are untouched.",
+        "zh": "这将移除该沙盒内的受管理 Xray/Nginx 文件。配置和受管理的 Nginx 片段将保留；系统服务不受影响。",
+        "fr": "Cela supprime les fichiers gérés Xray/Nginx à l’intérieur de ce bac à sable. La configuration et les fragments gérés Nginx sont conservés ; les services système ne sont pas affectés.",
+        "fa": "این کار فایل‌های مدیریت‌شده Xray/Nginx را درون این سندبوک حذف می‌کند. تنظیمات و قطعات مدیریت‌شده Nginx نگهداری می‌شوند؛ خدمات سیستم دست‌نخورده می‌مانند.",
+        "ru": "Это удаляет управляемые файлы Xray/Nginx внутри данной песочницы. Конфигурация и управляемые фрагменты Nginx сохраняются; системные службы не затрагиваются.",
+        "ko": "이 작업은 이 샌드박스 내의 관리되는 Xray/Nginx 파일을 제거합니다. 구성 및 관리되는 Nginx 조각은 유지되며, 시스템 서비스는 변경되지 않습니다."
+      }
+    },
+    "menu.uninstall.impactSystem": {
+      "source": "The existing uninstall command stops managed services and removes managed binaries and service metadata. Configuration and managed Nginx fragments are kept.",
+      "translations": {
+        "en": "The existing uninstall command stops managed services and removes managed binaries and service metadata. Configuration and managed Nginx fragments are kept.",
+        "zh": "现有的卸载命令会停止托管服务，并删除托管二进制文件和服务元数据。配置和托管的Nginx片段将保留。",
+        "fr": "La commande de désinstallation existante arrête les services gérés et supprime les fichiers binaires gérés ainsi que les métadonnées du service. La configuration et les fragments Nginx gérés sont conservés.",
+        "fa": "دستور حذف نصب موجود، خدمات مدیریت‌شده را متوقف می‌کند و فایل‌های باینری مدیریت‌شده و داده‌های مدیریتی خدمت را حذف می‌کند. تنظیمات و قطعات Nginx مدیریت‌شده حفظ می‌شوند.",
+        "ru": "Существующая команда деинсталляции останавливает управляемые службы и удаляет управляемые исполняемые файлы и метаданные служб. Конфигурация и управляемые фрагменты Nginx сохраняются.",
+        "ko": "기존 제거 명령은 관리되는 서비스를 중지하고 관리되는 바이너리 및 서비스 메타데이터를 제거합니다. 구성 및 관리되는 Nginx 조각은 유지됩니다."
+      }
+    },
+    "menu.uninstall.impactUnavailable": {
+      "source": "The installation was found, but its state could not be verified. Uninstall was cancelled.",
+      "translations": {
+        "en": "The installation was found, but its state could not be verified. Uninstall was cancelled.",
+        "zh": "已找到该安装程序，但无法验证其状态。卸载已取消。",
+        "fr": "L’installation a été détectée, mais son état n’a pas pu être vérifié. La désinstallation a été annulée.",
+        "fa": "نصب‌نویسی پیدا شد، اما وضعیت آن قابل بررسی نبود. حذف نصب لغو شد.",
+        "ru": "Установка была найдена, но её состояние не удалось проверить. Деинсталляция отменена.",
+        "ko": "설치가 발견되었지만 상태를 확인할 수 없습니다. 제거 작업이 취소되었습니다."
+      }
+    },
+    "menu.uninstall.notInstalled": {
+      "source": "No managed Xray installation was found; nothing was changed.",
+      "translations": {
+        "en": "No managed Xray installation was found; nothing was changed.",
+        "zh": "未找到受管的 Xray 安装；未进行任何更改。",
+        "fr": "Aucune installation gérée de Xray n’a été trouvée ; rien n’a été modifié.",
+        "fa": "هیچ نصب مدیریت‌شده‌ای از Xray پیدا نشد؛ هیچ چیز تغییر نکرد.",
+        "ru": "Не было найдено управляемой установки Xray; ничего не было изменено.",
+        "ko": "관리되는 Xray 설치가 발견되지 않았습니다. 변경된 사항은 없습니다."
+      }
+    },
+    "xray.uninstall.configPreserved": {
+      "source": "Xray configuration preserved: %t\n",
+      "translations": {
+        "en": "Xray configuration preserved: %t\n",
+        "zh": "Xray 配置已保留：%t\n",
+        "fr": "Configuration Xray conservée : %t\n",
+        "fa": "پیکر‌بندی Xray حفظ شد: %t\n",
+        "ru": "Конфигурация Xray сохранена: %t\n",
+        "ko": "Xray 구성 유지됨: %t\n"
+      }
+    },
+    "xray.uninstall.removed": {
+      "source": "Removed managed paths: %s\n",
+      "translations": {
+        "en": "Removed managed paths: %s\n",
+        "zh": "已删除的管理路径：%s\n",
+        "fr": "Chemins gérés supprimés : %s\n",
+        "fa": "مسیرهای مدیریت‌شده حذف شد: %s\n",
+        "ru": "Удалены управляемые пути: %s\n",
+        "ko": "관리되는 경로를 제거했습니다: %s\n"
+      }
+    }
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 143
+  },
+  "nativeReviewComplete": false,
+  "promotion": "not promoted; candidate-only",
+  "qualityNote": "The Persian menu.action.uninstall candidate uses wording equivalent to “disable” rather than a clearly reviewed uninstall term; retain as unreviewed and do not promote without native review."
+}

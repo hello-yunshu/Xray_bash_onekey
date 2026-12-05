@@ -1,0 +1,4 @@
+{"phase": "A-migration", "pass": 15, "fail": 0,
+ "candidateSha256": "3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7",
+ "legacyScriptSha256": "b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373",
+ "xrayVersion": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)"}

@@ -1,0 +1,2 @@
+PASS: business and PTY evidence contains no personal home paths, proxy share URIs, UUID literals, or private-key assignments. Design reference images are excluded from the evidence scan.
+Files scanned: 184

@@ -1,0 +1,30 @@
+Idleleo · Xray Manager  0.2.0-phase04
+
+  ● Status: Installed
+
+───────────────────────────────────────────────────────────────────────────────────
+  ● Xray: active        │ Reality + raw
+  Nginx: Not applicable │ Users: 1  ·  Certificate: not applicable
+
+───────────────────────────────────────────────────────────────────────────────────
+Migration staged: the manager and the Bash entry coexist (PREPARED).
+Finish or roll back in Maintenance, Migration and repair so only one entry remains.
+
+───────────────────────────────────────────────────────────────────────────────────
+1  Nodes and sharing
+2  Users
+3  Network and security
+4  Certificates
+5  Runtime and diagnostics
+6  Maintenance and updates
+7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+
+
+
+
+
+

@@ -1,0 +1,1 @@
+channel=go manifest=http://127.0.0.1:8099/comp/xray.json installPath=opt/idleleo/bin/idleleo

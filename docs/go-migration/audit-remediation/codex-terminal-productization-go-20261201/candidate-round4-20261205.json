@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "batch": "terminal-round4-20261205",
+  "branch": "work/go-hardening-parity-20261119",
+  "productCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+  "productCommits": [
+    {
+      "sha": "69f997ca4",
+      "subject": "fix(menu): honour ? and L on every page that advertises them",
+      "scope": "detail pages, read-only page loops, add-user input page, users list, migration ladder"
+    },
+    {
+      "sha": "09629fed5",
+      "subject": "fix(i18n): localize argument-validation messages no test pins",
+      "scope": "12 new catalog keys; localizedUsageMessage at the single UsageError print point"
+    },
+    {
+      "sha": "d67c4a30a",
+      "subject": "fix(menu): keep a language chosen on a task page for the session",
+      "scope": "menuSessionLang; task pages no longer fall back to the persisted language"
+    },
+    {
+      "sha": "516489b63",
+      "subject": "fix(menu): keep every page in the language the operator chose",
+      "scope": "page builders take the live config (input, cancel, detail); session language folded into nested loops, cancel notice and pause"
+    }
+  ],
+  "superseded": [
+    {
+      "sha": "d67c4a30a",
+      "reason": "PTY verification of the add-user field showed an English footer under Chinese rows and a cancel notice followed by the caller's old-language repaint.",
+      "binaries": {
+        "idleleo": "9d64800cb39af11cbbb50622ee9b41c30c8818582ff177d6a89eaf2c52620df6",
+        "idleleo-recover": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739"
+      }
+    },
+    {
+      "sha": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+      "reason": "Round-3 candidate taken over at the start of this round; kept as the pre-fix side of every before/after pair.",
+      "binaries": {
+        "idleleo": "5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a",
+        "idleleo-recover": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739"
+      }
+    }
+  ],
+  "binaries": {
+    "idleleo": {
+      "sha256": "3af6995e9b35abf68adb80a9db198891b677afdf64e59ec135bf7f9ec7317c2a",
+      "bytes": 18106932
+    },
+    "idleleo-recover": {
+      "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
+      "bytes": 8535910
+    }
+  },
+  "build": {
+    "reproducible": true,
+    "cleanExtractions": [
+      {"dir": "~/r4-freezeC/src", "archive": "git archive 516489b63", "idleleo": "3af6995e9b35abf68adb80a9db198891b677afdf64e59ec135bf7f9ec7317c2a", "idleleo-recover": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739"},
+      {"dir": "~/r4-freezeD/src", "archive": "git archive 516489b63", "idleleo": "3af6995e9b35abf68adb80a9db198891b677afdf64e59ec135bf7f9ec7317c2a", "idleleo-recover": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739"}
+    ],
+    "image": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+    "imageId": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+    "goVersion": "go1.27.4 linux/amd64",
+    "env": {"CGO_ENABLED": "0", "GOARCH": "amd64"},
+    "command": "go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo ./cmd/idleleo",
+    "commandRecover": "go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo-recover ./cmd/idleleo-recover"
+  },
+  "runtime": {
+    "host": "192.168.3.223 (ubuntu, kernel 7.0.0-44-generic)",
+    "kernel": "7.0.0-44-generic",
+    "containers": {
+      "idleleo-r4f": "page frames + shortcut verification (up to and including port-apply)",
+      "idleleo-r4g": "fresh container for verify-result-keys (443 -> 8443 committed)",
+      "idleleo-r4i": "business port transaction (apply, status, revert)",
+      "rtl-final": "mlterm 3.9.3 under Xvfb for the Persian frames"
+    },
+    "containerImage": "idleleo-r3-base:20261204",
+    "containerImageDigest": "idleleo-r3-base@sha256:70003ed0a18a734ac6732b7fc8a2fa14aa8aabeddf317fd198f9a692338a5c05",
+    "systemWrites": "IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY, disposable containers only"
+  },
+  "ci": {
+    "sha": "516489b63",
+    "runs": [
+      {"workflow": "Privacy Guard", "event": "push", "id": 47487518770, "conclusion": "success"},
+      {"workflow": "Privacy Guard", "event": "pull_request", "id": 47487529462, "conclusion": "success"},
+      {"workflow": "Go CLI catalog", "event": "pull_request", "id": 47487529455, "conclusion": "success"},
+      {"workflow": "Go preview qualification (NOT FOR RELEASE)", "event": "pull_request", "id": 47487529497, "conclusion": "success"},
+      {"workflow": "Go parity stage gate", "event": "pull_request", "id": 47487529486, "conclusion": "success"},
+      {"workflow": "Go real-root change acceptance (container)", "event": "pull_request", "id": 47487529482, "conclusion": "success"},
+      {"workflow": "Go production parity release qualification", "event": "pull_request", "id": 47487529514, "conclusion": "success"},
+      {"workflow": "Test Install", "event": "pull_request", "id": 47487529480, "conclusion": "success"}
+    ]
+  }
+}

@@ -42,10 +42,10 @@ check_not() {
 }
 # Function-body assertions: `declare -f` only sees names inside this shell, so
 # never wrap these in `bash -c`.
-fn_has() { declare -f "$1" 2>/dev/null | grep -qF -- "$2"; }
+fn_has() { declare -f "$1" 2>/dev/null | grep -F -- "$2" >/dev/null; }
 fn_lacks() { ! fn_has "$1" "$2"; }
 fn_count() { declare -f "$1" 2>/dev/null | grep -cE -- "$2"; }
-file_code_has() { grep -v '^[[:space:]]*#' "$1" | grep -qF -- "$2"; }
+file_code_has() { grep -v '^[[:space:]]*#' "$1" | grep -F -- "$2" >/dev/null; }
 
 [[ -f "${INSTALL_SH}" ]] || {
     echo "FATAL: ${INSTALL_SH} not found"
@@ -365,7 +365,7 @@ check "relay function family was found" test -n "${relay_funcs}"
 leaks=0
 while IFS= read -r fn; do
     [[ -n "${fn}" ]] || continue
-    if declare -f "${fn}" | grep -qE 'install_xray_only|install_xray_ws|install_xray_reality|install_xray_ws_tls|UUID_set'; then
+    if declare -f "${fn}" | grep -E 'install_xray_only|install_xray_ws|install_xray_reality|install_xray_ws_tls|UUID_set' >/dev/null; then
         echo "    leak: ${fn}"
         leaks=$((leaks + 1))
     fi

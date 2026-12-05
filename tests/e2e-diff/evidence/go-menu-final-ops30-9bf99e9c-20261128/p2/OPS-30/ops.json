@@ -1,0 +1,83 @@
+{
+  "allowedDiff": "Go persists the same locale through an explicit CLI and supports per-command --lang; its catalogs and TTY menu are less complete than Bash",
+  "bothInstallRc": {
+    "bash": 0,
+    "go": 0
+  },
+  "id": "OPS-30",
+  "language": {
+    "bashAfter": "5d09c6dfe73bbab8d74f1a283f1a35adc392265338d4bf0a6afa5af51d409303  /etc/idleleo/language.conf",
+    "bashBefore": "absent",
+    "bashConfig": "LANG=en_US.UTF-8\nLC_MESSAGES=en_US.UTF-8",
+    "explicitPerCommandOverride": true,
+    "goAfter": "5d09c6dfe73bbab8d74f1a283f1a35adc392265338d4bf0a6afa5af51d409303  /etc/idleleo/language.conf",
+    "goBefore": "absent",
+    "goCommand": "language set en --container",
+    "goConfig": "LANG=en_US.UTF-8\nLC_MESSAGES=en_US.UTF-8"
+  },
+  "opsRc": {
+    "bash": 0,
+    "go": 0
+  },
+  "reasons": [],
+  "run": {
+    "bashScriptSha256": "b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373",
+    "binarySha256": "122f4f72752abf886ffcae8a02a201e51a2b0eb88adc6b64b7052802c4cd83bd",
+    "dependencies": [
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/l4.sh",
+        "sha256": "5998653d99ae1228e3c6135791732ffcdf6944f97c416a73ee5009082ac59327",
+        "source": "tests/e2e-diff/collect/l4.sh"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/client_config.py",
+        "sha256": "f973eea05ed61d8e7de06d14597f58b97c0b650d45a88e0d8179d75fdb9d22ef",
+        "source": "tests/e2e-diff/collect/client_config.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/build_ledger.py",
+        "sha256": "37bf0f8d8c6576951f40780f6539afe899c02252e2ab0b7a43394e829a5ff226",
+        "source": "tests/e2e-diff/collect/build_ledger.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/prepare_ops17a_shell_release.py",
+        "sha256": "310812e6bd78aab2fb55962313c80fbcf976b4580a6fbefcddbb2d1735841238",
+        "source": "tests/e2e-diff/collect/prepare_ops17a_shell_release.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/run_ops17a_go_update.sh",
+        "sha256": "f4d5f4184a018143ed227e8e2b2fdd8ef4d4459816866d5ce6beed94e5a3588a",
+        "source": "tests/e2e-diff/collect/run_ops17a_go_update.sh"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/collect/summarize_ops17a.py",
+        "sha256": "0018aee26294d0153f6fb4274850bd9b2bb8e12aaf5708b2c626fd1538523a2f",
+        "source": "tests/e2e-diff/collect/summarize_ops17a.py"
+      },
+      {
+        "path": "build/dependencies/tests/e2e-diff/drivers/bash_ops.exp",
+        "sha256": "79476b0063d29502af00f8edf9586c506585472dbf6230c7633293c520d45dbc",
+        "source": "tests/e2e-diff/drivers/bash_ops.exp"
+      },
+      {
+        "path": "build/dependencies/tests/go-parity/lib/docker_common.sh",
+        "sha256": "dfa72c1df64346719eee07e4e643ce4f951de1084323800c2b9ee4b72a20f340",
+        "source": "tests/go-parity/lib/docker_common.sh"
+      }
+    ],
+    "driverSha": "b1732d15af454083343da7e019bbd0512dac1c594bda509b4aee5dd6d7cfc477",
+    "finishedAt": "2026-11-28T15:45:17Z",
+    "fixedBy": null,
+    "fixedByKind": null,
+    "image": "sha256:6d37547d592fd704d322132c4c96a0e177ef5e7050df088d82d8f4cf1a7cc50b",
+    "layer": "L0-L4 docker matrix",
+    "manifestPath": "build-manifest.json",
+    "manifestSha256": "a7e71b6547312053d6573e3c1d77b26512f136aac062d0a1e17b400143a9eef8",
+    "platform": "linux/arm64",
+    "productCodeSha": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+    "runId": "go-menu-final-ops30-9bf99e9c-20261128",
+    "startedAt": "2026-11-28T15:43:50Z",
+    "supersedes": null
+  },
+  "verdict": "DIFF"
+}

@@ -1,0 +1,1 @@
+PASS: git diff --cached --check exited 0. Scoped whitespace exceptions preserve literal PTY padding and final screen rows.

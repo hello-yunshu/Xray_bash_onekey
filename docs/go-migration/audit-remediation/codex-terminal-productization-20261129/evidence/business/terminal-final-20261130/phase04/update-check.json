@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "manifestUrl": "http://127.0.0.1:18080/go/manifest.json",
+  "platform": "linux-arm64",
+  "latestVersion": "0.3.0-phase04",
+  "state": "available",
+  "asset": {
+    "name": "idleleo-linux-arm64",
+    "sha256": "657967ecf8b1367072588a597257e44e79c09d297c62ca63368f92282efb3960",
+    "size": 15877199
+  },
+  "verified": true,
+  "detail": "no applied Go release recorded; the channel can install this version"
+}

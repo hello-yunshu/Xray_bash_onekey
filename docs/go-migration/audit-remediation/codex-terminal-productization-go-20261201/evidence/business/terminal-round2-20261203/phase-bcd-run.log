@@ -1,0 +1,88 @@
+host: candidate=/home/<user>/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: recovery=/home/<user>/xray-go-work/build/idleleo-recover sha256=f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449
+host: xray=/home/<user>/xray-go-work/repo/tests/go-parity/.cache/xray-linux-amd64/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+host: systemd=running
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: install a Reality node through the menu ===
+pty: CAPTURED install-proxy bytes=3032
+PASS manager metadata written
+PASS xray active
+PASS listener on 443
+installed SNI: www.microsoft.com
+installed user: <email>
+PASS share report for the installed user
+probe: http=301 bytes=167
+PASS installed user carries traffic
+=== step B1: the add-user page is its own simplified input page ===
+pty: CAPTURED add-user-page-100x30 bytes=1775
+pty: CAPTURED add-user-page-80x24 bytes=1775
+=== step B2: cancel keeps the config byte-identical ===
+pty: CAPTURED add-user-cancel bytes=3475
+PASS cancel left the runtime config untouched
+=== step B3: Ctrl-C at the name prompt writes nothing ===
+pty: CAPTURED add-user-ctrlc bytes=1819
+PASS Ctrl-C left the runtime config untouched
+=== step B4: EOF at the name prompt writes nothing ===
+pty: CAPTURED add-user-eof bytes=2374
+PASS EOF left the runtime config untouched
+=== step B5: add e2e-bob for real ===
+pty: CAPTURED add-user-confirm bytes=4928
+PASS the menu added e2e-bob to the runtime config
+e2e-bob uuid: a8a69b6b…
+PASS share report for the new user
+probe: http=301 bytes=167
+PASS the new user carries traffic
+probe: http=301 bytes=167
+PASS the existing user is unaffected by the new user
+=== step C1: the edit page names the object and the fields ===
+pty: CAPTURED config-edit-page bytes=2020
+pty: CAPTURED config-edit-fields bytes=2575
+=== step C2: default answer cancels the edit ===
+pty: CAPTURED config-edit-cancel bytes=5200
+PASS cancelled edit left the runtime config untouched
+=== step C3: change the camouflage name for real ===
+pty: CAPTURED config-edit-apply bytes=6475
+camouflage name now: staticview.microsoft.com
+PASS the runtime config records the new camouflage name
+PASS xray still active after the edit
+PASS share report with the new name
+probe: http=301 bytes=167
+PASS a client using the new camouflage name carries traffic
+/evid/phase_bcd_inside.sh: line 38: /tmp/old-sni.out: No such file or directory
+probe: http=000 bytes=0
+PASS a client still using the old camouflage name is rejected
+=== step D1: port change prompt and preview ===
+pty: CAPTURED port-page bytes=1691
+pty: CAPTURED port-noop bytes=3458
+=== step D2: move 443 -> 8443 ===
+pty: CAPTURED port-apply bytes=4938
+PASS listener follows the new port
+PASS the old port is closed
+PASS xray still active after the port change
+PASS share report for the new port
+probe: http=301 bytes=167
+PASS a client on the new port carries traffic
+=== step D3: a busy port must fail without changing anything ===
+pty: CAPTURED port-busy-apply bytes=4622
+PASS the failed change kept the runtime config
+PASS the node is still listening on 8443
+PASS xray still active after the failed change
+probe: http=301 bytes=167
+PASS the client still carries traffic after the failed change
+PASS=27 FAIL=0
+host: inside rc=0
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-cancel.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-cancel.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-cancel.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-confirm.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-confirm.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-confirm.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-ctrlc.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-ctrlc.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-ctrlc.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-eof.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-eof.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-eof.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-100x30.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-100x30.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-100x30.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-80x24.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-80x24.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/add-user-page-80x24.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-apply.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-apply.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-apply.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-cancel.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-cancel.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-cancel.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-fields.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-fields.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-fields.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-page.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-page.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/config-edit-page.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/install-proxy.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/install-proxy.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/install-proxy.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-apply.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-apply.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-apply.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-busy-apply.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-busy-apply.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-busy-apply.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-noop.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-noop.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-noop.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-page.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-page.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-bcd/pty/port-page.png

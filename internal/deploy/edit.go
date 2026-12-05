@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -196,6 +197,12 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		PrivateKeyRotated: res.PrivateKeyRotated,
 		BlockPreserved:    res.BlockPreserved, BlockRuleCount: res.BlockRuleCount,
 	}
+	if res.Mode == xraycfg.ModeReality && strings.TrimSpace(spec.Request.Host) == "" {
+		// serverNames is the SNI clients present, not the address they dial. Say
+		// so instead of leaving a link that nobody can connect to.
+		report.Warnings = append(report.Warnings,
+			"share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link")
+	}
 	if spec.Request.ListShortIDs {
 		// Read-only: the runtime config and the front are untouched.
 		report.NoChanges = true
@@ -357,8 +364,10 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		// The rollback is only complete if the old credential still works. Run
 		// the same real-client handshake with the pre-edit link.
 		if point == "reality-handshake" && res.OldShareURI != "" && !spec.NoProbe && !spec.NoRestart {
-			if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI,
-				realityProbeAddress(res)); probeErr != nil {
+			oldAddress, addressErr := realityProbeAddressForLink(res, res.OldShareURI)
+			if addressErr != nil {
+				restoreErr = joinRollbackErr(restoreErr, "old-link endpoint", addressErr)
+			} else if probeErr := verifyRealityHandshake(ctx, spec.Root, res.OldShareURI, oldAddress); probeErr != nil {
 				report.RealityRollbackProbe = "failed: " + probeErr.Error()
 				restoreErr = joinRollbackErr(restoreErr, "old-link handshake probe", probeErr)
 			} else {
@@ -400,6 +409,13 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 			if state := waitActive(ctx); state != "active" {
 				return fail(fmt.Errorf("xray did not become active after the edit (state %s)", state))
 			}
+			// systemd can report "active" in the instant before a listener bind
+			// failure kills the process. Re-check after a short settle window so a
+			// committed edit never claims success for a dead service.
+			time.Sleep(750 * time.Millisecond)
+			if state := waitActive(ctx); state != "active" {
+				return fail(fmt.Errorf("xray exited after the edit (state %s)", state))
+			}
 		}
 	}
 	if frontDir != "" && !spec.NoRestart {
@@ -419,7 +435,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	} else {
 		report.UpstreamUnchanged = true
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		if err := realityProbe(g.ShareURI); err != nil {
 			return failAt("reality-handshake", err)
 		}
@@ -498,6 +514,60 @@ func realityProbeAddress(res xraycfg.EditResult) string {
 	return net.JoinHostPort(host, strconv.Itoa(res.Port))
 }
 
+// realityProbeAddressForLink targets the endpoint encoded in a share URI.
+// During rollback the edit result still describes the proposed endpoint, so
+// realityProbeAddress(res) would incorrectly probe the new port after the old
+// configuration has already been restored.
+func realityProbeAddressForLink(res xraycfg.EditResult, shareURI string) (string, error) {
+	u, err := url.Parse(shareURI)
+	if err != nil || u.Scheme != "vless" || u.Hostname() == "" {
+		return "", fmt.Errorf("invalid Reality rollback link endpoint")
+	}
+	port := u.Port()
+	if port == "" {
+		port = "443"
+	}
+	portNumber, err := strconv.Atoi(port)
+	if err != nil || portNumber < 1 || portNumber > 65535 {
+		return "", fmt.Errorf("invalid Reality rollback link port")
+	}
+	host := "127.0.0.1"
+	if res.Mode == xraycfg.ModeReality {
+		host = res.Listen
+		if host == "" || host == "0.0.0.0" || host == "::" || host == "[::]" {
+			host = "127.0.0.1"
+		}
+	}
+	return net.JoinHostPort(host, strconv.Itoa(portNumber)), nil
+}
+
+// needsRealityProbe covers both credential edits and public entry changes.
+// A successful service reload does not prove that the new listener can serve
+// a client: an occupied Nginx port can leave old workers alive while the
+// reload command itself exits successfully. Probe the generated Reality link
+// through the public endpoint before committing metadata for the new port.
+func needsRealityProbe(res xraycfg.EditResult) bool {
+	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+		return true
+	}
+	publicPortChanged := false
+	for _, field := range res.Changed {
+		if field == "public-port" {
+			publicPortChanged = true
+			break
+		}
+	}
+	if !publicPortChanged {
+		return false
+	}
+	switch res.Mode {
+	case xraycfg.ModeReality, xraycfg.ModeRealityNginx, xraycfg.ModeRealityBalance:
+		return true
+	default:
+		return false
+	}
+}
+
 // editPlan describes an edit without exposing any config bytes or credentials.
 // Every listed validation step is one the apply path really performs.
 func editPlan(configPath string, report EditReport, res xraycfg.EditResult, frontDir, schedulePath string, tlsTouched bool) change.Plan {
@@ -512,7 +582,7 @@ func editPlan(configPath string, report EditReport, res xraycfg.EditResult, fron
 	if schedulePath != "" {
 		scope += " + certificate renewal target"
 	}
-	if res.PrivateKeyRotated || res.RealityCredentialMoved {
+	if needsRealityProbe(res) {
 		steps = append(steps, "vless+reality handshake with the new link")
 	}
 	if tlsTouched {
@@ -579,8 +649,15 @@ func restoreEditState(ctx context.Context, spec EditSpec, config fileState, ngin
 		}
 	}
 	if !spec.NoRestart && runtimeChanged {
+		// A failed candidate can exhaust systemd's start limit, so a plain
+		// restart of the restored unit is rejected with "start request repeated
+		// too quickly". Clear the failed state first, then require the restored
+		// service to actually become active.
+		_ = service(ctx, "reset-failed", "xray")
 		if err := service(ctx, "restart", "xray"); err != nil {
 			restoreErr = joinRollbackErr(restoreErr, "xray restart", err)
+		} else if state := waitActive(ctx); state != "active" {
+			restoreErr = joinRollbackErr(restoreErr, "xray rollback", fmt.Errorf("xray did not become active after rollback (state %s)", state))
 		}
 	}
 	if nginxDir != "" {
@@ -970,6 +1047,19 @@ func updateMetadataAfterEdit(paths host.Paths, res xraycfg.EditResult, config []
 	if res.Mode != xraycfg.ModeTLSDirect && meta.Install != nil {
 		// Keep the snapshot describing the live origin, not the pre-edit one.
 		meta.Install.Target, meta.Install.ServerNames = realityOrigin(config)
+	}
+	// A public-port edit (and, in a direct topology, the inbound move that
+	// accompanies it) changes the client-facing entry. Persist it so the home
+	// page, share links and later edits stop describing the old port.
+	changedPublicPort := false
+	for _, field := range rep.Changed {
+		if field == "public-port" {
+			changedPublicPort = true
+			break
+		}
+	}
+	if changedPublicPort && res.PublicPort > 0 && meta.Install != nil {
+		meta.Install.Port = res.PublicPort
 	}
 	// Persist link-only preferences. An empty pair clears the field instead of
 	// writing a meaningless default.

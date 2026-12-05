@@ -188,7 +188,54 @@ def scan_repository():
 ANSI_LITERAL = re.compile(r"\\033|\\x1[bB]|\\e(?![A-Za-z0-9_])")
 REAL_ESC = re.compile(r"\$'\\033")
 ANSI_TOOL = re.compile(r"\btput\b|_color_enabled\s*=")
-TEST_PREFIXES = (".github/test/", "i18n/tests/")
+# Directories where a literal escape is test tooling, never user-facing output.
+TEST_PREFIXES = (".github/test/", "i18n/tests/", "tests/")
+# Captured install logs from earlier differential runs. They are evidence, not
+# executable output; a scanner that treated them as production paths would
+# either stay red forever or force a blanket .log exclusion.
+HISTORICAL_PREFIXES = ("tests/e2e-diff/evidence/",)
+HISTORICAL_FILES = frozenset({
+    "docs/go-migration/audit-remediation/codex-final-20261126/evidence/xhttp-repeat-path-debug.log",
+})
+# These files are actual interactive PTY transcripts. Their ANSI sequences are
+# the menu's intentional TTY styling captured as evidence, not source code.
+TERMINAL_EVIDENCE_FILES = frozenset(
+    f"docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-{lang}-{columns}.log"
+    for lang in ("zh", "en", "fr", "fa", "ru", "ko")
+    for columns in (40, 80, 120)
+) | frozenset({
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-language.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-persist-reopen.log",
+    "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/menu-temporary-lang.log",
+})
+# Harness scripts that quote the ESC byte while stripping or rendering it.
+CAPTURE_HARNESS_FILES = {
+    "pty_capture.py",
+    "pty_race.py",
+    "pty_render.py",
+    "pty_render_cell_background.py",
+    "png_cell_check.py",
+    "rtl_render.py",
+    # Round-3 renderer: it replays a captured transcript into a PNG and has to
+    # name the ESC byte to strip the next page's trailing clear-screen. Its output
+    # is an image, never a production output path.
+    "build_frames.py",
+}
+
+# Real PTY captures from the current Go menu candidate are first-party evidence.
+TERMINAL_EVIDENCE_PREFIXES = (
+    "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/pty/",
+)
+# The Go terminal renderer is the one intentional production source of ANSI
+# escapes. Its output is guarded by TTY, NO_COLOR and TERM=dumb tests below.
+TERMINAL_RENDERER_FILES = frozenset({"internal/cli/menu_terminal.go"})
+# This captured scanner run contains its own deliberate ANSI counterexamples.
+CAPTURED_TEST_EVIDENCE_FILES = frozenset({
+    "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log",
+})
+# Only these test trees must carry the per-file annotation; broader test
+# fixtures may legitimately contain ESC for parsing without color intent.
+ANNOTATED_PREFIXES = (".github/test/", "i18n/tests/")
 
 
 def tracked_files():
@@ -221,6 +268,65 @@ def ansi_category(rel, line):
     posix = rel.as_posix()
     suffix = pathlib.Path(posix).suffix.lower()
     stripped = line.strip()
+    if posix in HISTORICAL_FILES or posix.startswith(HISTORICAL_PREFIXES):
+        return "historical-evidence"
+    if posix in TERMINAL_EVIDENCE_FILES:
+        return "terminal-evidence"
+    if posix.startswith(TERMINAL_EVIDENCE_PREFIXES):
+        return "terminal-evidence"
+    audit_root = "docs/go-migration/audit-remediation/"
+    old_runs = audit_root + "codex-terminal-productization-20261129/evidence/business/"
+    new_runs = audit_root + "codex-terminal-productization-go-20261201/evidence/"
+    capture_roots = (
+        old_runs + "terminal-final-20261130/",
+        old_runs + "terminal-final-20261201/",
+        new_runs + "business/terminal-final-20261202-confirmed/",
+        new_runs + "business/terminal-final-20261202-homegroup/home-targeted/",
+        new_runs + "business/first-run-ff3851f4/",
+        new_runs + "business/traffic-sample/",
+        new_runs + "business/traffic-result/",
+        new_runs + "business/traffic-rate/",
+        new_runs + "business/speedtest-menu/",
+        new_runs + "business/cert-renew-menu/",
+        new_runs + "business/terminal-final-20261202-confirmation-simple/targeted/",
+        new_runs + "business/terminal-final-20261203/",
+    )
+    if posix.startswith(capture_roots) and posix.endswith((".pty.log", ".screen.log", ".race.log")):
+        return "terminal-evidence"
+    # A raw PTY capture is terminal output by definition: it records the escape
+    # sequences an operator's terminal receives. Every rebuild of the audit
+    # evidence creates a new run directory, so the suffix - not an ever-growing
+    # list of directories - decides. The exemption is limited to capture files
+    # under the audit evidence tree; scripts, Go sources, generated configs and
+    # documentation keep the production-output rule.
+    if (posix.startswith(audit_root) and "/evidence/" in posix
+            and "/invalidated-attempts/" not in posix
+            and posix.endswith((".pty.log", ".screen.log", ".race.log"))):
+        return "terminal-evidence"
+    if posix in {
+        old_runs + "terminal-final-20261130/legacy-round6/bash-install/" + name
+        for name in ("expect.log", "install.log")
+    } or posix == new_runs + "invalidated-attempts/backup-confirmation-regression-pty.txt":
+        return "terminal-evidence"
+    if posix in {
+        old_runs + "terminal-final-20261130/final-e2e/pty_capture.py",
+        old_runs + "terminal-final-20261201/final-e2e/pty_capture.py",
+        old_runs + "terminal-final-20261201/final-e2e/pty_race.py",
+        new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_capture.py",
+        new_runs + "business/terminal-final-20261202-confirmed/final-e2e/pty_race.py",
+        new_runs + "business/terminal-final-20261202-homegroup/home-targeted/pty_capture_fixed.py",
+        new_runs + "business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py",
+    }:
+        return "test-fixture"
+    # Capture and rendering harnesses name the ESC byte on purpose (they strip
+    # or draw it); they are fixtures, not production output. Matching the file
+    # name keeps every copy of the harness classified the same way.
+    if pathlib.Path(posix).name in CAPTURE_HARNESS_FILES:
+        return "test-fixture"
+    if posix in TERMINAL_RENDERER_FILES:
+        return "terminal-renderer"
+    if posix in CAPTURED_TEST_EVIDENCE_FILES:
+        return "test-evidence"
     if posix.startswith(TEST_PREFIXES):
         return "test-fixture"
     if posix == "scripts/rill_xray_agent_manager.sh":
@@ -243,6 +349,8 @@ def ansi_category(rel, line):
             return "tooling"
         return "production-output-risk"
     if suffix == ".py" and ("test" in posix or posix.startswith("i18n/tests/")):
+        return "test-fixture"
+    if suffix == ".go" and posix.endswith("_test.go"):
         return "test-fixture"
     return "production-output-risk"
 
@@ -272,7 +380,7 @@ def scan_ansi_repository():
             if not hit and not actual_esc and not tool:
                 continue
             category = ansi_category(rel, line)
-            if category == "test-fixture" and not annotated:
+            if category == "test-fixture" and rel.as_posix().startswith(ANNOTATED_PREFIXES) and not annotated:
                 annotation_missing.append(f"{rel}:{number}")
             if tool and not hit and not actual_esc and category != "test-fixture":
                 category = "tooling-variable"
@@ -315,6 +423,14 @@ def test_static():
                    if category == "test-fixture")
     canonical = sum(n for (_, category), n in ansi_table.items()
                     if category == "canonical-payload")
+    history = sum(n for (_, category), n in ansi_table.items()
+                  if category == "historical-evidence")
+    terminal_evidence = sum(n for (_, category), n in ansi_table.items()
+                            if category == "terminal-evidence")
+    terminal_renderer = sum(n for (_, category), n in ansi_table.items()
+                            if category == "terminal-renderer")
+    test_evidence = sum(n for (_, category), n in ansi_table.items()
+                        if category == "test-evidence")
     canonical_non_b = sum(
         1 for path, _, _, _ in non_b_sites
         if path.name == "rill_xray_agent_manager.sh"
@@ -330,7 +446,10 @@ def test_static():
           f"types={dict(sorted(type_counts.items()))}")
     print(f"  INFO: ANSI inventory: total={sum(ansi_table.values())}, "
           f"production-risk={risk}, docs={docs}, "
-          f"test-fixtures={fixtures}, canonical={canonical}")
+          f"test-fixtures={fixtures}, terminal-evidence={terminal_evidence}, "
+          f"terminal-renderer={terminal_renderer}, "
+          f"test-evidence={test_evidence}, "
+          f"canonical={canonical}, history={history}")
     print("  INFO: ANSI inventory by file type / category:")
     for (ext, category), count in sorted(ansi_table.items()):
         print(f"    {ext:12s} {category:24s} {count}")
@@ -343,6 +462,22 @@ def test_static():
           "the ANSI scanner flags a Markdown example")
     check(ansi_category(pathlib.Path("install.sh"), 'echo "\\033[31m"') == "production-output-risk",
           "the ANSI scanner flags a plain shell output")
+    check(ansi_category(pathlib.Path("internal/cli/menu_terminal.go"), '"\\x1b["') == "terminal-renderer",
+          "the Go TTY renderer is an explicit ANSI source")
+    check(ansi_category(pathlib.Path("internal/cli/menu_terminal_test.go"), '"\\x1b["') == "test-fixture",
+          "Go terminal renderer assertions are test fixtures")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"), "\\033") == "test-evidence",
+          "captured ANSI scanner run is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
+          "the 2026-12-03 run is first-party terminal evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",
+          "the confirmation checker consumes ESC sequences from captured logs instead of emitting them")
+    check(ansi_category(pathlib.Path("tests/e2e-diff/evidence/run/bash/install.log"), "\x1b[32m") == "historical-evidence",
+          "captured differential logs are history, not production output")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-final-20261126/evidence/xhttp-repeat-path-debug.log"), "\\033") == "historical-evidence",
+          "the indexed XHTTP diagnostic capture is treated as historical evidence")
+    check(ansi_category(pathlib.Path("tests/e2e-diff/collect/normalize.py"), "\\033") == "test-fixture",
+          "test tooling is a fixture regardless of the file name")
 
     # The scanner must be able to fail. A fixture using the pre-fix shape is
     # scanned with the same function; a green result here would mean the gate

@@ -1,0 +1,4 @@
+127.0.0.1 - - [03/Dec/2026 16:04:38] "GET /health HTTP/1.1" 200 -
+172.31.240.11 - - [03/Dec/2026 16:04:49] "GET /.well-known/acme-challenge/en8xIioi_lguSo_FSYyyZYnpqXKXA98HZZ2IFaQ2syw HTTP/1.1" 200 -
+172.31.240.11 - - [03/Dec/2026 16:04:49] "GET /.well-known/acme-challenge/en8xIioi_lguSo_FSYyyZYnpqXKXA98HZZ2IFaQ2syw HTTP/1.1" 200 -
+172.31.240.11 - - [03/Dec/2026 16:04:49] "GET /.well-known/acme-challenge/en8xIioi_lguSo_FSYyyZYnpqXKXA98HZZ2IFaQ2syw HTTP/1.1" 200 -

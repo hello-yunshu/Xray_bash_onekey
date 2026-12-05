@@ -39,3 +39,19 @@ func TestRedactKeepsNginxConfigureArguments(t *testing.T) {
 		t.Fatalf("redaction removed the module marker: %q", out)
 	}
 }
+
+func TestRedactProtectsSecretFieldsWithoutMaskingMainPID(t *testing.T) {
+	in := "MainPID=1234\nActiveState=active\nclient id=secret-id\n\"privateKey\": \"secret-key\"\nshort_id=abcd\n"
+	out := redact(in)
+	if !strings.Contains(out, "MainPID=1234") {
+		t.Fatalf("redaction masked a non-secret MainPID field: %q", out)
+	}
+	for _, secret := range []string{"id=[REDACTED]", "privateKey=[REDACTED]", "short_id=[REDACTED]"} {
+		if !strings.Contains(out, secret) {
+			t.Errorf("redaction did not mask %q: %q", secret, out)
+		}
+	}
+	if strings.Contains(out, "secret-id") || strings.Contains(out, "secret-key") || strings.Contains(out, "abcd") {
+		t.Fatalf("secret value leaked after redaction: %q", out)
+	}
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "internal/i18n/catalog.json only; not all Go human-facing output; machine census, not translation quality or human review",
+  "sourceLanguage": "en",
+  "catalogSha256": "75cb8eb69bee6cb09270c1dd423fe192dac192458021173b9be4582b80719fc2",
+  "messages": 173,
+  "invalidSourceHashes": 0,
+  "localeCoverage": {
+    "en": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    },
+    "fa": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    },
+    "fr": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    },
+    "ko": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    },
+    "ru": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    },
+    "zh": {
+      "entries": 173,
+      "missing": 0,
+      "empty": 0,
+      "sampleMissing": []
+    }
+  },
+  "reviewStatusCounts": {
+    "unreviewed": 173
+  },
+  "providerCalls": 0,
+  "nativeReviewComplete": false
+}

@@ -1,0 +1,30 @@
+probe=after-fault port=1443 socks=1305 expect=ok got=fail
+--- ss ---
+Local
+127.0.0.1:9403
+127.0.0.1:1305
+127.0.0.1:18081
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:1443
+0.0.0.0:80
+--- client log ---
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/30 21:26:57.673011 [Info] infra/conf/serial: Reading config: &{Name:/tmp/client-after-fault.json Format:json}
+2026/11/30 21:26:57.675409 [Warning] core: Xray 26.11.9 started
+2026/11/30 21:26:57.823189 from tcp:127.0.0.1:51306 accepted tcp:example.com:80
+2026/11/30 21:27:01.837366 from tcp:127.0.0.1:51262 accepted tcp:example.com:80
+2026/11/30 21:27:05.846483 from tcp:127.0.0.1:51268 accepted tcp:example.com:80
+2026/11/30 21:27:09.859562 from tcp:127.0.0.1:51272 accepted tcp:example.com:80
+2026/11/30 21:27:13.874123 from tcp:127.0.0.1:39836 accepted tcp:example.com:80
+--- server error ---
+2026/11/30 21:03:12.170401 [Warning] core: Xray 26.11.9 started
+2026/11/30 21:05:11.610487 [Warning] core: Xray 26.11.9 started

@@ -318,8 +318,8 @@ http {{
     # ---- S6: environment gates -----------------------------------------
     no_meta = work / "gate-no-metadata"
     write_text(no_meta / ".idleleo-phase01-sandbox", "I_ACCEPT_DISPOSABLE_SANDBOX\n")
-    r = f.run([f.go, "--root", no_meta, "xray", "tls", "--version", "1.3"])
-    f.check(r.rc == 3 and "缺少 manager metadata" in r.text,
+    r = f.run([f.go, "--lang", "en", "--root", no_meta, "xray", "tls", "--version", "1.3"])
+    f.check(r.rc == 3 and "manager metadata" in r.text,
             "root without metadata exits 3", r.text[:200])
     no_front = work / "gate-no-front"
     write_text(no_front / ".idleleo-phase01-sandbox", "I_ACCEPT_DISPOSABLE_SANDBOX\n")

@@ -1,0 +1,19 @@
+== round3 inside container ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+candidate-version=idleleo 0.2.0-phase04（Go）
+xray=Xray 26.11.9
+systemd=running
+PASS fresh reality install
+--- real failed service for fault home zh/en ---
+PASS fault fixture owns 8443
+PASS xray is failed (real port conflict)
+PASS fault home zh renders recovery advice
+PASS xray recovered after fault fixture
+--- language selector en/zh ---
+PASS language page zh lists native names
+--- ASCII home en 40x24 ---
+PASS ASCII home has no ANSI escapes
+PASS ASCII home has no non-ASCII bytes
+== summary ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+pass=8 fail=0

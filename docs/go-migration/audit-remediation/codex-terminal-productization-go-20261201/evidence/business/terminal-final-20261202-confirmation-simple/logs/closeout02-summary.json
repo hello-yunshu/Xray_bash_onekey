@@ -1,0 +1,8 @@
+{
+  "candidateSha256": "8169579f14f9b049f13ab784b6ff3fa48358dc42697fedb33c9f90c8bf915f35",
+  "candidateVersion": "idleleo 0.2.0-phase04\uff08Go\uff09",
+  "xray": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)",
+  "pass": 86,
+  "fail": 0,
+  "captures": 261
+}

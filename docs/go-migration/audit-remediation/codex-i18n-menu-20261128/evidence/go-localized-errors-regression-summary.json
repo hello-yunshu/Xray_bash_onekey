@@ -1,0 +1,35 @@
+{
+  "runtime": "golang:1.27.4-bookworm; network none; GOTOOLCHAIN=local; GOPROXY=off",
+  "commands": {
+    "test-all": {
+      "rc": 0,
+      "stdoutSha256": "9e90be51c544ca86bfc129b04370bc19919303b389f8dcae98789dc283272f56",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "evidence/go-localized-errors-test-all.log",
+      "rcFile": "evidence/go-localized-errors-test-all.rc"
+    },
+    "vet-all": {
+      "rc": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "evidence/go-localized-errors-vet-all.log",
+      "rcFile": "evidence/go-localized-errors-vet-all.rc"
+    },
+    "race-cli-i18n": {
+      "rc": 0,
+      "stdoutSha256": "8ca0aa8aa29934aa97cb06f040016621de039936eed9eb930ba80c691ebdab01",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "evidence/go-localized-errors-race-cli-i18n.log",
+      "rcFile": "evidence/go-localized-errors-race-cli-i18n.rc"
+    },
+    "build-linux-arm64": {
+      "rc": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log": "evidence/go-localized-errors-build-linux-arm64.log",
+      "rcFile": "evidence/go-localized-errors-build-linux-arm64.rc"
+    }
+  },
+  "candidateIdleleoSha256": "d838b65ae94a1e6c78fd8ce2e3b80daf813d7de0b0e53b7c9b1ae57bf7d681da",
+  "candidateRecoverSha256": "e5e304ad19f4e225336ee47ed489c0ceec134525d40c4f3afa2bffe8bd47e3ea"
+}

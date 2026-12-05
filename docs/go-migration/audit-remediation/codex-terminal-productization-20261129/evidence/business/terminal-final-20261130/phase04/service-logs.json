@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "unit": "xray.service",
+  "lines": 10,
+  "journalctl": "journalctl -u xray.service -n 10 --no-pager",
+  "output": "Nov 30 12:26:14 6d399f766f43 systemd[1]: Stopping xray.service - phase04 xray restart probe...\nNov 30 12:26:14 6d399f766f43 systemd[1]: xray.service: Deactivated successfully.\nNov 30 12:26:14 6d399f766f43 systemd[1]: Stopped xray.service - phase04 xray restart probe.\nNov 30 12:26:14 6d399f766f43 systemd[1]: Started xray.service - phase04 xray restart probe.\nNov 30 12:26:14 6d399f766f43 sh[730]: phase04-xray-start\nNov 30 12:26:14 6d399f766f43 systemd[1]: Stopping xray.service - phase04 xray restart probe...\nNov 30 12:26:14 6d399f766f43 systemd[1]: xray.service: Deactivated successfully.\nNov 30 12:26:14 6d399f766f43 systemd[1]: Stopped xray.service - phase04 xray restart probe.\nNov 30 12:26:14 6d399f766f43 systemd[1]: Started xray.service - phase04 xray restart probe.\nNov 30 12:26:14 6d399f766f43 sh[777]: phase04-xray-start"
+}

@@ -1,0 +1,2191 @@
+{
+  "schemaVersion": 1,
+  "locales": [
+    "zh",
+    "en",
+    "fr",
+    "fa",
+    "ru",
+    "ko"
+  ],
+  "sources": [
+    "internal/cli/backup.go",
+    "internal/cli/balance.go",
+    "internal/cli/bridge.go",
+    "internal/cli/cert.go",
+    "internal/cli/cli.go",
+    "internal/cli/componentupdate.go",
+    "internal/cli/container.go",
+    "internal/cli/doctor.go",
+    "internal/cli/fail2ban.go",
+    "internal/cli/flags.go",
+    "internal/cli/guard.go",
+    "internal/cli/language.go",
+    "internal/cli/menu.go",
+    "internal/cli/menu_daily_data.go",
+    "internal/cli/menu_install.go",
+    "internal/cli/menu_terminal.go",
+    "internal/cli/metadata.go",
+    "internal/cli/net.go",
+    "internal/cli/nginxtls.go",
+    "internal/cli/ops.go",
+    "internal/cli/repair.go",
+    "internal/cli/rill.go",
+    "internal/cli/schedule.go",
+    "internal/cli/service.go",
+    "internal/cli/speedtest.go",
+    "internal/cli/stats.go",
+    "internal/cli/tcp.go",
+    "internal/cli/update.go",
+    "internal/cli/xray.go",
+    "internal/cli/xrayblock.go",
+    "internal/cli/xrayedit.go",
+    "internal/cli/xraylogs.go"
+  ],
+  "rawOutputAllowlist": [
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "%s %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "%s service is not active after restore (exit %d)",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "archive=%s files=%d createdAt=%s geodata=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "archive=%s sha256=%s files=%d bytes=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "dry-run: files=%d archive=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "nginx -t exited %d: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "recover action=%s state=%s converged=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "restored=%d archive=%s preBackup=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "systemctl restart %s exited %d: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "the restored state has no xray or nginx service unit",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/backup.go",
+      "literal": "warning: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/balance.go",
+      "literal": "%s\t%d\t%d\t%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/balance.go",
+      "literal": "changed: upstream=%s file=%s probed=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/balance.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "action=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "candidateStatusExit=%d installed=%t matchesMetadata=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "certificates=%d nginxFiles=%d projectCronLines=%d geoLegacyCron=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "customItems: %d permissionFixes: %d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "customItems=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "custom[%s] %s: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "deferred=%v\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "degraded=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "entry: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "entry=%s symlink=%t target=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "export=%s runtime=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "finding[%s]: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "finding[%s]: %s %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "legacy: %s xray: %s users: %d runtime: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "legacyVersion=%s xrayVersion=%s users=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "metadataArchive=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "permissionFixes=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "permissionFixes=%d rill=%s rillUnchanged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "permission[%s] %s->%s: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "plan=%s snapshot=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "previous=%s state=%s rillUnchanged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "projectCronLines=%d customItems=%d customAcknowledged=%t permissionFixes=%d rill=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "removedCronLines=%d retainedCronLines=%v deferred=%v timer=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "rill: %s installed=%t mode=%s age=%ds\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "rill=%s unchanged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "rill=status:%s installed:%t mode:%s observationAge:%ds sha256:%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "runtime=%s bytes=%d sha256=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "scheduledJobs=%v\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "service: xray=%s nginx=%s enabled=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s entry=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s entry=%s rillUnchanged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s rillUnchanged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s verdict=%s candidate=%s version=%s pinned=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s verdict=%s entry=%s rill=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "state=%s xray=%d nginx=%d candidate=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "verdict: %s\nrole: %s tls: %s transport: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "verdict=%s role=%s tls=%s transport=%s port=%d nginxRequired=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "变更摘要 / migration summary (root=%s)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "  reason=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "  referencedBy=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "--renew-before must be a duration such as 720h",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "account: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert %s: domain=%s state=%s notAfter=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert clear: dir=%s dryRun=%t removed=%d kept=%d recovered=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert renew (dry-run): domain=%s state=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "cert state=%s keyPresent=%t notBefore=%s notAfter=%s elapsedDays=%d remainingDays=%d renewAt=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "certificate deletion cancelled",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "certificate: %s\nkey: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "challenge: http-01 (webroot %s)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "directory: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "notAfter: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "order: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "plan action=%s owner=%s inUse=%t kind=%s path=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "reason: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "reload: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "reload: done",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "removed=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "renewAt: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "renewBefore: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "renewal configured=%t jobEnabled=%t timer=%s lastRun=%s lastResult=%s alert=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "staging preflight failed: %w",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cert.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "%s: %s -> %s (%s)\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "%s=%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "alert: job=%s result=%s at=%s %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "alerts: unreadable: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "authority: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "config: %s\nsha256: %s\nmatchesMetadata: %t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "custom: dns=%t routing=%t outbounds=%t other=%v\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "drift: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "inbound[%d]: protocol=%s port=%s network=%s security=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "installed: %t\nengine: %s\nrole: %s\ntls: %s\ntransport: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "journal=%s action=%s converged=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "path: %s\nsha256: %s\nbytes: %d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "real-root changes require --service so the service reloads the committed config",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "root required",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "service: xray=%s nginx=%s enabled=%s source=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/cli.go",
+      "literal": "warnings: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "%-15s %-9s %s\n",
+      "kind": "machine",
+      "reason": "Raw preflight level, status, and detail columns."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "backup=%s\n",
+      "kind": "machine",
+      "reason": "Raw backup path; technical diagnostic detail."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "component=%s action=%s %s -> %s\n",
+      "kind": "machine",
+      "reason": "Stable key/value update record retained for scripts and audit inspection."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "component=%s action=%s %s -> %s compatible=%t readiness=%s\n",
+      "kind": "machine",
+      "reason": "Stable key/value preflight record retained for scripts and audit inspection."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "sha256=%s size=%d verified=%t\n",
+      "kind": "machine",
+      "reason": "Stable candidate digest and verification fields."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "sha256=%s size=%d verified=%t health=%t restarted=%t rolledBack=%t\n",
+      "kind": "machine",
+      "reason": "Stable digest, health, restart, and rollback fields."
+    },
+    {
+      "path": "internal/cli/componentupdate.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Raw implementation warning; preserved as diagnostic detail."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "%s: required=%t config=%t pid=%d alive=%t source=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "mode=%s started=%v skipped=%v\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "mode=%s stopped=%v\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "root=%s inContainer=%t mode=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/container.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": "        suggestion: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": " (%s)",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": "[%s] %-16s %s",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": "evidence-level: %s\n",
+      "kind": "machine",
+      "reason": "Stable evidence-level field of the doctor report."
+    },
+    {
+      "path": "internal/cli/doctor.go",
+      "literal": "summary: pass=%d warn=%d fail=%d unknown=%d skipped=%d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "already_absent=true",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "banned=%s jail=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "file=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "hint=install fail2ban first: apt-get install -y fail2ban",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "installed=false",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "installed=true",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s currently_banned=%d total_banned=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s file=%s enabled=%t restarted=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s ip=%s was_banned=%t unbanned=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s value=%s applied=%t persisted=%t file=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s written=false reason=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "jail=%s written=true log=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "no fail2ban manifest found; re-run with --force to remove only these Idleleo candidates",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "note=not applied automatically: a dynamic client address would whitelist a stranger",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "preserved=%s reason=not created by Idleleo\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "removed=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "service=fail2ban restarted=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "ssh_client_ip=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "still_banned=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "trust ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "trust_hint=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "unban needs --jail NAME and --ip ADDRESS",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/fail2ban.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": " decoyDomain=%s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": " denyPort=%d",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": " metadataSynced=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "--policy is required (isolate, reject or decoy)",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "decoyDomain=%s selfSigned=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "evidence=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "file=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "mode=%s policy=%s denyPort=%d changed=%t dryRun=%t reloaded=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "tls=%s applicable=%t status=%s enabled=%t policy=%s",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/guard.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/language.go",
+      "literal": "%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/language.go",
+      "literal": "root required",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/language.go",
+      "literal": "zh",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "\n0  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%d  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s\n1  %s\n2  %s\n0  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s\n1  %s\n2  %s\n3  %s\n0  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s ",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s: %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s: %s · %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "%s: %v\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/menu.go",
+      "literal": "0  %s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "exported=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "metadata=%s sha256=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "runtime=%s sha256=%s matchesMetadata=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "source=%s sha256=%s (unchanged)\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "state=%s provenance=%s role=%s tls=%s transport=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "warning=metadata 与运行配置摘要不一致；deactivate 会拒绝该导出文件",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "--domain is required",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "check: %s %s %d input=%s output=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "command=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "domain=%s policy=%s server4=%s server6=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "families: %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "families=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "mode=%s hasA=%t hasAAAA=%t aOK=%t aaaaOK=%t badA=%t badAAAA=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "new: tcp=%s udp=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "old: tcp=%s udp=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "persisted=%t rolledBack=%t dryRun=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "ports: tcp=%s udp=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "resolved4=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "resolved6=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "state=%s installed=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "unknown --family: ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "unknown --policy: ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/net.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/nginxtls.go",
+      "literal": "mode=%s version=%s changed=%t file=%s reloaded=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/nginxtls.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/repair.go",
+      "literal": "action: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/repair.go",
+      "literal": "remaining: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/repair.go",
+      "literal": "summary: actions=%d remaining=%d healthy=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "binary=%s config=%s observation=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "installed=%t status=%s enabled=%t mode=%s observationAge=%ds\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/rill.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "%s job=%s result=%s %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "alert=%s result=%s webhook=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "config=%s\nservice=%s\ntimer=%s\nalertService=%s\ninterval=%ds\njobs=%s\nsystemd=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/schedule.go",
+      "literal": "degraded=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/service.go",
+      "literal": "%s\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/service.go",
+      "literal": "%s active=%s enabled=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/service.go",
+      "literal": "%s exit=%d output=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/speedtest.go",
+      "literal": "bytes: %d\nduration: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/speedtest.go",
+      "literal": "down: %.2f Mbps\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/speedtest.go",
+      "literal": "sample[%d]: %.2f Mbps\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/speedtest.go",
+      "literal": "server: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "%s=%v\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "%s=%v rate=%.2f B/s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "%s=%v rate=unavailable counter-reset=true\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "sample=%d/%d at=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "server=%s stats=empty\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats=empty",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": " %s=%s",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": " file=%s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": " profile=%s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "%s: changed=%t noop=%t",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "aborted: no confirmation\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "cancelled: no changes were written\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "conflict: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "congestion: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "file: %s %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "impact: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "key: %s: %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "managed: path=%s exists=%t owned=%t mode=%04o sha256=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "message: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "noop: %t\nrestart-required: %t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "profile: %s\nsupported: %t\nbbr-supported: %t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "state: none (%s)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "state: profile=%s pending=%t applied=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "supported: %t\ngoos: %s\nkernel: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "tcp apply needs --confirm (or an interactive TTY confirmation)",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "tcp mutation requires a marked disposable sandbox: ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/tcp.go",
+      "literal": "warning: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "action=%s previous=%s new=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "asset=%s size=%d sha256=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "channel=%s manifest=%s installPath=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "configured=%t channel=%s manifest=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "detail=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "installPath=%s current=%s sha256=%s appliedAt=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "installPath=%s sha256=%s backup=%s health=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "state=%s platform=%s current=%s latest=%s verified=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": " --service %s",
+      "kind": "raw-diagnostic",
+      "reason": "Fragment of a copyable rollback command; it must stay byte-identical to be reused."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "%d\t%s\t%s\t%s\tprimary=%t\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "%s must be an integer",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "%s: %s (%s)\n",
+      "kind": "machine",
+      "reason": "Format-only template; every visible word comes from a catalog key."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--listen-port must be an integer",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--port must be an integer",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--private-key and --private-key-file are mutually exclusive",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--private-key-file: %w",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--private-key-file: file exceeds 4096 bytes",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--private-key-file: file is empty",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--public-port must be an integer",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "--qr prints a terminal QR code and cannot be combined with --json",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "adopted: source=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "cannot combine --from-config with ",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "config: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "config=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "config=%s sha256=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "configured=%t server=%v inbound=%v reachable=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "enabling the API on a real root requires --service so the service loads it",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "fragment: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "hot: applied to %s without restart\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "inbound %d client %d: %s  %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "installed: mode=%s transport=%s tls=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "mode=%s transport=%s port=%d listen=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "mode=%s transport=%s uuid=%s email=%s host=%s port=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "nginx managed=%t verified=%t dir=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "nginx: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "persisted=%t applied=false: %v\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "preserved sha256=%s bytes=%d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "qr:",
+      "kind": "machine",
+      "reason": "Stable marker heading the QR block; the image below it is not text."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "qrencode failed: %v: %s",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "qrencode failed: %w",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "real-root changes require --service or --managed-systemd so the service reloads the committed config",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "recovery journal=%s action=%s converged=%t restored=%d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "refusing to overwrite existing file (use --force)",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "relay --target must be host:port",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "relay --target port must be an integer",
+      "kind": "raw-diagnostic",
+      "reason": "Stable argument-validation message paired with exit code 2; recorded OPEN, not claimed as localized."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "relay: %s -> %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "relay: listen=%s target=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "rollback: idleleo xray user uuid --email %s --new-uuid %s --validator %s",
+      "kind": "raw-diagnostic",
+      "reason": "Copyable rollback command; translating it would produce a command that cannot be run."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "service active=%s enabled=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "share: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "state: %s (%s)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "target: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "unchanged: inbound %d client %d (%s) keeps the old uuid %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "uuid=%s shortId=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xray.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "%s=%t (run 'idleleo xray block apply' to take effect)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "--kind domain|ip is required",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "--no-restart cannot be combined with a real block apply/off; use --dry-run to inspect",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "ads=%t privateIp=%t bittorrent=%t countries=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "applied=%t ownedRules=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "assetEnv=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "backup=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "config=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "configured=%t applied=%t drift=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "controlProbe=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "countries=%s (run 'idleleo xray block apply' to take effect)\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "countries=%s ads=%t privateIp=%t bittorrent=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "country ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "custom ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "custom %s enabled=%t (run 'idleleo xray block apply' to take effect)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "custom %s items=%d (run 'idleleo xray block apply' to take effect)\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "customDomains enabled=%t items=%d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "customIps enabled=%t items=%d\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "enabled=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "failurePoint=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "geoip=%s mtime=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "geosite=%s mtime=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "ownedRules=%d domainStrategy=%s sniffing=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "unknown country action ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "unknown custom action ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "usage: idleleo xray block ",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "usage: idleleo xray block country add|remove|list [cc ...]",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "usage: idleleo xray block custom add|remove|enable|disable|list --kind domain|ip [--value v]",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xrayblock.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "backup: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw backup directory path; machine/diagnostic detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "cert: notAfter=%s sans=%s\n",
+      "kind": "machine",
+      "reason": "Raw certificate validity metadata."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "changed=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-oriented list of changed configuration fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "config: %s sha256=%s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw config path and new hash retained as technical audit detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "config: %s sha256=%s -> %s\n",
+      "kind": "machine",
+      "reason": "Raw config path and hashes; technical audit detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "diff=%s\n",
+      "kind": "machine",
+      "reason": "Raw configuration diff; diagnostic detail may contain operator configuration."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "failurePoint=%s\n",
+      "kind": "machine",
+      "reason": "Stable transaction failure-point field."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "link-preferences: fp=%s spx=%s (share link only; server config unchanged)\n",
+      "kind": "machine",
+      "reason": "Raw share-link preferences and their scope, retained as technical detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "mode=%s transport=%s\n",
+      "kind": "machine",
+      "reason": "Stable machine-oriented configuration fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "nginx verified=%t\n",
+      "kind": "machine",
+      "reason": "Boolean front-health diagnostic retained in the CLI report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "nginx: updated verified=%t\n",
+      "kind": "machine",
+      "reason": "Raw front update verification field."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "origin: %s ok\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw origin probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "reality-probe: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw Reality client probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "share: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw share URI explicitly requested by the edit report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "short-id=%q share: %s\n",
+      "kind": "machine",
+      "reason": "Structured identifier and share-URI output retained as a stable technical report."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "short-ids=%s\n",
+      "kind": "machine",
+      "reason": "Raw Reality short-ID values; technical credential detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls-probe: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw TLS probe diagnostic."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls-probe: %s sni=%s version=%s systemTrusted=%t\n",
+      "kind": "machine",
+      "reason": "Raw TLS handshake diagnostic fields."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "tls: domain=%s cert=%s key=%s\n",
+      "kind": "machine",
+      "reason": "Raw TLS names and filesystem paths; technical detail."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "upstream: sha256=%s unchanged=%t\n",
+      "kind": "machine",
+      "reason": "Raw upstream digest and integrity result."
+    },
+    {
+      "path": "internal/cli/xrayedit.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Raw implementation warning; preserved as diagnostic detail."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "--lines must be an integer between 1 and 10000",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "dropin: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "freedBytes=%d\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "logrotate: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "removed: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "timerActive=%t\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "truncated: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "warning=%s\n",
+      "kind": "machine",
+      "reason": "Stable key=value report line parsed by scripts or logs; translating it would break that contract."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
+      "literal": "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
+      "kind": "raw-diagnostic",
+      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
+    },
+    {
+      "path": "internal/cli/flags.go",
+      "literal": "unknown flag: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/metadata.go",
+      "literal": "metadata import only reads %s; it never imports an arbitrary file\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query requires root",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "runtime config is not valid JSON",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query failed: %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "stats query failed (exit %d): %s\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite pins this exact English token (F08/F14/F15/F18/F19/F21); localizing it would change the stderr contract the suite asserts, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/update.go",
+      "literal": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity acceptance suite (F14) asserts this exact English token alongside the JSON body it emits; localizing it would change the stderr contract the suite pins, which needs owner approval rather than a phase-3 edit."
+    },
+    {
+      "path": "internal/cli/stats.go",
+      "literal": "invalid --timeout",
+      "kind": "raw-diagnostic",
+      "reason": "Printed verbatim because the go-parity suite asserts this exact English token; localizing it would change the stderr contract the suite pins, which needs owner approval."
+    }
+  ],
+  "dynamicKeyAllowlist": [
+    {
+      "prefix": "menu.category.",
+      "reason": "Menu category labels are built from the page id (menu.category.1..6); the scanner sees only the prefix."
+    },
+    {
+      "prefix": "menu.upstream.",
+      "reason": "Upstream profile labels are built from the profile key returned by app state."
+    },
+    {
+      "prefix": "menu.policy.",
+      "reason": "Policy labels are built from the policy value entered by the operator."
+    }
+  ]
+}

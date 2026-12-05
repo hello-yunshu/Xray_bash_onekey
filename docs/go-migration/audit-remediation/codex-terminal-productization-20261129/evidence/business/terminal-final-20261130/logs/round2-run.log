@@ -1,0 +1,92 @@
+== round2 inside container ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+candidate-version=idleleo 0.2.0-phase04（Go）
+asset021=473bd39538b59bc4d36f40f86921d1228c81530871a48402a9cdd7d40fcc9668
+xray=Xray 26.11.9
+systemd=running
+--- install real nginx for relay ownership ---
+PASS installed nginx/jq nginx version: nginx/1.24.0 (Ubuntu)
+PASS nginx service active
+--- clean install (reality, direct) ---
+PASS fresh reality install
+PASS xray active after install
+PASS xray -test after install
+--- home not-installed (new) zh/en ---
+PASS home-new zh renders first-run page
+PASS home-new en renders install guidance
+--- home legacy fixture zh/en ---
+PASS home-legacy en renders discovery page
+PASS home-legacy zh shows the detected legacy version
+--- home relay with real nginx zh/en ---
+PASS home-relay en marks users not applicable
+PASS home-relay zh shows nginx status
+--- maintenance: update status/check unconfigured ---
+PASS update status reports unconfigured
+--- real signed update channel: status/check/apply-cancel/apply ---
+PASS signed manifest origin reachable
+PASS update configure real channel
+PASS update check shows a verified available release
+PASS update apply default cancel kept the binary
+PASS update cancel left the installed binary unchanged
+PASS menu update apply installed 0.2.1 (idleleo 0.2.1-phase04（Go）)
+PASS update apply binary matches signed asset
+PASS update success result page rendered
+PASS update check reports up to date after apply
+--- maintenance: components / geodata ---
+PASS geodata status result page rendered
+--- maintenance: backup create / restore preview ---
+PASS backup create produced a real archive (/etc/idleleo/backup/manual-20261130T112248Z.tar.gz)
+PASS restore preview/cancel result rendered
+--- maintenance: migration / repair ---
+PASS repair dry-run result page rendered
+--- certificate screens ---
+PASS certificate status page rendered
+PASS certificate cleanup result page rendered
+--- runtime and diagnostics screens ---
+PASS doctor screen rendered real check results
+PASS service status page lists managed units
+--- users: add / share / uuid-cancel / remove with real data path ---
+PROBE tag=r2-primary port=8443 socks=1091 expect=ok got=ok bytes=577
+PASS primary client works before user changes
+PASS carol added to runtime config
+PASS service active after menu user add
+PASS xray -test after menu user add
+PROBE tag=r2-carol-before port=8443 socks=1092 expect=ok got=ok bytes=577
+PASS carol client works before removal
+PASS share page names carol
+PASS uuid change cancel rendered
+PASS uuid cancel left carol's credentials unchanged (journal has no committed uuid)
+PASS config valid after uuid cancel
+PASS carol removed from runtime config
+PASS service active after menu user remove
+PASS xray -test after menu user remove
+PROBE tag=r2-carol-after port=8443 socks=1093 expect=fail got=fail bytes=0
+PASS removed carol client is rejected
+PROBE tag=r2-primary-after port=8443 socks=1094 expect=ok got=ok bytes=577
+PASS primary client still works after removal
+--- public port apply 8443 -> 10443 with data plane ---
+PASS metadata moved to 10443
+PASS inbound moved to 10443
+PASS xray active after port apply
+PASS 10443 listening
+PASS 8443 closed
+PROBE tag=r2-new-port port=10443 socks=1095 expect=ok got=ok bytes=577
+PASS client works on 10443
+PROBE tag=r2-old-port port=8443 socks=1096 expect=fail got=fail bytes=0
+PASS old port rejected
+--- public port failure + rollback (9555 occupied) ---
+PASS metadata retained 10443
+PASS config retained 10443
+PASS xray active after rollback
+PROBE tag=r2-rollback port=10443 socks=1097 expect=ok got=ok bytes=577
+PASS client still works after rollback
+PASS failure page states retained state
+--- uninstall cancel / real uninstall / reinstall ---
+PASS uninstall cancel kept metadata
+PASS menu uninstall removed runtime and kept config
+PASS xray inactive after menu uninstall
+PASS reinstall after menu uninstall
+PASS xray active after reinstall
+== summary ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+pass=60 fail=0

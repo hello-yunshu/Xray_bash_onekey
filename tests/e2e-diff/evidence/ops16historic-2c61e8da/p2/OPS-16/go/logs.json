@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "units": {
+    "nginx": {
+      "errorLines": 0,
+      "lines": 6,
+      "sampleErrors": [],
+      "sha256": "2dcd31bae674736948952b2ea115043e1fe37c8c1283780a78c8ec0bf4a235f7",
+      "warningLines": 0
+    },
+    "xray": {
+      "errorLines": 0,
+      "lines": 6,
+      "sampleErrors": [],
+      "sha256": "41549c10fafc84a855c3392a550dff85e291fb42f6e9c79da60618819c196fed",
+      "warningLines": 2
+    }
+  }
+}

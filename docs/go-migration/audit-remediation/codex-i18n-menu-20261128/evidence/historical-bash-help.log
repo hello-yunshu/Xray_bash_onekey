@@ -1,0 +1,49 @@
+usage: idleleo [OPTION]
+
+OPTION:
+  -1, --install-tls           安装 Xray (Nginx+ws/gRPC/xHTTP+TLS)
+  -2, --install-reality       安装 Xray (Nginx+Reality+ws/gRPC/xHTTP)
+  -3, --install-none          安装 Xray (ws/gRPC/xHTTP ONLY, 默认仅监听 127.0.0.1)
+  --install-relay             安装中转节点 (Nginx Stream TCP 转发, 不安装 Xray)
+  -5, --add-upstream          变更 Nginx 负载均衡配置
+  -6, --add-servernames       变更 Nginx serverNames 配置
+  -sg, --sni-guard            变更 SNI Guard
+  -au, --auto-update          设置自动更新
+  -c, --clean-logs            清除日志文件
+  -cs, --cert-status          查看证书状态
+  -cu, --cert-update          更新证书有效期
+  -cau, --cert-auto-update    设置证书自动更新
+  -f, --set-fail2ban          设置 Fail2ban 防暴力破解
+      --fail2ban-list         查看 Fail2ban 状态
+      --fail2ban-unban <jail> <ip>                快速解封 IP
+      --fail2ban-trust-add <jail> <ip-or-cidr>   添加可信 IP/CIDR
+      --fail2ban-trust-del <jail> <ip-or-cidr>   移除可信 IP/CIDR
+  -tb, --traffic-blocker      设置 Xray 流量阻断
+      GEO_REFRESH_ASSUME_YES=1   跳过 GeoData 手动刷新确认 (仅自动化)
+  -h, --help                  显示帮助
+  -l, --language              修改语言
+  -n, --nginx-update          更新 Nginx
+  -p, --port-reset            变更 port
+  -pt, --port-traffic         查看 port 实时流量
+      --stats                 查看 Xray 流量统计 [--json]
+      --stats-reset           重置 Xray 流量统计 [--yes]
+      --stats-watch [秒]       实时刷新 Xray 流量统计
+  --purge, --uninstall        脚本卸载
+      --backup                备份 脚本管理文件
+      --restore               恢复 脚本管理文件
+      --rill-agent-install    安装或修复 Rill AI 判断引擎
+      --rill-agent-status     查看 Rill AI 判断引擎状态
+      --rill-agent-route-stage 切换路由辅助阶段 observe/assist/auto
+      --rill-agent-auto-status 查看自动修改状态
+      --rill-agent-auto-confirm 确认自动修改授权
+      --rill-agent-auto-revoke 撤销自动修改授权
+  -s, --show                  显示安装信息
+  -t, --target-reset          变更 target
+  -tcp, --tcp                 配置 TCP 加速
+  -tls, --tls                 修改 TLS 配置
+  -u, --update [--yes] [--allow-major]
+                              更新脚本 (自动化请加 --yes；跨 minor 另加 --allow-major)
+  -uu, --uuid-reset           变更 UUIDv5/映射字符串
+  -xa, --xray-access          显示 Xray 访问信息
+  -xe, --xray-error           显示 Xray 错误信息
+  -x, --xray-update           更新 Xray

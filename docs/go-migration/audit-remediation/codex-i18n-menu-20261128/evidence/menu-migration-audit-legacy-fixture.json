@@ -1,0 +1,15 @@
+{
+  "rc": 0,
+  "sequence": [
+    "6",
+    "5",
+    "0",
+    "0"
+  ],
+  "promptSequenceComplete": true,
+  "verdictConvertible": true,
+  "rootManifestUnchanged": true,
+  "rootFiles": 25,
+  "binarySha256": "19a51e554a3d260e848dfc74652eb78191880497c310dfa4d3979172dd7652a7",
+  "transcript": "evidence/menu-migration-audit-legacy-fr.log"
+}

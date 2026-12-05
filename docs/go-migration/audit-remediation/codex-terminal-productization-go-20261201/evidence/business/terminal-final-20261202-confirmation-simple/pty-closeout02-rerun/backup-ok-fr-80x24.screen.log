@@ -1,0 +1,101 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé  [0m
+[48;5;238;92m  ● Xray: actif     [0m
+[48;5;238;92m  ● Nginx: actif    [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m6
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Mises à jour
+[36m2[0m  Composants et GeoData
+[36m3[0m  Sauvegarde et restauration
+[36m4[0m  Migration et réparation
+[36m5[0m  Désinstallation
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m3
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Créer une sauvegarde (clés incluses)…
+[36m2[0m  Vérifier la sauvegarde
+[36m3[0m  Restaurer depuis une sauvegarde…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[48;5;238;97m  Une sauvegarde contenant les clés privées sera créée avec les droits prévus  [0m
+[48;5;238;97m  par le produit.                                                              [0m
+[48;5;58;93m  Annulation par défaut. Choisissez 1 pour continuer.                          [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Continuer
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  Confirmer l’action › [0m1
+[2J[H[1;36mCréer une sauvegarde (clés incluses)…[0m
+
+[48;5;238;92m  Sauvegarde créée. Vous pouvez la vérifier dans ce menu.                     [0m
+[48;5;238;37m  8 fichiers · 3894 octets                                                    [0m
+[48;5;238;37m  Archive : /etc/idleleo/backup/manual-20261202T125447Z.tar.gz                [0m
+[48;5;238;37m  SHA-256 : e132bf39d5270af4e740044643a2922be09d8a26fb26a6c4de72f4784234fad5  [0m
+
+[48;5;235;37m  0  Retour  [0m
+
+[48;5;236;1;97m  Choisissez une action  [0m
+0
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Créer une sauvegarde (clés incluses)…
+[36m2[0m  Vérifier la sauvegarde
+[36m3[0m  Restaurer depuis une sauvegarde…
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Mises à jour
+[36m2[0m  Composants et GeoData
+[36m3[0m  Sauvegarde et restauration
+[36m4[0m  Migration et réparation
+[36m5[0m  Désinstallation
+
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé  [0m
+[48;5;238;92m  ● Xray: actif     [0m
+[48;5;238;92m  ● Nginx: actif    [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0

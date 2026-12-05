@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
@@ -144,14 +145,67 @@ func TestVersionHelpAndNoTTY(t *testing.T) {
 		t.Fatalf("no tty: %d %q", code, errOut)
 	}
 	code, out, errOut := run(t, "--lang", "fr", "--help")
-	if code != 0 || !strings.Contains(out, "Usage") {
-		t.Fatalf("fr fallback: %d %q", code, out)
+	if code != 0 || !strings.Contains(out, "Utilisation") {
+		t.Fatalf("fr localized help: %d %q", code, out)
 	}
-	if !strings.Contains(errOut, "fr") || !strings.Contains(errOut, "falling back to English") {
-		t.Fatalf("fr fallback must be announced, got %q", errOut)
+	if errOut != "" {
+		t.Fatalf("complete French catalog should not warn, got %q", errOut)
 	}
 	if code, _, errOut := run(t, "--lang", "zh", "--help"); code != 0 || errOut != "" {
 		t.Fatalf("complete language must not warn: %d %q", code, errOut)
+	}
+}
+
+func TestPersistentLanguagePreferenceAndOverride(t *testing.T) {
+	root := fixture(t)
+	if err := os.MkdirAll(filepath.Join(root, "etc/idleleo"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, ".idleleo-phase01-sandbox"), []byte("I_ACCEPT_DISPOSABLE_SANDBOX\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "etc/idleleo/language.conf"), []byte("LANG=en_US.UTF-8\nLC_MESSAGES=en_US.UTF-8\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if code, out, errOut := run(t, "--root", root, "language", "show"); code != 0 || out != "en\n" || errOut != "" {
+		t.Fatalf("stored language: code=%d out=%q err=%q", code, out, errOut)
+	}
+	if code, out, _ := run(t, "--root", root, "--lang", "fr", "--help"); code != 0 || !strings.Contains(out, "Utilisation") {
+		t.Fatalf("explicit language should override the stored default: code=%d out=%q", code, out)
+	}
+	if code, out, errOut := run(t, "--root", root, "language", "set", "ko"); code != 0 || out != "ko\n" || errOut != "" {
+		t.Fatalf("set language: code=%d out=%q err=%q", code, out, errOut)
+	}
+	data, err := os.ReadFile(filepath.Join(root, "etc/idleleo/language.conf"))
+	if err != nil || string(data) != "LANG=ko_KR.UTF-8\nLC_MESSAGES=ko_KR.UTF-8\n" {
+		t.Fatalf("persisted preference=%q err=%v", data, err)
+	}
+	if code, out, errOut := run(t, "--root", root, "--help"); code != 0 || !strings.Contains(out, "사용법") || errOut != "" {
+		t.Fatalf("stored Korean preference should govern later invocations: code=%d out=%q err=%q", code, out, errOut)
+	}
+	if code, out, errOut := run(t, "--root", root, "language", "set", "zh"); code != 0 || out != "zh\n" || errOut != "" {
+		t.Fatalf("reset language: code=%d out=%q err=%q", code, out, errOut)
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/language.conf")); !os.IsNotExist(err) {
+		t.Fatalf("default Chinese preference should remove language.conf, stat err=%v", err)
+	}
+}
+
+func TestLanguagePreferenceRejectsUnsafeOrMismatchedConfig(t *testing.T) {
+	root := fixture(t)
+	path := filepath.Join(root, "etc/idleleo/language.conf")
+	for _, contents := range []string{
+		"LANG=en_US.UTF-8\nLC_MESSAGES=fr_FR.UTF-8\n",
+		"LANG=$(touch /tmp/should-not-run)\nLC_MESSAGES=en_US.UTF-8\n",
+		"LANG=en_US.UTF-8\nLC_MESSAGES=en_US.UTF-8\nUNKNOWN=x\n",
+	} {
+		if err := os.WriteFile(path, []byte(contents), 0644); err != nil {
+			t.Fatal(err)
+		}
+		code, out, errOut := run(t, "--root", root, "language", "show")
+		if code != 0 || out != "zh\n" || errOut != "" {
+			t.Fatalf("unsafe preference should fall back to zh: %q => %d %q %q", contents, code, out, errOut)
+		}
 	}
 }
 
@@ -162,7 +216,7 @@ func TestHelpListsEveryTopLevelCommand(t *testing.T) {
 	}
 	for _, want := range []string{
 		"xray generate", "xray share", "xray relay", "xray user", "xray install",
-		"xray cert issue|renew", "recover", "0.2.0-phase04",
+		"xray cert status|issue|renew|clear", "recover", "0.2.0-phase04",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("help is missing %q:\n%s", want, out)
@@ -193,7 +247,8 @@ func TestSubcommandHelpIsNotExecuted(t *testing.T) {
 func TestStatsUnavailableIsReadOnly(t *testing.T) {
 	root := t.TempDir()
 	code, _, errOut := run(t, "--root", root, "--lang", "en", "stats", "--json")
-	if code != 3 || !strings.Contains(errOut, "stats unavailable") {
+	want := i18n.T("en", "stats.configUnavailable", filepath.Join(root, "etc/idleleo/conf/xray/config.json"))
+	if code != 3 || errOut != want {
 		t.Fatalf("stats: %d %q", code, errOut)
 	}
 	entries, err := os.ReadDir(root)
@@ -488,8 +543,27 @@ func TestUnknownCommand(t *testing.T) {
 func TestInteractiveMenuExitsOnEOF(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), nil, Options{In: strings.NewReader(""), Out: &out, Err: &errOut, TTY: true})
-	if code != 0 || !strings.Contains(out.String(), "1) status") {
+	if code != 0 || !strings.Contains(out.String(), "开始使用") {
 		t.Fatalf("menu: %d %q", code, out.String())
+	}
+}
+
+func TestJSONWithoutCommandNeverEntersInteractiveMenu(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--json"}, Options{
+		In:  strings.NewReader(""),
+		Out: &out,
+		Err: &errOut,
+		TTY: true,
+	})
+	if code != 2 {
+		t.Fatalf("Run() code = %d, want 2", code)
+	}
+	if out.Len() != 0 {
+		t.Fatalf("JSON without a command wrote human output to stdout: %q", out.String())
+	}
+	if errOut.Len() == 0 {
+		t.Fatal("JSON without a command did not explain the rejected invocation on stderr")
 	}
 }
 

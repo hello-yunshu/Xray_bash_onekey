@@ -239,6 +239,11 @@ func requireRunRoot(root string) error {
 	return p.RequireSandbox()
 }
 
+// LoadConfig exposes the read-only scheduler configuration so a caller that
+// must look at the same directory the job writes (the terminal menu's GeoData
+// result page) never guesses a path.
+func LoadConfig(root string) (Config, error) { return loadConfig(root) }
+
 func loadConfig(root string) (Config, error) {
 	var cfg Config
 	b, err := os.ReadFile(path(root, ConfigRel))

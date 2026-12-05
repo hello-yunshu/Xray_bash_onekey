@@ -3,9 +3,11 @@ package cli
 import (
 	"context"
 	"fmt"
+	"strconv"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int {
@@ -15,6 +17,23 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 	action, rest := args[0], args[1:]
 	spec := deploy.LogsSpec{Root: cfg.root, AllowContainerWrites: hasFlag(rest, "--container")}
 	switch action {
+	case "show":
+		kind := flagValue(rest, "--kind")
+		if kind == "" {
+			return usage(opts, cfg.lang, "help")
+		}
+		lines := 20
+		if raw := flagValue(rest, "--lines"); raw != "" {
+			n, err := strconv.Atoi(raw)
+			if err != nil || n < 1 || n > 10000 {
+				return fail(opts, cfg, &change.UsageError{Msg: "--lines must be an integer between 1 and 10000"})
+			}
+			lines = n
+		}
+		if err := deploy.ShowLog(ctx, cfg.root, kind, lines, hasFlag(rest, "--follow"), opts.Out); err != nil {
+			return fail(opts, cfg, err)
+		}
+		return 0
 	case "clean":
 		if !hasFlag(rest, "--yes") {
 			return fail(opts, cfg, &change.UsageError{
@@ -33,11 +52,11 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 			fmt.Fprintf(opts.Out, "truncated: %s\n", path)
 		}
 		for _, failure := range report.Failed {
-			fmt.Fprintf(opts.Out, "warning: could not truncate %s (%s)\n", failure.Path, failure.Error)
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.logs.truncateFailed", failure.Path, failure.Error))
 		}
 		fmt.Fprintf(opts.Out, "freedBytes=%d\n", report.Freed)
 		if len(report.Failed) > 0 {
-			fmt.Fprintf(opts.Out, "warning: %d log file(s) were not cleaned\n", len(report.Failed))
+			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.logs.notCleaned", len(report.Failed)))
 		}
 		return 0
 	case "rotate":

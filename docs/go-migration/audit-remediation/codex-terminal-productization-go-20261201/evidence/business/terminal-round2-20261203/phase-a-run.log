@@ -1,0 +1,67 @@
+host: candidate=/home/<user>/xray-go-work/build/idleleo sha256=3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+host: recovery=/home/<user>/xray-go-work/build/idleleo-recover sha256=f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449
+host: xray=/home/<user>/xray-go-work/repo/tests/go-parity/.cache/xray-linux-amd64/xray sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+host: systemd=running
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: seed a Bash-managed root ===
+legacy identity: uuid=<uuid> sid=<redacted> pub=bGWveSKQ...
+PASS legacy xray listens on 443
+PASS legacy entry is the Bash script
+--- legacy audit ---
+audit rc=0 verdict=convertible
+audit: verdict= convertible shellVersion= 3.3.6 tls= Reality transport= raw
+audit: entry= {'path': '/usr/bin/idleleo', 'exists': True, 'isSymlink': True, 'linkTarget': '/etc/idleleo/install.sh', 'sha256': 'b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373', 'isGoBridge': False}
+audit: findings= []
+=== step 1: pre-migration data plane ===
+probe: http=301 bytes=167
+PASS client reached the internet through the legacy node
+pre-migration curl bytes: 167
+=== step 2: migration ladder from the menu ===
+pty: CAPTURED ladder-page bytes=2082
+--- rung 1: prepare ---
+pty: CAPTURED ladder-prepare bytes=5735
+status: status-after-prepare: PREPARED 
+--- home while the migration is staged ---
+pty: CAPTURED home-after-prepare bytes=1569
+--- rung 2: validate ---
+pty: CAPTURED ladder-validate bytes=6424
+status: status-after-validate: VALIDATED 
+--- rung 3: activate ---
+pty: CAPTURED ladder-activate bytes=6262
+status: status-after-activate: COMMITTED 
+--- post-activation facts ---
+entry target: /opt/idleleo/bin/idleleo
+installed sha: 3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+candidate sha: 3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7
+PASS entry now resolves to the Go manager
+PASS manager metadata written
+PASS installed binary is the candidate
+PASS legacy script backed up
+legacy backup sha: b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373 (original b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373)
+cron lines removed by activation: 2
+cron lines retained for jobs without a Go executor: ['*/30 * * * * bash /etc/idleleo/auto_update.sh >/dev/null 2>&1', '5 3 * * * bash /etc/idleleo/ssl_update.sh >/dev/null 2>&1']
+PASS project cron lines retired by the native scheduler
+PASS runtime config untouched
+PASS xray service still active
+--- post-migration data plane ---
+probe: http=301 bytes=167
+PASS client still reaches the internet after migration
+pty: CAPTURED home-after-migration bytes=1022
+=== step 3: rollback from the menu ===
+pty: CAPTURED ladder-rollback bytes=5793
+entry after rollback: /etc/idleleo/install.sh
+legacy script sha after rollback: b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373
+PASS entry restored to the Bash script
+PASS legacy script restored byte-identical
+PASS xray service active after rollback
+probe: http=301 bytes=167
+PASS client still reaches the internet after rollback
+PASS=15 FAIL=0
+host: inside rc=0
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-migration.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/home-after-prepare.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-activate.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-page.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-prepare.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-rollback.png
+render: rendered /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.pty.log -> /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.render.txt , /home/<user>/xray-go-work/evidence/round2/phase-a/pty/ladder-validate.png

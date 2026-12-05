@@ -1,0 +1,19 @@
+{
+  "candidateCommit": "8e34dbe8",
+  "historicalCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+  "historicalInstallShBlob": "6b259f326e311a672779596ac454f027c7731924",
+  "historicalMenuRun": "isolated Docker PTY, network=none, xray-bash-go-matrix-current:local; Bash 5.2.21; shell source was exact historical install.sh; menu functions were otherwise real; service_stop/service_start/menu header were stubbed to prevent host interaction; all config writes were under disposable /test temp mount",
+  "path": "home 2 → config 1 → users 2 (add) → users 3 (remove) → choose user 2 → back 0 → back 0 → exit 0",
+  "result": "Add and remove both completed. The temporary user was removed and primary@local.test remained. Actual Xray 26.11.9 run -test against final config returned rc=0 (Configuration OK). No service was started or stopped; service wrappers were no-op stubs. Runtime config mode 0644. No shared shortId/reality contract tested.",
+  "historicalMenuChoicesToAddOrRemove": 3,
+  "goMenuChoicesToAddOrRemove": 2,
+  "observedGoChange": "Go presents the user category directly at home (two selections to add/remove); fixed Bash routes through Configuration then User management (three selections). Go remove flow has an explicit risk preview/default-No confirmation; historical Bash directly deletes after the selected user index, with only a subsequent continue prompt.",
+  "xrayBinary": "26.11.9 linux/arm64",
+  "xrayBinarySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+  "finalUserEmails": [
+    "primary@local.test"
+  ],
+  "temporaryEmailAbsent": true,
+  "runtimeConfigCanonicalSha256": "ca0fd7042fff837ecb03245eb73433b8e32de6e2d719e9cf2b51d61e52d55e29",
+  "exitCode": 0
+}

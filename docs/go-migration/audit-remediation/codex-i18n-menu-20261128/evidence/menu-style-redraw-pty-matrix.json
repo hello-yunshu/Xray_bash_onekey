@@ -1,0 +1,210 @@
+{
+  "target": "darwin/arm64",
+  "binarySha256": "8b322550d18f4dfdd7ab5217bbaf4539122a0913f44215153fb3c4b0d43f4d3a",
+  "term": "xterm-256color",
+  "color": "enabled; NO_COLOR unset",
+  "cases": [
+    {
+      "locale": "zh",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 40,
+      "fits": true,
+      "transcriptSha256": "9c383b7890d5fc1edc7803b36ca02b1e9bd809c074d775a4aca19702dddc29b6"
+    },
+    {
+      "locale": "zh",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 78,
+      "fits": true,
+      "transcriptSha256": "485df45d0f1f1862bf54c7a4f00c531dc786d8cd70a9c11a6ad1e76a04f96da1"
+    },
+    {
+      "locale": "zh",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 99,
+      "fits": true,
+      "transcriptSha256": "b8f3b0853540ae02b265a7d6b502c9f747b4d931b3a973c433fb3649dd163315"
+    },
+    {
+      "locale": "en",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 38,
+      "fits": true,
+      "transcriptSha256": "732b993bf3336755ce75a7c661c06a02649062b6fe6fa50632af3cc33193430e"
+    },
+    {
+      "locale": "en",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 78,
+      "fits": true,
+      "transcriptSha256": "5087eb5b57e8ad6c2364b1765029165e3db889d3cc11b8b3d082470f0fd81f43"
+    },
+    {
+      "locale": "en",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 120,
+      "fits": true,
+      "transcriptSha256": "ba8fee27252d53b5a654222fb3289bf5b0e90d80e4cfd6c91050f9b84213c650"
+    },
+    {
+      "locale": "fr",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 40,
+      "fits": true,
+      "transcriptSha256": "010d0eeeda0255cdf71fd47fedf380ef3a606a13492455a166e16e5fafc95fb6"
+    },
+    {
+      "locale": "fr",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 78,
+      "fits": true,
+      "transcriptSha256": "a40e4b06bad093f7b1eb44fc1c780ea00424c24f28d7aa2ac92bfc457957c0f3"
+    },
+    {
+      "locale": "fr",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 114,
+      "fits": true,
+      "transcriptSha256": "ccf43afc9a83453228f8443abf0a3ce9fefd415b53502d6e99a2ee09f95a3abc"
+    },
+    {
+      "locale": "fa",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 40,
+      "fits": true,
+      "transcriptSha256": "669b609854509221157f052636dcf3ec1a321617a71f8eb412d43bbaf44374f5"
+    },
+    {
+      "locale": "fa",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 78,
+      "fits": true,
+      "transcriptSha256": "8e2e51e5f0b203cc63e185c41606aa0a427623624206b1af3d2544fba45ebef1"
+    },
+    {
+      "locale": "fa",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 117,
+      "fits": true,
+      "transcriptSha256": "eaceb9478165c12d39f6b49c1b54cd187dd03967572c4406bbfd233683c15430"
+    },
+    {
+      "locale": "ru",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 37,
+      "fits": true,
+      "transcriptSha256": "36aa0305cb6cb3f9756579a9ed7c1ee8ed43ad45f9267a199cc5bee5454fb183"
+    },
+    {
+      "locale": "ru",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 79,
+      "fits": true,
+      "transcriptSha256": "9d0bc4063a4038d53e2fd248667ccf03d35e96c3768443dde5192a92195529ee"
+    },
+    {
+      "locale": "ru",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 115,
+      "fits": true,
+      "transcriptSha256": "6d84b95923b335e9e1f9457e56020892727ed930f6c1d36f6960fbf2e69c5dfb"
+    },
+    {
+      "locale": "ko",
+      "columns": 40,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 40,
+      "fits": true,
+      "transcriptSha256": "fcbe272fc167e9184aef3b574d71dabaa4942fa64864adf2baf7ffb5412a35ad"
+    },
+    {
+      "locale": "ko",
+      "columns": 80,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 80,
+      "fits": true,
+      "transcriptSha256": "2ab466000cf47105ee1b0ac66f46fef64fcfd349b978f37f02b158ec6fac48dc"
+    },
+    {
+      "locale": "ko",
+      "columns": 120,
+      "exitCode": 0,
+      "promptSeen": true,
+      "nativeLabelSeen": true,
+      "ansiPresent": true,
+      "maxDisplayColumns": 114,
+      "fits": true,
+      "transcriptSha256": "423090c34adf91dc791cd2472036ffb1d1cad81d8650127a73a5c4fa3d58e4c4"
+    }
+  ],
+  "summary": {
+    "passed": 18,
+    "failed": 0
+  }
+}

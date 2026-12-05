@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "state": "COMMITTED",
+  "entry": "/usr/bin/idleleo",
+  "entryLink": "/opt/idleleo/bin/idleleo",
+  "installedSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+  "removedCronLines": 0,
+  "retainedCronLines": [],
+  "deferredTasks": [],
+  "scheduledJobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ],
+  "runtimeSha256": "a24703f9f077c08c0dc2a70a911f4580fae2080b9e43ce063cdc318b137b3528",
+  "serviceXray": "active",
+  "serviceNginx": "inactive",
+  "serviceEnabled": "enabled",
+  "timer": "enabled",
+  "permissionFixes": 0,
+  "rillStatus": "absent",
+  "rillUnchanged": true
+}

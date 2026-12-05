@@ -1,0 +1,263 @@
+package cli
+
+import (
+	"bytes"
+	"context"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+)
+
+// TestMenuConfigEditShowsFieldContextAndCancelBeforeDispatch covers the
+// "common transport and domain editing" entry: the task must name the object it
+// will edit, offer only the fields the topology uses, and let a cancel leave the
+// sandbox byte-identical.
+func TestMenuConfigEditShowsFieldContextAndCancelBeforeDispatch(t *testing.T) {
+	for _, tc := range []struct {
+		language string
+		choice   string
+	}{
+		{language: "en", choice: "5"}, // 1 Nodes and sharing -> 5 transport/domain
+		{language: "zh", choice: "5"},
+	} {
+		root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"xhttp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+		before := snapshot(t, root)
+		var out, errOut bytes.Buffer
+		input := "1\n" + tc.choice + "\n1\n0\n0\n"
+		code := Run(context.Background(), []string{"--root", root, "--lang", tc.language}, Options{
+			In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 {
+			t.Fatalf("%s: menu rc=%d stderr=%q", tc.language, code, errOut.String())
+		}
+		text := menuComparableText(out.String())
+		for _, want := range []string{
+			i18n.T(tc.language, "menu.action.editConfig"),
+			i18n.T(tc.language, "menu.edit.impact"),
+			i18n.T(tc.language, "menu.edit.field.serverName"),
+		} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Errorf("%s: config edit task omitted %q: %q", tc.language, want, out.String())
+			}
+		}
+		// A Reality node has no X.509 domain to edit; the domain entry is the
+		// camouflage SNI, so the TLS domain prompt must never be offered. The
+		// label alone is not enough to test this: the localised SNI label can
+		// legitimately contain the word "domain".
+		reality := menuDailyData{
+			Transport: menuDataValue[string]{State: menuDataKnown, Value: "xhttp"},
+			TLS:       menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		}
+		var sawServerName bool
+		for _, offered := range menuConfigEditFields(reality) {
+			if offered.Flag == "--domain" || offered.Prompt == "menu.edit.domainPrompt" {
+				t.Errorf("%s: Reality topology offered the plain TLS domain field: %#v", tc.language, offered)
+			}
+			if offered.Key == "domain" {
+				sawServerName = offered.Flag == "--server-names" && offered.LabelKey == "menu.edit.field.serverName"
+			}
+		}
+		if !sawServerName {
+			t.Errorf("%s: Reality topology did not offer the camouflage SNI field", tc.language)
+		}
+		if !strings.Contains(text, menuComparableText(i18n.T(tc.language, "menu.cancelled"))) {
+			t.Errorf("%s: cancel did not report that nothing was written: %q", tc.language, out.String())
+		}
+		if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+			t.Fatalf("%s: cancelled transport/domain edit wrote to the sandbox", tc.language)
+		}
+	}
+}
+
+// TestMenuConfigEditRejectsInvalidValueLocally keeps the validation in the menu
+// layer: an unusable transport name must retry in place instead of dispatching a
+// command that can only fail.
+func TestMenuConfigEditRejectsInvalidValueLocally(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"xhttp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("1\n5\n1\nnot-a-transport\nws\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.edit.transportInvalid")) {
+		t.Fatalf("invalid transport was not rejected with the local message: stderr=%q", errOut.String())
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.edit.transportPrompt")) < 2 {
+		t.Fatalf("invalid transport did not retry the same field: %q", out.String())
+	}
+}
+
+// TestMenuMigrationLadderGatesStepsByJournalState asserts the ladder only offers
+// the step the journal allows. A managed install without a staged plan cannot
+// validate, activate or roll back.
+func TestMenuMigrationLadderGatesStepsByJournalState(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n4\n1\n2\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	for _, step := range []string{"menu.migrate.step.validate", "menu.migrate.step.activate", "menu.migrate.step.rollback"} {
+		if !strings.Contains(text, menuComparableText(i18n.T("en", step))) {
+			t.Fatalf("migration ladder omitted %q: %q", step, out.String())
+		}
+	}
+	if got := strings.Count(text, menuComparableText(i18n.T("en", "menu.notApplicable"))); got < 3 {
+		t.Fatalf("ladder offered steps that need a staged plan, blocked=%d: %q", got, out.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.notApplicable")) {
+		t.Fatalf("selecting a blocked step did not refuse it: stderr=%q", errOut.String())
+	}
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.migrate.step.status"))) {
+		t.Fatalf("read-only migration state is always reachable: %q", out.String())
+	}
+}
+
+// TestMenuCertRenewPageSeparatesDueFromRenewal makes sure the renewal entry
+// never presents a check as a completed renewal.
+func TestMenuCertRenewPageSeparatesDueFromRenewal(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, key := range []string{
+			"menu.certRenew.result.notDue",
+			"menu.certRenew.result.dryRunNotRenewal",
+			"menu.certRenew.result.ok",
+			"menu.certRenew.result.skipped",
+		} {
+			if got := i18n.T(language, key); got == "" || got == key {
+				t.Fatalf("%s: %s is not localized", language, key)
+			}
+		}
+		due := i18n.T(language, "menu.certRenew.state.due", 3)
+		if strings.Contains(due, "%!") || !strings.Contains(due, "3") {
+			t.Fatalf("%s: renewal window message has a format mismatch: %q", language, due)
+		}
+	}
+}
+
+// TestMenuMigrationRecoveryPrefersInstalledEntry keeps the ladder honest about
+// the independent recovery binary: without it activation can only fail, so the
+// lookup must find the installed copy inside a sandbox root.
+func TestMenuMigrationRecoveryPrefersInstalledEntry(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	writeMenuDailyFixture(t, root, "opt/idleleo/recovery/idleleo-recover", []byte("#!/bin/sh\nexit 0\n"), 0o755)
+	want := filepath.Join(root, "opt/idleleo/recovery/idleleo-recover")
+	if got := menuMigrationRecovery(config{root: root}); got != want {
+		t.Fatalf("recovery lookup = %q, want %q", got, want)
+	}
+	if got := menuMigrationRecovery(config{root: t.TempDir()}); got != "" {
+		t.Fatalf("a root without a recovery entry must report none, got %q", got)
+	}
+}
+
+// menuLegacyFixture seeds a Bash-managed root: the legacy config, the legacy
+// script, the entry symlink and a runtime config the audit can classify. No
+// manager metadata exists, so the menu shows the legacy home page.
+func menuLegacyFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	writeMenuDailyFixture(t, root, "etc/idleleo/conf/install_config.json",
+		[]byte(`{"tls":"Reality","port":443,"shell_version":"3.3.6","net":"raw","serverNames":"www.microsoft.com"}`), 0o600)
+	writeMenuDailyFixture(t, root, "etc/idleleo/install.sh", []byte("#!/bin/bash\necho legacy\n"), 0o755)
+	writeMenuDailyFixture(t, root, "etc/idleleo/conf/xray/config.json",
+		[]byte(`{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-2222-3333-4444-555555555555","email":"legacy-user"}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"serverNames":["www.microsoft.com"],"privateKey":"priv","shortIds":["abababab"]}}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`), 0o600)
+	if err := os.MkdirAll(filepath.Join(root, "usr/bin"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/etc/idleleo/install.sh", filepath.Join(root, "usr/bin/idleleo")); err != nil {
+		t.Fatal(err)
+	}
+	return root
+}
+
+// TestMenuMigrationPrepareRefusesWithoutRecoveryEntry asserts the refusal is
+// local, explicit and write-free: no journal, no snapshot, no metadata change.
+func TestMenuMigrationPrepareRefusesWithoutRecoveryEntry(t *testing.T) {
+	root := menuLegacyFixture(t)
+	before := snapshot(t, root)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("m\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	want := menuComparableText(i18n.T("en", "menu.migrate.prepare.noRecovery", menuInstalledRecoveryPath(config{root: root})))
+	if !strings.Contains(text, want) {
+		t.Fatalf("prepare did not name the missing recovery entry: %q", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatalf("a refused prepare wrote to the sandbox")
+	}
+}
+
+// TestMenuHomeShowsStagedMigrationAsDualEntry makes the home page say that two
+// entries exist while a prepared transaction has not been activated yet.
+func TestMenuHomeShowsStagedMigrationAsDualEntry(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	journal := `{"schemaVersion":1,"state":"PREPARED","root":"/"}`
+	writeMenuDailyFixture(t, root, "var/lib/idleleo/bridge/journal.json", []byte(journal), 0o600)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.home.dualEntryHint"))) {
+		t.Fatalf("home did not flag the dual entry: %q", out.String())
+	}
+	if !strings.Contains(text, "PREPARED") {
+		t.Fatalf("home did not name the staged bridge state: %q", out.String())
+	}
+}
+
+// TestMenuHomeQuietAfterCommittedMigration keeps the banner off a settled host.
+func TestMenuHomeQuietAfterCommittedMigration(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	journal := `{"schemaVersion":1,"state":"COMMITTED","root":"/"}`
+	writeMenuDailyFixture(t, root, "var/lib/idleleo/bridge/journal.json", []byte(journal), 0o600)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.home.dualEntryHint"))) {
+		t.Fatalf("a committed migration must not show the dual-entry banner: %q", out.String())
+	}
+}
+
+// TestMenuMigrationRollbackExportsMetadataFirst proves the hand-back writes the
+// metadata snapshot it is required to compare against, so the menu never trips
+// the "--export is required" refusal.
+func TestMenuMigrationRollbackExportsMetadataFirst(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	journal := `{"schemaVersion":1,"state":"COMMITTED","root":"/"}`
+	writeMenuDailyFixture(t, root, "var/lib/idleleo/bridge/journal.json", []byte(journal), 0o600)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n4\n1\n4\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	exportPath := menuMigrationExportPath(config{root: root})
+	if fi, err := os.Stat(exportPath); err != nil || fi.Size() == 0 {
+		t.Fatalf("rollback did not write %s: %v", exportPath, err)
+	}
+	if strings.Contains(out.String(), "--export is required") {
+		t.Fatalf("rollback reached deactivate without an export document: %q", out.String())
+	}
+}

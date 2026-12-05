@@ -1,0 +1,93 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé               [0m
+[48;5;238;32m  Xray: actif                  [0m
+[48;5;238;32m  Nginx: actif                 [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mMenu › Nœuds et partage[0m
+
+[2m────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mAfficher les détails du nœud[0m
+[48;5;238;36m 2 [0m  [36mAfficher les informations de[0m
+[36m   connexion et de partage[0m
+[48;5;238;36m 3 [0m  [36mInspecter le résumé de[0m
+[36m   configuration[0m
+[48;5;238;36m 4 [0m  [36mModifier le port d’entrée public[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m4
+[2J[H[48;5;238;97m  Saisissez le nouveau port public  [0m
+[48;5;238;97m  (1–65535). 0 pour annuler.        [0m
+
+[48;5;238;37m  0  Annuler  [0m
+[48;5;238;1;97m  › [0m22
+[2J[H[1;36mModifier le port d’entrée public[0m
+
+[48;5;238;37m  Port d’entrée public : 1443         [0m
+[48;5;238;31m  Aucune modification validée ; le    [0m
+[48;5;238;31m  port précédent reste actif.         [0m
+[48;5;238;37m  Vérifiez l’état du service et les   [0m
+[48;5;238;37m  journaux, puis réessayez ; le port  [0m
+[48;5;238;37m  précédent reste actif.              [0m
+
+[48;5;238;37m  0  Retour à la gestion du nœud  [0m
+[48;5;238;37m  ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+La commande s’est terminée avec le code de sortie 1.
+
+0  Retour
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Nœuds et partage[0m
+
+[2m────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mAfficher les détails du nœud[0m
+[48;5;238;36m 2 [0m  [36mAfficher les informations de[0m
+[36m   connexion et de partage[0m
+[48;5;238;36m 3 [0m  [36mInspecter le résumé de[0m
+[36m   configuration[0m
+[48;5;238;36m 4 [0m  [36mModifier le port d’entrée public[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé               [0m
+[48;5;238;32m  Xray: actif                  [0m
+[48;5;238;32m  Nginx: actif                 [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m

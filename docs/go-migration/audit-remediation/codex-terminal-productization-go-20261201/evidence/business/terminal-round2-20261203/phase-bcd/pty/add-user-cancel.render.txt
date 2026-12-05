@@ -1,0 +1,30 @@
+Menu › Users
+
+──────────────────────────────────────────────
+1  List users
+2  Add a user…
+3  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

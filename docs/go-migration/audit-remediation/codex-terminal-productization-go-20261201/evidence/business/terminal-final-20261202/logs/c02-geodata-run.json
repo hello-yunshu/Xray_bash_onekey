@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-12-01T19:02:16Z",
+  "results": [
+    {
+      "job": "geodata-refresh",
+      "result": "ok",
+      "detail": "geoip.dat=81 bytes geosite.dat=83 bytes; xray restarted",
+      "at": "2026-12-01T19:02:16Z"
+    }
+  ]
+}

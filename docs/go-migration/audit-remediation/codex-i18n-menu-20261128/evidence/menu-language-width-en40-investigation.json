@@ -1,0 +1,24 @@
+{
+  "runId": "english-40-column-language-picker-width-investigation",
+  "binarySha256": "ddb41106c1a51d4d414f8b03b4221bc989080d320ce00613a7e4ba10d3bd99bc",
+  "input": "7 → 1 → 0 → 0 → 4 → 0 → 0",
+  "returnCode": 0,
+  "terminalColumns": 40,
+  "overWidthLines": [
+    {
+      "line": 49,
+      "width": 41,
+      "text": "Choose an action › Idleleo · Xray Manager"
+    },
+    {
+      "line": 73,
+      "width": 41,
+      "text": "Choose an action › Idleleo · Xray Manager"
+    }
+  ],
+  "transcript": "7\r\n1\r\n0\r\n0\r\n4\r\n0\r\n0\r\nIdleleo · Xray Manager\r\n0.2.0-phase04\r\nStatus: Not installed\r\nNext: use the existing install command\r\nfor a new server; for an existing Bash\r\ninstall, open Maintenance → Legacy\r\ninstall audit first (read-only).\r\n1 Nodes and sharing\r\n2 Users\r\n3 Network and security\r\n4 Certificates\r\n5 Runtime and diagnostics\r\n6 Maintenance and updates\r\n7 Settings\r\n0  Exit\r\n?  Help\r\nL  Change language\r\nChoose an action › Menu › Settings\r\n1 Choose display language\r\n2 View CLI command help\r\n3 View version\r\n────────────────────────\r\n0  Back\r\n?  Help\r\nL  Change language\r\nChoose an action › 1  简体中文\r\n2  English\r\n3  Français\r\n4  فارسی\r\n5  Русский\r\n6  한국어\r\n0  Cancel\r\nChoose an action › \r\nMenu › Settings\r\n1 Choose display language\r\n2 View CLI command help\r\n3 View version\r\n────────────────────────\r\n0  Back\r\n?  Help\r\nL  Change language\r\nChoose an action › Idleleo · Xray Manager\r\n0.2.0-phase04\r\nStatus: Not installed\r\nNext: use the existing install command\r\nfor a new server; for an existing Bash\r\ninstall, open Maintenance → Legacy\r\ninstall audit first (read-only).\r\n1 Nodes and sharing\r\n2 Users\r\n3 Network and security\r\n4 Certificates\r\n5 Runtime and diagnostics\r\n6 Maintenance and updates\r\n7 Settings\r\n0  Exit\r\n?  Help\r\nL  Change language\r\nChoose an action › Menu › Certificates\r\n1 View certificate status\r\n2 View renewal schedule\r\n────────────────────────\r\n0  Back\r\n?  Help\r\nL  Change language\r\nChoose an action › Idleleo · Xray Manager\r\n0.2.0-phase04\r\nStatus: Not installed\r\nNext: use the existing install command\r\nfor a new server; for an existing Bash\r\ninstall, open Maintenance → Legacy\r\ninstall audit first (read-only).\r\n1 Nodes and sharing\r\n2 Users\r\n3 Network and security\r\n4 Certificates\r\n5 Runtime and diagnostics\r\n6 Maintenance and updates\r\n7 Settings\r\n0  Exit\r\n?  Help\r\nL  Change language\r\nChoose an action › ",
+  "rootEntries": [],
+  "classification": "superseded-pty-echo-interleaving-diagnostic",
+  "supersededBy": "E059",
+  "explanation": "该旧调查的 41 列读数来自未同步输入回显与页面重绘交错，转录将提示符和下一页标题合并；不作为产品宽度失败/通过结论。修复提示换行后，由 prompt-synchronized PTY 与 display-width 测量的 E059 矩阵取代。"
+}

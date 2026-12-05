@@ -1,0 +1,9 @@
+home: 36/36 exact matrix files; missing=0
+language: 36/36 exact matrix files; missing=0
+users: 36/36 exact matrix files; missing=0
+user-preview: 36/36 exact matrix files; missing=0
+user-cancel: 36/36 exact matrix files; missing=0
+backup-ok: 36/36 exact matrix files; missing=0
+port-error: 36/36 exact matrix files; missing=0
+Result: seven screens have complete 6-language × 3-width × 2-height PTY capture sets.
+Correction: closeout runner v1 counted every users-*.screen.log (including 4 task-flow captures) and reported 40; the exact-name matrix set is 36/36.

@@ -1,0 +1,62 @@
+4
+3
+1
+0
+0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 
+Menu › Certificats
+1 Afficher l’état des certificats
+2 Afficher le calendrier de renouvellement
+3 Nettoyer les certificats gérés inutilisés…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 
+Suppression prévue :
+/private<sandbox-root>/etc/idleleo/cert/xray.crt
+Suppression prévue :
+/private<sandbox-root>/etc/idleleo/cert/xray.key
+Seuls les certificats dont l’appartenance au projet est vérifiée et qui ne sont
+plus référencés seront supprimés. Les fichiers dont l’appartenance est
+incertaine ou qui sont encore utilisés seront conservés.
+Changements prévus : supprimer 2 élément(s), en conserver 1.
+Supprimer les certificats listés ? L’action respecte les vérifications
+d’appartenance et de références actives affichées ci-dessus.
+Annulation par défaut. Choisissez 1 pour continuer.
+1 Continuer 0 Annuler
+› Nettoyage des certificats terminé : 2 élément(s) supprimé(s), 1 conservé(s).
+Menu › Certificats
+1 Afficher l’état des certificats
+2 Afficher le calendrier de renouvellement
+3 Nettoyer les certificats gérés inutilisés…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › 
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

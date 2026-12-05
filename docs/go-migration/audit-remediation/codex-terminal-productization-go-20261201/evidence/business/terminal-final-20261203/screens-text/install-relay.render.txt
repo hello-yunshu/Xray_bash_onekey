@@ -1,0 +1,24 @@
+Relay node installation
+
+  ✓ Relay node installed
+  Listen 0.0.0.0:18443 → upstream 127.0.0.1:19443
+  ✓ Nginx front verified: yes
+  Forwarding is not verified yet; test it from a real client.
+  ! nginx version: nginx/1.30.6
+
+  0  Back
+
+  Choose an action
+
+
+
+
+
+
+
+
+
+
+
+
+

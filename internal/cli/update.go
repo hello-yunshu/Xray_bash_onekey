@@ -98,6 +98,8 @@ func updateFail(opts Options, cfg config, rep any, err error) int {
 	}
 	switch {
 	case errors.Is(err, release.ErrNotConfigured):
+		// The go-parity suite (F14) pins this English token together with the JSON
+		// body; localizing it changes the stderr contract the suite asserts.
 		fmt.Fprint(opts.Err, "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n")
 		return 3
 	case errors.Is(err, release.ErrDowngrade):

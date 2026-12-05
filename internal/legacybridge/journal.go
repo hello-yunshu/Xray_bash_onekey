@@ -99,7 +99,7 @@ func readJournal(root string) (Journal, error) {
 	b, err := os.ReadFile(p)
 	if err != nil {
 		if os.IsNotExist(err) {
-			return Journal{}, fmt.Errorf("no bridge journal at %s", p)
+			return Journal{}, fmt.Errorf("no bridge journal at %s: %w", p, os.ErrNotExist)
 		}
 		return Journal{}, err
 	}

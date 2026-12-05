@@ -1,0 +1,7 @@
+{
+  "attempt": "Initial localized-errors matrix assertion",
+  "cause": "Harness built the expected prefix by deleting %s entirely, leaving a newline immediately after the label. Actual product output correctly inserted the OS diagnostic at the placeholder; the assertion failed before the matrix file was persisted.",
+  "observedExample": "操作失败：lstat /test/etc: no such file or directory",
+  "productStatus": "This was an assertion-construction failure, not a product failure. The six-locale matrix was rerun with the prefix taken before %s and passed; see cli-six-language-output-smoke-localized-errors.json.",
+  "scope": "D2/D4"
+}

@@ -1,0 +1,260 @@
+{
+  "testedSourceCommit": "a9b1ce1f5f10895d150394951e5aad027384ac07",
+  "candidateLinuxArm64Sha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+  "runtime": "golang:1.27.4-bookworm; Linux/arm64; network none; non-TTY; one disposable root per locale",
+  "commands": {},
+  "runs": {
+    "zh": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · Xray 管理器 0.2.0-phase04\n用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>\n\n命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。\n\n节点与分享：xray generate、xray share、xray relay、show\n用户管理：xray user list|add|remove|uuid、xray config edit\n网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban\n证书管理：xray cert status|issue|renew|clear、schedule\n运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest\n维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata、repair、recover\n系统设置：language show|set、rill status\n\n危险操作沿用 CLI 的权限、预检、确认和事务保护。\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "未安装：缺少管理器 metadata；只读命令不会创建文件\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    },
+    "en": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "not installed: manager metadata is missing; read-only commands create no files\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    },
+    "fr": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · Gestionnaire Xray 0.2.0-phase04\nUtilisation : idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <commande>\n\nLes commandes sont regroupées par tâche. Consultez chaque commande pour ses options et conditions de sécurité. Les commandes help, version et change set-inbound-port sont également disponibles.\n\nNœuds et partage : xray generate, xray share, xray relay, show\nUtilisateurs : xray user list|add|remove|uuid, xray config edit\nRéseau et sécurité : xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificats : xray cert status|issue|renew|clear, schedule\nExécution et diagnostic : status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance et mises à jour : backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nParamètres : language show|set, rill status\n\nLes opérations risquées conservent les contrôles d’accès, de pré-vérification, de confirmation et de transaction du CLI.\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "non installé : métadonnées du gestionnaire absentes ; les commandes en lecture seule ne créent aucun fichier\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    },
+    "fa": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · مدیر Xray 0.2.0-phase04\nروش استفاده: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nفرمان‌ها بر اساس کار گروه‌بندی شده‌اند. گزینه‌ها و شرایط ایمنی را در توضیح هر فرمان ببینید. فرمان‌های help، version و change set-inbound-port نیز در دسترس هستند.\n\nگره‌ها و اشتراک: xray generate، xray share، xray relay، show\nکاربران: xray user list|add|remove|uuid، xray config edit\nشبکه و امنیت: xray balance، xray guard، xray tls، xray block، net، tcp، fail2ban\nگواهی‌ها: xray cert status|issue|renew|clear، schedule\nاجرا و عیب‌یابی: status، ops summary، doctor، service، container، stats، xray logs، speedtest\nنگهداری و به‌روزرسانی: backup، update، xray install|uninstall|recover، bridge، metadata، repair، recover\nتنظیمات: language show|set، rill status\n\nعملیات پرخطر همچنان از کنترل دسترسی، پیش‌بررسی، تأیید و تراکنش CLI استفاده می‌کنند.\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "نصب نشده است: فرادادهٔ مدیر وجود ندارد؛ فرمان‌های فقط‌خواندنی فایلی ایجاد نمی‌کنند\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    },
+    "ru": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · Менеджер Xray 0.2.0-phase04\nИспользование: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <команда>\n\nКоманды сгруппированы по задачам. Полные параметры и условия безопасности указаны в описании каждой команды. Также доступны команды help, version и change set-inbound-port.\n\nУзлы и ссылки: xray generate, xray share, xray relay, show\nПользователи: xray user list|add|remove|uuid, xray config edit\nСеть и безопасность: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nСертификаты: xray cert status|issue|renew|clear, schedule\nРабота и диагностика: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nОбслуживание и обновления: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\nНастройки: language show|set, rill status\n\nДля опасных операций сохраняются проверки доступа, предварительные проверки, подтверждение и транзакции CLI.\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "не установлено: метаданные менеджера отсутствуют; команды чтения не создают файлы\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    },
+    "ko": {
+      "help": {
+        "rc": 0,
+        "stdout": "Idleleo · Xray 관리자 0.2.0-phase04\n사용법: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <명령>\n\n명령은 작업별로 묶었습니다. 전체 옵션과 안전 조건은 각 명령 설명을 확인하세요. help, version, change set-inbound-port 명령도 사용할 수 있습니다.\n\n노드 및 공유: xray generate, xray share, xray relay, show\n사용자: xray user list|add|remove|uuid, xray config edit\n네트워크 및 보안: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\n인증서: xray cert status|issue|renew|clear, schedule\n실행 및 진단: status, ops summary, doctor, service, container, stats, xray logs, speedtest\n유지 관리 및 업데이트: backup, update, xray install|uninstall|recover, bridge, metadata, repair, recover\n설정: language show|set, rill status\n\n위험 작업에도 CLI의 권한 검사, 사전 점검, 확인 및 트랜잭션 보호가 적용됩니다.\n",
+        "stderr": ""
+      },
+      "status_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "설치되지 않음: 관리자 메타데이터가 없습니다. 읽기 전용 명령은 파일을 만들지 않습니다\n"
+      },
+      "show_json": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/etc: no such file or directory\n"
+      },
+      "certificate_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"certificate\": {\n    \"certificateFile\": \"/test/etc/idleleo/cert/xray.crt\",\n    \"keyFile\": \"/test/etc/idleleo/cert/xray.key\",\n    \"renewBefore\": \"720h0m0s\",\n    \"elapsedDays\": 0,\n    \"remainingDays\": 0,\n    \"due\": true,\n    \"expired\": false,\n    \"missing\": true,\n    \"reason\": \"certificate file does not exist\"\n  },\n  \"keyPresent\": false,\n  \"renewal\": {\n    \"configured\": false,\n    \"jobEnabled\": false,\n    \"timer\": \"not-installed\",\n    \"alert\": false\n  }\n}\n",
+        "stderr": ""
+      },
+      "stats_json": {
+        "rc": 3,
+        "stdout": "",
+        "stderr": "stats unavailable: no runtime config at /test/etc/idleleo/conf/xray/config.json\n"
+      },
+      "update_status_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"configured\": false\n}\n",
+        "stderr": ""
+      },
+      "access_log_error": {
+        "rc": 1,
+        "stdout": "",
+        "stderr": "lstat /test/var: no such file or directory\n"
+      },
+      "backup_verify_json": {
+        "rc": 0,
+        "stdout": "{\n  \"schemaVersion\": 1,\n  \"createdAt\": \"2026-11-28T11:17:04Z\",\n  \"includeGeodata\": false,\n  \"sourceArch\": \"arm64\",\n  \"sourceVersion\": \"0.2.0-phase04\",\n  \"managedResources\": [\n    \"etc/idleleo/conf\",\n    \"etc/idleleo/cert\",\n    \"etc/idleleo/v1\",\n    \"etc/idleleo/info\",\n    \"etc/idleleo/alerts\"\n  ],\n  \"restoreLimits\": [\n    \"only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets\",\n    \"regular files only; symlinks, devices and path escapes are rejected\",\n    \"the whole archive must expand to at most 4 GiB\",\n    \"the staged xray config must pass the managed validator before any swap\"\n  ],\n  \"entries\": [\n    {\n      \"path\": \"etc/idleleo/conf/install_config.json\",\n      \"mode\": 416,\n      \"size\": 621,\n      \"sha256\": \"d3fa84c6ff960060b2b0b83a07494f9baa4324bb86ac4a0a61101407e07b7e4a\"\n    },\n    {\n      \"path\": \"etc/idleleo/conf/xray/config.json\",\n      \"mode\": 416,\n      \"size\": 2744,\n      \"sha256\": \"ae92830397eaaf9926fb1aebe064f4d0b50f8e433245bca5057d1a29fa94262e\"\n    }\n  ],\n  \"skipped\": [\n    \"etc/idleleo/cert (absent)\",\n    \"etc/idleleo/v1 (absent)\",\n    \"etc/idleleo/info (absent)\",\n    \"etc/idleleo/alerts (absent)\"\n  ]\n}\n",
+        "stderr": ""
+      }
+    }
+  }
+}

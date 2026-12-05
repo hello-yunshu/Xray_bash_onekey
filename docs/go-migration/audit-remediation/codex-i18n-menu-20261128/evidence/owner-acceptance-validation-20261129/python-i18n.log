@@ -1,0 +1,7 @@
+.................Go catalog error: simulated provider failure
+..........Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+.
+----------------------------------------------------------------------
+Ran 28 tests in 2.479s
+
+OK

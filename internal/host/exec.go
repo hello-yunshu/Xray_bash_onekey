@@ -40,7 +40,7 @@ type ExecResult struct {
 	TimedOut bool
 }
 
-var secretLine = regexp.MustCompile(`(?i)(privateKey|private_key|shortId|short_id|password|token|uuid|id)\s*[:=]\s*["']?([^\s"',}]+)`)
+var secretLine = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:privateKey|private_key|shortId|short_id|password|token|uuid|id))\s*["']?\s*[:=]\s*["']?([^\s"',}]+)`)
 var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
 
 // ResolveBinary accepts an absolute executable or a bare name found in the
@@ -120,7 +120,7 @@ func Run(ctx context.Context, spec ExecSpec) (ExecResult, error) {
 
 func redact(s string) string {
 	s = privateKeyBlock.ReplaceAllString(s, "[REDACTED PRIVATE KEY BLOCK]")
-	return secretLine.ReplaceAllString(s, "$1=[REDACTED]")
+	return secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
 }
 
 type limitedBuffer struct {

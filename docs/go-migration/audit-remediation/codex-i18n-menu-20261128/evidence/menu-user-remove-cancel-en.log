@@ -1,0 +1,54 @@
+2
+3
+primary@example.invalid
+
+0
+0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › Menu › Users
+1 List users
+2 Add a user…
+3 Remove a user…
+0  Back    ?  Help    L  Change language
+Choose an action › User email label:
+› Xray config validator path (blank for default, 0 to cancel)
+[/sandbox/usr/local/bin/xray]:
+› Confirm action · Remove a user…
+Target: primary@example.invalid
+This removes the user and applies the config; new connections cannot use these
+credentials.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› Cancelled; no changes were made.
+Menu › Users
+1 List users
+2 Add a user…
+3 Remove a user…
+0  Back    ?  Help    L  Change language
+Choose an action › Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

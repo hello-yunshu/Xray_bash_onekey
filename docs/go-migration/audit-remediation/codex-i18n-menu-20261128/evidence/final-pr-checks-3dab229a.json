@@ -1,0 +1,98 @@
+{
+  "repository": "hello-yunshu/Xray_bash_onekey",
+  "branch": "work/go-hardening-parity-20261119",
+  "commit": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+  "pr": 182,
+  "capturedAt": "2026-11-28",
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376613,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Test Install",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:12:14Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376613",
+      "workflowName": "Test Install"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376617,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:11:37Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376617",
+      "workflowName": "Go production parity release qualification"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376636,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:11:45Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376636",
+      "workflowName": "Go parity stage gate"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376643,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:11:26Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376643",
+      "workflowName": "Go real-root change acceptance (container)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376649,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:10:29Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376649",
+      "workflowName": "Privacy Guard"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376673,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:10:38Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376673",
+      "workflowName": "Go CLI catalog"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376676,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Rill Xray Agent",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:10:23Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376676",
+      "workflowName": "Rill Xray Agent"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-11-28T15:09:37Z",
+      "databaseId": 46158376622,
+      "headSha": "3dab229a2f9435e96243bd67307b382d1bf5a9b3",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "updatedAt": "2026-11-28T15:10:16Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46158376622",
+      "workflowName": "Go preview qualification (NOT FOR RELEASE)"
+    }
+  ],
+  "result": "All listed workflow runs completed successfully. The release-candidate-gate job is skipped by policy; strict OPS ledger remains NO_GO."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "tag": "v2026.10.15.7679",
+  "generated_at": "2026-10-15T06:39:32Z",
+  "source": {
+    "repository": "hello-yunshu/Xray_bash_onekey_Nginx",
+    "workflow_run": "https://github.com/hello-yunshu/Xray_bash_onekey_Nginx/actions/runs/38693309010"
+  },
+  "versions": {
+    "nginx_build": "2026.10.15.7679",
+    "nginx": "1.30.6",
+    "openssl": "3.6.5",
+    "jemalloc": "5.4.0",
+    "pcre2": "10.49",
+    "zlib": "1.3.2"
+  },
+  "assets": [
+    {
+      "arch": "arm",
+      "filename": "xray-nginx-custom-arm.tar.gz",
+      "sha256": "dc78117f2ebd490a0c17ab08f0b9ef1c7db79058cd19426af6432ccb2026ef79",
+      "size_bytes": 9645047,
+      "binary_sha256": "655bbb8485928af03d9f004b551bf1c53777426532a978a5245cacfb204a431f",
+      "link_mode": "mostly-static",
+      "build_report": "build-report-arm.txt",
+      "versions": {
+        "nginx_build": "2026.10.15.7679",
+        "nginx": "1.30.6",
+        "openssl": "3.6.5",
+        "jemalloc": "5.4.0",
+        "pcre2": "10.49",
+        "zlib": "1.3.2",
+        "glibc": "2.35"
+      },
+      "build": {
+        "time": "2026-10-15 06:35:44 UTC",
+        "image": "Ubuntu 22.04.5 LTS",
+        "runner_os": "ubuntu-22.04-arm"
+      }
+    },
+    {
+      "arch": "x86",
+      "filename": "xray-nginx-custom-x86.tar.gz",
+      "sha256": "819d265b9e9bd370106b3af1f7d6056e38fdf9dc791f548066f530f479ba2959",
+      "size_bytes": 9285803,
+      "binary_sha256": "c908998467df958286c4d2a6eb10e849377f8362d1fc90470c3a7192578bf5a3",
+      "link_mode": "mostly-static",
+      "build_report": "build-report-x86.txt",
+      "versions": {
+        "nginx_build": "2026.10.15.7679",
+        "nginx": "1.30.6",
+        "openssl": "3.6.5",
+        "jemalloc": "5.4.0",
+        "pcre2": "10.49",
+        "zlib": "1.3.2",
+        "glibc": "2.35"
+      },
+      "build": {
+        "time": "2026-10-15 06:35:40 UTC",
+        "image": "Ubuntu 22.04.5 LTS",
+        "runner_os": "ubuntu-22.04"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port",
+    "public-port"
+  ],
+  "diff": [
+    "inbounds[0].port"
+  ],
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "635ea0cce298855cb919c4e40d71071bdd6e6f944ab23408a09f6c69170309ce",
+  "newSha256": "2571f76267008945b18bcf0a87b2a49be178970f00dd32255beada548775bbed",
+  "backupDir": "/etc/idleleo/backup/edit-20261203T194240",
+  "noChanges": false,
+  "noRestart": false,
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "REDACTED",
+  "tlsSystemTrusted": false,
+  "disconnect": true,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+  ],
+  "shortIds": ["REDACTED"],
+  "oldShareUri": "REDACTED",
+  "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:443",
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "635ea0cce298855cb919c4e40d71071bdd6e6f944ab23408a09f6c69170309ce",
+    "newSha256": "2571f76267008945b18bcf0a87b2a49be178970f00dd32255beada548775bbed",
+    "changed": [
+      "port",
+      "public-port"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "drops live client sessions until clients reconnect",
+    "validationSteps": [
+      "xray -test",
+      "vless+reality handshake with the new link"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "611a8f89369ed1d3"
+  }
+}
