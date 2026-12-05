@@ -442,7 +442,11 @@ func fail(opts Options, cfg config, err error) int {
 		}
 		return store.ExitCode(err)
 	case errors.As(err, new(*change.UsageError)):
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		// A malformed command is read by a person fixing their own invocation,
+		// so the prose follows their language while the exit code and the
+		// stderr stream stay exactly as before. Messages the parity suite pins
+		// are not mapped and pass through unchanged (see usage_i18n.go).
+		fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, err.Error())+"\n")
 		return 2
 	case errors.As(err, new(*change.ConflictError)):
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))

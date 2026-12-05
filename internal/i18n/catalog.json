@@ -8737,6 +8737,174 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "2d50e948e072eefffdf04ec0f968b7e30db3d7f8433521f9cb67eec9f015ea3f"
+    },
+    "cli.usage.mustBeInteger": {
+      "source": "%s must be an integer",
+      "context": "Go CLI argument validation: a flag that takes a port or index received a non-integer.",
+      "translations": {
+        "en": "%s must be an integer",
+        "zh": "%s 必须是整数",
+        "fr": "%s doit être un entier",
+        "fa": "%s باید عدد صحیح باشد",
+        "ru": "%s должен быть целым числом",
+        "ko": "%s은(는) 정수여야 합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af295cbac19399cae05267e773a6249672f3d4ddf51ff683e7ec1fda39e027c6"
+    },
+    "cli.usage.overwrite": {
+      "source": "refusing to overwrite existing file (use --force)",
+      "context": "Go CLI argument validation: an output path already exists and --force was not given.",
+      "translations": {
+        "en": "refusing to overwrite existing file (use --force)",
+        "zh": "拒绝覆盖已存在的文件（使用 --force）",
+        "fr": "refus d’écraser un fichier existant (utilisez --force)",
+        "fa": "از بازنویسی فایل موجود خودداری شد (از --force استفاده کنید)",
+        "ru": "отказ перезаписывать существующий файл (используйте --force)",
+        "ko": "기존 파일 덮어쓰기를 거부합니다(--force 사용)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bad701996dbf6b28502e2be8749bdb58f88d712289e4105aa8143feb43e3e888"
+    },
+    "cli.usage.fromConfigConflict": {
+      "source": "cannot combine --from-config with %s; adoption preserves the existing values",
+      "context": "Go CLI argument validation: --from-config was combined with a value flag it cannot carry.",
+      "translations": {
+        "en": "cannot combine --from-config with %s; adoption preserves the existing values",
+        "zh": "不能与 --from-config 同时使用 %s；采纳配置时会保留现有值",
+        "fr": "impossible de combiner --from-config avec %s ; l’adoption conserve les valeurs existantes",
+        "fa": "--from-config را نمی‌توان با %s ترکیب کرد؛ پذیرش، مقادیر موجود را حفظ می‌کند",
+        "ru": "нельзя сочетать --from-config с %s; при принятии сохраняются существующие значения",
+        "ko": "--from-config와 %s을(를) 함께 사용할 수 없습니다. 기존 값은 유지됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a7bbed04755ba1e98096f27421bb5dfc1abe38c19deb36e0e4db5eda194aa53c"
+    },
+    "cli.usage.privateKeyEmpty": {
+      "source": "--private-key-file: file is empty",
+      "context": "Go CLI argument validation: the key file handed to --private-key-file has no bytes.",
+      "translations": {
+        "en": "--private-key-file: file is empty",
+        "zh": "--private-key-file：文件为空",
+        "fr": "--private-key-file : le fichier est vide",
+        "fa": "--private-key-file: فایل خالی است",
+        "ru": "--private-key-file: файл пуст",
+        "ko": "--private-key-file: 파일이 비어 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fbbf1567625f828560f2205467b31a89a277cf63b6b4c9b18c6266611213bd7d"
+    },
+    "cli.usage.privateKeyTooLarge": {
+      "source": "--private-key-file: file exceeds 4096 bytes",
+      "context": "Go CLI argument validation: the key file handed to --private-key-file is larger than the supported size.",
+      "translations": {
+        "en": "--private-key-file: file exceeds 4096 bytes",
+        "zh": "--private-key-file：文件超过 4096 字节",
+        "fr": "--private-key-file : le fichier dépasse 4096 octets",
+        "fa": "--private-key-file: فایل از 4096 بایت بیشتر است",
+        "ru": "--private-key-file: файл превышает 4096 байт",
+        "ko": "--private-key-file: 파일이 4096바이트를 초과합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b9741b2044448c0b87d4d1ed287d3ca348af0e31d4848cfe6d7d9b6901d23064"
+    },
+    "cli.usage.privateKeyMutual": {
+      "source": "--private-key and --private-key-file are mutually exclusive",
+      "context": "Go CLI argument validation: both key sources were given at once.",
+      "translations": {
+        "en": "--private-key and --private-key-file are mutually exclusive",
+        "zh": "--private-key 与 --private-key-file 互斥",
+        "fr": "--private-key et --private-key-file s’excluent mutuellement",
+        "fa": "--private-key و --private-key-file ناسازگارند",
+        "ru": "--private-key и --private-key-file взаимоисключающие",
+        "ko": "--private-key와 --private-key-file은(는) 함께 사용할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "631338875d1458010d2999133231da22c826cff1e8b863ac8b6d707c15a88b6e"
+    },
+    "cli.usage.qrJSON": {
+      "source": "--qr prints a terminal QR code and cannot be combined with --json",
+      "context": "Go CLI argument validation: a terminal QR and a JSON document cannot share one stdout.",
+      "translations": {
+        "en": "--qr prints a terminal QR code and cannot be combined with --json",
+        "zh": "--qr 会在终端打印二维码，不能与 --json 一起使用",
+        "fr": "--qr affiche un QR code dans le terminal et ne peut pas être combiné avec --json",
+        "fa": "--qr کد QR را در ترمینال چاپ می‌کند و با --json ترکیب نمی‌شود",
+        "ru": "--qr выводит QR-код в терминал и не сочетается с --json",
+        "ko": "--qr은(는) 터미널에 QR 코드를 출력하므로 --json과 함께 쓸 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f998626df54dec7e65ee05f5cb67a4c31253f4336f7b189fa74e046c73fd3796"
+    },
+    "cli.usage.relayTarget": {
+      "source": "relay --target must be host:port",
+      "context": "Go CLI argument validation: the relay backend target is not host:port.",
+      "translations": {
+        "en": "relay --target must be host:port",
+        "zh": "relay --target 必须是 host:port",
+        "fr": "relay --target doit être host:port",
+        "fa": "relay --target باید host:port باشد",
+        "ru": "relay --target должен быть host:port",
+        "ko": "relay --target은(는) host:port 형식이어야 합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2419e6cb03dbe4031973db0f03fe524d87abd2d2c563c448ad8723150e4b9d0c"
+    },
+    "cli.usage.apiRealRootService": {
+      "source": "enabling the API on a real root requires --service so the service loads it",
+      "context": "Go CLI argument validation: the API was enabled on a real root without a service reload path.",
+      "translations": {
+        "en": "enabling the API on a real root requires --service so the service loads it",
+        "zh": "在真实根目录启用 API 需要 --service，以便服务加载它",
+        "fr": "activer l’API sur une racine réelle exige --service pour que le service la charge",
+        "fa": "فعال‌سازی API روی روت واقعی به --service نیاز دارد تا سرویس آن را بارگذاری کند",
+        "ru": "включение API на реальном корне требует --service, чтобы служба его загрузила",
+        "ko": "실제 루트에서 API를 사용하려면 서비스가 로드하도록 --service가 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "50945cd711c39bdd49686008851993d0cb5941688177d70002ce4b7f1bcdd4c2"
+    },
+    "cli.usage.realRootService": {
+      "source": "real-root changes require --service or --managed-systemd so the service reloads the committed config",
+      "context": "Go CLI argument validation: a real-root change was requested without a way to make the service reload.",
+      "translations": {
+        "en": "real-root changes require --service or --managed-systemd so the service reloads the committed config",
+        "zh": "真实根目录变更需要 --service 或 --managed-systemd，以便服务重新加载已提交的配置",
+        "fr": "les modifications de racine réelle exigent --service ou --managed-systemd pour que le service recharge la configuration validée",
+        "fa": "تغییرات روت واقعی به --service یا --managed-systemd نیاز دارد تا سرویس پیکربندی ثبت‌شده را دوباره بارگذاری کند",
+        "ru": "изменения реального корня требуют --service или --managed-systemd, чтобы служба перезагрузила зафиксированную конфигурацию",
+        "ko": "실제 루트 변경에는 서비스가 커밋된 구성을 다시 읽도록 --service 또는 --managed-systemd가 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e22269003af8220897ca4d16cd9420fb38e4f4cae6a5365e21bbb8a5dc4b51ed"
+    },
+    "cli.usage.realRootServiceHot": {
+      "source": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+      "context": "Go CLI argument validation: a real-root change touched a running API without a reload path.",
+      "translations": {
+        "en": "real-root changes require --service, --managed-systemd, or --experimental-hot for a running API",
+        "zh": "真实根目录变更涉及运行中的 API 时，需要 --service、--managed-systemd 或 --experimental-hot",
+        "fr": "les modifications de racine réelle exigent --service, --managed-systemd ou --experimental-hot pour une API en cours d’exécution",
+        "fa": "تغییرات روت واقعی برای API در حال اجرا به --service، --managed-systemd یا --experimental-hot نیاز دارد",
+        "ru": "изменения реального корня для работающего API требуют --service, --managed-systemd или --experimental-hot",
+        "ko": "실행 중인 API에 대한 실제 루트 변경에는 --service, --managed-systemd 또는 --experimental-hot이 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "50ff612948135998858f3198080435aed790ffaf3bab8b385b460d70cfb55d6b"
+    },
+    "cli.usage.managedSystemdOnly": {
+      "source": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+      "context": "Go CLI argument validation: --managed-systemd was used outside the one flow that supports it.",
+      "translations": {
+        "en": "--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot",
+        "zh": "--managed-systemd 仅适用于真实根目录的 Xray 用户变更，且不能与 --service 或 --experimental-hot 同时使用",
+        "fr": "--managed-systemd n’est disponible que pour les modifications d’utilisateur Xray en racine réelle et ne peut pas être combiné avec --service ou --experimental-hot",
+        "fa": "--managed-systemd فقط برای تغییرات کاربر Xray در روت واقعی است و با --service یا --experimental-hot ترکیب نمی‌شود",
+        "ru": "--managed-systemd доступен только для изменений пользователей Xray в реальном корне и не сочетается с --service или --experimental-hot",
+        "ko": "--managed-systemd는 실제 루트의 Xray 사용자 변경에만 사용할 수 있으며 --service 또는 --experimental-hot과 함께 쓸 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24e493b86aa9f14f0998bde9c889c11169ace9a011b8d8f8260ea8dcce1c1069"
     }
   },
   "translationAcceptance": {
