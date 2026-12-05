@@ -19,6 +19,8 @@
 ## 候选
 
 - 产品提交：`516489b634139546d3db4ceec60de4e48c2478e6`（分支 `work/go-hardening-parity-20261119`）
+- 产品提交链：`69f997ca4` → `09629fed5` → `d67c4a30a`（被下一条取代）→ `516489b63`（当前候选）
+- 证据/文档提交：`5e23f6392`（与产品提交分离）
 - `idleleo` = `3af6995e9b35abf68adb80a9db198891b677afdf64e59ec135bf7f9ec7317c2a`（18,106,932 字节）
 - `idleleo-recover` = `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`（8,535,910 字节）
 - 两次独立干净导出（`git archive` → `~/r4-freezeC`、`~/r4-freezeD`）同哈希

@@ -94,7 +94,8 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | F2 | 修掉本轮引入的回归 | PASS | `09629fed5`、`d67c4a30a` 各 8 条 workflow 全 success；`69f997ca4` 未留下 check-run 记录（紧跟的推送覆盖了它），因此不计入 CI 证据；最终 `516489b63` 8 条全 success。本轮没有出现红过的 workflow |
 | F3 | 候选变更后从干净精确提交重建两个二进制 | PASS | `~/r4-freezeC`、`~/r4-freezeD` 两次 `git archive 516489b63` 构建，`idleleo` 同哈希 `3af6995e…`，`idleleo-recover` 同哈希 `60a5accf…` |
 | F4 | 记录源码 SHA / 二进制 SHA-256 / 镜像 digest / 构建参数 | PASS | `candidate-round4-20261205.json` 的 `build` 段（含 `golang:1.27.4@sha256:6c84d962…`、`CGO_ENABLED=0`、`GOARCH=amd64`、`-mod=vendor -trimpath -buildvcs=false`） |
-| F5 | 证据提交与产品提交分离 | PASS | 产品 4 条（`69f997ca4`、`09629fed5`、`d67c4a30a`、`516489b63`）；本阶段文档与证据单独一条 |
+| F5 | 证据提交与产品提交分离 | PASS | 产品 4 条（`69f997ca4`、`09629fed5`、`d67c4a30a`、`516489b63`）；证据与文档单独一条 `5e23f6392` |
+| F6 | 证据提交本身的事件/结论 | PASS | `5e23f6392` 上 8 条同样全 success：Privacy Guard（push 47491044034 / PR 47491058300）、Go CLI catalog 47491058265、Go preview qualification 47491058292、Go parity stage gate 47491058309、Go real-root change acceptance (container) 47491058512、Go production parity release qualification 47491058293、Test Install 47491058323。首版证据在宿主上跑 CLI 检查拿到 22 个 `rc=127`，推送前已改正为容器内非 root 重跑，Privacy Guard 两侧因此都是绿的 |
 
 ## G. 冻结与交付
 

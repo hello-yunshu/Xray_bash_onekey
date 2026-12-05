@@ -130,6 +130,11 @@ keyboard-interactive)`）。**没有 Windows Terminal/ConPTY 真实帧，记 BLO
 | pull_request | Go production parity release qualification | 47487529514 |
 | pull_request | Test Install | 47487529480 |
 
+证据提交 `5e23f6392` 上同样 8 条、同样全 success：Privacy Guard（push 47491044034 /
+PR 47491058300）、Go CLI catalog 47491058265、Go preview qualification 47491058292、
+Go parity stage gate 47491058309、Go real-root change acceptance (container) 47491058512、
+Go production parity release qualification 47491058293、Test Install 47491058323。
+
 构建参数与镜像：`golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5`，
 `CGO_ENABLED=0 GOARCH=amd64`，`-mod=vendor -trimpath -buildvcs=false`。两次干净导出同哈希。
 
