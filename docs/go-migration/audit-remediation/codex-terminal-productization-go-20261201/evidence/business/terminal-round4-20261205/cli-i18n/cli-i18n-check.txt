@@ -1,0 +1,26 @@
+case=relay-target           lang=zh rc=2 stderr=relay --target 必须是 host:port
+case=listen-port            lang=zh rc=2 stderr=--listen-port 必须是整数
+case=private-key-mutual     lang=zh rc=2 stderr=--private-key 与 --private-key-file 互斥
+case=relay-target           lang=en rc=2 stderr=relay --target must be host:port
+case=listen-port            lang=en rc=2 stderr=--listen-port must be an integer
+case=private-key-mutual     lang=en rc=2 stderr=--private-key and --private-key-file are mutually exclusive
+case=relay-target           lang=fr rc=2 stderr=relay --target doit être host:port
+case=listen-port            lang=fr rc=2 stderr=--listen-port doit être un entier
+case=private-key-mutual     lang=fr rc=2 stderr=--private-key et --private-key-file s’excluent mutuellement
+case=relay-target           lang=fa rc=2 stderr=relay --target باید host:port باشد
+case=listen-port            lang=fa rc=2 stderr=--listen-port باید عدد صحیح باشد
+case=private-key-mutual     lang=fa rc=2 stderr=--private-key و --private-key-file ناسازگارند
+case=relay-target           lang=ru rc=2 stderr=relay --target должен быть host:port
+case=listen-port            lang=ru rc=2 stderr=--listen-port должен быть целым числом
+case=private-key-mutual     lang=ru rc=2 stderr=--private-key и --private-key-file взаимоисключающие
+case=relay-target           lang=ko rc=2 stderr=relay --target은(는) host:port 형식이어야 합니다
+case=listen-port            lang=ko rc=2 stderr=--listen-port은(는) 정수여야 합니다
+case=private-key-mutual     lang=ko rc=2 stderr=--private-key와 --private-key-file은(는) 함께 사용할 수 없습니다
+case=pinned-unknown-flag    lang=zh rc=2 stderr=unknown flag: --bogus
+case=pinned-stats-root      lang=zh rc=5 stderr=stats query requires root
+case=pinned-unknown-flag    lang=en rc=2 stderr=unknown flag: --bogus
+case=pinned-stats-root      lang=en rc=5 stderr=stats query requires root
+# expected
+relay-target/listen-port/private-key-mutual: localized prose, rc=2
+pinned-unknown-flag: 'unknown flag: --bogus', rc=2
+pinned-stats-root: 'stats query requires root', rc=5 (root refusal, unchanged)
