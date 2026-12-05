@@ -27,3 +27,17 @@ CLI 包测试、gofmt 与 Go 文案检查均通过。
 实施由 result_navigation 子 Agent 完成，result_evidence_audit 子 Agent 独立对照契约与旧候选转录，
 主 Agent 集成、收窄失败提示、构建并执行独立 PTY 验证。此轮证据只覆盖端口未验证结果的新增导航。
 其余结果页、端口成功和失败变体、窄屏与六语影响面须继续按契约复核。
+
+## 同候选补跑 · Reality 成功、端口拒绝与六语窄屏
+
+使用同一候选在授权 Ubuntu 的独立容器上重跑。Reality 直连通过菜单切换至 8443，产品探针实际完成客户端请求；帮助打开后回到同一成功状态，配置没有新增写入。回退至 443 后探针再次成功，配置哈希恢复到起点。选用产品禁止分配的保留端口 9443 验证拒绝分支，原配置保持不变，不能将该拒绝算作事务中途回滚。
+
+拒绝页六语各取 40×24、80×24、120×40，总共 18 帧。可见画面的失败标题、返回和输入提示均通过核对。另采集 6 张窄屏帮助转录和两张成功链路转录。波斯语这次为 PTY 逻辑顺序核验，既有 mlterm 实拍单独保留。
+
+**发现本地化缺陷**。拒绝页标题、返回和帮助已本地化，非英文结果仍显示英文的底层保留端口原因。本次按呈现和操作可用性通过、原因翻译待修分别记账。全量 Go 测试、vet 和 CLI race 通过。首次全量测试遗漏 legacy 和 release 测试夹具，补齐精确提交的夹具后复跑成功。
+
+[成功页](evidence/business/terminal-port-impact-20261206/port-success-en-80x24.png) ·
+[成功页帮助](evidence/business/terminal-port-impact-20261206/port-success-help-en-80x24.png) ·
+[中文窄屏拒绝页](evidence/business/terminal-port-impact-20261206/port-rejected-zh-40x24.png) ·
+[18 帧核对](evidence/business/terminal-port-impact-20261206/frame-check.txt) ·
+[证据校验和](evidence/business/terminal-port-impact-20261206/SHA256SUMS)

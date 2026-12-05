@@ -1,0 +1,19 @@
+port-rejected-en-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-en-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-en-120x40.pty.log PASS state, return, input prompt on visible frame
+port-rejected-zh-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-zh-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-zh-120x40.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fr-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fr-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fr-120x40.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fa-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fa-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-fa-120x40.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ru-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ru-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ru-120x40.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ko-40x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ko-80x24.pty.log PASS state, return, input prompt on visible frame
+port-rejected-ko-120x40.pty.log PASS state, return, input prompt on visible frame
+18 result rejection frames
