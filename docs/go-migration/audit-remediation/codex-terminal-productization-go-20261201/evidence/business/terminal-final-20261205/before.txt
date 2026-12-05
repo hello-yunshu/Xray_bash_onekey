@@ -1,0 +1,2 @@
+5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a  /opt/candidate/idleleo
+ea7d30314db57a74a8dc227b8ff91cf9b18f79de5d9e2184a4b74daaaa1ddfae  /etc/idleleo/conf/xray/config.json
