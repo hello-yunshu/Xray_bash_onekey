@@ -480,6 +480,7 @@
     "menu.port.result.probeMissing",
     "menu.port.result.probeSkipped",
     "menu.port.result.reason",
+    "menu.port.result.reservedPort",
     "menu.port.result.retry",
     "menu.port.result.return",
     "menu.port.result.rollbackUnknown",

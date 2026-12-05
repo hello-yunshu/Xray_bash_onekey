@@ -39,6 +39,8 @@ type config struct {
 	lang         string
 	json         bool
 	langExplicit bool
+	// Capture typed config-edit errors for the menu before CLI formatting.
+	onConfigEditFailure func(error)
 }
 
 // Run returns a stable Phase 01 exit code.

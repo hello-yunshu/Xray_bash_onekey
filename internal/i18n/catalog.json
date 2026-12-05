@@ -8038,6 +8038,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d2ded9bd9175839c6be2568a1c5ffd1bb204deb0cd511c78e267b3f8e8df405d"
     },
+    "menu.port.result.reservedPort": {
+      "source": "Port %d is reserved for Reality internals. Choose another public port.",
+      "context": "Go menu public port result: the core refused a requested port reserved for Reality.",
+      "translations": {
+        "en": "Port %d is reserved for Reality internals. Choose another public port.",
+        "zh": "端口 %d 由 Reality 内部使用。请选择其他对外端口。",
+        "fr": "Le port %d est réservé au fonctionnement interne de Reality. Choisissez un autre port public.",
+        "fa": "درگاه %d برای استفادهٔ داخلی Reality رزرو شده است. درگاه عمومی دیگری انتخاب کنید.",
+        "ru": "Порт %d зарезервирован для внутренних нужд Reality. Выберите другой публичный порт.",
+        "ko": "포트 %d번은 Reality 내부용으로 예약되어 있습니다. 다른 공개 포트를 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9ab8425be2f08cd4d5e251f2d6e12dbf53b71af2a428f7ac8d552cbd71df6f9c"
+    },
     "menu.port.result.rollbackVerified": {
       "source": "Previous configuration and service verified as restored",
       "context": "Go CLI menu: port result row, only shown after the old link was re-probed",

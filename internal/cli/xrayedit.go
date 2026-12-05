@@ -17,6 +17,9 @@ import (
 // editFail keeps an unreachable Reality origin in the "refused, nothing
 // written" class (exit 2) instead of a generic execution failure.
 func editFail(opts Options, cfg config, err error) int {
+	if cfg.onConfigEditFailure != nil {
+		cfg.onConfigEditFailure(err)
+	}
 	if errors.Is(err, deploy.ErrOriginUnreachable) {
 		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
 	}

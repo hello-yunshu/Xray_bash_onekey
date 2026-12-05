@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -11,6 +12,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
 // menuPortResult is what one public-port attempt actually produced. It keeps
@@ -27,15 +29,16 @@ type menuPortResult struct {
 	// terminal session. A preview must render a dialable URI, and the install
 	// metadata does not always carry a public address, so the links page asks
 	// once instead of writing anything.
-	host       string
-	linksFail  bool
-	probe      string
-	rollback   string
-	detail     []menuRow
-	retryable  bool
-	committed  bool
-	clientOK   bool
-	rollbackOK bool
+	host         string
+	linksFail    bool
+	probe        string
+	rollback     string
+	detail       []menuRow
+	retryable    bool
+	committed    bool
+	clientOK     bool
+	rollbackOK   bool
+	reservedPort int
 }
 
 // menuPublicPortTask owns the port-change task loop so a rejected port can be
@@ -140,11 +143,21 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
-	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", args)
+	editCfg := cfg
+	var reserved *xraycfg.RealityReservedPortError
+	editCfg.onConfigEditFailure = func(err error) {
+		errors.As(err, &reserved)
+	}
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, editCfg, "xray", args)
 	if code != 0 {
 		// A rejected preview is still a result: keep the old port, name the
 		// failing validation point when the core reported one, and leave the
 		// user on a result page instead of a bare exit-code line.
+		if reserved != nil {
+			result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw), raw, errRaw)
+			result.reservedPort = reserved.Port
+			return result, true
+		}
 		return menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw), raw, errRaw), true
 	}
 	var preview menuConfigEditReport
@@ -183,8 +196,15 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if cfg.root != "/" || host.InContainer() {
 		applyArgs = append(applyArgs, "--container")
 	}
-	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, cfg, "xray", applyArgs)
-	result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuPublicPortApplyState(raw), raw, errRaw)
+	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, editCfg, "xray", applyArgs)
+	state := menuPublicPortApplyState(raw)
+	if reserved != nil {
+		state = menuFailureState(raw)
+	}
+	result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), state, raw, errRaw)
+	if reserved != nil {
+		result.reservedPort = reserved.Port
+	}
 	result.transport, result.inbound, result.users = transport, inboundIndex, users
 	if code != 0 {
 		return result, true
@@ -573,6 +593,9 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		}
 	case strings.Contains(upper, "ROLLED_BACK"), strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "FAILED"):
 		detail := strings.TrimSpace(strings.TrimPrefix(result.state, "FAILED · "))
+		if result.reservedPort != 0 {
+			detail = i18n.T(cfg.lang, "menu.port.result.reservedPort", result.reservedPort)
+		}
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
 		if detail != "" && !strings.EqualFold(detail, "FAILED") {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})

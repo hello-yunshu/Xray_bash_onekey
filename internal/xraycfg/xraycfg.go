@@ -262,7 +262,7 @@ func Generate(spec Spec) (Generated, error) {
 	// and rejects them as the operator-facing port for every Reality mode.
 	if spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance {
 		if isRealityReservedPort(spec.Port) {
-			return Generated{}, fmt.Errorf("port %d is reserved for Reality internals (9403, 9404, 9443, 9444)", spec.Port)
+			return Generated{}, &RealityReservedPortError{Port: spec.Port}
 		}
 	}
 	if spec.PublicPort == 0 {
@@ -286,7 +286,7 @@ func Generate(spec Spec) (Generated, error) {
 	if (spec.Mode == ModeRealityNginx ||
 		(spec.Mode == ModeRealityBalance && spec.BalanceRole == BalanceRolePrimary)) &&
 		isRealityReservedPort(spec.PublicPort) {
-		return Generated{}, fmt.Errorf("public port %d is reserved for Reality internals (9403, 9404, 9443, 9444)", spec.PublicPort)
+		return Generated{}, &RealityReservedPortError{Port: spec.PublicPort, Public: true}
 	}
 	if spec.Listen == "" {
 		if spec.Mode == ModeReality || spec.Mode == ModeRealityBalance {
@@ -1103,6 +1103,21 @@ func buildTLSServerFragments(defs []inboundDef) map[string]string {
 		frags[name] = fmt.Sprintf("server 127.0.0.1:%d weight=50 max_fails=2 fail_timeout=10;\n", def.port)
 	}
 	return frags
+}
+
+// RealityReservedPortError identifies an operator-facing port rejected by the
+// Reality port policy while preserving the CLI diagnostic text.
+type RealityReservedPortError struct {
+	Port   int
+	Public bool
+}
+
+func (e *RealityReservedPortError) Error() string {
+	port := "port"
+	if e.Public {
+		port = "public port"
+	}
+	return fmt.Sprintf("%s %d is reserved for Reality internals (9403, 9404, 9443, 9444)", port, e.Port)
 }
 
 func isRealityReservedPort(p int) bool {
