@@ -37,10 +37,7 @@ func menuNavKeys(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 		menuPauseAfterOutput(ctx, scanner, opts, cfg)
 		return cfg, true
 	case "l":
-		lang, pinned := chooseMenuLanguage(ctx, scanner, opts, cfg)
-		next := configWithLanguage(cfg, lang)
-		next.langPinned = pinned
-		return next, true
+		return configWithLanguage(cfg, chooseMenuLanguage(ctx, scanner, opts, cfg)), true
 	}
 	return cfg, false
 }

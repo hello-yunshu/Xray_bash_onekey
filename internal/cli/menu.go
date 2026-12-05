@@ -135,16 +135,19 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 	scanner := bufio.NewScanner(opts.In)
 	scanner.Buffer(make([]byte, 1024), 16*1024)
 	page := ""
+	menuSessionLang = ""
 	for {
 		if err := ctx.Err(); err != nil {
 			fmt.Fprintln(opts.Out)
 			return 130
 		}
-		// A task page can change the language through its own "L" key; the
-		// chooser persists the preference with the same command the main menu
-		// uses, so re-read it before painting the next frame rather than
-		// keeping a copy that silently reverts the operator's choice.
-		if !cfg.langExplicit && !cfg.langPinned {
+		// A task page can change the language through its own "L" key but does
+		// not own this loop's config, so the choice is taken from the session
+		// record. Without it the operator is told the change applies to this
+		// session and then sees the old language on the very next frame.
+		if menuSessionLang != "" {
+			cfg.lang = menuSessionLang
+		} else if !cfg.langExplicit {
 			if paths, err := host.NewPaths(cfg.root); err == nil {
 				cfg.lang = readLanguagePreference(paths)
 			}
@@ -193,7 +196,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		case "l":
-			cfg.lang, cfg.langPinned = chooseMenuLanguage(ctx, scanner, opts, cfg)
+			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
 			continue
 		}
 		if page == "" {
@@ -306,7 +309,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "language" {
-			cfg.lang, cfg.langPinned = chooseMenuLanguage(ctx, scanner, opts, cfg)
+			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
 			continue
 		}
 		if selected.mode == "add-user" || selected.mode == "remove-user" {
@@ -3008,9 +3011,16 @@ func menuConfirmPage(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 	return strings.TrimSpace(line) == "1"
 }
 
-// chooseMenuLanguage returns the language the operator settled on and whether
-// the session had to pin it because the preference could not be written.
-func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+// menuSessionLang records the language chosen in this process. Task pages do not
+// own the main loop's config, so the choice is recorded here and every later
+// frame honours it; the preference file remains the copy that outlives the run.
+var menuSessionLang string
+
+// chooseMenuLanguage returns the language the operator settled on, records it as
+// the session language and persists it when the environment allows. A failed or
+// pinned write still changes this session, which is what the "temporary" notice
+// promises.
+func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) string {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	displayLang := cfg.lang
 	if caps.ASCII {
@@ -3045,28 +3055,29 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	writeMenuPrompt(opts.Out, caps, i18n.T(displayLang, "menu.prompt"))
 	line, ok := menuReadLine(ctx, scanner, opts, caps)
 	if !ok {
-		return cfg.lang, false
+		return cfg.lang
 	}
 	choice, _ := strconv.Atoi(strings.TrimSpace(line))
 	if choice < 1 || choice > 6 {
-		return cfg.lang, false
+		return cfg.lang
 	}
 	lang := []string{"zh", "en", "fr", "fa", "ru", "ko"}[choice-1]
 	if !i18n.Complete(lang) {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.catalog.missing"))
 		menuPauseAfterOutput(ctx, scanner, opts, cfg)
-		return cfg.lang, false
+		return cfg.lang
 	}
+	menuSessionLang = lang
 	if cfg.langExplicit {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-		return lang, false
+		return lang
 	}
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		writeWrapped(opts.Err, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-		return lang, true
+		return lang
 	}
 	args := []string{"set", lang}
 	if cfg.root != "/" || host.InContainer() {
@@ -3074,18 +3085,16 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	}
 	var output, errorsOut strings.Builder
 	code := languageCommand(Options{In: strings.NewReader(""), Out: &output, Err: &errorsOut}, cfg, paths, args)
-	pinned := false
 	if code == 0 {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.saved"), terminalColumns(opts))
 	} else {
-		// The store kept the old language; pin the session so the main menu
-		// does not re-read it and contradict the "temporary" notice.
-		pinned = true
+		// The store kept the old language; the session language above is what
+		// keeps the rest of this run in the language just chosen.
 		fmt.Fprintln(opts.Err, strings.TrimSpace(errorsOut.String()))
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 	}
 	menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
-	return lang, pinned
+	return lang
 }
 
 func configWithLanguage(cfg config, lang string) config {
