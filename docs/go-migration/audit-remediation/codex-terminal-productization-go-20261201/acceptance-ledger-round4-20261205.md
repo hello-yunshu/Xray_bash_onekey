@@ -144,5 +144,5 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | J3 | Go 检查、候选构建、用户文案扫描 | PASS | 固定 Go 1.27.4 摘要镜像；全量 `go vet`、`go test`、CLI/Deploy race、静态构建、gofmt 和用户文案扫描日志见新证据目录。候选 SHA-256 为 `1819ef65…`。 |
 | J4 | 截图/PTY 日志脱敏、索引与哈希可核验 | PASS | 新目录 `evidence-index.json` 44 文件、32 文本文件、0 凭据命中；`SHA256SUMS` 全项通过。PTY 帧由真实运行转录经 ANSI/VT 渲染重建。 |
 | J5 | 18 屏、双服务/故障/中转变体、多终端矩阵、负责人最终视觉签收 | OPEN | 本轮只读 QA 只通过英文 80×24 首页和添加用户取消页。40 列中文已在本轮候选 PTY 收帧；底栏宽度、宽屏告警色及拓扑截图仍有剩余差异/覆盖缺口。签收仍由负责人完成，本节不代签。 |
-| J6 | 推送后 CI 与首次门禁失败处置 | PASS（记录首败并修复后重跑） | 首次 `9babc10b9` 的 Privacy Guard 与 parity gate 因构建主机路径失败；匿名化后 `aff24da3b` 的 8/8 Actions 全 success。最终 HEAD `46dd4a345` 的 8/8 也成功；Test Install 安全回归首跑检测到 runner 系统 stamp 文件变化，失败 job 第 2 次通过。失败、修复与所有运行 ID 见新报告「CI 与失败记录」。 |
-| J7 | S1 拒绝入口测试与主机后台写入隔离 | OPEN（待远程 CI） | 在 `8d6268634` 上重复遇到 runner 创建 `var/lib/logrotate/status`，与前一轮的 xfs stamp 一样，都是被测进程之外的系统树创建。为保留完整快照、不加排除路径，S1 原测试改在一次性 Ubuntu 24.04 Docker 根文件系统运行；`.223` 实跑 PASS，GitHub Actions 尚待本次改动验证。 |
+| J6 | 推送后 CI 与首次门禁失败处置 | PASS（记录首败并修复后重跑） | 首次 `9babc10b9` 的 Privacy Guard 与 parity gate 因构建主机路径失败；匿名化后 `aff24da3b` 的 8/8 Actions 全 success。`46dd4a345` 的 Test Install 安全回归首跑检测到 runner 系统 stamp 文件变化，失败 job 第 2 次通过；相同不稳定问题后由 J7 修复。失败、修复与所有运行 ID见新报告「CI 与失败记录」。 |
+| J7 | S1 拒绝入口测试与主机后台写入隔离 | PASS | 在 `8d6268634` 上重复遇到 runner 创建 `var/lib/logrotate/status`，与前一轮的 xfs stamp 一样，都是被测进程之外的系统树创建。为保留完整快照、不加排除路径，S1 原测试改在一次性 Ubuntu 24.04 Docker 根文件系统运行；`.223` 实跑 PASS，`b3e0e94e6` 的 Test Install/security-regression 也通过，且该提交 8/8 workflow 全 success。 |
