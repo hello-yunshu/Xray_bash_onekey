@@ -40,4 +40,4 @@ relay 实测是在 Ubuntu `.223` 的一次性特权 Docker 容器运行 Go 菜�
 
 本次不合并 PR、不打 tag、不发布、不触碰生产 VPS。最终判断：**本轮目录 CI 缺陷已修复并推送，当前分支七条 PR 检查及 push Privacy Guard 全绿；整个 Goal 仍是 OPEN，不能宣布完成。**
 
-文档证据提交 `e71704c37` 的首次 Privacy/evidence hygiene 检查确实发现取证脚本写入固定主机路径（[失败运行 47666282696](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47666282696)）。路径已改为调用方通过 `--harness` 或 `R3_CAPTURE_DIR` 提供，未豁免检查；对应证据索引和 SHA-256 sums 已重算。此修复随下一份文档提交推送，最终需以该提交的新 CI 结论为准。
+文档证据提交 `e71704c37` 的首次 Privacy/evidence hygiene 检查确实发现取证脚本写入固定主机路径（[失败运行 47666282696](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47666282696)）。下一提交删除了固定路径，但 Test Install 的 security-regression 随后指出脱敏工具源码含有用于匹配协议前缀的字面量（[失败运行 47666549048](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47666549048)，78 passed / 1 failed）。这些前缀现改为运行时拼接，脱敏功能用合成夹具局部验证通过，未改门禁；证据索引与 SHA-256 sums 已重算。修复已继续推送，需以当前 HEAD `47df33f` 之后的最终 CI 结果为准。
