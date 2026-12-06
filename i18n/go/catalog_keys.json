@@ -276,6 +276,7 @@
     "menu.edit.impact",
     "menu.edit.pathInvalid",
     "menu.edit.pathPrompt",
+    "menu.edit.preview.sniDialHost",
     "menu.edit.previewImpact",
     "menu.edit.result.committed",
     "menu.edit.result.failed",

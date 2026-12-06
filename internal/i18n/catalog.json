@@ -6666,6 +6666,20 @@
       "sourceHash": "65bdc4a0891a3e50bc14d7f14176c7f71de3bd0fc2cb31da626089df4412bc0e",
       "reviewStatus": "owner-accepted"
     },
+    "menu.edit.preview.sniDialHost": {
+      "source": "Before sharing, verify the address clients will connect to. The Reality SNI may differ from that address.",
+      "context": "Go terminal config edit preview warning for links based on Reality SNI",
+      "translations": {
+        "en": "Before sharing, verify the address clients will connect to. The Reality SNI may differ from that address.",
+        "zh": "分享前，请核对客户端实际连接的地址。Reality SNI 可能与该地址不同。",
+        "fr": "Avant de partager le lien, vérifiez l’adresse à laquelle les clients se connecteront. Le SNI de Reality peut être différent.",
+        "fa": "پیش از اشتراک‌گذاری، نشانی اتصال کلاینت‌ها را بررسی کنید. SNI در Reality ممکن است با این نشانی متفاوت باشد.",
+        "ru": "Перед отправкой ссылки проверьте адрес, к которому будут подключаться клиенты. SNI Reality может отличаться от этого адреса.",
+        "ko": "공유하기 전에 클라이언트가 연결할 주소를 확인하세요. Reality SNI는 해당 주소와 다를 수 있습니다."
+      },
+      "sourceHash": "4cc2f6d9665e409173e1a90548e3dff52d1b005983337322f9c6d2cd18c52f7d",
+      "reviewStatus": "unreviewed"
+    },
     "menu.edit.previewImpact": {
       "source": "Clients may need new connection information after this change.",
       "context": "Go terminal menu: preview",

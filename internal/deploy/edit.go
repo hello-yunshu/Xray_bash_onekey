@@ -42,6 +42,9 @@ type EditSpec struct {
 	RotationConfirmed bool
 }
 
+// RealitySNIDialHostWarning is the CLI report warning for a link that uses SNI as its address.
+const RealitySNIDialHostWarning = "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+
 // EditReport describes what the edit changed and where the backup lives.
 type EditReport struct {
 	Mode          string   `json:"mode"`
@@ -200,8 +203,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if res.Mode == xraycfg.ModeReality && strings.TrimSpace(spec.Request.Host) == "" {
 		// serverNames is the SNI clients present, not the address they dial. Say
 		// so instead of leaving a link that nobody can connect to.
-		report.Warnings = append(report.Warnings,
-			"share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link")
+		report.Warnings = append(report.Warnings, RealitySNIDialHostWarning)
 	}
 	if spec.Request.ListShortIDs {
 		// Read-only: the runtime config and the front are untouched.

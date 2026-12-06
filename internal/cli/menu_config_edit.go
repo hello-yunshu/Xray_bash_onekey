@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
@@ -235,8 +236,14 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 	if preview.Disconnect {
 		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.edit.disconnect"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
-	if hasWarning(preview.Warnings) {
-		page.Summary = append(page.Summary, menuRow{Text: "! " + menuSanitizeJoined(preview.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+	for _, warning := range preview.Warnings {
+		text := sanitizeMenuText(warning)
+		if warning == deploy.RealitySNIDialHostWarning {
+			text = i18n.T(cfg.lang, "menu.edit.preview.sniDialHost")
+		}
+		if strings.TrimSpace(text) != "" {
+			page.Summary = append(page.Summary, menuRow{Text: "! " + text, Tone: menuToneWarning, Card: true, Wrap: true})
+		}
 	}
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
 		menuRenderCancelled(opts, cfg)
