@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-07",
+  "host": "Ubuntu .223; all real service tasks inside disposable idleleo-e2e:24.04 Docker/systemd container",
+  "bashBaseline": {
+    "version": "3.3.6",
+    "sourceCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+    "installBlob": "6b259f326e311a672779596ac454f027c7731924"
+  },
+  "runtime": {
+    "xray": "26.11.9",
+    "initialVlessClients": 1,
+    "finalVlessClients": 1,
+    "finalXrayActive": true,
+    "finalXrayConfigTestExit": 0,
+    "finalPort": 443,
+    "finalConfigSha256": "56b63d5f070320169b043f66ec1d75b988ba2784da1aa80d3cae52661aeaa31a"
+  },
+  "tasks": {
+    "bashInstall": {
+      "result": "PASS",
+      "facts": [
+        "frozen Bash v3.3.6 installer installed actual Xray 26.11.9",
+        "Xray active; initial one-client config; xray run -test exit 0"
+      ]
+    },
+    "goMigration": {
+      "result": "PASS_CLEAN_SEQUENCE",
+      "facts": [
+        "Go menu prepared, validated and activated in the clean sequence",
+        "entry points to Go manager; bridge reports COMMITTED; Xray stayed active; runtime config hash unchanged across activation"
+      ]
+    },
+    "bashUserAddRemove": {
+      "result": "PASS",
+      "facts": [
+        "actual Bash menu add changed client count 1 to 2; service active and config test exit 0",
+        "actual Bash menu remove changed count 2 back to 1"
+      ]
+    },
+    "goUserAddRemove": {
+      "result": "PASS",
+      "facts": [
+        "actual Go menu add 1 to 2, COMMITTED; client data-plane returned HTTP 301 and 167 bytes",
+        "actual Go menu removal 2 to 1, COMMITTED; config test exit 0; Xray active; post-removal hash differs from pre-add hash, so only count/health are claimed"
+      ]
+    },
+    "bashPort": {
+      "result": "PASS",
+      "facts": [
+        "actual Bash menu changed 443 to 8443 and restored 443; each config test exit 0 and service active",
+        "backup restore also returned 8443 to 443 with original Bash config digest"
+      ]
+    },
+    "goPort": {
+      "result": "BLOCKED_BY_OWNERSHIP_GUARD",
+      "facts": [
+        "baseline menu disabled the port task because old Bash metadata has no Go install.port",
+        "controlled UI experiment inferred the sole verified VLESS listener and enabled the route; Go core then refused to edit only its copy because /etc/idleleo/conf/install_config.json remains Bash-owned",
+        "attempted change did not write; port remained 443, Xray active, config test exit 0; unsafe visibility-only patch was reverted"
+      ]
+    },
+    "bashBackupRestore": {
+      "result": "PASS",
+      "facts": [
+        "real Bash menu created a backup and restored the prior 443 config after a temporary port change",
+        "service active and Xray config test exit 0"
+      ]
+    },
+    "goBackupRestore": {
+      "result": "PASS",
+      "facts": [
+        "Go menu created a 6-file 4306-byte archive and verified it",
+        "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0"
+      ]
+    },
+    "goServiceLogs": {
+      "result": "PASS_READ_ONLY",
+      "facts": [
+        "Go diagnostics menu reports xray active/enabled, nginx absent/inactive, idleleo scheduler timer active/enabled",
+        "Go menu opened actual Xray error log; only service-start events appeared"
+      ]
+    },
+    "goUpdateCheck": {
+      "result": "UNAVAILABLE_NO_CHANNEL",
+      "facts": [
+        "actual update-check menu reports no update channel configured; no update was applied"
+      ]
+    },
+    "certificate": {
+      "result": "NOT_APPLICABLE_TO_FIXTURE",
+      "facts": [
+        "both sides use Reality/raw and no TLS certificate; this does not close the overall certificate comparison requirement"
+      ]
+    }
+  },
+  "limitations": [
+    "This is not the complete D2 Bash/Go task matrix: Bash service/log and update parity remain unverified; Go port remains safely blocked by legacy ownership; certificate comparison needs a TLS fixture.",
+    "Go candidate is not bound to a trusted release manifest and update channel is unconfigured.",
+    "Original mixed-order container migration drift failure remains preserved separately; this clean sequence does not erase it."
+  ]
+}

@@ -1,4 +1,10 @@
+# 最新状态指针（2026-12-07）
+
+后续 clean-sequence 实测和负责人视觉签收已更新：[第五轮中文验收报告](report-round5-20261207.md)、[增量账本](acceptance-ledger-round5-20261207.md)、[Bash/Go D2 clean-sequence 证据](evidence/business/bash-go-task-comparison-20261207/clean-sequence/README.md)。负责人已接受 d036074b 当前实际界面；整体验收仍 NO_GO/OPEN，Go 端口被 Bash 所有权 Guard 拒绝，其他 D2 与外部六语/终端环境缺口未关闭。本文以下各轮状态保留为历史记录。
+
 # Xray Go 终端产品化收尾审计报告
+
+> **当前状态更新于 2026-12-07：** 本文以下内容是 2026-12-02 候选的历史审计，不再代表最新界面或整体状态。当前候选是 d036074，18 屏为 17 PASS / 1 PARTIAL，负责人已签收视觉；Bash/Go 同任务对照仍部分开放，因此整体仍为 **NO_GO**。请以[更新账本](tasks.md)及[本轮真实任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)为准。
 
 日期：2026-12-02  
 分支：`work/go-hardening-parity-20261119`  

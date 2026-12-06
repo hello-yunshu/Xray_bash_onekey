@@ -1,4 +1,27 @@
-# 本轮验收账本（2026-12-02）
+# 2026-12-07 D2 clean-sequence update
+
+负责人已明确回复“接受当前界面”，对 d036074b 实际终端 UI 的视觉签收现已关闭；18 屏独立审查仍为 17 PASS / 1 PARTIAL（原生 bidi 布局）。
+
+`.223` 一次性 Docker/Xray 环境中的 clean-sequence 对照已补实 Go 迁移、Go 用户增删、Go 备份验证恢复、Go 服务/日志与更新检查；Bash 用户增删、端口往返、备份恢复也有对应实测。Go 端口核心因旧 Bash `install_config.json` 所有权 Guard 拒写，试图仅推导端口开启菜单的代码已撤回。Bash 服务 action/log 与 Bash update 同任务、TLS 证书同任务仍 OPEN。
+
+最新报告：[第五轮验收报告](report-round5-20261207.md)；[增量账本](acceptance-ledger-round5-20261207.md)；[D2 对照证据](evidence/business/bash-go-task-comparison-20261207/clean-sequence/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
+
+# 本轮验收账本（更新至 2026-12-07）
+
+> 当前状态以本节和本文末的 2026-12-07 复核为准；下方 2026-12-02 表格保留为历史快照，不覆盖本次 d036074 验收。
+
+## 2026-12-07 当前状态
+
+| 项 | 当前判定 | 证据与范围 |
+|---|---|---|
+| 当前候选 | `d036074b1c8bb1cbc500ef106c32b3848cf7a140` | `idleleo` SHA-256 `d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7`；配套 `idleleo-recover` SHA-256 `f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449`。 |
+| 18 屏视觉审查 | 17 PASS / 1 PARTIAL | 独立 QA 在 18 个 contract ID 上逐项对照；`home-relay` 为有影响分析的 c074 证据复用，其余最新画面来自 d036 实际 PTY。RTL 真终端仍 PARTIAL。详见 [d036074 视觉复核](visual-review-d036074-20261207.md)。 |
+| 负责人视觉签收 | PASS | 负责人于 2026-12-07 明确回复“接受当前界面”。该签收只覆盖当前候选视觉，不替代功能、任务对照或外部终端验收。 |
+| Bash/Go 同任务对照（GOAL §D2） | OPEN / PARTIAL | 本轮实际对照 Bash v3.3.6 与 Go d036 的添加用户、Bash 删除用户、Go 预迁移备份及迁移准备/漂移拒绝；Go 删除用户受测试顺序引发的摘要漂移阻止。端口、服务/日志、更新、备份恢复仍缺 Bash 与 Go 成对任务证据。完整记录见 [Bash/Go 对照证据](evidence/business/bash-go-task-comparison-20261207/README.md)。 |
+| 迁移验证 | FAIL_CLOSED，未激活 | 恢复入口缺失先被拒绝；补齐哈希匹配配套件后成功准备。准备后配置被另一入口改动，验证拒绝激活；恢复也拒绝删除准备后变更的管理器元数据。该交错操作是本次一次性容器的测试状态，不冒充产品迁移通过。Xray 最终仍 active、配置校验退出码 0。 |
+| 整体 Goal | OPEN / NO_GO | 18 屏签收已完成，但 §D2 对照、迁移干净顺序复验、Actions 在线翻译、原生 RTL/Windows/移动端覆盖等仍未全部完成。 |
+
+2026-12-07 的菜单任务逐条输入、PTTY 转录、客户端指标及边界状态见上述对照包。新旧账本不合并 PASS 计数；本轮没有修改产品代码或验收门槛。
 
 状态含义：PASS=有本轮候选的直接证据；PARTIAL=局部通过但范围不足；OPEN=未完成；FAIL=本轮有效验收失败。未将子任务局部通过合并成整体通过。
 

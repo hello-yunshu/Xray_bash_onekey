@@ -199,3 +199,11 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | M10 | 负责人最终视觉签收与整体 Goal | OPEN | 独立 QA 的 18 屏视觉映射完成，但 `home-relay` 明确为影响复用且语言页原生 bidi 为 PARTIAL；负责人最终签收仍需本人完成。 |
 
 **语义映射更正：**Phase H 的原 `add-user-80x24` 实为预提交确认页，`add-user-confirm-80x24` 实为已提交结果页；原 `result-cancel-*` 是维护页的卸载取消。三组原证据仍保留并改名为 `supplemental-*`。当前契约 `add-user` 与 `result-cancel` 已各有真实正确画面，不能用旧文件名前缀代替语义核对。
+
+## 2026-12-07 负责人签收与 Bash/Go 任务对照
+
+- 负责人于 2026-12-07 明确回复“接受当前界面”；签收记录绑定 [d036074 18 屏视觉复核](visual-review-d036074-20261207.md)。此签收仅关闭视觉负责人确认，不关闭整体验收。
+- 新增 [Bash/Go 菜单任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)：冻结 Bash v3.3.6 与 d036074 在 `.223` 一次性 Docker/systemd/Xray 容器内实测添加用户；另实测 Bash 删除、Go 迁移准备与恢复拒绝。Go 添加事务 `COMMITTED`，真实 SOCKS 客户端回包 HTTP 301/167 字节。
+- 该对照保留了迁移漂移的 fail-closed 结果：准备后交错写配置，验证拒绝激活；恢复拒绝删除准备后的管理器元数据并进入 `RECOVERY_REQUIRED`。Xray 仍 active、配置检查 rc=0。该状态只在一次性测试容器内，不能作为迁移成功证据。
+- §D2 尚未满足：Go 删除用户本轮未能执行；Bash/Go 端口、服务/日志、更新、备份/恢复成对对照缺失。证书在此 Reality/raw 测试夹具不适用，但不能据此关闭整体证书对照项。
+- **整体验收仍 OPEN / NO_GO。** 不因视觉签收或当前矩阵绿灯而标为完成。

@@ -1,0 +1,6 @@
+candidate=d036074b baseline menu route: 1 > 4 was disabled ([!]) because imported metadata has no Go install.port
+experiment=acea72ab9 temporary runtime-port inference; menu route 1 > 4 became enabled
+input=8443
+result=operation failed: this root is managed by the Bash installer (etc/idleleo/conf/install_config.json); refusing to edit only the Go copy
+postcondition=public/inbound port 443; xray active; xray run -test exit 0; configSha256=56b63d5f070320169b043f66ec1d75b988ba2784da1aa80d3cae52661aeaa31a
+cleanup=UI-only inference change reverted at 28b7316a6; disposable container binary restored to baseline hash d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7

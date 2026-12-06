@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "commit": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+    "sha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+    "build": "Ubuntu .223; golang:1.27.4 pinned digest; CGO_ENABLED=0 GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false"
+  },
+  "experiment": {
+    "commit": "acea72ab9d5cb2ba494a042d5bf6bf065b5c899f",
+    "sha256": "2811373a3c86aa0b94fe78d66c0521aeb60b8bffe38a9fb20f82edf07b01b2ad",
+    "result": "enabled port menu using verified runtime inference; core refused writes while Bash install_config.json remained authoritative; commit was reverted"
+  },
+  "finalBranchHead": "28b7316a62c0e865372db0c4603a6ae5d8972e95"
+}

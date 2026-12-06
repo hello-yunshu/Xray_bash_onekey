@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "directory": "clean-sequence",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "88e908ddb20038249116bf6c80c0628b5fdf4d0752b319237e6865283cf19d89",
+      "bytes": 5228
+    },
+    {
+      "path": "bash-install/bash-after-user-add.json",
+      "sha256": "99672603fc36f7d42cd02c20ec8dd470663aa1a158ad17327e229b902d8a9410",
+      "bytes": 155
+    },
+    {
+      "path": "bash-install/bash-after-user-remove.json",
+      "sha256": "9d4568e1f781b23d92932aaf6f4113246ecea753655ab441311a00cf86d9292f",
+      "bytes": 155
+    },
+    {
+      "path": "bash-install/bash-backup-restore-state.json",
+      "sha256": "8b0f0598c223f7b481f71d88c9461cd807da83274ee65b6ec81d7de1693ec19f",
+      "bytes": 328
+    },
+    {
+      "path": "bash-install/bash-before-user-add.json",
+      "sha256": "b5724374b38321c1cbdc6797e3dd856b19b1d249b1c20a4e1e151a86b39ed00f",
+      "bytes": 128
+    },
+    {
+      "path": "bash-install/bash-port-443-restore-state.json",
+      "sha256": "b02099eedd26d9ec81c932b459adf21db966ec5511364f0bfec6ac160cc1a04a",
+      "bytes": 316
+    },
+    {
+      "path": "bash-install/bash-port-8443-for-restore-state.json",
+      "sha256": "a8a97341d98fb2d100018f4e942f5e879c7e9589b3a02ec899743fd449eb7b0d",
+      "bytes": 328
+    },
+    {
+      "path": "bash-install/bash-port-8443-state.json",
+      "sha256": "98843ea2227125f87b07ef6f38bab294943a92d1ffc9e45ed73d1d0950bd7e4f",
+      "bytes": 316
+    },
+    {
+      "path": "bash-install/logs.json",
+      "sha256": "72930190d451f35957160ffa002d58afbc72d3af394610a19ba0a6c9431b3efd",
+      "bytes": 434
+    },
+    {
+      "path": "bash-install/pty/bash-add-user-clean-zh-80x24.screen.log",
+      "sha256": "9ed9d02b832e13a54ee05994fc2921b472298bfb3620c5aacfa501722f4111a6",
+      "bytes": 9082
+    },
+    {
+      "path": "bash-install/pty/bash-backup-create-clean-zh-80x24.screen.log",
+      "sha256": "7758fe8a77d290f180d5e50432225cf61c73a24913e54240e5a45ab6903fe6a6",
+      "bytes": 7213
+    },
+    {
+      "path": "bash-install/pty/bash-backup-menu-clean-zh-80x24.screen.log",
+      "sha256": "b19ccca6007af14b1ad4ffe0781fdc8dfbfa42deca6516cc4656e96e3633f102",
+      "bytes": 4571
+    },
+    {
+      "path": "bash-install/pty/bash-backup-restore-clean-zh-80x24.screen.log",
+      "sha256": "3b2d39f14aac41d3307a4b84a8c2be6bea587be678b4affb1800d70de88a6519",
+      "bytes": 7386
+    },
+    {
+      "path": "bash-install/pty/bash-port-443-restore-clean-zh-80x24.screen.log",
+      "sha256": "f93eae4456e9be8cff1e7c6593778cb90572a9232a890aa260a5a3558789026b",
+      "bytes": 17847
+    },
+    {
+      "path": "bash-install/pty/bash-port-8443-clean-zh-80x24.screen.log",
+      "sha256": "2d67619ecdc3344f49df3f36e3afea8bceedaa2c33f117e9c69ff8ceb0cb8d29",
+      "bytes": 17835
+    },
+    {
+      "path": "bash-install/pty/bash-port-8443-for-restore-clean-zh-80x24.screen.log",
+      "sha256": "2d67619ecdc3344f49df3f36e3afea8bceedaa2c33f117e9c69ff8ceb0cb8d29",
+      "bytes": 17835
+    },
+    {
+      "path": "bash-install/pty/bash-remove-user-clean-zh-80x24.screen.log",
+      "sha256": "390e01a68cf1e5bde6a554ab0eacd3fb5dea14aca71978f524a7dbfa001538a6",
+      "bytes": 8839
+    },
+    {
+      "path": "bash-install/pty/bash-service-actions-clean-zh-80x24.screen.log",
+      "sha256": "edcf6072082838425019f47e6ea14e0c03d213bb73e5479d82085f4ee13e4701",
+      "bytes": 3167
+    },
+    {
+      "path": "bash-install/pty/bash-service-menu-clean-zh-80x24.screen.log",
+      "sha256": "8621e50114f3bcc4e8ab55fb88363fe802f97d84bfdee0784215cf45bbdc6010",
+      "bytes": 4351
+    },
+    {
+      "path": "bash-install/runtime.json",
+      "sha256": "4665b5ca9ad392686558ae342ab21b8330d51c8c7b50c23331171ef0d889cf75",
+      "bytes": 518
+    },
+    {
+      "path": "bash-install/state/xray-test.log",
+      "sha256": "3cb5e9fb3a33feaa2a226a8512b88e272a96b806220c087df24cf6b602d3f875",
+      "bytes": 257
+    },
+    {
+      "path": "go/go-after-add.json",
+      "sha256": "e4a2d9c2b1902f900479d113eb92a242f5bfce3cac43558ca0fc52ccbaadd40e",
+      "bytes": 155
+    },
+    {
+      "path": "go/go-before-add.json",
+      "sha256": "b5724374b38321c1cbdc6797e3dd856b19b1d249b1c20a4e1e151a86b39ed00f",
+      "bytes": 128
+    },
+    {
+      "path": "go/pty/go-add-before-restore-clean-zh-80x24.screen.log",
+      "sha256": "ed11c18c1d5977d1884968d2aeb08ccb31534af07b288b47d0e94eb646395108",
+      "bytes": 2903
+    },
+    {
+      "path": "go/pty/go-add-user-clean-zh-80x24.screen.log",
+      "sha256": "e3d58a31e45860b571a7358d9748e6d62c9d96613b44858e99a37a578c2ff78e",
+      "bytes": 2554
+    },
+    {
+      "path": "go/pty/go-backup-create-clean-zh-80x24.screen.log",
+      "sha256": "17a44edfde5be2358008894ccd517d7e6d7d9a56ce48aaabff5657b8d46a3ec4",
+      "bytes": 2535
+    },
+    {
+      "path": "go/pty/go-backup-menu-clean-zh-80x24.screen.log",
+      "sha256": "2e690fc075c117d98b0f3639a0c321902432f3309d144ff357509ec444e8b8df",
+      "bytes": 1574
+    },
+    {
+      "path": "go/pty/go-backup-restore-apply-clean-zh-80x24.screen.log",
+      "sha256": "e95b45379f279cb38897af9893e24bed33447ee4d6f351a5aafdbd58b4056aae",
+      "bytes": 2814
+    },
+    {
+      "path": "go/pty/go-backup-restore-preview-clean-zh-80x24.screen.log",
+      "sha256": "f9035509b676dbdeaa1429000a07d0052050f60ef402d78d0ee63da696a34eca",
+      "bytes": 2609
+    },
+    {
+      "path": "go/pty/go-backup-verify-clean-zh-80x24.screen.log",
+      "sha256": "4503a8b6c45e1a83d1a3c91563ab0e217c0e1c75ad5bb7a7ddf772fe47991008",
+      "bytes": 1605
+    },
+    {
+      "path": "go/pty/go-backup-verify-result-clean-zh-80x24.screen.log",
+      "sha256": "8e6fb0958c763407551c31897496776d5dc2d0e6eecbcbda3127e65fe6da9ef0",
+      "bytes": 1835
+    },
+    {
+      "path": "go/pty/go-diagnostics-menu-clean-zh-80x24.screen.log",
+      "sha256": "b2154d2c3faad58253216720937ab94571c50e77b7ccc5cebf01b0ae1aaa5763",
+      "bytes": 1461
+    },
+    {
+      "path": "go/pty/go-error-logs-clean-zh-80x24.screen.log",
+      "sha256": "ae19f37a00483325fb8e224e3600b0405225ed3df2ab8a996fdf8dbb9c5dfcaa",
+      "bytes": 2259
+    },
+    {
+      "path": "go/pty/go-migration-activate-clean-zh-80x24.screen.log",
+      "sha256": "799ae6da7056bf6ef93d63849ceaa133c3d20333e0166ece489c58d2d369ff45",
+      "bytes": 2442
+    },
+    {
+      "path": "go/pty/go-migration-stage-clean-zh-80x24.screen.log",
+      "sha256": "b07dc3bf58bc376bf0869bbc33784ecb1689a90105acae372ff03d8fbceb7831",
+      "bytes": 2865
+    },
+    {
+      "path": "go/pty/go-migration-validate-clean-zh-80x24.screen.log",
+      "sha256": "d81e0b14a48f3f1437849a393e8a8530e871cbc035e7a8821d0b0c6dda740a1c",
+      "bytes": 2943
+    },
+    {
+      "path": "go/pty/go-node-menu-clean-zh-80x24.screen.log",
+      "sha256": "ac14504760a046c0f845e9f2b148806185d1e8fab56f8dc1338851ba2478a091",
+      "bytes": 1259
+    },
+    {
+      "path": "go/pty/go-node-menu-fixed-clean-zh-80x24.screen.log",
+      "sha256": "20d8693a3eb4a39cf181fe6aa0f03ce3e7c977ebecf1cf85739b476b7a8c36bd",
+      "bytes": 1241
+    },
+    {
+      "path": "go/pty/go-port-to-8443-fixed-clean-zh-80x24.screen.log",
+      "sha256": "3a5106c0ef6f33b653de06d2e213ad4cf253c56186d66ceb38022c2d83370bb7",
+      "bytes": 2684
+    },
+    {
+      "path": "go/pty/go-remove-route-clean-zh-80x24.screen.log",
+      "sha256": "cc4111c44c9ef9ca88c42c8c755194243cbc312fb200d043aaa2081f43f67736",
+      "bytes": 1354
+    },
+    {
+      "path": "go/pty/go-remove-user-clean-zh-80x24.screen.log",
+      "sha256": "86c214530ac72d001443be5708d01e225e9f09adf06b9cafa7ea0d7ef5e5fc42",
+      "bytes": 2880
+    },
+    {
+      "path": "go/pty/go-service-status-clean-zh-80x24.screen.log",
+      "sha256": "bbcdc64273110eec5a71074a329b002a9640e360be6342e6f830c90beabff2ec",
+      "bytes": 1676
+    },
+    {
+      "path": "go/pty/go-update-check-clean-zh-80x24.screen.log",
+      "sha256": "9f48b903192270b144d616dc7e364acd4eae1aebed65f2e9c3cf2a5af2311087",
+      "bytes": 1934
+    },
+    {
+      "path": "go/pty/go-users-after-add-clean-zh-80x24.screen.log",
+      "sha256": "5afd8f51f73c4ff3935ec59170e30048149b53291804efb7d382323ce6b6dc41",
+      "bytes": 1082
+    },
+    {
+      "path": "go/pty/go-xray-logs-clean-zh-80x24.screen.log",
+      "sha256": "3166c05de6268fd800cd2bc5d5f6402fe89e97fbf823df56561d520293b2850f",
+      "bytes": 1541
+    },
+    {
+      "path": "logs/candidate-builds.json",
+      "sha256": "a1e258ea14ae111d67ae1b752743ad41c69aa774a8c700a8d2632fa2bbba9a30",
+      "bytes": 677
+    },
+    {
+      "path": "logs/go-client-probe.json",
+      "sha256": "994ac69c9be3dcdbd43dded1040dd9ba203d71e9451330f172fa49f78243e1f3",
+      "bytes": 383
+    },
+    {
+      "path": "logs/go-client-probe.out",
+      "sha256": "89c889563a6d27ce78f634c1caca74202ece16aecbe79a8e8239537dcc2ff765",
+      "bytes": 35
+    },
+    {
+      "path": "logs/go-port-guard-result.log",
+      "sha256": "3f017bc3470dda55e88e9169a9b1479c36f82f602f2ad8232cd17dda7087f3b3",
+      "bytes": 682
+    },
+    {
+      "path": "logs/remote-build.log",
+      "sha256": "a9bcad705a8739c9da9a779ba7c46b89dd9296d3c4f38938316a2d6a6d5b966d",
+      "bytes": 520
+    },
+    {
+      "path": "logs/task-comparison-clean-summary.json",
+      "sha256": "cc9ec0a4f2c749d3dc98783051fdd94773e42d3aa9cee8eafec749db633651f5",
+      "bytes": 4282
+    }
+  ],
+  "redaction": "UUIDs, connection URIs, emails, public keys, short IDs and spiderX fields removed from included terminal evidence; raw installer logs, identity, and config archives excluded."
+}

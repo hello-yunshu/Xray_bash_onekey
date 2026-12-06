@@ -1,3 +1,7 @@
+# 2026-12-07 clean-sequence 与签收增量
+
+负责人现已回复“接受当前界面”，d036074b 终端 UI 签收关闭；整体验收仍 **NO_GO / OPEN**。clean-sequence Bash/Go 对照补齐 Go 迁移、Go 用户增删、双方备份恢复及 Go 服务/日志证据，但 Go 端口变更仍被旧 Bash `install_config.json` 所有权保护拒绝；Bash 服务/日志、Bash 更新、TLS 证书同任务仍未完成。详细结论见 [第五轮报告](report-round5-20261207.md) 与 [增量账本](acceptance-ledger-round5-20261207.md)。以下是 2026-12-06 历史状态，不能覆盖本增量。
+
 # Xray Go 终端产品化收尾状态 · 2026-12-06
 
 > **2026-12-07 更新：**下方原始记录是 2026-12-06 当时状态。Ubuntu SSH/build 状态、快捷键复验、18 屏覆盖及运行时回滚画面状态已由末尾“2026-12-07 最终实机矩阵”更新。旧版状态与历史失败均保留，最新状态以该末节和账本 L/M 为准。
@@ -61,3 +65,9 @@ relay 实测是在 Ubuntu `.223` 的一次性特权 Docker 容器运行 Go 菜�
 - GitHub `AI_API_KEY` secret 名称当前存在；但授权开发分支 API 状态为 `protected=false`，而 `.github/workflows/go-i18n.yml` 的凭据生成 job 严格要求 `workflow_dispatch && github.ref_protected == true`。仓库变量列表无 `TRANSLATION_PROVIDER_CHAIN`，LibreTranslate URL/key 也未配置。未通过改变分支保护或绕过 workflow guard 触发翻译；在线增量 Actions 仍 BLOCKED。离线六语 catalog/工具检查保持 PASS。
 - 仍未完成的 Goal 条目：负责人视觉签收；受支持原生 bidi 终端的完整 Persian 布局签收；Actions 在线增量翻译；Windows/移动端真实终端覆盖。18 屏独立 QA 和真实 Phase H 通过不等于这些外部/签收项已完成，整体 Goal 仍 OPEN。
 - 矩阵和修正补帧的索引及双层 SHA-256 已重建，root 190/190、corrected 32/32 校验通过，credential-pattern scan clean。报告与证据不纳入任何原始分享链接、UUID 或配置内容。
+# 2026-12-07 增量状态
+
+- 负责人已明确签收 d036074 当前终端界面。最新 18 屏审查为 17 PASS / 1 PARTIAL，剩余 PARTIAL 是真实 RTL/bidi 终端显示能力；见 [视觉复核](visual-review-d036074-20261207.md)。
+- 实际 Bash/Go 菜单任务对照已启动并形成可复核证据，但尚不满足 GOAL §D2 的全矩阵。添加用户两边均实测通过，Bash 删除通过，Go 删除仍 OPEN；端口、服务/日志、更新、备份/恢复的成对任务尚缺。
+- Go 迁移准备后遇到配置漂移，验证拒绝激活；恢复拒绝处理准备后被 Go 菜单任务写过的管理器元数据。失败与隔离状态如实记录在 [对照包](evidence/business/bash-go-task-comparison-20261207/README.md)，不记 PASS。
+- 负责人视觉签收已完成，但整体验收仍 **OPEN / NO_GO**。不合并主线、不打 tag、不发布、不操作生产 VPS。

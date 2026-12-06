@@ -1,5 +1,7 @@
 # 真实 PTY 视觉复核与参考图对照
 
+> 本文为 2026-12-02 历史候选记录。最新 d036074 候选、18 屏独立 QA 与负责人签收以[2026-12-07 复核](visual-review-d036074-20261207.md)为准；负责人已接受当前界面，RTL 原生显示仍为 PARTIAL。
+
 候选：`01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a`  
 设计依据：`../codex-terminal-productization-20261129/source-contracts/SCREEN_SPEC.md`、`screens.json`、`../codex-terminal-productization-20261129/design-reference-layered/REFERENCE_INDEX.md`  
 独立 QA：NO_GO。复审只针对本候选真实 PTY transcript 和由其重建的截图，不以设计图冒充运行画面。

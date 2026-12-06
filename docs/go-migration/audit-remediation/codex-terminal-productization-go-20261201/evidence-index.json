@@ -3426,5 +3426,43 @@
       "sha256": "0f076987655588e208a111f2233ff6305ceedc1c28fee4b67ed3f90f1d88f955"
     }
   ],
-  "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31"
+  "homeLayoutCandidateSha256": "5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31",
+  "latestReview": {
+    "date": "2026-12-07",
+    "candidateCommit": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+    "idleleoSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+    "recoverSha256": "f3f2480ace8e936f6c7a8f378a50e469efdbf89c55152e5177df066995843449",
+    "screens": {
+      "pass": 17,
+      "partial": 1,
+      "total": 18,
+      "homeRelay": "impact-analysis reuse from c07430190"
+    },
+    "ownerVisualSignoff": "accepted",
+    "overall": "NO_GO",
+    "report": "visual-review-d036074-20261207.md",
+    "taskComparison": "evidence/business/bash-go-task-comparison-20261207/README.md",
+    "taskComparisonStatus": "PARTIAL_OPEN"
+  },
+  "latestD2Comparison": {
+    "date": "2026-12-07",
+    "status": "PARTIAL_OPEN",
+    "candidate": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+    "candidateSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+    "branchHead": "28b7316a62c0e865372db0c4603a6ae5d8972e95",
+    "report": "report-round5-20261207.md",
+    "ledger": "acceptance-ledger-round5-20261207.md",
+    "evidence": "evidence/business/bash-go-task-comparison-20261207/clean-sequence/evidence-index.json",
+    "visualOwnerSignoff": "accepted by user for current d036074b interface; does not close overall Goal",
+    "open": [
+      "Go port edit blocked by Bash-owned legacy install_config.json",
+      "Bash service/log comparison",
+      "Bash update comparison",
+      "Bash/Go TLS certificate comparison on TLS fixture",
+      "trusted update manifest/channel",
+      "Actions online translation",
+      "native bidi terminal",
+      "Windows/mobile terminal"
+    ]
+  }
 }

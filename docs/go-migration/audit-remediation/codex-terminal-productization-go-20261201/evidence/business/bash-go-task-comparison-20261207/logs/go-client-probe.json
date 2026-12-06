@@ -1,0 +1,9 @@
+{
+  "probe": "local Xray Reality client through SOCKS",
+  "clientSource": "test user created through Go menu",
+  "target": "http://1.1.1.1",
+  "httpStatus": 301,
+  "responseBytes": 167,
+  "uriPersisted": false,
+  "clientConfigPersisted": false
+}
