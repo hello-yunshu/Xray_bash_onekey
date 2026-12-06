@@ -574,9 +574,10 @@ func menuRenderTaskCancelled(ctx context.Context, scanner *bufio.Scanner, opts O
 			{Text: i18n.T(c.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true},
 			{Text: i18n.T(c.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
 		}
+		page.Sections = nil
 		page.Footer = menuShortcutRows(c.lang, caps, "0", returnKey)
 		page.OverflowNotice = i18n.T(c.lang, "menu.overflow")
-		page.Prompt = i18n.T(c.lang, "menu.prompt")
+		page.Prompt = ""
 		return page
 	})
 }

@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"bufio"
+
 	"bytes"
 	"context"
 	"os"
@@ -278,5 +280,24 @@ func TestMenuConfigEditDoesNotClaimRestoreFromOldLinkProbe(t *testing.T) {
 	}
 	if len(options) != 1 || options[0].Key != "2" {
 		t.Fatalf("expected diagnostic details only, got %+v", options)
+	}
+}
+
+func TestMenuTaskCancelledDropsPreviewActionsAndDuplicatePrompt(t *testing.T) {
+	input := strings.NewReader("0\n")
+	var output bytes.Buffer
+	opts := Options{In: input, Out: &output, Err: &output}
+	menuRenderTaskCancelled(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"}, func(config) menuPage {
+		return menuPage{
+			Title: "Change public entry port",
+			Sections: []menuSection{{Rows: []menuRow{
+				{Text: "1  Confirm change"},
+			}}},
+			Prompt: "Confirm",
+		}
+	}, "menu.result.return.nodes")
+
+	if strings.Contains(output.String(), "Confirm") || strings.Count(output.String(), i18n.T("en", "menu.prompt")) != 1 {
+		t.Fatalf("cancelled result retained preview actions or duplicated its prompt: %q", output.String())
 	}
 }
