@@ -132,6 +132,22 @@
         "sha256": "645e6d8d816850bb33aaa86f6423d0ac9456c71b48bd9aa181f60cd8f6780b74",
         "bytes": 432
       }
-    ]
+    ],
+    "reuseAnalysis": {
+      "source": "evidence/business/terminal-round2-20261203/phase-bcd",
+      "impactAssessment": "Real Bash v3.3.6 menu and client probes from this Phase BCD run are reused for Bash add-user and 443→8443/failed-port-change evidence. The captured Go candidate was 3c6e0226; inspection of 3e45358f4..d036074b in internal/cli/xray.go found no change to xrayShare URI construction (only QR formatting/localized output changes), so these Bash task observations remain applicable. They do not cover Go behavior, Bash deletion negative probe, restored 443 client, or Bash post-restore client.",
+      "artifacts": [
+        {
+          "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round2-20261203/phase-bcd/logs/inside.log",
+          "sha256": "8739c19813c7c246c9ac9184873087838613d8e2e8a333b65b1638c073dd422d",
+          "bytes": 2886
+        },
+        {
+          "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round2-20261203/phase-bcd/summary.json",
+          "sha256": "2f5bb353c4dffc05f90c7fdd2788dd167a86b1514dc42755d7b8bc2397b5b589",
+          "bytes": 339
+        }
+      ]
+    }
   }
 }
