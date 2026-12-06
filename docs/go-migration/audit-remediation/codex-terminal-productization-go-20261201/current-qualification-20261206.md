@@ -1,5 +1,7 @@
 # 当前候选验收对账 · 2026-12-06
 
+> 本页保留 `ffbe17e5a` 的独立冻结结果。后续候选 `9de02036d` 的波斯语状态面板已实拍复验，见[最新逐屏对照](visual-review-current-20261206.md)。
+
 产品源码 `ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a`。授权 Ubuntu 上用 `git archive`
 导出精确提交，固定 Go 1.27.4 镜像 SHA-256
 `6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5`，

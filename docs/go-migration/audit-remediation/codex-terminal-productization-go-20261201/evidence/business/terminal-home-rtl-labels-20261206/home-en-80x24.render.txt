@@ -1,0 +1,19 @@
+Idleleo · Xray Manager  0.2.0-phase04
+
+  ● Status: Installed
+  ● Xray: active
+  Nginx: Not applicable
+  Protocol: Reality + raw · Public entry port: 443
+  Users: 2 · Certificate: not applicable
+
+──────────────────────────────────────────────────
+1  Nodes and sharing
+2  Users
+3  Network and security
+4  Certificates
+5  Runtime and diagnostics
+6  Maintenance and updates
+7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action ›

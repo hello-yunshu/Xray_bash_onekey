@@ -10,14 +10,14 @@
 
 | 契约 ID | 实际界面 | 来源提交 |
 | --- | --- | --- |
-| `home-healthy` | [查看](evidence/business/terminal-home-panel-20261206/home-zh-80x24.png) | `ffbe17e5a` |
-| `home-narrow` | [查看](evidence/business/terminal-home-panel-20261206/home-zh-40x24.png) | `ffbe17e5a` |
+| `home-healthy` | [查看](evidence/business/terminal-home-rtl-labels-20261206/home-zh-80x24.png) | `9de02036d` |
+| `home-narrow` | [查看](evidence/business/terminal-home-rtl-labels-20261206/home-zh-40x24.png) | `9de02036d` |
 | `home-new` | [查看](evidence/business/terminal-round4-20261205/screens/home-new-zh-80x24.png) | `516489b63` |
 | `home-legacy` | [查看](evidence/business/terminal-final-20261205/home-legacy.png) | `3acfc6206` |
-| `home-fault` | [查看](evidence/business/terminal-home-panel-20261206/home-fault-zh-80x24.png) | `ffbe17e5a` |
+| `home-fault` | [查看](evidence/business/terminal-home-rtl-labels-20261206/home-fault-zh-80x24.png) | `9de02036d` |
 | `home-relay` | [查看](evidence/business/terminal-final-20261205/home-relay.png) | `3acfc6206` |
-| `home-en` | [查看](evidence/business/terminal-home-panel-20261206/home-en-80x24.png) | `ffbe17e5a` |
-| `home-ascii` | [查看](evidence/business/terminal-home-panel-20261206/home-ascii-40x24.png) | `ffbe17e5a` |
+| `home-en` | [查看](evidence/business/terminal-home-rtl-labels-20261206/home-en-80x24.png) | `9de02036d` |
+| `home-ascii` | [查看](evidence/business/terminal-home-rtl-labels-20261206/home-ascii-40x24.png) | `9de02036d` |
 
 ## 用户与语言
 
@@ -89,3 +89,17 @@ CLI 包测试通过。
 [窄屏](evidence/business/terminal-home-panel-20261206/home-zh-40x24.png) ·
 [真实故障](evidence/business/terminal-home-panel-20261206/home-fault-zh-80x24.png) ·
 [校验和](evidence/business/terminal-home-panel-20261206/SHA256SUMS)
+
+### 波斯语面板实拍补验
+
+候选 `9de02036dbad2aeab16c4cd63fd92769185ec151`。给协议值加本地化标签，波斯语的 Xray/Nginx 项采用自然的「服务」标签，
+让双向终端在这些行采用与面板其余各行一致的阅读方向。未加入方向控制字符。
+Ubuntu 的原生 mlterm 90×30 和 40×24 实拍均显示连续、右对齐的状态面板。
+标题和分割线仍靠左，40×24 页脚的 L 语言行仍与上行分居两侧，不能据此判定全部 RTL 版面通过。
+六语 18 帧、NO_COLOR、ASCII 与真实故障页共 21 条 PTY 回放均再次核验。
+CLI 和 i18n 包测试通过，完整词库检查通过（641 条）。
+
+[改前原生波斯语终端](evidence/business/terminal-home-freeze-20261206/home-fa.png) ·
+[改后 90×30](evidence/business/terminal-home-rtl-labels-20261206/home-fa-90x30.png) ·
+[改后 40×24](evidence/business/terminal-home-rtl-labels-20261206/home-fa-40x24.png) ·
+[证据校验和](evidence/business/terminal-home-rtl-labels-20261206/SHA256SUMS)

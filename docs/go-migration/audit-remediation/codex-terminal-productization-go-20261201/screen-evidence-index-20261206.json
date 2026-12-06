@@ -6,17 +6,17 @@
     {
       "id": "home-healthy",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-home-panel-20261206/home-zh-80x24.png",
-        "sourceCommit": "ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a",
-        "sha256": "0f6f42143b3569056facc4d81fb26b1fbadd01200143f94a015166f453b6947e"
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-zh-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "ec26f6995c6e4629d9532fadff44858e5df707deeb6a0cd25004cc3f7cbf3ef3"
       }
     },
     {
       "id": "home-narrow",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-home-panel-20261206/home-zh-40x24.png",
-        "sourceCommit": "ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a",
-        "sha256": "5573ca48ab4ceb3d4d5b6d41ae670ed29bb2a09bee7d24c5b779f619204e4073"
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-zh-40x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "d0b5801b1013876c25fe7ab65e1138793c9b1c5e6107b8f8a4b6c6cce1211d00"
       }
     },
     {
@@ -38,9 +38,9 @@
     {
       "id": "home-fault",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-home-panel-20261206/home-fault-zh-80x24.png",
-        "sourceCommit": "ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a",
-        "sha256": "750f7a944c73d909d3f14fed06513af42736843ccaf060f6f1fbd8cc746a244d"
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-fault-zh-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "bf457b73185f610b32f18956ab509f02bfd7a029e0e00dbd4323e1da5bcc02ac"
       }
     },
     {
@@ -144,17 +144,17 @@
     {
       "id": "home-en",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-home-panel-20261206/home-en-80x24.png",
-        "sourceCommit": "ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a",
-        "sha256": "04424f65c07b8b0858b72614dfaedb0f14bcd0b39a26efd67e285a1b613d382b"
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-en-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "d63790c2180faafd7171226b8e35454190dd8675bf8d38d4e9d3674b251ca680"
       }
     },
     {
       "id": "home-ascii",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-home-panel-20261206/home-ascii-40x24.png",
-        "sourceCommit": "ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a",
-        "sha256": "f90aad7860e44716aa3b3f215c61091b140f771b1a46ee3df2b2985600ac4624"
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-ascii-40x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "877a6d33bc34037369a226604b967aa132cc67e31561cc16ea28862d9dbabe51"
       }
     }
   ]
