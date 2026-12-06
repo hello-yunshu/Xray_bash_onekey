@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "branch": "work/go-hardening-parity-20261119",
+  "commit": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+  "overall": "NO_GO / OPEN",
+  "change": "Correct legacy Bash ownership rejection guidance in public-port menu; preserve the write guard.",
+  "validationBinary": {
+    "sha256": "29c0fffa842ad6600602db9aaeedc834ffb5ce19ebd161ffe6b64df1b6f89410",
+    "scope": "Go 1.27.4 Docker build from the relevant working source snapshot; not the frozen release candidate"
+  },
+  "checks": {
+    "goTest": "go test -count=1 ./internal/cli ./internal/i18n: PASS on Ubuntu .223 via Docker golang:1.27.4",
+    "i18n": "translate_go.py --check: 646 messages PASS",
+    "pty": "Docker idleleo-e2e:24.04, --network none, 80x24 PTY: refusal/guidance visible, retry absent, exit 0",
+    "postcondition": "install_config.json, Xray config, and manager metadata SHA-256 unchanged"
+  },
+  "evidenceRoot": "evidence/business/menu-ownership-guidance-20261207",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "90652f8b7d60929d05be29b6ae4fb51534b6d1736fbdd063189c4e885ddb0f4c",
+      "bytes": 2236
+    },
+    {
+      "path": "build.log",
+      "sha256": "5f3206d73ff8d678245aa1dae4488c929bb2868c125c86fdaea2fcb4922138f2",
+      "bytes": 341
+    },
+    {
+      "path": "go-regression.log",
+      "sha256": "c247af3aaa1e7d3b69401a2b02960505d68b5f581ebcc22a0449b3c182b202e6",
+      "bytes": 217
+    },
+    {
+      "path": "i18n-check.log",
+      "sha256": "91aabc6edd502523c238dfe9f968f9402be7188e28af0535a3d2a5170c8fe587",
+      "bytes": 35
+    },
+    {
+      "path": "ownership-guard.pty.log.gz",
+      "sha256": "ca1f29665b6aeb2f3103237cdc331a7cc48c9b106080b95badd6b39c7d50f4b7",
+      "bytes": 834
+    },
+    {
+      "path": "ownership-guard.screen.txt",
+      "sha256": "ac63dbd29fa5f23bdf700649ae6f3c2bdfdbd169caa57671eb9369f8d87187cc",
+      "bytes": 2709
+    },
+    {
+      "path": "run.json",
+      "sha256": "2d6137d2d3f49e4e38badcb4f52c9dad4cac63008bebe88e917ab29dcf77d8d7",
+      "bytes": 1176
+    }
+  ],
+  "scopeLimit": "This is not an Xray data-plane or migration-ownership acceptance. D2-07 remains BLOCKED / not passed.",
+  "githubCI": {
+    "headSha": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+    "prChecks": {
+      "success": 30,
+      "skipped": 2,
+      "failed": 0
+    },
+    "pushPrivacyGuardRun": "47696557800",
+    "result": "PASS"
+  }
+}

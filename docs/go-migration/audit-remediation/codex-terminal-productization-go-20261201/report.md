@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-07）
 
-后续 clean-sequence 实测和负责人视觉签收已更新：[第五轮中文验收报告](report-round5-20261207.md)、[增量账本](acceptance-ledger-round5-20261207.md)、[Bash/Go D2 clean-sequence 证据](evidence/business/bash-go-task-comparison-20261207/clean-sequence/README.md)。负责人已接受 d036074b 当前实际界面；整体验收仍 NO_GO/OPEN，Go 端口被 Bash 所有权 Guard 拒绝，其他 D2 与外部六语/终端环境缺口未关闭。本文以下各轮状态保留为历史记录。
+最新状态见[第六轮增量报告](report-round6-20261207.md)、[第六轮完整验收账本](acceptance-ledger-round6-20261207.md)、[第六轮证据索引](evidence-index-round6-20261207.json)。Go 端口被 Bash 所有权 Guard 拒绝时的误导性重试指引已修正并由真实 Docker PTY 复验；所有权交接及其他 D2 与外部六语/终端环境缺口仍未关闭，整体验收保持 NO_GO/OPEN。本文以下各轮状态保留为历史记录。
 
 # Xray Go 终端产品化收尾审计报告
 

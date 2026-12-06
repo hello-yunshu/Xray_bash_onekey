@@ -1,6 +1,5 @@
 {
   "utc": "2026-12-06T20:10:55.231377+00:00",
-  "candidateSha256": "29c0fffa842ad6600602db9aaeedc834ffb5ce19ebd161ffe6b64df1b6f89410",
   "containerImage": "idleleo-e2e:24.04",
   "network": "none",
   "terminal": "Docker PTY 80x24",
@@ -20,5 +19,6 @@
     "etc/idleleo/conf/xray/config.json": "daa670072b7e83dec8599a8c889e37d710693d0815aa8f4249119174f5323ba2",
     "etc/idleleo/v1/metadata.json": "531c9057f0551972e79f3dded861d954a650d9119627e26aaaaa5bdf60e79059"
   },
-  "menuRetryShortcutAbsent": true
+  "menuRetryShortcutAbsent": true,
+  "validationBinarySha256": "29c0fffa842ad6600602db9aaeedc834ffb5ce19ebd161ffe6b64df1b6f89410"
 }
