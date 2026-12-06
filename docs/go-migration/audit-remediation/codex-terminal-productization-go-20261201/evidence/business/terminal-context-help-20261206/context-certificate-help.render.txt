@@ -1,0 +1,7 @@
+Help / Certificate status
+
+  Check certificate renewal
+  No managed certificate was found; renewal has nothing to replace.
+
+  0  Back
+  Choose an action ›
