@@ -1,5 +1,7 @@
 # 18 屏视觉审查入口 · 2026-12-06
 
+> 最新定向补充和整体未签收项见[收尾状态](closeout-status-20261206.md)。
+
 每张图来自真实运行的 PTY 还原，候选列记录该帧的来源提交。旧候选用于保留过程证据；
 当前候选仍需对受影响流程进行复核。五张设计图单独链接，供对照区块层次、状态、操作栏与输入栏。
 本页用于目视审查，最终签收仍未进行。逐图校验值见[证据索引](screen-evidence-index-20261206.json)。
@@ -115,3 +117,16 @@ CLI 包测试通过。标题和分隔线仍为终端的左对齐效果，视觉�
 [窄屏改后](evidence/business/terminal-rtl-shortcuts-20261206/home-fa-40x24.png) ·
 [90×30](evidence/business/terminal-rtl-shortcuts-20261206/home-fa-90x30.png) ·
 [证据校验和](evidence/business/terminal-rtl-shortcuts-20261206/SHA256SUMS)
+
+### relay 与端口结果定向复核
+
+产品提交 `c07430190b3cfe1ea39d738ffa3fde1d880bc123` 的新界面证据和原始 PTY 见[索引](evidence/business/terminal-menu-polish-20261206/evidence-index.json)。独立 QA 对照参考图审查了四处受影响界面；更新目录摘要的 `4aa4539` 不改变这些屏幕文案或布局。
+
+| 页面 | 实际终端还原 | QA 观察 |
+| --- | --- | --- |
+| relay 首页 80×24 | [PNG](evidence/business/terminal-menu-polish-20261206/screens/home-relay.png) · [PTY 文本](evidence/business/terminal-menu-polish-20261206/screens/home-relay.render.txt) | 状态符号突出；去掉重复端口和不适用说明；导航及底部操作区保留。 |
+| relay 首页 40×24 | [PNG](evidence/business/terminal-menu-polish-20261206/screens/home-relay-40x24.png) · [PTY 文本](evidence/business/terminal-menu-polish-20261206/screens/home-relay-40x24.render.txt) | 窄屏内容保留且折行可读。 |
+| relay 安装结果 | [PNG](evidence/business/terminal-menu-polish-20261206/screens/install-relay.png) · [PTY 文本](evidence/business/terminal-menu-polish-20261206/screens/install-relay.render.txt) | 版本信息中性显示；真实未验证警告仍保持醒目。 |
+| 端口失败结果 | [PNG](evidence/business/terminal-menu-polish-20261206/screens/result-error-en-80x24.png) · [PTY 文本](evidence/business/terminal-menu-polish-20261206/screens/result-error-en-80x24.render.txt) | 预检拒绝后提示改用其他公共端口；此帧不是运行时回滚证据。 |
+
+QA 的局部审查为 PASS，并注明原因、下一步与按钮仍有少量重复。本轮不据此扩大为完整 18 屏或负责人签收通过。

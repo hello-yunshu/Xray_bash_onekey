@@ -1,0 +1,24 @@
+Execution details
+
+  stderr: Operation failed: port 9443 is reserved for Reality internals (9403,
+  9404, 9443, 9444)
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

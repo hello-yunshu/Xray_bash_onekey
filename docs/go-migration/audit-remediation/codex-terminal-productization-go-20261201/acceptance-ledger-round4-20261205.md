@@ -146,3 +146,17 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | J5 | 18 屏、双服务/故障/中转变体、多终端矩阵、负责人最终视觉签收 | OPEN | 本轮只读 QA 只通过英文 80×24 首页和添加用户取消页。40 列中文已在本轮候选 PTY 收帧；底栏宽度、宽屏告警色及拓扑截图仍有剩余差异/覆盖缺口。签收仍由负责人完成，本节不代签。 |
 | J6 | 推送后 CI 与首次门禁失败处置 | PASS（记录首败并修复后重跑） | 首次 `9babc10b9` 的 Privacy Guard 与 parity gate 因构建主机路径失败；匿名化后 `aff24da3b` 的 8/8 Actions 全 success。`46dd4a345` 的 Test Install 安全回归首跑检测到 runner 系统 stamp 文件变化，失败 job 第 2 次通过；相同不稳定问题后由 J7 修复。失败、修复与所有运行 ID见新报告「CI 与失败记录」。 |
 | J7 | S1 拒绝入口测试与主机后台写入隔离 | PASS | 在 `8d6268634` 上重复遇到 runner 创建 `var/lib/logrotate/status`，与前一轮的 xfs stamp 一样，都是被测进程之外的系统树创建。为保留完整快照、不加排除路径，S1 原测试改在一次性 Ubuntu 24.04 Docker 根文件系统运行；`.223` 实跑 PASS，`b3e0e94e6` 的 Test Install/security-regression 也通过，且该提交 8/8 workflow 全 success。 |
+
+## K. 2026-12-06 relay、端口反馈与最终目录门禁收尾
+
+完整增量结果和未完成项见[当前收尾状态](closeout-status-20261206.md)；真实 PTY 与屏幕证据见 `evidence/business/terminal-menu-polish-20261206/`。产品提交 `c07430190` 的二进制 SHA-256 为 `f6714057…`。目录元数据随后在 `4aa4539455abad8780b3cc452b8205e7a05f8c2e` 修正；修正不改变运行时文案、业务代码或布局。
+
+| # | 验收项 | 判定 | 证据 / 限制 |
+| --- | --- | --- | --- |
+| K1 | relay 首页与安装结果定向排版 | PASS（定向修改）；OPEN（整体签收） | relay 健康状态符号单独着色；移除重复端口和不适用技术描述；安装版本信息改中性提示而保留 actionable warning。真机 Docker/Nginx/HTTP 客户端日志与 80×24、40×24、中文屏见 `terminal-menu-polish-20261206`。 |
+| K2 | 端口失败文案 | PASS（预检拒绝）；OPEN（真实失败帧） | 9443 被预检占用时直接提示替换公开端口；该界面不是运行时回滚画面，不能替代事务回滚证据。 |
+| K3 | 独立视觉审查 | PASS（4 个受影响页面的局部 QA） | QA 对照参考图、`SCREEN_SPEC.md` 与 `screens.json`；原因、下一步和按钮仍有少量重复。负责人签收未完成，全 18 屏不据此判通过。 |
+| K4 | Go catalog sourceHash | PASS | `4aa4539455` 将摘要更新为工具要求的源句+上下文+格式签名摘要；此前 `c07430190` 的 Go CLI catalog CI 失败已保留，不隐藏。修复后的 Go CLI catalog run 47665563807 成功。 |
+| K5 | 最新提交 CI | PASS | `4aa4539455` 上 PR 7 条（CLI catalog、preview、real-root、production parity、stage gate、Test Install、Privacy Guard）均成功；push Privacy Guard 47665547257 成功。运行链接见 `closeout-status-20261206.md`。 |
+| K6 | 精确提交构建哈希 | OPEN | `.223` 当前 SSH 鉴权拒绝连接，本机无 Go；上一 `c07430190` Ubuntu 构建证据可按影响复用，但未声称得到 `4aa4539455` 新二进制 SHA。需在 Ubuntu 恢复后重建并补入候选清单。 |
+| K7 | 完整 Goal | OPEN / BLOCKED | 负责人视觉签收、最新候选完整 18 屏审阅、在线增量翻译凭据、Windows/移动终端实测仍未完成；RTL 无 bidi 终端的布局限制仍注明。 |
