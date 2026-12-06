@@ -566,6 +566,7 @@
     "menu.summary.certNotApplicable",
     "menu.summary.certUnknown",
     "menu.summary.certUserManaged",
+    "menu.summary.protocol",
     "menu.summary.publicPort",
     "menu.summary.users",
     "menu.title",

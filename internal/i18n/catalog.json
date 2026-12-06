@@ -2121,13 +2121,13 @@
       "context": "Go CLI message and menu: menu.nginx",
       "translations": {
         "en": "Nginx",
-        "fa": "Nginx",
+        "fa": "سرویس Nginx",
         "fr": "Nginx",
         "ko": "Nginx",
         "ru": "Nginx",
         "zh": "Nginx"
       },
-      "reviewStatus": "owner-accepted",
+      "reviewStatus": "unreviewed",
       "sourceHash": "d7b80f52cb7b0e6ad331feb0974e50ad0508db7f182bccc0d0685af12afbba1e"
     },
     "menu.notApplicable": {
@@ -2886,6 +2886,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "81e9ecbb637c8b252b84a73ba04bfebde76a49b0243a8e59341b49a74937aa44"
     },
+    "menu.summary.protocol": {
+      "source": "Protocol",
+      "context": "Go terminal home: security protocol and transport label",
+      "translations": {
+        "en": "Protocol",
+        "zh": "协议",
+        "fr": "Protocole",
+        "fa": "پروتکل",
+        "ru": "Протокол",
+        "ko": "프로토콜"
+      },
+      "sourceHash": "4a3649db831768a12f96f2f9fd9bca9eaaefaaf297c971bde626841a1682cc62",
+      "reviewStatus": "unreviewed"
+    },
     "menu.summary.publicPort": {
       "source": "Public entry port: %s",
       "context": "Go CLI menu: operator-facing entry port recorded in installation metadata",
@@ -3521,13 +3535,13 @@
       "context": "Go CLI message and menu: menu.xray",
       "translations": {
         "en": "Xray",
-        "fa": "Xray",
+        "fa": "سرویس Xray",
         "fr": "Xray",
         "ko": "Xray",
         "ru": "Xray",
         "zh": "Xray"
       },
-      "reviewStatus": "owner-accepted",
+      "reviewStatus": "unreviewed",
       "sourceHash": "9832fe8bfb8fb6a31b92fa571ccf1d9cb5e87bf342d83b95043e1cef2b530ec6"
     },
     "no_tty": {

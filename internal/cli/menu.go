@@ -1381,6 +1381,7 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 		hasProtocol := false
 		if protocol := menuProtocolText(data); protocol != "" {
 			hasProtocol = true
+			protocol = menuLabel(cfg.lang, "menu.summary.protocol", protocol)
 			if data.PublicPort.State == menuDataKnown {
 				summaryRows = append(summaryRows, menuSummaryPair(
 					menuRow{Text: protocol},
