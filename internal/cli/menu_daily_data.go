@@ -260,27 +260,6 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 		markNodeTasks(&data, 0, "runtime-inspection-failed")
 		return data
 	}
-	// Older Bash installations may have no Go install metadata even though the
-	// runtime config is managed and its ownership hash has just been verified.
-	// For a direct node (no managed Nginx front), the sole VLESS listener is the
-	// public entry port. Recover that read-only fact from the inspected config
-	// so the menu does not disable the port task after migration. Keep it unknown
-	// when the topology is ambiguous or the port cannot be parsed safely.
-	if data.PublicPort.State != menuDataKnown && metadata.Install == nil && metadata.Role == "node" && !ownsManagedNginx(metadata) {
-		var directPorts []string
-		for _, inbound := range view.Inbounds {
-			if !strings.EqualFold(inbound.Protocol, "vless") {
-				continue
-			}
-			port, err := strconv.Atoi(inbound.Port)
-			if err == nil && port >= 1 && port <= 65535 {
-				directPorts = append(directPorts, strconv.Itoa(port))
-			}
-		}
-		if len(directPorts) == 1 {
-			data.PublicPort = menuDataValue[string]{State: menuDataKnown, Value: directPorts[0]}
-		}
-	}
 	if !status.Config.MatchesMetadata {
 		// The file is parseable, but actions that mutate or publish links must
 		// not silently consume a config that diverges from its ownership record.
