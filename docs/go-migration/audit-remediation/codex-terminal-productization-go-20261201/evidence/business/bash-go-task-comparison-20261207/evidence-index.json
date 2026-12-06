@@ -30,6 +30,7 @@
     "clean-sequence/bash-install/state/xray-test.log",
     "clean-sequence/go/go-after-add.json",
     "clean-sequence/go/go-after-remove.json",
+    "clean-sequence/go/go-after-restore-client-probe.json",
     "clean-sequence/go/go-before-add.json",
     "clean-sequence/go/pty/go-add-before-restore-clean-zh-80x24.screen.log",
     "clean-sequence/go/pty/go-add-user-clean-zh-80x24.screen.log",

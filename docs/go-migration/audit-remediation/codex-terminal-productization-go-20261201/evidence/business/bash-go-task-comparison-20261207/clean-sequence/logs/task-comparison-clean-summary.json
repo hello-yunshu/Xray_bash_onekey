@@ -71,11 +71,11 @@
       ]
     },
     "goBackupRestore": {
-      "result": "PASS",
+      "result": "PASS_TRANSACTION_FILES_SERVICE_CONFIG_AND_RESTORED_CLIENT_PROBE",
       "facts": [
         "Go menu created a 6-file 4306-byte archive and verified it",
         "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0",
-        "Client data plane was not re-probed after restore; PASS is limited to restore transaction, file count, service and config validity."
+        "After restore, real Xray 26.11.9 Reality server and Xray client via local SOCKS returned HTTP 301 and 167 bytes; see go/go-after-restore-client-probe.json."
       ]
     },
     "goServiceLogs": {
@@ -102,6 +102,7 @@
     "This is not the complete D2 Bash/Go task matrix: Bash service/log and update parity remain unverified; Go port remains safely blocked by legacy ownership; certificate comparison needs a TLS fixture.",
     "Go candidate is not bound to a trusted release manifest and update channel is unconfigured.",
     "Original mixed-order container migration drift failure remains preserved separately; this clean sequence does not erase it.",
-    "Bash port and Bash user mutations lack a dedicated same-sequence client data-plane probe; Go user deletion lacks a negative probe against the removed credential."
+    "Bash port and Bash user mutations lack a dedicated same-sequence client data-plane probe; Go user deletion lacks a negative probe against the removed credential.",
+    "Bash port/user operations and Go user deletion still lack the listed positive/negative data-plane checks; Bash backup restore data plane was not re-probed."
   ]
 }

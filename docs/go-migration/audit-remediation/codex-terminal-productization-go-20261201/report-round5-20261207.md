@@ -28,8 +28,8 @@
 | 添加 / 删除用户 | Bash 菜单用户数 1→2→1，服务与配置测试通过；Go 菜单 1→2→1、事务 `COMMITTED`。Go 添加后真实 Reality 客户端经 SOCKS 请求返回 HTTP 301、167 字节。删除后 bridge audit 记录 1 个用户、COMMITTED、Xray active/config-test 0；没有对已删除凭据做负向客户端探测，也不声称字节级恢复 | 两侧真实执行；数据面证据仅对 Go 添加后有记录 |
 | Bash 端口 | 菜单将 443→8443→443，Xray 配置测试均为 exit 0、服务 active；备份恢复也把 8443 恢复至 443，配置 SHA 回到初始值；本轮未在变更前后端口执行真实客户端探测 | PARTIAL（菜单/配置/服务；数据面 OPEN） |
 | Go 端口 | 原候选因 Go 安装端口元数据缺失而禁用入口。受控探针显示入口后，Go 核心因 `/etc/idleleo/conf/install_config.json` 仍属 Bash 管理而拒绝编辑。端口未改变，保持 443；Xray active 且配置测试 exit 0 | BLOCKED / 未通过；保护有效，迁移所有权交接未闭合 |
-| Bash 备份恢复 | 菜单创建备份，并恢复端口改动前配置；端口 443、配置摘要恢复到原 SHA、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（备份/恢复与服务配置验证通过；客户端数据面 OPEN） |
-| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（事务/文件/服务/配置验证通过；客户端数据面 OPEN） |
+| Bash 备份恢复 | 菜单创建备份，并恢复端口改动前配置；端口 443、配置摘要恢复到原 SHA、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（操作/服务配置通过；客户端数据面 OPEN） |
+| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0。恢复后以真实 Xray Reality 客户端经本地 SOCKS 请求，返回 HTTP 301、167 字节 | PASS（事务/文件/服务/配置及恢复后数据面） |
 | Go 服务 / 日志 | 菜单显示 Xray active/enabled、Nginx absent/inactive、调度 timer active/enabled；错误日志页显示 Xray 启动事件 | 只读 PASS |
 | 更新 | Go 菜单检查明确报告“尚未配置更新通道”，未安装更新。Bash 同任务检查尚无安全实测 | OPEN；未声称更新可用 |
 | 证书 | 本轮夹具是 Reality/raw，无 TLS 证书；既有真实 ACME 证据属于 Go，不是 Bash/Go 同任务对照 | 本夹具 N/A；总 D2 项 OPEN |
