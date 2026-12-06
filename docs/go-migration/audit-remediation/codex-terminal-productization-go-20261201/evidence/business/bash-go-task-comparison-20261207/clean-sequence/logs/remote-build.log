@@ -1,4 +1,4 @@
-host=ubuntu@192.168.3.223
+host=Ubuntu .223
 sourceCommit=acea72ab9d5cb2ba494a042d5bf6bf065b5c899f
 image=golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
 command=docker run --rm --platform linux/amd64 -v "$BASE/src:/src:ro" -v "$BASE/out:/out" -w /src IMAGE sh -c 'git config --global --add safe.directory /src; CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo ./cmd/idleleo'

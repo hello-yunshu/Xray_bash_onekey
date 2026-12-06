@@ -32,24 +32,27 @@
       ]
     },
     "bashUserAddRemove": {
-      "result": "PASS",
+      "result": "PASS_MENU_CONFIG_AND_SERVICE_ONLY",
       "facts": [
         "actual Bash menu add changed client count 1 to 2; service active and config test exit 0",
-        "actual Bash menu remove changed count 2 back to 1"
+        "actual Bash menu remove changed count 2 back to 1",
+        "No separate old/new client data-plane probe was run for the Bash add/remove sequence."
       ]
     },
     "goUserAddRemove": {
-      "result": "PASS",
+      "result": "PARTIAL_MENU_COMMIT_AND_ADD_CLIENT_PROBE",
       "facts": [
         "actual Go menu add 1 to 2, COMMITTED; client data-plane returned HTTP 301 and 167 bytes",
-        "actual Go menu removal 2 to 1, COMMITTED; config test exit 0; Xray active; post-removal hash differs from pre-add hash, so only count/health are claimed"
+        "actual Go menu removal 2 to 1, COMMITTED; config test exit 0; Xray active; post-removal hash differs from pre-add hash, so only count/health are claimed",
+        "Post-removal bridge audit recorded one remaining client, COMMITTED, active service and Xray config test 0; no negative client probe was run to prove the removed credential no longer connects."
       ]
     },
     "bashPort": {
-      "result": "PASS",
+      "result": "PARTIAL_MENU_CONFIG_ONLY",
       "facts": [
         "actual Bash menu changed 443 to 8443 and restored 443; each config test exit 0 and service active",
-        "backup restore also returned 8443 to 443 with original Bash config digest"
+        "backup restore also returned 8443 to 443 with original Bash config digest",
+        "No live client probe was recorded on the changed/restored port in this Bash-versus-Go comparison; full public-port qualification remains open."
       ]
     },
     "goPort": {
@@ -71,7 +74,8 @@
       "result": "PASS",
       "facts": [
         "Go menu created a 6-file 4306-byte archive and verified it",
-        "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0"
+        "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0",
+        "Client data plane was not re-probed after restore; PASS is limited to restore transaction, file count, service and config validity."
       ]
     },
     "goServiceLogs": {
@@ -97,6 +101,7 @@
   "limitations": [
     "This is not the complete D2 Bash/Go task matrix: Bash service/log and update parity remain unverified; Go port remains safely blocked by legacy ownership; certificate comparison needs a TLS fixture.",
     "Go candidate is not bound to a trusted release manifest and update channel is unconfigured.",
-    "Original mixed-order container migration drift failure remains preserved separately; this clean sequence does not erase it."
+    "Original mixed-order container migration drift failure remains preserved separately; this clean sequence does not erase it.",
+    "Bash port and Bash user mutations lack a dedicated same-sequence client data-plane probe; Go user deletion lacks a negative probe against the removed credential."
   ]
 }

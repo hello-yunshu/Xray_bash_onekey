@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "88e908ddb20038249116bf6c80c0628b5fdf4d0752b319237e6865283cf19d89",
-      "bytes": 5228
+      "sha256": "c636cd9f08f31d76e3539a988d395fd7f255ea64ade110b09cecc49afaae8462",
+      "bytes": 5491
     },
     {
       "path": "bash-install/bash-after-user-add.json",
@@ -69,18 +69,18 @@
     },
     {
       "path": "bash-install/pty/bash-port-443-restore-clean-zh-80x24.screen.log",
-      "sha256": "f93eae4456e9be8cff1e7c6593778cb90572a9232a890aa260a5a3558789026b",
-      "bytes": 17847
+      "sha256": "f90ecee5ff7b2b2acd2e6e8ce44b1002a850b89f6685754c06e88efff43e1a00",
+      "bytes": 17799
     },
     {
       "path": "bash-install/pty/bash-port-8443-clean-zh-80x24.screen.log",
-      "sha256": "2d67619ecdc3344f49df3f36e3afea8bceedaa2c33f117e9c69ff8ceb0cb8d29",
-      "bytes": 17835
+      "sha256": "79cd0edd4ccb2518294b26652035a6926d13b99224701330379df48c87b6db64",
+      "bytes": 17787
     },
     {
       "path": "bash-install/pty/bash-port-8443-for-restore-clean-zh-80x24.screen.log",
-      "sha256": "2d67619ecdc3344f49df3f36e3afea8bceedaa2c33f117e9c69ff8ceb0cb8d29",
-      "bytes": 17835
+      "sha256": "79cd0edd4ccb2518294b26652035a6926d13b99224701330379df48c87b6db64",
+      "bytes": 17787
     },
     {
       "path": "bash-install/pty/bash-remove-user-clean-zh-80x24.screen.log",
@@ -111,6 +111,11 @@
       "path": "go/go-after-add.json",
       "sha256": "e4a2d9c2b1902f900479d113eb92a242f5bfce3cac43558ca0fc52ccbaadd40e",
       "bytes": 155
+    },
+    {
+      "path": "go/go-after-remove.json",
+      "sha256": "57be9e64bd3b1c91c1928db1ed6fc1a13d117119c421ac55ad18b977fafd093f",
+      "bytes": 321
     },
     {
       "path": "go/go-before-add.json",
@@ -234,8 +239,8 @@
     },
     {
       "path": "logs/go-client-probe.json",
-      "sha256": "994ac69c9be3dcdbd43dded1040dd9ba203d71e9451330f172fa49f78243e1f3",
-      "bytes": 383
+      "sha256": "e6ae9f519cd68ee0e242249eb044bf4ddee4baecf1083d297ffaef67c39873b3",
+      "bytes": 398
     },
     {
       "path": "logs/go-client-probe.out",
@@ -249,14 +254,14 @@
     },
     {
       "path": "logs/remote-build.log",
-      "sha256": "a9bcad705a8739c9da9a779ba7c46b89dd9296d3c4f38938316a2d6a6d5b966d",
-      "bytes": 520
+      "sha256": "4f3ea86e69ad97f3d5b956eda959a531473dcbfa215694cfe5d96c0483ec077a",
+      "bytes": 511
     },
     {
       "path": "logs/task-comparison-clean-summary.json",
-      "sha256": "cc9ec0a4f2c749d3dc98783051fdd94773e42d3aa9cee8eafec749db633651f5",
-      "bytes": 4282
+      "sha256": "89585c296988558d22e8c17606f4844535e9731418f858679be45746cb6f2127",
+      "bytes": 5133
     }
   ],
-  "redaction": "UUIDs, connection URIs, emails, public keys, short IDs and spiderX fields removed from included terminal evidence; raw installer logs, identity, and config archives excluded."
+  "redaction": "UUIDs, connection URIs, emails, public keys, short IDs, spiderX fields, global IP literals and user host paths removed; raw installer logs, identity and config archives excluded."
 }

@@ -29,6 +29,7 @@
     "clean-sequence/bash-install/runtime.json",
     "clean-sequence/bash-install/state/xray-test.log",
     "clean-sequence/go/go-after-add.json",
+    "clean-sequence/go/go-after-remove.json",
     "clean-sequence/go/go-before-add.json",
     "clean-sequence/go/pty/go-add-before-restore-clean-zh-80x24.screen.log",
     "clean-sequence/go/pty/go-add-user-clean-zh-80x24.screen.log",
@@ -102,7 +103,9 @@
     "The first mixed-order migration drift and RECOVERY_REQUIRED attempt is preserved as failure evidence.",
     "Clean-sequence results supersede the first attempt only for operations actually completed in the clean sequence.",
     "Go port task was safely refused because legacy Bash install_config.json remains owned by Bash; UI-only inference experiment was reverted.",
-    "No TLS certificate comparison was possible with the Reality/raw fixture; overall Goal remains NO_GO."
+    "No TLS certificate comparison was possible with the Reality/raw fixture; overall Goal remains NO_GO.",
+    "Privacy Guard identified public IPv6 literals in three Bash port captures; all global IP literals in clean-sequence PTY files were redacted and both checksum indexes regenerated.",
+    "Independent QA limited Bash port/user and Go removal claims to observed menu/config/service results; client data-plane limitations are explicit."
   ],
   "latestCleanSequence": {
     "path": "clean-sequence/README.md",

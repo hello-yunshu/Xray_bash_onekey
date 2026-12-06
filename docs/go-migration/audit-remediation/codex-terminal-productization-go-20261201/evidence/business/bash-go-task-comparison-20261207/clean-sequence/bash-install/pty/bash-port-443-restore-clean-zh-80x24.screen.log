@@ -65,7 +65,7 @@ Failed to allocate directory watch: Too many open files
 [警告]  VLESS 目前分享链接规范为实验阶段, 请自行判断是否适用 
 
  —————————————— Xray 配置信息 —————————————— 
- 主机 (host): 240e:3a0:4050:31f3:acb2:15b3:945f:97d9 
+ 主机 (host): <public-ipv6-redacted> 
  端口 (port): 443 
  UUIDv5 映射字符串: fdbd4
  用户id (UUID): <uuid>
@@ -125,9 +125,9 @@ Failed to allocate directory watch: Too many open files
  Clash 配置分享: 
 proxies:
 
-  - name: VLESS-240e:3a0:4050:31f3:acb2:15b3:945f:97d9-tcp
+  - name: VLESS-<public-ipv6-redacted>-tcp
     type: vless
-    server: '240e:3a0:4050:31f3:acb2:15b3:945f:97d9'
+    server: '<public-ipv6-redacted>'
     port: 443
     uuid: <uuid>
     client-fingerprint: chrome

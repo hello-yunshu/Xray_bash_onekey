@@ -43,4 +43,4 @@
 
 ## 2026-12-07 clean-sequence evidence
 
-The latest same-task clean run is documented in [clean-sequence/README.md](clean-sequence/README.md). It supersedes the earlier mixed-order attempt for Go migration activation, Go user deletion and both sides of backup/restore, but preserves that earlier drift failure. Current remaining D2 gaps are Go port ownership handoff, Bash service/log and update comparison, and a TLS fixture for certificate comparison. The user accepted the d036074b visual interface; overall Goal remains NO_GO.
+The latest same-task clean run is documented in [clean-sequence/README.md](clean-sequence/README.md). It supersedes the earlier mixed-order attempt for Go migration activation, Go user deletion and both sides of backup/restore, but preserves that earlier drift failure. Current remaining D2 gaps include Go port ownership handoff, Bash service/log and update comparison, TLS fixture for certificate comparison, plus the explicitly unprobed client data-plane checks listed in the clean-sequence ledger. The user accepted the d036074b visual interface; overall Goal remains NO_GO.

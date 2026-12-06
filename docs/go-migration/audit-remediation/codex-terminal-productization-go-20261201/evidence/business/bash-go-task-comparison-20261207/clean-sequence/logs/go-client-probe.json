@@ -1,7 +1,7 @@
 {
   "source": "real local Xray client probe captured in disposable Docker/systemd container",
   "client": "Xray 26.11.9 Reality client via local SOCKS listener",
-  "target": "http://1.1.1.1",
+  "target": "http://<public-ipv4-redacted>",
   "httpStatus": 301,
   "responseBytes": 167,
   "evidence": "go-client-probe.out and go-client.log from /tmp in the disposable container; URI and client config were removed after the probe"
