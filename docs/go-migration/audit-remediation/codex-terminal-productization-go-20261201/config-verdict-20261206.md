@@ -35,3 +35,18 @@ Ubuntu 完整词库检查 639 条、i18n 工具测试 44 项、Go vet、Go 全�
 [修复后中文页](evidence/business/terminal-config-warning-20261206/config-edit-warning-summary-zh.png) ·
 [原始诊断详情](evidence/business/terminal-config-warning-20261206/config-edit-warning-details-en.png) ·
 [证据索引](evidence/business/terminal-config-warning-20261206/SHA256SUMS)
+
+## 确认前的分享提醒
+
+候选 `12926495a7d69dd7d025bcb762c6a206128fc9a6`，
+`idleleo` SHA-256 `9822a79d012391c3229466fa9ed6579bb55121e61a61fc348ffb16c637ddda89`。
+预览按当前语言提醒管理员核对客户端实际接入地址，保留 SNI 与接入地址不同的安全语义。
+CLI dry-run 的 JSON 与前一候选逐字节相同。对其他核心警告仍展示其原始安全内容。
+
+Ubuntu 容器中以中英文分别进行真实 SNI 编辑预览，看到本地化警告后按默认取消，
+两次的配置 SHA-256 均与起始值一致。Go 完整词库 640 条检查、CLI、deploy 和 i18n 包测试通过。
+上一交付提交的 Go CLI catalog 已重新变绿；新提交 CI 以实际远端记录为准。
+
+[中文预览](evidence/business/terminal-config-preview-20261206/config-preview-zh.png) ·
+[复验脚本](evidence/business/terminal-config-preview-20261206/recheck.sh) ·
+[证据索引](evidence/business/terminal-config-preview-20261206/SHA256SUMS)
