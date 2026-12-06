@@ -2786,7 +2786,7 @@
         "ko": "클라이언트 요청에 성공했습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "033146542991766fbb63933f0b163c5cf565deda4860bff7f49abaaf39feb82d"
+      "sourceHash": "384c374a9f1a65f06e0cb42c0a4e56faa7a2b6074147e3c594b99ec42a163bd4"
     },
     "menu.result.verify.config": {
       "source": "Configuration committed.",
@@ -6735,6 +6735,20 @@
       },
       "sourceHash": "f8026f21345d754aee8707dcd9be31149625562c5a14eab3dfefb9602b1c0829",
       "reviewStatus": "owner-accepted"
+    },
+    "menu.edit.result.warningDetails": {
+      "source": "Review the warnings in execution details.",
+      "context": "Go terminal menu: config edit result has technical warnings",
+      "translations": {
+        "en": "Review the warnings in execution details.",
+        "zh": "请在执行详情中查看警告。",
+        "fr": "Consultez les avertissements dans les détails de l’exécution.",
+        "fa": "هشدارها را در جزئیات اجرا بررسی کنید.",
+        "ru": "Просмотрите предупреждения в подробностях выполнения.",
+        "ko": "실행 상세 정보에서 경고를 확인하세요."
+      },
+      "sourceHash": "8c6b69929b31c06591d61c2ffb75c27b9627a29e82c4a5f2af356976b9b064e5",
+      "reviewStatus": "unreviewed"
     },
     "menu.edit.retry": {
       "source": "Choose another value",

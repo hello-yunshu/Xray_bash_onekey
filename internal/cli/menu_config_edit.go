@@ -313,6 +313,11 @@ func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts 
 					{Text: i18n.T(c.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
 					{Text: menuLocalizedFieldRow(c.lang, "menu.transport", sanitizeMenuText(report.Transport), menuToneMuted).Text, Tone: menuToneMuted, Card: true},
 				}
+				for _, warning := range menuSanitizeList(report.Warnings) {
+					if strings.TrimSpace(warning) != "" {
+						detail = append(detail, menuRow{Text: warning, Tone: menuToneWarning, Card: true, Wrap: true})
+					}
+				}
 				if report.failureDetail != "" {
 					detail = append(detail, menuRow{Text: menuFirstLine(report.failureDetail), Tone: menuToneMuted, Card: true, Wrap: true})
 				}
@@ -369,7 +374,10 @@ func menuConfigEditResultPage(ctx context.Context, cfg config, field menuConfigE
 		}
 	}
 	if hasWarning(report.Warnings) {
-		rows = append(rows, menuRow{Text: "! " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.edit.result.warningDetails"), Tone: menuToneWarning, Card: true, Wrap: true})
+		if len(options) == 0 {
+			options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+		}
 	}
 	return menuPage{Title: i18n.T(cfg.lang, "menu.action.editConfig"), Summary: rows}, options
 }

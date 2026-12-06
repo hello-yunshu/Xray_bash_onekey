@@ -283,6 +283,7 @@
     "menu.edit.result.next",
     "menu.edit.result.rolledBack",
     "menu.edit.result.uncommitted",
+    "menu.edit.result.warningDetails",
     "menu.edit.retry",
     "menu.edit.serverNamePrompt",
     "menu.edit.transportInvalid",
