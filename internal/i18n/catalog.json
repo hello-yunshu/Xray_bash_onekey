@@ -2296,7 +2296,7 @@
         "ko": "다른 공용 포트를 선택한 후 다시 시도하세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "a6c0d09ef47bda00aec2a7a02c156bb638f58a8ed2865180a50e8a272525c803"
+      "sourceHash": "98cc48d5bb6b565629af87145b8505967118efc808ad78e2a4b4265ed2689c7f"
     },
     "menu.port.result.next": {
       "source": "Update the client connection information.",
