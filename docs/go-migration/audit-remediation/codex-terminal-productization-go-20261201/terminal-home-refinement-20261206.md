@@ -1,0 +1,54 @@
+# 终端首页与取消反馈收尾（2026-12-06）
+
+## 结论
+
+本轮针对审计与独立视觉复核中确认的首页信息密度、健康状态着色和输入取消上下文缺陷完成定向修复。固定 Go 1.27.4 构建、全量 Go 检查、真实 Docker/Xray PTY 与配置零写入核验均通过。独立只读 QA 通过本轮英文 80×24 首页和添加用户取消页。
+
+这只是可复核的定向收尾，**不代表整个产品化 Goal 已获得最终签收**。双服务/中转/故障拓扑的本轮实拍、视觉负责人签收、既有快捷键契约争议及外部环境项仍按当前台账保持开放。
+
+## 修改范围
+
+- 首页健康节点只突出绿色健康符号，协议、端口、用户数、证书摘要保留中性正文；已安装状态不再重复占用首页；不适用服务不显示为故障或额外行。
+- Xray 与 Nginx 均健康时可在适合的宽度并列显示；存在异常时保留逐服务行，警告与对应服务关联。40 列窄屏沿用自动换行。
+- 输入阶段 EOF/`0` 取消现在保留输入页标题与面包屑，只给出一条“未作更改”的结果提示。配置编辑取消增加返回停留，使操作者能读完反馈。
+- 一般取消结果移除重复的“未作更改”段落；新增测试覆盖上下文与单条结果提示。
+
+变更仅涉及 `internal/cli/menu.go`、`menu_terminal.go`、`menu_flow.go`、`menu_config_edit.go` 和对应 CLI 测试。没有增加业务管理逻辑、没有修改事务实现或验收门槛。
+
+## 真实验证
+
+Ubuntu `192.168.3.223` 上以固定镜像 `golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5` 构建候选，SHA-256 为 `1819ef654c5f50c4cf3b49f3ab27c70db661e859518c0563d22c329f4f7ca2ed`。证据和日志在 [证据目录](evidence/business/terminal-home-refinement-20261206/)；Go 检查日志：
+
+- `gofmt -d` 无差异；`go vet -mod=vendor ./...` 通过；`go test -mod=vendor ./...` 全包通过。
+- `go test -mod=vendor -race ./internal/cli ./internal/deploy` 通过。
+- `CGO_ENABLED=0 go build -mod=vendor -trimpath -buildvcs=false` 成功；六语用户文案源码扫描通过。
+- 实际运行一次性 Docker 容器，`systemctl is-active xray` 为 `active`。从真实菜单进入用户管理及添加用户输入页，再用 `0` 取消；同一容器内 `/etc/idleleo/conf/xray/config.json` 前后 SHA-256 均为 `ea7d30314db57a74a8dc227b8ff91cf9b18f79de5d9e2184a4b74daaaa1ddfae`。容器随后销毁。
+
+完整 Go 日志、候选摘要、真实 PTY 字节流、脱敏转录和配置前后摘要均已收录。证据索引覆盖所有文件；脱敏复扫为 0 命中；`SHA256SUMS` 用于逐项校验。PTY 用户标识在证据中已替换。
+
+## 截图与设计符合性
+
+以下截图由本轮真实 PTY 字节流通过 VT 屏幕重建生成，不是设计参考图。ANSI 渲染保留了 256 色面板和健康标记颜色。独立只读 QA 对 r8 原始最终 PTY 帧进行复核；QA 的通过范围和缺口见 [qa-review.md](evidence/business/terminal-home-refinement-20261206/qa-review.md)。
+
+| 页面 | 真实运行画面 | 审查结果 |
+| --- | --- | --- |
+| 英文首页 80×24 | [home-en-80x24-r8.png](evidence/business/terminal-home-refinement-20261206/screens/home-en-80x24-r8.png) | 三行状态卡、分隔线、七项导航、快捷栏和输入提示均可见；Xray 健康绿只用于标记，状态正文为中性；不适用 Nginx 不占行。 |
+| 添加用户取消 80×24 | [add-user-cancel-en-80x24-r8.png](evidence/business/terminal-home-refinement-20261206/screens/add-user-cancel-en-80x24-r8.png) | 显示 `Users / Add a user…` 上下文、一条取消结果和单一返回提示；没有确认动作残留。 |
+| 用户对象列表 80×24 | [users-objects-en-80x24-r8.png](evidence/business/terminal-home-refinement-20261206/screens/users-objects-en-80x24-r8.png) | 状态说明、实际对象、分隔线及操作区分层；账户标识已脱敏。 |
+
+对照 `SCREEN_SPEC.md` 与 18 屏矩阵：本轮改善了首页摘要优先级、服务适用性、状态与正文的颜色关系，以及输入取消结果页的任务上下文。本轮候选还录制了 40 列中文首页 PTY 帧；短终端将协议摘要换行属于合理适配。QA 记录的剩余差异包括：本轮未实拍中文窄屏图、双服务健康/异常、中转首页；底部输入栏比状态卡短；宽屏用户与证书合并摘要时文字可能保留而告警色降为中性。这些未覆盖项没有被本轮证据冒充通过。
+
+## 影响分析与保留项
+
+修复触及首页展示和输入取消渲染/停留，不触及 Xray 配置生成、证书生命周期、端口事务、Nginx 反代、更新器或客户端连接数据路径。因此复用了 [Round 4 实际运行验收](acceptance-ledger-round4-20261205.md) 中不受影响的 Docker/Xray/Nginx/客户端及六语证据，没有机械重跑真实 ACME 或端口重启矩阵。
+
+仍未关闭：负责人最终视觉签收；双服务/中转/故障页面新实拍；结果页 `?` / `L` 快捷键行为与通用导航契约的裁定；在线 Actions 翻译所需外部凭据；Windows/手机终端；无 bidi 的波斯语终端限制。它们继续遵循既有台账状态，本报告不自行批准差异。
+
+## 复核入口
+
+```bash
+cd docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-home-refinement-20261206
+sha256sum -c SHA256SUMS
+```
+
+候选 SHA-256 与详细文件索引见目录内 `public-evidence/candidate.sha256`、`evidence-index.json` 和 `SHA256SUMS`。

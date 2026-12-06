@@ -1356,10 +1356,13 @@ func TestMenuShowsMetadataBackedProtocolWithoutMutatingRoot(t *testing.T) {
 	}
 	// The design home shows the security mode and transport as one line instead
 	// of separate "Role:"/"Transport:" labels; both still come from metadata.
-	for _, want := range []string{"Reality + tcp", "Status: " + i18n.T("en", "menu.installed")} {
+	for _, want := range []string{"Reality + tcp"} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("menu omitted metadata backed value %q: %s", want, out.String())
 		}
+	}
+	if strings.Contains(out.String(), "Status: "+i18n.T("en", "menu.installed")) {
+		t.Error("installed home repeated the redundant installation status")
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("read-only home menu changed sandbox files")
@@ -1756,6 +1759,42 @@ func TestMenuHomeTitleKeepsVersionInlineWithinCommonWidths(t *testing.T) {
 	if displayColumns(compactRelay) > 40 || !strings.Contains(compactRelay, "relay") || !strings.Contains(compactRelay, Version) {
 		t.Fatalf("compact relay title lost role or version: %q", compactRelay)
 	}
+}
+
+func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "tcp"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 1}}}},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, data)
+	text := stripTestANSI(out.String())
+	for _, forbidden := range []string{"Installed", "Nginx: not applicable"} {
+		if strings.Contains(text, forbidden) {
+			t.Errorf("home panel kept redundant or inapplicable status %q: %q", forbidden, text)
+		}
+	}
+	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public entry port: 443") {
+		t.Fatalf("home panel omitted real applicable status: %q", text)
+	}
+	if strings.Contains(out.String(), "\x1b[48;5;238;92m") || !strings.Contains(out.String(), "\x1b[92m●\x1b[48;5;238;97m Xray") {
+		t.Fatalf("healthy service text was fully highlighted instead of coloring only its marker: %q", out.String())
+	}
+
+	data.NginxService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	out.Reset()
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24}, data)
+	for _, line := range strings.Split(out.String(), "\n") {
+		if strings.Contains(line, "Xray: active") && strings.Contains(line, "Nginx: active") {
+			return
+		}
+	}
+	t.Fatalf("two healthy service facts were not paired: %q", out.String())
 }
 
 func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {

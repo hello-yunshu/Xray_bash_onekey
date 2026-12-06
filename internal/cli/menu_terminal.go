@@ -44,11 +44,12 @@ type menuTerminalCaps struct {
 // prose; identifiers, paths, URIs, commands and machine output stay intact.
 // Newlines in Text are preserved as explicit rows.
 type menuRow struct {
-	Text      string
-	ASCIIText string // Optional terminal-only alternative; original Text is untouched.
-	Tone      menuTone
-	Wrap      bool
-	Card      bool
+	Text         string
+	ASCIIText    string // Optional terminal-only alternative; original Text is untouched.
+	Tone         menuTone
+	AccentMarker bool // Color leading ●/* markers without coloring the full status sentence.
+	Wrap         bool
+	Card         bool
 }
 
 // menuSection groups related rows. BlankBefore adds one visual gap before the
@@ -165,7 +166,11 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 					}
 					cardWidth = menuCardRunWidth(rows, start, caps)
 				}
-				text = styleMenuCard(row.Tone, text, cardWidth)
+				if row.AccentMarker {
+					text = styleMenuCardMarkers(row.Tone, text, cardWidth)
+				} else {
+					text = styleMenuCard(row.Tone, text, cardWidth)
+				}
 			} else if row.Tone == menuToneAction {
 				text = styleMenuAction(text)
 			} else if row.Tone != menuToneNormal {
@@ -285,7 +290,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 				wrapWidth = max(1, width-4)
 			}
 			for _, part := range wrapMenuDescription(text, wrapWidth) {
-				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}})
 			}
 			return
 		}
@@ -293,13 +298,13 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			// styleMenuAction draws the key with one padding space on each
 			// side, so the label must leave two columns for that badge.
 			for _, part := range wrapMenuAction(text, width) {
-				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, Card: row.Card}})
+				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}})
 			}
 			return
 		}
 		parts := strings.Split(text, "\n")
 		for i, part := range parts {
-			line := menuRow{Text: part, Tone: row.Tone, Card: row.Card}
+			line := menuRow{Text: part, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}
 			if !caps.ASCII && (len(parts) == 1 || i == 0) {
 				line.ASCIIText = row.ASCIIText
 			}
@@ -503,8 +508,18 @@ func isMenuActionKey(value byte) bool {
 }
 
 func styleMenuCard(tone menuTone, text string, width int) string {
-	fg := "97"
-	bg := "238"
+	fg, bg := menuCardPalette(tone)
+	const sidePadding = 2
+	text = strings.Repeat(" ", sidePadding) + text
+	cardWidth := width
+	if pad := cardWidth - displayColumns(text); pad > 0 {
+		text += strings.Repeat(" ", pad)
+	}
+	return "\x1b[48;5;" + bg + ";" + fg + "m" + text + "\x1b[0m"
+}
+
+func menuCardPalette(tone menuTone) (fg, bg string) {
+	fg, bg = "97", "238"
 	switch tone {
 	case menuToneTitle, menuToneInput:
 		fg = "1;97"
@@ -512,8 +527,7 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 	case menuToneSuccess:
 		fg, bg = "92", "22"
 	case menuToneHealthy:
-		// Service health is a compact fact inside the neutral summary panel;
-		// color the status marker and text without turning the whole panel green.
+		// Short affirmative rows outside the home status card use this tone.
 		fg, bg = "92", "238"
 	case menuToneWarning:
 		fg, bg = "93", "58"
@@ -525,11 +539,26 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 			bg = "235"
 		}
 	}
+	return fg, bg
+}
+
+func styleMenuCardMarkers(tone menuTone, text string, width int) string {
+	fg, bg := menuCardPalette(tone)
 	const sidePadding = 2
 	text = strings.Repeat(" ", sidePadding) + text
-	cardWidth := width
-	if pad := cardWidth - displayColumns(text); pad > 0 {
+	if pad := width - displayColumns(text); pad > 0 {
 		text += strings.Repeat(" ", pad)
 	}
-	return "\x1b[48;5;" + bg + ";" + fg + "m" + text + "\x1b[0m"
+	base := "\x1b[48;5;" + bg + ";" + fg + "m"
+	markerStart := len("  ")
+	markerBytes := 0
+	if strings.HasPrefix(text[markerStart:], "● ") {
+		markerBytes = len("●")
+	} else if strings.HasPrefix(text[markerStart:], "* ") {
+		markerBytes = 1
+	}
+	if markerBytes == 0 {
+		return base + text + "\x1b[0m"
+	}
+	return base + text[:markerStart] + "\x1b[92m" + text[markerStart:markerStart+markerBytes] + base + text[markerStart+markerBytes:] + "\x1b[0m"
 }

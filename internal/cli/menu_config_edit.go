@@ -202,6 +202,7 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 		}
 	})
 	if !ok {
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
 		return false
 	}
 	cfg = menuSessionConfig(cfg)

@@ -300,6 +300,29 @@ func TestMenuTaskCancelledDropsPreviewActionsAndDuplicatePrompt(t *testing.T) {
 	if strings.Contains(output.String(), "Confirm") || strings.Count(output.String(), i18n.T("en", "menu.prompt")) != 1 {
 		t.Fatalf("cancelled result retained preview actions or duplicated its prompt: %q", output.String())
 	}
+	if strings.Count(output.String(), i18n.T("en", "menu.cancelled")) != 1 || strings.Contains(output.String(), i18n.T("en", "menu.result.cancelBody")) {
+		t.Fatalf("cancelled result repeated the unchanged-state message: %q", output.String())
+	}
+}
+
+func TestMenuInputCancelKeepsTaskContextAndOneResultMessage(t *testing.T) {
+	input := strings.NewReader("0\n")
+	var output bytes.Buffer
+	value, ok := menuReadInputPage(context.Background(), bufio.NewScanner(input), Options{In: input, Out: &output, Err: &output}, config{lang: "en"}, func(config) menuInputPage {
+		return menuInputPage{Title: "Users", Breadcrumb: "Add a user", Prompt: "Enter the user name"}
+	})
+	if ok || value != "" {
+		t.Fatalf("cancel continued into the mutation: value=%q ok=%v", value, ok)
+	}
+	text := menuComparableText(output.String())
+	for _, want := range []string{"Users", "Add a user", i18n.T("en", "menu.cancelled")} {
+		if !strings.Contains(text, menuComparableText(want)) {
+			t.Errorf("cancel result lost %q context: %q", want, output.String())
+		}
+	}
+	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.cancelBody"))) {
+		t.Fatalf("cancel result repeated the unchanged-state detail: %q", output.String())
+	}
 }
 
 func TestPublicPortFailedApplyCannotRenderCommitted(t *testing.T) {

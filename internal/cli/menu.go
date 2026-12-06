@@ -555,7 +555,6 @@ func menuRenderCancelled(opts Options, cfg config) {
 	renderTerminalMenuPage(opts.Out, caps, menuPage{
 		Summary: []menuRow{
 			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Wrap: true, Card: true},
-			{Text: i18n.T(cfg.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
 		},
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
@@ -573,7 +572,6 @@ func menuRenderTaskCancelled(ctx context.Context, scanner *bufio.Scanner, opts O
 		page := build(c)
 		page.Summary = []menuRow{
 			{Text: i18n.T(c.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true},
-			{Text: i18n.T(c.lang, "menu.result.cancelBody"), Tone: menuToneMuted, Wrap: true, Card: true},
 		}
 		page.Sections = nil
 		page.Footer = menuShortcutRows(c.lang, caps, "0", returnKey)
@@ -1397,16 +1395,36 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 	}
-	statusCard := []menuRow{menuStatusRow(cfg.lang, data)}
-	statusCard[0].Card = true
-	statusCard[0].Wrap = true
+	var statusCard []menuRow
+	if data.Installation.State != menuDataKnown || !data.Installation.Value {
+		status := menuStatusRow(cfg.lang, data)
+		status.Card, status.Wrap = true, true
+		statusCard = append(statusCard, status)
+	}
 	var serviceRows, summaryRows []menuRow
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
-		// Keep each service state on its own row so a running and a stopped
-		// service keep distinct semantic colors instead of one flattened tone.
-		serviceRows = []menuRow{
-			menuServiceRow(cfg.lang, "menu.xray", data.XrayService),
-			menuServiceRow(cfg.lang, "menu.nginx", data.NginxService),
+		// Show only services relevant to this node role. On a healthy two-service
+		// node, pair both states in one status row; if either is unhealthy, keep
+		// separate rows so its warning tone stays attached to the affected service.
+		if data.XrayService.State != menuDataNotApplicable {
+			serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.xray", data.XrayService))
+		}
+		if data.NginxService.State != menuDataNotApplicable {
+			serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.nginx", data.NginxService))
+		}
+		if len(serviceRows) == 2 && serviceRows[0].Tone == menuToneHealthy && serviceRows[1].Tone == menuToneHealthy {
+			serviceRows = menuSummaryPair(serviceRows[0], serviceRows[1], caps.Columns)
+			for i := range serviceRows {
+				serviceRows[i].Tone = menuToneNormal
+				serviceRows[i].AccentMarker = true
+			}
+		} else {
+			for i := range serviceRows {
+				if serviceRows[i].Tone == menuToneHealthy {
+					serviceRows[i].Tone = menuToneNormal
+					serviceRows[i].AccentMarker = true
+				}
+			}
 		}
 		hasProtocol := false
 		if protocol := menuProtocolText(data); protocol != "" {
@@ -1759,7 +1777,7 @@ func menuStatusRow(lang string, data menuDailyData) menuRow {
 	case menuDataKnown:
 		if data.Installation.Value {
 			value := i18n.T(lang, "menu.installed")
-			return menuRow{Text: "● " + menuLabel(lang, "menu.state", value), ASCIIText: "* " + menuLabel(lang, "menu.state", value), Tone: menuToneHealthy}
+			return menuRow{Text: "● " + menuLabel(lang, "menu.state", value), ASCIIText: "* " + menuLabel(lang, "menu.state", value)}
 		}
 	case menuDataError, menuDataAmbiguous:
 		return menuRow{Text: menuLabel(lang, "menu.state", i18n.T(lang, "menu.unavailable")), Tone: menuToneError}
@@ -1778,6 +1796,7 @@ func menuServiceRow(lang, labelKey string, value menuDataValue[string]) menuRow 
 		text, ascii := menuLabel(lang, labelKey, state), menuLabel(lang, labelKey, state)
 		if tone == menuToneHealthy {
 			text, ascii = "● "+text, "* "+ascii
+			return menuRow{Text: text, ASCIIText: ascii, Tone: menuToneHealthy, AccentMarker: true}
 		}
 		return menuRow{Text: text, ASCIIText: ascii, Tone: tone}
 	case menuDataNotApplicable:

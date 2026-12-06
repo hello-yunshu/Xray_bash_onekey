@@ -154,12 +154,12 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			}
 			// EOF is a cancel: nothing is written and the caller must not
 			// fall through into a dispatch.
-			menuRenderCancelled(opts, cfg)
+			menuRenderInputCancelled(opts, cfg, page)
 			return "", false
 		}
 		value := stripTerminalControls(strings.TrimSpace(line))
 		if value == "0" {
-			menuRenderCancelled(opts, cfg)
+			menuRenderInputCancelled(opts, cfg, page)
 			return "", false
 		}
 		// The footer advertises "? Help" and "L Language", so both keys are
@@ -184,6 +184,19 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		}
 		return value, true
 	}
+}
+
+func menuRenderInputCancelled(opts Options, cfg config, input menuInputPage) {
+	cfg = menuSessionConfig(cfg)
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	renderTerminalMenuPage(opts.Out, caps, menuPage{
+		Title:      input.Title,
+		Breadcrumb: input.Breadcrumb,
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
 }
 
 // menuResultOption is one follow-up action offered on a result page. Key is the
