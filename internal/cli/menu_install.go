@@ -494,10 +494,21 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		{Text: i18n.T(cfg.lang, "menu.install.relay.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true},
 	}
 	for _, w := range report.Warnings {
-		rows = append(rows, menuRow{Text: "! " + sanitizeMenuText(w), Tone: menuToneWarning, Card: true, Wrap: true})
+		rows = append(rows, menuInstallWarningRow(w))
 	}
 	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.relay", rows)
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+func menuInstallWarningRow(w string) menuRow {
+	label, tone := "! ", menuToneWarning
+	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(w)), "nginx version:") {
+		// The installer transports the verified binary version in its warnings
+		// field. Keep this informational detail neutral so it does not compete
+		// with actionable warnings.
+		label, tone = "i ", menuToneMuted
+	}
+	return menuRow{Text: label + sanitizeMenuText(w), Tone: tone, Card: true, Wrap: true}
 }
 
 // menuLocalizedBool keeps a boolean readable in the operator's language instead

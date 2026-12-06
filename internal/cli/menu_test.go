@@ -1195,7 +1195,7 @@ func TestPublicPortFailureStateNamesOnlyStableFailurePoint(t *testing.T) {
 	if !strings.Contains(out.String(), "8443") || !strings.Contains(out.String(), "xray-test") {
 		t.Fatalf("rejected preview result lost the retained port or reason: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "Check the service status and logs") {
+	if !strings.Contains(out.String(), "Choose a different public port and retry.") {
 		t.Fatalf("failed result page omitted the next step: %q", out.String())
 	}
 }
@@ -1735,14 +1735,28 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
 	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
-		t.Errorf("relay home omitted not-applicable note: %q", out.String())
+	if strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
+		t.Errorf("relay home repeats the disabled Users category with an extra note: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+")") {
+		t.Errorf("relay home must retain the disabled Users category: %q", out.String())
 	}
 	if !strings.Contains(out.String(), Version) {
 		t.Errorf("relay home version should be inline with its title: %q", out.String())
 	}
 	if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
 		t.Errorf("relay user-management route was not blocked: stderr=%q", errOut.String())
+	}
+}
+
+func TestMenuInstallWarningRowKeepsNginxVersionInformational(t *testing.T) {
+	version := menuInstallWarningRow("nginx version: nginx/1.30.6")
+	if version.Tone != menuToneMuted || !strings.HasPrefix(version.Text, "i ") {
+		t.Fatalf("Nginx version should render as neutral information: %#v", version)
+	}
+	warning := menuInstallWarningRow("managed nginx: local-IP guard skipped")
+	if warning.Tone != menuToneWarning || !strings.HasPrefix(warning.Text, "! ") {
+		t.Fatalf("actionable warning lost its warning treatment: %#v", warning)
 	}
 }
 

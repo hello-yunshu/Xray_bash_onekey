@@ -1540,7 +1540,12 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
 	}
-	card := []menuRow{menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)}
+	nginx := menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)
+	if nginx.Tone == menuToneHealthy {
+		nginx.Tone = menuToneNormal
+		nginx.AccentMarker = true
+	}
+	card := []menuRow{nginx}
 	if data.Relay.State == menuDataKnown {
 		card = append(card,
 			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), data.Relay.Value.Listener), Tone: menuToneMuted, Wrap: true},
@@ -1560,14 +1565,6 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 	} else {
 		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayForwardUnverified"), Tone: menuToneWarning, Wrap: true})
 	}
-	port := i18n.T(cfg.lang, "menu.unknown")
-	if data.PublicPort.State == menuDataKnown {
-		port = data.PublicPort.Value
-	}
-	card = append(card,
-		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayPort"), port), Tone: menuToneMuted},
-		menuRow{Text: i18n.T(cfg.lang, "menu.home.relayNoXray"), Tone: menuToneMuted, Wrap: true},
-	)
 	for i := range card {
 		card[i].Card = true
 	}

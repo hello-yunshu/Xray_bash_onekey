@@ -326,6 +326,12 @@ func TestRenderRelayHomeDistinguishesNginxFromForwarding(t *testing.T) {
 	if strings.Contains(text, i18n.T("en", "menu.home.relayForwardStopped")) {
 		t.Errorf("running Nginx must not be shown as a forwarding outage: %q", text)
 	}
+	if strings.Contains(text, i18n.T("en", "menu.home.relayPort")) {
+		t.Errorf("relay home repeats the listener's public port: %q", text)
+	}
+	if strings.Contains(text, i18n.T("en", "menu.home.relayNoXray")) {
+		t.Errorf("relay home repeats the disabled Users category: %q", text)
+	}
 }
 
 func menuValueUnverified() menuDataValue[bool] {

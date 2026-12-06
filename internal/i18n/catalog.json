@@ -2285,18 +2285,18 @@
       "sourceHash": "f7255c8b3c22687d1c1e83362d5e09496835e7c7a48fcb06dc42059864d0e576"
     },
     "menu.port.result.failedNext": {
-      "source": "Check the service status and logs, then retry; the previous port is still active.",
+      "source": "Choose a different public port and retry.",
       "context": "Go CLI public-port result: retained state after a failed apply; tells the operator what to inspect next.",
       "translations": {
-        "en": "Check the service status and logs, then retry; the previous port is still active.",
-        "zh": "请检查服务状态和日志后重试；原端口仍然生效。",
-        "fr": "Vérifiez l’état du service et les journaux, puis réessayez ; le port précédent reste actif.",
-        "fa": "وضعیت سرویس و گزارش‌ها را بررسی کنید و دوباره تلاش کنید؛ پورت قبلی همچنان فعال است.",
-        "ru": "Проверьте состояние службы и журналы, затем повторите попытку; прежний порт по-прежнему активен.",
-        "ko": "서비스 상태와 로그를 확인한 후 다시 시도하세요. 이전 포트는 계속 사용 중입니다."
+        "en": "Choose a different public port and retry.",
+        "zh": "请选择其他对外端口后重试。",
+        "fr": "Choisissez un autre port public puis réessayez.",
+        "fa": "یک درگاه عمومی دیگر انتخاب کنید و دوباره تلاش کنید.",
+        "ru": "Выберите другой внешний порт и повторите попытку.",
+        "ko": "다른 공용 포트를 선택한 후 다시 시도하세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "1b54adff1ae7a449771aabca55cf8db4c75ff27e4d46ad3f69253ecdf7b2c8f2"
+      "sourceHash": "a6c0d09ef47bda00aec2a7a02c156bb638f58a8ed2865180a50e8a272525c803"
     },
     "menu.port.result.next": {
       "source": "Update the client connection information.",
