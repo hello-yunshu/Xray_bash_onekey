@@ -717,7 +717,16 @@ func menuCertStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		// printed after the menu, and the caller no longer appends a second prompt.
 		return rows
 	}
-	menuDetailPageRows(ctx, scanner, opts, cfg, "menu.certStatus.heading", "menu.back", buildRows)
+	helpKeys := []string{"menu.action.certRenewCheck"}
+	switch {
+	case status.Certificate.UserManaged:
+		helpKeys = append(helpKeys, "menu.certRenew.state.userManaged")
+	case status.Certificate.Missing:
+		helpKeys = append(helpKeys, "menu.certRenew.state.missing")
+	case status.Certificate.Due || status.Certificate.Expired:
+		helpKeys = append(helpKeys, "menu.home.certDueAdvice")
+	}
+	menuDetailPageRows(ctx, scanner, opts, cfg, "menu.certStatus.heading", "menu.back", buildRows, helpKeys...)
 }
 
 type menuUpdateStatusReport struct {
@@ -2138,6 +2147,12 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		caps := detectMenuTerminalCaps(opts.In, opts.Out)
 		caps.Rows = max(1, caps.Rows-1)
 		users, known := menuInboundUsers(data, inboundIndex)
+		actions := []menuRow{
+			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
+			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
+			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
+		}
 		page := menuPage{
 			Breadcrumb:     i18n.T(cfg.lang, "menu.category.2"),
 			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
@@ -2172,12 +2187,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 			}
 			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
-			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
-				{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
-				{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
-				{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
-				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
-			}})
+			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: actions})
 		}
 		renderTerminalMenuPage(opts.Out, caps, page)
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
@@ -2192,9 +2202,19 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		case "?", "l":
 			// The footer above advertises "? Help" and "L Language"; answering
 			// them here keeps the page's promise and stays on the same task.
-			cfg, _ = menuNavKeys(ctx, scanner, opts, cfg, choice)
-			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
-			selected = -1
+			cfg, _ = menuTaskNavKeys(ctx, scanner, opts, cfg, choice, func() menuPage {
+				help := menuPage{Breadcrumb: page.Breadcrumb}
+				if !known {
+					help.Summary = []menuRow{menuHelpNote(cfg.lang, "menu.unavailable")}
+					return help
+				}
+				help.Summary = []menuRow{
+					menuHelpNote(cfg.lang, "menu.users.selectFirst"),
+					menuHelpNote(cfg.lang, "menu.users.hiddenCredentials"),
+				}
+				help.Sections = []menuSection{{SeparatorBefore: true, Rows: actions}}
+				return help
+			})
 			continue
 		case "a":
 			if !known {
@@ -2871,6 +2891,10 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 				Breadcrumb: i18n.T(c.lang, "menu.action.addUser"),
 				Summary:    summary,
 				Prompt:     i18n.T(c.lang, "menu.addUser.prompt"),
+				Help: []menuRow{
+					menuHelpNote(c.lang, "menu.addUser.invalid"),
+					menuHelpNote(c.lang, "menu.addUser.uuidAuto"),
+				},
 				Validate: func(value string) string {
 					if strings.ContainsAny(value, " \t/\\") {
 						return i18n.T(c.lang, "menu.addUser.invalid")

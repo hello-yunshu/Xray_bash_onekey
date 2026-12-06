@@ -74,7 +74,15 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		}
 		// The footer advertises "? Help" and "L Language"; both return to this
 		// same chooser so the field list survives the detour.
-		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, func() menuPage {
+			return menuPage{
+				Breadcrumb: i18n.T(cfg.lang, "menu.action.editConfig"),
+				Summary: []menuRow{
+					menuHelpNote(cfg.lang, "menu.edit.choose"),
+					menuHelpNote(cfg.lang, "menu.edit.impact"),
+				},
+			}
+		}); handled {
 			cfg = next
 			continue
 		}
@@ -173,12 +181,23 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 			summary = append(summary, menuLocalizedFieldRow(c.lang, field.LabelKey, sanitizeMenuText(field.Current), menuToneMuted))
 		}
 		summary = append(summary, menuRow{Text: i18n.T(c.lang, "menu.edit.impact"), Tone: menuToneMuted, Wrap: true, Card: true})
+		ruleKey := "menu.edit.pathInvalid"
+		switch field.Key {
+		case "transport":
+			ruleKey = "menu.edit.transportInvalid"
+		case "domain", "server-name":
+			ruleKey = "menu.edit.domainInvalid"
+		}
 		return menuInputPage{
 			Title:      i18n.T(c.lang, "menu.action.editConfig"),
 			Breadcrumb: i18n.T(c.lang, field.LabelKey),
 			Summary:    summary,
 			Prompt:     i18n.T(c.lang, field.Prompt),
-			Validate:   menuConfigEditValidate(field, c.lang),
+			Help: []menuRow{
+				menuHelpNote(c.lang, ruleKey),
+				menuHelpNote(c.lang, "menu.edit.impact"),
+			},
+			Validate: menuConfigEditValidate(field, c.lang),
 		}
 	})
 	if !ok {

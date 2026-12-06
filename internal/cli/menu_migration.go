@@ -90,7 +90,26 @@ func menuMigrationTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 			return
 		}
 		choice := strings.TrimSpace(line)
-		if next, handled := menuNavKeys(ctx, scanner, opts, cfg, choice); handled {
+		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, func() menuPage {
+			help := menuPage{Breadcrumb: i18n.T(cfg.lang, "menu.migrate.title")}
+			for _, step := range steps {
+				if !step.Allowed {
+					continue
+				}
+				help.Summary = append(help.Summary, menuHelpNote(cfg.lang, step.LabelKey))
+				switch step.Mode {
+				case "prepare":
+					help.Summary = append(help.Summary, menuHelpNote(cfg.lang, "menu.migrate.prepare.impact"))
+				case "validate":
+					help.Summary = append(help.Summary, menuHelpNote(cfg.lang, "menu.migrate.validate.confirm"))
+				case "activate":
+					help.Summary = append(help.Summary, menuHelpNote(cfg.lang, "menu.migrate.activate.impact"))
+				case "rollback":
+					help.Summary = append(help.Summary, menuHelpNote(cfg.lang, "menu.migrate.rollback.impact"))
+				}
+			}
+			return help
+		}); handled {
 			cfg = next
 			continue
 		}
