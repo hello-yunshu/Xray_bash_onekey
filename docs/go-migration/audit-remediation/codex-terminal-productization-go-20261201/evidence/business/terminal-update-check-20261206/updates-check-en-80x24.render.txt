@@ -1,0 +1,10 @@
+Check for updates (never installs automatically)
+
+  A verified update is available.
+  Current version: No current Go release version is recorded. · latest
+  version: 0.2.1-phase04
+  Release signature and asset digest verified. Nothing was installed.
+
+  0  Back
+
+  Choose an action

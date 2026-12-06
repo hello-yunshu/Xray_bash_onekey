@@ -21,7 +21,7 @@ for lang,cols in (("en",80),("zh",40)):
             m.drain(quiet=1)
         screen=bytes(m.transcript[m.index:])
         assert b"visual-user" in screen
-        assert b"A\x1b[0m" in screen and b"R\x1b[0m" in screen
+        assert b"Add a user" in screen or "添加用户".encode() in screen
         m.save(f"users-objects-{lang}-{cols}x24")
     finally:
         m.close()

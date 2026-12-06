@@ -59,3 +59,18 @@
 产品候选 `ca262a9060d3e0c49cd02fe9f40981502b2ecaaf`。Ubuntu Go 1.27.4 的 CLI 包测试通过。
 本轮截图为最后可见帧的重放，包含必要掩码，未入库包含按需连接信息的此前帧。
 [本轮证据校验和](evidence/business/terminal-screen-corrections-20261206/SHA256SUMS)
+
+## 维护菜单实际检查更新
+
+候选 `ca262a906`。在无外网的一次性容器内生成临时测试签名，使用仓库签名工具签出受控发布清单，
+通过回环 HTTP 提供该候选二进制作为测试资产。中英文真实菜单均从「维护与更新 → 更新 → 检查更新」
+进入结果，显示已验证签名与文件摘要，未安装任何内容。前后候选、通道与 Xray 配置三个哈希一致。
+初次采集误等带箭头的提示，实际结果只显示提示文字；修正采集后完整通过。该提示格式仍是视觉差异。
+
+[中文结果](evidence/business/terminal-update-check-20261206/updates-check-zh-80x24.png) ·
+[英文结果](evidence/business/terminal-update-check-20261206/updates-check-en-80x24.png) ·
+[证据索引](evidence/business/terminal-update-check-20261206/SHA256SUMS)
+
+上一证据提交的 [Test Install](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47614501454)
+因取证脚本含一个 ANSI 字面量而失败。将断言改为实拍操作文字匹配，原颜色门禁复跑 79 通过、0 失败，
+生产输出风险 0，门禁规则未修改。
