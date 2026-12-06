@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "capture_port_error.py",
-      "size_bytes": 711,
-      "sha256": "8185e72ec1e9d1732c1114483811956630ad3d19d80945ee971e662416eff38a"
+      "size_bytes": 961,
+      "sha256": "88d42c21ba983fbafc5d25e99ed42a959c5710ab196d593762bbdc9fcdcb31ba"
     },
     {
       "path": "logs/candidate.sha256",

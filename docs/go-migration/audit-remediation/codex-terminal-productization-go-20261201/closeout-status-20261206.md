@@ -39,3 +39,5 @@ relay 实测是在 Ubuntu `.223` 的一次性特权 Docker 容器运行 Go 菜�
 6. **终端平台限制 OPEN/BLOCKED**：Windows/移动终端未提供测试环境；波斯语在不支持 bidi 的终端只能保持逻辑顺序，已有记录注明限制。
 
 本次不合并 PR、不打 tag、不发布、不触碰生产 VPS。最终判断：**本轮目录 CI 缺陷已修复并推送，当前分支七条 PR 检查及 push Privacy Guard 全绿；整个 Goal 仍是 OPEN，不能宣布完成。**
+
+文档证据提交 `e71704c37` 的首次 Privacy/evidence hygiene 检查确实发现取证脚本写入固定主机路径（[失败运行 47666282696](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47666282696)）。路径已改为调用方通过 `--harness` 或 `R3_CAPTURE_DIR` 提供，未豁免检查；对应证据索引和 SHA-256 sums 已重算。此修复随下一份文档提交推送，最终需以该提交的新 CI 结论为准。
