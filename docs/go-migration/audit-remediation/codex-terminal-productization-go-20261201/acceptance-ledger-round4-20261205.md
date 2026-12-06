@@ -160,4 +160,4 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | K5 | 最新提交 CI | PASS | `4aa4539455` 上 PR 7 条（CLI catalog、preview、real-root、production parity、stage gate、Test Install、Privacy Guard）均成功；push Privacy Guard 47665547257 成功。运行链接见 `closeout-status-20261206.md`。 |
 | K6 | 精确提交构建哈希 | OPEN | `.223` 当前 SSH 鉴权拒绝连接，本机无 Go；上一 `c07430190` Ubuntu 构建证据可按影响复用，但未声称得到 `4aa4539455` 新二进制 SHA。需在 Ubuntu 恢复后重建并补入候选清单。 |
 | K7 | 完整 Goal | OPEN / BLOCKED | 负责人视觉签收、最新候选完整 18 屏审阅、在线增量翻译凭据、Windows/移动终端实测仍未完成；RTL 无 bidi 终端的布局限制仍注明。 |
-| K8 | 证据脚本隐私与安全回归 | 修复后待 CI | `e71704c37` 的 evidence hygiene 检出 capture harness 固定主机路径（47666282696）；`47df33f1c` 的 Test Install security-regression 又检出 sanitizer 的 ANSI regex 字面转义（47666970884，78/1）。路径已改为参数，协议和 ESC 模式改为运行时构造，合成 URI 脱敏夹具 PASS、索引重算；门禁规则未更改，需核对后续提交结果。 |
+| K8 | 证据脚本隐私与安全回归 | 修复后待 CI | `e71704c37` 的 evidence hygiene 检出 capture harness 固定主机路径（47666282696）；后续修复后，`f101dc1a8` 的 Test Install 检出收尾报告中一个 ESC 转义示例（47667537209，78/1），不是产品输出。路径已改为参数，协议/ESC 模式动态构造；报告已去除字面示例，URI 脱敏合成夹具 PASS、索引重算；门禁规则未更改，需核对后续提交结果。 |
