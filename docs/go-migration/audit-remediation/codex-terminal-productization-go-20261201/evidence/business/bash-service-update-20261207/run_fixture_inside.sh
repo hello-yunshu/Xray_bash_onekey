@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+EVID=/evidence
+XRAY=/usr/local/bin/xray
+CLIENT=/usr/local/bin/xray-client
+mkdir -p "$EVID/logs" "$EVID/pty"
+
+install -m0755 /seed/xray/xray "$XRAY"
+install -m0755 /seed/xray/xray "$CLIENT"
+mkdir -p /etc/idleleo /etc/idleleo/conf/xray /var/log/xray /var/spool/cron/crontabs
+cp -a /seed/bash/. /etc/idleleo/
+mkdir -p /etc/idleleo/tmp
+
+keys=$("$XRAY" x25519)
+private_key=$(printf '%s\n' "$keys" | sed -n 's/^PrivateKey: *//p' | head -1)
+public_key=$(printf '%s\n' "$keys" | sed -n 's/^Password (PublicKey): *//p' | head -1)
+uuid=$("$XRAY" uuid)
+short_id=abababababababab
+test -n "$private_key" && test -n "$public_key" && test -n "$uuid"
+
+cat >/etc/idleleo/conf/install_config.json <<JSON
+{
+  "shell_mode":"Reality","transport_mode":"Reality","host":"127.0.0.1",
+  "ip_version":"4","network_mode":"ipv4","ipv4_address":"127.0.0.1",
+  "port":443,"email":"qa-user","idc":"abababab","id":"$uuid","net":"raw",
+  "tls":"Reality","target":"www.microsoft.com:443","serverNames":"www.microsoft.com",
+  "privateKey":"$private_key","publicKey":"$public_key","password":"$public_key",
+  "shortIds":"$short_id","spiderx_path":"/","reality_add_nginx":"off",
+  "reality_add_balance":"off","reality_add_more":"off","shell_version":"3.3.6",
+  "xray_version":"26.11.9"
+}
+JSON
+
+cat >/etc/idleleo/conf/xray/config.json <<JSON
+{
+  "log":{"access":"/var/log/xray/access.log","error":"/var/log/xray/error.log","loglevel":"warning"},
+  "inbounds":[{"tag":"front","listen":"0.0.0.0","port":443,"protocol":"vless",
+    "settings":{"clients":[{"id":"$uuid","email":"qa-user","flow":""}],"decryption":"none"},
+    "streamSettings":{"network":"raw","security":"reality","realitySettings":{
+      "target":"www.microsoft.com:443","serverNames":["www.microsoft.com"],
+      "privateKey":"$private_key","shortIds":["$short_id"],"spiderX":"/"}}}],
+  "outbounds":[{"protocol":"freedom","tag":"direct"}]
+}
+JSON
+chmod 0600 /etc/idleleo/conf/install_config.json /etc/idleleo/conf/xray/config.json
+
+cat >/etc/systemd/system/xray.service <<'UNIT'
+[Unit]
+Description=Xray Service
+After=network.target nss-lookup.target
+[Service]
+User=root
+ExecStart=/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json
+Restart=on-failure
+LimitNOFILE=1000000
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+cat >/var/spool/cron/crontabs/root <<'CRON'
+17 4 * * * bash /etc/idleleo/geo_update.sh >/dev/null 2>&1
+*/30 * * * * bash /etc/idleleo/auto_update.sh >/dev/null 2>&1
+5 3 * * * bash /etc/idleleo/ssl_update.sh >/dev/null 2>&1
+*/5 * * * * bash /etc/idleleo/xray_stats.sh >/dev/null 2>&1
+CRON
+chmod 0600 /var/spool/cron/crontabs/root
+ln -sfn /etc/idleleo/install.sh /usr/bin/idleleo
+
+systemctl daemon-reload
+systemctl enable --now xray.service >/dev/null
+for _ in $(seq 1 40); do systemctl is-active --quiet xray && break; sleep 0.25; done
+systemctl is-active --quiet xray
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test.log" 2>&1
+ss -ltn >"$EVID/logs/listeners-before.txt"
+systemctl is-enabled xray >"$EVID/logs/xray-enabled.txt"
+systemctl is-active xray >"$EVID/logs/xray-active-before.txt"
+
+# Produce a real malformed-client event so tail -f reads the actual Xray error log.
+python3 - <<'PY'
+import socket
+s=socket.create_connection(("127.0.0.1", 443), timeout=2)
+s.sendall(b"GET / HTTP/1.0\r\n\r\n")
+s.close()
+PY
+sleep 1
+test -s /var/log/xray/error.log
+tail -n 20 /var/log/xray/error.log >"$EVID/logs/xray-error-tail.txt"
+
+cat >/usr/local/bin/bash-menu-test <<'MENU'
+#!/usr/bin/env bash
+_TEST_MODE=1
+source /etc/idleleo/install.sh
+init_package_manager
+init_language offline
+judge_mode
+check_program
+check_xray_local_connect
+menu
+MENU
+chmod 0755 /usr/local/bin/bash-menu-test
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-service-status --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'4\n1\n4\n0\n0\n0' --settle 1.5
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-xray-error-log --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'3\n3\n<CTRL-C>\n0\n0' --settle 1.5
+
+printf 'xray_active_after=' >"$EVID/logs/postconditions.txt"
+systemctl is-active xray >>"$EVID/logs/postconditions.txt"
+printf 'xray_enabled=' >>"$EVID/logs/postconditions.txt"
+systemctl is-enabled xray >>"$EVID/logs/postconditions.txt"
+printf 'listen_443=' >>"$EVID/logs/postconditions.txt"
+ss -ltn | grep -q ':443 ' && echo yes >>"$EVID/logs/postconditions.txt"
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test-after.log" 2>&1
+
+# The real Bash version-metadata reader is read-only; never enter the update menu.
+hashes() {
+  sha256sum /etc/idleleo/install.sh /etc/idleleo/scripts/auto_update.sh /etc/idleleo/scripts/ssl_update.sh \
+    /usr/local/bin/xray /etc/idleleo/conf/install_config.json /etc/idleleo/conf/xray/config.json \
+    /etc/systemd/system/xray.service /var/spool/cron/crontabs/root
+}
+hashes >"$EVID/logs/update-check-hashes-before.txt"
+set +e
+_TEST_MODE=1 bash -c 'source /etc/idleleo/install.sh; read_version; rc=$?; printf "read_version_rc=%s\nshell_current=%s\nshell_online=%s\nxray_current=%s\nxray_online=%s\nnginx_current=%s\nnginx_online=%s\n" "$rc" "$shell_version" "$shell_online_version" "$(/usr/local/bin/xray version 2>/dev/null | head -1)" "$xray_online_version" "absent" "$nginx_build_version"; exit "$rc"' >"$EVID/logs/bash-read-version.log" 2>&1
+read_rc=$?
+set -e
+printf 'captured_exit=%s\n' "$read_rc" >>"$EVID/logs/bash-read-version.log"
+hashes >"$EVID/logs/update-check-hashes-after.txt"
+if diff -u "$EVID/logs/update-check-hashes-before.txt" "$EVID/logs/update-check-hashes-after.txt" >"$EVID/logs/update-check-hashes.diff"; then
+  echo "tracked_files_unchanged=yes" >>"$EVID/logs/bash-read-version.log"
+else
+  echo "tracked_files_unchanged=no" >>"$EVID/logs/bash-read-version.log"
+fi
+
+systemctl is-active xray >"$EVID/logs/update-check-xray-active-after.txt"
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/update-check-xray-test-after.log" 2>&1
+runtime_config_sha=$(sha256sum /etc/idleleo/conf/xray/config.json | awk '{print $1}')
+python3 - "$read_rc" "$runtime_config_sha" >"$EVID/logs/update-check-final.json" <<'PY'
+import json,sys
+print(json.dumps({"readVersionExit":int(sys.argv[1]),"runtimeConfigSha256":sys.argv[2]},indent=2))
+PY
+
+# Verify that the read-only metadata check left the real Reality service usable.
+cat >/tmp/bash-client-config.json <<JSON
+{
+  "log":{"loglevel":"warning"},
+  "inbounds":[{"listen":"127.0.0.1","port":10808,"protocol":"socks","settings":{"auth":"noauth","udp":false}}],
+  "outbounds":[{"protocol":"vless","settings":{"vnext":[{"address":"127.0.0.1","port":443,"users":[{"id":"$uuid","encryption":"none"}]}]},
+    "streamSettings":{"network":"raw","security":"reality","realitySettings":{"serverName":"www.microsoft.com","fingerprint":"chrome","publicKey":"$public_key","shortId":"$short_id","spiderX":"/"}}}]
+}
+JSON
+"$CLIENT" run -c /tmp/bash-client-config.json >"/tmp/bash-client.log" 2>&1 &
+client_pid=$!
+for _ in $(seq 1 40); do ss -ltn 2>/dev/null | grep -q ':10808 ' && break; sleep 0.25; done
+set +e
+http_code=$(curl -s --max-time 25 --socks5-hostname 127.0.0.1:10808 -o /tmp/bash-client-probe.out -w '%{http_code}' http://1.1.1.1/cdn-cgi/trace 2>/dev/null)
+probe_rc=$?
+set -e
+probe_bytes=0
+if [[ -f /tmp/bash-client-probe.out ]]; then
+  probe_bytes=$(wc -c </tmp/bash-client-probe.out)
+fi
+python3 - "$probe_rc" "${http_code:-000}" "$probe_bytes" >"$EVID/logs/client-after-update-check.json" <<'PY'
+import json,sys
+print(json.dumps({"curlExit":int(sys.argv[1]),"httpStatus":sys.argv[2],"responseBytes":int(sys.argv[3])},indent=2))
+PY
+kill "$client_pid" 2>/dev/null || true
+wait "$client_pid" 2>/dev/null || true
+rm -f /tmp/bash-client-config.json /tmp/bash-client-probe.out
+systemctl is-active xray >"$EVID/logs/xray-active-after-client.txt"
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test-after-client.log" 2>&1
+exit 0

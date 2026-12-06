@@ -1,0 +1,42 @@
+{
+  "capturedAtUTC": "2026-12-06T20:40:12Z",
+  "containerImage": "idleleo-e2e:24.04",
+  "containerImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "network": "bridge (no host port bindings)",
+  "systemd": "running",
+  "frozenBashVersion": "3.3.6",
+  "frozenBashInstallSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+  "xrayVersion": "26.11.9",
+  "xrayBinarySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "nginx": "not installed in Reality/raw fixture",
+  "readVersion": {
+    "exitCode": 0,
+    "shellCurrent": "3.3.6",
+    "shellOnline": "3.3.6",
+    "xrayCurrent": "26.11.9",
+    "xrayOnline": "26.10.31",
+    "nginxCurrent": "absent",
+    "nginxOnline": "2026.10.15.7679",
+    "onlineXrayVersionLowerThanRunning": true,
+    "applyInvoked": false
+  },
+  "client": {
+    "curlExit": 56,
+    "httpStatus": "000",
+    "responseBytes": 0,
+    "usable": false,
+    "failureEvidence": "logs/client.log: REALITY received real certificate (potential MITM or redirection)"
+  },
+  "checks": {
+    "serviceMenuStatusObserved": true,
+    "errorLogMenuObserved": true,
+    "readVersionRc0": true,
+    "trackedFilesUnchanged": true,
+    "xrayConfigTestOK": true,
+    "clientProbeUsable": false,
+    "noHostPortBindings": true,
+    "menuHeaderMatchesServiceState": false
+  },
+  "scope": "Bash service and error-log menu actions passed on the isolated fixture. Production read_version was called in metadata-only mode; it is not equivalent to the Bash update menu. No update was applied. External client probe failed and is recorded as such.",
+  "observedUIFinding": "Bash home header says mode uninstalled while xray.service is active; recorded as a separate UI inconsistency."
+}

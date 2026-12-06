@@ -1,6 +1,6 @@
 # 第六轮增量验收账本 · 2026-12-07
 
-本账本保留第五轮全量条目，并追加第六轮端口拒写指引修复；旧结论不因本轮更改。主报告见 [report-round6-20261207.md](report-round6-20261207.md)，本轮 UX/Guard 证据见 [menu-ownership-guidance-20261207](evidence/business/menu-ownership-guidance-20261207/README.md)。
+本账本保留第五轮全量条目，并追加第六轮端口拒写指引修复及 12-07 Bash 服务/日志实测；旧结论仅在新增证据明确覆盖的项目上更新。主报告见 [report-round6-20261207.md](report-round6-20261207.md)，本轮 UX/Guard 证据见 [menu-ownership-guidance-20261207](evidence/business/menu-ownership-guidance-20261207/README.md)。
 
 | ID | 契约项 | 判定 | 可复核证据 / 依据 |
 | --- | --- | --- | --- |
@@ -14,14 +14,14 @@
 | D2-08 | Bash 备份/恢复 | PARTIAL（事务/文件/服务/配置；客户端数据面未重测） | `bash-backup-create-clean...screen.log`、`bash-backup-restore-clean...screen.log`、`bash-backup-restore-state.json`；实际配置恢复到起始摘要，Xray active/config-test 0；恢复后客户端数据面未重测 |
 | D2-09 | Go 备份/验证/恢复 | PASS（事务/文件/服务/配置及恢复后真实客户端数据面） | `go-backup-create-clean...screen.log`、`go-backup-verify-result-clean...screen.log`、`go-backup-restore-preview...screen.log`、`go-backup-restore-apply...screen.log`；6 文件创建/校验/恢复，服务 active/config test 0；`go/go-after-restore-client-probe.json` 与同目录 `.log` 保留 UTC 时间、脱敏命令和 curl 原始 stdout；恢复后真实 Reality 客户端经 SOCKS 得到 HTTP 301 / 167 字节 |
 | D2-10 | Go 服务状态与日志 | PASS（只读） | `go-service-status-clean...screen.log`、`go-error-logs-clean...screen.log`；Xray active/enabled、Nginx absent、timer active；显示启动记录 |
-| D2-11 | Bash 服务状态与日志同任务对照 | OPEN | 仅有 Bash 服务子菜单入口转录，未实测到 action/result。未把菜单入口当完成 |
+| D2-11 | Bash 服务状态与日志同任务对照 | PASS（服务状态与错误日志只读动作） | `evidence/business/bash-service-update-20261207/pty/bash-service-status.screen.log` 实际显示 `xray.service active (running)`；`bash-xray-error-log.screen.log` 实际显示 Xray 启动事件。隔离容器、冻结 Bash 3.3.6、真实 Xray 26.11.9；客户端外连另行失败，不计入本项。首页仍误显示“未安装”，作为独立 UI 不一致记录。
 | D2-12 | Go 更新检查 | OPEN | `go-update-check-clean...screen.log` 明确报告无更新通道；未安装更新 |
-| D2-13 | Bash 更新检查/应用同任务对照 | OPEN | 未找到不会触发下载/替换的安全只读 Bash 更新路径；需在隔离容器进一步核对 |
+| D2-13 | Bash 更新检查/应用同任务对照 | PARTIAL / 未通过 | `evidence/business/bash-service-update-20261207/logs/bash-read-version.log`：真实生产 `read_version` 元数据读取返回 0、文件 SHA 无差异、未应用更新；但 Xray 在线版本 `26.10.31` 低于运行版本 `26.11.9`。未进入 Bash 更新菜单、未验证更新流程/渠道，不能判 PASS。
 | D2-14 | Bash/Go 证书同任务 | OPEN（此夹具 N/A） | Reality/raw 无 TLS 证书；Go 历史 ACME 真实续期不能替代 Bash 同任务对照 |
 | VIS-OWNER | d036074 实际终端界面负责人签收 | PASS | 用户明确回复“接受当前界面”；仅关闭该候选视觉签收，不代表整体 Goal 通过 |
 | D2-PORT-GUARD | Go 端口拒写保护 | PASS（拒写行为） | 真 PTY 显示拒绝原因；端口 443 不变，Xray active，config test exit 0。任务本身仍未通过 |
 | D2-PORT-GUARD-UX | Bash 所有权拒写后的用户指引 | PASS（窄范围 UI 修复） | 本轮 Docker PTY 80×24 显示管理权接管指引、不再给换端口重试、保留诊断/返回；Bash 标记、Xray 配置、Go metadata 哈希均未改变。该夹具未运行 Xray，不能关闭 D2-07 |
 | PRIVACY | clean-sequence evidence redaction | PASS（复验后） | `clean-sequence/SHA256SUMS` 全部校验；本轮验收包与报告文件的隐私扫描无命中（全仓扫描另外命中两条既有未跟踪旧日志的家目录路径，不纳入本次提交） |
-| GOAL-OVERALL | 完整终端产品化 Goal | NO_GO / OPEN | D2-04 至 D2-08 的数据面验证仍有缺项，D2-05 删除后负向探测仍缺；D2-07、D2-11、D2-13、D2-14 仍开放；i18n 在线 Actions、原生 bidi、Windows/移动端仍开放或受环境阻断 |
+| GOAL-OVERALL | 完整终端产品化 Goal | NO_GO / OPEN | D2-04 至 D2-08 的数据面验证仍有缺项，D2-05 删除后负向探测仍缺；D2-07、D2-13、D2-14 仍开放；i18n 在线 Actions、原生 bidi、Windows/移动端仍开放或受环境阻断 |
 
 候选视觉与真实 Docker 业务资格分开判定。任何一行的 PASS 不自动传播到同任务矩阵或整体 DoD。

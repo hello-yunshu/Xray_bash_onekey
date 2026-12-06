@@ -63,5 +63,75 @@
     },
     "pushPrivacyGuardRun": "47696557800",
     "result": "PASS"
+  },
+  "supplementalEvidence": {
+    "evidenceRoot": "evidence/business/bash-service-update-20261207",
+    "claims": {
+      "D2-11": "PASS for service status and error-log menu actions; the Bash home header misleadingly said uninstalled while systemd showed Xray active, recorded as a UI inconsistency.",
+      "D2-13": "PARTIAL / not passed: production read_version metadata-only call returned 0 and changed no tracked files; online Xray version was lower than runtime, and the update menu was not exercised.",
+      "clientProbe": "FAILED: curl exit 56, HTTP 000, 0 bytes; Xray client log reports REALITY received real certificate. Not counted as pass."
+    },
+    "artifacts": [
+      {
+        "path": "README.md",
+        "sha256": "9035a685554b3f74ba7003524cee69a7316435d675ccb1639d2e5adbca0b48d8",
+        "bytes": 2608
+      },
+      {
+        "path": "run.json",
+        "sha256": "e2adde0129635677eb2891bc6f055339c520c43cc1b3f1587fc452755fdfb7b3",
+        "bytes": 1766
+      },
+      {
+        "path": "SHA256SUMS",
+        "sha256": "fa57c8bc93539f30e5f253862a85a2c753cc6a5be99908832e0904e682dd5a1b",
+        "bytes": 2717
+      },
+      {
+        "path": "pty/bash-service-status.screen.log",
+        "sha256": "12ef0d886ebaf2a520b668d116ca549dc2c1ed34320df93e2522c8888a002731",
+        "bytes": 11918
+      },
+      {
+        "path": "pty/bash-service-status.pty.log.gz",
+        "sha256": "266abed8b3d6e4120699cb628132af45bb86a1600014a7f8b4b79fd233a972cb",
+        "bytes": 1516
+      },
+      {
+        "path": "pty/bash-xray-error-log.screen.log",
+        "sha256": "26e6ed70cced97ed7fb70a664bc07c84e44970f8b41ee2188c8bdd145a30c33b",
+        "bytes": 4502
+      },
+      {
+        "path": "pty/bash-xray-error-log.pty.log.gz",
+        "sha256": "4221700c3e690bc797053d38473c833eb5038e0eb9b51b6ca22418e9994116e5",
+        "bytes": 774
+      },
+      {
+        "path": "logs/bash-read-version.log",
+        "sha256": "dba377219c91e423d55a0091467e38d0e5b37a12a3824a9213b46d3c8b121283",
+        "bytes": 260
+      },
+      {
+        "path": "logs/update-check-hashes.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/client-after-update-check.json",
+        "sha256": "291257e0e054c844d4253b7486e993ecccc73da11467fc08b99a9c8c3ac4f20b",
+        "bytes": 66
+      },
+      {
+        "path": "logs/client.log",
+        "sha256": "e7dfb9107175ab4f538c44f4eb82d4e867db3e3569b57b48005d2f539bd7249d",
+        "bytes": 1088
+      },
+      {
+        "path": "logs/xray-test-after-client.log",
+        "sha256": "d1ae0d5cfd9a857a2974e9705dd1906b65a53ba724dbe48357bd394838e49707",
+        "bytes": 432
+      }
+    ]
   }
 }
