@@ -8,12 +8,13 @@
 
 ## 分支 CI
 
-在产品代码探针撤回后的 `28b7316a6` 上，七条 PR workflow 均为 success：Preview `47687709202`、CLI catalog `47687709138`、Privacy Guard PR `47687709154`、real-root change `47687709366`、stage gate `47687709180`、production parity `47687709198`、Test Install `47687709134`；同 SHA 的 push Privacy Guard `47687694048` 也成功。交付文档提交推送后会重新读取其自身 HEAD 的 workflow 结果。
+产品代码验收基线 `28b7316a6` 上，七条 PR workflow 与 push Privacy Guard 均通过（run：`47687709202`、`47687709138`、`47687709154`、`47687709366`、`47687709180`、`47687709198`、`47687709134`、`47687694048`）。D2 证据首次提交 `0d5df7bf0` 因三张 Bash 端口 PTY 中残留公网 IPv6 未通过隐私门禁；脱敏与口径修订提交 `ef2bfc4d2` 已重新通过七条 PR workflow 和 push Privacy Guard（run：`47690238255`、`47690238253`、`47690238357`、`47690238304`、`47690238332`、`47690238240`、`47690238268`、`47690223910`）。本报告所列 Docker/PTy 产品行为仍以代码基线 `28b7316a6` 为准，`ef2bfc4d2` 及本次后续提交仅改审计证据与文档。
 
 ## 候选与分支
 
 - 授权开发分支：`work/go-hardening-parity-20261119`
-- 最新推送 HEAD：`28b7316a62c0e865372db0c4603a6ae5d8972e95`
+- 产品代码验收 HEAD：`28b7316a62c0e865372db0c4603a6ae5d8972e95`（候选代码没有随文档修订改变）
+- D2 证据隐私与范围修订已推送至 `ef2bfc4d2525807415d8dfe295364289f7ceaaac`；该提交的七条 PR workflow 和 push Privacy Guard 均通过
 - 产品候选仍冻结为 `d036074b1c8bb1cbc500ef106c32b3848cf7a140`，`idleleo` SHA-256 `d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7`
 - Go 1.27.4 固定镜像中曾构建并实际运行一项窄范围探针提交 `acea72ab9`（二进制 `2811373a…`）。该探针只推导端口以显示菜单入口；核心真实拒写后按安全边界撤回，`28b7316a6` 为显式 revert。它没有替代冻结候选或改变菜单签收对象。
 
@@ -27,8 +28,8 @@
 | 添加 / 删除用户 | Bash 菜单用户数 1→2→1，服务与配置测试通过；Go 菜单 1→2→1、事务 `COMMITTED`。Go 添加后真实 Reality 客户端经 SOCKS 请求返回 HTTP 301、167 字节。删除后 bridge audit 记录 1 个用户、COMMITTED、Xray active/config-test 0；没有对已删除凭据做负向客户端探测，也不声称字节级恢复 | 两侧真实执行；数据面证据仅对 Go 添加后有记录 |
 | Bash 端口 | 菜单将 443→8443→443，Xray 配置测试均为 exit 0、服务 active；备份恢复也把 8443 恢复至 443，配置 SHA 回到初始值；本轮未在变更前后端口执行真实客户端探测 | PARTIAL（菜单/配置/服务；数据面 OPEN） |
 | Go 端口 | 原候选因 Go 安装端口元数据缺失而禁用入口。受控探针显示入口后，Go 核心因 `/etc/idleleo/conf/install_config.json` 仍属 Bash 管理而拒绝编辑。端口未改变，保持 443；Xray active 且配置测试 exit 0 | BLOCKED / 未通过；保护有效，迁移所有权交接未闭合 |
-| Bash 备份恢复 | 菜单创建备份，并恢复端口改动前配置；端口 443、配置摘要恢复到原 SHA、Xray active、配置测试 exit 0 | PASS |
-| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0 | PASS |
+| Bash 备份恢复 | 菜单创建备份，并恢复端口改动前配置；端口 443、配置摘要恢复到原 SHA、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（备份/恢复与服务配置验证通过；客户端数据面 OPEN） |
+| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（事务/文件/服务/配置验证通过；客户端数据面 OPEN） |
 | Go 服务 / 日志 | 菜单显示 Xray active/enabled、Nginx absent/inactive、调度 timer active/enabled；错误日志页显示 Xray 启动事件 | 只读 PASS |
 | 更新 | Go 菜单检查明确报告“尚未配置更新通道”，未安装更新。Bash 同任务检查尚无安全实测 | OPEN；未声称更新可用 |
 | 证书 | 本轮夹具是 Reality/raw，无 TLS 证书；既有真实 ACME 证据属于 Go，不是 Bash/Go 同任务对照 | 本夹具 N/A；总 D2 项 OPEN |
