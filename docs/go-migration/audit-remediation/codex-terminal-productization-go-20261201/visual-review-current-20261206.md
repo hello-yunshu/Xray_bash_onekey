@@ -10,14 +10,14 @@
 
 | 契约 ID | 实际界面 | 来源提交 |
 | --- | --- | --- |
-| `home-healthy` | [查看](evidence/business/terminal-round4-20261205/screens/home-zh-80x24.png) | `516489b63` |
-| `home-narrow` | [查看](evidence/business/terminal-round4-20261205/screens/home-zh-40x24.png) | `516489b63` |
+| `home-healthy` | [查看](evidence/business/terminal-home-panel-20261206/home-zh-80x24.png) | `ffbe17e5a` |
+| `home-narrow` | [查看](evidence/business/terminal-home-panel-20261206/home-zh-40x24.png) | `ffbe17e5a` |
 | `home-new` | [查看](evidence/business/terminal-round4-20261205/screens/home-new-zh-80x24.png) | `516489b63` |
 | `home-legacy` | [查看](evidence/business/terminal-final-20261205/home-legacy.png) | `3acfc6206` |
-| `home-fault` | [查看](evidence/business/terminal-round4-20261205/screens/home-fault-zh-80x24.png) | `516489b63` |
+| `home-fault` | [查看](evidence/business/terminal-home-panel-20261206/home-fault-zh-80x24.png) | `ffbe17e5a` |
 | `home-relay` | [查看](evidence/business/terminal-final-20261205/home-relay.png) | `3acfc6206` |
-| `home-en` | [查看](evidence/business/terminal-round4-20261205/screens/home-en-80x24.png) | `516489b63` |
-| `home-ascii` | [查看](evidence/business/terminal-round4-20261205/screens/home-ascii-40x24.png) | `516489b63` |
+| `home-en` | [查看](evidence/business/terminal-home-panel-20261206/home-en-80x24.png) | `ffbe17e5a` |
+| `home-ascii` | [查看](evidence/business/terminal-home-panel-20261206/home-ascii-40x24.png) | `ffbe17e5a` |
 
 ## 用户与语言
 
@@ -74,3 +74,18 @@
 上一证据提交的 [Test Install](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47614501454)
 因取证脚本含一个 ANSI 字面量而失败。将断言改为实拍操作文字匹配，原颜色门禁复跑 79 通过、0 失败，
 生产输出风险 0，门禁规则未修改。
+
+## 首页状态面板
+
+当期产品提交 `ffbe17e5aae4a969d5fa3f93828f37e4b5b52a5a` 将安装状态、服务状态、连接参数与用户/证书摘要合成一个等宽状态区。
+服务健康色只作用于状态行，协议和端口使用中性色。七类导航、原状态来源及故障建议路径保留。
+在有真实 Xray 的 Ubuntu 容器捕获六语 × 三尺寸，并采集 ASCII、NO_COLOR 与真实停止 Xray 的故障页。
+21 份实际 PTY 回放均可见七类入口和提示。波斯语按字节确认标签完整，格位检查忽略格式字符，
+此方法仅检查逻辑布局。实际 RTL 重排仍参考独立 mlterm 证据。截图使用支持亮色前景的调色映射。
+CLI 包测试通过。
+
+[改前](evidence/business/terminal-round4-20261205/screens/home-zh-80x24.png) ·
+[改后](evidence/business/terminal-home-panel-20261206/home-zh-80x24.png) ·
+[窄屏](evidence/business/terminal-home-panel-20261206/home-zh-40x24.png) ·
+[真实故障](evidence/business/terminal-home-panel-20261206/home-fault-zh-80x24.png) ·
+[校验和](evidence/business/terminal-home-panel-20261206/SHA256SUMS)
