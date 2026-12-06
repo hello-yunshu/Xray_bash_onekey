@@ -59,3 +59,12 @@ CLI 包测试、gofmt 与 Go 文案检查均通过。
 [证据索引](evidence/business/terminal-port-localization-20261206/SHA256SUMS)
 
 此定向回归闭合保留端口原因的菜单本地化。在线翻译实跑、跨终端覆盖、最终视觉签收仍按第四阶段账本跟踪。
+
+## 精确提交重建与独立审查
+
+单独从 `git archive 8fc765d4f` 导出 build 输入，用同一固定镜像和编译参数重建。两份可执行文件与实跑候选逐字节相同。固定 Go 1.27.4 下离线翻译工具 24 个用例通过，含新增/修改后重跑稳定、缓存复用和失败不写入。首次在本机试跑缺少 Go，正式运行迁至 Ubuntu。在线生成仍需已授权的服务与触发。
+
+独立只读 Agent current_port_visual_qa 对照参考图 04，确认中文窄屏拒绝理由、原端口、状态和输入区可读。指出旧端口提示重复、已明确拒绝原因时仍提示查日志，以及成功页与参考图的区块分隔差异。已从本候选成功和未验证的原始 PTY 补生成截图。当前 [18 屏证据导航](screen-evidence-index-20261206.json) 分别绑定各图的真实产品提交及 SHA-256，作为跨阶段证据入口。视觉资格仍待审查。
+
+[c5e54a3fa 的 Test Install](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47612591835)
+首次运行失败于 security-regression。其余七条记录通过。已用原提交重跑失败任务，并在本轮检测到测试本身在报告文件树差异时可能被 pipefail 提前中止。诊断增强不改变断言。本地隔离 Ubuntu 容器通过了 Bash 入口拒绝和零系统写入验证。

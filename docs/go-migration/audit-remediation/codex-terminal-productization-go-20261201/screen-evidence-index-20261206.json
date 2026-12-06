@@ -1,0 +1,161 @@
+{
+  "sourceContract": "../codex-terminal-productization-20261129/source-contracts/screens.json",
+  "kind": "runtime-evidence-navigation-index",
+  "qualification": "OPEN",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "afaac2800aaf9e18c567c3876fcb873bcd994f3febc130723141f8a0403022c5"
+      }
+    },
+    {
+      "id": "home-narrow",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-zh-40x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "b4b4edabf95e746e6a9b437b84d9ffaf9b57e40b55a3889f51074f23b03d3ee4"
+      }
+    },
+    {
+      "id": "home-new",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-new-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "a9cd5c6943b5d5498047789eb194fda439a126c54618c2224bcd149a236e8bae"
+      }
+    },
+    {
+      "id": "home-legacy",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-final-20261205/home-legacy.png",
+        "sourceCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+        "sha256": "8a5076ec47550e5f02eee3bffad693231b09b14b5f02f1692878ef86dccc74e1"
+      }
+    },
+    {
+      "id": "home-fault",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-fault-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "33fc49ae7cb6882bb70efa61e884bec8ae27aca0137accd801ef7c9d5f03205f"
+      }
+    },
+    {
+      "id": "home-relay",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-final-20261205/home-relay.png",
+        "sourceCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+        "sha256": "b2a998e0f3c34b9eafa8be84154aa7d2e1d4adf23e71e64bfaf307e218c166fd"
+      }
+    },
+    {
+      "id": "users",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/users-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "46b4988d347783f4228b1218474e213a66e1f7cab5a26e09d08db98096872ad9"
+      }
+    },
+    {
+      "id": "add-user",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/add-user-input-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "582cb67f13701a2999e03c60ed6e603c2b6aef19e69d5a793f017b67e6d583cb"
+      }
+    },
+    {
+      "id": "remove-preview",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/remove-preview-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "8498543fefec1865aaf4d032ee9add46bc3626aa09b242eb26b538a09fb0dccf"
+      }
+    },
+    {
+      "id": "port-preview",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/port-preview-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "a991903523c70294cadc1959fa788d546a31f51a5249fa2b0a5de0ffac962feb"
+      }
+    },
+    {
+      "id": "result-ok",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-success-en-80x24.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "94ba2f0e2d537a73c6c6d0f41fa7f8ccf251985946dfbde31540e1dfc7e42556"
+      },
+      "runtimeTranscript": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-success-en-80x24.pty.log.gz",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "c402c3ef6a3282690b6778d55ff971b88f4952ef83e5cc28d707802ae4cf621f"
+      }
+    },
+    {
+      "id": "result-error",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-rejected-zh-40x24.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "1761096adb065fe3dd28bcfa25e6fe17d72ec3bef88cf6fd3c861f501349e6d6"
+      }
+    },
+    {
+      "id": "result-partial",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/result-partial-en.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "91c4d2c3f5bf3e8e28d01ee6f9961ee58b11b80dfb023aa303336406de06e7ff"
+      },
+      "runtimeTranscript": {
+        "path": "evidence/business/terminal-port-localization-20261206/result-partial-en.pty.log.gz",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "7ae7bb64817cbde31543b4a9f13d768ebea475c00326e2f8edbe79e525a7ec54"
+      }
+    },
+    {
+      "id": "result-cancel",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/result-cancel-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "a27dda6022e7a3266d37bbb288cba8eacf66dff778f498ed287082d53569fac1"
+      }
+    },
+    {
+      "id": "maintenance",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/maintenance-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "6f2a6149f74d9172dd867bd9e3cee27423c89717f26063c3d571ff7ab4a6f7f0"
+      }
+    },
+    {
+      "id": "language",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/language-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "4a3a84aac360285fa4e394d1e42357f80c70571f8096275a4b153ca0b0c02c94"
+      }
+    },
+    {
+      "id": "home-en",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "934fa9aeef07f1f052c80c708a59cb159708428eeb5945e59f67a9b218239a2b"
+      }
+    },
+    {
+      "id": "home-ascii",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-ascii-40x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "55a29680448706ff053a4a5ca58f03e129fe59bf7ab7d531f0fc79ca2436804e"
+      }
+    }
+  ]
+}
