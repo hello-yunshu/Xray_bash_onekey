@@ -1,5 +1,5 @@
 Base repository HEAD: 4095413a4919173f8147659a2216350d25e47182
-Build source: /home/ubuntu/codex-r5-VGhegV/src (baseline source tree, with the six changed files synced from this working tree)
+Build source: [UBUNTU_BUILD_SOURCE]/src (baseline source tree, with the six changed files synced from this working tree)
 Build image: golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
 
 a710dba0985c72561e0c7273b170664e4be5cddbdd5e90e0fca2dd37e0025252  internal/cli/menu.go

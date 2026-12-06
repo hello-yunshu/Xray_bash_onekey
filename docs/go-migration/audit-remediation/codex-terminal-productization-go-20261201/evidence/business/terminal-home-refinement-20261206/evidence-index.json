@@ -3,7 +3,7 @@
  "kind": "round-4 evidence index with redaction rescan",
  "root": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-home-refinement-20261206",
  "fileCount": 44,
- "totalBytes": 238261,
+ "totalBytes": 238335,
  "bySuffix": {
   "(none)": 1,
   ".json": 1,
@@ -42,8 +42,8 @@
  "files": [
   {
    "path": "SHA256SUMS",
-   "bytes": 4419,
-   "sha256": "7db8f78591322c43e6624d30ff9539ffe37dc5896d80b5e88b5796bc00f47a29"
+   "bytes": 4500,
+   "sha256": "7956c706baa204c537210c0cf6f8991530c2f4bf87a6f50edecb2319d86209f8"
   },
   {
    "path": "meta.json",
@@ -257,8 +257,8 @@
   },
   {
    "path": "source-files.sha256",
-   "bytes": 860,
-   "sha256": "2414930d970b52448ba9b007e403fc144079482e29304e79f5179d5c83d8bf7b"
+   "bytes": 853,
+   "sha256": "774edb64908a50a93f4457861060e9a47d391429d85d8955bba4b3b77be81cb8"
   }
  ],
  "candidate": {
