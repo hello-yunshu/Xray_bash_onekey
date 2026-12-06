@@ -41,3 +41,21 @@ CLI 包测试、gofmt 与 Go 文案检查均通过。
 [中文窄屏拒绝页](evidence/business/terminal-port-impact-20261206/port-rejected-zh-40x24.png) ·
 [18 帧核对](evidence/business/terminal-port-impact-20261206/frame-check.txt) ·
 [证据校验和](evidence/business/terminal-port-impact-20261206/SHA256SUMS)
+
+## 保留端口拒绝原因 · 修复后复验
+
+产品候选 `8fc765d4fc3a93fed088520bb4047b8a7dc4c24e`，`idleleo` SHA-256
+`15c1a3c2dc6c6e2cd218b8af17c8065da7fc4aee01e41796f2d731e92b6400dd`，
+恢复工具仍为 `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`。
+构建输入中的六个改动文件与精确产品提交逐项复算一致。
+
+子 Agent port_error_localization 将核心拒绝转换为可识别的类型化错误。菜单用已有词库按会话语言显示原因，原始 stderr 仍保留在主动打开的详情。两份二进制对同一真实容器执行保留端口 dry-run，stdout、stderr 和退出码逐字节一致。
+
+新候选在六语和三种终端尺寸下共 18 张拒绝页可见帧均实测显示本语言原因、结果、返回和提示。保留端口拒绝前后配置哈希一致。Reality 直连改到 8443 的客户端探针及回退 443 后的握手和请求通过。TLS/WS 与 Nginx 再次实跑了未验证结果、帮助返回与切换中文。Go vet、全量测试及 CLI/xraycfg race 通过。
+
+[修改前的中文拒绝页](evidence/business/terminal-port-impact-20261206/port-rejected-zh-40x24.png) ·
+[修改后的中文拒绝页](evidence/business/terminal-port-localization-20261206/port-rejected-zh-40x24.png) ·
+[六语检查](evidence/business/terminal-port-localization-20261206/frame-check.txt) ·
+[证据索引](evidence/business/terminal-port-localization-20261206/SHA256SUMS)
+
+此定向回归闭合保留端口原因的菜单本地化。在线翻译实跑、跨终端覆盖、最终视觉签收仍按第四阶段账本跟踪。
