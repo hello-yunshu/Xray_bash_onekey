@@ -54,9 +54,9 @@
     {
       "id": "users",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-round4-20261205/screens/users-en-80x24.png",
-        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
-        "sha256": "46b4988d347783f4228b1218474e213a66e1f7cab5a26e09d08db98096872ad9"
+        "path": "evidence/business/terminal-screen-corrections-20261206/users-objects-en-80x24.png",
+        "sourceCommit": "ca262a9060d3e0c49cd02fe9f40981502b2ecaaf",
+        "sha256": "99e9608c10cea8a28140ecb8a950d2ca53edbe67192543a143c4af3f02231887"
       }
     },
     {
@@ -120,9 +120,9 @@
     {
       "id": "result-cancel",
       "runtimeFrame": {
-        "path": "evidence/business/terminal-round4-20261205/screens/result-cancel-en-80x24.png",
-        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
-        "sha256": "a27dda6022e7a3266d37bbb288cba8eacf66dff778f498ed287082d53569fac1"
+        "path": "evidence/business/terminal-screen-corrections-20261206/result-cancel-en-80x24.png",
+        "sourceCommit": "ca262a9060d3e0c49cd02fe9f40981502b2ecaaf",
+        "sha256": "96d5a02e2b92b17e43d937b1cc8364834d6bd45e1a413dff989007d738f467d9"
       }
     },
     {
