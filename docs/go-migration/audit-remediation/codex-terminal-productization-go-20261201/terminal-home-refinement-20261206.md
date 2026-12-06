@@ -50,6 +50,8 @@ Ubuntu `192.168.3.223` 上以固定镜像 `golang:1.27.4@sha256:6c84d962396dfb09
 
 修正提交 `aff24da3ba3f71aeeff47ca5eed1ecf6423f5b37` 的 8 条 Actions 全部成功：Privacy Guard push `47656325355`、Privacy Guard PR `47656340941`、Go CLI catalog `47656340841`、Go preview qualification `47656340878`、Go parity stage gate `47656340883`、Go real-root change acceptance `47656340965`、Go production parity release qualification `47656340862`、Test Install `47656340976`。本报告记录的是这次通过结果；任何后续文档提交触发的新运行仍需另行核验。
 
+最终交付 HEAD `46dd4a34511a805a3207d509657a80ac23e1cd1f` 上也完成了 8/8。push Privacy Guard `47656850343`、PR Privacy Guard `47656865350`、Go CLI catalog `47656865366`、preview qualification `47656865487`、parity stage gate `47656865380`、real-root `47656865449`、production parity `47656865433` 均首次成功。Test Install `47656865403` 首次运行因 runner 系统树新增 `/var/lib/xfsprogs/xfs_scrub_all_media.stamp` 失败；仅重跑失败的 `security-regression` job 后第 2 次通过（其余安装矩阵首跑成功）。第一次失败保留；未更改或跳过检测。该路径是系统工具 stamp 文件，变化发生在 CI runner 的根文件系统而非仓库。
+
 ## 复核入口
 
 ```bash

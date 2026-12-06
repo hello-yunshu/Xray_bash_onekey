@@ -144,4 +144,4 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | J3 | Go 检查、候选构建、用户文案扫描 | PASS | 固定 Go 1.27.4 摘要镜像；全量 `go vet`、`go test`、CLI/Deploy race、静态构建、gofmt 和用户文案扫描日志见新证据目录。候选 SHA-256 为 `1819ef65…`。 |
 | J4 | 截图/PTY 日志脱敏、索引与哈希可核验 | PASS | 新目录 `evidence-index.json` 44 文件、32 文本文件、0 凭据命中；`SHA256SUMS` 全项通过。PTY 帧由真实运行转录经 ANSI/VT 渲染重建。 |
 | J5 | 18 屏、双服务/故障/中转变体、多终端矩阵、负责人最终视觉签收 | OPEN | 本轮只读 QA 只通过英文 80×24 首页和添加用户取消页。40 列中文已在本轮候选 PTY 收帧；底栏宽度、宽屏告警色及拓扑截图仍有剩余差异/覆盖缺口。签收仍由负责人完成，本节不代签。 |
-| J6 | 推送后 CI 与首次门禁失败处置 | PASS（重跑修正提交） | 首次 `9babc10b9` 的 Privacy Guard 与 parity gate 因构建主机路径失败；路径匿名化后，`aff24da3b` 上 8/8 Actions 全 success。失败与重跑 ID 及逐项链接见新报告「CI 与失败记录」。 |
+| J6 | 推送后 CI 与首次门禁失败处置 | PASS（记录首败并修复后重跑） | 首次 `9babc10b9` 的 Privacy Guard 与 parity gate 因构建主机路径失败；匿名化后 `aff24da3b` 的 8/8 Actions 全 success。最终 HEAD `46dd4a345` 的 8/8 也成功；Test Install 安全回归首跑检测到 runner 系统 stamp 文件变化，失败 job 第 2 次通过。失败、修复与所有运行 ID 见新报告「CI 与失败记录」。 |
