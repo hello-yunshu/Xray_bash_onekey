@@ -14,3 +14,13 @@
 - 对已修复的 redactor、systemd 健康门禁、首页标题和事务结果状态做针对性复核；不以历史测试输出替代最新候选测试。
 - 当前候选的真实 Docker closeout 与六语多尺寸 PTY 矩阵均绑定相同构建 SHA；首次菜单备份改造候选绕过默认取消确认，立即作废并修复；最终候选才作为有效验收证据。
 - 独立 QA 只给建议，整体 NO_GO 是主 Agent 根据唯一 GOAL/SCREEN_SPEC/screens.json 的逐项未满足项做出的判定。
+
+## 第七轮追加审计工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `bash_restore_audit` | 冻结 Bash 恢复函数与活动服务冲突 | 只读确认覆盖恢复在活动 Xray 上会因 `Text file busy` 失败，且对已经覆盖的早期文件没有完整事务回滚；未修改冻结 Bash、未把停服务试验作为修复。 |
+| `bash_update_audit` | 冻结 Bash 更新版本比较及安全复测边界 | 只读确认在线清单低于安装版本时 `xray_update` 在停止/下载前拒绝降级；正向 apply 必须等真实较新版本或可验证的受控签名通道，不应伪造版本。 |
+| `ownership_path_audit`（复审） | D2-07 Go ownership handoff 最小实现方案 | 确认无安全的已支持 handoff；明确需要共享更新锁、独立可恢复 journal、受限秘密归档、cron 写者核对和 `native` 原子切换前置条件。`auto_update.sh` / `ssl_update.sh` 仍无已验收 Go 等价任务，故本轮不应只删配置或放松 Guard。只提供审计与方案，没有写代码。 |
+
+主 Agent 独立修正 Bash 菜单 PTY 捕获器的提示同步和真实启动顺序，最终在 `.223` 隔离 Docker 复验拒绝降级及真实 Reality 数据面；详细失败/修复轨迹在 `evidence/business/bash-update-menu-20261207/attempts/chronology.md`。D2-07 仍为未通过，D2-13 仍 PARTIAL；没有 worker 自行签收或更改门槛。

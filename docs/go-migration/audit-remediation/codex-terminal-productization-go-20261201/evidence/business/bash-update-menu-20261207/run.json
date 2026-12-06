@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "task": "D2-13 Bash update menu downgrade refusal",
+  "result": "PARTIAL / not passed",
+  "sourceCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+  "installerSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+  "runtime": {
+    "host": "Ubuntu .223",
+    "image": "idleleo-e2e:24.04",
+    "imageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+    "xray": "26.11.9",
+    "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "container": "idleleo-bash-update-menu-r9"
+  },
+  "menu": "5 -> 2",
+  "decision": "refused-downgrade",
+  "onlineXrayVersion": "26.10.31",
+  "installedXrayVersion": "26.11.9",
+  "strictHashesUnchanged": true,
+  "xrayActive": true,
+  "xrayConfigTest": true,
+  "realityClientProbe": {
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167
+  },
+  "updateApplied": false,
+  "limitation": "Online version was older; positive update apply and same-task Bash/Go update qualification remain untested.",
+  "installConfigSha256Unchanged": true
+}
