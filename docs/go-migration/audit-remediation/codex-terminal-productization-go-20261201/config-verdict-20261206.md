@@ -17,3 +17,21 @@ Ubuntu Go 1.27.4 的 CLI 和 i18n 测试通过，新增测试覆盖“恢复失�
 [英文结果](evidence/business/terminal-config-verdict-20261206/config-edit-unverified-en.png) ·
 [切换后的中文结果](evidence/business/terminal-config-verdict-20261206/config-edit-unverified-zh.png) ·
 [证据索引](evidence/business/terminal-config-verdict-20261206/SHA256SUMS)
+
+## 结果页分享警告复测
+
+产品提交 `1f267d4e764763d9497b7481a224cb4059a06a8a`，`idleleo` SHA-256
+`1c87024981cd757926613912eadd39a6d3511e9a1a7fb89060ea285e3bfc742e`。
+结果页用六语提示引导查看警告，完整诊断保留在主动打开的执行详情中。对确认之前的预览警告不作隐藏。
+Ubuntu 实测再次修改 Reality SNI，经详情打开警告并切换语言，中文结果页只呈现本地化的提示，
+配置哈希在导航过程中一致，Xray 为 active。第一次使用最终候选的采集等待结果超时，重新启动干净容器后完整通过。
+
+上一交付提交的 [Go CLI catalog](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47613645594)
+因客户端成功词条的源文哈希过期而失败，另七条 CI 记录通过。用仓库生成器重算源文哈希后，
+Ubuntu 完整词库检查 639 条、i18n 工具测试 44 项、Go vet、Go 全量测试及 CLI race 均通过。
+最初的本地门禁重跑漏带工作流文件，补入原文件后通过。
+
+[修复前中文页](evidence/business/terminal-config-verdict-20261206/config-edit-unverified-zh.png) ·
+[修复后中文页](evidence/business/terminal-config-warning-20261206/config-edit-warning-summary-zh.png) ·
+[原始诊断详情](evidence/business/terminal-config-warning-20261206/config-edit-warning-details-en.png) ·
+[证据索引](evidence/business/terminal-config-warning-20261206/SHA256SUMS)
