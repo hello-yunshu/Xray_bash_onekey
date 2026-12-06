@@ -1,0 +1,9 @@
+{
+  "inbounds": [
+    {
+      "tag": "VLESS-Reality-in",
+      "port": 443,
+      "users": 2
+    }
+  ]
+}
