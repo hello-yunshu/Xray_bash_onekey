@@ -10,5 +10,9 @@
   "responseBytes": 167,
   "configSha256": "68079666fbf0057b6935454e365fd5a7661611b7aee22b91a85a0e058a047660",
   "xrayVersion": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)",
-  "result": "PASS"
+  "result": "PASS",
+  "runId": "go-after-restore-probe-20261207-rerun01",
+  "observedAtUtc": "2026-12-06T19:40:40Z",
+  "rawOutputLog": "go-after-restore-client-probe.log",
+  "probeCommand": "curl --socks5-hostname 127.0.0.1:10809 http://<public-ipv4-redacted>/"
 }

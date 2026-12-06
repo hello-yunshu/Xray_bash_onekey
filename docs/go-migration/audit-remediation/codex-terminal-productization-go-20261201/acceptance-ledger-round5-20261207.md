@@ -12,7 +12,7 @@
 | D2-06 | Bash 端口变更与恢复 | PARTIAL（菜单/配置/服务；客户端数据面 OPEN） | `bash-port-8443-clean...screen.log`、`bash-port-443-restore-clean...screen.log`、状态 JSON；实际 443→8443→443，服务 active、配置测试 0；没有在本对照序列对新旧端口各跑真实客户端探测 |
 | D2-07 | Go 端口变更 | BLOCKED / 未通过 | `go-node-menu-clean...screen.log` 原始入口禁用；`go-port-to-8443-fixed...screen.log` 受控显示试验后核心拒绝 Bash-owned config。`logs/go-port-guard-result.log` 记录拒绝及未写入 postcondition。禁止降级 ownership Guard |
 | D2-08 | Bash 备份/恢复 | PARTIAL（事务/文件/服务/配置；客户端数据面未重测） | `bash-backup-create-clean...screen.log`、`bash-backup-restore-clean...screen.log`、`bash-backup-restore-state.json`；实际配置恢复到起始摘要，Xray active/config-test 0；恢复后客户端数据面未重测 |
-| D2-09 | Go 备份/验证/恢复 | PASS（事务/文件/服务/配置及恢复后真实客户端数据面） | `go-backup-create-clean...screen.log`、`go-backup-verify-result-clean...screen.log`、`go-backup-restore-preview...screen.log`、`go-backup-restore-apply...screen.log`；6 文件创建/校验/恢复，服务 active/config test 0；`go/go-after-restore-client-probe.json` 记录恢复后真实 Reality 客户端经 SOCKS 得到 HTTP 301 / 167 字节 |
+| D2-09 | Go 备份/验证/恢复 | PASS（事务/文件/服务/配置及恢复后真实客户端数据面） | `go-backup-create-clean...screen.log`、`go-backup-verify-result-clean...screen.log`、`go-backup-restore-preview...screen.log`、`go-backup-restore-apply...screen.log`；6 文件创建/校验/恢复，服务 active/config test 0；`go/go-after-restore-client-probe.json` 与同目录 `.log` 保留 UTC 时间、脱敏命令和 curl 原始 stdout；恢复后真实 Reality 客户端经 SOCKS 得到 HTTP 301 / 167 字节 |
 | D2-10 | Go 服务状态与日志 | PASS（只读） | `go-service-status-clean...screen.log`、`go-error-logs-clean...screen.log`；Xray active/enabled、Nginx absent、timer active；显示启动记录 |
 | D2-11 | Bash 服务状态与日志同任务对照 | OPEN | 仅有 Bash 服务子菜单入口转录，未实测到 action/result。未把菜单入口当完成 |
 | D2-12 | Go 更新检查 | OPEN | `go-update-check-clean...screen.log` 明确报告无更新通道；未安装更新 |

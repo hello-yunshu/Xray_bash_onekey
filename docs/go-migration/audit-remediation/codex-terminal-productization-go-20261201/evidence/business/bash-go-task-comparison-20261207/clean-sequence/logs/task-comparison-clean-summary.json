@@ -75,7 +75,8 @@
       "facts": [
         "Go menu created a 6-file 4306-byte archive and verified it",
         "after adding a test user, Go menu restore previewed then restored 6 files; generated pre-restore backup; user count returned to 1; Xray active and config test exit 0",
-        "After restore, real Xray 26.11.9 Reality server and Xray client via local SOCKS returned HTTP 301 and 167 bytes; see go/go-after-restore-client-probe.json."
+        "After restore, real Xray 26.11.9 Reality server and Xray client via local SOCKS returned HTTP 301 and 167 bytes; see go/go-after-restore-client-probe.json.",
+        "Redacted command/time/raw curl stdout are archived in go/go-after-restore-client-probe.log, runId go-after-restore-probe-20261207-rerun01."
       ]
     },
     "goServiceLogs": {

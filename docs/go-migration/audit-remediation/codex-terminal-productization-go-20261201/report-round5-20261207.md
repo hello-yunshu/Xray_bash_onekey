@@ -2,7 +2,7 @@
 
 ## 结论
 
-**当前终端界面已获负责人签收；整体 Goal 仍为 NO_GO / OPEN。** 负责人答复“接受当前界面”，对应候选 d036074b。D2 实际对照在干净一次性 Ubuntu Docker 中向前推进：Bash 安装与 Go 迁移、增删用户、Bash 端口往返、双方备份恢复和 Go 服务/日志已有运行证据。Go 端口操作仍被核心的 Bash 所有权保护拒绝；更新通道未配置；Bash 服务/日志、更新对照和 TLS 证书同任务对照尚未完成；Bash 端口数据面、Go 删除用户负向数据面及恢复后的数据面也未探测。其余 i18n 在线 Actions、原生 bidi、Windows/移动端限制也仍在总账中。
+**当前终端界面已获负责人签收；整体 Goal 仍为 NO_GO / OPEN。** 负责人答复“接受当前界面”，对应候选 d036074b。D2 实际对照在干净一次性 Ubuntu Docker 中向前推进：Bash 安装与 Go 迁移、增删用户、Bash 端口往返、双方备份恢复和 Go 服务/日志已有运行证据。Go 端口操作仍被核心的 Bash 所有权保护拒绝；更新通道未配置；Bash 服务/日志、更新对照和 TLS 证书同任务对照尚未完成；Bash 端口与 Bash 恢复后的数据面、Go 删除用户的负向数据面仍未探测；Go 备份恢复后的真实客户端探测已补跑并归档。其余 i18n 在线 Actions、原生 bidi、Windows/移动端限制也仍在总账中。
 
 没有将测试顺序错误导致的失败覆盖掉，也没有把安全拒绝记作通过。对 Go 端口做过一次 UI 可用性试验，结果证实简单推导端口会把用户送入必然失败的变更流程，因此已撤回该试验代码。
 
@@ -29,7 +29,7 @@
 | Bash 端口 | 菜单将 443→8443→443，Xray 配置测试均为 exit 0、服务 active；备份恢复也把 8443 恢复至 443，配置 SHA 回到初始值；本轮未在变更前后端口执行真实客户端探测 | PARTIAL（菜单/配置/服务；数据面 OPEN） |
 | Go 端口 | 原候选因 Go 安装端口元数据缺失而禁用入口。受控探针显示入口后，Go 核心因 `/etc/idleleo/conf/install_config.json` 仍属 Bash 管理而拒绝编辑。端口未改变，保持 443；Xray active 且配置测试 exit 0 | BLOCKED / 未通过；保护有效，迁移所有权交接未闭合 |
 | Bash 备份恢复 | 菜单创建备份，并恢复端口改动前配置；端口 443、配置摘要恢复到原 SHA、Xray active、配置测试 exit 0；恢复后未重测客户端数据面 | PARTIAL（操作/服务配置通过；客户端数据面 OPEN） |
-| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0。恢复后以真实 Xray Reality 客户端经本地 SOCKS 请求，返回 HTTP 301、167 字节 | PASS（事务/文件/服务/配置及恢复后数据面） |
+| Go 备份恢复 | Go 菜单创建并验证 6 文件、4306 字节备份；增加测试用户后预览并确认恢复 6 个文件，自动另存 pre-restore 备份；用户数回到 1、Xray active、配置测试 exit 0。恢复后真实 Xray Reality 客户端经本地 SOCKS 返回 HTTP 301、167 字节，运行 ID `go-after-restore-probe-20261207-rerun01` 的脱敏原始输出见 `go/go-after-restore-client-probe.log` | PASS（事务/文件/服务/配置及恢复后数据面） |
 | Go 服务 / 日志 | 菜单显示 Xray active/enabled、Nginx absent/inactive、调度 timer active/enabled；错误日志页显示 Xray 启动事件 | 只读 PASS |
 | 更新 | Go 菜单检查明确报告“尚未配置更新通道”，未安装更新。Bash 同任务检查尚无安全实测 | OPEN；未声称更新可用 |
 | 证书 | 本轮夹具是 Reality/raw，无 TLS 证书；既有真实 ACME 证据属于 Go，不是 Bash/Go 同任务对照 | 本夹具 N/A；总 D2 项 OPEN |

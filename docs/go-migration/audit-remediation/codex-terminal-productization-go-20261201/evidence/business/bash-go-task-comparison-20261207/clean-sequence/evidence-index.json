@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "4aac69d4d5b01830f3031e60b503feeb738dbe23f6a22f30418cbf14f3b47ca0",
-      "bytes": 5591
+      "sha256": "f0e586d8a23e61f74ec5d56596c0a9ec10a9b2dc93e27fe67c3b56efe8ae82ff",
+      "bytes": 5694
     },
     {
       "path": "bash-install/bash-after-user-add.json",
@@ -119,8 +119,13 @@
     },
     {
       "path": "go/go-after-restore-client-probe.json",
-      "sha256": "3973aae637d3f98fc8773d8f77ee37bcd6ac379a4757de9dfb6a39c444fe42c7",
-      "bytes": 517
+      "sha256": "7d05b609ea374292295a012ab8ac34a4ecf913a1003a5af067ad24ebd5ed5396",
+      "bytes": 760
+    },
+    {
+      "path": "go/go-after-restore-client-probe.log",
+      "sha256": "beb30b9a3a344ef8feb3d890265cb449b4b8da23c9c76d6ed8c519f37edb64a5",
+      "bytes": 743
     },
     {
       "path": "go/go-before-add.json",
@@ -264,8 +269,8 @@
     },
     {
       "path": "logs/task-comparison-clean-summary.json",
-      "sha256": "6dea78a39b34a01b31b435cdd4d41bb4503279373cb25e7c6fa20c3535875c19",
-      "bytes": 5379
+      "sha256": "ff607a5b7973cbf94dd911e28516b09c98f459600bb0b3cd196ecec940f1ee66",
+      "bytes": 5529
     }
   ],
   "redaction": "UUIDs, connection URIs, emails, public keys, short IDs, spiderX fields, global IP literals and user host paths removed; raw installer logs, identity and config archives excluded."
