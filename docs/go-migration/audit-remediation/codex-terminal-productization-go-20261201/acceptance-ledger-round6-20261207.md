@@ -7,7 +7,7 @@
 | D2-01 | 产品代码/分支状态核对 | PASS | 产品行为验收基线 `28b7316a62c0e865372db0c4603a6ae5d8972e95`；D2 证据隐私修正已推送至 `ef2bfc4d2525807415d8dfe295364289f7ceaaac`，八条 CI 均通过。仅有文档证据更改，候选源码未变；授权分支 `work/go-hardening-parity-20261119` 已推送，旧未跟踪产物未纳入 |
 | D2-02 | Bash v3.3.6 实际安装 | PASS | `clean-sequence/bash-install/runtime.json`、PTY 安装任务菜单与 Xray 配置测试；source commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c` |
 | D2-03 | Go migration 在不漂移的顺序下实际激活 | PASS | `clean-sequence/go/pty/go-migration-stage-clean-zh-80x24.screen.log`、`...validate...`、`...activate...`；service active。首次混合顺序 drift 失败另存且仍保留 |
-| D2-04 | Bash 用户增删 | PARTIAL（菜单/配置/服务通过；Bash 客户端数据面 OPEN） | clean-sequence 中 Bash 实际菜单增删用户 1→2→1，Xray active/config test 0；未在 Bash 添加后或删除后使用真实客户端探测。
+| D2-04 | Bash 用户增删 | PASS（隔离 Reality 夹具范围） | `evidence/business/bash-user-add-remove-20261207/pty/bash-add-user.screen.log` 与 `bash-remove-user.screen.log` 为真实冻结 Bash 菜单操作；新增用户真实 Reality 客户端返回 HTTP 301 / 167 字节，删除后相同凭据返回 HTTP 000 / curl 56，且 Xray 配置已无该用户、服务 active。汇总见 `logs/user-add-remove-data-plane.json`。初次遗漏辅助脚本的夹具失败另存并排除，完整复跑通过。
 | D2-05 | Go 用户增删 | PARTIAL（菜单事务与加用户数据面） | `go-add-user-clean...screen.log`、`go-remove-user-clean...screen.log`；计数 1→2→1、两次 `COMMITTED`。添加后真实客户端返回 HTTP 301 / 167 字节，见 `logs/go-client-probe.json`；删除后状态见 `go/go-after-remove.json`，但未做已删除凭据的负向客户端探测 |
 | D2-06 | Bash 端口变更与恢复 | PASS（隔离 Reality 夹具范围） | `evidence/business/bash-service-update-20261207/pty/bash-port-to-8443.screen.log` 与 `bash-port-back-to-443.screen.log` 为真实 Bash 菜单操作 443→8443→443；对应监听记录分别为 `*:8443` 与恢复后的 `*:443`，Xray active 且两次配置测试 `Configuration OK`。真实 Reality 客户端在 8443 和恢复后的 443 均经 SOCKS 返回 HTTP 301 / 167 字节，见 `logs/port-data-plane.json`、`client-8443.log`、`client-443-restored.log`。两次无效夹具尝试另存 `attempts/`，不纳入产品判定。
 | D2-07 | Go 端口变更 | BLOCKED / 未通过 | `go-node-menu-clean...screen.log` 原始入口禁用；`go-port-to-8443-fixed...screen.log` 受控显示试验后核心拒绝 Bash-owned config。`logs/go-port-guard-result.log` 记录拒绝及未写入 postcondition。禁止降级 ownership Guard |
@@ -22,6 +22,6 @@
 | D2-PORT-GUARD | Go 端口拒写保护 | PASS（拒写行为） | 真 PTY 显示拒绝原因；端口 443 不变，Xray active，config test exit 0。任务本身仍未通过 |
 | D2-PORT-GUARD-UX | Bash 所有权拒写后的用户指引 | PASS（窄范围 UI 修复） | 本轮 Docker PTY 80×24 显示管理权接管指引、不再给换端口重试、保留诊断/返回；Bash 标记、Xray 配置、Go metadata 哈希均未改变。该夹具未运行 Xray，不能关闭 D2-07 |
 | PRIVACY | clean-sequence evidence redaction | PASS（复验后） | `clean-sequence/SHA256SUMS` 全部校验；本轮验收包与报告文件的隐私扫描无命中（全仓扫描另外命中两条既有未跟踪旧日志的家目录路径，不纳入本次提交） |
-| GOAL-OVERALL | 完整终端产品化 Goal | NO_GO / OPEN | D2-04 Bash 增删后的客户端数据面与 D2-05 Go 删除后的负向客户端探测仍缺；D2-07 遗留 Bash ownership 安全交接未通过；D2-08 Bash 恢复菜单报 `Text file busy` 且无恢复后客户端验证；D2-13 Bash 更新菜单/应用未验证；D2-14 Bash/Go TLS 同任务对照未完成；i18n 在线 Actions、原生 bidi、Windows/移动端仍开放或受环境阻断。D2-06 已由真实 Bash 端口切换及双端口客户端实测关闭。
+| GOAL-OVERALL | 完整终端产品化 Goal | NO_GO / OPEN | D2-05 Go 删除后的负向客户端探测仍缺；D2-07 遗留 Bash ownership 安全交接未通过；D2-08 Bash 恢复菜单报 `Text file busy` 且无恢复后客户端验证；D2-13 Bash 更新菜单/应用未验证；D2-14 Bash/Go TLS 同任务对照未完成；i18n 在线 Actions、原生 bidi、Windows/移动端仍开放或受环境阻断。D2-04 Bash 增删及 D2-06 Bash 端口变更/恢复均已有真实客户端数据面验证。
 
 候选视觉与真实 Docker 业务资格分开判定。任何一行的 PASS 不自动传播到同任务矩阵或整体 DoD。

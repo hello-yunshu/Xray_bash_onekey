@@ -1,0 +1,4 @@
+a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c  /tmp/xray-bash-user-e2e-20261207/seed/bash/install.sh
+df9eecb34e1717246321fcc14bf9b602ebe999205e99b966adfd5a6f8a5dc32d  /tmp/xray-bash-user-e2e-20261207/seed/bash/scripts/auto_update.sh
+bbeb0f8e0a1521f0eac4566ffbb189bc8a009d07136fb8d3a2d74dfcaee55b8d  /tmp/xray-bash-user-e2e-20261207/seed/bash/scripts/ssl_update.sh
+e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /tmp/xray-bash-user-e2e-20261207/seed/xray/xray

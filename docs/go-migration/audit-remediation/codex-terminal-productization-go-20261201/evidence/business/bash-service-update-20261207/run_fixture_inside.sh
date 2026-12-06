@@ -215,4 +215,48 @@ d=dict(zip(keys,vals)); d['port8443ClientPass']=d['curlExit8443']==0 and d['http
 print(json.dumps(d,indent=2))
 PY
 rm -f /tmp/bash-port-8443-client.json /tmp/bash-port-8443.out /tmp/bash-port-443-client.json /tmp/bash-port-443.out
+
+# Exercise Bash add/remove through the actual menu and test the resulting
+# credential against the live Reality data plane. The post-removal probe must
+# fail for the deleted credential while the owner credential remains usable.
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-add-user --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'2\n1\n2\ny\nqa-added@example.test\nn\nn\n\n0\n0\n0' --settle 20
+added_uuid=$(jq -r '.inbounds[] | select(.tag == "VLESS-Reality-in") | .settings.clients[] | select(.email == "qa-added@example.test") | .id' /etc/idleleo/conf/xray/config.json)
+added_short_id=$(jq -r --arg id "$added_uuid" '.reality_clients[$id].shortIds // empty' /etc/idleleo/conf/install_config.json)
+test -n "$added_uuid" && test "$added_uuid" != null
+test -n "$added_short_id"
+python3 - "$added_uuid" "$public_key" "$added_short_id" > /tmp/bash-user-added-client.json <<'PY'
+import json,sys
+uid,pub,sid=sys.argv[1:]
+cfg={"log":{"loglevel":"warning"},"inbounds":[{"listen":"127.0.0.1","port":10808,"protocol":"socks","settings":{"auth":"noauth","udp":False}}],"outbounds":[{"protocol":"vless","settings":{"vnext":[{"address":"127.0.0.1","port":443,"users":[{"id":uid,"encryption":"none","flow":"xtls-rprx-vision"}]}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"serverName":"www.microsoft.com","fingerprint":"chrome","publicKey":pub,"shortId":sid,"spiderX":"/"}}}]}
+print(json.dumps(cfg))
+PY
+set +e
+"$CLIENT" run -c /tmp/bash-user-added-client.json > "$EVID/logs/client-added-user.log" 2>&1 & added_client_pid=$!
+for _ in $(seq 1 40); do ss -ltn 2>/dev/null | grep -q ':10808 ' && break; sleep 0.25; done
+added_code=$(curl -s --max-time 25 --socks5-hostname 127.0.0.1:10808 -o /tmp/bash-added-user.out -w '%{http_code}' http://1.1.1.1/cdn-cgi/trace 2>/dev/null); added_rc=$?
+added_bytes=0; [[ -f /tmp/bash-added-user.out ]] && added_bytes=$(wc -c </tmp/bash-added-user.out)
+kill "$added_client_pid" 2>/dev/null; wait "$added_client_pid" 2>/dev/null
+set -e
+
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-remove-user --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'2\n1\n3\n2\nn\n\n0\n0\n0' --settle 20
+removed_present=$(jq -r '[.inbounds[] | select(.tag == "VLESS-Reality-in") | .settings.clients[] | select(.email == "qa-added@example.test")] | length' /etc/idleleo/conf/xray/config.json)
+test "$removed_present" = 0
+set +e
+"$CLIENT" run -c /tmp/bash-user-added-client.json > "$EVID/logs/client-removed-user.log" 2>&1 & removed_client_pid=$!
+for _ in $(seq 1 40); do ss -ltn 2>/dev/null | grep -q ':10808 ' && break; sleep 0.25; done
+removed_code=$(curl -s --max-time 15 --socks5-hostname 127.0.0.1:10808 -o /tmp/bash-removed-user.out -w '%{http_code}' http://1.1.1.1/cdn-cgi/trace 2>/dev/null); removed_rc=$?
+removed_bytes=0; [[ -f /tmp/bash-removed-user.out ]] && removed_bytes=$(wc -c </tmp/bash-removed-user.out)
+kill "$removed_client_pid" 2>/dev/null; wait "$removed_client_pid" 2>/dev/null
+set -e
+
+python3 - "$added_rc" "${added_code:-000}" "$added_bytes" "$removed_rc" "${removed_code:-000}" "$removed_bytes" "$removed_present" > "$EVID/logs/user-add-remove-data-plane.json" <<'PY'
+import json,sys
+add_rc,add_code,add_bytes,del_rc,del_code,del_bytes,still_present=sys.argv[1:]
+d={"addClient":{"curlExit":int(add_rc),"httpStatus":add_code,"responseBytes":int(add_bytes)},"removedClient":{"curlExit":int(del_rc),"httpStatus":del_code,"responseBytes":int(del_bytes)},"removedCredentialPresentInConfig":int(still_present)>0}
+d["addClientPass"]=d["addClient"]["curlExit"]==0 and d["addClient"]["httpStatus"]=="301" and d["addClient"]["responseBytes"]>50
+d["removedClientRejected"]=not (d["removedClient"]["curlExit"]==0 and d["removedClient"]["httpStatus"]=="301" and d["removedClient"]["responseBytes"]>50)
+d["pass"]=d["addClientPass"] and d["removedClientRejected"] and not d["removedCredentialPresentInConfig"]
+print(json.dumps(d,indent=2))
+PY
+rm -f /tmp/bash-user-added-client.json /tmp/bash-added-user.out /tmp/bash-removed-user.out
 exit 0
