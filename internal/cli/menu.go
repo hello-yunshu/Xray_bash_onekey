@@ -1408,23 +1408,13 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 			summaryRows = append(summaryRows, certRow)
 		}
 	}
-	page.Summary = append(page.Summary, statusCard...)
-	// The layered reference puts live service health next to the connection and
-	// account summary on wide terminals, and keeps one dense card when the
-	// localized copy cannot fit two aligned columns.
-	if columns, ok := menuSummaryColumns(serviceRows, summaryRows, caps.Columns); ok {
-		for i := range columns {
-			columns[i].Card = true
-		}
-		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: columns})
-	} else {
-		stacked := append(append([]menuRow{}, serviceRows...), summaryRows...)
-		for i := range stacked {
-			stacked[i].Card = true
-			statusCard = append(statusCard, stacked[i])
-		}
-		page.Summary = page.Summary[:0]
-		page.Summary = append(page.Summary, statusCard...)
+	// Keep health rows and connection facts in one aligned panel without
+	// applying a service's health color to an unrelated port or protocol.
+	page.Summary = append(statusCard, serviceRows...)
+	page.Summary = append(page.Summary, summaryRows...)
+	for i := range page.Summary {
+		page.Summary[i].Card = true
+		page.Summary[i].Wrap = true
 	}
 	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
@@ -1722,54 +1712,6 @@ func menuSummaryPair(a, b menuRow, width int) []menuRow {
 		return []menuRow{{Text: combined, Card: true}}
 	}
 	return []menuRow{a, b}
-}
-
-// menuSummaryColumns renders live service health and the connection summary as
-// two aligned columns inside one local card, which is how the wide reference
-// lays the home page out. It reports false when the localized copy cannot fit
-// both columns; callers then keep the compact stacked card instead of wrapping
-// a column in half.
-func menuSummaryColumns(left, right []menuRow, width int) ([]menuRow, bool) {
-	if len(left) == 0 || len(right) == 0 {
-		return nil, false
-	}
-	leftWidth := 0
-	for _, row := range left {
-		leftWidth = max(leftWidth, displayColumns(row.Text))
-	}
-	rightWidth := 0
-	for _, row := range right {
-		rightWidth = max(rightWidth, displayColumns(row.Text))
-	}
-	// " │ " costs three columns and the card style adds two padding columns on
-	// each side, so the two columns must fit inside width-7 to stay unstyled
-	// on a narrow terminal.
-	if leftWidth+rightWidth+7 > width {
-		return nil, false
-	}
-	count := max(len(left), len(right))
-	rows := make([]menuRow, 0, count)
-	for i := 0; i < count; i++ {
-		leftText, rightText := "", ""
-		tone := menuToneMuted
-		if i < len(left) {
-			leftText = left[i].Text
-			tone = left[i].Tone
-		}
-		if i < len(right) {
-			rightText = right[i].Text
-		}
-		pad := strings.Repeat(" ", max(0, leftWidth-displayColumns(leftText)))
-		if rightText == "" {
-			rows = append(rows, menuRow{Text: leftText, Tone: tone, Card: true})
-			continue
-		}
-		if leftText == "" {
-			pad = strings.Repeat(" ", leftWidth)
-		}
-		rows = append(rows, menuRow{Text: leftText + pad + " │ " + rightText, Tone: tone, Card: true})
-	}
-	return rows, true
 }
 
 // menuLabel builds "label<separator>value" with the locale's own separator.
