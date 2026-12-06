@@ -1,0 +1,7 @@
+Purpose: reproduce the Test Install S1 top-level refusal check in a stable disposable Linux root.
+Image: ubuntu:24.04
+Image SHA-256: sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+Invocation: docker run --rm --network none -v <workspace>:/workspace:ro -w /workspace ubuntu:24.04 bash .github/test/test_install_top_level_refusal.sh
+Fixture: current install.sh and the unchanged .github/test/test_install_top_level_refusal.sh; the script needs no other repository files before the refusal gate.
+Result: PASS: refused at the metadata gate (rc=1); no network, package, log or system write
+Scope: this is a direct isolated reproduction, not a GitHub Actions run. The final workflow run remains authoritative.

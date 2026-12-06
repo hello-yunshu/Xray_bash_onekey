@@ -2,12 +2,12 @@
  "schemaVersion": 1,
  "kind": "round-4 evidence index with redaction rescan",
  "root": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-home-refinement-20261206",
- "fileCount": 44,
- "totalBytes": 238335,
+ "fileCount": 45,
+ "totalBytes": 239064,
  "bySuffix": {
   "(none)": 1,
   ".json": 1,
-  ".log": 16,
+  ".log": 17,
   ".md": 1,
   ".png": 9,
   ".py": 1,
@@ -26,7 +26,7 @@
    ".sh",
    ".txt"
   ],
-  "scannedFiles": 32,
+  "scannedFiles": 33,
   "patterns": [
    "vless-uuid",
    "vless-uri",
@@ -43,7 +43,7 @@
   {
    "path": "SHA256SUMS",
    "bytes": 4500,
-   "sha256": "7956c706baa204c537210c0cf6f8991530c2f4bf87a6f50edecb2319d86209f8"
+   "sha256": "ef4b064c7b729391ba3b3256894f58fe89659f0271364d2d1a868dc3a5e7cb17"
   },
   {
    "path": "meta.json",
@@ -139,6 +139,11 @@
    "path": "public-evidence/home-zh-80x24.pty.log",
    "bytes": 741,
    "sha256": "9720be3da1bbe2bae7d03748cc83d4d86635055b9e713df4ec80df3854f76cc9"
+  },
+  {
+   "path": "public-evidence/s1-isolated-container-repro.log",
+   "bytes": 729,
+   "sha256": "8a007607e75c975a48a90a6bb3b9de9f18990b32252d1d06f9fd52a8579858cd"
   },
   {
    "path": "public-evidence/user-message-scan.log",
