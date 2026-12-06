@@ -9031,6 +9031,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "24e493b86aa9f14f0998bde9c889c11169ace9a011b8d8f8260ea8dcce1c1069"
+    },
+    "menu.port.result.ownershipNext": {
+      "source": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+      "context": "Go CLI public-port result: the legacy ownership guard refused an edit; explains the required next step.",
+      "translations": {
+        "en": "Go cannot change this port while Bash still owns the installation. Complete the Go ownership handoff first.",
+        "zh": "Bash 仍在管理此安装，Go 暂时不能修改端口。请先完成 Go 管理权接管。",
+        "fr": "Go ne peut pas modifier ce port tant que Bash gère encore cette installation. Terminez d’abord le transfert de gestion vers Go.",
+        "fa": "تا زمانی که Bash هنوز مدیریت این نصب را بر عهده دارد، Go نمی‌تواند این درگاه را تغییر دهد. ابتدا انتقال مدیریت به Go را کامل کنید.",
+        "ru": "Go не может изменить этот порт, пока установкой управляет Bash. Сначала завершите передачу управления Go.",
+        "ko": "Bash가 아직 이 설치를 관리하므로 Go에서 이 포트를 변경할 수 없습니다. 먼저 Go로 관리 권한을 이전하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e5eabf83d6c79cec65cf90fbbe99be796723f51b4b9bc0417d4165fb960b12cc"
     }
   },
   "translationAcceptance": {

@@ -542,10 +542,19 @@ func menuPublicPortResultHelp(ctx context.Context, scanner *bufio.Scanner, opts 
 }
 
 func menuPublicPortFailureGuidance(result menuPortResult) string {
+	if menuPortOwnershipHandoffRequired(result) {
+		return "menu.port.result.ownershipNext"
+	}
 	if !menuPublicPortRecoveryUnverified(result) {
 		return "menu.port.result.failedNext"
 	}
 	return "menu.port.result.partialNext"
+}
+
+// A legacy ownership guard cannot be cleared by choosing another port. Keep
+// the result page actionable without offering a retry that is certain to fail.
+func menuPortOwnershipHandoffRequired(result menuPortResult) bool {
+	return strings.Contains(strings.ToLower(result.state), "managed by the bash installer")
 }
 
 func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
@@ -625,6 +634,9 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		if strings.Contains(upper, "RECOVERY") {
+			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+			action = "doctor"
+		} else if menuPortOwnershipHandoffRequired(result) {
 			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
 			action = "doctor"
 		} else {

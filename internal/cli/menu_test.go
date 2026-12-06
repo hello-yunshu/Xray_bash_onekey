@@ -1075,6 +1075,28 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 	}
 }
 
+func TestPublicPortOwnershipFailureDoesNotSuggestChangingThePort(t *testing.T) {
+	for _, language := range []string{"en", "zh", "fr", "fa", "ru", "ko"} {
+		result := menuPortResult{
+			oldPort: "443", newPort: "8443",
+			state: "FAILED · this root is managed by the Bash installer (install_config.json); refusing to edit only the Go copy",
+		}
+		page, options, action := menuPublicPortResultPage(context.Background(), config{lang: language}, result)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(config{lang: language}, page, options))
+		got := menuComparableText(out.String())
+		if action != "doctor" {
+			t.Errorf("%s: action=%q, want diagnostics", language, action)
+		}
+		if !strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.ownershipNext"))) {
+			t.Errorf("%s: ownership guidance missing: %q", language, got)
+		}
+		if strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.failedNext"))) || strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.retry"))) {
+			t.Errorf("%s: ownership conflict still suggests a retry or different port: %q", language, got)
+		}
+	}
+}
+
 func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
 	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		page := menuPublicPortPreviewPage(config{lang: language}, "8443", "9443", "xhttp", false)
