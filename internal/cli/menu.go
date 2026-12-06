@@ -583,10 +583,19 @@ func menuRenderTaskCancelled(ctx context.Context, scanner *bufio.Scanner, opts O
 }
 
 func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigationMessage string) []menuRow {
+	shortcut := func(key, message string) string {
+		label := i18n.T(lang, message)
+		if lang == "fa" && !caps.ASCII {
+			// Start with the localized label so a native RTL terminal keeps a
+			// wrapped shortcut row aligned with the other Persian toolbar rows.
+			return label + "  " + key
+		}
+		return key + "  " + label
+	}
 	items := []string{
-		navigationKey + "  " + i18n.T(lang, navigationMessage),
-		"?  " + i18n.T(lang, "menu.help"),
-		"L  " + i18n.T(lang, "menu.language"),
+		shortcut(navigationKey, navigationMessage),
+		shortcut("?", "menu.help"),
+		shortcut("L", "menu.language"),
 	}
 	combined := strings.Join(items, "   ·   ")
 	// Shortcut rows render as a card with two padding columns on each side;
