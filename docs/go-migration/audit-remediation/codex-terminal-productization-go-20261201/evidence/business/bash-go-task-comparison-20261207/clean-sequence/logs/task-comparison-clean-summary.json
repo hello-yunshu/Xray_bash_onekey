@@ -50,9 +50,9 @@
     "bashPort": {
       "result": "PARTIAL_MENU_CONFIG_ONLY",
       "facts": [
-        "actual Bash menu changed 443 to 8443 and restored 443; each config test exit 0 and service active",
-        "backup restore also returned 8443 to 443 with original Bash config digest",
-        "No live client probe was recorded on the changed/restored port in this Bash-versus-Go comparison; full public-port qualification remains open."
+        "actual Bash menu changed 443 to 8443 and explicitly changed back to 443; each config test exit 0 and service active",
+        "the separate backup-restore attempt also wrote the prior port-443 config before reporting failure while replacing the active Xray binary; this is partial restoration evidence, not a restore pass",
+        "Phase BCD real client on port 8443 and after the rejected busy-port change returned HTTP 301 / 167 bytes; no client probe was recorded after the separate 443 restoration"
       ]
     },
     "goPort": {
@@ -64,10 +64,12 @@
       ]
     },
     "bashBackupRestore": {
-      "result": "PASS",
+      "result": "PARTIAL_RESTORE_REPORTED_FAILURE_CONFIG_REVERTED",
       "facts": [
-        "real Bash menu created a backup and restored the prior 443 config after a temporary port change",
-        "service active and Xray config test exit 0"
+        "real Bash menu created a backup successfully",
+        "restore menu reported failure: cp could not replace the active /usr/local/bin/xray binary (Text file busy)",
+        "the config had already returned to the prior port 443 and digest; Xray remained active and config-test exit was 0, but the full restore transaction did not complete",
+        "no client data-plane probe was run after this partial restore; do not treat the restored config state as a successful full restore"
       ]
     },
     "goBackupRestore": {

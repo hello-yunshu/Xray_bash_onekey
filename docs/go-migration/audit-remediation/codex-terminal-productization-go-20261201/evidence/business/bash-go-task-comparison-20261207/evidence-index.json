@@ -8,6 +8,7 @@
   "files": [
     "README.md",
     "clean-sequence/README.md",
+    "clean-sequence/SHA256SUMS",
     "clean-sequence/bash-install/bash-after-user-add.json",
     "clean-sequence/bash-install/bash-after-user-remove.json",
     "clean-sequence/bash-install/bash-backup-restore-state.json",
@@ -28,6 +29,7 @@
     "clean-sequence/bash-install/pty/bash-service-menu-clean-zh-80x24.screen.log",
     "clean-sequence/bash-install/runtime.json",
     "clean-sequence/bash-install/state/xray-test.log",
+    "clean-sequence/evidence-index.json",
     "clean-sequence/go/go-after-add.json",
     "clean-sequence/go/go-after-remove.json",
     "clean-sequence/go/go-after-restore-client-probe.json",
@@ -107,7 +109,8 @@
     "Go port task was safely refused because legacy Bash install_config.json remains owned by Bash; UI-only inference experiment was reverted.",
     "No TLS certificate comparison was possible with the Reality/raw fixture; overall Goal remains NO_GO.",
     "Privacy Guard identified public IPv6 literals in three Bash port captures; all global IP literals in clean-sequence PTY files were redacted and both checksum indexes regenerated.",
-    "Independent QA limited Bash port/user and Go removal claims to observed menu/config/service results; client data-plane limitations are explicit."
+    "Independent QA limited Bash port/user and Go removal claims to observed menu/config/service results; client data-plane limitations are explicit.",
+    "Audit correction 2026-12-07: Bash backup restore menu reported Text file busy while replacing active Xray; configuration returned to port 443 but full restore transaction did not complete. See clean-sequence summary and PTY."
   ],
   "latestCleanSequence": {
     "path": "clean-sequence/README.md",
