@@ -2774,6 +2774,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "ff67af43a416d0a8b2c7c59d05741410098658ebb740c3f427784524fcb065c5"
     },
+    "menu.result.verify.client.ok": {
+      "source": "Client request succeeded.",
+      "context": "Go CLI menu: real client request through the edited configuration succeeded",
+      "translations": {
+        "en": "Client request succeeded.",
+        "zh": "客户端请求成功。",
+        "fr": "La requête du client a abouti.",
+        "fa": "درخواست کلاینت موفق بود.",
+        "ru": "Запрос клиента выполнен успешно.",
+        "ko": "클라이언트 요청에 성공했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "033146542991766fbb63933f0b163c5cf565deda4860bff7f49abaaf39feb82d"
+    },
     "menu.result.verify.config": {
       "source": "Configuration committed.",
       "context": "Go CLI menu: result verification checklist",

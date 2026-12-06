@@ -208,11 +208,11 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", dryArgs)
 	var preview menuConfigEditReport
 	if code != 0 {
-		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: menuFailureDetail(raw, errRaw)}, false)
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{failureDetail: menuFailureDetail(raw, errRaw)}, false)
 		return true
 	}
 	if err := json.Unmarshal(raw, &preview); err != nil {
-		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: i18n.T(cfg.lang, "menu.unavailable")}, false)
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{}, false)
 		return true
 	}
 	if preview.NoChanges || len(preview.Changed) == 0 {
@@ -251,16 +251,14 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 	var report menuConfigEditReport
 	if code != 0 {
 		if json.Unmarshal(raw, &report) != nil {
-			report = menuConfigEditReport{FailurePoint: menuFailureDetail(raw, errRaw)}
+			report = menuConfigEditReport{}
 		}
-		if report.FailurePoint == "" {
-			report.FailurePoint = menuFailureDetail(raw, errRaw)
-		}
+		report.failureDetail = menuFirstLine(string(errRaw))
 		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, report, false)
 		return true
 	}
 	if err := json.Unmarshal(raw, &report); err != nil {
-		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{FailurePoint: i18n.T(cfg.lang, "menu.unavailable")}, false)
+		menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, menuConfigEditReport{}, false)
 		return true
 	}
 	menuShowConfigEditResult(ctx, scanner, opts, cfg, field, value, report, true)
@@ -287,6 +285,7 @@ type menuConfigEditReport struct {
 	// that the old link still works.
 	RealityProbe         string `json:"realityProbe"`
 	RealityRollbackProbe string `json:"realityRollbackProbe"`
+	failureDetail        string
 }
 
 func menuConfigEditArgs(cfg config, field menuConfigEditField, value string, dryRun bool) []string {
@@ -303,57 +302,22 @@ func menuConfigEditArgs(cfg config, field menuConfigEditField, value string, dry
 }
 
 func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, field menuConfigEditField, value string, report menuConfigEditReport, ok bool) {
-	rows := []menuRow{
-		{Text: fmt.Sprintf("%s → %s", i18n.T(cfg.lang, field.LabelKey), sanitizeMenuText(value)), Tone: menuToneMuted, Card: true, Wrap: true},
-	}
-	options := []menuResultOption{}
-	switch {
-	case ok && report.NoChanges:
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
-	case ok:
-		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.committed"), Tone: menuToneSuccess, Card: true, Wrap: true},
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
-			menuServiceReadinessRow(ctx, cfg),
-			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
-	case report.FailurePoint != "" && strings.Contains(strings.ToUpper(report.FailurePoint), "ROLLBACK"):
-		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.rolledBack"), Tone: menuToneError, Card: true, Wrap: true},
-			menuRow{Text: menuFirstLine(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
-	default:
-		detail := menuFirstLine(report.FailurePoint)
-		if detail == "" {
-			detail = i18n.T(cfg.lang, "menu.unknown")
-		}
-		rows = append(rows,
-			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.edit.result.failed"), detail), Tone: menuToneError, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.failedNext"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.edit.retry"})
-	}
-	if hasWarning(report.Warnings) {
-		rows = append(rows, menuRow{Text: "! " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
-	}
 	for {
-		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
-			Title:   i18n.T(cfg.lang, "menu.action.editConfig"),
-			Summary: rows,
-		}, options, "menu.back")
+		cfg = menuSessionConfig(cfg)
+		page, options := menuConfigEditResultPage(ctx, cfg, field, value, report, ok)
+		action := menuShowResult(ctx, scanner, opts, cfg, page, options, "menu.back")
 		switch action {
-		case "1":
-			return
 		case "2":
 			menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", func(c config) []menuRow {
 				detail := []menuRow{
 					{Text: i18n.T(c.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true},
 					{Text: menuLocalizedFieldRow(c.lang, "menu.transport", sanitizeMenuText(report.Transport), menuToneMuted).Text, Tone: menuToneMuted, Card: true},
+				}
+				if report.failureDetail != "" {
+					detail = append(detail, menuRow{Text: menuFirstLine(report.failureDetail), Tone: menuToneMuted, Card: true, Wrap: true})
+				}
+				if report.RealityRollbackProbe != "" {
+					detail = append(detail, menuRow{Text: i18n.T(c.lang, "cli.xray.edit.rollbackProbe", menuFirstLine(report.RealityRollbackProbe)), Tone: menuToneMuted, Card: true, Wrap: true})
 				}
 				if report.NewSHA256 != "" {
 					detail = append(detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
@@ -367,6 +331,54 @@ func menuShowConfigEditResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			return
 		}
 	}
+}
+
+func menuConfigEditResultPage(ctx context.Context, cfg config, field menuConfigEditField, value string, report menuConfigEditReport, ok bool) (menuPage, []menuResultOption) {
+	rows := []menuRow{
+		{Text: fmt.Sprintf("%s → %s", i18n.T(cfg.lang, field.LabelKey), sanitizeMenuText(value)), Tone: menuToneMuted, Card: true, Wrap: true},
+	}
+	options := []menuResultOption{}
+	switch {
+	case ok && report.NoChanges:
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+	case ok:
+		rows = append(rows,
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.committed"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuServiceReadinessRow(ctx, cfg),
+			menuConfigEditClientRow(cfg.lang, report.RealityProbe),
+			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+	default:
+		detail := menuFirstLine(report.FailurePoint)
+		if detail == "" {
+			detail = menuFirstLine(report.failureDetail)
+		}
+		if detail == "" {
+			detail = i18n.T(cfg.lang, "menu.unknown")
+		}
+		// Neither a failure point nor a successful old-link probe proves that
+		// every part of the previous configuration was restored.
+		rows = append(rows,
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.edit.result.failed"), detail), Tone: menuToneError, Card: true, Wrap: true},
+			menuHelpNote(cfg.lang, "menu.port.result.partialNext"),
+		)
+		if report.failureDetail != "" || report.FailurePoint != "" || report.RealityRollbackProbe != "" {
+			options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+		}
+	}
+	if hasWarning(report.Warnings) {
+		rows = append(rows, menuRow{Text: "! " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	return menuPage{Title: i18n.T(cfg.lang, "menu.action.editConfig"), Summary: rows}, options
+}
+
+func menuConfigEditClientRow(lang, verdict string) menuRow {
+	if probePassed(verdict) {
+		return menuRow{Text: "✓ " + i18n.T(lang, "menu.result.verify.client.ok"), Tone: menuToneSuccess, Card: true, Wrap: true}
+	}
+	return menuRow{Text: "! " + i18n.T(lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true}
 }
 
 // menuServiceReadinessRow separates "the config was accepted" from "the service

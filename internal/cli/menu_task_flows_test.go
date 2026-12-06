@@ -261,3 +261,22 @@ func TestMenuMigrationRollbackExportsMetadataFirst(t *testing.T) {
 		t.Fatalf("rollback reached deactivate without an export document: %q", out.String())
 	}
 }
+
+func TestMenuConfigEditDoesNotClaimRestoreFromOldLinkProbe(t *testing.T) {
+	cfg := config{lang: "en"}
+	page, options := menuConfigEditResultPage(context.Background(), cfg,
+		menuConfigEditField{LabelKey: "menu.transport"}, "ws",
+		menuConfigEditReport{
+			failureDetail:        "rollback failed",
+			RealityRollbackProbe: "ok: old link still responds",
+		}, false)
+	for _, row := range page.Summary {
+		if strings.Contains(row.Text, i18n.T(cfg.lang, "menu.edit.result.rolledBack")) ||
+			strings.Contains(row.Text, i18n.T(cfg.lang, "menu.edit.result.uncommitted")) {
+			t.Fatalf("incomplete restore was represented as safe: %q", row.Text)
+		}
+	}
+	if len(options) != 1 || options[0].Key != "2" {
+		t.Fatalf("expected diagnostic details only, got %+v", options)
+	}
+}

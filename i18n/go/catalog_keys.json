@@ -544,6 +544,7 @@
     "menu.result.state.pending",
     "menu.result.state.rolledBack",
     "menu.result.verify.client",
+    "menu.result.verify.client.ok",
     "menu.result.verify.config",
     "menu.result.verify.credentials",
     "menu.result.verify.service.ok",
