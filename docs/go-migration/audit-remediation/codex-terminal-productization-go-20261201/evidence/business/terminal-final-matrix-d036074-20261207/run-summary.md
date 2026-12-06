@@ -10,4 +10,4 @@
 - 屏幕语义修正证据位于 `corrected/`。语言选择页的原始 PTY 没有改动；`pty/language-80x24.png` 已用支持拉丁、CJK、韩文及波斯语的字体 fallback 重绘，以校验语言名称字形。它是重建图，不是显示器照片，也不证明原终端的双向文本布局；原始 PTY 与 `render.txt` 仍用于核对程序输出。
 - 本轮没有更改产品代码；完整 Go 1.27.4 构建、Go test/vet/race 与六语目录/工具测试日志见同候选的 `terminal-result-shortcuts-20261207/`。
 
-重跑入口：复用仓库中的 `evidence/business/terminal-round2-20261203/run_phase_h.sh`、`phase_h_inside.sh`、`phase-h/pty_capture.py`、`pty_render.py` 和 `png_cell_check.py`。在 Ubuntu `.223` 先把 `EVID` 指向本次独立输出目录，再设 `PHASE_BIN` 为 `/home/ubuntu/xray-go-work/goal-final-d036074/out/idleleo` 执行 runner。脚本内所有系统变更都在一次性容器内。
+重跑入口：复用仓库中的 `evidence/business/terminal-round2-20261203/run_phase_h.sh`、`phase_h_inside.sh`、`phase-h/pty_capture.py`、`pty_render.py` 和 `png_cell_check.py`。在 Ubuntu `.223` 先把 `EVID` 指向本次独立输出目录，再设 `PHASE_BIN` 为 `~/xray-go-work/goal-final-d036074/out/idleleo` 执行 runner。脚本内所有系统变更都在一次性容器内。
