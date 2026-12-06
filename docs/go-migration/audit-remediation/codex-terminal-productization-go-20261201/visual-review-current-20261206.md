@@ -103,3 +103,15 @@ CLI 和 i18n 包测试通过，完整词库检查通过（641 条）。
 [改后 90×30](evidence/business/terminal-home-rtl-labels-20261206/home-fa-90x30.png) ·
 [改后 40×24](evidence/business/terminal-home-rtl-labels-20261206/home-fa-40x24.png) ·
 [证据校验和](evidence/business/terminal-home-rtl-labels-20261206/SHA256SUMS)
+
+### 波斯语窄屏快捷栏
+
+产品 `5702361e5c6afe117432448f2feb1a418551b490`。波斯语快捷提示以本地化词组起首，各按键保持 0、? 和 L，未加入方向控制字符。
+原生 mlterm 40×24 实拍中，换行后的 L 也与上一条快捷栏右边对齐，90×30 对照可读。
+独立 40×24 PTY 实测 L 打开语言页、切英文并返回首页、0 退出，配置 SHA-256 一致。
+CLI 包测试通过。标题和分隔线仍为终端的左对齐效果，视觉签收保持开放。
+
+[窄屏改前](evidence/business/terminal-home-rtl-labels-20261206/home-fa-40x24.png) ·
+[窄屏改后](evidence/business/terminal-rtl-shortcuts-20261206/home-fa-40x24.png) ·
+[90×30](evidence/business/terminal-rtl-shortcuts-20261206/home-fa-90x30.png) ·
+[证据校验和](evidence/business/terminal-rtl-shortcuts-20261206/SHA256SUMS)
