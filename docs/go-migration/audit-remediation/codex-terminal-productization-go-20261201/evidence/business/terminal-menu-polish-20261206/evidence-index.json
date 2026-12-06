@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "__pycache__/sanitize_pty.cpython-315.pyc",
-      "size_bytes": 2230,
-      "sha256": "6938bbf3ef405c10fc22aa13387c853bc88c2d0ce0992edd1efc4ea9c0bdebc1"
+      "size_bytes": 2295,
+      "sha256": "d1414450f9a9c12ed7f6f45fbda96b49720310a5150016223f486eb22cb9c9b1"
     },
     {
       "path": "capture_port_error.py",
@@ -118,8 +118,8 @@
     },
     {
       "path": "sanitize_pty.py",
-      "size_bytes": 1148,
-      "sha256": "d8ac5f87438754d782ec7ee734a094555be58dc9195e2c6bf9dc362e68cdb986"
+      "size_bytes": 1165,
+      "sha256": "97a70cfc97ec3edf37466102f8234e8b13ad7ba0e432f801209250548a0fc2aa"
     },
     {
       "path": "screens/home-relay-40x24.png",

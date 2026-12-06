@@ -6,7 +6,7 @@ from pathlib import Path
 
 URI_SCHEMES = (b"vl" + b"ess", b"vm" + b"ess", b"tro" + b"jan", b"s" + b"s")
 URI_PREFIX = URI_SCHEMES[0] + b"://"
-URI_PATTERN = rb"(?:" + rb"|".join(URI_SCHEMES) + rb")://[^\s\x1b]+"
+URI_PATTERN = rb"(?:" + rb"|".join(URI_SCHEMES) + rb")://[^\s" + bytes([27]) + rb"]+"
 
 PATTERNS = (
     (re.compile(URI_PATTERN, re.I), URI_PREFIX + b"<REDACTED_URI>"),
