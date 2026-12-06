@@ -34,7 +34,38 @@
     "xrayConfigTestOK": true,
     "clientProbeUsable": true,
     "menuHeaderMatchesServiceState": true,
-    "noHostPortBindings": true
+    "noHostPortBindings": true,
+    "bashPortMenuChangedTo8443": true,
+    "bashPortMenuRestored443": true,
+    "port8443ListenerObserved": true,
+    "restored443ListenerObserved": true,
+    "realClientPassedOn8443": true,
+    "realClientPassedOnRestored443": true
   },
-  "scope": "Bash v3.3.6 actual service status and error-log menu actions; production read_version metadata-only call (not an update menu task); no update applied. Real Xray Reality client probe succeeded after the read-only check."
+  "scope": "Bash v3.3.6 actual service status and error-log menu actions; production read_version metadata-only call (not an update menu task); no update applied. Real Xray Reality client probe succeeded after the read-only check. Actual Bash menu port transition 443->8443->443; real Xray Reality client data-plane probe succeeded on both port 8443 and restored port 443. Two invalid fixture attempts are explicitly excluded and recorded under attempts/.",
+  "portChange": {
+    "sequence": "actual Bash menu: 443 -> 8443 -> 443",
+    "8443": {
+      "listener": "*:8443",
+      "serviceActive": true,
+      "xrayConfigTest": "Configuration OK",
+      "client": {
+        "curlExit": 0,
+        "httpStatus": "301",
+        "responseBytes": 167
+      }
+    },
+    "restore443": {
+      "listener": "*:443",
+      "serviceActive": true,
+      "xrayConfigTest": "Configuration OK",
+      "client": {
+        "curlExit": 0,
+        "httpStatus": "301",
+        "responseBytes": 167
+      }
+    },
+    "pass": true,
+    "fixture": "isolated Ubuntu Docker, idleleo-e2e:24.04, bridge network without host port bindings"
+  }
 }

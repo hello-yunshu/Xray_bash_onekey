@@ -9,6 +9,10 @@ mkdir -p "$EVID/logs" "$EVID/pty"
 install -m0755 /seed/xray/xray "$XRAY"
 install -m0755 /seed/xray/xray "$CLIENT"
 mkdir -p /etc/idleleo /etc/idleleo/conf/xray /var/log/xray /var/spool/cron/crontabs
+mkdir -p /etc/idleleo/info
+: > /etc/idleleo/info/xray_info.inf
+: > /etc/idleleo/info/xray_info_clash.yaml
+chmod 0600 /etc/idleleo/info/xray_info.inf /etc/idleleo/info/xray_info_clash.yaml
 cp -a /seed/bash/. /etc/idleleo/
 mkdir -p /etc/idleleo/tmp
 
@@ -35,7 +39,7 @@ JSON
 cat >/etc/idleleo/conf/xray/config.json <<JSON
 {
   "log":{"access":"/var/log/xray/access.log","error":"/var/log/xray/error.log","loglevel":"warning"},
-  "inbounds":[{"tag":"front","listen":"0.0.0.0","port":443,"protocol":"vless",
+  "inbounds":[{"tag":"VLESS-Reality-in","listen":"0.0.0.0","port":443,"protocol":"vless",
     "settings":{"clients":[{"id":"$uuid","email":"qa-user","flow":""}],"decryption":"none"},
     "streamSettings":{"network":"raw","security":"reality","realitySettings":{
       "target":"www.microsoft.com:443","serverNames":["www.microsoft.com"],
@@ -166,4 +170,49 @@ wait "$client_pid" 2>/dev/null || true
 rm -f /tmp/bash-client-config.json /tmp/bash-client-probe.out
 systemctl is-active xray >"$EVID/logs/xray-active-after-client.txt"
 "$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test-after-client.log" 2>&1
+
+# Exercise the actual Bash port-change menu and prove clients on both the
+# changed port and the restored port. All state remains inside this container.
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-port-to-8443 --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'2\n2\n2\n8443\n1\n\n0\n0' --settle 45
+ss -ltn >"$EVID/logs/listeners-after-8443.txt"
+systemctl is-active xray >"$EVID/logs/xray-active-after-8443.txt"
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test-after-8443.log" 2>&1
+python3 - "$uuid" "$public_key" "$short_id" 8443 > /tmp/bash-port-8443-client.json <<'PY'
+import json,sys
+uid,pub,sid,port=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
+cfg={"log":{"loglevel":"warning"},"inbounds":[{"listen":"127.0.0.1","port":10808,"protocol":"socks","settings":{"auth":"noauth","udp":False}}],"outbounds":[{"protocol":"vless","settings":{"vnext":[{"address":"127.0.0.1","port":port,"users":[{"id":uid,"encryption":"none","flow":""}]}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"serverName":"www.microsoft.com","fingerprint":"chrome","publicKey":pub,"shortId":sid,"spiderX":"/"}}}]}
+print(json.dumps(cfg))
+PY
+set +e
+"$CLIENT" run -c /tmp/bash-port-8443-client.json >"$EVID/logs/client-8443.log" 2>&1 & client_pid=$!
+for _ in $(seq 1 40); do ss -ltn 2>/dev/null | grep -q ':10808 ' && break; sleep 0.25; done
+code_8443=$(curl -s --max-time 25 --socks5-hostname 127.0.0.1:10808 -o /tmp/bash-port-8443.out -w '%{http_code}' http://1.1.1.1/cdn-cgi/trace 2>/dev/null); rc_8443=$?
+bytes_8443=0; [[ -f /tmp/bash-port-8443.out ]] && bytes_8443=$(wc -c </tmp/bash-port-8443.out)
+kill "$client_pid" 2>/dev/null; wait "$client_pid" 2>/dev/null
+set -e
+python3 /final-e2e/pty_capture.py --bin /usr/local/bin/bash-menu-test --name bash-port-back-to-443 --root / --lang zh --cols 80 --rows 24 --outdir "$EVID/pty" --inputs $'2\n2\n2\n443\n1\n\n0\n0' --settle 45
+ss -ltn >"$EVID/logs/listeners-after-443-restore.txt"
+systemctl is-active xray >"$EVID/logs/xray-active-after-443-restore.txt"
+"$XRAY" run -test -c /etc/idleleo/conf/xray/config.json >"$EVID/logs/xray-test-after-443-restore.log" 2>&1
+python3 - "$uuid" "$public_key" "$short_id" 443 > /tmp/bash-port-443-client.json <<'PY'
+import json,sys
+uid,pub,sid,port=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
+cfg={"log":{"loglevel":"warning"},"inbounds":[{"listen":"127.0.0.1","port":10808,"protocol":"socks","settings":{"auth":"noauth","udp":False}}],"outbounds":[{"protocol":"vless","settings":{"vnext":[{"address":"127.0.0.1","port":port,"users":[{"id":uid,"encryption":"none","flow":""}]}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"serverName":"www.microsoft.com","fingerprint":"chrome","publicKey":pub,"shortId":sid,"spiderX":"/"}}}]}
+print(json.dumps(cfg))
+PY
+set +e
+"$CLIENT" run -c /tmp/bash-port-443-client.json >"$EVID/logs/client-443-restored.log" 2>&1 & client_pid=$!
+for _ in $(seq 1 40); do ss -ltn 2>/dev/null | grep -q ':10808 ' && break; sleep 0.25; done
+code_443=$(curl -s --max-time 25 --socks5-hostname 127.0.0.1:10808 -o /tmp/bash-port-443.out -w '%{http_code}' http://1.1.1.1/cdn-cgi/trace 2>/dev/null); rc_443=$?
+bytes_443=0; [[ -f /tmp/bash-port-443.out ]] && bytes_443=$(wc -c </tmp/bash-port-443.out)
+kill "$client_pid" 2>/dev/null; wait "$client_pid" 2>/dev/null
+set -e
+python3 - "$rc_8443" "${code_8443:-000}" "$bytes_8443" "$rc_443" "${code_443:-000}" "$bytes_443" >"$EVID/logs/port-data-plane.json" <<'PY'
+import json,sys
+keys=('curlExit8443','httpStatus8443','responseBytes8443','curlExit443Restored','httpStatus443Restored','responseBytes443Restored')
+vals=(int(sys.argv[1]),sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5],int(sys.argv[6]))
+d=dict(zip(keys,vals)); d['port8443ClientPass']=d['curlExit8443']==0 and d['httpStatus8443']=='301' and d['responseBytes8443']>50; d['restored443ClientPass']=d['curlExit443Restored']==0 and d['httpStatus443Restored']=='301' and d['responseBytes443Restored']>50
+print(json.dumps(d,indent=2))
+PY
+rm -f /tmp/bash-port-8443-client.json /tmp/bash-port-8443.out /tmp/bash-port-443-client.json /tmp/bash-port-443.out
 exit 0

@@ -53,7 +53,7 @@
       "bytes": 1176
     }
   ],
-  "scopeLimit": "This is not an Xray data-plane or migration-ownership acceptance. D2-07 remains BLOCKED / not passed.",
+  "scopeLimit": "This is not an Xray migration-ownership acceptance. Bash port-change/restore data plane is proven only in the isolated fixture; D2-07 remains BLOCKED / not passed.",
   "githubCI": {
     "headSha": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
     "prChecks": {
@@ -69,44 +69,150 @@
     "claims": {
       "D2-11": "PASS: Bash service status and error-log menu actions were observed in a real PTY on isolated Ubuntu Docker; post-check Reality client returned HTTP 301 / 167 bytes. Corrected fixture transport_mode=None so home state is Reality.",
       "D2-13": "PARTIAL / not passed: production read_version metadata-only call returned 0 and changed no tracked files; online Xray version was lower than runtime, and the update menu was not exercised.",
-      "clientProbe": "PASS: after read-only metadata check, real Xray 26.11.9 Reality client via local SOCKS returned HTTP 301 / 167 bytes.",
-      "D2-08": "PARTIAL: Bash backup creation succeeded, but restore menu reported Text file busy replacing active /usr/local/bin/xray; config reverted to port 443 and Xray remained active/config-valid, but full restore and post-restore client probe are not proven. Go restore and client probe PASS."
+      "clientProbe": "PASS: after read-only metadata check, real Xray 26.11.9 Reality client via local SOCKS returned HTTP 301 / 167 bytes; separate D2-06 probes also passed on port 8443 and restored 443.",
+      "D2-08": "PARTIAL: Bash backup creation succeeded, but restore menu reported Text file busy replacing active /usr/local/bin/xray; config reverted to port 443 and Xray remained active/config-valid, but full restore and post-restore client probe are not proven. Go restore and client probe PASS.",
+      "D2-06": "PASS (isolated Reality fixture): actual Bash menu changed 443->8443 and restored 443; Xray listener/config/service checks passed at both states; actual Xray Reality client returned HTTP 301 / 167 bytes on both 8443 and restored 443. Invalid fixture attempts are preserved under attempts/ and excluded."
     },
     "artifacts": [
       {
         "path": "README.md",
-        "sha256": "d2ba6723f7cdfc8e788f45f490cb59c23e97f2e923eaabe2c00ca2ea24469cdb",
-        "bytes": 2554
-      },
-      {
-        "path": "run.json",
-        "sha256": "88fc08b39d804c1f61b5a48ec05db6aea7097dfa4641ef08a9971421588db2f6",
-        "bytes": 1485
+        "sha256": "f942a81243422e34ec818fb5ed455a007e2e94ab7ecff26292d368d316ec8599",
+        "bytes": 3507
       },
       {
         "path": "SHA256SUMS",
-        "sha256": "ac2510a0533e23636e4b0bc1dc853464ab9da7ca0f79cf7a985500335ee0c205",
-        "bytes": 2521
+        "sha256": "1b1ee6e38bcd73bccfda488a5082a462eea82e9d3788c7cd073c5a396374efc1",
+        "bytes": 6830
       },
       {
-        "path": "pty/bash-service-status.screen.log",
-        "sha256": "00992b5242df61bb9f79c8de3c732440ba7725303772c8a7a0256262888f0c18",
-        "bytes": 11906
+        "path": "attempts/fixture-without-info/README.md",
+        "sha256": "93d71b4dee22f7094688c6fe25cff1037eea2ded8a4dc99344735c18b84e4ff5",
+        "bytes": 621
       },
       {
-        "path": "pty/bash-service-status.pty.log.gz",
-        "sha256": "ca8556eea48d9c11ae78a5d2390ecb66feea19562991fb6c3476267e4a34d431",
-        "bytes": 1510
+        "path": "attempts/fixture-without-info/logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
       },
       {
-        "path": "pty/bash-xray-error-log.screen.log",
-        "sha256": "9b8587757e0b8c6924c718f364e973f7be36d9d0a1c0a84880f759032bc5e706",
-        "bytes": 4497
+        "path": "attempts/fixture-without-info/logs/listeners-after-8443.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
       },
       {
-        "path": "pty/bash-xray-error-log.pty.log.gz",
-        "sha256": "9d7027c43dd9b2fc347e6732367f916ffa129396ea50b0c8420f11d1b8b829e4",
-        "bytes": 779
+        "path": "attempts/fixture-without-info/logs/port-data-plane.json",
+        "sha256": "7dc1fd3504df7cc966ece5e42a82b60b31ce4151f8391cb168de022fdfc2c04e",
+        "bytes": 239
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-test-after-443-restore.log",
+        "sha256": "6c9a4f320d65214c13d76bc4b96e10b0bbad8ac2a8c3c82b45c173094329197b",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-test-after-8443.log",
+        "sha256": "47cd21fb00ba1be0bd7c0fd6dc8795fd1ca0285d29c8e68ee5ec683ad023a0de",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "b1d37888ceadbf76169c6554c2d6aaea882f63ca5d89ea9dc618c60901de5897",
+        "bytes": 1120
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-back-to-443.screen.log",
+        "sha256": "04678ba938e2c40191ae831f1ab5c5c7f53886b8fa30bd3a8a9f94ec9bda9cb0",
+        "bytes": 11741
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "7503dd8269cd549cdafa1651f14451427dd1f6d7e9d30bc95971ab59e1645d85",
+        "bytes": 1099
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-to-8443.screen.log",
+        "sha256": "059b9007627ca3aacef9baf23ddd09bf49e30d191498a0c85f11bab48a8a67f7",
+        "bytes": 11708
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/README.md",
+        "sha256": "c9cec19daf833212bfb5bfa50254b0f9508b11b9beb301544acdec0ba8ac3580",
+        "bytes": 932
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/listeners-after-8443.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/port-data-plane.json",
+        "sha256": "7dc1fd3504df7cc966ece5e42a82b60b31ce4151f8391cb168de022fdfc2c04e",
+        "bytes": 239
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-test-after-443-restore.log",
+        "sha256": "a60ca0366aa52491a92c1d095b506f6126bf7ee95b0339bc5c3c3d04b6ef3c8b",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-test-after-8443.log",
+        "sha256": "4119885e573a42296a79a51b61ef3466846630ee46d4d56ea59d471f0e4b5d0c",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "55fb0b51789c9c2cc54264acfd4ec78f60a8e391ccb241aee840c18499e44884",
+        "bytes": 2593
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-back-to-443.screen.log",
+        "sha256": "06897270a8cacd5073760653789c020e6ca8f48d44d6eccdd4e167d10c413ef6",
+        "bytes": 18772
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "e57b14ad9a83de73868bfd4a2a8c1c756000a32ceca29f1ad806c2efded10acd",
+        "bytes": 2580
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-to-8443.screen.log",
+        "sha256": "88b8d5f8d706019b7d98e9f01c116bfd8313085e6d6fffb67c90ee0d00299d1f",
+        "bytes": 18767
+      },
+      {
+        "path": "container-image.txt",
+        "sha256": "5b2a9c07ac456935e699016824e8e9d24973361d9120b6eb84decad252de35d1",
+        "bytes": 81
+      },
+      {
+        "path": "environment.log",
+        "sha256": "a1e9018f428ff548175e3ecc8e91e950f5258405a803e3ac81a7cc7ac16e4aff",
+        "bytes": 336
       },
       {
         "path": "logs/bash-read-version.log",
@@ -114,9 +220,14 @@
         "bytes": 260
       },
       {
-        "path": "logs/update-check-hashes.diff",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "bytes": 0
+        "path": "logs/client-443-restored.log",
+        "sha256": "eff5e6710b90c2119a3a883fb9af3211681ccce981baddd5e7a10c87c7ef26ba",
+        "bytes": 375
+      },
+      {
+        "path": "logs/client-8443.log",
+        "sha256": "c7405b7d4c509fd409409c1dfeafd5e5381f63cd3c9e8f429cc9b607460dbd0b",
+        "bytes": 376
       },
       {
         "path": "logs/client-after-update-check.json",
@@ -125,31 +236,170 @@
       },
       {
         "path": "logs/client.log",
-        "sha256": "7907d6f7e79d32dd2c560d9824ac6a945ac911163abd48a9badddbb4d059ffc3",
+        "sha256": "fe38384c526857d491b65dd65c534bfd113c0d91419f8ccd09c1f967a8f43d02",
         "bytes": 373
       },
       {
-        "path": "logs/xray-test-after-client.log",
-        "sha256": "645e6d8d816850bb33aaa86f6423d0ac9456c71b48bd9aa181f60cd8f6780b74",
+        "path": "logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "logs/listeners-after-8443.txt",
+        "sha256": "07466c31f93916c7b3c10f032b79f9a317a7944c8a7d97504381effaf22b7e6f",
+        "bytes": 120
+      },
+      {
+        "path": "logs/listeners-before.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "logs/port-data-plane.json",
+        "sha256": "3fb671eb3545e9c94feaeccd62b8cf5b8ccab07246e2cc4634f7955ebeb50869",
+        "bytes": 239
+      },
+      {
+        "path": "logs/postconditions.txt",
+        "sha256": "6a13834e0214624b165e601aadd4c24fc28ab617e7b2b7b892b7c633631e62c4",
+        "bytes": 61
+      },
+      {
+        "path": "logs/update-check-final.json",
+        "sha256": "d570f10c98c79d1aa1a4d0449689aebbabf4c8fa585d46b3e5501569b9e63f26",
+        "bytes": 120
+      },
+      {
+        "path": "logs/update-check-hashes-after.txt",
+        "sha256": "c05e1e1a78fbc3145241e2e7f1a32576db06854a79221e6dfa1b46291de2d8d7",
+        "bytes": 779
+      },
+      {
+        "path": "logs/update-check-hashes-before.txt",
+        "sha256": "c05e1e1a78fbc3145241e2e7f1a32576db06854a79221e6dfa1b46291de2d8d7",
+        "bytes": 779
+      },
+      {
+        "path": "logs/update-check-hashes.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/update-check-xray-active-after.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/update-check-xray-test-after.log",
+        "sha256": "4be5704070edd89ad89a09ace4486f589d7002899c09c1ed085a41ac16deb6c9",
         "bytes": 432
+      },
+      {
+        "path": "logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-after-client.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-before.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-enabled.txt",
+        "sha256": "e056a35db086947e2f5969d747f0a7517bff00c7ffff1f9e7b47b72bfac9d948",
+        "bytes": 8
+      },
+      {
+        "path": "logs/xray-error-tail.txt",
+        "sha256": "854f7c0d6b12c03e10793f2d760aab00c9bbc94a898fd27d45ba6c00f7d4854e",
+        "bytes": 64
+      },
+      {
+        "path": "logs/xray-test-after-443-restore.log",
+        "sha256": "89e7fc4a954df3d6fe141b20aad258e1acd1a4936d877dbf93182b100a0cbf9e",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test-after-8443.log",
+        "sha256": "659f830f7e14a9b2389d9f24ee2e8220a2668b90cb4c08eac927058bcd8d9b24",
+        "bytes": 591
+      },
+      {
+        "path": "logs/xray-test-after-client.log",
+        "sha256": "c16af33a60ecc57a792a40cd8335edfcfc1b90c8ab3cdd082773882fcf5bf707",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test-after.log",
+        "sha256": "c3e0b03ba438f6d36a5cea9e0e3d6b9e3bd45d64b5fa9b997f33cb832373d6f1",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test.log",
+        "sha256": "2e1d7daa487bec0fc2b92fe8f565c6926aab498b63c627e2650c175aa5875613",
+        "bytes": 432
+      },
+      {
+        "path": "pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "249021d6758b1fe52e0cc535ea936acb529495e1f142e80b1d22779d27dc742f",
+        "bytes": 2582
+      },
+      {
+        "path": "pty/bash-port-back-to-443.screen.log",
+        "sha256": "c8d557afa09ab59f40e472edf51a2cd205ca0cb6e9ad3664e3a9818507def742",
+        "bytes": 18801
+      },
+      {
+        "path": "pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "2a9c83f1fee36a79eac90dc876c1ad6eb56d133fae8abae5531b020453399e84",
+        "bytes": 2571
+      },
+      {
+        "path": "pty/bash-port-to-8443.screen.log",
+        "sha256": "9265d2e349aaa43869c28a67b77117991317a0cbd8eb3b460b4c614691b24474",
+        "bytes": 18749
+      },
+      {
+        "path": "pty/bash-service-status.pty.log.gz",
+        "sha256": "1560924ed6644dafcfa72d9162f20c794648b8a9e0de861aabefef6b83c85247",
+        "bytes": 1514
+      },
+      {
+        "path": "pty/bash-service-status.screen.log",
+        "sha256": "90bdaa67daf41397a968557daac71d597bc1da2e9559367552f7d167844174f3",
+        "bytes": 11907
+      },
+      {
+        "path": "pty/bash-xray-error-log.pty.log.gz",
+        "sha256": "86d04d3e776c4849aa4ff56882f45a72300a69f7606511380ddd0ad89fa83e79",
+        "bytes": 778
+      },
+      {
+        "path": "pty/bash-xray-error-log.screen.log",
+        "sha256": "9a1823baa7373f04aed7fadf35a645eec2f54cc8430a2017cdcd07c72cd712de",
+        "bytes": 4495
+      },
+      {
+        "path": "run.json",
+        "sha256": "5b1796e1962868aab997b7193ed723427ba2ed0ca1387be26725363849e80b37",
+        "bytes": 2606
+      },
+      {
+        "path": "run_fixture_inside.sh",
+        "sha256": "89a41db9a3d07832cad28d36bd66e638eb01dbceb89d91233e423ad21feb71d0",
+        "bytes": 12384
       }
     ],
-    "reuseAnalysis": {
-      "source": "evidence/business/terminal-round2-20261203/phase-bcd",
-      "impactAssessment": "Real Bash v3.3.6 menu and client probes from this Phase BCD run are reused for Bash add-user and 443→8443/failed-port-change evidence. The captured Go candidate was 3c6e0226; inspection of 3e45358f4..d036074b in internal/cli/xray.go found no change to xrayShare URI construction (only QR formatting/localized output changes), so these Bash task observations remain applicable. They do not cover Go behavior, Bash deletion negative probe, restored 443 client, or Bash post-restore client.",
-      "artifacts": [
-        {
-          "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round2-20261203/phase-bcd/logs/inside.log",
-          "sha256": "8739c19813c7c246c9ac9184873087838613d8e2e8a333b65b1638c073dd422d",
-          "bytes": 2886
-        },
-        {
-          "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-round2-20261203/phase-bcd/summary.json",
-          "sha256": "2f5bb353c4dffc05f90c7fdd2788dd167a86b1514dc42755d7b8bc2397b5b589",
-          "bytes": 339
-        }
-      ]
-    },
     "restoreAudit": {
       "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence",
       "artifacts": [
@@ -174,6 +424,22 @@
           "bytes": 328
         }
       ]
-    }
+    },
+    "rejectedEvidenceReuse": {
+      "reason": "Phase BCD was incorrectly considered for Bash data-plane reuse; audit of phase_bcd_inside.sh shows BIN=/opt/candidate/idleleo and the run summary records candidate SHA-256 3c6e0226..., so it exercised a Go candidate, not frozen Bash.",
+      "artifacts": [
+        {
+          "path": "evidence/business/terminal-round2-20261203/phase-bcd/phase_bcd_inside.sh",
+          "sha256": "168c2001c83de06569aa1839e1aaca259ae1b45ec8e3da85e770bde99feee536",
+          "bytes": 11231
+        },
+        {
+          "path": "evidence/business/terminal-round2-20261203/phase-bcd/summary.json",
+          "sha256": "2f5bb353c4dffc05f90c7fdd2788dd167a86b1514dc42755d7b8bc2397b5b589",
+          "bytes": 339
+        }
+      ]
+    },
+    "scopeLimit": "Bash port-change/restore data plane is proven only in the isolated fixture; this does not establish migration ownership transfer. D2-07 remains BLOCKED / not passed."
   }
 }

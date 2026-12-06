@@ -1,0 +1,10 @@
+{
+  "curlExit8443": 56,
+  "httpStatus8443": "000",
+  "responseBytes8443": 0,
+  "curlExit443Restored": 0,
+  "httpStatus443Restored": "301",
+  "responseBytes443Restored": 167,
+  "port8443ClientPass": false,
+  "restored443ClientPass": true
+}

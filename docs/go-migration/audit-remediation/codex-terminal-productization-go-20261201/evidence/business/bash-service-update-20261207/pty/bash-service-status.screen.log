@@ -20,10 +20,10 @@
 [1;32m│[0m [32m 3.[0m 查看信息                                            [1;32m │[0m
 [1;32m│[0m [32m 4.[0m Xray / TLS                                          [1;32m │[0m
 [1;32m│[0m [32m 5.[0m 更新向导                                            [1;32m │[0m
+4
 [1;32m│[0m [32m 6.[0m 其他选项                                            [1;32m │[0m
 [1;32m│[0m [32m 7.[0m 备份恢复                                            [1;32m │[0m
 [1;32m│[0m [32m 8.[0m 修改语言 / Language                                 [1;32m │[0m
-4
 [1;32m│[0m [32m 9.[0m Rill Xray AI 运维助手                               [1;32m │[0m
 [1;32m│[0m                                                         [1;32m │[0m
 [1;32m│[0m [32m 0.[0m 退出                                                [1;32m │[0m
@@ -47,20 +47,20 @@
 [1;32m╰──────────────────────────────────────────────────────────╯[0m
 请输入选项: 4
 [0;1;32m●[0m xray.service - Xray Service
-     Loaded: loaded (]8;;file://d8656f3e37d0/etc/systemd/system/xray.service/etc/systemd/system/xray.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
-     Active: [0;1;32mactive (running)[0m since Sun 2026-12-06 20:49:21 UTC; 2s ago
-   Main PID: 187 (xray)
+     Loaded: loaded (]8;;file://2097f320cac1/etc/systemd/system/xray.service/etc/systemd/system/xray.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Sun 2026-12-06 21:14:26 UTC; 2s ago
+   Main PID: 189 (xray)
       Tasks: 11 (limit: 885)
-     Memory: 10.4M (peak: 10.4M)
-        CPU: 96ms
-     CGroup: /system.slice/docker-d8656f3e37d0ce4e9c594aa065bef4a7b492d040c40a6278746a5b4346208ed8.scope/system.slice/xray.service
-             └─[0;38;5;245m187 /usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json[0m
+     Memory: 10.4M (peak: 11.0M)
+        CPU: 109ms
+     CGroup: /system.slice/docker-2097f320cac10f98acd0d099cb6e25b2531d9531dc2aae560ba0032b8df1bb9a.scope/system.slice/xray.service
+             └─[0;38;5;245m189 /usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json[0m
 
-Dec 06 20:49:21 d8656f3e37d0 systemd[1]: Started xray.service - Xray Service.
-Dec 06 20:49:21 d8656f3e37d0 xray[187]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
-Dec 06 20:49:21 d8656f3e37d0 xray[187]: A unified platform for anti-censorship.
-Dec 06 20:49:21 d8656f3e37d0 xray[187]: 2026/12/06 20:49:21.636721 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
-Dec 06 20:49:21 d8656f3e37d0 xray[187]: 2026/12/06 20:49:21.637647 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
+Dec 06 21:14:26 2097f320cac1 systemd[1]: Started xray.service - Xray Service.
+Dec 06 21:14:26 2097f320cac1 xray[189]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+Dec 06 21:14:26 2097f320cac1 xray[189]: A unified platform for anti-censorship.
+Dec 06 21:14:26 2097f320cac1 xray[189]: 2026/12/06 21:14:26.386437 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+Dec 06 21:14:26 2097f320cac1 xray[189]: 2026/12/06 21:14:26.387489 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
 
 回到菜单 [Enter] 0
 [H[2J[3J[1;32m╭─ [0m服务相关 [1;32m───────────────────────────────────────────────╮[0m
