@@ -170,3 +170,11 @@
 - PTY：`evidence/pty/closeout02-20261130/` 9 段 transcript + PNG；覆盖首页分层、证书 due、relay 未验证、legacy、未安装、ASCII 40×24。
 - 未闭合：U 数据面、端口前置拓扑、GeoData 刷新、备份验证/恢复、六语全矩阵、独立视觉签收；整体 NO_GO。
 - 未推送；工作树 26 个历史未跟踪证据目录保留。
+
+## 2026-12-07 当前候选独立视觉 QA 记录（d036074b）
+
+- 主 Agent 将正式 5 张“局部分层背景”参考图、`SCREEN_SPEC.md`、`screens.json`、最新候选视觉映射和 18 屏 PTY 证据同步给独立只读 QA `full18_review`；另由独立只读 QA `result_shortcut_visual_qa` 复核结果快捷键页。
+- QA 按 18 个契约 ID 逐一核对真实运行截图与语义：16 PASS、`home-relay` 以 c07430190 证据做影响分析复用（未冒称本候选实拍）、`language` PARTIAL（真实 RTL/bidi 终端布局未证明）。
+- QA 指出并复核修正了输入页/预提交确认页/提交结果页/用户取消页的截图语义映射；修正帧来自候选 `d036074b` 的真实 Docker/Xray PTY，取消前后配置摘要相同。结果页仍准确标明客户端未验证；真实失败页保留“回滚请求未验证”的保守状态。
+- QA 认为分层状态区、操作区、快捷键区层级清晰，窄终端单列合理；确认截图中的语言 glyph 回放不构成 native bidi 验证。该记录是独立证据审查，不是负责人最终视觉签收，也不代表 Goal 通过。
+- 详细逐屏结论见 `codex-terminal-productization-go-20261201/visual-review-d036074-20261207.md`；结果页复核见 `result-shortcuts-recheck-20261207.md`。

@@ -1,0 +1,24 @@
+Certificates / Certificate renewal
+
+  No managed certificate was found; renewal has nothing to replace.
+  Runs the configured renewal job. Inside the window it contacts the
+  certificate authority, replaces the pair and reloads managed services.
+  Run the configured certificate renewal job? If renewal is due, it may
+  contact the certificate authority and reload managed services.
+  Default is cancel. Choose 1 to continue.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Continue
+0  Cancel (default)
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+

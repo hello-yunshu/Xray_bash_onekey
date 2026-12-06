@@ -1,0 +1,24 @@
+Add a user…
+
+  Change committed
+  Transaction state: COMMITTED
+  Target: visual-user
+  ✓ Configuration committed.
+  ! Client connection was not verified.
+  Next: return and verify the change from the target task.
+
+  0  Return to Users   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

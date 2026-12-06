@@ -161,3 +161,41 @@ UI 不可触发，或差异需负责人裁定，已留下实际产物但不算�
 | K6 | 精确提交构建哈希 | OPEN | `.223` 当前 SSH 鉴权拒绝连接，本机无 Go；上一 `c07430190` Ubuntu 构建证据可按影响复用，但未声称得到 `4aa4539455` 新二进制 SHA。需在 Ubuntu 恢复后重建并补入候选清单。 |
 | K7 | 完整 Goal | OPEN / BLOCKED | 负责人视觉签收、最新候选完整 18 屏审阅、在线增量翻译凭据、Windows/移动终端实测仍未完成；RTL 无 bidi 终端的布局限制仍注明。 |
 | K8 | 证据脚本隐私与安全回归 | PASS（修复后 CI 通过） | `e71704c37` 的 evidence hygiene 检出 capture harness 固定主机路径（47666282696）；`47df33f1c` 检出 sanitizer 协议字面量；`f101dc1a8` 检出报告中的转义示例（47667537209，78/1）。路径改为参数、协议/ESC 模式动态构造、报告去除字面示例，脱敏合成夹具 PASS、索引重算；`731393c62` 的 Test Install、Privacy Guard、其余五条 PR workflow 与 push Privacy Guard 全部 PASS。门禁规则未更改。 |
+
+## L. 2026-12-07 最新候选重建与端口结果快捷键复验
+
+本节更新 `.223` 可达性及候选资格状态。产品提交 `d036074b1c8bb1cbc500ef106c32b3848cf7a140` 在独立干净 worktree 上构建，`idleleo` SHA-256 `d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7`；恢复工具 SHA-256 `60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739`。Go 全量测试、vet、CLI/Deploy race、六语 catalog check 和 44 项翻译工具测试均通过，原始日志列于 `evidence/business/terminal-result-shortcuts-20261207/evidence-index.json`。
+
+| # | 验收项 | 判定 | 证据 / 限制 |
+| --- | --- | --- | --- |
+| L1 | 当前分支精确产品提交干净检出与构建 | PASS | Ubuntu `.223` 的 detached worktree 精确提交 `d036074b`；Go 1.27.4 固定镜像；`build-candidate.sha256` 与 `candidate.txt`。 |
+| L2 | Go、race、i18n 回归 | PASS | 同证据目录 `go-test.log`、`go-vet.log`、`go-race.log`、`i18n-catalog-check.log`、`i18n-python-tests.log`；44 项离线工具测试，catalog 645 条。 |
+| L3 | 真实结果页 `?` 上下文帮助及返回 | PASS | PTY 与 PNG 显示 `Help / Change public entry port`，只给端口结果对应的数据面下一步；`0` 返回原 partial 结果。 |
+| L4 | 真实结果页 `L` 六语选择及本页重绘 | PASS | PTY 显示英文语言选择器；选中文后真实结果页以中文完整重绘。 |
+| L5 | 快捷键导航没有改动代理配置 | PASS | `navigation-zero-write.txt` 保存 Xray/Nginx 配置 SHA-256；导航前后逐项一致。显式 `--lang en` 令语言选择仅作用于会话。 |
+| L6 | 真实容器服务/TLS | PASS（有限范围） | Xray、Nginx active；8443 SNI/主机名验证 `Verify return code: 0 (ok)`。客户端连接特意仍标记未验证，本项不代表完整代理转发验收。 |
+| L7 | 最新候选完整 18 屏视觉矩阵与独立 QA | OPEN | 本次只补结果、帮助及语言重绘这组受影响屏；既有其他屏按各自产品源码提交做影响分析复用。需完成针对最新候选的逐屏独立复核和负责人视觉签收后才关闭。 |
+| L8 | Actions 在线增量翻译链路 | BLOCKED | 缺组织侧翻译服务凭据/地址；离线六语目录通过不等价于在线 Actions 实测。 |
+| L9 | Windows/移动终端真实体验 | OPEN/BLOCKED | 当前没有这些环境的真实终端，不能以 PTY/Linux 结果替代。 |
+| L10 | 整体 Goal 与负责人签收 | OPEN | 仍需最新 18 屏独立视觉审查及负责人签收；本节不代签，不宣称 Goal 完成。 |
+
+较早 round4 记录中的 `?`/`L` Invalid-choice 结果绑定的是旧冻结候选；它们不适用于 `d036074b`。本次真实 PTY 已验证当前二进制接受两键，故旧 OPEN 只对旧候选成立，已由 L3/L4 关闭当前候选风险。详细边界见 [`result-shortcuts-recheck-20261207.md`](result-shortcuts-recheck-20261207.md)。
+
+## M. 2026-12-07 精确候选 18 屏实机复验与语义修正
+
+本节更新 L7-L10 和历史矩阵中误标帧的适用范围，不修改历史运行原始结论。产品提交仍是干净 Ubuntu detached worktree 构建的 `d036074b1c8bb1cbc500ef106c32b3848cf7a140`；候选哈希与 L 节一致。证据、37 个阶段帧、4 个语义补帧、测试日志和两层哈希索引见 [最新 Phase H 证据](evidence/business/terminal-final-matrix-d036074-20261207/evidence-index.json)。
+
+| # | 验收项 | 判定 | 证据 / 限制 |
+| --- | --- | --- | --- |
+| M1 | 最新候选真实 Phase H / Xray 客户端 | PASS | 48/0，37 个 PTY 帧；Xray 客户端三次均 HTTP 301、167 字节；背景像素 37/37。运行证据在 `terminal-final-matrix-d036074-20261207/`。 |
+| M2 | 18 个契约屏逐项视觉对应与独立只读 QA | PASS（局部适配见 M3） | 17 屏 d036 直接实拍；`home-relay` 因 c074→d036 仅 `internal/i18n/catalog.json` sourceHash 变化、无 UI 运行差异而按影响分析复用 c074 真画面。独立 QA 对照五张正式参考图，逐项表见 [`visual-review-d036074-20261207.md`](visual-review-d036074-20261207.md)。 |
+| M3 | 六语语言页字形和 Persian RTL | PARTIAL | 六语原始内容正确；新版字体回放能显示简中、韩文和波斯文字符。回放的字体/reshaping 不是源终端真实 bidi 行为，原生 RTL 版面仍未签收。 |
+| M4 | add-user 输入/确认/提交结果与契约取消帧 | PASS | 新鲜 PTY 单独收取四张正确状态；之前误标的 frame 改名为 supplemental；取消前后 Xray 配置 SHA-256 一致。 |
+| M5 | 运行时端口失败与回滚证据 | PASS（UI保守提示） | 新候选真实占用端口触发事务失败，结果画面显示“Rollback requested but not verified”；随后真实配置仍 443、旧 Xray 客户端仍 HTTP 301。页面未冒称内部已验证回滚。 |
+| M6 | 最新候选端口结果页 `?`/`L` | PASS | L3/L4 的真实 PTY 检查仍有效：上下文帮助、语言重绘和配置零变化。 |
+| M7 | 证据索引、脱敏及 SHA-256 | PASS | 主索引 190/190、corrected 子索引 32/32；凭据模式文本扫描 clean。语言 PNG 重绘与错误帧改名后重建索引。 |
+| M8 | Actions 在线增量翻译 | BLOCKED（保护上下文） | 重新核对 GitHub：`AI_API_KEY` secret 名称存在，但当前开发分支 `protected=false`；生成 job 要求受保护 ref 的 workflow_dispatch。无 LibreTranslate URL/key 或 provider-chain repo variable。未修改保护策略、未在不受保护代码下提供凭据/调用服务；在线翻译证据仍缺。 |
+| M9 | Windows/移动终端与原生 bidi 终端 | OPEN/PARTIAL | 没有相应真实终端环境；Linux PTY/多脚本字体重建不能替代。 |
+| M10 | 负责人最终视觉签收与整体 Goal | OPEN | 独立 QA 的 18 屏视觉映射完成，但 `home-relay` 明确为影响复用且语言页原生 bidi 为 PARTIAL；负责人最终签收仍需本人完成。 |
+
+**语义映射更正：**Phase H 的原 `add-user-80x24` 实为预提交确认页，`add-user-confirm-80x24` 实为已提交结果页；原 `result-cancel-*` 是维护页的卸载取消。三组原证据仍保留并改名为 `supplemental-*`。当前契约 `add-user` 与 `result-cancel` 已各有真实正确画面，不能用旧文件名前缀代替语义核对。
