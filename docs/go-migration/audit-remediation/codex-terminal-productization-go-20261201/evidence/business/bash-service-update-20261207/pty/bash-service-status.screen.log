@@ -1,6 +1,6 @@
 [H[2J[3J[1;32m╭─ [0mXray 管理脚本 [31m[3.3.6][0m  [1;32m─────────────────────────────────╮[0m
 [1;32m│[0m                                                         [1;32m │[0m
-[1;32m│[0m 当前模式: 未安装  ·  当前语言: zh_CN                    [1;32m │[0m
+[1;32m│[0m 当前模式: Reality  ·  当前语言: zh_CN                   [1;32m │[0m
 [1;32m│[0m                                                         [1;32m │[0m
 [1;32m├─ [0m版本检测 [1;32m───────────────────────────────────────────────┤[0m
 [1;32m│[0m 脚本:   ·  Xray:   ·  Nginx:                            [1;32m │[0m
@@ -23,9 +23,9 @@
 [1;32m│[0m [32m 6.[0m 其他选项                                            [1;32m │[0m
 [1;32m│[0m [32m 7.[0m 备份恢复                                            [1;32m │[0m
 [1;32m│[0m [32m 8.[0m 修改语言 / Language                                 [1;32m │[0m
+4
 [1;32m│[0m [32m 9.[0m Rill Xray AI 运维助手                               [1;32m │[0m
 [1;32m│[0m                                                         [1;32m │[0m
-4
 [1;32m│[0m [32m 0.[0m 退出                                                [1;32m │[0m
 [1;32m╰──────────────────────────────────────────────────────────╯[0m
 请输入选项: [H[2J[3J[1;32m╭─ [0mXray / TLS [1;32m─────────────────────────────────────────────╮[0m
@@ -47,20 +47,20 @@
 [1;32m╰──────────────────────────────────────────────────────────╯[0m
 请输入选项: 4
 [0;1;32m●[0m xray.service - Xray Service
-     Loaded: loaded (]8;;file://b6b9e6fd976b/etc/systemd/system/xray.service/etc/systemd/system/xray.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
-     Active: [0;1;32mactive (running)[0m since Sun 2026-12-06 20:37:19 UTC; 2min 40s ago
-   Main PID: 186 (xray)
+     Loaded: loaded (]8;;file://d8656f3e37d0/etc/systemd/system/xray.service/etc/systemd/system/xray.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Sun 2026-12-06 20:49:21 UTC; 2s ago
+   Main PID: 187 (xray)
       Tasks: 11 (limit: 885)
-     Memory: 9.0M (peak: 11.1M)
-        CPU: 172ms
-     CGroup: /system.slice/docker-b6b9e6fd976b3d3b9d0cc7381c6cc8b0bf3966bb706bffb5a73023099133133d.scope/system.slice/xray.service
-             └─[0;38;5;245m186 /usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json[0m
+     Memory: 10.4M (peak: 10.4M)
+        CPU: 96ms
+     CGroup: /system.slice/docker-d8656f3e37d0ce4e9c594aa065bef4a7b492d040c40a6278746a5b4346208ed8.scope/system.slice/xray.service
+             └─[0;38;5;245m187 /usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json[0m
 
-Dec 06 20:37:19 b6b9e6fd976b systemd[1]: Started xray.service - Xray Service.
-Dec 06 20:37:20 b6b9e6fd976b xray[186]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
-Dec 06 20:37:20 b6b9e6fd976b xray[186]: A unified platform for anti-censorship.
-Dec 06 20:37:20 b6b9e6fd976b xray[186]: 2026/12/06 20:37:20.020103 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
-Dec 06 20:37:20 b6b9e6fd976b xray[186]: 2026/12/06 20:37:20.020183 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
+Dec 06 20:49:21 d8656f3e37d0 systemd[1]: Started xray.service - Xray Service.
+Dec 06 20:49:21 d8656f3e37d0 xray[187]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+Dec 06 20:49:21 d8656f3e37d0 xray[187]: A unified platform for anti-censorship.
+Dec 06 20:49:21 d8656f3e37d0 xray[187]: 2026/12/06 20:49:21.636721 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+Dec 06 20:49:21 d8656f3e37d0 xray[187]: 2026/12/06 20:49:21.637647 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
 
 回到菜单 [Enter] 0
 [H[2J[3J[1;32m╭─ [0m服务相关 [1;32m───────────────────────────────────────────────╮[0m
@@ -83,7 +83,7 @@ Dec 06 20:37:20 b6b9e6fd976b xray[186]: 2026/12/06 20:37:20.020183 [Warning] inf
 请输入选项: 0
 [H[2J[3J[1;32m╭─ [0mXray 管理脚本 [31m[3.3.6][0m  [1;32m─────────────────────────────────╮[0m
 [1;32m│[0m                                                         [1;32m │[0m
-[1;32m│[0m 当前模式: 未安装  ·  当前语言: zh_CN                    [1;32m │[0m
+[1;32m│[0m 当前模式: Reality  ·  当前语言: zh_CN                   [1;32m │[0m
 [1;32m│[0m                                                         [1;32m │[0m
 [1;32m├─ [0m版本检测 [1;32m───────────────────────────────────────────────┤[0m
 [1;32m│[0m 脚本:   ·  Xray:   ·  Nginx:                            [1;32m │[0m

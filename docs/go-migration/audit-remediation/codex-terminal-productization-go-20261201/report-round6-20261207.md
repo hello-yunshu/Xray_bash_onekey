@@ -14,6 +14,6 @@
 
 ## 整体验收未关闭项
 
-第六轮后续使用全新隔离容器补做了 Bash 服务与日志实际动作：D2-11 现为 PASS（真实 Bash 服务子菜单显示 Xray active 状态，并读取到 Xray 实际启动事件）；同一 PTY 的 Bash 首页却显示“当前模式: 未安装”，已作为状态提示不一致另行记录。同一夹具的客户端外连探测失败（HTTP 000；客户端报告 REALITY 收到真实证书），明确作为失败证据记录，不挪用为业务通过。对 D2-13 仅调用生产 `read_version` 元数据读取：返回 0、跟踪文件哈希未变、无更新应用，但上游 Xray 在线元数据版本 `26.10.31` 低于运行版本 `26.11.9`；没有验证 Bash 更新菜单/更新动作，因此只记 PARTIAL / 未通过。D2-04/05/06/08 仍缺客户端数据面，D2-05 缺删除凭据负向探测；D2-07 仍缺 Bash 遗留文件/cron 到 Go 的安全事务性交接；D2-13、D2-14 仍开放。六语 Actions 在线翻译、原生 bidi 终端、Windows/移动终端的环境/资格项也未关闭。完整证据见[追加实测目录](evidence/business/bash-service-update-20261207/README.md)。总体仍是 **NO_GO / OPEN**。
+第六轮后续使用全新隔离容器补做了 Bash 服务与日志实际动作：D2-11 现为 PASS（真实 Bash 服务子菜单显示 Xray active 状态，并读取到 Xray 实际启动事件）；操作后真实 Xray Reality 客户端经本地 SOCKS 返回 HTTP 301 / 167 字节。第一次复跑夹具把 `transport_mode` 写成 `Reality`，导致首页提示和客户端探测不可信；按冻结 Bash 约定修正为 `None` 后重新运行，首页显示 Reality，后续证据仅引用修正后的完整运行。对 D2-13 仅调用生产 `read_version` 元数据读取：返回 0、跟踪文件哈希未变、无更新应用，但上游 Xray 在线元数据版本 `26.10.31` 低于运行版本 `26.11.9`；没有验证 Bash 更新菜单/更新动作，因此只记 PARTIAL / 未通过。D2-04/05/06/08 仍缺客户端数据面，D2-05 缺删除凭据负向探测；D2-07 仍缺 Bash 遗留文件/cron 到 Go 的安全事务性交接；D2-13、D2-14 仍开放。六语 Actions 在线翻译、原生 bidi 终端、Windows/移动终端的环境/资格项也未关闭。完整证据见[追加实测目录](evidence/business/bash-service-update-20261207/README.md)。总体仍是 **NO_GO / OPEN**。
 
 所有权交接不能通过删除 Guard、伪造 `Provenance=native` 或只同步 `install.port` 完成。需要覆盖旧自动更新与证书任务、cron/锁、metadata 原子切换、失败/崩溃恢复，再用全新隔离 Docker 进行实测。

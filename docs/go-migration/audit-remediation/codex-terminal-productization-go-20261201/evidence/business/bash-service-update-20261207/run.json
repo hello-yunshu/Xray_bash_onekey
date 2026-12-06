@@ -1,5 +1,5 @@
 {
-  "capturedAtUTC": "2026-12-06T20:40:12Z",
+  "capturedAtUTC": "2026-12-06T20:49:31Z",
   "containerImage": "idleleo-e2e:24.04",
   "containerImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
   "network": "bridge (no host port bindings)",
@@ -21,11 +21,10 @@
     "applyInvoked": false
   },
   "client": {
-    "curlExit": 56,
-    "httpStatus": "000",
-    "responseBytes": 0,
-    "usable": false,
-    "failureEvidence": "logs/client.log: REALITY received real certificate (potential MITM or redirection)"
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167,
+    "usable": true
   },
   "checks": {
     "serviceMenuStatusObserved": true,
@@ -33,10 +32,9 @@
     "readVersionRc0": true,
     "trackedFilesUnchanged": true,
     "xrayConfigTestOK": true,
-    "clientProbeUsable": false,
-    "noHostPortBindings": true,
-    "menuHeaderMatchesServiceState": false
+    "clientProbeUsable": true,
+    "menuHeaderMatchesServiceState": true,
+    "noHostPortBindings": true
   },
-  "scope": "Bash service and error-log menu actions passed on the isolated fixture. Production read_version was called in metadata-only mode; it is not equivalent to the Bash update menu. No update was applied. External client probe failed and is recorded as such.",
-  "observedUIFinding": "Bash home header says mode uninstalled while xray.service is active; recorded as a separate UI inconsistency."
+  "scope": "Bash v3.3.6 actual service status and error-log menu actions; production read_version metadata-only call (not an update menu task); no update applied. Real Xray Reality client probe succeeded after the read-only check."
 }

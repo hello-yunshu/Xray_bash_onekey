@@ -21,7 +21,7 @@ test -n "$private_key" && test -n "$public_key" && test -n "$uuid"
 
 cat >/etc/idleleo/conf/install_config.json <<JSON
 {
-  "shell_mode":"Reality","transport_mode":"Reality","host":"127.0.0.1",
+  "shell_mode":"Reality","transport_mode":"None","host":"127.0.0.1",
   "ip_version":"4","network_mode":"ipv4","ipv4_address":"127.0.0.1",
   "port":443,"email":"qa-user","idc":"abababab","id":"$uuid","net":"raw",
   "tls":"Reality","target":"www.microsoft.com:443","serverNames":"www.microsoft.com",

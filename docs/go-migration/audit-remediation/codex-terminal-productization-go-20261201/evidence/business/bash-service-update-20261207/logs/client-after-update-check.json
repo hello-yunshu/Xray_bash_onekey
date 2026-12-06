@@ -1,5 +1,5 @@
 {
-  "curlExit": 56,
-  "httpStatus": "000",
-  "responseBytes": 0
+  "curlExit": 0,
+  "httpStatus": "301",
+  "responseBytes": 167
 }

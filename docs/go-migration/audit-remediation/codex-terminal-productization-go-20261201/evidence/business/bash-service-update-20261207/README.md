@@ -2,16 +2,19 @@
 
 ## 结论与边界
 
-- **D2-11 服务状态与日志菜单：PASS（本夹具范围）**。Ubuntu `.223` 上用 `idleleo-e2e:24.04` 隔离容器、冻结 Bash 3.3.6 和真实 Xray 26.11.9，PTY 实际进入 `4 → 1 → 4 → 0 → 0` 查看服务，再进入 `3 → 3` 查看错误日志。实际输出包含 `xray.service`、`Active: active (running)` 和真实事件 `Xray 26.11.9 started`。
-- **界面状态提示有一处不一致**：PTY 首页显示“当前模式: 未安装”，但服务子页和 systemd 实际状态均显示 Xray 正在运行。这个夹具不会将首页的模式提示视为正确状态；该差异保留为后续产品核查项。
-- **D2-13 Bash 更新检查/应用同任务：仍未通过**。只调用生产 `read_version` 元数据读取函数（`_TEST_MODE=1`），不进入菜单、不下载/替换、不应用更新。返回码 0、跟踪文件 SHA-256 前后无差异、服务 active、Xray 配置测试通过；但上游 Xray 在线版本 `26.10.31` 低于夹具当前 `26.11.9`，这是发现项。由于没有安全地跑完整菜单任务，也没有验证可用的更新渠道，状态只能是 PARTIAL。
-- **客户端外连探测失败，不得算通过**：真实 Xray 客户端连接到本机 Reality 服务并尝试出站，curl 返回 56 / HTTP 000 / 0 字节；客户端日志记录 `REALITY: received real certificate (potential MITM or redirection)`。环境原因尚不能唯一归因，因此只记失败与线索，不宣称已验证外网可用。该结果不影响本条的只读服务/日志菜单观察。
-- Reality/raw 配置不部署 TLS 证书；Nginx 不在该夹具中安装，故本证据不涉及 D2-14。无宿主机端口映射；容器已销毁。
+- **D2-11 服务状态与日志菜单：PASS（本夹具范围）**。Ubuntu `.223` 上使用 `idleleo-e2e:24.04` 隔离容器、冻结 Bash 3.3.6 和真实 Xray 26.11.9，PTY 实际进入 `4 → 1 → 4 → 0 → 0` 查看服务，再进入 `3 → 3` 查看错误日志。菜单首页显示 `Reality`，服务页显示 `xray.service` 与 `Active: active (running)`，错误日志页显示真实事件 `Xray 26.11.9 started`。
+- **操作后的真实客户端回归通过**：使用真实 Xray 26.11.9 Reality 客户端经本地 SOCKS 访问外部 HTTP 目标，得到 HTTP 301 / 167 字节，证明只读元数据检查后 Reality 服务仍可用。证据见 `logs/client-after-update-check.json` 和 `logs/client.log`。
+- **D2-13 Bash 更新检查/应用同任务：仍未通过**。只调用生产 `read_version` 元数据读取函数（`_TEST_MODE=1`），不进入更新菜单、不下载/替换、不应用更新。返回码 0、跟踪文件 SHA-256 前后无差异、服务 active、Xray 配置测试 `Configuration OK`；但上游 Xray 在线版本 `26.10.31` 低于夹具当前 `26.11.9`，这是发现项。没有实测更新菜单/更新渠道/应用，因此只能记 PARTIAL。
+- Reality/raw 配置没有 TLS 证书；Nginx 不在此夹具中安装，本证据不涉及 D2-14。无宿主机端口映射；容器已销毁。
+
+## 夹具修正记录
+
+第一次夹具配置将标准 Reality 的 `transport_mode` 错写成 `Reality`（冻结 Bash 约定应为 `None`），造成首页错误显示“未安装”，且一次客户端试探未建立有效连接。修正该测试夹具字段后重新执行；本目录的 PTY、客户端、Xray 与元数据记录均来自修正后的完整复跑。错误夹具的结果不计作产品缺陷或通过。
 
 ## 核验对象
 
 - 镜像 ID：`sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a`（见 `container-image.txt`）。
 - Bash 安装源码 SHA-256：`a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c`。
 - Xray 26.11.9 二进制 SHA-256：`e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`。
-- `run.json` 汇总观察值；`logs/` 保存版本读取、文件哈希、服务状态、Xray 配置测试及失败客户端探测原始记录；`pty/*.screen.log` 为可读终端画面，`pty/*.pty.log.gz` 为原始 PTY 字节流压缩件。
-- 测试器在首次运行中暴露了证据目录初始化和无响应客户端文件处理问题；脚本已修正后重新完整执行。仅引用第二次完整运行的 PTY 与日志；首轮残缺产物未用于 PASS 判定。
+- `run.json` 汇总观察值；`logs/` 保存版本读取、文件哈希、服务状态、Xray 配置测试及客户端原始运行记录；`pty/*.screen.log` 为可读终端画面，`pty/*.pty.log.gz` 为原始 PTY 字节流压缩件。
+- `run_fixture_inside.sh` 为复验脚本，操作仅限隔离容器，不会写入 Docker 主机服务或生产环境。
