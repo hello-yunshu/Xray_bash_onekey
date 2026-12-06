@@ -1,0 +1,12 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+CAPTURED backup-create bytes=9188
+CAPTURED service-stop bytes=10841
+Traceback (most recent call last):
+  File "/final-e2e/interactive_capture.py", line 66, in <module>
+    if __name__=='__main__':mainfn()
+                            ^^^^^^^^
+  File "/final-e2e/interactive_capture.py", line 46, in mainfn
+    wait(marker,60)
+  File "/final-e2e/interactive_capture.py", line 40, in wait
+    raise TimeoutError('PTY marker not observed: '+repr(marker))
+TimeoutError: PTY marker not observed: b'\xe5\xb7\xb2\xe6\x81\xa2\xe5\xa4\x8d\xe5\x8e\x9f\xe9\x85\x8d\xe7\xbd\xae'

@@ -1,10 +1,10 @@
 # 最新状态指针（2026-12-07）
 
-最新状态见[第七轮增量报告](report-round7-20261207.md)、[第七轮完整验收账本](acceptance-ledger-round7-20261207.md)、[第七轮证据索引](evidence-index-round7-20261207.json)。Go 端口被 Bash 所有权 Guard 拒绝时的误导性重试指引已修正并由真实 Docker PTY 复验；所有权交接及其他 D2 与外部六语/终端环境缺口仍未关闭，整体验收保持 NO_GO/OPEN。本文以下各轮状态保留为历史记录。
+最新状态见[第八轮增量报告](report-round8-20261207.md)、[第八轮完整验收账本](acceptance-ledger-round8-20261207.md)、[第八轮证据索引](evidence-index-round8-20261207.json)。本轮补充证明冻结 Bash 在菜单停服后可完成备份恢复、服务重启和真实客户端探测；此前活动服务恢复 `Text file busy` 仍未修复，D2-08 与整体 Goal 保持 PARTIAL / NO_GO。本文以下各轮状态保留为历史记录。
 
 # Xray Go 终端产品化收尾审计报告
 
-> **当前状态更新于 2026-12-07：** 本文以下内容是 2026-12-02 候选的历史审计，不再代表最新界面或整体状态。当前候选是 d036074，18 屏为 17 PASS / 1 PARTIAL，负责人已签收视觉；Bash/Go 同任务对照仍部分开放，因此整体仍为 **NO_GO**。请以[第七轮验收账本](acceptance-ledger-round7-20261207.md)、[第七轮报告](report-round7-20261207.md)及[本轮真实任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)为准。
+> **当前状态更新于 2026-12-07：** 本文以下内容是 2026-12-02 候选的历史审计，不再代表最新界面或整体状态。当前候选是 d036074，18 屏为 17 PASS / 1 PARTIAL，负责人已签收视觉；Bash/Go 同任务对照仍部分开放，因此整体仍为 **NO_GO**。请以[第八轮验收账本](acceptance-ledger-round8-20261207.md)、[第八轮报告](report-round8-20261207.md)及[本轮真实任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)为准。
 
 日期：2026-12-02  
 分支：`work/go-hardening-parity-20261119`  

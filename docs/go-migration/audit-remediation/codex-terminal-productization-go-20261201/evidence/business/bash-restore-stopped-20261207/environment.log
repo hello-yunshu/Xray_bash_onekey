@@ -1,0 +1,10 @@
+host=Ubuntu 24.04 Docker host 192.168.3.223
+container=idleleo-bash-restore-stopped-r6 (disposable; removed)
+image=idleleo-e2e:24.04
+systemd=running
+bash_commit=0fa7052e51b9bd7e6ffb46bc86befb006034da3c
+bash_install_sha256=a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c
+xray_version=26.11.9
+xray_sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368f6f662f9f6a66d
+result=runner_exit_0; config_sha_equal; xray_sha_equal; xray_config_test_ok; client_http_301_167_bytes
+cleanup=all temporary containers and /tmp directories removed
