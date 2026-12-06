@@ -3152,6 +3152,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "052d26fac34f961081c9c282c5160fc564fa9304f10231cddbd1b57b2fe75100"
     },
+    "menu.update.check.assetUnverified": {
+      "source": "The update package could not be verified. Check the configured channel and try again.",
+      "context": "Maintenance menu: read-only update check failure reason and next step",
+      "translations": {
+        "en": "The update package could not be verified. Check the configured channel and try again.",
+        "zh": "无法验证更新包。请检查已配置的更新通道，然后重试。",
+        "fr": "Impossible de vérifier le paquet de mise à jour. Vérifiez le canal configuré et réessayez.",
+        "fa": "بستهٔ به‌روزرسانی تأیید نشد. کانال پیکربندی‌شده را بررسی و دوباره تلاش کنید.",
+        "ru": "Не удалось проверить пакет обновления. Проверьте настроенный канал и повторите попытку.",
+        "ko": "업데이트 패키지를 검증할 수 없습니다. 구성된 채널을 확인한 뒤 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "389a52c174ced610c912db0637edc37cfc97dcf5e93ed657ccc13467fd06aac9"
+    },
     "menu.update.check.available": {
       "source": "A verified update is available.",
       "context": "Localized human result for update check state available",
@@ -3166,6 +3180,34 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "c9a19a2e52fe846c29ac0e13e0c45e3e6f6233e7b543fa04d10e87338926dd4c"
     },
+    "menu.update.check.manifestUnverified": {
+      "source": "The update manifest could not be verified. Check the configured channel and try again.",
+      "context": "Maintenance menu: read-only update check failure reason and next step",
+      "translations": {
+        "en": "The update manifest could not be verified. Check the configured channel and try again.",
+        "zh": "无法验证更新清单。请检查已配置的更新通道，然后重试。",
+        "fr": "Impossible de vérifier le manifeste de mise à jour. Vérifiez le canal configuré et réessayez.",
+        "fa": "فهرست انتشار تأیید نشد. کانال پیکربندی‌شده را بررسی و دوباره تلاش کنید.",
+        "ru": "Не удалось проверить манифест обновления. Проверьте настроенный канал и повторите попытку.",
+        "ko": "업데이트 매니페스트를 검증할 수 없습니다. 구성된 채널을 확인한 뒤 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "028450e7e6fea0ae00bbabcf7e4e8dfefa26506edc925c1920e5437ae90577d4"
+    },
+    "menu.update.check.noCompatibleAsset": {
+      "source": "The release has no package for this system. Check whether the channel publishes a compatible build.",
+      "context": "Maintenance menu: read-only update check failure reason and next step",
+      "translations": {
+        "en": "The release has no package for this system. Check whether the channel publishes a compatible build.",
+        "zh": "此发行版本没有适用于本机的更新包。请确认更新通道是否提供兼容的构建。",
+        "fr": "Cette version ne comporte aucun paquet pour ce système. Vérifiez si le canal publie une version compatible.",
+        "fa": "این نسخه بسته‌ای برای این سامانه ندارد. بررسی کنید که کانال یک ساخت سازگار منتشر کرده باشد.",
+        "ru": "В выпуске нет пакета для этой системы. Проверьте, публикует ли канал совместимую сборку.",
+        "ko": "이 릴리스에는 현재 시스템용 패키지가 없습니다. 채널에서 호환 빌드를 제공하는지 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d22a0f870993481843a5f88b143fb97a4248ba1269a268a302472e9421ba6725"
+    },
     "menu.update.check.noVersion": {
       "source": "No current Go release version is recorded.",
       "context": "Localized human result when check has no installed version",
@@ -3179,6 +3221,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "75a4f5e52c76859987dd611284bed518f4e13aa6c6b019eacafd72cfea7fe6b4"
+    },
+    "menu.update.check.refusedDowngrade": {
+      "source": "Downgrade refused. Use a channel that offers the installed version or a newer one.",
+      "context": "Maintenance menu: read-only update check failure reason and next step",
+      "translations": {
+        "en": "Downgrade refused. Use a channel that offers the installed version or a newer one.",
+        "zh": "已拒绝降级。请使用提供当前已安装版本或更高版本的更新通道。",
+        "fr": "Retour à une version antérieure refusé. Utilisez un canal proposant la version installée ou une version plus récente.",
+        "fa": "نصب نسخهٔ قدیمی‌تر رد شد. از کانالی استفاده کنید که نسخهٔ نصب‌شده یا نسخه‌ای جدیدتر را ارائه می‌دهد.",
+        "ru": "Понижение версии отклонено. Используйте канал с установленной или более новой версией.",
+        "ko": "다운그레이드가 거부되었습니다. 설치된 버전 이상을 제공하는 채널을 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9eacd1c275fdbc49ce1879dc0389b9ba2c365a53ed31e5ac3fc93bded300fb5d"
     },
     "menu.update.check.summary": {
       "source": "Current version: %s · latest version: %s",

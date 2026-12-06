@@ -23,6 +23,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
@@ -821,9 +822,12 @@ func menuUpdateStatus(ctx context.Context, scanner *bufio.Scanner, opts Options,
 }
 
 func menuUpdateCheck(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
-	code, report, valid := menuReadUpdateCheck(ctx, opts, cfg)
-	if code != 0 || !valid {
-		menuRenderUpdateResult(opts, cfg, "menu.action.updates", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Wrap: true, Card: true}})
+	report, err := release.Check(ctx, cfg.root, "")
+	if err != nil || !report.Verified {
+		menuRenderUpdateResult(opts, cfg, "menu.action.updates", []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.update.error"), Tone: menuToneError, Wrap: true, Card: true},
+			{Text: menuUpdateCheckReason(cfg.lang, report, err), Tone: menuToneWarning, Wrap: true, Card: true},
+		})
 		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 		return
 	}
@@ -850,6 +854,23 @@ func menuUpdateCheck(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 	}
 	menuRenderUpdateResult(opts, cfg, "menu.action.updates", rows)
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+}
+
+// menuUpdateCheckReason uses the completed phases of the core check to give
+// actionable guidance without exposing a manifest URL or the raw transport error.
+func menuUpdateCheckReason(lang string, report release.CheckReport, err error) string {
+	switch {
+	case errors.Is(err, release.ErrNotConfigured):
+		return i18n.T(lang, "menu.update.status.notConfigured")
+	case errors.Is(err, release.ErrDowngrade):
+		return i18n.T(lang, "menu.update.check.refusedDowngrade")
+	case report.LatestVersion == "":
+		return i18n.T(lang, "menu.update.check.manifestUnverified")
+	case report.State == "":
+		return i18n.T(lang, "menu.update.check.noCompatibleAsset")
+	default:
+		return i18n.T(lang, "menu.update.check.assetUnverified")
+	}
 }
 
 func menuReadUpdateCheck(ctx context.Context, opts Options, cfg config) (int, menuUpdateCheckReport, bool) {

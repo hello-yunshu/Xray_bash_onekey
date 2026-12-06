@@ -301,3 +301,27 @@ func TestMenuTaskCancelledDropsPreviewActionsAndDuplicatePrompt(t *testing.T) {
 		t.Fatalf("cancelled result retained preview actions or duplicated its prompt: %q", output.String())
 	}
 }
+
+func TestPublicPortFailedApplyCannotRenderCommitted(t *testing.T) {
+	raw := []byte(`{"changed":["public-port"],"newSha256":"pending","realityRollbackProbe":"ok: old client responds"}`)
+	state := menuPortTransactionOutcome(1, raw, nil)
+	if state != "RECOVERY_REQUIRED" || menuPortTransactionOutcome(0, raw, nil) != "COMMITTED" {
+		t.Fatalf("apply outcome did not respect command success: %s", state)
+	}
+	cfg := config{lang: "en"}
+	result := menuNewPortResult(cfg, "443", "8443", state, raw, nil)
+	page, options, action := menuPublicPortResultPage(context.Background(), cfg, result)
+	if result.committed || action != "doctor" {
+		t.Fatalf("unexpected recovery status: committed=%v action=%s", result.committed, action)
+	}
+	for _, option := range options {
+		if option.Key == "1" {
+			t.Fatal("recovery offered an immediate retry")
+		}
+	}
+	for _, row := range page.Summary {
+		if strings.Contains(row.Text, i18n.T("en", "menu.port.result.rollbackVerified")) {
+			t.Fatalf("old-link evidence was mistaken for full rollback: %q", row.Text)
+		}
+	}
+}

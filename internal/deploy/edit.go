@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net"
 	"net/url"
@@ -44,6 +45,29 @@ type EditSpec struct {
 
 // RealitySNIDialHostWarning is the CLI report warning for a link that uses SNI as its address.
 const RealitySNIDialHostWarning = "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+
+type editRollbackError struct {
+	cause      error
+	restoreErr error
+}
+
+func (e *editRollbackError) Error() string {
+	if e.restoreErr != nil {
+		return fmt.Sprintf("%v; rollback failed: %v", e.cause, e.restoreErr)
+	}
+	return fmt.Sprintf("%v; previous configuration restored", e.cause)
+}
+
+func (e *editRollbackError) Unwrap() error { return e.cause }
+
+// EditRollbackStatus reports whether the edit attempted and completed restoration.
+func EditRollbackStatus(err error) (attempted, restored bool) {
+	var rollback *editRollbackError
+	if !errors.As(err, &rollback) {
+		return false, false
+	}
+	return true, rollback.restoreErr == nil
+}
 
 // EditReport describes what the edit changed and where the backup lives.
 type EditReport struct {
@@ -376,10 +400,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 				report.RealityRollbackProbe = "ok: old link still completes a vless+reality handshake+request"
 			}
 		}
-		if restoreErr != nil {
-			return report, fmt.Errorf("%w; rollback failed: %v", cause, restoreErr)
-		}
-		return report, fmt.Errorf("%w; previous configuration restored", cause)
+		return report, &editRollbackError{cause: cause, restoreErr: restoreErr}
 	}
 
 	if frontDir != "" {

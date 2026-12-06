@@ -429,8 +429,10 @@ func TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure(t *testing.T) {
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("update check menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
 	}
-	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.update.error"))) {
-		t.Fatalf("update check failure did not show localized safe result: %q", out.String())
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.error"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.check.manifestUnverified"))) {
+		t.Fatalf("update check failure did not show a localized reason and next step: %q", out.String())
 	}
 	if strings.Contains(out.String()+errOut.String(), server.URL) || strings.Contains(out.String()+errOut.String(), "private-manifest-secret") {
 		t.Fatalf("update check leaked manifest details: output=%q stderr=%q", out.String(), errOut.String())

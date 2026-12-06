@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
@@ -145,7 +146,9 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	}
 	editCfg := cfg
 	var reserved *xraycfg.RealityReservedPortError
+	var editFailure error
 	editCfg.onConfigEditFailure = func(err error) {
+		editFailure = err
 		errors.As(err, &reserved)
 	}
 	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, editCfg, "xray", args)
@@ -197,7 +200,7 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		applyArgs = append(applyArgs, "--container")
 	}
 	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, editCfg, "xray", applyArgs)
-	state := menuPublicPortApplyState(raw)
+	state := menuPortTransactionOutcome(code, raw, editFailure)
 	if reserved != nil {
 		state = menuFailureState(raw)
 	}
@@ -206,10 +209,17 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		result.reservedPort = reserved.Port
 	}
 	result.transport, result.inbound, result.users = transport, inboundIndex, users
-	if code != 0 {
-		return result, true
-	}
 	return result, true
+}
+
+func menuPortTransactionOutcome(code int, raw []byte, failure error) string {
+	if code == 0 {
+		return menuPublicPortApplyState(raw)
+	}
+	if _, restored := deploy.EditRollbackStatus(failure); restored {
+		return "ROLLED_BACK"
+	}
+	return "RECOVERY_REQUIRED"
 }
 
 // menuPublicPortPreviewPage is the change preview: the node, the port in effect,
@@ -383,7 +393,7 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 	result := menuPortResult{oldPort: oldPort, newPort: newPort, state: state}
 	upper := strings.ToUpper(state)
 	result.retryable = strings.Contains(upper, "FAILED") || strings.Contains(upper, "ROLLED_BACK") || strings.Contains(upper, "RECOVERY")
-	result.committed = strings.Contains(upper, "COMMITTED")
+	result.committed = upper == "COMMITTED"
 	var report menuConfigEditReport
 	if json.Unmarshal(raw, &report) == nil {
 		result.probe = strings.TrimSpace(report.RealityProbe)
@@ -540,14 +550,14 @@ func menuPublicPortFailureGuidance(result menuPortResult) string {
 
 func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
 	state := strings.ToUpper(result.state)
-	return !result.rollbackOK && (strings.Contains(state, "RECOVERY") || strings.Contains(state, "ROLLED_BACK"))
+	return strings.Contains(state, "RECOVERY") || (!result.rollbackOK && strings.Contains(state, "ROLLED_BACK"))
 }
 
 // menuPublicPortResultPage keeps configuration commit and client verification
 // distinct, and formats both from the actual transaction report.
 func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortResult) (menuPage, []menuResultOption, string) {
 	upper := strings.ToUpper(result.state)
-	if !result.committed && strings.Contains(upper, "COMMITTED") {
+	if !result.committed && upper == "COMMITTED" {
 		result.committed = true
 	}
 	rows := make([]menuRow, 0, 6)
@@ -597,15 +607,15 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			detail = i18n.T(cfg.lang, "menu.port.result.reservedPort", result.reservedPort)
 		}
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
-		if detail != "" && !strings.EqualFold(detail, "FAILED") {
+		if detail != "" && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
 		}
-		if result.rollbackOK {
+		if result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.rollbackVerified"), Tone: menuToneSuccess, Card: true, Wrap: true})
 		} else if strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.rollbackUnknown"), Tone: menuToneWarning, Card: true, Wrap: true})
 		}
-		if result.oldPort != "" {
+		if result.oldPort != "" && !strings.Contains(upper, "RECOVERY") {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", result.oldPort), Tone: menuToneMuted, Card: true})
 		}
 		if !menuPublicPortRecoveryUnverified(result) {
@@ -614,10 +624,14 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		rows = append(rows,
 			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
-		options = append(options,
-			menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"},
-			menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})
-		action = "retry"
+		if strings.Contains(upper, "RECOVERY") {
+			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+			action = "doctor"
+		} else {
+			options = append(options, menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"})
+			action = "retry"
+		}
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})
 	case strings.Contains(upper, "NO_CHANGE"):
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
 		action = "done"
