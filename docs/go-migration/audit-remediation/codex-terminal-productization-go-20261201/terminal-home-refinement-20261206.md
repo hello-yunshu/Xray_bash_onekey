@@ -44,6 +44,12 @@ Ubuntu `192.168.3.223` 上以固定镜像 `golang:1.27.4@sha256:6c84d962396dfb09
 
 仍未关闭：负责人最终视觉签收；双服务/中转/故障页面新实拍；结果页 `?` / `L` 快捷键行为与通用导航契约的裁定；在线 Actions 翻译所需外部凭据；Windows/手机终端；无 bidi 的波斯语终端限制。它们继续遵循既有台账状态，本报告不自行批准差异。
 
+## CI 与失败记录
+
+代码/证据提交 `9babc10b94fcb90947920b29fa3e6fc360c66914` 的第一次 GitHub Actions 中，Privacy Guard（push `47656153560`、PR `47656170930`）与 Go parity stage gate（`47656170936`）因 `source-files.sha256` 暴露了 Ubuntu 构建主机路径而失败；production parity 和 Test Install 因新提交到达而取消。没有删减或绕过门禁。路径已替换为匿名占位符，原失败日志保留在 GitHub 运行记录中。
+
+修正提交 `aff24da3ba3f71aeeff47ca5eed1ecf6423f5b37` 的 8 条 Actions 全部成功：Privacy Guard push `47656325355`、Privacy Guard PR `47656340941`、Go CLI catalog `47656340841`、Go preview qualification `47656340878`、Go parity stage gate `47656340883`、Go real-root change acceptance `47656340965`、Go production parity release qualification `47656340862`、Test Install `47656340976`。本报告记录的是这次通过结果；任何后续文档提交触发的新运行仍需另行核验。
+
 ## 复核入口
 
 ```bash
