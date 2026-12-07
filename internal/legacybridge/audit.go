@@ -506,7 +506,7 @@ func (a *Audit) scanPermissions(root string) {
 	// Only file modes are tightened. Directory modes are deliberately left
 	// alone: the legacy installer may rely on a specific group/other traversal
 	// bit for the xray/nginx users, and changing it can lock the service out.
-	xrayGroup := a.Units["xray"].Group
+	keyMode, keyGroup := privateKeyPolicy(a.Units["xray"])
 	a.checkPermission(root, runtimeConfigRel, 0o002, 0o644, "", "runtime config is world-writable")
 	keyDir := mustResolve(root, certDirRel)
 	_ = filepath.Walk(keyDir, func(p string, fi os.FileInfo, err error) error {
@@ -521,10 +521,44 @@ func (a *Audit) scanPermissions(root string) {
 		if relErr != nil {
 			return nil
 		}
-		a.checkPermission(root, filepath.ToSlash(rel), 0o077, 0o640, xrayGroup, "private key is group/other readable")
+		mask := os.FileMode(0o077)
+		if keyGroup != "" {
+			// A non-root Xray service needs group read access. Group write/execute
+			// and all other access remain forbidden.
+			mask = 0o037
+		}
+		a.checkPermission(root, filepath.ToSlash(rel), mask, keyMode, keyGroup, "private key permissions do not match the Xray service policy")
 		return nil
 	})
 	sort.SliceStable(a.PermissionFixes, func(i, j int) bool { return a.PermissionFixes[i].Path < a.PermissionFixes[j].Path })
+}
+
+// privateKeyPolicy grants group read only when Xray runs as a non-root user.
+// Root can read an owner-only key, so retaining group access in that case is
+// unnecessary. A non-root service uses its explicit systemd group, or its
+// account's primary group when Group= is omitted.
+func privateKeyPolicy(unit UnitInfo) (os.FileMode, string) {
+	mode := os.FileMode(0o600)
+	serviceUser := strings.TrimSpace(unit.User)
+	if serviceUser == "" || serviceUser == "root" {
+		return mode, ""
+	}
+	group := strings.TrimSpace(unit.Group)
+	if group == "" {
+		u, err := user.Lookup(serviceUser)
+		if err != nil {
+			return mode, ""
+		}
+		g, err := user.LookupGroupId(u.Gid)
+		if err != nil {
+			return mode, ""
+		}
+		group = g.Name
+	}
+	if _, ok := groupID(group); !ok {
+		return mode, ""
+	}
+	return 0o640, group
 }
 
 func (a *Audit) checkPermission(root, rel string, mask, want os.FileMode, wantGroup, reason string) {
@@ -534,20 +568,27 @@ func (a *Audit) checkPermission(root, rel string, mask, want os.FileMode, wantGr
 		return
 	}
 	perm := fi.Mode().Perm()
-	if perm&mask == 0 {
+	currentGID := -1
+	if st, ok := fi.Sys().(*syscall.Stat_t); ok {
+		currentGID = int(st.Gid)
+	}
+	wantGID, hasWantGID := 0, false
+	if wantGroup != "" {
+		wantGID, hasWantGID = groupID(wantGroup)
+	}
+	groupMismatch := hasWantGID && currentGID != wantGID
+	if perm&mask == 0 && !groupMismatch {
 		return
 	}
 	fix := PermissionFix{
 		Path: rel, OldMode: fmt.Sprintf("%04o", perm), NewMode: fmt.Sprintf("%04o", want), Reason: reason,
 	}
-	if st, ok := fi.Sys().(*syscall.Stat_t); ok {
-		fix.OldGID = int(st.Gid)
+	if currentGID >= 0 {
+		fix.OldGID = currentGID
 		fix.NewGID = fix.OldGID
 	}
-	if wantGroup != "" {
-		if gid, ok := groupID(wantGroup); ok {
-			fix.NewGID = gid
-		}
+	if hasWantGID {
+		fix.NewGID = wantGID
 	}
 	a.PermissionFixes = append(a.PermissionFixes, fix)
 	a.fix("permissions-"+strings.ReplaceAll(rel, "/", "-"), fmt.Sprintf("%s: %04o -> %04o", reason, perm, want))

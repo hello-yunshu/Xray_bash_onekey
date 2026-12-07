@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"os/user"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -198,6 +199,47 @@ func TestAuditRealityDirectConvertible(t *testing.T) {
 	}
 	if a.Entry.IsGoBridge {
 		t.Fatal("legacy entry must not be reported as Go")
+	}
+}
+
+func TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot(t *testing.T) {
+	root := sandbox(t, "reality-direct")
+	key := filepath.Join(root, "etc/idleleo/cert/privkey.pem")
+	if err := os.Chmod(key, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Units: map[string]UnitInfo{"xray": {User: "root"}}}
+	a.scanPermissions(root)
+	if len(a.PermissionFixes) != 1 {
+		t.Fatalf("permission fixes=%+v, want one owner-only key fix", a.PermissionFixes)
+	}
+	fix := a.PermissionFixes[0]
+	if fix.Path != "etc/idleleo/cert/privkey.pem" || fix.OldMode != "0640" || fix.NewMode != "0600" || fix.OldGID != fix.NewGID {
+		t.Fatalf("unexpected root service key fix: %+v", fix)
+	}
+}
+
+func TestAuditAcceptsKeyReadableByXrayServiceGroup(t *testing.T) {
+	current, err := user.Current()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if current.Username == "root" {
+		t.Skip("requires a non-root test user to exercise group-readable key policy")
+	}
+	group, err := user.LookupGroupId(current.Gid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := sandbox(t, "reality-direct")
+	key := filepath.Join(root, "etc/idleleo/cert/privkey.pem")
+	if err := os.Chmod(key, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Units: map[string]UnitInfo{"xray": {User: current.Username, Group: group.Name}}}
+	a.scanPermissions(root)
+	if len(a.PermissionFixes) != 0 {
+		t.Fatalf("permission fixes=%+v, want the matching service group and 0640 mode accepted", a.PermissionFixes)
 	}
 }
 
