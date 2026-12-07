@@ -2,7 +2,7 @@
 
 ## 2026-12-07 第十六轮增量（当前最新）
 
-Go Xray/Nginx 手动组件更新新增独立 URL 通道和 fail-closed Ed25519 manifest 验证。Go 1.27.4 build hash `c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf`；组件/签名/CLI 关键包 race tests、vet、646 条目六语校验均通过；真实 F13 **60/0**；真实 Xray 26.11.9 sandbox 更新健康检查和篡改 manifest 零写入拒绝通过。详见[第十六轮报告](report-round16-20261207.md)、[第十六轮完整账本](acceptance-ledger-round16-20261207.md)、[签名组件通道证据](evidence/business/go-component-signed-channel-20261207/README.md)。
+Go Xray/Nginx 手动组件更新新增独立 URL 通道和 fail-closed Ed25519 manifest 验证。Go 1.27.4 build hash `c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf`；组件/签名/CLI 关键包 race tests、vet、646 条目六语校验均通过；真实 F13 **60/0**；真实 Xray 26.11.9 sandbox 更新健康检查和篡改 manifest 零写入拒绝通过。详见[第十六轮报告](report-round16-20261207.md)、[第十六轮完整账本](acceptance-ledger-round16-20261207.md)、[签名组件通道证据](evidence/business/go-component-signed-channel-20261207/README.md)。 产品与证据 commit `1d77766e00ef5a97c2c5acae1e19b4f7c929a7e9` 的 push Privacy Guard run `47795182793` 已成功；没有声称其他 workflow 通过。
 
 这不接管 Xray/Nginx 或证书 Bash cron，不证明线上组件签名发布链、正向上游升级、Bash-owned 同根 handoff，也不解除端口 Guard。D2-07 仍 BLOCKED；D2-08/13/14 仍 PARTIAL；在线翻译凭据、原生 bidi 与 Windows/手机终端覆盖仍 OPEN/BLOCKED。完整 Goal **NO_GO / OPEN**。
 

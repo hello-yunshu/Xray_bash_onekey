@@ -33,4 +33,4 @@ D2-07 端口变更仍受 Bash-owned 配置 Guard 阻止。Bash 的 Xray/Nginx �
 
 ## 边界
 
-工作基于授权分支 `work/go-hardening-parity-20261119`，开始前本地/远程分支 HEAD 为 `087ab24cc685405965eebf91c4b3ee32e9ca8d8e`。构建与 Docker 均在 Ubuntu `.223`；目标均为一次性 sandbox/container。没有合并主线、打 tag、正式发布、改写 Ubuntu 宿主 Xray/Nginx 或操作生产 VPS。该增量完成后提交并推送当前授权开发分支；CI 需在精确提交 SHA 上复核后再追加结论。
+工作基于授权分支 `work/go-hardening-parity-20261119`，开始前本地/远程分支 HEAD 为 `087ab24cc685405965eebf91c4b3ee32e9ca8d8e`。构建与 Docker 均在 Ubuntu `.223`；目标均为一次性 sandbox/container。没有合并主线、打 tag、正式发布、改写 Ubuntu 宿主 Xray/Nginx 或操作生产 VPS。产品与证据增量已提交并推送；在精确提交 `1d77766e00ef5a97c2c5acae1e19b4f7c929a7e9` 上，GitHub Privacy Guard run `47795182793` 已成功。该次 push 查询仅返回 Privacy Guard，未触发其他状态检查；这不代表 release/PR 专属工作流已运行。结果摘要见证据包 `build/ci-product-commit.json`。

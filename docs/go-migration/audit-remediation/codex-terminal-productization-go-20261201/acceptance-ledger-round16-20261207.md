@@ -65,3 +65,8 @@ Go r16 的 33/0 与冻结 Bash 的 acme.sh 菜单续期/CA 失败恢复均为本
 ## 第十六轮增量（2026-12-07）
 
 新增 Go Xray/Nginx 独立组件通道，并对组件 manifest 实施 fail-closed Ed25519 验签。Go 1.27.4 关键包 race 测试、vet、646 项六语目录校验通过；F13 真实候选 60/0；Xray 26.11.9 容器实际健康检查通过，tampered manifest 在零写入下拒绝。实现复用现有 release 验签公钥；线上组件签名发行/独立 key rotation 仍未配置。此项不接管 Bash cron、不解除 Bash-owned Guard，不关闭 D2-07。证据：[signed component channel](evidence/business/go-component-signed-channel-20261207/README.md)。
+
+
+## Round 16 精确提交 CI（2026-12-07）
+
+产品与证据提交 `1d77766e00ef5a97c2c5acae1e19b4f7c929a7e9` 已推送；push 触发的 Privacy Guard run `47795182793` 完成并成功。此提交未通过该 push 查询触发其他 CI；不得将其表述为全部 release/PR workflow 通过。摘要与边界见 [CI 结果记录](evidence/business/go-component-signed-channel-20261207/build/ci-product-commit.json)。

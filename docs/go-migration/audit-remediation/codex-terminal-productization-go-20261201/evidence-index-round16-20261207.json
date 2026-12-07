@@ -11,8 +11,8 @@
     },
     {
       "path": "SHA256SUMS",
-      "sizeBytes": 3420,
-      "sha256": "889a27f0842d85eef25510f41e0e3749b97397fb6b438525f1beb47763704961"
+      "sizeBytes": 3515,
+      "sha256": "b781c39f02270d450ee6e5102971ac7c1f736be0be3ef3c16f5997048e1abd6e"
     },
     {
       "path": "attempts/attempt-invalid-config.log",
@@ -83,6 +83,11 @@
       "path": "build/candidate-sha256.txt",
       "sizeBytes": 81,
       "sha256": "31697eb782b36cec7d9477928b8b21b8110014929deca40891835b4c8b8f50c2"
+    },
+    {
+      "path": "build/ci-product-commit.json",
+      "sizeBytes": 402,
+      "sha256": "02577c7e81d039131ab62940be877ceb0dfcab3bea58aea61445549dfc44b220"
     },
     {
       "path": "build/go-image-id.txt",
