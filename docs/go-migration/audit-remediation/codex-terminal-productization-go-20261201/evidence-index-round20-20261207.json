@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "candidateSourceSha": "aec743dc62",
+  "sourceCommits": [
+    "630aecdb7",
+    "9a8ccc13f",
+    "aec743dc6"
+  ],
+  "privacyHygiene": "clean (0 findings; evidence directory scan)",
+  "indexedFileCount": 18,
+  "files": [
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/README.md",
+      "sizeBytes": 2436,
+      "sha256": "77b9bb90378e536590cefa66a4ad817fef40ffbf4162d896451b2ce81ca14fe0",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-activate.json",
+      "sizeBytes": 1037,
+      "sha256": "93744e444bc159e00ea468cd7749cce305f373448dccc70ccb42f9efc22d0397",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-audit.json",
+      "sizeBytes": 2551,
+      "sha256": "ac1e8355db7aaeb2685abdcfe05a785e511bfc5db5ca12c4959bb08f2d70f179",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-prepare.json",
+      "sizeBytes": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-status.json",
+      "sizeBytes": 524,
+      "sha256": "09efd1e082fc86adf55ec234692b6994d187e747d265296cd085c6538dfb55a2",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cert-pair-after.sha256",
+      "sizeBytes": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cert-pair-before.sha256",
+      "sizeBytes": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cron-after.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cron-before.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/runner-exit.txt",
+      "sizeBytes": 14,
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/runner.log",
+      "sizeBytes": 369,
+      "sha256": "b84a80613008c3ff6001fadb3976b5ddc8822e9bc1b7440fe5dee39bb8b5f81f",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/services-after-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/services-before-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/tls-client-after.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/tls-client-before.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "internal/legacybridge/audit.go",
+      "sizeBytes": 25412,
+      "sha256": "3057c31da5d950781747e998e3062b42cb1b97f74b627c369d24eea59518134b",
+      "role": "Round20 product delta"
+    },
+    {
+      "path": "internal/legacybridge/bridge.go",
+      "sizeBytes": 51334,
+      "sha256": "80bf499e8752e65ed01ea8d191a2aa1990ea516e7f1b716dcc7a067e003ce367",
+      "role": "Round20 product delta"
+    },
+    {
+      "path": "internal/legacybridge/bridge_test.go",
+      "sizeBytes": 34388,
+      "sha256": "de817e76b84b7f1e7589c723d5cd94867279200686e6be03dade69dba2cefa4d",
+      "role": "Round20 product delta"
+    }
+  ]
+}
