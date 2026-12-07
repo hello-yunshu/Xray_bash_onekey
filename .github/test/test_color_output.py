@@ -216,6 +216,10 @@ CAPTURE_HARNESS_FILES = {
     "pty_render_cell_background.py",
     "png_cell_check.py",
     "rtl_render.py",
+    # Evidence-specific Bash capture helpers redact ANSI-wrapped share data;
+    # their ESC regex is parsing input transcripts, not styling product output.
+    "interactive_capture.py",
+    "pty_capture_update.py",
     # Round-3 renderer: it replays a captured transcript into a PNG and has to
     # name the ESC byte to strip the next page's trailing clear-screen. Its output
     # is an image, never a production output path.
@@ -478,6 +482,10 @@ def test_static():
           "the indexed XHTTP diagnostic capture is treated as historical evidence")
     check(ansi_category(pathlib.Path("tests/e2e-diff/collect/normalize.py"), "\\033") == "test-fixture",
           "test tooling is a fixture regardless of the file name")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bash-restore-stopped-20261207/interactive_capture.py"), r"\\x1b") == "test-fixture",
+          "the Bash restore PTY redactor is test tooling")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bash-update-menu-20261207/pty_capture_update.py"), r"\\x1b") == "test-fixture",
+          "the Bash update PTY redactor is test tooling")
 
     # The scanner must be able to fail. A fixture using the pre-fix shape is
     # scanned with the same function; a green result here would mean the gate
