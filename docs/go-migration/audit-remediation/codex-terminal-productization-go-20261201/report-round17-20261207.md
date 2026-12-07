@@ -25,3 +25,9 @@
 4. 外部项：Actions 在线翻译需要组织密钥；原生 bidi 终端、Windows/PuTTY、手机 SSH 缺可执行运行环境。
 
 完整验收仍为 **NO_GO / OPEN**。没有更改 Go ownership Guard、验收口径、冻结 Bash 代码或外部发布状态；没有合并主线、打 tag、发布或操作生产 VPS。
+
+## 精确提交门禁与更新源复核
+
+- 文档提交：`a9bafc646d99c523106e8daea6896b2114e1fce4`，已推送到 `work/go-hardening-parity-20261119`；推送前本地 HEAD 与远程 HEAD 相同。
+- 该 SHA 的 7 条 PR workflow 全部 success：Privacy Guard `47799650805`、Go preview qualification `47799650894`、Go CLI catalog `47799650908`、Go real-root change acceptance `47799650766`、Go parity stage gate `47799650818`、Test Install `47799650845`、Go production parity release qualification `47799650835`。同 SHA 的 push Privacy Guard `47799621000` success。此次是文档/验收裁定提交，不把 workflow success 解释为未执行的 Docker 任务新运行。
+- 为 D2-13 重新查询官方 `GET /repos/XTLS/Xray-core/releases/latest`，结果 `v26.11.9`、正式 release、发布时间 `2026-11-09T05:31:16Z`。截至查询时没有高于隔离候选已安装版 `26.11.9` 的真实 Xray 上游目标；因此不伪造 Bash 正向更新用的更高版本。参考：[Xray-core 官方 Releases](https://github.com/XTLS/Xray-core/releases/latest)。

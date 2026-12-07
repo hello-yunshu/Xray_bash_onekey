@@ -75,3 +75,5 @@ Go r16 的 33/0 与冻结 Bash 的 acme.sh 菜单续期/CA 失败恢复均为本
 ## 第十七轮增量（2026-12-07）
 
 D2-08 已重新对照固定历史 Bash v3.3.6 与迁移后 Go 菜单在真实恢复任务的结果，见 [Round17 裁定](report-round17-20261207.md)。这一状态变更不修改第十六轮的历史记录，不改变完整 Goal 的 NO_GO。
+
+Round17 精确提交 `a9bafc646d99c523106e8daea6896b2114e1fce4` 的 7 条 PR workflow 与 push Privacy Guard 共 8 条记录均 success；逐项 run ID 见[报告](report-round17-20261207.md)。官方 Releases API 当日仍返回 Xray `v26.11.9`，故没有可用于 D2-13 的真实更高版本正向更新目标。
