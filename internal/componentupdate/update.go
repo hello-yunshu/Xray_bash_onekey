@@ -57,16 +57,6 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	if spec.Component != KindXray && spec.Component != KindNginx {
 		return Report{}, &change.UsageError{Msg: "component must be xray or nginx"}
 	}
-	// Component replacement shares the manager's update lock with scheduler,
-	// restore, repair, and configuration transactions. Hold it from before
-	// fetching the candidate through activation/restart so two writers cannot
-	// race backups, binaries, or service health checks.
-	lock, err := host.AcquireUpdate(paths.LockFile())
-	if err != nil {
-		return Report{}, fmt.Errorf("acquire component update lock: %w", err)
-	}
-	defer lock.Release()
-
 	m, err := LoadManifest(ctx, spec.ManifestSource)
 	if err != nil {
 		return Report{}, err
@@ -82,29 +72,38 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 		SHA256:        m.SHA256,
 		SizeBytes:     m.SizeBytes,
 	}
+	// Preflight enough state to reject a downgrade before creating the lock
+	// file. The version is read again under the lock below so a concurrent
+	// component writer cannot make this decision stale.
 	previous, err := installedVersion(ctx, paths.Root, spec.Component)
 	if err != nil {
 		return report, err
 	}
 	report.PreviousVersion = previous
-	report.Action = "install"
-	if previous != "" {
-		cmp, err := CompareVersions(m.Version, previous)
-		if err != nil {
-			return report, err
-		}
-		switch {
-		case cmp < 0:
-			return report, fmt.Errorf("%w: installed %s, manifest %s",
-				ErrDowngrade, previous, m.Version)
-		case cmp == 0:
-			report.Action = "reinstall"
-		default:
-			report.Action = "update"
-		}
+	report.Action, err = componentAction(m.Version, previous)
+	if err != nil {
+		return report, err
 	}
 
 	data, err := FetchAsset(ctx, m)
+	if err != nil {
+		return report, err
+	}
+	// Component replacement shares the manager's update lock with scheduler,
+	// restore, repair, and configuration transactions. Acquire it only after
+	// read-only rejection paths have completed, then re-read the installed
+	// version while holding it before creating backups or replacing files.
+	lock, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		return report, fmt.Errorf("acquire component update lock: %w", err)
+	}
+	defer lock.Release()
+	previous, err = installedVersion(ctx, paths.Root, spec.Component)
+	if err != nil {
+		return report, err
+	}
+	report.PreviousVersion = previous
+	report.Action, err = componentAction(m.Version, previous)
 	if err != nil {
 		return report, err
 	}
@@ -170,6 +169,24 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 			"service reload skipped for a sandbox root; restart xray/nginx on the target host")
 	}
 	return report, nil
+}
+
+func componentAction(candidate, installed string) (string, error) {
+	if installed == "" {
+		return "install", nil
+	}
+	cmp, err := CompareVersions(candidate, installed)
+	if err != nil {
+		return "", err
+	}
+	switch {
+	case cmp < 0:
+		return "", fmt.Errorf("%w: installed %s, manifest %s", ErrDowngrade, installed, candidate)
+	case cmp == 0:
+		return "reinstall", nil
+	default:
+		return "update", nil
+	}
 }
 
 func systemdAvailable() bool {

@@ -181,6 +181,13 @@ func TestApplyXrayRefusesDowngrade(t *testing.T) {
 	if entries, _ := os.ReadDir(filepath.Join(root, "etc/idleleo/backup")); len(entries) != 0 {
 		t.Fatal("downgrade created a backup")
 	}
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(paths.LockFile()); !os.IsNotExist(err) {
+		t.Fatalf("downgrade created or left a lock file: %v", err)
+	}
 }
 
 func TestApplyXrayDigestMismatchTouchesNothing(t *testing.T) {
@@ -200,6 +207,13 @@ func TestApplyXrayDigestMismatchTouchesNothing(t *testing.T) {
 	got, _ := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
 	if !bytes.Equal(got, old) {
 		t.Fatal("digest mismatch modified the binary")
+	}
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(paths.LockFile()); !os.IsNotExist(err) {
+		t.Fatalf("digest rejection created or left a lock file: %v", err)
 	}
 }
 

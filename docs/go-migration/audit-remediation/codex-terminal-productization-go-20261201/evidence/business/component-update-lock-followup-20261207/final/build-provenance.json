@@ -1,0 +1,13 @@
+{
+  "baseCommit": "0854b88f02807d27d44ffadb7c76b8977f048e99",
+  "sourcePatchSha256": "37cd188888d22922db9486427692514924799e6d13cf406a2a6f89a5c658194f",
+  "buildImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "buildCommand": "GOTOOLCHAIN=local CGO_ENABLED=0 go build -mod=vendor -trimpath -buildvcs=false -o build/idleleo ./cmd/idleleo",
+  "candidateSha256": "5bca0bb2b9f1f966f74847d10dc90f7bd359fe19511f3256d8f7398b60b1cc53",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "testImage": "idleleo-e2e:24.04",
+  "f13": {"passed": 58, "failed": 0},
+  "phaseEF": {"passed": 24, "failed": 0},
+  "racePackages": ["internal/componentupdate", "internal/host", "internal/schedule", "internal/cli"],
+  "vetPackages": ["internal/componentupdate", "internal/host", "internal/schedule", "internal/cli"]
+}

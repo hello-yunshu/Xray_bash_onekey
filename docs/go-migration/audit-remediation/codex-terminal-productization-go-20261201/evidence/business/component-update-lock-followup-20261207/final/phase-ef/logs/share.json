@@ -1,0 +1,12 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "uuid": "<redacted>",
+  "email": "<fixture-redacted>",
+  "flow": "xtls-rprx-vision",
+  "host": "127.0.0.1",
+  "port": 443,
+  "shareUri": "<redacted>",
+  "clashYaml": "<redacted>",
+  "warnings": []
+}

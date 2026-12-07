@@ -1,0 +1,379 @@
+== F13 go=/src/build/idleleo bash=/src host=x86_64
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.24.json --json (rc=0 0.04s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "1.8.20",
+            "newVersion": "1.8.24",
+            "action": "update",
+            "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+            "sizeBytes": 238,
+            "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900",
+            "verified": true,
+            "health": true,
+            "restarted": false,
+            "rolledBack": false,
+            "warnings": [
+              "service reload skipped for a sandbox root; restart xray/nginx on the target host"
+            ]
+          }
+PASS xray upgrade rc=0 {
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.8.20",
+  "newVersion": "1.8.24",
+  "action": "update",
+  "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+  "sizeBytes": 238,
+  "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/ba
+PASS report update 1.8.20 -> 1.8.24 {"action": "update", "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900", "component": "xray", "health": true, "newVersion": "1.8.24", "previousVersion": "1.8.20", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f", "sizeBytes": 238, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS report verified and health true {"action": "update", "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900", "component": "xray", "health": true, "newVersion": "1.8.24", "previousVersion": "1.8.20", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f", "sizeBytes": 238, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS sandbox root does not restart {"action": "update", "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900", "component": "xray", "health": true, "newVersion": "1.8.24", "previousVersion": "1.8.20", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f", "sizeBytes": 238, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS sandbox restart warning recorded ['service reload skipped for a sandbox root; restart xray/nginx on the target host']
+PASS backup lives under etc/idleleo/backup /evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900
+PASS backup keeps the previous bytes /evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.20-1796617968482787900
+PASS backup keeps mode 0755 0o755
+PASS binary equals the candidate artifact 
+PASS installed binary is 0755 
+PASS no .xray.new staging file 
+PASS exactly one backup after the upgrade ['xray-1.8.20-1796617968482787900']
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.24-again.json --json (rc=0 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "1.8.24",
+            "newVersion": "1.8.24",
+            "action": "reinstall",
+            "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+            "sizeBytes": 238,
+            "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1796617968516158991",
+            "verified": true,
+            "health": true,
+            "restarted": false,
+            "rolledBack": false,
+            "warnings": [
+              "service reload skipped for a sandbox root; restart xray/nginx on the target host"
+            ]
+          }
+PASS equal version reinstall rc=0 {
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.8.24",
+  "newVersion": "1.8.24",
+  "action": "reinstall",
+  "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f",
+  "sizeBytes": 238,
+  "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo
+PASS equal version reports reinstall {"action": "reinstall", "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1796617968516158991", "component": "xray", "health": true, "newVersion": "1.8.24", "previousVersion": "1.8.24", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "03338c9d296696ca3dc5deb06bf0b79ef8fac081bea92a8bdd76b0f6387dd76f", "sizeBytes": 238, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS reinstall refreshes the backup with the current bytes /evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1796617968516158991
+PASS reinstall adds a second backup ['xray-1.8.20-1796617968482787900', 'xray-1.8.24-1796617968516158991']
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.10.json (rc=4 0.02s)
+  stderr: xray 组件操作未完成。详情：refusing to downgrade: installed 1.8.24, manifest 1.8.10
+PASS downgrade exits 4 xray 组件操作未完成。详情：refusing to downgrade: installed 1.8.24, manifest 1.8.10
+PASS downgrade leaves the tree unchanged 
+PASS downgrade creates no backup ['xray-1.8.20-1796617968482787900', 'xray-1.8.24-1796617968516158991']
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.25-badsha.json (rc=5 0.02s)
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 4f8b870c923123408deea106edd7cf5c9a7465801a2ba610fbf46d929d86b056 != aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+PASS sha256 mismatch exits 5 xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 4f8b870c923123408deea106edd7cf5c9a7465801a2ba610fbf46d929d86b056 != aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.25-badsize.json (rc=5 0.02s)
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: size 238 != 239
+PASS size mismatch exits 5 xray 组件操作未完成。详情：downloaded artifact does not match the manifest: size 238 != 239
+PASS digest failures leave the tree unchanged 
+PASS digest failures create no backup ['xray-1.8.20-1796617968482787900', 'xray-1.8.24-1796617968516158991']
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/xray-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.26.json --json (rc=6 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "1.8.24",
+            "newVersion": "1.8.26",
+            "action": "update",
+            "sha256": "7dfb254f4b34a5a1844cf66ca83a71f131ef77a42e502ded1fdc906ce6f0dff6",
+            "sizeBytes": 238,
+            "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1796617968626974165",
+            "verified": true,
+            "health": false,
+            "restarted": false,
+            "rolledBack": true
+          }
+  stderr: xray 组件操作未完成。详情：new component failed its health check: xray health check failed: xray test: 1.8.26 config ok
+PASS failed run -test exits 6 {
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "1.8.24",
+  "newVersion": "1.8.26",
+  "action": "update",
+  "sha256": "7dfb254f4b34a5a1844cf66ca83a71f131ef77a42e502ded1fdc906ce6f0dff6",
+  "sizeBytes": 238,
+  "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/ba
+PASS health failure reports rolledBack {"action": "update", "backupPath": "/evidence/F13-container/f13-work/xray-root/etc/idleleo/backup/xray-1.8.24-1796617968626974165", "component": "xray", "health": false, "newVersion": "1.8.26", "previousVersion": "1.8.24", "restarted": false, "rolledBack": true, "schemaVersion": 1, "sha256": "7dfb254f4b34a5a1844cf66ca83a71f131ef77a42e502ded1fdc906ce6f0dff6", "sizeBytes": 238, "verified": true}
+PASS rollback restores the previous bytes 
+PASS rollback removes the staging file 
+PASS failed health keeps exactly one new backup ['xray-1.8.20-1796617968482787900', 'xray-1.8.24-1796617968516158991', 'xray-1.8.24-1796617968626974165']
+$ /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/sbin/nginx -t -p /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/ -c /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf (rc=0 0.01s)
+  stderr: nginx: the configuration file /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf syntax is ok
+          nginx: configuration file /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf test is successful
+PASS seeded nginx tree passes a real nginx -t nginx: the configuration file /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf syntax is ok
+nginx: configuration file /evidence/F13-container/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf test is successful
+
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/nginx-root update nginx --manifest /evidence/F13-container/f13-work/serve/nginx-1.24.1.json --json (rc=0 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "nginx",
+            "previousVersion": "1.24.0",
+            "newVersion": "1.24.1",
+            "action": "update",
+            "sha256": "c266a9c62e52297821a2cb7a8d7e5258a39f0c2981518db63afb95d38c385fda",
+            "sizeBytes": 402,
+            "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1796617968668177583",
+            "verified": true,
+            "health": true,
+            "restarted": false,
+            "rolledBack": false,
+            "warnings": [
+              "service reload skipped for a sandbox root; restart xray/nginx on the target host"
+            ]
+          }
+PASS nginx upgrade rc=0 {
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.24.0",
+  "newVersion": "1.24.1",
+  "action": "update",
+  "sha256": "c266a9c62e52297821a2cb7a8d7e5258a39f0c2981518db63afb95d38c385fda",
+  "sizeBytes": 402,
+  "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/
+PASS nginx report 1.24.0 -> 1.24.1 {"action": "update", "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1796617968668177583", "component": "nginx", "health": true, "newVersion": "1.24.1", "previousVersion": "1.24.0", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "c266a9c62e52297821a2cb7a8d7e5258a39f0c2981518db63afb95d38c385fda", "sizeBytes": 402, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS nginx health true and sandbox restart skipped {"action": "update", "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1796617968668177583", "component": "nginx", "health": true, "newVersion": "1.24.1", "previousVersion": "1.24.0", "restarted": false, "rolledBack": false, "schemaVersion": 1, "sha256": "c266a9c62e52297821a2cb7a8d7e5258a39f0c2981518db63afb95d38c385fda", "sizeBytes": 402, "verified": true, "warnings": ["service reload skipped for a sandbox root; restart xray/nginx on the target host"]}
+PASS nginx tree was replaced by the artifact tree 
+PASS the previous tree is gone from usr/local/nginx 
+PASS extraction staging directory removed 
+PASS the previous nginx tree is kept in the backup /evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.0-1796617968668177583/conf/legacy-marker.txt
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/nginx-root update nginx --manifest /evidence/F13-container/f13-work/serve/nginx-1.24.2.json --json (rc=6 0.03s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "nginx",
+            "previousVersion": "1.24.1",
+            "newVersion": "1.24.2",
+            "action": "update",
+            "sha256": "5f2553a319d2d78d05b72afcb7eb3f9718cb3239d14ee6572fb50a3009e34e1d",
+            "sizeBytes": 419,
+            "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.1-1796617968708176413",
+            "verified": true,
+            "health": false,
+            "restarted": false,
+            "rolledBack": true
+          }
+  stderr: nginx 组件操作未完成。详情：new component failed its health check: nginx health check failed: nginx: configuration test failed
+PASS broken nginx artifact exits 6 {
+  "schemaVersion": 1,
+  "component": "nginx",
+  "previousVersion": "1.24.1",
+  "newVersion": "1.24.2",
+  "action": "update",
+  "sha256": "5f2553a319d2d78d05b72afcb7eb3f9718cb3239d14ee6572fb50a3009e34e1d",
+  "sizeBytes": 419,
+  "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/
+PASS nginx failure reports rolledBack {"action": "update", "backupPath": "/evidence/F13-container/f13-work/nginx-root/etc/idleleo/backup/nginx-1.24.1-1796617968708176413", "component": "nginx", "health": false, "newVersion": "1.24.2", "previousVersion": "1.24.1", "restarted": false, "rolledBack": true, "schemaVersion": 1, "sha256": "5f2553a319d2d78d05b72afcb7eb3f9718cb3239d14ee6572fb50a3009e34e1d", "sizeBytes": 419, "verified": true}
+PASS nginx health failure restores the whole tree digest 
+PASS failed nginx upgrade leaves no staging directory 
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray (rc=2 0.02s)
+  stderr: 必须提供 --manifest <path|http(s) URL>。
+PASS missing --manifest exits 2 必须提供 --manifest <path|http(s) URL>。
+
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest (rc=2 0.02s)
+  stderr: 必须提供 --manifest <path|http(s) URL>。
+PASS --manifest without a value exits 2 必须提供 --manifest <path|http(s) URL>。
+
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.25-good.json --bogus (rc=2 0.02s)
+  stderr: unknown flag: --bogus
+PASS unknown flag exits 2 unknown flag: --bogus
+
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/broken.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: invalid JSON: invalid character 'n' looking for beginning of object key string
+PASS broken JSON exits 3 xray 组件操作未完成。详情：invalid component manifest: invalid JSON: invalid character 'n' looking for beginning of object key string
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/serve/wrong-component.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：manifest component mismatch: manifest is for nginx, command is xray
+PASS wrong component exits 3 xray 组件操作未完成。详情：manifest component mismatch: manifest is for nginx, command is xray
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/serve/bad-version.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: version "1.8.25-beta" is not a dotted version
+PASS non-dotted version exits 3 xray 组件操作未完成。详情：invalid component manifest: version "1.8.25-beta" is not a dotted version
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/serve/bad-schema.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: unsupported schemaVersion 2
+PASS unsupported schemaVersion exits 3 xray 组件操作未完成。详情：invalid component manifest: unsupported schemaVersion 2
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /evidence/F13-container/f13-work/serve/zero-size.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: sizeBytes must be positive
+PASS non-positive sizeBytes exits 3 xray 组件操作未完成。详情：invalid component manifest: sizeBytes must be positive
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest http://127.0.0.1:45385/missing.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: http://127.0.0.1:45385/missing.json: HTTP 404
+PASS HTTP 404 manifest exits 3 xray 组件操作未完成。详情：invalid component manifest: http://127.0.0.1:45385/missing.json: HTTP 404
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/gate-root update xray --manifest /nonexistent/m.json (rc=3 0.02s)
+  stderr: xray 组件操作未完成。详情：invalid component manifest: open /nonexistent/m.json: no such file or directory
+PASS missing manifest file exits 3 xray 组件操作未完成。详情：invalid component manifest: open /nonexistent/m.json: no such file or directory
+PASS rejected manifests leave the tree unchanged 
+PASS rejected manifests create no backup 
+$ /src/build/idleleo --root / update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.25-good.json (rc=2 0.02s)
+  stderr: container root writes require --container
+PASS real root without --container exits 2 container root writes require --container
+
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/unmarked-root update xray --manifest /evidence/F13-container/f13-work/serve/xray-1.8.25-good.json (rc=2 0.02s)
+  stderr: sandbox marker required: open /evidence/F13-container/f13-work/unmarked-root/.idleleo-phase01-sandbox: no such file or directory
+PASS unmarked sandbox exits 2 sandbox marker required: open /evidence/F13-container/f13-work/unmarked-root/.idleleo-phase01-sandbox: no such file or directory
+
+PASS unmarked sandbox gets no backup directory 
+$ bash /evidence/F13-container/f13-work/baseline-version.sh (rc=0 0.02s)
+  stdout: 1.8.24|1.8.20|1
+          1.8.20|1.8.24|-1
+          1.8.20|1.8.20|0
+          1.8|1.8.0|0
+          26.9.30|26.10.31|-1
+          2026.10.15.7679|2026.10.15.2|1
+          1.10|1.9|1
+          2.0|1.99.99|1
+          1.0.0.1|1.0.0|1
+PASS Bash version_compare baseline rc=0 1.8.24|1.8.20|1
+1.8.20|1.8.24|-1
+1.8.20|1.8.20|0
+1.8|1.8.0|0
+26.9.30|26.10.31|-1
+2026.10.15.7679|2026.10.15.2|1
+1.10|1.9|1
+2.0|1.99.99|1
+1.0.0.1|1.0.0|1
+
+PASS Bash baseline covers the whole table 9
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.8.20-1.8.24.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.8.24",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.8.24-1.8.20.json --json (rc=4 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.8.20",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：refusing to downgrade: installed 1.8.24, manifest 1.8.20
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.8.20-1.8.20.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.8.20",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.8.0-1.8.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.8",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-26.10.31-26.9.30.json --json (rc=4 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "26.9.30",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：refusing to downgrade: installed 26.10.31, manifest 26.9.30
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-2026.10.15.2-2026.10.15.7679.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "2026.10.15.7679",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.9-1.10.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.10",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.99.99-2.0.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "2.0",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+$ /src/build/idleleo --root /evidence/F13-container/f13-work/compare-root update xray --manifest /evidence/F13-container/f13-work/compare/manifest-1.0.0-1.0.0.1.json --json (rc=5 0.02s)
+  stdout: {
+            "schemaVersion": 1,
+            "component": "xray",
+            "previousVersion": "",
+            "newVersion": "1.0.0.1",
+            "action": "",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "sizeBytes": 16,
+            "verified": false,
+            "health": false,
+            "restarted": false,
+            "rolledBack": false
+          }
+  stderr: xray 组件操作未完成。详情：downloaded artifact does not match the manifest: sha256 e4bad93e6b87e28e3131f840f7f0aa4ff16cffd8a5346c4b3791a4936489ff5d != 0000000000000000000000000000000000000000000000000000000000000000
+FAIL Go CompareVersions matches Bash version_compare 1.8.20 vs 1.8.20: go=1 bash=0 rc=5; 1.8 vs 1.8.0: go=1 bash=0 rc=5

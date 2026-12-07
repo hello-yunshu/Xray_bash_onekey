@@ -1,8 +1,8 @@
 # 最新状态指针（2026-12-07）
 
-最新状态见[第十二轮增量报告](report-round12-20261207.md)、[第十二轮完整验收账本](acceptance-ledger-round12-20261207.md)、[D2-07 Go 组件更新共享锁实测](evidence/business/component-update-lock-20261207/README.md)和[D2-14 Bash/Go 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。Go/Bash 真实证书续期与真实 TLS/WS 数据面证据仍有效；本轮 Go 组件更新共享锁负例及 24/0 真实 Docker 回归通过。迁移后 Go 普通维护菜单/证书清理同任务对照仍缺，D2-07/08/13 等开放项保留，整体 NO_GO。本文以下各轮状态保留为历史记录。
+最新状态见[第十三轮增量报告](report-round13-20261207.md)、[第十三轮完整验收账本](acceptance-ledger-round13-20261207.md)和[共享锁回归复核证据](evidence/business/component-update-lock-followup-20261207/final/README.md)。提交 `0854b88f0` 的 F13 CI 失败已按原契约修复；最终版本的 F13 58/0、目标 Go race/vet 和真实 Docker Phase E/F 24/0 通过。D2-07/08/13/14 等开放项仍在，整体 NO_GO。此前轮次保留为历史记录。
 
-> **当前状态更新于 2026-12-07：** 本文以下内容是早期审计历史，不再代表最新界面或整体状态。18 屏负责人已签收；Go 组件替换已补共享更新锁并实测通过，但 Bash-owned 端口修改仍由 Guard 拒绝，且未建立 Bash 更新 cron 的完整 Go handoff。请以[第十二轮验收账本](acceptance-ledger-round12-20261207.md)及[第十二轮报告](report-round12-20261207.md)为准。
+> **当前状态更新于 2026-12-07：** 组件更新共享锁现已通过 F13 58/0 与真实 Phase E/F 24/0 复核；首次推送 SHA 的 F13 失败与修复均在账本中保留。D2-07 ownership handoff 及 D2-08/13/14 缺口仍未关闭。请以[第十三轮验收账本](acceptance-ledger-round13-20261207.md)及[第十三轮报告](report-round13-20261207.md)为准。
 
 > **当前状态更新于 2026-12-07：** 本文以下内容是 2026-12-02 候选的历史审计，不再代表最新界面或整体状态。当前候选是 d036074，18 屏为 17 PASS / 1 PARTIAL，负责人已签收视觉；Bash/Go 同任务对照仍部分开放，因此整体仍为 **NO_GO**。请以[第八轮验收账本](acceptance-ledger-round8-20261207.md)、[第八轮报告](report-round8-20261207.md)及[本轮真实任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)为准。
 

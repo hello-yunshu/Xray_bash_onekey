@@ -41,3 +41,8 @@
 | `go_runtime_update_audit` | Go Xray/Nginx 组件更新与 Bash cron 接管可行性只读审查 | 确认 `componentupdate` 有大小/SHA、降级拒绝、备份、健康检查和回滚，但没有签名 manifest 验证或共享锁；scheduler `auto-update` 只更新 Go 管理器，Bash Xray/Nginx cron 仍保留。主 Agent 因此保持 ownership Guard fail-closed，并补上组件手动替换共享锁；完整签名通道/定时 writer handoff 仍开放。Agent 未编辑或运行更新。 |
 
 主 Agent 修改 `internal/componentupdate.Apply` 获取共享 `UpdateLock`，新增锁占用零写入检查；在 `.223` pinned Go 1.27.4 构建真实二进制，使用 systemd、Xray 与真实 Reality 客户端完成 24/0 Phase E/F 回归，以及 `go test -race` / `go vet`。首次运行仅断言文案不匹配，原始日志保留，修正 harness 后在新容器复跑 24/0。该安全加固不关闭 D2-07；当前组件 manifest 仍没有签名验证，调度器完整 handoff 未完成。
+
+
+## 第十三轮 CI 回归修复（2026-12-07）
+
+主 Agent 对推送提交 `0854b88f02807d27d44ffadb7c76b8977f048e99` 的全部 workflow 逐 SHA 读取；release qualification 的 F13 失败日志显示被拒 manifest 令 sandbox 根目录多出锁文件。未修改契约/断言门槛，而是先复现并将加锁延后到只读 manifest/asset 预检后，同时在锁内复读版本。F13 再测发现 JSON action 字段回归，又修复并以 Nginx 完整容器环境复跑 58/0。之后 pinned Go race/vet 和真实 Docker Phase E/F 24/0 均通过。失败、修复前失败尝试与最终原始产物已独立索引；本轮没有代理审批或改写历史通过记录。

@@ -4,9 +4,9 @@
 
 `.223` 一次性 Docker/Xray 环境中的 clean-sequence 对照已补实 Go 迁移、Go 用户增删、Go 备份验证恢复、Go 服务/日志与更新检查；Bash 用户增删、端口往返、备份恢复也有对应实测。本轮又对冻结 Bash 菜单与当前 Go Phase G 补跑真实 HTTP-01 证书续期、CA 失败保留、Xray/TLS 客户端数据面；证书同任务对照由 OPEN 更新为 PARTIAL。Go 端口核心因旧 Bash `install_config.json` 所有权 Guard 拒写，试图仅推导端口开启菜单的代码已撤回。迁移后 Go 普通证书菜单/清理对照、Bash/Go update apply 仍未闭合。
 
-第十二轮为 Go Xray/Nginx 组件替换补上共享更新锁，并在 `.223` 真实 systemd/Xray 容器通过 24/0 Phase E/F 回归及锁竞争菜单负例；D2-07 的 Bash-owned 端口变更和完整 Bash cron handoff 仍未关闭。
+第十二轮共享锁曾在 F13 首次 CI 暴露拒绝路径写入；第十三轮已修正加锁时序和报告字段，最终 F13 58/0、目标 race/vet 通过，并在 `.223` 真实 Docker/systemd/Xray/Reality 容器重跑 Phase E/F 24/0。D2-07 的 Bash-owned 端口变更和完整 Bash cron handoff 仍未关闭。
 
-最新报告：[第十二轮验收报告](report-round12-20261207.md)；[第十二轮验收账本](acceptance-ledger-round12-20261207.md)；[D2-07 组件更新共享锁实测](evidence/business/component-update-lock-20261207/README.md)；[D2-14 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
+最新报告：[第十三轮验收报告](report-round13-20261207.md)；[第十三轮验收账本](acceptance-ledger-round13-20261207.md)；[共享锁回归复核](evidence/business/component-update-lock-followup-20261207/final/README.md)；[D2-14 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
 
 # 本轮验收账本（更新至 2026-12-07）
 
