@@ -2,6 +2,7 @@
 bb76757985bc37fcc9061cccf200b65e56a6e8a8ca20d76dcbecae558380bd95  ./logs/ansi-regression-final.log
 1cc521d782ef989e8d955bc923be8b15b64d18ecf55563da6995ca17d3332edb  ./logs/ansi-regression-r02.log
 580deced4334909278c237fb7609ef4955b7b7be8365cab1e040e5b80453da07  ./logs/build-and-version.txt
+82d994cb64a20b35cce226b643dbc7cf1ad4ef02c7b43c7f9f01785a83ddc35f  ./logs/ci-round19-final-sha-e6f4.txt
 c382956d6fe9917b4949dee38d753b6830b9d7b36b2e7f10e7c6fda44f4d1b06  ./logs/ci-round19-test-install-r01.txt
 a56b186928a6ea13c08d486f36634aa8a1dc6a4753d633229356dbe0f5eace1d  ./logs/ci-round19-test-install-r02.txt
 97842660898bf01a741130affd2701fa0bd56b98e97e992d597b89025f74c299  ./logs/full-go-r01-no-space-summary.txt

@@ -22,6 +22,11 @@
       "sha256": "580deced4334909278c237fb7609ef4955b7b7be8365cab1e040e5b80453da07"
     },
     {
+      "path": "logs/ci-round19-final-sha-e6f4.txt",
+      "size": 1319,
+      "sha256": "82d994cb64a20b35cce226b643dbc7cf1ad4ef02c7b43c7f9f01785a83ddc35f"
+    },
+    {
       "path": "logs/ci-round19-test-install-r01.txt",
       "size": 848,
       "sha256": "c382956d6fe9917b4949dee38d753b6830b9d7b36b2e7f10e7c6fda44f4d1b06"
