@@ -13,7 +13,7 @@
     },
     {
       "path": "SHA256SUMS",
-      "sha256": "5527b169530e22e844dcbe30d2b376440d18416e8f5793b59e5680910a7c4524",
+      "sha256": "efe80153b349a33210fea62cb096404f418ea88712aca32e9f56d121c3a5dcde",
       "bytes": 4631
     },
     {
@@ -93,8 +93,8 @@
     },
     {
       "path": "active-r2/logs/runtime-environment.txt",
-      "sha256": "5a4e99eebafb241d4141efa863b01ef9b22fbedd26f718926994c1662828cfd4",
-      "bytes": 348
+      "sha256": "d7a88369ae8ec05f747c8fd897e5588b708de500619373f83acb8e04e376d28a",
+      "bytes": 374
     },
     {
       "path": "active-r2/logs/source-branch.txt",

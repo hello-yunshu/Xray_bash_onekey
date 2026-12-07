@@ -1,4 +1,4 @@
-host=192.168.3.223 (Ubuntu, Docker 29.10.1)
+host=.223 (Ubuntu private lab host; address redacted, Docker 29.10.1)
 container=idleleo-bash-restore-active-current (disposable; removed after evidence collection)
 image=idleleo-e2e:24.04
 privileged=true; systemd running
