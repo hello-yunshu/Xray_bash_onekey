@@ -6,22 +6,22 @@
   "scope": "D2-14 Go-owned isolated certificate orphan cleanup; D2-07 held-lock update plumbing prework; ANSI evidence-classifier regression fix",
   "fullGoal": "NO_GO / OPEN",
   "integrity": {
-    "artifactCount": 125,
+    "artifactCount": 127,
     "packageManifests": "sha256sum -c SHA256SUMS in each package: pass",
     "packageIndexes": "both package inventories and hashes: pass",
-    "evidenceHygiene": "0 findings in 126 scanned files",
+    "evidenceHygiene": "0 findings in 128 scanned files",
     "gitDiffCheck": "authored source and docs only; raw capture whitespace preserved"
   },
   "artifacts": [
     {
       "path": "../../../../.github/test/test_color_output.py",
-      "sha256": "15c513f53f24c5f7d99bf6c8bb8acbc738151b6ba857a062e7299b2f33c9d529",
-      "bytes": 32414
+      "sha256": "7b411f436b2ebc5edaafdd31092073926c46408b58b62995a719f76841c4a369",
+      "bytes": 33492
     },
     {
       "path": "acceptance-ledger-round19-20261207.md",
-      "sha256": "d0e30ab879d24de2351a798021d29f826daee45225da76dc91e364675e1eaab6",
-      "bytes": 18093
+      "sha256": "d4e9acb0866b55743f4c602ff166882e1c697bd53541d40ff26d889bea43280e",
+      "bytes": 18279
     },
     {
       "path": "agent-handoffs.md",
@@ -575,13 +575,18 @@
     },
     {
       "path": "evidence/business/schedule-lock-plumbing-round19-20261207/SHA256SUMS",
-      "sha256": "d9f73c44219dd56d5ac24ca80f64a80ee55ffb7ae3300af25d788613875ff088",
-      "bytes": 882
+      "sha256": "0ac6a56f1db9fcdfd0ee05f7b8c0ceb83c192e6aebad690ebbfa1f25c3aaff17",
+      "bytes": 1086
     },
     {
       "path": "evidence/business/schedule-lock-plumbing-round19-20261207/evidence-index.json",
-      "sha256": "bd41578d4f846161863091860a4436cde19e37a828ddf8ed971c1f6e9ade3a20",
-      "bytes": 1625
+      "sha256": "e84343a3c09f3c173ab60a2a632289ec96b1659918dc80a2ae9bbc27ce0cf744",
+      "bytes": 1958
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-final.log",
+      "sha256": "bb76757985bc37fcc9061cccf200b65e56a6e8a8ca20d76dcbecae558380bd95",
+      "bytes": 9312
     },
     {
       "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-r02.log",
@@ -597,6 +602,11 @@
       "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/ci-round19-test-install-r01.txt",
       "sha256": "c382956d6fe9917b4949dee38d753b6830b9d7b36b2e7f10e7c6fda44f4d1b06",
       "bytes": 848
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/ci-round19-test-install-r02.txt",
+      "sha256": "a56b186928a6ea13c08d486f36634aa8a1dc6a4753d633229356dbe0f5eace1d",
+      "bytes": 712
     },
     {
       "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/full-go-r01-no-space-summary.txt",
@@ -625,8 +635,8 @@
     },
     {
       "path": "report-round19-20261207.md",
-      "sha256": "1b3ee4407ca9ec9c2ade27e85b8f2c1d2097f54810d56493be226ecc52341179",
-      "bytes": 5723
+      "sha256": "cfdc266847a9579178cd23260ada51c5e82f96f97db3fb7c59772e9db4b5f9b8",
+      "bytes": 5851
     },
     {
       "path": "report.md",

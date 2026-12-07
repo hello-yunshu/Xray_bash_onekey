@@ -24,7 +24,7 @@
 
 独立只读 Round19 QA 未发现阻止本轮提交的实现、范围或索引问题；同时指出 held-lock API 的调用方必须保证 `ApplyWithLock` 执行期间不并发调用 `Release`。该生命周期前提已写入 API 注释；并发释放不属于本轮已验证用法。
 
-首个提交 `376f3a3d375f3c3a8df215c44fd9589aadbb9dae` 的 8 条 CI 中 7 条通过，Test Install 失败：Phase 1 ANSI scanner 将新 PTY redaction helper 的两条 regex 字面量误判为 production output risk（`capture_go_menu_base.py`）。不是跳过门禁或放宽扫描规则；主 Agent 在 `.github/test/test_color_output.py` 为该精确 helper 文件名增加 test-fixture 分类和负向分类自检，随后实际运行 `python3 .github/test/test_color_output.py` 得 **84/0**。原失败 run 与本地重跑日志均保留在锁接口证据包；修复提交后的 CI 结论仍待精确 SHA 回填。
+首个提交 `376f3a3d375f3c3a8df215c44fd9589aadbb9dae` 的 8 条 CI 中 7 条通过，Test Install 失败：Phase 1 ANSI scanner 将新 PTY redaction helper 的两条 regex 字面量误判为 production output risk（`capture_go_menu_base.py`）。第二提交为该 helper 增加精确 test-fixture 分类后，Test Install 再次发现归档的扫描器测试日志中故意展示的转义反例被当作生产输出（83/1）。主 Agent 对 helper 与两份精确测试产物分别设置 test-fixture/test-evidence 分类及自检，没有 `.log` 全局豁免。最终本地 `python3 .github/test/test_color_output.py` **86/0**，原始输出见 `ansi-regression-final.log`；两次 CI 失败也保留，最终修复 SHA 的 CI 仍待回填。
 
 此 API 尚未接入 Go scheduler。Xray/Nginx 更新仍无定时 apply、合格的双组件签名 feed、Bash 更新 cron 的无损回滚交接、原有每日 cadence/retry 语义覆盖或上游发布。Guard 保持 fail-closed。D2-07 仍 BLOCKED/OPEN。
 

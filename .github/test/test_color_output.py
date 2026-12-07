@@ -242,6 +242,10 @@ TERMINAL_RENDERER_FILES = frozenset({"internal/cli/menu_terminal.go"})
 # This captured scanner run contains its own deliberate ANSI counterexamples.
 CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log",
+    # Round19 scanner output intentionally prints escaped counterexamples; it
+    # is a test log, never a path emitted by the product.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-r02.log",
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-final.log",
 })
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
@@ -478,6 +482,10 @@ def test_static():
           "Go terminal renderer assertions are test fixtures")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"), "\\033") == "test-evidence",
           "captured ANSI scanner run is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-r02.log"), r"\\033") == "test-evidence",
+          "Round19 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-final.log"), r"\\033") == "test-evidence",
+          "Round19 final ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
           "the 2026-12-03 run is first-party terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",

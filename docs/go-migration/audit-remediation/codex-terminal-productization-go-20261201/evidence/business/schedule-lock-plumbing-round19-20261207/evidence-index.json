@@ -7,6 +7,11 @@
       "sha256": "02a2e62ab69fded5a24842f2b67e88d98be60d6be38f40f60d648e2122f8a4b4"
     },
     {
+      "path": "logs/ansi-regression-final.log",
+      "size": 9312,
+      "sha256": "bb76757985bc37fcc9061cccf200b65e56a6e8a8ca20d76dcbecae558380bd95"
+    },
+    {
       "path": "logs/ansi-regression-r02.log",
       "size": 9200,
       "sha256": "1cc521d782ef989e8d955bc923be8b15b64d18ecf55563da6995ca17d3332edb"
@@ -20,6 +25,11 @@
       "path": "logs/ci-round19-test-install-r01.txt",
       "size": 848,
       "sha256": "c382956d6fe9917b4949dee38d753b6830b9d7b36b2e7f10e7c6fda44f4d1b06"
+    },
+    {
+      "path": "logs/ci-round19-test-install-r02.txt",
+      "size": 712,
+      "sha256": "a56b186928a6ea13c08d486f36634aa8a1dc6a4753d633229356dbe0f5eace1d"
     },
     {
       "path": "logs/full-go-r01-no-space-summary.txt",
