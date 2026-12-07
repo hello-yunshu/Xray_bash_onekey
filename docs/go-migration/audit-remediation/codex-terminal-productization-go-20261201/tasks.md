@@ -1,6 +1,10 @@
 # 2026-12-07 D2 clean-sequence update
 
-## 2026-12-07 第十六轮增量（当前最新）
+## 2026-12-07 第十七轮裁定（当前最新）
+
+D2-08 备份恢复对照已依据冻结 Bash v3.3.6 的真实活跃服务恢复失败、迁移后 Go 菜单完成六文件事务恢复并通过 Reality 客户端，以及当前分支 Bash 修复的独立实测，复核为**比较项 PASS**。两级证据 SHA256SUMS 均已复核。裁定细节见[第十七轮报告](report-round17-20261207.md)和[第十七轮完整账本](acceptance-ledger-round17-20261207.md)。D2-07、D2-13、D2-14 仍未完成；完整 Goal 仍 **NO_GO / OPEN**。
+
+## 2026-12-07 第十六轮增量（历史记录）
 
 Go Xray/Nginx 手动组件更新新增独立 URL 通道和 fail-closed Ed25519 manifest 验证。Go 1.27.4 build hash `c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf`；组件/签名/CLI 关键包 race tests、vet、646 条目六语校验均通过；真实 F13 **60/0**；真实 Xray 26.11.9 sandbox 更新健康检查和篡改 manifest 零写入拒绝通过。详见[第十六轮报告](report-round16-20261207.md)、[第十六轮完整账本](acceptance-ledger-round16-20261207.md)、[签名组件通道证据](evidence/business/go-component-signed-channel-20261207/README.md)。 产品与证据 commit `1d77766e00ef5a97c2c5acae1e19b4f7c929a7e9` 的 push Privacy Guard run `47795182793` 已成功；没有声称其他 workflow 通过。
 

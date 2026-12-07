@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-07）
 
-最新状态见[第十六轮增量报告](report-round16-20261207.md)、[第十六轮完整验收账本](acceptance-ledger-round16-20261207.md)和[Go signed component channel 实测](evidence/business/go-component-signed-channel-20261207/README.md)。Go 组件/CLI race tests、vet、六语目录校验通过；真实 F13 60/0；真实 Xray 26.11.9 sandbox signed-manifest 与 tamper-zero-write 检查通过。D2-07 writer handoff、D2-08/13/14 和外部能力项仍开放，完整 Goal NO_GO。
+最新裁定见[第十七轮增量报告](report-round17-20261207.md)及[第十七轮完整验收账本](acceptance-ledger-round17-20261207.md)。D2-08 固定历史 Bash 与 Go 备份恢复同任务比较已按现有实测证据复核为 PASS；D2-07 writer handoff、D2-13 正向安全更新、D2-14 迁移后同根证书比较和外部能力项仍开放，完整 Goal NO_GO。第十六轮 Go signed component channel 技术证据仍见[组件通道报告](report-round16-20261207.md)与[真实验收证据](evidence/business/go-component-signed-channel-20261207/README.md)。
 
 ---
 
