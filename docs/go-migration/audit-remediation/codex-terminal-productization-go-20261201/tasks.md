@@ -8,7 +8,7 @@
 
 最新报告：[第十四轮验收报告](report-round14-20261207.md)；[第十四轮验收账本](acceptance-ledger-round14-20261207.md)；[共享锁回归复核](evidence/business/component-update-lock-followup-20261207/final/README.md)；[D2-14 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
 
-# 本轮验收账本（更新至 2026-12-07）
+# 本轮验收账本（更新至 2026-12-07，第十五轮补充）
 
 > 当前状态以本节和本文末的 2026-12-07 复核为准；下方 2026-12-02 表格保留为历史快照，不覆盖本次 d036074 验收。
 
@@ -55,3 +55,8 @@
 候选 `6e7ae1c8…` 的临时诊断运行发现备份流程绕过默认取消确认，后续输入因此错位；该候选和不完整的 249 PTY 目录不被计为通过。修复确认门禁、加上默认拒绝零写入测试后，以 `01a7553e…` 重跑全量 Go 检查和 Docker closeout，结果 86/0、261 captures。记录见 `evidence/invalidated-backup-confirmation-attempt-20261202.md`。
 
 首次安装接口复核：代理节点直接调用需要受信 Xray 文件及完整配置输入的 Go 部署入口，当前菜单未实现受信制品选择。中转已有独立 Go 部署入口，接受上游 host:port 和监听端口，仍缺菜单输入、默认取消预览及运行验证。两者均不能以首次使用页可见作为安装通过。
+
+
+## 第十五轮增量（2026-12-07）
+
+Go-owned Xray-only 一次性 Docker/systemd/Xray/Pebble 实际证书流程 **52 PASS / 0 FAIL**：HTTP-01 签发与续期、菜单状态页、默认 No 零写入、确认后只清理孤儿 pair、活动 pair 和真实 Reality 客户端均保持正常。修复证书扫描器把不存在且无受管 Nginx 的可选 Nginx 配置树误判为不完整；managed Nginx 存在但配置缺失仍 fail-closed。目标 Go 回归 6/0。该补测不等价于 Bash-owned root handoff 后 Go 菜单同根验收；D2-14 仍 PARTIAL，完整 Goal NO_GO。详见[第十五轮报告](report-round15-20261207.md)、[验收账本](acceptance-ledger-round15-20261207.md)及[证据包](evidence/business/go-cert-menu-cleanup-fix-20261207/README.md)。

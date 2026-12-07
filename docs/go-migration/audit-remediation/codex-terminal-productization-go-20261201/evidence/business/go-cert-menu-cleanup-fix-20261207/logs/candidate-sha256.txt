@@ -1,0 +1,2 @@
+c2e8e90814e072af1efe81ab18964b7c759bcb248278e185c6658efbf29dc55e  /tmp/idleleo-go-cert-menu-current-20261207/build/idleleo
+60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739  /tmp/idleleo-go-cert-menu-current-20261207/build/idleleo-recover

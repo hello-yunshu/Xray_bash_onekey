@@ -609,6 +609,12 @@ func collectCertReferences(paths host.Paths, meta store.Metadata) certReferenceS
 		if err != nil {
 			continue
 		}
+		if _, statErr := os.Stat(dir); os.IsNotExist(statErr) && !managedNginxInstalled(paths) {
+			// These are optional config trees on Xray-only installs. Their
+			// absence cannot hide a reference from a managed Nginx instance
+			// because there is no managed Nginx binary to consume them.
+			continue
+		}
 		_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
 			if err != nil {
 				scan.incomplete("cannot read configuration " + path)

@@ -73,6 +73,43 @@ func TestClearCertificatesRemovesOnlyUnusedProjectMaterial(t *testing.T) {
 	assertPlanned(t, rep, filepath.Join(certDir, "xray.crt"), certActionDelete, false)
 }
 
+func TestClearCertificatesAllowsMissingOptionalNginxTreesWithoutManagedNginx(t *testing.T) {
+	root := sandbox(t)
+	certDir := filepath.Join(root, "etc/idleleo/cert")
+	writeGuardTestFile(t, filepath.Join(certDir, "unused.crt"), []byte("project cert"))
+	writeManagedMarkerHashes(t, certDir, filepath.Join(certDir, "unused.crt"))
+
+	rep, err := ClearCertificates(context.Background(), ClearCertsSpec{Root: root, DryRun: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rep.Warnings) != 0 {
+		t.Fatalf("missing optional Nginx config trees must not make Xray-only cleanup incomplete: %v", rep.Warnings)
+	}
+	if len(rep.Planned) != 1 || rep.Planned[0].Action != certActionDelete {
+		t.Fatalf("an unused, identity-owned cert should be eligible for removal: %+v", rep.Planned)
+	}
+}
+
+func TestClearCertificatesFailsClosedWhenManagedNginxLacksConfigTree(t *testing.T) {
+	root := sandbox(t)
+	certDir := filepath.Join(root, "etc/idleleo/cert")
+	writeGuardTestFile(t, filepath.Join(certDir, "unused.crt"), []byte("project cert"))
+	writeManagedMarkerHashes(t, certDir, filepath.Join(certDir, "unused.crt"))
+	writeGuardTestFile(t, filepath.Join(root, "usr/local/nginx/sbin/nginx"), []byte("nginx binary"))
+
+	rep, err := ClearCertificates(context.Background(), ClearCertsSpec{Root: root, DryRun: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rep.Warnings) == 0 {
+		t.Fatal("a managed Nginx install with missing configuration must remain fail-closed")
+	}
+	if len(rep.Planned) != 1 || rep.Planned[0].Action != certActionKeep {
+		t.Fatalf("cannot prove the certificate is unused when managed Nginx config is missing: %+v", rep.Planned)
+	}
+}
+
 func TestClearCertificatesKeepsDirectoryWithUnknownOwnership(t *testing.T) {
 	root := sandbox(t)
 	archive := filepath.Join(root, "etc/idleleo/cert/archive")
