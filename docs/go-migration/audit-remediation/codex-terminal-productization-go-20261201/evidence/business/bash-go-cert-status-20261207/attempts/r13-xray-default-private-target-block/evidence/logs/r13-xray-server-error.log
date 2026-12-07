@@ -1,0 +1,3 @@
+2026/12/07 00:43:10.531415 [Warning] core: Xray 26.11.9 started
+2026/12/07 00:43:13.064391 [Warning] [935120320] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:8080, blackholing connection for 1m1s
+2026/12/07 00:45:17.557389 [Warning] [2436509196] proxy/freedom: target blocked by a finalrule: tcp:198.18.0.159:80, blackholing connection for 52s

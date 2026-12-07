@@ -1,8 +1,8 @@
 # 最新状态指针（2026-12-07）
 
-最新状态见[第九轮增量报告](report-round9-20261207.md)、[第九轮完整验收账本](acceptance-ledger-round9-20261207.md)、[D2-14 证据索引](evidence/business/bash-go-cert-status-20261207/evidence-index.json)。本轮将 D2-14 推进到 PARTIAL：Bash 菜单与 Go 证书状态命令读取同一张 TLS 测试证书，Nginx TLS 客户端、Xray 配置测试与服务状态均有真实 Docker 证据；证书完整生命周期及 Xray TLS 用户数据面仍未闭合，D2-07/08/13 等开放项保留，整体 NO_GO。本文以下各轮状态保留为历史记录。
+最新状态见[第十轮增量报告](report-round10-20261207.md)、[第十轮完整验收账本](acceptance-ledger-round10-20261207.md)、[D2-14 证据索引](evidence/business/bash-go-cert-status-20261207/evidence-index.json)。r15 已在 D2-14 补上真实隔离 Xray TLS/WebSocket 客户端数据面（HTTP 200、46 bytes；Nginx `/ws` 101），证书状态读取与 Nginx TLS 客户端也有 Docker 实测；生命周期对照与迁移后 Go 管理菜单仍未闭合，D2-07/08/13 等开放项保留，整体 NO_GO。本文以下各轮状态保留为历史记录。
 
-> **当前状态更新于 2026-12-07：** 本文以下内容是早期审计历史，不再代表最新界面或整体状态。当前候选是 d036074（Go 证据增量按 edc263d 代码构建），18 屏负责人已签收；D2-14 有限状态读取与 Nginx TLS 探测通过，但完整对照仍开放，整体仍为 **NO_GO**。请以[第九轮验收账本](acceptance-ledger-round9-20261207.md)及[第九轮报告](report-round9-20261207.md)为准。
+> **当前状态更新于 2026-12-07：** 本文以下内容是早期审计历史，不再代表最新界面或整体状态。当前候选是 d036074（Go 证据增量按 edc263d 代码构建），18 屏负责人已签收；D2-14 隔离 Xray TLS/WS 客户端数据面已通过，但完整证书生命周期对照仍开放，整体仍为 **NO_GO**。请以[第九轮验收账本](acceptance-ledger-round10-20261207.md)及[第十轮报告](report-round10-20261207.md)为准。
 
 > **当前状态更新于 2026-12-07：** 本文以下内容是 2026-12-02 候选的历史审计，不再代表最新界面或整体状态。当前候选是 d036074，18 屏为 17 PASS / 1 PARTIAL，负责人已签收视觉；Bash/Go 同任务对照仍部分开放，因此整体仍为 **NO_GO**。请以[第八轮验收账本](acceptance-ledger-round8-20261207.md)、[第八轮报告](report-round8-20261207.md)及[本轮真实任务对照](evidence/business/bash-go-task-comparison-20261207/README.md)为准。
 

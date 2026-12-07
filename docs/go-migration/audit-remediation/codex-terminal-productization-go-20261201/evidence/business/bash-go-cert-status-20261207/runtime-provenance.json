@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "task": "D2-14",
   "verdict": "PARTIAL",
-  "run": "r11",
+  "run": "r15",
   "host": "Ubuntu 192.168.3.223",
   "containerImage": "idleleo-e2e:24.04",
   "goProductCommit": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
@@ -15,12 +15,21 @@
     "Go Bash-owned migration entry through real PTY",
     "Go xray cert status --json against identical certificate bytes",
     "Nginx TLS client curl with trusted test CA: HTTP 200 and verify=0",
-    "Xray config test: Configuration OK",
+    "Xray server and client config tests: Configuration OK",
+    "Real Xray VLESS over TLS/WebSocket client through Nginx to isolated HTTP origin: HTTP 200, 46 bytes; Nginx recorded WS 101",
     "Xray and Nginx services active"
   ],
   "excluded": [
     "Go normal management menu before migration activation",
     "Bash/Go issue-renew-clear lifecycle parity",
-    "Xray TLS/WebSocket client data plane"
-  ]
+    "Public upstream and production client configuration",
+    "TLS certificate rotation and client pin update lifecycle"
+  ],
+  "runnerExit": 0,
+  "xrayClientProbe": {
+    "httpStatus": 200,
+    "bytes": 46,
+    "nginxWebSocketStatus": 101,
+    "tlsPeerValidation": "runtime SHA-256 leaf pin"
+  }
 }

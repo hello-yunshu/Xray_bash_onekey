@@ -40,7 +40,7 @@ cp /etc/idleleo/cert/xray.key "$ACME_FIXTURE_DIR/cert-qa.invalid.key"
 chmod 0600 "$ACME_FIXTURE_DIR/cert-qa.invalid.key"
 FIXTURE_UUID="$(python3 -c 'import uuid; print(uuid.uuid4())')"
 cat >/etc/idleleo/conf/xray/config.json <<JSON
-{"log":{"loglevel":"warning","error":"/var/log/xray/error.log"},"inbounds":[{"listen":"127.0.0.1","port":18080,"protocol":"vless","settings":{"clients":[{"id":"$FIXTURE_UUID","email":"qa-cert"}],"decryption":"none"},"streamSettings":{"network":"ws","wsSettings":{"path":"/ws"}}}],"outbounds":[{"protocol":"freedom"}]}
+{"log":{"loglevel":"warning","error":"/var/log/xray/error.log"},"inbounds":[{"listen":"127.0.0.1","port":18080,"protocol":"vless","settings":{"clients":[{"id":"$FIXTURE_UUID","email":"qa-cert"}],"decryption":"none"},"streamSettings":{"network":"ws","wsSettings":{"path":"/ws"}}}],"outbounds":[{"protocol":"freedom","settings":{"finalRules":[{"action":"allow","network":"tcp","ip":["127.0.0.1/32"],"port":"8080"}]}}]}
 JSON
 chmod 0600 /etc/idleleo/conf/xray/config.json
 cat >/etc/systemd/system/xray.service <<'UNIT'
@@ -90,6 +90,52 @@ curl --fail --silent --show-error --cacert /etc/idleleo/cert/qa-ca.crt \
   https://cert-qa.invalid:9443/ >"$E/logs/tls-client-probe.txt"
 grep -qx 'httpStatus=200' "$E/logs/tls-client-probe.txt"
 grep -qx 'sslVerify=0' "$E/logs/tls-client-probe.txt"
+mkdir -p /var/www/upstream
+printf 'Xray TLS client reached the local HTTP origin\n' >/var/www/upstream/index.html
+python3 -m http.server 8080 --bind 127.0.0.1 --directory /var/www/upstream \
+  >"$E/logs/upstream-http.log" 2>&1 &
+UPSTREAM_PID=$!
+sleep 0.5
+CERT_PIN="$(openssl x509 -in /etc/idleleo/cert/xray.crt -outform DER | sha256sum | cut -d' ' -f1)"
+export CERT_PIN
+printf '127.0.0.1 cert-qa.invalid\n' >>/etc/hosts
+python3 - <<'PY'
+import json, os
+with open('/etc/idleleo/conf/xray/config.json', encoding='utf-8') as f:
+    server = json.load(f)
+user_id = server['inbounds'][0]['settings']['clients'][0]['id']
+client = {
+    'log': {'loglevel': 'warning'},
+    'inbounds': [{'listen': '127.0.0.1', 'port': 10809, 'protocol': 'socks', 'settings': {'udp': False}}],
+    'outbounds': [{
+        'protocol': 'vless',
+        'settings': {'vnext': [{'address': 'cert-qa.invalid', 'port': 9443, 'users': [{'id': user_id, 'encryption': 'none'}]}]},
+        'streamSettings': {
+            'network': 'ws', 'security': 'tls',
+            'tlsSettings': {'serverName': 'cert-qa.invalid', 'pinnedPeerCertSha256': os.environ['CERT_PIN']},
+            'wsSettings': {'path': '/ws', 'host': 'cert-qa.invalid'},
+        },
+    }, {'protocol': 'freedom'}],
+}
+with open('/tmp/xray-client-qa.json', 'w', encoding='utf-8') as f:
+    json.dump(client, f)
+PY
+/usr/local/bin/xray run -test -c /tmp/xray-client-qa.json >"$E/logs/xray-client-config-test.log" 2>&1
+/usr/local/bin/xray run -c /tmp/xray-client-qa.json >"$E/logs/xray-client.log" 2>&1 &
+CLIENT_PID=$!
+for _ in $(seq 1 40); do
+  ss -ltn 2>/dev/null | grep -q ':10809 ' && break
+  sleep 0.25
+done
+curl --fail --silent --show-error --proxy socks5h://127.0.0.1:10809 \
+  -o "$E/logs/xray-tls-client-body.txt" \
+  -w 'curlExit=0\nhttpStatus=%{http_code}\nbytes=%{size_download}\n' \
+  http://127.0.0.1:8080/ >"$E/logs/xray-tls-client-probe.txt"
+grep -qx 'httpStatus=200' "$E/logs/xray-tls-client-probe.txt"
+kill "$CLIENT_PID" 2>/dev/null || true
+wait "$CLIENT_PID" 2>/dev/null || true
+kill "$UPSTREAM_PID" 2>/dev/null || true
+wait "$UPSTREAM_PID" 2>/dev/null || true
 cat >/usr/local/bin/bash-menu-test <<'MENU'
 #!/usr/bin/env bash
 _TEST_MODE=1

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "runId": "d2-14-cert-status-20261207-r11",
-  "fileCount": 72,
-  "totalBytes": 53603,
+  "runId": "d2-14-cert-status-20261207-r15",
+  "fileCount": 139,
+  "totalBytes": 96417,
   "redactedFiles": [],
   "redactionViolations": [],
   "files": [
     {
       "path": "README.md",
-      "bytes": 4283,
-      "sha256": "0328f85470d62e5beeefb510cdfdc1a24f8f652f494aac2ceb625ec0e2bd6c43"
+      "bytes": 4902,
+      "sha256": "74625ece0bdb607742a5ea28e6255caeb04855502ffcee70e243f8079e3ead81"
     },
     {
       "path": "SHA256SUMS",
-      "bytes": 7907,
-      "sha256": "00f43c7ecdbbb6934bf14a3b4ad877fe5a7e34ac64fd8360bc4a6ff70ed724b1"
+      "bytes": 17113,
+      "sha256": "3bd97a439a85219022df6fd0782775d3f0bef66f04c18bc20aeed305296d82cd"
     },
     {
       "path": "pty_capture.py",
@@ -23,33 +23,33 @@
     },
     {
       "path": "run_inside.sh",
-      "bytes": 5538,
-      "sha256": "a20b8b2163335c9a636e53d0315c8f830925a4069466b0022c8007775784008e"
+      "bytes": 7744,
+      "sha256": "776045db87d33f1754ebce68924668d9ce11ab22ff5d27dfb96ceb4d8902604c"
     },
     {
       "path": "runtime-provenance.json",
-      "bytes": 1020,
-      "sha256": "d8e38a6b6e3044288f1c733d258a3a8b8ec6be26d6a80c047c50d336a4e88d41"
+      "bytes": 1420,
+      "sha256": "4980e3d09e51bdf305bb85a00a7308d860f78d92e8fd24739ee7bb50b8156563"
     },
     {
       "path": "pty/bash-cert-status.pty.log.gz",
-      "bytes": 890,
-      "sha256": "bc14c12c9bb339db15dba0458d5f757c36a6f0fc53eb41a47754a7333710485d"
+      "bytes": 932,
+      "sha256": "d66eb15755d9e9d2851206a07806c965f5f72d6a20bb1eabc57f06fe1e4e982f"
     },
     {
       "path": "pty/go-migration-entry.pty.log.gz",
-      "bytes": 363,
-      "sha256": "2d3037f12312b415ef4fe73531c40493177f95183cf40d669df9e2759bd15146"
+      "bytes": 365,
+      "sha256": "aabb5d27c3455be59ed0d762db8a460314d621e6967a58ca461f3f55ab4ee530"
     },
     {
       "path": "logs/apt-update.log",
       "bytes": 1634,
-      "sha256": "be1090c8bcc0a4d8d5e649fc538f8e7abf2deda732245cf61d8b88ca28a01ea2"
+      "sha256": "c7a50f2bfc3c1ccf817a0007ae4bfe444fd3c42c68c3d9d902e3909e2550df72"
     },
     {
       "path": "logs/artifact-and-cert-hashes.sha256",
       "bytes": 603,
-      "sha256": "328f5e7c734ad6953d68afdc2e1ae7f336ec3de3555545387ecbab5b4b59783c"
+      "sha256": "d00c0a3c7a1a4ea119f48ee9885ac473354c20ca6871b79e39573dd17ce71c98"
     },
     {
       "path": "logs/bash-go-cert-files-equal.txt",
@@ -69,12 +69,17 @@
     {
       "path": "logs/cert-facts.log",
       "bytes": 126,
-      "sha256": "0ece159137af9fed0c76a502775f14bbfc92287b3721582934d1bd041968c746"
+      "sha256": "9a93b85a87094e843f4c965f1d77931e16226fc98dc0daa4cfa00ecf76caa44a"
     },
     {
       "path": "logs/cert-pair.sha256",
       "bytes": 186,
-      "sha256": "4fdd3aaaa4f01dac2e63ac3ae7bec232eb3245755eefe9056ef75df421b85223"
+      "sha256": "868bba79d2095a0d94f2b0269e3df71ce5cb76d77bc4dd85c121a5f453d057e4"
+    },
+    {
+      "path": "logs/docker-container-id-r15.txt",
+      "bytes": 65,
+      "sha256": "517760a7f03e621dfb4a03dda2d75d282eaea66fcaa3d8d382198cf7314ed9d4"
     },
     {
       "path": "logs/docker-container-id.txt",
@@ -82,9 +87,19 @@
       "sha256": "1336e009238422442167f8628fc6d0d25ea57d9bdfd3397a1be476a66aa14987"
     },
     {
+      "path": "logs/docker-image-id-r15.txt",
+      "bytes": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
       "path": "logs/docker-image-id.txt",
       "bytes": 72,
       "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "logs/go-build-r15.log",
+      "bytes": 141,
+      "sha256": "ce7b628a77800f2d68727335aa6f82c7a0ca6d2a806a5562e7c483c80b9dc3d7"
     },
     {
       "path": "logs/go-build.log",
@@ -92,9 +107,14 @@
       "sha256": "d533a1a146aba657b320a5eac6698d1dd93bb9b91b350b6c1c23a27070d2fbe1"
     },
     {
+      "path": "logs/go-cert-status-r15.json",
+      "bytes": 580,
+      "sha256": "ec78b52d0c30e14afb964b2eada398ef779e6dd1381a3afc351cb059f68a0313"
+    },
+    {
       "path": "logs/go-cert-status.json",
       "bytes": 580,
-      "sha256": "5afda3773dca168288873f72ac1f2d27049b0ff1b82010c00c1c245e384f8aea"
+      "sha256": "ec78b52d0c30e14afb964b2eada398ef779e6dd1381a3afc351cb059f68a0313"
     },
     {
       "path": "logs/go-version.txt",
@@ -119,7 +139,7 @@
     {
       "path": "logs/nginx-install.log.gz",
       "bytes": 751,
-      "sha256": "0e791b49571a7a807cb09ef568a7ede154a2c1a7ca67663faaea0f35c18115d9"
+      "sha256": "1aa7b5d298966f5f3d25105a751a22e8fcd66622b75ca241ba5621082465103a"
     },
     {
       "path": "logs/nginx-version.txt",
@@ -128,8 +148,18 @@
     },
     {
       "path": "logs/openssl-cert-generation.log",
-      "bytes": 3537,
-      "sha256": "2ecd71ff346dc88b723d3ecc1c9a248474565ee03db9db5b3c3d520a69e81e41"
+      "bytes": 4284,
+      "sha256": "b9e2545960b8c843ace96192f33891f7c250c4e81e189f454d114e5d2fa572fb"
+    },
+    {
+      "path": "logs/r15-nginx-access.log",
+      "bytes": 272,
+      "sha256": "b91274ed5a5200a3694777cd302c9f773ea0fd2dafb79c4f455644139c837e64"
+    },
+    {
+      "path": "logs/r15-xray-server-error.log",
+      "bytes": 64,
+      "sha256": "0c03c8b42cff6fe24241abc7e8f2114cc4ca0b8ce4760c35827f5f78e54232d4"
     },
     {
       "path": "logs/runner-r11.log",
@@ -137,9 +167,24 @@
       "sha256": "49dce799f38a4ce70e02e1518b09658624bea099ab8794b2a37695c46b831b13"
     },
     {
+      "path": "logs/runner-r15.log",
+      "bytes": 325,
+      "sha256": "49dce799f38a4ce70e02e1518b09658624bea099ab8794b2a37695c46b831b13"
+    },
+    {
       "path": "logs/services-after-menu.txt",
       "bytes": 14,
       "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "logs/services-r15.txt",
+      "bytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "logs/source-archive-r15.sha256",
+      "bytes": 104,
+      "sha256": "3ea7c6ce69fdd6250587967a5507c42fb935faefc1a3bbbb9885572f30c02f8a"
     },
     {
       "path": "logs/source-archive.sha256",
@@ -157,14 +202,39 @@
       "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
     },
     {
+      "path": "logs/upstream-http.log",
+      "bytes": 60,
+      "sha256": "1fa9769136c0cf0c49831e9d7e0ac4e18c6b9910d1f392365b3175a173b84a81"
+    },
+    {
       "path": "logs/xray-active.log",
       "bytes": 7,
       "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
     },
     {
+      "path": "logs/xray-client-config-test.log",
+      "bytes": 474,
+      "sha256": "6c216d8ebe26c1e38dad332f32de6e5587297f94fb4e1f59c48b75bdf0e52e67"
+    },
+    {
+      "path": "logs/xray-client.log",
+      "bytes": 600,
+      "sha256": "1c028aafc8d192031968d78db26b37aac2fc16e5f45f2a0383f004e5f335cc71"
+    },
+    {
       "path": "logs/xray-config-test.log",
       "bytes": 484,
-      "sha256": "c225353a9615d8ccb7f04971caed4cc5e7b4c427ed1849ba995a73d6f857ac01"
+      "sha256": "68bda79478d9e25d61b3108568c724c967894d7890a05a3475299933edc991af"
+    },
+    {
+      "path": "logs/xray-tls-client-body.txt",
+      "bytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "logs/xray-tls-client-probe.txt",
+      "bytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
     },
     {
       "path": "logs/xray-version.txt",
@@ -173,8 +243,8 @@
     },
     {
       "path": "attempts/chronology.md",
-      "bytes": 2856,
-      "sha256": "2804c46f2ba8195a4b3468309f1d375ff47419f3577dbf6ea63acaa821f5895b"
+      "bytes": 4183,
+      "sha256": "644f479d0ce119897a391c70b76053adab2193cf87ca8e484ffcb5554b646f56"
     },
     {
       "path": "attempts/excluded-r05-runner.log",
@@ -302,6 +372,96 @@
       "sha256": "c74a413b5e606bc7d2c485683b143eacc90275e98aa6d1f5fe434328b6c32d8b"
     },
     {
+      "path": "attempts/r13-xray-default-private-target-block/runner.log",
+      "bytes": 314,
+      "sha256": "91676e9d62dc507e100a65e26f1f26d0765bee014a8334913b1facc8d91e8c0e"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/apt-update.log",
+      "bytes": 1634,
+      "sha256": "6a57df42f8dcd43e0f03f8151f535a6d98a8db66db65a6a3342186d435087e52"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/cert-facts.log",
+      "bytes": 126,
+      "sha256": "e69c8010139fd8497f5566866114b470922b92319046809c6dcb9d7f2e0749f8"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/https-body.txt",
+      "bytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/nginx-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/nginx-config-test.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/nginx-install.log.gz",
+      "bytes": 751,
+      "sha256": "5f12c63369dad4510801bbf412b13849e8149d4eff3b8082d05bfd5c80e51370"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/openssl-cert-generation.log",
+      "bytes": 2842,
+      "sha256": "3f598a5a10a7a1cb179eda1fde55b79f9f74dbdda8243aa839cf743cee60e5d3"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/r13-nginx-access.log",
+      "bytes": 456,
+      "sha256": "50860dbc431384a3b25c00f8736ff700f37b85166e43e801d8ba683a5c19a176"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/r13-xray-server-error.log",
+      "bytes": 359,
+      "sha256": "c0fc7bef07fe5cc9a2fc0afe110172faa3181cc05a9ac63cae5597b137783af0"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/tls-client-probe.txt",
+      "bytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/trust-store-update.log",
+      "bytes": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/upstream-http.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/xray-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/xray-client-config-test.log",
+      "bytes": 474,
+      "sha256": "c945739fc00715170794dd7d81b7bc95d1fdeb1c0e8a272db96c419216fdc2bf"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/xray-client.log",
+      "bytes": 680,
+      "sha256": "d005f9caf3416ef93bb018591f1030047d07463436e5f598b356d1dd11aa476c"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/xray-config-test.log",
+      "bytes": 484,
+      "sha256": "9f7692c8d6a2607642b7696df119cbcd0136cd26ee919bb688850219b63e7f18"
+    },
+    {
+      "path": "attempts/r13-xray-default-private-target-block/evidence/logs/xray-tls-client-probe.txt",
+      "bytes": 34,
+      "sha256": "37539f1e45e8932c75338f02c911583d7868ececc70de3eb4a4dfa305fe32262"
+    },
+    {
       "path": "attempts/excluded-r10-absolute-test-path/runner.log",
       "bytes": 325,
       "sha256": "49dce799f38a4ce70e02e1518b09658624bea099ab8794b2a37695c46b831b13"
@@ -315,6 +475,181 @@
       "path": "attempts/r2-pty-initial-prompt/runner.log",
       "bytes": 724,
       "sha256": "60246c4c8bc2b38c0e8b12793d6cf84ff469762c3e07d45e0cdb2b100b7af0bf"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/runner.log",
+      "bytes": 369,
+      "sha256": "f3c6db388fa3bc39b4c61e64a3cf84f9bcb09edc03ee143e15d0ad4b794cc5f3"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/apt-update.log",
+      "bytes": 1634,
+      "sha256": "60f838dd6dc5f1a1663969479ea2f389914407620d4ea29df4cc46666e5d1c8f"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/cert-facts.log",
+      "bytes": 126,
+      "sha256": "e8c0f33b060856084b7e83ee3792ca14a39025f125d98e24675d8636b2c5eb2d"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/https-body.txt",
+      "bytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/nginx-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/nginx-config-test.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/nginx-install.log.gz",
+      "bytes": 750,
+      "sha256": "65147d23ce892abe5fb5270d9efe089d05c4452ed3263a70cda3b4dbedd190d0"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/openssl-cert-generation.log",
+      "bytes": 3682,
+      "sha256": "a40cd4ec7c4f3f715c575b0d764fec90da6370936960f8da378bba301ab1bf69"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/r14-nginx-access.log",
+      "bytes": 272,
+      "sha256": "66f8af48d1e2ae364ed1dbd079a2fda66a4e983a2e463cda80fc0a236e5caf5d"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/r14-xray-server-error.log",
+      "bytes": 64,
+      "sha256": "d91943d1c12cefd01b259acc8297993f61e45b16fa1dd2fbd29333d630cd8129"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/tls-client-probe.txt",
+      "bytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/trust-store-update.log",
+      "bytes": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/upstream-http.log",
+      "bytes": 60,
+      "sha256": "2710962c228c3d6f03a02ed1837820e624c31f2283b48486f6986ef39570f61b"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-client-config-test.log",
+      "bytes": 474,
+      "sha256": "d56547d7710c6618907c8d2f02f4e1d5c954c376003a814702c820b590739e5d"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-client.log",
+      "bytes": 600,
+      "sha256": "d6c5d39cc5a11468c2cad37ead567f6fe30a2b33f18da5b518e118f303b2c3a8"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-config-test.log",
+      "bytes": 484,
+      "sha256": "045e69ea9d7eaa7d657b710bdeebcd266e8e6f4378f7a5d48a3a8d01796db547"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-tls-client-body.txt",
+      "bytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/xray-tls-client-probe.txt",
+      "bytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/runner.log",
+      "bytes": 329,
+      "sha256": "67f8d6852900fe0bc98c317f9d4689e13fb778126d33654b84810ed158d40868"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/apt-update.log",
+      "bytes": 1635,
+      "sha256": "645ebaf5614f8ef2391f59254856661075cd6d0db4707eee64569739b8228c0d"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/cert-facts.log",
+      "bytes": 126,
+      "sha256": "cbeb330e577754a8e3f3e1c762ba466d83bf0403baca062edde33e407eca0f9a"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/https-body.txt",
+      "bytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/nginx-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/nginx-config-test.log",
+      "bytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/nginx-install.log.gz",
+      "bytes": 751,
+      "sha256": "ef3083d13434c0f721f7c9afbfdecb85397b39ea3e7d69a369d862c2d07c7f4c"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/openssl-cert-generation.log",
+      "bytes": 2400,
+      "sha256": "ac49a76e6ddaf895ecd5e26e89ce719952625f20b14dc45ab99fbd815acdba32"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/tls-client-probe.txt",
+      "bytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/trust-store-update.log",
+      "bytes": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/upstream-http.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/xray-active.log",
+      "bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/xray-client-config-test.log",
+      "bytes": 726,
+      "sha256": "4e016f1d85e401fccdcac185a4e14185c59f268cd17f4bc8932ef49e663ed859"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/xray-client.log",
+      "bytes": 852,
+      "sha256": "b3079725cface06a4b9187600414571152eaeeeaec559de72cffdb9f0908b2f0"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/xray-config-test.log",
+      "bytes": 484,
+      "sha256": "e6b5fa2394487aa660f45887dceec50447a290770167a78d9e4c42fb0a81e6f9"
+    },
+    {
+      "path": "attempts/r12-xray-client-dns-missing/evidence/logs/xray-tls-client-probe.txt",
+      "bytes": 34,
+      "sha256": "37539f1e45e8932c75338f02c911583d7868ececc70de3eb4a4dfa305fe32262"
     },
     {
       "path": "attempts/r3-untrusted-leaf/runner.log",
