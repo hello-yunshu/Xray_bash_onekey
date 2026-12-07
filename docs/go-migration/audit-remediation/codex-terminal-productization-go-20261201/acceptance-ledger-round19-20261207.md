@@ -13,6 +13,8 @@
 
 本轮 Go 全量测试失败属于基础设施容量限制：`.223` `/dev/sda1` 达 100%，Docker 编译临时输出遇到 `no space left on device`；记录在 `evidence/business/schedule-lock-plumbing-round19-20261207/logs/full-go-r01-no-space-summary.txt`，该文件明确为摘要而非原始完整输出。没有清理不属于本轮的共享数据。提交后 CI 的精确 SHA 结果另行追加，不预设通过。
 
+首个推送 SHA `376f3a3d375f3c3a8df215c44fd9589aadbb9dae` 的 Test Install 曾因 ANSI scanner 把 Round19 输入解析/脱敏 helper 的 regex 当生产输出而失败；其余 7 条 CI 成功。已为该精确文件名增加 test-fixture 分类及分类自检，本地颜色回归 84/0。首轮失败仍保留，不覆盖；修复提交 CI 待回填。详见 `evidence/business/schedule-lock-plumbing-round19-20261207/logs/ci-round19-test-install-r01.txt`。
+
 ## 第十八轮基线账目（历史快照）
 
 | ID | 契约项 | 判定 | 可复核证据 / 依据 |

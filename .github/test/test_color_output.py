@@ -224,6 +224,8 @@ CAPTURE_HARNESS_FILES = {
     # fields; their ESC regexes parse PTY input and are not product output.
     "bash_pty_capture.py",
     "capture_go_menu.py",
+    # Round19 Go certificate replay helper applies the same input-only redaction.
+    "capture_go_menu_base.py",
     # Round-3 renderer: it replays a captured transcript into a PNG and has to
     # name the ESC byte to strip the next page's trailing clear-screen. Its output
     # is an image, never a production output path.
@@ -490,6 +492,8 @@ def test_static():
           "the Bash certificate replay helper parses captured ESC sequences")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bash-go-cert-same-root-round17-20261207/replay/capture_go_menu.py"), r"\\x1b") == "test-fixture",
           "the Go certificate replay helper parses captured ESC sequences")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/cert-go-owned-orphan-round19-20261207/replay/capture_go_menu_base.py"), r"\\x1b") == "test-fixture",
+          "the Round19 Go certificate replay helper parses captured ESC sequences")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bash-restore-stopped-20261207/interactive_capture.py"), r"\\x1b") == "test-fixture",
           "the Bash restore PTY redactor is test tooling")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bash-update-menu-20261207/pty_capture_update.py"), r"\\x1b") == "test-fixture",
