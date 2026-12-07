@@ -244,6 +244,26 @@ func TestSubcommandHelpIsNotExecuted(t *testing.T) {
 	}
 }
 
+func TestContextualHelpIsLocalizedAndDoesNotExecuteTheCommand(t *testing.T) {
+	commands := []struct {
+		args []string
+		key  string
+	}{
+		{args: []string{"stats", "--help"}, key: "cli.help.stats"},
+		{args: []string{"update", "--help"}, key: "cli.help.update"},
+		{args: []string{"xray", "logs", "clean", "--help"}, key: "cli.help.xray.logs.clean"},
+	}
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, command := range commands {
+			args := append([]string{"--lang", language}, command.args...)
+			code, out, errOut := run(t, args...)
+			if code != 0 || out != i18n.T(language, command.key) || errOut != "" {
+				t.Errorf("%s %v: code=%d output=%q stderr=%q", language, command.args, code, out, errOut)
+			}
+		}
+	}
+}
+
 func TestStatsUnavailableIsReadOnly(t *testing.T) {
 	root := t.TempDir()
 	code, _, errOut := run(t, "--root", root, "--lang", "en", "stats", "--json")

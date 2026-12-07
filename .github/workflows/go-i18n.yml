@@ -17,6 +17,8 @@ on:
       - 'i18n/tests/test_translate_go.py'
       - 'i18n/tests/test_go_i18n_workflow.py'
       - 'i18n/tools/check_go_i18n_workflow.py'
+      - 'i18n/tools/check_go_user_messages.py'
+      - 'i18n/go/user_messages.json'
       - 'i18n/tools/requirements-go-translation.txt'
       - '.github/workflows/go-i18n.yml'
   workflow_dispatch:
@@ -40,6 +42,7 @@ jobs:
       - name: Validate Go catalog and existing translation tooling
         run: |
           python -m unittest discover -s i18n/tests -p 'test_*.py'
+          python i18n/tools/check_go_user_messages.py
           python i18n/tools/translate_go.py --check
           go test ./internal/i18n ./internal/cli
 

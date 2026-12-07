@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"os"
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -21,6 +22,20 @@ func TestComponentUpdateMissingManifestUsesSelectedLanguage(t *testing.T) {
 				t.Fatalf("localized usage message = %q, want %q", got, want+"\n")
 			}
 		})
+	}
+}
+
+func TestLogCleanConfirmationUsesSelectedLanguageWithoutWriting(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := t.TempDir()
+		code, _, errOut := run(t, "--root", root, "--lang", language, "xray", "logs", "clean")
+		if code != 2 || errOut != i18n.T(language, "cli.logs.cleanConfirm")+"\n" {
+			t.Errorf("%s: code=%d stderr=%q", language, code, errOut)
+		}
+		entries, err := os.ReadDir(root)
+		if err != nil || len(entries) != 0 {
+			t.Errorf("%s clean precondition wrote under root: entries=%v err=%v", language, entries, err)
+		}
 	}
 }
 

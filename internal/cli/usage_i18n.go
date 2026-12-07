@@ -11,12 +11,10 @@ import (
 // emitting it, tests and logs keep comparing it, and only the operator-facing
 // line is translated.
 //
-// Everything that is not listed here is printed verbatim. That covers the
-// messages the go-parity suite pins (`unknown flag`, `stats query requires
-// root`, `runtime config is not valid JSON`, `stats query failed*`, `qrencode is
-// not installed`, `no Go release channel …`, `invalid --timeout`), key=value
-// rows, JSON fields, exit codes and copyable commands — translating those would
-// change a contract instead of a message.
+// Everything that is not listed here is printed verbatim. This includes
+// unknown/dynamic diagnostics, key=value rows, JSON fields, exit codes and
+// copyable commands. Stable product-authored usage prose should be added here
+// or supplied from the catalog at its call site.
 var usageMessageKeys = map[string]string{
 	"refusing to overwrite existing file (use --force)":                                                                               "cli.usage.overwrite",
 	"--private-key-file: file is empty":                                                                                               "cli.usage.privateKeyEmpty",

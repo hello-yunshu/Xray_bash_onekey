@@ -37,7 +37,7 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 	case "clean":
 		if !hasFlag(rest, "--yes") {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
+				Msg: i18n.T(cfg.lang, "cli.logs.cleanConfirm"),
 			})
 		}
 		report, err := deploy.CleanLogs(ctx, spec)

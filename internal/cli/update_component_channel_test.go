@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 func TestComponentUpdateChannelCLIStatusAndConfigure(t *testing.T) {
@@ -49,5 +50,18 @@ func TestComponentUpdateChannelCLIStatusAndConfigure(t *testing.T) {
 	}
 	if err := json.Unmarshal([]byte(out), &status); err != nil || !status.Configured || status.ManifestURL != url {
 		t.Fatalf("configured component status = %q, parse err=%v", out, err)
+	}
+}
+
+func TestComponentUpdateChannelConfiguredMessageUsesSelectedLanguage(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := fixture(t)
+		markSandbox(t, root)
+		code, out, errOut := run(t, "--root", root, "--lang", language,
+			"update", "component", "configure", "--manifest-url",
+			"https://updates.example.invalid/components/manifest.json", "--container")
+		if code != 0 || errOut != "" || out != i18n.T(language, "cli.update.componentConfigured") {
+			t.Errorf("%s: code=%d stdout=%q stderr=%q", language, code, out, errOut)
+		}
 	}
 }

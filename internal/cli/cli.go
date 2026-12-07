@@ -129,11 +129,35 @@ func Run(ctx context.Context, args []string, opts Options) int {
 	// this, `xray generate --help` was parsed as a generation request.
 	for _, arg := range rest {
 		if arg == "--help" || arg == "-h" {
-			printHelp(opts, cfg.lang)
+			if !printCommandHelp(opts, cfg.lang, cmd, rest) {
+				printHelp(opts, cfg.lang)
+			}
 			return 0
 		}
 	}
 	return dispatch(ctx, opts, cfg, cmd, rest)
+}
+
+// printCommandHelp provides concise, task-specific safety and argument guidance
+// for common commands. Commands without a dedicated page retain the full
+// localized catalog help instead of receiving guessed option details.
+func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
+	key := ""
+	switch cmd {
+	case "stats":
+		key = "cli.help.stats"
+	case "update":
+		key = "cli.help.update"
+	case "xray":
+		if len(args) >= 2 && args[0] == "logs" && args[1] == "clean" {
+			key = "cli.help.xray.logs.clean"
+		}
+	}
+	if key == "" {
+		return false
+	}
+	fmt.Fprint(opts.Out, i18n.T(lang, key))
+	return true
 }
 
 func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {

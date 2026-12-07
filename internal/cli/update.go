@@ -8,6 +8,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
@@ -131,7 +132,7 @@ func componentChannelCommand(opts Options, cfg config, args []string) int {
 		if cfg.json {
 			return writeJSON(opts, ch)
 		}
-		fmt.Fprintln(opts.Out, "component update channel configured")
+		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "cli.update.componentConfigured"))
 		return 0
 	default:
 		return usage(opts, cfg.lang, "help")

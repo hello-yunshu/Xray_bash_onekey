@@ -8668,6 +8668,48 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d9d515a6cb67cb8380b7ff1d1d75d248c1012ec80f3ff353b931434bd3651f4c"
     },
+    "cli.help.stats": {
+      "source": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\nRead-only: queries the Xray stats API with reset=false. A real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+      "context": "Go CLI help: stats options, read-only behavior, host privilege and path safety.",
+      "translations": {
+        "en": "Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]\n       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]\nRead-only: queries the Xray stats API with reset=false. A real host requires root; --path stays under --root.\nExample: idleleo stats --watch --interval 5s --samples 3\n",
+        "zh": "用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]\n       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]\n只读操作：以 reset=false 查询 Xray 统计 API。真实主机需要 root；--path 路径限定在 --root 下。\n示例：idleleo stats --watch --interval 5s --samples 3\n",
+        "fr": "Usage : idleleo stats [--json] [--timeout DURÉE] [--path CHEMIN_RELATIF] [--pattern MOTIF]\n        idleleo stats --watch [--interval DURÉE] [--samples 2..120] [--json]\nLecture seule : interroge l’API de statistiques Xray avec reset=false. root est requis sur l’hôte réel ; --path reste sous --root.\nExemple : idleleo stats --watch --interval 5s --samples 3\n",
+        "fa": "روش استفاده: idleleo stats [--json] [--timeout مدت] [--path مسیر_نسبی] [--pattern الگو]\n             idleleo stats --watch [--interval مدت] [--samples 2..120] [--json]\nفقط‌خواندنی: API آمار Xray را با reset=false می‌خواند. روی میزبان واقعی به root نیاز دارد؛ --path زیرمجموعه --root است.\nنمونه: idleleo stats --watch --interval 5s --samples 3\n",
+        "ru": "Использование: idleleo stats [--json] [--timeout ДЛИТЕЛЬНОСТЬ] [--path ОТНОСИТЕЛЬНЫЙ_ПУТЬ] [--pattern ШАБЛОН]\n               idleleo stats --watch [--interval ДЛИТЕЛЬНОСТЬ] [--samples 2..120] [--json]\nТолько чтение: запрос к API статистики Xray с reset=false. На реальном хосте нужен root; --path остаётся внутри --root.\nПример: idleleo stats --watch --interval 5s --samples 3\n",
+        "ko": "사용법: idleleo stats [--json] [--timeout 기간] [--path 상대_경로] [--pattern 패턴]\n       idleleo stats --watch [--interval 기간] [--samples 2..120] [--json]\n읽기 전용: reset=false로 Xray 통계 API를 조회합니다. 실제 호스트에서는 root가 필요하며 --path는 --root 아래로 제한됩니다.\n예: idleleo stats --watch --interval 5s --samples 3\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ca6395f28c66868a012e15f6e73aca5dcf88edc99ce36798398274e554d38a11"
+    },
+    "cli.help.update": {
+      "source": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+      "context": "Go CLI help: update command families, manifest flags, privilege boundary and rollback behavior.",
+      "translations": {
+        "en": "Usage: idleleo update [SUBCOMMAND] [options]\nRead-only: status, check, component status and preflight. Configure/apply and component replacement write files.\nConfigure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.\nWrites require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.\n",
+        "zh": "用法：idleleo update [子命令] [选项]\n只读操作：status、check、component status 和 preflight。configure/apply 与组件替换会写入文件。\nconfigure 使用 --manifest-url；Go 管理器安装路径使用 --install-path。组件 apply 使用 --manifest；preflight 使用 --component 和 --manifest。\n写入需要 root；通过容器根目录写入还需要 --container。签名制品会先验证再激活，健康检查失败时会回滚。\n",
+        "fr": "Usage : idleleo update [SOUS-COMMANDE] [options]\nLecture seule : status, check, component status et preflight. configure/apply et le remplacement d’un composant écrivent des fichiers.\nconfigure utilise --manifest-url ; --install-path définit l’emplacement du gestionnaire Go. L’application d’un composant utilise --manifest ; preflight utilise --component et --manifest.\nLes écritures exigent root ; une racine de conteneur exige aussi --container. Les artefacts signés sont vérifiés avant activation et un échec de santé déclenche un retour arrière.\n",
+        "fa": "روش استفاده: idleleo update [زیر‌فرمان] [گزینه‌ها]\nفقط‌خواندنی: status، check، component status و preflight. configure/apply و جایگزینی مؤلفه فایل می‌نویسند.\nconfigure از --manifest-url استفاده می‌کند؛ --install-path مسیر نصب مدیر Go را تعیین می‌کند. اعمال مؤلفه از --manifest و preflight از --component و --manifest استفاده می‌کند.\nنوشتن به root نیاز دارد؛ نوشتن در ریشهٔ کانتینر به --container هم نیاز دارد. مصنوعات امضاشده پیش از فعال‌سازی بررسی می‌شوند و شکست سلامت باعث بازگشت می‌شود.\n",
+        "ru": "Использование: idleleo update [ПОДКОМАНДА] [параметры]\nТолько чтение: status, check, component status и preflight. configure/apply и замена компонента записывают файлы.\nconfigure использует --manifest-url; --install-path задаёт путь установки Go-менеджера. Применение компонента использует --manifest; preflight — --component и --manifest.\nДля записи нужен root; для записи в корень контейнера также нужен --container. Подписанные артефакты проверяются до активации, а ошибка проверки здоровья вызывает откат.\n",
+        "ko": "사용법: idleleo update [하위_명령] [옵션]\n읽기 전용: status, check, component status, preflight입니다. configure/apply와 구성 요소 교체는 파일을 씁니다.\nconfigure는 --manifest-url을 사용하고 --install-path는 Go 관리자 설치 경로를 지정합니다. 구성 요소 적용은 --manifest를, 사전 검사는 --component와 --manifest를 사용합니다.\n쓰기에는 root가 필요하며 컨테이너 루트에 쓸 때는 --container도 필요합니다. 서명된 아티팩트는 활성화 전에 검증하고 상태 확인 실패 시 롤백합니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6671cb182402be89dda57b70dced799d6805fa7065b9cb2e58656016a59c7ddf"
+    },
+    "cli.update.componentConfigured": {
+      "source": "Component update channel is configured.\n",
+      "context": "Go CLI component update channel: confirms the signed Xray/Nginx update channel has been saved.",
+      "translations": {
+        "en": "Component update channel is configured.\n",
+        "zh": "组件更新通道已配置。\n",
+        "fr": "Le canal de mise à jour des composants est configuré.\n",
+        "fa": "کانال به‌روزرسانی مؤلفه‌ها پیکربندی شد.\n",
+        "ru": "Канал обновления компонентов настроен.\n",
+        "ko": "구성 요소 업데이트 채널을 설정했습니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6ecad0971ef453852d5a500bfeef86c55b01f7684bff1d9adac00a4e458a1c2f"
+    },
     "cli.update.nochannel": {
       "source": "no Go release channel configured; run `idleleo update configure --manifest-url URL`\n",
       "context": "Go CLI update: no release manifest URL is configured yet.",
@@ -8793,6 +8835,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "ef53f3cdb0bbdcf554c2f66ef15d1b1f3f7af7e08491285081af882fcf8aabe8"
+    },
+    "cli.help.xray.logs.clean": {
+      "source": "Usage: idleleo xray logs clean [--yes] [--json] [--container]\nWithout --yes, this command explains its scope and changes nothing. With --yes, it truncates *.log files under the Xray and Nginx log directories.\nWrites to a container root require --container. --json returns the structured result.\n",
+      "context": "Go CLI help: exact Xray/Nginx log-clean scope, explicit confirmation and container write guard.",
+      "translations": {
+        "en": "Usage: idleleo xray logs clean [--yes] [--json] [--container]\nWithout --yes, this command explains its scope and changes nothing. With --yes, it truncates *.log files under the Xray and Nginx log directories.\nWrites to a container root require --container. --json returns the structured result.\n",
+        "zh": "用法：idleleo xray logs clean [--yes] [--json] [--container]\n不加 --yes 时只说明清理范围，不会更改任何内容。加上 --yes 后，会清空 Xray 和 Nginx 日志目录下的 *.log 文件。\n写入容器根目录需要 --container。--json 返回结构化结果。\n",
+        "fr": "Usage : idleleo xray logs clean [--yes] [--json] [--container]\nSans --yes, la commande explique sa portée et ne modifie rien. Avec --yes, elle tronque les fichiers *.log des répertoires de journaux Xray et Nginx.\nLes écritures dans une racine de conteneur exigent --container. --json renvoie le résultat structuré.\n",
+        "fa": "روش استفاده: idleleo xray logs clean [--yes] [--json] [--container]\nبدون --yes، این فرمان فقط محدوده را توضیح می‌دهد و چیزی را تغییر نمی‌دهد. با --yes، فایل‌های *.log در پوشه‌های گزارش Xray و Nginx خالی می‌شوند.\nنوشتن در ریشهٔ کانتینر به --container نیاز دارد. --json نتیجهٔ ساختاریافته را برمی‌گرداند.\n",
+        "ru": "Использование: idleleo xray logs clean [--yes] [--json] [--container]\nБез --yes команда объясняет область действия и ничего не меняет. С --yes она очищает файлы *.log в каталогах журналов Xray и Nginx.\nДля записи в корень контейнера нужен --container. --json возвращает структурированный результат.\n",
+        "ko": "사용법: idleleo xray logs clean [--yes] [--json] [--container]\n--yes가 없으면 범위만 안내하고 아무것도 변경하지 않습니다. --yes를 지정하면 Xray 및 Nginx 로그 디렉터리의 *.log 파일을 비웁니다.\n컨테이너 루트에 쓰려면 --container가 필요합니다. --json은 구조화된 결과를 반환합니다.\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "51608554154fe5341217393974ff26cf4e33cbb760f4e7ac1f37abc26a4ca029"
+    },
+    "cli.logs.cleanConfirm": {
+      "source": "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
+      "context": "Go CLI logs clean: explains that every Xray/Nginx *.log is truncated and that --yes is required to confirm.",
+      "translations": {
+        "en": "xray logs clean truncates every *.log under the Xray and Nginx log directories; re-run with --yes to confirm",
+        "zh": "xray logs clean 会清空 Xray 和 Nginx 日志目录下的所有 *.log 文件；请使用 --yes 确认。",
+        "fr": "xray logs clean tronque tous les fichiers *.log des répertoires de journaux Xray et Nginx ; relancez avec --yes pour confirmer.",
+        "fa": "xray logs clean همهٔ فایل‌های *.log در پوشه‌های گزارش Xray و Nginx را خالی می‌کند؛ برای تأیید، دوباره با --yes اجرا کنید.",
+        "ru": "xray logs clean очистит все файлы *.log в каталогах журналов Xray и Nginx; для подтверждения запустите снова с --yes.",
+        "ko": "xray logs clean은 Xray 및 Nginx 로그 디렉터리의 모든 *.log 파일을 비웁니다. 확인하려면 --yes와 함께 다시 실행하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3e0b6d36c4be447dc21ab0651aeec1376cf5004d7a8294790983109ab9e65ba1"
     },
     "cli.logs.truncateFailed": {
       "source": "warning: could not truncate %s (%s)\n",
