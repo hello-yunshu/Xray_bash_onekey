@@ -1,0 +1,5 @@
+127.0.0.1 - - [07/Dec/2026:13:15:52 +0000] "GET / HTTP/1.1" 200 36 "-" "curl/8.5.0"
+127.0.0.1 - - [07/Dec/2026:13:15:53 +0000] "GET /ws HTTP/1.1" 101 243 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<redacted-host> Safari/537.36"
+127.0.0.1 - - [07/Dec/2026:13:15:56 +0000] "GET / HTTP/1.1" 200 36 "-" "curl/8.5.0"
+127.0.0.1 - - [07/Dec/2026:13:15:57 +0000] "GET / HTTP/1.1" 200 36 "-" "curl/8.5.0"
+127.0.0.1 - - [07/Dec/2026:13:15:58 +0000] "GET /ws HTTP/1.1" 101 241 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<redacted-host> Safari/537.36"

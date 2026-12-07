@@ -5,16 +5,16 @@
 | ID | 当前判定 | Round20 状态 / 边界 |
 | --- | --- | --- |
 | D2-07 | BLOCKED / OPEN | 没有实现 Bash 自动更新 writer/cron 的安全 handoff；缺 Go scheduler 对 Xray/Nginx 的定时签名更新、每日 cadence/retry、明确无人值守授权、cron 无损回滚 handoff 和真实较新官方版本验证。Held-lock API 准备不能关闭本项。 |
-| D2-14 | PARTIAL | 修复了 Bridge Audit 对 Ubuntu vendor systemd unit 的漏检、root Xray 私钥 `0640 -> 0640` 无效修复，以及显式 GID 0 被跳过的问题。新回归用例和 `aec743dc62` 的 8 条 CI 通过。真实修复后 Bash-owned same-root Docker/Go 迁移复验受 `.223` 根盘 100% 使用率、仅 502MB 可用阻断；旧候选运行仅为 bug 复现，不计修复后通过。仍缺完整 Go 菜单证书生命周期及真实数据面前后验证。 |
+| D2-14 | PARTIAL | 修复 Bridge Audit 对 Ubuntu vendor systemd unit 的漏检、root Xray 私钥 `0640 -> 0640` 无效修复、snapshot 硬编码 `/etc/systemd/system` 路径和显式 GID 0 被跳过。`963a6f8413` 8 条 CI 全绿；修复后同一 Bash-owned TLS root 的真实 Docker/Go prepare/activate、key mode `0600`、证书/cron SHA 不变、双服务 active、TLS HTTP 200 verify 0、Xray-over-WS HTTP 200/46 bytes 通过。普通菜单已实走 status 与 cleanup preview；未执行 deletion、renewal handoff、失败保留或 Bash cron 移除对照。 |
 | D2-13 | PARTIAL | 缺可安全使用的高版本官方 Xray 制品，正向更新及 Bash/Go apply 同任务对照未完成；不模拟较新版本或伪造结果。 |
 | VIS-OWNER | PASS | 用户已明确接受 `d036074` 实际终端界面；只关闭负责人视觉签收，不改变业务验收状态。 |
-| CI-ROUND20 | PASS（源码 SHA `aec743dc62`） | 8 条 push/PR 工作流 success，Run ID 在 Round20 报告中逐条列出。文档 HEAD 后续变化不改变该源码 SHA 的 CI 结论。 |
-| ENV-DOCKER223 | BLOCKED | `.223` `/dev/sda1` 96G/96G、约 502MB 可用；主机存在不属于本轮的活动容器。没有删除、停止或清理共享资源；不使用本机 Docker 代替。 |
+| CI-ROUND20 | PASS（源码 SHA `963a6f8413`） | 8 条 push/PR 工作流 success，Run ID 在 Round20 报告中逐条列出。文档 HEAD 后续变化不改变该源码 SHA 的 CI 结论。 |
+| ENV-DOCKER223 | CONSTRAINED | 安全清理后 `/dev/sda1` 96G 使用、3.7GB 可用（97%）；清理 apt、Go/Playwright 可再生缓存、重复未挂载 tar 归档和两张无容器引用的旧 Xray smoke 镜像。16 个活动容器、工作树、冻结候选及 `/srv` 其他项目数据未动。完整同根复验已运行；未来大体积构建仍需控量。 |
 | I18N / PLATFORM | OPEN / BLOCKED | 在线 Actions 翻译缺少凭据；原生 bidi、Windows/PuTTY、移动端 SSH 覆盖仍缺环境或凭据。具体沿用 Round19 报告。 |
 | GOAL-OVERALL | NO_GO / OPEN | D2-07、D2-13、D2-14 及外部平台缺口未关闭；CI 全绿不代表完整 Goal 完成。 |
 
 ## Round20 已做与未做
 
-- 已做：基于真实迁移输出定位两条审计缺陷；改进 unit 搜索和 root-scoped symlink 解析；修正私钥权限策略和 GID 0 应用；新增定向回归；推送开发分支；精确源码 SHA 的 CI 全绿；对复现证据目录完成隐私卫生扫描。
-- 未做：当前修复候选在 `.223` Bash-owned root 上的重新运行。原因是主机磁盘容量，不以旧候选运行结果或 CI 替代。
+- 已做：基于真实迁移输出定位并修复三处 Bridge 缺陷；改进 vendor unit 查找、root-scoped snapshot、私钥权限策略与 GID 0 应用；新增定向回归；同根 Docker 迁移与 Xray/Nginx/TLS/client 数据面复验；清理 Ubuntu 可再生缓存和明确重复物；推送开发分支；精确源码 SHA 的 CI 全绿；新增证据隐私扫描为 0 finding。
+- 未做：在已迁移同根环境真实执行 Go-owned 证书删除与续期，验证失败保留并完成 Bash SSL cron writer handoff；D2-07 的定时组件 writer handoff；D2-13 的安全正向更新对照。
 - 未授权/未执行：主线合并、tag、正式发布、生产 VPS 操作。
