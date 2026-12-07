@@ -1,0 +1,7 @@
+host=192.168.3.223 (Ubuntu, Docker 29.10.1)
+container=idleleo-bash-restore-active-current (disposable; removed after evidence collection)
+image=idleleo-e2e:24.04
+privileged=true; systemd running
+architecture=linux/amd64
+Xray=26.11.9 (go1.27.3 linux/amd64)
+network=real Reality Xray server + Xray client, SOCKS probe to http://1.1.1.1/cdn-cgi/trace
