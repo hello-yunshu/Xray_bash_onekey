@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "component": "xray",
+  "previousVersion": "26.11.9",
+  "newVersion": "26.11.9",
+  "action": "reinstall",
+  "sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "sizeBytes": 35434620,
+  "backupPath": "/evidence/root/etc/idleleo/backup/xray-26.11.9-1796632274886190392",
+  "verified": true,
+  "health": true,
+  "restarted": false,
+  "rolledBack": false,
+  "warnings": [
+    "service reload skipped for a sandbox root; restart xray/nginx on the target host"
+  ]
+}

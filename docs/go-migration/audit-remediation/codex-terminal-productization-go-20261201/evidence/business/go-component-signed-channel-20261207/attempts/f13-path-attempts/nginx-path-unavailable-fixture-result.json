@@ -1,0 +1,10 @@
+{
+  "bashRepo": "/legacy",
+  "elapsedSeconds": 0.24,
+  "failed": 0,
+  "fixture": "F13",
+  "goBin": "/candidate/idleleo",
+  "goBinSha256": "cf9c6272000c77e4a4d82ffc0410715542deaa38767ece437aeade78d260c950",
+  "hostMachine": "x86_64",
+  "passed": 30
+}

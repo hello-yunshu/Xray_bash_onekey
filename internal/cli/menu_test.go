@@ -360,6 +360,36 @@ func TestMenuLocalXrayActionsDisabledForRelayRole(t *testing.T) {
 	}
 }
 
+func TestMenuComponentUpdateUsesItsOwnSignedChannel(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	managerRequests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { managerRequests++ }))
+	defer server.Close()
+	managerURL := server.URL + "/go-manager-release.json"
+	if _, err := release.Configure(context.Background(), root, managerURL, "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("component update menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.component.manifestMissing"))) ||
+		!strings.Contains(text, menuComparableText("idleleo update component configure --manifest-url URL")) {
+		t.Fatalf("menu did not explain its separate component channel: %q", out.String())
+	}
+	if strings.Contains(out.String()+errOut.String(), managerURL) {
+		t.Fatalf("menu leaked or reused the Go manager channel URL: %q", out.String())
+	}
+	if managerRequests != 0 {
+		t.Fatalf("read-only channel lookup made %d requests to the Go manager endpoint", managerRequests)
+	}
+}
+
 func TestMenuUpdateStatusReportsUnconfiguredWithoutDetails(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{

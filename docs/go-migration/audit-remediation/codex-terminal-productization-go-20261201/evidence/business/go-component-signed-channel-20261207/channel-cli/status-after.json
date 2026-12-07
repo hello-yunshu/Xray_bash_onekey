@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "configured": true,
+  "manifestUrl": "https://updates.example.invalid/xray-nginx.json"
+}

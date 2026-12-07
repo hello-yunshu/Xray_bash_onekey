@@ -185,6 +185,7 @@ var commandFlags = map[string]flagSpec{
 	"schedule status": specOf(nil),
 
 	"update status":    specOf(nil),
+	"update component": specOf([]string{"manifest-url"}, "container"),
 	"update check":     specOf([]string{"manifest-url"}),
 	"update preflight": specOf([]string{"manifest", "component"}),
 	"update configure": specOf([]string{"manifest-url", "install-path"}, "container"),

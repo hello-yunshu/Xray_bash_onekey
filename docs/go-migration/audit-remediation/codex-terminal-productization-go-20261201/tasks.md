@@ -1,16 +1,22 @@
 # 2026-12-07 D2 clean-sequence update
 
+## 2026-12-07 第十六轮增量（当前最新）
+
+Go Xray/Nginx 手动组件更新新增独立 URL 通道和 fail-closed Ed25519 manifest 验证。Go 1.27.4 build hash `c3ee3259da81a4a309e6d7ac7ecf709c91db3e286e42e7d882acdbc534820aaf`；组件/签名/CLI 关键包 race tests、vet、646 条目六语校验均通过；真实 F13 **60/0**；真实 Xray 26.11.9 sandbox 更新健康检查和篡改 manifest 零写入拒绝通过。详见[第十六轮报告](report-round16-20261207.md)、[第十六轮完整账本](acceptance-ledger-round16-20261207.md)、[签名组件通道证据](evidence/business/go-component-signed-channel-20261207/README.md)。
+
+这不接管 Xray/Nginx 或证书 Bash cron，不证明线上组件签名发布链、正向上游升级、Bash-owned 同根 handoff，也不解除端口 Guard。D2-07 仍 BLOCKED；D2-08/13/14 仍 PARTIAL；在线翻译凭据、原生 bidi 与 Windows/手机终端覆盖仍 OPEN/BLOCKED。完整 Goal **NO_GO / OPEN**。
+
 负责人已明确回复“接受当前界面”，对 d036074b 实际终端 UI 的视觉签收现已关闭；18 屏独立审查仍为 17 PASS / 1 PARTIAL（原生 bidi 布局）。
 
 `.223` 一次性 Docker/Xray 环境中的 clean-sequence 对照已补实 Go 迁移、Go 用户增删、Go 备份验证恢复、Go 服务/日志与更新检查；Bash 用户增删、端口往返、备份恢复也有对应实测。本轮又对冻结 Bash 菜单与当前 Go Phase G 补跑真实 HTTP-01 证书续期、CA 失败保留、Xray/TLS 客户端数据面；证书同任务对照由 OPEN 更新为 PARTIAL。Go 端口核心因旧 Bash `install_config.json` 所有权 Guard 拒写，试图仅推导端口开启菜单的代码已撤回。迁移后 Go 普通证书菜单/清理对照、Bash/Go update apply 仍未闭合。
 
 第十二轮共享锁曾在 F13 首次 CI 暴露拒绝路径写入；第十三轮已修正加锁时序和报告字段，最终 F13 58/0、目标 race/vet 通过，并在 `.223` 真实 Docker/systemd/Xray/Reality 容器重跑 Phase E/F 24/0。D2-07 的 Bash-owned 端口变更和完整 Bash cron handoff 仍未关闭。当前分支 Bash 活跃服务备份恢复的定向补测已经通过；固定历史 Bash 对照仍 PARTIAL，见第十四轮报告。
 
-最新报告：[第十四轮验收报告](report-round14-20261207.md)；[第十四轮验收账本](acceptance-ledger-round14-20261207.md)；[共享锁回归复核](evidence/business/component-update-lock-followup-20261207/final/README.md)；[D2-14 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
+历史报告和验收账本见第十四轮、第十五轮链接。最新的本轮增量请以上方第十六轮报告、账本和 signed-channel 证据为准。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
 
-# 本轮验收账本（更新至 2026-12-07，第十五轮补充）
+# 本轮验收账本（更新至 2026-12-07，第十六轮补充）
 
-> 当前状态以本节和本文末的 2026-12-07 复核为准；下方 2026-12-02 表格保留为历史快照，不覆盖本次 d036074 验收。
+> 当前状态以本文顶部第十六轮增量、[第十六轮报告](report-round16-20261207.md)和[第十六轮完整账本](acceptance-ledger-round16-20261207.md)为准；下方旧表保留历史快照。
 
 ## 2026-12-07 当前状态
 

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
@@ -65,6 +66,8 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 		}
 		fmt.Fprintf(opts.Out, "channel=%s manifest=%s installPath=%s\n", ch.Channel, ch.ManifestURL, ch.InstallPath)
 		return 0
+	case "component":
+		return componentChannelCommand(opts, cfg, rest)
 	case "xray", "nginx":
 		return componentUpdateCommand(ctx, opts, cfg, sub, rest)
 	case "preflight":
@@ -85,6 +88,50 @@ func updateCommand(ctx context.Context, opts Options, cfg config, args []string)
 			rep.Action, rep.PreviousVersion, rep.NewVersion)
 		fmt.Fprintf(opts.Out, "installPath=%s sha256=%s backup=%s health=%s\n",
 			rep.InstallPath, rep.NewSHA256, rep.BackupPath, rep.HealthOutput)
+		return 0
+	default:
+		return usage(opts, cfg.lang, "help")
+	}
+}
+
+func componentChannelCommand(opts Options, cfg config, args []string) int {
+	if len(args) == 0 {
+		return usage(opts, cfg.lang, "help")
+	}
+	switch args[0] {
+	case "status":
+		ch, err := componentupdate.LoadChannel(cfg.root)
+		report := struct {
+			SchemaVersion int    `json:"schemaVersion"`
+			Configured    bool   `json:"configured"`
+			ManifestURL   string `json:"manifestUrl,omitempty"`
+		}{SchemaVersion: 1}
+		if err == nil {
+			report.Configured = true
+			report.ManifestURL = ch.ManifestURL
+		} else if !errors.Is(err, componentupdate.ErrChannelNotConfigured) {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 1
+		}
+		if cfg.json {
+			return writeJSON(opts, report)
+		}
+		fmt.Fprintf(opts.Out, "configured=%t\n", report.Configured)
+		return 0
+	case "configure":
+		if err := host.RequireSystemWrite(cfg.root, hasFlag(args, "--container")); err != nil {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 2
+		}
+		ch, err := componentupdate.ConfigureChannel(cfg.root, flagValue(args, "--manifest-url"))
+		if err != nil {
+			fmt.Fprintln(opts.Err, err.Error())
+			return 1
+		}
+		if cfg.json {
+			return writeJSON(opts, ch)
+		}
+		fmt.Fprintln(opts.Out, "component update channel configured")
 		return 0
 	default:
 		return usage(opts, cfg.lang, "help")

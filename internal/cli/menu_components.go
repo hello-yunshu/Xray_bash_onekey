@@ -16,10 +16,10 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
-// menuComponentManifest resolves the configured release channel manifest. The
-// menu never invents a URL and never replaces the channel configuration.
+// menuComponentManifest resolves the independently configured, signed
+// Xray/Nginx component channel. It never reuses the Go manager channel.
 func menuComponentManifest(ctx context.Context, opts Options, cfg config) (string, bool) {
-	code, raw, _ := menuDispatchJSONErr(ctx, opts, cfg, "update", []string{"status", "--json"})
+	code, raw, _ := menuDispatchJSONErr(ctx, opts, cfg, "update", []string{"component", "status", "--json"})
 	if code != 0 {
 		return "", false
 	}
@@ -34,7 +34,7 @@ func menuComponentManifest(ctx context.Context, opts Options, cfg config) (strin
 }
 
 // menuComponentUpdateTask is the component-update entry point: it runs the
-// existing signature/digest preflight, shows what the preflight proved, asks for
+// signed-manifest/digest preflight, shows what the preflight proved, asks for
 // an explicit confirmation and then applies through the same core.
 func menuComponentUpdateTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, component string) {
 	manifest, ok := menuComponentManifest(ctx, opts, cfg)

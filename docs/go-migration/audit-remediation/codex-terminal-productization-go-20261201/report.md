@@ -1,10 +1,10 @@
 # 最新状态指针（2026-12-07）
 
-最新状态见[第十五轮增量报告](report-round15-20261207.md)、[第十五轮完整验收账本](acceptance-ledger-round15-20261207.md)和[Go 证书清理菜单实测](evidence/business/go-cert-menu-cleanup-fix-20261207/README.md)。Go Xray-only 真实证书菜单清理 **52/0**、目标回归 **6/0**，修复了未安装 Nginx 时缺失可选配置树造成的错误 fail-closed；本轮仍不是 Bash-owned root handoff 后的同根对照，D2-14 PARTIAL，完整 Goal NO_GO。其他 D2-07/08/13 和外部能力限制仍开放。
+最新状态见[第十六轮增量报告](report-round16-20261207.md)、[第十六轮完整验收账本](acceptance-ledger-round16-20261207.md)和[Go signed component channel 实测](evidence/business/go-component-signed-channel-20261207/README.md)。Go 组件/CLI race tests、vet、六语目录校验通过；真实 F13 60/0；真实 Xray 26.11.9 sandbox signed-manifest 与 tamper-zero-write 检查通过。D2-07 writer handoff、D2-08/13/14 和外部能力项仍开放，完整 Goal NO_GO。
 
 ---
 
-> **历史记录说明：** 以下主体内容是 2026-12-02 的历史审计，不代表当前候选或最新验收状态。当前状态请以本文件顶部的第十五轮指针为准。
+ > **历史记录说明：** 以下主体内容是 2026-12-02 的历史审计，不代表当前候选或最新验收状态。当前状态请以本文件顶部的第十六轮指针为准。
 
 日期：2026-12-02  
 分支：`work/go-hardening-parity-20261119`  

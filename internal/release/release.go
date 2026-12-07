@@ -198,6 +198,11 @@ func validateManifestURL(raw string) error {
 	}
 }
 
+// ValidateManifestURL validates a remotely configured signed manifest URL.
+// It is shared with the separately configured component update channel so
+// both channels enforce the same HTTPS and loopback-only HTTP policy.
+func ValidateManifestURL(raw string) error { return validateManifestURL(raw) }
+
 func isLoopbackHost(host string) bool {
 	if host == "localhost" {
 		return true

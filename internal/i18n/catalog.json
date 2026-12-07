@@ -6429,31 +6429,31 @@
       "reviewStatus": "owner-accepted"
     },
     "menu.component.manifestHint": {
-      "source": "Configure the channel with the documented command line, then retry. The menu never downloads a component without a manifest.",
+      "source": "Configure the signed Xray/Nginx component channel with idleleo update component configure --manifest-url URL, then retry.",
       "context": "Go terminal menu: component precondition",
       "translations": {
-        "en": "Configure the channel with the documented command line, then retry. The menu never downloads a component without a manifest.",
-        "zh": "请用文档中的命令行配置通道后重试。菜单不会在没有清单的情况下下载组件。",
-        "fr": "Configurez le canal avec la ligne de commande documentée, puis réessayez. Le menu ne télécharge jamais un composant sans manifeste.",
-        "fa": "کانال را با خط فرمان مستند پیکربندی کنید و سپس دوباره تلاش کنید. منو هرگز مؤلفه را بدون مانیفست دانلود نمی‌کند.",
-        "ru": "Настройте канал документированной командной строкой и повторите попытку. Меню никогда не загружает компонент без манифеста.",
-        "ko": "문서화된 명령줄로 채널을 구성한 뒤 다시 시도하십시오. 메뉴는 매니페스트 없이 구성 요소를 내려받지 않습니다."
+        "en": "Configure the signed Xray/Nginx component channel with idleleo update component configure --manifest-url URL, then retry.",
+        "zh": "请使用 idleleo update component configure --manifest-url URL 配置已签名的 Xray/Nginx 组件通道，然后重试。",
+        "fr": "Configurez le canal signé des composants Xray/Nginx avec idleleo update component configure --manifest-url URL, puis réessayez.",
+        "fa": "کانال امضاشدهٔ مؤلفه‌های Xray/Nginx را با idleleo update component configure --manifest-url URL پیکربندی کنید و دوباره تلاش کنید.",
+        "ru": "Настройте подписанный канал компонентов Xray/Nginx командой idleleo update component configure --manifest-url URL и повторите попытку.",
+        "ko": "idleleo update component configure --manifest-url URL 명령으로 서명된 Xray/Nginx 구성 요소 채널을 설정한 뒤 다시 시도하십시오."
       },
-      "sourceHash": "e0512f055619aef508ca0f8b3ad1b163e173beb9475d0e3ce3ef6ca897223df6",
+      "sourceHash": "b8a8bcc4c1f451513cc01a220010f4abfd953455c56c4bd6f0cd7dc5be8589c7",
       "reviewStatus": "owner-accepted"
     },
     "menu.component.manifestMissing": {
-      "source": "No release channel is configured, so no component manifest is available.",
+      "source": "No signed Xray/Nginx component channel is configured.",
       "context": "Go terminal menu: component precondition",
       "translations": {
-        "en": "No release channel is configured, so no component manifest is available.",
-        "zh": "尚未配置发布通道，因此没有可用的组件清单。",
-        "fr": "Aucun canal de publication n’est configuré : aucun manifeste de composant n’est disponible.",
-        "fa": "هیچ کانال انتشاری پیکربندی نشده است، بنابراین مانیفست مؤلفه در دسترس نیست.",
-        "ru": "Канал выпуска не настроен, поэтому манифест компонента недоступен.",
-        "ko": "릴리스 채널이 구성되지 않아 구성 요소 매니페스트를 사용할 수 없습니다."
+        "en": "No signed Xray/Nginx component channel is configured.",
+        "zh": "尚未配置已签名的 Xray/Nginx 组件通道。",
+        "fr": "Aucun canal signé de composants Xray/Nginx n’est configuré.",
+        "fa": "کانال امضاشدهٔ مؤلفه‌های Xray/Nginx پیکربندی نشده است.",
+        "ru": "Подписанный канал компонентов Xray/Nginx не настроен.",
+        "ko": "서명된 Xray/Nginx 구성 요소 채널이 설정되지 않았습니다."
       },
-      "sourceHash": "748df2a32c1b01c0c004876f57f2dca75fb0f769bf6e147f20449220527adc0e",
+      "sourceHash": "c7f5b2e26ad1ecd9214141f10b113f313bfcc200a31434ac1476e7a360f555d2",
       "reviewStatus": "owner-accepted"
     },
     "menu.component.nothingChanged": {
