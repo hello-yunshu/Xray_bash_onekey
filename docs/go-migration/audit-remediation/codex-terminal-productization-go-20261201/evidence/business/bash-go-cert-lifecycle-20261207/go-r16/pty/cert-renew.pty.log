@@ -1,0 +1,75 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                                    [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 443  [0m
+[48;5;238;97m  Users: 1 · Certificate: not applicable            [0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[1;36mMenu › Certificates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View certificate status
+[36m2[0m  Check certificate renewal
+[36m3[0m  Issue or renew certificate
+[36m4[0m  View renewal schedule
+[36m5[0m  Clean unused managed certificates…
+[36m6[0m  Run configured certificate renewal
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m6
+[2J[H[1;36mCertificates / Certificate renewal[0m
+
+[48;5;58;93m  The certificate expires in 19 days; the renewal window is open.                                [0m
+[48;5;238;97m  Runs the configured renewal job. Inside the window it contacts the certificate authority,      [0m
+[48;5;238;97m  replaces the pair and reloads managed services.                                                [0m
+[48;5;238;97m  Run the configured certificate renewal job? If renewal is due, it may contact the certificate  [0m
+[48;5;238;97m  authority and reload managed services.                                                         [0m
+[48;5;58;93m  Default is cancel. Choose 1 to continue.                                                       [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Continue
+[2m0  Cancel (default)[0m
+[48;5;236;1;97m  Confirm action › [0m1
+time=2026-12-07T01:36:59.843Z level=INFO msg="Registering the account." email=<email>
+time=2026-12-07T01:36:59.846Z level=INFO msg="Obtaining bundled SAN certificate." domains=node.local
+time=2026-12-07T01:36:59.906Z level=INFO msg="Use solver." domain=node.local type=http-01
+time=2026-12-07T01:36:59.906Z level=INFO msg="http01: Trying to solve HTTP-01." domain=node.local
+0
+time=2026-12-07T01:37:06.887Z level=INFO msg="The server validated our request." domain=node.local
+time=2026-12-07T01:37:06.887Z level=INFO msg="Validations succeeded; requesting certificates." domains=node.local
+time=2026-12-07T01:37:06.889Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=node.local
+time=2026-12-07T01:37:06.891Z level=INFO msg="Server responded with a certificate." domains=node.local
+[2J[H[1;36mCertificate renewal[0m
+
+[48;5;22;92m  Certificate renewed                                         [0m
+[48;5;22;92m  ✓ Certificate fingerprint 75c4bb19de89 → 075112df7f4d       [0m
+[48;5;238;37m  New certificate valid until 2027-03-07T01:37:05Z (89 days)  [0m
+[48;5;22;92m  ✓ Xray service is running                                   [0m
+[48;5;58;93m  ! TLS and client verification were not run from the menu.   [0m
+
+[2m──────────────────────────────────────────────────────────[0m
+[36m2[0m  Execution details
+
+[48;5;235;37m  0  Back  [0m
+[48;5;236;1;97m  Choose an action › [0m[2J[H[1;36mMenu › Certificates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View certificate status
+[36m2[0m  Check certificate renewal
+[36m3[0m  Issue or renew certificate
+[36m4[0m  View renewal schedule
+[36m5[0m  Clean unused managed certificates…
+[36m6[0m  Run configured certificate renewal
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

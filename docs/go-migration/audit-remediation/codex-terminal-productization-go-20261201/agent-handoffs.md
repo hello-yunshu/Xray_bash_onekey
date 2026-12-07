@@ -24,3 +24,11 @@
 | `ownership_path_audit`（复审） | D2-07 Go ownership handoff 最小实现方案 | 确认无安全的已支持 handoff；明确需要共享更新锁、独立可恢复 journal、受限秘密归档、cron 写者核对和 `native` 原子切换前置条件。`auto_update.sh` / `ssl_update.sh` 仍无已验收 Go 等价任务，故本轮不应只删配置或放松 Guard。只提供审计与方案，没有写代码。 |
 
 主 Agent 独立修正 Bash 菜单 PTY 捕获器的提示同步和真实启动顺序，最终在 `.223` 隔离 Docker 复验拒绝降级及真实 Reality 数据面；详细失败/修复轨迹在 `evidence/business/bash-update-menu-20261207/attempts/chronology.md`。D2-07 仍为未通过，D2-13 仍 PARTIAL；没有 worker 自行签收或更改门槛。
+
+## 第十一轮追加审计工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `contract_status_audit` | 当前验收契约状态与开放项只读复核 | 复核现有记录后未发现可将 D2-07/08/13 或整体 Goal 判为已通过的新依据；沿用 fail-closed ownership、活动服务恢复缺陷和正向更新证据缺口。只读核对，没有改产品、账本或审批差异。 |
+
+主 Agent 在 `.223` 新建隔离 Docker/systemd/Pebble 环境，对 Go Phase G 与冻结 Bash 证书菜单做真实运行，并自行维护生命周期日志、PTY/截图和 SHA-256 索引；本轮仅增补证据和结论文档，没有修改产品源码。

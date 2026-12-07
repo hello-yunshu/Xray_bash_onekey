@@ -2,9 +2,9 @@
 
 负责人已明确回复“接受当前界面”，对 d036074b 实际终端 UI 的视觉签收现已关闭；18 屏独立审查仍为 17 PASS / 1 PARTIAL（原生 bidi 布局）。
 
-`.223` 一次性 Docker/Xray 环境中的 clean-sequence 对照已补实 Go 迁移、Go 用户增删、Go 备份验证恢复、Go 服务/日志与更新检查；Bash 用户增删、端口往返、备份恢复也有对应实测。Go 端口核心因旧 Bash `install_config.json` 所有权 Guard 拒写，试图仅推导端口开启菜单的代码已撤回。Bash 服务 action/log 与 Bash update 同任务、TLS 证书同任务仍 OPEN。
+`.223` 一次性 Docker/Xray 环境中的 clean-sequence 对照已补实 Go 迁移、Go 用户增删、Go 备份验证恢复、Go 服务/日志与更新检查；Bash 用户增删、端口往返、备份恢复也有对应实测。本轮又对冻结 Bash 菜单与当前 Go Phase G 补跑真实 HTTP-01 证书续期、CA 失败保留、Xray/TLS 客户端数据面；证书同任务对照由 OPEN 更新为 PARTIAL。Go 端口核心因旧 Bash `install_config.json` 所有权 Guard 拒写，试图仅推导端口开启菜单的代码已撤回。迁移后 Go 普通证书菜单/清理对照、Bash/Go update apply 仍未闭合。
 
-最新报告：[第五轮验收报告](report-round5-20261207.md)；[增量账本](acceptance-ledger-round5-20261207.md)；[D2 对照证据](evidence/business/bash-go-task-comparison-20261207/clean-sequence/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
+最新报告：[第十一轮验收报告](report-round11-20261207.md)；[第十一轮验收账本](acceptance-ledger-round11-20261207.md)；[D2-14 证书生命周期证据](evidence/business/bash-go-cert-lifecycle-20261207/README.md)。整体 **NO_GO / OPEN**，不合并、不发布、不触碰生产 VPS。
 
 # 本轮验收账本（更新至 2026-12-07）
 
