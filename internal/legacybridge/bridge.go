@@ -754,7 +754,10 @@ func applyPermissionFixes(root string) (int, error) {
 			return n, err
 		}
 		p := mustResolve(root, f.Path)
-		if f.NewGID != f.OldGID && f.NewGID != 0 {
+		// GID 0 is a valid explicit service group. NewGID is initialized to
+		// OldGID when no group change was requested, so a differing zero must
+		// not be treated as an unset value.
+		if f.NewGID != f.OldGID {
 			if err := os.Chown(p, -1, f.NewGID); err != nil {
 				return n, err
 			}
