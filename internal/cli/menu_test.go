@@ -160,7 +160,7 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	// page plus the read-only repair preview and legacy audit.
 	wantRoutes := map[string]map[string]string{
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
-		"6-components": {"update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status"},
+		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore"},
 		"6-migration":  {"repair --dry-run": "", "bridge audit": "", "": "migration"},
 	}
@@ -184,6 +184,90 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	}
 }
 
+func TestMenuComponentChannelCanBeConfiguredWithDefaultNoConfirmation(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	manifestURL := "https://updates.example.test/private/manifest.json"
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n1\n" + manifestURL + "\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("default-No component channel setup rc=%d stderr=%q", code, errOut.String())
+	}
+	path := filepath.Join(root, "etc/idleleo/component-update/channel.json")
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		t.Fatalf("default-No channel setup wrote a file: stat err=%v", err)
+	}
+}
+
+func TestMenuComponentChannelRetriesInvalidURLLocally(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In:  strings.NewReader("6\n2\n1\nhttp://updates.example.test/manifest.json\nhttps://updates.example.test/manifest.json\n0\n0\n0\n"),
+		Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("invalid-URL retry rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.component.channel.invalid")) {
+		t.Fatalf("invalid HTTPS URL was not rejected locally: %q", errOut.String())
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/component-update/channel.json")); !os.IsNotExist(err) {
+		t.Fatalf("invalid URL plus default-No confirmation wrote channel state: stat err=%v", err)
+	}
+}
+
+func TestMenuComponentChannelConfigurationUsesCoreAndDoesNotEchoFullURL(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	manifestURL := "https://updates.example.test/private/manifest.json?token=fixture-secret"
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n1\n" + manifestURL + "\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("component channel setup rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	body, err := os.ReadFile(filepath.Join(root, "etc/idleleo/component-update/channel.json"))
+	if err != nil {
+		t.Fatalf("channel was not written through the core: %v", err)
+	}
+	var saved struct {
+		SchemaVersion int    `json:"schemaVersion"`
+		ManifestURL   string `json:"manifestUrl"`
+	}
+	if err := json.Unmarshal(body, &saved); err != nil || saved.SchemaVersion != 1 || saved.ManifestURL != manifestURL {
+		t.Fatalf("saved channel differs from confirmed input: report=%+v err=%v", saved, err)
+	}
+	if strings.Contains(out.String(), manifestURL) || strings.Contains(out.String(), "fixture-secret") {
+		t.Fatalf("menu echoed the full operator-supplied URL: %q", out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.component.channel.saved")) {
+		t.Fatalf("saved result page missing: %q", out.String())
+	}
+}
+
+func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("maintenance page rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
+		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
+	}
+	for _, key := range []string{"menu.group.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
+			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
+		}
+	}
+}
+
 func TestMaintenanceNestedBackReturnsToMaintenanceParent(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{
@@ -202,7 +286,7 @@ func TestMaintenanceComponentsRouteShowsNotInstalledWithoutRunningGeodataJob(t *
 	root := menuInstalledTestRoot(t)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("6\n2\n4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("6\n2\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("components status route rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
@@ -372,15 +456,16 @@ func TestMenuComponentUpdateUsesItsOwnSignedChannel(t *testing.T) {
 	}
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("6\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("6\n2\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("component update menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
 	}
 	text := menuComparableText(out.String())
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.component.manifestMissing"))) ||
-		!strings.Contains(text, menuComparableText("idleleo update component configure --manifest-url URL")) {
-		t.Fatalf("menu did not explain its separate component channel: %q", out.String())
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.component.channel.setupHint"))) ||
+		strings.Contains(text, menuComparableText("idleleo update component configure --manifest-url URL")) {
+		t.Fatalf("menu did not explain the in-menu signed channel setup: %q", out.String())
 	}
 	if strings.Contains(out.String()+errOut.String(), managerURL) {
 		t.Fatalf("menu leaked or reused the Go manager channel URL: %q", out.String())

@@ -98,6 +98,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.updateApply", cmd: "update apply", mode: "update-apply"},
 	},
 	"6-components": {
+		{key: "menu.action.componentChannelConfigure", mode: "component-channel-configure"},
 		{key: "menu.action.componentXray", cmd: "update xray", mode: "component-xray"},
 		{key: "menu.action.componentNginx", cmd: "update nginx", mode: "component-nginx"},
 		{key: "menu.action.geodataUpdate", cmd: "schedule run --jobs geodata-refresh", mode: "geodata-update"},
@@ -401,6 +402,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				component = "nginx"
 			}
 			menuComponentUpdateTask(ctx, scanner, opts, displayCfg, component)
+			continue
+		}
+		if selected.mode == "component-channel-configure" {
+			menuConfigureComponentChannel(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "geodata-update" {
@@ -1872,6 +1877,10 @@ func renderCategory(opts Options, cfg config, id string) {
 }
 
 func renderCategoryData(opts Options, cfg config, id string, data menuDailyData) {
+	if id == "6" {
+		renderMaintenanceCategory(opts, cfg)
+		return
+	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1) // Leave one visible row for the live prompt.
 	rows := make([]menuRow, 0, len(menuActions[id]))
@@ -1952,7 +1961,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		// A transport/domain edit only makes sense where a local managed Xray
 		// config exists; a relay manages forwarding instead.
 		return menuLocalXrayConfigState(data)
-	case "cert-renew-now", "component-xray", "component-nginx", "geodata-update":
+	case "cert-renew-now", "component-channel-configure", "component-xray", "component-nginx", "geodata-update":
 		return menuInstalledManagerState(data)
 	case "logs-follow":
 		return menuInstalledManagerState(data)

@@ -7,14 +7,90 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
+
+// menuConfigureComponentChannel collects the signed feed address in the
+// product flow, then writes it only after an explicit default-No confirmation.
+// The CLI/core remains the sole owner of validation and persistence.
+func menuConfigureComponentChannel(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	manifestURL, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title:      i18n.T(c.lang, "menu.component.channel.title"),
+			Breadcrumb: i18n.T(c.lang, "menu.component.title"),
+			Summary: []menuRow{
+				{Text: i18n.T(c.lang, "menu.component.channel.explainer"), Tone: menuToneNormal, Card: true, Wrap: true},
+				{Text: i18n.T(c.lang, "menu.component.channel.signatureOnly"), Tone: menuToneWarning, Card: true, Wrap: true},
+			},
+			Prompt: i18n.T(c.lang, "menu.component.channel.prompt"),
+			Help:   []menuRow{{Text: i18n.T(c.lang, "menu.component.channel.help"), Tone: menuToneMuted, Card: true, Wrap: true}},
+			Validate: func(value string) string {
+				u, err := url.Parse(value)
+				if err != nil || u.Scheme != "https" || u.User != nil || release.ValidateManifestURL(value) != nil {
+					return i18n.T(c.lang, "menu.component.channel.invalid")
+				}
+				return ""
+			},
+		}
+	})
+	if !ok || ctx.Err() != nil {
+		return
+	}
+
+	u, _ := url.Parse(manifestURL) // The input validator already accepted this URL.
+	hostName := sanitizeMenuText(u.Hostname())
+	page := menuPage{
+		Title:      i18n.T(cfg.lang, "menu.component.channel.title"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.component.title"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.component.channel.confirmHost", hostName), Tone: menuToneNormal, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.component.channel.noBinaryChange"), Tone: menuToneMuted, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) || ctx.Err() != nil {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+
+	args := []string{"component", "configure", "--manifest-url", manifestURL, "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "update", args)
+	var result struct {
+		SchemaVersion int    `json:"schemaVersion"`
+		ManifestURL   string `json:"manifestUrl"`
+	}
+	if code != 0 || json.Unmarshal(raw, &result) != nil || result.SchemaVersion == 0 {
+		_ = errRaw // The display intentionally avoids echoing an operator-supplied URL.
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:   i18n.T(cfg.lang, "menu.component.channel.title"),
+			Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.component.channel.saveFailed"), Tone: menuToneError, Card: true, Wrap: true}},
+		}, nil, "menu.back")
+		return
+	}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{
+		Title: i18n.T(cfg.lang, "menu.component.channel.title"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.component.channel.saved"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.component.channel.next"), Tone: menuToneMuted, Card: true, Wrap: true},
+		},
+	}, nil, "menu.back")
+}
 
 // menuComponentManifest resolves the independently configured, signed
 // Xray/Nginx component channel. It never reuses the Go manager channel.
@@ -43,7 +119,7 @@ func menuComponentUpdateTask(ctx context.Context, scanner *bufio.Scanner, opts O
 			Title: i18n.T(cfg.lang, "menu.component.title"),
 			Summary: []menuRow{
 				{Text: i18n.T(cfg.lang, "menu.component.manifestMissing"), Tone: menuToneWarning, Card: true, Wrap: true},
-				{Text: i18n.T(cfg.lang, "menu.component.manifestHint"), Tone: menuToneMuted, Card: true, Wrap: true},
+				{Text: i18n.T(cfg.lang, "menu.component.channel.setupHint"), Tone: menuToneMuted, Card: true, Wrap: true},
 			},
 		}, nil, "menu.back")
 		return
