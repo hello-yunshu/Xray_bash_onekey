@@ -1,8 +1,12 @@
 # 2026-12-07 D2 clean-sequence update
 
-## 2026-12-07 第十七轮裁定（当前最新）
+## 2026-12-07 第十八轮增量（当前最新）
 
-D2-08 备份恢复对照已依据冻结 Bash v3.3.6 的真实活跃服务恢复失败、迁移后 Go 菜单完成六文件事务恢复并通过 Reality 客户端，以及当前分支 Bash 修复的独立实测，复核为**比较项 PASS**。两级证据 SHA256SUMS 均已复核。裁定细节见[第十七轮报告](report-round17-20261207.md)和[第十七轮完整账本](acceptance-ledger-round17-20261207.md)。D2-07、D2-13、D2-14 仍未完成；完整 Goal 仍 **NO_GO / OPEN**。
+D2-14 在同一真实 Bash-owned root 上补齐 Go Bridge activation、普通证书状态页与 cleanup dry-run；迁移前后 TLS 和 Xray-over-WebSocket 客户端均通过，证书与 cron 哈希不变。清理计划 remove 0 / keep 4，未证明实际孤儿证书删除或 renewal handoff，因此仍 **PARTIAL**。报告、账本及证据索引见[第十八轮报告](report-round18-20261207.md)、[第十八轮账本](acceptance-ledger-round18-20261207.md)、[evidence index](evidence-index-round18-20261207.json)。D2-07、D2-13 及外部平台/密钥项仍未完成；完整 Goal **NO_GO / OPEN**。
+
+## 2026-12-07 第十七轮裁定（历史记录）
+
+D2-08 备份恢复对照已依据冻结 Bash v3.3.6 的真实活跃服务恢复失败、迁移后 Go 菜单完成六文件事务恢复并通过 Reality 客户端，以及当前分支 Bash 修复的独立实测，复核为**比较项 PASS**。两级证据 SHA256SUMS 均已复核。该状态仍有效；Round17 时 D2-14 缺少的同根状态/cleanup preview 证据已由 Round18 补入。裁定细节见[第十七轮报告](report-round17-20261207.md)和[第十七轮完整账本](acceptance-ledger-round17-20261207.md)。完整 Goal 仍 **NO_GO / OPEN**。
 
 ## 2026-12-07 第十六轮增量（历史记录）
 

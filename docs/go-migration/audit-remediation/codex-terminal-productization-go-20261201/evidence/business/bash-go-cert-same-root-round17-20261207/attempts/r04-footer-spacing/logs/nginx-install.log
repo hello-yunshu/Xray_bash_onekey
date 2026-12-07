@@ -1,0 +1,28 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  nginx-common
+Suggested packages:
+  fcgiwrap nginx-doc ssl-cert
+The following NEW packages will be installed:
+  nginx nginx-common
+0 upgraded, 2 newly installed, 0 to remove and 16 not upgraded.
+Need to get 571 kB of archives.
+After this operation, 1604 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx-common all 1.24.0-2ubuntu7.21 [46.0 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx amd64 1.24.0-2ubuntu7.21 [525 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 571 kB in 2s (230 kB/s)
+Selecting previously unselected package nginx-common.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21264 files and directories currently installed.)
+Preparing to unpack .../nginx-common_1.24.0-2ubuntu7.21_all.deb ...
+Unpacking nginx-common (1.24.0-2ubuntu7.21) ...
+Selecting previously unselected package nginx.
+Preparing to unpack .../nginx_1.24.0-2ubuntu7.21_amd64.deb ...
+Unpacking nginx (1.24.0-2ubuntu7.21) ...
+Setting up nginx-common (1.24.0-2ubuntu7.21) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
+/usr/sbin/policy-rc.d returned 101, not running 'start nginx.service'
+Setting up nginx (1.24.0-2ubuntu7.21) ...
+invoke-rc.d: policy-rc.d denied execution of start.

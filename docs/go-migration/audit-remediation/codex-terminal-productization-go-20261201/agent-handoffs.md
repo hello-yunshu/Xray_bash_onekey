@@ -42,6 +42,15 @@
 
 主 Agent 修改 `internal/componentupdate.Apply` 获取共享 `UpdateLock`，新增锁占用零写入检查；在 `.223` pinned Go 1.27.4 构建真实二进制，使用 systemd、Xray 与真实 Reality 客户端完成 24/0 Phase E/F 回归，以及 `go test -race` / `go vet`。首次运行仅断言文案不匹配，原始日志保留，修正 harness 后在新容器复跑 24/0。该安全加固不关闭 D2-07；当前组件 manifest 仍没有签名验证，调度器完整 handoff 未完成。
 
+## 第十七轮追加独立审阅与同根复验（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `bash_update_audit` | D2-13 冻结 Bash 更新菜单和安全正向 apply 边界 | 确认冻结 Bash 只能实证拒绝 `26.10.31` 对已安装 `26.11.9` 的降级；正向应用必须有真实高版本，不得伪造上游/版本。Go manager 自更新不等于 Xray 核心更新。只读，未运行 Docker。 |
+| `go_runtime_update_audit` | D2-07 手动签名组件通道到 Bash 更新 cron 的 handoff | 确认仍缺双组件 feed、持锁 Apply 接口、保留 Bash 每日节奏/重试策略、明确无人值守许可和事务化移除 cron；建议未具备正式制品及签名发布路径前保留 Bash cron。只读，无产品修改。 |
+| `cert_parity_path` | Bash SSL cron 到 Go scheduler 的证书 writer handoff | 确认 Bridge 保留 `ssl_update.sh`，Activate 不提供 cert domain/account/webroot 配置；共享锁只串行化、不等于单 writer handoff。只读，无 Docker/产品修改。 |
+| `cert_same_root_e2e` | 同一个 Bash-owned TLS root 的 Go 状态和 cleanup 菜单复验 | 用当前授权分支源码重建候选，在一次性 `.223` Docker/systemd 内运行 Bash status→Go Bridge→Go status/cleanup dry-run；R01–R04 失败保留，R05 完整通过，证书/cron 哈希不变，TLS 与 Xray client 通过。只修改隔离 PTY runner，不改产品/正式账本；未删除证书或移除 cron。证据：[same-root round17](evidence/business/bash-go-cert-same-root-round17-20261207/README.md)。 |
+
 
 ## 第十三轮 CI 回归修复（2026-12-07）
 
