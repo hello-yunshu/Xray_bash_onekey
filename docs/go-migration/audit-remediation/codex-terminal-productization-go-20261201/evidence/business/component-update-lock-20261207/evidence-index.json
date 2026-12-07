@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "runId": "d2-07-component-update-lock-20261207",
+  "fileCount": 58,
+  "totalBytes": 173913,
+  "redactedFiles": [],
+  "redactionViolations": [],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3598,
+      "sha256": "2ad0abf1cc9d7eff61d619955bf6a09bc19a57e26bde62c7e9b43e8e87024d9d"
+    },
+    {
+      "path": "build-provenance.json",
+      "bytes": 1050,
+      "sha256": "c412b68745818efcf6f0cf8c8c82dd2e1ed70167db19dffdd3d5c7b386859744"
+    },
+    {
+      "path": "phase_ef_inside.sh",
+      "bytes": 11486,
+      "sha256": "8f8786768b2705a9f8000a0aafc40d9b282892f4888f80ad1868265af152552d"
+    },
+    {
+      "path": "pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "run_phase_ef_lock.sh",
+      "bytes": 1636,
+      "sha256": "0fff033f84f6fcf38385d52e0f8f4296d5d462ff14ad3a34f207b53f394533ed"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 403,
+      "sha256": "0cc575fb10b8daff92198d711c198a57dfda626ec3b76b40040f86b55a0eb8ea"
+    },
+    {
+      "path": "verification.log",
+      "bytes": 283,
+      "sha256": "0fa666a16c89d57120866b051a69bab58d9c39ecb7a28a563525c6cc6330c1c2"
+    },
+    {
+      "path": "pty/component-bad-digest.pty.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "pty/component-bad-digest.screen.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "pty/component-downgrade.pty.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "pty/component-downgrade.screen.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "pty/component-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "pty/component-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "pty/component-update-locked.pty.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "pty/component-update-locked.screen.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "pty/component-update.pty.log",
+      "bytes": 5018,
+      "sha256": "a710ce4e0f4844d93e5c9ff4e4149ea16f0f761e0fb38a1e16cf17badb8f70b9"
+    },
+    {
+      "path": "pty/component-update.screen.log",
+      "bytes": 5018,
+      "sha256": "a710ce4e0f4844d93e5c9ff4e4149ea16f0f761e0fb38a1e16cf17badb8f70b9"
+    },
+    {
+      "path": "pty/geodata-bad-release.pty.log",
+      "bytes": 4242,
+      "sha256": "26f335a7efad322f59f16fb2bea7c107c238fe2f039b52761e7e2794772f0bf5"
+    },
+    {
+      "path": "pty/geodata-bad-release.screen.log",
+      "bytes": 4242,
+      "sha256": "26f335a7efad322f59f16fb2bea7c107c238fe2f039b52761e7e2794772f0bf5"
+    },
+    {
+      "path": "pty/geodata-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "pty/geodata-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "pty/geodata-update.pty.log",
+      "bytes": 3949,
+      "sha256": "56560e9139a53c7733cf4e02a7264c424abf64cabe50d8ca40b9807a70ce82a3"
+    },
+    {
+      "path": "pty/geodata-update.screen.log",
+      "bytes": 3949,
+      "sha256": "56560e9139a53c7733cf4e02a7264c424abf64cabe50d8ca40b9807a70ce82a3"
+    },
+    {
+      "path": "pty/install-proxy.pty.log",
+      "bytes": 2975,
+      "sha256": "7960aad0e7480df06775543e26612139182b8ab023c125f669c4d2ae9c1fa14e"
+    },
+    {
+      "path": "pty/install-proxy.screen.log",
+      "bytes": 2975,
+      "sha256": "7960aad0e7480df06775543e26612139182b8ab023c125f669c4d2ae9c1fa14e"
+    },
+    {
+      "path": "rerun/phase_ef_inside.sh",
+      "bytes": 11486,
+      "sha256": "8f8786768b2705a9f8000a0aafc40d9b282892f4888f80ad1868265af152552d"
+    },
+    {
+      "path": "rerun/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "rerun/summary.json",
+      "bytes": 403,
+      "sha256": "d982aebb00388c1b70a10e4eb1bdc66d049dbb3dec6176be9d77c3c7e1e45075"
+    },
+    {
+      "path": "rerun/pty/component-bad-digest.pty.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "rerun/pty/component-bad-digest.screen.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "rerun/pty/component-downgrade.pty.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "rerun/pty/component-downgrade.screen.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "rerun/pty/component-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "rerun/pty/component-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "rerun/pty/component-update-locked.pty.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "rerun/pty/component-update-locked.screen.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "rerun/pty/component-update.pty.log",
+      "bytes": 5018,
+      "sha256": "48ea02eed1c4c80a689984fa836252f3292bda81e6450d3f04f3f310e35ae6ba"
+    },
+    {
+      "path": "rerun/pty/component-update.screen.log",
+      "bytes": 5018,
+      "sha256": "48ea02eed1c4c80a689984fa836252f3292bda81e6450d3f04f3f310e35ae6ba"
+    },
+    {
+      "path": "rerun/pty/geodata-bad-release.pty.log",
+      "bytes": 4242,
+      "sha256": "7f98f5b247c6e1ae9c0eb3e3ad246024228ac3655e8f33cf43c39c088151cb45"
+    },
+    {
+      "path": "rerun/pty/geodata-bad-release.screen.log",
+      "bytes": 4242,
+      "sha256": "7f98f5b247c6e1ae9c0eb3e3ad246024228ac3655e8f33cf43c39c088151cb45"
+    },
+    {
+      "path": "rerun/pty/geodata-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "rerun/pty/geodata-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "rerun/pty/geodata-update.pty.log",
+      "bytes": 3949,
+      "sha256": "d2341ddaa4993838e6abe76152903dfef7c91bf8ab9fcc0787274438d5e2e88b"
+    },
+    {
+      "path": "rerun/pty/geodata-update.screen.log",
+      "bytes": 3949,
+      "sha256": "d2341ddaa4993838e6abe76152903dfef7c91bf8ab9fcc0787274438d5e2e88b"
+    },
+    {
+      "path": "rerun/pty/install-proxy.pty.log",
+      "bytes": 2975,
+      "sha256": "bb6f2c0d9532e50e9ac226408183481da31c233a0d03f698ca171cddf222e5d2"
+    },
+    {
+      "path": "rerun/pty/install-proxy.screen.log",
+      "bytes": 2975,
+      "sha256": "bb6f2c0d9532e50e9ac226408183481da31c233a0d03f698ca171cddf222e5d2"
+    },
+    {
+      "path": "rerun/logs/client-before.log",
+      "bytes": 589,
+      "sha256": "564a9d5f32ae651ff02ad8c001dd0957166b68e87fe47fb84384c7c2f15a7093"
+    },
+    {
+      "path": "rerun/logs/inside.log",
+      "bytes": 2595,
+      "sha256": "a8af2b8fc5a7de9558f5eaa9734d878746bea2f26d8118928c04a1559f1e9409"
+    },
+    {
+      "path": "rerun/logs/origin.log",
+      "bytes": 1258,
+      "sha256": "32a5a3a5127a5c9e2aa9b533b10811187ed8c7b3b14d90ce5d37f1898e011aa7"
+    },
+    {
+      "path": "rerun/logs/schedule-configure.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "rerun/logs/share.json",
+      "bytes": 563,
+      "sha256": "dc79f7de893c4ac4f7791ed10db89bdeb122a3f57c3491f6f9aac1be1a9f8ea7"
+    },
+    {
+      "path": "rerun/logs/update-configure.log",
+      "bytes": 93,
+      "sha256": "b4b6af24fdaeb4bd190ddec4b80f9d930a0ad3e0bf5c1cc230dec1dc595c3a37"
+    },
+    {
+      "path": "logs/client-before.log",
+      "bytes": 589,
+      "sha256": "431752c416e98b6b2a238fad2dc98aa4e884d288af6984d527dff601a03ebcf1"
+    },
+    {
+      "path": "logs/inside.log",
+      "bytes": 2595,
+      "sha256": "06927792176d7f396a024e3e4f0775fd4d23fb89ec54b34413b08477a1ae59ea"
+    },
+    {
+      "path": "logs/origin.log",
+      "bytes": 1258,
+      "sha256": "9969ccde7536140d9e353483ef2e5c429bd2df11bab521fb134773dc38ac1aea"
+    },
+    {
+      "path": "logs/schedule-configure.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "logs/share.json",
+      "bytes": 563,
+      "sha256": "dc79f7de893c4ac4f7791ed10db89bdeb122a3f57c3491f6f9aac1be1a9f8ea7"
+    },
+    {
+      "path": "logs/update-configure.log",
+      "bytes": 93,
+      "sha256": "b4b6af24fdaeb4bd190ddec4b80f9d930a0ad3e0bf5c1cc230dec1dc595c3a37"
+    }
+  ],
+  "base_commit": "a38b96def7c0998213d5f1482de857e85346899f",
+  "candidate_sha256": "c0db08ffa61d2bb9a9ba63dcce0845d08bc430a0ea41d351e1a61e3ac16c5f5f"
+}

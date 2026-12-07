@@ -33,3 +33,11 @@
 | `ownership_handoff_recheck` | D2-07 与 D2-14 依赖关系只读复审 | 确认 bridge 已有 shared update lock、journal/rollback，但仍保留 `auto_update.sh` / `ssl_update.sh`；Go 没有完整 Xray/Nginx 更新等价执行器，且同根证书材料交接未建立。结论是保持 Guard fail-closed；要关闭需实现并验证 writer handoff，之后才可做 Bash→Go 同根证书清理和客户端数据面测试。只读审查，没有修改源码或批准差异。 |
 
 主 Agent 在 `.223` 新建隔离 Docker/systemd/Pebble 环境，对 Go Phase G 与冻结 Bash 证书菜单做真实运行，并自行维护生命周期日志、PTY/截图和 SHA-256 索引；本轮仅增补证据和结论文档，没有修改产品源码。独立 ownership 复审没有提供可以绕过既有 Guard 的依据。
+
+## 第十二轮追加审计与验证工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `go_runtime_update_audit` | Go Xray/Nginx 组件更新与 Bash cron 接管可行性只读审查 | 确认 `componentupdate` 有大小/SHA、降级拒绝、备份、健康检查和回滚，但没有签名 manifest 验证或共享锁；scheduler `auto-update` 只更新 Go 管理器，Bash Xray/Nginx cron 仍保留。主 Agent 因此保持 ownership Guard fail-closed，并补上组件手动替换共享锁；完整签名通道/定时 writer handoff 仍开放。Agent 未编辑或运行更新。 |
+
+主 Agent 修改 `internal/componentupdate.Apply` 获取共享 `UpdateLock`，新增锁占用零写入检查；在 `.223` pinned Go 1.27.4 构建真实二进制，使用 systemd、Xray 与真实 Reality 客户端完成 24/0 Phase E/F 回归，以及 `go test -race` / `go vet`。首次运行仅断言文案不匹配，原始日志保留，修正 harness 后在新容器复跑 24/0。该安全加固不关闭 D2-07；当前组件 manifest 仍没有签名验证，调度器完整 handoff 未完成。

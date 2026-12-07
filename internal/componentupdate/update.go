@@ -57,6 +57,16 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	if spec.Component != KindXray && spec.Component != KindNginx {
 		return Report{}, &change.UsageError{Msg: "component must be xray or nginx"}
 	}
+	// Component replacement shares the manager's update lock with scheduler,
+	// restore, repair, and configuration transactions. Hold it from before
+	// fetching the candidate through activation/restart so two writers cannot
+	// race backups, binaries, or service health checks.
+	lock, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		return Report{}, fmt.Errorf("acquire component update lock: %w", err)
+	}
+	defer lock.Release()
+
 	m, err := LoadManifest(ctx, spec.ManifestSource)
 	if err != nil {
 		return Report{}, err

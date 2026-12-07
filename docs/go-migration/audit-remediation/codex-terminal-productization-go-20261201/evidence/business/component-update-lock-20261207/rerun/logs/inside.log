@@ -1,0 +1,50 @@
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: install a node so the components have an owner ===
+pty: CAPTURED install-proxy bytes=2975
+PASS manager metadata written
+PASS xray active
+probe: http=301 bytes=167
+PASS baseline: client carries traffic
+=== step 1: local origin serving GeoData and component manifests ===
+installed xray artifact: sha=e87bce586acd size=35434620 version=26.11.9
+PASS local origin answers
+=== step 2: GeoData refresh from the menu ===
+PASS scheduler points at the local GeoData release
+pty: CAPTURED geodata-page bytes=1777
+pty: CAPTURED geodata-update bytes=3949
+geoip.dat: ff1789b58ea5aafc6aec1db950690365d421b963b86b1920e62456c4afa734d4 -> b6dabeae396a2d798922bfbd13a61dd70e9b3eab0a92a96ff7caa170191aafd4 (release b6dabeae396a2d798922bfbd13a61dd70e9b3eab0a92a96ff7caa170191aafd4)
+PASS geoip.dat matches the release bytes
+PASS geosite.dat matches the release bytes
+PASS xray still active after the GeoData refresh
+probe: http=301 bytes=167
+PASS client still carries traffic after the GeoData refresh
+=== step 3: a tampered GeoData release must not replace the files ===
+pty: CAPTURED geodata-bad-release bytes=4242
+PASS the refused refresh kept geoip.dat
+=== step 4: component update from the menu ===
+PASS release channel points at the local component manifest
+pty: CAPTURED component-page bytes=1777
+pty: CAPTURED component-update bytes=5018
+installed xray sha after update: e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+PASS the artifact is unchanged (same digest reinstalled)
+PASS xray still active after the component update
+PASS a backup of the previous artifact exists
+probe: http=301 bytes=167
+PASS client still carries traffic after the component update
+=== step 4b: the component menu must not write while another Go transaction owns the shared lock ===
+PASS a competing transaction holds the project update lock
+pty: CAPTURED component-update-locked bytes=4608
+PASS menu reports the shared-lock refusal
+PASS locked update left Xray artifact unchanged
+PASS locked update created no backup
+PASS xray stayed active after locked update refusal
+probe: http=301 bytes=167
+PASS client still carries traffic after lock refusal
+=== step 5: a wrong digest must be refused before any write ===
+pty: CAPTURED component-bad-digest bytes=3468
+PASS the refused update kept the installed artifact
+PASS xray still active after the refused update
+=== step 6: a downgrade must be refused ===
+pty: CAPTURED component-downgrade bytes=3245
+PASS the refused downgrade kept the installed artifact
+PASS=24 FAIL=0

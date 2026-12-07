@@ -123,6 +123,44 @@ func TestApplyXrayUpdateAndReinstall(t *testing.T) {
 	}
 }
 
+func TestApplyRefusesWhenSharedUpdateLockIsHeld(t *testing.T) {
+	root := sandbox(t)
+	old := seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	held, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer held.Release()
+
+	if _, err := Apply(context.Background(), Spec{Root: root, Component: KindXray, ManifestSource: manifest}); !errors.Is(err, host.ErrLocked) {
+		t.Fatalf("Apply with shared lock held: got %v, want %v", err, host.ErrLocked)
+	}
+	got, err := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, old) {
+		t.Fatal("locked update changed the installed Xray binary")
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup"))
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("locked update created backup entries: %v", entries)
+	}
+}
+
 func TestApplyXrayRefusesDowngrade(t *testing.T) {
 	root := sandbox(t)
 	old := seedXray(t, root, "1.8.24")

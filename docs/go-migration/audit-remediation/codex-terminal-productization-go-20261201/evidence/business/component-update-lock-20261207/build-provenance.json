@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "a38b96def7c0998213d5f1482de857e85346899f",
+  "sourcePatchSha256": "70301337aa6e58c01f02cc08ffb85193022275f92b51d03ed55f46ac35434a60",
+  "sources": {
+    "internal/componentupdate/update.go": "4d22694072c39be3f48d234645bcd726732a3ab8d81bde7543f5a66737302886",
+    "internal/componentupdate/update_test.go": "15c3d2a3503706e1f1cb90b98cf155d9d2b4f19e30bbc2ef0def326c8dede38d"
+  },
+  "toolchainImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "buildCommand": "GOTOOLCHAIN=local CGO_ENABLED=0 go build -mod=vendor -trimpath -buildvcs=false -o /src/build/idleleo ./cmd/idleleo",
+  "binarySha256": "c0db08ffa61d2bb9a9ba63dcce0845d08bc430a0ea41d351e1a61e3ac16c5f5f",
+  "runtimeImage": "idleleo-e2e:24.04",
+  "runtimeImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "liveRuntimeSummary": {
+    "phase": "E-F",
+    "pass": 24,
+    "fail": 0
+  }
+}
