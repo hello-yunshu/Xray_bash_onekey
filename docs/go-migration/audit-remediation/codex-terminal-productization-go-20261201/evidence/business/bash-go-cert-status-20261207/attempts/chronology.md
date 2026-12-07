@@ -21,3 +21,5 @@
 | r15 | 当前有效运行 | 修正 runner/helper 路径后，以 `edc263d4bdd40799cfea44ec098cb35b79abc14a` 产品源码子集构建。Bash 状态菜单与 Go 迁移门禁 PTY、Go 状态 JSON、相同 cert/key、Nginx 可信 TLS 客户端、Xray 服务端/客户端配置测试、Xray TLS+WS 客户端通过 Nginx 到本地 HTTP origin（HTTP 200、46 bytes）、两个服务 active 均完成；`logs/runner-r15.log` exit 0。 |
 
 最终 r15 使用运行时从测试 leaf 计算出的 pin 验证 Xray 客户端 TLS 对端，并独立保留 Nginx `curl --cacert` 的 CA 信任验证。探测仅限隔离测试拓扑；最终验收仍未关闭 Go 普通维护菜单的迁移后页面，以及 Bash/Go 证书签发、续期、清除和失败回滚生命周期对照。
+
+证据隐私复核：CI Privacy Guard 将 Nginx User-Agent 中的 Chrome 版本四段数字误判为公网 IPv4；已在 r13/r14/r15 access log 将浏览器版本替换为 `<version-redacted>`，保留请求路径、状态码、字节数与时间。User-Agent 版本不属于数据面判定依据。

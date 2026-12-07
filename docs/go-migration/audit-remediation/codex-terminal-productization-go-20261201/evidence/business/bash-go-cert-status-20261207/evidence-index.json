@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runId": "d2-14-cert-status-20261207-r15",
   "fileCount": 139,
-  "totalBytes": 96417,
+  "totalBytes": 96754,
   "redactedFiles": [],
   "redactionViolations": [],
   "files": [
@@ -14,7 +14,7 @@
     {
       "path": "SHA256SUMS",
       "bytes": 17113,
-      "sha256": "3bd97a439a85219022df6fd0782775d3f0bef66f04c18bc20aeed305296d82cd"
+      "sha256": "9fbbeafb47455e203d698dfe3648785df1e4aa4c11514e356cb0cf20ad9268db"
     },
     {
       "path": "pty_capture.py",
@@ -153,8 +153,8 @@
     },
     {
       "path": "logs/r15-nginx-access.log",
-      "bytes": 272,
-      "sha256": "b91274ed5a5200a3694777cd302c9f773ea0fd2dafb79c4f455644139c837e64"
+      "bytes": 281,
+      "sha256": "7cd93881e6ae67316e2003683ae61348e284e5abf01ce5b480365e383011645e"
     },
     {
       "path": "logs/r15-xray-server-error.log",
@@ -243,8 +243,8 @@
     },
     {
       "path": "attempts/chronology.md",
-      "bytes": 4183,
-      "sha256": "644f479d0ce119897a391c70b76053adab2193cf87ca8e484ffcb5554b646f56"
+      "bytes": 4484,
+      "sha256": "4a75bea2a32baa0080ee6f23ea0e4a5548082d3a7aacfdda9f99db2caf0b3d95"
     },
     {
       "path": "attempts/excluded-r05-runner.log",
@@ -413,8 +413,8 @@
     },
     {
       "path": "attempts/r13-xray-default-private-target-block/evidence/logs/r13-nginx-access.log",
-      "bytes": 456,
-      "sha256": "50860dbc431384a3b25c00f8736ff700f37b85166e43e801d8ba683a5c19a176"
+      "bytes": 474,
+      "sha256": "ef07c6c14effe10f695d4afa4272df495d57acfaaa0b5b72adb7450415dea889"
     },
     {
       "path": "attempts/r13-xray-default-private-target-block/evidence/logs/r13-xray-server-error.log",
@@ -518,8 +518,8 @@
     },
     {
       "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/r14-nginx-access.log",
-      "bytes": 272,
-      "sha256": "66f8af48d1e2ae364ed1dbd079a2fda66a4e983a2e463cda80fc0a236e5caf5d"
+      "bytes": 281,
+      "sha256": "30de2669c6a0264fd131288b60a7598ebab6feb71cb92f0b32ae30dcfa2fcc5d"
     },
     {
       "path": "attempts/r14-successful-probe-runner-mount-error/evidence/logs/r14-xray-server-error.log",
