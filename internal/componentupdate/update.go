@@ -47,6 +47,21 @@ var nginxVersion = regexp.MustCompile(`nginx version:\s*nginx/([0-9]+(?:\.[0-9]+
 // Apply runs manifest validation, download, backup, activation, health and
 // rollback as one transaction. A downgrade or digest failure touches nothing.
 func Apply(ctx context.Context, spec Spec) (Report, error) {
+	return apply(ctx, spec, nil, false)
+}
+
+// ApplyWithLock runs the same transaction while reusing a scheduler or
+// transaction lock already held by the caller. The lock must belong to this
+// install root and remains owned by the caller after this function returns.
+// The caller must keep it live until this method returns; concurrent Release
+// while an update is in progress is unsupported.
+// It intentionally is not exposed as a CLI flag: ordinary callers use Apply,
+// which acquires and releases its own lock.
+func ApplyWithLock(ctx context.Context, spec Spec, held *host.UpdateLock) (Report, error) {
+	return apply(ctx, spec, held, true)
+}
+
+func apply(ctx context.Context, spec Spec, held *host.UpdateLock, requireHeld bool) (Report, error) {
 	paths, err := host.NewPaths(spec.Root)
 	if err != nil {
 		return Report{}, &change.UsageError{Msg: err.Error()}
@@ -56,6 +71,9 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	}
 	if spec.Component != KindXray && spec.Component != KindNginx {
 		return Report{}, &change.UsageError{Msg: "component must be xray or nginx"}
+	}
+	if requireHeld && !held.Holds(paths.LockFile()) {
+		return Report{}, errors.New("component update requires the live update lock for this install root")
 	}
 	m, err := LoadManifest(ctx, spec.ManifestSource)
 	if err != nil {
@@ -93,11 +111,15 @@ func Apply(ctx context.Context, spec Spec) (Report, error) {
 	// restore, repair, and configuration transactions. Acquire it only after
 	// read-only rejection paths have completed, then re-read the installed
 	// version while holding it before creating backups or replacing files.
-	lock, err := host.AcquireUpdate(paths.LockFile())
-	if err != nil {
-		return report, fmt.Errorf("acquire component update lock: %w", err)
+	if held == nil {
+		lock, err := host.AcquireUpdate(paths.LockFile())
+		if err != nil {
+			return report, fmt.Errorf("acquire component update lock: %w", err)
+		}
+		defer lock.Release()
+	} else if !held.Holds(paths.LockFile()) {
+		return report, errors.New("component update lock no longer matches this install root")
 	}
-	defer lock.Release()
 	previous, err = installedVersion(ctx, paths.Root, spec.Component)
 	if err != nil {
 		return report, err

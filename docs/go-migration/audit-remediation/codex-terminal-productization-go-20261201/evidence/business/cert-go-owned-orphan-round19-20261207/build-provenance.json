@@ -1,0 +1,17 @@
+{
+  "testBranchHead": "c2df37284089f1d570a6556afa67073cab39eb49",
+  "builtFromCommit": "6886f2b019e254673637ca69a99db339bba9a69d",
+  "productTreeComparison": "git diff --quiet 6886f2b019e254673637ca69a99db339bba9a69 c2df37284089f1d570a6556afa67073cab39eb49 -- cmd internal vendor go.mod go.sum returned 0 (identical product build inputs)",
+  "goBuilderImage": "golang:1.27.4",
+  "goBuilderDigest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "buildCommand": "go build -mod=vendor -trimpath -buildvcs=false",
+  "idleleoSha256": "680c4c8da90c745247d1591ad525078b03481550348f5d3b2498a6a72e730a07",
+  "idleleoRecoverSha256": "bf0e4a89ca5434634a770a66227823bb421794870cb1e17f6bbe26b7539f4d91",
+  "xrayVersion": "26.11.9",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "containerImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "pebbleImageId": "sha256:0c81f05db371f436c97fb894bd6d2ab8fc9c8e2ce40f8bef8a8e15941bcd75ef",
+  "containerId": "54d4ce2a49bd0444150aa6eef2a678b8a65a1ebf3ce13732987e3a43b6747d09",
+  "runnerExit": 0,
+  "note": "Product source was not modified. The existing candidate artifact is from an earlier commit whose product-tree build inputs were verified identical to the requested HEAD."
+}

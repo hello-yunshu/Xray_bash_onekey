@@ -1,6 +1,10 @@
 # 2026-12-07 D2 clean-sequence update
 
-## 2026-12-07 第十八轮增量（当前最新）
+## 2026-12-07 第十九轮增量（当前最新）
+
+D2-14 新增 Go-owned 隔离 root 的 Pebble HTTP-01 签发与菜单孤儿证书实际删除，服务和客户端仍正常；这不证明 Bash-owned 同根 renewal writer handoff，故仍 **PARTIAL**。D2-07 增加内部 held-lock 复用接口及目标包测试，但未接入 scheduler/cron；完整 `go test ./...` 因 `.223` 磁盘满未完成，仍 **BLOCKED / OPEN**。见[第十九轮报告](report-round19-20261207.md)、[第十九轮账本](acceptance-ledger-round19-20261207.md)、[第十九轮证据索引](evidence-index-round19-20261207.json)。D2-13 与外部平台/密钥、终端能力项仍未关闭；完整 Goal **NO_GO / OPEN**。
+
+## 2026-12-07 第十八轮增量（历史记录）
 
 D2-14 在同一真实 Bash-owned root 上补齐 Go Bridge activation、普通证书状态页与 cleanup dry-run；迁移前后 TLS 和 Xray-over-WebSocket 客户端均通过，证书与 cron 哈希不变。清理计划 remove 0 / keep 4，未证明实际孤儿证书删除或 renewal handoff，因此仍 **PARTIAL**。报告、账本及证据索引见[第十八轮报告](report-round18-20261207.md)、[第十八轮账本](acceptance-ledger-round18-20261207.md)、[evidence index](evidence-index-round18-20261207.json)。D2-07、D2-13 及外部平台/密钥项仍未完成；完整 Goal **NO_GO / OPEN**。
 

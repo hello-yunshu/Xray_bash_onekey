@@ -1,0 +1,3 @@
+Precommit check attempt: `git diff --cached --check` over the entire staged tree.
+Observed: reports trailing-whitespace lines inside raw PTY transcripts and apt installer output. These files preserve ANSI terminal sequences, CR bytes, and captured padding exactly; normalizing them would alter evidence.
+Disposition: do not edit raw captures. Run `git diff --cached --check` only over authored Go source/test and hand-written report/ledger/index/pointer Markdown/JSON files. Raw evidence file hashes and manifests are checked separately.

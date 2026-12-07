@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "round": 19,
+  "generatedAt": "2026-12-07",
+  "baseCommit": "c2df37284089f1d570a6556afa67073cab39eb49",
+  "scope": "D2-14 Go-owned isolated certificate orphan cleanup; D2-07 held-lock update plumbing prework",
+  "fullGoal": "NO_GO / OPEN",
+  "integrity": {
+    "artifactCount": 122,
+    "packageManifests": "sha256sum -c SHA256SUMS in each package: pass",
+    "packageIndexes": "both package inventories and hashes: pass",
+    "evidenceHygiene": "0 findings in 123 scanned files",
+    "gitDiffCheck": "passed for authored source and docs; raw capture logs retained unchanged"
+  },
+  "artifacts": [
+    {
+      "path": "acceptance-ledger-round19-20261207.md",
+      "sha256": "1a39649099d7fa9d98d8f8e3161c804e3a986fcd303c7a1a94ba680962a5288b",
+      "bytes": 17629
+    },
+    {
+      "path": "agent-handoffs.md",
+      "sha256": "1d2abfe50656af667a970adac7504f59b18705440f7cb974f75e32dbb1289f91",
+      "bytes": 8686
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/README.md",
+      "sha256": "4b86375037048256be92a3586e3b2a6e7fb03cd44e6b8ca4ec61b6beef7738e9",
+      "bytes": 4178
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/SHA256SUMS",
+      "sha256": "cf92a45a0cd8a15752e513ba54d610448f1dfe836d10a9b401cfeb5e7d563549",
+      "bytes": 10032
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/container-id.txt",
+      "sha256": "632b459aced23342afab71a150dd409121e9592a0fc8ae7bb556dde569207277",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/container-image-id.txt",
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "bytes": 72
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/container-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/network-id.txt",
+      "sha256": "ad1fd53f755cb23910dd5ff70748b82bed52a5865aa5acd2e76683e94298933b",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/pebble-container-id.txt",
+      "sha256": "767e513b212fc7ae52648b618643ca5e2445688dc19da7119d1b02527acf0407",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/pebble-image-id.txt",
+      "sha256": "cbad99e2d31f8f8fff5508c58aa17dd33b9f434ec7d45c2dfb4a53b04c0aade1",
+      "bytes": 72
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/pebble.log",
+      "sha256": "60c3c60f76d3c210fb168157d94e96c754deea2e1c46a8cb0769b5d38c7c0014",
+      "bytes": 1390
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/run_host.sh",
+      "sha256": "5e20a05d6141e7751837314b5a1aab590ea2c4c098d2b90f0473e59b9bc7d548",
+      "bytes": 3325
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/runner-exit.txt",
+      "sha256": "a286a1ef99a67a965a3f89ebd8624a51c0ca8358fe3b5de002a13eed6e6a8718",
+      "bytes": 16
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/runner.log",
+      "sha256": "28e7d73e99713828f9af778d44e06f475e30d2a761a81a7ec935946534d3fac5",
+      "bytes": 57
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/attempts/r01-run-path-failure/systemd-state.txt",
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac",
+      "bytes": 8
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/build-provenance.json",
+      "sha256": "0a1bc215661d0c17225a4ff39dec82acc1c220222a4de61bfab7342c7cbfc549",
+      "bytes": 1313
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/evidence-index.json",
+      "sha256": "467e922dce23349fad01c1927ceef364ba5a4e1e1599be716faf0836635c05a3",
+      "bytes": 17040
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/execution-record.md",
+      "sha256": "6878417aa3a50dcffa087fb7a68ab83f808f30ab310cc673cea6c7db2c36c93f",
+      "bytes": 1449
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/acme-webroot-http.log",
+      "sha256": "a96c01365113532608f5372e48b59771b77e3c83393ea04e33c6d534fd7fdb8f",
+      "bytes": 387
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/apt-update.log",
+      "sha256": "e31e7ca734d0fcc8e26ef129a3994f1113545445a31ed2034b3a19bfeed81841",
+      "bytes": 1634
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-activate.json",
+      "sha256": "951cc7eaf4eb91f5eaf20ecba040ff5bb6269212cd4aabaa3eb3252a30e2f512",
+      "bytes": 1037
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-audit.json",
+      "sha256": "8d4eaca7c1bf6e906e46037edf478d730f7ae4892c68aa8e34e7dc245f7c549f",
+      "bytes": 2551
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-prepare-exit.txt",
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9",
+      "bytes": 15
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-prepare.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-prepare.json",
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2",
+      "bytes": 1748
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-status.json",
+      "sha256": "b20e84ba37b385c6f0b811c7a749efc4d6821f5d4d8ab29a11a9d4bbf28e85e2",
+      "bytes": 524
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/bridge-validate.json",
+      "sha256": "5a324c65b9d87ecc66f8fcee4f413ffb9aa2f3312cc3fdcbd32fe7e8e881af4a",
+      "bytes": 998
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cert-facts.log",
+      "sha256": "575c46caa81babbaede2216c94b3c6200012df0d8d11b45c384146c1f5d667e2",
+      "bytes": 126
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cert-pair-after.sha256",
+      "sha256": "5cedde37c81f11fdfc2ad4454aaef5ab9bc98184785073a35a65f2c88eec418a",
+      "bytes": 186
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cert-pair-before.sha256",
+      "sha256": "5cedde37c81f11fdfc2ad4454aaef5ab9bc98184785073a35a65f2c88eec418a",
+      "bytes": 186
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/container-id.txt",
+      "sha256": "3a414a4d971b9d9bb856ebecf6672109e4f9d5170b2ca74490cb4745fa2e0a66",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/container-image-id.txt",
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "bytes": 72
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/container-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cron-after-round19.sha256",
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cron-after.sha256",
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/cron-before.sha256",
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "bytes": 96
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/delete-assertion.txt",
+      "sha256": "ba023db6919b1eeec45c4e154cec48aefb29300a3715aa82864d791d0c86ba4b",
+      "bytes": 26
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/go-cert-cleanup-plan.json",
+      "sha256": "8dcc9d8aa54a1e52a1fd0d06edc80146c896d1d2bd45ea5a7746e434eacac53b",
+      "bytes": 2058
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/go-cert-issue.err",
+      "sha256": "b8bb1e53d870725cab6a287e99803e105edd16aa09c0afd13df1bea392bc25a8",
+      "bytes": 722
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/go-cert-issue.exit",
+      "sha256": "b78cef536061b276603c4167b5fc4e11c6d9f7d2077d9305745d81308f055cf8",
+      "bytes": 21
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/go-cert-issue.json",
+      "sha256": "c21f0aa40bbb9c552450b7e2ca130588b89c68c8fe3ef3754eccb27421cdb78c",
+      "bytes": 402
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/go-cert-status.json",
+      "sha256": "17fb267012ed4a392399ec597c855caf086f4feec89ac6cf7e2327d9b52dc006",
+      "bytes": 572
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-body-after.txt",
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-body-before.txt",
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-body.txt",
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-postdelete-body.txt",
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-postdelete.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-preconfirm-body.txt",
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "bytes": 36
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/https-preconfirm.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/manager-created-ownership-marker.txt",
+      "sha256": "7ecaaec7490980de06a2c21a8a6b07010b4141a35f5de01d2b5cf0c912c05575",
+      "bytes": 230
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/network-id.txt",
+      "sha256": "5cf8f4a0b1b0bd8fb57551e1e5303b93d760c19305ce16f5e7bd9e402bed548c",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-access-after.log",
+      "sha256": "90b085eeee60e824914bdc642fc09e299457192a0389825766853c06ef880f98",
+      "bytes": 646
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-active.log",
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "bytes": 7
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-config-after-bridge.txt",
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "bytes": 132
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-config-test.log",
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "bytes": 132
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-install.log",
+      "sha256": "b6e1136cca99f3d9e2f01ba0f9634dca291ac752106063463b5c213025e6a98b",
+      "bytes": 2032
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/nginx-test-preconfirm.txt",
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "bytes": 132
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/openssl-cert-generation.log",
+      "sha256": "e51986bbd0e608f0317090132437e9ed23a33afdb626aba699940e16bd572ce1",
+      "bytes": 2582
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/orphan-before.sha256",
+      "sha256": "e8599f1657261cb4c12506ff41fb9bb2c20367645d7889a217c078b5544d2423",
+      "bytes": 339
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/orphan-cert-facts.txt",
+      "sha256": "35a525e04bfa7502800c502a591da6f029e32d86ecfbd0572a98bafb827ddb59",
+      "bytes": 144
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/orphan-cleanup-after.json",
+      "sha256": "8dcc9d8aa54a1e52a1fd0d06edc80146c896d1d2bd45ea5a7746e434eacac53b",
+      "bytes": 2058
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/orphan-cleanup-preview.json",
+      "sha256": "06801320f378ac66f67bd8a20b1d47909c7d673ceffd4be3d9c074618b96d1af",
+      "bytes": 2335
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/pebble-container-id.txt",
+      "sha256": "454ae31677d055ed2d4bb6a890f4518c426f190a0f7158e1fa0cbf796d31ac2f",
+      "bytes": 65
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/pebble-image-id.txt",
+      "sha256": "cbad99e2d31f8f8fff5508c58aa17dd33b9f434ec7d45c2dfb4a53b04c0aade1",
+      "bytes": 72
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/pebble.log",
+      "sha256": "07223348f795474f477acbd1da0d721e5e7842816cde1f87ebd05c1c521357f7",
+      "bytes": 3553
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/pre-confirm-checks.json",
+      "sha256": "a4cd86189e663d065808786d77ec14031d278d850d006a38aced81585db9c0e1",
+      "bytes": 558
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/round19-result.txt",
+      "sha256": "26b5017595cdef88966223598d6dea8afbeb44a83dd42b8f8a04a354f8ce4b91",
+      "bytes": 331
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/runner-exit.txt",
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/runner.log",
+      "sha256": "132b6e4c562f2d27b9d6fc4f05bb77a5e1614eff2c6bb8f4fc6482444aba54f6",
+      "bytes": 550
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/services-after-bridge.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/services-after-menu.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/services-before-bridge.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/services-postdelete.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/services-preconfirm.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/systemd-state.txt",
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac",
+      "bytes": 8
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/tls-client-after.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/tls-client-before.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/tls-client-probe.txt",
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "bytes": 38
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/trust-store-update.log",
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8",
+      "bytes": 222
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/upstream-http-after.log",
+      "sha256": "63b23723672fda1c9eee81c8bc8a94708cd0bea748ef88761aa829bea5263421",
+      "bytes": 60
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/upstream-http-r19.log",
+      "sha256": "7fe79af2721b7555925787f433acf0758a01b2c84f78c4ce8be1e38d67222d06",
+      "bytes": 180
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/upstream-http.log",
+      "sha256": "c539a6918e777c5252ae4a2150aab2e536b3fcc9f8017deebf7b68dce4fb0b6a",
+      "bytes": 60
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-active.log",
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "bytes": 7
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-after.log",
+      "sha256": "c90e0cd3246291f286395c81d8b7e362c7946637dd38ad89bdd6f3a46523f905",
+      "bytes": 600
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-config-test.log",
+      "sha256": "1d80ca297bab3c585b834481e5b2af571e6be108afaf9f6feb5749f4768dd57b",
+      "bytes": 474
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-postdelete-body.txt",
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "bytes": 46
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-postdelete.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-preconfirm-body.txt",
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "bytes": 46
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-preconfirm.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client-r19.log",
+      "sha256": "da4777fb26f22b92f3bb089f46782a8bf83349abfc8a4cf0b2f566dbd10317e5",
+      "bytes": 760
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-client.log",
+      "sha256": "6dfef4b9bb2c1fb525897408fcc183a24767854d3daa3338601b8b39f14fd76b",
+      "bytes": 600
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-config-after-bridge.txt",
+      "sha256": "9a725f38f758a8f056ce91f774bbe99b95a1f64d0d024dd27aa9d32d37a41bc3",
+      "bytes": 484
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-config-test.log",
+      "sha256": "025bfb0ec7ca91285ea96bdc584cce1b22782346f6414295edd5d9509880a670",
+      "bytes": 484
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-test-preconfirm.txt",
+      "sha256": "9c6279f403e486c798343227cb09f04cc8c46dcf1bdb7c2335ded4d4bf865cd1",
+      "bytes": 484
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-tls-client-after.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-tls-client-body-after.txt",
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "bytes": 46
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-tls-client-body.txt",
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "bytes": 46
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/logs/xray-tls-client-probe.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/pty/bash-cert-status.pty.log",
+      "sha256": "3a5aa4f9f7cd29d2dcca3e260cafaeedf31b5c118f0394c336bab85d5110fed0",
+      "bytes": 10698
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/pty/go-cert-cleanup-delete.pty.log",
+      "sha256": "7e0e7a0522726f8ada3467278fc713116639149425389c004a3fa09f4acd06cc",
+      "bytes": 3553
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/pty/go-cert-cleanup.pty.log",
+      "sha256": "a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb",
+      "bytes": 2821
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/pty/go-cert-status.pty.log",
+      "sha256": "ab2fa324ba24d68579cf0a330914460919fa13ba725ce7b3971c03ff4c0a1809",
+      "bytes": 3314
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/redaction-notes.md",
+      "sha256": "5df9f037378163a0ceb2608971351c64df2eb5da8df0a7bc0a48fc684c22850f",
+      "bytes": 654
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/replay/capture_go_menu_base.py",
+      "sha256": "627c352e231bb0d02ac95cd56d92573dcbf951bc4df39832fa65cad3eff9b13c",
+      "bytes": 3419
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/replay/menu_confirm_delete.py",
+      "sha256": "54fbb60cfd1afbb60b775c8736c06bbb9d18008ab0d4d5167e95e310e2466cd0",
+      "bytes": 5360
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/replay/run_host.sh",
+      "sha256": "ef20ee849a9cf22faf91278d16e72343f04b118d6ccc4a085bd85487771f2167",
+      "bytes": 3379
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/replay/run_inside.sh",
+      "sha256": "f457af0d6a3535e5934af32a96b9ce9915eae9c57180e157e9c0b3a6ecf467c9",
+      "bytes": 17381
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/run_inside.sh",
+      "sha256": "f457af0d6a3535e5934af32a96b9ce9915eae9c57180e157e9c0b3a6ecf467c9",
+      "bytes": 17381
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/source-comparison.txt",
+      "sha256": "5d3bca7dff196ce944d178a6c2171f2cb9da4dcecd10e5ca9509707a694aa621",
+      "bytes": 326
+    },
+    {
+      "path": "evidence/business/cert-go-owned-orphan-round19-20261207/verify_index.py",
+      "sha256": "df99975e4337fdbb374dde199d7a1a835bcaa77d03b6f82c68c9b1f7459dd62f",
+      "bytes": 1927
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/README.md",
+      "sha256": "02a2e62ab69fded5a24842f2b67e88d98be60d6be38f40f60d648e2122f8a4b4",
+      "bytes": 3683
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/SHA256SUMS",
+      "sha256": "8637911d7e2bbd0b813e5235d6160808eefc93d2e4653f2af8ee5c7e6848bb76",
+      "bytes": 680
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/evidence-index.json",
+      "sha256": "60293efca5275e9a3dcb96546d945dbcabec57927fee8d1b6f38b22bb746c5f1",
+      "bytes": 1294
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/build-and-version.txt",
+      "sha256": "580deced4334909278c237fb7609ef4955b7b7be8365cab1e040e5b80453da07",
+      "bytes": 1019
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/full-go-r01-no-space-summary.txt",
+      "sha256": "97842660898bf01a741130affd2701fa0bd56b98e97e992d597b89025f74c299",
+      "bytes": 948
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/git-diff-check-scope.txt",
+      "sha256": "2ddaa144cc404a285c72b3c7196bc11c05b91aadfb6f1b8629c1c47da52c94f4",
+      "bytes": 538
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/go-targeted-r01-login-shell.log",
+      "sha256": "1783d9fe0ad3fb352c14c123a505d8f029f3550762a363dd414914264569a0dd",
+      "bytes": 213
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/go-targeted.log",
+      "sha256": "70fe12e248538fef8c3606ece94d074876ee5e817d97fb2b4bc7df99a277c6d8",
+      "bytes": 322
+    },
+    {
+      "path": "evidence/business/schedule-lock-plumbing-round19-20261207/logs/package-integrity-r01-wrong-cwd.txt",
+      "sha256": "5acff75f7b8fcbe561a7c8d0dc5d0e835a9c4b866df74153fceff87879b1f203",
+      "bytes": 374
+    },
+    {
+      "path": "report-round19-20261207.md",
+      "sha256": "043bd8b1ffd24b05ea53af63b61e2c9703dce39c34fca03e6bc492f61f8d0628",
+      "bytes": 5101
+    },
+    {
+      "path": "report.md",
+      "sha256": "e0d8216fc27a6f7c24ecba4553df592505b2d2475bc22fde2f5b4f2f80f5e433",
+      "bytes": 10689
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "ff29a78e8b5ef679c0adb42a4bc8771ab8b48c3ccc81177c6202185b9ab1e2a5",
+      "bytes": 13047
+    }
+  ]
+}

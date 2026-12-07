@@ -1,0 +1,7 @@
+02a2e62ab69fded5a24842f2b67e88d98be60d6be38f40f60d648e2122f8a4b4  ./README.md
+580deced4334909278c237fb7609ef4955b7b7be8365cab1e040e5b80453da07  ./logs/build-and-version.txt
+97842660898bf01a741130affd2701fa0bd56b98e97e992d597b89025f74c299  ./logs/full-go-r01-no-space-summary.txt
+2ddaa144cc404a285c72b3c7196bc11c05b91aadfb6f1b8629c1c47da52c94f4  ./logs/git-diff-check-scope.txt
+1783d9fe0ad3fb352c14c123a505d8f029f3550762a363dd414914264569a0dd  ./logs/go-targeted-r01-login-shell.log
+70fe12e248538fef8c3606ece94d074876ee5e817d97fb2b4bc7df99a277c6d8  ./logs/go-targeted.log
+5acff75f7b8fcbe561a7c8d0dc5d0e835a9c4b866df74153fceff87879b1f203  ./logs/package-integrity-r01-wrong-cwd.txt

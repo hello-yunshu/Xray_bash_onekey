@@ -51,6 +51,12 @@
 | `cert_parity_path` | Bash SSL cron 到 Go scheduler 的证书 writer handoff | 确认 Bridge 保留 `ssl_update.sh`，Activate 不提供 cert domain/account/webroot 配置；共享锁只串行化、不等于单 writer handoff。只读，无 Docker/产品修改。 |
 | `cert_same_root_e2e` | 同一个 Bash-owned TLS root 的 Go 状态和 cleanup 菜单复验 | 用当前授权分支源码重建候选，在一次性 `.223` Docker/systemd 内运行 Bash status→Go Bridge→Go status/cleanup dry-run；R01–R04 失败保留，R05 完整通过，证书/cron 哈希不变，TLS 与 Xray client 通过。只修改隔离 PTY runner，不改产品/正式账本；未删除证书或移除 cron。证据：[same-root round17](evidence/business/bash-go-cert-same-root-round17-20261207/README.md)。 |
 
+## 第十九轮追加独立审阅（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `round19_qa` | held-lock 改动、Go-owned 证书孤儿清理证据、Round19 报告/账本/索引的只读审阅 | 未发现阻止本轮提交的缺陷；确认本轮主张受限于 API prework 与本地 Pebble/Go-owned disposable root。指出调用方需保证 `ApplyWithLock` 执行期间不并发 `Release`；已在 API 注释写明。该 Agent 未编辑文件、未运行 Docker、未 stage/commit/push。 |
+
 
 ## 第十三轮 CI 回归修复（2026-12-07）
 

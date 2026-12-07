@@ -195,6 +195,85 @@ func TestApplyRefusesWhenSharedUpdateLockIsHeld(t *testing.T) {
 	}
 }
 
+func TestApplyWithLockReusesAndPreservesCallerLock(t *testing.T) {
+	root := sandbox(t)
+	seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	held, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer held.Release()
+
+	report, err := ApplyWithLock(context.Background(), Spec{
+		Root: root, Component: KindXray, ManifestSource: manifest,
+	}, held)
+	if err != nil {
+		t.Fatalf("ApplyWithLock: %v", err)
+	}
+	if report.Action != "update" || !report.Verified || !report.Health || report.BackupPath == "" {
+		t.Fatalf("unexpected report: %+v", report)
+	}
+	if !held.Holds(paths.LockFile()) {
+		t.Fatal("ApplyWithLock released or invalidated the caller's lock")
+	}
+	if other, err := host.AcquireUpdate(paths.LockFile()); err == nil {
+		other.Release()
+		t.Fatal("caller lock was not kept exclusive after ApplyWithLock")
+	} else if !errors.Is(err, host.ErrLocked) {
+		t.Fatalf("competing lock: got %v, want %v", err, host.ErrLocked)
+	}
+}
+
+func TestApplyWithLockRejectsNilOrWrongRootBeforeWrites(t *testing.T) {
+	root := sandbox(t)
+	old := seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+	spec := Spec{Root: root, Component: KindXray, ManifestSource: manifest}
+
+	if _, err := ApplyWithLock(context.Background(), spec, nil); err == nil {
+		t.Fatal("nil lock was accepted")
+	}
+
+	otherRoot := sandbox(t)
+	otherPaths, err := host.NewPaths(otherRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wrongLock, err := host.AcquireUpdate(otherPaths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer wrongLock.Release()
+	if _, err := ApplyWithLock(context.Background(), spec, wrongLock); err == nil {
+		t.Fatal("lock for another root was accepted")
+	}
+	got, err := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, old) {
+		t.Fatal("rejected held-lock request changed the installed Xray binary")
+	}
+	if entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup")); err == nil && len(entries) != 0 {
+		t.Fatalf("rejected held-lock request created backups: %v", entries)
+	} else if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+}
+
 func TestApplyXrayRefusesDowngrade(t *testing.T) {
 	root := sandbox(t)
 	old := seedXray(t, root, "1.8.24")

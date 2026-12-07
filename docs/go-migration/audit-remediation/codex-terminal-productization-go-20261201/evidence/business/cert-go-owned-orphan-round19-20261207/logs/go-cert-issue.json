@@ -1,0 +1,12 @@
+{
+  "domain": "acme.local",
+  "directoryUrl": "https://pebble:14000/dir",
+  "accountUrl": "https://pebble:14000/my-account/<redacted-account-id>",
+  "orderUrl": "",
+  "certificateFile": "/etc/idleleo/cert/round19-orphan/fullchain.pem",
+  "keyFile": "/etc/idleleo/cert/round19-orphan/key.pem",
+  "notAfter": "2027-03-07T11:37:40Z",
+  "serial": "7970ccbc61f74308",
+  "issued": true,
+  "skipped": false
+}

@@ -1,0 +1,5 @@
+go version go1.27.4 linux/amd64
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.223s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.154s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	2.242s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	1.295s

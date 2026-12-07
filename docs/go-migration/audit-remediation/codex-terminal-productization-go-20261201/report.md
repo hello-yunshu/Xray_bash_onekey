@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-07）
 
-最新裁定见[第十八轮增量报告](report-round18-20261207.md)及[第十八轮完整验收账本](acceptance-ledger-round18-20261207.md)。D2-08 固定历史 Bash 与 Go 备份恢复同任务比较为 PASS；D2-14 已补充迁移后同根状态/cleanup dry-run 和 TLS/Xray 客户端证据，但实际证书删除与 renewal writer handoff 仍 PARTIAL。D2-07 handoff、D2-13 正向安全更新和外部能力项仍未关闭，完整 Goal NO_GO。
+最新裁定见[第十九轮增量报告](report-round19-20261207.md)、[第十九轮完整验收账本](acceptance-ledger-round19-20261207.md)及[第十九轮证据索引](evidence-index-round19-20261207.json)。D2-14 新增 Go-owned 隔离 root 的证书孤儿实际删除和数据面前后验证，但 Bash-owned same-root renewal handoff 仍 PARTIAL。D2-07 新增 held-lock 内部复用接口和目标包测试；scheduler/cron handoff 未实现，Go 全量测试受 `.223` 磁盘空间阻断，仍 BLOCKED/OPEN。D2-13 正向安全更新和外部能力项仍未关闭，完整 Goal NO_GO。
 
 ---
 
