@@ -30,6 +30,6 @@ Go r16 证明了 Go 管理自己的安装状态时的签发/续期、dry-run、�
 
 ## 分支和 CI
 
-本轮开发起点为授权分支 `work/go-hardening-parity-20261119`、HEAD `38e4d7796832a1e1fcf3437e4f390928d4aeca08`。该 SHA 的 7 个 workflow（Privacy Guard 有两条记录）全部 success；本轮只更新文档/证据，推送后的新 SHA 仍需再查 CI，不能沿用旧 SHA 状态。
+本轮开发起点为授权分支 `work/go-hardening-parity-20261119`、HEAD `38e4d7796832a1e1fcf3437e4f390928d4aeca08`。新增证据提交 `f8b11983e5ed11b12e4a6be6d54569237362ea4b` 的 7 个 workflow 全部 success（Privacy Guard 有 push/PR 两条记录）：Privacy Guard、Go parity stage gate、preview qualification、Go CLI catalog、real-root acceptance、production parity release qualification、Test Install。报告与证据已跟随该提交推送；后续只为本段核验记录而产生的文档提交仍需单独查 CI，不能沿用该 SHA 状态。
 
 未合并主线、未打 tag、未发布，也未操作生产 VPS。最终结论仍为 **NO_GO / OPEN**。
