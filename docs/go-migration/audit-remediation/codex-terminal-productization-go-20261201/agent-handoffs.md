@@ -30,5 +30,6 @@
 | Agent | 范围 | 结论/用途 |
 |---|---|---|
 | `contract_status_audit` | 当前验收契约状态与开放项只读复核 | 复核现有记录后未发现可将 D2-07/08/13 或整体 Goal 判为已通过的新依据；沿用 fail-closed ownership、活动服务恢复缺陷和正向更新证据缺口。只读核对，没有改产品、账本或审批差异。 |
+| `ownership_handoff_recheck` | D2-07 与 D2-14 依赖关系只读复审 | 确认 bridge 已有 shared update lock、journal/rollback，但仍保留 `auto_update.sh` / `ssl_update.sh`；Go 没有完整 Xray/Nginx 更新等价执行器，且同根证书材料交接未建立。结论是保持 Guard fail-closed；要关闭需实现并验证 writer handoff，之后才可做 Bash→Go 同根证书清理和客户端数据面测试。只读审查，没有修改源码或批准差异。 |
 
-主 Agent 在 `.223` 新建隔离 Docker/systemd/Pebble 环境，对 Go Phase G 与冻结 Bash 证书菜单做真实运行，并自行维护生命周期日志、PTY/截图和 SHA-256 索引；本轮仅增补证据和结论文档，没有修改产品源码。
+主 Agent 在 `.223` 新建隔离 Docker/systemd/Pebble 环境，对 Go Phase G 与冻结 Bash 证书菜单做真实运行，并自行维护生命周期日志、PTY/截图和 SHA-256 索引；本轮仅增补证据和结论文档，没有修改产品源码。独立 ownership 复审没有提供可以绕过既有 Guard 的依据。

@@ -22,7 +22,7 @@ Go r16 证明了 Go 管理自己的安装状态时的签发/续期、dry-run、�
 
 ## 其余未关闭项
 
-- **D2-07**：无经过验收的安全 ownership handoff；Bash cron/安装元数据仍未交接。Go 写入 Guard 应继续 fail-closed。
+- **D2-07**：无经过验收的完整 ownership handoff。独立只读复审确认迁移桥已有 update lock 与 journal/rollback，但仍保留 Bash 的 Xray/Nginx 更新 cron，Go 没有完整等价写入方；证书账号/材料的同根交接也未验证。Go 写入 Guard 应继续 fail-closed，不能只删除 cron 或放松 Guard。复审详见 [Agent 工作记录](agent-handoffs.md)。
 - **D2-08**：活动 Xray 下 Bash restore 的 `Text file busy` 失败仍在；停服条件路径通过不等于原缺陷已修复。
 - **D2-13**：Bash 安全拒绝降级已证实，但没有安全可用的新版本用于正向更新与 Bash/Go apply 对照。
 - **终端/语言边界**：Actions 在线翻译缺凭据；原生 RTL bidi、Windows 与手机 SSH 终端无可执行硬件/客户端环境。
