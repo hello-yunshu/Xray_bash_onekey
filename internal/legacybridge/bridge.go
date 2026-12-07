@@ -420,8 +420,10 @@ func writeSnapshot(root string, audit Audit) error {
 		if !u.Present {
 			continue
 		}
-		rel := unitRelFor(name)
-		src := mustResolve(root, rel)
+		src, err := pathWithinRoot(root, u.Path)
+		if err != nil {
+			return fmt.Errorf("resolve %s systemd unit for snapshot: %w", name, err)
+		}
 		dst := filepath.Join(dir, "unit-"+name+".service")
 		if err := copyFileAtomic(src, dst, 0o644); err != nil {
 			return err
@@ -464,11 +466,30 @@ func writeSnapshot(root string, audit Audit) error {
 	return nil
 }
 
-func unitRelFor(name string) string {
-	if name == "nginx" {
-		return unitNginxRel
+// pathWithinRoot resolves an audited absolute path and ensures the result is
+// still inside the selected installation root before snapshotting it.
+func pathWithinRoot(root, path string) (string, error) {
+	rootAbs, err := filepath.Abs(root)
+	if err != nil {
+		return "", err
 	}
-	return unitXrayRel
+	rootReal, err := filepath.EvalSymlinks(rootAbs)
+	if err != nil {
+		return "", err
+	}
+	pathAbs, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	pathReal, err := filepath.EvalSymlinks(pathAbs)
+	if err != nil {
+		return "", err
+	}
+	relative, err := filepath.Rel(rootReal, pathReal)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(os.PathSeparator)) {
+		return "", errors.New("path escapes installation root")
+	}
+	return pathReal, nil
 }
 
 // buildMetadata converts ownership metadata without storing secrets. It is

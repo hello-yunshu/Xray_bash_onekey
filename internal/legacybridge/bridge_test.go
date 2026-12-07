@@ -256,6 +256,25 @@ func TestScanUnitsFindsVendorUnitInsideInstallationRoot(t *testing.T) {
 	}
 }
 
+func TestWriteSnapshotCopiesAuditedVendorUnit(t *testing.T) {
+	root := t.TempDir()
+	unit := filepath.Join(root, "usr/lib/systemd/system/nginx.service")
+	body := "[Service]\nExecStart=/usr/sbin/nginx\n"
+	writeFile(t, unit, body, 0o644)
+	a := Audit{Units: map[string]UnitInfo{"nginx": {Path: unit, Present: true}}}
+	if err := writeSnapshot(root, a); err != nil {
+		t.Fatal(err)
+	}
+	snapshot := filepath.Join(root, snapshotRel, "unit-nginx.service")
+	got, err := os.ReadFile(snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != body {
+		t.Fatalf("snapshot unit = %q, want %q", got, body)
+	}
+}
+
 func TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot(t *testing.T) {
 	root := t.TempDir()
 	external := t.TempDir()
