@@ -243,6 +243,36 @@ func TestAuditAcceptsKeyReadableByXrayServiceGroup(t *testing.T) {
 	}
 }
 
+func TestScanUnitsFindsVendorUnitInsideInstallationRoot(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, filepath.Join(root, "usr/lib/systemd/system/nginx.service"), "[Service]\nExecStart=/usr/sbin/nginx\n", 0o644)
+	a := Audit{Root: root, Role: "node", NginxRequired: true, Units: map[string]UnitInfo{}}
+	a.scanUnits(root)
+	if !a.Units["nginx"].Present || a.Units["nginx"].ExecStart != "/usr/sbin/nginx" {
+		t.Fatalf("vendor nginx unit was not recognized: %+v", a.Units["nginx"])
+	}
+	if hasFinding(a, "nginx-unit-missing") {
+		t.Fatalf("vendor nginx unit was reported missing: %v", a.Findings)
+	}
+}
+
+func TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot(t *testing.T) {
+	root := t.TempDir()
+	external := t.TempDir()
+	writeFile(t, filepath.Join(external, "systemd/system/nginx.service"), "[Service]\nExecStart=/usr/sbin/nginx\n", 0o644)
+	if err := os.Symlink(external, filepath.Join(root, "lib")); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Root: root, Role: "node", NginxRequired: true, Units: map[string]UnitInfo{}}
+	a.scanUnits(root)
+	if a.Units["nginx"].Present {
+		t.Fatalf("audit read a systemd unit outside the selected root: %+v", a.Units["nginx"])
+	}
+	if !hasFinding(a, "nginx-unit-missing") {
+		t.Fatalf("missing unit finding for escaped candidate: %v", a.Findings)
+	}
+}
+
 func TestAuditXTLSBlocked(t *testing.T) {
 	root := sandbox(t, "xtls-only")
 	a, err := AuditMigration(root)

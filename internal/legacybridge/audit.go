@@ -607,11 +607,21 @@ func groupID(name string) (int, bool) {
 }
 
 func (a *Audit) scanUnits(root string) {
-	for name, rel := range map[string]string{"xray": unitXrayRel, "nginx": unitNginxRel} {
-		p := mustResolve(root, rel)
-		u := UnitInfo{Path: p}
-		b, err := os.ReadFile(p)
-		if err == nil {
+	unitCandidates := map[string][]string{
+		"xray":  {unitXrayRel, "run/systemd/system/xray.service", "usr/local/lib/systemd/system/xray.service", "usr/lib/systemd/system/xray.service", "lib/systemd/system/xray.service"},
+		"nginx": {unitNginxRel, "run/systemd/system/nginx.service", "usr/local/lib/systemd/system/nginx.service", "usr/lib/systemd/system/nginx.service", "lib/systemd/system/nginx.service"},
+	}
+	for _, name := range []string{"xray", "nginx"} {
+		u := UnitInfo{Path: mustResolve(root, unitCandidates[name][0])}
+		var b []byte
+		for _, rel := range unitCandidates[name] {
+			p, contents, err := readUnitCandidate(root, rel)
+			if err == nil {
+				u.Path, b = p, contents
+				break
+			}
+		}
+		if b != nil {
 			u.Present = true
 			u.SHA256 = hashBytes(b)
 			for _, line := range strings.Split(string(b), "\n") {
@@ -634,6 +644,32 @@ func (a *Audit) scanUnits(root string) {
 	if a.NginxRequired && !a.Units["nginx"].Present {
 		a.fix("nginx-unit-missing", "nginx.service is missing for a TLS/relay installation")
 	}
+}
+
+// readUnitCandidate follows normal systemd symlinks but rejects a candidate
+// that escapes an alternate installation root. This lets audits recognize
+// vendor units such as Ubuntu's /usr/lib/systemd/system/nginx.service without
+// reading a host unit through a malicious sandbox symlink.
+func readUnitCandidate(root, rel string) (string, []byte, error) {
+	p := mustResolve(root, rel)
+	absoluteRoot, err := filepath.Abs(root)
+	if err != nil {
+		return "", nil, err
+	}
+	absoluteRoot, err = filepath.EvalSymlinks(absoluteRoot)
+	if err != nil {
+		return "", nil, err
+	}
+	resolved, err := filepath.EvalSymlinks(p)
+	if err != nil {
+		return "", nil, err
+	}
+	relative, err := filepath.Rel(absoluteRoot, resolved)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(os.PathSeparator)) {
+		return "", nil, fmt.Errorf("systemd unit candidate escapes installation root")
+	}
+	b, err := os.ReadFile(resolved)
+	return resolved, b, err
 }
 
 // projectCronMarkers are the exact script names this project installs.
