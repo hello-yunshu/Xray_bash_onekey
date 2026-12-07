@@ -11,8 +11,8 @@
   "files": [
     {
       "path": "report-round15-20261207.md",
-      "sha256": "36e8b3cc3e46da4b2b8f2f938b88c80aa6dd17062cc9845d8541e328e61e1893",
-      "bytes": 3676
+      "sha256": "ebcff484c0e7e687e4c3ce920d06326c3d8477c46c9f3da2c465dc9b50ba5802",
+      "bytes": 3987
     },
     {
       "path": "acceptance-ledger-round15-20261207.md",
@@ -99,5 +99,8 @@
       "sha256": "8c2cc86614f2e5acfdb519efd4135fea09b44d54877bb0580f10c7d48e23308b",
       "bytes": 1116
     }
-  ]
+  ],
+  "ciCheckedCommit": "358b25927a9026bbdef7e498f8d7fa573ca1ac8b",
+  "ciRuns": 8,
+  "ciConclusion": "all success"
 }

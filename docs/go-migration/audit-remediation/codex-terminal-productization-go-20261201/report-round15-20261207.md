@@ -24,4 +24,4 @@ D2-14 从“缺迁移后 Go 普通证书菜单/清理实测”推进为“Go-own
 
 ## 边界
 
-本轮仅修改 Go 证书扫描边界、增加对应回归并增补证据。真实环境只使用 Ubuntu `.223` 上的一次性 Docker/Pebble 夹具；容器与网络已清理。没有合并主线、打 tag、正式发布或操作生产 VPS。提交并推送当前授权分支后，仍需对最终提交 SHA 确认 CI。
+本轮仅修改 Go 证书扫描边界、增加对应回归并增补证据。真实环境只使用 Ubuntu `.223` 上的一次性 Docker/Pebble 夹具；容器与网络已清理。没有合并主线、打 tag、正式发布或操作生产 VPS。产品与证据提交 `358b25927a9026bbdef7e498f8d7fa573ca1ac8b` 已推送至当前授权开发分支；该 SHA 的 8 条 GitHub Actions workflow run（Privacy Guard push/PR、Go parity stage gate、preview qualification、CLI catalog、Go real-root、production parity qualification、Test Install）均已 success。此状态只验证该提交的工程门禁，不改变 NO_GO 判定。
