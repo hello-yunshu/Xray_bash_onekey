@@ -1,4 +1,4 @@
-963b825f1fd3fcecd04cfde7d66c39941308689e2864cef66992168f5d7d36b4  README.md
+13fbcd6599ebe9116b032d3e906084e997d2ed1dd0f8dc8e58f1d3e54997575e  README.md
 1d1fd0955dec7bf5c6497c39b428c3a73357e50c87e08e2d13ed84a097b8cd35  attempts/chronology.md
 41e9b0be3658947228fb7dcae44133dffa630967aa56e885e33e2c1f3185c651  attempts/r01-bin-unset/apt-update.log
 5b98f7932a80d06527403cc61055f355d02b9afd132b841fade882111a90305a  attempts/r01-bin-unset/cert-facts.log
@@ -85,7 +85,7 @@ c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618  attempts/r03-p
 efa1f50703aa2dcdb4f04ea1e1821b7817f533d497e71c84e3432e1b019609b0  attempts/r03-pty-exit/nginx-install.log
 e6bde7bd57a7705340a6ee57c817d032d96ac6b2357ee95a10ca7d3bfd064264  attempts/r03-pty-exit/openssl-cert-generation.log
 831955ec696f27614b9c5a1c09f1b8ec00aae7f9c9154b6c334dba2241024add  attempts/r03-pty-exit/pty/bash-cert-status.pty.log
-50e9aab2d37234fa04f7a7fc444d029e7a6c4c7cbad3c7ed4677ba710fa7efc0  attempts/r03-pty-exit/pty/go-cert-status.pty.log.failed.log
+50e9aab2d37234fa04f7a7fc444d029e7a6c4c7cbad3c7ed4677ba710fa7efc0  attempts/r03-pty-exit/pty/go-cert-status.failed.pty.log
 ffa6b641c2887b8e44f188e13ecf738c310b98be6f76d86ba491a604044a2ec0  attempts/r03-pty-exit/runner-exit.txt
 64d1c69edcb2009fc3de42ff1cb5951d2afd04037ff8fb92598c8f2148b5f690  attempts/r03-pty-exit/runner.log
 54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce  attempts/r03-pty-exit/services-before-bridge.txt
@@ -135,7 +135,7 @@ a788bbc27dc1b9c8095eacdb7cf772d6794f00786c1e5973a2221851a3edf0fc  attempts/r04-f
 efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f  attempts/r04-footer-spacing/logs/xray-tls-client-body.txt
 6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b  attempts/r04-footer-spacing/logs/xray-tls-client-probe.txt
 96725e52bebf20e1732c514a75e3516e2f75629760e047739e6c8b31f9a7e373  attempts/r04-footer-spacing/pty/bash-cert-status.pty.log
-8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02  attempts/r04-footer-spacing/pty/go-cert-status.pty.log.failed.log
+8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02  attempts/r04-footer-spacing/pty/go-cert-status.failed.pty.log
 77e8d7cf3d0a2489a80dd02d1bcacbe675eea1abdcbc5d15dac47db001392214  attempts/r04-nextpty/run_inside.sh
 d4fa34844f284f5bc651b244c62e836681a6c0fadd0ddd213ff7bb977dde4c38  build-provenance.json
 5a9b9eef7906190286341d4420ff2634304ca7d42f69c0369874f0e316d60913  execution-summary.md
@@ -160,7 +160,7 @@ fde383d101fe9c3ce8b15e5a2d2c83234a7e7a5a8ee5cf4d5861cb0c24b1c44d  logs/go-cert-c
 2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9  logs/https-body-after.txt
 2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9  logs/https-body-before.txt
 2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9  logs/https-body.txt
-93940e072f7748e972f5c8e6b604d9c5d4b62982a961138a7d2b3c66cabf670a  logs/nginx-access-after.log
+d240daceba180ea678a2be1c325f36da659a2865857f608db920c14a63cd45fc  logs/nginx-access-after.log
 45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659  logs/nginx-active.log
 c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618  logs/nginx-config-after-bridge.txt
 c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618  logs/nginx-config-test.log
@@ -190,8 +190,8 @@ efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f  logs/xray-tls-
 6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b  logs/xray-tls-client-probe.txt
 c24472ba7fae81d88a8727e226f146085fa8d4450112fda26d8d752ed25bd51f  pty/bash-cert-status.pty.log
 a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb  pty/go-cert-cleanup.pty.log
+8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02  pty/go-cert-status.failed.pty.log
 74113d689ddb5e399747435fc4f7065b96e6a63d0327a5e677889d759756f267  pty/go-cert-status.pty.log
-8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02  pty/go-cert-status.pty.log.failed.log
 1eac236c65e7c37b4fe214ee5de274a70ffefc3641ba7afa1700076961b2cf6e  replay/bash_pty_capture.py
 627c352e231bb0d02ac95cd56d92573dcbf951bc4df39832fa65cad3eff9b13c  replay/capture_go_menu.py
 6ace31220a5aaf170cabe60856a50098ee82a1d8da9707d03804da1373d377ce  replay/run_host.sh

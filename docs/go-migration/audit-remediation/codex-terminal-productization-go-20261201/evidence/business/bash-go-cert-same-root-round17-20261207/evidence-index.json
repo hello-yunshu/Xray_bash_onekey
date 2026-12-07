@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "README.md",
-      "size": 4024,
-      "sha256": "963b825f1fd3fcecd04cfde7d66c39941308689e2864cef66992168f5d7d36b4"
+      "size": 4487,
+      "sha256": "13fbcd6599ebe9116b032d3e906084e997d2ed1dd0f8dc8e58f1d3e54997575e"
     },
     {
       "path": "attempts/chronology.md",
@@ -438,7 +438,7 @@
       "sha256": "831955ec696f27614b9c5a1c09f1b8ec00aae7f9c9154b6c334dba2241024add"
     },
     {
-      "path": "attempts/r03-pty-exit/pty/go-cert-status.pty.log.failed.log",
+      "path": "attempts/r03-pty-exit/pty/go-cert-status.failed.pty.log",
       "size": 3311,
       "sha256": "50e9aab2d37234fa04f7a7fc444d029e7a6c4c7cbad3c7ed4677ba710fa7efc0"
     },
@@ -688,7 +688,7 @@
       "sha256": "96725e52bebf20e1732c514a75e3516e2f75629760e047739e6c8b31f9a7e373"
     },
     {
-      "path": "attempts/r04-footer-spacing/pty/go-cert-status.pty.log.failed.log",
+      "path": "attempts/r04-footer-spacing/pty/go-cert-status.failed.pty.log",
       "size": 2028,
       "sha256": "8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02"
     },
@@ -814,8 +814,8 @@
     },
     {
       "path": "logs/nginx-access-after.log",
-      "size": 628,
-      "sha256": "93940e072f7748e972f5c8e6b604d9c5d4b62982a961138a7d2b3c66cabf670a"
+      "size": 646,
+      "sha256": "d240daceba180ea678a2be1c325f36da659a2865857f608db920c14a63cd45fc"
     },
     {
       "path": "logs/nginx-active.log",
@@ -968,7 +968,7 @@
       "sha256": "74113d689ddb5e399747435fc4f7065b96e6a63d0327a5e677889d759756f267"
     },
     {
-      "path": "pty/go-cert-status.pty.log.failed.log",
+      "path": "pty/go-cert-status.failed.pty.log",
       "size": 2028,
       "sha256": "8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02"
     },

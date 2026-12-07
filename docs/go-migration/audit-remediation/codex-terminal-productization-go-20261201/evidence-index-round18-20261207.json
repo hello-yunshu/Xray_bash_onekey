@@ -10,7 +10,7 @@
   "scope": "D2-14 same-root Bash→Go certificate status and cleanup preview; cleanup dry-run only; no renewal writer handoff",
   "fileCount": 200,
   "integrity": {
-    "sha256Manifest": "14cb4b209d909ced4c63a73b6f8d123eb2150a1dfab98283349cdfea14c29ac2",
+    "sha256Manifest": "d315ceb4cf6526fd308fc394617252bf65798a1fde1da8b9e74f40fdbe3b5ec1",
     "sha256Command": "sha256sum -c SHA256SUMS",
     "sha256Exit": 0,
     "indexCommand": "python3 verify_index.py",
@@ -19,8 +19,8 @@
   "artifacts": [
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/README.md",
-      "sha256": "963b825f1fd3fcecd04cfde7d66c39941308689e2864cef66992168f5d7d36b4",
-      "bytes": 4024
+      "sha256": "13fbcd6599ebe9116b032d3e906084e997d2ed1dd0f8dc8e58f1d3e54997575e",
+      "bytes": 4487
     },
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/build-provenance.json",
@@ -104,8 +104,8 @@
     },
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/logs/nginx-access-after.log",
-      "sha256": "93940e072f7748e972f5c8e6b604d9c5d4b62982a961138a7d2b3c66cabf670a",
-      "bytes": 628
+      "sha256": "d240daceba180ea678a2be1c325f36da659a2865857f608db920c14a63cd45fc",
+      "bytes": 646
     },
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/pty/bash-cert-status.pty.log",
@@ -124,13 +124,13 @@
     },
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/SHA256SUMS",
-      "sha256": "14cb4b209d909ced4c63a73b6f8d123eb2150a1dfab98283349cdfea14c29ac2",
-      "bytes": 21070
+      "sha256": "d315ceb4cf6526fd308fc394617252bf65798a1fde1da8b9e74f40fdbe3b5ec1",
+      "bytes": 21058
     },
     {
       "path": "evidence/business/bash-go-cert-same-root-round17-20261207/evidence-index.json",
-      "sha256": "ff473804391517b78a51be3f0a13672074a93bf62d3ab15be657ff89500999a7",
-      "bytes": 34312
+      "sha256": "0da224cc0465ecdfddce4dbefafdc4cb9527a4d83a350d585a35260538c4a381",
+      "bytes": 34300
     }
   ],
   "verdict": "PARTIAL",
