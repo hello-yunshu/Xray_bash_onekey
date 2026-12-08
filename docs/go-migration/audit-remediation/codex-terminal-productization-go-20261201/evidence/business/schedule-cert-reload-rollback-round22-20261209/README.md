@@ -33,4 +33,4 @@ This proves the Go renewal executor and its failure rollback in an isolated cont
 - `run2/`: retained first 58/0 run, before adding the Nginx partial-reload assertion.
 - `attempt1-harness-ordering/`: preserved first-run harness failure and correction note.
 
-The PTY and text evidence was scanned for connection URI, UUID and private-key PEM patterns. Raw `share.json`, certificate/key material and Pebble's unredacted protocol log were not copied into this evidence package. Verify retained file integrity with `shasum -a 256 -c SHA256SUMS`.
+Evidence redaction: the Ubuntu runner username in host-path strings was replaced with `<HOST_HOME>` before commit. This affects path text only; candidate/Xray digests, test outcomes, service names, and protocol results are unchanged. `SHA256SUMS` was regenerated after redaction. The PTY and text evidence was scanned for connection URI, UUID and private-key PEM patterns. Raw `share.json`, certificate/key material and Pebble's unredacted protocol log were not copied into this evidence package. Verify retained file integrity with `shasum -a 256 -c SHA256SUMS`.

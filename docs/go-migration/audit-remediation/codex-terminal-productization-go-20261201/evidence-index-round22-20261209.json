@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "candidateBinarySha256": "ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665",
   "baseCommit": "33be8a004f07dd97084bae9fbba31b869fa561bf",
-  "privacyHygiene": "clean (0 credential/UUID/private-key findings in retained evidence; PTY capturer source excluded because it contains regex patterns only)",
+  "privacyHygiene": "clean (0 credential/UUID/private-key findings in retained evidence; Ubuntu runner username in host-path strings replaced with <HOST_HOME> and documented; PTY capturer source excluded because it contains regex patterns only)",
   "indexedFileCount": 69,
   "files": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/README.md",
-      "sizeBytes": 4130,
-      "sha256": "b9e697a72b2e4f12eef7a1cd64205495e712dd7323194b54325d581212bc9893",
+      "sizeBytes": 4410,
+      "sha256": "2d0a5593cfa7c0d2618dcbdd8dcd4af678ce54662087ea4865da03ff8e57625f",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
@@ -109,14 +109,14 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/run2/logs/binary-sha256.txt",
-      "sizeBytes": 252,
-      "sha256": "6362a74a1f0a4e42fac8281862d6a7b594169b7bc2ef689a176d78386f449e3f",
+      "sizeBytes": 250,
+      "sha256": "f0e67943be979447ee330192702e3b0702e741079c50ac371ac970e92c4cae6f",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/run2/logs/candidate-and-xray-sha256.txt",
-      "sizeBytes": 392,
-      "sha256": "eb0a8cf25cd791a2549fc714f33eaf465997af35a0f5a7334a39b5429a5e77de",
+      "sizeBytes": 389,
+      "sha256": "3a8f5590da7557f1fbaaf5b57f01de9b9a38c025c41ebafbc9db2b9f57909693",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
@@ -283,8 +283,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/run3/logs/candidate-and-xray-sha256.txt",
-      "sizeBytes": 392,
-      "sha256": "22542fa5fdaabc17afb2cf949e53cb470ac105b3f37b86a88f4153d2235da3eb",
+      "sizeBytes": 389,
+      "sha256": "8c0695a7394f3fee1ad376014c5033e6cd46c98d8ddc65fcde60d49f758f0db4",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
@@ -313,8 +313,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/run3/logs/final-binary-sha256.txt",
-      "sizeBytes": 252,
-      "sha256": "8c4ccd8ad7c95e81c09e31d20d64e7cb2baafb1e2b59a937bbd5b71d1b2ab51d",
+      "sizeBytes": 250,
+      "sha256": "6f8a4809f78d899a0ecef75521a750fc4aece9dfc83840d18377a17cd81fc688",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
@@ -403,8 +403,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-cert-reload-rollback-round22-20261209/run_round22.sh",
-      "sizeBytes": 2951,
-      "sha256": "ace3f7dc6e3b51adf68658b53f69adc8ac41cf384b8238af97e4b5e22909fac0",
+      "sizeBytes": 2999,
+      "sha256": "d013329b7ec7b6cb6ae7dc84ddc60cccf6b1a16dcd335b026096da3aeb5516b8",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {

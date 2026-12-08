@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT=/home/ubuntu/xray-go-work
+ROOT="${HOST_HOME:?set HOST_HOME to the runner workspace parent}"/xray-go-work
 RUN=$ROOT/round22-cert-reload-rollback
 SRC=$ROOT/candidate-round21
 IMAGE=idleleo-e2e:24.04
