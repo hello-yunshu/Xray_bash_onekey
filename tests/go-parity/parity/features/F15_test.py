@@ -399,7 +399,8 @@ def main(f):
         bad_json = f.run([f.go, "--root", str(root), "stats", "--path",
                           "etc/idleleo/conf/xray/bad.json"], timeout=30)
         f.check(bad_json.rc == 3, "invalid config JSON exits 3", f"rc={bad_json.rc}")
-        f.check("not valid JSON" in bad_json.err, "invalid JSON is explained",
+        f.check("not valid JSON" in bad_json.err or "不是合法的 JSON" in bad_json.err,
+                "invalid JSON is explained in the selected language",
                 bad_json.err.strip()[:160])
 
         missing_root = work / "empty-root"
@@ -411,7 +412,8 @@ def main(f):
         non_root = f.run(["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups",
                           str(f.go), "stats", "--json"], timeout=30)
         f.check(non_root.rc == 5, "non-root stats exits 5", f"rc={non_root.rc}")
-        f.check("requires root" in non_root.err, "non-root refusal is explicit",
+        f.check("requires root" in non_root.err or "需要 root 权限" in non_root.err,
+                "non-root refusal is explicit in the selected language",
                 non_root.err.strip()[:160])
         bash_non_root = f.run(["setpriv", "--reuid=65534", "--regid=65534",
                                "--clear-groups", "bash", str(script),
@@ -459,7 +461,8 @@ def main(f):
         f.check(not wait_port(api_port, timeout=1.0), "Xray API is down")
         down = f.run([f.go, "--root", str(root), "stats", "--json"], timeout=60)
         f.check(down.rc == 8, "stats with the API down exits 8", f"rc={down.rc}")
-        f.check("stats query failed" in down.err, "API-down error is explicit",
+        f.check("stats query failed" in down.err or "统计查询失败" in down.err,
+                "API-down error is explicit in the selected language",
                 down.err.strip()[:200])
         bash_down = baseline(f, script, config_path, xray, "--json")
         f.check(bash_down.rc == 2, "Bash API-down baseline exits 2 (documented divergence)",
