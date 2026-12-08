@@ -12,8 +12,8 @@
   "files": [
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/acceptance-ledger-round20-20261207.md",
-      "sizeBytes": 3193,
-      "sha256": "1252809ffbb4be6b4ab8272bae098333862368f106e3ea6bd376a544babcff47",
+      "sizeBytes": 3360,
+      "sha256": "e6f6cd548496247f0f1e6e933e8a38d4a1de4732ae836250ddd0edfc824c8ab4",
       "role": "Round20 audit deliverable"
     },
     {
@@ -768,8 +768,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-round20-20261207.md",
-      "sizeBytes": 6882,
-      "sha256": "0cc3e9a98db57e6f004e113fb567310b768d8f46150abeb7c34d31f6ca0ca27b",
+      "sizeBytes": 7034,
+      "sha256": "5c1fb8af35fa5f59925bc65ed22f745935f1589debf7b56a2ae0e7aaf0428cec",
       "role": "Round20 audit deliverable"
     },
     {

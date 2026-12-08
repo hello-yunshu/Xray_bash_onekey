@@ -50,6 +50,9 @@ type Config struct {
 	RenewBefore    time.Duration
 	Force          bool
 	ReloadCommand  string
+	// ReloadFunc lets an in-process caller validate and reload the newly
+	// installed pair while retaining ACME's atomic rollback snapshot.
+	ReloadFunc func(context.Context) error
 	// CertGroup switches the installed pair to the layered nginx model:
 	// directory 0750, certificate and key 0640, owned by root:<group>.
 	// Empty keeps the standalone 0644/0600 pair owned by the caller.
@@ -177,7 +180,7 @@ func Issue(ctx context.Context, cfg Config) (Result, error) {
 	if err := clearUserManaged(cfg.CertFile); err != nil {
 		return res, err
 	}
-	res.Reloaded = cfg.ReloadCommand != ""
+	res.Reloaded = cfg.ReloadCommand != "" || cfg.ReloadFunc != nil
 	return res, nil
 }
 
@@ -185,14 +188,27 @@ func Issue(ctx context.Context, cfg Config) (Result, error) {
 // reload fails the newly installed pair is rolled back to the previous one, so
 // the service never keeps a certificate it refused to load.
 func reloadOrRestore(ctx context.Context, cfg Config, old pairSnapshot) error {
-	if cfg.ReloadCommand == "" {
+	if cfg.ReloadCommand == "" && cfg.ReloadFunc == nil {
 		return nil
 	}
-	if err := runReload(ctx, cfg.ReloadCommand); err != nil {
-		if restoreErr := old.restore(cfg.CertFile, cfg.KeyFile); restoreErr != nil {
-			return fmt.Errorf("certificate installed but reload failed, and restoring the previous pair also failed: %w (restore: %v)", err, restoreErr)
+	reload := func() error {
+		if cfg.ReloadFunc != nil {
+			return cfg.ReloadFunc(ctx)
 		}
-		return fmt.Errorf("certificate installed but reload failed; previous pair restored: %w", err)
+		return runReload(ctx, cfg.ReloadCommand)
+	}
+	reloadErr := reload()
+	if reloadErr != nil {
+		if restoreErr := old.restore(cfg.CertFile, cfg.KeyFile); restoreErr != nil {
+			return fmt.Errorf("certificate installed but reload failed, and restoring the previous pair also failed: %w (restore: %v)", reloadErr, restoreErr)
+		}
+		if old.certExisted && old.keyExisted {
+			if rollbackReloadErr := reload(); rollbackReloadErr != nil {
+				return fmt.Errorf("certificate installed but reload failed; previous pair restored, but reloading it also failed: %w (rollback reload: %v)", reloadErr, rollbackReloadErr)
+			}
+			return fmt.Errorf("certificate installed but reload failed; previous pair restored and reloaded: %w", reloadErr)
+		}
+		return fmt.Errorf("certificate installed but reload failed; previous pair restored: %w", reloadErr)
 	}
 	return nil
 }
@@ -243,6 +259,7 @@ func Preflight(ctx context.Context, cfg Config) error {
 	probe.CertFile = ""
 	probe.KeyFile = ""
 	probe.ReloadCommand = ""
+	probe.ReloadFunc = nil
 	client, _, err := newLegoClient(ctx, probe)
 	if err != nil {
 		return err

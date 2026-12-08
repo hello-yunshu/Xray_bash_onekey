@@ -1,10 +1,10 @@
-# 最新状态指针（2026-12-07）
+# 最新状态指针（2026-12-09，Round22）
 
-最新裁定见[第十九轮增量报告](report-round19-20261207.md)、[第十九轮完整验收账本](acceptance-ledger-round19-20261207.md)及[第十九轮证据索引](evidence-index-round19-20261207.json)。D2-14 新增 Go-owned 隔离 root 的证书孤儿实际删除和数据面前后验证，但 Bash-owned same-root renewal handoff 仍 PARTIAL。D2-07 新增 held-lock 内部复用接口和目标包测试；scheduler/cron handoff 未实现，Go 全量测试受 `.223` 磁盘空间阻断，仍 BLOCKED/OPEN。D2-13 正向安全更新和外部能力项仍未关闭，完整 Goal NO_GO。
+当前验收入口为[第二十二轮增量报告](report-round22-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。候选基于 `33be8a0` 和本轮 ACME 回滚修复，在 `.223` 的 Go 1.27.4 容器中构建，`idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`，尚未提交或推送。真实隔离 Pebble/Ubuntu Docker 续期与部分服务重载失败回滚流程为 61 PASS / 0 FAIL；证书 cron handoff、组件更新、完整 18 屏签收、CI/推送仍未完成。CJK 默认字体要求已满足，完整 Goal 仍 **NO_GO / OPEN**。
 
 ---
 
- > **历史记录说明：** 以下主体内容是 2026-12-02 的历史审计，不代表当前候选或最新验收状态。当前状态请以本文件顶部的第十六轮指针为准。
+ > **历史记录说明：** 以下主体内容是 2026-12-02 的历史审计，不代表当前候选或最新验收状态。当前状态请以本文件顶部的第二十二轮指针为准。
 
 日期：2026-12-02  
 分支：`work/go-hardening-parity-20261119`  

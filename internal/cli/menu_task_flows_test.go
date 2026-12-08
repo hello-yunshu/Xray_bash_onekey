@@ -347,4 +347,9 @@ func TestPublicPortFailedApplyCannotRenderCommitted(t *testing.T) {
 			t.Fatalf("old-link evidence was mistaken for full rollback: %q", row.Text)
 		}
 	}
+	var rendered bytes.Buffer
+	renderTerminalMenuPage(&rendered, menuTerminalCaps{Columns: 80, Rows: 24}, page)
+	if !strings.Contains(menuComparableText(rendered.String()), menuComparableText(i18n.T("en", "menu.port.result.recoveryPending"))) {
+		t.Fatalf("recovery-required result did not state that recovery must happen before continuing: %+v", page.Summary)
+	}
 }

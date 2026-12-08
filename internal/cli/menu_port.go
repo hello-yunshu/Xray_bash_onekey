@@ -322,7 +322,7 @@ func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, resu
 	failed := false
 	rows := []menuRow{
 		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHeading"), Tone: menuToneWarning, Card: true},
-		{Text: i18n.T(cfg.lang, "menu.publicPort.linksHint"), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, "menu.publicPort.linksVisibleWarning"), Tone: menuToneWarning, Card: true, Wrap: true},
 	}
 	users := result.users
 	if len(users) == 0 {
@@ -623,6 +623,9 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.rollbackVerified"), Tone: menuToneSuccess, Card: true, Wrap: true})
 		} else if strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.rollbackUnknown"), Tone: menuToneWarning, Card: true, Wrap: true})
+		}
+		if menuPublicPortRecoveryUnverified(result) {
+			rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.recoveryPending"), Tone: menuToneError, Card: true, Wrap: true})
 		}
 		if result.oldPort != "" && !strings.Contains(upper, "RECOVERY") {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", result.oldPort), Tone: menuToneMuted, Card: true})

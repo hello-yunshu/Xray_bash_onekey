@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-12-08T17:55:19Z",
+  "results": [
+    {
+      "job": "cert-renew",
+      "result": "failed",
+      "detail": "xray.crt expires in 19 days; renewal failed: certificate installed but reload failed; previous pair restored: systemctl restart xray exit 42: injected systemctl restart xray failure",
+      "at": "2026-12-08T17:55:19Z"
+    }
+  ]
+}

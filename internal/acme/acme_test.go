@@ -9,6 +9,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
+	"errors"
 	"math/big"
 	"os"
 	"os/user"
@@ -171,6 +172,55 @@ func TestReloadFailureRestoresPreviousPair(t *testing.T) {
 	}
 	if info, err := os.Stat(keyPath); err != nil || info.Mode().Perm() != 0o600 {
 		t.Fatalf("restored key mode = %v, %v; want 0600", info, err)
+	}
+}
+
+func TestReloadFuncFailureRestoresPreviousPair(t *testing.T) {
+	dir := t.TempDir()
+	certPath := filepath.Join(dir, "cert.pem")
+	keyPath := filepath.Join(dir, "key.pem")
+	oldChain, oldKeyDER := testPair(t, 1, "old.example.com")
+	if err := replacePair(certPath, keyPath, oldChain, oldKeyDER); err != nil {
+		t.Fatal(err)
+	}
+	oldCert, err := os.ReadFile(certPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldKey, err := os.ReadFile(keyPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := snapshotPair(certPath, keyPath)
+	newChain, newKeyDER := testPair(t, 2, "new.example.com")
+	if err := replacePair(certPath, keyPath, newChain, newKeyDER); err != nil {
+		t.Fatal(err)
+	}
+	reloadCalls := 0
+	cfg := Config{
+		CertFile: certPath,
+		KeyFile:  keyPath,
+		ReloadFunc: func(context.Context) error {
+			reloadCalls++
+			if reloadCalls == 1 {
+				return errors.New("injected first service reload failure")
+			}
+			return nil
+		},
+	}
+	if err := reloadOrRestore(context.Background(), cfg, old); err == nil || !strings.Contains(err.Error(), "previous pair restored") {
+		t.Fatalf("reload failure = %v, want a previous-pair-restored error", err)
+	}
+	if reloadCalls != 2 {
+		t.Fatalf("service reload calls=%d, want initial reload plus old-pair rollback reload", reloadCalls)
+	}
+	gotCert, err := os.ReadFile(certPath)
+	if err != nil || !bytes.Equal(gotCert, oldCert) {
+		t.Fatalf("restored certificate mismatch: err=%v", err)
+	}
+	gotKey, err := os.ReadFile(keyPath)
+	if err != nil || !bytes.Equal(gotKey, oldKey) {
+		t.Fatalf("restored private key mismatch: err=%v", err)
 	}
 }
 

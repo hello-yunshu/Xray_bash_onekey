@@ -1,0 +1,4 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.100s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.293s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	10.475s
+test_exit=0

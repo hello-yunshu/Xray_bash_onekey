@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "candidateBinarySha256": "aec51b7a3dccb16dac45923348f060b06a42581683a804f3cb066b11d523c24b",
+  "baseCommit": "33be8a004f07dd97084bae9fbba31b869fa561bf",
+  "privacyHygiene": "clean (0 findings in 21 retained text artifacts; expanded PTY credential rows redacted in memory)",
+  "indexedFileCount": 31,
+  "files": [
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/acceptance-ledger-round21-20261209.md",
+      "sizeBytes": 3252,
+      "sha256": "dc6054f71a10179aa892b9ea8c0e2259aa19434c57f7bfc82cfb8046065c412c",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-round21-20261209.md",
+      "sizeBytes": 4826,
+      "sha256": "fe1b1f3b8e5b1752f707db88a8956ecded1a003eb00096bb31e35bdca4667ac7",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/README.md",
+      "sizeBytes": 2561,
+      "sha256": "012cb53f32266709920e346d15f7b49023089eb4005955c9535020c1af7ddcca",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/SHA256SUMS",
+      "sizeBytes": 2726,
+      "sha256": "b891c4740716b3980dcc56acb38db079ad01397d7c3a3a4dee60bbe92bfbe1c5",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/candidate-sha256.txt",
+      "sizeBytes": 122,
+      "sha256": "4c69a12dfa9f03a443e807e01bf974c5da346c2f6536b838ade2199868cfa5e1",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/capture_port_preview_expanded.py",
+      "sizeBytes": 3006,
+      "sha256": "92a7aeebdf6b2877d5f95044e85744547a88d47f98630a22a6b3382060b1a306",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/config-port-after-error.txt",
+      "sizeBytes": 4,
+      "sha256": "d734748b0bf3989a28fd0e772805dc7bd2c526ab801c0b6500a12a5abd8b4a79",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/container-id.txt",
+      "sizeBytes": 65,
+      "sha256": "d9420c10423a02f4e6ee02b508a063befcea29be9da7343439723fc7628ff5f9",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/container-image-id.txt",
+      "sizeBytes": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/container-removed.txt",
+      "sizeBytes": 43,
+      "sha256": "7da4b018bad4d6f617954ee74060f4fc3bdf5c9f9c15d13dd4f53b9f2a68cbbf",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/add-user-input.pty.png",
+      "sizeBytes": 14602,
+      "sha256": "230359f1b2e346f90e9f4180dacb0e0e1096a994af9d014c6695a749cd6fd7bd",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/add-user-input.pty.render.txt",
+      "sizeBytes": 203,
+      "sha256": "2bfe539d76f9812c467ad1872a431c4705b3c4671e7f1b3803aa6cc545079d2b",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/cjk/home-zh-80x24-default-fallback.png",
+      "sizeBytes": 34986,
+      "sha256": "dcc3a9c014b8c879dab6fb204609a475710f5fd349b82c8632a731814b8d4bcd",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/cjk/home-zh-80x24-default-fallback.render.txt",
+      "sizeBytes": 490,
+      "sha256": "8d4bd623e0d8de89dbb53515bae50615c9313e49625382bec2828ca4f14394e6",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/cjk/language-80x24-default-fallback.png",
+      "sizeBytes": 14524,
+      "sha256": "95a0af22e49e36fd48a533ee17c4914b459332f93cc16dd2147243f28b3c5ab1",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/cjk/language-80x24-default-fallback.render.txt",
+      "sizeBytes": 249,
+      "sha256": "c651cfbaa8ac13a9852dcff109c8c2b7d15fbce7209206b5b263c2d483993578",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/port-preview-expanded-sanitized.png",
+      "sizeBytes": 29891,
+      "sha256": "b1e30607d55b5da4e05e6360989acecd0f4a08ad4d14edacc2eb4dcb37dd2969",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/port-preview-expanded-sanitized.render.txt",
+      "sizeBytes": 420,
+      "sha256": "a3cfca8eb16d8655e032b7743fcbdc67f321522573086a1fd56cff551a17941d",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/result-error-recovery.pty.png",
+      "sizeBytes": 29583,
+      "sha256": "df23772ebfbf415090f5e669d43b1ed105c2c3643e93848f4ebee29146098050",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/frames/result-error-recovery.pty.render.txt",
+      "sizeBytes": 674,
+      "sha256": "281d7ac7d2d69592034533009a0b1fa7b076413213414740dccf43aa6637b2ce",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/listeners-after-error.txt",
+      "sizeBytes": 195,
+      "sha256": "f00157678f8bd244aba7188dfd0f7b9f1960fd57c2f66472f1818813c5afac0f",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/listeners-before.txt",
+      "sizeBytes": 130,
+      "sha256": "a5c8f0edff2cd93c0c812b8f4c8332441c55e3b35de9532b361054899dbf0bfe",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/port-preview-capture.json",
+      "sizeBytes": 628,
+      "sha256": "97dad98161f7f4c93f5443bfa77521d1e456198c0dca9709f7a538a7f1a23a4b",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/pty/add-user-input.pty.log",
+      "sizeBytes": 1534,
+      "sha256": "24eaf5d5efb8d2f3372d5814fb875f14f60e2ce483487cdf93559f4511477352",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/pty/add-user-input.screen.log",
+      "sizeBytes": 1534,
+      "sha256": "24eaf5d5efb8d2f3372d5814fb875f14f60e2ce483487cdf93559f4511477352",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/pty/result-error-recovery.pty.log",
+      "sizeBytes": 3754,
+      "sha256": "40ea56b1a36ca5e7a4f0de16327ef9da37f7c02a5e797390b7854de42452786f",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/pty/result-error-recovery.screen.log",
+      "sizeBytes": 3754,
+      "sha256": "40ea56b1a36ca5e7a4f0de16327ef9da37f7c02a5e797390b7854de42452786f",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/run_visual_followup.sh",
+      "sizeBytes": 3084,
+      "sha256": "2fce2f361a47fd9d94bc85b410a0db03c66122bee6afbc9032aa2c6e07312616",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/service-active.txt",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/service-after-error.txt",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "Round21 visual follow-up and status evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/pty/candidate-33be8a0-20261208-matrix/actual-matrix/visual-followup-20261209/xray-sha256.txt",
+      "sizeBytes": 142,
+      "sha256": "29b02741738687a415c865f551e281a6e09ebeeae49a57cb8408bd14a11e9ee3",
+      "role": "Round21 visual follow-up and status evidence"
+    }
+  ]
+}

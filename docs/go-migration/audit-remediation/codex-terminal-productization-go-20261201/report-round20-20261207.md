@@ -2,7 +2,7 @@
 
 ## 结论
 
-**完整 Goal 仍为 NO_GO / OPEN。** 本轮在真实 Bash-owned TLS 安装的 Ubuntu Docker 运行中连续复现并修复了 Bridge Audit、vendor unit snapshot 两处缺陷。当前源码候选 `963a6f841305762b9fdf47e4cb6d734b9e082fe0` 的 8 条 CI 全部成功，Go 包测试与 Linux 构建在 `.223` 缓存的 Go 1.27.4 容器中通过；修复后同根迁移、权限后置条件和 Xray/Nginx 客户端检查也已运行。证书续期 writer handoff 和真实删除流程仍未完成，因此完整 Goal 不通过。
+**完整 Goal 仍为 NO_GO / OPEN。** 本轮在真实 Bash-owned TLS 安装的 Ubuntu Docker 运行中连续复现并修复了 Bridge Audit、vendor unit snapshot 两处缺陷。当前源码候选 `963a6f841305762b9fdf47e4cb6d734b9e082fe0` 的 8 条 CI 全部成功，Go 包测试与 Linux 构建在 `.223` 缓存的 Go 1.27.4 容器中通过；修复后同根迁移、权限后置条件和 Xray/Nginx 客户端检查也已运行。用户已接受的 UI 签收绑定较早的 `d036074b`；963a 候选之后的组件页、端口结果文案变化尚需实机复核和候选级签收。证书续期 writer handoff 和真实删除流程仍未完成，因此完整 Goal 不通过。
 
 ## 本轮修复
 
