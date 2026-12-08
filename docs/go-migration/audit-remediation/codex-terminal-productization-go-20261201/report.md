@@ -1,6 +1,6 @@
-# 最新状态指针（2026-12-09，Round22）
+# 最新状态指针（2026-12-09，Round23）
 
-当前验收入口为[第二十二轮增量报告](report-round22-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。候选基于 `33be8a0` 和本轮 ACME 回滚修复，在 `.223` 的 Go 1.27.4 容器中构建，`idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`，尚未提交或推送。真实隔离 Pebble/Ubuntu Docker 续期与部分服务重载失败回滚流程为 61 PASS / 0 FAIL；证书 cron handoff、组件更新、完整 18 屏签收、CI/推送仍未完成。CJK 默认字体要求已满足，完整 Goal 仍 **NO_GO / OPEN**。
+当前验收入口为[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。产品候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`，产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`，已推送分支最终 HEAD `7aae962528215f4246ede0535489d7420345467a`。该 HEAD 上 7 个 workflow 均成功；两个被门禁发现的问题均保留失败记录并修复后复验。真实隔离 Pebble/Ubuntu Docker 续期与部分服务重载失败回滚流程为 61 PASS / 0 FAIL。D2-14 证书 writer handoff、D2-07 定时组件更新、D2-13 上游正向更新证明、最终候选完整 18 屏矩阵仍未完成；CJK 字体使用系统默认字体策略。完整 Goal 仍 **NO_GO / OPEN**。
 
 ---
 

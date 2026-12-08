@@ -1,6 +1,6 @@
-# 当前状态（2026-12-09，Round22）
+# 当前状态（2026-12-09，Round23）
 
-当前工作 HEAD：`33be8a004f07dd97084bae9fbba31b869fa561bf`；最新候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`，尚未提交或推送。最新增量见[Round22 报告](report-round22-20261209.md)、[验收账本](acceptance-ledger-round22-20261209.md)、[证据索引](evidence-index-round22-20261209.json)。
+产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 已推送到 `7aae962528215f4246ede0535489d7420345467a`，该 HEAD 上 7 个 workflow 全部成功。最新增量见[Round23 交付报告](report-round23-delivery-20261209.md)、[Round22 报告](report-round22-20261209.md)、[验收账本](acceptance-ledger-round22-20261209.md)、[证据索引](evidence-index-round22-20261209.json)。
 
 | 项 | 当前判定 | 说明 |
 |---|---|---|
@@ -9,6 +9,8 @@
 | D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；授权门、频率/重试语义及可回滚 cron handoff 均未完成。 |
 | D2-13 正向组件更新 | PARTIAL | Xray 没有比当前测试版更高的官方版本；NGINX 新稳定版的实际更新机制与生产信任验证仍未证明。 |
 | 完整 Goal | NO_GO / OPEN | 其余外部翻译凭据、bidi、Windows/PuTTY、移动 SSH 限制继续保留为开放项；不得用 CI 或历史候选签收替代。 |
+
+Round22 的真实运行与 Round23 的推送/CI 对账详见[Round23 交付报告](report-round23-delivery-20261209.md)。最终候选 18 屏矩阵、证书/组件调度 writer handoff 与外部终端能力尚未关闭。
 
 ## 2026-12-07 D2 clean-sequence update
 
