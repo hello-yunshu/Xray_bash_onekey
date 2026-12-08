@@ -15,6 +15,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 )
 
 // sandbox creates a marked disposable root with a realistic legacy layout.
@@ -758,6 +760,102 @@ func TestRecoverActivatingRestoresEntryAndCron(t *testing.T) {
 	}
 	if !strings.Contains(string(b), "user-job") {
 		t.Fatalf("unrelated user cron line lost: %s", b)
+	}
+}
+
+func TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff(t *testing.T) {
+	t.Run("retain without Go account handoff", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "root.cron")
+		content := "0 2 * * * /etc/idleleo/scripts/ssl_update.sh\n0 3 * * * /etc/idleleo/scripts/auto_update.sh\n"
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		removed, err := rewriteCrontabWithCertHandoff(path, false)
+		got, _ := os.ReadFile(path)
+		if err != nil || removed != 0 || !strings.Contains(string(got), "ssl_update.sh") {
+			t.Fatalf("non-handoff rewrite removed=%d err=%v cron=%q", removed, err, got)
+		}
+	})
+	t.Run("remove only after Go account handoff", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "root.cron")
+		content := "0 2 * * * /etc/idleleo/scripts/ssl_update.sh\n0 3 * * * /etc/idleleo/scripts/auto_update.sh\nuser-job\n"
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		removed, err := rewriteCrontabWithCertHandoff(path, true)
+		got, _ := os.ReadFile(path)
+		if err != nil || removed != 1 || strings.Contains(string(got), "ssl_update.sh") || !strings.Contains(string(got), "auto_update.sh") || !strings.Contains(string(got), "user-job") {
+			t.Fatalf("handoff rewrite removed=%d err=%v cron=%q", removed, err, got)
+		}
+	})
+}
+
+func TestRollbackRemovesOnlyIdentityBoundStagedCertAccount(t *testing.T) {
+	root := t.TempDir()
+	keyPath := filepath.Join(root, "etc/idleleo/acme/acme/account.key")
+	statePath := filepath.Join(root, "etc/idleleo/acme/acme/account.json")
+	if err := os.MkdirAll(filepath.Dir(keyPath), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	key := []byte("synthetic test account key")
+	state := []byte("{\"accounts\":{\"https://ca.example/directory\":\"https://ca.example/acct/1\"}}\n")
+	if err := os.WriteFile(keyPath, key, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, state, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	keyIdentity, err := acme.FileIdentity(keyPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stateIdentity, err := acme.FileIdentity(statePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	j := Journal{
+		CertAccountStaged:        true,
+		CertAccountKeySHA256:     hashBytes(key),
+		CertAccountStateSHA256:   hashBytes(state),
+		CertAccountKeyIdentity:   keyIdentity,
+		CertAccountStateIdentity: stateIdentity,
+	}
+	if err := removeStagedCertAccount(root, j); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{keyPath, statePath} {
+		if _, err := os.Lstat(path); !os.IsNotExist(err) {
+			t.Fatalf("staged account file %s remains after rollback (err=%v)", path, err)
+		}
+	}
+	if err := os.MkdirAll(filepath.Dir(statePath), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(keyPath, key, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, state, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeStagedCertAccount(root, j); err == nil {
+		t.Fatal("replacement files with identical content were accepted as staged artifacts")
+	}
+	for _, path := range []string{keyPath, statePath} {
+		if _, err := os.Stat(path); err != nil {
+			t.Fatalf("rollback removed a replacement artifact %s: %v", path, err)
+		}
+	}
+	if err := os.Remove(statePath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, []byte("changed"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeStagedCertAccount(root, j); err == nil {
+		t.Fatal("changed staged account state was removed")
+	}
+	if _, err := os.Stat(keyPath); err != nil {
+		t.Fatal("rollback removed the key before validating the whole account pair")
 	}
 }
 

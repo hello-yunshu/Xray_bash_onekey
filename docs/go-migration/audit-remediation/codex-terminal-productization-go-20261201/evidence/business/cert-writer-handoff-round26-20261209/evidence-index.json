@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "round": "26",
+  "date": "2026-12-09",
+  "branch": "work/go-hardening-parity-20261119",
+  "sourceHeadBeforeRound": "7138d99b32baa7d986797f15e02e0c8267c526c1",
+  "candidate": {
+    "idleleo": "e35564685361cbffc462dc43f99ae12004e06063f675d180e4a17492f1445155",
+    "idleleoRecover": "cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950",
+    "xrayFixture": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d"
+  },
+  "result": "certificate-writer-handoff-pass; overall-goal-not-asserted-complete",
+  "fontPolicy": "system-default-terminal-fonts; no product font dependency; no fonts installed in this run",
+  "entries": [
+    {
+      "path": "attempt-notes.md",
+      "sha256": "1fe9108831e27a8efacce22118cc06434ded238e83eb301b7fed385cf3897a8e",
+      "bytes": 1913,
+      "kind": "report"
+    },
+    {
+      "path": "logs/candidate-binaries.sha256",
+      "sha256": "9580c6cdcd74632e1e9ae9593124414b38459018cb3c668f9d8177175447504e",
+      "bytes": 232,
+      "kind": "log"
+    },
+    {
+      "path": "logs/cert-rotation-summary.txt",
+      "sha256": "59c3888ef0a079f0928a1d3f165cc64d168b7eb17649df00f6f168e36b3eea72",
+      "bytes": 216,
+      "kind": "log"
+    },
+    {
+      "path": "logs/disk-after.txt",
+      "sha256": "76a82294fa1ced4eed75f88dd00838d1eade270528f2495c69ce10db8720ea40",
+      "bytes": 89,
+      "kind": "log"
+    },
+    {
+      "path": "logs/disk-before.txt",
+      "sha256": "76a82294fa1ced4eed75f88dd00838d1eade270528f2495c69ce10db8720ea40",
+      "bytes": 89,
+      "kind": "log"
+    },
+    {
+      "path": "logs/font-policy-check.txt",
+      "sha256": "145847eac8d4333200b56fa8acfc9f713d86aad60cea04ee40906d10b5c357d6",
+      "bytes": 244,
+      "kind": "log"
+    },
+    {
+      "path": "logs/go-gates.log",
+      "sha256": "fbd15429bccc29a37fe97bfdb2b0d13c880752d478538ae99aa04d805441c668",
+      "bytes": 2473,
+      "kind": "log"
+    },
+    {
+      "path": "logs/ownership-identity-targeted.log",
+      "sha256": "69823e563da90667961be1b536ece5cc68a5273b7e5c426041ad636547066240",
+      "bytes": 142,
+      "kind": "log"
+    },
+    {
+      "path": "logs/pebble-summary.txt",
+      "sha256": "5fe63d79f24a564314c42da5da7d7153fc4680769742ba3781dc931cf76eab0c",
+      "bytes": 53,
+      "kind": "log"
+    },
+    {
+      "path": "logs/real-docker-e2e.log",
+      "sha256": "94a080479483146958a2684b37ff05671d570f38b4d1db958b8b74662f8068dd",
+      "bytes": 456,
+      "kind": "log"
+    },
+    {
+      "path": "logs/services-final.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14,
+      "kind": "log"
+    },
+    {
+      "path": "logs/tls-after.txt",
+      "sha256": "43cd73de96e8b24890cc3817ce013dc6b86826d5f18b024e6a44fb27b11382a5",
+      "bytes": 27,
+      "kind": "log"
+    },
+    {
+      "path": "logs/tls-before.txt",
+      "sha256": "43cd73de96e8b24890cc3817ce013dc6b86826d5f18b024e6a44fb27b11382a5",
+      "bytes": 27,
+      "kind": "log"
+    },
+    {
+      "path": "logs/xray-client-probe.txt",
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "bytes": 35,
+      "kind": "log"
+    },
+    {
+      "path": "report-round26-20261209.md",
+      "sha256": "28a3981ae4f36c28dc904d1b69d09438094d4cb7ec3f12136e8660ae61c4dfd0",
+      "bytes": 6503,
+      "kind": "report"
+    },
+    {
+      "path": "run_host.sh",
+      "sha256": "51ad0df97cf09cc71d1ecf29419f0d2a1943913e28d1e57a9ab52d0ce4871a7f",
+      "bytes": 3594,
+      "kind": "script"
+    },
+    {
+      "path": "run_inside.sh",
+      "sha256": "35d4c8c8ae8fd6742f4fc8911b135679878ee0af90bc102d8cdc8bc9720f5f92",
+      "bytes": 14618,
+      "kind": "script"
+    }
+  ]
+}

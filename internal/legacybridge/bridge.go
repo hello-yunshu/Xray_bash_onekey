@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
@@ -833,24 +834,25 @@ type ActivateOptions struct {
 
 // ActivateReport is the committed migration result.
 type ActivateReport struct {
-	SchemaVersion   int      `json:"schemaVersion"`
-	State           string   `json:"state"`
-	Entry           string   `json:"entry"`
-	EntryLink       string   `json:"entryLink"`
-	InstalledSHA    string   `json:"installedSha256"`
-	RemovedCron     int      `json:"removedCronLines"`
-	RetainedCron    []string `json:"retainedCronLines"`
-	DeferredTasks   []string `json:"deferredTasks"`
-	ScheduledJobs   []string `json:"scheduledJobs"`
-	DegradedJobs    []string `json:"degradedJobs"`
-	RuntimeSHA256   string   `json:"runtimeSha256"`
-	ServiceXray     string   `json:"serviceXray"`
-	ServiceNginx    string   `json:"serviceNginx"`
-	ServiceEnabled  string   `json:"serviceEnabled"`
-	Timer           string   `json:"timer"`
-	PermissionFixes int      `json:"permissionFixes"`
-	RillStatus      string   `json:"rillStatus"`
-	RillUnchanged   bool     `json:"rillUnchanged"`
+	SchemaVersion              int      `json:"schemaVersion"`
+	State                      string   `json:"state"`
+	Entry                      string   `json:"entry"`
+	EntryLink                  string   `json:"entryLink"`
+	InstalledSHA               string   `json:"installedSha256"`
+	RemovedCron                int      `json:"removedCronLines"`
+	RetainedCron               []string `json:"retainedCronLines"`
+	DeferredTasks              []string `json:"deferredTasks"`
+	ScheduledJobs              []string `json:"scheduledJobs"`
+	DegradedJobs               []string `json:"degradedJobs"`
+	RuntimeSHA256              string   `json:"runtimeSha256"`
+	ServiceXray                string   `json:"serviceXray"`
+	ServiceNginx               string   `json:"serviceNginx"`
+	ServiceEnabled             string   `json:"serviceEnabled"`
+	Timer                      string   `json:"timer"`
+	PermissionFixes            int      `json:"permissionFixes"`
+	CertRenewalWriterHandedOff bool     `json:"certRenewalWriterHandedOff"`
+	RillStatus                 string   `json:"rillStatus"`
+	RillUnchanged              bool     `json:"rillUnchanged"`
 }
 
 // Activate switches /usr/bin/idleleo to the Go binary, removes only project
@@ -893,6 +895,11 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 	if err := verifyEntrySnapshot(opts.Root); err != nil {
 		return report, &Error{Code: 6, Msg: "entry changed since prepare; activation refused", Err: err}
 	}
+	preActivationAudit, err := AuditMigration(opts.Root)
+	if err != nil {
+		return report, &Error{Code: 1, Msg: "pre-activation audit failed", Err: err}
+	}
+	certHandoff := preActivationAudit.CertRenewal.InventoryComplete && preActivationAudit.CertRenewal.AccountKeyPath != "" && preActivationAudit.CertRenewal.AccountConfigPath != ""
 
 	j.setState(StateActivating, "activation started")
 	if err := writeJournal(opts.Root, &j); err != nil {
@@ -933,18 +940,99 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 	if opts.Fault == "after-entry-switch" {
 		os.Exit(70)
 	}
+	if certHandoff {
+		accountKey := mustResolve(opts.Root, "etc/idleleo/acme/acme/account.key")
+		accountState := mustResolve(opts.Root, "etc/idleleo/acme/acme/account.json")
+		if pathExists(accountKey) || pathExists(accountState) {
+			certHandoff = false
+		} else {
+			j.CertAccountStaged = true
+			j.CertAccountKeySHA256 = preActivationAudit.CertRenewal.AccountKeyFingerprint
+			if err := writeJournal(opts.Root, &j); err != nil {
+				return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record ACME account handoff failed", Err: err})
+			}
+			importResult, err := acme.ImportLegacyAccountDetailed(acme.LegacyAccountImport{
+				DirectoryURL: preActivationAudit.CertRenewal.ACMEDirectory,
+				CAConfigFile: preActivationAudit.CertRenewal.AccountConfigPath,
+				KeyFile:      preActivationAudit.CertRenewal.AccountKeyPath,
+				AccountKey:   accountKey, StateFile: accountState,
+			})
+			if err != nil {
+				j.CertRenewalWriterHandedOff = false
+				var importFailure *acme.LegacyAccountImportError
+				if errors.As(err, &importFailure) && (importFailure.ResidualAccountKey || importFailure.ResidualAccountState) {
+					// Only artifacts created by this import and recorded by both
+					// digest and filesystem identity may be removed during rollback.
+					// The shared manager lock serializes cooperating writers.
+					j.CertAccountStaged = true
+					j.CertAccountKeySHA256 = ""
+					j.CertAccountStateSHA256 = ""
+					if importFailure.ResidualAccountKey {
+						j.CertAccountKeySHA256 = importFailure.AccountKeySHA256
+						j.CertAccountKeyIdentity = importFailure.AccountKeyIdentity
+					}
+					if importFailure.ResidualAccountState {
+						j.CertAccountStateSHA256 = importFailure.AccountStateSHA256
+						j.CertAccountStateIdentity = importFailure.AccountStateIdentity
+					}
+					if journalErr := writeJournal(opts.Root, &j); journalErr != nil {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record partial ACME handoff state", Err: journalErr})
+					}
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "ACME account import failed with residual files", Err: err})
+				}
+				j.CertAccountStaged = false
+				j.CertAccountKeySHA256 = ""
+				j.CertAccountStateSHA256 = ""
+				j.CertAccountKeyIdentity = ""
+				j.CertAccountStateIdentity = ""
+				if journalErr := writeJournal(opts.Root, &j); journalErr != nil {
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record failed ACME handoff state", Err: journalErr})
+				}
+				certHandoff = false
+			} else {
+				j.CertAccountStaged = importResult.AccountKeyCreated || importResult.AccountStateCreated
+				j.CertAccountKeySHA256 = ""
+				j.CertAccountStateSHA256 = ""
+				j.CertAccountKeyIdentity = ""
+				j.CertAccountStateIdentity = ""
+				if importResult.AccountKeyCreated {
+					keySHA, hashErr := hashFile(accountKey)
+					keyID, idErr := acme.FileIdentity(accountKey)
+					if hashErr != nil || idErr != nil || keySHA != importResult.AccountKeySHA256 || keyID != importResult.AccountKeyIdentity {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "imported ACME account key identity changed", Err: errors.Join(hashErr, idErr)})
+					}
+					j.CertAccountKeySHA256 = importResult.AccountKeySHA256
+					j.CertAccountKeyIdentity = importResult.AccountKeyIdentity
+				}
+				if importResult.AccountStateCreated {
+					stateSHA, hashErr := hashFile(accountState)
+					stateID, idErr := acme.FileIdentity(accountState)
+					if hashErr != nil || idErr != nil || stateSHA != importResult.AccountStateSHA256 || stateID != importResult.AccountStateIdentity {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "imported ACME account state identity changed", Err: errors.Join(hashErr, idErr)})
+					}
+					j.CertAccountStateSHA256 = importResult.AccountStateSHA256
+					j.CertAccountStateIdentity = importResult.AccountStateIdentity
+				}
+				j.CertRenewalWriterHandedOff = true
+				if err := writeJournal(opts.Root, &j); err != nil {
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record imported ACME account state failed", Err: err})
+				}
+				report.CertRenewalWriterHandedOff = true
+			}
+		}
+	}
 
 	cronPath := opts.Crontab
 	if cronPath == "" {
 		cronPath = mustResolve(opts.Root, crontabRel)
 	}
-	removed, err := rewriteCrontab(cronPath)
+	removed, err := rewriteCrontabWithCertHandoff(cronPath, certHandoff)
 	if err != nil {
 		return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "rewrite cron failed", Err: err})
 	}
 	report.RemovedCron = removed
 	j.RemovedCron = removed
-	report.RetainedCron = retainedCronLines(cronPath)
+	report.RetainedCron = retainedCronLinesWithCertHandoff(cronPath, certHandoff)
 	j.RetainedCron = report.RetainedCron
 	if opts.Fault == "after-cron" {
 		os.Exit(70)
@@ -980,7 +1068,19 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 
 	// Install the native scheduler before committing: after this point the
 	// legacy cron lines are gone, so the takeover must already exist.
-	sched, err := schedule.Install(ctx, schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds})
+	schedOpts := schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds}
+	if certHandoff {
+		schedOpts.CertDomain = preActivationAudit.CertRenewal.Domain
+		webrootRel, err := filepath.Rel(opts.Root, preActivationAudit.CertRenewal.CertWebroot)
+		if err != nil || webrootRel == ".." || strings.HasPrefix(webrootRel, ".."+string(os.PathSeparator)) {
+			return failActivation(opts.Root, &j, report, &Error{Code: 6, Msg: "certificate webroot is outside the migration root"})
+		}
+		schedOpts.CertWebroot = filepath.ToSlash(webrootRel)
+		schedOpts.CertFile = filepath.ToSlash(filepath.Join("etc", "idleleo", "cert", "xray.crt"))
+		schedOpts.CertKeyFile = filepath.ToSlash(filepath.Join("etc", "idleleo", "cert", "xray.key"))
+		schedOpts.ACMEDirectory = preActivationAudit.CertRenewal.ACMEDirectory
+	}
+	sched, err := schedule.Install(ctx, schedOpts)
 	if err != nil {
 		return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "install native schedule failed", Err: err})
 	}
@@ -1187,6 +1287,16 @@ func rollbackWithActions(root string, j *Journal) (string, []string, error) {
 		_ = writeJournal(root, j)
 		return StateRecoveryRequired, actions, err
 	}
+	if j.CertAccountStaged {
+		if err := removeStagedCertAccount(root, *j); err != nil {
+			j.LastError = err.Error()
+			j.setState(StateRecoveryRequired, "imported ACME account restore failed")
+			_ = writeJournal(root, j)
+			return StateRecoveryRequired, actions, err
+		}
+		actions = append(actions, "removed staged Go ACME account state")
+		j.CertRenewalWriterHandedOff = false
+	}
 	if n, err := restorePermissions(root); err != nil {
 		j.LastError = err.Error()
 		j.setState(StateRecoveryRequired, "permission restore failed")
@@ -1215,6 +1325,41 @@ func rollbackWithActions(root string, j *Journal) (string, []string, error) {
 		return StateRecoveryRequired, actions, err
 	}
 	return StateRolledBack, actions, nil
+}
+
+func removeStagedCertAccount(root string, j Journal) error {
+	keyPath := mustResolve(root, "etc/idleleo/acme/acme/account.key")
+	statePath := mustResolve(root, "etc/idleleo/acme/acme/account.json")
+	for _, item := range []struct{ path, want, identity string }{
+		{keyPath, j.CertAccountKeySHA256, j.CertAccountKeyIdentity},
+		{statePath, j.CertAccountStateSHA256, j.CertAccountStateIdentity},
+	} {
+		fi, err := os.Lstat(item.path)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil || fi.Mode()&os.ModeSymlink != 0 || !fi.Mode().IsRegular() || item.want == "" || item.identity == "" {
+			return fmt.Errorf("staged ACME state %s is missing expected identity; manual recovery required", item.path)
+		}
+		gotIdentity, err := acme.FileIdentity(item.path)
+		if err != nil || gotIdentity != item.identity {
+			return fmt.Errorf("staged ACME state %s identity changed; manual recovery required", item.path)
+		}
+		got, err := hashFile(item.path)
+		if err != nil || got != item.want {
+			return fmt.Errorf("staged ACME state %s changed; manual recovery required", item.path)
+		}
+	}
+	for _, item := range []struct{ path, hash, identity string }{
+		{statePath, j.CertAccountStateSHA256, j.CertAccountStateIdentity},
+		{keyPath, j.CertAccountKeySHA256, j.CertAccountKeyIdentity},
+	} {
+		if err := acme.RemoveImportedArtifact(item.path, item.hash, item.identity); err != nil {
+			return err
+		}
+	}
+	_ = os.Remove(filepath.Dir(statePath))
+	return nil
 }
 
 // verifyEntrySnapshot refuses activation when the entry no longer matches the
@@ -1394,6 +1539,10 @@ func restoreCron(root string) error {
 // rewriteCrontab removes only project lines Go can execute, and keeps the
 // legacy lines whose jobs have no Go equivalent yet.
 func rewriteCrontab(path string) (int, error) {
+	return rewriteCrontabWithCertHandoff(path, false)
+}
+
+func rewriteCrontabWithCertHandoff(path string, certHandoff bool) (int, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -1405,7 +1554,7 @@ func rewriteCrontab(path string) (int, error) {
 	removed := 0
 	for _, line := range strings.Split(string(b), "\n") {
 		if isProjectCronLine(line) {
-			if isRetainedCronLine(line) {
+			if isRetainedCronLine(line) && !(certHandoff && strings.Contains(line, "ssl_update.sh")) {
 				kept = append(kept, line)
 				continue
 			}
@@ -1423,17 +1572,26 @@ func rewriteCrontab(path string) (int, error) {
 // retainedCronLines returns the project cron lines that activation leaves in
 // place because Go cannot perform the job yet.
 func retainedCronLines(path string) []string {
+	return retainedCronLinesWithCertHandoff(path, false)
+}
+
+func retainedCronLinesWithCertHandoff(path string, certHandoff bool) []string {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil
 	}
 	out := []string{}
 	for _, line := range strings.Split(string(b), "\n") {
-		if isRetainedCronLine(line) {
+		if isRetainedCronLine(line) && !(certHandoff && strings.Contains(line, "ssl_update.sh")) {
 			out = append(out, line)
 		}
 	}
 	return out
+}
+
+func pathExists(path string) bool {
+	_, err := os.Lstat(path)
+	return err == nil || !os.IsNotExist(err)
 }
 
 func writeCrontab(path, content string) error {

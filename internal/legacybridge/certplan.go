@@ -13,6 +13,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 )
 
 // CertRenewalPlanInput is a read-only snapshot. Crontab and CronEnvironment
@@ -38,6 +40,8 @@ type CertRenewalPlan struct {
 	ACMEDirectory         string   `json:"acmeDirectory,omitempty"`
 	CertWebroot           string   `json:"certWebroot,omitempty"`
 	AccountKeyFingerprint string   `json:"accountKeyFingerprint,omitempty"`
+	AccountKeyPath        string   `json:"-"`
+	AccountConfigPath     string   `json:"-"`
 	ScannedDomains        int      `json:"scannedDomains"`
 	CronSchedule          string   `json:"cronSchedule,omitempty"`
 	InventoryComplete     bool     `json:"inventoryComplete"`
@@ -166,6 +170,20 @@ func InspectCertRenewalPlan(in CertRenewalPlanInput) CertRenewalPlan {
 								block("account key cannot be fingerprinted")
 							} else {
 								p.AccountKeyFingerprint = fp
+								p.AccountKeyPath = keyPath
+								caConfigRel, caErr := certPlanCAConfigRelative(p.ACMEHome, root, p.ACMEDirectory)
+								if caErr != nil {
+									block("acme.sh CA account config path is ambiguous")
+								} else if caConfig, caErr := certPlanRootedPath(root, "/"+filepath.ToSlash(caConfigRel), false); caErr != nil {
+									block("acme.sh CA account config is unsafe or unavailable")
+								} else {
+									p.AccountConfigPath = caConfig
+									if err := acme.ValidateLegacyAccountImport(acme.LegacyAccountImport{
+										DirectoryURL: p.ACMEDirectory, CAConfigFile: p.AccountConfigPath, KeyFile: p.AccountKeyPath,
+									}); err != nil {
+										block("acme.sh account cannot be safely imported into Go")
+									}
+								}
 							}
 						}
 					}
@@ -281,6 +299,11 @@ func inspectOtherRenewalSources(root string) ([]string, bool) {
 				return nil
 			}
 			if entry.Type()&os.ModeSymlink != 0 {
+				if recurse && safeSystemdUnitSymlink(root, path) {
+					// Enabled-unit links and aliases point at unit definitions that
+					// are scanned through their canonical unit directories below.
+					return nil
+				}
 				complete = false
 				return nil
 			}
@@ -306,11 +329,86 @@ func inspectOtherRenewalSources(root string) ([]string, bool) {
 	for _, rel := range []string{"etc/cron.hourly", "etc/cron.daily", "etc/cron.weekly", "etc/cron.monthly", "var/spool/cron/crontabs"} {
 		inspectDir(rel, false)
 	}
-	for _, rel := range []string{"etc/systemd/system", "lib/systemd/system", "usr/lib/systemd/system"} {
+	systemdRoots, rootsComplete := certPlanSystemdRoots(root)
+	if !rootsComplete {
+		complete = false
+	}
+	for _, rel := range systemdRoots {
 		inspectDir(rel, true)
 	}
 	sort.Strings(writers)
 	return writers, complete
+}
+
+func certPlanSystemdRoots(root string) ([]string, bool) {
+	base, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return nil, false
+	}
+	candidates := []string{"etc/systemd/system", "lib/systemd/system", "usr/lib/systemd/system"}
+	allowed := map[string]bool{}
+	for _, candidate := range candidates {
+		resolved, err := filepath.EvalSymlinks(filepath.Join(base, filepath.FromSlash(candidate)))
+		if err != nil {
+			if os.IsNotExist(err) {
+				continue
+			}
+			return nil, false
+		}
+		rel, err := filepath.Rel(base, resolved)
+		if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+			return nil, false
+		}
+		insideKnownRoot := false
+		for _, known := range candidates {
+			knownPath, knownErr := filepath.EvalSymlinks(filepath.Join(base, filepath.FromSlash(known)))
+			if knownErr == nil && knownPath == resolved {
+				insideKnownRoot = true
+				break
+			}
+		}
+		fi, statErr := os.Stat(resolved)
+		if !insideKnownRoot || statErr != nil || !fi.IsDir() {
+			return nil, false
+		}
+		allowed[filepath.Clean(rel)] = true
+	}
+	out := make([]string, 0, len(allowed))
+	for rel := range allowed {
+		out = append(out, rel)
+	}
+	sort.Strings(out)
+	return out, true
+}
+
+func safeSystemdUnitSymlink(root, path string) bool {
+	base, err := filepath.EvalSymlinks(root)
+	if err != nil {
+		return false
+	}
+	target, err := filepath.EvalSymlinks(path)
+	if err != nil {
+		return false
+	}
+	if target == string(os.PathSeparator)+"dev/null" {
+		return true
+	}
+	rel, err := filepath.Rel(base, target)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+		return false
+	}
+	inUnitTree := false
+	for _, unitRoot := range []string{"etc/systemd/system", "lib/systemd/system", "usr/lib/systemd/system"} {
+		if rel == unitRoot || strings.HasPrefix(rel, unitRoot+string(os.PathSeparator)) {
+			inUnitTree = true
+			break
+		}
+	}
+	if !inUnitTree {
+		return false
+	}
+	fi, err := os.Stat(target)
+	return err == nil && fi.Mode().IsRegular()
 }
 
 func certPlanSourcePath(root, rel string, directory bool) (string, bool, error) {
@@ -355,11 +453,21 @@ func hasRenewalMarker(contents string) bool {
 }
 
 func certPlanAccountKeyRelative(home, root, directory string) (string, error) {
+	return certPlanCAFileRelative(home, root, directory, "account.key")
+}
+
+func certPlanCAConfigRelative(home, root, directory string) (string, error) {
+	return certPlanCAFileRelative(home, root, directory, "ca.conf")
+}
+
+func certPlanCAFileRelative(home, root, directory, filename string) (string, error) {
 	u, err := url.Parse(directory)
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.RawQuery != "" || u.Fragment != "" {
+	if err != nil || u.Scheme != "https" || u.Hostname() == "" || strings.Contains(u.Hostname(), ":") || u.User != nil || u.Fragment != "" {
 		return "", errors.New("unsupported ACME account directory")
 	}
-	parts := []string{"ca", u.Host}
+	// acme.sh keys CA_DIR by hostname and directory path; it omits the
+	// authority port and query parameters from the on-disk account path.
+	parts := []string{"ca", u.Hostname()}
 	for _, part := range strings.Split(strings.Trim(u.EscapedPath(), "/"), "/") {
 		if part == "" {
 			continue
@@ -369,7 +477,7 @@ func certPlanAccountKeyRelative(home, root, directory string) (string, error) {
 		}
 		parts = append(parts, part)
 	}
-	parts = append(parts, "account.key")
+	parts = append(parts, filename)
 	homeRel, err := filepath.Rel(root, home)
 	if err != nil || homeRel == ".." || strings.HasPrefix(homeRel, ".."+string(os.PathSeparator)) {
 		return "", errors.New("acme.sh home escapes the installation root")
@@ -570,7 +678,7 @@ func certPlanReadConfig(path string) (map[string]string, error) {
 
 func certPlanCA(raw string) error {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.Fragment != "" {
 		return errors.New("invalid CA URL")
 	}
 	return nil

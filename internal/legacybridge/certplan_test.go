@@ -1,9 +1,15 @@
 package legacybridge
 
 import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
 	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/pem"
 	"os"
 	"path/filepath"
 	"strings"
@@ -11,7 +17,6 @@ import (
 )
 
 const certPlanTestCron = "0 4 * * * /bin/bash /etc/idleleo/scripts/ssl_update.sh >/dev/null 2>&1"
-const certPlanTestAccountKey = "test-only-account-private-key-material"
 
 func certPlanFixture(t *testing.T) CertRenewalPlanInput {
 	t.Helper()
@@ -29,7 +34,18 @@ func certPlanFixture(t *testing.T) CertRenewalPlanInput {
 	if err := os.WriteFile(filepath.Join(root, "root/.acme.sh/node.local_ecc/node.local.conf"), []byte(conf), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, "root/.acme.sh/ca/acme.example/directory/account.key"), []byte(certPlanTestAccountKey), 0o600); err != nil {
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	keyBytes := pem.EncodeToMemory(&pem.Block{Type: "EC PRIVATE KEY", Bytes: mustECKey(t, key)})
+	keyPath := filepath.Join(root, "root/.acme.sh/ca/acme.example/directory/account.key")
+	if err := os.WriteFile(keyPath, keyBytes, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	keyHash := sha256.Sum256(keyBytes)
+	caConf := "ACCOUNT_URL='https://acme.example/acct/1'\nCA_KEY_HASH='" + base64.StdEncoding.EncodeToString(keyHash[:]) + "'\n"
+	if err := os.WriteFile(filepath.Join(root, "root/.acme.sh/ca/acme.example/directory/ca.conf"), []byte(caConf), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	return CertRenewalPlanInput{
@@ -64,6 +80,72 @@ func TestInspectOtherRenewalSources(t *testing.T) {
 	}
 	if len(writers) != 3 || writers[0] != "etc/cron.d/acme-renew" || writers[1] != "etc/systemd/system/idleleo-schedule.service" || writers[2] != "usr/lib/systemd/system/acme-renew.service" {
 		t.Fatalf("renewal writer inventory = %v", writers)
+	}
+}
+
+func TestInspectOtherRenewalSourcesAllowsSafeSystemdUnitLinks(t *testing.T) {
+	root := t.TempDir()
+	unit := filepath.Join(root, "usr/lib/systemd/system/renewal.timer")
+	if err := os.MkdirAll(filepath.Dir(unit), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(unit, []byte("[Timer]\nOnCalendar=daily\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	wants := filepath.Join(root, "etc/systemd/system/timers.target.wants")
+	if err := os.MkdirAll(wants, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(unit, filepath.Join(wants, "renewal.timer")); err != nil {
+		t.Fatal(err)
+	}
+	masked := filepath.Join(root, "lib/systemd/system/disabled.service")
+	if err := os.MkdirAll(filepath.Dir(masked), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/dev/null", masked); err != nil {
+		t.Fatal(err)
+	}
+	writers, complete := inspectOtherRenewalSources(root)
+	if !complete || len(writers) != 0 {
+		t.Fatalf("safe unit links were not handled: complete=%t writers=%v", complete, writers)
+	}
+}
+
+func TestInspectOtherRenewalSourcesRejectsExternalSystemdUnitLink(t *testing.T) {
+	root := t.TempDir()
+	outside := t.TempDir()
+	unit := filepath.Join(outside, "renewal.service")
+	if err := os.WriteFile(unit, []byte("[Service]\nExecStart=/usr/bin/true\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(root, "etc/systemd/system/renewal.service")
+	if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(unit, link); err != nil {
+		t.Fatal(err)
+	}
+	if _, complete := inspectOtherRenewalSources(root); complete {
+		t.Fatal("external systemd unit link was trusted")
+	}
+}
+
+func TestInspectOtherRenewalSourcesAllowsUsrMergeLibAlias(t *testing.T) {
+	root := t.TempDir()
+	unit := filepath.Join(root, "usr/lib/systemd/system/renewal.timer")
+	if err := os.MkdirAll(filepath.Dir(unit), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(unit, []byte("[Timer]\nOnCalendar=daily\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("usr/lib", filepath.Join(root, "lib")); err != nil {
+		t.Fatal(err)
+	}
+	writers, complete := inspectOtherRenewalSources(root)
+	if !complete || len(writers) != 0 {
+		t.Fatalf("safe usr-merge alias was not handled: complete=%t writers=%v", complete, writers)
 	}
 }
 
@@ -103,6 +185,48 @@ func TestCertPlanEnvironmentStopsAtRenewalEntry(t *testing.T) {
 	}
 }
 
+func TestCertPlanAccountKeyRelativeMatchesAcmeShLayout(t *testing.T) {
+	root := t.TempDir()
+	home := filepath.Join(root, "root/.acme.sh")
+	key := filepath.Join(home, "ca/acme.example/directory/account.key")
+	if err := os.MkdirAll(filepath.Dir(key), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(key, []byte("synthetic"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := certPlanAccountKeyRelative(home, root, "https://acme.example:14000/directory?profile=staging")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := filepath.Join("root", ".acme.sh", "ca", "acme.example", "directory", "account.key"); got != want {
+		t.Fatalf("account key path = %q, want %q", got, want)
+	}
+}
+
+func TestCertPlanAcceptsACMEDirectoryQueryAndIgnoresItForKeyPath(t *testing.T) {
+	root := t.TempDir()
+	home := filepath.Join(root, "root/.acme.sh")
+	key := filepath.Join(home, "ca/acme.example/directory/account.key")
+	if err := os.MkdirAll(filepath.Dir(key), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(key, []byte("synthetic"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	const raw = "https://acme.example:14000/directory?profile=staging"
+	if err := certPlanCA(raw); err != nil {
+		t.Fatalf("explicit HTTPS CA directory with query was rejected: %v", err)
+	}
+	got, err := certPlanAccountKeyRelative(home, root, raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := filepath.Join("root", ".acme.sh", "ca", "acme.example", "directory", "account.key"); got != want {
+		t.Fatalf("account key path = %q, want %q", got, want)
+	}
+}
+
 func TestInspectCertRenewalPlanSingleWriter(t *testing.T) {
 	in := certPlanFixture(t)
 	plan := InspectCertRenewalPlan(in)
@@ -118,7 +242,11 @@ func TestInspectCertRenewalPlanSingleWriter(t *testing.T) {
 	if plan.CertWebroot != filepath.Join(in.Root, "var/www/acme") {
 		t.Fatalf("webroot = %q", plan.CertWebroot)
 	}
-	want := sha256.Sum256([]byte(certPlanTestAccountKey))
+	keyBytes, err := os.ReadFile(filepath.Join(in.Root, "root/.acme.sh/ca/acme.example/directory/account.key"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := sha256.Sum256(keyBytes)
 	if plan.AccountKeyFingerprint != hex.EncodeToString(want[:]) {
 		t.Fatalf("account key fingerprint = %q", plan.AccountKeyFingerprint)
 	}
@@ -126,9 +254,18 @@ func TestInspectCertRenewalPlanSingleWriter(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(raw), certPlanTestAccountKey) {
+	if strings.Contains(string(raw), string(keyBytes)) {
 		t.Fatal("account private-key contents leaked into the plan")
 	}
+}
+
+func mustECKey(t *testing.T, key *ecdsa.PrivateKey) []byte {
+	t.Helper()
+	b, err := x509.MarshalECPrivateKey(key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
 }
 
 func TestInspectCertRenewalPlanFailsClosed(t *testing.T) {

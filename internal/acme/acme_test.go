@@ -6,6 +6,7 @@ import (
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
@@ -21,6 +22,55 @@ import (
 
 	legoacme "github.com/go-acme/lego/v5/acme"
 )
+
+func TestParseAccountKeyAcmeShPEMEncodings(t *testing.T) {
+	ec, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pkcs8, err := x509.MarshalPKCS8PrivateKey(ec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ecSEC1, err := x509.MarshalECPrivateKey(ec)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		name string
+		pem  []byte
+		want any
+	}{
+		{"EC SEC1", pem.EncodeToMemory(&pem.Block{Type: "EC PRIVATE KEY", Bytes: ecSEC1}), (*ecdsa.PrivateKey)(nil)},
+		{"RSA PKCS1", pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(rsaKey)}), (*rsa.PrivateKey)(nil)},
+		{"PKCS8", pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: pkcs8}), (*ecdsa.PrivateKey)(nil)},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := parseAccountKey(tc.pem)
+			if err != nil {
+				t.Fatal(err)
+			}
+			switch tc.want.(type) {
+			case *ecdsa.PrivateKey:
+				if _, ok := got.(*ecdsa.PrivateKey); !ok {
+					t.Fatalf("parsed key type = %T, want ECDSA signer", got)
+				}
+			case *rsa.PrivateKey:
+				if _, ok := got.(*rsa.PrivateKey); !ok {
+					t.Fatalf("parsed key type = %T, want RSA signer", got)
+				}
+			}
+		})
+	}
+	if _, err := parseAccountKey([]byte("not a PEM key")); err == nil {
+		t.Fatal("non-PEM account key was accepted")
+	}
+}
 
 func testPair(t *testing.T, serial int64, commonName string) ([]byte, []byte) {
 	t.Helper()

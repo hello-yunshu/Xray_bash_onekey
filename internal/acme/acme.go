@@ -13,9 +13,11 @@ package acme
 
 import (
 	"context"
+	"crypto"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
@@ -366,24 +368,16 @@ func validateDomain(domain string) error {
 	return nil
 }
 
-func loadOrCreateAccountKey(path string) (*ecdsa.PrivateKey, error) {
+func loadOrCreateAccountKey(path string) (crypto.Signer, error) {
 	if path == "" {
 		return nil, fmt.Errorf("account key file is required")
 	}
 	if raw, err := os.ReadFile(path); err == nil {
-		block, _ := pem.Decode(raw)
-		if block == nil {
-			return nil, fmt.Errorf("account key %s is not PEM", path)
-		}
-		key, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+		key, err := parseAccountKey(raw)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("parse account key %s: %w", path, err)
 		}
-		ec, ok := key.(*ecdsa.PrivateKey)
-		if !ok {
-			return nil, fmt.Errorf("account key %s is not ECDSA", path)
-		}
-		return ec, nil
+		return key, nil
 	}
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
@@ -397,6 +391,42 @@ func loadOrCreateAccountKey(path string) (*ecdsa.PrivateKey, error) {
 		return nil, err
 	}
 	return key, nil
+}
+
+// parseAccountKey accepts the unencrypted PEM encodings emitted by acme.sh
+// (SEC1 EC and PKCS#1 RSA) as well as PKCS#8. It intentionally rejects
+// encrypted PEM and non-signing key types instead of silently creating a new
+// account key, which would break account continuity during a handoff.
+func parseAccountKey(raw []byte) (crypto.Signer, error) {
+	block, rest := pem.Decode(raw)
+	if block == nil || strings.TrimSpace(string(rest)) != "" {
+		return nil, fmt.Errorf("key is not a single PEM block")
+	}
+	var key any
+	var err error
+	switch block.Type {
+	case "EC PRIVATE KEY":
+		key, err = x509.ParseECPrivateKey(block.Bytes)
+	case "RSA PRIVATE KEY":
+		key, err = x509.ParsePKCS1PrivateKey(block.Bytes)
+	case "PRIVATE KEY":
+		key, err = x509.ParsePKCS8PrivateKey(block.Bytes)
+	default:
+		return nil, fmt.Errorf("unsupported PEM type %q", block.Type)
+	}
+	if err != nil {
+		return nil, err
+	}
+	signer, ok := key.(crypto.Signer)
+	if !ok {
+		return nil, fmt.Errorf("key type %T cannot sign ACME requests", key)
+	}
+	switch signer.(type) {
+	case *ecdsa.PrivateKey, *rsa.PrivateKey:
+		return signer, nil
+	default:
+		return nil, fmt.Errorf("unsupported ACME account key type %T", signer)
+	}
 }
 
 func firstCertificate(chain []byte) (*x509.Certificate, error) {

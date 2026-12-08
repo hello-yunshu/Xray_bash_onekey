@@ -65,10 +65,16 @@ type Journal struct {
 
 	// Metadata staging bookkeeping. A PREPARING crash must be recoverable
 	// without guessing whether manager metadata existed before.
-	MetadataStaged         bool   `json:"metadataStaged,omitempty"`
-	MetadataPreexisting    bool   `json:"metadataPreexisting,omitempty"`
-	MetadataPreviousSHA256 string `json:"metadataPreviousSha256,omitempty"`
-	MetadataNewSHA256      string `json:"metadataNewSha256,omitempty"`
+	MetadataStaged             bool   `json:"metadataStaged,omitempty"`
+	MetadataPreexisting        bool   `json:"metadataPreexisting,omitempty"`
+	MetadataPreviousSHA256     string `json:"metadataPreviousSha256,omitempty"`
+	MetadataNewSHA256          string `json:"metadataNewSha256,omitempty"`
+	CertAccountStaged          bool   `json:"certAccountStaged,omitempty"`
+	CertRenewalWriterHandedOff bool   `json:"certRenewalWriterHandedOff,omitempty"`
+	CertAccountKeySHA256       string `json:"certAccountKeySha256,omitempty"`
+	CertAccountStateSHA256     string `json:"certAccountStateSha256,omitempty"`
+	CertAccountKeyIdentity     string `json:"certAccountKeyIdentity,omitempty"`
+	CertAccountStateIdentity   string `json:"certAccountStateIdentity,omitempty"`
 }
 
 func now() string { return time.Now().UTC().Format(time.RFC3339) }
