@@ -1,6 +1,6 @@
 # 当前状态（2026-12-09，Round23）
 
-产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 已推送到 `7aae962528215f4246ede0535489d7420345467a`，该 HEAD 上 7 个 workflow 全部成功。最新增量见[Round23 交付报告](report-round23-delivery-20261209.md)、[Round22 报告](report-round22-20261209.md)、[验收账本](acceptance-ledger-round22-20261209.md)、[证据索引](evidence-index-round22-20261209.json)。
+产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 已推送至报告分支 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152`；代码/探针 HEAD `7aae962528215f4246ede0535489d7420345467a` 与后续报告 HEAD 上 7 个 workflow 均全部成功。最新增量见[Round23 交付报告](report-round23-delivery-20261209.md)、[Round22 报告](report-round22-20261209.md)、[验收账本](acceptance-ledger-round22-20261209.md)、[证据索引](evidence-index-round22-20261209.json)。
 
 | 项 | 当前判定 | 说明 |
 |---|---|---|

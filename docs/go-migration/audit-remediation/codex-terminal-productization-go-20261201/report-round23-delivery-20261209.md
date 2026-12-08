@@ -10,7 +10,8 @@
 |---|---|
 | 分支 | `work/go-hardening-parity-20261119` |
 | 产品代码提交 | `f6194f21c150570fd2022329ed50fed4d3b277f9` |
-| 最终分支 HEAD | `7aae962528215f4246ede0535489d7420345467a` |
+| 最终代码/探针验证 HEAD | `7aae962528215f4246ede0535489d7420345467a` |
+| 当前报告分支 HEAD | `9436f83cfe4b34e47edfcb2c5f913e3ff5415152` |
 | `idleleo` SHA-256 | `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665` |
 | `idleleo-recover` SHA-256 | `ede3fc6cac233ea0c5ed2db8b41d865e5e6a526a2fcd60e4f0b0a15d9f690a44` |
 
@@ -18,15 +19,15 @@ Round22 候选在 Ubuntu `.223` 的 Go 1.27.4 Docker 构建环境中生成。最
 
 ## 最新 HEAD 的 CI
 
-最终 HEAD `7aae962` 上的七个 workflow 全部成功：
+代码/探针 HEAD `7aae962` 与后续报告分支 HEAD `9436f83` 上的七个 workflow 全部成功：
 
-- [Privacy Guard](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020280)
-- [Go parity stage gate](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020317)
-- [Go preview qualification](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020804)
-- [Go CLI catalog](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020244)
-- [Go real-root change acceptance](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020420)
-- [Go production parity release qualification](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020249)
-- [Test Install](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48134020758)
+- [Privacy Guard](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135431065)
+- [Go parity stage gate](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135430771)
+- [Go preview qualification](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135430661)
+- [Go CLI catalog](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135431014)
+- [Go real-root change acceptance](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135430635)
+- [Go production parity release qualification](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135430659)
+- [Test Install](https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48135431058)
 
 本地实际执行的 ANSI 输出防回归检查为 **87 passed / 0 failed**。production parity qualification 的 28 个真实功能夹具通过；F15 的 real-Xray StatsService 探针修正了未固定语言时只接受英文文案的问题。该修正没有改变退出码、业务行为或语言契约。
 
@@ -36,7 +37,7 @@ Round22 候选在 Ubuntu `.223` 的 Go 1.27.4 Docker 构建环境中生成。最
 
 1. `f6194f2` 首次 Privacy Guard 和 Parity stage gate 因新入库日志、摘要文件及 runner 脚本含 runner 的实际 home-directory 用户路径而失败。将路径改为 `<HOST_HOME>` 并在证据 README 说明纯路径脱敏后，重算 Round22 `SHA256SUMS` 和索引；`1f27115` 上 Privacy Guard 与 stage gate 成功。
 2. `1f27115` 上 production parity 的 F15 有三条文案断言错误地假设默认英语，产品按契约默认中文输出；同次 Test Install 的 ANSI 检查把解析 PTY 的 `capture_port_preview_expanded.py` 误判成产品输出。F15 现在接受该探针覆盖的英文/中文对应诊断；ANSI 分类器只对该确实读取并解析捕获字节的证据工具增加精确文件名分类，并新增分类断言。
-3. `7aae962` 上全部七个 workflow 成功，包含 production parity 与 Test Install。此前失败证据保留，未放宽业务验收条件。
+3. `7aae962` 与报告 HEAD `9436f83` 上全部七个 workflow 成功，包含 production parity 与 Test Install。此前失败证据保留，未放宽业务验收条件。
 
 ## 字体与界面证据
 

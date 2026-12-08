@@ -13,8 +13,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/acceptance-ledger-round22-20261209.md",
-      "sizeBytes": 3292,
-      "sha256": "f06c1eb5d12ffed8abdb97262578f22e1afc2463e1d6900bc9eb6cbd86dc2cec",
+      "sizeBytes": 3321,
+      "sha256": "b12731b9b1b6497b7b7afebf525fc1b3b9c862ab84106ba36c0a9f60febbbc3f",
       "role": "Round22 certificate renewal, rollback and status evidence"
     },
     {
@@ -421,8 +421,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-round23-delivery-20261209.md",
-      "sizeBytes": 5392,
-      "sha256": "486ef53c888e03e8871ba8e40189656f6364a2941027591c3fc1b5f4d8e1e075",
+      "sizeBytes": 5547,
+      "sha256": "404476cd318a8ae9a4b709c1cd83db2621d0a1c725c9e5d52a444036bc31df02",
       "role": "Round23 push, CI reconciliation and remaining acceptance work"
     }
   ]
