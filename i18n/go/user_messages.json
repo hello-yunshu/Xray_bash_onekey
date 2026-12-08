@@ -147,6 +147,24 @@
     },
     {
       "path": "internal/cli/bridge.go",
+      "literal": "certRenewalBlocker: %s\n",
+      "kind": "machine",
+      "reason": "Stable certificate-writer inventory field in bridge audit and summary output; the key stays parseable while the value carries a path or blocker detail."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "certRenewalInventory: complete=%t domain=%s writers=%d blockers=%d\n",
+      "kind": "machine",
+      "reason": "Stable certificate-writer inventory field in bridge audit output; translating the field key would break report consumers."
+    },
+    {
+      "path": "internal/cli/bridge.go",
+      "literal": "certRenewalInventory=complete:%t domain:%s writers:%d blockers:%d\n",
+      "kind": "machine",
+      "reason": "Stable certificate-writer inventory field in bridge summary output; translating the field key would break report consumers."
+    },
+    {
+      "path": "internal/cli/bridge.go",
       "literal": "customItems: %d permissionFixes: %d\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
