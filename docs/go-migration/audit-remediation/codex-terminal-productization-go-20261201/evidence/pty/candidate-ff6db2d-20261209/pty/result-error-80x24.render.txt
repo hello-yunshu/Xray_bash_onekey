@@ -1,0 +1,15 @@
+Nodes and sharing / Change public entry port
+
+  × Change did not complete
+  ! Rollback requested but not verified
+  ! Recovery is pending verification. Stop and check the recovery state before
+  continuing.
+  Public entry port: 443
+  Check the running service and data plane first.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Choose another port
+2  View diagnostic details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›

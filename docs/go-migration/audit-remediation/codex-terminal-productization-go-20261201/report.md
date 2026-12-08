@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-09，Round23）
 
-当前验收入口为[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。产品候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`，产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`，最终代码/探针验证提交 `7aae962528215f4246ede0535489d7420345467a`，最新报告分支 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152`。代码/探针提交与后续文档提交的 7 个 workflow 均成功；两个被门禁发现的问题均保留失败记录并修复后复验。真实隔离 Pebble/Ubuntu Docker 续期与部分服务重载失败回滚流程为 61 PASS / 0 FAIL。D2-14 证书 writer handoff、D2-07 定时组件更新、D2-13 上游正向更新证明、最终候选完整 18 屏矩阵仍未完成；CJK 字体使用系统默认字体策略。完整 Goal 仍 **NO_GO / OPEN**。
+当前验收入口为[第二十四轮视觉与环境报告](report-round24-visual-20261209.md)、[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。Round22候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；主实机矩阵66/0、38帧，补拍后独立 QA 对18屏为17 PASS / 1 PARTIAL。Round22隔离 Pebble续期与服务重载失败回滚流程为61 PASS / 0 FAIL。D2-14证书 writer handoff、D2-07定时组件更新、D2-13上游正向更新证明、result-partial同路由覆盖和外部终端能力仍未全部完成；字体按系统默认策略且未安装专用字体。完整 Goal 仍 **NO_GO / OPEN**。
 
 ---
 

@@ -1,0 +1,8 @@
+Certificate status
+
+  Certificate: missing; private key present: no
+  Automatic renewal: scheduler no; task no; timer not installed; last run not
+  recorded; result not recorded; alert no
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›

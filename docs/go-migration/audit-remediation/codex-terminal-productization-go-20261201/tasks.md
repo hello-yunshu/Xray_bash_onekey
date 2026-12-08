@@ -1,16 +1,17 @@
-# 当前状态（2026-12-09，Round23）
+# 当前状态（2026-12-09，Round24）
 
-产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 已推送至报告分支 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152`；代码/探针 HEAD `7aae962528215f4246ede0535489d7420345467a` 与后续报告 HEAD 上 7 个 workflow 均全部成功。最新增量见[Round23 交付报告](report-round23-delivery-20261209.md)、[Round22 报告](report-round22-20261209.md)、[验收账本](acceptance-ledger-round22-20261209.md)、[证据索引](evidence-index-round22-20261209.json)。
+产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 起始 HEAD 为 `6c1654c3b961d4239f0fb9e96114ddba015d6f0b`。此前代码/探针 HEAD `7aae962528215f4246ede0535489d7420345467a` 与报告 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152` 的7个 workflow 均全部成功；后续状态见[Round24视觉与环境报告](report-round24-visual-20261209.md)。
 
 | 项 | 当前判定 | 说明 |
 |---|---|---|
-| 用户视觉签收 | OPEN（当前候选） | 默认字体策略与 3 张修复帧已实测，独立 QA 定向复核通过；尚未对完整 18 屏及最新候选做最终签收。 |
+| Round22 独立视觉复核 | PARTIAL | 当前候选主矩阵 66/0、补拍窄屏中文与 relay 后，独立 QA 为17 PASS / 1 PARTIAL；`result-partial` 缺少端口变更超时同路由帧。 |
 | D2-14 证书/Bridge | PARTIAL | Pebble 真实续期成功、CA 不可达保留、服务重载失败恢复旧证书均已通过；Bash-owned 同根 writer handoff、Bash 域名/有效 CA 策略迁移及安全移除 SSL cron 仍待完成。 |
 | D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；授权门、频率/重试语义及可回滚 cron handoff 均未完成。 |
 | D2-13 正向组件更新 | PARTIAL | Xray 没有比当前测试版更高的官方版本；NGINX 新稳定版的实际更新机制与生产信任验证仍未证明。 |
-| 完整 Goal | NO_GO / OPEN | 其余外部翻译凭据、bidi、Windows/PuTTY、移动 SSH 限制继续保留为开放项；不得用 CI 或历史候选签收替代。 |
+| Ubuntu `.223` 根盘 | 已清理重复旧检出 | 只移除2.1 GB可重建、证据重复的旧 baseline；从95%降至93%，约7.0 GB可用。其他任务/活动容器数据保留。 |
+| 完整 Goal | NO_GO / OPEN | D2-14、D2-07、D2-13、result-partial 同路由证据及外部翻译/bidi/Windows/移动端限制未全部关闭。 |
 
-Round22 的真实运行与 Round23 的推送/CI 对账详见[Round23 交付报告](report-round23-delivery-20261209.md)。最终候选 18 屏矩阵、证书/组件调度 writer handoff 与外部终端能力尚未关闭。
+Round22 的证书运行与 Round23 的推送/CI 对账详见[Round23交付报告](report-round23-delivery-20261209.md)；最新候选视觉补拍、独立复核与 Ubuntu 清理见[Round24报告](report-round24-visual-20261209.md)。证书/组件调度 writer handoff 与 `result-partial` 同路由覆盖仍未关闭。
 
 ## 2026-12-07 D2 clean-sequence update
 
