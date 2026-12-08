@@ -46,14 +46,14 @@
   "entries": [
     {
       "path": "report-round27-final-reconciliation-20261209.md",
-      "sha256": "0b235adf116efb3f53e18fd9cb76a59a1ceafcac5c7aa5cf9a8675dfd305156c",
-      "bytes": 5579,
+      "sha256": "38f0f6a13012b9798cc271334e6a2d09726a79656d96a0995588c23ca46716e5",
+      "bytes": 5834,
       "kind": "report"
     },
     {
       "path": "tasks.md",
-      "sha256": "a0bb1daa25ac3eaebc4b28343c2890e2c0139966377a4221a6117ad751a367eb",
-      "bytes": 16412,
+      "sha256": "0abb68c62d20d5117025e55ab041b0f51ea9242b88d04d6c4497d3cec35d2095",
+      "bytes": 16469,
       "kind": "ledger"
     },
     {

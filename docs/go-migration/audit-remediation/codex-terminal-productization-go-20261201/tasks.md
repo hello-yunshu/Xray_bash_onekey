@@ -8,7 +8,7 @@ Round26 已在一次性 Ubuntu Docker/Xray/Nginx/Pebble 环境完成 Bash `acme.
 |---|---|---|
 | Round22 独立视觉复核 | PASS | 当前候选主矩阵 66/0，补拍窄屏中文、relay 与端口变更 partial-result 后，独立 QA 对18个 contract ID 判定18 PASS / 0 PARTIAL。TLS-mode 实际原因是缺少 client probe verdict，不冒称参考例中的 timeout。 |
 | D2-14 证书/Bridge | PASS（Round26） | 同一 Bash-owned root 真实账户导入、writer handoff、Go HTTP-01 续期、serial/fingerprint 变化、TLS 与 Xray/Nginx 客户端请求均见 Round26 证据；hostile non-cooperating root 的路径 unlink 竞态不作绝对保证。 |
-| D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；opt-in 授权门、频率/重试语义、失败告警与可回滚 `auto_update.sh` cron handoff 均未实现和实测。 |
+| D2-07 定时更新 handoff | BLOCKED / OPEN | 主契约 §70 禁止未经用户授权自动更新，本轮未授权改变默认；scheduler 尚未接管 Xray/Nginx 签名组件更新，opt-in、频率/重试语义、失败告警与可回滚 cron handoff 均未实现和实测。 |
 | D2-13 正向组件更新 | PARTIAL / BLOCKED | 有签名更新通道、拒绝降级和同版本复装证据；缺少高于夹具且可信签名的上游组件制品，以及 Bash/Go 同任务 apply 的正向更新对照与真实客户端复验。 |
 | Ubuntu `.223` 根盘 | 已清理重复旧检出 | 只移除2.1 GB可重建、证据重复的旧 baseline；从95%降至93%，约7.0 GB可用。其他任务/活动容器数据保留。 |
 | 完整 Goal | NO_GO / OPEN | D2-07、D2-13 仍未关闭；在线翻译密钥/受保护 Actions 上下文、原生 bidi、Windows/PuTTY 与移动端 SSH 受外部环境限制。18 屏矩阵及 D2-14 的 PASS 不代表整体 Goal 通过。 |

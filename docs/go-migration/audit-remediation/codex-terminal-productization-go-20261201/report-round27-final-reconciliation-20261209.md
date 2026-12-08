@@ -44,7 +44,7 @@
 ## 最新单项状态
 
 - **D2-14 证书 writer handoff：PASS。** Round26 在一次性 Ubuntu Docker/Xray/Nginx/Pebble root 上将真实 `acme.sh` 账户交接给 Go；实际 Go HTTP-01 续期后证书 serial/fingerprint 改变，TLS 与经过 Xray/Nginx 的真实客户端请求成功。详情见 [Round26报告](evidence/business/cert-writer-handoff-round26-20261209/report-round26-20261209.md)。协作写入者保护不代表抵御不遵守锁的恶意 root 的内核级原子 unlink 保护，报告已保留该威胁边界。
-- **D2-07 定时组件更新 handoff：BLOCKED / OPEN。** 当前 scheduler 的 auto-update 只更新 Go 管理器；scheduler 未调用 `componentupdate.ApplyWithLock`，也没有 Xray/Nginx 组件更新 job、显式 opt-in、失败/重试语义、可回滚 `auto_update.sh` cron handoff 的真实系统验收。独立审计指出，缺口是功能与安全闭环，不是单纯缺测试。详见源码 `internal/schedule/schedule.go`、`internal/componentupdate/update.go` 及本报告之外的历史验收 ledger。
+- **D2-07 定时组件更新 handoff：BLOCKED / OPEN。** 当前 scheduler 的 auto-update 只更新 Go 管理器；scheduler 未调用 `componentupdate.ApplyWithLock`，也没有 Xray/Nginx 组件更新 job、失败/重试语义或可回滚 `auto_update.sh` cron handoff 的真实系统验收。更关键的是唯一主契约 §70 明确禁止未经用户授权自动更新；本轮未收到授权去改变该默认，因此不能擅自把 Bash cron 转交给自动 `apply`。未来必须先有明确的产品授权/契约，再补 opt-in 与失败保护并实测。独立审计指出，缺口是功能与安全闭环，不是单纯缺测试。详见源码 `internal/schedule/schedule.go`、`internal/componentupdate/update.go` 及本报告之外的历史验收 ledger。
 - **D2-13 正向组件更新：PARTIAL / BLOCKED。** 已有签名更新通道、真实降级拒绝和同版本 reinstall；缺少高于测试夹具且来源/签名可信的上游组件制品，以及 Bash/Go 同任务 apply 的正向对照和客户端验证。不能以重装同版本或测试自签名包冒充上游升级。
 - **环境/平台项仍 OPEN/BLOCKED。** 在线 Actions 增量翻译缺少所需凭据/受保护 workflow 条件；无 bidi 终端中的波斯语顺序、Windows/PuTTY 与移动端 SSH 未取得真实环境证据。没有将渲染图片、CI 或代码检查冒充这些平台证据。
 
