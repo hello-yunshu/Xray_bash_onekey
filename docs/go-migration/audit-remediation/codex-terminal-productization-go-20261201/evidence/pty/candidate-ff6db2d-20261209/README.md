@@ -31,14 +31,14 @@
 | `port-preview` | `pty/port-preview-80x24.png` | PASS |
 | `result-ok` | `pty/result-ok-80x24.png` | PASS; successful apply plus live client probe |
 | `result-error` | `pty/result-error-80x24.png` | PASS; real occupied-port failure and recovery warning |
-| `result-partial` | `pty/add-user-result-80x24.png` | PARTIAL; real committed/unverified result semantics, but the contract's port-change route with client timeout is not a distinct reachable menu frame in this run |
+| `result-partial` | `supplemental/result-partial/result-partial-en.png` | PASS for the contract's committed/unverified result class; captured from the actual public-port-change route. The real TLS-mode run had no client-probe verdict (it did not report a timeout), so the UI truthfully says unverified rather than copying the reference's example timeout text. See the supplemental PTY, state, listener, and TLS evidence. |
 | `result-cancel` | `pty/result-cancel-80x24.png` | PASS; config hash unchanged |
 | `maintenance` | `pty/maintenance-80x24.png` | PASS |
 | `language` | `pty/language-80x24.png` | PASS; six language choices visible |
 | `home-en` | `pty/home-healthy-80x24.png` | PASS |
 | `home-ascii` | `pty/home-ascii-40x24.png` | PASS |
 
-The independent visual review is recorded in [`visual-review-round22-20261209.md`](../../../visual-review-round22-20261209.md). After the supplements, QA marked 17/18 contract IDs PASS and kept `result-partial` PARTIAL. A static design sample is never counted as a runtime frame. The remaining limitation is preserved instead of mapping a different task to a complete pass.
+The independent visual review is recorded in [`visual-review-round22-20261209.md`](../../../visual-review-round22-20261209.md). After the `result-partial` supplement, independent QA marked all 18 contract IDs PASS. Its cause is recorded as the actual missing client-probe verdict, not as a timeout. A static design sample is never counted as a runtime frame.
 
 ## Privacy and replay
 
@@ -46,4 +46,4 @@ The PTY capture tool redacts UUIDs and share URIs. A test email in the user-list
 
 The source scripts used for these captures are in `scripts/`. They enforce the candidate SHA before launching the matrix and run only disposable `.223` containers. The main candidate summary and logs are separate from the supplemental relay and narrow-home logs so their PASS counts are not conflated.
 
-Per-file integrity is recorded in [`evidence-index.json`](evidence-index.json) and `SHA256SUMS`; verify from this directory with `shasum -a 256 -c SHA256SUMS`.
+Per-file integrity is recorded in [`evidence-index.json`](evidence-index.json) and `SHA256SUMS`; the two manifests exclude each other to avoid circular hashes. Verify from this directory with `shasum -a 256 -c SHA256SUMS`.

@@ -2,7 +2,7 @@
 
 ## 结论
 
-最新冻结候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`。本轮在 Ubuntu `.223` 的 disposable Docker 中复跑实际 PTY/业务矩阵，主矩阵 **66 PASS / 0 FAIL、38 captures**；并补拍实际 relay 与中文窄屏帧。独立 QA 对 18 个 contract ID 的最终判定为 **17 PASS / 1 PARTIAL / 0 FAIL**。`result-partial` 的端口操作契约场景仍没有同路由真实帧；不把不同操作的相似状态硬映射成 PASS。完整 Goal 仍 **NO_GO / OPEN**。
+最新冻结候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`。本轮在 Ubuntu `.223` 的 disposable Docker 中复跑实际 PTY/业务矩阵，主矩阵 **66 PASS / 0 FAIL、38 captures**；并补拍实际 relay、中文窄屏及端口变更 partial-result 帧。独立 QA 对 18 个 contract ID 的最终判定为 **18 PASS / 0 PARTIAL / 0 FAIL**。该 partial-result 的实际 TLS-mode 原因是“未返回客户端 probe verdict”，不是参考样例中的“客户端请求超时”；页面准确显示“客户端未验证”，没有宣称业务通过。完整 Goal 仍 **NO_GO / OPEN**。
 
 本轮没有修改产品源码、业务逻辑或验收门槛；新增 PTY/视觉证据与报告。分支为 `work/go-hardening-parity-20261119`，开始检查时 HEAD 与 origin 一致于 `6c1654c3b961d4239f0fb9e96114ddba015d6f0b`。
 
@@ -13,6 +13,7 @@
 - 六语、宽高尺寸、ASCII、`NO_COLOR`、健康/故障/新装/旧装、用户、端口、证书、维护与结果页真实 PTY 捕获共38帧，像素背景检查 0 失败。
 - 补拍 `home-narrow` 中文 40×24，以及菜单安装的真实 Nginx relay 首页。relay 容器通过 `127.0.0.1:18443` 到 `127.0.0.1:19443` 的真实 HTTP 请求得到后端内容。
 - 独立 QA 对照正式5张局部分层背景参考、SCREEN_SPEC、screens.json、PTY 转录与 PNG；详细意见见[Round22 独立视觉复核](visual-review-round22-20261209.md)，逐屏帧及复验脚本见[证据包 README](evidence/pty/candidate-ff6db2d-20261209/README.md)。
+- `result-partial` 补充帧：真实菜单执行对外端口 443→8443；配置校验、Xray/Nginx 状态与新端口 TLS 握手有原始证据，menu PTY 清楚显示客户端未验证。离开结果页查看帮助的前后配置哈希相同。独立 QA 确认该帧覆盖“已提交、业务未验证”的 contract screen。
 
 relay 首页的捕获在外部 HTTP 探测之前，因此屏幕诚实地显示“转发未验证”；其后单独的真实探测返回 HTTP 200。当前菜单未吸收这一外部探测状态，证据没有把它冒称为已验证。
 

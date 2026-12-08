@@ -12,19 +12,17 @@
     "additionalCaptures": 4
   },
   "independentVisualReview": {
-    "pass": 17,
-    "partial": 1,
+    "pass": 18,
+    "partial": 0,
     "fail": 0,
-    "openIds": [
-      "result-partial"
-    ]
+    "openIds": []
   },
   "fontPolicy": "host system default monospace; no dedicated language font package installed",
   "files": [
     {
       "path": "README.md",
-      "sha256": "21329fabfe7b56bbd39291f1e3a80465ede84ea3bd4e605c7e0a55f9abc4b782",
-      "bytes": 5349
+      "sha256": "639f77bf8525f97289b2a9db7f13ff68b94ccfd3fe9e0bacb1370744fcd50830",
+      "bytes": 5603
     },
     {
       "path": "logs/blocker.log",
@@ -857,6 +855,11 @@
       "bytes": 7726
     },
     {
+      "path": "scripts/capture_result_partial_round22.sh",
+      "sha256": "635d0a7e24a14e2ae912db9e2242f4f55e04838df34fa046c42a24a9f022b78f",
+      "bytes": 3885
+    },
+    {
       "path": "scripts/phase_h_inside.sh",
       "sha256": "63bb0a28513d8a16eeae85faf37621df2675c7d963862c8f11ecd67408c0d26f",
       "bytes": 11331
@@ -875,6 +878,16 @@
       "path": "scripts/pty_render.py",
       "sha256": "c8c18c9d8fedf364986dcd8176704f592df2e30aee0bfcba62900c671d2708f8",
       "bytes": 7726
+    },
+    {
+      "path": "scripts/r3_capture.py",
+      "sha256": "5ebc0b45f00cf34f0deddf0edb616778d04f9d7490990f38e261a21cb2366d16",
+      "bytes": 13548
+    },
+    {
+      "path": "scripts/rebuild_evidence_manifests.py",
+      "sha256": "19d1cd42926b6c71e4c98350733b50c20c4552accc0a35c0d95383546d0042f4",
+      "bytes": 1300
     },
     {
       "path": "scripts/run_candidate_matrix.sh",
@@ -997,14 +1010,89 @@
       "bytes": 39
     },
     {
-      "path": "system-default-font.txt",
+      "path": "supplemental/result-partial/candidate.txt",
+      "sha256": "f10f6879d24c3a81b523e82a5107ca68217d2bb71065a42a7e8758bbbf33877e",
+      "bytes": 89
+    },
+    {
+      "path": "supplemental/result-partial/cert.log",
+      "sha256": "ee1e0e7d2da48fbb098020a5314f0cfabb40d0b903ed1ca12326b06fb46f09a0",
+      "bytes": 3498
+    },
+    {
+      "path": "supplemental/result-partial/container-id.txt",
+      "sha256": "a6577f6786a1b0b23c360b1030b2fbac6095c857d630244f4248ef07e2bce5ba",
+      "bytes": 65
+    },
+    {
+      "path": "supplemental/result-partial/container-image-id.txt",
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "bytes": 72
+    },
+    {
+      "path": "supplemental/result-partial/harness/r3_capture.py",
+      "sha256": "5ebc0b45f00cf34f0deddf0edb616778d04f9d7490990f38e261a21cb2366d16",
+      "bytes": 13548
+    },
+    {
+      "path": "supplemental/result-partial/install.json",
+      "sha256": "04002aacf629e4b15f71a8b4b6fbe269a08884779f686b55e127e69de84f88e8",
+      "bytes": 991
+    },
+    {
+      "path": "supplemental/result-partial/listeners-after.txt.gz",
+      "sha256": "888da334d328fc8cac531006bd9d4d631d6af1d6b67b7686a14b95de3b708417",
+      "bytes": 152
+    },
+    {
+      "path": "supplemental/result-partial/listeners-before.txt.gz",
+      "sha256": "83a44911ab68108bfe3672f7d67da8c02c8b7eef367880e5d061b5688caabc98",
+      "bytes": 153
+    },
+    {
+      "path": "supplemental/result-partial/navigation-zero-write.txt",
+      "sha256": "b3b3b9774176b7c85b785ca68ecccd9d3100af27c0d4415b971daaddc9098d2e",
+      "bytes": 648
+    },
+    {
+      "path": "supplemental/result-partial/png-backgrounds.json",
+      "sha256": "d95f12df7d3cf7d3681af994e4e5846c78bf9ac14e09310929373244f0a8024f",
+      "bytes": 26586
+    },
+    {
+      "path": "supplemental/result-partial/result-partial-en.png",
+      "sha256": "1f518c3198191db30ab54c834158eea7f213114ddac9e44dcc39b81eb2730bca",
+      "bytes": 32980
+    },
+    {
+      "path": "supplemental/result-partial/result-partial-en.pty.log.gz",
+      "sha256": "e0919e20e776256e33bfbabf051d8c2b87eb8c531dcd16dbb7413134a589099c",
+      "bytes": 1068
+    },
+    {
+      "path": "supplemental/result-partial/result-partial-en.render.txt",
+      "sha256": "bb358bd90905ecc22dd80f6aa988df3caf4ec38d6402a6e02fc1976fba91c111",
+      "bytes": 674
+    },
+    {
+      "path": "supplemental/result-partial/services-after.txt",
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "bytes": 14
+    },
+    {
+      "path": "supplemental/result-partial/system-default-font.txt",
       "sha256": "036526647667764e2b45729eb96e881ae1504c7cf6e8a5f2c6c6908361a2bf76",
       "bytes": 46
     },
     {
-      "path": "SHA256SUMS",
-      "sha256": "b6c545668c17aaa5bae169949870dda2e5008558121c5a895b889b68f69fe472",
-      "bytes": 19413
+      "path": "supplemental/result-partial/tls-handshake.txt",
+      "sha256": "7c8ec549bfa64f8f6776ec3a2eeca7f42559d57716a5b06005ead7cd68260ceb",
+      "bytes": 27
+    },
+    {
+      "path": "system-default-font.txt",
+      "sha256": "036526647667764e2b45729eb96e881ae1504c7cf6e8a5f2c6c6908361a2bf76",
+      "bytes": 46
     }
   ]
 }

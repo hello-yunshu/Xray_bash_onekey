@@ -4,14 +4,14 @@
 
 | 项 | 当前判定 | 说明 |
 |---|---|---|
-| Round22 独立视觉复核 | PARTIAL | 当前候选主矩阵 66/0、补拍窄屏中文与 relay 后，独立 QA 为17 PASS / 1 PARTIAL；`result-partial` 缺少端口变更超时同路由帧。 |
+| Round22 独立视觉复核 | PASS | 当前候选主矩阵 66/0，补拍窄屏中文、relay 与端口变更 partial-result 后，独立 QA 对18个 contract ID 判定18 PASS / 0 PARTIAL。TLS-mode 实际原因是缺少 client probe verdict，不冒称参考例中的 timeout。 |
 | D2-14 证书/Bridge | PARTIAL | Pebble 真实续期成功、CA 不可达保留、服务重载失败恢复旧证书均已通过；Bash-owned 同根 writer handoff、Bash 域名/有效 CA 策略迁移及安全移除 SSL cron 仍待完成。 |
 | D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；授权门、频率/重试语义及可回滚 cron handoff 均未完成。 |
 | D2-13 正向组件更新 | PARTIAL | Xray 没有比当前测试版更高的官方版本；NGINX 新稳定版的实际更新机制与生产信任验证仍未证明。 |
 | Ubuntu `.223` 根盘 | 已清理重复旧检出 | 只移除2.1 GB可重建、证据重复的旧 baseline；从95%降至93%，约7.0 GB可用。其他任务/活动容器数据保留。 |
-| 完整 Goal | NO_GO / OPEN | D2-14、D2-07、D2-13、result-partial 同路由证据及外部翻译/bidi/Windows/移动端限制未全部关闭。 |
+| 完整 Goal | NO_GO / OPEN | D2-14、D2-07、D2-13 仍未关闭；在线翻译凭据、原生 bidi、Windows/PuTTY 与移动端 SSH 受外部环境限制。18 屏矩阵已另行完成，不代表这些 Goal 项通过。 |
 
-Round22 的证书运行与 Round23 的推送/CI 对账详见[Round23交付报告](report-round23-delivery-20261209.md)；最新候选视觉补拍、独立复核与 Ubuntu 清理见[Round24报告](report-round24-visual-20261209.md)。证书/组件调度 writer handoff 与 `result-partial` 同路由覆盖仍未关闭。
+Round22 的证书运行与 Round23 的推送/CI 对账详见[Round23交付报告](report-round23-delivery-20261209.md)；最新候选视觉补拍、独立复核与 Ubuntu 清理见[Round24报告](report-round24-visual-20261209.md)。证书/组件调度 writer handoff 仍未关闭。
 
 ## 2026-12-07 D2 clean-sequence update
 
