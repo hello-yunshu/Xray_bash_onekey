@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "round": "27",
+  "date": "2026-12-09",
+  "branch": "work/go-hardening-parity-20261119",
+  "head": "cbb42e81ace3487a4c40bdb3de3ff2ff4204797d",
+  "result": "overall-goal-no-go-open",
+  "fontPolicy": "all locales use host terminal defaults/system fallback; no app font dependency",
+  "actionsRuns": [
+    {
+      "id": 48189404971,
+      "name": "Go preview qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189405016,
+      "name": "Privacy Guard",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189404959,
+      "name": "Go CLI catalog",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189405080,
+      "name": "Go parity stage gate",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189405145,
+      "name": "Go real-root change acceptance",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189404892,
+      "name": "Go production parity release qualification",
+      "conclusion": "success"
+    },
+    {
+      "id": 48189404898,
+      "name": "Test Install",
+      "conclusion": "success"
+    }
+  ],
+  "entries": [
+    {
+      "path": "report-round27-final-reconciliation-20261209.md",
+      "sha256": "0b235adf116efb3f53e18fd9cb76a59a1ceafcac5c7aa5cf9a8675dfd305156c",
+      "bytes": 5579,
+      "kind": "report"
+    },
+    {
+      "path": "tasks.md",
+      "sha256": "a0bb1daa25ac3eaebc4b28343c2890e2c0139966377a4221a6117ad751a367eb",
+      "bytes": 16412,
+      "kind": "ledger"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/report-round26-20261209.md",
+      "sha256": "c71149588f18cc2dd0f391c175339ab497a5a27a3257ded55d62234f9255eda3",
+      "bytes": 6503,
+      "kind": "report"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/evidence-index.json",
+      "sha256": "880b25f19133aefbb5f4bf500dab5665effaee8e32eb2a6eca34257fc4e26603",
+      "bytes": 3701,
+      "kind": "evidence"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/logs/font-policy-check.txt",
+      "sha256": "145847eac8d4333200b56fa8acfc9f713d86aad60cea04ee40906d10b5c357d6",
+      "bytes": 244,
+      "kind": "evidence"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/logs/go-gates.log",
+      "sha256": "fbd15429bccc29a37fe97bfdb2b0d13c880752d478538ae99aa04d805441c668",
+      "bytes": 2473,
+      "kind": "evidence"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/logs/real-docker-e2e.log",
+      "sha256": "94a080479483146958a2684b37ff05671d570f38b4d1db958b8b74662f8068dd",
+      "bytes": 456,
+      "kind": "evidence"
+    },
+    {
+      "path": "evidence/business/cert-writer-handoff-round26-20261209/logs/candidate-binaries.sha256",
+      "sha256": "9580c6cdcd74632e1e9ae9593124414b38459018cb3c668f9d8177175447504e",
+      "bytes": 232,
+      "kind": "evidence"
+    }
+  ]
+}

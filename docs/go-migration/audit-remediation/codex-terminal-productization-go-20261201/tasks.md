@@ -1,19 +1,19 @@
-# 当前状态（2026-12-09，Round25）
+# 当前状态（2026-12-09，Round27）
 
-第二十五轮新增默认字体要求澄清及 `bridge audit` 只读证书 renewal source inventory。默认使用宿主终端字体，不依赖或要求额外 CJK/其他语言字体；历史 Noto 安装步骤只作旧实验记录。定向 Ubuntu 容器回归与 CLI 单/多 writer 盘点已通过，但没有迁移 writer 或签发证书，D2-14 仍 PARTIAL、整体仍 NO_GO。详情见[Round25报告](report-round25-font-and-cert-inventory-20261209.md)、[本轮证据](evidence/business/cert-renewal-inventory-round25-20261209/README.md)及[证据索引](evidence-index-round25-cert-inventory.json)。
+Round26 已在一次性 Ubuntu Docker/Xray/Nginx/Pebble 环境完成 Bash `acme.sh` 账户到 Go 的同根 writer handoff，并经 Go 执行真实 HTTP-01 续期及客户端/TLS复验；D2-14 从 PARTIAL 更新为 PASS。Round26 报告的一处二进制 SHA 录入错误已在 Round27 对照原始运行日志更正，索引与 SHA256SUMS 已重新计算。Round27 又修复 Go CLI catalog 对新增证书 writer inventory 输出的漏归类，当前提交的 CI 已通过。字体要求保持为所有语言使用宿主终端默认字体和系统已有 fallback；产品不指定、捆绑或要求安装语言字体。详情见 [Round26证书 handoff](evidence/business/cert-writer-handoff-round26-20261209/report-round26-20261209.md)、[Round27最终复核](report-round27-final-reconciliation-20261209.md)与[Round27证据索引](evidence-index-round27-final-reconciliation.json)（校验清单：`SHA256SUMS-round27-final-reconciliation`）。
 
 产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 起始 HEAD 为 `6c1654c3b961d4239f0fb9e96114ddba015d6f0b`。此前代码/探针 HEAD `7aae962528215f4246ede0535489d7420345467a` 与报告 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152` 的7个 workflow 均全部成功；后续状态见[Round24视觉与环境报告](report-round24-visual-20261209.md)。
 
 | 项 | 当前判定 | 说明 |
 |---|---|---|
 | Round22 独立视觉复核 | PASS | 当前候选主矩阵 66/0，补拍窄屏中文、relay 与端口变更 partial-result 后，独立 QA 对18个 contract ID 判定18 PASS / 0 PARTIAL。TLS-mode 实际原因是缺少 client probe verdict，不冒称参考例中的 timeout。 |
-| D2-14 证书/Bridge | PARTIAL | Pebble 真实续期成功、CA 不可达保留、服务重载失败恢复旧证书均已通过；Bash-owned 同根 writer handoff、Bash 域名/有效 CA 策略迁移及安全移除 SSL cron 仍待完成。 |
-| D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；授权门、频率/重试语义及可回滚 cron handoff 均未完成。 |
-| D2-13 正向组件更新 | PARTIAL | Xray 没有比当前测试版更高的官方版本；NGINX 新稳定版的实际更新机制与生产信任验证仍未证明。 |
+| D2-14 证书/Bridge | PASS（Round26） | 同一 Bash-owned root 真实账户导入、writer handoff、Go HTTP-01 续期、serial/fingerprint 变化、TLS 与 Xray/Nginx 客户端请求均见 Round26 证据；hostile non-cooperating root 的路径 unlink 竞态不作绝对保证。 |
+| D2-07 定时更新 handoff | BLOCKED / OPEN | Scheduler 尚未接管 Xray/Nginx 签名组件更新；opt-in 授权门、频率/重试语义、失败告警与可回滚 `auto_update.sh` cron handoff 均未实现和实测。 |
+| D2-13 正向组件更新 | PARTIAL / BLOCKED | 有签名更新通道、拒绝降级和同版本复装证据；缺少高于夹具且可信签名的上游组件制品，以及 Bash/Go 同任务 apply 的正向更新对照与真实客户端复验。 |
 | Ubuntu `.223` 根盘 | 已清理重复旧检出 | 只移除2.1 GB可重建、证据重复的旧 baseline；从95%降至93%，约7.0 GB可用。其他任务/活动容器数据保留。 |
-| 完整 Goal | NO_GO / OPEN | D2-14、D2-07、D2-13 仍未关闭；在线翻译凭据、原生 bidi、Windows/PuTTY 与移动端 SSH 受外部环境限制。18 屏矩阵已另行完成，不代表这些 Goal 项通过。 |
+| 完整 Goal | NO_GO / OPEN | D2-07、D2-13 仍未关闭；在线翻译密钥/受保护 Actions 上下文、原生 bidi、Windows/PuTTY 与移动端 SSH 受外部环境限制。18 屏矩阵及 D2-14 的 PASS 不代表整体 Goal 通过。 |
 
-Round22 的证书运行与 Round23 的推送/CI 对账详见[Round23交付报告](report-round23-delivery-20261209.md)；最新候选视觉补拍、独立复核与 Ubuntu 清理见[Round24报告](report-round24-visual-20261209.md)。证书/组件调度 writer handoff 仍未关闭。
+Round22 的证书运行与 Round23 的推送/CI 对账详见[Round23交付报告](report-round23-delivery-20261209.md)；最新候选视觉补拍、独立复核与 Ubuntu 清理见[Round24报告](report-round24-visual-20261209.md)。D2-14 证书 writer handoff 已由 Round26 关闭；D2-07 组件调度 handoff 仍未关闭。
 
 ## 2026-12-07 D2 clean-sequence update
 

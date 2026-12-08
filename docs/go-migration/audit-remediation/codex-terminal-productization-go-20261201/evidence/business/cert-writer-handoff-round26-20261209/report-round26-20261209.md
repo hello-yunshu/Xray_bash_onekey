@@ -24,7 +24,7 @@
 ## 测试和真实运行结果
 
 - Ubuntu 上 Go 1.27.4 容器内：gofmt、`go test -mod=vendor ./...`、`go test -race -mod=vendor ./internal/acme ./internal/legacybridge`、`go vet -mod=vendor ./...` 全通过。完整逐包输出在 `logs/go-gates.log`。
-- 最新 `idleleo` SHA-256：`2a9f7c3612c4f050135f80ead56f0430a790ef43a49bcd90e365bc8b958aa58b`；`idleleo-recover`：`7ab2d72c3b9398cb90b7afdc8af8477ae9a24422b5ea9f24825890dcbd1debec`；Xray fixture：`e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`。本轮候选二进制是在隔离源码树中构建，使用 `-trimpath -buildvcs=false`；这些 SHA 与之前冻结的候选不同，不能混用旧哈希。
+- 最新 `idleleo` SHA-256：`e35564685361cbffc462dc43f99ae12004e06063f675d180e4a17492f1445155`；`idleleo-recover`：`cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950`；Xray fixture：`e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d`。本轮候选二进制是在隔离源码树中构建，使用 `-trimpath -buildvcs=false`；这些 SHA 与之前冻结的候选不同，不能混用旧哈希。
 - 隔离 Pebble CA 记录到 1 次账户注册、3 次成功 HTTP-01 challenge。Bash/acme.sh 初始签发与强制续期后，bridge 清点无续期 blocker，导入账户 URL/KID 与源账户匹配。
 - Bridge 审计显示需修正私钥权限；预检/确认后 Go activation 执行权限修复、保留服务在线并安装原生证书续期任务。管理器更新锁串行化遵循锁的 Idleleo/Bash 写入流程。activation JSON 报告 writer handoff 已提交并移除 1 条 `ssl_update.sh` 项目 cron。
 - Go 续期真实请求 Pebble 并取得新证书：serial 从 `710A680E6FB2A6DE` 变为 `22289EE3EDEB3C59`，SHA-256 指纹变化；续期结果 `issued=true`、`reloaded=true`、`accountUrlMatchesLegacy=true`。
