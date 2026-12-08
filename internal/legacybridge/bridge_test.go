@@ -200,6 +200,9 @@ func TestAuditRealityDirectConvertible(t *testing.T) {
 	if a.Entry.IsGoBridge {
 		t.Fatal("legacy entry must not be reported as Go")
 	}
+	if a.CertRenewal.InventoryComplete {
+		t.Fatal("fixture without an ACME account inventory must not be handoff-ready")
+	}
 }
 
 func TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot(t *testing.T) {

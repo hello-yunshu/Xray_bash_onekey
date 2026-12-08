@@ -1,6 +1,6 @@
-# 最新状态指针（2026-12-09，Round23）
+# 最新状态指针（2026-12-09，Round25）
 
-当前验收入口为[第二十四轮视觉与环境报告](report-round24-visual-20261209.md)、[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。Round22候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；主实机矩阵66/0、38帧，补拍后独立 QA 对18屏为17 PASS / 1 PARTIAL。Round22隔离 Pebble续期与服务重载失败回滚流程为61 PASS / 0 FAIL。D2-14证书 writer handoff、D2-07定时组件更新、D2-13上游正向更新证明、result-partial同路由覆盖和外部终端能力仍未全部完成；字体按系统默认策略且未安装专用字体。完整 Goal 仍 **NO_GO / OPEN**。
+当前验收入口为[第二十五轮默认字体与证书盘点报告](report-round25-font-and-cert-inventory-20261209.md)、[第二十四轮视觉与环境报告](report-round24-visual-20261209.md)、[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。冻结产品候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；Round24主实机矩阵66/0、38帧，最新独立QA对18屏为18 PASS / 0 PARTIAL / 0 FAIL。Round22隔离Pebble续期与服务重载失败回滚流程为61 PASS / 0 FAIL。本轮只读证书续期来源盘点的定向测试与隔离CLI实测通过，但未执行Bash→Go writer handoff。D2-14、D2-07、D2-13及外部终端能力仍未全部完成；所有语言按宿主终端默认字体处理，不要求额外安装专用字体。完整 Goal 仍 **NO_GO / OPEN**。
 
 ---
 

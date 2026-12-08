@@ -145,6 +145,7 @@ type Audit struct {
 	LegacyScript     FileFingerprint     `json:"legacyScript"`
 	GeoLegacyCron    bool                `json:"geoLegacyCron"`
 	ProjectCronLines int                 `json:"projectCronLines"`
+	CertRenewal      CertRenewalPlan     `json:"certRenewalInventory"`
 	RelayConf        FileFingerprint     `json:"relayConf"`
 	Rill             RillInfo            `json:"rill"`
 	PermissionFixes  []PermissionFix     `json:"permissionFixes"`
@@ -320,6 +321,7 @@ func AuditMigration(root string) (Audit, error) {
 		a.GeoLegacyCron = true
 	}
 	a.scanCron(root)
+	a.CertRenewal = auditCertRenewal(root, a)
 	a.computeVerdict()
 	return a, nil
 }

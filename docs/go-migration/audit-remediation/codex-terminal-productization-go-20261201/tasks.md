@@ -1,4 +1,6 @@
-# 当前状态（2026-12-09，Round24）
+# 当前状态（2026-12-09，Round25）
+
+第二十五轮新增默认字体要求澄清及 `bridge audit` 只读证书 renewal source inventory。默认使用宿主终端字体，不依赖或要求额外 CJK/其他语言字体；历史 Noto 安装步骤只作旧实验记录。定向 Ubuntu 容器回归与 CLI 单/多 writer 盘点已通过，但没有迁移 writer 或签发证书，D2-14 仍 PARTIAL、整体仍 NO_GO。详情见[Round25报告](report-round25-font-and-cert-inventory-20261209.md)、[本轮证据](evidence/business/cert-renewal-inventory-round25-20261209/README.md)及[证据索引](evidence-index-round25-cert-inventory.json)。
 
 产品候选二进制 SHA-256：`ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；产品修复提交 `f6194f21c150570fd2022329ed50fed4d3b277f9`。开发分支 `work/go-hardening-parity-20261119` 起始 HEAD 为 `6c1654c3b961d4239f0fb9e96114ddba015d6f0b`。此前代码/探针 HEAD `7aae962528215f4246ede0535489d7420345467a` 与报告 HEAD `9436f83cfe4b34e47edfcb2c5f913e3ff5415152` 的7个 workflow 均全部成功；后续状态见[Round24视觉与环境报告](report-round24-visual-20261209.md)。
 
