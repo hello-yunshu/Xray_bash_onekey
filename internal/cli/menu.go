@@ -2212,17 +2212,24 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			// selection so S/C/U/R can never target an implicit first account.
 			selected = 0
 		}
-		actions := []menuRow{
-			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
-			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
-			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: menuToneAction},
-			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
-			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
-		}
+		var actions []menuRow
 		page := menuPage{
 			Breadcrumb:     i18n.T(cfg.lang, "menu.category.2"),
 			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
+		}
+		objectTone := menuToneAction
+		if selected < 0 {
+			// Keep the shortcuts visible, but do not present S/C/U/R as ready to
+			// act when this node has multiple users and no object is selected.
+			objectTone = menuToneMuted
+		}
+		actions = []menuRow{
+			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
+			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: objectTone},
+			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: objectTone},
+			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: objectTone},
+			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: objectTone},
 		}
 		if !known {
 			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Card: true})
@@ -2234,6 +2241,8 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			if selected >= 0 && selected < len(users) {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.selected"), sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Card: true})
+			} else if len(users) > 0 {
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selectFirst"), Tone: menuToneWarning, Wrap: true, Card: true})
 			}
 			rows := make([]menuRow, 0, len(users))
 			for i, user := range users {
@@ -3166,8 +3175,13 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		}
 		rows = append(rows, menuRow{Text: label})
 	}
+	persistenceKey := "menu.language.persistence"
+	if cfg.langExplicit {
+		persistenceKey = "menu.language.temporary"
+	}
 	page := menuPage{
 		Title:          i18n.T(displayLang, "menu.language"),
+		Summary:        []menuRow{{Text: i18n.T(displayLang, persistenceKey), Tone: menuToneMuted, Wrap: true, Card: true}},
 		Sections:       []menuSection{{SeparatorBefore: true, Rows: rows}},
 		Footer:         []menuRow{{Text: "0  " + i18n.T(displayLang, "menu.cancel"), Tone: menuToneShortcut}},
 		OverflowNotice: i18n.T(displayLang, "menu.overflow"),

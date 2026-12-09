@@ -459,6 +459,7 @@
     "menu.label.separator",
     "menu.language",
     "menu.language.current",
+    "menu.language.persistence",
     "menu.language.saved",
     "menu.language.temporary",
     "menu.logs.access",

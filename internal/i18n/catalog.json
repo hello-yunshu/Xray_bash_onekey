@@ -2046,6 +2046,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "4771e4b760bbd332c6aaade21fc7dcf76944b5b8b49eddb6fec7c4f8ac70125f"
     },
+    "menu.language.persistence": {
+      "source": "A new choice is saved as the default when settings are writable; --lang applies to this session only.",
+      "context": "Go CLI menu: language persistence notice",
+      "translations": {
+        "en": "A new choice is saved as the default when settings are writable; --lang applies to this session only.",
+        "zh": "设置可写时，新选择会保存为默认语言；--lang 仅对本次会话生效。",
+        "fr": "Si les paramètres sont inscriptibles, le nouveau choix devient la langue par défaut ; --lang s’applique uniquement à cette session.",
+        "fa": "اگر تنظیمات قابل نوشتن باشد، انتخاب جدید به‌عنوان زبان پیش‌فرض ذخیره می‌شود؛ --lang فقط برای این نشست اعمال می‌شود.",
+        "ru": "Если параметры доступны для записи, новый выбор сохраняется как язык по умолчанию; --lang действует только в этом сеансе.",
+        "ko": "설정을 쓸 수 있으면 새 선택이 기본 언어로 저장됩니다. --lang은 이번 세션에만 적용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "789d6940601d936907ec34f9c34dc6c474abcbf97ece9cb00085cbd5134e86c1"
+    },
     "menu.language.saved": {
       "source": "Language preference saved.",
       "context": "Go CLI message and menu: menu.language.saved",

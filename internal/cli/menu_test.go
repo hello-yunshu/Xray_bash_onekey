@@ -1977,6 +1977,29 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 	}
 }
 
+func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selectFirst")) {
+		t.Fatalf("multi-user page did not prompt for an object selection: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) {
+		t.Fatalf("multi-user page implicitly selected an object: %q", out.String())
+	}
+}
+
 func TestHomeFaultAdviceOnlyForKnownStoppedService(t *testing.T) {
 	base := menuDailyData{
 		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
@@ -2009,11 +2032,20 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 	}
 }
 
-func TestLanguagePageMarksCurrentChoice(t *testing.T) {
+func TestLanguagePageMarksCurrentChoiceAndPersistence(t *testing.T) {
 	var out bytes.Buffer
 	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"})
 	if !strings.Contains(out.String(), "✓ "+i18n.T("en", "menu.language.current")) {
 		t.Errorf("language page did not mark the current language: %q", out.String())
+	}
+	normalized := strings.Join(strings.Fields(out.String()), " ")
+	if !strings.Contains(normalized, i18n.T("en", "menu.language.persistence")) {
+		t.Errorf("language page did not explain persistence: %q", out.String())
+	}
+	out.Reset()
+	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en", langExplicit: true})
+	if !strings.Contains(out.String(), i18n.T("en", "menu.language.temporary")) {
+		t.Errorf("explicit --lang page did not disclose session-only behavior: %q", out.String())
 	}
 }
 
