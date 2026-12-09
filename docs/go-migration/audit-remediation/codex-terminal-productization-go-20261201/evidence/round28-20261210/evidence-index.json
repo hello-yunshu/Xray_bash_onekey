@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "round": 28,
+  "date": "2026-12-10",
+  "branch": "work/go-hardening-parity-20261119",
+  "baseline": "c9ac2c2324b8b597eaae57f11e0fcdf95f534195",
+  "pushedCommits": [
+    {"sha": "14949472edf801e54f885ce8c628a9e4ab2861ab", "subject": "Improve menu task navigation and localized workflows"},
+    {"sha": "f5d310c45", "subject": "Localize unmapped usage error summary"},
+    {"sha": "25ae0067c493c9ea0ecd43a5058efa9982a1ae28", "subject": "Classify Windows terminal evidence in color scan"}
+  ],
+  "finalHead": "25ae0067c493c9ea0ecd43a5058efa9982a1ae28",
+  "candidate": {
+    "binary": "idleleo-final / idleleo-round28-final",
+    "sha256": "bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606",
+    "postUsageFallbackBuild": "b5ea73e7e76575bf73b027c837939b33a32bc69ac60816afd11675223831c944",
+    "note": "bedd8b77 corresponds to the Ubuntu final-gates product tree before the one-file usage fallback follow-up; b5ea73e7 is the local Linux build after that fallback. Final release identity must be rebuilt from pushed 25ae0067c for any later candidate; neither hash is a release artifact."
+  },
+  "verification": [
+    {"name": "go test ./...", "result": "PASS", "environment": "Ubuntu Docker golang:1.27.4-bookworm", "evidence": "logs/final-gates.log"},
+    {"name": "go vet ./...", "result": "PASS", "environment": "Ubuntu Docker golang:1.27.4-bookworm", "evidence": "logs/final-gates.log"},
+    {"name": "go build idleleo and idleleo-recover", "result": "PASS", "sha256": "bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606"},
+    {"name": "Python i18n unittest discover", "result": "PASS 54/54", "evidence": "logs/python-i18n-tests.log"},
+    {"name": "translate_go.py --check", "result": "PASS 848 messages", "evidence": "logs/final-gates.log"},
+    {"name": "check_go_user_messages.py", "result": "PASS 126 product Go sources", "note": "Pass means every finding is localized or precisely classified; 149 UsageErrors retain original diagnostics behind a localized summary, not sentence-level translation."},
+    {"name": "test_color_output.sh", "result": "PASS 87/0", "environment": "macOS local repository after evidence-classification fix", "evidence": "logs/color-output-final.log"},
+    {"name": "six-language PTY matrix", "result": "54 captures; 54 rendered; 0 bare keys; 0 fmt errors; 0 simplified width overflows", "environment": "Ubuntu privileged systemd container; candidate /opt/candidate/idleleo2 e9b1b0d2 for final IA screenshots; earlier bfa010f9 for initial matrix"},
+    {"name": "real node/client", "result": "PASS", "detail": "Reality menu install; independent SOCKS client HTTP301/167; public port 443→8443 and second client HTTP301/167; old 443 closed"},
+    {"name": "user/backup/geodata/scheduler", "result": "PASS targeted", "detail": "User add/cancel and QR; backup create/verify; GeoData dual-file refresh; systemd timer install active/enabled then removed"},
+    {"name": "Windows OpenSSH/console", "result": "PARTIAL", "detail": "Real Windows console bytes, stty 80x24 and 24x40, English/Chinese/network frames. Not Windows Terminal desktop or native Windows ConPTY direct execution."}
+  ],
+  "ci": {
+    "f5d310c45": {
+      "goPreview": "success 48405763345",
+      "goCliCatalog": "success 48405763590",
+      "privacyGuard": "success 48405763505 and 48405721901",
+      "goParityStage": "success 48405763397",
+      "goRealRoot": "success 48405763409",
+      "goProductionQualification": "success 48405763338",
+      "testInstall": "failure 48405763597 before color-evidence classification fix"
+    },
+    "25ae0067c": "READ_FINAL_HEAD_AFTER_PUSH; do not inherit prior SHA conclusions"
+  },
+  "open": [
+    "D2-07 scheduled Xray/Nginx component-update handoff remains OPEN",
+    "D2-13 trusted forward component update remains PARTIAL/BLOCKED",
+    "149 core UsageErrors are localized-summary + raw-diagnostic, not individually translated",
+    "Historical doctor/service/stats/ops human reports need typed-report localization",
+    "Real online Actions translation not run without credentials",
+    "Full current-candidate 18-screen design requalification, Windows Terminal desktop, native RTL and mobile SSH not verified",
+    "Overall Goal NO_GO / OPEN; RELEASE_AUTHORIZED=NO"
+  ],
+  "privacy": {
+    "actions": "Redacted test account names, UUIDs, share URIs, Reality public key/short ID, private IPs and local home/work paths from Round28 evidence; removed unsanitized users PNG; scanned staged added lines.",
+    "limitation": "Binary PNG pixels cannot be proven clean by grep; only selected non-credential screenshots are retained. Raw QR/share frames are not included as PNG."
+  }
+}
