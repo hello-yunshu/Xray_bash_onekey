@@ -248,6 +248,9 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     # is a test log, never a path emitted by the product.
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-r02.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-final.log",
+    # Round28's own scanner run prints the four counterexample lines detected
+    # during its inventory. It is test output, not a new production path.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round28-20261210/logs/color-output-final.log",
 })
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
@@ -488,6 +491,8 @@ def test_static():
           "Round19 ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/schedule-lock-plumbing-round19-20261207/logs/ansi-regression-final.log"), r"\\033") == "test-evidence",
           "Round19 final ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round28-20261210/logs/color-output-final.log"), r"\\033") == "test-evidence",
+          "Round28 ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
           "the 2026-12-03 run is first-party terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",
