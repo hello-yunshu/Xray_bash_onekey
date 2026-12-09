@@ -2218,29 +2218,38 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
 		}
-		objectTone := menuToneAction
-		if selected < 0 {
-			// Keep the shortcuts visible, but do not present S/C/U/R as ready to
-			// act when this node has multiple users and no object is selected.
-			objectTone = menuToneMuted
-		}
-		actions = []menuRow{
-			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
-			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: objectTone},
-			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: objectTone},
-			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: objectTone},
-			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: objectTone},
-		}
 		if !known {
 			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Card: true})
 		} else {
 			if selected >= len(users) {
 				selected = -1
 			}
+			objectTone := menuToneAction
+			if selected < 0 {
+				// Keep the shortcuts visible, but do not present S/C/U/R as ready to
+				// act when this node has multiple users and no object is selected.
+				objectTone = menuToneMuted
+			}
+			removeTone := objectTone
+			if selected >= 0 && users[selected].Primary {
+				// The core deliberately preserves the first/primary identity. Make
+				// that constraint visible before a confirmation can collect input.
+				removeTone = menuToneMuted
+			}
+			actions = []menuRow{
+				{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: objectTone},
+				{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: objectTone},
+				{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: objectTone},
+				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: removeTone},
+			}
 			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
 			page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			if selected >= 0 && selected < len(users) {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.selected"), sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Card: true})
+				if users[selected].Primary {
+					page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.primaryCannotRemove"), Tone: menuToneMuted, Wrap: true, Card: true})
+				}
 			} else if len(users) > 0 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selectFirst"), Tone: menuToneWarning, Wrap: true, Card: true})
 			}
@@ -2324,6 +2333,10 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			}
 			if selected < 0 {
 				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
+				continue
+			}
+			if users[selected].Primary {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.primaryCannotRemove"))
 				continue
 			}
 			user := users[selected].DisplayName

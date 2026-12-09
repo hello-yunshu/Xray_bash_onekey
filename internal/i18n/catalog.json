@@ -3572,6 +3572,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "8f047be3b2e6d55eeac57c6504e39a3dc64ff9724142a52d027d4433733c3938"
     },
+    "menu.users.primaryCannotRemove": {
+      "source": "The primary user cannot be removed. Share, QR and UUID changes remain available.",
+      "context": "Go CLI menu: primary user removal is not permitted",
+      "translations": {
+        "en": "The primary user cannot be removed. Share, QR and UUID changes remain available.",
+        "zh": "主用户不可删除；仍可分享、显示二维码或修改 UUID。",
+        "fr": "L’utilisateur principal ne peut pas être supprimé. Le partage, le QR et la modification de l’UUID restent disponibles.",
+        "fa": "کاربر اصلی قابل حذف نیست. اشتراک‌گذاری، کد QR و تغییر UUID همچنان در دسترس است.",
+        "ru": "Основного пользователя нельзя удалить. Обмен ссылкой, QR-код и изменение UUID остаются доступны.",
+        "ko": "기본 사용자는 삭제할 수 없습니다. 공유, QR 코드 및 UUID 변경은 계속 사용할 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b41e0e748737800c8491596ee3286fb49a72ae0de6da0298f731a10847983064"
+    },
     "menu.users.selectFirst": {
       "source": "Select a user number first.",
       "context": "Go CLI menu: user action needs a selected object",

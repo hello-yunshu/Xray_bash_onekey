@@ -2000,6 +2000,51 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 	}
 }
 
+func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	before, err := os.ReadFile(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n1\nr\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+	}
+	normalized := strings.Join(strings.Fields(out.String()), " ")
+	if !strings.Contains(normalized, i18n.T("en", "menu.users.primaryCannotRemove")) {
+		t.Fatalf("primary removal was not explained: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.confirm.removeUser.impact")) {
+		t.Fatalf("primary removal reached the confirmation page: %q", out.String())
+	}
+	after, err := os.ReadFile(configPath)
+	if err != nil || !bytes.Equal(before, after) {
+		t.Fatalf("primary-removal attempt changed config (read err=%v)", err)
+	}
+
+	out.Reset()
+	errOut.Reset()
+	code = Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n2\nr\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser.impact")) {
+		t.Fatalf("second user did not reach normal removal preview: %q", out.String())
+	}
+}
+
 func TestHomeFaultAdviceOnlyForKnownStoppedService(t *testing.T) {
 	base := menuDailyData{
 		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},

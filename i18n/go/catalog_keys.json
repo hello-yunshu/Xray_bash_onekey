@@ -821,6 +821,7 @@
     "menu.users.action.uuid",
     "menu.users.hiddenCredentials",
     "menu.users.primary",
+    "menu.users.primaryCannotRemove",
     "menu.users.prompt",
     "menu.users.select",
     "menu.users.selectFirst",
