@@ -317,7 +317,7 @@ def ansi_category(rel, line):
     # documentation keep the production-output rule.
     if (posix.startswith(audit_root) and "/evidence/" in posix
             and "/invalidated-attempts/" not in posix
-            and posix.endswith((".pty.log", ".screen.log", ".race.log"))):
+            and posix.endswith((".pty.log", ".screen.log", ".race.log", ".raw.log", ".screen.prefix.log", "-screen.prefix.log"))):
         return "terminal-evidence"
     if posix in {
         old_runs + "terminal-final-20261130/legacy-round6/bash-install/" + name
