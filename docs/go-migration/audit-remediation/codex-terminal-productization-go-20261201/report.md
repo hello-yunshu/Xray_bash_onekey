@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-10，Round28）
 
-当前产品验收入口为 [Round28 终端信息架构、常用任务与六语续作](report-round28-20261210.md)、[Round28 菜单覆盖清单](menu-coverage-round28.json)、[18 屏证据矩阵](design-screen-matrix-round28.json)、[Round28 视觉复核](visual-review-round28.md)、[独立视觉 QA 原始记录](visual-qa-round28-independent.md)及[证据索引](evidence/round28-20261210/evidence-index.json)。最后产品提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 的 CI 结果以[最终证据索引](evidence/round28-20261210/evidence-index.json)为准；最终候选 `idleleo` SHA-256 为 `c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`，全仓 Go 测试、vet、关键包 race、56 项 i18n 测试、850 条 catalog 与 126 源扫描通过。
+当前产品验收入口为 [Round28 终端信息架构、常用任务与六语续作](report-round28-20261210.md)、[Round28 菜单覆盖清单](menu-coverage-round28.json)、[18 屏证据矩阵](design-screen-matrix-round28.json)、[Round28 视觉复核](visual-review-round28.md)、[首轮独立视觉 QA](visual-qa-round28-independent.md)、[最终独立 QA：11 PASS / 5 PARTIAL / 2 REUSED](visual-qa-round28-final.md)及[证据索引](evidence/round28-20261210/evidence-index.json)。最后产品提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 的 CI 结果以[最终证据索引](evidence/round28-20261210/evidence-index.json)为准；最终候选 `idleleo` SHA-256 为 `c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`，全仓 Go 测试、vet、关键包 race、56 项 i18n 测试、850 条 catalog 与 126 源扫描通过。
 
 Round28 已改善网络/证书/运行/维护任务分组，接入备份选择、防火墙默认端口、用户二维码、relay 编辑、block/balance、完整调度器状态与安装/移除等常用流程，并修复多用户选择引导和语言持久化提示。这些是阶段交付，**不等于整体 Goal 验收通过**。D2-07、D2-13、149 条 UsageError 逐语翻译、doctor/service/stats/ops typed-report、真实在线翻译、最终候选 18 屏独立签收、Windows Terminal/RTL/手机实测仍未全部关闭；完整 Goal 继续 **NO_GO / OPEN**，`RELEASE_AUTHORIZED=NO`。
 

@@ -89,7 +89,7 @@ Round27 的整体 NO_GO 不是“菜单完全未改造”：18 个设计 ID 曾�
 2. **D2-13 可信正向组件更新：仍 PARTIAL/BLOCKED。** 没有可信且确实更新的上游 Xray/Nginx 制品及正式签名 manifest，也没有 Bash/Go 正向升级对照；同版本重装、测试签名包和降级拒绝不能替代。
 3. **六语高级 CLI：仍非逐句完整。** 常用菜单和本轮任务有六语；149 个核心 UsageError 仅为本地化摘要+原文，doctor/service/stats/ops 等历史人类报告仍需 typed-report 本地化。扫描通过不等于全部输出逐语合格。
 4. **在线 Actions 真实翻译：未执行。** 无凭据/受保护上下文；离线 56 项和 fake provider 测试不证明真实服务链路。
-5. **18 屏完整设计签收与 owner 最新目视确认：未由本轮自动取得。** 旧 18/18 是旧候选；独立 QA 对 Round28 既有最佳帧初判为 7 PASS / 4 PARTIAL / 7 NOT_RECHECKED，随后才启动最终候选全尺寸复核，不能提前写成最终 18/18。RTL 真实塑形、Windows Terminal 桌面、手机 SSH 未实测。
+5. **18 屏完整设计签收与 owner 最新目视确认：未取得。** 最终独立 QA 为 **11 PASS / 5 PARTIAL / 2 REUSED**；relay 与 result-partial 仅是旧 `ff6db2d` 复用，home-fault、users、add-user、remove-preview、result-error 仍有明确差距。旧 18/18 不能转移到本轮。RTL 真实塑形、Windows Terminal 桌面、手机 SSH 未实测。
 6. **真实公网 ACME、真实 VPS、公网 CA：未操作。** 本地 Pebble/Round26 证据只代表 LOCAL_CA 和既有证书 handoff，不扩大为本轮公网签发。
 7. **OPS/正式发布：** 本轮没有重签 34 OPS、没有合并 main、tag、Release 或操作生产 VPS；`RELEASE_AUTHORIZED=NO`。
 

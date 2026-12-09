@@ -192,7 +192,8 @@
   ],
   "privacy": {
     "actions": "Redacted test account names, UUIDs, share URIs, Reality public key/short ID, private IPs and local home/work paths from Round28 evidence; removed unsanitized users PNG; scanned staged added lines.",
-    "limitation": "Binary PNG pixels cannot be proven clean by grep; only selected non-credential screenshots are retained. Raw QR/share frames are not included as PNG."
+    "limitation": "Binary PNG pixels cannot be proven clean by grep; only selected non-credential screenshots are retained. Raw QR/share frames are not included as PNG.",
+    "correction": "Independent QA found an unsanitized test email in the initially selected older users PNG. Current screenshot replaced with redacted 602ec568f image; current selected PNG/render email scan clean. Pushed historical blob was not rewritten; history cleanup would require separate authorization."
   },
   "finalEvidence": {
     "root": "final-bdaaad207/",
@@ -200,5 +201,13 @@
     "sha256sums": "final-bdaaad207/SHA256SUMS",
     "integrity": "41 files verified with shasum -a 256 -c",
     "privacy": "Archived PTY/render tarballs scanned for email, UUID, URI, private IP, <evidence-home> and local macOS home; 0 findings. Selected non-credential PNGs only."
+  },
+  "finalVisualQA": {
+    "pass": 11,
+    "partial": 5,
+    "reused": 2,
+    "notVerified": 0,
+    "report": "../../visual-qa-round28-final.md",
+    "note": "Reused screens are old ff6db2d, not final-candidate passes. Overall visual GO not granted."
   }
 }

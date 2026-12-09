@@ -12,31 +12,168 @@
     "PARTIAL": "Useful current evidence but a stated dimension/state/language or visual criterion remains open."
   },
   "screens": [
-    {"id": "home-healthy", "status": "CURRENT_REAL_NODE", "visual": "PARTIAL", "evidence": "final-bdaaad207/screenshots/home-healthy-80x24.png", "gap": "Information hierarchy and card/footer visual weight remain under owner review; all service facts are real."},
-    {"id": "home-narrow", "status": "CURRENT_REAL_NODE", "visual": "PARTIAL", "evidence": "home-responsive-40x24; six-language matrix-home frames", "gap": "No semantic overflow in matrix; footer wrapping and visual density remain observations."},
-    {"id": "home-new", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_STATE", "evidence": "home-new-80x24 after real uninstall", "gap": "I/R install actions exist; proxy install was really exercised, relay install not rerun."},
-    {"id": "home-legacy", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_STATE", "evidence": "home-legacy-80x24 with a Bash marker on disk", "gap": "Discovery screen only; migration activation not newly executed."},
-    {"id": "home-fault", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_STATE", "evidence": "home-fault-80x24 with Xray stopped, then restarted", "gap": "Fault advice visible; other alert/transaction-required states not all recaptured."},
-    {"id": "home-relay", "status": "HISTORICAL_REUSE", "visual": "NOT_REQUALIFIED", "evidence": "evidence/pty/candidate-ff6db2d-20261209/supplemental/pty/home-relay-80x24.png", "gap": "No final-candidate relay home capture; relay edit is unit-tested only this round."},
-    {"id": "users", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_TASK", "evidence": "users-80x24; six-language matrix-users; primary-protected final frames", "gap": "Selection is explicit; primary removal is blocked before confirmation. User cards/chips from concept are not fully reproduced."},
-    {"id": "add-user", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_TASK", "evidence": "add-user-80x24, add-user-confirm-80x24/result; matrix-add-user six languages/sizes", "gap": "Real add succeeded and cancel made no config change; not every invalid-input path was re-shot."},
-    {"id": "remove-preview", "status": "FINAL_CONFIRMATION", "visual": "PASS_FOR_CONTEXT_AND_DEFAULT_NO", "evidence": "final-bdaaad207/confirmations; 36 non-primary previews", "gap": "Final c06af69f covers six languages/sizes; actual destructive remove not rerun. Full scope note is shown at >=32 rows, compact below."},
-    {"id": "port-preview", "status": "CURRENT_REAL_NODE", "visual": "PARTIAL", "evidence": "port-preview-80x24; 36 matrix-port-preview frames after real port migration", "gap": "Old/new port and direct topology are visible; generic explanatory text remains dense. Other topologies not covered."},
-    {"id": "result-ok", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_REPRESENTATIVE_TOPOLOGY", "evidence": "result-ok-80x24; independent client HTTP301/167 on new 8443", "gap": "Not all update/backup/certificate success results share the same next-action quality."},
-    {"id": "result-error", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_RECOVERY_STATE", "evidence": "result-error-80x24; occupied-port refusal and rollback-requested-but-unverified state", "gap": "Does not claim verified rollback; other failure classes not all recaptured."},
-    {"id": "result-partial", "status": "HISTORICAL_REUSE", "visual": "NOT_REQUALIFIED", "evidence": "evidence/pty/candidate-ff6db2d-20261209/supplemental/result-partial/result-partial-en.png", "gap": "Only old TLS/missing-probe-verdict evidence; no final-candidate partial-result capture."},
-    {"id": "result-cancel", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_TASK", "evidence": "result-cancel-80x24 and 36 matrix-result-cancel frames; config hash unchanged", "gap": "Cancellation across every input/confirmation/Ctrl-C stage remains broader than this sample."},
-    {"id": "maintenance", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_IA", "evidence": "maintenance-80x24 and Round28 task-group captures", "gap": "Many maintenance actions are CORE_ONLY/UNIT_VERIFIED; scheduler terminology and next actions still need refinement."},
-    {"id": "language", "status": "CURRENT_REAL_NODE", "visual": "PARTIAL", "evidence": "language-80x24 and 36 matrix-language frames; persistence notice added in 55c7e7635", "gap": "Six languages/current choice/persistence behavior are covered; native Persian bidi shaping is not verified."},
-    {"id": "home-en", "status": "CURRENT_REAL_NODE", "visual": "PARTIAL", "evidence": "home-healthy-80x24 and matrix-home-en all sizes", "gap": "English content complete; owner visual acceptance for the newest IA not obtained."},
-    {"id": "home-ascii", "status": "CURRENT_REAL_NODE", "visual": "PASS_FOR_TEXT_FALLBACK", "evidence": "home-ascii-40x24 and home-ascii-80x24", "gap": "ASCII/NO_COLOR captured; non-UTF8 locale behavior and every page not exhaustively retested."}
+    {
+      "id": "home-healthy",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PARTIAL",
+      "evidence": "final-bdaaad207/screenshots/home-healthy-80x24.png",
+      "gap": "Information hierarchy and card/footer visual weight remain under owner review; all service facts are real.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-narrow",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PARTIAL",
+      "evidence": "home-responsive-40x24; six-language matrix-home frames",
+      "gap": "No semantic overflow in matrix; footer wrapping and visual density remain observations.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-new",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_STATE",
+      "evidence": "home-new-80x24 after real uninstall",
+      "gap": "I/R install actions exist; proxy install was really exercised, relay install not rerun.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-legacy",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_STATE",
+      "evidence": "home-legacy-80x24 with a Bash marker on disk",
+      "gap": "Discovery screen only; migration activation not newly executed.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-fault",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_STATE",
+      "evidence": "home-fault-80x24 with Xray stopped, then restarted",
+      "gap": "Fault advice visible; other alert/transaction-required states not all recaptured.",
+      "independentQA": "PARTIAL"
+    },
+    {
+      "id": "home-relay",
+      "status": "HISTORICAL_REUSE",
+      "visual": "NOT_REQUALIFIED",
+      "evidence": "evidence/pty/candidate-ff6db2d-20261209/supplemental/pty/home-relay-80x24.png",
+      "gap": "No final-candidate relay home capture; relay edit is unit-tested only this round.",
+      "independentQA": "REUSED"
+    },
+    {
+      "id": "users",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_TASK",
+      "evidence": "users-80x24; six-language matrix-users; primary-protected final frames",
+      "gap": "Selection is explicit; primary removal is blocked before confirmation. User cards/chips from concept are not fully reproduced.",
+      "independentQA": "PARTIAL",
+      "qaGap": "Node context is still missing; selected-user page itself is explicit and primary removal is blocked."
+    },
+    {
+      "id": "add-user",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_TASK",
+      "evidence": "add-user-80x24, add-user-confirm-80x24/result; matrix-add-user six languages/sizes",
+      "gap": "Real add succeeded and cancel made no config change; not every invalid-input path was re-shot.",
+      "independentQA": "PARTIAL",
+      "qaGap": "No independently confirmed advanced UUID entry; simplified add flow is present."
+    },
+    {
+      "id": "remove-preview",
+      "status": "FINAL_CONFIRMATION",
+      "visual": "PASS_FOR_CONTEXT_AND_DEFAULT_NO",
+      "evidence": "final-bdaaad207/confirmations; 36 non-primary previews",
+      "gap": "Final c06af69f covers six languages/sizes; actual destructive remove not rerun. Full scope note is shown at >=32 rows, compact below.",
+      "independentQA": "PARTIAL",
+      "qaGap": "Title/target/default-No are visible after compact fix, but compact view omits other-client/shared-short-ID preservation and existing-session impact; full-height view retains the long scope note."
+    },
+    {
+      "id": "port-preview",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PARTIAL",
+      "evidence": "port-preview-80x24; 36 matrix-port-preview frames after real port migration",
+      "gap": "Old/new port and direct topology are visible; generic explanatory text remains dense. Other topologies not covered.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "result-ok",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_REPRESENTATIVE_TOPOLOGY",
+      "evidence": "result-ok-80x24; independent client HTTP301/167 on new 8443",
+      "gap": "Not all update/backup/certificate success results share the same next-action quality.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "result-error",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_RECOVERY_STATE",
+      "evidence": "result-error-80x24; occupied-port refusal and rollback-requested-but-unverified state",
+      "gap": "Does not claim verified rollback; other failure classes not all recaptured.",
+      "independentQA": "PARTIAL",
+      "qaGap": "Pending recovery verification, not verified rollback."
+    },
+    {
+      "id": "result-partial",
+      "status": "HISTORICAL_REUSE",
+      "visual": "NOT_REQUALIFIED",
+      "evidence": "evidence/pty/candidate-ff6db2d-20261209/supplemental/result-partial/result-partial-en.png",
+      "gap": "Only old TLS/missing-probe-verdict evidence; no final-candidate partial-result capture.",
+      "independentQA": "REUSED"
+    },
+    {
+      "id": "result-cancel",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_TASK",
+      "evidence": "result-cancel-80x24 and 36 matrix-result-cancel frames; config hash unchanged",
+      "gap": "Cancellation across every input/confirmation/Ctrl-C stage remains broader than this sample.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "maintenance",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_IA",
+      "evidence": "maintenance-80x24 and Round28 task-group captures",
+      "gap": "Many maintenance actions are CORE_ONLY/UNIT_VERIFIED; scheduler terminology and next actions still need refinement.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "language",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PARTIAL",
+      "evidence": "language-80x24 and 36 matrix-language frames; persistence notice added in 55c7e7635",
+      "gap": "Six languages/current choice/persistence behavior are covered; native Persian bidi shaping is not verified.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-en",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PARTIAL",
+      "evidence": "home-healthy-80x24 and matrix-home-en all sizes",
+      "gap": "English content complete; owner visual acceptance for the newest IA not obtained.",
+      "independentQA": "PASS"
+    },
+    {
+      "id": "home-ascii",
+      "status": "CURRENT_REAL_NODE",
+      "visual": "PASS_FOR_TEXT_FALLBACK",
+      "evidence": "home-ascii-40x24 and home-ascii-80x24",
+      "gap": "ASCII/NO_COLOR captured; non-UTF8 locale behavior and every page not exhaustively retested.",
+      "independentQA": "PASS"
+    }
   ],
   "summary": {
     "screenCount": 18,
     "currentOrFinalEvidence": 16,
     "historicalOnly": 2,
-    "overallVisual": "PARTIAL_NOT_18_OF_18_FINAL_PASS",
+    "overallVisual": "11 PASS / 5 PARTIAL / 2 REUSED; NOT_18_OF_18_FINAL_PASS",
     "ownerSignoff": "NOT_OBTAINED_FOR_LATEST_CANDIDATE",
-    "note": "PASS_FOR_STATE/TASK/CONTEXT are scoped judgments, not the old unconditional 18 PASS count. Automated 288/288 target-page semantics does not close visual design, all results, relay/partial or external terminals."
+    "note": "PASS_FOR_STATE/TASK/CONTEXT are scoped judgments, not the old unconditional 18 PASS count. Automated 288/288 target-page semantics does not close visual design, all results, relay/partial or external terminals.",
+    "independentQA": {
+      "pass": 11,
+      "partial": 5,
+      "reused": 2,
+      "notVerified": 0,
+      "report": "visual-qa-round28-final.md"
+    }
   }
 }

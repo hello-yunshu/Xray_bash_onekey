@@ -41,6 +41,9 @@
 
 - `home-*`、`result-*`、`language-*`、`home-ascii-*`：`602ec568f` 真实节点矩阵。
 - `matrix-remove-*`、`matrix-primary-*`：`c06af69f` 最终 fixture-backed 确认页。
-- `network-groups-r28`、`users-selected-r28`：更早的 `87d4ff0ed` / `84e43525` 任务页，仅作 Round28 IA 视觉对照，不是最终哈希直证。
+- `network-groups-r28`：更早的 `87d4ff0ed` / `84e43525` 任务页，仅作 Round28 IA 视觉对照，不是最终哈希直证。
+- `users-selected-r28`：因 QA 发现旧 `84e43525` PNG 含未脱敏测试账号，已替换为 `602ec568f` 的脱敏用户页（`<user>`）。它不是 `84e43525` 原图，也不是最终 `c06af69f` 直证。
 
 所有 PNG 均由真实 PTY 字节经 pyte 和系统默认字体还原，不是 HTML 设计稿或 Windows Terminal 桌面照片。压缩日志已扫描邮箱、UUID、分享 URI、私网 IP、`<evidence-home>` 和本机用户路径，0 命中；PNG 像素不能仅凭 grep 证明绝无敏感信息，因此只保留上述非凭据页面。
+
+**隐私更正：** 独立 QA 发现本包最初的 `users-selected-r28-80x24.png` 取自未脱敏的旧候选，含测试邮箱。当前版本已替换为脱敏图，其余精选图对应 render 的邮箱扫描为 0。普通新增提交不会消除已推送历史中的旧 PNG；如需清理 Git 历史，必须另行获得明确授权。详见 `../../visual-qa-round28-final.md`。
