@@ -3036,17 +3036,19 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	if mode == "remove-user" {
 		args = append(args, identFlag, ident)
 	}
-	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/")
+	compact := detectMenuTerminalCaps(opts.In, opts.Out).Rows < 32
+	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
 	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
 		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
-			return menuUserChangeConfirmPage(c.lang, mode, ident, inboundSummary, cfg.root == "/")
+			return menuUserChangeConfirmPage(c.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
 		}, "menu.result.return")
 		return "", nil, false
 	}
 	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true
 }
 
-func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoot bool) menuPage {
+func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoot bool, compact ...bool) menuPage {
+	lowHeight := len(compact) > 0 && compact[0]
 	verbKey, impactKey := "menu.action.addUser", "menu.confirm.addUser"
 	if mode == "remove-user" {
 		verbKey, impactKey = "menu.action.removeUser", "menu.confirm.removeUser"
@@ -3057,14 +3059,17 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	if inboundSummary != "" {
 		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
-	if mode == "remove-user" {
+	if mode == "remove-user" && !lowHeight {
+		// The scope note protects other clients/shared short IDs on normal
+		// screens. At 24 rows it consumes most of the viewport; keep it in the
+		// full-height page and preserve target, effect and default No below.
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.removeUser.impact"), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if mode == "uuid-user" {
 		verbKey = "menu.action.userUUID"
 		impactKey = "menu.userChange.uuidImpact"
 	}
-	if realRoot {
+	if realRoot && !lowHeight {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.rootUserChange"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
 	rows = append(rows,

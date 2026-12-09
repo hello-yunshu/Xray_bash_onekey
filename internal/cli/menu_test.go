@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -1365,6 +1366,30 @@ func TestUserMutationConfirmationRetainsTargetInboundAndConsequences(t *testing.
 	}
 }
 
+func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.T) {
+	for _, language := range []string{"fr", "ru", "zh"} {
+		page := menuUserChangeConfirmPage(language, "remove-user", "chosen-user", "VLESS-Reality-in · 8443", true, true)
+		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		if info.NeedsScroll {
+			t.Errorf("%s compact removal confirmation still overflows: %+v", language, info)
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		got := menuComparableText(out.String())
+		for _, expected := range []string{
+			i18n.T(language, "menu.action.removeUser"),
+			"chosen-user", "8443",
+			i18n.T(language, "menu.confirm.removeUser"),
+			i18n.T(language, "menu.confirm.defaultNo"),
+			i18n.T(language, "menu.confirm.yes"),
+		} {
+			if !strings.Contains(got, menuComparableText(expected)) {
+				t.Errorf("%s compact confirmation omitted %q: %q", language, expected, out.String())
+			}
+		}
+	}
+}
+
 func TestUserMutationResultRendersTargetWithoutFormatArtifacts(t *testing.T) {
 	var out bytes.Buffer
 	menuRenderUserMutationResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "menu.action.addUser", "COMMITTED", "menu-qual@idleleo")
@@ -2040,7 +2065,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
 	}
-	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser.impact")) {
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser")) {
 		t.Fatalf("second user did not reach normal removal preview: %q", out.String())
 	}
 }
