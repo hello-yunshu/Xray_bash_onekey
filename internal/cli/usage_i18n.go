@@ -51,5 +51,9 @@ func localizedUsageMessage(lang, message string) string {
 			return i18n.T(lang, rule.key, rest)
 		}
 	}
-	return message
+	// Unmapped core validation/state errors keep their exact English detail for
+	// troubleshooting, but no longer appear as the only operator-facing text.
+	// The stable summary is catalog-localized; JSON and error identity remain
+	// untouched because this is presentation-only at the CLI boundary.
+	return i18n.T(lang, "cli.usage.rawWithLocalizedSummary", message)
 }
