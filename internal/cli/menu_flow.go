@@ -23,6 +23,10 @@ type menuInputPage struct {
 	// core would refuse, so the page retries locally instead of dispatching a
 	// command that can only fail.
 	Validate func(string) string
+	// AllowEmpty lets a field define its displayed current value as the
+	// default. The caller resolves empty input; required fields keep the
+	// historical rejection of empty input.
+	AllowEmpty bool
 }
 
 // menuNavKeys answers the two keys every page that shows "? Help" and
@@ -172,7 +176,7 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			rendered = false
 			continue
 		}
-		if value == "" {
+		if value == "" && !page.AllowEmpty {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 			continue
 		}

@@ -1,0 +1,690 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net"
+	"strconv"
+	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg"
+)
+
+// These seams keep menu tests independent of the host's container markers and
+// let the cancellation tests prove that no dispatch occurs. Production uses
+// the real dispatcher, inspector and container detection.
+var (
+	menuNetworkDispatchCommand = dispatch
+	menuNetworkInContainer     = host.InContainer
+	menuNetworkGuardStatus     = deploy.InspectSNIGuard
+)
+
+// runMenuNetworkTask owns the interactive network/security tasks that need
+// business input before dispatch. It returns false for modes this module does
+// not own so menu.go can retain its existing generic handling. Every mutation
+// is performed by the existing CLI dispatcher and its transactional core.
+func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, data menuDailyData) bool {
+	cfg = menuSessionConfig(cfg)
+	_ = data // The bounded snapshot is advisory; live reads below authorize defaults.
+	switch selected.mode {
+	case "guard-policy":
+		if selected.cmd != "xray guard set" {
+			return false
+		}
+		menuNetworkGuardPolicy(ctx, scanner, opts, cfg, selected)
+		return true
+	case "confirm-net":
+		if selected.cmd != "net firewall apply" && selected.cmd != "net firewall revert" {
+			return false
+		}
+		menuNetworkFirewall(ctx, scanner, opts, cfg, selected)
+		return true
+	case "confirm-system":
+		if selected.cmd == "fail2ban install" {
+			menuNetworkFail2banInstall(ctx, scanner, opts, cfg, selected)
+			return true
+		}
+		return false
+	case "fail2ban-uninstall":
+		if selected.cmd != "fail2ban uninstall" {
+			return false
+		}
+		menuNetworkFail2banUninstall(ctx, scanner, opts, cfg, selected)
+		return true
+	case "fail2ban-status":
+		if selected.cmd != "fail2ban status" {
+			return false
+		}
+		menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, nil)
+		return true
+	case "balance-add", "balance-remove":
+		want := "xray balance add"
+		if selected.mode == "balance-remove" {
+			want = "xray balance remove"
+		}
+		if selected.cmd != want {
+			return false
+		}
+		menuNetworkBalance(ctx, scanner, opts, cfg, selected)
+		return true
+	case "xray-block-status":
+		if selected.cmd != "xray block status" {
+			return false
+		}
+		menuNetworkBlockStatus(ctx, scanner, opts, cfg, selected)
+		return true
+	case "xray-block-apply":
+		if selected.cmd != "xray block apply" {
+			return false
+		}
+		menuNetworkBlockApply(ctx, scanner, opts, cfg, selected)
+		return true
+	case "xray-block-remove":
+		// This mode means "turn all owned blocking rules off", never a
+		// fabricated `block remove` or an object-level custom-list deletion.
+		if selected.cmd != "xray block off" {
+			return false
+		}
+		menuNetworkBlockApply(ctx, scanner, opts, cfg, selected)
+		return true
+	default:
+		return false
+	}
+}
+
+func menuNetworkGuardPolicy(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	prompt := i18n.T(cfg.lang, "menu.prompt.policy")
+	fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n3  %s\n0  %s\n",
+		prompt,
+		i18n.T(cfg.lang, "menu.policy.isolate"),
+		i18n.T(cfg.lang, "menu.policy.reject"),
+		i18n.T(cfg.lang, "menu.policy.decoy"),
+		i18n.T(cfg.lang, "menu.cancel"))
+	policy, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{
+		"1": "isolate", "2": "reject", "3": "decoy",
+	})
+	if !ok || ctx.Err() != nil {
+		menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+		return
+	}
+
+	args := []string{"--policy", policy}
+	if policy == "decoy" {
+		status, err := menuNetworkGuardStatus(cfg.root)
+		if err != nil {
+			menuNetworkTaskError(ctx, scanner, opts, cfg, selected, err, nil)
+			return
+		}
+		domain, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected,
+			"menu.network.guard.decoyDomain", status.DecoyDomain, true,
+			func(value string) string {
+				if !strings.Contains(value, ".") || strings.ContainsAny(value, " \t/\\") {
+					return i18n.T(cfg.lang, "menu.network.guard.decoyDomainInvalid")
+				}
+				return ""
+			})
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		args = append(args, "--decoy-domain", domain)
+
+		// With no --decoy-cert/--decoy-key the core generates and owns a
+		// self-signed decoy certificate. Existing external certificate pairs
+		// remain an advanced CLI option, not a required menu path.
+		publicIPs, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected,
+			"menu.network.guard.decoyIPs", "", false, menuNetworkValidateIPList(cfg))
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		if publicIPs != "" {
+			args = append(args, "--decoy-ip", publicIPs)
+		}
+	}
+
+	summary := i18n.T(cfg.lang, "menu.network.guard.confirm", i18n.T(cfg.lang, "menu.policy."+policy))
+	if policy == "decoy" {
+		summary += "\n" + i18n.T(cfg.lang, "menu.network.guard.decoyImpact")
+	}
+	if !menuConfirmText(ctx, scanner, opts, cfg, summary) {
+		menuRenderCancelled(opts, cfg)
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+	args = menuNetworkContainerArgs(args)
+	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, args)
+}
+
+func menuNetworkFirewall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	revert := strings.Contains(selected.cmd, "revert")
+	status, err := netcfg.Status(ctx, cfg.root)
+	if err != nil {
+		menuNetworkTaskError(ctx, scanner, opts, cfg, selected, err, nil)
+		return
+	}
+
+	args := []string{}
+	if !revert {
+		currentTCP := joinPorts(status.Ports.TCP)
+		currentUDP := joinPorts(status.Ports.UDP)
+		tcp, ok := menuNetworkPortList(ctx, scanner, opts, cfg, selected,
+			"menu.network.firewall.tcpPrompt", currentTCP)
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		udp, ok := menuNetworkPortList(ctx, scanner, opts, cfg, selected,
+			"menu.network.firewall.udpPrompt", currentUDP)
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		family, ok := menuNetworkFamily(ctx, scanner, opts, cfg, selected)
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		args = append(args, "--tcp", tcp, "--udp", udp, "--family", family)
+		oldPorts := fmt.Sprintf("tcp=%s udp=%s", displayNetworkPorts(status.Ports.TCP), displayNetworkPorts(status.Ports.UDP))
+		newPorts := fmt.Sprintf("tcp=%s udp=%s", displayNetworkPortText(tcp), displayNetworkPortText(udp))
+		oldFamilies := strings.Join(status.Families, ",")
+		message := i18n.T(cfg.lang, "menu.network.firewall.confirmApply", oldPorts, newPorts, displayNetworkFact(oldFamilies), family)
+		message += "\n" + i18n.T(cfg.lang, "menu.network.firewall.impact")
+		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			return
+		}
+	} else {
+		message := i18n.T(cfg.lang, "menu.confirm.firewallRevert")
+		message += "\n" + i18n.T(cfg.lang, "menu.network.firewall.revertImpact")
+		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			return
+		}
+	}
+	args = menuNetworkContainerArgs(args)
+	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, args)
+}
+
+func menuNetworkFail2banInstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.confirm.fail2banInstall")) {
+		menuRenderCancelled(opts, cfg)
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, menuNetworkContainerArgs(nil))
+}
+
+func menuNetworkFail2banUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.network.fail2ban.uninstallConfirm")) {
+		menuRenderCancelled(opts, cfg)
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+	args := menuNetworkContainerArgs(nil)
+	execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, args, "")
+	if execution.code != 0 && execution.report["needForce"] == true {
+		candidates := menuNetworkSlice(execution.report["candidates"])
+		message := i18n.T(cfg.lang, "menu.network.fail2ban.forceConfirm", len(candidates))
+		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			return
+		}
+		// --force is only a second, explicitly confirmed acknowledgement for
+		// missing ownership metadata. The core still restricts deletion to
+		// fixed project artifacts and preserves third-party jails.
+		execution = menuNetworkDispatchCapture(ctx, opts, cfg, selected, append(args, "--force"), "")
+	}
+	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
+}
+
+func menuNetworkBalance(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	upstream, ok := menuNetworkUpstream(ctx, scanner, opts, cfg)
+	if !ok {
+		menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+		return
+	}
+	backends, err := deploy.ListBalance(deploy.BalanceSpec{Root: cfg.root, Upstream: upstream})
+	if err != nil {
+		menuNetworkTaskError(ctx, scanner, opts, cfg, selected, err, nil)
+		return
+	}
+
+	args := []string{"--upstream", upstream}
+	if selected.mode == "balance-remove" {
+		if len(backends.Backends) == 0 {
+			menuNetworkTaskError(ctx, scanner, opts, cfg, selected, fmt.Errorf("%s", i18n.T(cfg.lang, "menu.network.balance.noBackends")), nil)
+			return
+		}
+		host, port, ok := menuNetworkBackendChoice(ctx, scanner, opts, cfg, selected, backends.Backends)
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		message := i18n.T(cfg.lang, "menu.network.balance.removeConfirm", net.JoinHostPort(host, strconv.Itoa(port)), upstream)
+		message += "\n" + i18n.T(cfg.lang, "menu.network.balance.impact")
+		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			return
+		}
+		args = append(args, "--host", host, "--port", strconv.Itoa(port))
+	} else {
+		host, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected,
+			"menu.network.balance.host", "", true, nil)
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		portRaw, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected,
+			"menu.network.balance.port", "", true, menuNetworkValidatePort(cfg))
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		weightRaw, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected,
+			"menu.network.balance.weight", "50", false, menuNetworkValidateWeight(cfg))
+		if !ok {
+			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
+			return
+		}
+		message := i18n.T(cfg.lang, "menu.network.balance.addConfirm", host, portRaw, weightRaw, upstream)
+		message += "\n" + i18n.T(cfg.lang, "menu.network.balance.impact")
+		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
+			menuRenderCancelled(opts, cfg)
+			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			return
+		}
+		args = append(args, "--host", host, "--port", portRaw, "--weight", weightRaw)
+	}
+	args = menuNetworkContainerArgs(args)
+	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, args)
+}
+
+func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	// Keep the existing typed status JSON/table as the authoritative report;
+	// this mode exists so route integrators can expose a distinct menu action.
+	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, nil)
+}
+
+func menuNetworkBlockApply(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	off := selected.mode == "xray-block-remove"
+	key := "menu.network.block.applyConfirm"
+	if off {
+		key = "menu.network.block.removeConfirm"
+	}
+	if !menuConfirmText(ctx, scanner, opts, cfg, i18n.T(cfg.lang, key)) {
+		menuRenderCancelled(opts, cfg)
+		menuPauseAfterOutput(ctx, scanner, opts, cfg)
+		return
+	}
+	args := menuNetworkContainerArgs(nil)
+	cmd := selected.cmd
+	confirmation := ""
+	if off {
+		// There is no `xray block remove` command. Removing all owned routing
+		// rules is `xray block off`; list/custom/country item removal is a
+		// separate object-level task and is intentionally not mapped here.
+		// Do not add --yes on this route. The menu confirmation above is the
+		// operator's authorization; supply it only to the core's own one-question
+		// reader through a private bounded reader, not the menu scanner.
+		cmd = "xray block off"
+		confirmation = "y\n"
+	} else {
+		// apply's existing CLI gate accepts the explicit confirmation token.
+		args = append(args, "--yes")
+	}
+	selected.cmd = cmd
+	menuNetworkDispatchAndPauseInput(ctx, scanner, opts, cfg, selected, args, confirmation)
+}
+
+func menuNetworkUpstream(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+	prompt := i18n.T(cfg.lang, "menu.upstream.prompt")
+	fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n3  %s\n4  %s\n0  %s\n",
+		prompt,
+		i18n.T(cfg.lang, "menu.upstream.reality"),
+		i18n.T(cfg.lang, "menu.upstream.ws"),
+		i18n.T(cfg.lang, "menu.upstream.grpc"),
+		i18n.T(cfg.lang, "menu.upstream.xhttp"),
+		i18n.T(cfg.lang, "menu.cancel"))
+	return menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{
+		"1": deploy.BalanceUpstreamReality,
+		"2": deploy.BalanceUpstreamWS,
+		"3": deploy.BalanceUpstreamGRPC,
+		"4": deploy.BalanceUpstreamXHTTP,
+	})
+}
+
+func menuNetworkFamily(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) (string, bool) {
+	prompt := i18n.T(cfg.lang, "menu.network.firewall.familyPrompt")
+	fmt.Fprintf(opts.Out, "%s\n1  %s\n2  %s\n3  %s\n0  %s\n",
+		prompt,
+		i18n.T(cfg.lang, "menu.network.firewall.familyAuto"),
+		i18n.T(cfg.lang, "menu.network.firewall.familyIPv4"),
+		i18n.T(cfg.lang, "menu.network.firewall.familyDual"),
+		i18n.T(cfg.lang, "menu.cancel"))
+	family, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, map[string]string{
+		"": "auto", "1": "auto", "2": "ipv4", "3": "dual",
+	})
+	if ok {
+		return family, true
+	}
+	if ctx.Err() == nil {
+		menuRenderCancelled(opts, cfg)
+	}
+	return "", false
+}
+
+func menuNetworkBackendChoice(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, backends []deploy.BalanceBackend) (string, int, bool) {
+	prompt := i18n.T(cfg.lang, "menu.network.balance.backendPrompt")
+	fmt.Fprintf(opts.Out, "%s\n", prompt)
+	for i, backend := range backends {
+		fmt.Fprintf(opts.Out, "%d  %s\n", i+1, net.JoinHostPort(backend.Host, strconv.Itoa(backend.Port)))
+	}
+	fmt.Fprintf(opts.Out, "0  %s\n", i18n.T(cfg.lang, "menu.cancel"))
+	choices := map[string]string{}
+	for i := range backends {
+		choices[strconv.Itoa(i+1)] = strconv.Itoa(i)
+	}
+	raw, ok := menuReadMappedOption(ctx, scanner, opts, cfg, prompt, choices)
+	if !ok {
+		return "", 0, false
+	}
+	index, _ := strconv.Atoi(raw)
+	backend := backends[index]
+	return backend.Host, backend.Port, true
+}
+
+// menuNetworkInput uses a simple default-preserving prompt for optional values
+// and explicit required values. It never accepts internal paths unless the
+// operator chooses to supply an optional certificate pair.
+func menuNetworkInput(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, key, defaultValue string, required bool, validate func(string) string) (string, bool) {
+	for {
+		value, ok := readDefault(ctx, scanner, opts, cfg, key, defaultValue)
+		if !ok || ctx.Err() != nil {
+			return "", false
+		}
+		value = strings.TrimSpace(value)
+		if required && value == "" {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.network.invalidRequired"))
+			continue
+		}
+		if validate != nil {
+			if message := validate(value); message != "" {
+				fmt.Fprintln(opts.Err, message)
+				continue
+			}
+		}
+		return value, true
+	}
+}
+
+func menuNetworkPortList(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, key, current string) (string, bool) {
+	for {
+		raw, ok := menuNetworkInput(ctx, scanner, opts, cfg, selected, key, current, false, nil)
+		if !ok {
+			return "", false
+		}
+		if _, err := netcfg.ParsePortList(raw); err != nil {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.network.firewall.portsInvalid", err.Error()))
+			continue
+		}
+		return raw, true
+	}
+}
+
+func menuNetworkValidatePort(cfg config) func(string) string {
+	return func(value string) string {
+		port, err := strconv.Atoi(value)
+		if err != nil || port < 1 || port > 65535 {
+			return i18n.T(cfg.lang, "menu.network.balance.portInvalid")
+		}
+		return ""
+	}
+}
+
+func menuNetworkValidateWeight(cfg config) func(string) string {
+	return func(value string) string {
+		if value == "" {
+			return ""
+		}
+		weight, err := strconv.Atoi(value)
+		if err != nil || weight < 1 || weight > 100 {
+			return i18n.T(cfg.lang, "menu.network.balance.weightInvalid")
+		}
+		return ""
+	}
+}
+
+func menuNetworkValidateIPList(cfg config) func(string) string {
+	return func(value string) string {
+		if value == "" {
+			return ""
+		}
+		for _, raw := range strings.Split(value, ",") {
+			if net.ParseIP(strings.TrimSpace(raw)) == nil {
+				return i18n.T(cfg.lang, "menu.network.guard.decoyIPsInvalid")
+			}
+		}
+		return ""
+	}
+}
+
+func displayNetworkPorts(ports []int) string {
+	if len(ports) == 0 {
+		return "-"
+	}
+	return joinPorts(ports)
+}
+
+func displayNetworkPortText(raw string) string {
+	if strings.TrimSpace(raw) == "" {
+		return "-"
+	}
+	return raw
+}
+
+func menuNetworkContainerArgs(args []string) []string {
+	if menuNetworkInContainer() {
+		return append(args, "--container")
+	}
+	return args
+}
+
+func menuNetworkCommand(selected menuChoice) (string, []string) {
+	cmd, rest, _ := strings.Cut(selected.cmd, " ")
+	if rest == "" {
+		return cmd, nil
+	}
+	return cmd, strings.Split(rest, " ")
+}
+
+func menuNetworkDispatchAndPause(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, args []string) {
+	menuNetworkDispatchAndPauseInput(ctx, scanner, opts, cfg, selected, args, "")
+}
+
+type menuNetworkExecution struct {
+	code       int
+	report     map[string]any
+	diagnostic string
+}
+
+func menuNetworkDispatchAndPauseInput(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, args []string, stdin string) {
+	execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, args, stdin)
+	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
+}
+
+func menuNetworkDispatchCapture(ctx context.Context, opts Options, cfg config, selected menuChoice, args []string, stdin string) menuNetworkExecution {
+	cmd, rest := menuNetworkCommand(selected)
+	rest = append(rest, args...)
+	runCfg := cfg
+	runCfg.json = true
+	var stdout, stderr bytes.Buffer
+	runOpts := opts
+	runOpts.Out, runOpts.Err = &stdout, &stderr
+	if stdin != "" {
+		runOpts.In = strings.NewReader(stdin)
+		// Preserve opts.TTY: a non-interactive caller must not gain a bypass
+		// merely because this menu adapter already read a confirmation.
+	}
+	code := menuNetworkDispatchCommand(ctx, runOpts, runCfg, cmd, rest)
+	report := map[string]any{}
+	rawJSON := bytes.TrimSpace(stdout.Bytes())
+	// blockOff prints its own confirmation prompt before the JSON report.
+	if start := bytes.IndexByte(rawJSON, '{'); start > 0 {
+		rawJSON = rawJSON[start:]
+	}
+	if len(rawJSON) > 0 {
+		if err := json.Unmarshal(rawJSON, &report); err != nil {
+			report = map[string]any{"raw": string(rawJSON)}
+		}
+	}
+	message := menuFirstLine(stderr.String())
+	if code == 0 && message != "" {
+		// Successful cores generally leave stderr empty. Keep any warning as
+		// detail rather than discarding it with the captured stream.
+		report["warning"] = message
+	}
+	return menuNetworkExecution{code: code, report: report, diagnostic: message}
+}
+
+func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, code int, report map[string]any, diagnostic string) {
+	rows := make([]menuRow, 0, 6)
+	if code == 0 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.success"), Tone: menuToneSuccess, Card: true, Wrap: true})
+	} else {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.failed", code), Tone: menuToneError, Card: true, Wrap: true})
+		if diagnostic != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", diagnostic), Tone: menuToneWarning, Card: true, Wrap: true})
+		}
+	}
+	rows = append(rows, menuNetworkResultRows(cfg, selected.mode, report)...)
+	if warnings := menuNetworkStringSlice(report["warnings"]); len(warnings) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", strings.Join(warnings, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if warning := menuNetworkString(report, "warning"); warning != "" {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", warning), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if raw := menuNetworkString(report, "raw"); raw != "" {
+		if first := menuFirstLine(raw); first != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", first), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+	}
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	renderTerminalMenuPage(opts.Out, caps, menuPage{
+		Title:          i18n.T(cfg.lang, "menu.network.result.title"),
+		Summary:        rows,
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
+	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+}
+
+func menuNetworkResultRows(cfg config, mode string, report map[string]any) []menuRow {
+	row := func(key string, args ...any) menuRow {
+		return menuRow{Text: i18n.T(cfg.lang, key, args...), Tone: menuToneMuted, Card: true, Wrap: true}
+	}
+	switch mode {
+	case "confirm-net":
+		oldPorts := menuNetworkPortFact(report["old"])
+		newPorts := menuNetworkPortFact(report["new"])
+		if oldPorts != "" || newPorts != "" {
+			families := strings.Join(menuNetworkStringSlice(report["newFamilies"]), ",")
+			return []menuRow{row("menu.network.firewall.resultPorts", oldPorts, newPorts, displayNetworkFact(families))}
+		}
+	case "guard-policy":
+		if policy := menuNetworkString(report, "policy"); policy != "" {
+			policyLabel := i18n.T(cfg.lang, "menu.policy."+policy)
+			domain := menuNetworkString(report, "decoyDomain")
+			return []menuRow{row("menu.network.guard.resultPolicy", policyLabel, displayNetworkFact(domain))}
+		}
+	case "confirm-system", "fail2ban-uninstall", "fail2ban-status":
+		if installed, ok := report["installed"].(bool); ok {
+			return []menuRow{row("menu.network.fail2ban.resultStatus", installed, len(menuNetworkSlice(report["jails"])))}
+		}
+		if removed := menuNetworkSlice(report["removed"]); removed != nil {
+			return []menuRow{row("menu.network.fail2ban.resultRemoved", len(removed), report["serviceRestarted"] == true)}
+		}
+	case "balance-add", "balance-remove":
+		if upstream := menuNetworkString(report, "upstream"); upstream != "" {
+			return []menuRow{row("menu.network.balance.result", upstream, len(menuNetworkSlice(report["backends"])), report["changed"] == true)}
+		}
+	case "xray-block-status", "xray-block-apply", "xray-block-remove":
+		if owned, ok := report["ownedRuleCount"].(float64); ok {
+			return []menuRow{row("menu.network.block.result", report["configured"] == true, report["applied"] == true, int(owned))}
+		}
+	}
+	return nil
+}
+
+func menuNetworkPortFact(value any) string {
+	ports, ok := value.(map[string]any)
+	if !ok {
+		return ""
+	}
+	return fmt.Sprintf("tcp=%s udp=%s",
+		displayNetworkFact(menuNetworkNumberList(ports["tcp"])),
+		displayNetworkFact(menuNetworkNumberList(ports["udp"])))
+}
+
+func menuNetworkNumberList(value any) string {
+	items := menuNetworkSlice(value)
+	parts := make([]string, 0, len(items))
+	for _, item := range items {
+		if number, ok := item.(float64); ok {
+			parts = append(parts, strconv.Itoa(int(number)))
+		}
+	}
+	return strings.Join(parts, ",")
+}
+
+func menuNetworkStringSlice(value any) []string {
+	items := menuNetworkSlice(value)
+	out := make([]string, 0, len(items))
+	for _, item := range items {
+		if text, ok := item.(string); ok {
+			out = append(out, text)
+		}
+	}
+	return out
+}
+
+func menuNetworkSlice(value any) []any {
+	items, _ := value.([]any)
+	return items
+}
+
+func menuNetworkString(report map[string]any, key string) string {
+	value, _ := report[key].(string)
+	return value
+}
+
+func displayNetworkFact(value string) string {
+	if strings.TrimSpace(value) == "" {
+		return "-"
+	}
+	return value
+}
+
+func menuNetworkTaskError(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, err error, report any) {
+	_ = report
+	diagnostic := i18n.T(cfg.lang, "menu.network.preconditionFailed", menuFirstLine(err.Error()))
+	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, 1, nil, diagnostic)
+}
+
+func menuNetworkPauseCancelled(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	if ctx.Err() != nil {
+		return
+	}
+	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+}

@@ -28,6 +28,9 @@ import (
 )
 
 type menuChoice struct {
+	// ID is an optional stable route identity for IA references and legacy
+	// numeric shortcuts. When empty, mode+cmd uniquely identify the action.
+	ID     string
 	key    string
 	cmd    string
 	args   []string
@@ -49,41 +52,49 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.removeUser", cmd: "xray user remove", mode: "remove-user"},
 	},
 	"3": {
-		{key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
+		{ID: "guard-status", key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
 		{key: "menu.action.guardPolicy", cmd: "xray guard set", mode: "guard-policy"},
-		{key: "menu.action.firewall", cmd: "net firewall status"},
-		{key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
-		{key: "menu.action.firewallRevert", cmd: "net firewall revert", mode: "confirm-net"},
-		{key: "menu.action.tcp", cmd: "tcp status"},
-		{key: "menu.action.tcpPlan", cmd: "tcp plan"},
-		{key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"},
-		{key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"},
-		{key: "menu.action.fail2ban", cmd: "fail2ban status"},
+		{ID: "net-firewall-status", key: "menu.action.firewall", cmd: "net firewall status"},
+		{ID: "firewall-apply", key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
+		{ID: "firewall-revert", key: "menu.action.firewallRevert", cmd: "net firewall revert", mode: "confirm-net"},
+		{ID: "tcp-status", key: "menu.action.tcp", cmd: "tcp status"},
+		{ID: "tcp-plan", key: "menu.action.tcpPlan", cmd: "tcp plan"},
+		{ID: "tcp-apply", key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"},
+		{ID: "tcp-rollback", key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"},
+		{ID: "fail2ban-status", key: "menu.action.fail2ban", cmd: "fail2ban status"},
 		{key: "menu.action.fail2banInstall", cmd: "fail2ban install", mode: "confirm-system"},
 		{key: "menu.action.balance", cmd: "xray balance list", mode: "balance"},
+		{key: "menu.action.blockStatus", cmd: "xray block status", mode: "xray-block-status"},
+		{key: "menu.action.blockApply", cmd: "xray block apply", mode: "xray-block-apply"},
+		{key: "menu.action.blockOff", cmd: "xray block off", mode: "xray-block-remove"},
+		{key: "menu.action.balanceAdd", cmd: "xray balance add", mode: "balance-add"},
+		{key: "menu.action.balanceRemove", cmd: "xray balance remove", mode: "balance-remove"},
+		{key: "menu.action.relayEdit", cmd: "xray config edit", mode: "relay-edit"},
 	},
 	"4": {
 		{key: "menu.action.certs", cmd: "xray cert status", mode: "cert-status"},
 		{key: "menu.action.certRenewCheck", cmd: "xray cert renew", mode: "cert-renew-check"},
 		{key: "menu.action.certIssue", cmd: "xray cert issue", mode: "cert-issue"},
-		{key: "menu.action.schedule", cmd: "schedule status"},
+		{key: "menu.action.schedule", cmd: "schedule status", mode: "schedule-status"},
 		{key: "menu.action.certCleanup", cmd: "xray cert clear", mode: "cert-cleanup"},
 		{key: "menu.action.certRenewNow", cmd: "schedule run --jobs cert-renew", mode: "cert-renew-now"},
+		{key: "menu.action.scheduleInstall", cmd: "schedule install", mode: "cert-schedule-install"},
+		{key: "menu.action.scheduleRemove", cmd: "schedule remove", mode: "cert-schedule-remove"},
 	},
 	"5": {
-		{key: "menu.action.status", cmd: "status"},
-		{key: "menu.action.ops", cmd: "ops summary"},
-		{key: "menu.action.doctor", cmd: "doctor"},
-		{key: "menu.action.stats", cmd: "stats"},
+		{ID: "status", key: "menu.action.status", cmd: "status"},
+		{ID: "ops", key: "menu.action.ops", cmd: "ops summary"},
+		{ID: "doctor", key: "menu.action.doctor", cmd: "doctor"},
+		{ID: "stats", key: "menu.action.stats", cmd: "stats"},
 		{key: "menu.action.logs", cmd: "xray logs show", mode: "logs"},
 		{key: "menu.action.logsFollow", cmd: "xray logs show", mode: "logs-follow"},
-		{key: "menu.action.services", cmd: "service status"},
-		{key: "menu.action.serviceStart", cmd: "service start", mode: "service-start"},
-		{key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
-		{key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
-		{key: "menu.action.rill", cmd: "rill status"},
+		{ID: "service-status", key: "menu.action.services", cmd: "service status"},
+		{ID: "service-start", key: "menu.action.serviceStart", cmd: "service start", mode: "service-start"},
+		{ID: "service-stop", key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
+		{ID: "service-restart", key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
+		{ID: "rill", key: "menu.action.rill", cmd: "rill status"},
 		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3", mode: "traffic-sample"},
-		{key: "menu.action.speedtest", cmd: "speedtest", mode: "speedtest"},
+		{ID: "speedtest", key: "menu.action.speedtest", cmd: "speedtest", mode: "speedtest"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
@@ -103,11 +114,14 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.componentNginx", cmd: "update nginx", mode: "component-nginx"},
 		{key: "menu.action.geodataUpdate", cmd: "schedule run --jobs geodata-refresh", mode: "geodata-update"},
 		{key: "menu.action.geodataScheduleStatus", cmd: "schedule status", mode: "geodata-status"},
+		{key: "menu.action.geodataScheduleInstall", cmd: "schedule install", mode: "geodata-schedule-install"},
+		{key: "menu.action.geodataScheduleRemove", cmd: "schedule remove", mode: "geodata-schedule-remove"},
 	},
 	"6-backups": {
 		{key: "menu.action.backupCreate", cmd: "backup create", mode: "backup-create"},
 		{key: "menu.action.backupVerify", cmd: "backup verify", mode: "backup-verify"},
 		{key: "menu.action.backupRestore", cmd: "backup restore", mode: "backup-restore"},
+		{key: "menu.action.backupRecover", cmd: "backup recover", mode: "backup-recover"},
 	},
 	"6-migration": {
 		{key: "menu.action.migrationLadder", mode: "migration"},
@@ -198,8 +212,12 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		case "l":
-			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
-			continue
+			// A group page may reserve L for "all tasks". Other pages keep the
+			// global language shortcut.
+			if _, handled := menuIAHandleChoice(page, choice); !handled {
+				cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
+				continue
+			}
 		}
 		if page == "" {
 			if data.Legacy.State == menuDataKnown {
@@ -266,6 +284,13 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
 			continue
 		}
+		if target, ok := menuIAHandleChoice(page, choice); ok {
+			// Group letters such as B for Balancing are contextual shortcuts on
+			// the group page. 0 remains the stable Back key; on task pages with no
+			// matching group letter, b/back retains its historical behaviour.
+			page = target
+			continue
+		}
 		if choice == "b" || choice == "back" {
 			page = menuPageParents[page]
 			continue
@@ -277,6 +302,9 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		selected := choices[index-1]
+		if legacy, ok := menuIALegacyChoice(page, choice); ok {
+			selected = legacy
+		}
 		if selected.mode == "submenu" {
 			page = selected.target
 			continue
@@ -322,6 +350,16 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			} else {
 				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			}
+			continue
+		}
+		if selected.mode == "relay-edit" {
+			menuRelayEditTask(ctx, scanner, opts, displayCfg, data)
+			continue
+		}
+		if runMenuMaintenanceTask(ctx, scanner, opts, displayCfg, selected, data) {
+			continue
+		}
+		if runMenuNetworkTask(ctx, scanner, opts, displayCfg, selected, data) {
 			continue
 		}
 		if selected.mode == "backup-restore" {
@@ -406,6 +444,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "component-channel-configure" {
 			menuConfigureComponentChannel(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "schedule-status" || selected.mode == "geodata-status" {
+			menuScheduleStatusPage(ctx, scanner, opts, displayCfg, selected.mode == "geodata-status")
 			continue
 		}
 		if selected.mode == "geodata-update" {
@@ -765,9 +807,13 @@ type menuUpdateApplyReport struct {
 }
 
 type menuScheduleStatusReport struct {
-	SchemaVersion int      `json:"schemaVersion"`
-	Installed     bool     `json:"installed"`
-	Jobs          []string `json:"jobs"`
+	SchemaVersion            int      `json:"schemaVersion"`
+	Installed                bool     `json:"installed"`
+	IntervalSeconds          int      `json:"intervalSeconds"`
+	Jobs                     []string `json:"jobs"`
+	DegradedJobs             []string `json:"degradedJobs"`
+	Timer                    string   `json:"timer"`
+	ReleaseChannelConfigured bool     `json:"releaseChannelConfigured"`
 }
 
 func menuGeodataStatus(ctx context.Context, opts Options, cfg config) {
@@ -1414,9 +1460,10 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 		if data.XrayService.State != menuDataNotApplicable {
 			serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.xray", data.XrayService))
 		}
-		if data.NginxService.State != menuDataNotApplicable {
-			serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.nginx", data.NginxService))
-		}
+		// Nginx may be unmanaged in a direct Reality node, but "not shown" was
+		// ambiguous between stopped, unknown and not applicable. Always render
+		// its actual state; the value itself carries N/A or unknown.
+		serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.nginx", data.NginxService))
 		if len(serviceRows) == 2 && serviceRows[0].Tone == menuToneHealthy && serviceRows[1].Tone == menuToneHealthy {
 			serviceRows = menuSummaryPair(serviceRows[0], serviceRows[1], caps.Columns)
 			for i := range serviceRows {
@@ -1584,11 +1631,14 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 // title remains within the terminal while status and navigation stay visible.
 func menuHomeTitle(lang string, columns int, titleKey string, relay bool) string {
 	if columns <= 48 {
-		compact := "Idleleo "
+		compact := "Idleleo / Xray  " + Version
 		if relay {
-			compact += "relay "
+			compact = "Idleleo / " + i18n.T(lang, "menu.home.title.relay") + "  " + Version
 		}
-		compact += Version
+		if displayColumns(compact) <= columns {
+			return compact
+		}
+		compact = "Idleleo  " + Version
 		if displayColumns(compact) <= columns {
 			return compact
 		}
@@ -1881,6 +1931,9 @@ func renderCategoryData(opts Options, cfg config, id string, data menuDailyData)
 		renderMaintenanceCategory(opts, cfg)
 		return
 	}
+	if renderMenuIACategory(opts, cfg, id, data) {
+		return
+	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1) // Leave one visible row for the live prompt.
 	rows := make([]menuRow, 0, len(menuActions[id]))
@@ -1955,17 +2008,25 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
-	case "submenu", "language", "speedtest", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "cert-status", "cert-cleanup", "migration":
+	case "submenu", "language", "speedtest", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
 		return menuDataKnown
 	case "config-edit":
 		// A transport/domain edit only makes sense where a local managed Xray
 		// config exists; a relay manages forwarding instead.
 		return menuLocalXrayConfigState(data)
-	case "cert-renew-now", "component-channel-configure", "component-xray", "component-nginx", "geodata-update":
+	case "relay-edit":
+		if menuRoleIsRelay(data) {
+			return menuDataKnown
+		}
+		return menuDataNotApplicable
+	case "cert-renew-now", "component-channel-configure", "component-xray", "component-nginx", "geodata-update",
+		"schedule-install", "schedule-remove", "geodata-schedule-install", "geodata-schedule-remove",
+		"cert-schedule-install", "cert-schedule-remove", "backup-recover":
 		return menuInstalledManagerState(data)
 	case "logs-follow":
 		return menuInstalledManagerState(data)
-	case "local-xray-config", "balance", "traffic-sample":
+	case "local-xray-config", "balance", "balance-add", "balance-remove", "traffic-sample",
+		"xray-block-status", "xray-block-apply", "xray-block-remove":
 		return menuLocalXrayConfigState(data)
 	case "users", "add-user", "remove-user":
 		if data.Tasks == nil {
@@ -2146,9 +2207,15 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		caps := detectMenuTerminalCaps(opts.In, opts.Out)
 		caps.Rows = max(1, caps.Rows-1)
 		users, known := menuInboundUsers(data, inboundIndex)
+		if known && selected < 0 && len(users) == 1 {
+			// A sole object is unambiguous. Multi-user nodes keep an explicit
+			// selection so S/C/U/R can never target an implicit first account.
+			selected = 0
+		}
 		actions := []menuRow{
 			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
 			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: menuToneAction},
 			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
 			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
 		}
@@ -2185,7 +2252,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if len(rows) == 0 {
 				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 			}
-			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
+			page.Sections = append(page.Sections, menuSection{Rows: rows})
 			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: actions})
 		}
 		renderTerminalMenuPage(opts.Out, caps, page)
@@ -2230,7 +2297,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
 			selected = -1
 			continue
-		case "s":
+		case "s", "c":
 			if !known {
 				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 				continue
@@ -2239,7 +2306,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
 				continue
 			}
-			menuUsersShare(ctx, scanner, opts, cfg, users[selected].DisplayName, inboundIndex)
+			menuUsersShare(ctx, scanner, opts, cfg, users[selected].DisplayName, inboundIndex, choice == "c")
 			continue
 		case "r":
 			if !known {
@@ -2292,7 +2359,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 
 // menuUsersShare renders one user's connection details only after an explicit
 // request; credentials are never listed by default.
-func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user string, inboundIndex int) {
+func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user string, inboundIndex int, qr bool) {
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2308,6 +2375,9 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		return
 	}
 	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user, "--host", hostValue}
+	if qr {
+		args = append(args, "--qr")
+	}
 	fmt.Fprintln(opts.Out)
 	dispatchMenuCommand(ctx, opts, cfg, "xray", args)
 	fmt.Fprintln(opts.Out)
@@ -2372,6 +2442,7 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
 			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
 			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: menuToneAction},
 			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
 			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
 		}})
@@ -2990,7 +3061,8 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 }
 
 func readDefault(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, prompt, defaultValue string) (string, bool) {
-	writeWrapped(opts.Out, fmt.Sprintf("%s [%s]:", i18n.T(cfg.lang, prompt), defaultValue), terminalColumns(opts))
+	writeWrapped(opts.Out, fmt.Sprintf("%s [%s]", i18n.T(cfg.lang, prompt), defaultValue), terminalColumns(opts))
+	fmt.Fprintf(opts.Out, "  ·  0  %s\n", i18n.T(cfg.lang, "menu.cancel"))
 	fmt.Fprintf(opts.Out, "%s ", menuPromptCursor(opts))
 	line, ok := menuReadLine(ctx, scanner, opts, detectMenuTerminalCaps(opts.In, opts.Out))
 	if !ok {

@@ -1,0 +1,24 @@
+Menu › Certificates › Automatic renewal
+
+──────────────────────────────────────────────
+1  View renewal schedule
+2  Enable managed scheduler
+3  Disable managed scheduler
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

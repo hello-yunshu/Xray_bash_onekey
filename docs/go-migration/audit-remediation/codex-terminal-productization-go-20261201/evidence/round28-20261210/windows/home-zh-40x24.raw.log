@@ -1,0 +1,52 @@
+Warning: Permanently added '<private-ip>' (ED25519) to the list of known hosts.
+[?9001h[?1004h[?25l[2J[m[H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[H]0;C:\WINDOWS\system32\conhost.exe[?25hWarning: Permanently added '<private-ip>' (ED25519) to the list of known hosts.
+24 40
+[2J[?25l[36m[1m[HIdleleo 0.2.0-phase04[m[K
+[K[97m[48;5;238m
+  [92m● [97mXray：运行中[12X[m[12C[K[97m[48;5;238m
+  协议：Reality + raw       [m[K[97m[48;5;238m
+  对外入口端口：8443        [m[K[97m[48;5;238m
+  用户数：2 · 证书：不适用  [m[K
+[K[2m
+────────────────────────────[22m[K[36m
+1  [m节点与分享[K[36m
+2  [m用户管理[K[36m
+3  [m网络与安全[K[36m
+4  [m证书管理[K[36m
+5  [m运行与诊断[K[36m
+6  [m维护与更新[K[36m
+7  [m系统设置[K
+[K[37m[48;5;235m
+  0  退出   ·   ?  帮助  [m[K[37m[48;5;235m
+  L  切换语言  [m[K[97m[48;5;236m[1m
+  选择操作 › [m[K
+[K
+[K
+[K
+[K
+[K[19;14H[?25h0
+Connection to <private-ip> closed.
+[?9001l[?1004lConnection to <private-ip> closed.

@@ -3,8 +3,8 @@ name: Go CLI catalog
 on:
   pull_request:
     paths:
-      - 'internal/i18n/**'
-      - 'internal/cli/**'
+      - 'internal/**'
+      - 'cmd/**'
       - 'i18n/tools/translate_go.py'
       - 'i18n/tools/go_fmt_validate.go'
       - 'i18n/tools/translation_backend.py'

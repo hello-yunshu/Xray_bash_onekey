@@ -1,0 +1,24 @@
+Restore from backup…
+
+  Backup archive path (enter 0 to cancel)
+  Choose a numbered backup archive. Newest archives are listed first.
+  No .tar.gz backup archives were found in the managed backup directory. Use A
+  to enter a path.
+  A Enter archive path…
+
+  0  Cancel
+
+  Select an archive number, N/P for pages, A for path, or 0 to cancel:
+  Select an archive number, N/P for pages, A for path, or 0 to cancel: ›
+
+
+
+
+
+
+
+
+
+
+
+

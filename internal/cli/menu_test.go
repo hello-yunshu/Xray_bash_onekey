@@ -160,8 +160,8 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	// page plus the read-only repair preview and legacy audit.
 	wantRoutes := map[string]map[string]string{
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
-		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status"},
-		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore"},
+		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
+		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
 		"6-migration":  {"repair --dry-run": "", "bridge audit": "", "": "migration"},
 	}
 	for page, want := range wantRoutes {
@@ -1907,7 +1907,7 @@ func TestMenuHomeTitleKeepsVersionInlineWithinCommonWidths(t *testing.T) {
 		t.Fatalf("wide home title does not retain localized title and version: %q", wide)
 	}
 	compactRelay := menuHomeTitle("en", 40, "menu.home.title.relay", true)
-	if displayColumns(compactRelay) > 40 || !strings.Contains(compactRelay, "relay") || !strings.Contains(compactRelay, Version) {
+	if displayColumns(compactRelay) > 40 || !strings.Contains(strings.ToLower(compactRelay), "relay") || !strings.Contains(compactRelay, Version) {
 		t.Fatalf("compact relay title lost role or version: %q", compactRelay)
 	}
 }

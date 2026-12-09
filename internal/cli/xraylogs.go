@@ -37,7 +37,7 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 	case "clean":
 		if !hasFlag(rest, "--yes") {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: i18n.T(cfg.lang, "cli.logs.cleanConfirm"),
+				Msg: i18n.T(cfg.lang, "cli.logs.cleanConfirm"), Localized: true,
 			})
 		}
 		report, err := deploy.CleanLogs(ctx, spec)

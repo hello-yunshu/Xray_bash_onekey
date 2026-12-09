@@ -1,0 +1,12 @@
+{
+  "round": 28,
+  "date": "2026-12-10",
+  "baselineHead": "c9ac2c2324b8b597eaae57f11e0fcdf95f534195",
+  "candidateBinary": "idleleo-round28-final",
+  "sha256": "bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606",
+  "recoveryBinary": "idleleo-recover-round28-final",
+  "recoverySha256": "caeacadee29ecbc8deebe3199784f92bf2057cd2f08a4114a81d41d173472bee",
+  "toolchain": "go1.27.4 linux/amd64, golang:1.27.4-bookworm",
+  "buildVcs": "GOFLAGS=-buildvcs=false",
+  "note": "Rebuilt after all product-source fixes; identical SHA confirms the earlier final-gates build already included them. The subsequent workflow path-filter edit does not affect the Go binary. Final pushed-HEAD CI must still be read separately."
+}

@@ -1,0 +1,13 @@
+PASS cancel leaves config unchanged
+PASS cancelled user absent
+PASS confirmed add persists user
+PASS xray active after add
+grep: /r28evid/pty/user-qr-120x40.pty.log: No such file or directory
+grep: /r28evid/pty/user-qr-120x40.render.txt: No such file or directory
+FAIL qr action reached share output
+PASS menu backup created archive
+grep: /r28evid/pty/backup-list-80x24.render.txt: No such file or directory
+FAIL backup verify selected newest and ran
+PASS firewall cancel leaves config and managed state untouched
+PASS scheduler still not installed after cancel
+BUSINESS_PASS=7 BUSINESS_FAIL=2

@@ -1,0 +1,24 @@
+Menu › Certificates › Automatic renewal
+
+──────────────────────────────────────────────
+1  View renewal schedule
+2  Enable managed scheduler
+3  Disable managed scheduler
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 1
+
+installed=false interval=3600s timer=not-installed releaseChannel=false
+jobs=auto-update,cert-renew,geodata-refresh,stats-collect
+degraded=auto-update: updates the Go binary through the Go release channel only
+when one is configured; legacy Xray/Nginx auto-update cron is retained until a G
+o equivalent exists (explicit degradation)
+
+
+0  Back
+  Choose an action ›
+
+
+
+
+

@@ -38,8 +38,7 @@ func xrayConfig(ctx context.Context, opts Options, cfg config, args []string) in
 func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string) int {
 	if hasFlag(args, "--rewrite-config") {
 		return fail(opts, cfg, &change.UsageError{
-			Msg: i18n.T(cfg.lang, "cli.xray.edit.rewriteInstead"),
-		})
+			Msg: i18n.T(cfg.lang, "cli.xray.edit.rewriteInstead"), Localized: true})
 	}
 	if flagValue(args, "--relay-target") != "" || flagValue(args, "--relay-listen-port") != "" {
 		return xrayConfigEditRelay(ctx, opts, cfg, args)
@@ -102,16 +101,14 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		}
 		if phrase != rotateConfirmPhrase {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.rotateRequired"), rotateConfirmPhrase),
-			})
+				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.rotateRequired"), rotateConfirmPhrase), Localized: true})
 		}
 		spec.RotationConfirmed = true
 	}
 	if !dryRun && !req.RotatePrivateKey && preview.Disconnect && !hasFlag(args, "--yes") {
 		if !opts.TTY {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.disconnectRequired"), strings.Join(preview.Changed, ", ")),
-			})
+				Msg: fmt.Sprintf(i18n.T(cfg.lang, "cli.xray.edit.disconnectRequired"), strings.Join(preview.Changed, ", ")), Localized: true})
 		}
 		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.disconnectPrompt"), strings.Join(preview.Changed, ", "))
 		if !confirmEditLocalized(opts, cfg.lang) {
@@ -148,13 +145,13 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 	if raw := flagValue(args, "--relay-listen-port"); raw != "" {
 		v, err := strconv.Atoi(raw)
 		if err != nil || v < 1 || v > 65535 {
-			return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayPortRange")})
+			return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayPortRange"), Localized: true})
 		}
 		port = v
 	}
 	target := flagValue(args, "--relay-target")
 	if target == "" && port == 0 {
-		return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayNeedsTargetOrPort")})
+		return fail(opts, cfg, &change.UsageError{Msg: i18n.T(cfg.lang, "cli.xray.edit.relayNeedsTargetOrPort"), Localized: true})
 	}
 	dryRun := hasFlag(args, "--dry-run")
 	spec := deploy.RelayEditSpec{
@@ -180,8 +177,7 @@ func xrayConfigEditRelay(ctx context.Context, opts Options, cfg config, args []s
 	if !dryRun && !hasFlag(args, "--yes") {
 		if !opts.TTY {
 			return fail(opts, cfg, &change.UsageError{
-				Msg: i18n.T(cfg.lang, "cli.xray.edit.relayConfirmRequired"),
-			})
+				Msg: i18n.T(cfg.lang, "cli.xray.edit.relayConfirmRequired"), Localized: true})
 		}
 		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "cli.xray.edit.relayConfirmPrompt"), preview.Target, preview.ListenPort)
 		if !confirmEditLocalized(opts, cfg.lang) {

@@ -46,7 +46,14 @@ type Request struct {
 }
 
 // UsageError is a malformed request (exit 2).
-type UsageError struct{ Msg string }
+type UsageError struct {
+	Msg string
+	// Localized marks messages already passed through i18n.T at the call
+	// site. The CLI boundary must print them verbatim instead of treating the
+	// text as an untranslated core diagnostic. Zero value preserves the
+	// existing English/core-message behaviour.
+	Localized bool
+}
 
 func (e *UsageError) Error() string { return e.Msg }
 

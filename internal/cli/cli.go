@@ -468,7 +468,13 @@ func fail(opts Options, cfg config, err error) int {
 		// so the prose follows their language while the exit code and the
 		// stderr stream stay exactly as before. Messages the parity suite pins
 		// are not mapped and pass through unchanged (see usage_i18n.go).
-		fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, err.Error())+"\n")
+		var usageErr *change.UsageError
+		_ = errors.As(err, &usageErr)
+		if usageErr.Localized {
+			fmt.Fprint(opts.Err, usageErr.Error()+"\n")
+		} else {
+			fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, err.Error())+"\n")
+		}
 		return 2
 	case errors.As(err, new(*change.ConflictError)):
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))

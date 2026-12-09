@@ -9367,6 +9367,2512 @@
       },
       "sourceHash": "b392c2ae0e8fc37e7b23dc5fcd61a9eaddf2127818e17246c4b451ae78a7a35b",
       "reviewStatus": "unreviewed"
+    },
+    "menu.users.action.qr": {
+      "source": "Show QR code for selected user",
+      "context": "用户页：显示所选用户的二维码",
+      "translations": {
+        "en": "Show QR code for selected user",
+        "zh": "显示所选用户的二维码",
+        "fr": "Afficher le code QR de l’utilisateur sélectionné",
+        "fa": "نمایش کد QR کاربر انتخاب‌شده",
+        "ru": "Показать QR-код выбранного пользователя",
+        "ko": "선택한 사용자의 QR 코드 표시"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2d0f4ea0edca2e4c6151dce28407f83a1a27a8db54314dc02f502761362ff80c"
+    },
+    "menu.ia.guard": {
+      "source": "Guard and blocking",
+      "context": "网络分组：Guard 与阻断",
+      "translations": {
+        "en": "Guard and blocking",
+        "zh": "Guard 与阻断",
+        "fr": "Guard et blocage",
+        "fa": "Guard و مسدودسازی",
+        "ru": "Guard и блокировка",
+        "ko": "Guard 및 차단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0b713b8c10dbd49995d50f5a29bb1e235e9000493102fd8d93d5f6c7628e1f53"
+    },
+    "menu.ia.guardSummary": {
+      "source": "Policy, decoy and blocked destinations",
+      "context": "网络分组说明：策略、诱饵与阻断目标",
+      "translations": {
+        "en": "Policy, decoy and blocked destinations",
+        "zh": "安全策略、诱饵与阻断目标",
+        "fr": "Stratégie, leurre et destinations bloquées",
+        "fa": "سیاست، طعمه و مقصدهای مسدودشده",
+        "ru": "Политика, приманка и блокируемые адреса",
+        "ko": "정책, 디코이 및 차단된 대상"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "15d5a1d15c12912d43169211c2089d0ca743e446bee2b9e9dfcb7b9d85246c64"
+    },
+    "menu.ia.firewall": {
+      "source": "Firewall and Fail2ban",
+      "context": "网络分组：防火墙与 Fail2ban",
+      "translations": {
+        "en": "Firewall and Fail2ban",
+        "zh": "防火墙与 Fail2ban",
+        "fr": "Pare-feu et Fail2ban",
+        "fa": "دیوار آتش و Fail2ban",
+        "ru": "Брандмауэр и Fail2ban",
+        "ko": "방화벽 및 Fail2ban"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1d522df53403b78fa0e20799409d2cbcb8480ebffe340b785a6093160c872fae"
+    },
+    "menu.ia.firewallSummary": {
+      "source": "Allowed ports, protection and bans",
+      "context": "网络分组说明：放行端口、防护与封禁",
+      "translations": {
+        "en": "Allowed ports, protection and bans",
+        "zh": "放行端口、防护状态与封禁管理",
+        "fr": "Ports autorisés, protection et bannissements",
+        "fa": "درگاه‌های مجاز، حفاظت و مسدودسازی",
+        "ru": "Разрешённые порты, защита и блокировки",
+        "ko": "허용 포트, 보호 및 차단 관리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "14b7c4406b34315ca05b60d6c7cdb34c429ff5d148d315dad33b04ea28822cf7"
+    },
+    "menu.ia.tcp": {
+      "source": "TCP and BBR",
+      "context": "网络分组：TCP 与 BBR",
+      "translations": {
+        "en": "TCP and BBR",
+        "zh": "TCP 与 BBR",
+        "fr": "TCP et BBR",
+        "fa": "TCP و BBR",
+        "ru": "TCP и BBR",
+        "ko": "TCP 및 BBR"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "394bf922956bb81bb235cdce92b699c648a10acb964bf6755aa972b07c55ca22"
+    },
+    "menu.ia.tcpSummary": {
+      "source": "Inspect, apply or roll back network tuning",
+      "context": "网络分组说明：查看、应用或回滚网络调优",
+      "translations": {
+        "en": "Inspect, apply or roll back network tuning",
+        "zh": "查看、应用或回滚网络调优",
+        "fr": "Inspecter, appliquer ou annuler les réglages réseau",
+        "fa": "بررسی، اعمال یا بازگردانی تنظیمات شبکه",
+        "ru": "Просмотр, применение или откат сетевых настроек",
+        "ko": "네트워크 튜닝 확인, 적용 또는 되돌리기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3b7e7df7a6d13712c20fee1ae3d7e3f86cbc2da93ec0580b9bfd136d96a9c6fd"
+    },
+    "menu.ia.balance": {
+      "source": "Load balancing and relay",
+      "context": "网络分组：负载均衡与中转",
+      "translations": {
+        "en": "Load balancing and relay",
+        "zh": "负载均衡与中转",
+        "fr": "Équilibrage de charge et relais",
+        "fa": "توزیع بار و رله",
+        "ru": "Балансировка нагрузки и ретрансляция",
+        "ko": "로드 밸런싱 및 중계"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1b4ac54182e8556280b54438078863b23618325aa5022f0cf250b3df6e32657d"
+    },
+    "menu.ia.balanceSummary": {
+      "source": "Upstreams, relay targets and backends",
+      "context": "网络分组说明：上游、中转目标与后端",
+      "translations": {
+        "en": "Upstreams, relay targets and backends",
+        "zh": "上游、中转目标与后端管理",
+        "fr": "Amonts, cibles de relais et serveurs dorsaux",
+        "fa": "بالادستی‌ها، هدف رله و بک‌اندها",
+        "ru": "Upstream, цели ретрансляции и бэкенды",
+        "ko": "업스트림, 중계 대상 및 백엔드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "132ff7ec536fb5e9773f73bb7ef6baae7e1ae762b318c5d98c854a96ed8ec46d"
+    },
+    "menu.ia.allTasks": {
+      "source": "All tasks and legacy shortcuts",
+      "context": "分组页：全部任务及旧数字直达",
+      "translations": {
+        "en": "All tasks and legacy shortcuts",
+        "zh": "全部任务与旧版数字入口",
+        "fr": "Toutes les tâches et raccourcis numériques",
+        "fa": "همه کارها و میانبرهای عددی قدیمی",
+        "ru": "Все задачи и старые числовые команды",
+        "ko": "모든 작업 및 이전 숫자 바로가기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9303ecf4157874bdddfa76a8b1a1027b1dc47859da040ea0bf68581932448281"
+    },
+    "menu.ia.guardActions": {
+      "source": "Guard and blocking actions",
+      "context": "网络子页：Guard 与阻断操作",
+      "translations": {
+        "en": "Guard and blocking actions",
+        "zh": "Guard 与阻断操作",
+        "fr": "Actions Guard et blocage",
+        "fa": "کارهای Guard و مسدودسازی",
+        "ru": "Действия Guard и блокировки",
+        "ko": "Guard 및 차단 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9d09779e3dc2160cd500ec569e2bcec35a587aa179b938428c8c73ede838c584"
+    },
+    "menu.ia.firewallActions": {
+      "source": "Firewall and Fail2ban actions",
+      "context": "网络子页：防火墙与 Fail2ban 操作",
+      "translations": {
+        "en": "Firewall and Fail2ban actions",
+        "zh": "防火墙与 Fail2ban 操作",
+        "fr": "Actions pare-feu et Fail2ban",
+        "fa": "کارهای دیوار آتش و Fail2ban",
+        "ru": "Действия брандмауэра и Fail2ban",
+        "ko": "방화벽 및 Fail2ban 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1939792b749fd29d8f8ba8ac2f12418e2fb8dfd1febe1b7db262c520c556b060"
+    },
+    "menu.ia.tcpActions": {
+      "source": "TCP tuning actions",
+      "context": "网络子页：TCP 调优操作",
+      "translations": {
+        "en": "TCP tuning actions",
+        "zh": "TCP 调优操作",
+        "fr": "Actions de réglage TCP",
+        "fa": "کارهای تنظیم TCP",
+        "ru": "Действия настройки TCP",
+        "ko": "TCP 튜닝 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ea9db2d2493683f842952242bcfb1159e34ce22a894598dc17040c719fee2081"
+    },
+    "menu.ia.balanceActions": {
+      "source": "Balancing and relay actions",
+      "context": "网络子页：均衡与中转操作",
+      "translations": {
+        "en": "Balancing and relay actions",
+        "zh": "均衡与中转操作",
+        "fr": "Actions d’équilibrage et de relais",
+        "fa": "کارهای توزیع بار و رله",
+        "ru": "Действия балансировки и ретрансляции",
+        "ko": "밸런싱 및 중계 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1ab0823d50df3e89627b1b0f18e420b7b61664fcce761d134e274f24ad452201"
+    },
+    "menu.ia.certTasks": {
+      "source": "Certificate tasks",
+      "context": "证书分组：证书任务",
+      "translations": {
+        "en": "Certificate tasks",
+        "zh": "证书任务",
+        "fr": "Tâches de certificat",
+        "fa": "کارهای گواهی",
+        "ru": "Задачи сертификатов",
+        "ko": "인증서 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12d3aacc7d789cfc4978d2cdaf5991b14961902ea4a8390c4dda0e1717c71a80"
+    },
+    "menu.ia.certSummary": {
+      "source": "Status, issue, renew and safe cleanup",
+      "context": "证书分组说明：状态、签发、续期与安全清理",
+      "translations": {
+        "en": "Status, issue, renew and safe cleanup",
+        "zh": "状态、签发、续期与安全清理",
+        "fr": "État, émission, renouvellement et nettoyage sûr",
+        "fa": "وضعیت، صدور، تمدید و پاک‌سازی امن",
+        "ru": "Статус, выпуск, продление и безопасная очистка",
+        "ko": "상태, 발급, 갱신 및 안전한 정리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0f37dc4d63160cd5a3eba742ce4c62c3a3e3f90ebf34a6b5917fd80d166d72ec"
+    },
+    "menu.ia.automation": {
+      "source": "Automatic renewal",
+      "context": "证书分组：自动续期",
+      "translations": {
+        "en": "Automatic renewal",
+        "zh": "自动续期",
+        "fr": "Renouvellement automatique",
+        "fa": "تمدید خودکار",
+        "ru": "Автоматическое продление",
+        "ko": "자동 갱신"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "718d6b080bb8f946609edd376346867ec460d46dd0250a3a4fbef90a9852cbbf"
+    },
+    "menu.ia.automationSummary": {
+      "source": "Schedule status and managed renewal jobs",
+      "context": "证书分组说明：调度状态与托管续期任务",
+      "translations": {
+        "en": "Schedule status and managed renewal jobs",
+        "zh": "调度状态与托管续期任务",
+        "fr": "État de planification et tâches de renouvellement",
+        "fa": "وضعیت زمان‌بندی و کارهای تمدید",
+        "ru": "Состояние расписания и задания продления",
+        "ko": "예약 상태 및 관리형 갱신 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94806b7ec1e89e34d7186267cf3d421339c12394cce45376ed744208129fc210"
+    },
+    "menu.ia.certActions": {
+      "source": "Certificate actions",
+      "context": "证书子页：证书操作",
+      "translations": {
+        "en": "Certificate actions",
+        "zh": "证书操作",
+        "fr": "Actions de certificat",
+        "fa": "کارهای گواهی",
+        "ru": "Действия с сертификатами",
+        "ko": "인증서 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23e4daab824dca78e662be381fce62ed9d87770f1e557d67104c84bbcd394a2f"
+    },
+    "menu.ia.automationActions": {
+      "source": "Automation actions",
+      "context": "证书子页：自动化操作",
+      "translations": {
+        "en": "Automation actions",
+        "zh": "自动化操作",
+        "fr": "Actions d’automatisation",
+        "fa": "کارهای خودکارسازی",
+        "ru": "Действия автоматизации",
+        "ko": "자동화 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1affbb1301d1a911f4590e0b4182235ef52d9aefd0cb7c03e8208c1d6eb261a6"
+    },
+    "menu.ia.services": {
+      "source": "Services",
+      "context": "运行分组：服务",
+      "translations": {
+        "en": "Services",
+        "zh": "服务管理",
+        "fr": "Services",
+        "fa": "سرویس‌ها",
+        "ru": "Службы",
+        "ko": "서비스"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f6b63f6e17ddaff9a175774db4758be2facb9b734d899494a77d06e572ca7fb7"
+    },
+    "menu.ia.servicesSummary": {
+      "source": "Status, start, stop and restart",
+      "context": "运行分组说明：状态、启动、停止与重启",
+      "translations": {
+        "en": "Status, start, stop and restart",
+        "zh": "状态、启动、停止与重启",
+        "fr": "État, démarrage, arrêt et redémarrage",
+        "fa": "وضعیت، شروع، توقف و راه‌اندازی مجدد",
+        "ru": "Статус, запуск, остановка и перезапуск",
+        "ko": "상태, 시작, 중지 및 재시작"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0839e9a112f2994b1c2755a3d9c5dacd59d12d15c4a09133bd1a6946073ec264"
+    },
+    "menu.ia.logsTraffic": {
+      "source": "Logs and traffic",
+      "context": "运行分组：日志与流量",
+      "translations": {
+        "en": "Logs and traffic",
+        "zh": "日志与流量",
+        "fr": "Journaux et trafic",
+        "fa": "گزارش‌ها و ترافیک",
+        "ru": "Журналы и трафик",
+        "ko": "로그 및 트래픽"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "119202774aa2c8f1b5f477e00ac7a7b9e227ab9cd23e81d2a5aafc1f6a08854b"
+    },
+    "menu.ia.logsTrafficSummary": {
+      "source": "Log snapshots, follow and bounded samples",
+      "context": "运行分组说明：日志快照、跟随与有限采样",
+      "translations": {
+        "en": "Log snapshots, follow and bounded samples",
+        "zh": "日志快照、实时跟随与有限采样",
+        "fr": "Instantanés, suivi et échantillons limités",
+        "fa": "نمایش گزارش، دنبال‌کردن و نمونه‌گیری محدود",
+        "ru": "Снимки, слежение и ограниченные замеры",
+        "ko": "로그 스냅샷, 추적 및 제한된 샘플"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ffee66edae76297b9ef1f05d94c7306585d8a104c4498a102c75872ea5561aa0"
+    },
+    "menu.ia.diagnostics": {
+      "source": "Diagnostics and speed",
+      "context": "运行分组：诊断与测速",
+      "translations": {
+        "en": "Diagnostics and speed",
+        "zh": "诊断与测速",
+        "fr": "Diagnostic et vitesse",
+        "fa": "عیب‌یابی و سرعت",
+        "ru": "Диагностика и скорость",
+        "ko": "진단 및 속도"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0c30ec271909f8d11afb71c8ef49172ea21cc160abacb57b73f702a6aa48f8f3"
+    },
+    "menu.ia.diagnosticsSummary": {
+      "source": "Health checks, overview, Rill and speed test",
+      "context": "运行分组说明：健康检查、概览、Rill 与测速",
+      "translations": {
+        "en": "Health checks, overview, Rill and speed test",
+        "zh": "健康检查、运行概览、Rill 与测速",
+        "fr": "Contrôles, aperçu, Rill et test de débit",
+        "fa": "بررسی سلامت، نمای کلی، Rill و تست سرعت",
+        "ru": "Проверки, обзор, Rill и тест скорости",
+        "ko": "상태 검사, 개요, Rill 및 속도 테스트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "58c0f35873f82272ac88454d65f193d89cee20ca015a5b37ddfae7726bdb3bef"
+    },
+    "menu.ia.serviceActions": {
+      "source": "Service actions",
+      "context": "运行子页：服务操作",
+      "translations": {
+        "en": "Service actions",
+        "zh": "服务操作",
+        "fr": "Actions de service",
+        "fa": "کارهای سرویس",
+        "ru": "Действия со службами",
+        "ko": "서비스 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "96047e23a24e9c76aab101c60ff80eb751c0ebe0ef0f5a2ebf1fa8b7ec695805"
+    },
+    "menu.ia.logsTrafficActions": {
+      "source": "Log and traffic actions",
+      "context": "运行子页：日志与流量操作",
+      "translations": {
+        "en": "Log and traffic actions",
+        "zh": "日志与流量操作",
+        "fr": "Actions journaux et trafic",
+        "fa": "کارهای گزارش و ترافیک",
+        "ru": "Действия с журналами и трафиком",
+        "ko": "로그 및 트래픽 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "313411263ec0c9a714415d4c415193b079de32b99e800be1ac27e7baf4f0d151"
+    },
+    "menu.ia.diagnosticsActions": {
+      "source": "Diagnostic actions",
+      "context": "运行子页：诊断操作",
+      "translations": {
+        "en": "Diagnostic actions",
+        "zh": "诊断操作",
+        "fr": "Actions de diagnostic",
+        "fa": "کارهای عیب‌یابی",
+        "ru": "Действия диагностики",
+        "ko": "진단 작업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5714e288bc48d94623738f31604793d833fce890581b2e358dc276f186e445b4"
+    },
+    "menu.action.blockStatus": {
+      "source": "Show blocking status",
+      "context": "网络操作：查看 Xray 阻断状态",
+      "translations": {
+        "en": "Show blocking status",
+        "zh": "查看阻断状态",
+        "fr": "Afficher l’état du blocage",
+        "fa": "نمایش وضعیت مسدودسازی",
+        "ru": "Показать состояние блокировки",
+        "ko": "차단 상태 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f38f7c4ab632aa66d9c9282702ed4e7323359d028a36a399c954e66558492d68"
+    },
+    "menu.action.blockApply": {
+      "source": "Apply blocking rules",
+      "context": "网络操作：应用阻断规则并重载 Xray",
+      "translations": {
+        "en": "Apply blocking rules",
+        "zh": "应用阻断规则",
+        "fr": "Appliquer les règles de blocage",
+        "fa": "اعمال قواعد مسدودسازی",
+        "ru": "Применить правила блокировки",
+        "ko": "차단 규칙 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c050a1fa92831d38e1e2383911715c73419b84f13e1322c2a18bd518503eb835"
+    },
+    "menu.action.blockOff": {
+      "source": "Turn blocking off",
+      "context": "网络操作：关闭阻断规则",
+      "translations": {
+        "en": "Turn blocking off",
+        "zh": "关闭阻断",
+        "fr": "Désactiver le blocage",
+        "fa": "خاموش‌کردن مسدودسازی",
+        "ru": "Отключить блокировку",
+        "ko": "차단 끄기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7bc885dd1b2f1b32fb9e177cd44d1d64dd68d1a54374bc6874038fcad03c3f2"
+    },
+    "menu.action.balanceAdd": {
+      "source": "Add load-balanced backend",
+      "context": "网络操作：添加均衡后端",
+      "translations": {
+        "en": "Add load-balanced backend",
+        "zh": "添加均衡后端",
+        "fr": "Ajouter un serveur dorsal",
+        "fa": "افزودن بک‌اند توزیع بار",
+        "ru": "Добавить бэкенд балансировки",
+        "ko": "로드 밸런싱 백엔드 추가"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "609c7426d944c2a77fa2989d4565a3e6dc247b9a3b9b523970895bb44442444f"
+    },
+    "menu.action.balanceRemove": {
+      "source": "Remove load-balanced backend",
+      "context": "网络操作：移除均衡后端",
+      "translations": {
+        "en": "Remove load-balanced backend",
+        "zh": "移除均衡后端",
+        "fr": "Retirer un serveur dorsal",
+        "fa": "حذف بک‌اند توزیع بار",
+        "ru": "Удалить бэкенд балансировки",
+        "ko": "로드 밸런싱 백엔드 제거"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f44112cf5cc256de937d030fffc8d34fb2cc4af71346160b2de8b1690d1fd963"
+    },
+    "menu.action.scheduleInstall": {
+      "source": "Enable managed scheduler",
+      "context": "证书操作：启用托管调度（完整任务集）",
+      "translations": {
+        "en": "Enable managed scheduler",
+        "zh": "启用托管调度",
+        "fr": "Activer le planificateur géré",
+        "fa": "فعال‌سازی زمان‌بند مدیریت‌شده",
+        "ru": "Включить планировщик",
+        "ko": "관리형 스케줄러 사용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a700db2cdfa6deb5ed6705e56de961db7e4aa1ffc96554e4f53d01128a913c99"
+    },
+    "menu.action.scheduleRemove": {
+      "source": "Disable managed scheduler",
+      "context": "证书操作：停用托管调度",
+      "translations": {
+        "en": "Disable managed scheduler",
+        "zh": "停用托管调度",
+        "fr": "Désactiver le planificateur géré",
+        "fa": "غیرفعال‌سازی زمان‌بند مدیریت‌شده",
+        "ru": "Отключить планировщик",
+        "ko": "관리형 스케줄러 중지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2c71b225d575d8f65c600647fe3cf7f972cd7dd11d880934688145798b23c86f"
+    },
+    "menu.action.geodataScheduleInstall": {
+      "source": "Enable automatic GeoData refresh",
+      "context": "GeoData 操作：启用自动刷新调度",
+      "translations": {
+        "en": "Enable automatic GeoData refresh",
+        "zh": "启用 GeoData 自动刷新",
+        "fr": "Activer l’actualisation automatique de GeoData",
+        "fa": "فعال‌سازی تازه‌سازی خودکار GeoData",
+        "ru": "Включить автообновление GeoData",
+        "ko": "GeoData 자동 새로고침 사용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d754847ef0e61cfb4546609f6486ee96c7da4f9e60645cb179b6b567c6d2b133"
+    },
+    "menu.action.geodataScheduleRemove": {
+      "source": "Disable automatic GeoData refresh",
+      "context": "GeoData 操作：停用自动刷新调度",
+      "translations": {
+        "en": "Disable automatic GeoData refresh",
+        "zh": "停用 GeoData 自动刷新",
+        "fr": "Désactiver l’actualisation automatique de GeoData",
+        "fa": "غیرفعال‌سازی تازه‌سازی خودکار GeoData",
+        "ru": "Отключить автообновление GeoData",
+        "ko": "GeoData 자동 새로고침 중지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "26d3135af142120b1cac986bb64d7b365e52f86132cc4a7a4181fa2871ad2f13"
+    },
+    "menu.action.backupRecover": {
+      "source": "Recover interrupted transaction",
+      "context": "备份操作：恢复中断的事务",
+      "translations": {
+        "en": "Recover interrupted transaction",
+        "zh": "恢复未完成事务",
+        "fr": "Récupérer une transaction interrompue",
+        "fa": "بازیابی تراکنش ناتمام",
+        "ru": "Восстановить прерванную транзакцию",
+        "ko": "중단된 트랜잭션 복구"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d77adacd0146c5c236b28bddf2872c4bc361f091a5dc1767df1a02a64093263c"
+    },
+    "menu.maintenance.restore.preBackup": {
+      "source": "Pre-restore backup: %s",
+      "context": "恢复结果：恢复前备份路径",
+      "translations": {
+        "en": "Pre-restore backup: %s",
+        "zh": "恢复前备份：%s",
+        "fr": "Sauvegarde avant restauration : %s",
+        "fa": "پشتیبان پیش از بازیابی: %s",
+        "ru": "Резервная копия перед восстановлением: %s",
+        "ko": "복원 전 백업: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d021ab867ffb51d90e8dc4b9484566c459cf14bef8a7bbbdf37d2c55bb95dfc0"
+    },
+    "menu.network.balance.addConfirm": {
+      "source": "Add backend %s:%s with weight %s to upstream %s?",
+      "context": "Network balance: confirmation before adding an Nginx upstream backend; args are host, port, weight, upstream.",
+      "translations": {
+        "en": "Add backend %s:%s with weight %s to upstream %s?",
+        "zh": "将后端 %s:%s（权重 %s）添加到上游 %s？",
+        "fr": "Ajouter le backend %s:%s avec le poids %s à l’amont %s ?",
+        "fa": "افزودن بالادست %s:%s با وزن %s به %s؟",
+        "ru": "Добавить сервер %s:%s с весом %s в upstream %s?",
+        "ko": "Бэкенд %s:%s с весом %s добавить в upstream %s?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d1bc2ae52f4abbad591a56f89f2924701410e303ccbbe46eeea450f8e09bd94f"
+    },
+    "menu.network.balance.backendPrompt": {
+      "source": "Choose a backend to remove, or 0 to cancel:",
+      "context": "Network balance: prompt for selecting a numbered backend.",
+      "translations": {
+        "en": "Choose a backend to remove, or 0 to cancel:",
+        "zh": "选择要移除的后端，或输入 0 取消：",
+        "fr": "Choisissez le backend à supprimer, ou 0 pour annuler :",
+        "fa": "بالادستی را برای حذف انتخاب کنید، یا 0 برای لغو:",
+        "ru": "Выберите сервер для удаления или 0 для отмены:",
+        "ko": "제거할 백엔드를 선택하거나 0을 입력해 취소하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d22be611ef298d414b9c5dc61de6d000bdc416ca73de90b824d0b7582e303088"
+    },
+    "menu.network.balance.host": {
+      "source": "Backend host or IP address",
+      "context": "Network balance: required backend host input prompt.",
+      "translations": {
+        "en": "Backend host or IP address",
+        "zh": "后端主机名或 IP 地址",
+        "fr": "Hôte ou adresse IP du backend",
+        "fa": "میزبان یا نشانی IP بالادست",
+        "ru": "Хост или IP-адрес сервера",
+        "ko": "백엔드 호스트 또는 IP 주소"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9427abf1c0ead8d673c76b72a28efdc0fbcf54bd62cf8856ce90cb4255688818"
+    },
+    "menu.network.balance.impact": {
+      "source": "The managed Nginx configuration is validated and Nginx is reloaded. Backend reachability is not verified by this menu.",
+      "context": "Network balance: shared add/remove impact and verification warning.",
+      "translations": {
+        "en": "The managed Nginx configuration is validated and Nginx is reloaded. Backend reachability is not verified by this menu.",
+        "zh": "系统会校验受管 Nginx 配置并重载 Nginx。此菜单不会验证后端连通性。",
+        "fr": "La configuration Nginx gérée est validée et Nginx est rechargé. Ce menu ne vérifie pas l’accessibilité du backend.",
+        "fa": "پیکربندی مدیریت‌شده Nginx اعتبارسنجی و Nginx دوباره بارگذاری می‌شود. این منو دسترس‌پذیری بالادست را بررسی نمی‌کند.",
+        "ru": "Управляемая конфигурация Nginx проверяется, Nginx перезагружается. Этот пункт меню не проверяет доступность сервера.",
+        "ko": "관리 Nginx 구성을 검증하고 Nginx를 다시 로드합니다. 이 메뉴는 백엔드 연결 가능 여부를 확인하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c9d529fd9bfcc389dd65035c6f18f7eed7e1a45eb23858599682cec4c150a151"
+    },
+    "menu.network.balance.port": {
+      "source": "Backend port",
+      "context": "Network balance: required backend port input prompt.",
+      "translations": {
+        "en": "Backend port",
+        "zh": "后端端口",
+        "fr": "Port du backend",
+        "fa": "درگاه بالادست",
+        "ru": "Порт сервера",
+        "ko": "백엔드 포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "22166e3a8543b8b11d9ee2e709831f8b60f86dead71f628bc025b46e9f7f9f13"
+    },
+    "menu.network.balance.portInvalid": {
+      "source": "Enter a port between 1 and 65535.",
+      "context": "Network balance: invalid backend port validation.",
+      "translations": {
+        "en": "Enter a port between 1 and 65535.",
+        "zh": "请输入 1 到 65535 之间的端口。",
+        "fr": "Saisissez un port entre 1 et 65535.",
+        "fa": "پورتی بین 1 و 65535 وارد کنید.",
+        "ru": "Введите порт от 1 до 65535.",
+        "ko": "1에서 65535 사이의 포트를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a7071962442d70a7bb4d885c2e019b4af69e9196f4f9d931bf66efcd2753d072"
+    },
+    "menu.network.balance.removeConfirm": {
+      "source": "Remove backend %s from upstream %s?",
+      "context": "Network balance: confirmation before removing a backend; args are host:port and upstream.",
+      "translations": {
+        "en": "Remove backend %s from upstream %s?",
+        "zh": "从上游 %s 移除后端 %s？",
+        "fr": "Supprimer le backend %s de l’amont %s ?",
+        "fa": "حذف بالادست %s از %s؟",
+        "ru": "Удалить сервер %s из upstream %s?",
+        "ko": "upstream %s에서 백엔드 %s을(를) 제거할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7201c4fadc237f4c63c9ab2574b7a5de397cfe1f43e2f14ad082ae7fc8182088"
+    },
+    "menu.network.balance.result": {
+      "source": "Upstream: %s · backends: %d · changed: %t",
+      "context": "Network balance: typed result summary; args are upstream, backend count, changed boolean.",
+      "translations": {
+        "en": "Upstream: %s · backends: %d · changed: %t",
+        "zh": "上游：%s · 后端：%d · 已变更：%t",
+        "fr": "Amont : %s · backends : %d · modifié : %t",
+        "fa": "بالادست: %s · بالادستی‌ها: %d · تغییر: %t",
+        "ru": "Upstream: %s · серверы: %d · изменено: %t",
+        "ko": "Upstream: %s · 백엔드: %d · 변경됨: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6bd7b1c73c4d7de291c8050cffbec26981548af56cd05405f16c0aa3e70def99"
+    },
+    "menu.network.balance.weight": {
+      "source": "Backend weight (1-100)",
+      "context": "Network balance: optional weight prompt; blank preserves the displayed default 50.",
+      "translations": {
+        "en": "Backend weight (1-100)",
+        "zh": "后端权重（1-100）",
+        "fr": "Poids du backend (1-100)",
+        "fa": "وزن بالادست (1-100)",
+        "ru": "Вес сервера (1–100)",
+        "ko": "백엔드 가중치(1-100)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ff01241bbeb120aefe22da4867654213dca5bad62697c9bd5487bfb2844ee7c6"
+    },
+    "menu.network.balance.weightInvalid": {
+      "source": "Enter a weight from 1 to 100.",
+      "context": "Network balance: invalid backend weight validation.",
+      "translations": {
+        "en": "Enter a weight from 1 to 100.",
+        "zh": "请输入 1 到 100 之间的权重。",
+        "fr": "Saisissez un poids de 1 à 100.",
+        "fa": "وزنی از 1 تا 100 وارد کنید.",
+        "ru": "Введите вес от 1 до 100.",
+        "ko": "1에서 100 사이의 가중치를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ef0805fe8daeb8d65fe0748c74835435f7544711c4e566fb916e37d685be1218"
+    },
+    "menu.network.block.applyConfirm": {
+      "source": "Apply the owned Xray blocking rules now? This rewrites routing rules and restarts Xray.",
+      "context": "Xray blocking: explicit confirmation for applying configured rules.",
+      "translations": {
+        "en": "Apply the owned Xray blocking rules now? This rewrites routing rules and restarts Xray.",
+        "zh": "现在应用自有 Xray 拦截规则？这会重写路由规则并重启 Xray。",
+        "fr": "Appliquer maintenant les règles de blocage Xray gérées ? Cela réécrit les règles de routage et redémarre Xray.",
+        "fa": "قواعد مسدودسازی مدیریت‌شده Xray اکنون اعمال شود؟ این کار قواعد مسیریابی را بازنویسی و Xray را دوباره راه‌اندازی می‌کند.",
+        "ru": "Применить управляемые правила блокировки Xray сейчас? Правила маршрутизации будут переписаны, Xray перезапущен.",
+        "ko": "지금 관리 Xray 차단 규칙을 적용할까요? 라우팅 규칙을 다시 작성하고 Xray를 재시작합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "57e935b8a81f83db6894e951f1efb34a9c6f3fc797b50bd4170a09a8ffa3dec2"
+    },
+    "menu.network.block.removeConfirm": {
+      "source": "Turn Xray blocking off and remove all owned routing rules? This rewrites the configuration and restarts Xray.",
+      "context": "Xray blocking: confirmation for block off; does not claim individual list/custom/country objects are deleted.",
+      "translations": {
+        "en": "Turn Xray blocking off and remove all owned routing rules? This rewrites the configuration and restarts Xray.",
+        "zh": "关闭 Xray 拦截并移除所有自有路由规则？这会重写配置并重启 Xray。",
+        "fr": "Désactiver le blocage Xray et supprimer toutes les règles de routage gérées ? La configuration sera réécrite et Xray redémarrera.",
+        "fa": "مسدودسازی Xray خاموش و همه قواعد مسیریابی مدیریت‌شده حذف شود؟ پیکربندی بازنویسی و Xray دوباره راه‌اندازی می‌شود.",
+        "ru": "Отключить блокировку Xray и удалить все управляемые правила маршрутизации? Конфигурация будет переписана, Xray перезапущен.",
+        "ko": "Xray 차단을 끄고 소유한 모든 라우팅 규칙을 제거할까요? 구성을 다시 작성하고 Xray를 재시작합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e730fa2c282fffd2dae8671c9dad5d5af41e68a8295dc57d804d8fe359182b51"
+    },
+    "menu.network.block.result": {
+      "source": "Configured: %t · applied: %t · owned rules: %d",
+      "context": "Xray blocking: typed status/result counts and state.",
+      "translations": {
+        "en": "Configured: %t · applied: %t · owned rules: %d",
+        "zh": "已配置：%t · 已应用：%t · 自有规则：%d",
+        "fr": "Configuré : %t · appliqué : %t · règles gérées : %d",
+        "fa": "پیکربندی‌شده: %t · اعمال‌شده: %t · قواعد مدیریت‌شده: %d",
+        "ru": "Настроено: %t · применено: %t · управляемые правила: %d",
+        "ko": "구성됨: %t · 적용됨: %t · 소유 규칙: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a673cb56d2f7026bd27026b51027457ed4abcec8b48da8e70ac0b0586401df70"
+    },
+    "menu.network.fail2ban.resultRemoved": {
+      "source": "Removed files: %d · Fail2ban restarted: %t",
+      "context": "Fail2ban uninstall: number of removed owned files and service restart boolean.",
+      "translations": {
+        "en": "Removed files: %d · Fail2ban restarted: %t",
+        "zh": "已删除文件：%d · Fail2ban 已重启：%t",
+        "fr": "Fichiers supprimés : %d · Fail2ban redémarré : %t",
+        "fa": "فایل‌های حذف‌شده: %d · Fail2ban دوباره راه‌اندازی شد: %t",
+        "ru": "Удалено файлов: %d · Fail2ban перезапущен: %t",
+        "ko": "제거된 파일: %d · Fail2ban 재시작: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d52d0b4cc43163acde24c9462d7483c9e59f69b355e64034343dc7f548c35213"
+    },
+    "menu.network.fail2ban.resultStatus": {
+      "source": "Installed: %t · jails: %d",
+      "context": "Fail2ban status/install result: installed boolean and jail count.",
+      "translations": {
+        "en": "Installed: %t · jails: %d",
+        "zh": "已安装：%t · jail 数量：%d",
+        "fr": "Installé : %t · jails : %d",
+        "fa": "نصب‌شده: %t · jailها: %d",
+        "ru": "Установлено: %t · jail: %d",
+        "ko": "설치됨: %t · jail: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "de73f1c161da957b61d4aa69ccc761e2867f7cfc9a407a2f466a3776b3cefe3d"
+    },
+    "menu.network.fail2ban.uninstallConfirm": {
+      "source": "Remove the Idleleo-managed Fail2ban jails? Only fixed project-owned files are removed; third-party files are preserved. Fail2ban may restart.",
+      "context": "Fail2ban uninstall: safety confirmation preserving third-party files; does not remove the Fail2ban package.",
+      "translations": {
+        "en": "Remove the Idleleo-managed Fail2ban jails? Only fixed project-owned files are removed; third-party files are preserved. Fail2ban may restart.",
+        "zh": "移除 Idleleo 管理的 Fail2ban jail？只会删除项目自有的固定文件，第三方文件会保留。Fail2ban 可能重启。",
+        "fr": "Supprimer les jails Fail2ban gérées par Idleleo ? Seuls les fichiers fixes appartenant au projet sont supprimés ; les fichiers tiers sont conservés. Fail2ban peut redémarrer.",
+        "fa": "jailهای مدیریت‌شده Fail2ban توسط Idleleo حذف شوند؟ فقط فایل‌های ثابت متعلق به پروژه حذف می‌شوند و فایل‌های شخص ثالث حفظ می‌شوند. Fail2ban ممکن است دوباره راه‌اندازی شود.",
+        "ru": "Удалить jails Fail2ban, управляемые Idleleo? Удаляются только фиксированные файлы проекта; сторонние файлы сохраняются. Fail2ban может перезапуститься.",
+        "ko": "Idleleo가 관리하는 Fail2ban jail을 제거할까요? 프로젝트 소유의 고정 파일만 제거되고 타사 파일은 보존됩니다. Fail2ban이 재시작될 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8bbd1a7bd92bd94e5c3a47f7e6f9c34e9357942334e855d11cb2c8f014c86bf3"
+    },
+    "menu.network.firewall.confirmApply": {
+      "source": "Current: %s\nNew: %s\nCurrent families: %s\nFamily mode: %s",
+      "context": "Firewall apply: confirmation with old/new tcp=/udp= facts, old families, selected family mode.",
+      "translations": {
+        "en": "Current: %s\nNew: %s\nCurrent families: %s\nFamily mode: %s",
+        "zh": "当前：%s\n新配置：%s\n当前协议族：%s\n协议族模式：%s",
+        "fr": "Actuel : %s\nNouveau : %s\nFamilles actuelles : %s\nMode de famille : %s",
+        "fa": "فعلی: %s\nجدید: %s\nخانواده‌های فعلی: %s\nحالت خانواده: %s",
+        "ru": "Текущие: %s\nНовые: %s\nТекущие семейства: %s\nРежим семейства: %s",
+        "ko": "현재: %s\n새 설정: %s\n현재 주소 체계: %s\n주소 체계 모드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "432539f4906e27790944ee28b7d64843ac5da7b5905677bf34f8622364e1b79d"
+    },
+    "menu.network.firewall.familyAuto": {
+      "source": "Auto-detect usable address families",
+      "context": "Firewall family choice: automatic detection.",
+      "translations": {
+        "en": "Auto-detect usable address families",
+        "zh": "自动检测可用地址族",
+        "fr": "Détection automatique des familles d’adresses",
+        "fa": "تشخیص خودکار خانواده‌های نشانی قابل استفاده",
+        "ru": "Автоопределение доступных семейств адресов",
+        "ko": "사용 가능한 주소 체계 자동 감지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "17ada8b88cf313b0198918de54a81e70d27037e04251e24a8d5a1c666bc946b2"
+    },
+    "menu.network.firewall.familyDual": {
+      "source": "Dual stack (IPv4 + IPv6)",
+      "context": "Firewall family choice: both IPv4 and IPv6.",
+      "translations": {
+        "en": "Dual stack (IPv4 + IPv6)",
+        "zh": "双栈（IPv4 + IPv6）",
+        "fr": "Double pile (IPv4 + IPv6)",
+        "fa": "پشته دوگانه (IPv4 + IPv6)",
+        "ru": "Двойной стек (IPv4 + IPv6)",
+        "ko": "듀얼 스택(IPv4 + IPv6)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a66f2a8084b1957eeced8e421a7352c751b11bccacffe69b2d7625562ce8d988"
+    },
+    "menu.network.firewall.familyIPv4": {
+      "source": "IPv4 only",
+      "context": "Firewall family choice: IPv4 only.",
+      "translations": {
+        "en": "IPv4 only",
+        "zh": "仅 IPv4",
+        "fr": "IPv4 uniquement",
+        "fa": "فقط IPv4",
+        "ru": "Только IPv4",
+        "ko": "IPv4만"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4ae09507b28bf151144604e3e894eb2196f71affa0792fb57736380ef0156f84"
+    },
+    "menu.network.firewall.familyPrompt": {
+      "source": "Choose the firewall address family:",
+      "context": "Firewall apply: address-family selection prompt.",
+      "translations": {
+        "en": "Choose the firewall address family:",
+        "zh": "选择防火墙地址族：",
+        "fr": "Choisissez la famille d’adresses du pare-feu :",
+        "fa": "خانواده نشانی فایروال را انتخاب کنید:",
+        "ru": "Выберите семейство адресов брандмауэра:",
+        "ko": "방화벽 주소 체계를 선택하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "308fa4ec9f9a390d51e6a73f1e71f4aa31c3aafd18c59be14e3316e3a697810f"
+    },
+    "menu.network.firewall.impact": {
+      "source": "Only Idleleo-managed TCP/UDP rules are reconciled; unmanaged firewall rules remain. Keep your current management port allowed to avoid losing access.",
+      "context": "Firewall apply: scope and lockout warning.",
+      "translations": {
+        "en": "Only Idleleo-managed TCP/UDP rules are reconciled; unmanaged firewall rules remain. Keep your current management port allowed to avoid losing access.",
+        "zh": "仅调整 Idleleo 管理的 TCP/UDP 规则；非托管防火墙规则会保留。请确保当前管理端口仍被放行，以免失去连接。",
+        "fr": "Seules les règles TCP/UDP gérées par Idleleo sont harmonisées ; les règles non gérées restent. Gardez votre port d’administration actuel autorisé pour ne pas perdre l’accès.",
+        "fa": "فقط قواعد TCP/UDP مدیریت‌شده Idleleo تنظیم می‌شوند؛ قواعد مدیریت‌نشده باقی می‌مانند. برای از دست ندادن دسترسی، درگاه مدیریتی فعلی خود را مجاز نگه دارید.",
+        "ru": "Изменяются только управляемые Idleleo правила TCP/UDP; неуправляемые правила сохраняются. Оставьте текущий порт управления разрешённым, чтобы не потерять доступ.",
+        "ko": "Idleleo가 관리하는 TCP/UDP 규칙만 조정되고 비관리 규칙은 유지됩니다. 접속이 끊기지 않도록 현재 관리 포트를 허용된 상태로 유지하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "304ee11eac1284882e8f019ddbd0e3d072977878daa7ee66336f2a996556d8c1"
+    },
+    "menu.network.firewall.portsInvalid": {
+      "source": "Invalid port list: %s",
+      "context": "Firewall: ParsePortList error detail; one string error.",
+      "translations": {
+        "en": "Invalid port list: %s",
+        "zh": "端口列表无效：%s",
+        "fr": "Liste de ports non valide : %s",
+        "fa": "فهرست درگاه‌ها نامعتبر است: %s",
+        "ru": "Недействительный список портов: %s",
+        "ko": "잘못된 포트 목록: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "faf4ad51f15f02ead186418e8953be38d1840d35cd34096b89a069405917ce4a"
+    },
+    "menu.network.firewall.resultPorts": {
+      "source": "Previous: %s · now: %s · families: %s",
+      "context": "Firewall typed result: old ports, new ports, resulting families as tcp=/udp= strings.",
+      "translations": {
+        "en": "Previous: %s · now: %s · families: %s",
+        "zh": "之前：%s · 当前：%s · 协议族：%s",
+        "fr": "Précédent : %s · maintenant : %s · familles : %s",
+        "fa": "قبلی: %s · اکنون: %s · خانواده‌ها: %s",
+        "ru": "Было: %s · стало: %s · семейства: %s",
+        "ko": "이전: %s · 현재: %s · 주소 체계: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c9192b5d796e0d9d95d5d48e186970555de6e737845ea0bec4eeb617b4ba94e"
+    },
+    "menu.network.firewall.revertImpact": {
+      "source": "Revert removes all Idleleo-managed TCP/UDP port rules while keeping the managed address-family state. Unmanaged rules are untouched; verify that required access remains open.",
+      "context": "Firewall revert: removes only managed rules and preserves family state.",
+      "translations": {
+        "en": "Revert removes all Idleleo-managed TCP/UDP port rules while keeping the managed address-family state. Unmanaged rules are untouched; verify that required access remains open.",
+        "zh": "回滚会移除所有 Idleleo 管理的 TCP/UDP 端口规则，同时保留托管地址族状态。非托管规则不受影响；请确认所需访问仍然开放。",
+        "fr": "L’annulation supprime toutes les règles de ports TCP/UDP gérées par Idleleo tout en conservant l’état des familles gérées. Les règles non gérées sont inchangées ; vérifiez que les accès nécessaires restent ouverts.",
+        "fa": "بازگردانی همه قواعد درگاه TCP/UDP مدیریت‌شده Idleleo را حذف می‌کند و وضعیت خانواده‌های نشانی مدیریت‌شده را نگه می‌دارد. قواعد مدیریت‌نشده دست‌نخورده می‌مانند؛ باز بودن دسترسی‌های لازم را بررسی کنید.",
+        "ru": "Откат удаляет все управляемые Idleleo правила портов TCP/UDP, сохраняя состояние управляемых семейств. Неуправляемые правила не изменяются; проверьте необходимый доступ.",
+        "ko": "되돌리면 Idleleo가 관리하는 모든 TCP/UDP 포트 규칙이 제거되고 관리 주소 체계 상태는 유지됩니다. 비관리 규칙은 그대로이며 필요한 접근이 열려 있는지 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b7096ccdfb4d34e75303710d5fd6697061335c19d8f1dff3fb5f60170f282242"
+    },
+    "menu.network.firewall.tcpPrompt": {
+      "source": "Allowed TCP ports, comma-separated (blank keeps current)",
+      "context": "Firewall apply: TCP port-list prompt; readDefault displays current value.",
+      "translations": {
+        "en": "Allowed TCP ports, comma-separated (blank keeps current)",
+        "zh": "允许的 TCP 端口，逗号分隔（留空保持当前值）",
+        "fr": "Ports TCP autorisés, séparés par des virgules (vide = valeur actuelle)",
+        "fa": "درگاه‌های TCP مجاز، جدا‌شده با ویرگول (خالی = مقدار فعلی)",
+        "ru": "Разрешённые TCP-порты через запятую (пусто = текущие)",
+        "ko": "허용할 TCP 포트, 쉼표로 구분(빈 값이면 현재 값 유지)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4563a5ad02382baa135fa96831b1b018bd4232f0adcba1579a6b9e4b0095fd78"
+    },
+    "menu.network.firewall.udpPrompt": {
+      "source": "Allowed UDP ports, comma-separated (blank keeps current)",
+      "context": "Firewall apply: UDP port-list prompt; readDefault displays current value.",
+      "translations": {
+        "en": "Allowed UDP ports, comma-separated (blank keeps current)",
+        "zh": "允许的 UDP 端口，逗号分隔（留空保持当前值）",
+        "fr": "Ports UDP autorisés, séparés par des virgules (vide = valeur actuelle)",
+        "fa": "درگاه‌های UDP مجاز، جدا‌شده با ویرگول (خالی = مقدار فعلی)",
+        "ru": "Разрешённые UDP-порты через запятую (пусто = текущие)",
+        "ko": "허용할 UDP 포트, 쉼표로 구분(빈 값이면 현재 값 유지)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "444e918cbda2e584a788934c009266969b617b4a3bb62641c22b278b9b258abe"
+    },
+    "menu.network.guard.certPair": {
+      "source": "Provide both the decoy certificate and private key, or leave both blank to generate a self-signed certificate.",
+      "context": "Guard decoy: certificate/key pair validation and self-signed default.",
+      "translations": {
+        "en": "Provide both the decoy certificate and private key, or leave both blank to generate a self-signed certificate.",
+        "zh": "诱饵证书和私钥必须同时提供；两者都留空则生成自签名证书。",
+        "fr": "Fournissez ensemble le certificat duurre et sa clé privée, ou laissez les deux vides pour générer un certificat auto-signé.",
+        "fa": "گواهی سایت فریب و کلید خصوصی را با هم وارد کنید، یا هر دو را خالی بگذارید تا گواهی خودامضا تولید شود.",
+        "ru": "Укажите сертификат сайта-обманки и закрытый ключ вместе либо оставьте оба поля пустыми для самоподписанного сертификата.",
+        "ko": "디코이 인증서와 개인 키를 함께 제공하거나 모두 비워 두어 자체 서명 인증서를 생성하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "142f94b8004b8b91b516b8ab9da62ecf4646d5b55b066c50515ac1070f44dbd8"
+    },
+    "menu.network.guard.confirm": {
+      "source": "Apply Guard policy: %s?",
+      "context": "Guard policy: confirmation with localized selected policy.",
+      "translations": {
+        "en": "Apply Guard policy: %s?",
+        "zh": "应用 Guard 策略：%s？",
+        "fr": "Appliquer la politique Guard : %s ?",
+        "fa": "اعمال سیاست Guard: %s؟",
+        "ru": "Применить политику Guard: %s?",
+        "ko": "Guard 정책을 적용할까요: %s?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cdba0578f06301ec66b6c223d7170feccc4d77f2708f8cf862335f997e8f5e15"
+    },
+    "menu.network.guard.decoyDomain": {
+      "source": "Decoy domain",
+      "context": "Guard decoy: required DNS domain prompt; may show current value.",
+      "translations": {
+        "en": "Decoy domain",
+        "zh": "诱饵域名",
+        "fr": "Domaine duurre",
+        "fa": "دامنه سایت فریب",
+        "ru": "Домен сайта-обманки",
+        "ko": "디코이 도메인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5718f868b5f579e1013b60d10f418a80cf7341ed5f67089f22ab8cf12bd5ff1d"
+    },
+    "menu.network.guard.decoyDomainInvalid": {
+      "source": "Enter a domain containing a dot, without spaces, tabs, / or \\.",
+      "context": "Guard decoy: domain syntax validation; backslash is literal in source.",
+      "translations": {
+        "en": "Enter a domain containing a dot, without spaces, tabs, / or \\.",
+        "zh": "请输入包含点号的域名，且不得包含空格、制表符、/ 或 \\。",
+        "fr": "Saisissez un domaine contenant un point, sans espaces, tabulations, / ni \\.",
+        "fa": "دامنه‌ای شامل نقطه وارد کنید که فاصله، کاراکتر تب، / یا \\ نداشته باشد.",
+        "ru": "Введите домен, содержащий точку, без пробелов, табуляции, / и \\.",
+        "ko": "점이 포함된 도메인을 입력하고 공백, 탭, / 또는 \\는 사용하지 마세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6b49d159460bfbd6173f06b09c282897f0a042bfc304178f9a1056585212b05a"
+    },
+    "menu.network.guard.decoyIPs": {
+      "source": "Extra public IPs for the decoy domain, comma-separated (optional)",
+      "context": "Guard decoy: optional public IP list used in DNS resolution checks.",
+      "translations": {
+        "en": "Extra public IPs for the decoy domain, comma-separated (optional)",
+        "zh": "诱饵域名的额外公网 IP，逗号分隔（可选）",
+        "fr": "Adresses IP publiques supplémentaires pour le domaine duurre, séparées par des virgules (facultatif)",
+        "fa": "نشانی‌های IP عمومی اضافی برای دامنه فریب، جدا‌شده با ویرگول (اختیاری)",
+        "ru": "Дополнительные публичные IP для домена-обманки через запятую (необязательно)",
+        "ko": "디코이 도메인의 추가 공인 IP, 쉼표로 구분(선택 사항)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "393c031583d136bf8f2a8726aaf0fac4d5eeef662d61061b58a783099d1088d8"
+    },
+    "menu.network.guard.decoyIPsInvalid": {
+      "source": "Enter valid IP addresses separated by commas, or leave blank.",
+      "context": "Guard decoy: IP-list validation.",
+      "translations": {
+        "en": "Enter valid IP addresses separated by commas, or leave blank.",
+        "zh": "请输入以逗号分隔的有效 IP 地址，或留空。",
+        "fr": "Saisissez des adresses IP valides séparées par des virgules, ou laissez le champ vide.",
+        "fa": "نشانی‌های IP معتبر را با ویرگول جدا کنید یا مقدار را خالی بگذارید.",
+        "ru": "Введите действительные IP-адреса через запятую или оставьте поле пустым.",
+        "ko": "쉼표로 구분된 유효한 IP 주소를 입력하거나 비워 두세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "55b5ed744fb4a465d08321c77268de35d95fc3c893b5b454cb6eab91bf13c728"
+    },
+    "menu.network.guard.decoyImpact": {
+      "source": "Unknown SNI traffic is served by the decoy HTTPS site. Nginx is reloaded; DNS must point the decoy domain to this server or the listed public IPs.",
+      "context": "Guard decoy: traffic behavior, reload and DNS requirements.",
+      "translations": {
+        "en": "Unknown SNI traffic is served by the decoy HTTPS site. Nginx is reloaded; DNS must point the decoy domain to this server or the listed public IPs.",
+        "zh": "未知 SNI 流量将由诱饵 HTTPS 站点处理。系统会重载 Nginx；诱饵域名的 DNS 必须指向此服务器或所列公网 IP。",
+        "fr": "Le trafic SNI inconnu est servi par le site HTTPS duurre. Nginx est rechargé ; le DNS du domaine doit pointer vers ce serveur ou les IP publiques listées.",
+        "fa": "ترافیک SNI ناشناخته توسط سایت HTTPS فریب پاسخ داده می‌شود. Nginx دوباره بارگذاری می‌شود؛ DNS دامنه باید به این سرور یا IPهای عمومی فهرست‌شده اشاره کند.",
+        "ru": "Неизвестный SNI-трафик обслуживается HTTPS-сайтом-обманкой. Nginx перезагружается; DNS домена должен указывать на этот сервер или указанные публичные IP.",
+        "ko": "알 수 없는 SNI 트래픽은 디코이 HTTPS 사이트에서 처리됩니다. Nginx가 다시 로드되며, 디코이 도메인의 DNS가 이 서버 또는 나열된 공인 IP를 가리켜야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3746f8ae5cc333a48e4b7aba336cb88c57038d78f92413bb3568057bb7bd9f5d"
+    },
+    "menu.network.guard.decoyKey": {
+      "source": "Private key path for the decoy certificate (optional)",
+      "context": "Guard decoy: optional certificate private-key path; blank uses generated pair.",
+      "translations": {
+        "en": "Private key path for the decoy certificate (optional)",
+        "zh": "诱饵证书私钥路径（可选）",
+        "fr": "Chemin de la clé privée du certificat duurre (facultatif)",
+        "fa": "مسیر کلید خصوصی گواهی فریب (اختیاری)",
+        "ru": "Путь к закрытому ключу сертификата-обманки (необязательно)",
+        "ko": "디코이 인증서 개인 키 경로(선택 사항)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3adccb93ff5ecc8292775ea5f4e5162408ac78b6176c3aaff7222db21083d61d"
+    },
+    "menu.network.guard.decoyCert": {
+      "source": "Certificate path for the decoy site (optional)",
+      "context": "Guard decoy: optional certificate path; blank uses generated pair.",
+      "translations": {
+        "en": "Certificate path for the decoy site (optional)",
+        "zh": "诱饵站点证书路径（可选）",
+        "fr": "Chemin du certificat du site duurre (facultatif)",
+        "fa": "مسیر گواهی سایت فریب (اختیاری)",
+        "ru": "Путь к сертификату сайта-обманки (необязательно)",
+        "ko": "디코이 사이트 인증서 경로(선택 사항)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b0e195b2a52a8ae3901be276c2b2b96f74032e3f729e8e53ded22d15c2209378"
+    },
+    "menu.network.guard.resultPolicy": {
+      "source": "Policy: %s · decoy domain: %s",
+      "context": "Guard policy typed result: raw policy and domain or dash.",
+      "translations": {
+        "en": "Policy: %s · decoy domain: %s",
+        "zh": "策略：%s · 诱饵域名：%s",
+        "fr": "Politique : %s · domaine duurre : %s",
+        "fa": "سیاست: %s · دامنه فریب: %s",
+        "ru": "Политика: %s · домен-обманка: %s",
+        "ko": "정책: %s · 디코이 도메인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d7e95aa43c8223cb2e1795171e05bfc8d27fd58316e2567b62d8e49fcd0cef0"
+    },
+    "menu.network.invalidRequired": {
+      "source": "This value is required; enter a non-empty value.",
+      "context": "Network input: required field rejected when blank.",
+      "translations": {
+        "en": "This value is required; enter a non-empty value.",
+        "zh": "此项必填，请输入非空值。",
+        "fr": "Cette valeur est obligatoire ; saisissez une valeur non vide.",
+        "fa": "این مقدار الزامی است؛ مقداری غیرخالی وارد کنید.",
+        "ru": "Требуется значение; введите непустое значение.",
+        "ko": "필수 값입니다. 비어 있지 않은 값을 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7d7439b6410fb882103aa34add8016b237f7cada9e4527da7f638057be6c7fe"
+    },
+    "menu.network.preconditionFailed": {
+      "source": "Operation could not start: %s",
+      "context": "Network task: local precondition/listing error before a result report.",
+      "translations": {
+        "en": "Operation could not start: %s",
+        "zh": "操作无法开始：%s",
+        "fr": "L’opération n’a pas pu démarrer : %s",
+        "fa": "عملیات آغاز نشد: %s",
+        "ru": "Не удалось начать операцию: %s",
+        "ko": "작업을 시작할 수 없습니다: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d2af8b24b1e999e7d30bc7531e4c097048ca83225114e9800bb755dcdeda0f5e"
+    },
+    "menu.network.result.error": {
+      "source": "Detail: %s",
+      "context": "Network task: diagnostic or warning detail string.",
+      "translations": {
+        "en": "Detail: %s",
+        "zh": "详细信息：%s",
+        "fr": "Détail : %s",
+        "fa": "جزئیات: %s",
+        "ru": "Подробности: %s",
+        "ko": "세부 정보: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b911081af2b10bf66bcb69bbb9b0adbb0d424cf1ae2d1af45bc80a12b8854d9f"
+    },
+    "menu.network.result.failed": {
+      "source": "Operation failed with exit code %d.",
+      "context": "Network task: non-zero CLI exit code.",
+      "translations": {
+        "en": "Operation failed with exit code %d.",
+        "zh": "操作失败，退出码 %d。",
+        "fr": "Échec de l’opération, code de sortie %d.",
+        "fa": "عملیات با کد خروج %d ناموفق بود.",
+        "ru": "Операция завершилась с кодом %d.",
+        "ko": "작업이 종료 코드 %d로 실패했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c61ecaef96dc609392d47a81bdcafd800dbe494bc502f5ae4a719b5590fdb052"
+    },
+    "menu.network.result.success": {
+      "source": "Operation completed successfully.",
+      "context": "Network task: zero exit status; does not assert unverified connectivity.",
+      "translations": {
+        "en": "Operation completed successfully.",
+        "zh": "操作已成功完成。",
+        "fr": "Opération terminée avec succès.",
+        "fa": "عملیات با موفقیت完成 شد.",
+        "ru": "Операция успешно завершена.",
+        "ko": "작업이 완료되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23e103f4d6df2d40a175bbd4721654e0be79baa8503193ede9395ef5e03ce956"
+    },
+    "menu.network.result.title": {
+      "source": "Network and security result",
+      "context": "Network task: terminal result page title.",
+      "translations": {
+        "en": "Network and security result",
+        "zh": "网络与安全结果",
+        "fr": "Résultat réseau et sécurité",
+        "fa": "نتیجه شبکه و امنیت",
+        "ru": "Результат: сеть и безопасность",
+        "ko": "네트워크 및 보안 결과"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d10143068d9d056c816d3ce6e12c99838fc412044829342b47c36ef37bec5346"
+    },
+    "menu.maintenance.archive.advanced": {
+      "source": "Enter archive path…",
+      "context": "Backup archive picker: advanced path action and breadcrumb.",
+      "translations": {
+        "en": "Enter archive path…",
+        "zh": "输入备份文件路径…",
+        "fr": "Saisir le chemin de l’archive…",
+        "fa": "وارد کردن مسیر بایگانی…",
+        "ru": "Ввести путь к архиву…",
+        "ko": "архив 경로 입력…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "35f3da97766fe51dba0a675a5e33978fb894c2ab7572a3dcb1a16ef4ae92a09d"
+    },
+    "menu.maintenance.archive.advancedHint": {
+      "source": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+      "context": "Backup archive advanced path: accepted regular archive locations; no symlink follow.",
+      "translations": {
+        "en": "Enter an existing .tar.gz backup archive, or 0 to cancel. Absolute paths and paths relative to the managed root are accepted.",
+        "zh": "请输入现有的 .tar.gz 备份文件，或输入 0 取消。支持绝对路径和相对于受管根目录的路径。",
+        "fr": "Saisissez une archive de sauvegarde .tar.gz existante, ou 0 pour annuler. Les chemins absolus et relatifs à la racine gérée sont acceptés.",
+        "fa": "یک بایگانی پشتیبان .tar.gz موجود وارد کنید یا 0 برای لغو. مسیرهای مطلق و نسبی نسبت به ریشه مدیریت‌شده پذیرفته می‌شوند.",
+        "ru": "Введите существующий архив .tar.gz или 0 для отмены. Поддерживаются абсолютные пути и пути относительно управляемого корня.",
+        "ko": "기존 .tar.gz 백업 아카이브를 입력하거나 0을 눌러 취소하세요. 절대 경로와 관리 루트 기준 상대 경로를 사용할 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c3e8b3f41395f7516195f80acc576c26b01a65c2e9c280086b2920bd58f35bbc"
+    },
+    "menu.maintenance.archive.changed": {
+      "source": "The selected archive changed. The list has been refreshed; choose it again.",
+      "context": "Backup archive picker: size/identity changed between listing and selection.",
+      "translations": {
+        "en": "The selected archive changed. The list has been refreshed; choose it again.",
+        "zh": "所选备份文件已发生变化。列表已刷新，请重新选择。",
+        "fr": "L’archive sélectionnée a changé. La liste a été actualisée ; choisissez-la à nouveau.",
+        "fa": "بایگانی انتخاب‌شده تغییر کرده است. فهرست تازه شد؛ دوباره آن را انتخاب کنید.",
+        "ru": "Выбранный архив изменился. Список обновлён; выберите его снова.",
+        "ko": "선택한 아카이브가 변경되었습니다. 목록을 새로고침했으니 다시 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3b73d3b5929586a8fa4cd653795804129b64cb94edfa9145af4008fc0d4d20b4"
+    },
+    "menu.maintenance.archive.chooseHint": {
+      "source": "Choose a numbered backup archive. Newest archives are listed first.",
+      "context": "Backup archive picker: selection instructions.",
+      "translations": {
+        "en": "Choose a numbered backup archive. Newest archives are listed first.",
+        "zh": "请输入编号选择备份文件；较新的备份排在前面。",
+        "fr": "Choisissez une archive de sauvegarde par son numéro. Les plus récentes sont en premier.",
+        "fa": "یک بایگانی پشتیبان را با شماره انتخاب کنید. جدیدترین‌ها ابتدا فهرست می‌شوند.",
+        "ru": "Выберите архив резервной копии по номеру. Сначала показаны новые.",
+        "ko": "번호로 백업 아카이브를 선택하세요. 최신 아카이브가 먼저 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4098b8fb5a2d3b9502a7349d0b6c8714431a43d652b2ef46aad7e0bab76be477"
+    },
+    "menu.maintenance.archive.dirUnreadable": {
+      "source": "The backup archive directory could not be read. Check its permissions and try again.",
+      "context": "Backup archive picker: managed backup directory cannot be listed.",
+      "translations": {
+        "en": "The backup archive directory could not be read. Check its permissions and try again.",
+        "zh": "无法读取备份目录。请检查权限后重试。",
+        "fr": "Impossible de lire le dossier des archives de sauvegarde. Vérifiez ses permissions et réessayez.",
+        "fa": "خواندن پوشه بایگانی‌های پشتیبان ممکن نشد. دسترسی‌ها را بررسی و دوباره تلاش کنید.",
+        "ru": "Не удалось прочитать каталог архивов. Проверьте права доступа и повторите.",
+        "ko": "백업 아카이브 디렉터리를 읽을 수 없습니다. 권한을 확인하고 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ce53a224b34748387a807e642fcbee590e24e2507b3490121fcd789620bf78b1"
+    },
+    "menu.maintenance.archive.invalidPath": {
+      "source": "Enter the path to an existing regular .tar.gz backup file.",
+      "context": "Backup archive advanced path: missing, non-regular, or invalid path.",
+      "translations": {
+        "en": "Enter the path to an existing regular .tar.gz backup file.",
+        "zh": "请输入现有普通 .tar.gz 备份文件的路径。",
+        "fr": "Saisissez le chemin d’un fichier de sauvegarde .tar.gz régulier existant.",
+        "fa": "مسیر یک فایل پشتیبان معمولی و موجود .tar.gz را وارد کنید.",
+        "ru": "Введите путь к существующему обычному файлу архива .tar.gz.",
+        "ko": "기존 일반 .tar.gz 백업 파일의 경로를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "06f45260df01aa111fe6abccc120dbdae613248cad664a8ff133488b41950109"
+    },
+    "menu.maintenance.archive.item": {
+      "source": "Size: %d bytes · modified: %s",
+      "context": "Backup archive list item: integer byte size and RFC3339 UTC modification time.",
+      "translations": {
+        "en": "Size: %d bytes · modified: %s",
+        "zh": "大小：%d 字节 · 修改时间：%s",
+        "fr": "Taille : %d octets · modifié : %s",
+        "fa": "اندازه: %d بایت · تغییر: %s",
+        "ru": "Размер: %d байт · изменён: %s",
+        "ko": "크기: %d바이트 · 수정: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f019bb6d71b7975c395be822c1293d6ff545a84be73de73b8e89c0171d40d394"
+    },
+    "menu.maintenance.archive.nextPage": {
+      "source": "Next page (N)",
+      "context": "Backup archive picker: next-page shortcut label.",
+      "translations": {
+        "en": "Next page (N)",
+        "zh": "下一页（N）",
+        "fr": "Page suivante (N)",
+        "fa": "صفحه بعد (N)",
+        "ru": "Следующая страница (N)",
+        "ko": "다음 페이지(N)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a91ddd5d282cd1c651c9202195c4523af1a0da7d637239ee634308f3cd5793dc"
+    },
+    "menu.maintenance.archive.none": {
+      "source": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+      "context": "Backup archive picker: empty managed directory, advanced path remains available.",
+      "translations": {
+        "en": "No .tar.gz backup archives were found in the managed backup directory. Use A to enter a path.",
+        "zh": "受管备份目录中未找到 .tar.gz 备份文件。可使用 A 输入路径。",
+        "fr": "Aucune archive .tar.gz trouvée dans le dossier de sauvegarde géré. Utilisez A pour saisir un chemin.",
+        "fa": "هیچ بایگانی .tar.gz در پوشه پشتیبان مدیریت‌شده یافت نشد. برای وارد کردن مسیر از A استفاده کنید.",
+        "ru": "В управляемом каталоге резервных копий нет архивов .tar.gz. Нажмите A, чтобы ввести путь.",
+        "ko": "관리 백업 디렉터리에서 .tar.gz 아카이브를 찾을 수 없습니다. A를 눌러 경로를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a064723bc40178f9a3cf45a938a01eebe6a055854b60d12eb7ef219630d65dab"
+    },
+    "menu.maintenance.archive.previousPage": {
+      "source": "Previous page (P)",
+      "context": "Backup archive picker: previous-page shortcut label.",
+      "translations": {
+        "en": "Previous page (P)",
+        "zh": "上一页（P）",
+        "fr": "Page précédente (P)",
+        "fa": "صفحه قبل (P)",
+        "ru": "Предыдущая страница (P)",
+        "ko": "이전 페이지(P)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "474ca75f64d2abe5b8a10cd3e2cdcdbe4fb69d0aec3d211a650249cecae24840"
+    },
+    "menu.maintenance.archive.prompt": {
+      "source": "Select an archive number, N/P for pages, A for path, or 0 to cancel:",
+      "context": "Backup archive picker: input prompt with shortcuts.",
+      "translations": {
+        "en": "Select an archive number, N/P for pages, A for path, or 0 to cancel:",
+        "zh": "输入备份编号，N/P 翻页，A 输入路径，或 0 取消：",
+        "fr": "Numéro d’archive, N/P pour les pages, A pour le chemin, ou 0 pour annuler :",
+        "fa": "شماره بایگانی، N/P برای صفحه، A برای مسیر، یا 0 برای لغو:",
+        "ru": "Номер архива, N/P — страницы, A — путь, 0 — отмена:",
+        "ko": "아카이브 번호, N/P 페이지, A 경로, 0 취소:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0512b78beb496eb49231033d679290c6716ac9a84efe142a837161cd1775dfde"
+    },
+    "menu.maintenance.archive.selected": {
+      "source": "Selected archive: %s",
+      "context": "Backup restore/verify: selected archive path.",
+      "translations": {
+        "en": "Selected archive: %s",
+        "zh": "已选备份：%s",
+        "fr": "Archive sélectionnée : %s",
+        "fa": "بایگانی انتخاب‌شده: %s",
+        "ru": "Выбранный архив: %s",
+        "ko": "선택한 아카이브: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b7c837172bdc3887e9f3eae46b53d36fb6f8078394614758860cada668b74729"
+    },
+    "menu.maintenance.cert.ca.intro": {
+      "source": "Choose the ACME certificate authority. Staging is the safe default for tests; production issues publicly trusted certificates and has stricter rate limits.",
+      "context": "Certificate issue: CA selection safety explanation.",
+      "translations": {
+        "en": "Choose the ACME certificate authority. Staging is the safe default for tests; production issues publicly trusted certificates and has stricter rate limits.",
+        "zh": "请选择 ACME 证书颁发机构。测试时建议使用 staging；production 会签发受公网信任的证书，且速率限制更严格。",
+        "fr": "Choisissez l’autorité de certification ACME. Staging est le choix sûr pour les tests ; production émet des certificats reconnus publiquement et ses limites de débit sont plus strictes.",
+        "fa": "مرجع صدور گواهی ACME را انتخاب کنید. staging انتخاب امن برای آزمایش است؛ production گواهی‌های معتبر عمومی صادر می‌کند و محدودیت نرخ سخت‌گیرانه‌تری دارد.",
+        "ru": "Выберите центр сертификации ACME. Staging — безопасный вариант для тестов; production выпускает публично доверенные сертификаты и имеет более строгие лимиты.",
+        "ko": "ACME 인증 기관을 선택하세요. 테스트에는 staging이 안전한 기본값이며, production은 공개적으로 신뢰되는 인증서를 발급하고 요청 제한이 더 엄격합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fdfd2d0b3440fd79e463bf28588a36899f702e9e2ca041392aeddee8ac659947"
+    },
+    "menu.maintenance.cert.ca.production": {
+      "source": "CA: production. A real, publicly trusted certificate will be requested.",
+      "context": "Certificate issue review: explicit production CA warning.",
+      "translations": {
+        "en": "CA: production. A real, publicly trusted certificate will be requested.",
+        "zh": "CA：production。将申请真实、受公网信任的证书。",
+        "fr": "AC : production. Un vrai certificat reconnu publiquement sera demandé.",
+        "fa": "CA: production. یک گواهی واقعی و معتبر عمومی درخواست می‌شود.",
+        "ru": "CA: production. Будет запрошен настоящий публично доверенный сертификат.",
+        "ko": "CA: production. 실제로 공개 신뢰되는 인증서를 요청합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e130e9c90fead2c1cccbc31930c4b8f00dea471b4d194f1ccf37c99f8fb6879a"
+    },
+    "menu.maintenance.cert.ca.productionChoice": {
+      "source": "Production CA (real publicly trusted certificates)",
+      "context": "Certificate issue: production CA menu choice.",
+      "translations": {
+        "en": "Production CA (real publicly trusted certificates)",
+        "zh": "Production CA（真实、受公网信任的证书）",
+        "fr": "AC production (vrais certificats reconnus publiquement)",
+        "fa": "CA production (گواهی‌های واقعی و معتبر عمومی)",
+        "ru": "Production CA (настоящие публично доверенные сертификаты)",
+        "ko": "Production CA(실제 공개 신뢰 인증서)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "31393afcb0ee73dfc8094f222d2f4a6337824a7f73ea53b868c0639fc83b48d7"
+    },
+    "menu.maintenance.cert.ca.productionShort": {
+      "source": "ACME directory: production",
+      "context": "Certificate renewal check: configured production ACME directory.",
+      "translations": {
+        "en": "ACME directory: production",
+        "zh": "ACME 目录：production",
+        "fr": "Répertoire ACME : production",
+        "fa": "فهرست ACME: production",
+        "ru": "Каталог ACME: production",
+        "ko": "ACME 디렉터리: production"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6fd7c401665c4aaeaa4ff7cb49276bf21fe8397de1c3e746077f8a4807914d71"
+    },
+    "menu.maintenance.cert.ca.prompt": {
+      "source": "Choose CA [1 staging, 2 production], or 0 to cancel:",
+      "context": "Certificate issue: CA choice prompt; blank accepts staging.",
+      "translations": {
+        "en": "Choose CA [1 staging, 2 production], or 0 to cancel:",
+        "zh": "选择 CA [1 staging，2 production]，或 0 取消：",
+        "fr": "Choisissez l’AC [1 staging, 2 production], ou 0 pour annuler :",
+        "fa": "CA را انتخاب کنید [1 staging، 2 production]، یا 0 برای لغو:",
+        "ru": "Выберите CA [1 staging, 2 production] или 0 для отмены:",
+        "ko": "CA 선택 [1 staging, 2 production], 0 취소:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f1e0c37e08cd657797019965fdb60ccc3627c13f9a2743806abb8ee9e194c495"
+    },
+    "menu.maintenance.cert.ca.staging": {
+      "source": "CA: staging. The test certificate is not publicly trusted.",
+      "context": "Certificate issue review: explicit staging CA warning; avoids implying real trusted cert.",
+      "translations": {
+        "en": "CA: staging. The test certificate is not publicly trusted.",
+        "zh": "CA：staging。测试证书不受公网信任。",
+        "fr": "AC : staging. Le certificat de test n’est pas reconnu publiquement.",
+        "fa": "CA: staging. گواهی آزمایشی از نظر عمومی معتمد نیست.",
+        "ru": "CA: staging. Тестовый сертификат не пользуется публичным доверием.",
+        "ko": "CA: staging. 테스트 인증서는 공개적으로 신뢰되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ea29f03e6bf01f376a3f65ee09a18ef25fd640662713c1d684468efdf5bee29f"
+    },
+    "menu.maintenance.cert.ca.stagingChoice": {
+      "source": "Staging CA (test certificates, not publicly trusted; default)",
+      "context": "Certificate issue: staging CA menu choice and default.",
+      "translations": {
+        "en": "Staging CA (test certificates, not publicly trusted; default)",
+        "zh": "Staging CA（测试证书，不受公网信任；默认）",
+        "fr": "AC staging (certificats de test non reconnus publiquement ; par défaut)",
+        "fa": "CA staging (گواهی آزمایشی، بدون اعتماد عمومی؛ پیش‌فرض)",
+        "ru": "Staging CA (тестовые сертификаты без публичного доверия; по умолчанию)",
+        "ko": "Staging CA(테스트 인증서, 공개 신뢰되지 않음, 기본값)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2ad540fe365ed8f1ab4e28a03e845cb984d559d5804cc8bc17e78655642470c0"
+    },
+    "menu.maintenance.cert.ca.stagingShort": {
+      "source": "ACME directory: staging",
+      "context": "Certificate renewal check: configured staging ACME directory.",
+      "translations": {
+        "en": "ACME directory: staging",
+        "zh": "ACME 目录：staging",
+        "fr": "Répertoire ACME : staging",
+        "fa": "فهرست ACME: staging",
+        "ru": "Каталог ACME: staging",
+        "ko": "ACME 디렉터리: staging"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e1d0e521581c80e3b237593893ff086bb116a29c2f5232b33852547387a80bec"
+    },
+    "menu.maintenance.cert.check.dryRun": {
+      "source": "Dry run only: certificate renewal was checked, not performed. No certificate or service was changed.",
+      "context": "Certificate renewal check: no mutation or restart.",
+      "translations": {
+        "en": "Dry run only: certificate renewal was checked, not performed. No certificate or service was changed.",
+        "zh": "仅 dry-run：已检查证书续期，但未执行续期。证书和服务均未更改。",
+        "fr": "Essai à blanc uniquement : le renouvellement a été vérifié, pas effectué. Aucun certificat ni service modifié.",
+        "fa": "فقط اجرای آزمایشی: تمدید گواهی بررسی شد اما انجام نشد. هیچ گواهی یا سرویسی تغییر نکرد.",
+        "ru": "Только пробный запуск: проверена возможность продления, само продление не выполнялось. Сертификат и службы не изменены.",
+        "ko": "모의 실행 전용: 인증서 갱신을 검사했을 뿐 수행하지 않았습니다. 인증서나 서비스가 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cf29df9337ef908574edda4efd29b09b1e6e8f19f277a29fdcb0f315d39d9d87"
+    },
+    "menu.maintenance.cert.check.notAfter": {
+      "source": "Valid until: %s",
+      "context": "Certificate issue/renew check: notAfter timestamp string.",
+      "translations": {
+        "en": "Valid until: %s",
+        "zh": "有效期至：%s",
+        "fr": "Valable jusqu’au : %s",
+        "fa": "اعتبار تا: %s",
+        "ru": "Действителен до: %s",
+        "ko": "유효 기간 종료: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "976dc93898661a2dd8c320eeb232df1d9393b9f30bf4b412c61ef75bd054fa7d"
+    },
+    "menu.maintenance.cert.check.renewAt": {
+      "source": "Renewal opens at: %s",
+      "context": "Certificate renewal check: renewal window timestamp.",
+      "translations": {
+        "en": "Renewal opens at: %s",
+        "zh": "续期窗口开始时间：%s",
+        "fr": "Ouverture du renouvellement : %s",
+        "fa": "آغاز بازه تمدید: %s",
+        "ru": "Окно продления открывается: %s",
+        "ko": "갱신 가능 시작: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30e5f83ed17ba2e071003828aee1f18fdd6ba4fd5606fe7af507f959bdba31bf"
+    },
+    "menu.maintenance.cert.check.state": {
+      "source": "State: %s · remaining days: %d",
+      "context": "Certificate renewal check: localized state label and integer remaining days.",
+      "translations": {
+        "en": "State: %s · remaining days: %d",
+        "zh": "状态：%s · 剩余天数：%d",
+        "fr": "État : %s · jours restants : %d",
+        "fa": "وضعیت: %s · روزهای باقی‌مانده: %d",
+        "ru": "Состояние: %s · осталось дней: %d",
+        "ko": "상태: %s · 남은 일수: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f38c138eab7455a63380bbcd16674f4bd206de5ad8b606983e0d3b77a78e734f"
+    },
+    "menu.maintenance.cert.issue.issued": {
+      "source": "Certificate issued or renewed.",
+      "context": "Certificate issue result: issued true.",
+      "translations": {
+        "en": "Certificate issued or renewed.",
+        "zh": "证书已签发或续期。",
+        "fr": "Certificat émis ou renouvelé.",
+        "fa": "گواهی صادر یا تمدید شد.",
+        "ru": "Сертификат выпущен или продлён.",
+        "ko": "인증서가 발급되거나 갱신되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a8d7f89c41562e810475aff448294115070c46ea85cc4059e1981c697bf1b33b"
+    },
+    "menu.maintenance.cert.issue.skipped": {
+      "source": "No new certificate was issued; the operation was skipped. Review the reason below.",
+      "context": "Certificate issue result: issued false; not a success claim.",
+      "translations": {
+        "en": "No new certificate was issued; the operation was skipped. Review the reason below.",
+        "zh": "未签发新证书；操作已跳过。请查看下方原因。",
+        "fr": "Aucun nouveau certificat émis ; opération ignorée. Consultez la raison ci-dessous.",
+        "fa": "گواهی جدیدی صادر نشد؛ عملیات رد شد. دلیل را در زیر ببینید.",
+        "ru": "Новый сертификат не выпущен; операция пропущена. Причина указана ниже.",
+        "ko": "새 인증서가 발급되지 않았고 작업을 건너뛰었습니다. 아래 사유를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ad2b1edfdc7cc9a7085a06f84e80fefa2c39ae97a849c6197da1a56cc97632c3"
+    },
+    "menu.maintenance.cert.realRootOnly": {
+      "source": "Certificate issue and renewal checks are available only on the real system root (/), not under an isolated or container root. Use the documented CLI for an isolated test setup.",
+      "context": "Certificate issue/renew check: real-root-only precondition.",
+      "translations": {
+        "en": "Certificate issue and renewal checks are available only on the real system root (/), not under an isolated or container root. Use the documented CLI for an isolated test setup.",
+        "zh": "证书签发和续期检查仅可在真实系统根目录（/）执行，不能用于隔离或容器根目录。隔离测试环境请使用文档中的 CLI。",
+        "fr": "L’émission et la vérification du renouvellement des certificats sont disponibles uniquement sur la racine système réelle (/), pas sous une racine isolée ou conteneurisée. Pour un test isolé, utilisez la CLI documentée.",
+        "fa": "صدور و بررسی تمدید گواهی فقط روی ریشه واقعی سیستم (/) در دسترس است، نه ریشه ایزوله یا کانتینر. برای محیط آزمایشی ایزوله از CLI مستند استفاده کنید.",
+        "ru": "Выпуск и проверка продления сертификатов доступны только в реальном системном корне (/), а не в изолированном или контейнерном. Для изолированного теста используйте документированный CLI.",
+        "ko": "인증서 발급 및 갱신 검사는 실제 시스템 루트(/)에서만 사용할 수 있으며 격리 또는 컨테이너 루트에서는 불가능합니다. 격리 테스트 환경에서는 문서화된 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "47c65cad27dd5cac264abcaa591ba7c10b7ed04b8356cc3d2ec5361b8350b438"
+    },
+    "menu.maintenance.cert.result.domain": {
+      "source": "Domain: %s",
+      "context": "Certificate issue result: domain.",
+      "translations": {
+        "en": "Domain: %s",
+        "zh": "域名：%s",
+        "fr": "Domaine : %s",
+        "fa": "دامنه: %s",
+        "ru": "Домен: %s",
+        "ko": "도메인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d89d6eb9d66c13091c3d5e92fc21e9629fc54816246585c0a8d482ee019a80a0"
+    },
+    "menu.maintenance.cert.review": {
+      "source": "Review certificate request:\nDomain: %s\nWebroot: %s\nCertificate: %s\nPrivate key: %s",
+      "context": "Certificate issue confirmation: domain, webroot, cert output, key output; four strings.",
+      "translations": {
+        "en": "Review certificate request:\nDomain: %s\nWebroot: %s\nCertificate: %s\nPrivate key: %s",
+        "zh": "请确认证书申请信息：\n域名：%s\nWebroot：%s\n证书：%s\n私钥：%s",
+        "fr": "Vérifiez la demande de certificat :\nDomaine : %s\nWebroot : %s\nCertificat : %s\nClé privée : %s",
+        "fa": "درخواست گواهی را بررسی کنید:\nدامنه: %s\nWebroot: %s\nگواهی: %s\nکلید خصوصی: %s",
+        "ru": "Проверьте запрос сертификата:\nДомен: %s\nWebroot: %s\nСертификат: %s\nЗакрытый ключ: %s",
+        "ko": "인증서 요청 정보를 확인하세요:\n도메인: %s\nWebroot: %s\n인증서: %s\n개인 키: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b80c276b0d8fa06f4d40c85bb81a91079c644eab2052efe4e82f8d21c925786a"
+    },
+    "menu.maintenance.cert.scheduleHint": {
+      "source": "You can review or install automatic renewal in Schedule tasks. Installing the schedule enables the complete fixed job set.",
+      "context": "Certificate issue result: hint about full schedule installation.",
+      "translations": {
+        "en": "You can review or install automatic renewal in Schedule tasks. Installing the schedule enables the complete fixed job set.",
+        "zh": "可在计划任务中查看或安装自动续期。安装计划任务会启用完整的固定任务集合。",
+        "fr": "Vous pouvez consulter ou installer le renouvellement automatique dans Tâches planifiées. L’installation active l’ensemble complet des tâches fixes.",
+        "fa": "می‌توانید تمدید خودکار را در وظایف زمان‌بندی‌شده بررسی یا نصب کنید. نصب زمان‌بند، مجموعه کامل وظایف ثابت را فعال می‌کند.",
+        "ru": "Автопродление можно проверить или установить в разделе планирования. Установка включает полный фиксированный набор задач.",
+        "ko": "예약 작업에서 자동 갱신을 검토하거나 설치할 수 있습니다. 예약을 설치하면 고정된 전체 작업 집합이 활성화됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0e18530cdcb1b187ac29a518fb7d43b13fc4e8b5271b564a3799f759bdd66f10"
+    },
+    "menu.maintenance.recover.action": {
+      "source": "Recovery action completed: %s / %s",
+      "context": "备份事务恢复结果",
+      "translations": {
+        "en": "Recovery action completed: %s / %s",
+        "zh": "恢复操作已完成：%s / %s",
+        "fr": "Action de récupération terminée : %s / %s",
+        "fa": "کار بازیابی انجام شد: %s / %s",
+        "ru": "Действие восстановления выполнено: %s / %s",
+        "ko": "복구 작업 완료: %s / %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "36e4363b5a6869f11247e9905e4e2668a05d0ec5c10689962ec25c9b05b9a379"
+    },
+    "menu.maintenance.recover.confirm": {
+      "source": "Recover the interrupted transaction now?",
+      "context": "备份事务恢复确认",
+      "translations": {
+        "en": "Recover the interrupted transaction now?",
+        "zh": "立即恢复未完成的事务？",
+        "fr": "Récupérer maintenant la transaction interrompue ?",
+        "fa": "تراکنش ناتمام اکنون بازیابی شود؟",
+        "ru": "Восстановить прерванную транзакцию сейчас?",
+        "ko": "중단된 트랜잭션을 지금 복구할까요?"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "444c2f7ce2bb1d71019a373e68046cd6b778e7755dc79ecd3c32acd28b0d7192"
+    },
+    "menu.maintenance.recover.impact": {
+      "source": "Recovery follows the existing journal and rollback rules. Do not interrupt it.",
+      "context": "备份事务恢复影响",
+      "translations": {
+        "en": "Recovery follows the existing journal and rollback rules. Do not interrupt it.",
+        "zh": "恢复将遵循现有日志与回滚规则，请勿中断。",
+        "fr": "La récupération suit le journal et les règles de retour arrière. Ne l’interrompez pas.",
+        "fa": "بازیابی از گزارش و قواعد بازگردانی موجود پیروی می‌کند؛ آن را متوقف نکنید.",
+        "ru": "Восстановление выполняется по журналу и правилам отката. Не прерывайте его.",
+        "ko": "복구는 기존 저널과 롤백 규칙을 따릅니다. 중단하지 마세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "84ceb20ff492ef8ff942e05274b34e93eaa6a857d2a9e6b4ac1355a8a6e82daf"
+    },
+    "menu.maintenance.recover.none": {
+      "source": "No interrupted transaction needs recovery.",
+      "context": "无待恢复事务",
+      "translations": {
+        "en": "No interrupted transaction needs recovery.",
+        "zh": "没有需要恢复的未完成事务。",
+        "fr": "Aucune transaction interrompue à récupérer.",
+        "fa": "تراکنش ناتمامی برای بازیابی وجود ندارد.",
+        "ru": "Нет прерванных транзакций для восстановления.",
+        "ko": "복구할 중단된 트랜잭션이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "17c8efe92c3e530158ab4ff9bdc937ca1bf707a16e3ec28252ee1ac41aefe34f"
+    },
+    "menu.maintenance.recover.pending": {
+      "source": "An unfinished transaction requires attention.",
+      "context": "待恢复事务",
+      "translations": {
+        "en": "An unfinished transaction requires attention.",
+        "zh": "有一个未完成事务需要处理。",
+        "fr": "Une transaction inachevée nécessite attention.",
+        "fa": "یک تراکنش ناتمام نیاز به رسیدگی دارد.",
+        "ru": "Незавершённая транзакция требует внимания.",
+        "ko": "미완료 트랜잭션에 주의가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4d0e6484a3025a561a8815cc8c73606e0dcbe46309c78558298d63d886009127"
+    },
+    "menu.maintenance.recover.state": {
+      "source": "Journal state: %s",
+      "context": "事务日志状态",
+      "translations": {
+        "en": "Journal state: %s",
+        "zh": "日志状态：%s",
+        "fr": "État du journal : %s",
+        "fa": "وضعیت گزارش: %s",
+        "ru": "Состояние журнала: %s",
+        "ko": "저널 상태: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0ea620062763cab7fa54fa822f31487685572ffa7defba717f5451dfcdb5e0c2"
+    },
+    "menu.maintenance.recover.title": {
+      "source": "Recover interrupted transaction",
+      "context": "事务恢复标题",
+      "translations": {
+        "en": "Recover interrupted transaction",
+        "zh": "恢复未完成事务",
+        "fr": "Récupérer une transaction interrompue",
+        "fa": "بازیابی تراکنش ناتمام",
+        "ru": "Восстановление прерванной транзакции",
+        "ko": "중단된 트랜잭션 복구"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "db57e37309515fb6605814db9fca3c6b5dce2d6cc5feb5d4c6af1b9572fed512"
+    },
+    "menu.maintenance.restore.done": {
+      "source": "Restore completed.",
+      "context": "恢复成功标题",
+      "translations": {
+        "en": "Restore completed.",
+        "zh": "恢复完成。",
+        "fr": "Restauration terminée.",
+        "fa": "بازیابی کامل شد.",
+        "ru": "Восстановление завершено.",
+        "ko": "복원이 완료되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "86ca017bd72b1aa77fd600b02fd6f1ae3d82f10d14d22d2a35af4f6b614bce5f"
+    },
+    "menu.maintenance.restore.dryRunSummary": {
+      "source": "Dry run: %d files from %s",
+      "context": "恢复预览摘要",
+      "translations": {
+        "en": "Dry run: %d files from %s",
+        "zh": "预览：%d 个文件，来自 %s",
+        "fr": "Simulation : %d fichiers depuis %s",
+        "fa": "پیش‌نمایش: %d فایل از %s",
+        "ru": "Проверка: %d файлов из %s",
+        "ko": "미리 보기: %d개 파일, %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "15e05f8feb47213e73eb3654f5964e4cd2f816c636368bc21b78bc8fcff7c70c"
+    },
+    "menu.maintenance.restore.moreFiles": {
+      "source": "%d more unchanged or changed entries are omitted from this preview.",
+      "context": "恢复预览更多文件",
+      "translations": {
+        "en": "%d more unchanged or changed entries are omitted from this preview.",
+        "zh": "预览还省略了 %d 个条目。",
+        "fr": "%d autres entrées sont omises de cet aperçu.",
+        "fa": "%d مورد دیگر در این پیش‌نمایش نشان داده نشده است.",
+        "ru": "В обзоре опущено ещё %d записей.",
+        "ko": "미리 보기에서 %d개 항목이 더 생략되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e825306837d7718fff692c5728e3df8223cb2c1027d8cb35012fa2151abfe650"
+    },
+    "menu.maintenance.restore.previewCounts": {
+      "source": "%d entries checked; %d files would be added or replaced.",
+      "context": "恢复预览计数",
+      "translations": {
+        "en": "%d entries checked; %d files would be added or replaced.",
+        "zh": "已检查 %d 个条目；将新增或替换 %d 个文件。",
+        "fr": "%d entrées vérifiées ; %d fichiers seraient ajoutés ou remplacés.",
+        "fa": "%d مورد بررسی شد؛ %d فایل افزوده یا جایگزین می‌شود.",
+        "ru": "Проверено записей: %d; будет добавлено или заменено файлов: %d.",
+        "ko": "%d개 항목 확인; %d개 파일 추가 또는 교체 예정."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "932a868d59c7cf7f4ba6483fcb42291f6a66832c5da7ae10ea86289e9e3de2a6"
+    },
+    "menu.maintenance.restore.restoredCount": {
+      "source": "%d files restored by the existing transaction.",
+      "context": "恢复文件数",
+      "translations": {
+        "en": "%d files restored by the existing transaction.",
+        "zh": "现有事务已恢复 %d 个文件。",
+        "fr": "%d fichiers restaurés par la transaction existante.",
+        "fa": "%d فایل توسط تراکنش موجود بازیابی شد.",
+        "ru": "Существующая транзакция восстановила файлов: %d.",
+        "ko": "기존 트랜잭션이 %d개 파일을 복원했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "01f7cdfe476698e059b2cadc8d8a6995eb8ad59b19a5903fa3b7e3da162ddbfa"
+    },
+    "menu.maintenance.schedule.alreadyInstalled": {
+      "source": "The scheduler is already installed. Continuing may update its configuration.",
+      "context": "调度已安装",
+      "translations": {
+        "en": "The scheduler is already installed. Continuing may update its configuration.",
+        "zh": "调度器已安装；继续可能更新其配置。",
+        "fr": "Le planificateur est déjà installé. Continuer peut modifier sa configuration.",
+        "fa": "زمان‌بند از قبل نصب شده است؛ ادامه ممکن است پیکربندی آن را به‌روزرسانی کند.",
+        "ru": "Планировщик уже установлен. Продолжение может обновить его конфигурацию.",
+        "ko": "스케줄러가 이미 설치되어 있습니다. 계속하면 구성이 업데이트될 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "da38324bc4055aabca8f0833f1c045b807a77712de37857ae071acf814004d05"
+    },
+    "menu.maintenance.schedule.autoUpdate": {
+      "source": "The manager self-update job keeps its existing authorization and channel settings.",
+      "context": "调度自更新边界",
+      "translations": {
+        "en": "The manager self-update job keeps its existing authorization and channel settings.",
+        "zh": "管理器自更新任务沿用已有授权与更新通道设置。",
+        "fr": "La tâche de mise à jour du gestionnaire conserve ses autorisations et son canal existants.",
+        "fa": "کار به‌روزرسانی خودکار مدیر، مجوز و کانال فعلی خود را حفظ می‌کند.",
+        "ru": "Задание самообновления менеджера сохраняет прежние разрешения и канал.",
+        "ko": "관리자 자체 업데이트 작업은 기존 권한과 채널 설정을 유지합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5ac430f071d123b07e4ddc6f1278f8d224ed304e9c0e2c532c3627050c91c227"
+    },
+    "menu.maintenance.schedule.fullInstallNote": {
+      "source": "Selecting a task installs or updates the complete fixed scheduler job set, not only that one job.",
+      "context": "完整调度安装说明",
+      "translations": {
+        "en": "Selecting a task installs or updates the complete fixed scheduler job set, not only that one job.",
+        "zh": "选择单项任务也会安装或更新完整的固定调度任务集，而不只是这一项。",
+        "fr": "Choisir une tâche installe ou met à jour l’ensemble complet des tâches planifiées, pas seulement celle-ci.",
+        "fa": "انتخاب یک کار، مجموعه کامل کارهای زمان‌بندی را نصب یا به‌روزرسانی می‌کند، نه فقط همان کار.",
+        "ru": "Выбор одного задания устанавливает или обновляет весь фиксированный набор заданий, а не только его.",
+        "ko": "하나의 작업을 선택해도 해당 작업만이 아니라 전체 예약 작업 집합을 설치하거나 업데이트합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6c5aa7b544d65827ab4886ee78cbb2503149c598633590e180224cdb964aa560"
+    },
+    "menu.maintenance.schedule.fullRemoveNote": {
+      "source": "Selecting a task removes the complete scheduler timer and all of its managed jobs.",
+      "context": "完整调度移除说明",
+      "translations": {
+        "en": "Selecting a task removes the complete scheduler timer and all of its managed jobs.",
+        "zh": "选择单项任务也会移除整个调度计时器及其全部托管任务。",
+        "fr": "Choisir une tâche supprime toute la minuterie planifiée et toutes ses tâches gérées.",
+        "fa": "انتخاب یک کار، کل تایمر زمان‌بند و همه کارهای مدیریت‌شده آن را حذف می‌کند.",
+        "ru": "Выбор одного задания удаляет весь таймер планировщика и все управляемые задания.",
+        "ko": "하나의 작업을 선택해도 전체 스케줄러 타이머와 모든 관리 작업이 제거됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "da88877a80236c78ecbdcdaed4d1c3677ec0f822ff3b4cb59134b081cdc65128"
+    },
+    "menu.maintenance.schedule.install.impact": {
+      "source": "This installs or updates the managed systemd timer. Review the complete job list before continuing.",
+      "context": "调度安装影响",
+      "translations": {
+        "en": "This installs or updates the managed systemd timer. Review the complete job list before continuing.",
+        "zh": "这将安装或更新托管的 systemd timer；继续前请核对完整任务列表。",
+        "fr": "Cela installe ou met à jour la minuterie systemd gérée. Vérifiez la liste complète des tâches.",
+        "fa": "این کار تایمر systemd مدیریت‌شده را نصب یا به‌روزرسانی می‌کند؛ فهرست کامل کارها را بررسی کنید.",
+        "ru": "Будет установлен или обновлён управляемый таймер systemd. Проверьте полный список заданий.",
+        "ko": "관리형 systemd 타이머를 설치하거나 업데이트합니다. 계속하기 전에 전체 작업 목록을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4b5d8623eab590896d4360a554b8f70548c21ec57ff3d47dad101bc3e3fd7398"
+    },
+    "menu.maintenance.schedule.installed": {
+      "source": "Scheduler installation completed.",
+      "context": "调度安装结果",
+      "translations": {
+        "en": "Scheduler installation completed.",
+        "zh": "调度器安装完成。",
+        "fr": "Installation du planificateur terminée.",
+        "fa": "نصب زمان‌بند کامل شد.",
+        "ru": "Планировщик установлен.",
+        "ko": "스케줄러 설치가 완료되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "07c07f751b9f4ee3db4a1086ede4905a83075ae5497c92e7726388da6781f72f"
+    },
+    "menu.maintenance.schedule.interval": {
+      "source": "Run interval: %d seconds",
+      "context": "调度间隔",
+      "translations": {
+        "en": "Run interval: %d seconds",
+        "zh": "执行间隔：%d 秒",
+        "fr": "Intervalle d’exécution : %d secondes",
+        "fa": "فاصله اجرا: %d ثانیه",
+        "ru": "Интервал запуска: %d секунд",
+        "ko": "실행 간격: %d초"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "16605b1b1d5f840efe691fcc7f233da85c3bcc561b3a7e891ba6cff3206cac21"
+    },
+    "menu.maintenance.schedule.jobs": {
+      "source": "Managed jobs: %s",
+      "context": "调度任务列表",
+      "translations": {
+        "en": "Managed jobs: %s",
+        "zh": "托管任务：%s",
+        "fr": "Tâches gérées : %s",
+        "fa": "کارهای مدیریت‌شده: %s",
+        "ru": "Управляемые задания: %s",
+        "ko": "관리 작업: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0421e5ee9ad050635784eda4db45ddb3df501c7ba21e8be122adda3844fb7da2"
+    },
+    "menu.maintenance.schedule.noApply": {
+      "source": "This scheduler does not automatically apply Xray or Nginx component updates.",
+      "context": "禁止组件自动更新",
+      "translations": {
+        "en": "This scheduler does not automatically apply Xray or Nginx component updates.",
+        "zh": "该调度器不会自动应用 Xray 或 Nginx 组件更新。",
+        "fr": "Ce planificateur n’applique pas automatiquement les mises à jour de Xray ou Nginx.",
+        "fa": "این زمان‌بند به‌طور خودکار به‌روزرسانی مؤلفه‌های Xray یا Nginx را اعمال نمی‌کند.",
+        "ru": "Этот планировщик не применяет обновления компонентов Xray или Nginx автоматически.",
+        "ko": "이 스케줄러는 Xray 또는 Nginx 구성 요소 업데이트를 자동으로 적용하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30c8663094f08413779deb5205f51bff869bc54ac82bd809d353af468787df0e"
+    },
+    "menu.maintenance.schedule.remove.actions": {
+      "source": "%d scheduler removal actions completed.",
+      "context": "调度移除操作数",
+      "translations": {
+        "en": "%d scheduler removal actions completed.",
+        "zh": "已完成 %d 项调度移除操作。",
+        "fr": "%d actions de suppression du planificateur terminées.",
+        "fa": "%d اقدام حذف زمان‌بند انجام شد.",
+        "ru": "Выполнено действий по удалению планировщика: %d.",
+        "ko": "스케줄러 제거 작업 %d개 완료."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "36510fae793a7e83dd38c1d33e82ba578cf702f8c1f62d2cccc3ed95c6d0b485"
+    },
+    "menu.maintenance.schedule.remove.configKept": {
+      "source": "Saved schedule settings, certificates, backups and GeoData files are kept.",
+      "context": "调度移除保留项",
+      "translations": {
+        "en": "Saved schedule settings, certificates, backups and GeoData files are kept.",
+        "zh": "已保存的调度设置、证书、备份和 GeoData 文件都会保留。",
+        "fr": "Les paramètres planifiés, certificats, sauvegardes et fichiers GeoData sont conservés.",
+        "fa": "تنظیمات زمان‌بندی، گواهی‌ها، پشتیبان‌ها و فایل‌های GeoData حفظ می‌شوند.",
+        "ru": "Сохранённые настройки расписания, сертификаты, копии и файлы GeoData сохраняются.",
+        "ko": "저장된 예약 설정, 인증서, 백업 및 GeoData 파일은 유지됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6ed5663591334e072568c0d1be1a715755bd1c6a427fcfd7bdf538d938dc2ba4"
+    },
+    "menu.maintenance.schedule.remove.impact": {
+      "source": "This stops and removes the complete managed scheduler timer. No certificate or GeoData refresh will run until it is reinstalled.",
+      "context": "调度移除影响",
+      "translations": {
+        "en": "This stops and removes the complete managed scheduler timer. No certificate or GeoData refresh will run until it is reinstalled.",
+        "zh": "这将停止并移除整个托管调度计时器；重新安装前不会执行证书或 GeoData 自动刷新。",
+        "fr": "Cela arrête et supprime toute la minuterie gérée. Aucun renouvellement de certificat ni actualisation GeoData ne sera planifié avant réinstallation.",
+        "fa": "این کار کل تایمر مدیریت‌شده را متوقف و حذف می‌کند؛ تا نصب مجدد، تمدید گواهی یا تازه‌سازی GeoData اجرا نمی‌شود.",
+        "ru": "Это остановит и удалит весь управляемый таймер. До переустановки автоматическое продление сертификатов и обновление GeoData выполняться не будут.",
+        "ko": "전체 관리형 타이머를 중지하고 제거합니다. 다시 설치할 때까지 인증서 또는 GeoData 자동 새로고침이 실행되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "47dcafa5353e34f82bac16d71d63e15171f3962dc40f0549ffec5d408e9ea994"
+    },
+    "menu.maintenance.schedule.removed": {
+      "source": "Managed scheduler removed.",
+      "context": "调度移除结果",
+      "translations": {
+        "en": "Managed scheduler removed.",
+        "zh": "托管调度器已移除。",
+        "fr": "Planificateur géré supprimé.",
+        "fa": "زمان‌بند مدیریت‌شده حذف شد.",
+        "ru": "Управляемый планировщик удалён.",
+        "ko": "관리형 스케줄러가 제거되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3185721099cfe370a46b239f16372bc46cbb2d527301d51968758a95a1864999"
+    },
+    "menu.maintenance.schedule.statusUnreadable": {
+      "source": "Saved job state is unreadable; the actual timer status is shown separately.",
+      "context": "调度状态不可读",
+      "translations": {
+        "en": "Saved job state is unreadable; the actual timer status is shown separately.",
+        "zh": "已保存的任务状态不可读；timer 实际状态会单独显示。",
+        "fr": "L’état des tâches enregistré est illisible ; l’état réel de la minuterie est affiché séparément.",
+        "fa": "وضعیت ذخیره‌شده کارها خوانا نیست؛ وضعیت واقعی تایمر جداگانه نشان داده می‌شود.",
+        "ru": "Сохранённое состояние заданий не читается; фактическое состояние таймера показано отдельно.",
+        "ko": "저장된 작업 상태를 읽을 수 없습니다. 실제 타이머 상태는 별도로 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7b9fe7236e078dd875a41349f4e25a72461bd66e475bca3da4e4995c1041d0d8"
+    },
+    "menu.maintenance.schedule.timerState": {
+      "source": "Timer: %s · installed: %t",
+      "context": "调度器实际状态",
+      "translations": {
+        "en": "Timer: %s · installed: %t",
+        "zh": "计时器：%s · 已安装：%t",
+        "fr": "Minuterie : %s · installée : %t",
+        "fa": "تایمر: %s · نصب‌شده: %t",
+        "ru": "Таймер: %s · установлен: %t",
+        "ko": "타이머: %s · 설치됨: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b00f7b7681b4ace53e262fcd4c1f0c5ae0fcc2807f48a8c4eac90becbedba7f2"
+    },
+    "menu.maintenance.verify.ok": {
+      "source": "Backup verification passed.",
+      "context": "备份验证成功",
+      "translations": {
+        "en": "Backup verification passed.",
+        "zh": "备份校验通过。",
+        "fr": "Vérification de la sauvegarde réussie.",
+        "fa": "بررسی پشتیبان موفق بود.",
+        "ru": "Проверка резервной копии пройдена.",
+        "ko": "백업 검증을 통과했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "39c2c36b804e66f84da1764089c11c97cf55a6cd80bbbcc99239b6922f3bde1a"
+    },
+    "menu.maintenance.verify.summary": {
+      "source": "%d entries · created %s · GeoData included: %s",
+      "context": "备份验证摘要",
+      "translations": {
+        "en": "%d entries · created %s · GeoData included: %s",
+        "zh": "%d 个条目 · 创建于 %s · 包含 GeoData：%s",
+        "fr": "%d entrées · créé le %s · GeoData inclus : %s",
+        "fa": "%d مورد · ایجادشده %s · GeoData شامل: %s",
+        "ru": "Записей: %d · создано %s · GeoData включены: %s",
+        "ko": "항목 %d개 · 생성 %s · GeoData 포함: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "671a3b392ef8c6851791191d29911e175ef1ea5c23f479d28295af6ffd534ad0"
+    },
+    "menu.relay.edit.title": {
+      "source": "Edit relay target",
+      "context": "中转编辑标题",
+      "translations": {
+        "en": "Edit relay target",
+        "zh": "修改中转目标",
+        "fr": "Modifier la cible du relais",
+        "fa": "ویرایش هدف رله",
+        "ru": "Изменить цель ретрансляции",
+        "ko": "중계 대상 편집"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "926622088e4e5ce43769884f1d73b483a862167b01a8992503a7f15d592665d5"
+    },
+    "menu.relay.edit.target": {
+      "source": "Backend host:port",
+      "context": "中转后端字段",
+      "translations": {
+        "en": "Backend host:port",
+        "zh": "后端 host:port",
+        "fr": "Hôte:port du serveur dorsal",
+        "fa": "host:port بک‌اند",
+        "ru": "Бэкенд host:port",
+        "ko": "백엔드 host:port"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cd2568ee18a4641dcdc1fd80b4ed89e347b5c66f883d462df8842fae233b9179"
+    },
+    "menu.relay.edit.currentTarget": {
+      "source": "Current backend: %s",
+      "context": "当前中转后端",
+      "translations": {
+        "en": "Current backend: %s",
+        "zh": "当前后端：%s",
+        "fr": "Serveur dorsal actuel : %s",
+        "fa": "بک‌اند فعلی: %s",
+        "ru": "Текущий бэкенд: %s",
+        "ko": "현재 백엔드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a6953eeefd07174c69f09378e02032532de2e83f82022bc3c163d851748676c5"
+    },
+    "menu.relay.edit.targetHint": {
+      "source": "Enter the upstream host:port that Nginx should forward to. Leave empty to keep the current value.",
+      "context": "中转后端提示",
+      "translations": {
+        "en": "Enter the upstream host:port that Nginx should forward to. Leave empty to keep the current value.",
+        "zh": "输入 Nginx 转发的上游 host:port；留空沿用当前值。",
+        "fr": "Saisissez l’hôte:port en amont vers lequel Nginx doit transférer. Laissez vide pour conserver la valeur actuelle.",
+        "fa": "host:port بالادستی برای ارسال توسط Nginx را وارد کنید؛ برای حفظ مقدار فعلی خالی بگذارید.",
+        "ru": "Введите upstream host:port, куда Nginx будет передавать трафик. Пусто — оставить текущее значение.",
+        "ko": "Nginx가 전달할 업스트림 host:port를 입력하세요. 현재 값을 유지하려면 비워 두세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9691e1ccd7593385d1c71364526ffd7ef5b80c7c518ce38b169997b91a771941"
+    },
+    "menu.relay.edit.targetPrompt": {
+      "source": "Backend host:port (empty = current)",
+      "context": "中转后端输入",
+      "translations": {
+        "en": "Backend host:port (empty = current)",
+        "zh": "后端 host:port（留空 = 当前值）",
+        "fr": "Hôte:port dorsal (vide = actuel)",
+        "fa": "host:port بک‌اند (خالی = فعلی)",
+        "ru": "Бэкенд host:port (пусто = текущее)",
+        "ko": "백엔드 host:port (비워 두면 현재 값)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e6fcdb4ea798154a5931de05a972da10f97d450a38d438b37a23074bb6cc5be8"
+    },
+    "menu.relay.edit.targetInvalid": {
+      "source": "Enter a valid host:port with a port from 1 to 65535.",
+      "context": "中转后端非法",
+      "translations": {
+        "en": "Enter a valid host:port with a port from 1 to 65535.",
+        "zh": "请输入有效的 host:port，端口范围 1–65535。",
+        "fr": "Saisissez un hôte:port valide avec un port de 1 à 65535.",
+        "fa": "یک host:port معتبر با درگاه 1 تا 65535 وارد کنید.",
+        "ru": "Введите корректный host:port; порт от 1 до 65535.",
+        "ko": "1~65535 포트의 유효한 host:port를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "afe73d3ef4d7b32b32ce889a28fde7bb3ca00ca5d18fe51104cafc95ed58bb90"
+    },
+    "menu.relay.edit.listen": {
+      "source": "Public listen port",
+      "context": "中转监听字段",
+      "translations": {
+        "en": "Public listen port",
+        "zh": "对外监听端口",
+        "fr": "Port d’écoute public",
+        "fa": "درگاه شنود عمومی",
+        "ru": "Публичный порт прослушивания",
+        "ko": "공개 수신 포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bad4b0dfc0a27e6860310c270726d24a8d86d42da2d9f81e21d3159da724021e"
+    },
+    "menu.relay.edit.currentListen": {
+      "source": "Current listen port: %s",
+      "context": "当前中转端口",
+      "translations": {
+        "en": "Current listen port: %s",
+        "zh": "当前监听端口：%s",
+        "fr": "Port d’écoute actuel : %s",
+        "fa": "درگاه شنود فعلی: %s",
+        "ru": "Текущий порт прослушивания: %s",
+        "ko": "현재 수신 포트: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "00306ab00764e5bc508a9aae4f989839a6a31a15493106c737842f8a1672247e"
+    },
+    "menu.relay.edit.listenHint": {
+      "source": "This changes the Nginx relay listener, not the Xray inbound port. Leave empty to keep the current value.",
+      "context": "中转监听提示",
+      "translations": {
+        "en": "This changes the Nginx relay listener, not the Xray inbound port. Leave empty to keep the current value.",
+        "zh": "这会修改 Nginx 中转监听端口，不是 Xray inbound 端口；留空沿用当前值。",
+        "fr": "Cela modifie le port d’écoute du relais Nginx, pas le port inbound Xray. Laissez vide pour conserver la valeur actuelle.",
+        "fa": "این مقدار درگاه شنود رله Nginx را تغییر می‌دهد، نه درگاه inbound Xray؛ برای حفظ مقدار فعلی خالی بگذارید.",
+        "ru": "Изменяется порт ретрансляции Nginx, а не inbound-порт Xray. Пусто — оставить текущее значение.",
+        "ko": "Xray 인바운드 포트가 아니라 Nginx 중계 수신 포트를 변경합니다. 현재 값을 유지하려면 비워 두세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "81f9229011f42788d34053f9880249b634fa994f1f84efb6acf3d5145df4012e"
+    },
+    "menu.relay.edit.listenPrompt": {
+      "source": "Listen port (empty = current)",
+      "context": "中转监听输入",
+      "translations": {
+        "en": "Listen port (empty = current)",
+        "zh": "监听端口（留空 = 当前值）",
+        "fr": "Port d’écoute (vide = actuel)",
+        "fa": "درگاه شنود (خالی = فعلی)",
+        "ru": "Порт прослушивания (пусто = текущий)",
+        "ko": "수신 포트 (비워 두면 현재 값)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "786c6d27debecb0d61dbab82cc1a1b76722b1702916f1fda493231b045c42cd0"
+    },
+    "menu.relay.edit.listenInvalid": {
+      "source": "Enter a port from 1 to 65535.",
+      "context": "中转端口非法",
+      "translations": {
+        "en": "Enter a port from 1 to 65535.",
+        "zh": "请输入 1–65535 之间的端口。",
+        "fr": "Saisissez un port de 1 à 65535.",
+        "fa": "درگاهی بین 1 تا 65535 وارد کنید.",
+        "ru": "Введите порт от 1 до 65535.",
+        "ko": "1~65535 사이의 포트를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7d99dd620c5b9d42805b21ab427e0653545fdf39b2f3b594d4bcc573d389a468"
+    },
+    "menu.relay.edit.review": {
+      "source": "Backend: %s → %s · listen: %s → %s",
+      "context": "中转变更预览",
+      "translations": {
+        "en": "Backend: %s → %s · listen: %s → %s",
+        "zh": "后端：%s → %s · 监听：%s → %s",
+        "fr": "Dorsal : %s → %s · écoute : %s → %s",
+        "fa": "بک‌اند: %s → %s · شنود: %s → %s",
+        "ru": "Бэкенд: %s → %s · прослушивание: %s → %s",
+        "ko": "백엔드: %s → %s · 수신: %s → %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d3a9c027aecaa9c87617a431a62b50c5a4d448ea5c1074bd32c67340fbd3d8e5"
+    },
+    "menu.relay.edit.impact": {
+      "source": "The managed Nginx configuration is validated and reloaded. Existing client connections may be interrupted; the transaction restores the previous configuration if verification fails.",
+      "context": "中转变更影响",
+      "translations": {
+        "en": "The managed Nginx configuration is validated and reloaded. Existing client connections may be interrupted; the transaction restores the previous configuration if verification fails.",
+        "zh": "将校验并重载托管 Nginx 配置，现有客户端连接可能中断；验证失败时由事务恢复原配置。",
+        "fr": "La configuration Nginx gérée est validée puis rechargée. Les connexions clients peuvent être interrompues ; la transaction restaure la configuration précédente si la vérification échoue.",
+        "fa": "پیکربندی Nginx مدیریت‌شده بررسی و بارگذاری مجدد می‌شود؛ اتصال‌های فعلی ممکن است قطع شوند و در صورت شکست تأیید، تراکنش پیکربندی قبلی را بازمی‌گرداند.",
+        "ru": "Управляемая конфигурация Nginx проверяется и перезагружается. Клиентские соединения могут прерваться; при ошибке проверки транзакция восстановит прежнюю конфигурацию.",
+        "ko": "관리형 Nginx 구성을 검증하고 다시 로드합니다. 기존 클라이언트 연결이 끊길 수 있으며, 검증 실패 시 트랜잭션이 이전 구성을 복원합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5ddc0fb99c99658902765113b3bb6114c28d70bb57631c870d4dda2a26b33dad"
+    },
+    "menu.relay.edit.defaultsUnavailable": {
+      "source": "Current relay defaults are incomplete. Read the relay status and retry, or use the documented CLI with explicit values.",
+      "context": "中转默认值缺失",
+      "translations": {
+        "en": "Current relay defaults are incomplete. Read the relay status and retry, or use the documented CLI with explicit values.",
+        "zh": "当前中转默认值不完整。请先查看中转状态后重试，或按文档使用带明确参数的 CLI。",
+        "fr": "Les valeurs actuelles du relais sont incomplètes. Vérifiez son état puis réessayez, ou utilisez la CLI documentée avec des valeurs explicites.",
+        "fa": "مقادیر پیش‌فرض رله ناقص است؛ وضعیت رله را بررسی و دوباره تلاش کنید یا از CLI مستند با مقادیر مشخص استفاده کنید.",
+        "ru": "Текущие значения ретранслятора неполны. Проверьте состояние и повторите либо используйте документированный CLI с явными параметрами.",
+        "ko": "현재 중계 기본값이 불완전합니다. 중계 상태를 확인한 후 다시 시도하거나 명시적 값과 함께 문서화된 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7536ff25faa3aa34cf3e6932161402bdb730aff5e722effac978cd9eb99d6a10"
+    },
+    "menu.relay.edit.unavailable": {
+      "source": "A readable managed relay configuration is required before editing its target.",
+      "context": "中转不可编辑",
+      "translations": {
+        "en": "A readable managed relay configuration is required before editing its target.",
+        "zh": "修改中转目标前，必须能读取受管中转配置。",
+        "fr": "Une configuration de relais gérée lisible est requise avant de modifier sa cible.",
+        "fa": "پیش از ویرایش هدف رله، پیکربندی مدیریت‌شده خوانا لازم است.",
+        "ru": "Перед изменением цели необходимо прочитать управляемую конфигурацию ретранслятора.",
+        "ko": "대상을 편집하기 전에 읽을 수 있는 관리형 중계 구성이 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0010901d73f89e15dbfa20afd574afa86713e1dddc209e68114107983e5d8f76"
+    },
+    "menu.maintenance.restore.change.replace": {
+      "source": "Replace: %s",
+      "context": "恢复预览：替换文件 %s",
+      "translations": {
+        "en": "Replace: %s",
+        "zh": "替换：%s",
+        "fr": "Remplacer : %s",
+        "fa": "جایگزینی: %s",
+        "ru": "Заменить: %s",
+        "ko": "교체: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d404a5d9aa4b902d5558d5e3dfd25ac0c6be2a3397d7e3e65d6e8435da7f84db"
+    },
+    "menu.maintenance.restore.change.add": {
+      "source": "Add: %s",
+      "context": "恢复预览：新增文件 %s",
+      "translations": {
+        "en": "Add: %s",
+        "zh": "新增：%s",
+        "fr": "Ajouter : %s",
+        "fa": "افزودن: %s",
+        "ru": "Добавить: %s",
+        "ko": "추가: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3a58ff4f404979f2014e448bc4cab709a932e0964a5485d3370e09c2cefe87ea"
+    },
+    "menu.maintenance.restore.change.unchanged": {
+      "source": "Unchanged: %s",
+      "context": "恢复预览：未变化文件 %s",
+      "translations": {
+        "en": "Unchanged: %s",
+        "zh": "未变化：%s",
+        "fr": "Inchangé : %s",
+        "fa": "بدون تغییر: %s",
+        "ru": "Без изменений: %s",
+        "ko": "변경 없음: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "582e47d6ce2d69d47db4b934417b94de86e9fcc1f964f685928509e66e1fd311"
+    },
+    "menu.maintenance.schedule.selectedJob": {
+      "source": "Selected task: %s",
+      "context": "调度完整任务集说明：当前选择项",
+      "translations": {
+        "en": "Selected task: %s",
+        "zh": "所选任务：%s",
+        "fr": "Tâche sélectionnée : %s",
+        "fa": "کار انتخاب‌شده: %s",
+        "ru": "Выбранное задание: %s",
+        "ko": "선택한 작업: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af12ebb550ea6b18022b66fe327051b61c6d5dd39679c3b64f5ca34db1f83392"
+    },
+    "menu.action.relayEdit": {
+      "source": "Edit relay target and listen port",
+      "context": "网络操作：修改中转目标和监听端口",
+      "translations": {
+        "en": "Edit relay target and listen port",
+        "zh": "修改中转目标与监听端口",
+        "fr": "Modifier la cible et le port d’écoute du relais",
+        "fa": "ویرایش هدف و درگاه شنود رله",
+        "ru": "Изменить цель и порт прослушивания ретранслятора",
+        "ko": "중계 대상 및 수신 포트 편집"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "36c8163513718cf0d92eec059f6ecfcce4b5b052db2253e45104965ca7419553"
+    },
+    "menu.maintenance.schedule.remove.completed": {
+      "source": "Schedule removal finished.",
+      "context": "Schedule remove result: command completed; verifyTimer may still warn about an active timer.",
+      "translations": {
+        "en": "Schedule removal finished.",
+        "zh": "计划任务移除流程已完成。",
+        "fr": "Suppression de la planification terminée.",
+        "fa": "فرآیند حذف زمان‌بندی تمام شد.",
+        "ru": "Удаление планирования завершено.",
+        "ko": "예약 제거가 완료되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4d7c350d024909bb9cdab57afe5d8f2c081fa74b517a2adb55e407ca17a88098"
+    },
+    "menu.maintenance.schedule.remove.verifyTimer": {
+      "source": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+      "context": "Schedule remove: on real root with previously installed timer and no reported stop action, do not claim it stopped.",
+      "translations": {
+        "en": "No timer stop action was confirmed. Check idleleo-schedule.timer and systemd state before relying on removal.",
+        "zh": "未确认计时器已停止。请检查 idleleo-schedule.timer 和 systemd 状态，确认是否已移除。",
+        "fr": "Aucun arrêt du minuteur n’a été confirmé. Vérifiez idleleo-schedule.timer et l’état systemd avant de considérer la suppression effective.",
+        "fa": "توقف تایمر تأیید نشده است. پیش از اطمینان از حذف، idleleo-schedule.timer و وضعیت systemd را بررسی کنید.",
+        "ru": "Остановка таймера не подтверждена. Проверьте idleleo-schedule.timer и состояние systemd, прежде чем считать удаление завершённым.",
+        "ko": "타이머 중지가 확인되지 않았습니다. 제거를 신뢰하기 전에 idleleo-schedule.timer와 systemd 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f479cb12e190118435e3cda03bff9a81b05462f92a1e155c81737cf561daf224"
+    },
+    "menu.network.balance.noBackends": {
+      "source": "No backends are available to remove from this upstream.",
+      "context": "Network balance remove: empty backend list before selection.",
+      "translations": {
+        "en": "No backends are available to remove from this upstream.",
+        "zh": "此上游没有可移除的后端。",
+        "fr": "Aucun backend disponible à supprimer pour cet amont.",
+        "fa": "هیچ بالادستی برای حذف از این upstream وجود ندارد.",
+        "ru": "В этом upstream нет серверов для удаления.",
+        "ko": "이 upstream에서 제거할 수 있는 백엔드가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "182acc1f3b70ce68676879df8fb64d5ac256bfd597d4a94f85e1fd44292055c4"
+    },
+    "menu.network.fail2ban.forceConfirm": {
+      "source": "No Idleleo ownership manifest was found. Use --force to remove the %d listed Idleleo candidate files? Third-party files and jails are preserved.",
+      "context": "Fail2ban uninstall: second confirmation for missing ownership metadata; arg is candidate count; force remains restricted to fixed project candidates.",
+      "translations": {
+        "en": "No Idleleo ownership manifest was found. Use --force to remove the %d listed Idleleo candidate files? Third-party files and jails are preserved.",
+        "zh": "未找到 Idleleo 所有权清单。是否使用 --force 移除列出的 %d 个 Idleleo 候选文件？第三方文件和 jail 会保留。",
+        "fr": "Aucun manifeste de propriété Idleleo trouvé. Utiliser --force pour supprimer les %d fichiers candidats Idleleo listés ? Les fichiers et jails tiers sont conservés.",
+        "fa": "هیچ مانیفست مالکیت Idleleo یافت نشد. برای حذف %d فایل نامزد Idleleo فهرست‌شده از --force استفاده شود؟ فایل‌ها و jailهای شخص ثالث حفظ می‌شوند.",
+        "ru": "Манифест принадлежности Idleleo не найден. Использовать --force для удаления %d перечисленных файлов-кандидатов Idleleo? Сторонние файлы и jails сохраняются.",
+        "ko": "Idleleo 소유권 매니페스트를 찾을 수 없습니다. --force를 사용하여 나열된 Idleleo 후보 파일 %d개를 제거할까요? 타사 파일과 jail은 보존됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9b9514cfaf2a5582619ec9a39dfcc04453fc5bcd6b600e094c15dfb53528f0c8"
+    },
+    "menu.maintenance.schedule.status.installed": {
+      "source": "Scheduler installed; timer state: %s",
+      "context": "调度已安装；timer 状态：%s",
+      "translations": {
+        "en": "Scheduler installed; timer state: %s",
+        "zh": "已安装调度器；计时器状态：%s",
+        "fr": "Planificateur installé ; état de la minuterie : %s",
+        "fa": "زمان‌بند نصب شده؛ وضعیت تایمر: %s",
+        "ru": "Планировщик установлен; состояние таймера: %s",
+        "ko": "스케줄러 설치됨; 타이머 상태: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bf76b23eccfa35e4514342efe8d80ed56b97f1a3c7950153c059a78bc1f66f05"
+    },
+    "menu.maintenance.schedule.status.notInstalled": {
+      "source": "Scheduler not installed; timer state: %s",
+      "context": "调度未安装；timer 状态：%s",
+      "translations": {
+        "en": "Scheduler not installed; timer state: %s",
+        "zh": "调度器未安装；计时器状态：%s",
+        "fr": "Planificateur non installé ; état de la minuterie : %s",
+        "fa": "زمان‌بند نصب نشده؛ وضعیت تایمر: %s",
+        "ru": "Планировщик не установлен; состояние таймера: %s",
+        "ko": "스케줄러 미설치; 타이머 상태: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b05452f0996f6fcec69cea5aab0f51d7e86107dc2a19d1bc6fb51705302d8acb"
+    },
+    "menu.maintenance.recover.converged": {
+      "source": "Recovery converged.",
+      "context": "恢复已收敛。",
+      "translations": {
+        "en": "Recovery converged.",
+        "zh": "恢复已收敛。",
+        "fr": "Récupération convergée.",
+        "fa": "بازیابی همگرا شد.",
+        "ru": "Восстановление завершено согласованно.",
+        "ko": "복구가 수렴되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9780e8eb01a0c621cb932f2350cc2112ac98242ae899766685325ee4bd7b41e6"
+    },
+    "menu.maintenance.recover.notConverged": {
+      "source": "Recovery did not converge; the transaction still needs attention.",
+      "context": "恢复尚未收敛；该事务仍需处理。",
+      "translations": {
+        "en": "Recovery did not converge; the transaction still needs attention.",
+        "zh": "恢复尚未收敛；该事务仍需处理。",
+        "fr": "La récupération n’a pas convergé ; la transaction nécessite encore attention.",
+        "fa": "بازیابی همگرا نشد؛ تراکنش هنوز نیاز به رسیدگی دارد.",
+        "ru": "Восстановление не завершилось согласованно; транзакция требует внимания.",
+        "ko": "복구가 수렴되지 않았습니다. 트랜잭션에 주의가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5ac30ae13cfe8465d7c31aef98d2db28f91a0b0d91971c250a171a7b6f3d8052"
+    },
+    "menu.maintenance.schedule.certDomainRequired": {
+      "source": "A certificate domain is required before automatic renewal can be installed.",
+      "context": "安装自动续期前必须提供证书域名。",
+      "translations": {
+        "en": "A certificate domain is required before automatic renewal can be installed.",
+        "zh": "安装自动续期前必须提供证书域名。",
+        "fr": "Un domaine de certificat est requis avant d’installer le renouvellement automatique.",
+        "fa": "پیش از نصب تمدید خودکار، دامنه گواهی لازم است.",
+        "ru": "Для установки автоматического продления нужен домен сертификата.",
+        "ko": "자동 갱신을 설치하기 전에 인증서 도메인이 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f2fc8270429dd46d9c0135fa50e7ee9c85963da4622a0743d46650a2c2013e0a"
+    },
+    "menu.maintenance.schedule.configUnreadable": {
+      "source": "Saved scheduler settings could not be read. Fix or remove the schedule configuration before reinstalling.",
+      "context": "无法读取已保存的调度设置；重新安装前请修复或移除调度配置。",
+      "translations": {
+        "en": "Saved scheduler settings could not be read. Fix or remove the schedule configuration before reinstalling.",
+        "zh": "无法读取已保存的调度设置；重新安装前请修复或移除调度配置。",
+        "fr": "Impossible de lire les paramètres planifiés. Réparez ou supprimez la configuration avant de réinstaller.",
+        "fa": "تنظیمات ذخیره‌شده زمان‌بند خوانده نشد؛ پیش از نصب مجدد، پیکربندی را اصلاح یا حذف کنید.",
+        "ru": "Не удалось прочитать настройки планировщика. Исправьте или удалите конфигурацию перед переустановкой.",
+        "ko": "저장된 스케줄러 설정을 읽을 수 없습니다. 다시 설치하기 전에 구성을 수정하거나 제거하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5657dc11cc1cb294fefca2bd542343e29cc5001eddfc46b20908d7338c7b80a0"
+    },
+    "menu.maintenance.cert.state.missing": {
+      "source": "Missing",
+      "context": "缺失",
+      "translations": {
+        "en": "Missing",
+        "zh": "缺失",
+        "fr": "Manquant",
+        "fa": "غایب",
+        "ru": "Отсутствует",
+        "ko": "없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0e6392a888b3841a1f07ceaaf5e1a30a77a85264a40d1e3e05a1628074893077"
+    },
+    "menu.maintenance.cert.state.user-managed": {
+      "source": "User-managed",
+      "context": "用户自行管理",
+      "translations": {
+        "en": "User-managed",
+        "zh": "用户自行管理",
+        "fr": "Géré par l’utilisateur",
+        "fa": "مدیریت‌شده توسط کاربر",
+        "ru": "Управляется пользователем",
+        "ko": "사용자 관리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "65da927adbd74e361f42a938ff298efdadaa33fb4631c0e9d0c83bc2fe6a8e13"
+    },
+    "menu.maintenance.cert.state.due": {
+      "source": "Due for renewal",
+      "context": "已到续期窗口",
+      "translations": {
+        "en": "Due for renewal",
+        "zh": "已到续期窗口",
+        "fr": "Renouvellement requis",
+        "fa": "نیازمند تمدید",
+        "ru": "Требуется продление",
+        "ko": "갱신 예정"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5599150c7c82b16f661f117b807bb35c5187c356c7e87b499773be8faa6936f1"
+    },
+    "menu.maintenance.cert.state.not-due": {
+      "source": "Not due for renewal",
+      "context": "尚未到续期窗口",
+      "translations": {
+        "en": "Not due for renewal",
+        "zh": "尚未到续期窗口",
+        "fr": "Renouvellement non requis",
+        "fa": "نیازی به تمدید نیست",
+        "ru": "Продление пока не требуется",
+        "ko": "아직 갱신 기간 아님"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f834956b9137bc248531676d89e503368fb652c17eb83e979e98a2474bf103c7"
+    },
+    "menu.maintenance.cert.state.unknown": {
+      "source": "Unknown",
+      "context": "未知",
+      "translations": {
+        "en": "Unknown",
+        "zh": "未知",
+        "fr": "Inconnu",
+        "fa": "نامشخص",
+        "ru": "Неизвестно",
+        "ko": "알 수 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e9997201a09aa451ce5033f3a4c203da9c24402ae79b3d3ed37fc6149acece03"
+    },
+    "menu.maintenance.archive.promptEmpty": {
+      "source": "Press A to enter a backup path, or 0 to cancel",
+      "context": "备份空态：A 输入路径或 0 取消",
+      "translations": {
+        "en": "Press A to enter a backup path, or 0 to cancel",
+        "zh": "按 A 输入备份路径，或 0 取消",
+        "fr": "Appuyez sur A pour saisir un chemin, ou 0 pour annuler",
+        "fa": "برای وارد کردن مسیر پشتیبان A یا برای لغو 0 را فشار دهید",
+        "ru": "Нажмите A, чтобы ввести путь к копии, или 0 для отмены",
+        "ko": "A를 눌러 백업 경로를 입력하거나 0을 눌러 취소하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c0c0a11ee9d7f2a53ed06f353332ace7aae63d60ceea49ea5baca7e292c5e58"
+    },
+    "cli.usage.rawWithLocalizedSummary": {
+      "source": "The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.\n%s",
+      "context": "CLI 未逐句翻译的参数/状态错误：本地化摘要+原始诊断",
+      "translations": {
+        "en": "The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.\n%s",
+        "zh": "操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\n%s",
+        "fr": "L’opération a été refusée. Consultez le diagnostic d’origine ci-dessous ; aucune modification n’est présumée terminée.\n%s",
+        "fa": "درخواست رد شد. تشخیص اصلی زیر را بررسی کنید؛ تکمیل هیچ تغییری فرض نمی‌شود.\n%s",
+        "ru": "Операция отклонена. Проверьте исходную диагностику ниже; нельзя считать, что изменение завершено.\n%s",
+        "ko": "작업이 거부되었습니다. 아래 원본 진단을 확인하세요. 변경이 완료되었다고 가정하지 않습니다.\n%s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e0721cd9bf6e6d1a072f1261399a0c435fefcddeda8515f92349f2d761b9b958"
     }
   },
   "translationAcceptance": {

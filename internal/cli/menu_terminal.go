@@ -511,8 +511,7 @@ func styleMenuCard(tone menuTone, text string, width int) string {
 	fg, bg := menuCardPalette(tone)
 	const sidePadding = 2
 	text = strings.Repeat(" ", sidePadding) + text
-	cardWidth := width
-	if pad := cardWidth - displayColumns(text); pad > 0 {
+	if pad := width - displayColumns(text); pad > 0 {
 		text += strings.Repeat(" ", pad)
 	}
 	return "\x1b[48;5;" + bg + ";" + fg + "m" + text + "\x1b[0m"

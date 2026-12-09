@@ -1,0 +1,31 @@
+[
+  {
+    "at": 1796846453.4277928,
+    "event": "spawn",
+    "cmd": [
+      "ssh",
+      "-tt",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=5",
+      "-o",
+      "StrictHostKeyChecking=no",
+      "-o",
+      "UserKnownHostsFile=/dev/null",
+      "winsrv",
+      "C:\\Windows\\System32\\OpenSSH\\ssh.exe -i C:\Users\<user>\\AppData\\Local\\Temp\\r28ssh\\id_r28 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -tt ubuntu@<private-ip> \"stty size; echo NESTED_PTY_OK\""
+    ],
+    "cols": 80,
+    "rows": 24
+  },
+  {
+    "at": 1796846454.603934,
+    "event": "exit",
+    "rc": 0,
+    "bytes": 397,
+    "timed_out": false
+  }
+]
