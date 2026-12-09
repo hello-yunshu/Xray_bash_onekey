@@ -50,8 +50,9 @@ Round27 的整体 NO_GO 不是“菜单完全未改造”：18 个设计 ID 曾�
 
 - Ubuntu 24.04，Docker `golang:1.27.4-bookworm`，Go module vendor。
 - `go test ./internal/cli -count=1` 通过；`go test ./internal/change` 通过。
-- 最终全仓 `go test ./...`、`go vet ./...`、两二进制 build、Python 54 项、catalog check 的结果以 `logs/final-gates.log` 与 evidence index 为准；若本文件与最终索引不一致，以实际命令输出为准。
-- 候选：`idleleo-final`（最终 SHA 见 `candidate.json`）；较早 PTY 候选 `bfa010f9…`、`e9b1b0d2…` 只代表对应中间代码，不冒充最终提交。
+- 最后产品修复提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 在 `.223` 的 Go 1.27.4 容器重新执行：全仓 `go test ./...`、`go vet ./...`、关键包 race、两二进制 build、Python **56** 项、catalog **850** 条、126 个产品源扫描均为 rc=0。分项日志与 rc 见 `evidence/round28-20261210/final-bdaaad207/gates/`。
+- 最终候选 `idleleo` SHA-256：`c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`；`idleleo-recover`：`edc70a348643823155813a54e27850ac0b3b876f686e3e23e18ed0948770a7ba`。
+- 此前 `55c7e7635` 候选 `8a26746f…` 在真实删除预览复核中暴露“主用户可进入确认、最后才被核心拒绝”的交互缺陷；其部分矩阵作为 red 过程证据，不计作最终通过。`87d4ff0ed` 候选 `84e43525…` 完成过 75/0、47 份 PTY 的修复前业务矩阵。更早 `bedd8b77…`、`b5ea73e7…`、`bfa010f9…`、`e9b1b0d2…` 均只代表对应中间代码。
 
 ### 一次性 systemd 容器与真实数据面
 
@@ -69,8 +70,11 @@ Round27 的整体 NO_GO 不是“菜单完全未改造”：18 个设计 ID 曾�
 
 ### PTY、六语与 Windows
 
-- 首轮 27 个真实场景，随后六语矩阵 54 个场景：每语 40/80/120 列 × 24/40 行首页，以及取消、网络分组、调度状态。
-- 54/54 经 pyte 还原成功；未发现裸 `menu.*` 键或 `%!(EXTRA/MISSING)`；简化显示宽度检查 0 溢出。波斯语 bidi 塑形仍未由该检查证明。
+- 最终完整真实节点矩阵（`602ec568f` / `05b09705`）：**354 项脚本检查通过、0 失败、326 份 PTY**，包含 288 个六语任务场景、响应式、ASCII/NO_COLOR、新装/旧版/故障首页和真实端口结果。
+- 最终 `bdaaad207` / `c06af69f` 又补拍 **72 份确认页**（六语 × 六尺寸 × 非主用户删除预览/主用户保护）。合并目标页语义校验 **288/288、0 OPEN**：216 个非确认场景来自 `602ec568f`，72 个确认场景来自最终候选。
+- 校验覆盖目标页关键文案、裸 `menu.*` 键和 `%!(EXTRA/MISSING)`；它不等于逐屏设计签收、所有业务写操作成功或原生 bidi 合格。波斯语只做逻辑文本与 pyte 还原，未证明真实终端 shaping。
+- 证据包：`evidence/round28-20261210/final-bdaaad207/`（来源、压缩日志、还原文本、精选 PNG、逐项 JSON）。
+- 首轮 27 帧、早期 54 个首页场景和 Windows 字节仍保留为过程证据，不与最终 288 场景相加。
 - Windows 1.24 / OpenSSH 环境取得真实控制台字节与 `stty size`：英文 80×24、中文 40×24、网络分组 80×24。证据链是 Windows OpenSSH/控制台 → Ubuntu SSH/PTY → 容器内候选；**不是 Windows Terminal 桌面截图，也不是原生 Windows ConPTY 直接运行 Linux ELF**。原生 P/Invoke ConPTY 采集未成功，不能宣称 Windows Terminal/字体/桌面验收通过。
 
 ## 4. 独立审查与修复
@@ -84,8 +88,8 @@ Round27 的整体 NO_GO 不是“菜单完全未改造”：18 个设计 ID 曾�
 1. **D2-07 定时 Xray/Nginx 组件更新 handoff：仍 OPEN。** 未获无人值守 apply 的明确产品授权，也没有双组件 feed、失败/重试语义、可回滚 cron 切换和真实验收。保留旧 cron，不把“完整调度器安装/移除”当作组件自动更新接管。
 2. **D2-13 可信正向组件更新：仍 PARTIAL/BLOCKED。** 没有可信且确实更新的上游 Xray/Nginx 制品及正式签名 manifest，也没有 Bash/Go 正向升级对照；同版本重装、测试签名包和降级拒绝不能替代。
 3. **六语高级 CLI：仍非逐句完整。** 常用菜单和本轮任务有六语；149 个核心 UsageError 仅为本地化摘要+原文，doctor/service/stats/ops 等历史人类报告仍需 typed-report 本地化。扫描通过不等于全部输出逐语合格。
-4. **在线 Actions 真实翻译：未执行。** 无凭据/受保护上下文；离线 54 项和 fake provider 测试不证明真实服务链路。
-5. **18 屏完整设计签收与 owner 最新目视确认：未由本轮自动取得。** 旧 18/18 是旧候选；本轮只覆盖部分 ID 和新增任务页。RTL 真实塑形、Windows Terminal 桌面、手机 SSH 未实测。
+4. **在线 Actions 真实翻译：未执行。** 无凭据/受保护上下文；离线 56 项和 fake provider 测试不证明真实服务链路。
+5. **18 屏完整设计签收与 owner 最新目视确认：未由本轮自动取得。** 旧 18/18 是旧候选；独立 QA 对 Round28 既有最佳帧初判为 7 PASS / 4 PARTIAL / 7 NOT_RECHECKED，随后才启动最终候选全尺寸复核，不能提前写成最终 18/18。RTL 真实塑形、Windows Terminal 桌面、手机 SSH 未实测。
 6. **真实公网 ACME、真实 VPS、公网 CA：未操作。** 本地 Pebble/Round26 证据只代表 LOCAL_CA 和既有证书 handoff，不扩大为本轮公网签发。
 7. **OPS/正式发布：** 本轮没有重签 34 OPS、没有合并 main、tag、Release 或操作生产 VPS；`RELEASE_AUTHORIZED=NO`。
 
@@ -96,7 +100,8 @@ Round27 的整体 NO_GO 不是“菜单完全未改造”：18 个设计 ID 曾�
 ## 7. 证据索引
 
 - `menu-coverage-round28.json`：任务路由、真实执行器、验证级别和缺口。
+- `design-screen-matrix-round28.json`：18 个设计 ID 的当前/最终/历史证据与限定判定；不是无条件 18/18 PASS。
 - `agent-handoffs-round28.md`：实际并行分工、提交/未提交边界与阻断。
 - `visual-review-round28.md`：before/after、实际截图和设计差异。
-- `evidence-index-round28.json`：命令、rc、候选 SHA、文件哈希与敏感信息处理。
+- `evidence/round28-20261210/evidence-index.json`：命令、rc、候选 SHA、CI 与敏感信息处理；最终证据包另有 `final-bdaaad207/SHA256SUMS`。
 - `pty/`、`windows/`、`screenshots/`：脱敏后的实际转录、还原文本和精选图片。设计样例未进入实机证据目录。

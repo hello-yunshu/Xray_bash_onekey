@@ -11,7 +11,7 @@
 | 维护任务实现 | `menu_maintenance_tasks.go/.test.go` | 归档选择、证书预填/CA、recover、完整 schedule install/remove | 修复直接路径大小写、root 解析、恢复结果字段、CA 读取错误；接入路由与六语 |
 | i18n 扫描修复 | `check_go_user_messages.py` 与测试 | Git 全量源发现、未跟踪/ignore 文件覆盖、精确 allowlist；14 项回归 | 增加 internal-error/format-only 分型与防滥用测试；最终 126 源通过，保留 149 条原文诊断语义说明 |
 | 翻译候选生成 | `/tmp/xray-round28-new-messages.json` | 网络/维护消息六语候选，无真实 provider 调用 | 统一合并、补 relay/IA/状态键、Go fmt 校验；全部为待复核候选 |
-| 独立视觉 QA | 查看首轮 27 张真实 PNG/render | PARTIAL；发现 B 键失效、备份空态、用户引导、调度原始输出、输入提示等 | B/L 冲突、空态、唯一用户、调度状态、取消提示已修；补拍并保留未覆盖设计 ID |
+| 独立视觉 QA | 查看首轮 27 张真实 PNG/render；随后只读对照 18 个 design ID 与 Round28 最佳帧 | 首轮 PARTIAL；复审对既有帧给出 7 CURRENT_PASS / 4 CURRENT_PARTIAL / 7 NOT_RECHECKED，并指出多用户未选时操作语义、语言持久化说明、首页/调度降噪及结果下一步问题 | B/L 冲突、空态、唯一用户、调度状态、取消提示已修；根据复审补“先选择用户”、弱化未选对象操作及语言持久化说明；其余视觉建议未包装成已关闭 |
 | 独立代码审查 | 审查集成 diff 与 `git grep` 闭环 | 无 P0；relay 索引越界、L 冲突、旧数字死函数、CA 忽略错误等 P1 | 全部修复；稳定路由 ID、主循环回归、CA fail-closed；未要求 worker 批准整体 Goal |
 | Windows PTY 专项 | Windows OpenSSH/控制台与临时脚本 | 英文 80×24、中文 40×24、网络页真实 ANSI；原生 ConPTY P/Invoke 123/87 未修复 | 只认定 Windows OpenSSH/控制台链路；不冒充 WT 桌面或原生 ConPTY 签收；临时公钥由主 Agent 清理 |
 
@@ -19,7 +19,8 @@
 
 - Ubuntu Docker Go 1.27.4：全仓 `go test ./...`、`go vet ./...`、build 通过。
 - `internal/cli` 全量测试多次通过；最终新增 IA 主循环回归通过。
-- Python i18n 54 项通过；catalog 848 条通过；全量消息扫描 126 源通过。
+- 最终 `602ec568f`：Python i18n 56 项通过；catalog 850 条通过；全量消息扫描 126 源通过；全仓 Go 测试、vet、关键包 race 与两二进制构建通过，七项 CI 全绿。
+- 真实 PTY 复核发现主用户可在新用户页进入删除确认；核心原有 index-0 拒绝未被绕过，但菜单反馈过晚。`602ec568f` 已增加确认前保护说明、弱化 R 与零写入/非主用户预览回归，最终矩阵单独覆盖。
 - 真实 systemd 容器：安装、客户端、用户、QR、备份创建/验证、端口迁移、GeoData、timer install/remove。
 - 54 个六语 PTY 场景还原、0 裸键/0 fmt 异常/0 简化宽度溢出。
 

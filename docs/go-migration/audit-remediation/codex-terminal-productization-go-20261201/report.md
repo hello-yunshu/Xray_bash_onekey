@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-09，Round25）
+# 最新状态指针（2026-12-10，Round28）
+
+当前产品验收入口为 [Round28 终端信息架构、常用任务与六语续作](report-round28-20261210.md)、[Round28 菜单覆盖清单](menu-coverage-round28.json)、[18 屏证据矩阵](design-screen-matrix-round28.json)、[Round28 视觉复核](visual-review-round28.md)、[独立视觉 QA 原始记录](visual-qa-round28-independent.md)及[证据索引](evidence/round28-20261210/evidence-index.json)。最后产品提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 的 CI 结果以[最终证据索引](evidence/round28-20261210/evidence-index.json)为准；最终候选 `idleleo` SHA-256 为 `c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`，全仓 Go 测试、vet、关键包 race、56 项 i18n 测试、850 条 catalog 与 126 源扫描通过。
+
+Round28 已改善网络/证书/运行/维护任务分组，接入备份选择、防火墙默认端口、用户二维码、relay 编辑、block/balance、完整调度器状态与安装/移除等常用流程，并修复多用户选择引导和语言持久化提示。这些是阶段交付，**不等于整体 Goal 验收通过**。D2-07、D2-13、149 条 UsageError 逐语翻译、doctor/service/stats/ops typed-report、真实在线翻译、最终候选 18 屏独立签收、Windows Terminal/RTL/手机实测仍未全部关闭；完整 Goal 继续 **NO_GO / OPEN**，`RELEASE_AUTHORIZED=NO`。
+
+Round26 的 D2-14 PASS、Round22/27 的历史视觉与 OPS 结论继续只适用于各自候选和范围，不因本轮 CI 全绿而转移或重签。以下历史正文保留原时间戳，不作为当前候选状态。
+
+---
+
+# 历史状态指针（2026-12-09，Round25）
 
 当前验收入口为[第二十五轮默认字体与证书盘点报告](report-round25-font-and-cert-inventory-20261209.md)、[第二十四轮视觉与环境报告](report-round24-visual-20261209.md)、[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。冻结产品候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；Round24主实机矩阵66/0、38帧，最新独立QA对18屏为18 PASS / 0 PARTIAL / 0 FAIL。Round22隔离Pebble续期与服务重载失败回滚流程为61 PASS / 0 FAIL。本轮只读证书续期来源盘点的定向测试与隔离CLI实测通过，但未执行Bash→Go writer handoff。D2-14、D2-07、D2-13及外部终端能力仍未全部完成；所有语言按宿主终端默认字体处理，不要求额外安装专用字体。完整 Goal 仍 **NO_GO / OPEN**。
 

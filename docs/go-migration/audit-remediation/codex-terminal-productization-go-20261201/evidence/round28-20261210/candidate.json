@@ -2,11 +2,17 @@
   "round": 28,
   "date": "2026-12-10",
   "baselineHead": "c9ac2c2324b8b597eaae57f11e0fcdf95f534195",
-  "candidateBinary": "idleleo-round28-final",
-  "sha256": "bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606",
-  "recoveryBinary": "idleleo-recover-round28-final",
-  "recoverySha256": "caeacadee29ecbc8deebe3199784f92bf2057cd2f08a4114a81d41d173472bee",
-  "toolchain": "go1.27.4 linux/amd64, golang:1.27.4-bookworm",
-  "buildVcs": "GOFLAGS=-buildvcs=false",
-  "note": "Rebuilt after all product-source fixes; identical SHA confirms the earlier final-gates build already included them. The subsequent workflow path-filter edit does not affect the Go binary. Final pushed-HEAD CI must still be read separately."
+  "finalHead": "602ec568f9bd2a33847d44ea4fff5f55f43f6862",
+  "candidateBinary": "idleleo",
+  "sha256": "05b09705c7bb728948dcee9094c0316d66a3e12fcf6fffb9037dfffb780aded8",
+  "recoveryBinary": "idleleo-recover",
+  "recoverySha256": "edc70a348643823155813a54e27850ac0b3b876f686e3e23e18ed0948770a7ba",
+  "toolchain": "go1.27.4 linux/amd64, golang:1.27.4-bookworm, GOFLAGS=-mod=vendor",
+  "buildVcs": "GOFLAGS=-buildvcs=false for the binary; source snapshot corresponds to 602ec568f",
+  "previousCandidates": {
+    "55c7e7635": "8a26746f1483b1b5b8ee54ad64d43d2d5c843612a24f8ae8addcaf85f4507a31 reached primary-user removal confirmation in real PTY and was superseded",
+    "87d4ff0ed": "84e4352526df6f063a8c3fd189203053eabf11349da964b9f24206959e022b0e completed 75 checks/0 failures and 47 captures before final UX follow-ups",
+    "c9ac2c232 intermediate": "bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606 and b5ea73e7e76575bf73b027c837939b33a32bc69ac60816afd11675223831c944 are not final"
+  },
+  "note": "Development candidate only, not a release artifact. Final pushed-HEAD CI and PTY evidence are recorded separately; this file does not assert overall Goal qualification."
 }

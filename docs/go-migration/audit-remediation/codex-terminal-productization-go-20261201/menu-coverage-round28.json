@@ -3,6 +3,8 @@
   "round": 28,
   "date": "2026-12-10",
   "baseline": "c9ac2c2324b8b597eaae57f11e0fcdf95f534195",
+  "finalHead": "bdaaad207d17822d42c32c07abff28b96e91d047",
+  "candidateSha256": "c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789",
   "overall": "STAGE_DELIVERED_GOAL_NO_GO_OPEN",
   "evidenceLevels": {
     "PTY_BUSINESS_VERIFIED": "Real candidate in disposable systemd container; actual config/service/business evidence and PTY",
@@ -20,7 +22,7 @@
     {"task": "share QR", "route": "users C", "core": "xray share --qr", "status": "PTY_BUSINESS_VERIFIED", "evidence": "user-qr; qr: and actual terminal matrix; URI/key redacted"},
     {"task": "public port", "route": "1.4", "core": "xray config edit/public-port transaction", "status": "PTY_BUSINESS_VERIFIED", "evidence": "443→8443; independent client HTTP301/167; old 443 closed"},
     {"task": "transport/domain/path edit", "route": "1.5", "core": "xray config edit", "status": "UNIT_VERIFIED", "evidence": "Existing config-edit tests; not rerun all transports"},
-    {"task": "user list/add/UUID/remove", "route": "2 → object → A/S/C/U/R", "core": "xray user add/remove/uuid", "status": "PTY_BUSINESS_VERIFIED", "evidence": "Add and cancel verified; UUID/remove existing tests only this round"},
+    {"task": "user list/add/UUID/remove", "route": "2 → object → A/S/C/U/R; primary R blocked before confirmation", "core": "xray user add/remove/uuid; core preserves index-0 primary", "status": "PTY_BUSINESS_VERIFIED", "evidence": "Add and cancel verified; primary-protection and non-primary preview regression added after real PTY review; UUID/remove successful execution relies on existing tests/historical evidence, not a new destructive remove"},
     {"task": "Guard status/policy", "route": "3.G.1-2", "core": "xray guard show/set", "status": "UNIT_VERIFIED", "evidence": "Decoy inputs and args tests; no real Guard apply"},
     {"task": "block status/apply/off", "route": "3.G.3-5", "core": "xray block status/apply/off", "status": "UNIT_VERIFIED", "evidence": "Confirmation/args tests; no real routing apply"},
     {"task": "firewall status/apply/revert", "route": "3.F.1-3", "core": "net firewall status/apply/revert", "status": "UNIT_VERIFIED", "evidence": "Default TCP/UDP preservation and zero-dispatch cancel tests; no real iptables apply"},

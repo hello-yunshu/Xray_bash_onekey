@@ -1,4 +1,27 @@
-# 当前状态（2026-12-09，Round27）
+# 当前状态（2026-12-10，Round28）
+
+Round28 主报告为 [report-round28-20261210.md](report-round28-20261210.md)，任务映射为 [menu-coverage-round28.json](menu-coverage-round28.json)，18 屏证据为 [design-screen-matrix-round28.json](design-screen-matrix-round28.json)，视觉差距为 [visual-review-round28.md](visual-review-round28.md) 与[独立 QA 记录](visual-qa-round28-independent.md)。最终产品提交为 `bdaaad207`，候选 `c06af69f…` 的构建与静态/单元/集成门禁通过；完整真实节点矩阵 354 项检查/0 失败、326 份 PTY，最终合并目标页语义 288/288（72 个确认场景由最终候选重拍）。`55c7e7635` 的 CI 曾全绿，但其真实删除预览先暴露主用户确认前阻断缺口（由 `602ec568f` 修复），随后法/俄窄屏确认又暴露标题丢失（由 `bdaaad207` 修复），说明 CI 全绿不能替代逐屏对象语义验收。
+
+| 项 | 当前判定 | 说明 |
+|---|---|---|
+| UX01/02/09/12 展示与终端 | PARTIAL | 统一行式组件、分组、折叠、取消和尺寸测试有真实证据；最终全尺寸视觉/高度/Windows Terminal/RTL/手机未完全关闭。 |
+| UX03/04/05 状态、任务与对象 | PARTIAL | 常用任务覆盖显著扩大，唯一用户自动选择、QR、备份选择、防火墙默认值等已接入；部分高级任务仍为 CORE_ONLY/UNIT_VERIFIED，relay/安装/迁移未在最终候选全部重跑。 |
+| UX06 取消/EOF/Ctrl-C | PARTIAL | 多个流程有类型化取消、零写入与回归；不能据此宣称每一输入/确认/事务中断阶段均已实测。 |
+| UX07 公开端口 | PASS（代表拓扑） | 最终候选真实 443→8443、配置/服务及独立客户端复验；失败页区分“回滚请求未验证”。其他 TLS/Nginx/relay 拓扑和失败回滚不扩大为全通过。 |
+| UX08 更新入口 | PARTIAL | 状态/检查/应用路由分离且核心存在；真实受控 manifest 与正向更新仍按 D2-13 保留。 |
+| UX10 结果与下一步 | PARTIAL | 安装、端口、备份、用户、调度有结构化结果；历史命令原始输出及部分结果后续动作仍待产品化。 |
+| UX11 六语与 Actions | PARTIAL | 849 catalog、56 项离线测试、126 源扫描通过；149 UsageError 仅摘要+原文，高级人类报告未全部 typed/localized，在线翻译未运行。 |
+| UX13 独立验收 | PARTIAL | 独立代码/视觉 QA 已执行并推动修复；最终候选 18 屏独立复核与 owner 最新目视签收未关闭。 |
+| D2-07 / D2-13 | OPEN / BLOCKED | 保留 Round27 结论，不因调度器安装/移除或 CI 成功而关闭。 |
+| D2-14 证书 handoff | PASS（Round26 范围） | 仅适用于 Round26 的同根 Bash-owned→Go HTTP-01 证据，不在本轮重签或扩大。 |
+| 34 OPS / 已批准差异 | 历史状态保留 | 本轮未重签 32 DUAL + OPS-14/27 两项 APPROVED_DIFF，也未降低门禁。 |
+| 整体 Goal | **NO_GO / OPEN** | 阶段交付已推送授权分支；未合并 main、tag、Release 或操作生产 VPS，`RELEASE_AUTHORIZED=NO`。 |
+
+以下为 Round27 及更早历史账本，保留原判定，不与上表的当前候选 PASS 数相加。
+
+---
+
+# 历史状态（2026-12-09，Round27）
 
 Round26 已在一次性 Ubuntu Docker/Xray/Nginx/Pebble 环境完成 Bash `acme.sh` 账户到 Go 的同根 writer handoff，并经 Go 执行真实 HTTP-01 续期及客户端/TLS复验；D2-14 从 PARTIAL 更新为 PASS。Round26 报告的一处二进制 SHA 录入错误已在 Round27 对照原始运行日志更正，索引与 SHA256SUMS 已重新计算。Round27 又修复 Go CLI catalog 对新增证书 writer inventory 输出的漏归类，当前提交的 CI 已通过。字体要求保持为所有语言使用宿主终端默认字体和系统已有 fallback；产品不指定、捆绑或要求安装语言字体。详情见 [Round26证书 handoff](evidence/business/cert-writer-handoff-round26-20261209/report-round26-20261209.md)、[Round27最终复核](report-round27-final-reconciliation-20261209.md)与[Round27证据索引](evidence-index-round27-final-reconciliation.json)（校验清单：`SHA256SUMS-round27-final-reconciliation`）。
 
