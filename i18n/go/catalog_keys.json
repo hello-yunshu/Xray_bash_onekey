@@ -769,6 +769,8 @@
     "menu.port.result.runDiagnostics",
     "menu.port.result.showLinks",
     "menu.port.result.uncommitted",
+    "menu.port.result.unknownBody",
+    "menu.port.result.unknownTitle",
     "menu.port.result.validated",
     "menu.port.transaction",
     "menu.port.unavailable",

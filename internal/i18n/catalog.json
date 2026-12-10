@@ -2368,6 +2368,34 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "9761ffb037f7058372f8cbd643c5fbf058379f9314f1a9c5dd8589f5384468ad"
     },
+    "menu.port.result.unknownBody": {
+      "source": "Verify the current public port and service state before retrying.",
+      "context": "Go CLI public-port result: safe next step when transaction outcome is unknown",
+      "translations": {
+        "en": "Verify the current public port and service state before retrying.",
+        "zh": "重试前请先核实当前对外端口和服务状态。",
+        "fr": "Vérifiez le port public et l'état du service avant de réessayer.",
+        "fa": "پیش از تلاش دوباره، درگاه عمومی و وضعیت سرویس فعلی را بررسی کنید.",
+        "ru": "Перед повторной попыткой проверьте текущий внешний порт и состояние службы.",
+        "ko": "다시 시도하기 전에 현재 공용 포트와 서비스 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "460efc602163471ddff2e254483eaa0f074f353b03f91df9ae8a5d99b8371a0d"
+    },
+    "menu.port.result.unknownTitle": {
+      "source": "Transaction result unknown",
+      "context": "Go CLI public-port result: zero exit did not prove commit, no-op, or rollback",
+      "translations": {
+        "en": "Transaction result unknown",
+        "zh": "事务结果未知",
+        "fr": "Résultat de la transaction inconnu",
+        "fa": "نتیجه تراکنش نامشخص است",
+        "ru": "Результат транзакции неизвестен",
+        "ko": "트랜잭션 결과를 알 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c6b5f6ff7c05e6c5b3653824dba97eb7c97d321eab9b80d96523586ec6a543d"
+    },
     "menu.port.transaction": {
       "source": "The shared transaction validates the candidate config and rolls back on failure.",
       "context": "Go CLI message and menu: menu.port.transaction",

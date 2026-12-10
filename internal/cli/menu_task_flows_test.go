@@ -11,6 +11,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
@@ -322,6 +323,113 @@ func TestMenuInputCancelKeepsTaskContextAndOneResultMessage(t *testing.T) {
 	}
 	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.cancelBody"))) {
 		t.Fatalf("cancel result repeated the unchanged-state detail: %q", output.String())
+	}
+}
+
+func TestPublicPortRollbackUnverifiedOffersDiagnosticsNotRetry(t *testing.T) {
+	cfg := config{lang: "en"}
+	result := menuPortResult{
+		oldPort: "8443", newPort: "18443", state: "ROLLED_BACK",
+		rollback: "requested", rollbackOK: false,
+	}
+	page, options, action := menuPublicPortResultPage(context.Background(), cfg, result)
+	if !menuPublicPortRecoveryUnverified(result) {
+		t.Fatal("ROLLED_BACK without verified probe must remain recovery-unverified")
+	}
+	if action != "doctor" {
+		t.Fatalf("action=%s, want doctor before retry", action)
+	}
+	seenDoctor := false
+	for _, option := range options {
+		switch option.Key {
+		case "D":
+			seenDoctor = true
+		case "1":
+			t.Fatalf("unverified rollback offered retry: %+v", options)
+		}
+	}
+	if !seenDoctor {
+		t.Fatalf("diagnostic action missing: %+v", options)
+	}
+	var rendered bytes.Buffer
+	renderTerminalMenuPage(&rendered, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(cfg, page, options))
+	text := menuComparableText(rendered.String())
+	for _, want := range []string{
+		i18n.T("en", "menu.port.result.rollbackUnknown"),
+		i18n.T("en", "menu.port.result.recoveryPending"),
+		i18n.T("en", "menu.port.result.runDiagnostics"),
+	} {
+		if !strings.Contains(text, menuComparableText(want)) {
+			t.Errorf("unverified rollback page missing %q:\n%s", want, rendered.String())
+		}
+	}
+}
+
+func TestPublicPortUnknownOutcomeDoesNotClaimUnchangedOrRetry(t *testing.T) {
+	for _, state := range []string{"UNKNOWN", ""} {
+		t.Run(state, func(t *testing.T) {
+			cfg := config{lang: "en"}
+			result := menuPortResult{oldPort: "8443", newPort: "18443", state: state}
+			page, options, action := menuPublicPortResultPage(context.Background(), cfg, result)
+			if action != "doctor" {
+				t.Fatalf("action=%q, want diagnostics before any retry", action)
+			}
+			seenDoctor := false
+			for _, option := range options {
+				switch option.Key {
+				case "D":
+					seenDoctor = true
+				case "1":
+					t.Fatalf("unknown transaction outcome offered retry: %+v", options)
+				}
+			}
+			if !seenDoctor {
+				t.Fatalf("diagnostic action missing: %+v", options)
+			}
+			for _, row := range page.Summary {
+				if strings.Contains(row.Text, i18n.T("en", "menu.port.result.uncommitted")) {
+					t.Fatalf("unknown outcome asserted that the previous port remains effective: %+v", page.Summary)
+				}
+			}
+			var rendered bytes.Buffer
+			renderTerminalMenuPage(&rendered, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(cfg, page, options))
+			text := menuComparableText(rendered.String())
+			for _, want := range []string{
+				i18n.T("en", "menu.port.result.unknownTitle"),
+				i18n.T("en", "menu.port.result.unknownBody"),
+				i18n.T("en", "menu.port.result.runDiagnostics"),
+			} {
+				if !strings.Contains(text, menuComparableText(want)) {
+					t.Errorf("unknown outcome page missing %q:\n%s", want, rendered.String())
+				}
+			}
+		})
+	}
+}
+
+func TestPublicPortDoctorReturnKeepsRecoveryResult(t *testing.T) {
+	original := menuDoctorLoadReport
+	t.Cleanup(func() { menuDoctorLoadReport = original })
+	menuDoctorLoadReport = func(context.Context, Options, config) (doctor.Report, error) {
+		return doctor.Report{Checks: []doctor.Check{{ID: "services", Status: doctor.StatusWarn, Message: "unit state is unavailable"}}}, nil
+	}
+	result := menuPortResult{oldPort: "8443", newPort: "18443", state: "ROLLED_BACK", rollbackOK: false}
+	input := strings.NewReader("D\n0\n0\n")
+	scanner := bufio.NewScanner(input)
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	cfg := config{lang: "en"}
+	attempts := 0
+	menuPublicPortTaskLoop(t.Context(), scanner, opts, cfg, menuDailyData{}, func(context.Context, *bufio.Scanner, Options, config, menuDailyData) (menuPortResult, bool) {
+		attempts++
+		return result, true
+	})
+	if attempts != 1 {
+		t.Fatalf("attempt count=%d; returning from diagnostics must not rerun the transaction", attempts)
+	}
+	text := menuComparableText(out.String())
+	if count := strings.Count(text, menuComparableText(i18n.T("en", "menu.port.result.recoveryPending"))); count < 2 {
+		t.Fatalf("recovery result was not repainted after doctor return (count=%d):\n%s", count, out.String())
 	}
 }
 

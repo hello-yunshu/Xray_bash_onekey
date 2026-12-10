@@ -46,12 +46,26 @@ type menuPortResult struct {
 // retried, the new links can be opened, and the execution detail can be read
 // without losing the result.
 func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
+	menuPublicPortTaskLoop(ctx, scanner, opts, cfg, data, menuPublicPortAttempt)
+}
+
+// menuPublicPortTaskLoop owns the same loop for production and focused task
+// tests. The attempt function only replaces input collection and dispatch;
+// result rendering, doctor navigation and retry state remain the real code.
+func menuPublicPortTaskLoop(
+	ctx context.Context,
+	scanner *bufio.Scanner,
+	opts Options,
+	cfg config,
+	data menuDailyData,
+	attempt func(context.Context, *bufio.Scanner, Options, config, menuDailyData) (menuPortResult, bool),
+) {
 	var result menuPortResult
 	have := false
 	for {
 		cfg = menuSessionConfig(cfg)
 		if !have {
-			next, ok := menuPublicPortAttempt(ctx, scanner, opts, cfg, data)
+			next, ok := attempt(ctx, scanner, opts, cfg, data)
 			if !ok {
 				return
 			}
@@ -514,6 +528,9 @@ func menuPublicPortResultHelp(ctx context.Context, scanner *bufio.Scanner, opts 
 		guidance = "menu.port.result.next"
 	case "doctor":
 		guidance = "menu.port.result.partialNext"
+		if menuPublicPortOutcomeUnknown(result) {
+			guidance = "menu.port.result.unknownBody"
+		}
 	case "retry":
 		guidance = menuPublicPortFailureGuidance(result)
 	default:
@@ -558,6 +575,14 @@ func menuPortOwnershipHandoffRequired(result menuPortResult) bool {
 func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
 	state := strings.ToUpper(result.state)
 	return strings.Contains(state, "RECOVERY") || (!result.rollbackOK && strings.Contains(state, "ROLLED_BACK"))
+}
+
+// menuPublicPortOutcomeUnknown covers a zero exit whose JSON cannot prove a
+// commit/no-op, plus an empty synthetic state. Neither proves the old port is
+// still active, so the page must not claim "nothing was committed".
+func menuPublicPortOutcomeUnknown(result menuPortResult) bool {
+	state := strings.ToUpper(strings.TrimSpace(result.state))
+	return state == "" || state == "UNKNOWN"
 }
 
 // menuPublicPortResultPage keeps configuration commit and client verification
@@ -633,7 +658,7 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		rows = append(rows,
 			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
-		if strings.Contains(upper, "RECOVERY") {
+		if menuPublicPortRecoveryUnverified(result) {
 			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
 			action = "doctor"
 		} else if menuPortOwnershipHandoffRequired(result) {
@@ -647,6 +672,13 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 	case strings.Contains(upper, "NO_CHANGE"):
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
 		action = "done"
+	case menuPublicPortOutcomeUnknown(result):
+		rows = append(rows,
+			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.unknownTitle"), Tone: menuToneWarning, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.unknownBody"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
+		options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+		action = "doctor"
 	default:
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
 		action = "done"
