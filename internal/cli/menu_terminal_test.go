@@ -62,7 +62,7 @@ func TestRenderMenuPageClearsInteractiveScreenButNotCapturedOutput(t *testing.T)
 	}
 	var plain bytes.Buffer
 	renderMenuPage(&plain, menuTerminalCaps{Columns: 80, Rows: 24}, page)
-	if strings.Contains(plain.String(), "\x1b[2J") || !strings.HasPrefix(plain.String(), "Maintenance") {
+	if strings.Contains(plain.String(), "\x1b[2J") || !strings.HasPrefix(plain.String(), "  Maintenance") {
 		t.Fatalf("non-interactive output changed: %q", plain.String())
 	}
 	var dumb bytes.Buffer
@@ -124,35 +124,44 @@ func TestRenderMenuPageColorAndASCIIArePresentationOnly(t *testing.T) {
 	}
 }
 
-func TestRenderMenuPageLayeredCardsAndASCIISeparator(t *testing.T) {
+func TestRenderMenuPageUsesGutterWhitespaceAndSemanticForeground(t *testing.T) {
 	page := menuPage{
 		Title:    "Home",
 		Summary:  []menuRow{{Text: "Xray: running", Tone: menuToneSuccess, Card: true}},
 		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{{Text: "1  Nodes"}}}},
 		Footer:   []menuRow{{Text: "0  Exit", Tone: menuToneShortcut}},
+		Prompt:   "Choose > ",
 	}
 	var color bytes.Buffer
 	renderMenuPage(&color, menuTerminalCaps{Columns: 40, Rows: 24, Color: true}, page)
-	if !strings.Contains(color.String(), "\x1b[48;5;22;92m  Xray: running  ") {
-		t.Fatalf("status card background/semantic tone missing: %q", color.String())
+	if !strings.Contains(color.String(), "\x1b[32m  Xray: running\x1b[0m") {
+		t.Fatalf("status foreground/gutter missing: %q", color.String())
+	}
+	if strings.Contains(color.String(), "48;") {
+		t.Fatalf("menu forced a terminal background: %q", color.String())
 	}
 	for _, tc := range []struct {
 		tone menuTone
 		ansi string
-	}{{menuToneSuccess, "48;5;22;92m"}, {menuToneWarning, "48;5;58;93m"}, {menuToneError, "48;5;52;91m"}} {
-		got := styleMenuCard(tc.tone, "status", 16)
-		if !strings.Contains(got, "\x1b["+tc.ansi) {
-			t.Errorf("tone %d lacks its local state background: %q", tc.tone, got)
+	}{{menuToneSuccess, "32m"}, {menuToneWarning, "33m"}, {menuToneError, "31m"}} {
+		got := styleMenuCard(tc.tone, "status")
+		if !strings.Contains(got, "\x1b["+tc.ansi) || strings.Contains(got, "48;") {
+			t.Errorf("tone %d lacks semantic foreground or sets a background: %q", tc.tone, got)
 		}
 	}
 	var plain bytes.Buffer
 	renderMenuPage(&plain, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: true}, page)
-	if strings.Contains(plain.String(), "\x1b[") || !strings.Contains(plain.String(), strings.Repeat("-", 28)) {
-		t.Fatalf("ASCII/plain layout lost semantic separator or emitted ANSI: %q", plain.String())
+	if strings.Contains(plain.String(), "\x1b[") || strings.ContainsAny(plain.String(), "─│") {
+		t.Fatalf("ASCII/plain layout emitted ANSI or Unicode rules: %q", plain.String())
+	}
+	for _, want := range []string{"  Home", "  Xray: running", "  1  Nodes", "  0  Exit", "  Choose > "} {
+		if !strings.Contains(plain.String(), want+"\n") {
+			t.Errorf("row %q lacks the shared gutter: %q", want, plain.String())
+		}
 	}
 }
 
-func TestRenderMenuPageDividerUsesDisplayColumns(t *testing.T) {
+func TestRenderMenuPageSeparatesSectionsWithWhitespace(t *testing.T) {
 	page := menuPage{
 		Title:    "Home",
 		Summary:  []menuRow{{Text: "Status"}},
@@ -162,32 +171,27 @@ func TestRenderMenuPageDividerUsesDisplayColumns(t *testing.T) {
 		t.Run(strconv.Itoa(width), func(t *testing.T) {
 			var out bytes.Buffer
 			renderMenuPage(&out, menuTerminalCaps{Columns: width, Rows: 24}, page)
-			var divider string
 			for _, line := range strings.Split(out.String(), "\n") {
-				if line != "" && (strings.Trim(line, "─") == "" || strings.Trim(line, "-") == "") {
-					divider = line
-					break
+				trimmed := strings.TrimSpace(line)
+				if trimmed != "" && (strings.Trim(trimmed, "─") == "" || strings.Trim(trimmed, "-") == "") {
+					t.Fatalf("decorative section rule remains at width %d: %q", width, out.String())
 				}
 			}
-			if divider == "" {
-				t.Fatalf("separator missing:\n%s", out.String())
-			}
-			want := min(width, 28)
-			if got := displayColumns(divider); got != want {
-				t.Fatalf("divider display width=%d, want %d: %q", got, want, divider)
+			if !strings.Contains(out.String(), "  Status\n\n  1  Nodes\n") {
+				t.Fatalf("section lacks one visible blank separation: %q", out.String())
 			}
 		})
 	}
 }
 
-func TestHealthyStatusCardUsesNeutralBackgroundWithGreenText(t *testing.T) {
-	got := styleMenuCard(menuToneHealthy, "● Xray: active", 32)
-	if !strings.Contains(got, "48;5;238;92m") || strings.Contains(got, "48;5;22;") {
-		t.Fatalf("healthy status should use a neutral local card and green text: %q", got)
+func TestHealthyStatusUsesGreenMarkerOnDefaultBackground(t *testing.T) {
+	got := styleMenuCardMarkers(menuToneHealthy, "  ● Xray: active")
+	if !strings.Contains(got, "\x1b[32;1m●\x1b[0m") || strings.Contains(got, "48;") {
+		t.Fatalf("healthy marker should be green on the terminal default: %q", got)
 	}
 }
 
-func TestMenuCardsUseLocalBackgroundAndWideDividersStayBounded(t *testing.T) {
+func TestMenuRowsDoNotPaintBackgroundsOrFullWidthPanels(t *testing.T) {
 	page := menuPage{
 		Title:    "Home",
 		Summary:  []menuRow{{Text: "Xray: active", Tone: menuToneSuccess, Card: true}},
@@ -196,48 +200,15 @@ func TestMenuCardsUseLocalBackgroundAndWideDividersStayBounded(t *testing.T) {
 	var out bytes.Buffer
 	renderMenuPage(&out, menuTerminalCaps{Columns: 120, Rows: 40, Color: true}, page)
 	text := out.String()
-	if strings.Contains(text, "\x1b[48;5;22;92m  Xray: active"+strings.Repeat(" ", 60)) {
-		t.Fatalf("local status card expanded to the full terminal width: %q", text)
+	if strings.Contains(text, "48;") || strings.Contains(text, strings.Repeat(" ", 60)) {
+		t.Fatalf("menu painted a background or padded a full-width panel: %q", text)
 	}
-	if strings.Contains(text, strings.Repeat("─", 81)) {
-		t.Fatalf("wide separator exceeded 80 columns: %q", text)
-	}
-}
-
-func TestAdjacentStatusCardsShareOneLocalPanelWidth(t *testing.T) {
-	page := menuPage{Summary: []menuRow{
-		{Text: "State: installed", Tone: menuToneSuccess, Card: true},
-		{Text: "Xray: active", Tone: menuToneSuccess, Card: true},
-		{Text: "Nginx: running", Tone: menuToneSuccess, Card: true},
-	}}
-	var out bytes.Buffer
-	renderMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, page)
-	var widths []int
-	for _, segment := range strings.Split(out.String(), "\x1b[0m") {
-		segment = strings.TrimLeft(segment, "\n")
-		if !strings.HasPrefix(segment, "\x1b[48;5;22;") {
-			continue
-		}
-		_, body, ok := strings.Cut(segment, "m")
-		if !ok {
-			t.Fatalf("malformed card ANSI segment: %q", segment)
-		}
-		widths = append(widths, displayColumns(body))
-	}
-	if len(widths) != 3 {
-		t.Fatalf("got %d card rows, want 3: %q", len(widths), out.String())
-	}
-	for _, width := range widths[1:] {
-		if width != widths[0] {
-			t.Fatalf("status card edges are uneven: row widths %v", widths)
-		}
-	}
-	if widths[0] >= 80 {
-		t.Fatalf("status panel filled the whole terminal: width=%d", widths[0])
+	if strings.Contains(text, strings.Repeat("─", 20)) {
+		t.Fatalf("decorative divider remains: %q", text)
 	}
 }
 
-func TestWrappedCardRowsReservePaddingWithinTerminalWidth(t *testing.T) {
+func TestWrappedRowsStayWithinTerminalWidthWithSharedGutter(t *testing.T) {
 	page := menuPage{Summary: []menuRow{{
 		Text: "This changes the client-facing entry port; it is separate from the Xray inbound port.",
 		Tone: menuToneMuted, Wrap: true, Card: true,
@@ -248,8 +219,8 @@ func TestWrappedCardRowsReservePaddingWithinTerminalWidth(t *testing.T) {
 				if row.Text == "" {
 					continue
 				}
-				if got := displayColumns(row.Text) + 4; got > width {
-					t.Fatalf("card row %d plus four columns of padding is %d columns at width %d: %q", i, got, width, row.Text)
+				if got := displayColumns(row.Text); got > width {
+					t.Fatalf("row %d is %d columns at width %d: %q", i, got, width, row.Text)
 				}
 			}
 		})
@@ -265,8 +236,8 @@ func TestMenuActionsUseLightKeyAccentWithoutRowCards(t *testing.T) {
 	renderMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, page)
 	text := out.String()
 	for _, want := range []string{
-		"\x1b[36m1\x1b[0m  Nodes",
-		"\x1b[36mD\x1b[0m  Doctor",
+		"  \x1b[36m1\x1b[0m  Nodes",
+		"  \x1b[36mD\x1b[0m  Doctor",
 	} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("number/letter key accent missing %q in %q", want, text)
@@ -308,6 +279,15 @@ func TestPublicPortCommittedResultDoesNotClaimConnectivity(t *testing.T) {
 	}
 	if strings.Contains(text, i18n.T("en", "menu.port.result.clientOK")) {
 		t.Fatalf("committed config result claimed a verified client request: %q", text)
+	}
+	if strings.Count(text, i18n.T("en", "menu.result.verify.config")) != 0 {
+		t.Fatalf("partial result repeated the title's committed state: %q", text)
+	}
+	if strings.Contains(text, i18n.T("en", "menu.port.result.partialNext")) {
+		t.Fatalf("partial result repeated generic advice instead of the diagnostic action: %q", text)
+	}
+	if !strings.Contains(text, i18n.T("en", "menu.port.result.probeMissing")) || !strings.Contains(text, i18n.T("en", "menu.port.result.runDiagnostics")) {
+		t.Fatalf("partial result lost probe reason or diagnostic next step: %q", text)
 	}
 	if strings.Contains(text, "ShareURI") || strings.Contains(text, "OldShareURI") {
 		t.Fatalf("public-port result exposed URI fields: %q", text)

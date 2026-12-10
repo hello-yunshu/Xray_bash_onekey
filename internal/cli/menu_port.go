@@ -583,11 +583,10 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			menuRow{Text: i18n.T(cfg.lang, titleKey), Tone: titleTone, Card: true, Wrap: true},
 			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.arrow"), result.oldPort, result.newPort), Card: true},
 		)
-		// Same status labels as every other task's result page: "committed" and
-		// "client not verified" read identically here and on the user screens.
-		// Only the next step is task-specific, because what to do next differs.
+		// The title states the commit/business outcome once. The body carries
+		// validation, readiness and the independent client probe; full commit
+		// and probe evidence remains available under Details.
 		rows = append(rows,
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true},
 			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.validated"), Tone: menuToneSuccess, Card: true})
 		rows = append(rows, menuServiceReadinessRow(ctx, cfg))
 		if result.clientOK {
@@ -603,7 +602,6 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			rows = append(rows,
 				menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
 				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneMuted, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.partialNext"), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			options = append(options,
 				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},

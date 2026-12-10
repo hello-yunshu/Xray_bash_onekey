@@ -577,13 +577,13 @@ func menuPromptCursorForCaps(caps menuTerminalCaps) string {
 
 func writeMenuPrompt(out io.Writer, caps menuTerminalCaps, label string) {
 	cursor := menuPromptCursorForCaps(caps)
-	prefix := ""
+	prefix := "  "
 	if label != "" {
-		prefix = label + " "
+		prefix += label + " "
 	}
 	prefix += cursor + " "
 	if caps.Color {
-		_, _ = io.WriteString(out, styleMenuCard(menuToneInput, prefix, displayColumns(prefix)))
+		_, _ = io.WriteString(out, styleMenuCard(menuToneInput, prefix))
 		return
 	}
 	_, _ = io.WriteString(out, prefix)
@@ -644,9 +644,9 @@ func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigat
 		shortcut("L", "menu.language"),
 	}
 	combined := strings.Join(items, "   ·   ")
-	// Shortcut rows render as a card with two padding columns on each side;
-	// budget those columns so a 40-column terminal never exceeds its width.
-	limit := max(1, caps.Columns-4)
+	// The renderer adds the shared two-column gutter; budget it so a 40-column
+	// terminal never wraps the shortcut toolbar unintentionally.
+	limit := max(1, caps.Columns-2)
 	if displayColumns(combined) <= limit {
 		return []menuRow{{Text: combined, Tone: menuToneShortcut}}
 	}
@@ -1597,7 +1597,10 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		nginx.Tone = menuToneNormal
 		nginx.AccentMarker = true
 	}
-	card := []menuRow{nginx}
+	card := []menuRow{
+		nginx,
+		menuServiceRow(cfg.lang, "menu.xray", menuDataValue[string]{State: menuDataNotApplicable}),
+	}
 	if data.Relay.State == menuDataKnown {
 		card = append(card,
 			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), data.Relay.Value.Listener), Tone: menuToneMuted, Wrap: true},
@@ -1622,7 +1625,10 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 	}
 	page.Summary = append(page.Summary, card...)
 	disabled := map[string]bool{"2": true}
-	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, disabled)})
+	page.Sections = append(page.Sections,
+		menuSection{SeparatorBefore: true, Rows: []menuRow{{Text: "D  " + i18n.T(cfg.lang, "menu.port.result.runDiagnostics"), Tone: menuToneAction}}},
+		menuSection{Rows: menuCategoryRows(cfg.lang, disabled)},
+	)
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
 

@@ -69,7 +69,7 @@ func TestMenuNavigationTerminatesPromptWithoutTerminalEcho(t *testing.T) {
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	if !strings.Contains(out.String(), "Choose an action › \nMenu › Certificates") {
+	if !strings.Contains(out.String(), "  Choose an action › \n  Menu › Certificates") {
 		t.Fatalf("page heading was not separated from the input prompt: %q", out.String())
 	}
 }
@@ -1552,8 +1552,13 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 		return out.String()
 	}
 	wide, compact := render(80), render(40)
-	if strings.Count(wide, "─") <= strings.Count(compact, "─") {
-		t.Fatalf("wide home should separate the service card from connection details: wide=%q compact=%q", wide, compact)
+	for name, frame := range map[string]string{"wide": wide, "compact": compact} {
+		if strings.ContainsAny(frame, "─│") {
+			t.Fatalf("%s home should separate status groups with whitespace, not rules: %q", name, frame)
+		}
+		if !strings.Contains(frame, "Xray: active") || !strings.Contains(frame, "Reality + tcp") {
+			t.Fatalf("%s home lost the service/connection hierarchy: %q", name, frame)
+		}
 	}
 	if !strings.Contains(wide, "Reality + tcp") || !strings.Contains(wide, "Public entry port: 443") || !strings.Contains(wide, "Users: 3") {
 		t.Fatalf("wide home lost live connection summaries: %q", wide)
@@ -1587,15 +1592,16 @@ func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 			t.Fatalf("menu leaked a UUID: %s", out.String())
 		}
 	}
-	usersStart := strings.Index(out.String(), "\nUsers\n")
+	usersHeading := "\n  Users\n"
+	usersStart := strings.Index(out.String(), usersHeading)
 	if usersStart < 0 {
 		t.Fatalf("user list page missing: %q", out.String())
 	}
-	usersEnd := strings.Index(out.String()[usersStart+len("\nUsers\n"):], "\nMenu › Users")
+	usersEnd := strings.Index(out.String()[usersStart+len(usersHeading):], "\n  Menu › Users")
 	if usersEnd < 0 {
 		t.Fatalf("user list did not return to its parent menu: %q", out.String())
 	}
-	usersPage := out.String()[usersStart : usersStart+len("\nUsers\n")+usersEnd]
+	usersPage := out.String()[usersStart : usersStart+len(usersHeading)+usersEnd]
 	if got := strings.Count(usersPage, "0  Back"); got != 1 {
 		t.Fatalf("user list must render one 0 Back footer, got %d: %q", got, usersPage)
 	}
@@ -1906,6 +1912,12 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if !strings.Contains(out.String(), Version) {
 		t.Errorf("relay home version should be inline with its title: %q", out.String())
 	}
+	if !strings.Contains(out.String(), "D  "+i18n.T("en", "menu.port.result.runDiagnostics")) {
+		t.Errorf("relay home must expose the available diagnostics next step: %q", out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.xray")+i18n.T("en", "menu.label.separator")+i18n.T("en", "menu.notApplicable")) {
+		t.Errorf("relay home must state that local Xray is not applicable: %q", out.String())
+	}
 	if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
 		t.Errorf("relay user-management route was not blocked: stderr=%q", errOut.String())
 	}
@@ -1958,8 +1970,8 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public entry port: 443") {
 		t.Fatalf("home panel omitted real applicable status: %q", text)
 	}
-	if strings.Contains(out.String(), "\x1b[48;5;238;92m") || !strings.Contains(out.String(), "\x1b[92m●\x1b[48;5;238;97m Xray") {
-		t.Fatalf("healthy service text was fully highlighted instead of coloring only its marker: %q", out.String())
+	if strings.Contains(out.String(), "48;") || !strings.Contains(out.String(), "\x1b[32;1m●\x1b[0m") {
+		t.Fatalf("healthy service should colour only its marker and keep the default background: %q", out.String())
 	}
 
 	data.NginxService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
