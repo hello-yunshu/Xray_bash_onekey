@@ -1,4 +1,16 @@
-# 子 Agent 工作记录
+# Round30 子 Agent 记录（2026-12-11）
+
+| Agent | 实际范围 | 结果与边界 |
+|---|---|---|
+| 只读设计差距审查 | 对照 SCREEN_SPEC、当前菜单代码和 Round29 relay/partial 证据 | 确认强制背景、relay 下一步、partial 重复和首页重量为具体问题；未修改文件、未运行写操作。 |
+| 独立 Round30 视觉 QA | 只读审查当前 diff、真实 PNG、36 份用户/风险 render 与原始 PTY | 确认去背景/留白方向；发现 40 列法/俄用户页标题滚失 P1、partial 建议被过度删除 P2。未自行修复或宣布通过。 |
+| 主 Agent | 共享 menu.go/catalog 集成、真实构建、PTY/Docker/Xray/Nginx/HTTP/TLS 验证、提交与证据 | 采纳并修复 P1/P2；最终 36/36 语义、18/18 标题、relay 8/8；负责 NO_GO 结论。本轮没有多个 Agent 并发写共享文件，也没有 Agent 自行批准差异或发布。 |
+
+此前 Round28 的 A–E 分工与提交边界另见 [agent-handoffs-round28.md](agent-handoffs-round28.md)。以下为更早历史记录。
+
+---
+
+# 历史子 Agent 工作记录
 
 子 Agent 只提供被指派范围的审计/复审，未修改共享源文件、验收契约或正式账本；没有 Agent 自行批准整体差异、推送或宣称任务完成。主 Agent 负责集成、最终测试、证据与 NO_GO 结论。
 

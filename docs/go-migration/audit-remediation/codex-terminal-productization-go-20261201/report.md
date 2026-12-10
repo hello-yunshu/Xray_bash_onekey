@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-10，Round28）
+# 最新状态指针（2026-12-11，Round30）
+
+当前验收入口为 [Round30 终端视觉降噪、窄屏可用性与真实状态补证](report-round30-20261211.md)、[Round30 菜单覆盖清单](menu-coverage-round30.json)、[Round30 18 屏证据矩阵](design-screen-matrix-round30.json)、[Round30 独立 QA 与修复闭环](visual-qa-round30.md)及[Round30 证据索引](evidence/round30-20261211/evidence-index.json)。产品提交 `62649fb18bf4c3c1122de3853707c8a4e76436f6` 的七项 GitHub Actions 均 success；证据提交为 `e37a0a588`。最终候选 `idleleo` SHA-256 `7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7`。
+
+本轮去除强制背景与装饰横线、统一两列留白，补拍真实 Xray active/inactive、relay 和 TLS partial，并修复独立 QA 发现的 40 列用户页标题滚失。最终六语用户/删除语义 36/36、40 列用户标题 18/18，relay 真实安装及 HTTP 转发 8/8。**整体 Goal 仍 NO_GO / OPEN**：D2-07、D2-13、高级人类报告本地化、在线翻译、Windows Terminal/RTL/手机和负责人最新视觉签收未关闭；CI 全绿不替代产品验收。
+
+---
+
+# 历史状态指针（2026-12-10，Round28）
 
 当前产品验收入口为 [Round28 终端信息架构、常用任务与六语续作](report-round28-20261210.md)、[Round28 菜单覆盖清单](menu-coverage-round28.json)、[18 屏证据矩阵](design-screen-matrix-round28.json)、[Round28 视觉复核](visual-review-round28.md)、[首轮独立视觉 QA](visual-qa-round28-independent.md)、[最终独立 QA：11 PASS / 5 PARTIAL / 2 REUSED](visual-qa-round28-final.md)及[证据索引](evidence/round28-20261210/evidence-index.json)。最后产品提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 的 CI 结果以[最终证据索引](evidence/round28-20261210/evidence-index.json)为准；最终候选 `idleleo` SHA-256 为 `c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`，全仓 Go 测试、vet、关键包 race、56 项 i18n 测试、850 条 catalog 与 126 源扫描通过。
 
