@@ -256,6 +256,7 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round28-20261210/logs/color-output-final.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round28-20261210/final-55c7e7635/color-output-rerun.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round30-20261211/gates/color-output-final.log",
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round31-20261211/doctor-i18n/color-output.log",
 })
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
@@ -504,6 +505,8 @@ def test_static():
           "Round28 PTY redaction driver is a capture fixture")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round30-20261211/gates/color-output-final.log"), r"\\033") == "test-evidence",
           "Round30 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round31-20261211/doctor-i18n/color-output.log"), r"\\033") == "test-evidence",
+          "Round31 doctor ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
           "the 2026-12-03 run is first-party terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",

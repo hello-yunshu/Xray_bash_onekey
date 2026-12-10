@@ -12517,6 +12517,762 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e4c9b965935ea70f9a7e3b548d0a70e0aa9b01b5c850456cbd43bae1f4511ae6"
+    },
+    "menu.doctor.title": {
+      "source": "Health diagnostics",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Health diagnostics",
+        "zh": "运行诊断",
+        "fr": "Diagnostics de santé",
+        "fa": "عیب‌یابی سلامت",
+        "ru": "Диагностика состояния",
+        "ko": "상태 진단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23d3ff500e363c0f12bf2c5414d7d00e2d9308e735acfe0c0154cf84703db6b0"
+    },
+    "menu.doctor.breadcrumb": {
+      "source": "Run and diagnostics",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Run and diagnostics",
+        "zh": "运行与诊断",
+        "fr": "Exécution et diagnostics",
+        "fa": "اجرا و عیب‌یابی",
+        "ru": "Запуск и диагностика",
+        "ko": "실행 및 진단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bf1f5f98bc9fe20f344856fce5fb29b3e220860fa9d3a7e8086359592c605ae5"
+    },
+    "menu.doctor.allTitle": {
+      "source": "All checks",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "All checks",
+        "zh": "全部检查",
+        "fr": "Tous les contrôles",
+        "fa": "همه بررسی‌ها",
+        "ru": "Все проверки",
+        "ko": "전체 검사"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7998a6be7533fa81c238c91926db1f6eb969c3524abf4bda74256f08d4dfb237"
+    },
+    "menu.doctor.reportFailed": {
+      "source": "The diagnostic report could not be read. No repair or service action was started.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "The diagnostic report could not be read. No repair or service action was started.",
+        "zh": "无法读取诊断报告；未启动任何修复或服务操作。",
+        "fr": "Impossible de lire le rapport de diagnostic. Aucune réparation ni action sur le service n’a été lancée.",
+        "fa": "گزارش عیب‌یابی خوانده نشد؛ هیچ تعمیر یا اقدام خدماتی آغاز نشد.",
+        "ru": "Не удалось прочитать диагностический отчёт; восстановление и действия со службами не запускались.",
+        "ko": "진단 보고서를 읽을 수 없습니다. 복구 또는 서비스 작업이 시작되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c0ca588a7abdaba3af5fd2af4e71a4d3bf9bef4a572095e689563aa86f12cc35"
+    },
+    "menu.doctor.overallHealthy": {
+      "source": "All performed checks passed",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "All performed checks passed",
+        "zh": "已执行的检查全部通过",
+        "fr": "Tous les contrôles effectués ont réussi",
+        "fa": "همه بررسی‌های انجام‌شده موفق بودند",
+        "ru": "Все выполненные проверки пройдены",
+        "ko": "수행한 모든 검사를 통과했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4032731308e1b3ecc63307bef89c0cc6fa14b735ead8f4098513335218c99602"
+    },
+    "menu.doctor.overallWarning": {
+      "source": "Attention needed: warnings or stale state",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Attention needed: warnings or stale state",
+        "zh": "需要注意：存在警告或状态过期",
+        "fr": "Attention requise : avertissements ou état obsolète",
+        "fa": "نیاز به توجه: هشدار یا وضعیت قدیمی",
+        "ru": "Требуется внимание: предупреждения или устаревшее состояние",
+        "ko": "주의 필요: 경고 또는 오래된 상태"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cc61d858276b78518de8002f41d2387b089a39d5f3285d2a4adcff6b40d56050"
+    },
+    "menu.doctor.overallFailed": {
+      "source": "One or more checks failed",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "One or more checks failed",
+        "zh": "有一项或多项检查失败",
+        "fr": "Un ou plusieurs contrôles ont échoué",
+        "fa": "یک یا چند بررسی ناموفق بود",
+        "ru": "Одна или несколько проверок не пройдены",
+        "ko": "하나 이상의 검사가 실패했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e76c6fc1c8ee8909fb34d90a1b624b82b07afc0fad2bad571d7b8e56ff185d53"
+    },
+    "menu.doctor.overallUnknown": {
+      "source": "The current state could not be fully proven",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "The current state could not be fully proven",
+        "zh": "无法完整确认当前状态",
+        "fr": "L’état actuel n’a pas pu être entièrement prouvé",
+        "fa": "وضعیت فعلی به‌طور کامل اثبات نشد",
+        "ru": "Текущее состояние подтверждено не полностью",
+        "ko": "현재 상태를 완전히 확인하지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ef62816b7f94e6cee3b9083a0edf18329ed8d98513f81c7a7195457ac6dbe83e"
+    },
+    "menu.doctor.overallPartial": {
+      "source": "No failure, but some checks were not run",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "No failure, but some checks were not run",
+        "zh": "没有失败项，但部分检查未运行",
+        "fr": "Aucun échec, mais certains contrôles n’ont pas été exécutés",
+        "fa": "هیچ شکستی نیست، اما برخی بررسی‌ها اجرا نشده‌اند",
+        "ru": "Ошибок нет, но часть проверок не выполнялась",
+        "ko": "실패는 없지만 일부 검사가 실행되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8d8884913f8d8db5a737ae6409e858665861ace76aec5c5ab5f9d7e2bf3c9135"
+    },
+    "menu.doctor.counts": {
+      "source": "Pass %d · warn %d · fail %d · unknown %d · skipped %d",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Pass %d · warn %d · fail %d · unknown %d · skipped %d",
+        "zh": "通过 %d · 警告 %d · 失败 %d · 未知 %d · 未运行 %d",
+        "fr": "Réussis %d · avertissements %d · échecs %d · inconnus %d · ignorés %d",
+        "fa": "موفق %d · هشدار %d · ناموفق %d · ناشناخته %d · ردشده %d",
+        "ru": "Пройдено %d · предупреждений %d · ошибок %d · неизвестно %d · пропущено %d",
+        "ko": "통과 %d · 경고 %d · 실패 %d · 알 수 없음 %d · 건너뜀 %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08159f08bf120f245c4f8833c627b49b26d9fd0884161f421b9493b1c3eb0fba"
+    },
+    "menu.doctor.evidence": {
+      "source": "Evidence level: %s",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Evidence level: %s",
+        "zh": "证据等级：%s",
+        "fr": "Niveau de preuve : %s",
+        "fa": "سطح شواهد: %s",
+        "ru": "Уровень доказательства: %s",
+        "ko": "증거 수준: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1a4992779e8c62eadbe26f4214adbb9c059bd1160516ab501608d55b1eef8aba"
+    },
+    "menu.doctor.needsAttention": {
+      "source": "Needs attention",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Needs attention",
+        "zh": "需要处理",
+        "fr": "Attention requise",
+        "fa": "نیاز به توجه",
+        "ru": "Требует внимания",
+        "ko": "조치 필요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d75e1019a8450e5af36aaa508bb98fcd5322dd21a3d29ff375759fcd8ddb3fb9"
+    },
+    "menu.doctor.moreIssues": {
+      "source": "%d more item(s) in All checks",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "%d more item(s) in All checks",
+        "zh": "全部检查中还有 %d 项",
+        "fr": "%d élément(s) supplémentaire(s) dans Tous les contrôles",
+        "fa": "%d مورد دیگر در همه بررسی‌ها",
+        "ru": "Ещё элементов в разделе «Все проверки»: %d",
+        "ko": "전체 검사에 항목 %d개 더 있음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4b99f479c289990445cda6e77e6d0e5db7902bdcbc6df6872984aa090186d0f4"
+    },
+    "menu.doctor.nextStep": {
+      "source": "Next: %s",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Next: %s",
+        "zh": "下一步：%s",
+        "fr": "Étape suivante : %s",
+        "fa": "قدم بعدی: %s",
+        "ru": "Следующий шаг: %s",
+        "ko": "다음: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1215f1217488f413cd7e7acffe38be32df3416a007fe8b868c019b2b92bc50ee"
+    },
+    "menu.doctor.skippedNote": {
+      "source": "Skipped items are not proof of health. Open All checks to see which layers were not exercised.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Skipped items are not proof of health. Open All checks to see which layers were not exercised.",
+        "zh": "未运行项不等于健康证明；请打开“全部检查”查看未覆盖的层级。",
+        "fr": "Les contrôles ignorés ne prouvent pas la santé. Ouvrez Tous les contrôles pour voir les couches non exercées.",
+        "fa": "موارد اجرانشده اثبات سلامت نیستند؛ برای دیدن لایه‌های پوشش‌نشده «همه بررسی‌ها» را باز کنید.",
+        "ru": "Пропущенные проверки не доказывают исправность. Откройте «Все проверки», чтобы увидеть непокрытые уровни.",
+        "ko": "건너뛴 검사는 정상 상태의 증거가 아닙니다. 전체 검사에서 실행되지 않은 계층을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eb1406acd8227850821b63cbaf8855ace5f83de09d46453f61fbd2eeb3cc8386"
+    },
+    "menu.doctor.allChecks": {
+      "source": "View all checks",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "View all checks",
+        "zh": "查看全部检查",
+        "fr": "Voir tous les contrôles",
+        "fa": "مشاهده همه بررسی‌ها",
+        "ru": "Посмотреть все проверки",
+        "ko": "전체 검사 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c7bd4d09fa1c83ecb7cf80a59b587f029956a4f58702f5caed75c51d7a3d9382"
+    },
+    "menu.doctor.recheck": {
+      "source": "Run again",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Run again",
+        "zh": "重新检查",
+        "fr": "Exécuter à nouveau",
+        "fa": "اجرای دوباره",
+        "ru": "Повторить проверку",
+        "ko": "다시 검사"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "38977a6e8998ae514b3fa5b712f92deb44be37f4f817292e09dbadd161e1e28d"
+    },
+    "menu.doctor.detail": {
+      "source": "Detail: %s",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Detail: %s",
+        "zh": "详情：%s",
+        "fr": "Détail : %s",
+        "fa": "جزئیات: %s",
+        "ru": "Подробности: %s",
+        "ko": "세부 정보: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2d9876cc57a3e93fff239d12b5427f763682eb21b2bfa6137059479e565a815c"
+    },
+    "menu.doctor.limitation": {
+      "source": "Limit: %s",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Limit: %s",
+        "zh": "限制：%s",
+        "fr": "Limite : %s",
+        "fa": "محدودیت: %s",
+        "ru": "Ограничение: %s",
+        "ko": "제한: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c1b3556e2dc25cfb436a6177ca60a0db9cca65d4113443aa252235995be72a1f"
+    },
+    "menu.doctor.status.ok": {
+      "source": "PASS",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "PASS",
+        "zh": "通过",
+        "fr": "RÉUSSI",
+        "fa": "موفق",
+        "ru": "ПРОЙДЕНО",
+        "ko": "통과"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "da0b36c66e5a32eb471ebe49d64daf3d3a1316a728b8f0fe47d7d41c8479babc"
+    },
+    "menu.doctor.status.warn": {
+      "source": "WARN",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "WARN",
+        "zh": "警告",
+        "fr": "AVERTISSEMENT",
+        "fa": "هشدار",
+        "ru": "ПРЕДУПРЕЖДЕНИЕ",
+        "ko": "경고"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cef653ef03a33fe1b8b98e416f08c7b17c71849c44cb3c9ca972f81c87415d3f"
+    },
+    "menu.doctor.status.fail": {
+      "source": "FAIL",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "FAIL",
+        "zh": "失败",
+        "fr": "ÉCHEC",
+        "fa": "ناموفق",
+        "ru": "ОШИБКА",
+        "ko": "실패"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f2c793417eb5578dc6c63b582942d30a879c2bc99c024e77daa5290ebefec8b"
+    },
+    "menu.doctor.status.unknown": {
+      "source": "UNKNOWN",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "UNKNOWN",
+        "zh": "未知",
+        "fr": "INCONNU",
+        "fa": "ناشناخته",
+        "ru": "НЕИЗВЕСТНО",
+        "ko": "알 수 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fc1b7854ca7a0c39d94c7140b872aa948e1a213c2e83a7615c8450e7898109ef"
+    },
+    "menu.doctor.status.skip": {
+      "source": "NOT RUN",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "NOT RUN",
+        "zh": "未运行",
+        "fr": "NON EXÉCUTÉ",
+        "fa": "اجرا نشده",
+        "ru": "НЕ ВЫПОЛНЕНО",
+        "ko": "실행 안 됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af2a87cb0c4bc9740691c9a640943d3434999732d42a29d90c152c066c6f3c30"
+    },
+    "menu.doctor.evidence.file_and_service": {
+      "source": "files and service state",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "files and service state",
+        "zh": "文件与服务状态",
+        "fr": "fichiers et état du service",
+        "fa": "فایل‌ها و وضعیت سرویس",
+        "ru": "файлы и состояние служб",
+        "ko": "파일 및 서비스 상태"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4e74150aa7c4bf2979fabaf557391b1ebeb84238258fa277506defd878c48bc2"
+    },
+    "menu.doctor.evidence.tcp_reachable": {
+      "source": "TCP reachable",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "TCP reachable",
+        "zh": "TCP 可连接",
+        "fr": "TCP joignable",
+        "fa": "TCP در دسترس",
+        "ru": "TCP доступен",
+        "ko": "TCP 연결 가능"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a40eef3ac250b0de6bdce58795dd41c889c85f314def31cae686717f1598ce73"
+    },
+    "menu.doctor.evidence.tls_handshake": {
+      "source": "TLS handshake",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "TLS handshake",
+        "zh": "TLS 握手",
+        "fr": "poignée de main TLS",
+        "fa": "دست‌دهستی TLS",
+        "ru": "TLS-рукопожатие",
+        "ko": "TLS 핸드셰이크"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e8f153bcb404bf1d2f1d233c1f4b8183778d2d656eb06b71d823b502209bf3e"
+    },
+    "menu.doctor.evidence.real_client_pass": {
+      "source": "real client request passed",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "real client request passed",
+        "zh": "真实客户端请求通过",
+        "fr": "requête client réelle réussie",
+        "fa": "درخواست کلاینت واقعی موفق",
+        "ru": "реальный клиентский запрос успешен",
+        "ko": "실제 클라이언트 요청 성공"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8065293acbbbe31d1b67d296cc9a606b74ca8e69bb95d21967dc82fe662d7a0c"
+    },
+    "menu.doctor.evidence.not_run": {
+      "source": "not run",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "not run",
+        "zh": "未运行",
+        "fr": "non exécuté",
+        "fa": "اجرا نشده",
+        "ru": "не выполнялось",
+        "ko": "실행되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dfc07a120d2c8c742d492e3d58b8a49861d09fed1700a2f78949f38f912fb1c4"
+    },
+    "menu.doctor.area.root": {
+      "source": "installation root",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "installation root",
+        "zh": "安装根目录",
+        "fr": "racine d’installation",
+        "fa": "ریشه نصب",
+        "ru": "корень установки",
+        "ko": "설치 루트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b8d8428403b3fecaa27528de49a54fd2db642a69ee639eff76eb4036616fb687"
+    },
+    "menu.doctor.area.layout": {
+      "source": "managed directories",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "managed directories",
+        "zh": "受管目录",
+        "fr": "répertoires gérés",
+        "fa": "پوشه‌های مدیریت‌شده",
+        "ru": "управляемые каталоги",
+        "ko": "관리 디렉터리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2d447d49f560002364cd2ccdf7026173519575c16f66b0b9660f42ca4c0b11b5"
+    },
+    "menu.doctor.area.metadata": {
+      "source": "manager metadata",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "manager metadata",
+        "zh": "管理器元数据",
+        "fr": "métadonnées du gestionnaire",
+        "fa": "فراداده مدیر",
+        "ru": "метаданные менеджера",
+        "ko": "관리자 메타데이터"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "359be2d95ae2fbb65edfc5e31abe97dd2f2f939435088dd4f327d231362e4ad5"
+    },
+    "menu.doctor.area.runtime-config": {
+      "source": "runtime configuration",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "runtime configuration",
+        "zh": "运行时配置",
+        "fr": "configuration d’exécution",
+        "fa": "پیکربندی زمان اجرا",
+        "ru": "конфигурация времени выполнения",
+        "ko": "런타임 구성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d8ad567c04b13f32f45fdb1e4cc6323ce1cca695a3a99ff47b26c39fae5a9ee8"
+    },
+    "menu.doctor.area.validator": {
+      "source": "Xray configuration",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Xray configuration",
+        "zh": "Xray 配置校验",
+        "fr": "configuration Xray",
+        "fa": "پیکربندی Xray",
+        "ru": "конфигурация Xray",
+        "ko": "Xray 구성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "045ba0515b10b52ce3b8292d5e1e71c4aa3c8d9c37ea6c4bc300ac1ad6fcbbde"
+    },
+    "menu.doctor.area.permissions": {
+      "source": "config and key permissions",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "config and key permissions",
+        "zh": "配置与密钥权限",
+        "fr": "permissions de configuration et des clés",
+        "fa": "مجوزهای پیکربندی و کلید",
+        "ru": "права на конфигурацию и ключи",
+        "ko": "구성 및 키 권한"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c02b4866715c398160220f452a4bce6533193d60dc976301fc308887e681a42b"
+    },
+    "menu.doctor.area.service-access": {
+      "source": "service-account read access",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "service-account read access",
+        "zh": "服务账户读取权限",
+        "fr": "accès en lecture au compte de service",
+        "fa": "دسترسی خواندن حساب سرویس",
+        "ru": "доступ службы к чтению",
+        "ko": "서비스 계정 읽기 권한"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "19bf421ac90067cb38ab9b36809e34803e8e3e130ef261a5aa5eab20babfae13"
+    },
+    "menu.doctor.area.certificate": {
+      "source": "certificate",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "certificate",
+        "zh": "证书",
+        "fr": "certificat",
+        "fa": "گواهی",
+        "ru": "сертификат",
+        "ko": "인증서"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d3233f88413b1ea8e9f87105670e149578a54c7a7f2ea1bd316c7319960148d0"
+    },
+    "menu.doctor.area.nginx": {
+      "source": "Nginx",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Nginx",
+        "zh": "Nginx",
+        "fr": "Nginx",
+        "fa": "Nginx",
+        "ru": "Nginx",
+        "ko": "Nginx"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c6efbc48f94562cd64e07a6efc46b698a2175e6e00bda0be8e3c07c6fa325fb2"
+    },
+    "menu.doctor.area.connectivity": {
+      "source": "connectivity",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "connectivity",
+        "zh": "连通性",
+        "fr": "connectivité",
+        "fa": "اتصال",
+        "ru": "связность",
+        "ko": "연결 상태"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6c278795cee4c56873aebc03a2630b0a0f007d43d626d495575bf3614b99d2ff"
+    },
+    "menu.doctor.area.services": {
+      "source": "service units",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "service units",
+        "zh": "服务单元",
+        "fr": "unités de service",
+        "fa": "واحدهای سرویس",
+        "ru": "службы",
+        "ko": "서비스 유닛"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6ef4606b1bfcdb62d15494b681520600ac85b3b737d6ab5e8fe75531548e4b8f"
+    },
+    "menu.doctor.area.backup": {
+      "source": "backup",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "backup",
+        "zh": "备份",
+        "fr": "sauvegarde",
+        "fa": "نسخه پشتیبان",
+        "ru": "резервная копия",
+        "ko": "백업"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d4a64b0098b6e75cb140381ca013d61dd305ddde1dd5150fdfd51086e078b03b"
+    },
+    "menu.doctor.area.disk": {
+      "source": "disk space",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "disk space",
+        "zh": "磁盘空间",
+        "fr": "espace disque",
+        "fa": "فضای دیسک",
+        "ru": "место на диске",
+        "ko": "디스크 공간"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "48cfc175ef667c492c2be0cbd61875eec6f28368760eae64224eac5b52650390"
+    },
+    "menu.doctor.area.lock": {
+      "source": "update lock",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "update lock",
+        "zh": "更新锁",
+        "fr": "verrou de mise à jour",
+        "fa": "قفل به‌روزرسانی",
+        "ru": "блокировка обновления",
+        "ko": "업데이트 잠금"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a3e67047ac5b6b47d5de00351787449b321c6cc326f9f6ec1a66818fee2cf86d"
+    },
+    "menu.doctor.area.geodata": {
+      "source": "geo data",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "geo data",
+        "zh": "Geo 数据",
+        "fr": "données géographiques",
+        "fa": "داده جغرافیایی",
+        "ru": "геоданные",
+        "ko": "Geo 데이터"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "83a69749f07c60019ee1d207b68354dc9cd3a9e82df98cb90b9b9feadf1a8ead"
+    },
+    "menu.doctor.area.client-probe": {
+      "source": "real-client probe",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "real-client probe",
+        "zh": "真实客户端探测",
+        "fr": "sonde client réelle",
+        "fa": "بررسی کلاینت واقعی",
+        "ru": "проверка реальным клиентом",
+        "ko": "실제 클라이언트 프로브"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dff4139212d326fe6a9ac90f15daec78104579936b0fda7ef04c458e7fa8466e"
+    },
+    "menu.doctor.area.relay-config": {
+      "source": "relay forwarding config",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "relay forwarding config",
+        "zh": "relay 转发配置",
+        "fr": "configuration de transfert relay",
+        "fa": "پیکربندی ارسال relay",
+        "ru": "конфигурация пересылки relay",
+        "ko": "relay 전달 구성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "59941dfe5145fefe786926030cdb04d766dd93b5847e005fedf3d5de62a794bb"
+    },
+    "menu.doctor.area.relay-probe": {
+      "source": "relay HTTP probe",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "relay HTTP probe",
+        "zh": "relay HTTP 探测",
+        "fr": "sonde HTTP relay",
+        "fa": "بررسی HTTP relay",
+        "ru": "HTTP-проверка relay",
+        "ko": "relay HTTP 프로브"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8392ecb616537843bccc1b804eb9d1e43ae798710aa66db0b78b274ee8057033"
+    },
+    "menu.doctor.nextStepDetails": {
+      "source": "Open All checks for the suggested command and technical detail.",
+      "context": "Compact doctor summary next step; the full suggestion remains on the all-checks page.",
+      "translations": {
+        "en": "Open All checks for the suggested command and technical detail.",
+        "zh": "打开“全部检查”查看建议命令和技术详情。",
+        "fr": "Ouvrez Tous les contrôles pour voir la commande suggérée et les détails techniques.",
+        "fa": "برای مشاهده دستور پیشنهادی و جزئیات فنی، «همه بررسی‌ها» را باز کنید.",
+        "ru": "Откройте «Все проверки», чтобы увидеть предлагаемую команду и технические подробности.",
+        "ko": "전체 검사에서 권장 명령과 기술 세부 정보를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3ff12fe8b366b436f36f8ada011a6479dce411c32020933e3c38a7a7e6d255f2"
+    },
+    "menu.doctor.cause": {
+      "source": "Likely cause: %s",
+      "context": "Detailed doctor check row; technical cause or localized suggestion follows the label.",
+      "translations": {
+        "en": "Likely cause: %s",
+        "zh": "可能原因：%s",
+        "fr": "Cause probable : %s",
+        "fa": "علت احتمالی: %s",
+        "ru": "Вероятная причина: %s",
+        "ko": "가능한 원인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f149cddb503c8fe4bbe97714cc622b904d37ccb1915843b298b6f6a343ac7cce"
+    },
+    "menu.doctor.suggestion": {
+      "source": "Suggestion: %s",
+      "context": "Detailed doctor check row; technical cause or localized suggestion follows the label.",
+      "translations": {
+        "en": "Suggestion: %s",
+        "zh": "建议：%s",
+        "fr": "Suggestion : %s",
+        "fa": "پیشنهاد: %s",
+        "ru": "Рекомендация: %s",
+        "ko": "제안: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "07d949db34fbb2c1c39447c69b4a666b54a0636cdace4b2e4e32b27e70e2581d"
+    },
+    "menu.doctor.createBackup": {
+      "source": "Create backup…",
+      "context": "Doctor summary next action; points to an existing menu flow and never performs a write without confirmation.",
+      "translations": {
+        "en": "Create backup…",
+        "zh": "创建备份…",
+        "fr": "Créer une sauvegarde…",
+        "fa": "ایجاد نسخه پشتیبان…",
+        "ru": "Создать резервную копию…",
+        "ko": "백업 만들기…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4c635a0eb6706e708e2a57275dae9f0255e2602abae5ef5b361686cd52abded1"
+    },
+    "menu.doctor.repairPath": {
+      "source": "Open 6 → Migration & repair → Preview directory and permission repair.",
+      "context": "Doctor summary next action; points to an existing menu flow and never performs a write without confirmation.",
+      "translations": {
+        "en": "Open 6 → Migration & repair → Preview directory and permission repair.",
+        "zh": "请打开 6 → 迁移与修复 → 预览目录与权限修复。",
+        "fr": "Ouvrez 6 → Migration et réparation → Prévisualiser la réparation des dossiers et droits.",
+        "fa": "۶ ← مهاجرت و تعمیر ← پیشنمایش تعمیر پوشه و مجوزها را باز کنید.",
+        "ru": "Откройте 6 → Миграция и исправление → Предпросмотр исправления каталогов и прав.",
+        "ko": "6 → 마이그레이션 및 복구 → 디렉터리 및 권한 복구 미리 보기를 여세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b368ddd6d2fa85a7f8570339444df3fb11ebae8a01fea760a3b4622deb3d5d1"
+    },
+    "menu.doctor.backupPath": {
+      "source": "Use Create backup below; the existing confirmation and backup transaction apply.",
+      "context": "Doctor summary next action; points to an existing menu flow and never performs a write without confirmation.",
+      "translations": {
+        "en": "Use Create backup below; the existing confirmation and backup transaction apply.",
+        "zh": "可使用下方“创建备份”，将沿用原有确认和备份事务。",
+        "fr": "Utilisez Créer une sauvegarde ci-dessous ; la confirmation et la transaction de sauvegarde existantes s’appliquent.",
+        "fa": "از «ایجاد نسخه پشتیبان» در پایین استفاده کنید؛ تأیید و تراکنش پشتیبانگیری موجود اعمال میشود.",
+        "ru": "Используйте «Создать резервную копию» ниже; действуют существующее подтверждение и транзакция.",
+        "ko": "아래 “백업 만들기”를 사용하면 기존 확인 및 백업 트랜잭션이 적용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "44e87c3267ab6b5c7c2b02fdc9cbe72d3caa2d679d91d0ef256c0c9c9d5d101f"
+    },
+    "menu.doctor.servicePath": {
+      "source": "Open 5 → Service status, or review the technical detail in All checks.",
+      "context": "Doctor summary next action; points to an existing menu flow and never performs a write without confirmation.",
+      "translations": {
+        "en": "Open 5 → Service status, or review the technical detail in All checks.",
+        "zh": "请打开 5 → 服务状态，或在“全部检查”中查看技术详情。",
+        "fr": "Ouvrez 5 → État du service, ou consultez les détails techniques dans Tous les contrôles.",
+        "fa": "۵ ← وضعیت سرویس را باز کنید یا جزئیات فنی را در «همه بررسیها» ببینید.",
+        "ru": "Откройте 5 → Состояние служб или просмотрите технические подробности в «Всех проверках».",
+        "ko": "5 → 서비스 상태를 열거나 전체 검사에서 기술 세부 정보를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ae49abfc2ba8cdfa2cbf06e29c0b3e09346bf68f894f2920388468a47ffb3c72"
     }
   },
   "translationAcceptance": {

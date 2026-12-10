@@ -1764,6 +1764,18 @@
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
     },
     {
+      "path": "internal/cli/menu_doctor.go",
+      "literal": "decode doctor report (code=%d): %w",
+      "kind": "internal-error",
+      "reason": "Internal JSON decode failure while adapting the authoritative doctor report for the menu. The operator sees the localized menu.doctor.reportFailed result; no raw parser error is presented as a successful diagnosis and no write action runs."
+    },
+    {
+      "path": "internal/cli/menu_doctor.go",
+      "literal": "doctor report contains no checks (code=%d)",
+      "kind": "internal-error",
+      "reason": "Defensive rejection of an empty/invalid typed report before rendering. The operator sees the localized menu.doctor.reportFailed result; this is not a health-pass claim and no write action runs."
+    },
+    {
       "path": "internal/cli/menu.go",
       "literal": "\n0  %s\n",
       "kind": "machine",
@@ -8044,6 +8056,10 @@
     {
       "prefix": "menu.maintenance.cert.state.",
       "reason": "Certificate state labels are selected from the validated status values missing/user-managed/due/not-due/unknown; all five suffixes exist in the catalog and are exercised by status rendering."
+    },
+    {
+      "prefix": "menu.doctor.area.",
+      "reason": "Doctor area labels are selected by the stable typed check ID. All 18 current IDs have explicit six-language catalog entries and menu_doctor_test.go verifies them; unknown future IDs fall back to the raw ID rather than a missing catalog key."
     }
   ]
 }

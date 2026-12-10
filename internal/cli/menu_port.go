@@ -72,9 +72,7 @@ func menuPublicPortTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		case "links":
 			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
 		case "doctor":
-			fmt.Fprintln(opts.Out)
-			dispatchMenuCommand(ctx, opts, cfg, "doctor", nil)
-			menuPauseAfterOutput(ctx, scanner, opts, cfg)
+			menuDoctorTask(ctx, scanner, opts, cfg)
 		default:
 			return
 		}

@@ -223,8 +223,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			if data.Legacy.State == menuDataKnown {
 				switch strings.ToLower(choice) {
 				case "d":
-					dispatchMenuCommand(ctx, opts, displayCfg, "doctor", nil)
-					menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+					menuDoctorTask(ctx, scanner, opts, displayCfg)
 					continue
 				case "m":
 					// The legacy page reviews the migration plan, so it opens the
@@ -248,8 +247,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			}
 			switch strings.ToLower(choice) {
 			case "d":
-				dispatchMenuCommand(ctx, opts, displayCfg, "doctor", nil)
-				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+				menuDoctorTask(ctx, scanner, opts, displayCfg)
 				continue
 			case "m":
 				dispatchMenuCommand(ctx, opts, displayCfg, "bridge", []string{"audit"})
@@ -387,6 +385,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		if selected.mode == "cert-cleanup" {
 			menuCertCleanup(ctx, scanner, opts, displayCfg)
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "doctor" || selected.cmd == "doctor" {
+			menuDoctorTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "cert-status" {

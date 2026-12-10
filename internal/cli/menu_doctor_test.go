@@ -1,0 +1,274 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+)
+
+func TestMenuDoctorOverallNeverTurnsUnknownOrSkippedIntoHealthy(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		report doctor.Report
+		key    string
+		tone   menuTone
+	}{
+		{"all pass", doctor.Report{Summary: doctor.Summary{OK: 3}}, "menu.doctor.overallHealthy", menuToneHealthy},
+		{"skip only", doctor.Report{Summary: doctor.Summary{OK: 1, Skip: 2}}, "menu.doctor.overallPartial", menuToneWarning},
+		{"warn", doctor.Report{Summary: doctor.Summary{OK: 1, Warn: 1, Skip: 4}}, "menu.doctor.overallWarning", menuToneWarning},
+		{"unknown", doctor.Report{Summary: doctor.Summary{OK: 1, Unknown: 1, Warn: 1}}, "menu.doctor.overallUnknown", menuToneWarning},
+		{"fail wins", doctor.Report{Summary: doctor.Summary{OK: 1, Fail: 1, Unknown: 1, Warn: 1}}, "menu.doctor.overallFailed", menuToneError},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			key, tone := menuDoctorOverall(tc.report)
+			if key != tc.key || tone != tc.tone {
+				t.Fatalf("overall = %s/%d, want %s/%d", key, tone, tc.key, tc.tone)
+			}
+		})
+	}
+}
+
+func TestMenuDoctorSummaryPrioritizesIssuesAndBoundsFirstScreen(t *testing.T) {
+	report := doctor.Report{
+		Checks: []doctor.Check{
+			{ID: "layout", Status: doctor.StatusFail, Message: "managed layout is missing", Suggestion: "run idleleo repair --dry-run to preview the reversible fix"},
+			{ID: "backup", Status: doctor.StatusWarn, Message: "no backup is available", Suggestion: "run idleleo backup create"},
+			{ID: "geodata", Status: doctor.StatusWarn, Message: "geo assets are missing"},
+			{ID: "lock", Status: doctor.StatusWarn, Message: "an update lock is currently held"},
+			{ID: "certificate", Status: doctor.StatusSkip, Message: "no managed certificate to check"},
+		},
+		Summary:       doctor.Summary{Fail: 1, Warn: 3, Skip: 1},
+		EvidenceLevel: doctor.EvidenceFileAndService,
+	}
+	cfg := config{lang: "zh"}
+	page := menuDoctorSummaryPage(cfg, report, menuTerminalCaps{Columns: 80, Rows: 40})
+	flat := menuComparableText(strings.Join(func() []string {
+		var out []string
+		for _, row := range page.Summary {
+			out = append(out, row.Text)
+		}
+		return out
+	}(), "\n"))
+	for _, want := range []string{
+		i18n.T("zh", "menu.doctor.overallFailed"),
+		i18n.T("zh", "menu.doctor.area.layout"),
+		i18n.T("zh", "menu.doctor.area.backup"),
+		i18n.T("zh", "menu.doctor.area.geodata"),
+		i18n.T("zh", "menu.doctor.moreIssues", 1),
+		i18n.T("zh", "menu.doctor.nextStep", i18n.T("zh", "menu.doctor.repairPath")),
+	} {
+		if !strings.Contains(flat, menuComparableText(want)) {
+			t.Errorf("summary missing %q:\n%s", want, flat)
+		}
+	}
+	if strings.Contains(flat, i18n.T("zh", "menu.doctor.area.lock")) {
+		t.Fatalf("summary showed more than three issue cards: %s", flat)
+	}
+	rendered := renderMenuPageForTest(t, page, "zh")
+	for _, want := range []string{i18n.T("zh", "menu.doctor.allChecks"), i18n.T("zh", "menu.doctor.recheck")} {
+		if !strings.Contains(rendered, want) {
+			t.Errorf("rendered result actions missing %q:\n%s", want, rendered)
+		}
+	}
+}
+
+func TestMenuDoctorCompactSummaryKeepsTitleAndActionsVisible(t *testing.T) {
+	report := doctor.Report{
+		Checks: []doctor.Check{
+			{ID: "layout", Status: doctor.StatusFail, Message: "managed layout is missing", Suggestion: "run idleleo repair --dry-run to preview the reversible fix"},
+			{ID: "metadata", Status: doctor.StatusFail, Message: "manager metadata is not readable"},
+			{ID: "runtime-config", Status: doctor.StatusFail, Message: "runtime config is missing"},
+			{ID: "backup", Status: doctor.StatusWarn, Message: "no backup is available"},
+		},
+		Summary:       doctor.Summary{Fail: 3, Warn: 1},
+		EvidenceLevel: doctor.EvidenceFileAndService,
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuDoctorSummaryPage(config{lang: lang}, report, menuTerminalCaps{Columns: 40, Rows: 24})
+		page = menuResultPage(config{lang: lang}, page, []menuResultOption{
+			{Key: "1", LabelKey: "menu.doctor.allChecks"},
+			{Key: "2", LabelKey: "menu.doctor.recheck"},
+			{Key: "B", LabelKey: "menu.doctor.createBackup"},
+		})
+		page.Footer = []menuRow{{Text: "0  " + i18n.T(lang, "menu.back")}}
+		rows := pageRowsForCaps(page, menuTerminalCaps{Columns: 40, Rows: 23}, false)
+		if len(rows) > 23 {
+			t.Errorf("%s compact doctor summary needs %d rows, want <=23", lang, len(rows))
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 23}, page)
+		text := menuComparableText(out.String())
+		for _, want := range []string{
+			i18n.T(lang, "menu.doctor.title"),
+			i18n.T(lang, "menu.doctor.overallFailed"),
+			i18n.T(lang, "menu.doctor.area.layout"),
+			i18n.T(lang, "menu.doctor.allChecks"),
+			i18n.T(lang, "menu.doctor.recheck"),
+		} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Errorf("%s compact summary missing %q:\n%s", lang, want, out.String())
+			}
+		}
+	}
+}
+
+func TestMenuDoctorAllChecksKeepsDetailAndLimitations(t *testing.T) {
+	report := doctor.Report{
+		Checks: []doctor.Check{{
+			ID: "client-probe", Status: doctor.StatusFail,
+			Message:    "a real client could not complete the request",
+			Detail:     "Xray 26.11.9\nReading config\nFailed to start: invalid privateKey at line 42",
+			Cause:      "the tunnel, the credential or the origin is not usable",
+			Suggestion: "inspect the detail; this check never writes",
+		}},
+		Limitations: []string{"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one"},
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuDoctorChecksPage(config{lang: lang}, report)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 100, Rows: 60}, page)
+		text := menuComparableText(out.String())
+		for _, want := range []string{
+			i18n.T(lang, "menu.doctor.status.fail"),
+			i18n.T(lang, "menu.doctor.area.client-probe"),
+			"Failed to start: invalid privateKey at line 42",
+			"the tunnel, the credential or the origin is not usable",
+			i18n.T(lang, "cli.doctor.suggestion.inspectDetail"),
+			"client-probe",
+			i18n.T(lang, "cli.doctor.limitation.realityProbe"),
+		} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Errorf("%s all-checks page missing %q:\n%s", lang, want, out.String())
+			}
+		}
+		if strings.Contains(out.String(), "menu.doctor.") {
+			t.Errorf("%s page leaked a catalog key: %s", lang, out.String())
+		}
+	}
+}
+
+func TestMenuDoctorTaskUsesRealReportAndReturnsFromAllChecks(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("LINES", "40")
+	t.Setenv("COLUMNS", "100")
+	input := strings.NewReader("1\n0\n2\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut, TTY: false}
+	menuDoctorTask(t.Context(), bufio.NewScanner(input), opts, config{root: root, lang: "zh"})
+	text := menuComparableText(out.String())
+	for _, want := range []string{
+		i18n.T("zh", "menu.doctor.title"),
+		i18n.T("zh", "menu.doctor.overallFailed"),
+		i18n.T("zh", "menu.doctor.allChecks"),
+		i18n.T("zh", "menu.doctor.area.layout"),
+	} {
+		if !strings.Contains(text, menuComparableText(want)) {
+			t.Errorf("real doctor menu missing %q:\n%s", want, out.String())
+		}
+	}
+	if strings.Contains(text, "summary: pass=") || strings.Contains(text, "[FAIL] layout") {
+		t.Fatalf("menu leaked the raw CLI doctor report instead of the structured page: %s", out.String())
+	}
+}
+
+func TestMenuDoctorBackupActionCancelWritesNothing(t *testing.T) {
+	root := t.TempDir()
+	backupDir := filepath.Join(root, "etc/idleleo/backup")
+	if err := os.MkdirAll(backupDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	input := strings.NewReader("B\n0\n0\n")
+	var out, errOut bytes.Buffer
+	menuDoctorTask(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut}, config{root: root, lang: "zh"})
+	entries, err := os.ReadDir(backupDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("cancelled backup created files: %v", entries)
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("zh", "menu.confirm.backup"))) {
+		t.Fatalf("B did not open the existing backup confirmation:\n%s", out.String())
+	}
+}
+
+func TestMenuDoctorBackFromAllChecksReusesReportAndRecheckRefreshes(t *testing.T) {
+	original := menuDoctorLoadReport
+	t.Cleanup(func() { menuDoctorLoadReport = original })
+	loads := 0
+	menuDoctorLoadReport = func(context.Context, Options, config) (doctor.Report, error) {
+		loads++
+		return doctor.Report{Checks: []doctor.Check{{
+			ID: "layout", Status: doctor.StatusFail, Message: "managed layout is missing",
+		}}, Summary: doctor.Summary{Fail: 1}, EvidenceLevel: doctor.EvidenceFileAndService}, nil
+	}
+	input := strings.NewReader("1\n0\n2\n0\n")
+	var out, errOut bytes.Buffer
+	menuDoctorTask(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut}, config{lang: "zh"})
+	if loads != 2 {
+		t.Fatalf("doctor report loads=%d, want initial+explicit recheck=2", loads)
+	}
+	text := menuComparableText(out.String())
+	if count := strings.Count(text, menuComparableText(i18n.T("zh", "menu.doctor.allTitle"))); count == 0 {
+		t.Fatalf("all-checks page was not rendered:\n%s", out.String())
+	}
+}
+
+func TestMenuHomeDOpensStructuredDoctorPage(t *testing.T) {
+	root := t.TempDir()
+	t.Setenv("LINES", "40")
+	t.Setenv("COLUMNS", "100")
+	input := strings.NewReader("d\n0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	code := menu(t.Context(), opts, config{root: root, lang: "zh"})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%s", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("zh", "menu.doctor.overallFailed"))) {
+		t.Fatalf("home D did not open structured doctor summary:\n%s", out.String())
+	}
+	if strings.Contains(text, "summary: pass=") {
+		t.Fatalf("home D still printed the raw CLI report:\n%s", out.String())
+	}
+}
+
+func TestMenuDoctorCatalogAndAreaCoverage(t *testing.T) {
+	ids := []string{"root", "layout", "metadata", "runtime-config", "validator", "permissions",
+		"service-access", "certificate", "nginx", "connectivity", "services", "backup", "disk",
+		"lock", "geodata", "client-probe", "relay-config", "relay-probe"}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, id := range ids {
+			key := "menu.doctor.area." + id
+			if got := i18n.T(lang, key); got == key || strings.TrimSpace(got) == "" {
+				t.Errorf("%s missing area translation %s", lang, key)
+			}
+		}
+		for _, status := range []string{"ok", "warn", "fail", "unknown", "skip"} {
+			key := "menu.doctor.status." + status
+			if got := i18n.T(lang, key); got == key {
+				t.Errorf("%s missing status translation %s", lang, key)
+			}
+		}
+	}
+}
+
+func renderMenuPageForTest(t *testing.T, page menuPage, lang string) string {
+	t.Helper()
+	page = menuResultPage(config{lang: lang}, page, []menuResultOption{
+		{Key: "1", LabelKey: "menu.doctor.allChecks"},
+		{Key: "2", LabelKey: "menu.doctor.recheck"},
+	})
+	var out bytes.Buffer
+	renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 40}, page)
+	return out.String()
+}
