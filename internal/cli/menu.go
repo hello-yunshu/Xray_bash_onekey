@@ -2273,14 +2273,20 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				// that constraint visible before a confirmation can collect input.
 				removeTone = menuToneMuted
 			}
-			actions = []menuRow{
-				{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
-				{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: objectTone},
-				{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: objectTone},
-				{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: objectTone},
-				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: removeTone},
+			actionKeys := []string{"menu.action.addUser", "menu.users.action.share", "menu.users.action.qr", "menu.users.action.uuid", "menu.action.removeUser"}
+			if caps.Rows < 32 {
+				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
-			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
+			actions = []menuRow{
+				{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: objectTone},
+				{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: objectTone},
+				{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: objectTone},
+				{Text: "R  " + i18n.T(cfg.lang, actionKeys[4]), Tone: removeTone},
+			}
+			if caps.Rows >= 32 {
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
+			}
 			if node := menuInboundNodeLabel(data, inboundIndex); node != "" {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.nodeSummary"), sanitizeMenuText(node), len(users)), Tone: menuToneMuted, Wrap: true, Card: true})
 			} else {
@@ -2336,6 +2342,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				help.Summary = []menuRow{
 					menuHelpNote(cfg.lang, "menu.users.selectFirst"),
 					menuHelpNote(cfg.lang, "menu.users.hiddenCredentials"),
+					menuHelpNote(cfg.lang, "menu.users.primaryCannotRemove"),
 				}
 				help.Sections = []menuSection{{SeparatorBefore: true, Rows: actions}}
 				return help

@@ -602,6 +602,7 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			rows = append(rows,
 				menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
 				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.partialNext"), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			options = append(options,
 				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},

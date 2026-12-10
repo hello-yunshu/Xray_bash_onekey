@@ -1566,6 +1566,7 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 }
 
 func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
+	t.Setenv("LINES", "40")
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [
 			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
@@ -1986,6 +1987,7 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 }
 
 func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
+	t.Setenv("LINES", "40")
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [
 			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
@@ -2038,6 +2040,48 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 	}
 	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) {
 		t.Fatalf("multi-user page implicitly selected an object: %q", out.String())
+	}
+}
+
+func TestUsersPageCompactHeightKeepsTitleAndActionsVisible(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			caps := menuTerminalCaps{Columns: 40, Rows: 24}
+			actions := []menuRow{
+				{Text: "A  " + i18n.T(lang, "menu.users.compact.add"), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(lang, "menu.users.compact.share"), Tone: menuToneAction},
+				{Text: "C  " + i18n.T(lang, "menu.users.compact.qr"), Tone: menuToneAction},
+				{Text: "U  " + i18n.T(lang, "menu.users.compact.uuid"), Tone: menuToneAction},
+				{Text: "R  " + i18n.T(lang, "menu.users.compact.remove"), Tone: menuToneMuted},
+			}
+			page := menuPage{
+				Breadcrumb: i18n.T(lang, "menu.category.2"),
+				Summary: []menuRow{
+					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummary"), "Reality · 8443", 2), Tone: menuToneMuted, Wrap: true},
+					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.selected"), "primary-user"), Tone: menuToneMuted},
+					{Text: i18n.T(lang, "menu.users.primaryCannotRemove"), Tone: menuToneMuted, Wrap: true},
+				},
+				Sections: []menuSection{
+					{Rows: []menuRow{{Text: "1  ▸ primary-user · " + i18n.T(lang, "menu.users.primary")}, {Text: "2  visual-user"}}},
+					{SeparatorBefore: true, Rows: actions},
+				},
+				Footer: menuShortcutRows(lang, caps, "0", "menu.back"),
+			}
+			rows := pageRowsForCaps(page, caps, false)
+			var text strings.Builder
+			for _, row := range rows {
+				text.WriteString(row.Text)
+				text.WriteByte('\n')
+			}
+			for _, want := range []string{i18n.T(lang, "menu.category.2"), "Reality", "8443", "visual-user", i18n.T(lang, "menu.users.compact.add"), i18n.T(lang, "menu.users.compact.remove")} {
+				if !strings.Contains(text.String(), want) {
+					t.Errorf("compact page omitted %q:\n%s", want, text.String())
+				}
+			}
+			if len(rows) > caps.Rows {
+				t.Fatalf("compact users page needs %d rows > %d; title would scroll away:\n%s", len(rows), caps.Rows, text.String())
+			}
+		})
 	}
 }
 

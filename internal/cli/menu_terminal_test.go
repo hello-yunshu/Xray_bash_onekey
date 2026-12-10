@@ -283,8 +283,8 @@ func TestPublicPortCommittedResultDoesNotClaimConnectivity(t *testing.T) {
 	if strings.Count(text, i18n.T("en", "menu.result.verify.config")) != 0 {
 		t.Fatalf("partial result repeated the title's committed state: %q", text)
 	}
-	if strings.Contains(text, i18n.T("en", "menu.port.result.partialNext")) {
-		t.Fatalf("partial result repeated generic advice instead of the diagnostic action: %q", text)
+	if !strings.Contains(text, i18n.T("en", "menu.port.result.partialNext")) {
+		t.Fatalf("partial result lost the concrete service/data-plane check guidance: %q", text)
 	}
 	if !strings.Contains(text, i18n.T("en", "menu.port.result.probeMissing")) || !strings.Contains(text, i18n.T("en", "menu.port.result.runDiagnostics")) {
 		t.Fatalf("partial result lost probe reason or diagnostic next step: %q", text)

@@ -11929,6 +11929,76 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e0721cd9bf6e6d1a072f1261399a0c435fefcddeda8515f92349f2d761b9b958"
+    },
+    "menu.users.compact.add": {
+      "source": "Add",
+      "context": "Go CLI menu: compact user-task action label for short terminals; full explanation remains in help",
+      "translations": {
+        "en": "Add",
+        "zh": "添加",
+        "fr": "Ajouter",
+        "fa": "افزودن",
+        "ru": "Добавить",
+        "ko": "추가"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e4f4a0b421a0d48c75dd09f3e0234633b34aa3a0d3477536f7a259222d83640"
+    },
+    "menu.users.compact.share": {
+      "source": "Share",
+      "context": "Go CLI menu: compact user-task action label for short terminals; full explanation remains in help",
+      "translations": {
+        "en": "Share",
+        "zh": "分享",
+        "fr": "Partager",
+        "fa": "اشتراک",
+        "ru": "Обмен",
+        "ko": "공유"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "744b0a1678ad205a6e4c5d67a8b85d516d2d8129ecbc814771f4edf14aac9df0"
+    },
+    "menu.users.compact.qr": {
+      "source": "QR code",
+      "context": "Go CLI menu: compact user-task action label for short terminals; full explanation remains in help",
+      "translations": {
+        "en": "QR code",
+        "zh": "二维码",
+        "fr": "QR-code",
+        "fa": "کد QR",
+        "ru": "QR-код",
+        "ko": "QR 코드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "88ea3af95575adc56100818bca3d020a3cdd6603b5333a6c449432bb549d2321"
+    },
+    "menu.users.compact.uuid": {
+      "source": "UUID",
+      "context": "Go CLI menu: compact user-task action label for short terminals; full explanation remains in help",
+      "translations": {
+        "en": "UUID",
+        "zh": "UUID",
+        "fr": "UUID",
+        "fa": "UUID",
+        "ru": "UUID",
+        "ko": "UUID"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f642ffc7ae546e6c9a4910cdc2d2d99d736067f7b0cb8063beaeb3d05ebb9e7d"
+    },
+    "menu.users.compact.remove": {
+      "source": "Remove",
+      "context": "Go CLI menu: compact user-task action label for short terminals; full explanation remains in help",
+      "translations": {
+        "en": "Remove",
+        "zh": "移除",
+        "fr": "Retirer",
+        "fa": "حذف",
+        "ru": "Удалить",
+        "ko": "제거"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b1c482120bd3993d174370ee12b6f72666918d9ac0db05c033b82bf801eb7566"
     }
   },
   "translationAcceptance": {
