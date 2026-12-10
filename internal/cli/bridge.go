@@ -242,7 +242,7 @@ func printAuditSummary(opts Options, root string, a legacybridge.Audit) {
 func bridgeFail(opts Options, cfg config, err error) int {
 	var be *legacybridge.Error
 	if errors.As(err, &be) {
-		fmt.Fprint(opts.Err, be.Error()+"\n")
+		fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, be.Error())+"\n")
 		return be.Code
 	}
 	return fail(opts, cfg, err)

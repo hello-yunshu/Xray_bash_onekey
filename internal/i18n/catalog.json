@@ -11999,6 +11999,76 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "b1c482120bd3993d174370ee12b6f72666918d9ac0db05c033b82bf801eb7566"
+    },
+    "cli.doctor.clientProbeNeedsURL": {
+      "source": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+      "context": "Go CLI doctor argument validation: client probe requires an explicit origin URL",
+      "translations": {
+        "en": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
+        "zh": "doctor：--client-probe 需要 --probe-url http://origin/path；未执行探测",
+        "fr": "doctor : --client-probe nécessite --probe-url http://origin/path ; aucune sonde n’a été exécutée",
+        "fa": "doctor: برای --client-probe به --probe-url http://origin/path نیاز است؛ هیچ آزمونی اجرا نشد",
+        "ru": "doctor: для --client-probe требуется --probe-url http://origin/path; проверка не выполнялась",
+        "ko": "doctor: --client-probe에는 --probe-url http://origin/path가 필요하며 프로브가 실행되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b132ad742a5cbf2a33f0443bb4ccf08647bb71013652f0d1020d7cbc943ffc51"
+    },
+    "cli.usage.portRange": {
+      "source": "port must be between 1 and 65535",
+      "context": "Go CLI UsageError exact-message translation at the presentation boundary; core diagnostic remains unchanged",
+      "translations": {
+        "en": "port must be between 1 and 65535",
+        "zh": "端口必须在 1 到 65535 之间",
+        "fr": "Le port doit être compris entre 1 et 65535",
+        "fa": "پورت باید بین ۱ تا ۶۵۵۳۵ باشد",
+        "ru": "Порт должен быть от 1 до 65535",
+        "ko": "포트는 1~65535 사이여야 합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b2f7a30a11aba762a195348cfc26ac7a470ea06abe57e598c19cf01b600ac17a"
+    },
+    "cli.usage.inboundIndexRange": {
+      "source": "inbound index out of range",
+      "context": "Go CLI UsageError exact-message translation at the presentation boundary; core diagnostic remains unchanged",
+      "translations": {
+        "en": "inbound index out of range",
+        "zh": "入站节点编号超出范围",
+        "fr": "Index d’entrée hors limites",
+        "fa": "شماره ورودی خارج از محدوده است",
+        "ru": "Индекс входящего подключения вне диапазона",
+        "ko": "인바운드 인덱스가 범위를 벗어났습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e740ad03f64ca1721f41e721266937e5090da50a9f8522ff8bfb9544f15afda"
+    },
+    "cli.usage.inboundNotObject": {
+      "source": "inbound is not an object",
+      "context": "Go CLI UsageError exact-message translation at the presentation boundary; core diagnostic remains unchanged",
+      "translations": {
+        "en": "inbound is not an object",
+        "zh": "入站节点配置不是有效对象",
+        "fr": "La configuration d’entrée n’est pas un objet valide",
+        "fa": "پیکربندی ورودی یک شیء معتبر نیست",
+        "ru": "Конфигурация входящего подключения не является объектом",
+        "ko": "인바운드 구성이 객체가 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e33471721fa2b50927f7b407264236d27bcce2c08bdcdb40fc7fc3cc05c45390"
+    },
+    "cli.usage.runtimeConfigObject": {
+      "source": "runtime config must be an object",
+      "context": "Go CLI UsageError exact-message translation at the presentation boundary; core diagnostic remains unchanged",
+      "translations": {
+        "en": "runtime config must be an object",
+        "zh": "运行时配置必须是一个对象",
+        "fr": "La configuration d’exécution doit être un objet",
+        "fa": "پیکربندی زمان اجرا باید یک شیء باشد",
+        "ru": "Конфигурация времени выполнения должна быть объектом",
+        "ko": "런타임 구성은 객체여야 합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e8748ac82e38da7d86db0cdf88b1cef6f9cb99a682cbec680370948efd2b2fc7"
     }
   },
   "translationAcceptance": {

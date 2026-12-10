@@ -38,6 +38,27 @@ func TestDoctorJSONReportsUnhealthyRoot(t *testing.T) {
 	}
 }
 
+func TestDoctorClientProbeUsageIsLocalizedAndPreservesFlags(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			rc := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", lang, "doctor", "--client-probe"}, Options{Out: &out, Err: &errOut})
+			if rc != 2 || out.Len() != 0 {
+				t.Fatalf("rc=%d stdout=%q stderr=%q", rc, out.String(), errOut.String())
+			}
+			message := errOut.String()
+			for _, want := range []string{"--client-probe", "--probe-url", "http://origin/path"} {
+				if !strings.Contains(message, want) {
+					t.Fatalf("%s message lost %s: %q", lang, want, message)
+				}
+			}
+			if !strings.Contains(message, i18n.T(lang, "cli.doctor.clientProbeNeedsURL")) {
+				t.Fatalf("%s message is not catalog output: %q", lang, message)
+			}
+		})
+	}
+}
+
 func TestSpecFromPrivateKeyFile(t *testing.T) {
 	dir := t.TempDir()
 	keyFile := filepath.Join(dir, "reality.key")

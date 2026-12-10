@@ -308,6 +308,11 @@ def check_with_coverage(root=ROOT, inventory_path=INVENTORY):
                 # Record the hit, otherwise a justified usage-message entry would
                 # always be reported as stale on the next run.
                 used_allowlist.add((relative, text))
+                entry = allowlisted[(relative, text)]
+                if entry.get("kind") == "localized-usage":
+                    key = entry.get("catalogKey")
+                    if not isinstance(key, str) or key not in catalog_keys:
+                        findings.append(f"{relative}:{line}: localized UsageError needs a valid catalogKey: {text!r}")
                 continue
             if (relative, text) not in allowlisted:
                 line = source.count("\n", 0, match.start()) + 1

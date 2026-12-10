@@ -26,6 +26,10 @@ var usageMessageKeys = map[string]string{
 	"real-root changes require --service or --managed-systemd so the service reloads the committed config":                            "cli.usage.realRootService",
 	"real-root changes require --service, --managed-systemd, or --experimental-hot for a running API":                                 "cli.usage.realRootServiceHot",
 	"--managed-systemd is only available for real-root Xray user changes and cannot be combined with --service or --experimental-hot": "cli.usage.managedSystemdOnly",
+	"port must be between 1 and 65535":                                                                                                "cli.usage.portRange",
+	"inbound index out of range":                                                                                                      "cli.usage.inboundIndexRange",
+	"inbound is not an object":                                                                                                        "cli.usage.inboundNotObject",
+	"runtime config must be an object":                                                                                                "cli.usage.runtimeConfigObject",
 }
 
 // usageMessagePrefixes covers the texts that carry a value the translation must

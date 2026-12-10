@@ -760,14 +760,16 @@
     {
       "path": "internal/change/change.go",
       "literal": "inbound index out of range",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.inboundIndexRange"
     },
     {
       "path": "internal/change/change.go",
       "literal": "inbound is not an object",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.inboundNotObject"
     },
     {
       "path": "internal/change/change.go",
@@ -784,8 +786,9 @@
     {
       "path": "internal/change/change.go",
       "literal": "port must be between 1 and 65535",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError is translated by localizedUsageMessage at the CLI boundary in all six languages; the core error text, JSON and exit code remain unchanged.",
+      "catalogKey": "cli.usage.portRange"
     },
     {
       "path": "internal/change/change.go",
@@ -802,8 +805,9 @@
     {
       "path": "internal/change/change.go",
       "literal": "runtime config must be an object",
-      "kind": "raw-diagnostic",
-      "reason": "Core UsageError/state diagnostic. The CLI presentation boundary prepends the six-language operation-rejected summary via localizedUsageMessage and preserves the original technical cause; JSON, exit codes and error identity are unchanged. This is not a sentence-level translation claim."
+      "kind": "localized-usage",
+      "reason": "Exact stable UsageError translated at CLI boundary in six languages; core error text and exit code unchanged.",
+      "catalogKey": "cli.usage.runtimeConfigObject"
     },
     {
       "path": "internal/change/change.go",
@@ -1518,12 +1522,6 @@
       "literal": "[%s] %-16s %s",
       "kind": "machine",
       "reason": "Format-only template; every visible word comes from a catalog key."
-    },
-    {
-      "path": "internal/cli/doctor.go",
-      "literal": "doctor: --client-probe needs --probe-url http://origin/path; no probe was run",
-      "kind": "raw-diagnostic",
-      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
     },
     {
       "path": "internal/cli/doctor.go",

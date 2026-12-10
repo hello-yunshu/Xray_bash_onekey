@@ -7,6 +7,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 // doctorCommand runs read-only diagnostics and uses exit 1 for a failed check
@@ -18,7 +19,7 @@ func doctorCommand(ctx context.Context, opts Options, cfg config, paths host.Pat
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	probeURL := flagValue(args, "--probe-url")
 	if hasFlag(args, "--client-probe") && strings.TrimSpace(probeURL) == "" {
-		fmt.Fprintln(opts.Err, "doctor: --client-probe needs --probe-url http://origin/path; no probe was run")
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "cli.doctor.clientProbeNeedsURL"))
 		return 2
 	}
 	report := doctor.RunWith(ctx, paths.Root, doctor.Options{
