@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "currentRound": 31,
+  "currentRound": 32,
   "date": "2026-12-11",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "aa943a22380a490268a8196af84ba4e6159a20cc",
+  "productHead": "386aa3a3dadea5f379d445daf8a85ee598c2ea51",
   "evidenceCommit": "e37a0a588",
-  "candidateSha256": "a68810897aa3124ee1ad01bcfdacb70d02cb4f936a26a019baf420e3c4ae9057",
+  "candidateSha256": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
   "recoverSha256": "cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950",
-  "currentEvidence": "evidence/round31-20261211/evidence-index.json",
+  "currentEvidence": "evidence/round32-20261211/evidence-index.json",
   "currentChecksums": "evidence/round30-20261211/SHA256SUMS",
-  "currentReport": "report-round31-20261211.md",
+  "currentReport": "report-round32-20261211.md",
   "ciForProductHead": "ALL_SEVEN_WORKFLOWS_SUCCESS",
   "overall": "GOAL_NO_GO_OPEN",
   "openRequirements": [
@@ -23,6 +23,10 @@
     "full final-SHA recapture and independent signoff of all 18 screens"
   ],
   "history": [
+    {
+      "round": 31,
+      "evidence": "evidence/round31-20261211/evidence-index.json"
+    },
     {
       "round": 30,
       "evidence": "evidence/round30-20261211/evidence-index.json"
@@ -42,5 +46,6 @@
   ],
   "doctorPresentationHead": "aa943a22380a490268a8196af84ba4e6159a20cc",
   "screenCandidateSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
-  "ciEvidence": "evidence/round31-20261211/ci-runs.json"
+  "ciEvidence": "evidence/round32-20261211/ci-runs.json",
+  "currentCoverage": "menu-coverage-round32.json"
 }

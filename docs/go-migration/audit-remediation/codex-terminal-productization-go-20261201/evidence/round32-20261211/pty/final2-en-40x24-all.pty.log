@@ -1,0 +1,138 @@
+[2J[H[1;36m  Idleleo / Get started[0m
+
+[33m  ○ No managed proxy service is[0m
+[33m  installed[0m
+[2m  No managed installation yet. Check[0m
+[2m  the environment first.[0m
+
+  [36mI[0m  Install proxy node
+  [36mR[0m  Install relay node
+  [36mM[0m  Check previous install
+  [36mD[0m  Check system
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0md
+[2J[H[1;36m  Health diagnostics[0m
+
+[31m  One or more checks failed[0m
+[2m  Pass 2 · warn 2 · fail 3 · unknown 0[0m
+[2m  · skipped 5[0m
+[1m  Needs attention[0m
+[31m  FAIL · managed directories · managed[0m
+[31m  layout is missing[0m
+[33m  Next: Open All checks for the[0m
+[33m  suggested command and technical[0m
+[33m  detail.[0m
+
+  [36m1[0m  View all checks
+  [36m2[0m  Run again
+  [36mB[0m  Create backup…
+
+[2m  0  Back[0m
+[1m  Choose an action › [0mB
+[2J[H[0m  This creates a backup containing[0m
+[0m  private keys, saved with product[0m
+[0m  permissions.[0m
+[33m  Default is cancel. Choose 1 to[0m
+[33m  continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m0
+[2J[H[2m  Cancelled; no changes were made.[0m
+[2J[H[1;36m  Health diagnostics[0m
+
+[31m  One or more checks failed[0m
+[2m  Pass 2 · warn 2 · fail 3 · unknown 0[0m
+[2m  · skipped 5[0m
+[1m  Needs attention[0m
+[31m  FAIL · managed directories · managed[0m
+[31m  layout is missing[0m
+[33m  Next: Open All checks for the[0m
+[33m  suggested command and technical[0m
+[33m  detail.[0m
+
+  [36m1[0m  View all checks
+  [36m2[0m  Run again
+  [36mB[0m  Create backup…
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  All checks / Run and diagnostics[0m
+
+[2m  Some content is below the terminal[0m
+[2m  height; scroll to review.[0m
+[31m  FAIL · managed directories · managed[0m
+[31m  layout is missing [layout][0m
+[2m  Detail: etc/idleleo/conf: lstat[0m
+[2m  <SANDBOX_ROOT>/etc: no[0m
+[2m  such file or directory[0m
+[2m  Suggestion: run idleleo repair[0m
+[2m  --dry-run to preview the reversible[0m
+[2m  fix[0m
+[31m  FAIL · manager metadata · manager[0m
+[31m  metadata is not readable [metadata][0m
+[2m  Detail: manager metadata not[0m
+[2m  installed[0m
+[2m  Suggestion: inspect the detail; this[0m
+[2m  check never writes[0m
+[31m  FAIL · runtime configuration ·[0m
+[31m  runtime config is missing[0m
+[31m  [runtime-config][0m
+[2m  Detail:[0m
+[2m  etc/idleleo/conf/xray/config.json[0m
+[2m  Suggestion: inspect the detail; this[0m
+[2m  check never writes[0m
+[2m  NOT RUN · config and key permissions[0m
+[2m  · runtime config missing,[0m
+[2m  permissions not checked[0m
+[2m  [permissions][0m
+[2m  NOT RUN · service-account read[0m
+[2m  access · service account xray is not[0m
+[2m  present [service-access][0m
+[2m  NOT RUN · certificate · no managed[0m
+[2m  certificate to check [certificate][0m
+[2m  NOT RUN · Nginx · managed nginx is[0m
+[2m  not installed [nginx][0m
+[2m  NOT RUN · service units · sandbox[0m
+[2m  root: host units are not queried[0m
+[2m  [services][0m
+[33m  WARN · backup · no backup is[0m
+[33m  available [backup][0m
+[2m  Suggestion: run idleleo backup[0m
+[2m  create[0m
+[32;1m  PASS · disk space · enough free disk[0m
+[32;1m  space [disk][0m
+[2m  Detail: 1785 MiB[0m
+[32;1m  PASS · update lock · no update lock[0m
+[32;1m  is held [lock][0m
+[33m  WARN · geo data · geo assets are[0m
+[33m  missing [geodata][0m
+[2m  Detail: [geoip.dat geosite.dat][0m
+[2m  Suggestion: inspect the detail; this[0m
+[2m  check never writes[0m
+[2m  Limit: certificate chain, SAN[0m
+[2m  matching and expiry are read from[0m
+[2m  the managed PEM; no public CA trust[0m
+[2m  store is consulted[0m
+[2m  Limit: an external origin, DNS and[0m
+[2m  cloud security groups are outside[0m
+[2m  this process; only what this host[0m
+[2m  can reach is tested[0m
+[2m  Limit: a TCP connect or TLS[0m
+[2m  handshake through a Reality inbound[0m
+[2m  is not a user session; only[0m
+[2m  --client-probe proves one[0m
+[2m  Limit: a TLS listener probe proves[0m
+[2m  the tunnel, not the public[0m
+[2m  certificate chain[0m
+[2m  Limit: a relay node has no Xray[0m
+[2m  inbound or user credential; its[0m
+[2m  --client-probe is a real HTTP[0m
+[2m  request through the Nginx stream and[0m
+[2m  proves forwarding, not a VLESS[0m
+[2m  session[0m
+[2m  Evidence level: files and service[0m
+[2m  state[0m
+[1m  Choose an action › [0m

@@ -1,6 +1,12 @@
-# 最新状态指针（2026-12-11，Round31）
+# 最新状态指针（2026-12-11，Round32）
 
-当前增量入口为 [Round31 高级诊断消息与屏幕直证](report-round31-20261211.md)。产品提交 `83dbb422d`、`aa943a223` 本地化 doctor 参数错误、4 条稳定 UsageError、bridge 错误摘要边界，以及 doctor 人类报告的 21 个高频检查消息、4 类建议和 5 条限制；catalog **894** 条。全仓 test/vet/race、56 项 i18n、126 源扫描、91 项颜色测试通过，新二进制完成六语真实 doctor 运行并验证中文 `--json` 仍为英文；`aa943a223` 七项 workflow 全部 success。新增真实 Reality 节点 8 屏，但这些截图仍属屏幕候选 `74404987…`，不是 doctor 新 SHA `a6881089…`。**只有 4 条 UsageError 精确逐语化，doctor 也只是部分覆盖；其余仍为原文或摘要+原文，整体 Goal 继续 NO_GO / OPEN。**
+当前增量入口为 [Round32 诊断结果页产品化](report-round32-20261211.md)、[菜单覆盖清单](menu-coverage-round32.json)、[18 屏支撑流程补充矩阵](design-screen-matrix-round32-supplement.json)及[证据索引](evidence/round32-20261211/evidence-index.json)。产品提交 `386aa3a3d` 将首页 D、诊断组和端口结果页 D 从原始 CLI 输出改为“总体状态→需处理项→下一步→全部检查/重跑”，并提供经原确认的备份快捷入口；完整保留多行 detail，详情返回不重复采集。catalog **948** 条，全仓 test/vet/race、56 项 i18n、127 源扫描、92 项颜色测试通过，最终候选 `589aba61…` 的六语 40×24 与中文 80×24 真实 PTY 核验通过。独立审查发现的 detail 丢失和返回重跑已修复，`386aa3a3d` 七项 workflow 全部 success。**这是空根目录失败/跳过场景的诊断 UX 增量，不是健康节点或 18 屏最终签收；D2-07/D2-13、其余 typed reports、在线翻译、外部终端和完整视觉验收仍未关闭，整体 Goal 继续 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-11，Round31）
+
+Round31 完成 doctor 参数错误、4 条稳定 UsageError、bridge 摘要边界及 doctor 人类报告首批 21 个检查消息、4 类建议、5 条限制的六语化；`aa943a223` 七项 workflow success，catalog 894。其 CLI 翻译不等于菜单结果页产品化，Round32 已修复该调用链缺口。8 张 Reality 节点截图仍绑定旧屏幕候选 `74404987…`。详见 [Round31 报告](report-round31-20261211.md)。
 
 ---
 

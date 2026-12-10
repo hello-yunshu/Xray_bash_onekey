@@ -1,0 +1,68 @@
+{
+  "round": 32,
+  "scope": "doctor menu summary, all checks, recheck, and conditional backup shortcut",
+  "candidateSha256": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
+  "toolchain": "golang:1.27.4 linux/amd64; CGO_ENABLED=0 GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false",
+  "runtime": "real PTY on Ubuntu 192.168.3.223 host; disposable empty root under /tmp; no production VPS or real service mutation",
+  "pty": {
+    "languages": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
+    "summary": "final2-<lang>-40x24-summary.pty.log and rendered PNG/TXT",
+    "wide": "final2-zh-80x24 home/summary/all",
+    "backupFlow": "final2-zh-40x24 summary -> B backup-confirm -> 0 backup-cancelled -> 1 all -> 0 summary-return",
+    "backupFilesAfterCancel": 0,
+    "backupFileCountCommand": "find <SANDBOX_ROOT>/etc/idleleo/backup -maxdepth 1 -type f | wc -l => 0",
+    "limits": [
+      "Empty root produces real failed/skipped checks and doctor rc=1; this is not a healthy-node screenshot.",
+      "No successful backup creation or restore was performed in this round.",
+      "Port-result D route is code-covered but not recaptured in a real TLS partial flow.",
+      "Persian text is captured in pyte for semantic/layout checks, not native RTL terminal shaping signoff."
+    ]
+  },
+  "gates": {
+    "goTestAll": {
+      "rc": 0,
+      "log": "gates/go-test-all.log"
+    },
+    "goVetAll": {
+      "rc": 0,
+      "log": "gates/go-vet-all.log"
+    },
+    "goTestRace": {
+      "rc": 0,
+      "log": "gates/go-test-race.log",
+      "packages": [
+        "internal/cli",
+        "internal/change",
+        "internal/legacybridge",
+        "internal/i18n"
+      ]
+    },
+    "i18nPython56": {
+      "rc": 0,
+      "result": "56/56 PASS"
+    },
+    "catalog": {
+      "rc": 0,
+      "messages": 948
+    },
+    "userMessageScan": {
+      "rc": 0,
+      "sources": 127
+    },
+    "ansiColor": {
+      "rc": 0,
+      "result": "92 passed, 0 failed",
+      "log": "gates/color-output.log"
+    }
+  },
+  "privacy": "Temporary roots and host paths replaced with placeholders; hygiene scan covered all Round32 evidence files and returned 0 findings.",
+  "productCommit": "386aa3a3dadea5f379d445daf8a85ee598c2ea51",
+  "reviewFixes": "Full multi-line Detail retained; returning from All checks reuses report; explicit recheck performs a new load."
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "round": 32,
+  "date": "2026-12-11",
+  "scope": "Supporting doctor flow evidence, not a replacement for the 18 contracted screen IDs",
+  "baselineMatrix": "design-screen-matrix-round30.json",
+  "screens": [
+    {
+      "evidenceId": "doctor-summary-failed",
+      "supportsContractIds": [
+        "home-fault",
+        "result-partial",
+        "result-error"
+      ],
+      "status": "REAL_PTY_EMPTY_ROOT_FAILURE",
+      "languages": [
+        "zh",
+        "en",
+        "fr",
+        "fa",
+        "ru",
+        "ko"
+      ],
+      "sizes": [
+        "40x24",
+        "zh-80x24"
+      ],
+      "evidence": "evidence/round32-20261211/screenshots/*summary.png; rendered/*summary.render.txt; summary-check.final.json",
+      "proves": "Overall failure, counts, top issue, next step and actions remain visible; all-checks/recheck/back work; no raw CLI report dump.",
+      "gap": "Empty root only. Healthy, stopped-Xray, cert-due, relay, TLS-partial and real-client states still need real-service captures; owner signoff not obtained."
+    },
+    {
+      "evidenceId": "doctor-all-checks",
+      "supportsContractIds": [
+        "result-partial",
+        "result-error"
+      ],
+      "status": "REAL_PTY_SCROLLABLE_DETAIL",
+      "languages": [
+        "zh"
+      ],
+      "sizes": [
+        "80x24"
+      ],
+      "evidence": "evidence/round32-20261211/screenshots/zh-80x24-all.png; rendered/zh-80x24-all.render.txt",
+      "proves": "Check area/status/message/detail/suggestion/limitation are retained in the typed-report presentation.",
+      "gap": "Only Chinese failure fixture and one size; dynamic English messages/Cause/detail remain untranslated; long page is not claimed to fit 24 rows."
+    }
+  ],
+  "contractScreenChanges": {
+    "home-fault": "No new stopped-Xray home capture; original gap remains. Doctor is a supporting next-step flow.",
+    "result-partial": "No new TLS partial port-result capture; original gap remains. Port-result D route is code-covered but not newly captured in a real TLS partial flow.",
+    "result-error": "No new rollback/error result capture; original gap remains."
+  },
+  "summary": {
+    "contracted18UnconditionalPass": false,
+    "newContractedScreenSignoffs": 0,
+    "ownerSignoff": "NOT_OBTAINED",
+    "overall": "DOCTOR_SUPPORTING_FLOW_IMPROVED; FULL_18_SCREEN_GOAL_STILL_NO_GO"
+  },
+  "candidateSha256": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
+  "productCommit": "386aa3a3dadea5f379d445daf8a85ee598c2ea51"
+}

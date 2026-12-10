@@ -1,6 +1,12 @@
-# 当前状态（2026-12-11，Round31）
+# 当前状态（2026-12-11，Round32）
 
-Round31 完成 doctor 参数错误六语化、4 条稳定 UsageError 精确翻译、bridge 错误摘要接入、`localized-usage` 扫描校验和 doctor 人类报告首批稳定文案（21 个检查消息、4 类建议、5 条限制），并补拍 8 个真实节点屏幕。全仓 Go test/vet/race、56 项 Python i18n、894 catalog、126 源扫描、91 项颜色测试通过；新 SHA `a6881089…` 完成六语真实 doctor 与 JSON 英文契约验证，`aa943a223` 七项 workflow 全部 success。其余 UsageError、doctor 动态/剩余消息及 service/stats/ops 正文，D2-07/D2-13、在线翻译、外部终端和 18 屏最终签收仍未关闭；整体 **NO_GO / OPEN**。详见 [Round31 报告](report-round31-20261211.md)。
+Round32 将首页 D、诊断组和端口结果页 D 接入同一结构化诊断结果页：总体/计数/需处理项/下一步、全部检查、主动重跑和经确认的备份快捷入口。独立审查发现的多行 detail 丢失与详情返回重跑已修复。948 catalog、全仓 Go test/vet/race、56 项 Python i18n、127 源扫描、92 颜色测试通过；`386aa3a3d` 候选 `589aba61…` 完成六语 40×24 与中文 80×24 真实 PTY 验证，七项 workflow 全部 success。仅覆盖空根目录失败/跳过状态，健康节点/relay/真实客户端及端口 partial 的 D 流程仍需真实服务补拍；D2-07/D2-13、剩余 typed reports、在线翻译、外部终端和 18 屏最终签收未关闭。整体 **NO_GO / OPEN**。详见 [Round32 报告](report-round32-20261211.md)。
+
+---
+
+## Round31 状态（2026-12-11）
+
+Round31 完成 doctor 参数错误六语化、4 条稳定 UsageError 精确翻译、bridge 错误摘要接入、`localized-usage` 扫描校验和 doctor 人类报告首批稳定文案，并补拍 8 个真实节点屏幕；`aa943a223` 七项 workflow success。CLI 层本地化尚未改变菜单原始输出，该缺口由 Round32 修复。详见 [Round31 报告](report-round31-20261211.md)。
 
 ---
 

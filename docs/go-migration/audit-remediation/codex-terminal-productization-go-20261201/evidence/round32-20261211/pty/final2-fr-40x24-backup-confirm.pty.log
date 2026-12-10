@@ -1,0 +1,44 @@
+[2J[H[1;36m  Idleleo / Commencer[0m
+
+[33m  ○ Aucun service proxy géré n'est[0m
+[33m  installé[0m
+[2m  Aucune installation gérée. Vérifiez[0m
+[2m  d'abord l'environnement.[0m
+
+  [36mI[0m  Installer un nœud proxy
+  [36mR[0m  Installer un nœud relais
+  [36mM[0m  Vérifier une installation
+[36m     précédente[0m
+  [36mD[0m  Vérifier le système
+
+[2m  0  Quitter   ·   ?  Aide[0m
+[2m  L  Changer de langue[0m
+[1m  Choisissez une action › [0md
+[2J[H[1;36m  Diagnostics de santé[0m
+
+[31m  Un ou plusieurs contrôles ont échoué[0m
+[2m  Réussis 2 · avertissements 2 ·[0m
+[2m  échecs 3 · inconnus 0 · ignorés 5[0m
+[1m  Attention requise[0m
+[31m  ÉCHEC · répertoires gérés · la[0m
+[31m  structure de répertoires gérée est[0m
+[31m  absente[0m
+[33m  Étape suivante : Ouvrez Tous les[0m
+[33m  contrôles pour voir la commande[0m
+[33m  suggérée et les détails techniques.[0m
+
+  [36m1[0m  Voir tous les contrôles
+  [36m2[0m  Exécuter à nouveau
+  [36mB[0m  Créer une sauvegarde…
+
+[2m  0  Retour[0m
+[1m  Choisissez une action › [0mB
+[2J[H[0m  Une sauvegarde contenant les clés[0m
+[0m  privées sera créée avec les droits[0m
+[0m  prévus par le produit.[0m
+[33m  Annulation par défaut. Choisissez 1[0m
+[33m  pour continuer.[0m
+
+  [36m1[0m  Continuer
+[2m  0  Annuler[0m
+[1m  Confirmer l’action › [0m
