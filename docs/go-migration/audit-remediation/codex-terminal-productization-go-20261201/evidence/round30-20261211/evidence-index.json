@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "round": 30,
+  "date": "2026-12-11",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "cd401ddbf8f970fc44d652c2040838578c56b49b",
+  "productHead": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+  "candidate": "candidate.json",
+  "gates": [
+    {
+      "name": "go test ./... -count=1",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-test-all.log"
+    },
+    {
+      "name": "go vet ./...",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-vet-all.log"
+    },
+    {
+      "name": "go test -race cli/change/i18n/host/runtime",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-test-race.log"
+    },
+    {
+      "name": "Python i18n tests",
+      "result": "PASS 56/56",
+      "rc": 0,
+      "evidence": "gates/final-i18n.log"
+    },
+    {
+      "name": "catalog",
+      "result": "PASS 857 messages",
+      "rc": 0,
+      "evidence": "gates/final-i18n.log"
+    },
+    {
+      "name": "Go user message scan",
+      "result": "PASS 126 sources",
+      "rc": 0,
+      "evidence": "gates/final-user-scan.log"
+    },
+    {
+      "name": "ANSI color suite",
+      "result": "PASS 90/0",
+      "rc": 0,
+      "evidence": "gates/color-output-final.log"
+    },
+    {
+      "name": "build idleleo/idleleo-recover",
+      "result": "PASS",
+      "sha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7 / caeacadee29ecbc8deebe3199784f92bf2057cd2f08a4114a81d41d173472bee",
+      "evidence": "gates/SHA256SUMS"
+    }
+  ],
+  "pty": [
+    {
+      "name": "six-language users/removal",
+      "result": "36/36 semantic PASS; 18/18 compact title PASS",
+      "candidate": "74404987",
+      "evidence": "final-sixlang-validation.log; pty/; rendered/"
+    },
+    {
+      "name": "real Xray healthy/fault",
+      "result": "active and inactive captured; restored active; 443 listening",
+      "candidate": "7253bbb5",
+      "evidence": "real-home/; screenshots/home-*.png"
+    },
+    {
+      "name": "real relay",
+      "result": "8/8; Nginx active, Xray inactive, HTTP content through 18443→19443",
+      "candidate": "7253bbb5",
+      "evidence": "relay/summary.json; relay/inside.log; relay/home-relay-*.png"
+    },
+    {
+      "name": "real TLS partial",
+      "result": "443→8443, Xray/Nginx active, TLS verify 0, client unverified",
+      "candidate": "74404987 final rerun",
+      "evidence": "partial-final/; partial/"
+    }
+  ],
+  "ci": {
+    "headSha": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+    "goPreview": "success",
+    "goCliCatalog": "success",
+    "privacyGuard": "success",
+    "goRealRoot": "success",
+    "goParityStage": "success",
+    "goProductionQualification": "success",
+    "testInstall": "success",
+    "note": "No old-SHA green run is counted for this HEAD."
+  },
+  "privacy": {
+    "ptyscannedFor": [
+      "UUID",
+      "share URI scheme",
+      "default installer email",
+      "local user",
+      "RFC1918"
+    ],
+    "textMatches": "none in Round30 text evidence after redaction; loopback filenames/listeners in partial were replaced by <loopback>",
+    "pngLimitation": "pixel content is not proven safe by text grep; selected images contain only disposable fixture identities and no share URI/key"
+  },
+  "overall": "ROUND30_STAGE_DELIVERED_GOAL_NO_GO_OPEN"
+}

@@ -1,0 +1,24 @@
+  Supprimer un utilisateur…
+
+  Cible : visual-user
+  Entrée : VLESS-Reality-in · 8443
+  Les autres utilisateurs et les short IDs partagés restent inchangés. Les
+  sessions existantes peuvent être interrompues ; la suppression écrit la
+  configuration et redémarre Xray, et les nouvelles connexions de cet
+  utilisateur échoueront.
+  Annulation par défaut. Choisissez 1 pour continuer.
+
+  1  Continuer
+  0  Annuler
+  Confirmer l’action ›
+
+
+
+
+
+
+
+
+
+
+

@@ -1,4 +1,10 @@
-# 当前状态（2026-12-10，Round28）
+# 当前状态（2026-12-11，Round30）
+
+Round30 主报告为 [report-round30-20261211.md](report-round30-20261211.md)，逐屏证据为 [design-screen-matrix-round30.json](design-screen-matrix-round30.json)，菜单覆盖为 [menu-coverage-round30.json](menu-coverage-round30.json)。最终产品提交 `62649fb18`，候选 `74404987…`。本轮去除强制终端底色和装饰横线、统一两列留白，补拍真实 Xray active/inactive、relay 与 TLS partial，并修复独立 QA 发现的 40 列法/俄用户页标题滚失：最终六语用户/删除语义 36/36，40 列用户标题 18/18。relay 真实安装及 HTTP 转发 8/8，partial 明确客户端未验证。整体仍 **NO_GO / OPEN**，D2-07、D2-13、高级人类报告本地化、在线翻译、Windows Terminal/RTL/手机和负责人最新视觉签收未关闭。
+
+以下为 Round28 历史摘要：
+
+## Round28 状态（2026-12-10）
 
 Round28 主报告为 [report-round28-20261210.md](report-round28-20261210.md)，任务映射为 [menu-coverage-round28.json](menu-coverage-round28.json)，18 屏证据为 [design-screen-matrix-round28.json](design-screen-matrix-round28.json)，视觉差距为 [visual-review-round28.md](visual-review-round28.md) 与[独立 QA 记录](visual-qa-round28-independent.md)。最终产品提交为 `bdaaad207`，候选 `c06af69f…` 的构建与静态/单元/集成门禁通过；完整真实节点矩阵 354 项检查/0 失败、326 份 PTY，最终合并目标页语义 288/288（72 个确认场景由最终候选重拍）。`55c7e7635` 的 CI 曾全绿，但其真实删除预览先暴露主用户确认前阻断缺口（由 `602ec568f` 修复），随后法/俄窄屏确认又暴露标题丢失（由 `bdaaad207` 修复），说明 CI 全绿不能替代逐屏对象语义验收。
 

@@ -1,0 +1,24 @@
+  Users
+
+  Credentials and connection links are hidden in this list.
+  Node: Reality · 8443 · Users: 2
+  Selected: <primary-user>
+  The primary user cannot be removed. Share, QR and UUID changes remain
+  available.
+
+  1  ▸ <primary-user> · Primary
+  2  visual-user
+
+  A  Add a user…
+  S  Show selected user's connection info
+  C  Show QR code for selected user
+  U  Change selected user's credentials (UUID)
+  R  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
