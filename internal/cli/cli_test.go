@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
@@ -38,6 +39,31 @@ func TestDoctorJSONReportsUnhealthyRoot(t *testing.T) {
 	}
 }
 
+func TestDoctorJSONKeepsEnglishMessagesAndLimitations(t *testing.T) {
+	root := t.TempDir()
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "zh", "doctor", "--json"}, Options{Out: &out, Err: &errOut})
+	if rc != 1 {
+		t.Fatalf("rc=%d stderr=%s", rc, errOut.String())
+	}
+	var report doctor.Report
+	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+		t.Fatalf("doctor did not emit the original JSON report: %v", err)
+	}
+	if len(report.Checks) == 0 || len(report.Limitations) == 0 {
+		t.Fatalf("missing checks or limitations: %+v", report)
+	}
+	if report.Checks[0].Message != "managed layout is missing" {
+		t.Errorf("JSON message was translated or changed: %q", report.Checks[0].Message)
+	}
+	if report.Limitations[0] == "" || !strings.Contains(report.Limitations[0], "no public CA trust store") {
+		t.Errorf("JSON limitation changed: %q", report.Limitations[0])
+	}
+	if !strings.Contains(out.String(), `"message": "managed layout is missing"`) {
+		t.Errorf("raw JSON English message not preserved: %s", out.String())
+	}
+}
+
 func TestDoctorClientProbeUsageIsLocalizedAndPreservesFlags(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		t.Run(lang, func(t *testing.T) {
@@ -54,6 +80,86 @@ func TestDoctorClientProbeUsageIsLocalizedAndPreservesFlags(t *testing.T) {
 			}
 			if !strings.Contains(message, i18n.T(lang, "cli.doctor.clientProbeNeedsURL")) {
 				t.Fatalf("%s message is not catalog output: %q", lang, message)
+			}
+		})
+	}
+}
+
+func TestDoctorDisplayMappingsResolveInAllLanguages(t *testing.T) {
+	for identity, key := range doctorCheckMessageKeys {
+		if got := i18n.T("en", key); got != identity.message {
+			t.Errorf("English catalog %s = %q, want stable message %q", key, got, identity.message)
+		}
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			if got := i18n.T(lang, key); got == "" || got == key {
+				t.Errorf("%s doctor key %s is missing", lang, key)
+			}
+		}
+	}
+	for source, key := range doctorSuggestionKeys {
+		if got := i18n.T("en", key); got != source {
+			t.Errorf("English catalog %s = %q, want %q", key, got, source)
+		}
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			if got := i18n.T(lang, key); got == "" || got == key {
+				t.Errorf("%s suggestion key %s is missing", lang, key)
+			}
+		}
+	}
+	for source, key := range doctorLimitationKeys {
+		if got := i18n.T("en", key); got != source {
+			t.Errorf("English catalog %s = %q, want %q", key, got, source)
+		}
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			if got := i18n.T(lang, key); got == "" || got == key {
+				t.Errorf("%s limitation key %s is missing", lang, key)
+			}
+		}
+	}
+}
+
+func TestDoctorHumanReportLocalizesPresentationAndPreservesEvidence(t *testing.T) {
+	report := doctor.Report{
+		Checks: []doctor.Check{
+			{ID: "layout", Status: doctor.StatusFail, Message: "managed layout is missing", Detail: "etc/idleleo/conf", Suggestion: "run idleleo repair --dry-run to preview the reversible fix"},
+			{ID: "client-probe", Status: doctor.StatusFail, Message: "a real client could not complete the request", Detail: "marker mismatch"},
+			{ID: "disk", Status: doctor.StatusOK, Message: "enough free disk space", Detail: "4096 MiB"},
+		},
+		Summary:       doctor.Summary{OK: 1, Fail: 1},
+		EvidenceLevel: doctor.EvidenceFileAndService,
+		Limitations: []string{
+			"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one",
+			"future dynamic limitation",
+		},
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			var out bytes.Buffer
+			writeDoctorHumanReport(&out, lang, report)
+			text := out.String()
+			for _, want := range []string{
+				i18n.T(lang, "cli.doctor.check.layoutMissing"),
+				"etc/idleleo/conf",
+				i18n.T(lang, "cli.doctor.check.diskEnough"),
+				"4096 MiB",
+				i18n.T(lang, "cli.doctor.suggestion.repairDryRun"),
+				"idleleo repair --dry-run",
+				i18n.T(lang, "cli.doctor.limitation.realityProbe"),
+				"--client-probe",
+				"a real client could not complete the request",
+				"future dynamic limitation",
+				"summary: pass=1 warn=0 fail=1 unknown=0 skipped=0",
+				"evidence-level: FILE_AND_SERVICE",
+			} {
+				if !strings.Contains(text, want) {
+					t.Errorf("%s human report missing %q:\n%s", lang, want, text)
+				}
+			}
+			if lang != "en" && strings.Contains(text, "managed layout is missing") {
+				t.Errorf("%s mapped check remained English:\n%s", lang, text)
+			}
+			if !strings.Contains(text, i18n.T(lang, "cli.doctor.limitationsTitle")) {
+				t.Errorf("%s limitations heading missing:\n%s", lang, text)
 			}
 		})
 	}

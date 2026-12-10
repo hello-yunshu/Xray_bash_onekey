@@ -12069,6 +12069,454 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e8748ac82e38da7d86db0cdf88b1cef6f9cb99a682cbec680370948efd2b2fc7"
+    },
+    "cli.doctor.check.layoutPresent": {
+      "source": "managed directories are present",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed directories are present",
+        "zh": "受管目录均已存在",
+        "fr": "les répertoires gérés sont présents",
+        "fa": "پوشههای مدیریتشده موجودند",
+        "ru": "управляемые каталоги существуют",
+        "ko": "관리 디렉터리가 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "59b645f41e16a39840b6fe85e0e65beb61a57ad4d11f4ec29878c5e8674474c0"
+    },
+    "cli.doctor.check.layoutMissing": {
+      "source": "managed layout is missing",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed layout is missing",
+        "zh": "受管目录结构缺失",
+        "fr": "la structure de répertoires gérée est absente",
+        "fa": "ساختار پوشههای مدیریتشده وجود ندارد",
+        "ru": "структура управляемых каталогов отсутствует",
+        "ko": "관리 디렉터리 구조가 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c3026c5256f25175d30842c7f3e8d88d3ad93ba8ff10bbef9c6c66128b5b9fc8"
+    },
+    "cli.doctor.check.metadataReadable": {
+      "source": "manager metadata is readable",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "manager metadata is readable",
+        "zh": "管理器元数据可读取",
+        "fr": "les métadonnées du gestionnaire sont lisibles",
+        "fa": "فراداده مدیر قابل خواندن است",
+        "ru": "метаданные менеджера доступны для чтения",
+        "ko": "관리자 메타데이터를 읽을 수 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c2b856f26c8d3e42a8d8ed6c61842ca407d74e578c08a2dbeb9244a45abebe97"
+    },
+    "cli.doctor.check.metadataUnreadable": {
+      "source": "manager metadata is not readable",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "manager metadata is not readable",
+        "zh": "管理器元数据不可读取",
+        "fr": "les métadonnées du gestionnaire ne sont pas lisibles",
+        "fa": "فراداده مدیر خوانده نمیشود",
+        "ru": "метаданные менеджера недоступны для чтения",
+        "ko": "관리자 메타데이터를 읽을 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a639ee004efe8d9c870501f4dc30c967bc5edcc1f469fddcae0d51432e66fe6b"
+    },
+    "cli.doctor.check.runtimeMissing": {
+      "source": "runtime config is missing",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "runtime config is missing",
+        "zh": "运行时配置缺失",
+        "fr": "la configuration d’exécution est absente",
+        "fa": "پیکربندی زمان اجرا وجود ندارد",
+        "ru": "конфигурация времени выполнения отсутствует",
+        "ko": "런타임 구성이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12cfdef51736a7ae9801f8ee1032452a100886fff3282a574de9a0a4bff929af"
+    },
+    "cli.doctor.check.runtimeUnreadable": {
+      "source": "runtime config is not readable",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "runtime config is not readable",
+        "zh": "运行时配置不可读取",
+        "fr": "la configuration d’exécution n’est pas lisible",
+        "fa": "پیکربندی زمان اجرا خوانده نمیشود",
+        "ru": "конфигурация времени выполнения недоступна для чтения",
+        "ko": "런타임 구성을 읽을 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "66ab79d82ca68794f72886528f23e9df6e78afac2cfa4f9592e4cdd7a06f0274"
+    },
+    "cli.doctor.check.runtimeInvalidJSON": {
+      "source": "runtime config is not valid JSON",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "runtime config is not valid JSON",
+        "zh": "运行时配置不是有效的 JSON",
+        "fr": "la configuration d’exécution n’est pas un JSON valide",
+        "fa": "پیکربندی زمان اجرا JSON معتبر نیست",
+        "ru": "конфигурация времени выполнения не является допустимым JSON",
+        "ko": "런타임 구성이 유효한 JSON이 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "511da13a992a084e520e0eb67398047b70d0f8b2352d7b0a9d8bd64a42054a39"
+    },
+    "cli.doctor.check.validatorAccepted": {
+      "source": "xray accepted the runtime config",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "xray accepted the runtime config",
+        "zh": "Xray 已接受运行时配置",
+        "fr": "Xray a accepté la configuration d’exécution",
+        "fa": "Xray پیکربندی زمان اجرا را پذیرفت",
+        "ru": "Xray принял конфигурацию времени выполнения",
+        "ko": "Xray가 런타임 구성을 승인했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af0fc9e601eee828e2641f737ca5790b48ffe6f1d2c605642e7ee7446c78fafc"
+    },
+    "cli.doctor.check.validatorRejected": {
+      "source": "xray rejected the runtime config",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "xray rejected the runtime config",
+        "zh": "Xray 拒绝了运行时配置",
+        "fr": "Xray a rejeté la configuration d’exécution",
+        "fa": "Xray پیکربندی زمان اجرا را رد کرد",
+        "ru": "Xray отклонил конфигурацию времени выполнения",
+        "ko": "Xray가 런타임 구성을 거부했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6227350c40d1bc32b651226455c22b2fe28f6fadf12397fb36320199b1b1a60f"
+    },
+    "cli.doctor.check.permissionsRestrictive": {
+      "source": "config and key permissions are restrictive",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "config and key permissions are restrictive",
+        "zh": "配置与密钥权限已收紧",
+        "fr": "les permissions de la configuration et des clés sont restrictives",
+        "fa": "مجوزهای پیکربندی و کلیدها محدودکننده هستند",
+        "ru": "права доступа к конфигурации и ключам ограничены",
+        "ko": "구성 및 키 권한이 제한되어 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2db14928a5c28061cbdde04f9b88424a8d55f1b8b053ec2388119c5b76f1112c"
+    },
+    "cli.doctor.check.certificateNone": {
+      "source": "no managed certificate to check",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "no managed certificate to check",
+        "zh": "没有需要检查的受管证书",
+        "fr": "aucun certificat géré à vérifier",
+        "fa": "گواهی مدیریتشدهای برای بررسی وجود ندارد",
+        "ru": "нет управляемого сертификата для проверки",
+        "ko": "확인할 관리 인증서가 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "edc87bc4ce23ead1385f7753b84f68ae6f7873e68d6026cad1a472c0a7cfcffe"
+    },
+    "cli.doctor.check.certificateValid": {
+      "source": "managed certificate is valid",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed certificate is valid",
+        "zh": "受管证书有效",
+        "fr": "le certificat géré est valide",
+        "fa": "گواهی مدیریتشده معتبر است",
+        "ru": "управляемый сертификат действителен",
+        "ko": "관리 인증서가 유효합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b1c98d4ebfaf6a1cd598dcfeb54efc0b8a6dd2f05ca202ff1297741bece56f9e"
+    },
+    "cli.doctor.check.certificateExpired": {
+      "source": "managed certificate has expired",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed certificate has expired",
+        "zh": "受管证书已过期",
+        "fr": "le certificat géré a expiré",
+        "fa": "گواهی مدیریتشده منقضی شده است",
+        "ru": "срок действия управляемого сертификата истёк",
+        "ko": "관리 인증서가 만료되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "03d1e2c6bc08683b3b73be0463585cfa1f6d9cfb29af7311bb3b87a888627138"
+    },
+    "cli.doctor.check.nginxMissing": {
+      "source": "managed nginx is not installed",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed nginx is not installed",
+        "zh": "受管 Nginx 未安装",
+        "fr": "Nginx géré n’est pas installé",
+        "fa": "Nginx مدیریتشده نصب نیست",
+        "ru": "управляемый Nginx не установлен",
+        "ko": "관리 Nginx가 설치되어 있지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "15f45612d40d90f7342414a7c1498542a1c7b525cd019bb74c1f82c166e96d19"
+    },
+    "cli.doctor.check.nginxConfigMissing": {
+      "source": "managed nginx config is missing",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "managed nginx config is missing",
+        "zh": "受管 Nginx 配置缺失",
+        "fr": "la configuration Nginx gérée est absente",
+        "fa": "پیکربندی Nginx مدیریتشده وجود ندارد",
+        "ru": "конфигурация управляемого Nginx отсутствует",
+        "ko": "관리 Nginx 구성이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1766f024c66add21ba49c91d3f5fab145ca417f287eeb1f6a7e55145f2b3fe65"
+    },
+    "cli.doctor.check.nginxRejected": {
+      "source": "nginx rejected the managed config",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "nginx rejected the managed config",
+        "zh": "Nginx 拒绝了受管配置",
+        "fr": "Nginx a rejeté la configuration gérée",
+        "fa": "Nginx پیکربندی مدیریتشده را رد کرد",
+        "ru": "Nginx отклонил управляемую конфигурацию",
+        "ko": "Nginx가 관리 구성을 거부했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2a72287542529e97261b69d168bbf5e7a2b3afdbfbcfe0ed19b7ae7294262589"
+    },
+    "cli.doctor.check.nginxAccepted": {
+      "source": "nginx accepted the managed config",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "nginx accepted the managed config",
+        "zh": "Nginx 已接受受管配置",
+        "fr": "Nginx a accepté la configuration gérée",
+        "fa": "Nginx پیکربندی مدیریتشده را پذیرفت",
+        "ru": "Nginx принял управляемую конфигурацию",
+        "ko": "Nginx가 관리 구성을 승인했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "57177d020fff0992583878238c535fae18aeadec5da4dfd96baf85ad2e725bb4"
+    },
+    "cli.doctor.check.servicesActive": {
+      "source": "owned units are active",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "owned units are active",
+        "zh": "自有服务单元均为 active",
+        "fr": "les unités gérées sont actives",
+        "fa": "واحدهای تحت مدیریت active هستند",
+        "ru": "подконтрольные службы находятся в состоянии active",
+        "ko": "관리 서비스 유닛이 active 상태입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "80bad767def981ca71199bf4c8b4b3ee6921ee7ddc8e53ca8eb30859e1fa7dd8"
+    },
+    "cli.doctor.check.backupNone": {
+      "source": "no backup is available",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "no backup is available",
+        "zh": "没有可用备份",
+        "fr": "aucune sauvegarde disponible",
+        "fa": "نسخه پشتیبانی موجود نیست",
+        "ru": "резервная копия недоступна",
+        "ko": "사용 가능한 백업이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fa263256234324671b227a0869e23d1a76e129c0df33a47074fc22c01e9ff35e"
+    },
+    "cli.doctor.check.diskEnough": {
+      "source": "enough free disk space",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "enough free disk space",
+        "zh": "可用磁盘空间充足",
+        "fr": "espace disque libre suffisant",
+        "fa": "فضای خالی دیسک کافی است",
+        "ru": "достаточно свободного места на диске",
+        "ko": "사용 가능한 디스크 공간이 충분합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2f15f19fd71c76fc7a0bc5803c9a4e499136c96da9cea6646e91c3c3dcf125f0"
+    },
+    "cli.doctor.check.geodataPresent": {
+      "source": "geo assets are present",
+      "context": "Human-readable doctor check result; the English source remains unchanged in JSON.",
+      "translations": {
+        "en": "geo assets are present",
+        "zh": "Geo 数据文件已存在",
+        "fr": "les ressources géographiques sont présentes",
+        "fa": "فایلهای داده جغرافیایی موجودند",
+        "ru": "геоданные присутствуют",
+        "ko": "Geo 데이터 파일이 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f23c3bf00b4e6be84dccbbc5af4d33fe2bbd1cb016d02a32f079fd69fd5b1310"
+    },
+    "cli.doctor.suggestion.repairDryRun": {
+      "source": "run idleleo repair --dry-run to preview the reversible fix",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "run idleleo repair --dry-run to preview the reversible fix",
+        "zh": "运行 idleleo repair --dry-run 预览可回滚的修复",
+        "fr": "exécutez idleleo repair --dry-run pour prévisualiser la correction réversible",
+        "fa": "برای پیشنمایش اصلاح قابل بازگشت، idleleo repair --dry-run را اجرا کنید",
+        "ru": "запустите idleleo repair --dry-run, чтобы просмотреть обратимое исправление",
+        "ko": "되돌릴 수 있는 수정 사항을 미리 보려면 idleleo repair --dry-run을 실행하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "13588c403e553084557db09b0626a62bd52c62e131a2983b88e525f4547ccd9f"
+    },
+    "cli.doctor.suggestion.backupCreate": {
+      "source": "run idleleo backup create",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "run idleleo backup create",
+        "zh": "运行 idleleo backup create 创建备份",
+        "fr": "exécutez idleleo backup create pour créer une sauvegarde",
+        "fa": "برای ایجاد نسخه پشتیبان، idleleo backup create را اجرا کنید",
+        "ru": "запустите idleleo backup create для создания резервной копии",
+        "ko": "백업을 만들려면 idleleo backup create를 실행하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b772909eb2b14960df20255be043853ae47ce9a58d2be5a7f2aaa42137d422a0"
+    },
+    "cli.doctor.suggestion.connectivity": {
+      "source": "check the unit state and the listener; this check never restarts anything",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "check the unit state and the listener; this check never restarts anything",
+        "zh": "检查服务单元状态和监听情况；本检查不会重启任何服务",
+        "fr": "vérifiez l’état de l’unité et l’écoute ; cette vérification ne redémarre rien",
+        "fa": "وضعیت واحد و شنونده را بررسی کنید؛ این بررسی هرگز چیزی را راهاندازی مجدد نمیکند",
+        "ru": "проверьте состояние службы и слушателя; эта проверка ничего не перезапускает",
+        "ko": "서비스 유닛과 리스너 상태를 확인하세요. 이 검사는 어떤 서비스도 재시작하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12914ce493296bcb2342133b576f4e6e54fbbc8b30493591d10eca71f9599859"
+    },
+    "cli.doctor.suggestion.inspectDetail": {
+      "source": "inspect the detail; this check never writes",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "inspect the detail; this check never writes",
+        "zh": "查看详细信息；本检查不会写入任何内容",
+        "fr": "examinez le détail ; cette vérification n’écrit rien",
+        "fa": "جزئیات را بررسی کنید؛ این بررسی هیچ چیزی نمینویسد",
+        "ru": "просмотрите подробности; эта проверка ничего не записывает",
+        "ko": "세부 정보를 확인하세요. 이 검사는 아무것도 쓰지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c3ae0bd272ed946e25ab124b32cbd3a0b4e19eafd3e0eae57ac47d18e016e3b3"
+    },
+    "cli.doctor.limitation.certificate": {
+      "source": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+      "context": "Human-readable doctor evidence limitation; JSON retains the original English sentence.",
+      "translations": {
+        "en": "certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted",
+        "zh": "证书链、SAN 匹配和有效期仅从受管 PEM 读取；不会查询公共 CA 信任库",
+        "fr": "la chaîne de certificats, la correspondance SAN et l’expiration sont lues dans le PEM géré ; aucun magasin de confiance des CA publiques n’est consulté",
+        "fa": "زنجیره گواهی، تطابق SAN و انقضا از PEM مدیریتشده خوانده میشود؛ هیچ مخزن اعتماد CA عمومی بررسی نمیشود",
+        "ru": "цепочка сертификатов, соответствие SAN и срок действия читаются из управляемого PEM; публичное хранилище доверия CA не запрашивается",
+        "ko": "인증서 체인, SAN 일치 및 만료는 관리 PEM에서 읽으며 공개 CA 신뢰 저장소는 조회하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24bccfad30fb3075344a5665665f0d41e60076d8b6086ce80c458c257e45c477"
+    },
+    "cli.doctor.limitation.external": {
+      "source": "an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested",
+      "context": "Human-readable doctor evidence limitation; JSON retains the original English sentence.",
+      "translations": {
+        "en": "an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested",
+        "zh": "外部源站、DNS 和云安全组不在本进程范围内；仅测试本机可访问的目标",
+        "fr": "l’origine externe, le DNS et les groupes de sécurité cloud hors de ce processus ; seul ce que cet hôte peut atteindre est testé",
+        "fa": "مبدأ خارجی، DNS و گروههای امنیتی ابری خارج از این فرآیند هستند؛ فقط دسترسی همین میزبان آزمایش میشود",
+        "ru": "внешний источник, DNS и облачные группы безопасности находятся вне этого процесса; проверяется только доступное этому хосту",
+        "ko": "외부 원본, DNS 및 클라우드 보안 그룹은 이 프로세스 범위 밖이며 이 호스트가 연결할 수 있는 대상만 테스트합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3c3689a21adfbfa88d097e3ad855c427704726dc2a607cd23a59f9448beca96b"
+    },
+    "cli.doctor.limitation.realityProbe": {
+      "source": "a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one",
+      "context": "Human-readable doctor evidence limitation; JSON retains the original English sentence.",
+      "translations": {
+        "en": "a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one",
+        "zh": "通过 Reality 入站建立 TCP 连接或 TLS 握手并不代表用户会话；只有 --client-probe 能验证用户会话",
+        "fr": "une connexion TCP ou une poignée de main TLS via une entrée Reality ne constitue pas une session utilisateur ; seul --client-probe le prouve",
+        "fa": "اتصال TCP یا دستدهستی TLS از طریق ورودی Reality به معنای نشست کاربر نیست؛ فقط --client-probe آن را اثبات میکند",
+        "ru": "TCP-подключение или TLS-рукопожатие через входящий узел Reality не являются пользовательской сессией; это доказывает только --client-probe",
+        "ko": "Reality 인바운드를 통한 TCP 연결 또는 TLS 핸드셰이크는 사용자 세션이 아니며 --client-probe만 이를 증명합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "72bbae18827072a735f5528c747c51943b689f75a79c42769001bbb45bf150b0"
+    },
+    "cli.doctor.limitation.tlsProbe": {
+      "source": "a TLS listener probe proves the tunnel, not the public certificate chain",
+      "context": "Human-readable doctor evidence limitation; JSON retains the original English sentence.",
+      "translations": {
+        "en": "a TLS listener probe proves the tunnel, not the public certificate chain",
+        "zh": "TLS 监听器探测只能证明隧道可用，不能证明公共证书链",
+        "fr": "une sonde d’écoute TLS prouve le tunnel, pas la chaîne de certificats publique",
+        "fa": "بررسی شنونده TLS تونل را اثبات میکند، نه زنجیره گواهی عمومی را",
+        "ru": "проверка TLS-слушателя доказывает наличие туннеля, но не публичную цепочку сертификатов",
+        "ko": "TLS 리스너 프로브는 터널을 증명할 뿐 공개 인증서 체인을 증명하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30efefbf9815d205118f3e790734c235163ba13b4a2dc926a6880b6f089a25f8"
+    },
+    "cli.doctor.limitation.relayProbe": {
+      "source": "a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session",
+      "context": "Human-readable doctor evidence limitation; JSON retains the original English sentence.",
+      "translations": {
+        "en": "a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session",
+        "zh": "relay 节点没有 Xray 入站或用户凭据；其 --client-probe 是通过 Nginx 流发起的真实 HTTP 请求，只能证明转发可用，不能证明 VLESS 会话",
+        "fr": "un nœud relay n’a pas d’entrée Xray ni d’identifiant utilisateur ; son --client-probe est une requête HTTP réelle via le flux Nginx et prouve le transfert, pas une session VLESS",
+        "fa": "گره relay هیچ ورودی Xray یا اعتبار کاربری ندارد؛ --client-probe آن یک درخواست HTTP واقعی از طریق جریان Nginx است و ارسال را اثبات میکند، نه نشست VLESS",
+        "ru": "у узла relay нет входящего Xray или учётных данных пользователя; его --client-probe — реальный HTTP-запрос через поток Nginx, который доказывает пересылку, но не сессию VLESS",
+        "ko": "relay 노드에는 Xray 인바운드나 사용자 자격 증명이 없으며, --client-probe는 Nginx 스트림을 통한 실제 HTTP 요청으로 전달만 증명하고 VLESS 세션은 증명하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4af84935288b563cb86110d1921b15196fc93e8bf1f42ae0c02fdbbac63d557f"
+    },
+    "cli.doctor.limitationsTitle": {
+      "source": "limitations:",
+      "context": "Human-readable doctor report heading for evidence limitations.",
+      "translations": {
+        "en": "limitations:",
+        "zh": "限制说明：",
+        "fr": "limites :",
+        "fa": "محدودیتها:",
+        "ru": "ограничения:",
+        "ko": "제한 사항:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d883c459644a22142cc6450d40daf0b10ed37f2aff5d744f2e6f0372da8c2da7"
+    },
+    "cli.doctor.suggestionLine": {
+      "source": "        suggestion: %s\n",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "        suggestion: %s\n",
+        "zh": "        建议：%s\n",
+        "fr": "        suggestion : %s\n",
+        "fa": "        پیشنهاد: %s\n",
+        "ru": "        рекомендация: %s\n",
+        "ko": "        제안: %s\n"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e4c9b965935ea70f9a7e3b548d0a70e0aa9b01b5c850456cbd43bae1f4511ae6"
     }
   },
   "translationAcceptance": {

@@ -1507,12 +1507,6 @@
     },
     {
       "path": "internal/cli/doctor.go",
-      "literal": "        suggestion: %s\n",
-      "kind": "raw-diagnostic",
-      "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."
-    },
-    {
-      "path": "internal/cli/doctor.go",
       "literal": " (%s)",
       "kind": "machine",
       "reason": "Format-only template; every visible word comes from a catalog key."
