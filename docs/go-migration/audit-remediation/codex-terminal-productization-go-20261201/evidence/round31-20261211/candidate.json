@@ -1,0 +1,32 @@
+{
+  "round": 31,
+  "date": "2026-12-11",
+  "baselineHead": "b8ff3d484",
+  "scope": [
+    "Localize doctor client-probe usage error in six languages.",
+    "Add exact six-language mappings for four stable UsageError messages; core text, JSON and exit codes unchanged.",
+    "Route bridgeFail through the same localized summary + preserved diagnostic boundary.",
+    "Teach user-message scanner to validate localized-usage catalogKey entries.",
+    "Capture additional current-candidate screens on a real one-shot Reality node."
+  ],
+  "catalogMessages": 862,
+  "newExactLocalizedUsageErrors": [
+    "port must be between 1 and 65535",
+    "inbound index out of range",
+    "inbound is not an object",
+    "runtime config must be an object"
+  ],
+  "remainingUsageErrorBoundary": "Other core/bridge UsageErrors still receive a localized operation-rejected summary plus original English cause; this round does not claim all 149 entries are sentence-level translated.",
+  "screens": {
+    "candidate": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+    "environment": "one-shot Docker/systemd Reality node, Xray active, port 443",
+    "captured": ["home", "users", "add-user", "primary-protected", "port-preview", "maintenance", "language", "result-cancel"],
+    "limits": [
+      "Port preview stopped at confirmation; no port mutation was performed in this round.",
+      "Add-user cancellation reached the result page and no new user was confirmed. No before/after hash baseline was collected for this specific capture, so zero-write proof relies on Round28 regression/evidence rather than this file alone.",
+      "Only the primary user existed, so the non-primary destructive removal preview was not recaptured here; Round30 fixture evidence remains valid for that state.",
+      "Screens are real PTY renders, not design HTML or Windows Terminal photographs."
+    ]
+  },
+  "overall": "ROUND31_INCREMENTAL / GOAL_NO_GO_OPEN"
+}
