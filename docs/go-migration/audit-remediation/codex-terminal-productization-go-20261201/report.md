@@ -1,4 +1,10 @@
-# 最新状态指针（2026-12-11，Round30）
+# 最新状态指针（2026-12-11，Round31）
+
+当前增量入口为 [Round31 高级诊断消息与屏幕直证](report-round31-20261211.md)。产品提交 `83dbb422d` 本地化 doctor 参数错误、4 条稳定 UsageError 和 bridge 错误摘要边界，catalog 862 条；全仓 test/vet/race、56 项 i18n 与 126 源扫描通过。新增真实 Reality 节点 home/users/add-user/primary-protected/port-preview/maintenance/language/result-cancel 直证。**只有 4 条 UsageError 精确逐语化，其余仍为摘要+原文；整体 Goal 继续 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-11，Round30）
 
 当前验收入口为 [Round30 终端视觉降噪、窄屏可用性与真实状态补证](report-round30-20261211.md)、[Round30 菜单覆盖清单](menu-coverage-round30.json)、[Round30 18 屏证据矩阵](design-screen-matrix-round30.json)、[Round30 独立 QA 与修复闭环](visual-qa-round30.md)及[Round30 证据索引](evidence/round30-20261211/evidence-index.json)。产品提交 `62649fb18bf4c3c1122de3853707c8a4e76436f6` 的七项 GitHub Actions 均 success；证据提交为 `e37a0a588`。最终候选 `idleleo` SHA-256 `7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7`。
 

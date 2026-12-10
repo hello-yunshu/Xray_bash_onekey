@@ -1,4 +1,10 @@
-# 当前状态（2026-12-11，Round30）
+# 当前状态（2026-12-11，Round31）
+
+Round31 完成 doctor 参数错误六语化、4 条稳定 UsageError 精确翻译、bridge 错误摘要接入和 `localized-usage` 扫描校验，并补拍 8 个真实节点屏幕。全仓 Go test/vet/race、56 项 Python i18n、862 catalog、126 源扫描通过。其余 UsageError 与 doctor 正文、D2-07/D2-13、在线翻译、外部终端和 18 屏最终签收仍未关闭；整体 **NO_GO / OPEN**。详见 [Round31 报告](report-round31-20261211.md)。
+
+---
+
+## Round30 状态（2026-12-11）
 
 Round30 主报告为 [report-round30-20261211.md](report-round30-20261211.md)，逐屏证据为 [design-screen-matrix-round30.json](design-screen-matrix-round30.json)，菜单覆盖为 [menu-coverage-round30.json](menu-coverage-round30.json)。最终产品提交 `62649fb18`，候选 `74404987…`。本轮去除强制终端底色和装饰横线、统一两列留白，补拍真实 Xray active/inactive、relay 与 TLS partial，并修复独立 QA 发现的 40 列法/俄用户页标题滚失：最终六语用户/删除语义 36/36，40 列用户标题 18/18。relay 真实安装及 HTTP 转发 8/8，partial 明确客户端未验证。整体仍 **NO_GO / OPEN**，D2-07、D2-13、高级人类报告本地化、在线翻译、Windows Terminal/RTL/手机和负责人最新视觉签收未关闭。
 
