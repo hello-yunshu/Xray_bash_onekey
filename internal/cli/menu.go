@@ -2179,8 +2179,39 @@ func menuRenderSelection(opts Options, cfg config, caps menuTerminalCaps, title,
 	writeMenuPrompt(opts.Out, caps, prompt)
 }
 
-// menuInboundUsers returns the users of one inbound snapshot, or ok=false when
-// the snapshot does not prove a readable user list.
+// menuInboundNodeLabel gives the user task a concise node context using the
+// selected inbound's real security/transport and port.
+func menuInboundNodeLabel(data menuDailyData, inboundIndex int) string {
+	if data.Inbounds.State != menuDataKnown {
+		return ""
+	}
+	for _, inbound := range data.Inbounds.Value {
+		if inbound.Index != inboundIndex {
+			continue
+		}
+		security := strings.TrimSpace(inbound.Security)
+		if security == "" || strings.EqualFold(security, "none") {
+			security = strings.TrimSpace(inbound.Network)
+		}
+		if security == "" {
+			security = strings.TrimSpace(inbound.Tag)
+		}
+		if security != "" {
+			// Protocol/security values are machine enums. Present the common
+			// Reality/TLS names with an initial capital without translating them.
+			security = strings.ToUpper(security[:1]) + security[1:]
+		}
+		if port := strings.TrimSpace(inbound.Port); port != "" {
+			if security != "" {
+				return security + " · " + port
+			}
+			return port
+		}
+		return security
+	}
+	return ""
+}
+
 func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bool) {
 	if data.Inbounds.State != menuDataKnown {
 		return nil, false
@@ -2244,7 +2275,11 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: removeTone},
 			}
 			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
-			page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
+			if node := menuInboundNodeLabel(data, inboundIndex); node != "" {
+				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.nodeSummary"), sanitizeMenuText(node), len(users)), Tone: menuToneMuted, Wrap: true, Card: true})
+			} else {
+				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
+			}
 			if selected >= 0 && selected < len(users) {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.selected"), sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Card: true})
 				if users[selected].Primary {
@@ -3059,21 +3094,27 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	if inboundSummary != "" {
 		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
-	if mode == "remove-user" && !lowHeight {
-		// The scope note protects other clients/shared short IDs on normal
-		// screens. At 24 rows it consumes most of the viewport; keep it in the
-		// full-height page and preserve target, effect and default No below.
-		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.removeUser.impact"), Tone: menuToneMuted, Card: true, Wrap: true})
+	if mode == "remove-user" {
+		riskKey := "menu.confirm.removeUser.impact"
+		if lowHeight {
+			// Preserve the complete object/session risk semantics without the
+			// duplicate long root-change paragraph that pushed the title and
+			// target off a 40x24 screen.
+			riskKey = "menu.confirm.removeUser.compactRisk"
+		}
+		rows = append(rows, menuRow{Text: i18n.T(lang, riskKey), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if mode == "uuid-user" {
 		verbKey = "menu.action.userUUID"
 		impactKey = "menu.userChange.uuidImpact"
 	}
-	if realRoot && !lowHeight {
+	if realRoot && (!lowHeight || mode != "remove-user") {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.rootUserChange"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
+	if !(lowHeight && mode == "remove-user") {
+		rows = append(rows, menuRow{Text: i18n.T(lang, impactKey), Tone: menuToneNormal, Card: true, Wrap: true})
+	}
 	rows = append(rows,
-		menuRow{Text: i18n.T(lang, impactKey), Tone: menuToneNormal, Card: true, Wrap: true},
 		menuRow{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
 	)
 	return menuPage{

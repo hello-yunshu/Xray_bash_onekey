@@ -1379,7 +1379,7 @@ func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.
 		for _, expected := range []string{
 			i18n.T(language, "menu.action.removeUser"),
 			"chosen-user", "8443",
-			i18n.T(language, "menu.confirm.removeUser"),
+			i18n.T(language, "menu.confirm.removeUser.compactRisk"),
 			i18n.T(language, "menu.confirm.defaultNo"),
 			i18n.T(language, "menu.confirm.yes"),
 		} {
@@ -2017,6 +2017,10 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
+	nodeSummary := fmt.Sprintf(i18n.T("en", "menu.users.nodeSummary"), "Reality · 443", 2)
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), nodeSummary) {
+		t.Fatalf("multi-user page omitted real node context %q: %q", nodeSummary, out.String())
+	}
 	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selectFirst")) {
 		t.Fatalf("multi-user page did not prompt for an object selection: %q", out.String())
 	}
@@ -2065,7 +2069,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
 	}
-	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser")) {
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser.compactRisk")) {
 		t.Fatalf("second user did not reach normal removal preview: %q", out.String())
 	}
 }

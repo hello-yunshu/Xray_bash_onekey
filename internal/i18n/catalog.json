@@ -1304,6 +1304,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "9a057a1b134c68c1b6b106c78c15b33d25dbe3a7ae140d3bb3b4cc25f6ac294d"
     },
+    "menu.confirm.removeUser.compactRisk": {
+      "source": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+      "context": "Go CLI menu: compact removal confirmation full risk summary",
+      "translations": {
+        "en": "Other users and shared short IDs stay unchanged. Existing sessions may be interrupted; applying removal writes config and restarts Xray, and new connections for this user fail.",
+        "zh": "其他用户和共享 short ID 保持不变；既有会话可能中断。确认移除会写入配置并重启 Xray，该用户的新连接将失效。",
+        "fr": "Les autres utilisateurs et les short IDs partagés restent inchangés. Les sessions existantes peuvent être interrompues ; la suppression écrit la configuration et redémarre Xray, et les nouvelles connexions de cet utilisateur échoueront.",
+        "fa": "سایر کاربران و short IDهای مشترک بدون تغییر می‌مانند. نشست‌های موجود ممکن است قطع شوند؛ اعمال حذف پیکربندی را می‌نویسد و Xray را دوباره راه‌اندازی می‌کند و اتصال‌های جدید این کاربر ناموفق خواهند شد.",
+        "ru": "Другие пользователи и общие short ID остаются без изменений. Существующие сеансы могут прерваться; применение удаления записывает конфигурацию и перезапускает Xray, а новые подключения этого пользователя будут отклонены.",
+        "ko": "다른 사용자와 공유 short ID는 유지됩니다. 기존 세션이 중단될 수 있으며, 삭제를 적용하면 구성을 쓰고 Xray를 재시작하고 이 사용자의 새 연결은 실패합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "64f94276afed7380d11ffe83b7aa1e9c8f571d29626a8fd4f71a687481dc93d3"
+    },
     "menu.confirm.removeUser.impact": {
       "source": "Other users and shared short IDs stay unchanged; effects on existing connection sessions depend on how removal is applied.",
       "context": "User removal confirmation: other users, shared short IDs, and existing sessions",
@@ -3529,6 +3543,20 @@
       },
       "reviewStatus": "reviewed",
       "sourceHash": "c8effa037b4a15f8b0301a8ae9b8e49243f7456ffc80d98aca96f606fac9fb4e"
+    },
+    "menu.users.nodeSummary": {
+      "source": "Node: %s · Users: %d",
+      "context": "Go CLI menu: selected user-task node and user count",
+      "translations": {
+        "en": "Node: %s · Users: %d",
+        "zh": "节点：%s · 用户：%d",
+        "fr": "Nœud : %s · Utilisateurs : %d",
+        "fa": "گره: %s · کاربران: %d",
+        "ru": "Узел: %s · Пользователи: %d",
+        "ko": "노드: %s · 사용자: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6eff2f0c37e876c576ce20b6e7577298574c3b43f193a402ebd1f9f3966d2412"
     },
     "menu.users.primary": {
       "source": "Primary",
