@@ -1,29 +1,46 @@
 {
   "schemaVersion": 2,
-  "currentRound": 30,
+  "currentRound": 31,
   "date": "2026-12-11",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+  "productHead": "aa943a22380a490268a8196af84ba4e6159a20cc",
   "evidenceCommit": "e37a0a588",
-  "candidateSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
-  "recoverSha256": "caeacadee29ecbc8deebe3199784f92bf2057cd2f08a4114a81d41d173472bee",
-  "currentEvidence": "evidence/round30-20261211/evidence-index.json",
+  "candidateSha256": "a68810897aa3124ee1ad01bcfdacb70d02cb4f936a26a019baf420e3c4ae9057",
+  "recoverSha256": "cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950",
+  "currentEvidence": "evidence/round31-20261211/evidence-index.json",
   "currentChecksums": "evidence/round30-20261211/SHA256SUMS",
-  "currentReport": "report-round30-20261211.md",
+  "currentReport": "report-round31-20261211.md",
   "ciForProductHead": "ALL_SEVEN_WORKFLOWS_SUCCESS",
   "overall": "GOAL_NO_GO_OPEN",
   "openRequirements": [
     "D2-07 scheduled Xray/Nginx component-update handoff",
     "D2-13 trusted forward component update and Bash/Go comparison",
-    "sentence-level localization for 149 UsageErrors and historical typed reports",
+    "sentence-level localization for remaining UsageErrors, remaining/dynamic doctor messages, and other historical typed reports",
     "real online Actions translation",
     "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
     "owner final visual acceptance and unconditional 18-screen signoff",
-    "full final-SHA recapture of retained Round28 screens"
+    "full final-SHA recapture of retained Round28 screens",
+    "full final-SHA recapture and independent signoff of all 18 screens"
   ],
   "history": [
-    {"round":29,"evidence":"evidence/round29-20261210/candidate.json"},
-    {"round":28,"evidence":"evidence/round28-20261210/evidence-index.json"},
-    {"round":2,"note":"The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."}
-  ]
+    {
+      "round": 30,
+      "evidence": "evidence/round30-20261211/evidence-index.json"
+    },
+    {
+      "round": 29,
+      "evidence": "evidence/round29-20261210/candidate.json"
+    },
+    {
+      "round": 28,
+      "evidence": "evidence/round28-20261210/evidence-index.json"
+    },
+    {
+      "round": 2,
+      "note": "The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."
+    }
+  ],
+  "doctorPresentationHead": "aa943a22380a490268a8196af84ba4e6159a20cc",
+  "screenCandidateSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+  "ciEvidence": "evidence/round31-20261211/ci-runs.json"
 }

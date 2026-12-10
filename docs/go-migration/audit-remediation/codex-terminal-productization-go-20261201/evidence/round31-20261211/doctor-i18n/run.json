@@ -1,0 +1,58 @@
+{
+  "scope": "doctor human-report presentation localization slice",
+  "toolchain": "golang:1.27.4 linux/amd64",
+  "build": {
+    "rc": 0,
+    "sha256sums": "SHA256SUMS"
+  },
+  "checks": {
+    "go_test_all": {
+      "rc": 0,
+      "log": "go-test-all.log"
+    },
+    "go_vet_all": {
+      "rc": 0,
+      "log": "go-vet-all.log"
+    },
+    "go_test_race_cli_change_legacybridge_i18n": {
+      "rc": 0,
+      "log": "go-test-race.log"
+    },
+    "i18n_catalog": {
+      "rc": 0,
+      "log": "i18n-catalog.log"
+    },
+    "i18n_python_56": {
+      "rc": 0,
+      "log": "i18n-python.log"
+    },
+    "go_user_message_scan": {
+      "rc": 0,
+      "log": "user-message-scan.log"
+    },
+    "ansi_color_output": {
+      "rc": 0,
+      "result": "91 passed, 0 failed",
+      "log": "color-output.log"
+    }
+  },
+  "real_binary_doctor": {
+    "languages": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
+    "expected_and_observed_rc_per_language": 1,
+    "note": "Empty disposable root; missing managed layout causes fail. RC lines are preserved in doctor-human-sixlang.log.",
+    "json_lang": "zh",
+    "json_rc": 1,
+    "json_checks": 12,
+    "json_limitations": 5,
+    "json_message": "managed layout is missing",
+    "log": "doctor-zh.json"
+  },
+  "privacy": "Temporary roots, worktree and source paths replaced with placeholders; no production host or VPS used."
+}

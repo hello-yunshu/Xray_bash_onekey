@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-11，Round31）
 
-当前增量入口为 [Round31 高级诊断消息与屏幕直证](report-round31-20261211.md)。产品提交 `83dbb422d` 本地化 doctor 参数错误、4 条稳定 UsageError 和 bridge 错误摘要边界，catalog 862 条；全仓 test/vet/race、56 项 i18n 与 126 源扫描通过。新增真实 Reality 节点 home/users/add-user/primary-protected/port-preview/maintenance/language/result-cancel 直证。**只有 4 条 UsageError 精确逐语化，其余仍为摘要+原文；整体 Goal 继续 NO_GO / OPEN。**
+当前增量入口为 [Round31 高级诊断消息与屏幕直证](report-round31-20261211.md)。产品提交 `83dbb422d`、`aa943a223` 本地化 doctor 参数错误、4 条稳定 UsageError、bridge 错误摘要边界，以及 doctor 人类报告的 21 个高频检查消息、4 类建议和 5 条限制；catalog **894** 条。全仓 test/vet/race、56 项 i18n、126 源扫描、91 项颜色测试通过，新二进制完成六语真实 doctor 运行并验证中文 `--json` 仍为英文；`aa943a223` 七项 workflow 全部 success。新增真实 Reality 节点 8 屏，但这些截图仍属屏幕候选 `74404987…`，不是 doctor 新 SHA `a6881089…`。**只有 4 条 UsageError 精确逐语化，doctor 也只是部分覆盖；其余仍为原文或摘要+原文，整体 Goal 继续 NO_GO / OPEN。**
 
 ---
 

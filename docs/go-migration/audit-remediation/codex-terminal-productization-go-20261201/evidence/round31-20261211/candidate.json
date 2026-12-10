@@ -7,9 +7,25 @@
     "Add exact six-language mappings for four stable UsageError messages; core text, JSON and exit codes unchanged.",
     "Route bridgeFail through the same localized summary + preserved diagnostic boundary.",
     "Teach user-message scanner to validate localized-usage catalogKey entries.",
-    "Capture additional current-candidate screens on a real one-shot Reality node."
+    "Capture additional current-candidate screens on a real one-shot Reality node.",
+    "Localize 21 high-frequency stable doctor check messages, four default suggestions and five fixed limitations at the human CLI boundary."
   ],
-  "catalogMessages": 862,
+  "doctorPresentationCommit": "aa943a22380a490268a8196af84ba4e6159a20cc",
+  "doctorValidationCandidate": {
+    "idleleoSha256": "a68810897aa3124ee1ad01bcfdacb70d02cb4f936a26a019baf420e3c4ae9057",
+    "idleleoRecoverSha256": "cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950",
+    "build": "golang:1.27.4 linux/amd64; CGO_ENABLED=0 GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false",
+    "evidence": "doctor-i18n/run.json",
+    "scope": "Go/i18n gates and real doctor CLI runs only; not the SHA of the eight menu screenshots"
+  },
+  "doctorCoverage": {
+    "stableCheckMessages": 21,
+    "defaultSuggestionFamilies": 4,
+    "fixedLimitations": 5,
+    "unmapped": "Other doctor messages, dynamic probe/connectivity text and Detail remain original English.",
+    "json": "English Message/Suggestion/Limitations, schema and exit codes unchanged; summary and evidence-level remain stable machine fields."
+  },
+  "catalogMessages": 894,
   "newExactLocalizedUsageErrors": [
     "port must be between 1 and 65535",
     "inbound index out of range",
