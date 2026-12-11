@@ -139,14 +139,15 @@ func TestDoctorHumanReportLocalizesPresentationAndPreservesEvidence(t *testing.T
 			text := out.String()
 			for _, want := range []string{
 				i18n.T(lang, "cli.doctor.check.layoutMissing"),
+				i18n.T(lang, "cli.doctor.check.clientprobe.requestFailed"),
 				"etc/idleleo/conf",
+				"marker mismatch",
 				i18n.T(lang, "cli.doctor.check.diskEnough"),
 				"4096 MiB",
 				i18n.T(lang, "cli.doctor.suggestion.repairDryRun"),
 				"idleleo repair --dry-run",
 				i18n.T(lang, "cli.doctor.limitation.realityProbe"),
 				"--client-probe",
-				"a real client could not complete the request",
 				"future dynamic limitation",
 				"summary: pass=1 warn=0 fail=1 unknown=0 skipped=0",
 				"evidence-level: FILE_AND_SERVICE",

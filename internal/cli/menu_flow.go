@@ -190,6 +190,49 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 	}
 }
 
+// menuReadDefaultValuePage is the titled counterpart of readDefault. Empty
+// input selects defaultValue; "0", EOF and interrupt cancel. validate returns
+// a localized error and retries locally without leaving the page.
+func menuReadDefaultValuePage(
+	ctx context.Context,
+	scanner *bufio.Scanner,
+	opts Options,
+	cfg config,
+	titleKey, breadcrumb, promptKey, defaultValue string,
+	validate func(string) string,
+) (string, bool) {
+	value, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		summary := []menuRow{{
+			Text: i18n.T(c.lang, "menu.input.defaultValue", defaultValue),
+			Tone: menuToneMuted, Card: true,
+		}}
+		return menuInputPage{
+			Title:      i18n.T(c.lang, titleKey),
+			Breadcrumb: breadcrumb,
+			Summary:    summary,
+			Prompt:     i18n.T(c.lang, promptKey),
+			AllowEmpty: true,
+			Validate: func(raw string) string {
+				if raw == "" {
+					raw = defaultValue
+				}
+				if validate == nil {
+					return ""
+				}
+				return validate(raw)
+			},
+		}
+	})
+	if !ok {
+		return "", false
+	}
+	value = strings.TrimSpace(value)
+	if value == "" {
+		value = defaultValue
+	}
+	return value, true
+}
+
 func menuRenderInputCancelled(opts Options, cfg config, input menuInputPage) {
 	cfg = menuSessionConfig(cfg)
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)

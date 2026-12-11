@@ -4,10 +4,13 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -264,6 +267,54 @@ func TestMenuDoctorBackupActionCancelWritesNothing(t *testing.T) {
 	}
 }
 
+func TestMenuBackupCancelKeepsTaskTitleAndWaitsForReturn(t *testing.T) {
+	root := t.TempDir()
+	backupDir := filepath.Join(root, "etc/idleleo/backup")
+	if err := os.MkdirAll(backupDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	input, writer := io.Pipe()
+	scanner := bufio.NewScanner(input)
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	done := make(chan struct{})
+	go func() {
+		menuBackupCreate(t.Context(), scanner, opts, config{root: root, lang: "zh"})
+		close(done)
+	}()
+	if _, err := fmt.Fprintln(writer, "0"); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-done:
+		t.Fatal("backup cancel returned without waiting for the explicit cancellation page return")
+	case <-time.After(100 * time.Millisecond):
+	}
+	if _, err := fmt.Fprintln(writer, "0"); err != nil {
+		t.Fatal(err)
+	}
+	_ = writer.Close()
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("backup cancellation page did not return after 0")
+	}
+	entries, err := os.ReadDir(backupDir)
+	if err != nil || len(entries) != 0 {
+		t.Fatalf("cancel wrote backup files: entries=%v err=%v", entries, err)
+	}
+	text := menuComparableText(out.String())
+	for _, want := range []string{
+		i18n.T("zh", "menu.action.backupCreate"),
+		i18n.T("zh", "menu.confirm.backup"),
+		i18n.T("zh", "menu.cancelled"),
+	} {
+		if !strings.Contains(text, menuComparableText(want)) {
+			t.Fatalf("backup cancel frame missing %q:\n%s", want, out.String())
+		}
+	}
+}
+
 func TestMenuDoctorBackFromAllChecksReusesReportAndRecheckRefreshes(t *testing.T) {
 	original := menuDoctorLoadReport
 	t.Cleanup(func() { menuDoctorLoadReport = original })
@@ -303,6 +354,33 @@ func TestMenuHomeDOpensStructuredDoctorPage(t *testing.T) {
 	}
 	if strings.Contains(text, "summary: pass=") {
 		t.Fatalf("home D still printed the raw CLI report:\n%s", out.String())
+	}
+}
+
+func TestMenuDoctorExpandedMessageCoverageAndServiceFormat(t *testing.T) {
+	for _, identity := range []doctorMessageIdentity{
+		{id: "geodata", message: "geo assets are missing"},
+		{id: "lock", message: "an update lock is currently held"},
+		{id: "services", message: "unit state is unavailable"},
+		{id: "permissions", message: "private key is world-accessible"},
+	} {
+		if _, ok := doctorCheckMessageKeys[identity]; !ok {
+			t.Fatalf("missing stable message mapping: %+v", identity)
+		}
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			if got := localizedDoctorCheckMessage(lang, identity.id, identity.message); got == identity.message && lang != "en" {
+				t.Errorf("%s dynamic message remained English: %+v", lang, identity)
+			}
+		}
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		got := localizedDoctorCheckMessage(lang, "services", "xray unit is not active")
+		if got == "xray unit is not active" && lang != "en" {
+			t.Errorf("%s inactive-unit message was not formatted/localized: %q", lang, got)
+		}
+		if strings.Contains(got, "%!") || !strings.Contains(got, "xray") {
+			t.Errorf("%s inactive-unit format lost unit or fmt contract: %q", lang, got)
+		}
 	}
 }
 

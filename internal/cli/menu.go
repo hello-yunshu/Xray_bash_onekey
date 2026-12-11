@@ -1330,8 +1330,22 @@ func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd stri
 // menuBackupCreate keeps the CLI backup implementation as the single business
 // core while presenting its typed JSON report as a product result page.
 func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
-	if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.backup") {
-		menuRenderCancelled(opts, cfg)
+	confirmed := menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
+		Title: i18n.T(cfg.lang, "menu.action.backupCreate"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.confirm.backup"), Tone: menuToneNormal, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
+	if !confirmed {
+		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuPage{Title: i18n.T(c.lang, "menu.action.backupCreate")}
+		}, "menu.back")
 		return
 	}
 	if ctx.Err() != nil {

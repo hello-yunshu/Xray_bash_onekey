@@ -13511,6 +13511,748 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "417c67a68489a09519ab9df6cbb3aff9440eaa1f0a99c72f18c0200d94ac87d3"
+    },
+    "menu.input.defaultValue": {
+      "source": "Default: %s",
+      "context": "Go CLI input page: current default applied when the operator submits an empty line; %s is the value",
+      "translations": {
+        "en": "Default: %s",
+        "zh": "默认值：%s",
+        "fr": "Valeur par défaut : %s",
+        "fa": "مقدار پیش‌فرض: %s",
+        "ru": "По умолчанию: %s",
+        "ko": "기본값: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b798ef2f69122d939e9a47d2c21f15eae8b807433a2f6a0d65fab3c41195b1ec"
+    },
+    "menu.install.port.breadcrumb": {
+      "source": "Node type",
+      "context": "Go CLI install port input breadcrumb: step after choosing Reality or TLS node type",
+      "translations": {
+        "en": "Node type",
+        "zh": "节点类型",
+        "fr": "Type de nœud",
+        "fa": "نوع گره",
+        "ru": "Тип узла",
+        "ko": "노드 유형"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fd80c1034bc859d8788d9294fdc86885585854545c6e1c8730d047cecf35400b"
+    },
+    "cli.doctor.check.rootUnresolved": {
+      "source": "root cannot be resolved",
+      "context": "Go CLI doctor human message; check root; original stable English retained in JSON",
+      "translations": {
+        "en": "root cannot be resolved",
+        "zh": "无法분석受管根目录",
+        "fr": "Impossible de résoudre la racine gérée",
+        "fa": "ریشه مدیریت‌شده قابل تشخیص نیست",
+        "ru": "Не удалось определить управляемый корень",
+        "ko": "관리 루트를 확인할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "626c5734ff1065b5dd3a0928fd8cc8e56ab934b9b9915bfd41e754f719508a29"
+    },
+    "cli.doctor.check.runtimePortRange": {
+      "source": "inbound port is out of range",
+      "context": "Go CLI doctor human message; check runtime-config; original stable English retained in JSON",
+      "translations": {
+        "en": "inbound port is out of range",
+        "zh": "入站端口超出范围",
+        "fr": "Le port entrant est hors plage",
+        "fa": "درگاه ورودی خارج از محدوده است",
+        "ru": "Порт входящего соединения вне диапазона",
+        "ko": "인바운드 포트가 범위를 벗어났습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4118fa5a9282eb166edb98e32879f7e24a567c96a3ee4ee0e708a5bb8a615c2d"
+    },
+    "cli.doctor.check.runtimePortShared": {
+      "source": "two inbounds share a port",
+      "context": "Go CLI doctor human message; check runtime-config; original stable English retained in JSON",
+      "translations": {
+        "en": "two inbounds share a port",
+        "zh": "两个入站共用同一端口",
+        "fr": "Deux entrées utilisent le même port",
+        "fa": "دو ورودی از یک درگاه استفاده می‌کنند",
+        "ru": "Два входящих соединения используют один порт",
+        "ko": "두 인바운드가 같은 포트를 사용합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a1df3941f12acb9a59f45a3e53390674ccf07a83b782c2ccebee1b9c1fca4e15"
+    },
+    "cli.doctor.check.runtimeHashDrift": {
+      "source": "runtime config differs from the last recorded hash",
+      "context": "Go CLI doctor human message; check runtime-config; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config differs from the last recorded hash",
+        "zh": "运行配置与最近记录的哈希不一致",
+        "fr": "La configuration d’exécution diffère du dernier hachage enregistré",
+        "fa": "پیکربندی زمان اجرا با آخرین هش ثبت‌شده تفاوت دارد",
+        "ru": "Рабочая конфигурация отличается от последнего записанного хеша",
+        "ko": "런타임 구성이 마지막으로 기록된 해시와 다릅니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c70673893e4c8643050ccc5e62d2e71ff3735f9f9345003cfe1b4e56fb7c0b84"
+    },
+    "cli.doctor.check.runtimeParsesNoValidator": {
+      "source": "runtime config parses; validator not installed",
+      "context": "Go CLI doctor human message; check runtime-config; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config parses; validator not installed",
+        "zh": "运行配置可분석；未安装校验器",
+        "fr": "Configuration d’exécution analysable ; validateur absent",
+        "fa": "پیکربندی زمان اجرا قابل تجزیه است؛ اعتبارسنج نصب نیست",
+        "ru": "Рабочая конфигурация читается; валидатор не установлен",
+        "ko": "런타임 구성을분석할 수 있으나 검증기가 설치되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "10ba56ebec5ccda385f71900241eb40493b4e3d426cba1d9e7dd9663d9f7f63b"
+    },
+    "cli.doctor.check.permissionsSkippedMissing": {
+      "source": "runtime config missing, permissions not checked",
+      "context": "Go CLI doctor human message; check permissions; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config missing, permissions not checked",
+        "zh": "运行配置缺失，未检查权限",
+        "fr": "Configuration d’exécution absente ; permissions non vérifiées",
+        "fa": "پیکربندی زمان اجرا موجود نیست؛ مجوزها بررسی نشد",
+        "ru": "Рабочая конфигурация отсутствует; права не проверены",
+        "ko": "런타임 구성이 없어 권한을 검사하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "050466208df680d0f417ca664f3ab48ee3964f6aaf74e41e5520e4a7480f2165"
+    },
+    "cli.doctor.check.permissionsStatFailed": {
+      "source": "runtime config stat failed",
+      "context": "Go CLI doctor human message; check permissions; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config stat failed",
+        "zh": "无法读取运行配置状态",
+        "fr": "Impossible de lire l’état de la configuration d’exécution",
+        "fa": "وضعیت پیکربندی زمان اجرا خوانده نشد",
+        "ru": "Не удалось получить состояние рабочей конфигурации",
+        "ko": "런타임 구성 상태를 읽지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "131d83047b5b8b0bcf0617ef053df5ef6b7ec2fe2e20728319a00a959fd562e6"
+    },
+    "cli.doctor.check.permissionsWorld": {
+      "source": "runtime config is world-accessible",
+      "context": "Go CLI doctor human message; check permissions; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config is world-accessible",
+        "zh": "运行配置可被所有用户访问",
+        "fr": "La configuration d’exécution est accessible à tous",
+        "fa": "پیکربندی زمان اجرا برای همه کاربران قابل دسترسی است",
+        "ru": "Рабочая конфигурация доступна всем",
+        "ko": "런타임 구성을 모든 사용자가 읽을 수 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cd9200ac15dd927f562ef1efa4204fc1f00ce71b5de40ab9ef4022cc336ce925"
+    },
+    "cli.doctor.check.privateWorld": {
+      "source": "private key is world-accessible",
+      "context": "Go CLI doctor human message; check permissions; original stable English retained in JSON",
+      "translations": {
+        "en": "private key is world-accessible",
+        "zh": "私钥可被所有用户访问",
+        "fr": "La clé privée est accessible à tous",
+        "fa": "کلید خصوصی برای همه کاربران قابل دسترسی است",
+        "ru": "Закрытый ключ доступен всем",
+        "ko": "개인 키를 모든 사용자가 읽을 수 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9c72e7a8d384ab6568e660ea994d47b72c86929d236af10267300d27199de480"
+    },
+    "cli.doctor.check.privateGroup": {
+      "source": "private key is accessible beyond its owner",
+      "context": "Go CLI doctor human message; check permissions; original stable English retained in JSON",
+      "translations": {
+        "en": "private key is accessible beyond its owner",
+        "zh": "私钥可被所有者之外的用户访问",
+        "fr": "La clé privée est accessible au-delà de son propriétaire",
+        "fa": "کلید خصوصی فراتر از مالک آن قابل دسترسی است",
+        "ru": "Закрытый ключ доступен не только владельцу",
+        "ko": "개인 키가 소유자 외부까지 공개되어 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8185660b6da174e096c0ceede2c5fe0ec9181ca43fb1411906403488a9aca9cb"
+    },
+    "cli.doctor.check.certificateNotPEM": {
+      "source": "managed certificate is not PEM",
+      "context": "Go CLI doctor human message; check certificate; original stable English retained in JSON",
+      "translations": {
+        "en": "managed certificate is not PEM",
+        "zh": "受管证书不是 PEM 格式",
+        "fr": "Le certificat géré n’est pas au format PEM",
+        "fa": "گواهی مدیریت‌شده قالب PEM ندارد",
+        "ru": "Управляемый сертификат не в формате PEM",
+        "ko": "관리되는 인증서가 PEM 형식이 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "412d88250963dd79eb84751fafdc1deac6369ebbbd6d4a39c95b668757cf67d3"
+    },
+    "cli.doctor.check.certificateParse": {
+      "source": "managed certificate cannot be parsed",
+      "context": "Go CLI doctor human message; check certificate; original stable English retained in JSON",
+      "translations": {
+        "en": "managed certificate cannot be parsed",
+        "zh": "无法분석受管证书",
+        "fr": "Impossible d’analyser le certificat géré",
+        "fa": "گواهی مدیریت‌شده قابل تجزیه نیست",
+        "ru": "Не удалось разобрать управляемый сертификат",
+        "ko": "관리되는 인증서를분석할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7265c6de6be02aae7ca9dcccd904bba2ebec839a31308b6fbc0facc78e08241d"
+    },
+    "cli.doctor.check.certificateSAN": {
+      "source": "certificate does not cover the recorded server name(s)",
+      "context": "Go CLI doctor human message; check certificate; original stable English retained in JSON",
+      "translations": {
+        "en": "certificate does not cover the recorded server name(s)",
+        "zh": "证书不覆盖已记录的服务器名称",
+        "fr": "Le certificat ne couvre pas le ou les noms de serveur enregistrés",
+        "fa": "گواهی نام‌های سرور ثبت‌شده را پوشش نمی‌دهد",
+        "ru": "Сертификат не покрывает записанные имена серверов",
+        "ko": "인증서가 기록된 서버 이름을 포함하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e9144704388f54d6db946cef977e7baf732c127adb7cef143c343159ebc8501e"
+    },
+    "cli.doctor.check.certificateDue": {
+      "source": "managed certificate expires within 30 days",
+      "context": "Go CLI doctor human message; check certificate; original stable English retained in JSON",
+      "translations": {
+        "en": "managed certificate expires within 30 days",
+        "zh": "受管证书将在 30 天内到期",
+        "fr": "Le certificat géré expire dans moins de 30 jours",
+        "fa": "گواهی مدیریت‌شده ظرف ۳۰ روز منقضی می‌شود",
+        "ru": "Управляемый сертификат истекает в течение 30 дней",
+        "ko": "관리되는 인증서가 30일 이내에 만료됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94028b1c572727392d7b0f442af9e62781b4e3c9dd43612cae22ae3aa23de4dd"
+    },
+    "cli.doctor.check.connectivityMissing": {
+      "source": "runtime config missing, connectivity not probed",
+      "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config missing, connectivity not probed",
+        "zh": "运行配置缺失，未탐지连通性",
+        "fr": "Configuration d’exécution absente ; connectivité non testée",
+        "fa": "پیکربندی زمان اجرا موجود نیست؛ اتصال آزمایش نشد",
+        "ru": "Рабочая конфигурация отсутствует; связность не проверялась",
+        "ko": "런타임 구성이 없어 연결을탐지하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9049a9172659c1b6462d8fb3b0f41aacfb60944621545f4377734347e01df9a1"
+    },
+    "cli.doctor.check.connectivityUnreadable": {
+      "source": "runtime config unreadable, connectivity not probed",
+      "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config unreadable, connectivity not probed",
+        "zh": "运行配置不可读，未탐지连通性",
+        "fr": "Configuration d’exécution illisible ; connectivité non testée",
+        "fa": "پیکربندی زمان اجرا خوانده نشد؛ اتصال آزمایش نشد",
+        "ru": "Рабочая конфигурация не читается; связность не проверялась",
+        "ko": "런타임 구성을 읽을 수 없어 연결을탐지하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3bd686f8c854cda9dea82cba07a93aa9ca6d99db05102dddd804267edfc57537"
+    },
+    "cli.doctor.check.connectivityInvalidJSON": {
+      "source": "runtime config is not valid JSON, connectivity not probed",
+      "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config is not valid JSON, connectivity not probed",
+        "zh": "运行配置不是有效 JSON，未탐지连通性",
+        "fr": "Configuration d’exécution JSON invalide ; connectivité non testée",
+        "fa": "پیکربندی زمان اجرا JSON معتبر ندارد؛ اتصال آزمایش نشد",
+        "ru": "Рабочая конфигурация не является допустимым JSON; связность не проверялась",
+        "ko": "런타임 구성이 유효한 JSON이 아니어서 연결을탐지하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a73551d4e935e847a02dc221924d10d8515a403abdfb653739237742cf75766c"
+    },
+    "cli.doctor.check.connectivityNoInbound": {
+      "source": "no inbound to probe",
+      "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
+      "translations": {
+        "en": "no inbound to probe",
+        "zh": "没有可탐지的入站",
+        "fr": "Aucune entrée à tester",
+        "fa": "ورودی برای آزمایش وجود ندارد",
+        "ru": "Нет входящего соединения для проверки",
+        "ko": "검사할 인바운드가 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e64ea0da1ef80e683a609ca8412084b5e49f788b1a3ffd9466af271fa9fbdc24"
+    },
+    "cli.doctor.check.servicesSandbox": {
+      "source": "sandbox root: host units are not queried",
+      "context": "Go CLI doctor human message; check services; original stable English retained in JSON",
+      "translations": {
+        "en": "sandbox root: host units are not queried",
+        "zh": "沙箱根目录：不查询宿主机服务单元",
+        "fr": "Racine de bac à sable : unités hôtes non interrogées",
+        "fa": "ریشه sandbox: واحدهای میزبان پرس‌وجو نمی‌شوند",
+        "ru": "Корень песочницы: системные units хоста не запрашиваются",
+        "ko": "샌드박스 루트: 호스트 서비스 유닛을 조회하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c511352bb998f02b11f466ac5f22817785ad119b6f18bb98b59e1146c63b7d03"
+    },
+    "cli.doctor.check.servicesUnavailable": {
+      "source": "unit state is unavailable",
+      "context": "Go CLI doctor human message; check services; original stable English retained in JSON",
+      "translations": {
+        "en": "unit state is unavailable",
+        "zh": "无法获取服务单元状态",
+        "fr": "État de l’unité indisponible",
+        "fa": "وضعیت واحد سرویس در دسترس نیست",
+        "ru": "Состояние unit недоступно",
+        "ko": "서비스 유닛 상태를 확인할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e24204c4d1367215aa45841789fac1222433c43b9cc242d4b966c3c786591b5d"
+    },
+    "cli.doctor.check.backupOld": {
+      "source": "the newest backup is older than 30 days",
+      "context": "Go CLI doctor human message; check backup; original stable English retained in JSON",
+      "translations": {
+        "en": "the newest backup is older than 30 days",
+        "zh": "最新备份已超过 30 天",
+        "fr": "La sauvegarde la plus récente date de plus de 30 jours",
+        "fa": "جدیدترین پشتیبان بیش از ۳۰ روز قدیمی است",
+        "ru": "Последней резервной копии более 30 дней",
+        "ko": "최신 백업이 30일보다 오래되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "028dfb25a5606eecf6c642fda57ce1ec50f328a19f3b1570e426a14b3af93e70"
+    },
+    "cli.doctor.check.diskUnavailable": {
+      "source": "disk usage is unavailable",
+      "context": "Go CLI doctor human message; check disk; original stable English retained in JSON",
+      "translations": {
+        "en": "disk usage is unavailable",
+        "zh": "无法获取磁盘使用情况",
+        "fr": "Utilisation du disque indisponible",
+        "fa": "مصرف دیسک در دسترس نیست",
+        "ru": "Использование диска недоступно",
+        "ko": "디스크 사용량을 확인할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2de46b7b24575f129669f23969edb10884cefd766d5af6aa20419e37a7ed72f9"
+    },
+    "cli.doctor.check.disk512": {
+      "source": "less than 512 MiB free",
+      "context": "Go CLI doctor human message; check disk; original stable English retained in JSON",
+      "translations": {
+        "en": "less than 512 MiB free",
+        "zh": "可用空间不足 512 MiB",
+        "fr": "Moins de 512 Mio disponibles",
+        "fa": "کمتر از ۵۱۲ MiB فضای آزاد",
+        "ru": "Свободно менее 512 МиБ",
+        "ko": "사용 가능한 공간이 512MiB 미만입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24c6e7cf017b6d237d3fa67f1e5ef623aaee4b4e8fabfa4ac5859bf00075c74b"
+    },
+    "cli.doctor.check.disk1G": {
+      "source": "less than 1 GiB free",
+      "context": "Go CLI doctor human message; check disk; original stable English retained in JSON",
+      "translations": {
+        "en": "less than 1 GiB free",
+        "zh": "可用空间不足 1 GiB",
+        "fr": "Moins de 1 Gio disponibles",
+        "fa": "کمتر از ۱ GiB فضای آزاد",
+        "ru": "Свободно менее 1 ГиБ",
+        "ko": "사용 가능한 공간이 1GiB 미만입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b3e443a8e77e5f72f158033f8c44637596d51c1514008436e2e3a7b3402bc5ea"
+    },
+    "cli.doctor.check.lockNone": {
+      "source": "no update lock is held",
+      "context": "Go CLI doctor human message; check lock; original stable English retained in JSON",
+      "translations": {
+        "en": "no update lock is held",
+        "zh": "当前没有更新锁",
+        "fr": "Aucun verrou de mise à jour actif",
+        "fa": "قفل به‌روزرسانی فعالی وجود ندارد",
+        "ru": "Блокировка обновления не удерживается",
+        "ko": "업데이트 잠금이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "312f1b2d96d7f8fbee4b9c3efbf0c943b40cb027c772bd361c5bda681b36d7eb"
+    },
+    "cli.doctor.check.lockUnknown": {
+      "source": "cannot test the update lock",
+      "context": "Go CLI doctor human message; check lock; original stable English retained in JSON",
+      "translations": {
+        "en": "cannot test the update lock",
+        "zh": "无法检查更新锁",
+        "fr": "Impossible de vérifier le verrou de mise à jour",
+        "fa": "بررسی قفل به‌روزرسانی ممکن نیست",
+        "ru": "Не удалось проверить блокировку обновления",
+        "ko": "업데이트 잠금을 검사할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4c8d66c36d23cc95bed2de7b58fce168b11e4da277b188f5be8a5755fa513645"
+    },
+    "cli.doctor.check.lockStaleFile": {
+      "source": "a stale update lock file exists",
+      "context": "Go CLI doctor human message; check lock; original stable English retained in JSON",
+      "translations": {
+        "en": "a stale update lock file exists",
+        "zh": "存在过期的更新锁文件",
+        "fr": "Un fichier de verrouillage obsolète existe",
+        "fa": "فایل قفل به‌روزرسانی قدیمی وجود دارد",
+        "ru": "Существует устаревший файл блокировки обновления",
+        "ko": "오래된 업데이트 잠금 파일이 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "09ed370bbc7c3cf872927de087054da8e2f660347c731a64a6f1b9a316d0d65b"
+    },
+    "cli.doctor.check.lockStale": {
+      "source": "a stale update lock exists",
+      "context": "Go CLI doctor human message; check lock; original stable English retained in JSON",
+      "translations": {
+        "en": "a stale update lock exists",
+        "zh": "存在过期的更新锁",
+        "fr": "Un verrou de mise à jour obsolète existe",
+        "fa": "قفل به‌روزرسانی قدیمی وجود دارد",
+        "ru": "Существует устаревшая блокировка обновления",
+        "ko": "오래된 업데이트 잠금이 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "764d90381e230c2c2e6abe5db0cf850d43139357009a3434ef2d41c818732315"
+    },
+    "cli.doctor.check.lockHeld": {
+      "source": "an update lock is currently held",
+      "context": "Go CLI doctor human message; check lock; original stable English retained in JSON",
+      "translations": {
+        "en": "an update lock is currently held",
+        "zh": "更新锁当前被占用",
+        "fr": "Le verrou de mise à jour est actuellement actif",
+        "fa": "قفل به‌روزرسانی در حال حاضر فعال است",
+        "ru": "Блокировка обновления сейчас удерживается",
+        "ko": "현재 업데이트 잠금이 사용 중입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "07936afd139fa11c5d3b4370e000c2eb5b9f9f23474efdaa2c3e9a3ae12d8ae4"
+    },
+    "cli.doctor.check.geodataMissing": {
+      "source": "geo assets are missing",
+      "context": "Go CLI doctor human message; check geodata; original stable English retained in JSON",
+      "translations": {
+        "en": "geo assets are missing",
+        "zh": "Geo 数据文件缺失",
+        "fr": "Fichiers Geo manquants",
+        "fa": "دارایی‌های Geo موجود نیستند",
+        "ru": "Геоданные отсутствуют",
+        "ko": "Geo 데이터 파일이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a163fdaab2f2a3b9db88bd9d0dad1d63a136a4727f96c21578caacfb90d7f8d"
+    },
+    "cli.doctor.check.serviceUnitInactive": {
+      "source": "%s unit is not active",
+      "context": "Go CLI doctor human message: %s is the managed xray or nginx service unit name; original stable English is \"<unit> unit is not active\"",
+      "translations": {
+        "en": "%s unit is not active",
+        "zh": "%s 服务单元未运行",
+        "fr": "L’unité %s n’est pas active",
+        "fa": "واحد سرویس %s فعال نیست",
+        "ru": "unit %s не активен",
+        "ko": "%s 서비스 유닛이 활성 상태가 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "710603930f2e998b65fe6346f63715a67eeadb9418c26fb299251fd0d358bc24"
+    },
+    "cli.doctor.check.serviceaccess.serviceAccountMissing": {
+      "source": "service account xray is not present",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "service account xray is not present",
+        "zh": "xray 服务账户不存在",
+        "fr": " Le compte de service xray est absent",
+        "fa": "حساب سرویس xray وجود ندارد",
+        "ru": "Учетная запись службы xray отсутствует",
+        "ko": "xray 서비스 계정이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "de4400024dbbb4f16661ec3889ab4c6182e511062aa02128daaa994ba9041184"
+    },
+    "cli.doctor.check.serviceaccess.suUnavailable": {
+      "source": "su is unavailable, readability not proven",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "su is unavailable, readability not proven",
+        "zh": "su 不可用，无法证明可读性",
+        "fr": "su indisponible ; lisibilité non prouvée",
+        "fa": "su در دسترس نیست؛ خوانایی اثبات نشد",
+        "ru": "su недоступен; читаемость не подтверждена",
+        "ko": "su를 사용할 수 없어 읽기 권한을 확인하지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71608ace4dba6e3caa8ddff5d751c114636cf7f9b4ba75a10ef0e8c36569d111"
+    },
+    "cli.doctor.check.serviceaccess.runtimeMissing": {
+      "source": "no runtime config to read",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "no runtime config to read",
+        "zh": "没有可读取的运行配置",
+        "fr": "Aucune configuration d’exécution à lire",
+        "fa": "پیکربندی زمان اجرا برای خواندن وجود ندارد",
+        "ru": "Нет рабочей конфигурации для чтения",
+        "ko": "읽을 런타임 구성이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "37df3a2eaeecfc12fbf56f8f6cc944d2d7d8aac348fd5556cdb2e158cd54543c"
+    },
+    "cli.doctor.check.serviceaccess.readabilityUnknown": {
+      "source": "could not test readability as the service account",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "could not test readability as the service account",
+        "zh": "无法以服务账户测试可读性",
+        "fr": "Impossible de tester la lisibilité avec le compte de service",
+        "fa": "آزمون خوانایی با حساب سرویس ممکن نشد",
+        "ru": "Не удалось проверить читаемость от имени службы",
+        "ko": "서비스 계정으로 읽기 권한을 테스트하지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ef8f164706469a871f06f25e2e75a80a50f6ac920b6a2e55954f1ee94424d4b1"
+    },
+    "cli.doctor.check.serviceaccess.cannotRead": {
+      "source": "service account cannot read the runtime config",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "service account cannot read the runtime config",
+        "zh": "服务账户无法读取运行配置",
+        "fr": "Le compte de service ne peut pas lire la configuration d’exécution",
+        "fa": "حساب سرویس نمی‌تواند پیکربندی زمان اجرا را بخواند",
+        "ru": "Служба не может читать рабочую конфигурацию",
+        "ko": "서비스 계정이 런타임 구성을 읽을 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30c3c50db14004e1497cffe4ad9e990d0159619c10c2c2691b1ad6f6824b0dcc"
+    },
+    "cli.doctor.check.serviceaccess.canRead": {
+      "source": "service account can read the committed config",
+      "context": "Go CLI doctor service-access human message; original stable English retained in JSON",
+      "translations": {
+        "en": "service account can read the committed config",
+        "zh": "服务账户可读取已提交配置",
+        "fr": "Le compte de service peut lire la configuration validée",
+        "fa": "حساب سرویس می‌تواند پیکربندی ثبت‌شده را بخواند",
+        "ru": "Служба может читать зафиксированную конфигурацию",
+        "ko": "서비스 계정이 커밋된 구성을 읽을 수 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5432aa6d563071b6d3d6bc8d736e39d7938d1d93bdb49fd34f23463a7f0ee618"
+    },
+    "cli.doctor.check.clientprobe.noURL": {
+      "source": "no probe URL supplied; the real-client layer was not exercised",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "no probe URL supplied; the real-client layer was not exercised",
+        "zh": "未提供探测 URL，未执行真实客户端层",
+        "fr": "Aucune URL de test ; couche client réelle non exercée",
+        "fa": "نشانی آزمون ارائه نشده؛ لایه کلاینت واقعی اجرا نشد",
+        "ru": "URL проверки не задан; реальный клиент не запускался",
+        "ko": "프로브 URL이 없어 실제 클라이언트 검사를 실행하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f1362649eaf1229698b9c21740eff8b6b283e4064d406ddf8c3aeb83646ba1f3"
+    },
+    "cli.doctor.check.clientprobe.runtimeMissing": {
+      "source": "runtime config missing, client probe not run",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config missing, client probe not run",
+        "zh": "运行配置缺失，未执行客户端探测",
+        "fr": "Configuration d’exécution absente ; test client non exécuté",
+        "fa": "پیکربندی زمان اجرا موجود نیست؛ آزمون کلاینت اجرا نشد",
+        "ru": "Рабочая конфигурация отсутствует; клиентская проверка не запускалась",
+        "ko": "런타임 구성이 없어 클라이언트 프로브를 실행하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "196609d7019a1bda622f5b929e6c62721a58976b39d2908ad0e748de9d625171"
+    },
+    "cli.doctor.check.clientprobe.runtimeUnreadable": {
+      "source": "runtime config unreadable, client probe not run",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "runtime config unreadable, client probe not run",
+        "zh": "运行配置不可读，未执行客户端探测",
+        "fr": "Configuration d’exécution illisible ; test client non exécuté",
+        "fa": "پیکربندی زمان اجرا خوانده نشد؛ آزمون کلاینت اجرا نشد",
+        "ru": "Рабочая конфигурация не читается; клиентская проверка не запускалась",
+        "ko": "런타임 구성을 읽을 수 없어 클라이언트 프로브를 실행하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5bf5c5cbc934f17e8b622061cf3931d2c78e3bb8f7e2213e3b6beb0aec3f1806"
+    },
+    "cli.doctor.check.clientprobe.buildClient": {
+      "source": "cannot build a client from the runtime config",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "cannot build a client from the runtime config",
+        "zh": "无法根据运行配置构建客户端",
+        "fr": "Impossible de créer le client depuis la configuration d’exécution",
+        "fa": "ساخت کلاینت از پیکربندی زمان اجرا ممکن نیست",
+        "ru": "Не удалось создать клиент из рабочей конфигурации",
+        "ko": "런타임 구성에서 클라이언트를 만들 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c9d33fa31aaf85f7fd253359c9fdc59d4e7c074d6724ae998400f39fb139bed0"
+    },
+    "cli.doctor.check.clientprobe.noUserInbound": {
+      "source": "no user-bearing vless inbound to probe",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "no user-bearing vless inbound to probe",
+        "zh": "没有含用户的 VLESS 入站可供探测",
+        "fr": "Aucune entrée VLESS avec utilisateur à tester",
+        "fa": "ورودی VLESS دارای کاربر برای آزمون وجود ندارد",
+        "ru": "Нет VLESS-входа с пользователями для проверки",
+        "ko": "프로브할 사용자가 있는 VLESS 인바운드가 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "28226bc059b4d4384143512e55869e6d5292b1a303621d9f82e7b709655998df"
+    },
+    "cli.doctor.check.clientprobe.binaryMissing": {
+      "source": "xray binary is not installed, client probe not run",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "xray binary is not installed, client probe not run",
+        "zh": "未安装 Xray 程序，未执行客户端探测",
+        "fr": "Binaire xray absent ; test client non exécuté",
+        "fa": "باینری xray نصب نیست؛ آزمون کلاینت اجرا نشد",
+        "ru": "Бинарный файл xray не установлен; проверка не запускалась",
+        "ko": "Xray 바이너리가 없어 클라이언트 프로브를 실행하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "70075d4cc20911844c1b1c3fecbcc43014f7aa0003ca538ab500fc606d0c88f5"
+    },
+    "cli.doctor.check.clientprobe.requestFailed": {
+      "source": "a real client could not complete the request",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "a real client could not complete the request",
+        "zh": "真实客户端未能完成请求",
+        "fr": "Un client réel n’a pas pu terminer la requête",
+        "fa": "کلاینت واقعی نتوانست درخواست را کامل کند",
+        "ru": "Реальный клиент не смог выполнить запрос",
+        "ko": "실제 클라이언트가 요청을 완료하지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e57fead02db0f6ea8d9fe6e6295d2371e536d6d9fdb05a23bd03ad217dc3beb5"
+    },
+    "cli.doctor.check.relayconfig.fragmentMissing": {
+      "source": "managed relay fragment is missing",
+      "context": "Go CLI doctor relay-config human message; original stable English retained in JSON",
+      "translations": {
+        "en": "managed relay fragment is missing",
+        "zh": "缺少受管中转配置片段",
+        "fr": "Fragment de relais géré absent",
+        "fa": "قطعه پیکربندی مدیریت‌شده relay موجود نیست",
+        "ru": "Управляемый фрагмент реле отсутствует",
+        "ko": "관리되는 릴레이 구성 조각이 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ee4b4b7be5b1b1db5e5b46143f06203b6359f78a73fd4b0b994dcdf1e3331bd4"
+    },
+    "cli.doctor.check.relayconfig.fragmentInvalid": {
+      "source": "managed relay fragment is not understood",
+      "context": "Go CLI doctor relay-config human message; original stable English retained in JSON",
+      "translations": {
+        "en": "managed relay fragment is not understood",
+        "zh": "无法理解受管中转配置片段",
+        "fr": "Fragment de relais géré non reconnu",
+        "fa": "قطعه پیکربندی relay قابل فهم نیست",
+        "ru": "Не удалось разобрать управляемый фрагмент реле",
+        "ko": "관리되는 릴레이 구성 조각을 해석할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "03c48e9271d1226e30d773be34677c44aa93a4ce5bf9260521a396f550089d40"
+    },
+    "cli.doctor.check.relayprobe.noURL": {
+      "source": "no probe URL supplied; the relay was not exercised",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "no probe URL supplied; the relay was not exercised",
+        "zh": "未提供探测 URL，未测试中转",
+        "fr": "Aucune URL de test ; relais non exercé",
+        "fa": "نشانی آزمون ارائه نشده؛ relay آزمایش نشد",
+        "ru": "URL проверки не задан; реле не проверялось",
+        "ko": "프로브 URL이 없어 릴레이를 검사하지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f673bdacf59a2a65e5909b4bac4ef4b6c0b948790ac69bd7c8526b3ddf0c121a"
+    },
+    "cli.doctor.check.relayprobe.fragmentUnreadable": {
+      "source": "managed relay fragment is not readable",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "managed relay fragment is not readable",
+        "zh": "受管中转配置片段不可读",
+        "fr": "Fragment de relais géré illisible",
+        "fa": "قطعه پیکربندی relay خوانده نمی‌شود",
+        "ru": "Управляемый фрагмент реле не читается",
+        "ko": "관리되는 릴레이 구성 조각을 읽을 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c0d2a4e7021c3a95004582572ecbf3b833b259fb9d3b4587ccded8cb46be3b33"
+    },
+    "cli.doctor.check.relayprobe.listenerMissing": {
+      "source": "cannot locate the relay listener",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "cannot locate the relay listener",
+        "zh": "无法找到中转监听器",
+        "fr": "Impossible de localiser l’écouteur du relais",
+        "fa": "شنونده relay پیدا نشد",
+        "ru": "Не удалось найти слушатель реле",
+        "ko": "릴레이 리스너를 찾을 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "59dc761d812d385490fe032a0a900ea7fb7b3d3c208e7f71eebddee970360178"
+    },
+    "cli.doctor.check.relayprobe.listenerInvalid": {
+      "source": "relay listener is not host:port",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "relay listener is not host:port",
+        "zh": "中转监听地址不是 host:port 格式",
+        "fr": "L’écouteur de relais n’est pas au format hôte:port",
+        "fa": "نشانی شنونده relay به شکل host:port نیست",
+        "ru": "Адрес слушателя реле не имеет вида host:port",
+        "ko": "릴레이 리스너가 host:port 형식이 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "203167704147ebfe2d060708aae725fb5f77f28f6955ac03b1421c9419b94b5b"
+    },
+    "cli.doctor.check.relayprobe.requestFailed": {
+      "source": "a real request through the relay failed",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "a real request through the relay failed",
+        "zh": "通过中转的真实请求失败",
+        "fr": "Une requête réelle via le relais a échoué",
+        "fa": "درخواست واقعی از طریق relay ناموفق بود",
+        "ru": "Реальный запрос через реле завершился ошибкой",
+        "ko": "릴레이를 통한 실제 요청이 실패했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a10616d901204be5ab9e365b335837e20f00d07e3f028bf53899c5d0873e058f"
     }
   },
   "translationAcceptance": {

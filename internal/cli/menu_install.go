@@ -363,48 +363,47 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 }
 
 func menuInstallReadPort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (int, bool) {
-	raw, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.portPrompt"), "443")
+	raw, ok := menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.port.breadcrumb"),
+		"menu.install.portPrompt", "443", func(value string) string {
+			port, err := strconv.Atoi(strings.TrimSpace(value))
+			if err != nil || port < 1 || port > 65535 {
+				return i18n.T(cfg.lang, "menu.install.invalidPort")
+			}
+			return ""
+		})
 	if !ok {
 		return 0, false
 	}
 	port, err := strconv.Atoi(strings.TrimSpace(raw))
 	if err != nil || port < 1 || port > 65535 {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidPort"))
 		return 0, false
 	}
 	return port, true
 }
 
 func menuInstallReadDomain(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
-	for {
-		domain, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.domainPrompt"), "")
-		if !ok {
-			return "", false
-		}
-		domain = strings.TrimSpace(domain)
-		if domain == "" || strings.ContainsAny(domain, " /\\") || !strings.Contains(domain, ".") {
-			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidDomain"))
-			continue
-		}
-		return domain, true
-	}
+	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.type.tls"),
+		"menu.install.domainPrompt", "", func(domain string) string {
+			if domain == "" || strings.ContainsAny(domain, " /\\") || !strings.Contains(domain, ".") {
+				return i18n.T(cfg.lang, "menu.install.invalidDomain")
+			}
+			return ""
+		})
 }
 
 // menuInstallReadServerName collects the Reality camouflage SNI. It defaults to
 // a public TLS site so a first install never guesses a value silently.
 func menuInstallReadServerName(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
-	for {
-		value, ok := readDefault(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.serverNamePrompt"), menuInstallDefaultCamouflage)
-		if !ok {
-			return "", false
-		}
-		value = strings.TrimSpace(value)
-		if value == "" || strings.ContainsAny(value, " /\\") || !strings.Contains(value, ".") {
-			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidServerName"))
-			continue
-		}
-		return value, true
-	}
+	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.type.reality"),
+		"menu.install.serverNamePrompt", menuInstallDefaultCamouflage, func(value string) string {
+			if value == "" || strings.ContainsAny(value, " /\\") || !strings.Contains(value, ".") {
+				return i18n.T(cfg.lang, "menu.install.invalidServerName")
+			}
+			return ""
+		})
 }
 
 // menuInstallRelay implements the first-run relay install. A relay needs no

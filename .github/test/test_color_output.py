@@ -258,7 +258,11 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round30-20261211/gates/color-output-final.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round31-20261211/doctor-i18n/color-output.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round32-20261211/gates/color-output.log",
-})
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/gates-color-output.log",
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round34-20261211/gates/color-output.log",
+}) | {
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log",
+}
 # Only these test trees must carry the per-file annotation; broader test
 # fixtures may legitimately contain ESC for parsing without color intent.
 ANNOTATED_PREFIXES = (".github/test/", "i18n/tests/")
@@ -296,7 +300,7 @@ def ansi_category(rel, line):
     stripped = line.strip()
     if posix in HISTORICAL_FILES or posix.startswith(HISTORICAL_PREFIXES):
         return "historical-evidence"
-    if posix in TERMINAL_EVIDENCE_FILES:
+    if posix in TERMINAL_EVIDENCE_FILES or posix == "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log":
         return "terminal-evidence"
     if posix.startswith(TERMINAL_EVIDENCE_PREFIXES):
         return "terminal-evidence"
@@ -510,6 +514,12 @@ def test_static():
           "Round31 doctor ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round32-20261211/gates/color-output.log"), r"\\033") == "test-evidence",
           "Round32 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/gates-color-output.log"), r"\\033") == "test-evidence",
+          "Round33 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round34-20261211/gates/color-output.log"), r"\\033") == "test-evidence",
+          "Round34 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log"), "\x1b[2J") == "terminal-evidence",
+          "Round33 conflict console transcript is terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",
           "the 2026-12-03 run is first-party terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261202-confirmation-simple/final-e2e/check_confirmation.py"), "\x1b") == "test-fixture",
