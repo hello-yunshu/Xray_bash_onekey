@@ -10,7 +10,10 @@
   "runtime": "Disposable idleleo-r34-visual Docker/systemd container on .223; Xray active; real /var/log/xray/access.log and error.log; no production VPS.",
   "pty": {
     "count": 6,
-    "sizes": ["80x24", "40x24"],
+    "sizes": [
+      "80x24",
+      "40x24"
+    ],
     "screens": [
       "logs-access-zh-80x24",
       "logs-access-refreshed-zh-80x24",
@@ -39,7 +42,8 @@
   },
   "ci": {
     "for8dcd71e8f": "5 visible workflows success; Test Install failed at security-regression (96 passed, 1 failed), release-gate consequently failed; see ci-runs-8dcd71e8f.json and test-install-failure.log",
-    "forde27cfc83": "Pending at evidence writing; see ci-runs.json for the latest observed state. Do not infer success from the prior SHA."
+    "forde27cfc83": "8 visible workflow records all success (8/8), including Test Install and Go production parity release qualification; see ci-runs.json. This does not constitute product visual/i18n/business acceptance.",
+    "observedAt": "2026-12-11T17:29:08Z"
   },
   "limits": [
     "Only Chinese 80x24 and English 40x24/80x24 real PTY were captured; six-language page wording is unit-tested, not all locales and widths captured.",
