@@ -1,88 +1,69 @@
 {
   "schemaVersion": 2,
-  "currentRound": 37,
+  "currentRound": 44,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "de27cfc836c4221a721006093080e04ab5fde705",
-  "productFeatureHead": "8dcd71e8fb6fe015b4a002fea5c008a9698a91e3",
-  "previousProductHead": "8c524beef",
-  "evidenceCommit": "d7aa168ed11a844567305b8260ab7a355da2e5bc",
-  "evidenceCommitNote": "Evidence is committed separately from product code; use the branch commit containing this file and [skip ci].",
-  "candidateSha256": "b77acba2ead4475b25e071249e5e5f7427a326878d94aee5dadbeadf33aee9af",
-  "currentEvidence": "evidence/round37-20261212/evidence-index.json",
+  "productHead": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "portPreflightProductCommit": "0f6c7a298d95385ce2a81f0f35234ed6d215bab6",
+  "i18nClassificationCommit": "ff58c0016888088906cf74e62442fee83c043872",
+  "round44EvidenceCommit": "40ba76e9a982ea562e9f8121a6fef76a9b093706",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "catalogMessages": 1099,
+  "currentEvidence": "evidence/round44-20261212/evidence-index.json",
+  "currentChecksums": "evidence/round44-20261212/SHA256SUMS",
+  "currentReport": "report-round44-20261212.md",
+  "currentCoverage": "menu-coverage-round44.json",
+  "round43Evidence": "evidence/round43-20261212/evidence-index.json",
+  "round43Report": "report-round43-20261212.md",
+  "round43Coverage": "menu-coverage-round43.json",
+  "round42Evidence": "evidence/round42-20261212/evidence-index.json",
+  "round42Report": "report-round42-20261212.md",
+  "round42Coverage": "menu-coverage-round42.json",
+  "round41Evidence": "evidence/round41-20261212/evidence-index.json",
+  "round41Report": "report-round41-20261212.md",
+  "round41Coverage": "menu-coverage-round41.json",
+  "round40Evidence": "evidence/round40-20261212/evidence-index.json",
+  "round39Report": "report-round39-20261212.md",
+  "round38Report": "report-round38-20261212.md",
+  "round37Evidence": "evidence/round37-20261212/evidence-index.json",
+  "round37Report": "report-round37-20261212.md",
   "round36Evidence": "evidence/round36-20261211/",
-  "round34Evidence": "evidence/round34-20261211/",
-  "round33Evidence": "evidence/round33-20261211/",
-  "currentChecksums": "evidence/round37-20261212/SHA256SUMS",
-  "round36Checksums": "evidence/round36-20261211/SHA256SUMS",
-  "round34Checksums": "evidence/round34-20261211/SHA256SUMS",
-  "round33Checksums": "evidence/round33-20261211/SHA256SUMS",
-  "currentReport": "report-round37-20261212.md",
-  "round36Report": "report-round36-20261211.md",
-  "round34Report": "report-round34-20261211.md",
-  "round33Report": "report-round33-20261211.md",
-  "ciForProductHead": "SEE evidence/round37-20261212/ci-runs.json; feature-SHA failure in ci-runs-8dcd71e8f.json",
+  "round35Evidence": "evidence/round35-20261211/evidence-index.json",
+  "round35Report": "report-round35-20261211.md",
+  "agentHandoffs": "agent-handoffs-round35.md",
+  "designSupplement": "design-screen-matrix-round35-supplement.json",
+  "ciForProductHead": "evidence/round43-20261212/ci-runs.json: seven tracked PR workflows latest attempts success for c8caf6d02; parity run 48879788404 succeeded on attempt 2 after a known 1s log-cancel timing failure",
   "overall": "GOAL_NO_GO_OPEN",
+  "newlyClosedCoreEvidence": [
+    "Real non-primary user removal committed; old-session disconnect not proven",
+    "Real preflight occupied-port rejection in six languages; not contract result-error",
+    "Contract result-error core zh/en 80x24 with verified old-link rollback",
+    "Contract result-partial core zh/en 80x24 on none/ws with committed config and no client verdict"
+  ],
   "openRequirements": [
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
+    "Remaining result-error/result-partial six-language, 40/120-column, ASCII/RTL matrix",
+    "Deleted-user live session disconnect and new-connection rejection timing evidence",
     "Sentence-level localization for remaining UsageErrors, unmapped dynamic doctor messages/detail and service/stats/ops reports",
     "Real online Actions translation generation",
     "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
-    "New full real Nginx/TLS, relay, DNS/domain, port topology, migration, update, backup/restore and user-flow requalification beyond the scoped Round35 real probe",
+    "New full real Nginx/TLS, relay/balance, DNS/domain, transport, migration, update, backup/restore and user-flow requalification",
     "D2-07 scheduled Xray/Nginx component-update handoff",
     "D2-13 trusted forward component update and Bash/Go comparison",
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
-    {
-      "round": 36,
-      "evidence": "evidence/round36-20261211/",
-      "note": "Service status/lifecycle result verification; 8c524beef/d38bf7c1."
-    },
-    {
-      "round": 35,
-      "evidence": "evidence/round35-20261211/",
-      "note": "Real probe, input/cancel UX and evidence semantics; fecb70a2b/1538cb8c."
-    },
-    {
-      "round": 34,
-      "evidence": "evidence/round34-20261211/",
-      "note": "Compact home/users and paginated doctor index; e5d3eeefa/f4fee8fa."
-    },
-    {
-      "round": 33,
-      "evidence": "evidence/round33-20261211/",
-      "note": "Real active/stopped Xray, port 8443 and conflict recovery PTY. Fixed-candidate SHA not proven by retained artifacts."
-    },
-    {
-      "round": 32,
-      "evidence": "evidence/round32-20261211/evidence-index.json"
-    },
-    {
-      "round": 31,
-      "evidence": "evidence/round31-20261211/evidence-index.json"
-    },
-    {
-      "round": 30,
-      "evidence": "evidence/round30-20261211/evidence-index.json"
-    },
-    {
-      "round": 29,
-      "evidence": "evidence/round29-20261210/candidate.json"
-    },
-    {
-      "round": 28,
-      "evidence": "evidence/round28-20261210/evidence-index.json"
-    },
-    {
-      "round": 2,
-      "note": "The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."
-    }
+    {"round": 43, "evidence": "evidence/round43-20261212/", "note": "Real Reality probe failure and verified rollback; c8caf6d02."},
+    {"round": 42, "evidence": "evidence/round42-20261212/", "note": "r40-preview actually removed; candidate ef1cb9e6."},
+    {"round": 41, "evidence": "evidence/round41-20261212/", "note": "Port preflight fix, independent P1 review and six-language preflight page."},
+    {"round": 40, "evidence": "evidence/round40-20261212/", "note": "Real user add/cancel and 443→8443 migration; cc4932f8a."},
+    {"round": 39, "evidence": "evidence/round39-20261212/", "note": "Structured ops pages; 5fa64fb9c."},
+    {"round": 38, "evidence": "evidence/round38-20261212/", "note": "Structured inbound stats; fe99e82f8."},
+    {"round": 37, "evidence": "evidence/round37-20261212/", "note": "Log snapshot/follow; de27cfc83."},
+    {"round": 36, "evidence": "evidence/round36-20261211/", "note": "Service status/lifecycle result verification."},
+    {"round": 35, "evidence": "evidence/round35-20261211/", "note": "Real probe, input/cancel UX and evidence semantics."},
+    {"round": 34, "evidence": "evidence/round34-20261211/", "note": "Compact home/users and paginated doctor index."},
+    {"round": 33, "evidence": "evidence/round33-20261211/", "note": "Real active/stopped Xray, port 8443 and conflict recovery PTY."}
   ],
-  "ciEvidence": "evidence/round37-20261212/ci-runs.json",
-  "currentCoverage": "menu-coverage-round37.json",
-  "designSupplement": "design-screen-matrix-round35-supplement.json",
-  "agentHandoffs": "agent-handoffs-round35.md",
-  "round35Evidence": "evidence/round35-20261211/evidence-index.json",
-  "round35Report": "report-round35-20261211.md"
+  "ciEvidence": "evidence/round43-20261212/ci-runs.json"
 }

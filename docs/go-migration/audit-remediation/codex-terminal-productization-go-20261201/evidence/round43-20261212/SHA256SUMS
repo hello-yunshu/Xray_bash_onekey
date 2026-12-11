@@ -1,9 +1,12 @@
+ccfef6be03e834334573e52e0e6f7f5b1fe69bc1003812d293cbf6f841dd7ec3  ./ci-runs.json
 5c0f61dcb7279999af7b5b8158049d37824ef3d5a4e7e5d774d3a669795473f6  ./evidence-index.json
+363cf7c231274cabc50774c6f99be6bf88967996e5ead4313aad3128f67e03e1  ./gates/ci-parity-first-failure.log
 cda54d002d853701e5fe4d4377e1d8934e95cec6438e5a10a57c793c2809071a  ./gates/client-probe-after-rollback.json
 7fb95a06abf93e49b41f1a0420fa0fdd03f5e8c2dedee6308895fbc0cea02843  ./gates/config-restored.sha256
 51438ec908286bc4bda81ca6316d562c6aca23b1d7d45f3f703b414028a3699c  ./gates/full-go-test.log
 b2001b2845045ae6e0abd69645998d16e95d02da8126e31363c702f03fe34b24  ./gates/iptables-output.txt
 c52d8ce1e20aa0aed1759119c1c11024f5840415bbd0e0cd117feee5a330517a  ./gates/listener-8443.txt
+16d142fc179a04ef8ca29890154e2f9c6f80af8256f6f19b8632b45d16abc471  ./gates/log-cancel-repeat.log
 ecfe35a23f1a946e9c7295a77da74227dc9b3cce1f61abbbd80ab359790668c3  ./gates/test-port-result.log
 b91bdc631a21fb1ba4ac6df55b83905fd5dd519704b889ae36a61a217c0a83a1  ./gates/test-race.log
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./gates/vet.log

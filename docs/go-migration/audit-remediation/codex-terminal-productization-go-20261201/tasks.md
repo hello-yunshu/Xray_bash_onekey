@@ -1,6 +1,14 @@
-# 当前状态（2026-12-12，Round37）
+# 当前状态（2026-12-12，Round44）
 
-日志快照/follow 已改为独立菜单任务：最新 200 条、范围与缺失/空/失败状态、N/P 分页、R 刷新、六语反馈、明确停止与 5 分钟上限；增加 ANSI/凭据脱敏和大文件取消检查。`8dcd71e8f` / `b77acba2…` 的真实 PTY 覆盖中文 80×24 访问日志、英文 40×24 错误日志和 follow 停止；1073 catalog、全仓 test、race、129 源扫描通过。独立复审发现的取消、输出锁、长行边界和认证脱敏问题已修复。`8dcd71e8f` 的 Test Install ANSI 分类失败已由 `de27cfc83` 窄分类修复，最终 CI 状态单独记录。日志续行可读性、stats/ops/rill、18 屏签收和完整业务复验仍开放。整体 **NO_GO / OPEN**。详见 [Round37 报告](report-round37-20261212.md)。
+Round38/39 完成 stats 与 ops 结构化结果页；Round40 完成真实用户添加/删除取消、端口预览/取消及 443→8443 成功迁移；Round41 修复新端口占用预检并取得六语提交前错误页；Round42 实际删除 `r40-preview` 并复验保留主用户数据面；Round43 取得真实 `reality-handshake` 失败、旧链接验证恢复的中英文 80×24 `result-error`，修正回滚后仍称“未提交”的文案并补充失败原因；Round44 在独立 `none/ws` 容器取得中英文 80×24 `result-partial`，严格区分配置提交、服务运行和未验证客户端。
+
+当前产品/菜单提交 `c8caf6d02`，候选 `ef1cb9e6…`，catalog 1099。全仓 Go test、vet、相关包 race、56 项 i18n 和用户消息扫描通过；最终 CI 以 Actions 与 Round43 CI 记录为准。**整体 NO_GO / OPEN**：结果页其余语言/尺寸、18 屏 owner 签收、Nginx/TLS/relay/DNS/更新/备份恢复全拓扑、旧用户会话断开证据、在线翻译、Windows/手机、D2-07/D2-13、正式 OPS 未关闭。详见 Round41–44 各报告与 `menu-coverage-round4*.json`。
+
+---
+
+## Round37 状态（2026-12-12）
+
+日志快照/follow 已改为独立菜单任务：最新 200 条、N/P 分页、R 刷新、六语反馈、明确停止与 5 分钟上限；增加 ANSI/凭据脱敏和大文件取消检查。详见 [Round37 报告](report-round37-20261212.md)。
 
 ---
 

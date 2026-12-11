@@ -1,8 +1,18 @@
-# 最新状态指针（2026-12-12，Round37）
+# 最新状态指针（2026-12-12，Round44）
 
-当前入口为 [Round37 日志任务报告](report-round37-20261212.md)、[菜单覆盖](menu-coverage-round37.json)及 [Round37 证据索引](evidence/round37-20261212/evidence-index.json)。产品提交 `8dcd71e8f`，测试分类修复 `de27cfc83`，精确候选 `b77acba2…`，catalog **1073**。日志快照改为最新 200 条、范围/状态提示、N/P 分页、R 刷新和六语反馈；follow 明确停止与 5 分钟上限；增加控制序列/凭据脱敏及大文件取消检查。全仓 test/race、catalog、源扫描和真实 PTY 已通过，ANSI 分类修复后本地颜色回归 99/0。`8dcd71e8f` 的 Test Install security-regression 曾失败并保留；`de27cfc83` 的最终 CI 以 `evidence/round37-20261212/ci-runs.json` 为准。
+当前入口为 [Round44 result-partial](report-round44-20261212.md)、[Round43 已验证回滚 result-error](report-round43-20261212.md)、[Round42 用户删除](report-round42-20261212.md)、[Round41 端口预检](report-round41-20261212.md)、[Round39 ops](report-round39-20261212.md)及 [Round38 stats](report-round38-20261212.md)。最新产品/菜单提交 `c8caf6d02`，Round44 证据提交 `40ba76e9a`；最终实测候选 `ef1cb9e6…`，catalog **1099**。
 
-**整体仍 NO_GO / OPEN。** 日志续行可读性和 follow 实时视图尚未达到最终视觉签收；stats/ops/rill 原始输出、完整 18 屏独立/owner 接受、剩余六语动态报告与在线翻译、Windows/RTL/手机、最终候选 Nginx/TLS/relay/DNS/更新/恢复全拓扑、D2-07/D2-13、正式 OPS 重签仍未关闭。
+本阶段新增 stats 结构化计数页与 ops 分页摘要/警告/端口/变更页；真实完成 443→8443 端口迁移和独立 Reality 客户端复验；实际添加并删除 `r40-preview`，删除后只剩主用户，但未验证该用户旧会话断开。端口预检已覆盖新主端口、Nginx 公网端口、新增传输与 direct TLS，并通过独立 P1 复审。真实六语提交前占用页证明零写入；真实 loopback 故障注入触发 `reality-handshake` 失败和旧链接回滚探针成功，取得中英文 80×24 契约 `result-error` 核心证据；独立 `none/ws` 容器取得中英文 80×24 `result-partial`，明确“已提交、未返回客户端探测结论”，不是超时或业务成功。
+
+`c8caf6d02` 的 preview、catalog、real-root、release qualification、Test Install、Privacy 均 success；parity stage gate 首次因既有日志取消 1 秒时序测试失败，单独连续 5 次通过后原 SHA 重跑成功；七条受跟踪 PR workflow 的最新尝试均 success，详见 `evidence/round43-20261212/ci-runs.json`。
+
+**整体仍 NO_GO / OPEN。** `result-error/partial` 只完成中英文 80×24 核心证据，六语 × 尺寸/ASCII/RTL、独立设计复核与 owner 签收未完成；18 屏未全部最终接受。Nginx/TLS、relay/balance、DNS/域名、其他传输、更新、备份恢复和迁移仍需最终候选全拓扑复验；剩余动态消息、在线 Actions 翻译、Windows/手机、D2-07/D2-13 与正式 OPS 重签继续开放。CI 全绿不能替代这些产品验收。
+
+---
+
+# 历史状态指针（2026-12-12，Round37）
+
+[Round37 日志任务报告](report-round37-20261212.md)、[菜单覆盖](menu-coverage-round37.json)及 [Round37 证据索引](evidence/round37-20261212/evidence-index.json)。日志快照改为最新 200 条、N/P 分页、R 刷新和六语反馈；follow 明确停止与 5 分钟上限；增加控制序列/凭据脱敏及大文件取消检查。`de27cfc83` 的 CI 以 `evidence/round37-20261212/ci-runs.json` 为准。
 
 ---
 
