@@ -1,0 +1,80 @@
+[2J[H[1;36m  Idleleo · Xray Manager  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Menu › Runtime and diagnostics[0m
+
+  [36mS[0m  Services
+[2m   Status, start, stop and restart[0m
+  [36mL[0m  Logs and traffic
+[2m   Log snapshots, follow and bounded samples[0m
+  [36mD[0m  Diagnostics and speed
+[2m   Health checks, overview, Rill and speed test[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0ml
+[2J[H[1;36m  Menu › Runtime and diagnostics › Logs and traffic[0m
+
+  [36m1[0m  View traffic statistics
+  [36m2[0m  View Xray logs
+  [36m3[0m  Follow logs
+  [36m4[0m  Sample traffic (3 readings)
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Follow logs / Logs and traffic[0m
+
+[2m  Choose a log to inspect. Reading logs never changes service state.[0m
+
+  [36m1[0m  Access log
+  [36m2[0m  Error log
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Follow logs / Logs and traffic[0m
+
+[2m  Access log · latest 20 records at most[0m
+[33m  Following appends new records. Enter 0 to stop and return; it also stops[0m
+[33m  automatically after 5 minutes.[0m
+
+2026/12/11 11:08:21.074493 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 11:11:15.694975 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 11:12:08.086856 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 11:17:15.633323 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 11:28:27.611251 from XXXXXXXXXXXXXXX accepted tcp:detectportal.firefox.com:80 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 11:28:27.611476 from DNS accepted https://dns.google/dns-query [local]
+2026/12/11 11:36:09.056485 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:08:41.464587 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:10:19.441487 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:10:58.757402 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:17:22.480954 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:20:15.477910 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 12:20:38.210389 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:06:44.588877 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:07:17.661322 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:07:39.577171 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:19:58.661423 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:21:07.789149 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026/12/11 13:21:29.471419 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXXXX [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+2026-12-11 round37-pty-access-marker path=/health status=200
+0
+[2J[H[1;36m  Follow logs / Logs and traffic[0m
+
+[2m  Following stopped. No service action or log cleanup was performed.[0m
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m

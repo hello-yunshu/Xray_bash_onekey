@@ -1,23 +1,27 @@
 {
   "schemaVersion": 2,
-  "currentRound": 36,
-  "date": "2026-12-11",
+  "currentRound": 37,
+  "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "8c524beef",
-  "previousProductHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "productHead": "de27cfc836c4221a721006093080e04ab5fde705",
+  "productFeatureHead": "8dcd71e8fb6fe015b4a002fea5c008a9698a91e3",
+  "previousProductHead": "8c524beef",
   "evidenceCommit": "d7aa168ed11a844567305b8260ab7a355da2e5bc",
   "evidenceCommitNote": "Evidence is committed separately from product code; use the branch commit containing this file and [skip ci].",
-  "candidateSha256": "d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0",
-  "currentEvidence": "evidence/round36-20261211/evidence-index.json",
+  "candidateSha256": "b77acba2ead4475b25e071249e5e5f7427a326878d94aee5dadbeadf33aee9af",
+  "currentEvidence": "evidence/round37-20261212/evidence-index.json",
+  "round36Evidence": "evidence/round36-20261211/",
   "round34Evidence": "evidence/round34-20261211/",
   "round33Evidence": "evidence/round33-20261211/",
-  "currentChecksums": "evidence/round36-20261211/SHA256SUMS",
+  "currentChecksums": "evidence/round37-20261212/SHA256SUMS",
+  "round36Checksums": "evidence/round36-20261211/SHA256SUMS",
   "round34Checksums": "evidence/round34-20261211/SHA256SUMS",
   "round33Checksums": "evidence/round33-20261211/SHA256SUMS",
-  "currentReport": "report-round36-20261211.md",
+  "currentReport": "report-round37-20261212.md",
+  "round36Report": "report-round36-20261211.md",
   "round34Report": "report-round34-20261211.md",
   "round33Report": "report-round33-20261211.md",
-  "ciForProductHead": "SEE evidence/round36-20261211/ci-runs.json",
+  "ciForProductHead": "SEE evidence/round37-20261212/ci-runs.json; feature-SHA failure in ci-runs-8dcd71e8f.json",
   "overall": "GOAL_NO_GO_OPEN",
   "openRequirements": [
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
@@ -30,6 +34,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 36,
+      "evidence": "evidence/round36-20261211/",
+      "note": "Service status/lifecycle result verification; 8c524beef/d38bf7c1."
+    },
     {
       "round": 35,
       "evidence": "evidence/round35-20261211/",
@@ -70,8 +79,8 @@
       "note": "The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."
     }
   ],
-  "ciEvidence": "evidence/round36-20261211/ci-runs.json",
-  "currentCoverage": "menu-coverage-round36.json",
+  "ciEvidence": "evidence/round37-20261212/ci-runs.json",
+  "currentCoverage": "menu-coverage-round37.json",
   "designSupplement": "design-screen-matrix-round35-supplement.json",
   "agentHandoffs": "agent-handoffs-round35.md",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",

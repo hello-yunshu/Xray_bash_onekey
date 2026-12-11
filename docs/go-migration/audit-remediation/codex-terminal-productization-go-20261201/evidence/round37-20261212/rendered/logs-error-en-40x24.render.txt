@@ -1,0 +1,24 @@
+  View Xray logs / Logs and traffic
+
+  Error log · latest 200 records at
+  most
+  Showing records 1–3 of 26 loaded
+
+  2026/12/10 23:28:28.544119 [Warnin
+  g] core: Xray 26.11.9 started
+  2026/12/11 11:00:01.500870 [Warnin
+  g] [2180277558] proxy/freedom: tar
+  get blocked by a finalrule: tcp:12
+  XXXXXXX:18080, blackholing connect
+  ion for 50s
+  2026/12/11 11:02:30.865548 [Warnin
+
+  N  Next page
+  R  Reload
+
+  0  Back   ·   ?  Help
+  L  Change language
+  Choose an action ›
+
+
+

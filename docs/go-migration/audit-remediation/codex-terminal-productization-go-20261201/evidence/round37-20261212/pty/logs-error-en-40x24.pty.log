@@ -1,0 +1,68 @@
+[2J[H[1;36m  Idleleo / Xray  0.2.0-phase04[0m
+
+[0m  ● Xray active · Nginx N/A[0m
+[0m  Reality + raw · Public port 443[0m
+[0m  Users 1 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Menu › Runtime and diagnostics[0m
+
+  [36mS[0m  Services
+  [36mL[0m  Logs and traffic
+  [36mD[0m  Diagnostics and speed
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0ml
+[2J[H[1;36m  Menu › Runtime and diagnostics › Logs and traffic[0m
+
+  [36m1[0m  View traffic statistics
+  [36m2[0m  View Xray logs
+  [36m3[0m  Follow logs
+  [36m4[0m  Sample traffic (3 readings)
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  View Xray logs / Logs and traffic[0m
+
+[2m  Choose a log to inspect. Reading[0m
+[2m  logs never changes service state.[0m
+
+  [36m1[0m  Access log
+  [36m2[0m  Error log
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  View Xray logs / Logs and traffic[0m
+
+[2m  Error log · latest 200 records at[0m
+[2m  most[0m
+[2m  Showing records 1–3 of 26 loaded[0m
+
+  2026/12/10 23:28:28.544119 [Warnin
+  g] core: Xray 26.11.9 started
+  2026/12/11 11:00:01.500870 [Warnin
+  g] [2180277558] proxy/freedom: tar
+  get blocked by a finalrule: tcp:12
+  XXXXXXX:18080, blackholing connect
+  ion for 50s
+  2026/12/11 11:02:30.865548 [Warnin
+
+  [36mN[0m  Next page
+  [36mR[0m  Reload
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m

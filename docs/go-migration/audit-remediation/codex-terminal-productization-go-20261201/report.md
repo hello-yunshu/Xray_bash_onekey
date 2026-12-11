@@ -1,8 +1,14 @@
-# 最新状态指针（2026-12-11，Round36）
+# 最新状态指针（2026-12-12，Round37）
 
-当前入口为 [Round36 服务操作结果页报告](report-round36-20261211.md)、[菜单覆盖](menu-coverage-round36.json)及 [Round36 证据索引](evidence/round36-20261211/evidence-index.json)。产品提交 `8c524beef`，候选 `d38bf7c1…`，catalog **1059**。服务状态改为 typed 页面；启停/重启明确对象与影响，取消可停留，执行后重新读取真实 active/inactive 状态，命令结束但状态不符时显示“未验证”。真实 PTY 验证 Xray 状态、取消和重启后 active；未主动制造停止 outage。
+当前入口为 [Round37 日志任务报告](report-round37-20261212.md)、[菜单覆盖](menu-coverage-round37.json)及 [Round37 证据索引](evidence/round37-20261212/evidence-index.json)。产品提交 `8dcd71e8f`，测试分类修复 `de27cfc83`，精确候选 `b77acba2…`，catalog **1073**。日志快照改为最新 200 条、范围/状态提示、N/P 分页、R 刷新和六语反馈；follow 明确停止与 5 分钟上限；增加控制序列/凭据脱敏及大文件取消检查。全仓 test/race、catalog、源扫描和真实 PTY 已通过，ANSI 分类修复后本地颜色回归 99/0。`8dcd71e8f` 的 Test Install security-regression 曾失败并保留；`de27cfc83` 的最终 CI 以 `evidence/round37-20261212/ci-runs.json` 为准。
 
-**整体仍 NO_GO / OPEN。** 日志/流量/ops 原始输出、完整 18 屏独立/owner 签收、剩余六语动态报告与在线翻译、Windows/RTL/手机、最终候选 Nginx/TLS/relay/DNS/更新/恢复全拓扑、D2-07/D2-13、正式 OPS 重签仍未关闭。
+**整体仍 NO_GO / OPEN。** 日志续行可读性和 follow 实时视图尚未达到最终视觉签收；stats/ops/rill 原始输出、完整 18 屏独立/owner 接受、剩余六语动态报告与在线翻译、Windows/RTL/手机、最终候选 Nginx/TLS/relay/DNS/更新/恢复全拓扑、D2-07/D2-13、正式 OPS 重签仍未关闭。
+
+---
+
+# 历史状态指针（2026-12-11，Round36）
+
+[Round36 服务操作结果页报告](report-round36-20261211.md)、[菜单覆盖](menu-coverage-round36.json)及 [Round36 证据索引](evidence/round36-20261211/evidence-index.json)。服务状态改为 typed 页面；启停/重启明确对象与影响，取消可停留，执行后重新读取真实 active/inactive 状态，命令结束但状态不符时显示“未验证”。真实 PTY 验证 Xray 状态、取消和重启后 active；未主动制造停止 outage。
 
 ---
 
