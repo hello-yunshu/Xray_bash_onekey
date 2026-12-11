@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "round": 38,
+  "date": "2026-12-12",
+  "productCommit": "fe99e82f87025b2364e3b3a299ec2f8d4e73db75",
+  "candidateSha256": "8ea029a51e805b107dcbd2bd53fd0d706b5673891325d0f8322c872cbbd1f87e",
+  "candidateBinding": "working-tree build before commit; clean-commit rebuild required for final evidence",
+  "catalogMessages": 1080,
+  "overall": "STATS_STRUCTURED_FAILURE_AND_FIXTURE_DATA_IMPROVED_GOAL_NO_GO_OPEN",
+  "routes": [
+    {
+      "task": "traffic statistics",
+      "route": "5 → L logs/traffic → 1 View traffic statistics",
+      "core": "stats --json; unchanged statsCommand/Xray api statsquery -reset=false and stat[] schema",
+      "status": "REAL_UNAVAILABLE_PTY_VERIFIED; DATA_AGGREGATION_UNIT_VERIFIED",
+      "evidence": "evidence/round38-20261212/screenshots/stats-unavailable-zh-80x24.png and stats-unavailable-en-40x24.png",
+      "gap": "Real API was not enabled; no live nonzero counter page, counter growth/reset or long sample verified."
+    },
+    {
+      "task": "ops summary",
+      "route": "5 → D diagnostics → 1 View runtime status? actual IA route to verify",
+      "status": "NEXT_RAW_OUTPUT_CANDIDATE",
+      "gap": "ops.Summary has typed Report but menu still uses generic dispatch; route number must be checked from menu IA before PTY."
+    },
+    {
+      "task": "rill status",
+      "status": "INHERITED_LEGACY_RAW_OUTPUT",
+      "gap": "Not changed."
+    }
+  ],
+  "remaining": [
+    "ops/rill structured localized pages",
+    "real stats API enabled topology and nonzero counter verification",
+    "full 18-screen final independent/owner acceptance",
+    "six-language dynamic reports and online Actions translation",
+    "Windows/ConPTY, native RTL, mobile SSH and full size matrix",
+    "Nginx/TLS, relay, DNS/domain, update, restore, migration, port and full user business requalification",
+    "D2-07, D2-13, formal OPS reconciliation"
+  ]
+}

@@ -1,0 +1,2 @@
+PASS cli full tests, vet, race; catalog 1080; source scan 130
+NOTE first all-repo run failed only because the reduced verification tree omitted tests/fixtures and .github/test/fixtures; restored exact fixtures and reran rc=0.
