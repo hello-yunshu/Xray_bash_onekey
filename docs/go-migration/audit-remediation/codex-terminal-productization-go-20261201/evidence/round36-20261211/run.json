@@ -1,0 +1,37 @@
+{
+  "round": 36,
+  "date": "2026-12-11",
+  "productCommit": "8c524beef",
+  "candidateSha256": "d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0",
+  "catalogMessages": 1059,
+  "scope": "Service status, start/stop/restart selection, impact confirmation, cancellation and post-action state verification only.",
+  "runtime": "Disposable idleleo-r34-visual Docker/systemd container on .223; Xray 26.11.9 active; Nginx inactive/not installed; no production VPS.",
+  "pty": {
+    "count": 3,
+    "size": "80x24",
+    "screens": ["service-status-zh", "service-restart-cancelled-zh", "service-restart-passed-zh"],
+    "note": "Real ANSI transcripts rendered with pyte; not design HTML or physical terminal photos."
+  },
+  "verification": {
+    "serviceStatus": "Typed report shows Xray active/enabled, Nginx inactive/not installed and schedule timer inactive/not installed.",
+    "cancel": "5 → S → 4 restart → 1 Xray → 0 leaves 'cancelled, no changes' page and waits for explicit return; zero service action in unit test.",
+    "restart": "Confirmed 1; real systemctl restart executed; follow-up status showed Xray active/enabled and result page said expected state confirmed. Independent systemctl is-active returned active.",
+    "unitTests": "Expected state matrix, six-language outcome wording, cancel no-dispatch, action+status args, typed status rendering and main-menu ID routing regression.",
+    "goTestAllBeforeFinalTestOnlyAddition": "PASS rc=0; the final commit only adds TestMainMenuServiceStatusIDOpensTypedPage after that run, and this test passed separately.",
+    "vetAndRace": "PASS ./internal/cli ./internal/service",
+    "sourceScan": "128 product Go sources PASS",
+    "catalog": "1059 messages PASS",
+    "hygiene": "0 findings in 7 initial files; final tree rechecked before SHA256SUMS.",
+    "ciFor8c524beef": "8 visible workflow records all success; see ci-runs.json"
+  },
+  "bugsFoundDuringPTY": [
+    "service-status has ID but no mode, so the first router checked only mode and fell back to raw CLI output. Fixed by routing on menuRouteID and added a full main-menu regression.",
+    "An early capture used incorrect legacy numeric shortcuts 7/10 instead of the IA service page 1/4; those invalid captures are not included as target evidence."
+  ],
+  "limits": [
+    "No real stop/start outage was intentionally performed; stop behavior is covered by state-matrix tests, not a new production-like outage.",
+    "Logs, stats, ops and many other tasks still use legacy raw-output/pause flows; this round does not qualify them.",
+    "No full 18-screen signoff, owner acceptance, Nginx/TLS topology, relay, update/restore/migration requalification or online Actions translation.",
+    "Overall GOAL remains NO_GO / OPEN."
+  ]
+}

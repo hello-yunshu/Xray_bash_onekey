@@ -1,23 +1,23 @@
 {
   "schemaVersion": 2,
-  "currentRound": 35,
+  "currentRound": 36,
   "date": "2026-12-11",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
-  "previousProductHead": "c8a817525cafe0837c89a45cca4927b9c88fc93a",
+  "productHead": "8c524beef",
+  "previousProductHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
   "evidenceCommit": "d7aa168ed11a844567305b8260ab7a355da2e5bc",
   "evidenceCommitNote": "Evidence is committed separately from product code; use the branch commit containing this file and [skip ci].",
-  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
-  "currentEvidence": "evidence/round35-20261211/evidence-index.json",
+  "candidateSha256": "d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0",
+  "currentEvidence": "evidence/round36-20261211/evidence-index.json",
   "round34Evidence": "evidence/round34-20261211/",
   "round33Evidence": "evidence/round33-20261211/",
-  "currentChecksums": "evidence/round35-20261211/SHA256SUMS",
+  "currentChecksums": "evidence/round36-20261211/SHA256SUMS",
   "round34Checksums": "evidence/round34-20261211/SHA256SUMS",
   "round33Checksums": "evidence/round33-20261211/SHA256SUMS",
-  "currentReport": "report-round35-20261211.md",
+  "currentReport": "report-round36-20261211.md",
   "round34Report": "report-round34-20261211.md",
   "round33Report": "report-round33-20261211.md",
-  "ciForProductHead": "8_VISIBLE_WORKFLOW_RECORDS_SUCCESS",
+  "ciForProductHead": "SEE evidence/round36-20261211/ci-runs.json",
   "overall": "GOAL_NO_GO_OPEN",
   "openRequirements": [
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
@@ -30,6 +30,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 35,
+      "evidence": "evidence/round35-20261211/",
+      "note": "Real probe, input/cancel UX and evidence semantics; fecb70a2b/1538cb8c."
+    },
     {
       "round": 34,
       "evidence": "evidence/round34-20261211/",
@@ -65,8 +70,10 @@
       "note": "The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."
     }
   ],
-  "ciEvidence": "evidence/round35-20261211/ci-runs.json",
-  "currentCoverage": "menu-coverage-round35.json",
+  "ciEvidence": "evidence/round36-20261211/ci-runs.json",
+  "currentCoverage": "menu-coverage-round36.json",
   "designSupplement": "design-screen-matrix-round35-supplement.json",
-  "agentHandoffs": "agent-handoffs-round35.md"
+  "agentHandoffs": "agent-handoffs-round35.md",
+  "round35Evidence": "evidence/round35-20261211/evidence-index.json",
+  "round35Report": "report-round35-20261211.md"
 }

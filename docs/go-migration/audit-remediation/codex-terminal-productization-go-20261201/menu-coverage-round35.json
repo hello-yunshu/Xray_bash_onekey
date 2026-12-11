@@ -6,11 +6,12 @@
   "productHeads": {
     "round33": "cd955b6bec8c1ccbcd76643d7d8315e2a84cb3f4",
     "round34": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
-    "round35": "e81d4a33264949ba2d14f1813569f82efc0df3e9 plus the uncommitted probe/evidence hardening at evidence freeze"
+    "round35Initial": "e81d4a33264949ba2d14f1813569f82efc0df3e9",
+    "round35Final": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328"
   },
-  "finalHead": "TO_BE_COMMITTED",
-  "candidateSha256": "TO_BE_BUILT_FROM_FINAL3",
-  "catalogMessages": 1040,
+  "finalHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+  "catalogMessages": 1042,
   "overall": "ROUND35_INPUT_CANCEL_AND_REAL_PROBE_INCREMENT_GOAL_NO_GO_OPEN",
   "evidenceLevels": {
     "PTY_BUSINESS_VERIFIED": "Real candidate in disposable systemd container with actual service/config evidence and PTY",

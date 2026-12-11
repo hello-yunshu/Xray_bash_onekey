@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "round": 36,
+  "date": "2026-12-11",
+  "productCommit": "8c524beef",
+  "candidateSha256": "d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0",
+  "catalogMessages": 1059,
+  "overall": "SERVICE_STATUS_AND_LIFECYCLE_RESULT_IMPROVED_GOAL_NO_GO_OPEN",
+  "routes": [
+    {
+      "task": "service status",
+      "route": "5 → S services → 1",
+      "core": "service status --json; unchanged service.Status/systemctl is-active/is-enabled",
+      "status": "REAL_PTY_VERIFIED",
+      "evidence": "evidence/round36-20261211/screenshots/service-status-zh.png",
+      "gap": "Only Chinese 80x24 PTY on this candidate; six-language row formatting unit-tested, not all languages captured."
+    },
+    {
+      "task": "start/stop/restart",
+      "route": "5 → S → 2/3/4 → Xray/Nginx → 1 confirm or 0 cancel",
+      "core": "service start|stop|restart --unit; second service status --json verification",
+      "status": "RESTART_REAL_PTY_VERIFIED; STOP_EXPECTED_STATE_UNIT_ONLY; START_UNIT_ONLY",
+      "evidence": "service-restart-confirm/cancelled/passed PTY plus TestMenuServiceExpectedState and TestMenuServiceOutcomeNeverOverclaims",
+      "gap": "No intentional stop/start outage or Nginx lifecycle was performed. Failure status injection is unit-level, not a real failed systemctl transaction."
+    },
+    {
+      "task": "logs and traffic",
+      "route": "5 → L logs/traffic or D diagnostics",
+      "status": "INHERITED_LEGACY_RAW_OUTPUT_FOR_SOME_ROUTES",
+      "evidence": "Current menu.go generic dispatch; not changed in Round36",
+      "gap": "Log snapshot/follow, stats and ops still need typed/structured result and long-running interaction review."
+    }
+  ],
+  "inheritedRoutes": "All other coverage inherits menu-coverage-round35.json and round34; no unrelated route was upgraded by CI.",
+  "remaining": [
+    "Full 18-screen final independent/owner acceptance",
+    "Complete six-language dynamic reports and online Actions translation",
+    "Windows/ConPTY, native RTL, mobile SSH and full size matrix",
+    "Nginx/TLS, relay, DNS/domain, update, restore, migration, port and full user business requalification",
+    "D2-07, D2-13, formal OPS reconciliation"
+  ]
+}

@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-11，Round35）
+# 最新状态指针（2026-12-11，Round36）
+
+当前入口为 [Round36 服务操作结果页报告](report-round36-20261211.md)、[菜单覆盖](menu-coverage-round36.json)及 [Round36 证据索引](evidence/round36-20261211/evidence-index.json)。产品提交 `8c524beef`，候选 `d38bf7c1…`，catalog **1059**。服务状态改为 typed 页面；启停/重启明确对象与影响，取消可停留，执行后重新读取真实 active/inactive 状态，命令结束但状态不符时显示“未验证”。真实 PTY 验证 Xray 状态、取消和重启后 active；未主动制造停止 outage。
+
+**整体仍 NO_GO / OPEN。** 日志/流量/ops 原始输出、完整 18 屏独立/owner 签收、剩余六语动态报告与在线翻译、Windows/RTL/手机、最终候选 Nginx/TLS/relay/DNS/更新/恢复全拓扑、D2-07/D2-13、正式 OPS 重签仍未关闭。
+
+---
+
+# 历史状态指针（2026-12-11，Round35）
 
 当前入口为 [Round35 取消/输入与真实探针报告](report-round35-20261211.md)、[Round34 信息层级与诊断索引报告](report-round34-20261211.md)、[Round33 真实服务与恢复报告](report-round33-20261211.md)、[菜单覆盖](menu-coverage-round35.json)、[18 屏补充矩阵](design-screen-matrix-round35-supplement.json)、[子 Agent 记录](agent-handoffs-round35.md)及 [Round35 证据索引](evidence/round35-20261211/evidence-index.json)。产品 HEAD `fecb70a2b`，候选 `1538cb8c…`，catalog **1042**。
 
