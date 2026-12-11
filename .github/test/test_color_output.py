@@ -383,6 +383,13 @@ def ansi_category(rel, line):
         return "test-fixture"
     if suffix == ".go" and posix.endswith("_test.go"):
         return "test-fixture"
+    if (posix == "internal/cli/menu_logs.go"
+            and "menuLogTerminalSequence" in line
+            and "regexp.MustCompile" in line):
+        # This expression matches escape sequences so menuLogDisplayText can
+        # remove them from untrusted log records. It never writes them. Keep
+        # the exception on that one declaration, not the whole Go file.
+        return "input-sanitizer"
     return "production-output-risk"
 
 
@@ -495,6 +502,10 @@ def test_static():
           "the ANSI scanner flags a plain shell output")
     check(ansi_category(pathlib.Path("internal/cli/menu_terminal.go"), '"\\x1b["') == "terminal-renderer",
           "the Go TTY renderer is an explicit ANSI source")
+    check(ansi_category(pathlib.Path("internal/cli/menu_logs.go"), 'menuLogTerminalSequence = regexp.MustCompile(`\\x1b`)') == "input-sanitizer",
+          "the log escape matcher is classified as an input sanitizer")
+    check(ansi_category(pathlib.Path("internal/cli/other.go"), 'fmt.Print("\\x1b[2J")') == "production-output-risk",
+          "the narrow sanitizer classification does not exempt other Go output")
     check(ansi_category(pathlib.Path("internal/cli/menu_terminal_test.go"), '"\\x1b["') == "test-fixture",
           "Go terminal renderer assertions are test fixtures")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/business/ci-regression-20261130/test-color-output-ubuntu.log"), "\\033") == "test-evidence",
