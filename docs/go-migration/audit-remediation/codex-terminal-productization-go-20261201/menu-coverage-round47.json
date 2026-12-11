@@ -4,7 +4,7 @@
   "date": "2026-12-12",
   "candidateCommit": "7709a08d35dd82584777abb1a88428e930be8338",
   "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
-  "overall": "NINE_SCREEN_STATES_INDEPENDENT_REVIEW_PASS; LEGACY_RELAY_AND_OWNER_SIGNOFF_OPEN",
+  "overall": "ALL_HOME_LANGUAGE_MAINTENANCE_CANCEL_STATES_INDEPENDENT_REVIEW_PASS_WITH_FIXTURE_LIMITS; OWNER_SIGNOFF_OPEN",
   "screens": [
     {"id": "home-healthy", "status": "INDEPENDENT_REVIEW_PASS", "evidence": "home-healthy-zh-80x24"},
     {"id": "home-narrow", "status": "INDEPENDENT_REVIEW_PASS", "evidence": "home-narrow-zh-40x24"},
@@ -15,8 +15,8 @@
     {"id": "home-fault", "status": "INDEPENDENT_REVIEW_PASS", "evidence": "home-fault-zh-80x24; transient stop on independent container, restarted"},
     {"id": "maintenance", "status": "INDEPENDENT_REVIEW_PASS", "evidence": "maintenance-zh-80x24; no update applied"},
     {"id": "result-cancel", "status": "INDEPENDENT_REVIEW_PASS_REAL_ZERO_WRITE", "evidence": "result-cancel-zh-80x24; config hash unchanged"},
-    {"id": "home-legacy", "status": "OPEN_NEEDS_REAL_LEGACY_STATE"},
-    {"id": "home-relay", "status": "OPEN_NEEDS_REAL_RELAY_ROLE"}
+    {"id": "home-legacy", "status": "INDEPENDENT_REVIEW_PASS_READ_ONLY_FIXTURE", "evidence": "home-legacy-zh-80x24; real audit of shell_version=v3.3.6; no migration"},
+    {"id": "home-relay", "status": "INDEPENDENT_REVIEW_PASS_METADATA_FIXTURE", "evidence": "home-relay-zh-80x24; role=relay and real relay fragment; forwarding unverified; no live Nginx"}
   ],
   "notClaimed": [
     "owner visual acceptance",
