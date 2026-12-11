@@ -1,0 +1,31 @@
+2026/12/11 11:00:01.500822 from 127.0.0.1:43358 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:02:30.865559 from 127.0.0.1:43712 accepted tcp:172.17.0.15:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:08:21.074493 from 127.0.0.1:38280 accepted tcp:172.17.0.15:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:11:15.694975 from 127.0.0.1:53262 accepted tcp:172.17.0.15:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:12:08.086856 from 127.0.0.1:38562 accepted tcp:172.17.0.15:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:17:15.633323 from 127.0.0.1:41904 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:28:27.611251 from 127.0.0.1:36168 accepted tcp:detectportal.firefox.com:80 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 11:28:27.611476 from DNS accepted https://dns.google/dns-query [local]
+2026/12/11 11:36:09.056485 from 127.0.0.1:42466 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:08:41.464587 from 127.0.0.1:33110 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:10:19.441487 from 127.0.0.1:45368 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:10:58.757402 from 127.0.0.1:52432 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:17:22.480954 from 127.0.0.1:55820 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:20:15.477910 from 127.0.0.1:54588 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/11 12:20:38.210389 from 127.0.0.1:47422 accepted tcp:127.0.0.1:18080 [VLESS-Reality-in -> direct] email: <redacted-user>
+2026/12/10 23:28:28.544119 [Warning] core: Xray 26.11.9 started
+2026/12/11 11:00:01.500870 [Warning] [2180277558] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 50s
+2026/12/11 11:02:30.865548 [Warning] [3498335103] proxy/freedom: target blocked by a finalrule: tcp:172.17.0.15:18080, blackholing connection for 38s
+2026/12/11 11:08:21.074494 [Warning] [3438660715] proxy/freedom: target blocked by a finalrule: tcp:172.17.0.15:18080, blackholing connection for 59s
+2026/12/11 11:11:15.694946 [Warning] [3401890208] proxy/freedom: target blocked by a finalrule: tcp:172.17.0.15:18080, blackholing connection for 36s
+2026/12/11 11:12:08.086919 [Warning] [2695311708] proxy/freedom: target blocked by a finalrule: tcp:172.17.0.15:18080, blackholing connection for 1m26s
+2026/12/11 11:17:15.633385 [Warning] [3804293762] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 44s
+2026/12/11 11:35:58.824838 [Warning] core: Xray 26.11.9 started
+2026/12/11 11:36:11.424620 [Warning] core: Xray 26.11.9 started
+2026/12/11 12:08:41.464616 [Warning] [3177939374] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 46s
+2026/12/11 12:10:19.441544 [Warning] [1721118773] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 1m24s
+2026/12/11 12:10:58.757460 [Warning] [288174635] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 44s
+2026/12/11 12:17:22.481055 [Warning] [2896141611] proxy/freedom: target blocked by a finalrule: tcp:127.0.0.1:18080, blackholing connection for 39s
+2026/12/11 12:18:36.179604 [Warning] core: Xray 26.11.9 started
+2026/12/11 12:20:06.475835 [Warning] core: Xray 26.11.9 started
+2026/12/11 12:20:49.024661 [Warning] core: Xray 26.11.9 started

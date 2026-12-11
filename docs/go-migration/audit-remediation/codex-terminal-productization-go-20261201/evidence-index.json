@@ -1,33 +1,40 @@
 {
   "schemaVersion": 2,
-  "currentRound": 34,
+  "currentRound": 35,
   "date": "2026-12-11",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
-  "previousProductHead": "cd955b6bec8c1ccbcd76643d7d8315e2a84cb3f4",
+  "productHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "previousProductHead": "c8a817525cafe0837c89a45cca4927b9c88fc93a",
   "evidenceCommit": null,
   "evidenceCommitNote": "Evidence is committed separately from product code; use the branch commit containing this file and [skip ci].",
-  "candidateSha256": "f4fee8fa864cdacea638d20ada25bed3006e01aef97f97d6c6bc53343e375180",
-  "currentEvidence": "evidence/round34-20261211/evidence-index.json",
+  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+  "currentEvidence": "evidence/round35-20261211/evidence-index.json",
+  "round34Evidence": "evidence/round34-20261211/",
   "round33Evidence": "evidence/round33-20261211/",
-  "currentChecksums": "evidence/round34-20261211/SHA256SUMS",
+  "currentChecksums": "evidence/round35-20261211/SHA256SUMS",
+  "round34Checksums": "evidence/round34-20261211/SHA256SUMS",
   "round33Checksums": "evidence/round33-20261211/SHA256SUMS",
-  "currentReport": "report-round34-20261211.md",
+  "currentReport": "report-round35-20261211.md",
+  "round34Report": "report-round34-20261211.md",
   "round33Report": "report-round33-20261211.md",
-  "ciForProductHead": "SEVEN_PRIMARY_WORKFLOWS_PLUS_REAL_ROOT_AND_PRIVACY_SUCCESS",
+  "ciForProductHead": "8_VISIBLE_WORKFLOW_RECORDS_SUCCESS",
   "overall": "GOAL_NO_GO_OPEN",
   "openRequirements": [
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
-    "Backup confirmation task title/cancellation persistence and install inline-input context remain open UX gaps",
-    "Sentence-level localization for remaining UsageErrors, dynamic doctor messages/Cause/detail and service/stats/ops reports",
+    "Sentence-level localization for remaining UsageErrors, unmapped dynamic doctor messages/detail and service/stats/ops reports",
     "Real online Actions translation generation",
     "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
-    "New full real-client/Nginx/TLS, port topology, migration, update, backup/restore business requalification beyond the Round33/34 scoped scenarios",
+    "New full real Nginx/TLS, relay, DNS/domain, port topology, migration, update, backup/restore and user-flow requalification beyond the scoped Round35 real probe",
     "D2-07 scheduled Xray/Nginx component-update handoff",
     "D2-13 trusted forward component update and Bash/Go comparison",
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 34,
+      "evidence": "evidence/round34-20261211/",
+      "note": "Compact home/users and paginated doctor index; e5d3eeefa/f4fee8fa."
+    },
     {
       "round": 33,
       "evidence": "evidence/round33-20261211/",
@@ -58,8 +65,8 @@
       "note": "The previous full 2026-12-02 index remains in Git history and is not current candidate evidence."
     }
   ],
-  "ciEvidence": "evidence/round34-20261211/ci-runs.json",
-  "currentCoverage": "menu-coverage-round34.json",
-  "designSupplement": "design-screen-matrix-round34-supplement.json",
-  "agentHandoffs": "agent-handoffs-round33-34.md"
+  "ciEvidence": "evidence/round35-20261211/ci-runs.json",
+  "currentCoverage": "menu-coverage-round35.json",
+  "designSupplement": "design-screen-matrix-round35-supplement.json",
+  "agentHandoffs": "agent-handoffs-round35.md"
 }

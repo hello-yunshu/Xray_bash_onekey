@@ -1,6 +1,12 @@
-# 当前状态（2026-12-11，Round34）
+# 当前状态（2026-12-11，Round35）
 
-Round33 补齐真实 Xray active/stopped 与端口冲突恢复证据，修复未验证回滚仍诱导重试及 UNKNOWN 结果误报“原端口有效”。Round34 将窄屏首页收敛为三行事实，去除用户页重复选中/主用户说明，主用户 R 改为可停留阻止页；doctor 全部检查改为失败优先分页索引、单项完整详情和限制帮助。965 catalog、全仓 test/vet/race、56 项 Python i18n、127 源扫描、93 颜色测试通过；`e5d3eeefa` 候选 `f4fee8fa…` 完成 45 份真实 PTY 与 VT100 图片，七项 workflow、real-root 和 Privacy Guard success。仅关闭所测具体层级/恢复缺陷，**不是 18 屏或完整业务验收**。备份确认标题/取消停留、安装行内输入上下文、动态消息本地化、在线翻译、外部终端、完整真实客户端/Nginx/更新/恢复拓扑、D2-07/D2-13 和 owner 视觉签收仍开放。整体 **NO_GO / OPEN**。详见 [Round34 报告](report-round34-20261211.md)与 [Round33 报告](report-round33-20261211.md)。
+Round35 完成备份确认标题与取消停留、安装端口等输入页上下文和局部重试，扩展 doctor 固定消息至 1042 catalog；新增 D→3 真实客户端/转发探测（URL、可选 marker、持久结果、再次探测），并区分通过/已尝试未通过/未运行。修复客户端日志泄密、预检与 relay 拨号误标及 stderr 并发 race。默认 finalrule 阻止回环/私网 origin；一次性测试最小放行后真实 HTTP 200/31 字节/marker 通过，配置逐字节恢复。最终产品提交 `fecb70a2b`，候选 `1538cb8c…`，15 份 PTY/PNG、11 组可见语义检查、独立复审与门禁日志已保留。**不是 18 屏或完整业务验收**：最终候选全仓 CI 以 Actions 为准，Nginx/TLS/relay/DNS/更新/恢复全拓扑、其余动态消息、在线翻译、外部终端、D2-07/D2-13、正式 OPS 和 owner 视觉签收仍开放。整体 **NO_GO / OPEN**。详见 [Round35 报告](report-round35-20261211.md)。
+
+---
+
+## Round34 状态（2026-12-11）
+
+Round34 将窄屏首页收敛为三行事实，去除用户页重复选中/主用户说明，主用户 R 改为可停留阻止页；doctor 全部检查改为失败优先分页索引、单项完整详情和限制帮助。965 catalog、全仓 test/vet/race、56 项 Python i18n、127 源扫描、93 颜色测试通过；`e5d3eeefa` 候选 `f4fee8fa…` 完成 45 份真实 PTY 与 VT100 图片，七项 workflow、real-root 和 Privacy Guard success。详见 [Round34 报告](report-round34-20261211.md)与 [Round33 报告](report-round33-20261211.md)。
 
 ---
 

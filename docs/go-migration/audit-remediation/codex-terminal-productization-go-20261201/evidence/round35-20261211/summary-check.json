@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "round": 35,
+  "checks": 11,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "evidenceId": "backup-confirm-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "创建备份（包含密钥）",
+        "1  继续",
+        "0  取消"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "backup-cancelled-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "已取消，未执行更改",
+        "0  返回上一级"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "install-port-context-en",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "Install proxy node",
+        "Node type",
+        "Default: 443",
+        "Public port"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "install-port-invalid-en",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "Enter a port between 1 and 65535."
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "doctor-summary-final-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "3  运行真实客户端 / 转发探测"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-url-final-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "Origin URL",
+        "http://",
+        "0  取消"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-invalid-url-final-en",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "Enter a valid http:// URL without user information."
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-marker-final-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "响应标记（可选）"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-failed-final4-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "失败",
+        "已尝试真实客户端路径；请求未通过",
+        "i/o timeout"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-detail-final4-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "真实客户端探测",
+        "可能原因：隧道、凭证或 origin 不可用",
+        "建议：查看详细信息",
+        "证据等级：已尝试真实客户端路径；请求未通过"
+      ],
+      "missing": []
+    },
+    {
+      "evidenceId": "probe-success-final4-zh",
+      "status": "PASS",
+      "requiredVisibleText": [
+        "通过",
+        "真实客户端已通过 127.0.0.1:443 到达 origin",
+        "HTTP/1.0 200 OK, 31 body bytes",
+        "真实客户端请求已成功完成"
+      ],
+      "missing": []
+    }
+  ],
+  "note": "Semantic checks on VT100-reconstructed visible text, not owner visual acceptance or all 18 screens."
+}
