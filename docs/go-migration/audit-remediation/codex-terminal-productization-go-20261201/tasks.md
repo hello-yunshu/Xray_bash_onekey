@@ -1,6 +1,12 @@
-# 当前状态（2026-12-11，Round32）
+# 当前状态（2026-12-11，Round34）
 
-Round32 将首页 D、诊断组和端口结果页 D 接入同一结构化诊断结果页：总体/计数/需处理项/下一步、全部检查、主动重跑和经确认的备份快捷入口。独立审查发现的多行 detail 丢失与详情返回重跑已修复。948 catalog、全仓 Go test/vet/race、56 项 Python i18n、127 源扫描、92 颜色测试通过；`386aa3a3d` 候选 `589aba61…` 完成六语 40×24 与中文 80×24 真实 PTY 验证，七项 workflow 全部 success。仅覆盖空根目录失败/跳过状态，健康节点/relay/真实客户端及端口 partial 的 D 流程仍需真实服务补拍；D2-07/D2-13、剩余 typed reports、在线翻译、外部终端和 18 屏最终签收未关闭。整体 **NO_GO / OPEN**。详见 [Round32 报告](report-round32-20261211.md)。
+Round33 补齐真实 Xray active/stopped 与端口冲突恢复证据，修复未验证回滚仍诱导重试及 UNKNOWN 结果误报“原端口有效”。Round34 将窄屏首页收敛为三行事实，去除用户页重复选中/主用户说明，主用户 R 改为可停留阻止页；doctor 全部检查改为失败优先分页索引、单项完整详情和限制帮助。965 catalog、全仓 test/vet/race、56 项 Python i18n、127 源扫描、93 颜色测试通过；`e5d3eeefa` 候选 `f4fee8fa…` 完成 45 份真实 PTY 与 VT100 图片，七项 workflow、real-root 和 Privacy Guard success。仅关闭所测具体层级/恢复缺陷，**不是 18 屏或完整业务验收**。备份确认标题/取消停留、安装行内输入上下文、动态消息本地化、在线翻译、外部终端、完整真实客户端/Nginx/更新/恢复拓扑、D2-07/D2-13 和 owner 视觉签收仍开放。整体 **NO_GO / OPEN**。详见 [Round34 报告](report-round34-20261211.md)与 [Round33 报告](report-round33-20261211.md)。
+
+---
+
+## Round32 状态（2026-12-11）
+
+Round32 将首页 D、诊断组和端口结果页 D 接入结构化诊断结果页，并修复多行 detail 丢失与详情返回重跑。其空根目录证据已由 Round33 真实服务和 Round34 索引化详情继续补充。详见 [Round32 报告](report-round32-20261211.md)。
 
 ---
 

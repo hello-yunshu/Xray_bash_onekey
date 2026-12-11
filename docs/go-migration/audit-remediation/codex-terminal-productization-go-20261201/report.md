@@ -1,6 +1,16 @@
-# 最新状态指针（2026-12-11，Round32）
+# 最新状态指针（2026-12-11，Round34）
 
-当前增量入口为 [Round32 诊断结果页产品化](report-round32-20261211.md)、[菜单覆盖清单](menu-coverage-round32.json)、[18 屏支撑流程补充矩阵](design-screen-matrix-round32-supplement.json)及[证据索引](evidence/round32-20261211/evidence-index.json)。产品提交 `386aa3a3d` 将首页 D、诊断组和端口结果页 D 从原始 CLI 输出改为“总体状态→需处理项→下一步→全部检查/重跑”，并提供经原确认的备份快捷入口；完整保留多行 detail，详情返回不重复采集。catalog **948** 条，全仓 test/vet/race、56 项 i18n、127 源扫描、92 项颜色测试通过，最终候选 `589aba61…` 的六语 40×24 与中文 80×24 真实 PTY 核验通过。独立审查发现的 detail 丢失和返回重跑已修复，`386aa3a3d` 七项 workflow 全部 success。**这是空根目录失败/跳过场景的诊断 UX 增量，不是健康节点或 18 屏最终签收；D2-07/D2-13、其余 typed reports、在线翻译、外部终端和完整视觉验收仍未关闭，整体 Goal 继续 NO_GO / OPEN。**
+当前入口为 [Round34 信息层级与诊断索引报告](report-round34-20261211.md)、[Round33 真实服务与恢复报告](report-round33-20261211.md)、[菜单覆盖](menu-coverage-round34.json)、[18 屏补充矩阵](design-screen-matrix-round34-supplement.json)、[子 Agent 记录](agent-handoffs-round33-34.md)及 [Round34 证据索引](evidence/round34-20261211/evidence-index.json)。产品 HEAD `e5d3eeefa`，候选 `f4fee8fa…`，catalog **965**。
+
+Round33 在真实 Xray active/stopped、443→8443 与 18443 冲突中确认并修复“未验证回滚仍诱导重试”，`cd955b6be` 另覆盖 UNKNOWN/空事务结果；其 PTY 中间候选 SHA 未能由留存产物证明，已如实标注。Round34 将六语 40 列首页压缩为服务/连接/用户证书三行事实，去除用户页重复 Selected 和长限制，主用户 R 改为可停留阻止页；诊断改为失败优先的分页索引、单项完整详情和限制帮助。最终 SHA 完成 45 份真实 PTY、45 张 VT100 重建 PNG，全仓 test/vet/race、56 项 i18n、965 catalog、127 源扫描、93 颜色和隐私检查通过，七个主 workflow、real-root acceptance 与 Privacy Guard 均 success。
+
+**这不是 18 屏最终签收或完整业务复验。** 备份确认标题/取消停留、安装行内输入上下文仍待改；完整六语动态消息、在线 Actions 翻译、Windows/RTL/手机、全尺寸 18 屏独立签收、真实客户端/Nginx/更新/恢复全拓扑、D2-07/D2-13 仍未关闭。整体 Goal 继续 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-11，Round32）
+
+Round32 将首页 D、诊断组和端口结果页 D 接入结构化诊断摘要、全部检查、主动重跑与条件备份入口；`386aa3a3d` 及候选 `589aba61…` 的证据仍只代表空根目录失败/跳过场景，已由 Round33/34 的真实服务和索引化详情继续推进。详见 [Round32 报告](report-round32-20261211.md)。
 
 ---
 

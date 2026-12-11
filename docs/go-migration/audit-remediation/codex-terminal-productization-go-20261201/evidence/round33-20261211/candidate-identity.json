@@ -1,0 +1,22 @@
+{
+  "round": 33,
+  "productCommit": "cd955b6bec8c1ccbcd76643d7d8315e2a84cb3f4",
+  "ptyCandidate": {
+    "sha256": "UNPROVEN_FROM_RETAINED_ARTIFACTS",
+    "note": "Handoff summary says 6d2b8a9d12a6d07fe4fde5b15c01bdf3aad4dc3086708f41a684b129f3a598e1, but the binary/build log was not retained and current remote artifacts could not verify it. Do not treat that value as authoritative evidence."
+  },
+  "existingCandidateSha256File": {
+    "value": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
+    "actualRound": 32,
+    "note": "Preserved verbatim for provenance; it does not identify the Round33 fixed PTY candidate."
+  },
+  "finalCommitScope": "cd955b6be includes the ROLLED_BACK recovery fix and the subsequently reviewed UNKNOWN/empty outcome fix. UNKNOWN has unit/task-loop and CI evidence, not a real UNKNOWN transaction injection.",
+  "realServiceEvidence": [
+    "doctor-active-summary/all",
+    "doctor-stopped-summary/all",
+    "port-result-8443",
+    "port-conflict-result-18443",
+    "port-conflict-D-doctor-summary/all/return"
+  ],
+  "hygiene": "check_evidence_hygiene.py --mask: 0 findings in 34 files. Additional email/share-URI scan found none in selected text artifacts."
+}

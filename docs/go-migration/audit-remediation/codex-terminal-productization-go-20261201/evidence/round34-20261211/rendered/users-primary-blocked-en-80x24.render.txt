@@ -1,0 +1,24 @@
+  Users / Remove a user…
+
+  The primary user cannot be removed. Share, QR and UUID changes remain
+  available.
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

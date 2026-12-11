@@ -1,0 +1,46 @@
+{
+  "round": 34,
+  "date": "2026-12-11",
+  "productCommit": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
+  "candidateSha256": "f4fee8fa864cdacea638d20ada25bed3006e01aef97f97d6c6bc53343e375180",
+  "toolchain": "golang:1.27.4 linux/amd64; CGO_ENABLED=0 GOOS=linux GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false",
+  "runtime": "Ubuntu .223 development host; disposable idleleo-r34-visual Docker/systemd container; direct Reality, Xray active, *:443; no production VPS",
+  "businessSetup": "Current Go core xray install --mode reality --transport raw --port 443 --domain <public default camouflage> --binary /opt/xray/xray --container; CLI, not claimed as menu install. service active/enabled and validator rc0.",
+  "doctorAtCapture": {
+    "ok": 7,
+    "warn": 3,
+    "fail": 0,
+    "unknown": 0,
+    "skip": 2,
+    "limitations": 5
+  },
+  "pty": {
+    "count": 45,
+    "renderedText": 45,
+    "png": 45,
+    "sizes": [
+      "six languages home/users at 40x24 except users-en 80x24",
+      "doctor zh/en 40x24 and 80x24",
+      "home en/zh 80x24",
+      "home en 120x40"
+    ],
+    "sanitization": "email addresses replaced with <redacted-user> before VT100 rendering; UUID/share URI scan zero; no private keys captured"
+  },
+  "gates": {
+    "goTestAll": 0,
+    "goVetAll": 0,
+    "goTestRace": 0,
+    "i18nPython56": 0,
+    "catalog965": 0,
+    "goUserMessageScan127": 0,
+    "color93Pass0Fail": 0,
+    "evidenceHygiene97Files0Findings": 0
+  },
+  "ci": "Seven primary workflows plus real-root acceptance and Privacy Guard success for e5d3eeefa; see ci-runs.json",
+  "limits": [
+    "No new real client request, Nginx/TLS topology, port mutation, restore, migration or update in Round34",
+    "No full 18-screen signoff or owner acceptance",
+    "Persian evidence is pyte cell/text preservation, not native RTL shaping",
+    "Round33 PTY candidate SHA is not proven by retained artifacts"
+  ]
+}

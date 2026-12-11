@@ -1,0 +1,40 @@
+  All checks / Run and diagnostics
+
+  PASS · managed directories · managed directories are present [layout]
+  PASS · manager metadata · manager metadata is readable [metadata]
+  PASS · Xray configuration · xray accepted the runtime config [validator]
+  PASS · config and key permissions · config and key permissions are
+  restrictive [permissions]
+  PASS · service-account read access · service account can read the committed
+  config [service-access]
+  NOT RUN · certificate · no managed certificate to check [certificate]
+  NOT RUN · Nginx · managed nginx is not installed [nginx]
+  FAIL · service units · xray unit is not active [services]
+  Detail: inactive
+  Suggestion: inspect the detail; this check never writes
+  WARN · backup · no backup is available [backup]
+  Suggestion: run idleleo backup create
+  PASS · disk space · enough free disk space [disk]
+  Detail: 3396 MiB
+  PASS · update lock · no update lock is held [lock]
+  WARN · geo data · geo assets are missing [geodata]
+  Detail: [geoip.dat geosite.dat]
+  Suggestion: inspect the detail; this check never writes
+  Limit: certificate chain, SAN matching and expiry are read from the managed
+  PEM; no public CA trust store is consulted
+  Limit: an external origin, DNS and cloud security groups are outside this
+  process; only what this host can reach is tested
+  Limit: a TCP connect or TLS handshake through a Reality inbound is not a
+  user session; only --client-probe proves one
+  Limit: a TLS listener probe proves the tunnel, not the public certificate
+  chain
+  Limit: a relay node has no Xray inbound or user credential; its
+  --client-probe is a real HTTP request through the Nginx stream and proves
+  forwarding, not a VLESS session
+  Evidence level: files and service state
+  Choose an action ›
+
+
+
+
+
