@@ -334,6 +334,11 @@ def ansi_category(rel, line):
             and "/invalidated-attempts/" not in posix
             and posix.endswith((".pty.log", ".screen.log", ".race.log", ".raw.log", ".screen.prefix.log", "-screen.prefix.log"))):
         return "terminal-evidence"
+    if (posix.startswith(audit_root) and "/evidence/" in posix
+            and "/gates/" in posix and suffix == ".log"):
+        # CI/test gate logs preserve scanner counterexamples and console ANSI
+        # for audit. They are captured output, never executed product source.
+        return "test-evidence"
     if posix in {
         old_runs + "terminal-final-20261130/legacy-round6/bash-install/" + name
         for name in ("expect.log", "install.log")
@@ -504,6 +509,10 @@ def test_static():
           "the Go TTY renderer is an explicit ANSI source")
     check(ansi_category(pathlib.Path("internal/cli/menu_logs.go"), 'menuLogTerminalSequence = regexp.MustCompile(`\\x1b`)') == "input-sanitizer",
           "the log escape matcher is classified as an input sanitizer")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round37-20261212/gates/test-install-failure.log"), 'DETAIL: \\x1b[31m') == "test-evidence",
+          "audit gate logs are captured test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round37-20261212/capture.py"), 'print("\\033[31m")') == "production-output-risk",
+          "the gate-log exception does not exempt evidence scripts")
     check(ansi_category(pathlib.Path("internal/cli/other.go"), 'fmt.Print("\\x1b[2J")') == "production-output-risk",
           "the narrow sanitizer classification does not exempt other Go output")
     check(ansi_category(pathlib.Path("internal/cli/menu_terminal_test.go"), '"\\x1b["') == "test-fixture",
