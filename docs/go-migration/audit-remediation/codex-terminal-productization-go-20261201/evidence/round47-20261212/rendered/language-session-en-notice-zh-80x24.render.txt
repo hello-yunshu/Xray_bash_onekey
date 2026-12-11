@@ -1,0 +1,24 @@
+  切换语言
+
+  仅本次会话使用；未写入系统设置。
+
+  1  简体中文   ✓ 当前
+  2  English
+  3  Français
+  4  فارسی
+  5  Русский
+  6  한국어
+
+  0  取消
+  选择操作 › 2
+Used for this session only; system settings were not changed.
+
+0  Back
+  Choose an action ›
+
+
+
+
+
+
+

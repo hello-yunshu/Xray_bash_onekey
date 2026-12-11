@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "round": 48,
+  "date": "2026-12-12",
+  "candidateCommit": "7709a08d35dd82584777abb1a88428e930be8338",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "report": "../../report-round48-20261212.md",
+  "coverage": "../../menu-coverage-round48.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": ["Six real 120x24 partial captures with full-length copy", "No claim of native RTL or owner signoff"]
+}
