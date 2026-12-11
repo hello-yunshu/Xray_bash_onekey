@@ -14827,6 +14827,202 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "636f6f4380e9098008285ae9a2c9ee673e6e68cbb8d131093a1dc6ffe2957f9d"
+    },
+    "menu.logs.choose": {
+      "source": "Choose a log to inspect. Reading logs never changes service state.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Choose a log to inspect. Reading logs never changes service state.",
+        "zh": "选择要查看的日志。读取日志不会改变服务状态。",
+        "fr": "Choisissez un journal à inspecter. La lecture ne modifie jamais l’état du service.",
+        "fa": "گزارشی را برای بررسی انتخاب کنید. خواندن گزارش‌ها وضعیت سرویس را تغییر نمی‌دهد.",
+        "ru": "Выберите журнал для просмотра. Чтение не изменяет состояние службы.",
+        "ko": "확인할 로그를 선택하세요. 로그를 읽어도 서비스 상태는 변경되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "14abdb8b617ef1807b40eb3538d178e3b1e8977de1ff4671d55bb93e727f7d5d"
+    },
+    "menu.logs.empty": {
+      "source": "This log file is empty.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "This log file is empty.",
+        "zh": "该日志文件为空。",
+        "fr": "Ce fichier journal est vide.",
+        "fa": "این فایل گزارش خالی است.",
+        "ru": "Этот файл журнала пуст.",
+        "ko": "이 로그 파일은 비어 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "da6f8cc279cedebe24aa43d5a635f10973d5fe7e5c9bff5f584d46f14e88c49d"
+    },
+    "menu.logs.filtered": {
+      "source": "Only the latest 200 records are loaded. Use R to reload and N/P to move between pages. Raw request fields are not translated; terminal control sequences and credential-shaped values are masked.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Only the latest 200 records are loaded. Use R to reload and N/P to move between pages. Raw request fields are not translated; terminal control sequences and credential-shaped values are masked.",
+        "zh": "仅加载最新 200 条记录。按 R 重新读取，按 N/P 翻页。原始请求字段不翻译；终端控制序列及疑似凭据值会被遮蔽。",
+        "fr": "Seuls les 200 derniers enregistrements sont chargés. R recharge, N/P change de page. Les champs de requête bruts ne sont pas traduits ; les séquences de contrôle du terminal et les valeurs ressemblant à des identifiants sont masquées.",
+        "fa": "فقط ۲۰۰ رکورد آخر بارگذاری می‌شود. برای بارگذاری دوباره R و برای صفحه‌ها از N/P استفاده کنید. فیلدهای خام درخواست ترجمه نمی‌شوند؛ دنباله‌های کنترل پایانه و مقادیر شبیه اعتبارنامه پنهان می‌شوند.",
+        "ru": "Загружаются только последние 200 записей. R — обновить, N/P — страницы. Исходные поля запросов не переводятся; управляющие последовательности терминала и значения, похожие на учётные данные, скрываются.",
+        "ko": "최신 레코드 200개만 불러옵니다. R은 다시 읽기, N/P는 페이지 이동입니다. 원본 요청 필드는 번역되지 않으며 터미널 제어 시퀀스와 자격 증명 형태의 값은 가려집니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "218fff1261b3d2f9d56228c057cf33e8382bc7ae4f6b9ec0cb62c6c9a5c86345"
+    },
+    "menu.logs.followFailed": {
+      "source": "Log following stopped because the read failed. No service restart or log cleanup was performed.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Log following stopped because the read failed. No service restart or log cleanup was performed.",
+        "zh": "由于读取失败，已停止跟随日志；未重启服务，也未清理日志。",
+        "fr": "Le suivi s’est arrêté après un échec de lecture. Aucun redémarrage ni nettoyage du journal n’a été effectué.",
+        "fa": "به دلیل شکست در خواندن، دنبال‌کردن گزارش متوقف شد. هیچ راه‌اندازی دوباره یا پاک‌سازی گزارش انجام نشد.",
+        "ru": "Слежение остановлено из-за ошибки чтения. Перезапуск службы и очистка журнала не выполнялись.",
+        "ko": "읽기 실패로 로그 따라가기가 중지되었습니다. 서비스 재시작이나 로그 정리는 수행되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ff6419290117ac00fc37ac7834f80588daf120f03b34dc43fa6dad57837ff0b8"
+    },
+    "menu.logs.followHint": {
+      "source": "Following appends new records. Enter 0 to stop and return; it also stops automatically after 5 minutes.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Following appends new records. Enter 0 to stop and return; it also stops automatically after 5 minutes.",
+        "zh": "跟随模式会持续追加新记录。输入 0 停止并返回；最长运行 5 分钟后也会自动停止。",
+        "fr": "Le suivi ajoute les nouveaux enregistrements. Saisissez 0 pour arrêter et revenir ; il s’arrête aussi automatiquement après 5 minutes.",
+        "fa": "در حالت دنبال‌کردن، رکوردهای جدید افزوده می‌شوند. برای توقف و بازگشت 0 وارد کنید؛ این حالت پس از ۵ دقیقه نیز خودکار متوقف می‌شود.",
+        "ru": "Режим слежения добавляет новые записи. Введите 0, чтобы остановиться и вернуться; автоматическая остановка произойдёт через 5 минут.",
+        "ko": "따라가기 모드는 새 레코드를 계속 추가합니다. 0을 입력하면 중지하고 돌아가며 5분 후에도 자동으로 중지됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f51a3fe7ef0b22936e9b9e26651044ba26b76e14cb814171005d116ab9abc526"
+    },
+    "menu.logs.followLimit": {
+      "source": "Following stopped after the 5-minute limit. No service action was performed.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Following stopped after the 5-minute limit. No service action was performed.",
+        "zh": "已达到 5 分钟上限并停止跟随；未执行任何服务操作。",
+        "fr": "Suivi arrêté après la limite de 5 minutes. Aucune action sur le service n’a été effectuée.",
+        "fa": "دنبال‌کردن پس از حد ۵ دقیقه متوقف شد. هیچ عملی روی سرویس انجام نشد.",
+        "ru": "Слежение остановлено по лимиту в 5 минут. Действия со службой не выполнялись.",
+        "ko": "5분 제한에 도달하여 따라가기를 중지했습니다. 서비스 작업은 수행되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "27cf46d62bf07981460ca7335f5d3545153b61988f07a2542477fb08cd328347"
+    },
+    "menu.logs.followStopped": {
+      "source": "Following stopped. No service action or log cleanup was performed.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Following stopped. No service action or log cleanup was performed.",
+        "zh": "已停止跟随；未执行服务操作或日志清理。",
+        "fr": "Suivi arrêté. Aucune action sur le service ni nettoyage du journal n’a été effectué.",
+        "fa": "دنبال‌کردن متوقف شد. هیچ عملی روی سرویس یا پاک‌سازی گزارش انجام نشد.",
+        "ru": "Слежение остановлено. Действия со службой и очистка журнала не выполнялись.",
+        "ko": "따라가기를 중지했습니다. 서비스 작업이나 로그 정리는 수행되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f7ed9b90c0017bec1946bd2135d46553d3de974f174513eaa45a25e6aea6efe"
+    },
+    "menu.logs.missing": {
+      "source": "This log file does not exist yet. Generate traffic or start the service, then refresh.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "This log file does not exist yet. Generate traffic or start the service, then refresh.",
+        "zh": "该日志文件尚不存在。可产生访问流量或启动服务后再刷新。",
+        "fr": "Ce fichier journal n’existe pas encore. Générez du trafic ou démarrez le service, puis rechargez.",
+        "fa": "این فایل گزارش هنوز وجود ندارد. ترافیک ایجاد کنید یا سرویس را شروع کنید، سپس بارگذاری دوباره را بزنید.",
+        "ru": "Этого файла журнала пока нет. Создайте трафик или запустите службу, затем обновите страницу.",
+        "ko": "이 로그 파일은 아직 없습니다. 트래픽을 발생시키거나 서비스를 시작한 후 새로고침하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d191f9fcf6d8ec0c5470f78f8f0902290385a3665bc14ac34ca899fcfd6a845"
+    },
+    "menu.logs.next": {
+      "source": "Next page",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Next page",
+        "zh": "下一页",
+        "fr": "Page suivante",
+        "fa": "صفحه بعد",
+        "ru": "Следующая страница",
+        "ko": "다음 페이지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ccf376f01ac81277235928a4042744eb9570da4f87614cee5e8b47dfe02bf2ae"
+    },
+    "menu.logs.previous": {
+      "source": "Previous page",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Previous page",
+        "zh": "上一页",
+        "fr": "Page précédente",
+        "fa": "صفحه قبل",
+        "ru": "Предыдущая страница",
+        "ko": "이전 페이지"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4a9c3e71193cf9b479a3f3fb40b0872e328dc169f8a4395f8aab0d306d0221df"
+    },
+    "menu.logs.range": {
+      "source": "Showing records %d–%d of %d loaded",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Showing records %d–%d of %d loaded",
+        "zh": "显示已加载的第 %d–%d 条记录，共 %d 条",
+        "fr": "Enregistrements %d–%d affichés sur %d chargés",
+        "fa": "نمایش رکوردهای %d–%d از %d مورد بارگذاری‌شده",
+        "ru": "Показаны записи %d–%d из %d загруженных",
+        "ko": "불러온 레코드에서 %d–%d번 표시 (전체 %d개)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f02b2cd28c61b3a249aca2f35df8d4719978f049f5971321e024f02cc160585b"
+    },
+    "menu.logs.readFailed": {
+      "source": "The log could not be read. Check the managed file permissions and service state.",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "The log could not be read. Check the managed file permissions and service state.",
+        "zh": "无法读取日志。请检查托管日志文件权限和服务状态。",
+        "fr": "Impossible de lire le journal. Vérifiez les permissions du fichier géré et l’état du service.",
+        "fa": "خواندن گزارش ممکن نشد. مجوزهای فایل مدیریت‌شده و وضعیت سرویس را بررسی کنید.",
+        "ru": "Не удалось прочитать журнал. Проверьте права управляемого файла и состояние службы.",
+        "ko": "로그를 읽을 수 없습니다. 관리되는 파일 권한과 서비스 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c9f5c11966ed9656970000637e110c9353e0d18e084d34b2f525ab1b4a4b1a4"
+    },
+    "menu.logs.refresh": {
+      "source": "Reload",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "Reload",
+        "zh": "重新读取",
+        "fr": "Recharger",
+        "fa": "بارگذاری دوباره",
+        "ru": "Обновить",
+        "ko": "다시 읽기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3c688946b8902a4cfbd10d427aa9422daa58637509cbaee95de6bf237a7e8021"
+    },
+    "menu.logs.scope": {
+      "source": "%s · latest %d records at most",
+      "context": "Go menu log snapshot and follow task; raw records stay untranslated and are display-sanitized.",
+      "translations": {
+        "en": "%s · latest %d records at most",
+        "zh": "%s · 最多显示最新 %d 条",
+        "fr": "%s · %d derniers enregistrements maximum",
+        "fa": "%s · حداکثر %d رکورد آخر",
+        "ru": "%s · не более %d последних записей",
+        "ko": "%s · 최신 레코드 최대 %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "93d3c3502d119ad84e2ef5fb2db3ba221e03e5ee500b57df08e7a9beffb9900c"
     }
   },
   "translationAcceptance": {

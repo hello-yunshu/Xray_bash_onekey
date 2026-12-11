@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -84,6 +85,28 @@ func TestShowLogBoundsSnapshotAndFollowsAppends(t *testing.T) {
 	if got := followed.String(); !strings.Contains(got, "old-3") || !strings.Contains(got, "live-marker") {
 		t.Fatalf("follow missed records: %q", got)
 	}
+}
+
+func TestShowLogSnapshotCancellationStopsLargeRead(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	pr, pw := io.Pipe()
+	done := make(chan error, 1)
+	go func() {
+		done <- writeLastLogLines(ctx, pr, 20, io.Discard)
+	}()
+	if _, err := pw.Write([]byte("first-line\n")); err != nil {
+		t.Fatal(err)
+	}
+	cancel()
+	select {
+	case err := <-done:
+		if !errors.Is(err, context.Canceled) {
+			t.Fatalf("cancelled read returned %v, want context.Canceled", err)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("snapshot read did not observe cancellation")
+	}
+	_ = pw.Close()
 }
 
 func writeLog(t *testing.T, root, rel, body string) string {

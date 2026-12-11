@@ -42,6 +42,9 @@ type ExecResult struct {
 
 var secretLine = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:privateKey|private_key|shortId|short_id|password|token|uuid|id))\s*["']?\s*[:=]\s*["']?([^\s"',}]+)`)
 var probeQuerySecret = regexp.MustCompile(`(?i)([?&](?:pbk|sid)=)([^&#\s"']+)`)
+var authorizationValue = regexp.MustCompile(`(?i)("?(?:proxy-)?authorization"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var cookieHeaderValue = regexp.MustCompile(`(?i)("?(?:set-)?cookie"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var credentialField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
 var standardUUID = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
 
@@ -129,6 +132,9 @@ func redact(s string) string {
 // UUID and share-link query masking to real-client diagnostic tails.
 func RedactDiagnostic(s string) string {
 	s = redact(s)
+	s = authorizationValue.ReplaceAllString(s, "$1[REDACTED]")
+	s = cookieHeaderValue.ReplaceAllString(s, "$1[REDACTED]")
+	s = credentialField.ReplaceAllString(s, "$1$2=[REDACTED]")
 	s = probeQuerySecret.ReplaceAllString(s, "$1[REDACTED]")
 	return standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
 }

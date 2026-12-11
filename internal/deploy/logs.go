@@ -60,7 +60,10 @@ func ShowLog(ctx context.Context, root, kind string, lines int, follow bool, out
 	if !stat.Mode().IsRegular() {
 		return fmt.Errorf("managed log is not a regular file")
 	}
-	if err := writeLastLogLines(f, lines, out); err != nil {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := writeLastLogLines(ctx, contextLogReader{ctx: ctx, r: f}, lines, out); err != nil {
 		return err
 	}
 	if !follow {
@@ -99,7 +102,7 @@ func ShowLog(ctx context.Context, root, kind string, lines int, follow bool, out
 			if _, err = f.Seek(pos, io.SeekStart); err != nil {
 				return err
 			}
-			n, copyErr := io.Copy(out, f)
+			n, copyErr := io.Copy(out, contextLogReader{ctx: ctx, r: f})
 			pos += n
 			if copyErr != nil {
 				return copyErr
@@ -108,10 +111,31 @@ func ShowLog(ctx context.Context, root, kind string, lines int, follow bool, out
 	}
 }
 
-func writeLastLogLines(r io.Reader, count int, out io.Writer) error {
+// contextLogReader checks cancellation before each read so scanning a large
+// retained log cannot ignore Stop until the whole file has been consumed.
+type contextLogReader struct {
+	ctx context.Context
+	r   io.Reader
+}
+
+func (r contextLogReader) Read(p []byte) (int, error) {
+	if err := r.ctx.Err(); err != nil {
+		return 0, err
+	}
+	return r.r.Read(p)
+}
+
+func writeLastLogLines(ctx context.Context, r io.Reader, count int, out io.Writer) error {
 	buf := make([]string, 0, count)
 	s := bufio.NewScanner(r)
+	// Access logs can contain long request URIs. The default 64 KiB scanner
+	// token limit would turn one valid record into a failed snapshot; allow a
+	// bounded 1 MiB record and surface larger ones as an explicit read error.
+	s.Buffer(make([]byte, 64*1024), 1024*1024)
 	for s.Scan() {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		if len(buf) == count {
 			copy(buf, buf[1:])
 			buf = buf[:count-1]

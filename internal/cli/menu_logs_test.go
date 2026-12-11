@@ -1,0 +1,280 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+	"unicode/utf8"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+)
+
+func writeMenuLogFixture(t *testing.T, root, kind, body string) string {
+	t.Helper()
+	path := filepath.Join(root, "var/log/xray", kind+".log")
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func captureMenuLogsTask(t *testing.T, root, language, input string, follow bool) (string, string) {
+	t.Helper()
+	var out, errOut bytes.Buffer
+	reader := strings.NewReader(input)
+	opts := Options{In: reader, Out: &out, Err: &errOut, TTY: true}
+	cfg := config{root: root, lang: language}
+	menuLogsTask(context.Background(), bufio.NewScanner(reader), opts, cfg, follow)
+	return out.String(), errOut.String()
+}
+
+func TestMenuLogsSnapshotShowsRecordsAndReturns(t *testing.T) {
+	root := t.TempDir()
+	writeMenuLogFixture(t, root, "access", "first-record\nsecond-record\n")
+	out, errOut := captureMenuLogsTask(t, root, "en", "1\n0\n", false)
+
+	if errOut != "" {
+		t.Fatalf("unexpected stderr: %q", errOut)
+	}
+	for _, want := range []string{
+		i18n.T("en", "menu.logs.scope", i18n.T("en", "menu.logs.access"), menuLogSnapshotLimit),
+		"first-record", "second-record", "0  Back", "R  " + i18n.T("en", "menu.logs.refresh"),
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("snapshot output omitted %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "COMMITTED") || strings.Contains(out, "menu.command.failed") {
+		t.Fatalf("read-only snapshot implied a mutation or command failure: %q", out)
+	}
+}
+
+func TestMenuLogsSnapshotMissingAndEmptyAreDistinct(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body *string
+		want string
+		tone menuTone
+	}{
+		{name: "missing", want: "menu.logs.missing", tone: menuToneWarning},
+		{name: "empty", body: stringPtr(""), want: "menu.logs.empty", tone: menuToneMuted},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := t.TempDir()
+			if tc.body != nil {
+				writeMenuLogFixture(t, root, "error", *tc.body)
+			}
+			snapshot := menuLogsLoad(context.Background(), config{root: root, lang: "en"}, "error")
+			page := menuLogsSnapshotPage(config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24}, snapshot, []menuLogPageRange{{}}, 0, "menu.action.logs")
+			if !menuPageContainsText(page, i18n.T("en", tc.want)) {
+				t.Fatalf("page omitted %s: %#v", tc.want, page.Summary)
+			}
+			if len(page.Summary) < 2 || page.Summary[1].Tone != tc.tone {
+				t.Fatalf("state tone/page rows incorrect: %#v", page.Summary)
+			}
+		})
+	}
+}
+
+func TestMenuLogsSnapshotFailureShowsReason(t *testing.T) {
+	old := menuLogsShow
+	t.Cleanup(func() { menuLogsShow = old })
+	menuLogsShow = func(context.Context, string, string, int, bool, io.Writer) error {
+		return errors.New("permission denied for /private/var/log/xray/error.log")
+	}
+	snapshot := menuLogsLoad(context.Background(), config{root: "/tmp/root", lang: "en"}, "error")
+	page := menuLogsSnapshotPage(config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24}, snapshot, []menuLogPageRange{{}}, 0, "menu.action.logs")
+	if !menuPageContainsText(page, i18n.T("en", "menu.logs.readFailed")) || !menuPageContainsText(page, "permission denied") {
+		t.Fatalf("failure did not retain actionable cause: %#v", page.Summary)
+	}
+}
+
+func TestMenuLogDisplayTextFiltersTerminalAndCredentialValues(t *testing.T) {
+	raw := "safe\x1b[2J\x1b]0;bad-title\x07 line\r\n" +
+		"uuid=11111111-1111-4111-8111-111111111111 \u202ehidden\u202c " +
+		"https://example.test/?pbk=secret-public-key&sid=secret-sid\n"
+	got := menuLogDisplayText(raw)
+	for _, forbidden := range []string{"\x1b", "\r", "\u202e", "\u202c", "11111111-1111-4111-8111-111111111111", "secret-public-key", "secret-sid", "bad-title"} {
+		if strings.Contains(got, forbidden) {
+			t.Fatalf("display text retained %q: %q", forbidden, got)
+		}
+	}
+	if !strings.Contains(got, "safe line") || !strings.Contains(got, "uuid=[REDACTED]") {
+		t.Fatalf("safe log content was lost: %q", got)
+	}
+}
+
+func TestMenuLogPaginationNeverDropsOrDuplicatesRecords(t *testing.T) {
+	lines := make([]string, 180)
+	for i := range lines {
+		lines[i] = fmt.Sprintf("record-%03d %s", i, strings.Repeat("x", 90))
+	}
+	snapshot := menuLogSnapshot{kind: "access", lines: lines}
+	for _, width := range []int{20, 40, 80, 120} {
+		caps := menuTerminalCaps{Columns: width, Rows: 24}
+		pages := menuLogPaginate("zh", caps, snapshot)
+		if len(pages) < 2 {
+			t.Fatalf("width %d produced %d pages, want multiple", width, len(pages))
+		}
+		var displayed strings.Builder
+		for i, pageRange := range pages {
+			if len(pageRange.rows) == 0 {
+				t.Fatalf("width %d page %d has no display rows", width, i)
+			}
+			for _, row := range pageRange.rows {
+				displayed.WriteString(row)
+			}
+			frame := menuLogsSnapshotPage(config{lang: "zh"}, caps, snapshot, pages, i, "menu.action.logs")
+			frame.Prompt = i18n.T("zh", "menu.prompt")
+			if height := menuLogPageHeight(frame, caps); height > caps.Rows {
+				t.Fatalf("width %d page %d height=%d rows=%d", width, i, height, caps.Rows)
+			}
+		}
+		want := strings.Join(lines, "")
+		if got := displayed.String(); got != want {
+			t.Fatalf("width %d display chunks changed raw records: got %d bytes want %d", width, len(got), len(want))
+		}
+	}
+}
+
+func TestMenuLogSplitDisplayRecordPreservesUTF8AndBytes(t *testing.T) {
+	for _, line := range []string{
+		"  " + strings.Repeat("abc/", 100),
+		"2026 删除节点 " + strings.Repeat("数据", 80) + " https://example.test/path",
+		strings.Repeat("é", 120),
+	} {
+		parts := menuLogSplitDisplayRecord(line, 24)
+		if got := strings.Join(parts, ""); got != line {
+			t.Fatalf("split changed record bytes: got %q want %q", got, line)
+		}
+		for _, part := range parts {
+			if !utf8.ValidString(part) {
+				t.Fatalf("split produced invalid UTF-8: %x", []byte(part))
+			}
+			if displayColumns(part) > 24 {
+				t.Fatalf("part width=%d exceeds 24: %q", displayColumns(part), part)
+			}
+		}
+	}
+}
+
+func TestMenuLogsSnapshotSixLanguages(t *testing.T) {
+	root := t.TempDir()
+	writeMenuLogFixture(t, root, "access", "real-log-record\n")
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		out, errOut := captureMenuLogsTask(t, root, language, "1\n0\n", false)
+		if errOut != "" {
+			t.Fatalf("%s stderr=%q", language, errOut)
+		}
+		if !strings.Contains(out, i18n.T(language, "menu.logs.scope", i18n.T(language, "menu.logs.access"), menuLogSnapshotLimit)) {
+			t.Errorf("%s omitted localized scope: %q", language, out)
+		}
+		if language != "en" && strings.Contains(out, "latest 200 records") {
+			t.Errorf("%s leaked English source into snapshot: %q", language, out)
+		}
+	}
+}
+
+func TestMainMenuLogsRouteOpensTaskAndReturns(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	writeMenuLogFixture(t, root, "access", "main-menu-log-marker\n")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("5\nl\n2\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), "main-menu-log-marker") {
+		t.Fatalf("5/L/2/1 did not open log snapshot: %q", out.String())
+	}
+}
+
+func TestMenuLogsFollowStopsOnZeroWithoutSecondReader(t *testing.T) {
+	oldShow, oldLimit := menuLogsShow, menuLogsFollowLimit
+	t.Cleanup(func() { menuLogsShow, menuLogsFollowLimit = oldShow, oldLimit })
+	menuLogsFollowLimit = time.Second
+	menuLogsShow = func(ctx context.Context, _ string, _ string, _ int, follow bool, out io.Writer) error {
+		if !follow {
+			t.Error("follow used snapshot mode")
+		}
+		_, _ = out.Write([]byte("live-line\n"))
+		<-ctx.Done()
+		return nil
+	}
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("x\n0\n0\n")
+	scanner := bufio.NewScanner(input)
+	done := make(chan struct{})
+	go func() {
+		menuLogsFollow(context.Background(), scanner, Options{In: input, Out: &out, Err: &errOut, TTY: true}, config{lang: "en", root: t.TempDir()}, "access", "menu.action.logsFollow")
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(3 * time.Second):
+		t.Fatal("follow did not stop and return")
+	}
+	text := out.String()
+	if !strings.Contains(text, "live-line") || !strings.Contains(text, i18n.T("en", "menu.logs.followStopped")) {
+		t.Fatalf("follow output missing line or stop result: %q", text)
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid follow key was not retried: %q", errOut.String())
+	}
+}
+
+func TestMenuLogLineWriterBoundsUnterminatedRecord(t *testing.T) {
+	var out bytes.Buffer
+	writer := &menuLogLineWriter{out: &out}
+	if _, err := writer.Write(bytes.Repeat([]byte("x"), menuLogMaxRecordBytes+1)); err == nil {
+		t.Fatal("oversized unterminated record was accepted without an error")
+	}
+	if out.Len() != 0 {
+		t.Fatalf("oversized partial record was emitted: %d bytes", out.Len())
+	}
+}
+
+func TestMenuLogsFollowFailureIsNotSuccess(t *testing.T) {
+	oldShow := menuLogsShow
+	t.Cleanup(func() { menuLogsShow = oldShow })
+	menuLogsShow = func(context.Context, string, string, int, bool, io.Writer) error {
+		return errors.New("read failed: permission denied")
+	}
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("0\n")
+	menuLogsFollow(context.Background(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut, TTY: true}, config{lang: "en"}, "access", "menu.action.logsFollow")
+	normalized := strings.Join(strings.Fields(stripTestANSI(out.String())), " ")
+	if !strings.Contains(normalized, i18n.T("en", "menu.logs.followFailed")) || strings.Contains(normalized, i18n.T("en", "menu.logs.followStopped")) {
+		t.Fatalf("early read failure was hidden as ordinary stop: %q", out.String())
+	}
+}
+
+func menuPageContainsText(page menuPage, want string) bool {
+	for _, row := range page.Summary {
+		if strings.Contains(row.Text, want) {
+			return true
+		}
+	}
+	for _, section := range page.Sections {
+		for _, row := range section.Rows {
+			if strings.Contains(row.Text, want) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func stringPtr(value string) *string { return &value }
