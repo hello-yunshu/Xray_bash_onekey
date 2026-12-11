@@ -400,6 +400,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuLogsTask(ctx, scanner, opts, displayCfg, selected.mode == "logs-follow")
 			continue
 		}
+		if menuRouteID(selected) == "stats" {
+			menuStatsTask(ctx, scanner, opts, displayCfg)
+			continue
+		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, scanner, opts, displayCfg)
 			continue

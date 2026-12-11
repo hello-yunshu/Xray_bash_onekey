@@ -15023,6 +15023,104 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "93d3c3502d119ad84e2ef5fb2db3ba221e03e5ee500b57df08e7a9beffb9900c"
+    },
+    "menu.stats.unavailable": {
+      "source": "Traffic statistics are unavailable. This is not proof that traffic is zero.",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "Traffic statistics are unavailable. This is not proof that traffic is zero.",
+        "zh": "无法读取流量统计；这不代表流量为零。",
+        "fr": "Statistiques de trafic indisponibles. Cela ne prouve pas un trafic nul.",
+        "fa": "آمار ترافیک در دسترس نیست؛ این به معنای صفر بودن ترافیک نیست.",
+        "ru": "Статистика трафика недоступна. Это не доказывает нулевой трафик.",
+        "ko": "트래픽 통계를 사용할 수 없습니다. 이것이 트래픽이 0이라는 증거는 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e97a0dfdf63acf40246cf108f53ac19acfaeb14beba7d686c497623317de6af0"
+    },
+    "menu.stats.invalidReport": {
+      "source": "The statistics command returned an unreadable report. No traffic total is claimed.",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "The statistics command returned an unreadable report. No traffic total is claimed.",
+        "zh": "统计命令返回了无法解析的报告；不显示任何流量总量。",
+        "fr": "La commande de statistiques a renvoyé un rapport illisible. Aucun total n’est affirmé.",
+        "fa": "فرمان آمار گزارش ناخوانایی برگرداند؛ هیچ مجموع ترافیکی اعلام نمی‌شود.",
+        "ru": "Команда статистики вернула нечитаемый отчёт. Итоговый трафик не заявляется.",
+        "ko": "통계 명령이 읽을 수 없는 보고서를 반환했습니다. 트래픽 합계를 표시하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bbc1bb50e2943bf5b4dc8ac120b82b6a50fe933b15f7f0742de593596e88899f"
+    },
+    "menu.stats.cumulativeHint": {
+      "source": "Cumulative counters since the current Xray start. Reload to query again; no counter is reset.",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "Cumulative counters since the current Xray start. Reload to query again; no counter is reset.",
+        "zh": "显示本次 Xray 启动以来的累计计数。重新读取会再次查询，不会重置计数器。",
+        "fr": "Compteurs cumulés depuis le démarrage actuel de Xray. Recharger interroge à nouveau sans réinitialiser les compteurs.",
+        "fa": "شمارنده‌های تجمیعی از شروع فعلی Xray. بارگذاری دوباره بدون بازنشانی شمارنده‌ها پرس‌وجو می‌کند.",
+        "ru": "Накопительные счётчики с текущего запуска Xray. Обновление выполняет новый запрос без сброса счётчиков.",
+        "ko": "현재 Xray 시작 이후의 누적 카운터입니다. 새로고침은 다시 조회하며 카운터를 초기화하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4e48301fa8cc21681fbf0e6c12301ad6b1fd272482d26ae19baaaea156837650"
+    },
+    "menu.stats.empty": {
+      "source": "No inbound counters were returned. Generate traffic or check that the statistics API is enabled.",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "No inbound counters were returned. Generate traffic or check that the statistics API is enabled.",
+        "zh": "未返回入站计数器。可产生一些流量，或检查统计 API 是否已启用。",
+        "fr": "Aucun compteur entrant renvoyé. Générez du trafic ou vérifiez que l’API de statistiques est activée.",
+        "fa": "هیچ شمارنده ورودی بازگردانده نشد. ترافیک ایجاد کنید یا فعال بودن API آمار را بررسی کنید.",
+        "ru": "Входящие счётчики не возвращены. Создайте трафик или проверьте, включён ли API статистики.",
+        "ko": "인바운드 카운터가 반환되지 않았습니다. 트래픽을 발생시키거나 통계 API가 활성화되어 있는지 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "33342b214dcad3d86a12ab8014adaf5acf6a06c6ba9d2f5d0f87ff48e9a316df"
+    },
+    "menu.stats.inbound": {
+      "source": "Inbound: %s",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "Inbound: %s",
+        "zh": "入站：%s",
+        "fr": "Entrant : %s",
+        "fa": "ورودی: %s",
+        "ru": "Входящий: %s",
+        "ko": "인바운드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ba9dac1dd03ff3f6feddfa6548a4428891fdf9dda15e33927ca300ce872c1bae"
+    },
+    "menu.stats.totals": {
+      "source": "Uplink total: %s · Downlink total: %s",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "Uplink total: %s · Downlink total: %s",
+        "zh": "上行累计：%s · 下行累计：%s",
+        "fr": "Total montant : %s · Total descendant : %s",
+        "fa": "مجموع بالارونده: %s · مجموع پایین‌رونده: %s",
+        "ru": "Всего исходящего: %s · Всего входящего: %s",
+        "ko": "업링크 합계: %s · 다운링크 합계: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "573ea770f54aaf32abcdf7a73358bea7d5cd96f5b0f162cb471f5ae1f27f0c7d"
+    },
+    "menu.stats.otherCounter": {
+      "source": "%s = %s",
+      "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
+      "translations": {
+        "en": "%s = %s",
+        "zh": "%s = %s",
+        "fr": "%s = %s",
+        "fa": "%s = %s",
+        "ru": "%s = %s",
+        "ko": "%s = %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8427da177257ca4752d579172367ca82d79f7b7913475822062d5a7f4aeb6ff3"
     }
   },
   "translationAcceptance": {
