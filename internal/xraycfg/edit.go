@@ -195,13 +195,29 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 			NoChanges: true,
 		}, nil
 	}
+	oldPrimaryPort, oldPublicPort := spec.Port, spec.PublicPort
+	preservedPorts := map[int]bool{}
+	for _, item := range inbounds {
+		if port := asInt(asMap(item)["port"]); port > 0 {
+			preservedPorts[port] = true
+		}
+	}
 	changed, err := applyEditRequest(&spec, base, req)
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
-	// The running service owns the ports this patch preserves, so a bind probe
-	// would report a conflict against our own listener.
-	spec.SkipPortProbe = true
+	// Only a binding that actually moves needs a fresh availability probe.
+	// Unchanged listeners are owned by the running service and would fail a
+	// bind test against themselves.
+	if (base.Mode == ModeReality || base.Mode == ModeNone) &&
+		spec.Port != oldPrimaryPort && !preservedPorts[spec.Port] && !PortAvailable(spec.Listen, spec.Port) {
+		return Generated{}, EditResult{}, fmt.Errorf("port %d is already in use on %s; stop the listener or choose another --port", spec.Port, probeAddr(spec.Listen))
+	}
+	nginxFront := base.Mode == ModeRealityNginx || base.Mode == ModeTLS || base.Mode == ModeRealityBalance
+	if nginxFront && spec.PublicPort != oldPublicPort && !preservedPorts[spec.PublicPort] && !PortAvailable("", spec.PublicPort) {
+		return Generated{}, EditResult{}, fmt.Errorf("public port %d is already in use on 0.0.0.0; stop the listener or choose another --port", spec.PublicPort)
+	}
+	spec.PreservedPorts = preservedPorts
 	g, err := Generate(spec)
 	if err != nil {
 		return Generated{}, EditResult{}, err

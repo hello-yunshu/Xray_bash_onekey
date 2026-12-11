@@ -40,6 +40,7 @@ type menuPortResult struct {
 	clientOK     bool
 	rollbackOK   bool
 	reservedPort int
+	busyPort     int
 }
 
 // menuPublicPortTask owns the port-change task loop so a rejected port can be
@@ -168,12 +169,16 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		// A rejected preview is still a result: keep the old port, name the
 		// failing validation point when the core reported one, and leave the
 		// user on a result page instead of a bare exit-code line.
+		state := menuFailureStateWithStderr(raw, errRaw)
 		if reserved != nil {
-			result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureState(raw), raw, errRaw)
-			result.reservedPort = reserved.Port
-			return result, true
+			state = menuFailureState(raw)
 		}
-		return menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), menuFailureStateWithStderr(raw, errRaw), raw, errRaw), true
+		result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), state, raw, errRaw)
+		if reserved != nil {
+			result.reservedPort = reserved.Port
+		}
+		menuMarkPortBusy(&result, editFailure, port)
+		return result, true
 	}
 	var preview menuConfigEditReport
 	if json.Unmarshal(raw, &preview) != nil || !preview.DryRun || (!preview.NoChanges && len(preview.Changed) == 0) {
@@ -220,8 +225,19 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if reserved != nil {
 		result.reservedPort = reserved.Port
 	}
+	menuMarkPortBusy(&result, editFailure, port)
 	result.transport, result.inbound, result.users = transport, inboundIndex, users
 	return result, true
+}
+
+func menuMarkPortBusy(result *menuPortResult, err error, port int) {
+	if err == nil {
+		return
+	}
+	needle := fmt.Sprintf("port %d is already in use", port)
+	if strings.Contains(strings.ToLower(err.Error()), needle) {
+		result.busyPort = port
+	}
 }
 
 func menuPortTransactionOutcome(code int, raw []byte, failure error) string {
@@ -636,6 +652,9 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		detail := strings.TrimSpace(strings.TrimPrefix(result.state, "FAILED · "))
 		if result.reservedPort != 0 {
 			detail = i18n.T(cfg.lang, "menu.port.result.reservedPort", result.reservedPort)
+		}
+		if result.busyPort != 0 {
+			detail = i18n.T(cfg.lang, "menu.install.portBusy", result.busyPort)
 		}
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
 		if detail != "" && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {

@@ -278,6 +278,119 @@ func TestEditPortOnlyTouchesPort(t *testing.T) {
 	}
 }
 
+func TestEditRuntimeRejectsOccupiedNewPorts(t *testing.T) {
+	raw := editBase(t)
+	tests := []struct {
+		name    string
+		base    EditDefaults
+		request EditRequest
+		want    string
+	}{
+		{
+			name:    "direct xray listener",
+			base:    EditDefaults{Mode: ModeReality, PublicPort: 8443},
+			request: EditRequest{Port: 18443},
+			want:    "port 18443 is already in use",
+		},
+		{
+			name:    "nginx public listener",
+			base:    EditDefaults{Mode: ModeRealityNginx, PublicPort: 8443},
+			request: EditRequest{PublicPort: 18443},
+			want:    "public port 18443 is already in use",
+		},
+		{
+			name:    "added transport listener",
+			base:    EditDefaults{Mode: ModeReality, PublicPort: 8443},
+			request: EditRequest{Transport: TransportWS, WSPort: 18443},
+			want:    "ws port 18443 is already in use",
+		},
+		{
+			name:    "direct tls listener",
+			base:    EditDefaults{Mode: ModeTLSDirect},
+			request: EditRequest{Port: 18443},
+			want:    "port 18443 is already in use",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			raw := raw
+			switch tc.base.Mode {
+			case ModeRealityNginx:
+				stubCanBind(t, func(string, int) bool { return true })
+				g, err := Generate(Spec{Mode: ModeRealityNginx, Transport: TransportRaw, Domain: "example.com", Port: 8443, PublicPort: 8443})
+				if err != nil {
+					t.Fatal(err)
+				}
+				raw = g.Config
+			case ModeTLSDirect:
+				raw = directTLSBase(t)
+			}
+			stubCanBind(t, func(_ string, port int) bool { return port != 18443 })
+			_, _, err := EditRuntime(raw, tc.base, tc.request)
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("EditRuntime error = %v, want %q", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestEditRuntimeAllowsPreservedLivePorts(t *testing.T) {
+	t.Run("direct reality", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(_ string, port int) bool { return port != 443 && port != 10000 })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Target: "www.example.org:443"}); err != nil {
+			t.Fatalf("ports already owned by the preserved config must not be probed as new: %v", err)
+		}
+	})
+	t.Run("listen change keeps existing transport exemptions", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Listen: "127.0.0.1"}); err != nil {
+			t.Fatalf("unchanged transport ports must survive a listen-address edit without self-probing: %v", err)
+		}
+	})
+	t.Run("removed transport port can be reused", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Transport: TransportGRPC, GRPCPort: 10000}); err != nil {
+			t.Fatalf("a port released by removing the old WS inbound must be reusable: %v", err)
+		}
+	})
+	t.Run("released transport port can become primary", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Transport: TransportRaw, Port: 10000}); err != nil {
+			t.Fatalf("a port released by removing WS must be reusable as the primary listener: %v", err)
+		}
+	})
+	t.Run("new primary cannot collide with retained transport", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return true })
+		_, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Port: 10000})
+		if err == nil || !strings.Contains(err.Error(), "already used by another inbound") {
+			t.Fatalf("retained inbound collision must still be rejected, got %v", err)
+		}
+	})
+	t.Run("direct tls", func(t *testing.T) {
+		raw := directTLSBase(t)
+		stubCanBind(t, func(_ string, port int) bool { return port != 443 })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeTLSDirect}, EditRequest{Domain: "example.com"}); err != nil {
+			t.Fatalf("a certificate/domain-only edit must not bind-probe the live port: %v", err)
+		}
+	})
+	t.Run("reality nginx front", func(t *testing.T) {
+		stubCanBind(t, func(_ string, port int) bool { return true })
+		g, err := Generate(Spec{Mode: ModeRealityNginx, Transport: TransportRaw, Domain: "example.com", Port: 8443, PublicPort: 8443})
+		if err != nil {
+			t.Fatal(err)
+		}
+		stubCanBind(t, func(_ string, port int) bool { return port != 8443 && port != realityBalanceBackendPort })
+		if _, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeRealityNginx, PublicPort: 8443}, EditRequest{Target: "www.example.org:443"}); err != nil {
+			t.Fatalf("the preserved Nginx and Xray listeners must not be treated as new: %v", err)
+		}
+	})
+}
+
 func TestEditTransportRebuildsInbounds(t *testing.T) {
 	raw := editBase(t)
 	g, res, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},

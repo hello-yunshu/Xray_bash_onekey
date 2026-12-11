@@ -5,6 +5,7 @@ import (
 
 	"bytes"
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -362,6 +363,30 @@ func TestPublicPortRollbackUnverifiedOffersDiagnosticsNotRetry(t *testing.T) {
 		if !strings.Contains(text, menuComparableText(want)) {
 			t.Errorf("unverified rollback page missing %q:\n%s", want, rendered.String())
 		}
+	}
+}
+
+func TestPublicPortBusyPreviewUsesLocalizedReasonAndUncommittedState(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			result := menuNewPortResult(config{lang: lang}, "8443", "18443", "FAILED · port 18443 is already in use", nil, []byte("port 18443 is already in use\n"))
+			menuMarkPortBusy(&result, errors.New("port 18443 is already in use on 0.0.0.0"), 18443)
+			page, options, action := menuPublicPortResultPage(context.Background(), config{lang: lang}, result)
+			if action != "retry" {
+				t.Fatalf("action=%q, want another port after a refused preview", action)
+			}
+			var out bytes.Buffer
+			renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(config{lang: lang}, page, options))
+			text := menuComparableText(out.String())
+			for _, want := range []string{
+				i18n.T(lang, "menu.install.portBusy", 18443),
+				i18n.T(lang, "menu.port.result.uncommitted"),
+			} {
+				if !strings.Contains(text, menuComparableText(want)) {
+					t.Errorf("busy result missing %q:\n%s", want, out.String())
+				}
+			}
+		})
 	}
 }
 
