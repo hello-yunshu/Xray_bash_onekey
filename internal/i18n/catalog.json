@@ -14589,6 +14589,244 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "46d61509d2c12f2666fdd77e9e0845db436f300501998b5ba78b3f5c7ddd57a2"
+    },
+    "menu.service.chooseUnit": {
+      "source": "Select the managed service:",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Select the managed service:",
+        "zh": "请选择受管服务：",
+        "fr": "Sélectionnez le service géré :",
+        "fa": "سرویس مدیریت‌شده را انتخاب کنید:",
+        "ru": "Выберите управляемую службу:",
+        "ko": "관리되는 서비스를 선택하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2bd0a7c55dea785c7b01abdb839c76d489323b2bac259ae128976cf74e1b8fb0"
+    },
+    "menu.service.unit": {
+      "source": "Service: %s",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Service: %s",
+        "zh": "服务：%s",
+        "fr": "Service : %s",
+        "fa": "سرویس: %s",
+        "ru": "Служба: %s",
+        "ko": "서비스: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f1964c6fc23cbda01683e13e77f7bf67a93836b5f5a527a21beca864316b8f0f"
+    },
+    "menu.service.impact.start": {
+      "source": "Starting a service temporarily changes availability. Existing connections may be interrupted if the service is already running.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Starting a service temporarily changes availability. Existing connections may be interrupted if the service is already running.",
+        "zh": "启动服务会暂时影响可用性；若服务已在运行，现有连接可能中断。",
+        "fr": "Le démarrage d’un service modifie temporairement la disponibilité. Les connexions existantes peuvent être interrompues si le service est déjà actif.",
+        "fa": "شروع سرویس به‌طور موقت دسترسی را تغییر می‌دهد؛ اگر سرویس از قبل فعال باشد، اتصال‌های موجود ممکن است قطع شوند.",
+        "ru": "Запуск службы временно влияет на доступность. Если служба уже работает, существующие соединения могут прерваться.",
+        "ko": "서비스를 시작하면 일시적으로 가용성이 변하며, 이미 실행 중인 경우 기존 연결이 끊길 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ee8b4a5d0c79efb95acaa73b0f102e2267d499174857315a3a2309d07634dd4f"
+    },
+    "menu.service.impact.stop": {
+      "source": "Stopping this service interrupts its proxy, TLS or scheduling function. Do not continue unless you understand the outage.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Stopping this service interrupts its proxy, TLS or scheduling function. Do not continue unless you understand the outage.",
+        "zh": "停止该服务会中断其代理、TLS 或调度功能；请确认已了解服务中断影响。",
+        "fr": "L’arrêt de ce service interrompt sa fonction de proxy, TLS ou de planification. Ne continuez que si vous comprenez l’interruption.",
+        "fa": "توقف این سرویس عملکرد پروکسی، TLS یا زمان‌بندی آن را قطع می‌کند. فقط در صورت آگاهی از قطعی ادامه دهید.",
+        "ru": "Остановка службы прервёт работу прокси, TLS или планировщика. Продолжайте только если понимаете последствия простоя.",
+        "ko": "서비스를 중지하면 프록시, TLS 또는 예약 기능이 중단됩니다. 서비스 중단 영향을 이해한 경우에만 계속하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ac4af693fb778c3b8b756cd6ec68493dae0a80e139dfa0ba6bef975030c1fb65"
+    },
+    "menu.service.impact.restart": {
+      "source": "Restarting briefly interrupts active connections while the service is reloaded.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Restarting briefly interrupts active connections while the service is reloaded.",
+        "zh": "重启会在服务重新加载时短暂中断活动连接。",
+        "fr": "Le redémarrage interrompt brièvement les connexions actives pendant le rechargement.",
+        "fa": "راه‌اندازی دوباره هنگام بارگذاری سرویس، اتصال‌های فعال را برای مدتی کوتاه قطع می‌کند.",
+        "ru": "Перезапуск ненадолго прервёт активные соединения во время перезагрузки службы.",
+        "ko": "재시작하는 동안 서비스가 다시 로드되며 활성 연결이 잠시 끊깁니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "21fe59938cd9408ec1c139b50d611ab10aff7a1720059b45c07dd31ec8a1194b"
+    },
+    "menu.service.actionPassed": {
+      "source": "%s completed and its expected state was confirmed.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "%s completed and its expected state was confirmed.",
+        "zh": "%s 已完成，并确认达到预期状态。",
+        "fr": "%s terminé et l’état attendu a été confirmé.",
+        "fa": "%s انجام شد و وضعیت مورد انتظار تأیید شد.",
+        "ru": "%s: действие выполнено, ожидаемое состояние подтверждено.",
+        "ko": "%s 작업이 완료되고 예상 상태가 확인되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8157e2c916e3d69370605e80fecea9173477e1cdbfc4088ec481726d1eef021a"
+    },
+    "menu.service.actionFailed": {
+      "source": "%s action failed. No successful result is claimed.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "%s action failed. No successful result is claimed.",
+        "zh": "%s 操作失败；不会显示为成功。",
+        "fr": "L’action %s a échoué. Aucun succès n’est revendiqué.",
+        "fa": "عملیات %s ناموفق بود. هیچ موفقیتی اعلام نمی‌شود.",
+        "ru": "Действие %s завершилось ошибкой. Успех не заявляется.",
+        "ko": "%s 작업이 실패했습니다. 성공으로 표시하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "97bc9eba44ba1de39c091ca07fbe326a29242f82feb9f622414ce2bac7c130fa"
+    },
+    "menu.service.actionUnverified": {
+      "source": "%s command finished, but the expected service state was not confirmed. Treat the result as unverified.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "%s command finished, but the expected service state was not confirmed. Treat the result as unverified.",
+        "zh": "%s 命令已结束，但未确认达到预期服务状态；结果应视为“未验证”。",
+        "fr": "La commande %s est terminée, mais l’état attendu du service n’a pas été confirmé. Résultat non vérifié.",
+        "fa": "فرمان %s پایان یافت، اما وضعیت مورد انتظار سرویس تأیید نشد. نتیجه را تأییدنشده بدانید.",
+        "ru": "Команда %s завершилась, но ожидаемое состояние службы не подтверждено. Результат считается непроверенным.",
+        "ko": "%s 명령이 종료되었지만 예상 서비스 상태가 확인되지 않았습니다. 결과를 검증되지 않음으로 처리하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f12f46995669bc949599561ccca90f082617ddbb6c6d750f8eeb05463ea601ee"
+    },
+    "menu.service.statusLine": {
+      "source": "%s · active: %s · enabled: %s",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "%s · active: %s · enabled: %s",
+        "zh": "%s · 运行状态：%s · 开机启用：%s",
+        "fr": "%s · actif : %s · au démarrage : %s",
+        "fa": "%s · فعال: %s · فعال‌سازی هنگام بوت: %s",
+        "ru": "%s · активно: %s · автозапуск: %s",
+        "ko": "%s · 실행: %s · 자동 시작: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3934752dc9fee9e4cd89ef14d0dd2184180366ae4b828f3a5b935ebb8e4d059"
+    },
+    "menu.service.statusUnavailable": {
+      "source": "Service state could not be read. This is not proof that the service is healthy.",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Service state could not be read. This is not proof that the service is healthy.",
+        "zh": "无法读取服务状态；这不能证明服务健康。",
+        "fr": "Impossible de lire l’état du service. Cela ne prouve pas sa santé.",
+        "fa": "وضعیت سرویس خوانده نشد؛ این به معنای سلامت سرویس نیست.",
+        "ru": "Не удалось прочитать состояние службы. Это не доказывает её исправность.",
+        "ko": "서비스 상태를 읽을 수 없습니다. 이것이 서비스 정상의 증거는 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb7a98ad17cfeca5eba8241a610da55bf5fb61e7f9606f7e82f58c71ce4e48db"
+    },
+    "menu.service.scheduleTimer": {
+      "source": "Scheduled tasks timer",
+      "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
+      "translations": {
+        "en": "Scheduled tasks timer",
+        "zh": "计划任务定时器",
+        "fr": "Minuterie des tâches planifiées",
+        "fa": "زمان‌سنج وظایف زمان‌بندی‌شده",
+        "ru": "Таймер планировщика задач",
+        "ko": "예약 작업 타이머"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a6d8ec6ed5c0e057e57942ed81af6bdb8179d67086a8020c125b651b80b36f90"
+    },
+    "state.enabled": {
+      "source": "enabled",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "enabled",
+        "zh": "已设为开机启用",
+        "fr": "activé au démarrage",
+        "fa": "فعال در زمان بوت",
+        "ru": "включён в автозапуске",
+        "ko": "자동 시작 활성화"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "405fbee302a887fa08e0beca9d61950ce1f92f969c6e13087c4b4d9dd46f3ff8"
+    },
+    "state.disabled": {
+      "source": "disabled",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "disabled",
+        "zh": "未设为开机启用",
+        "fr": "désactivé au démarrage",
+        "fa": "غیرفعال در زمان بوت",
+        "ru": "выключен из автозапуска",
+        "ko": "자동 시작 비활성화"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "df5610defec57e334133ff0ba0e7708a16c191fb528b135fdc5968a8777ab18f"
+    },
+    "state.static": {
+      "source": "static",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "static",
+        "zh": "静态单元（不可直接设为开机启用）",
+        "fr": "unité statique",
+        "fa": "واحد static",
+        "ru": "статический юнит",
+        "ko": "정적 유닛"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "77aa65bf336e13cba321d22160c3a1dd65561f30e6a44329ebb7962f3633d83d"
+    },
+    "state.not-found": {
+      "source": "not installed",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "not installed",
+        "zh": "未安装",
+        "fr": "non installé",
+        "fa": "نصب نشده",
+        "ru": "не установлено",
+        "ko": "설치되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "afccea6040434c5b5ac97772f1301296cdba7016b8d4eaa94aff9a8f35cb8a09"
+    },
+    "state.masked": {
+      "source": "masked",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "masked",
+        "zh": "已屏蔽",
+        "fr": "masqué",
+        "fa": "مسدودشده",
+        "ru": "замаскирован",
+        "ko": "마스킹됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "88fcb1e24d02250577050faa46b5d659a1f461b42342a7e34b79aaf10bd97216"
+    },
+    "state.error": {
+      "source": "unknown / query error",
+      "context": "Service and timer enabled state from systemctl; short status label.",
+      "translations": {
+        "en": "unknown / query error",
+        "zh": "未知 / 查询失败",
+        "fr": "inconnu / erreur de requête",
+        "fa": "نامشخص / خطای پرس‌وجو",
+        "ru": "неизвестно / ошибка запроса",
+        "ko": "알 수 없음 / 조회 오류"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "636f6f4380e9098008285ae9a2c9ee673e6e68cbb8d131093a1dc6ffe2957f9d"
     }
   },
   "translationAcceptance": {

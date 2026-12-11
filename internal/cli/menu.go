@@ -391,6 +391,11 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuDoctorTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
+		if routeID := menuRouteID(selected); routeID == "service-status" || routeID == "service-start" ||
+			routeID == "service-stop" || routeID == "service-restart" {
+			menuServiceTask(ctx, scanner, opts, displayCfg, routeID)
+			continue
+		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, scanner, opts, displayCfg)
 			continue
