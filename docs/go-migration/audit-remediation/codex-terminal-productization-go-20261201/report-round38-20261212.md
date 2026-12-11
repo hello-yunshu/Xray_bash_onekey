@@ -7,7 +7,7 @@
 ## 实际改动
 
 - 产品提交：`fe99e82f87025b2364e3b3a299ec2f8d4e73db75`。
-- 候选：`8ea029a51e805b107dcbd2bd53fd0d706b5673891325d0f8322c872cbbd1f87e`（本轮工作树构建；提交后需以干净提交重建并回填最终绑定）。
+- 候选：`8ea029a51e805b107dcbd2bd53fd0d706b5673891325d0f8322c872cbbd1f87e`。已从 `fe99e82f8` 干净归档重建并逐字节比对，与 PTY 候选完全一致。
 - catalog：**1080**，新增 7 个六语 `menu.stats.*` 词条。
 - `5 → L → 1` 按 route ID 进入结构化 stats 页，复用 `stats --json` 与既有 `stat[]` schema，不直接查询 Xray API，不重置计数器。
 - inbound 上下行累计值按对象分组并转换为 B/KiB/MiB 等可读单位；其他命名空间计数保留为“其他计数”。

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "round": 39,
+  "date": "2026-12-12",
+  "productCommit": "5fa64fb9ce20cc0a24046e66f33e83e86d58e951",
+  "testClassifierCommit": "3300e735615bb25794f1ddbf3efddc0003875e6a",
+  "candidateSha256": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
+  "candidateBinding": "clean 5fa64fb9c archive byte-identical to PTY candidate",
+  "catalogMessages": 1099,
+  "report": "../../report-round39-20261212.md",
+  "coverage": "../../menu-coverage-round39.json",
+  "ci": "ci-runs.json",
+  "gates": "gates/",
+  "pty": "pty/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "limits": [
+    "Visual hierarchy remains provisional and not owner-accepted",
+    "Fault-state pages fixture-tested only",
+    "Only Chinese 80x24 and English 40x24 PTY",
+    "rill, full 18-screen signoff, topology and i18n qualification remain open"
+  ]
+}
