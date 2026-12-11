@@ -4,15 +4,16 @@
   "date": "2026-12-12",
   "candidateCommit": "5fa64fb9ce20cc0a24046e66f33e83e86d58e951",
   "candidateSha256": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
-  "overall": "REAL_ADD_AND_CANCEL_PREVIEWS_ONLY_GOAL_NO_GO_OPEN",
+  "overall": "REAL_ADD_CANCEL_AND_SUCCESSFUL_DIRECT_REALITY_PORT_CHANGE; ERROR_PARTIAL_AND_FULL_MATRIX_OPEN",
   "routes": [
     {"task": "add user", "route": "2 → 2", "status": "REAL_COMMITTED_CLIENT_UNVERIFIED", "evidence": "add-user-input/confirm/result", "gap": "No real client connection verification; English 80x24 only."},
     {"task": "remove preview/cancel", "route": "2 → 3 → 1(r40-preview) → 0", "status": "REAL_PREVIEW_CANCEL_ZWO_WRITE", "evidence": "remove-preview/remove-cancelled; user still present and config hash unchanged", "gap": "No actual removal or successful delete result."},
-    {"task": "public port preview/cancel", "route": "1 → 4 → 8443 → 0", "status": "REAL_PREVIEW_CANCEL_ZERO_WRITE", "evidence": "port-preview-443-8443/port-cancelled; config hash and listeners unchanged", "gap": "No apply, failure, rollback, partial result or new-port client request."}
+    {"task": "public port preview/cancel", "route": "1 → 4 → 8443 → 0", "status": "REAL_PREVIEW_CANCEL_ZERO_WRITE", "evidence": "port-preview-443-8443/port-cancelled; config hash and listeners unchanged", "gap": "Cancel path only."},
+    {"task": "public port apply/result-ok", "route": "1 → 4 → 8443 → 1", "status": "REAL_COMMITTED_AND_CLIENT_VERIFIED", "evidence": "port-apply-result-en-80x40.png plus gates/client-probe-8443.json: HTTP 200/589 bytes/REAL_CLIENT_PASS", "gap": "Direct Reality only; no Nginx/TLS/relay/DNS; no failure rollback or partial result."}
   ],
   "remaining": [
     "actual non-primary removal and successful result",
-    "real 443→8443 apply with old/new client verification",
+    "old-port failure comparison and other topologies beyond direct Reality",
     "occupied-port failure and verified rollback sample",
     "partial/pending-recovery result on same route",
     "six-language and 40/120-column final captures",

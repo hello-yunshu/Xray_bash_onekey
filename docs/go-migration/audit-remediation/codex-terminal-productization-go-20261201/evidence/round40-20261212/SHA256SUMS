@@ -1,8 +1,12 @@
 d2a7e4f64886fb2a6396f2121c155769a5c5566c8d6bc783dd5d10df5f17af4f  ./evidence-index.json
+73d98337bcab637c20daf532c10f3bcf68bde6a61a304e53a8f471fe417e222c  ./gates/client-probe-8443.json
+5a3e31096e6b8c19c4732d40b63ca90f8fe0a9eff6b262de45fcff21a04709ee  ./gates/client-probe-loopback-before.json
 770df4e95801e9544a45e0bf8f711f184ed9acaedbb8426532fb47dd8454d0b5  ./pty/add-user-confirm-en-80x24.pty.log
 70204df530422b350d5dcdb175e4e9c6bd29c834a2c0422571ffa5a8d56a35af  ./pty/add-user-input-en-80x24.pty.log
 8208c179e59539149d2d61a26aaf17032d517763c996740f22356050d319cbd8  ./pty/add-user-result-en-80x24.pty.log
 8ea96769a00fac26da0cb93374189302af9884913320c608b511d63ef6c19ced  ./pty/nodes-menu-en-80x24.pty.log
+12f779d357269ce7a9bbc7e1db41ac26b0ac9d87f5edd41edb4dbce9c9351f88  ./pty/port-apply-preview-en-80x40.pty.log
+3cbcd4226b231286b9e9d95086006a10efbaf4cce63645f0431f1802fadc4add  ./pty/port-apply-result-en-80x40.pty.log
 3e84c741d216482a6331e9a0aded4fd954cd6c86a76eb5740f84024ac82464f8  ./pty/port-cancelled-en-80x24.pty.log
 12f779d357269ce7a9bbc7e1db41ac26b0ac9d87f5edd41edb4dbce9c9351f88  ./pty/port-preview-443-8443-en-80x24.pty.log
 12f779d357269ce7a9bbc7e1db41ac26b0ac9d87f5edd41edb4dbce9c9351f88  ./pty/port-preview-timeout-en-80x24.pty.log
@@ -14,6 +18,8 @@ b6e836eebbda336858445dd200f9710abd45f2c04d8663201910ffe24f8c967c  ./pty/remove-u
 a38c6b7096314caa835c53cc42bbb565f11ba7638a8bf800f1cc2f9b6d0cf760  ./rendered/add-user-input-en-80x24.render.txt
 1a7ba4df4b2f43f9bf66dd34f76255e184d398e3be68a16639638177a03575f4  ./rendered/add-user-result-en-80x24.render.txt
 bb6fed5b71a41acc0ff6e8264c71d8686df74d0a704ae833cd162392f5539a8d  ./rendered/nodes-menu-en-80x24.render.txt
+df6a8ad3a8535a1334bcde8c8def1b78753771f8167970795b39a6ddacb5c0b2  ./rendered/port-apply-preview-en-80x40.render.txt
+579a7206abb28df76c6769383255843a8de9dd4107512f07d2047a8ee3dbdd06  ./rendered/port-apply-result-en-80x40.render.txt
 c4b8cd17928169e2a79e48e0ac5a6bb0f22458391e6cc015104e9ca60aad233d  ./rendered/port-cancelled-en-80x24.render.txt
 2801950870b5e4caa166001c87161190b866a6008ab6d75d04344ca0411904fb  ./rendered/port-preview-443-8443-en-80x24.render.txt
 2801950870b5e4caa166001c87161190b866a6008ab6d75d04344ca0411904fb  ./rendered/port-preview-timeout-en-80x24.render.txt
@@ -25,6 +31,8 @@ af78263265ae8ca01fd8fa77279333a41779d34731e8b8ff3a3d4feabc618a3a  ./screenshots/
 f5729cafb4e135a7b2c1d4618af1f59e7e4383405487d3c989f857e3fc9623c7  ./screenshots/add-user-input-en-80x24.png
 760e7ba2db44ae9c4b30ca0ab5daf868955fc889e7a48da0322b69eafe8e9b05  ./screenshots/add-user-result-en-80x24.png
 030f0d2b120cadc6b4a5fb55042de7220eeb464945baf261bd43adc645ffae31  ./screenshots/nodes-menu-en-80x24.png
+9ff608e8a11abfe73f1ed5631ce07bf5d51b5ac42289f382b5ce6b3d2e458b37  ./screenshots/port-apply-preview-en-80x40.png
+93a2b9770235d0000f45697830c36152686a7c31ea91004bcd0cff5566ce40f0  ./screenshots/port-apply-result-en-80x40.png
 38ade50d9c311ec699440dc8755af7a2a60113a37a44a3e1364c52dfd8280890  ./screenshots/port-cancelled-en-80x24.png
 10595014d909cadefc92a8240c7fa5018469f3aeb2a8cafec14a5d22b473762a  ./screenshots/port-preview-443-8443-en-80x24.png
 10595014d909cadefc92a8240c7fa5018469f3aeb2a8cafec14a5d22b473762a  ./screenshots/port-preview-timeout-en-80x24.png
