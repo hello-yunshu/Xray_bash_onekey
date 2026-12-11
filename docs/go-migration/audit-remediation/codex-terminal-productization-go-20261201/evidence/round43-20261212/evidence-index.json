@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "round": 43,
+  "date": "2026-12-12",
+  "candidateCommitBase": "ff58c0016888088906cf74e62442fee83c043872",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "report": "../../report-round43-20261212.md",
+  "coverage": "../../menu-coverage-round43.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "configSha256BeforeAndAfter": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "Real failure injection was limited to disposable loopback tcp/18444 and removed after each attempt",
+    "reality-handshake failed and realityRollbackProbe returned ok; config and Xray 8443 restored",
+    "Final menu removed false Nothing-was-committed text for ROLLED_BACK and added localized failure reason",
+    "result-error core evidence only for zh/en 80x24; full matrix and owner signoff remain open",
+    "No result-partial was produced or simulated"
+  ]
+}

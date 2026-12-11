@@ -1,0 +1,40 @@
+  Execution details
+
+  Changed fields: port, public-port
+  sha256: 3fda042949668f8f31391cb48a48df361c97efbfbc7f5e0600ff4e81fb624a93
+  backup: /etc/idleleo/backup/edit-20261211T211726
+  failurePoint: reality-handshake
+  realityProbe: failed: reality handshake with example.com:443 failed: read
+  tcp XXXXXXXXX:43738->XXXXXXXXX:39429: read: connection reset by peer ()
+  realityRollbackProbe: ok: old link still completes a vless+reality
+  handshake+request
+  warning: share links use the Reality SNI as the dial host because --host was
+  not given; pass --host <address clients dial> to hand out a usable link
+  stderr: Operation failed: reality handshake with example.com:443 failed:
+  read tcp XXXXXXXXX:43738->XXXXXXXXX:39429: read: connection reset by peer
+  (); previous configuration restored
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

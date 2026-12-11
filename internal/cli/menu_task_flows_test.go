@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -387,6 +388,34 @@ func TestPublicPortBusyPreviewUsesLocalizedReasonAndUncommittedState(t *testing.
 				}
 			}
 		})
+	}
+}
+
+func TestPublicPortVerifiedRollbackDoesNotClaimNothingWasCommitted(t *testing.T) {
+	for _, lang := range []string{"en", "zh"} {
+		result := menuPortResult{
+			oldPort: "8443", newPort: "18444", state: "ROLLED_BACK",
+			probe:    "failed: injected client connection failure",
+			rollback: "ok: old link still completes a vless+reality handshake+request", rollbackOK: true,
+			detail: []menuRow{{Text: "realityRollbackProbe: ok"}},
+		}
+		page, _, _ := menuPublicPortResultPage(context.Background(), config{lang: lang}, result)
+		for _, row := range page.Summary {
+			if strings.Contains(row.Text, i18n.T(lang, "menu.port.result.uncommitted")) {
+				t.Fatalf("%s: a transaction that wrote and then rolled back must not claim nothing was committed: %+v", lang, page.Summary)
+			}
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 40}, page)
+		text := menuComparableText(out.String())
+		for _, want := range []string{
+			i18n.T(lang, "menu.port.result.rollbackVerified"),
+			fmt.Sprintf(i18n.T(lang, "menu.port.result.reason"), i18n.T(lang, "menu.port.result.probeFailed")),
+		} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Fatalf("%s: rollback result missing %q:\n%s", lang, want, out.String())
+			}
+		}
 	}
 }
 

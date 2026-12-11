@@ -659,6 +659,8 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
 		if detail != "" && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
+		} else if strings.Contains(upper, "ROLLED_BACK") && result.probe != "" {
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneError, Card: true, Wrap: true})
 		}
 		if result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.rollbackVerified"), Tone: menuToneSuccess, Card: true, Wrap: true})
@@ -671,7 +673,7 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		if result.oldPort != "" && !strings.Contains(upper, "RECOVERY") {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.summary.publicPort", result.oldPort), Tone: menuToneMuted, Card: true})
 		}
-		if !menuPublicPortRecoveryUnverified(result) {
+		if !menuPublicPortRecoveryUnverified(result) && !strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
 		rows = append(rows,
