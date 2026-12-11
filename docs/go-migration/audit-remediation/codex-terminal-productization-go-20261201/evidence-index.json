@@ -5,7 +5,7 @@
   "branch": "work/go-hardening-parity-20261119",
   "productHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
   "previousProductHead": "c8a817525cafe0837c89a45cca4927b9c88fc93a",
-  "evidenceCommit": null,
+  "evidenceCommit": "d7aa168ed11a844567305b8260ab7a355da2e5bc",
   "evidenceCommitNote": "Evidence is committed separately from product code; use the branch commit containing this file and [skip ci].",
   "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
   "currentEvidence": "evidence/round35-20261211/evidence-index.json",
