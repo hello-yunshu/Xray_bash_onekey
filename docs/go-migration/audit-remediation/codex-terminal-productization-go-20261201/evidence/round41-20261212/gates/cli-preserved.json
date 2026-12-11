@@ -1,0 +1,13 @@
+{
+  "dryRun": true,
+  "noChanges": true,
+  "changed": [
+    "port",
+    "public-port"
+  ],
+  "oldSha256": "4dbcde6f5bb99ca804f8c02b6f95a39b86446ebdd3499e9c478be7f2f9e6b921",
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "exitCode": 0,
+  "interpretation": "Explicitly requesting current 8443 values is a no-op and must not bind-probe the live Xray listener."
+}

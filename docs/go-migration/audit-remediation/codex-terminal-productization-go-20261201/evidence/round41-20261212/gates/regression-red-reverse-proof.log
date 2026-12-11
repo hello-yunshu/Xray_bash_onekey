@@ -1,0 +1,12 @@
+--- FAIL: TestEditRuntimeRejectsOccupiedNewPorts (0.00s)
+    --- FAIL: TestEditRuntimeRejectsOccupiedNewPorts/direct_xray_listener (0.00s)
+        edit_test.go:331: EditRuntime error = <nil>, want "port 18443 is already in use"
+    --- FAIL: TestEditRuntimeRejectsOccupiedNewPorts/nginx_public_listener (0.00s)
+        edit_test.go:331: EditRuntime error = <nil>, want "public port 18443 is already in use"
+    --- FAIL: TestEditRuntimeRejectsOccupiedNewPorts/added_transport_listener (0.00s)
+        edit_test.go:331: EditRuntime error = <nil>, want "ws port 18443 is already in use"
+    --- FAIL: TestEditRuntimeRejectsOccupiedNewPorts/direct_tls_listener (0.00s)
+        edit_test.go:331: EditRuntime error = <nil>, want "port 18443 is already in use"
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.011s
+FAIL

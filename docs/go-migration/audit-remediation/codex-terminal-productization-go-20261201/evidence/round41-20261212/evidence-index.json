@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "round": 41,
+  "date": "2026-12-12",
+  "candidateCommitBase": "cc4932f8a473f0e76af71789928639acd225f0e3",
+  "candidateSha256": "dbc88d01b40684f11184b4bfc42a8eac7b5c2263c6938f2e8a909acaf80c1e18",
+  "report": "../../report-round41-20261212.md",
+  "coverage": "../../menu-coverage-round41.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "configSha256BeforeAndAfter": "4dbcde6f5bb99ca804f8c02b6f95a39b86446ebdd3499e9c478be7f2f9e6b921",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "Real result-error is pre-commit occupied-port rejection, not rollback",
+    "No apply, no new-port client success and no result-partial claim",
+    "Six languages captured for this error page; English 40x24 breadcrumb word-wrap remains a P2",
+    "Final candidate was rebuilt from a clean archive with vendor after independent P1 review",
+    "Initial minimal-archive full-test failure was missing fixtures, not a code regression; final full suite passed after restoring them"
+  ]
+}
