@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "round": 40,
+  "date": "2026-12-12",
+  "candidateCommit": "5fa64fb9ce20cc0a24046e66f33e83e86d58e951",
+  "candidateSha256": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
+  "overall": "REAL_ADD_AND_CANCEL_PREVIEWS_ONLY_GOAL_NO_GO_OPEN",
+  "routes": [
+    {"task": "add user", "route": "2 → 2", "status": "REAL_COMMITTED_CLIENT_UNVERIFIED", "evidence": "add-user-input/confirm/result", "gap": "No real client connection verification; English 80x24 only."},
+    {"task": "remove preview/cancel", "route": "2 → 3 → 1(r40-preview) → 0", "status": "REAL_PREVIEW_CANCEL_ZWO_WRITE", "evidence": "remove-preview/remove-cancelled; user still present and config hash unchanged", "gap": "No actual removal or successful delete result."},
+    {"task": "public port preview/cancel", "route": "1 → 4 → 8443 → 0", "status": "REAL_PREVIEW_CANCEL_ZERO_WRITE", "evidence": "port-preview-443-8443/port-cancelled; config hash and listeners unchanged", "gap": "No apply, failure, rollback, partial result or new-port client request."}
+  ],
+  "remaining": [
+    "actual non-primary removal and successful result",
+    "real 443→8443 apply with old/new client verification",
+    "occupied-port failure and verified rollback sample",
+    "partial/pending-recovery result on same route",
+    "six-language and 40/120-column final captures",
+    "remaining home states, relay, maintenance, rill and full 18-screen signoff",
+    "online Actions translation, external terminals and formal OPS"
+  ]
+}
