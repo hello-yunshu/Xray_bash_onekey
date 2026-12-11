@@ -119,21 +119,53 @@ func TestMenuDoctorCompactSummaryKeepsTitleAndActionsVisible(t *testing.T) {
 	}
 }
 
-func TestMenuDoctorAllChecksKeepsDetailAndLimitations(t *testing.T) {
-	report := doctor.Report{
-		Checks: []doctor.Check{{
-			ID: "client-probe", Status: doctor.StatusFail,
-			Message:    "a real client could not complete the request",
-			Detail:     "Xray 26.11.9\nReading config\nFailed to start: invalid privateKey at line 42",
-			Cause:      "the tunnel, the credential or the origin is not usable",
-			Suggestion: "inspect the detail; this check never writes",
-		}},
-		Limitations: []string{"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one"},
+func TestMenuDoctorCheckIndexPrioritizesFailuresAndKeepsEveryCheckReachable(t *testing.T) {
+	checks := make([]doctor.Check, 0, 9)
+	for i := 0; i < 5; i++ {
+		checks = append(checks, doctor.Check{ID: "disk", Status: doctor.StatusOK, Message: "ok"})
+	}
+	checks = append(checks,
+		doctor.Check{ID: "client-probe", Status: doctor.StatusFail, Message: "client failed"},
+		doctor.Check{ID: "backup", Status: doctor.StatusWarn, Message: "no backup"},
+		doctor.Check{ID: "certificate", Status: doctor.StatusSkip, Message: "not applicable"},
+		doctor.Check{ID: "nginx", Status: doctor.StatusUnknown, Message: "unknown"},
+	)
+	report := doctor.Report{Checks: checks}
+	ordered := menuDoctorOrderedChecks(report)
+	if ordered[0].ID != "client-probe" || ordered[1].ID != "nginx" || ordered[2].ID != "backup" {
+		t.Fatalf("issues were not ranked fail/unknown/warn first: %+v", ordered[:3])
+	}
+	page, actions, pages := menuDoctorChecksPage(config{lang: "en"}, report, ordered, 0, menuTerminalCaps{Columns: 80, Rows: 24})
+	if pages != 2 || len(page.Summary) > 8 {
+		t.Fatalf("index pages=%d summary rows=%d, want 2 compact pages", pages, len(page.Summary))
+	}
+	if len(actions) == 0 {
+		t.Fatal("check index has no actions")
+	}
+	var rendered bytes.Buffer
+	renderTerminalMenuPage(&rendered, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(config{lang: "en"}, page, actions))
+	text := menuComparableText(rendered.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.doctor.area.client-probe"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.archive.nextPage"))) {
+		t.Fatalf("first index page lacks failure or pagination: %s", rendered.String())
+	}
+	if strings.Count(text, i18n.T("en", "menu.doctor.allTitle")) > 1 {
+		t.Fatalf("numbered rows were duplicated by an extra open-details action: %s", rendered.String())
+	}
+}
+
+func TestMenuDoctorCheckDetailAndLimitationsKeepFullEvidence(t *testing.T) {
+	check := doctor.Check{
+		ID: "client-probe", Status: doctor.StatusFail,
+		Message:    "a real client could not complete the request",
+		Detail:     "Xray 26.11.9\nReading config\nFailed to start: invalid privateKey at line 42",
+		Cause:      "the tunnel, the credential or the origin is not usable",
+		Suggestion: "inspect the detail; this check never writes",
 	}
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
-		page := menuDoctorChecksPage(config{lang: lang}, report)
+		detail := menuDoctorCheckDetailPage(config{lang: lang}, check, doctor.EvidenceFileAndService)
 		var out bytes.Buffer
-		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 100, Rows: 60}, page)
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 100, Rows: 60}, detail)
 		text := menuComparableText(out.String())
 		for _, want := range []string{
 			i18n.T(lang, "menu.doctor.status.fail"),
@@ -142,15 +174,47 @@ func TestMenuDoctorAllChecksKeepsDetailAndLimitations(t *testing.T) {
 			"the tunnel, the credential or the origin is not usable",
 			i18n.T(lang, "cli.doctor.suggestion.inspectDetail"),
 			"client-probe",
-			i18n.T(lang, "cli.doctor.limitation.realityProbe"),
 		} {
 			if !strings.Contains(text, menuComparableText(want)) {
-				t.Errorf("%s all-checks page missing %q:\n%s", lang, want, out.String())
+				t.Errorf("%s check detail missing %q:\n%s", lang, want, out.String())
 			}
 		}
 		if strings.Contains(out.String(), "menu.doctor.") {
-			t.Errorf("%s page leaked a catalog key: %s", lang, out.String())
+			t.Errorf("%s detail leaked a catalog key: %s", lang, out.String())
 		}
+	}
+
+	report := doctor.Report{Limitations: []string{"a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one"}}
+	page := menuPage{Summary: []menuRow{{Text: i18n.T("zh", "menu.doctor.limitation", localizedDoctorLimitation("zh", report.Limitations[0]))}}}
+	var out bytes.Buffer
+	renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 100, Rows: 40}, page)
+	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("zh", "cli.doctor.limitation.realityProbe"))) {
+		t.Fatalf("limitations help lost the original report limitation: %s", out.String())
+	}
+}
+
+func TestMenuDoctorCheckTaskPaginationOpensCorrectCheckAndHelp(t *testing.T) {
+	checks := make([]doctor.Check, 0, 11)
+	for i := 0; i < 8; i++ {
+		checks = append(checks, doctor.Check{ID: "disk", Status: doctor.StatusFail, Message: "ordered failure"})
+	}
+	checks = append(checks, doctor.Check{ID: "client-probe", Status: doctor.StatusFail, Message: "ninth ordered failure", Detail: "unique-tail-error"})
+	checks = append(checks, doctor.Check{ID: "backup", Status: doctor.StatusOK, Message: "ok"})
+	checks = append(checks, doctor.Check{ID: "lock", Status: doctor.StatusOK, Message: "ok"})
+	report := doctor.Report{Checks: checks, Limitations: []string{"only --client-probe proves a user session"}}
+	input := strings.NewReader("N\n1\n0\n?\n0\n0\n")
+	scanner := bufio.NewScanner(input)
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	t.Setenv("COLUMNS", "80")
+	t.Setenv("LINES", "40")
+	menuDoctorChecksTask(t.Context(), scanner, opts, config{lang: "en"}, report)
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, "unique-tail-error") {
+		t.Fatalf("page 2 item 1 did not open the failed absolute check:\n%s", out.String())
+	}
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.doctor.limitations"))) {
+		t.Fatalf("help limitations page did not open:\n%s", out.String())
 	}
 }
 

@@ -208,6 +208,9 @@ func menuRenderInputCancelled(opts Options, cfg config, input menuInputPage) {
 type menuResultOption struct {
 	Key      string
 	LabelKey string
+	// Hidden accepts the key without adding a duplicate action row. Index
+	// lists render the numbered objects themselves and need only N/P/?/0.
+	Hidden bool
 }
 
 // menuShowResult renders a result state together with its follow-up actions and
@@ -246,7 +249,9 @@ func menuResultPage(cfg config, page menuPage, options []menuResultOption) menuP
 	if len(options) > 0 {
 		rows := make([]menuRow, 0, len(options))
 		for _, option := range options {
-			rows = append(rows, menuRow{Text: option.Key + "  " + i18n.T(cfg.lang, option.LabelKey), Tone: menuToneAction})
+			if !option.Hidden {
+				rows = append(rows, menuRow{Text: option.Key + "  " + i18n.T(cfg.lang, option.LabelKey), Tone: menuToneAction})
+			}
 		}
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
 	}

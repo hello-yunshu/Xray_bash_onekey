@@ -5,6 +5,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
@@ -43,9 +45,7 @@ func menuDoctorTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		cfg = menuSessionConfig(cfg)
 		switch action {
 		case "1":
-			menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
-				return menuDoctorChecksPage(c, report)
-			})
+			menuDoctorChecksTask(ctx, scanner, opts, cfg, report)
 		case "2":
 			fresh, reportErr := menuDoctorLoadReport(ctx, opts, cfg)
 			if reportErr != nil {
@@ -137,48 +137,176 @@ func menuDoctorSummaryPage(cfg config, report doctor.Report, caps ...menuTermina
 	return page
 }
 
-func menuDoctorChecksPage(cfg config, report doctor.Report) menuPage {
-	rows := make([]menuRow, 0, len(report.Checks)*2)
-	for _, check := range report.Checks {
-		rows = append(rows, menuDoctorCheckRow(cfg, check, true))
-		if check.Cause != "" {
-			rows = append(rows, menuRow{
-				Text: i18n.T(cfg.lang, "menu.doctor.cause", sanitizeMenuText(strings.TrimSpace(check.Cause))),
-				Tone: menuToneWarning, Wrap: true, Card: true,
-			})
-		}
-		if check.Detail != "" {
-			// Keep the complete bounded command output. Xray often puts the
-			// actual rejection on a later line; taking only the first line can
-			// hide the actionable error while preserving harmless preamble.
-			detail := sanitizeMenuText(strings.TrimSpace(check.Detail))
-			if detail != "" {
-				rows = append(rows, menuRow{
-					Text: i18n.T(cfg.lang, "menu.doctor.detail", detail),
-					Tone: menuToneMuted, Wrap: true, Card: true,
-				})
+// menuDoctorChecksTask is a compact index into every check. A long report no
+// longer pushes failures and the title out of the terminal before the operator
+// can read them; selecting one check opens its complete bounded detail.
+func menuDoctorChecksTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, report doctor.Report) {
+	ordered := menuDoctorOrderedChecks(report)
+	pageIndex := 0
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		caps.Rows = max(1, caps.Rows-1)
+		perPage := perPageForDoctorCaps(caps)
+		page, actions, totalPages := menuDoctorChecksPage(cfg, report, ordered, pageIndex, caps)
+		pageIndex = min(pageIndex, totalPages-1)
+		action := menuShowResult(ctx, scanner, opts, cfg, page, actions, "menu.back")
+		switch {
+		case action == "N":
+			pageIndex = min(pageIndex+1, totalPages-1)
+		case action == "P":
+			pageIndex = max(0, pageIndex-1)
+		case action == "?":
+			menuDoctorLimitationsPage(ctx, scanner, opts, cfg, report)
+		case action == "":
+			return
+		default:
+			var offset int
+			if _, err := fmt.Sscanf(action, "%d", &offset); err == nil && strconv.Itoa(offset) == action {
+				index := pageIndex*perPage + offset - 1
+				if index >= 0 && index < len(ordered) {
+					check := ordered[index]
+					menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+						return menuDoctorCheckDetailPage(c, check, report.EvidenceLevel)
+					})
+				}
 			}
 		}
-		if check.Suggestion != "" {
+	}
+}
+
+func menuDoctorOrderedChecks(report doctor.Report) []doctor.Check {
+	rank := func(status doctor.Status) int {
+		switch status {
+		case doctor.StatusFail:
+			return 0
+		case doctor.StatusUnknown:
+			return 1
+		case doctor.StatusWarn:
+			return 2
+		case doctor.StatusOK:
+			return 3
+		default:
+			return 4
+		}
+	}
+	ordered := append([]doctor.Check(nil), report.Checks...)
+	sort.SliceStable(ordered, func(i, j int) bool { return rank(ordered[i].Status) < rank(ordered[j].Status) })
+	return ordered
+}
+
+func menuDoctorChecksPage(cfg config, report doctor.Report, ordered []doctor.Check, pageIndex int, caps ...menuTerminalCaps) (menuPage, []menuResultOption, int) {
+	terminal := menuTerminalCaps{Columns: 80, Rows: 24}
+	if len(caps) > 0 {
+		terminal = caps[0]
+	}
+	perPage := perPageForDoctorCaps(terminal)
+	totalPages := max(1, (len(ordered)+perPage-1)/perPage)
+	pageIndex = max(0, min(pageIndex, totalPages-1))
+	start := pageIndex * perPage
+	end := min(len(ordered), start+perPage)
+	rows := []menuRow{menuLocalizedCountRow(cfg.lang, "menu.doctor.counts", report.Summary.OK, report.Summary.Warn,
+		report.Summary.Fail, report.Summary.Unknown, report.Summary.Skip)}
+	if len(ordered) == 0 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.unavailable"), Tone: menuToneWarning, Card: true})
+	}
+	actions := make([]menuResultOption, 0, perPage+3)
+	for i := start; i < end; i++ {
+		// Stable numbering is local to this page. The action carries the
+		// absolute ordered index, so pagination cannot open the wrong check.
+		key := strconv.Itoa(i - start + 1)
+		check := ordered[i]
+		statusLabel, tone := menuDoctorStatus(cfg.lang, check.Status)
+		area := i18n.T(cfg.lang, "menu.doctor.area."+check.ID)
+		if area == "menu.doctor.area."+check.ID {
+			area = menuDoctorFallbackArea(check.ID)
+		}
+		// The index answers "which area needs attention"; the raw dynamic
+		// message and command output belong to the single-check detail page.
+		rows = append(rows, menuRow{Text: fmt.Sprintf("%s  %s · %s", key, statusLabel, area), Tone: tone, Wrap: true, Card: true})
+		actions = append(actions, menuResultOption{Key: key, LabelKey: "menu.doctor.allTitle", Hidden: true})
+	}
+	if totalPages > 1 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.page", pageIndex+1, totalPages), Tone: menuToneMuted, Card: true})
+		if pageIndex+1 < totalPages {
+			actions = append(actions, menuResultOption{Key: "N", LabelKey: "menu.maintenance.archive.nextPage"})
+		}
+		if pageIndex > 0 {
+			actions = append(actions, menuResultOption{Key: "P", LabelKey: "menu.maintenance.archive.previousPage"})
+		}
+	}
+	actions = append(actions, menuResultOption{Key: "?", LabelKey: "menu.help"})
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.doctor.allTitle"),
+		Summary:        rows,
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if terminal.Columns > 60 {
+		page.Breadcrumb = i18n.T(cfg.lang, "menu.doctor.breadcrumb")
+	}
+	return page, actions, totalPages
+}
+
+func perPageForDoctorCaps(caps menuTerminalCaps) int {
+	if caps.Rows <= 28 || caps.Columns <= 60 {
+		return 5
+	}
+	return 8
+}
+
+func menuDoctorCheckDetailPage(cfg config, check doctor.Check, evidence string) menuPage {
+	rows := []menuRow{menuDoctorCheckRow(cfg, check, true)}
+	if check.Cause != "" {
+		rows = append(rows, menuRow{
+			Text: i18n.T(cfg.lang, "menu.doctor.cause", sanitizeMenuText(strings.TrimSpace(check.Cause))),
+			Tone: menuToneWarning, Wrap: true, Card: true,
+		})
+	}
+	if check.Detail != "" {
+		// Keep the complete bounded command output. Xray often puts the actual
+		// rejection on a later line; first-line-only rendering hid that error.
+		detail := sanitizeMenuText(strings.TrimSpace(check.Detail))
+		if detail != "" {
 			rows = append(rows, menuRow{
-				Text: i18n.T(cfg.lang, "menu.doctor.suggestion", localizedDoctorSuggestion(cfg.lang, check.Suggestion)),
+				Text: i18n.T(cfg.lang, "menu.doctor.detail", detail),
 				Tone: menuToneMuted, Wrap: true, Card: true,
 			})
 		}
 	}
-	for _, limitation := range report.Limitations {
+	if check.Suggestion != "" {
 		rows = append(rows, menuRow{
-			Text: i18n.T(cfg.lang, "menu.doctor.limitation", localizedDoctorLimitation(cfg.lang, limitation)),
+			Text: i18n.T(cfg.lang, "menu.doctor.suggestion", localizedDoctorSuggestion(cfg.lang, check.Suggestion)),
 			Tone: menuToneMuted, Wrap: true, Card: true,
 		})
 	}
-	rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.doctor.evidence", menuDoctorEvidenceLabel(cfg.lang, report.EvidenceLevel)))
+	rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.doctor.evidence", menuDoctorEvidenceLabel(cfg.lang, evidence)))
 	return menuPage{
-		Title:          i18n.T(cfg.lang, "menu.doctor.allTitle"),
-		Breadcrumb:     i18n.T(cfg.lang, "menu.doctor.breadcrumb"),
+		Title:          i18n.T(cfg.lang, "menu.doctor.checkTitle"),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.doctor.allTitle"),
 		Summary:        rows,
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
+}
+
+func menuDoctorLimitationsPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, report doctor.Report) {
+	menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+		rows := make([]menuRow, 0, len(report.Limitations)+1)
+		for _, limitation := range report.Limitations {
+			rows = append(rows, menuRow{
+				Text: i18n.T(c.lang, "menu.doctor.limitation", localizedDoctorLimitation(c.lang, limitation)),
+				Tone: menuToneMuted, Wrap: true, Card: true,
+			})
+		}
+		if len(rows) == 0 {
+			rows = append(rows, menuRow{Text: i18n.T(c.lang, "menu.doctor.noLimitations"), Tone: menuToneMuted, Card: true})
+		}
+		rows = append(rows, menuLocalizedCountRow(c.lang, "menu.doctor.evidence", menuDoctorEvidenceLabel(c.lang, report.EvidenceLevel)))
+		return menuPage{
+			Title:      i18n.T(c.lang, "menu.doctor.limitations"),
+			Breadcrumb: i18n.T(c.lang, "menu.doctor.allTitle"),
+			Summary:    rows,
+		}
+	})
 }
 
 func menuDoctorCheckRow(cfg config, check doctor.Check, withID bool) menuRow {

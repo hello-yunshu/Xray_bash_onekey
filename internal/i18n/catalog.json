@@ -13301,6 +13301,216 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "ae49abfc2ba8cdfa2cbf06e29c0b3e09346bf68f894f2920388468a47ffb3c72"
+    },
+    "menu.home.compact.port": {
+      "source": "Public port %s",
+      "context": "Menu home 40-column summary: short public entry port; %s is a numeric port",
+      "translations": {
+        "en": "Public port %s",
+        "zh": "端口 %s",
+        "fr": "Port public %s",
+        "fa": "درگاه عمومی %s",
+        "ru": "Порт %s",
+        "ko": "공용 포트 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2000bd9990fb9df9714ba91d91732ca84f6759adc9f713709c4d2f32dbe85a28"
+    },
+    "menu.home.compact.users": {
+      "source": "Users %d",
+      "context": "Menu home 40-column summary: short user count",
+      "translations": {
+        "en": "Users %d",
+        "zh": "用户 %d",
+        "fr": "Utilisateurs %d",
+        "fa": "کاربران %d",
+        "ru": "Пользователи %d",
+        "ko": "사용자 %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4c868dfedba5a3b149834acc706cc25b6ca7dbe16708e56ffc30990b1a9125bc"
+    },
+    "menu.home.compact.certDays": {
+      "source": "Cert %d days",
+      "context": "Menu home 40-column summary: managed certificate lifetime",
+      "translations": {
+        "en": "Cert %d days",
+        "zh": "证书 %d 天",
+        "fr": "Cert. %d j",
+        "fa": "گواهی %d روز",
+        "ru": "Серт. %d дн.",
+        "ko": "인증서 %d일"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "26ef91d0380a43fb9c2d429b4b1850a5e838b0cc275aae0d5a44c64e1dcb153b"
+    },
+    "menu.home.compact.certExpired": {
+      "source": "Cert expired",
+      "context": "Menu home 40-column summary: expired certificate",
+      "translations": {
+        "en": "Cert expired",
+        "zh": "证书已过期",
+        "fr": "Cert. expiré",
+        "fa": "گواهی منقضی",
+        "ru": "Серт. истёк",
+        "ko": "인증서 만료"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "035ae3f2c3e13ed789f7e654782d8ef62084ccaf6b3f0eddd9c6d0089b95d544"
+    },
+    "menu.home.compact.certMissing": {
+      "source": "Cert missing",
+      "context": "Menu home 40-column summary: missing certificate",
+      "translations": {
+        "en": "Cert missing",
+        "zh": "证书缺失",
+        "fr": "Cert. absente",
+        "fa": "گواهی موجود نیست",
+        "ru": "Серт. отсутствует",
+        "ko": "인증서 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08b5c4bf89e61dba1167fb663b3dfa4dd61ad853934038782e7085eea9e20d2f"
+    },
+    "menu.home.compact.certNotApplicable": {
+      "source": "Cert N/A",
+      "context": "Menu home 40-column summary: certificate not applicable",
+      "translations": {
+        "en": "Cert N/A",
+        "zh": "证书不适用",
+        "fr": "Cert. S/O",
+        "fa": "گواهی نامرتبط",
+        "ru": "Серт. н/п",
+        "ko": "인증서 해당 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e6265b3c0e7dd612219c4480fdeadba37d419f7447f89e87f6aabd0e8de625a6"
+    },
+    "menu.home.compact.certUnknown": {
+      "source": "Cert unknown",
+      "context": "Menu home 40-column summary: certificate state unknown",
+      "translations": {
+        "en": "Cert unknown",
+        "zh": "证书未知",
+        "fr": "Cert. inconnue",
+        "fa": "گواهی نامشخص",
+        "ru": "Серт. неизвестен",
+        "ko": "인증서 알 수 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c488c9f7b8203c6bdcf0226a15c86d59e63b008da44714c2c4df067bd4a1a0ff"
+    },
+    "menu.home.compact.certUserManaged": {
+      "source": "Cert external · %d days",
+      "context": "Menu home 40-column summary: externally managed certificate lifetime",
+      "translations": {
+        "en": "Cert external · %d days",
+        "zh": "外部证书 · %d 天",
+        "fr": "Cert. externe · %d j",
+        "fa": "گواهی خارجی · %d روز",
+        "ru": "Внешний серт. · %d дн.",
+        "ko": "외부 인증서 · %d일"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "67078c1abbe7f4983fa2dc7980d0d7c02c62d7bbbf17cdb7d49db73e05549d0a"
+    },
+    "menu.users.primaryProtectedShort": {
+      "source": "protected",
+      "context": "Go CLI menu: short suffix on Remove when selected primary user cannot be removed; full explanation stays in help and after R",
+      "translations": {
+        "en": "protected",
+        "zh": "受保护",
+        "fr": "protégé",
+        "fa": "محافظت‌شده",
+        "ru": "защищён",
+        "ko": "보호됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0752fbd98a3c5ea50b97859f89c2330219526f7f9ca8660609924c17a4a72572"
+    },
+    "menu.doctor.page": {
+      "source": "Page %d / %d",
+      "context": "Go menu doctor check index: current page and total pages",
+      "translations": {
+        "en": "Page %d / %d",
+        "zh": "第 %d / %d 页",
+        "fr": "Page %d / %d",
+        "fa": "صفحه %d از %d",
+        "ru": "Стр. %d / %d",
+        "ko": "페이지 %d / %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6963076b52db19e9a4e21c2b11eafab9cb5817d81dc62c1d00967559583a08e5"
+    },
+    "menu.doctor.checkTitle": {
+      "source": "Check detail",
+      "context": "Go menu doctor: single-check detail title",
+      "translations": {
+        "en": "Check detail",
+        "zh": "检查详情",
+        "fr": "Détail du contrôle",
+        "fa": "جزئیات بررسی",
+        "ru": "Подробности проверки",
+        "ko": "검사 세부 정보"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1f3f9611c1b375f55139359d3716bd04d34a95bc1366b0dc19a70db24eb0de47"
+    },
+    "menu.doctor.limitations": {
+      "source": "Evidence limitations",
+      "context": "Go menu doctor: help page listing report limitations",
+      "translations": {
+        "en": "Evidence limitations",
+        "zh": "证据范围与限制",
+        "fr": "Limites des preuves",
+        "fa": "محدودیت‌های شواهد",
+        "ru": "Ограничения доказательств",
+        "ko": "증거 범위 및 제한"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "57e73e4bebfc33eb96d1d73180b8ac5bbb9bc9b953ae45ea4923386492597fb6"
+    },
+    "menu.doctor.noLimitations": {
+      "source": "No additional evidence limitations were reported.",
+      "context": "Go menu doctor: empty limitations help state",
+      "translations": {
+        "en": "No additional evidence limitations were reported.",
+        "zh": "报告未列出额外证据限制。",
+        "fr": "Aucune limite de preuve supplémentaire n’a été signalée.",
+        "fa": "محدودیت شواهد بیشتری گزارش نشده است.",
+        "ru": "Дополнительные ограничения доказательств не указаны.",
+        "ko": "추가 증거 제한이 보고되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "11e3a2273e23e0e7ca93162ce3b8c972b85f679b28608f1390a84a97bd9fc45f"
+    },
+    "menu.home.compact.serviceNA": {
+      "source": "%s N/A",
+      "context": "Menu home 40-column summary: compact not-applicable service label; %s is Xray or Nginx",
+      "translations": {
+        "en": "%s N/A",
+        "zh": "%s 不适用",
+        "fr": "%s S/O",
+        "fa": "%s نامرتبط",
+        "ru": "%s н/п",
+        "ko": "%s 해당 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "787b526dc781a4188a2f08120bbbceae5950d133b191981eef20131e4a6cb68d"
+    },
+    "menu.users.nodeSummaryCompact": {
+      "source": "%s · %d users",
+      "context": "Go CLI users list at <=60 columns: concise node and user count; %s is reality/tls plus port",
+      "translations": {
+        "en": "%s · %d users",
+        "zh": "%s · 用户 %d",
+        "fr": "%s · %d util.",
+        "fa": "%s · %d کاربر",
+        "ru": "%s · %d польз.",
+        "ko": "%s · 사용자 %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "417c67a68489a09519ab9df6cbb3aff9440eaa1f0a99c72f18c0200d94ac87d3"
     }
   },
   "translationAcceptance": {

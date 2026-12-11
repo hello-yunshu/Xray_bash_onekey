@@ -1552,13 +1552,16 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 		return out.String()
 	}
 	wide, compact := render(80), render(40)
-	for name, frame := range map[string]string{"wide": wide, "compact": compact} {
+	for name, frame := range map[string]string{"wide": wide} {
 		if strings.ContainsAny(frame, "─│") {
 			t.Fatalf("%s home should separate status groups with whitespace, not rules: %q", name, frame)
 		}
 		if !strings.Contains(frame, "Xray: active") || !strings.Contains(frame, "Reality + tcp") {
 			t.Fatalf("%s home lost the service/connection hierarchy: %q", name, frame)
 		}
+	}
+	if !strings.Contains(compact, "Xray active") || !strings.Contains(compact, "Reality + tcp") {
+		t.Fatalf("compact home lost the service/connection hierarchy: %q", compact)
 	}
 	if !strings.Contains(wide, "Reality + tcp") || !strings.Contains(wide, "Public entry port: 443") || !strings.Contains(wide, "Users: 3") {
 		t.Fatalf("wide home lost live connection summaries: %q", wide)
@@ -1986,6 +1989,56 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 	t.Fatalf("two healthy service facts were not paired: %q", out.String())
 }
 
+func TestInstalledHomeNarrowSummaryUsesThreeCompactFacts(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataUnknown},
+		NginxService: menuDataValue[string]{State: menuDataUnknown},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 2}}}},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 40, Rows: 24}, data)
+	lines := strings.Split(stripTestANSI(out.String()), "\n")
+	var facts []string
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "Xray") || strings.HasPrefix(trimmed, "● Xray") || strings.HasPrefix(trimmed, "Reality") || strings.HasPrefix(trimmed, "Users") {
+			facts = append(facts, trimmed)
+		}
+	}
+	if len(facts) != 3 {
+		t.Fatalf("narrow home facts=%d, want service/connection/users-cert three rows: %q", len(facts), facts)
+	}
+	for _, want := range []string{"Xray Unknown", "Nginx Unknown", "Reality + raw", "Public port 8443", "Users 2", "Cert N/A"} {
+		if !strings.Contains(strings.Join(facts, "\n"), want) {
+			t.Errorf("narrow home missing %q: %q", want, facts)
+		}
+	}
+	if strings.Contains(out.String(), "Public entry port:") || strings.Contains(out.String(), "Certificate:") {
+		t.Fatalf("narrow home retained long field labels: %q", out.String())
+	}
+}
+
+func TestInstalledHomeNarrowPacksNotApplicableService(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "443"},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 40, Rows: 24}, data)
+	if !strings.Contains(out.String(), "Xray active · Nginx N/A") {
+		t.Fatalf("N/A service did not share the compact status row: %q", out.String())
+	}
+}
+
 func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 	t.Setenv("LINES", "40")
 	root := menuDailyNodeFixture(t, `{
@@ -2008,7 +2061,7 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 		"A  " + i18n.T("en", "menu.action.addUser"),
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
-		fmt.Sprintf(i18n.T("en", "menu.users.selected"), "bob"),
+		"▸ bob",
 	} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("users page omitted %q: %q", want, out.String())
@@ -2057,9 +2110,7 @@ func TestUsersPageCompactHeightKeepsTitleAndActionsVisible(t *testing.T) {
 			page := menuPage{
 				Breadcrumb: i18n.T(lang, "menu.category.2"),
 				Summary: []menuRow{
-					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummary"), "Reality · 8443", 2), Tone: menuToneMuted, Wrap: true},
-					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.selected"), "primary-user"), Tone: menuToneMuted},
-					{Text: i18n.T(lang, "menu.users.primaryCannotRemove"), Tone: menuToneMuted, Wrap: true},
+					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummaryCompact"), "Reality · 8443", 2), Tone: menuToneMuted, Wrap: true},
 				},
 				Sections: []menuSection{
 					{Rows: []menuRow{{Text: "1  ▸ primary-user · " + i18n.T(lang, "menu.users.primary")}, {Text: "2  visual-user"}}},
@@ -2085,6 +2136,29 @@ func TestUsersPageCompactHeightKeepsTitleAndActionsVisible(t *testing.T) {
 	}
 }
 
+func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%s", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.primaryProtectedShort")) {
+		t.Fatalf("primary R action lacks the compact protected marker: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) ||
+		strings.Contains(out.String(), i18n.T("en", "menu.users.primaryCannotRemove")) {
+		t.Fatalf("user list repeated selected state or dumped the full restriction before R: %q", out.String())
+	}
+}
+
 func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [
@@ -2100,7 +2174,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	}
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n1\nr\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n1\n1\nr\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())

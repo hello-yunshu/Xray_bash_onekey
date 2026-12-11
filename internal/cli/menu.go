@@ -1466,42 +1466,78 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 		// ambiguous between stopped, unknown and not applicable. Always render
 		// its actual state; the value itself carries N/A or unknown.
 		serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.nginx", data.NginxService))
-		if len(serviceRows) == 2 && serviceRows[0].Tone == menuToneHealthy && serviceRows[1].Tone == menuToneHealthy {
-			serviceRows = menuSummaryPair(serviceRows[0], serviceRows[1], caps.Columns)
-			for i := range serviceRows {
+		servicesHealthy := len(serviceRows) == 2 && serviceRows[0].Tone == menuToneHealthy && serviceRows[1].Tone == menuToneHealthy
+		if len(serviceRows) == 2 && (servicesHealthy || caps.Columns <= 60) {
+			left, right := serviceRows[0], serviceRows[1]
+			if caps.Columns <= 60 {
+				left.Text = menuCompactServiceRow(cfg.lang, "menu.xray", data.XrayService)
+				right.Text = menuCompactServiceRow(cfg.lang, "menu.nginx", data.NginxService)
+				if data.NginxService.State == menuDataNotApplicable {
+					right.Text = i18n.T(cfg.lang, "menu.home.compact.serviceNA", i18n.T(cfg.lang, "menu.nginx"))
+				}
+				if data.XrayService.State == menuDataNotApplicable {
+					left.Text = i18n.T(cfg.lang, "menu.home.compact.serviceNA", i18n.T(cfg.lang, "menu.xray"))
+				}
+			}
+			if caps.Columns <= 60 {
+				// Keep concise labels even when the pair is too wide for one
+				// line; otherwise the fallback silently restores long text.
+				serviceRows[0].Text, serviceRows[1].Text = left.Text, right.Text
+			}
+			paired := menuSummaryPair(left, right, caps.Columns)
+			if len(paired) == 1 {
+				if servicesHealthy {
+					paired[0].Tone = menuToneNormal
+					paired[0].AccentMarker = true
+				} else if left.Tone == right.Tone {
+					paired[0].Tone = left.Tone
+				}
+				serviceRows = paired
+			}
+		}
+		for i := range serviceRows {
+			if serviceRows[i].Tone == menuToneHealthy {
 				serviceRows[i].Tone = menuToneNormal
 				serviceRows[i].AccentMarker = true
 			}
-		} else {
-			for i := range serviceRows {
-				if serviceRows[i].Tone == menuToneHealthy {
-					serviceRows[i].Tone = menuToneNormal
-					serviceRows[i].AccentMarker = true
-				}
-			}
 		}
 		hasProtocol := false
+		compactFacts := caps.Columns <= 60
 		if protocol := menuProtocolText(data); protocol != "" {
 			hasProtocol = true
-			protocol = menuLabel(cfg.lang, "menu.summary.protocol", protocol)
+			if !compactFacts {
+				protocol = menuLabel(cfg.lang, "menu.summary.protocol", protocol)
+			}
 			if data.PublicPort.State == menuDataKnown {
+				port := fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)
+				if compactFacts {
+					port = fmt.Sprintf(i18n.T(cfg.lang, "menu.home.compact.port"), data.PublicPort.Value)
+				}
 				summaryRows = append(summaryRows, menuSummaryPair(
 					menuRow{Text: protocol},
-					menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)},
+					menuRow{Text: port},
 					caps.Columns)...)
 			} else {
 				summaryRows = append(summaryRows, menuRow{Text: protocol})
 			}
 		}
 		if !hasProtocol && data.PublicPort.State == menuDataKnown {
-			summaryRows = append(summaryRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)})
+			port := fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)
+			if compactFacts {
+				port = fmt.Sprintf(i18n.T(cfg.lang, "menu.home.compact.port"), data.PublicPort.Value)
+			}
+			summaryRows = append(summaryRows, menuRow{Text: port})
 		}
 		usersRow, hasUsers := menuRow{}, false
 		if count, ok := menuKnownUserCount(data); ok {
-			usersRow = menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), count)}
+			usersKey := "menu.summary.users"
+			if compactFacts {
+				usersKey = "menu.home.compact.users"
+			}
+			usersRow = menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, usersKey), count)}
 			hasUsers = true
 		}
-		certRow, hasCert := menuCertificateRow(cfg.lang, data)
+		certRow, hasCert := menuCertificateRow(cfg.lang, data, compactFacts)
 		switch {
 		case hasUsers && hasCert:
 			summaryRows = append(summaryRows, menuSummaryPair(usersRow, certRow, caps.Columns)...)
@@ -1703,26 +1739,33 @@ func menuProtocolText(data menuDailyData) string {
 
 // menuCertificateRow distinguishes applicable lifetime, not-applicable modes,
 // and unreadable/unknown states rather than collapsing them into one value.
-func menuCertificateRow(lang string, data menuDailyData) (menuRow, bool) {
+func menuCertificateRow(lang string, data menuDailyData, compact ...bool) (menuRow, bool) {
+	short := len(compact) > 0 && compact[0]
+	key := func(base string) string {
+		if short {
+			return strings.Replace(base, "menu.summary.cert", "menu.home.compact.cert", 1)
+		}
+		return base
+	}
 	switch data.Certificate.State {
 	case menuDataKnown:
 		info := data.Certificate.Value
 		switch {
 		case info.Missing:
-			return menuRow{Text: i18n.T(lang, "menu.summary.certMissing"), Tone: menuToneWarning}, true
+			return menuRow{Text: i18n.T(lang, key("menu.summary.certMissing")), Tone: menuToneWarning}, true
 		case info.Expired:
-			return menuRow{Text: i18n.T(lang, "menu.summary.certExpired"), Tone: menuToneError}, true
+			return menuRow{Text: i18n.T(lang, key("menu.summary.certExpired")), Tone: menuToneError}, true
 		case info.UserManaged:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certUserManaged"), info.RemainingDays), Tone: menuToneMuted}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certUserManaged")), info.RemainingDays), Tone: menuToneMuted}, true
 		case info.Due:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certDays"), info.RemainingDays), Tone: menuToneWarning}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certDays")), info.RemainingDays), Tone: menuToneWarning}, true
 		default:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.summary.certDays"), info.RemainingDays), Tone: menuToneNormal}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certDays")), info.RemainingDays), Tone: menuToneNormal}, true
 		}
 	case menuDataNotApplicable:
-		return menuRow{Text: i18n.T(lang, "menu.summary.certNotApplicable"), Tone: menuToneMuted}, true
+		return menuRow{Text: i18n.T(lang, key("menu.summary.certNotApplicable")), Tone: menuToneMuted}, true
 	default:
-		return menuRow{Text: i18n.T(lang, "menu.summary.certUnknown"), Tone: menuToneWarning}, true
+		return menuRow{Text: i18n.T(lang, key("menu.summary.certUnknown")), Tone: menuToneWarning}, true
 	}
 }
 
@@ -1866,6 +1909,29 @@ func menuServiceRow(lang, labelKey string, value menuDataValue[string]) menuRow 
 	default:
 		return menuRow{Text: menuLabel(lang, labelKey, i18n.T(lang, "menu.unknown")), Tone: menuToneWarning}
 	}
+}
+
+// menuCompactServiceRow keeps both service identities but drops the repeated
+// label separator on narrow home screens. State text and warning tone survive.
+func menuCompactServiceRow(lang, labelKey string, value menuDataValue[string]) string {
+	row := menuServiceRow(lang, labelKey, value)
+	label := i18n.T(lang, labelKey)
+	text := row.Text
+	if rest, ok := strings.CutPrefix(text, "● "); ok {
+		return "● " + menuCompactServiceValue(lang, label, rest)
+	}
+	if rest, ok := strings.CutPrefix(text, "* "); ok {
+		return "* " + menuCompactServiceValue(lang, label, rest)
+	}
+	return menuCompactServiceValue(lang, label, text)
+}
+
+func menuCompactServiceValue(lang, label, text string) string {
+	prefix := label + i18n.T(lang, "menu.label.separator")
+	if rest, ok := strings.CutPrefix(text, prefix); ok {
+		return label + " " + rest
+	}
+	return text
 }
 
 func menuKnownUserCount(data menuDailyData) (int, bool) {
@@ -2279,27 +2345,30 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if caps.Rows < 32 {
 				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
+			removeLabel := i18n.T(cfg.lang, actionKeys[4])
+			if selected >= 0 && users[selected].Primary {
+				removeLabel += " · " + i18n.T(cfg.lang, "menu.users.primaryProtectedShort")
+			}
 			actions = []menuRow{
 				{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction},
 				{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: objectTone},
 				{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: objectTone},
 				{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: objectTone},
-				{Text: "R  " + i18n.T(cfg.lang, actionKeys[4]), Tone: removeTone},
+				{Text: "R  " + removeLabel, Tone: removeTone},
 			}
 			if caps.Rows >= 32 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
 			}
 			if node := menuInboundNodeLabel(data, inboundIndex); node != "" {
-				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.nodeSummary"), sanitizeMenuText(node), len(users)), Tone: menuToneMuted, Wrap: true, Card: true})
+				nodeSummaryKey := "menu.users.nodeSummary"
+				if caps.Columns <= 60 {
+					nodeSummaryKey = "menu.users.nodeSummaryCompact"
+				}
+				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, nodeSummaryKey), sanitizeMenuText(node), len(users)), Tone: menuToneMuted, Wrap: true, Card: true})
 			} else {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			}
-			if selected >= 0 && selected < len(users) {
-				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.users.selected"), sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Card: true})
-				if users[selected].Primary {
-					page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.primaryCannotRemove"), Tone: menuToneMuted, Wrap: true, Card: true})
-				}
-			} else if len(users) > 0 {
+			if selected < 0 && len(users) > 0 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selectFirst"), Tone: menuToneWarning, Wrap: true, Card: true})
 			}
 			rows := make([]menuRow, 0, len(users))
@@ -2386,7 +2455,17 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				continue
 			}
 			if users[selected].Primary {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.primaryCannotRemove"))
+				// Do not print the only explanation to stderr and immediately
+				// clear it on the next list frame. Keep the blocked result on
+				// screen until the operator explicitly returns; no dispatch.
+				menuShowResult(ctx, scanner, opts, cfg, menuPage{
+					Title:      i18n.T(cfg.lang, "menu.category.2"),
+					Breadcrumb: i18n.T(cfg.lang, "menu.action.removeUser"),
+					Summary: []menuRow{{
+						Text: i18n.T(cfg.lang, "menu.users.primaryCannotRemove"),
+						Tone: menuToneWarning, Wrap: true, Card: true,
+					}},
+				}, nil, "menu.back")
 				continue
 			}
 			user := users[selected].DisplayName
