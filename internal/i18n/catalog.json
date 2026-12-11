@@ -15121,6 +15121,272 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8427da177257ca4752d579172367ca82d79f7b7913475822062d5a7f4aeb6ff3"
+    },
+    "menu.ops.unavailable": {
+      "source": "Operations summary is unavailable. No healthy state is inferred.",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Operations summary is unavailable. No healthy state is inferred.",
+        "zh": "无法读取运维摘要；不会据此推断系统健康。",
+        "fr": "Résumé opérationnel indisponible. Aucun état sain n’en est déduit.",
+        "fa": "خلاصه عملیاتی در دسترس نیست؛ از آن سلامت سیستم استنباط نمی‌شود.",
+        "ru": "Сводка эксплуатации недоступна. На её основании нельзя заявлять о здоровом состоянии.",
+        "ko": "운영 요약을 사용할 수 없습니다. 이를 정상 상태로 해석하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d4447d3b7010556162322beabd37f3cbc0d89b7f86b20c93418a3ac888eb226a"
+    },
+    "menu.ops.invalidReport": {
+      "source": "The operations summary returned an unreadable report.",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "The operations summary returned an unreadable report.",
+        "zh": "运维摘要返回了无法解析的报告。",
+        "fr": "Le résumé opérationnel a renvoyé un rapport illisible.",
+        "fa": "خلاصه عملیاتی گزارش ناخوانایی برگرداند.",
+        "ru": "Сводка эксплуатации вернула нечитаемый отчёт.",
+        "ko": "운영 요약이 읽을 수 없는 보고서를 반환했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "82d7eccbaa97281079194f69caf23d78c463840936b7d3b30a44b842bce936bf"
+    },
+    "menu.ops.notInstalled": {
+      "source": "No managed installation is available for an operations summary.",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "No managed installation is available for an operations summary.",
+        "zh": "尚无受管安装，无法生成运维摘要。",
+        "fr": "Aucune installation gérée ne permet de résumé opérationnel.",
+        "fa": "نصب مدیریت‌شده‌ای برای خلاصه عملیاتی وجود ندارد.",
+        "ru": "Управляемая установка для сводки эксплуатации отсутствует.",
+        "ko": "운영 요약을 생성할 관리형 설치가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "487d010fcca69b3b33320b53091028a882edadf7c3950dcc603c53b8749192c0"
+    },
+    "menu.ops.role": {
+      "source": "%s · role: %s · TLS: %s · transport: %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "%s · role: %s · TLS: %s · transport: %s",
+        "zh": "%s · 角色：%s · TLS：%s · 传输：%s",
+        "fr": "%s · rôle : %s · TLS : %s · transport : %s",
+        "fa": "%s · نقش: %s · TLS: %s · انتقال: %s",
+        "ru": "%s · роль: %s · TLS: %s · транспорт: %s",
+        "ko": "%s · 역할: %s · TLS: %s · 전송: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb33daa4f71bb1813dbd170613fc0eb4f6294d542049b598b1744bacb2afc46b"
+    },
+    "menu.ops.services": {
+      "source": "Xray: %s · Nginx: %s · autostart: %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Xray: %s · Nginx: %s · autostart: %s",
+        "zh": "Xray：%s · Nginx：%s · 开机启用：%s",
+        "fr": "Xray : %s · Nginx : %s · démarrage : %s",
+        "fa": "Xray: %s · Nginx: %s · شروع خودکار: %s",
+        "ru": "Xray: %s · Nginx: %s · автозапуск: %s",
+        "ko": "Xray: %s · Nginx: %s · 자동 시작: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b7c40361573b1e26ceb8482bba78c298cdda4c584f771a82df9904df695ff762"
+    },
+    "menu.ops.certificateDays": {
+      "source": "Managed certificate present · %d days remaining",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Managed certificate present · %d days remaining",
+        "zh": "存在受管证书 · 剩余 %d 天",
+        "fr": "Certificat géré présent · %d jours restants",
+        "fa": "گواهی مدیریت‌شده موجود · %d روز باقی‌مانده",
+        "ru": "Управляемый сертификат найден · осталось %d дн.",
+        "ko": "관리형 인증서 있음 · %d일 남음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "51e96d761c84b7921ee3585c35734e285a6b03baf1258c78a25fd7d89c1cb8d4"
+    },
+    "menu.ops.certificateMissing": {
+      "source": "Managed certificate: not present",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Managed certificate: not present",
+        "zh": "受管证书：不存在",
+        "fr": "Certificat géré : absent",
+        "fa": "گواهی مدیریت‌شده: موجود نیست",
+        "ru": "Управляемый сертификат: отсутствует",
+        "ko": "관리형 인증서: 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f81da28cd174cdc14c01fc945a70fd4fbab6bf4876145feb669ffd63410e3365"
+    },
+    "menu.ops.restartCount": {
+      "source": "Xray restart count: %d",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Xray restart count: %d",
+        "zh": "Xray 重启次数：%d",
+        "fr": "Nombre de redémarrages Xray : %d",
+        "fa": "تعداد راه‌اندازی دوباره Xray: %d",
+        "ru": "Число перезапусков Xray: %d",
+        "ko": "Xray 재시작 횟수: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f191f60854551a99f405992cbd14b006a08aa05a295d05c6001f5e96ed448006"
+    },
+    "menu.ops.counts": {
+      "source": "Config drift: %d · warnings: %d · recent failed changes: %d · scheduled alerts: %d",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Config drift: %d · warnings: %d · recent failed changes: %d · scheduled alerts: %d",
+        "zh": "配置漂移：%d · 警告：%d · 最近失败变更：%d · 计划任务告警：%d",
+        "fr": "Dérive de configuration : %d · avertissements : %d · changements échoués récents : %d · alertes planifiées : %d",
+        "fa": "انحراف پیکربندی: %d · هشدارها: %d · تغییرات ناموفق اخیر: %d · هشدارهای زمان‌بندی: %d",
+        "ru": "Дрейф конфигурации: %d · предупреждения: %d · недавние неудачные изменения: %d · alerts планировщика: %d",
+        "ko": "설정 드리프트: %d · 경고: %d · 최근 실패한 변경: %d · 예약 알림: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a298acb8cb9f6d083429293af8954d07047012eef7390acb7990aa78f1154b7f"
+    },
+    "menu.ops.alertsUnreadable": {
+      "source": "Alert state could not be read: %s. Do not treat the alert count as zero.",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Alert state could not be read: %s. Do not treat the alert count as zero.",
+        "zh": "无法读取告警状态：%s。不要将告警数量视为零。",
+        "fr": "État des alertes illisible : %s. Ne considérez pas le nombre d’alertes comme nul.",
+        "fa": "وضعیت هشدارها خوانده نشد: %s. تعداد هشدارها را صفر فرض نکنید.",
+        "ru": "Не удалось прочитать состояние alerts: %s. Не считайте число предупреждений нулевым.",
+        "ko": "알림 상태를 읽을 수 없습니다: %s. 알림 수를 0으로 간주하지 마세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "632c5063cb13ed585dbe75095380703f0d5546047d66e06c20c7a0864652874e"
+    },
+    "menu.ops.drift": {
+      "source": "Config drift: %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Config drift: %s",
+        "zh": "配置漂移：%s",
+        "fr": "Dérive de configuration : %s",
+        "fa": "انحراف پیکربندی: %s",
+        "ru": "Дрейф конфигурации: %s",
+        "ko": "설정 드리프트: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e686f61c536043b1a20e8ad7205e4db7fd8db6cdc18a92783a4c869a371a0f98"
+    },
+    "menu.ops.moreWarnings": {
+      "source": "%d more warning/drift entries are available on the next page.",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "%d more warning/drift entries are available on the next page.",
+        "zh": "下一页还有 %d 条警告/漂移记录。",
+        "fr": "%d autres avertissements/dérives sont disponibles à la page suivante.",
+        "fa": "%d هشدار/انحراف دیگر در صفحه بعد موجود است.",
+        "ru": "На следующей странице есть ещё %d предупреждений/дрейфов.",
+        "ko": "다음 페이지에 경고/드리프트 항목 %d개가 더 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "42cfe3798250145a67f678fa4ece864ae1b550d819395d86c57b8422c20d7246"
+    },
+    "menu.ops.warningsTitle": {
+      "source": "Warnings and configuration drift",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Warnings and configuration drift",
+        "zh": "警告与配置漂移",
+        "fr": "Avertissements et dérive de configuration",
+        "fa": "هشدارها و انحراف پیکربندی",
+        "ru": "Предупреждения и дрейф конфигурации",
+        "ko": "경고 및 설정 드리프트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5f906711272115b4c2cb13c2958b67f41293914cf2159d0464d4653602778af3"
+    },
+    "menu.ops.warningLine": {
+      "source": "Warning: %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Warning: %s",
+        "zh": "警告：%s",
+        "fr": "Avertissement : %s",
+        "fa": "هشدار: %s",
+        "ru": "Предупреждение: %s",
+        "ko": "경고: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af1507206a5273dbc9948bb650578948ba9a590a97af35d70b08ab6d6683dd85"
+    },
+    "menu.ops.portsTitle": {
+      "source": "Configured inbound ports",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Configured inbound ports",
+        "zh": "已配置的入站端口",
+        "fr": "Ports entrants configurés",
+        "fa": "پورت‌های ورودی پیکربندی‌شده",
+        "ru": "Настроенные входящие порты",
+        "ko": "구성된 인바운드 포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5548b02e49aa535ac2f2f35a005a29b4f13de109ef68201c89420e45d917d77c"
+    },
+    "menu.ops.portLine": {
+      "source": "%d · %s · listen %s · tag %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "%d · %s · listen %s · tag %s",
+        "zh": "%d · %s · 监听 %s · 标签 %s",
+        "fr": "%d · %s · écoute %s · tag %s",
+        "fa": "%d · %s · گوش‌دادن %s · برچسب %s",
+        "ru": "%d · %s · прослушивание %s · тег %s",
+        "ko": "%d · %s · 수신 %s · 태그 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9803a779d170df44050a3d0485b0ed72347bbfe5dec198d8b22d6c4861854f31"
+    },
+    "menu.ops.changesTitle": {
+      "source": "Recent changes and failures",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Recent changes and failures",
+        "zh": "最近变更与失败",
+        "fr": "Changements et échecs récents",
+        "fa": "تغییرات و شکست‌های اخیر",
+        "ru": "Недавние изменения и сбои",
+        "ko": "최근 변경 및 실패"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9e5a1ec2b79fb64c516bf61021ce4b8deeaa14051133ed83e1ca042dc4e349c1"
+    },
+    "menu.ops.lastChange": {
+      "source": "Last change: %s · %s · %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Last change: %s · %s · %s",
+        "zh": "最近变更：%s · %s · %s",
+        "fr": "Dernier changement : %s · %s · %s",
+        "fa": "آخرین تغییر: %s · %s · %s",
+        "ru": "Последнее изменение: %s · %s · %s",
+        "ko": "최근 변경: %s · %s · %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "14925003ef6ab442725525c795f6d1e221a2040b65bf5d1fa5f632269dde916d"
+    },
+    "menu.ops.failureLine": {
+      "source": "Failure: %s · %s · %s",
+      "context": "Go menu operations summary from existing ops.Report; ports, transaction IDs, timestamps and raw reasons are machine data.",
+      "translations": {
+        "en": "Failure: %s · %s · %s",
+        "zh": "失败：%s · %s · %s",
+        "fr": "Échec : %s · %s · %s",
+        "fa": "شکست: %s · %s · %s",
+        "ru": "Сбой: %s · %s · %s",
+        "ko": "실패: %s · %s · %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1c06e9f05b1a195ce021c4ac21d05eab3687aa244e64c8780de5238dd193fdd9"
     }
   },
   "translationAcceptance": {
