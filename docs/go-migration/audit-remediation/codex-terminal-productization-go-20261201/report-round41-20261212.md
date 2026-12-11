@@ -1,8 +1,8 @@
-# Round41：端口占用预检修复与真实 result-error
+# Round41：端口占用预检修复与真实提交前错误页
 
 日期：2026-12-12。分支：`work/go-hardening-parity-20261119`。
 
-**整体仍 NO_GO / OPEN。** 本轮修复“编辑运行中配置时全局跳过端口 bind 检查”的缺口，取得真实六语端口占用 `result-error` 页面，并证明拒绝发生在写盘前。该证据不是事务回滚，也不是 `result-partial`；实际删除、提交后失败/部分成功、其他拓扑和 18 屏最终签收仍未关闭。
+**整体仍 NO_GO / OPEN。** 本轮修复“编辑运行中配置时全局跳过端口 bind 检查”的缺口，取得真实六语端口占用 `preflight-error` 页面，并证明拒绝发生在写盘前。按 `SCREEN_SPEC.md` 的严格定义，契约 `result-error` 要求“失败已回滚且校验通过”，所以本页**不能作为该契约屏的签收证据**；它也不是 `result-partial`。实际删除、提交后失败/部分成功、其他拓扑和 18 屏最终签收仍未关闭。
 
 ## 根因与改动
 
@@ -62,8 +62,8 @@
 
 ## 仍未关闭
 
-1. 未实际删除 `r40-preview`，未取得删除成功结果及会话影响证据。
-2. 本轮 `result-error` 是**提交前冲突拒绝**；没有取得提交后失败、`ROLLED_BACK` 或 `RECOVERY_REQUIRED` 的新真实样本。
+1. Round41 结束时未实际删除 `r40-preview`；该操作已在随后 Round42 完成，见 Round42 记录。删除成功仍不等于已验证该用户的断开时刻或全部会话影响。
+2. 本轮 `preflight-error` 是**提交前冲突拒绝**；没有取得契约 `result-error` 所需的“回滚后原配置和服务已验证恢复”，也没有取得 `ROLLED_BACK` 或 `RECOVERY_REQUIRED` 的新真实样本。
 3. 没有取得同一路由真实 `result-partial`（已提交但客户端未验证）。
 4. 真实业务只覆盖 direct Reality；Nginx/TLS、Balance/relay、域名/DNS、其他传输和备份恢复仍需最终候选复验。相关端口分支目前只有单元测试。
 5. 六语只覆盖本错误页；18 屏 × 六语 × 尺寸/ASCII/RTL 矩阵和在线 Actions 翻译仍未完成。

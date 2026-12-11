@@ -15,7 +15,7 @@
   "configSha256BeforeAndAfter": "4dbcde6f5bb99ca804f8c02b6f95a39b86446ebdd3499e9c478be7f2f9e6b921",
   "overall": "GOAL_NO_GO_OPEN",
   "notes": [
-    "Real result-error is pre-commit occupied-port rejection, not rollback",
+    "Real preflight-error is occupied-port rejection, not the contract result-error requiring verified rollback",
     "No apply, no new-port client success and no result-partial claim",
     "Six languages captured for this error page; English 40x24 breadcrumb word-wrap remains a P2",
     "Final candidate was rebuilt from a clean archive with vendor after independent P1 review",

@@ -5,12 +5,12 @@
   "candidateCommitBase": "cc4932f8a473f0e76af71789928639acd225f0e3",
   "candidateSha256": "dbc88d01b40684f11184b4bfc42a8eac7b5c2263c6938f2e8a909acaf80c1e18",
   "catalogMessages": 1099,
-  "overall": "REAL_PRECOMMIT_PORT_BUSY_RESULT_ERROR; ROLLBACK_PARTIAL_FULL_TOPOLOGY_AND_18_SIGNOFF_OPEN",
+  "overall": "REAL_PRECOMMIT_PORT_BUSY_PREFLIGHT_ERROR; CONTRACT_RESULT_ERROR_ROLLBACK_PARTIAL_FULL_TOPOLOGY_AND_18_SIGNOFF_OPEN",
   "routes": [
     {
       "task": "public port occupied new listener",
       "route": "1 → 4 → 18443",
-      "status": "REAL_PRECOMMIT_REJECTION_RESULT_ERROR",
+      "status": "REAL_PRECOMMIT_REJECTION_PREFLIGHT_ERROR_NOT_CONTRACT_RESULT_ERROR",
       "evidence": "pty/port-busy-error-* and screenshots/port-busy-error-*; gates/cli-busy.rc=1",
       "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
       "sizes": ["80x24", "80x40", "40x24"],
