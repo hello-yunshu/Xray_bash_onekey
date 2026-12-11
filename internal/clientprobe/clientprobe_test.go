@@ -3,8 +3,12 @@ package clientprobe
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -160,5 +164,104 @@ func TestProbeForwardRejectsTLSOrigin(t *testing.T) {
 	if _, err := ProbeForward(context.Background(), "127.0.0.1:1", "https://origin.example/", ""); err == nil ||
 		!strings.Contains(err.Error(), "must use http") {
 		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestProbeForwardPreflightFailuresAreNotStarted(t *testing.T) {
+	if _, err := ProbeForward(context.Background(), "127.0.0.1:1", "https://origin.example/", ""); !errors.Is(err, ErrNotStarted) {
+		t.Fatalf("invalid origin err=%v, want ErrNotStarted", err)
+	}
+	if _, err := ProbeForward(context.Background(), "127.0.0.1:1", "http://origin.example/", ""); !errors.Is(err, ErrNotStarted) {
+		t.Fatalf("dial failure err=%v, want ErrNotStarted", err)
+	}
+}
+
+func TestWithClientLogIsBoundedAndOnlyAddedOnFailure(t *testing.T) {
+	base := errors.New("origin request failed")
+	want := "origin request failed (xray client: probe diagnostic)"
+	if got := withClientLog(base, "\n probe diagnostic \n"); got.Error() != want {
+		t.Fatalf("withClientLog() = %q, want %q", got, want)
+	}
+	if got := withClientLog(base, " \n"); got.Error() != base.Error() {
+		t.Fatalf("empty client log changed error: %q", got)
+	}
+	long := strings.Repeat("x", 500) + "TAIL"
+	got := withClientLog(base, long).Error()
+	wantLong := base.Error() + " (xray client: " + strings.Repeat("x", 396) + "TAIL)"
+	if got != wantLong {
+		t.Fatalf("client log was not bounded to its 400-byte tail: len=%d", len(got))
+	}
+}
+
+func TestBoundedLogKeepsNewestBytes(t *testing.T) {
+	log := newBoundedLog(16)
+	for _, p := range []string{"12345678", "abcdefgh", "TAIL"} {
+		if n, err := log.Write([]byte(p)); err != nil || n != len(p) {
+			t.Fatalf("Write(%q) n=%d err=%v", p, n, err)
+		}
+	}
+	if got := log.String(); got != "5678abcdefghTAIL" {
+		t.Fatalf("bounded log = %q", got)
+	}
+}
+
+func TestProbePreflightFailuresAreNotStarted(t *testing.T) {
+	link := Link{UUID: "11111111-1111-1111-1111-111111111111", Network: "raw", Security: "none"}
+	ctx := context.Background()
+	if _, err := Probe(ctx, "/bin/true", link, "127.0.0.1:443", "https://origin.example/", ""); !errors.Is(err, ErrNotStarted) {
+		t.Fatalf("invalid origin error = %v, want ErrNotStarted", err)
+	}
+	if _, err := Probe(ctx, "/nonexistent/xray", link, "127.0.0.1:443", "http://origin.example/", ""); !errors.Is(err, ErrNotStarted) {
+		t.Fatalf("missing binary error = %v, want ErrNotStarted", err)
+	}
+}
+
+func TestWithClientLogRedactsCredentialCanaries(t *testing.T) {
+	const (
+		uuid    = "11111111-2222-3333-4444-555555555555"
+		private = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+		public  = "ZXhhbXBsZS1wdWJsaWMta2V5"
+		shortID = "0123456789abcdef"
+	)
+	log := "id=" + uuid + " privateKey=" + private +
+		" vless://" + uuid + "@example.invalid:443?pbk=" + public + "&sid=" + shortID
+	err := withClientLog(errors.New("request failed"), log)
+	text := err.Error()
+	for _, secret := range []string{uuid, private, public, shortID} {
+		if strings.Contains(text, secret) {
+			t.Fatalf("client log leaked credential canary %q: %s", secret, text)
+		}
+	}
+	if !strings.Contains(text, "[REDACTED UUID]") || !strings.Contains(text, "[REDACTED]") {
+		t.Fatalf("redaction markers missing: %s", text)
+	}
+}
+
+func TestProbeFailureIncludesBoundedClientLogWithoutCredentials(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("uses a POSIX shell helper")
+	}
+	if _, err := exec.LookPath("/bin/sh"); err != nil {
+		t.Skip("/bin/sh unavailable")
+	}
+	// The helper never opens SOCKS, so Probe fails before any connection. Its
+	// stderr is deterministic and must be attached to the actionable error.
+	helper := filepath.Join(t.TempDir(), "fake-xray.sh")
+	script := "#!/bin/sh\nprintf 'probe-start\\nprobe-failure-tail\\n' >&2\nexit 0\n"
+	if err := os.WriteFile(helper, []byte(script), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 11*time.Second)
+	defer cancel()
+	_, err := Probe(ctx, helper, Link{UUID: "secret-uuid", Network: "raw", Security: "none"},
+		"127.0.0.1:443", "http://127.0.0.1:18080/", "")
+	if err == nil {
+		t.Fatal("expected SOCKS startup failure")
+	}
+	if !strings.Contains(err.Error(), "probe-failure-tail") || !strings.Contains(err.Error(), "xray client:") {
+		t.Fatalf("failure omitted client log: %v", err)
+	}
+	if strings.Contains(err.Error(), "secret-uuid") {
+		t.Fatalf("error leaked the temporary credential: %v", err)
 	}
 }

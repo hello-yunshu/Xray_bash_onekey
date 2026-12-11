@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -15,7 +16,10 @@ import (
 
 const menuDoctorMaxIssues = 3
 
-var menuDoctorLoadReport = menuDoctorReport
+var (
+	menuDoctorLoadReport    = menuDoctorReport
+	menuDoctorProbeDispatch = menuDispatchJSON
+)
 
 // menuDoctorTask presents the same typed doctor report as the CLI while
 // keeping the menu's summary/detail/next-step hierarchy. Inspection and report
@@ -37,6 +41,7 @@ func menuDoctorTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		options := []menuResultOption{
 			{Key: "1", LabelKey: "menu.doctor.allChecks"},
 			{Key: "2", LabelKey: "menu.doctor.recheck"},
+			{Key: "3", LabelKey: "menu.doctor.runProbe"},
 		}
 		if menuDoctorNeedsBackup(report) {
 			options = append(options, menuResultOption{Key: "B", LabelKey: "menu.doctor.createBackup"})
@@ -46,6 +51,10 @@ func menuDoctorTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		switch action {
 		case "1":
 			menuDoctorChecksTask(ctx, scanner, opts, cfg, report)
+		case "3":
+			if fresh, ran := menuDoctorProbeTask(ctx, scanner, opts, cfg); ran {
+				report = fresh
+			}
 		case "2":
 			fresh, reportErr := menuDoctorLoadReport(ctx, opts, cfg)
 			if reportErr != nil {
@@ -140,6 +149,157 @@ func menuDoctorSummaryPage(cfg config, report doctor.Report, caps ...menuTermina
 // menuDoctorChecksTask is a compact index into every check. A long report no
 // longer pushes failures and the title out of the terminal before the operator
 // can read them; selecting one check opens its complete bounded detail.
+// menuDoctorProbeTask collects only the public HTTP origin and optional body
+// marker. The existing doctor command remains the sole owner of the real Xray
+// client, SOCKS handshake, relay request and evidence classification.
+func menuDoctorProbeTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (doctor.Report, bool) {
+	cfg = menuSessionConfig(cfg)
+	probeURL, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title:      i18n.T(c.lang, "menu.doctor.probe.title"),
+			Breadcrumb: i18n.T(c.lang, "menu.doctor.title"),
+			Summary: []menuRow{
+				{Text: i18n.T(c.lang, "menu.doctor.probe.urlHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+			},
+			Prompt: i18n.T(c.lang, "menu.doctor.probe.urlPrompt"),
+			Help: []menuRow{
+				{Text: i18n.T(c.lang, "menu.doctor.probe.urlHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+				{Text: i18n.T(c.lang, "menu.doctor.probe.safetyHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+			},
+			Validate: func(raw string) string {
+				if menuValidProbeOrigin(raw) {
+					return ""
+				}
+				return i18n.T(c.lang, "menu.doctor.probe.invalidURL")
+			},
+		}
+	})
+	if !ok {
+		return doctor.Report{}, false
+	}
+	marker, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title:      i18n.T(c.lang, "menu.doctor.probe.title"),
+			Breadcrumb: i18n.T(c.lang, "menu.doctor.title"),
+			Summary: []menuRow{
+				{Text: i18n.T(c.lang, "menu.doctor.probe.markerHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+			},
+			Prompt:     i18n.T(c.lang, "menu.doctor.probe.markerPrompt"),
+			AllowEmpty: true,
+			Help: []menuRow{
+				{Text: i18n.T(c.lang, "menu.doctor.probe.markerHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+			},
+		}
+	})
+	if !ok {
+		return doctor.Report{}, false
+	}
+	cfg = menuSessionConfig(cfg)
+	args := []string{"--json", "--client-probe", "--probe-url", probeURL}
+	if marker = strings.TrimSpace(marker); marker != "" {
+		args = append(args, "--probe-expect", marker)
+	}
+	renderTerminalMenuPage(opts.Out, detectMenuTerminalCaps(opts.In, opts.Out), menuPage{
+		Title:      i18n.T(cfg.lang, "menu.doctor.probe.title"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.doctor.title"),
+		Summary: []menuRow{{
+			Text: i18n.T(cfg.lang, "menu.doctor.probe.running"), Tone: menuToneTitle, Wrap: true, Card: true,
+		}},
+	})
+	// doctor returns 1 for a failed check while still emitting a complete typed
+	// report. That is a result state, not a menu transport/decode failure.
+	_, raw := menuDoctorProbeDispatch(ctx, opts, cfg, "doctor", args)
+	var report doctor.Report
+	if err := json.Unmarshal(raw, &report); err != nil || len(report.Checks) == 0 {
+		page := menuPage{
+			Title: i18n.T(cfg.lang, "menu.doctor.probe.title"),
+			Summary: []menuRow{{
+				Text: i18n.T(cfg.lang, "menu.doctor.probe.reportFailed"),
+				Tone: menuToneError, Wrap: true, Card: true,
+			}},
+		}
+		menuShowResult(ctx, scanner, opts, cfg, page, nil, "menu.back")
+		return doctor.Report{}, false
+	}
+	probeCheck := menuDoctorProbeCheck(report)
+	probeRows := func(c config) []menuRow {
+		rows := []menuRow{}
+		if probeCheck.ID == "client-probe" && probeCheck.Status == doctor.StatusUnknown && probeCheck.Message == "" {
+			rows = append(rows, menuRow{Text: i18n.T(c.lang, "menu.doctor.probe.missingResult"), Tone: menuToneWarning, Wrap: true, Card: true})
+		} else {
+			rows = append(rows, menuDoctorCheckRow(c, probeCheck, true))
+		}
+		if probeCheck.Cause != "" {
+			rows = append(rows, menuRow{
+				Text: i18n.T(c.lang, "menu.doctor.cause", sanitizeMenuText(localizedDoctorCause(c.lang, probeCheck.Cause))),
+				Tone: menuToneWarning, Wrap: true, Card: true,
+			})
+		}
+		if detail := sanitizeMenuText(strings.TrimSpace(probeCheck.Detail)); detail != "" {
+			rows = append(rows, menuRow{
+				Text: i18n.T(c.lang, "menu.doctor.detail", detail),
+				Tone: menuToneMuted, Wrap: true, Card: true,
+			})
+		}
+		return append(rows, menuLocalizedCountRow(c.lang, "menu.doctor.evidence",
+			menuDoctorCheckEvidenceLabel(c.lang, probeCheck, report.EvidenceLevel)))
+	}
+	page := menuPage{
+		Title:          i18n.T(cfg.lang, "menu.doctor.probe.resultTitle"),
+		Breadcrumb:     i18n.T(cfg.lang, "menu.doctor.title"),
+		Summary:        probeRows(cfg),
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	options := []menuResultOption{
+		{Key: "1", LabelKey: "menu.doctor.allChecks"},
+		{Key: "2", LabelKey: "menu.doctor.probe.again"},
+	}
+	for {
+		cfg = menuSessionConfig(cfg)
+		page.Title = i18n.T(cfg.lang, "menu.doctor.probe.resultTitle")
+		page.Breadcrumb = i18n.T(cfg.lang, "menu.doctor.title")
+		page.Summary = probeRows(cfg)
+		action := menuShowResult(ctx, scanner, opts, cfg, page, options, "menu.back")
+		switch action {
+		case "1":
+			menuDoctorChecksTask(ctx, scanner, opts, cfg, report)
+		case "2":
+			fresh, ran := menuDoctorProbeTask(ctx, scanner, opts, cfg)
+			if ran {
+				return fresh, true
+			}
+		default:
+			return report, true
+		}
+	}
+}
+
+func menuValidProbeOrigin(raw string) bool {
+	raw = strings.TrimSpace(raw)
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "http" || u.Hostname() == "" || u.User != nil || u.Fragment != "" {
+		return false
+	}
+	if port := u.Port(); port != "" {
+		n, err := strconv.Atoi(port)
+		if err != nil || n < 1 || n > 65535 {
+			return false
+		}
+	}
+	return true
+}
+
+func menuDoctorProbeCheck(report doctor.Report) doctor.Check {
+	for _, id := range []string{"client-probe", "relay-probe"} {
+		for _, check := range report.Checks {
+			if check.ID == id {
+				return check
+			}
+		}
+	}
+	return doctor.Check{ID: "client-probe", Status: doctor.StatusUnknown}
+}
+
 func menuDoctorChecksTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, report doctor.Report) {
 	ordered := menuDoctorOrderedChecks(report)
 	pageIndex := 0
@@ -258,7 +418,7 @@ func menuDoctorCheckDetailPage(cfg config, check doctor.Check, evidence string) 
 	rows := []menuRow{menuDoctorCheckRow(cfg, check, true)}
 	if check.Cause != "" {
 		rows = append(rows, menuRow{
-			Text: i18n.T(cfg.lang, "menu.doctor.cause", sanitizeMenuText(strings.TrimSpace(check.Cause))),
+			Text: i18n.T(cfg.lang, "menu.doctor.cause", sanitizeMenuText(localizedDoctorCause(cfg.lang, strings.TrimSpace(check.Cause)))),
 			Tone: menuToneWarning, Wrap: true, Card: true,
 		})
 	}
@@ -279,7 +439,7 @@ func menuDoctorCheckDetailPage(cfg config, check doctor.Check, evidence string) 
 			Tone: menuToneMuted, Wrap: true, Card: true,
 		})
 	}
-	rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.doctor.evidence", menuDoctorEvidenceLabel(cfg.lang, evidence)))
+	rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.doctor.evidence", menuDoctorCheckEvidenceLabel(cfg.lang, check, evidence)))
 	return menuPage{
 		Title:          i18n.T(cfg.lang, "menu.doctor.checkTitle"),
 		Breadcrumb:     i18n.T(cfg.lang, "menu.doctor.allTitle"),
@@ -402,6 +562,25 @@ func menuDoctorEvidenceLabel(lang, level string) string {
 		return value
 	}
 	return level
+}
+
+// A check carrying REAL_CLIENT_PASS means the real-client path was attempted,
+// not that it succeeded. The aggregate report level only rises after an OK
+// probe, so showing that aggregate on a failed item would contradict the row.
+// Keep the JSON evidence enum unchanged and clarify only its menu meaning.
+func menuDoctorCheckEvidenceLabel(lang string, check doctor.Check, aggregate string) string {
+	switch check.ID {
+	case "client-probe", "relay-probe":
+		switch {
+		case check.Status == doctor.StatusOK:
+			return i18n.T(lang, "menu.doctor.evidence.probePassed")
+		case check.Status == doctor.StatusFail && check.Evidence == doctor.EvidenceRealClient:
+			return i18n.T(lang, "menu.doctor.evidence.probeAttemptedFailed")
+		case check.Evidence == doctor.EvidenceNotRun || check.Status == doctor.StatusSkip:
+			return i18n.T(lang, "menu.doctor.evidence.probeNotRun")
+		}
+	}
+	return menuDoctorEvidenceLabel(lang, aggregate)
 }
 
 // Unknown future check IDs remain readable instead of displaying a raw i18n

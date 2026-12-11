@@ -3007,7 +3007,7 @@
     },
     {
       "path": "internal/clientprobe/clientprobe.go",
-      "literal": "dial the relay listener %s: %w",
+      "literal": "%w: dial the relay listener %s: %v",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -3085,7 +3085,7 @@
     },
     {
       "path": "internal/clientprobe/clientprobe.go",
-      "literal": "socks connect through the tunnel failed: %w (%s)",
+      "literal": "socks connect through the tunnel failed: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -3097,7 +3097,7 @@
     },
     {
       "path": "internal/clientprobe/clientprobe.go",
-      "literal": "start xray client: %w",
+      "literal": "%w: start xray client: %v",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -3115,13 +3115,13 @@
     },
     {
       "path": "internal/clientprobe/clientprobe.go",
-      "literal": "xray binary unavailable: %s",
+      "literal": "%w: xray binary unavailable: %s",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
     {
       "path": "internal/clientprobe/clientprobe.go",
-      "literal": "xray client did not open socks: %w (%s)",
+      "literal": "xray client did not open socks: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
@@ -8036,6 +8036,30 @@
     {
       "path": "internal/xraycfg/xraycfg.go",
       "literal": "uuid is not a valid RFC4122 value",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/clientprobe/clientprobe.go",
+      "literal": "%w (xray client: %s)",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/clientprobe/clientprobe.go",
+      "literal": "%w: %v",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/clientprobe/clientprobe.go",
+      "literal": "%w: allocate socks port: %v",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/clientprobe/clientprobe.go",
+      "literal": "%w: write client config: %v",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }

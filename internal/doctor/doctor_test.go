@@ -192,6 +192,49 @@ func TestClientProbeFailureIsFailNotUnknown(t *testing.T) {
 	}
 }
 
+func TestClientProbeConfigBuildFailureIsNotRunAndDoesNotCallProbe(t *testing.T) {
+	root, _ := healthyRoot(t)
+	config := []byte(`{"inbounds":[{"listen":"127.0.0.1","port":24446,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-1111-1111-111111111111"}]},"streamSettings":{"network":"raw","security":"reality","realitySettings":{"privateKey":"not-a-valid-key","shortIds":["0123"],"serverNames":["doctor.example"]}}}]}`)
+	writeFile(t, root, "etc/idleleo/conf/xray/config.json", config, 0o600)
+	writeFile(t, root, "usr/local/bin/xray", []byte("#!/bin/sh\nexit 0\n"), 0o755)
+	called := false
+	rep := RunWith(context.Background(), root, Options{
+		ClientProbe: true,
+		ProbeURL:    "http://origin.example/",
+		Validate:    func(context.Context, string) error { return nil },
+		Probe: func(context.Context, string, clientprobe.Link, string, string, string) (clientprobe.Result, error) {
+			called = true
+			return clientprobe.Result{}, nil
+		},
+	})
+	check := find(rep, "client-probe")
+	if check.Status != StatusFail || check.Evidence != EvidenceNotRun {
+		t.Fatalf("config build failure must not claim a real-client attempt: %+v", check)
+	}
+	if called {
+		t.Fatal("probe was called after client config construction failed")
+	}
+}
+
+func TestClientProbeNotStartedErrorIsNotRun(t *testing.T) {
+	root := rootWithRealityClient(t, 24447)
+	rep := RunWith(context.Background(), root, Options{
+		ClientProbe: true,
+		ProbeURL:    "http://origin.example/",
+		Validate:    func(context.Context, string) error { return nil },
+		Probe: func(context.Context, string, clientprobe.Link, string, string, string) (clientprobe.Result, error) {
+			return clientprobe.Result{}, fmt.Errorf("%w: invalid origin", clientprobe.ErrNotStarted)
+		},
+	})
+	check := find(rep, "client-probe")
+	if check.Status != StatusFail || check.Evidence != EvidenceNotRun {
+		t.Fatalf("not-started probe = %+v", check)
+	}
+	if rep.EvidenceLevel == EvidenceRealClient {
+		t.Fatalf("not-started probe raised aggregate evidence: %s", rep.EvidenceLevel)
+	}
+}
+
 func TestClientProbeWithoutURLIsNotRun(t *testing.T) {
 	root := rootWithRealityClient(t, 24445)
 	rep := RunWith(context.Background(), root, Options{
@@ -257,6 +300,21 @@ func TestRelayProbeIsRealHTTPThroughTheStream(t *testing.T) {
 	}
 	if !rep.Healthy {
 		t.Fatalf("relay root must be healthy: %+v", rep.Summary)
+	}
+}
+
+func TestRelayProbeNotStartedErrorIsNotRun(t *testing.T) {
+	root := relayRoot(t, "127.0.0.1:24451")
+	rep := RunWith(context.Background(), root, Options{
+		ClientProbe: true,
+		ProbeURL:    "http://origin.example/",
+		ProbeForward: func(context.Context, string, string, string) (clientprobe.Result, error) {
+			return clientprobe.Result{}, fmt.Errorf("%w: invalid origin", clientprobe.ErrNotStarted)
+		},
+	})
+	check := find(rep, "relay-probe")
+	if check.Status != StatusFail || check.Evidence != EvidenceNotRun {
+		t.Fatalf("relay not-started probe = %+v", check)
 	}
 }
 

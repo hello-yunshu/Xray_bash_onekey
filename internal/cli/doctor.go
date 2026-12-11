@@ -157,6 +157,7 @@ var doctorCheckMessageKeys = map[doctorMessageIdentity]string{
 	{"client-probe", "no user-bearing vless inbound to probe"}:                         "cli.doctor.check.clientprobe.noUserInbound",
 	{"client-probe", "xray binary is not installed, client probe not run"}:             "cli.doctor.check.clientprobe.binaryMissing",
 	{"client-probe", "a real client could not complete the request"}:                   "cli.doctor.check.clientprobe.requestFailed",
+	{"client-probe", "the real client did not start; no request was attempted"}:        "cli.doctor.check.clientprobe.notStarted",
 	{"relay-config", "managed relay fragment is missing"}:                              "cli.doctor.check.relayconfig.fragmentMissing",
 	{"relay-config", "managed relay fragment is not understood"}:                       "cli.doctor.check.relayconfig.fragmentInvalid",
 	{"relay-probe", "no probe URL supplied; the relay was not exercised"}:              "cli.doctor.check.relayprobe.noURL",
@@ -164,6 +165,21 @@ var doctorCheckMessageKeys = map[doctorMessageIdentity]string{
 	{"relay-probe", "cannot locate the relay listener"}:                                "cli.doctor.check.relayprobe.listenerMissing",
 	{"relay-probe", "relay listener is not host:port"}:                                 "cli.doctor.check.relayprobe.listenerInvalid",
 	{"relay-probe", "a real request through the relay failed"}:                         "cli.doctor.check.relayprobe.requestFailed",
+	{"relay-probe", "the relay request was not started"}:                               "cli.doctor.check.relayprobe.notStarted",
+}
+
+var doctorCauseKeys = map[string]string{
+	"the tunnel, the credential or the origin is not usable":                               "cli.doctor.cause.clientProbeUnusable",
+	"the listener, the backend or the stream config is not usable":                         "cli.doctor.cause.relayProbeUnusable",
+	"the probe origin, temporary client configuration or executable could not be prepared": "cli.doctor.cause.clientProbeNotStarted",
+	"the probe origin or relay listener connection could not be prepared":                  "cli.doctor.cause.relayProbeNotStarted",
+}
+
+func localizedDoctorCause(lang, cause string) string {
+	if key, ok := doctorCauseKeys[cause]; ok {
+		return i18n.T(lang, key)
+	}
+	return cause
 }
 
 var doctorSuggestionKeys = map[string]string{
@@ -190,6 +206,19 @@ func localizedDoctorCheckMessage(lang, id, message string) string {
 			if message == unit+" unit is not active" {
 				return i18n.T(lang, "cli.doctor.check.serviceUnitInactive", unit)
 			}
+		}
+	}
+	// Successful probe messages carry the loopback listener/backend as a
+	// formatting argument. Translate the sentence and keep that value exact.
+	for _, prefix := range []struct {
+		id, prefix, key string
+	}{
+		{"client-probe", "a real client reached the origin through ", "cli.doctor.check.clientprobe.requestPassed"},
+		{"relay-probe", "a real HTTP client reached the origin through the relay to ", "cli.doctor.check.relayprobe.requestPassed"},
+	} {
+		if id == prefix.id && strings.HasPrefix(message, prefix.prefix) {
+			target := strings.TrimSpace(strings.TrimPrefix(message, prefix.prefix))
+			return i18n.T(lang, prefix.key, target)
 		}
 	}
 	return message

@@ -4,10 +4,12 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -174,7 +176,7 @@ func TestMenuDoctorCheckDetailAndLimitationsKeepFullEvidence(t *testing.T) {
 			i18n.T(lang, "menu.doctor.status.fail"),
 			i18n.T(lang, "menu.doctor.area.client-probe"),
 			"Failed to start: invalid privateKey at line 42",
-			"the tunnel, the credential or the origin is not usable",
+			i18n.T(lang, "cli.doctor.cause.clientProbeUnusable"),
 			i18n.T(lang, "cli.doctor.suggestion.inspectDetail"),
 			"client-probe",
 		} {
@@ -193,6 +195,57 @@ func TestMenuDoctorCheckDetailAndLimitationsKeepFullEvidence(t *testing.T) {
 	renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 100, Rows: 40}, page)
 	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("zh", "cli.doctor.limitation.realityProbe"))) {
 		t.Fatalf("limitations help lost the original report limitation: %s", out.String())
+	}
+}
+
+func TestMenuDoctorProbeEvidenceMatchesCheckOutcomeInSixLanguages(t *testing.T) {
+	cases := []struct {
+		name  string
+		check doctor.Check
+		key   string
+	}{
+		{
+			name:  "passed",
+			check: doctor.Check{ID: "client-probe", Status: doctor.StatusOK, Evidence: doctor.EvidenceRealClient},
+			key:   "menu.doctor.evidence.probePassed",
+		},
+		{
+			name:  "attempted but failed",
+			check: doctor.Check{ID: "client-probe", Status: doctor.StatusFail, Evidence: doctor.EvidenceRealClient},
+			key:   "menu.doctor.evidence.probeAttemptedFailed",
+		},
+		{
+			name:  "not run",
+			check: doctor.Check{ID: "client-probe", Status: doctor.StatusSkip, Evidence: doctor.EvidenceNotRun},
+			key:   "menu.doctor.evidence.probeNotRun",
+		},
+		{
+			name:  "relay failed before a request could be started",
+			check: doctor.Check{ID: "relay-probe", Status: doctor.StatusFail, Evidence: doctor.EvidenceNotRun},
+			key:   "menu.doctor.evidence.probeNotRun",
+		},
+	}
+	for _, tc := range cases {
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			t.Run(tc.name+"/"+lang, func(t *testing.T) {
+				got := menuDoctorCheckEvidenceLabel(lang, tc.check, doctor.EvidenceFileAndService)
+				want := i18n.T(lang, tc.key)
+				if got != want {
+					t.Fatalf("evidence label = %q, want %q", got, want)
+				}
+				if strings.Contains(got, "menu.doctor.") {
+					t.Fatalf("catalog key leaked: %q", got)
+				}
+			})
+		}
+	}
+}
+
+func TestMenuDoctorNonProbeEvidenceKeepsAggregateLevel(t *testing.T) {
+	check := doctor.Check{ID: "validator", Status: doctor.StatusOK, Evidence: doctor.EvidenceFileAndService}
+	got := menuDoctorCheckEvidenceLabel("en", check, doctor.EvidenceRealClient)
+	if got != menuDoctorEvidenceLabel("en", doctor.EvidenceRealClient) {
+		t.Fatalf("non-probe evidence changed: %q", got)
 	}
 }
 
@@ -218,6 +271,118 @@ func TestMenuDoctorCheckTaskPaginationOpensCorrectCheckAndHelp(t *testing.T) {
 	}
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.doctor.limitations"))) {
 		t.Fatalf("help limitations page did not open:\n%s", out.String())
+	}
+}
+
+func TestMenuDoctorProbeURLValidation(t *testing.T) {
+	valid := []string{
+		"http://127.0.0.1:18080/health.txt",
+		"http://origin.example/path?x=1",
+		"http://[::1]:8080/",
+	}
+	for _, raw := range valid {
+		if !menuValidProbeOrigin(raw) {
+			t.Errorf("valid origin rejected: %q", raw)
+		}
+	}
+	invalid := []string{
+		"", "origin.example/path", "https://origin.example/",
+		"http://", "ftp://origin.example/", "http://user:pass@origin.example/",
+		"http://origin.example/#fragment", "http://origin.example:70000/",
+	}
+	for _, raw := range invalid {
+		if menuValidProbeOrigin(raw) {
+			t.Errorf("invalid origin accepted: %q", raw)
+		}
+	}
+}
+
+func TestMenuDoctorProbeCancelAndInvalidURLNeverDispatch(t *testing.T) {
+	original := menuDoctorProbeDispatch
+	t.Cleanup(func() { menuDoctorProbeDispatch = original })
+	calls := 0
+	menuDoctorProbeDispatch = func(context.Context, Options, config, string, []string) (int, []byte) {
+		calls++
+		return 0, nil
+	}
+	for _, input := range []string{"0\n", "http://127.0.0.1:18080/\n0\n", "bad\n0\n"} {
+		in := strings.NewReader(input)
+		var out, errOut bytes.Buffer
+		report, ran := menuDoctorProbeTask(t.Context(), bufio.NewScanner(in),
+			Options{In: in, Out: &out, Err: &errOut}, config{lang: "en"})
+		if ran || len(report.Checks) != 0 {
+			t.Fatalf("cancel returned a report: ran=%v report=%+v", ran, report)
+		}
+	}
+	if calls != 0 {
+		t.Fatalf("cancel/invalid input dispatched %d probes", calls)
+	}
+}
+
+func TestMenuDoctorProbePassesOriginMarkerAndRendersFailedReport(t *testing.T) {
+	original := menuDoctorProbeDispatch
+	t.Cleanup(func() { menuDoctorProbeDispatch = original })
+	var gotCmd string
+	var gotArgs []string
+	menuDoctorProbeDispatch = func(_ context.Context, _ Options, _ config, cmd string, args []string) (int, []byte) {
+		gotCmd, gotArgs = cmd, append([]string(nil), args...)
+		report := doctor.Report{
+			Checks: []doctor.Check{{
+				ID: "client-probe", Status: doctor.StatusFail, Evidence: doctor.EvidenceRealClient,
+				Message: "a real client could not complete the request",
+				Detail:  "origin timeout", Cause: "the tunnel, the credential or the origin is not usable",
+			}},
+			Summary: doctor.Summary{Fail: 1}, EvidenceLevel: doctor.EvidenceFileAndService,
+		}
+		raw, err := json.Marshal(report)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return 1, raw
+	}
+	in := strings.NewReader("bad\nhttp://127.0.0.1:18080/origin.txt\nr35-marker\n0\n")
+	var out, errOut bytes.Buffer
+	report, ran := menuDoctorProbeTask(t.Context(), bufio.NewScanner(in),
+		Options{In: in, Out: &out, Err: &errOut}, config{lang: "zh"})
+	if !ran || report.Summary.Fail != 1 {
+		t.Fatalf("failed probe report was not returned: ran=%v report=%+v", ran, report)
+	}
+	if gotCmd != "doctor" || strings.Join(gotArgs, " ") != "--json --client-probe --probe-url http://127.0.0.1:18080/origin.txt --probe-expect r35-marker" {
+		t.Fatalf("dispatch cmd=%q args=%q", gotCmd, gotArgs)
+	}
+	text := menuComparableText(out.String())
+	for _, want := range []string{
+		i18n.T("zh", "menu.doctor.probe.invalidURL"),
+		i18n.T("zh", "menu.doctor.status.fail"),
+		"origin timeout",
+		i18n.T("zh", "menu.doctor.evidence.probeAttemptedFailed"),
+		i18n.T("zh", "menu.doctor.probe.again"),
+	} {
+		if !strings.Contains(text, menuComparableText(want)) &&
+			!strings.Contains(menuComparableText(errOut.String()), menuComparableText(want)) {
+			t.Errorf("probe result missing %q:\nstdout=%s\nstderr=%s", want, out.String(), errOut.String())
+		}
+	}
+}
+
+func TestMenuDoctorProbeEmptyMarkerOmitExpect(t *testing.T) {
+	original := menuDoctorProbeDispatch
+	t.Cleanup(func() { menuDoctorProbeDispatch = original })
+	var gotArgs []string
+	menuDoctorProbeDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte) {
+		gotArgs = append([]string(nil), args...)
+		report := doctor.Report{Checks: []doctor.Check{{ID: "relay-probe", Status: doctor.StatusOK, Evidence: doctor.EvidenceRealClient}}}
+		raw, _ := json.Marshal(report)
+		return 0, raw
+	}
+	in := strings.NewReader("http://origin.example/\n\n0\n")
+	var out, errOut bytes.Buffer
+	if _, ran := menuDoctorProbeTask(t.Context(), bufio.NewScanner(in),
+		Options{In: in, Out: &out, Err: &errOut}, config{lang: "en"}); !ran {
+		t.Fatal("successful probe report not returned")
+	}
+	if slices.Contains(gotArgs, "--probe-expect") {
+		t.Fatalf("empty marker must not pass an empty expect value: %q", gotArgs)
 	}
 }
 
@@ -370,6 +535,18 @@ func TestMenuDoctorExpandedMessageCoverageAndServiceFormat(t *testing.T) {
 		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 			if got := localizedDoctorCheckMessage(lang, identity.id, identity.message); got == identity.message && lang != "en" {
 				t.Errorf("%s dynamic message remained English: %+v", lang, identity)
+			}
+		}
+	}
+	for _, identity := range []struct{ id, message, key, target string }{
+		{"client-probe", "a real client reached the origin through 127.0.0.1:443", "cli.doctor.check.clientprobe.requestPassed", "127.0.0.1:443"},
+		{"relay-probe", "a real HTTP client reached the origin through the relay to origin.example.com:8080", "cli.doctor.check.relayprobe.requestPassed", "origin.example.com:8080"},
+	} {
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			got := localizedDoctorCheckMessage(lang, identity.id, identity.message)
+			want := i18n.T(lang, identity.key, identity.target)
+			if got != want || !strings.Contains(got, identity.target) {
+				t.Errorf("%s/%s success message = %q, want %q", identity.id, lang, got, want)
 			}
 		}
 	}

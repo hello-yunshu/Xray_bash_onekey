@@ -8,10 +8,10 @@
 package clientprobe
 
 import (
-	"bytes"
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -21,8 +21,15 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
+
+// ErrNotStarted marks a probe that failed before the real client process
+// started. Callers must not claim that a real-client request was attempted.
+var ErrNotStarted = errors.New("real client was not started")
 
 // Link is the client-side projection of one server inbound.
 type Link struct {
@@ -104,30 +111,30 @@ func ParseShareURI(raw string) (Link, error) {
 // response body; otherwise the body must be non-empty.
 func Probe(ctx context.Context, xrayBin string, link Link, addr, originURL, marker string) (Result, error) {
 	if fi, err := os.Stat(xrayBin); err != nil || fi.IsDir() {
-		return Result{}, fmt.Errorf("xray binary unavailable: %s", xrayBin)
+		return Result{}, fmt.Errorf("%w: xray binary unavailable: %s", ErrNotStarted, xrayBin)
 	}
 	target, hostHeader, requestPath, err := parseOrigin(originURL)
 	if err != nil {
-		return Result{}, err
+		return Result{}, fmt.Errorf("%w: %v", ErrNotStarted, err)
 	}
 	socksPort, err := freePort()
 	if err != nil {
-		return Result{}, err
+		return Result{}, fmt.Errorf("%w: allocate socks port: %v", ErrNotStarted, err)
 	}
 	cfgPath, cleanup, err := writeClientConfig(link, addr, socksPort)
 	if err != nil {
-		return Result{}, err
+		return Result{}, fmt.Errorf("%w: write client config: %v", ErrNotStarted, err)
 	}
 	defer cleanup()
 
 	runCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
-	var stderr bytes.Buffer
+	stderr := newBoundedLog(8 << 10)
 	cmd := exec.CommandContext(runCtx, xrayBin, "run", "-c", cfgPath)
 	cmd.Stdout = io.Discard
-	cmd.Stderr = &stderr
+	cmd.Stderr = stderr
 	if err := cmd.Start(); err != nil {
-		return Result{}, fmt.Errorf("start xray client: %w", err)
+		return Result{}, fmt.Errorf("%w: start xray client: %v", ErrNotStarted, err)
 	}
 	defer func() {
 		if cmd.Process != nil {
@@ -138,15 +145,22 @@ func Probe(ctx context.Context, xrayBin string, link Link, addr, originURL, mark
 
 	proxy := net.JoinHostPort("127.0.0.1", strconv.Itoa(socksPort))
 	if err := waitPort(runCtx, proxy, 8*time.Second); err != nil {
-		return Result{}, fmt.Errorf("xray client did not open socks: %w (%s)", err, tail(stderr.String()))
+		return Result{}, withClientLog(fmt.Errorf("xray client did not open socks: %w", err), stderr.String())
 	}
 	conn, err := dialSocks(proxy, target)
 	if err != nil {
-		return Result{}, fmt.Errorf("socks connect through the tunnel failed: %w (%s)", err, tail(stderr.String()))
+		return Result{}, withClientLog(fmt.Errorf("socks connect through the tunnel failed: %w", err), stderr.String())
 	}
 	defer conn.Close()
 
-	return httpThrough(conn, hostHeader, requestPath, marker)
+	result, err := httpThrough(conn, hostHeader, requestPath, marker)
+	if err != nil {
+		// A tunnel can open its local SOCKS listener and still fail the Reality
+		// handshake or server-side routing. The bounded client log is often the
+		// only actionable distinction; successful probes discard it.
+		return Result{}, withClientLog(err, stderr.String())
+	}
+	return result, nil
 }
 
 // ProbeForward proves a raw TCP forwarder (the managed relay) end to end. A
@@ -156,12 +170,12 @@ func Probe(ctx context.Context, xrayBin string, link Link, addr, originURL, mark
 func ProbeForward(ctx context.Context, addr, originURL, marker string) (Result, error) {
 	_, hostHeader, requestPath, err := parseOrigin(originURL)
 	if err != nil {
-		return Result{}, err
+		return Result{}, fmt.Errorf("%w: %v", ErrNotStarted, err)
 	}
 	dialer := net.Dialer{Timeout: 5 * time.Second}
 	conn, err := dialer.DialContext(ctx, "tcp", addr)
 	if err != nil {
-		return Result{}, fmt.Errorf("dial the relay listener %s: %w", addr, err)
+		return Result{}, fmt.Errorf("%w: dial the relay listener %s: %v", ErrNotStarted, addr, err)
 	}
 	defer conn.Close()
 	return httpThrough(conn, hostHeader, requestPath, marker)
@@ -412,4 +426,48 @@ func tail(body string) string {
 		return body[len(body)-400:]
 	}
 	return body
+}
+
+func withClientLog(err error, log string) error {
+	if logTail := tail(host.RedactDiagnostic(log)); logTail != "" {
+		return fmt.Errorf("%w (xray client: %s)", err, logTail)
+	}
+	return err
+}
+
+// boundedLog is safe for os/exec's stderr copier and concurrent diagnostics.
+// Only the newest bytes are retained; secrets from a long-running client do
+// not accumulate without a bound.
+type boundedLog struct {
+	mu    sync.Mutex
+	limit int
+	buf   []byte
+}
+
+func newBoundedLog(limit int) *boundedLog {
+	if limit <= 0 {
+		limit = 8 << 10
+	}
+	return &boundedLog{limit: limit}
+}
+
+func (l *boundedLog) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if len(p) >= l.limit {
+		l.buf = append(l.buf[:0], p[len(p)-l.limit:]...)
+		return len(p), nil
+	}
+	if overflow := len(l.buf) + len(p) - l.limit; overflow > 0 {
+		copy(l.buf, l.buf[overflow:])
+		l.buf = l.buf[:len(l.buf)-overflow]
+	}
+	l.buf = append(l.buf, p...)
+	return len(p), nil
+}
+
+func (l *boundedLog) String() string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return string(l.buf)
 }

@@ -260,6 +260,7 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round32-20261211/gates/color-output.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/gates-color-output.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round34-20261211/gates/color-output.log",
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round35-20261211/gates/color-output.log",
 }) | {
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log",
 }
@@ -518,6 +519,8 @@ def test_static():
           "Round33 ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round34-20261211/gates/color-output.log"), r"\\033") == "test-evidence",
           "Round34 ANSI scanner output is test evidence")
+    check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round35-20261211/gates/color-output.log"), r"\\033") == "test-evidence",
+          "Round35 ANSI scanner output is test evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log"), "\x1b[2J") == "terminal-evidence",
           "Round33 conflict console transcript is terminal evidence")
     check(ansi_category(pathlib.Path("docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-20261203/raw-pty/home-healthy-80x24.pty.log"), "\x1b[32m") == "terminal-evidence",

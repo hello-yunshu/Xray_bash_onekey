@@ -14253,6 +14253,342 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "a10616d901204be5ab9e365b335837e20f00d07e3f028bf53899c5d0873e058f"
+    },
+    "menu.doctor.evidence.probePassed": {
+      "source": "real client request completed successfully",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "real client request completed successfully",
+        "zh": "真实客户端请求已成功完成",
+        "fr": "requête client réelle terminée avec succès",
+        "fa": "درخواست کلاینت واقعی با موفقیت کامل شد",
+        "ru": "реальный клиентский запрос успешно выполнен",
+        "ko": "실제 클라이언트 요청이 완료되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b8d989396f2c4f4a69542f3a8193e8e8d2df9756f0a1f65f607feba73246dae2"
+    },
+    "menu.doctor.evidence.probeAttemptedFailed": {
+      "source": "real client path attempted; request did not pass",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "real client path attempted; request did not pass",
+        "zh": "已尝试真实客户端路径；请求未通过",
+        "fr": "chemin client réel essayé ; requête non réussie",
+        "fa": "مسیر کلاینت واقعی آزموده شد؛ درخواست موفق نبود",
+        "ru": "путь реального клиента проверен; запрос не прошёл",
+        "ko": "실제 클라이언트 경로를 시도했으나 요청이 통과하지 못했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1b403d25a2c21400799e90f1aaee4e67acd7cad2984f43b1e29ab052fdae4df2"
+    },
+    "menu.doctor.evidence.probeNotRun": {
+      "source": "real client request not run",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "real client request not run",
+        "zh": "未运行真实客户端请求",
+        "fr": "requête client réelle non exécutée",
+        "fa": "درخواست کلاینت واقعی اجرا نشد",
+        "ru": "реальный клиентский запрос не выполнялся",
+        "ko": "실제 클라이언트 요청이 실행되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fcfdf7e55f14f09a07649d7c41ac1d93b753ce193d0760aad04bf18ce79d8d1f"
+    },
+    "menu.doctor.runProbe": {
+      "source": "Run real client / relay probe",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Run real client / relay probe",
+        "zh": "运行真实客户端 / 转发探测",
+        "fr": "Lancer une sonde client réel / relais",
+        "fa": "اجرای بررسی کلاینت واقعی / رله",
+        "ru": "Запустить проверку реального клиента / ретранслятора",
+        "ko": "실제 클라이언트 / 릴레이 검사 실행"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "35204f74a75ba118e4276c29f2906767d6d26e95525477c36d4d7181fb3a2f88"
+    },
+    "menu.doctor.probe.title": {
+      "source": "Real request probe",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Real request probe",
+        "zh": "真实请求探测",
+        "fr": "Sonde de requête réelle",
+        "fa": "بررسی درخواست واقعی",
+        "ru": "Проверка реального запроса",
+        "ko": "실제 요청 검사"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b00cd75a8473046ad356d0b9a2158c929acc203ffaa1e34adef680a9c0e7c4e"
+    },
+    "menu.doctor.probe.urlHelp": {
+      "source": "Enter an HTTP origin reachable by this node. The probe sends one GET request through the managed client or relay.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Enter an HTTP origin reachable by this node. The probe sends one GET request through the managed client or relay.",
+        "zh": "输入本节点可访问的 HTTP origin。探测会通过受管客户端或转发器发送一次 GET 请求。",
+        "fr": "Saisissez une origine HTTP joignable par ce nœud. La sonde envoie une requête GET via le client ou le relais géré.",
+        "fa": "یک مبدأ HTTP قابل دسترس توسط این گره وارد کنید. بررسی یک درخواست GET از طریق کلاینت یا رله مدیریت‌شده ارسال می‌کند.",
+        "ru": "Укажите HTTP-источник, доступный этому узлу. Проверка отправит один GET-запрос через управляемый клиент или ретранслятор.",
+        "ko": "이 노드가 접근할 수 있는 HTTP origin을 입력하세요. 관리되는 클라이언트 또는 릴레이를 통해 GET 요청 한 번을 보냅니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c9a96286c7b75d790ebb65feabf5f77f67f61ad4192d9069548ea799b1981303"
+    },
+    "menu.doctor.probe.safetyHelp": {
+      "source": "Private or loopback targets may be blocked by the existing Xray outbound safety rules. This menu never weakens those rules. HTTPS origins are not supported by this HTTP probe.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Private or loopback targets may be blocked by the existing Xray outbound safety rules. This menu never weakens those rules. HTTPS origins are not supported by this HTTP probe.",
+        "zh": "私网或回环目标可能被 Xray 既有出站安全规则拦截；本菜单不会放宽这些规则。此 HTTP 探测不支持 HTTPS origin。",
+        "fr": "Les cibles privées ou de bouclage peuvent être bloquées par les règles de sécurité sortantes Xray existantes. Ce menu n’affaiblit jamais ces règles. Les origines HTTPS ne sont pas prises en charge par cette sonde HTTP.",
+        "fa": "اهداف خصوصی یا loopback ممکن است توسط قوانین امنیتی خروجی موجود Xray مسدود شوند. این منو هرگز آن قوانین را تضعیف نمی‌کند. این بررسی HTTP از مبدأ HTTPS پشتیبانی نمی‌کند.",
+        "ru": "Частные или loopback-цели могут блокироваться существующими правилами безопасности исходящего трафика Xray. Это меню не ослабляет их. Данная HTTP-проверка не поддерживает HTTPS-источники.",
+        "ko": "사설 또는 loopback 대상은 기존 Xray 아웃바운드 보안 규칙에 의해 차단될 수 있습니다. 이 메뉴는 해당 규칙을 완화하지 않습니다. 이 HTTP 검사는 HTTPS origin을 지원하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b1d5d28a9e7b65bef7f6913aa18127030f1960f185f786e319f36ed90bc0a9d"
+    },
+    "menu.doctor.probe.urlPrompt": {
+      "source": "Origin URL (http://...):",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Origin URL (http://...):",
+        "zh": "Origin URL（http://...）：",
+        "fr": "URL d’origine (http://...) :",
+        "fa": "نشانی مبدأ (http://...):",
+        "ru": "URL источника (http://...):",
+        "ko": "Origin URL(http://...):"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c7bf9a00601cdd626343ad79574ce684768aa6b58281f1af236e9c6f5a11f31"
+    },
+    "menu.doctor.probe.invalidURL": {
+      "source": "Enter a valid http:// URL without user information.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Enter a valid http:// URL without user information.",
+        "zh": "请输入有效的 http:// URL，且不要包含用户信息。",
+        "fr": "Saisissez une URL http:// valide sans informations utilisateur.",
+        "fa": "یک نشانی http:// معتبر و بدون اطلاعات کاربری وارد کنید.",
+        "ru": "Введите допустимый URL http:// без данных пользователя.",
+        "ko": "사용자 정보가 없는 올바른 http:// URL을 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b6621accccea22debeb59e2b51bf67751ad0046fcb04f1d69e439a2e99ca3ab5"
+    },
+    "menu.doctor.probe.markerHelp": {
+      "source": "Optional response marker. Leave empty to require a non-empty response; when set, this exact text must appear in the body.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Optional response marker. Leave empty to require a non-empty response; when set, this exact text must appear in the body.",
+        "zh": "可选响应标记。留空时只要求响应非空；填写后，正文中必须包含这段精确文本。",
+        "fr": "Marqueur de réponse facultatif. Laissez vide pour exiger une réponse non vide ; sinon, ce texte exact doit apparaître dans le corps.",
+        "fa": "نشانگر پاسخ اختیاری. برای الزام پاسخ غیرخالی خالی بگذارید؛ در صورت وارد کردن، همین متن باید در بدنه پاسخ باشد.",
+        "ru": "Необязательная метка ответа. Пустое поле требует непустого ответа; если метка задана, этот текст должен точно присутствовать в теле.",
+        "ko": "선택 사항인 응답 마커입니다. 비워 두면 비어 있지 않은 응답만 요구하며, 입력하면 본문에 해당 텍스트가 정확히 포함되어야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9e56a88b45a2ad2ac7486ebfb509d9e3b7d41440495e978dbbd6b2d464ba79ac"
+    },
+    "menu.doctor.probe.markerPrompt": {
+      "source": "Response marker (optional):",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Response marker (optional):",
+        "zh": "响应标记（可选）：",
+        "fr": "Marqueur de réponse (facultatif) :",
+        "fa": "نشانگر پاسخ (اختیاری):",
+        "ru": "Метка ответа (необязательно):",
+        "ko": "응답 마커(선택 사항):"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7251a894c206cf0fd84003acb55728c807279c3525b463d581025dbd4c8a0889"
+    },
+    "menu.doctor.probe.running": {
+      "source": "Running the real request. This can take up to 30 seconds...",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Running the real request. This can take up to 30 seconds...",
+        "zh": "正在执行真实请求，最长可能需要 30 秒……",
+        "fr": "Exécution de la requête réelle. Cela peut prendre jusqu’à 30 secondes...",
+        "fa": "در حال اجرای درخواست واقعی. این کار ممکن است تا ۳۰ ثانیه طول بکشد...",
+        "ru": "Выполняется реальный запрос. Это может занять до 30 секунд...",
+        "ko": "실제 요청을 실행 중입니다. 최대 30초가 걸릴 수 있습니다..."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "650cbc832d1d6c1bc74f00bf8db39442fef9af269d7226f27422b2085398c3c7"
+    },
+    "menu.doctor.probe.reportFailed": {
+      "source": "The probe report could not be read. No success is claimed.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "The probe report could not be read. No success is claimed.",
+        "zh": "无法读取探测报告；不会宣称成功。",
+        "fr": "Le rapport de sonde n’a pas pu être lu. Aucun succès n’est revendiqué.",
+        "fa": "گزارش بررسی خوانده نشد. هیچ موفقیتی اعلام نمی‌شود.",
+        "ru": "Не удалось прочитать отчёт проверки. Успех не заявляется.",
+        "ko": "검사 보고서를 읽을 수 없습니다. 성공으로 간주하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0bbd1e60f1873ca8da36c8c2b2d0db75b2fe4d61780def23060106a1042407a6"
+    },
+    "menu.doctor.probe.missingResult": {
+      "source": "The report did not contain a client or relay probe result.",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "The report did not contain a client or relay probe result.",
+        "zh": "报告中没有客户端或转发探测结果。",
+        "fr": "Le rapport ne contenait aucun résultat de sonde client ou relais.",
+        "fa": "گزارش شامل نتیجه بررسی کلاینت یا رله نبود.",
+        "ru": "В отчёте нет результата проверки клиента или ретранслятора.",
+        "ko": "보고서에 클라이언트 또는 릴레이 검사 결과가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e4a033fd901b3dc93091dc36674f73685dd4df3f4acfe55590fdcb61012dd014"
+    },
+    "menu.doctor.probe.resultTitle": {
+      "source": "Real request result",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Real request result",
+        "zh": "真实请求结果",
+        "fr": "Résultat de la requête réelle",
+        "fa": "نتیجه درخواست واقعی",
+        "ru": "Результат реального запроса",
+        "ko": "실제 요청 결과"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a68ce6bd0ad2150cfe716815823582a7f94cccef690b95f6d6890a8bd9f443c0"
+    },
+    "menu.doctor.probe.again": {
+      "source": "Run another probe",
+      "context": "Go menu doctor summary, status and navigation; all states include explicit text.",
+      "translations": {
+        "en": "Run another probe",
+        "zh": "再次探测",
+        "fr": "Lancer une autre sonde",
+        "fa": "اجرای بررسی دیگر",
+        "ru": "Выполнить другую проверку",
+        "ko": "다른 검사 실행"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7172fac977989139d5d5f7871628d2277d7bd5b13eb8f5bdf08e006a61a9d0d8"
+    },
+    "cli.doctor.cause.clientProbeUnusable": {
+      "source": "the tunnel, the credential or the origin is not usable",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "the tunnel, the credential or the origin is not usable",
+        "zh": "隧道、凭证或 origin 不可用",
+        "fr": "le tunnel, les identifiants ou l’origine sont inutilisables",
+        "fa": "تونل، اعتبارنامه یا مبدأ قابل استفاده نیست",
+        "ru": "туннель, учётные данные или источник недоступны",
+        "ko": "터널, 자격 증명 또는 origin을 사용할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a09e0f961fee24590294b265e3106a3cb50a369868e4d8b2ae7f7ec08a9dc7ac"
+    },
+    "cli.doctor.cause.relayProbeUnusable": {
+      "source": "the listener, the backend or the stream config is not usable",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "the listener, the backend or the stream config is not usable",
+        "zh": "监听器、后端或转发流配置不可用",
+        "fr": "le programme d’écoute, le backend ou la configuration de flux est inutilisable",
+        "fa": "شنونده، بک‌اند یا پیکربندی stream قابل استفاده نیست",
+        "ru": "прослушиватель, серверная часть или конфигурация потока недоступны",
+        "ko": "리스너, 백엔드 또는 스트림 구성을 사용할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c575902eea78887c91b638aabb76cda9fe27a8b9610e3456880ae64943a9f166"
+    },
+    "cli.doctor.check.clientprobe.notStarted": {
+      "source": "the real client did not start; no request was attempted",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "the real client did not start; no request was attempted",
+        "zh": "真实客户端未启动；未发起任何请求",
+        "fr": "le client réel n’a pas démarré ; aucune requête n’a été tentée",
+        "fa": "کلاینت واقعی شروع نشد؛ هیچ درخواستی ارسال نشد",
+        "ru": "реальный клиент не запустился; запрос не выполнялся",
+        "ko": "실제 클라이언트가 시작되지 않아 요청이 시도되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "80e94f032521d4c800b77e0b389543fecaf8efeb934b0e00b6cf649b6787f340"
+    },
+    "cli.doctor.cause.clientProbeNotStarted": {
+      "source": "the probe origin, temporary client configuration or executable could not be prepared",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "the probe origin, temporary client configuration or executable could not be prepared",
+        "zh": "无法准备探测 origin、临时客户端配置或可执行文件",
+        "fr": "l’origine de la sonde, la configuration client temporaire ou l’exécutable n’a pas pu être préparé",
+        "fa": "مبدأ بررسی، پیکربندی موقت کلاینت یا فایل اجرایی آماده نشد",
+        "ru": "не удалось подготовить источник проверки, временную конфигурацию клиента или исполняемый файл",
+        "ko": "검사 origin, 임시 클라이언트 구성 또는 실행 파일을 준비할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f43ec17a7c059b05e16bf67d8e27f9ac89adad1fcdf98a671d2cd471f19675a2"
+    },
+    "cli.doctor.check.relayprobe.notStarted": {
+      "source": "the relay request was not started",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "the relay request was not started",
+        "zh": "转发请求未发起",
+        "fr": "la requête de relais n’a pas été lancée",
+        "fa": "درخواست رله آغاز نشد",
+        "ru": "запрос через ретранслятор не выполнялся",
+        "ko": "릴레이 요청이 시작되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a39929e704b0e16b56351392324333b138b2ce0dcf328f3ce33ebfb9939b9ca0"
+    },
+    "cli.doctor.cause.relayProbeNotStarted": {
+      "source": "the probe origin or relay listener connection could not be prepared",
+      "context": "Human-readable doctor remediation suggestion; commands remain copyable.",
+      "translations": {
+        "en": "the probe origin or relay listener connection could not be prepared",
+        "zh": "无法准备探测 origin 或连接转发监听器",
+        "fr": "l’origine de la sonde ou la connexion au programme d’écoute du relais n’a pas pu être préparée",
+        "fa": "مبدأ بررسی یا اتصال به شنونده رله آماده نشد",
+        "ru": "не удалось подготовить источник проверки или подключение к прослушивателю ретранслятора",
+        "ko": "검사 origin 또는 릴레이 리스너 연결을 준비할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "df148442992f2d6627e3a0ead988dc533914978a391bd31e2c98c38ea1955b96"
+    },
+    "cli.doctor.check.clientprobe.requestPassed": {
+      "source": "a real client reached the origin through %s",
+      "context": "Go CLI doctor client-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "a real client reached the origin through %s",
+        "zh": "真实客户端已通过 %s 到达 origin",
+        "fr": "un client réel a atteint l’origine via %s",
+        "fa": "کلاینت واقعی از طریق %s به مبدأ رسید",
+        "ru": "реальный клиент достиг источника через %s",
+        "ko": "실제 클라이언트가 %s을(를) 통해 origin에 도달했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "613151f67873d7b240267febf38b78ca2f3c764b3fa748af86dccf6ea525b71d"
+    },
+    "cli.doctor.check.relayprobe.requestPassed": {
+      "source": "a real HTTP client reached the origin through the relay to %s",
+      "context": "Go CLI doctor relay-probe human message; original stable English retained in JSON",
+      "translations": {
+        "en": "a real HTTP client reached the origin through the relay to %s",
+        "zh": "真实 HTTP 客户端已通过转发器到达 %s 的 origin",
+        "fr": "un client HTTP réel a atteint l’origine via le relais vers %s",
+        "fa": "کلاینت HTTP واقعی از طریق رله به مبدأ در %s رسید",
+        "ru": "реальный HTTP-клиент достиг источника через ретранслятор к %s",
+        "ko": "실제 HTTP 클라이언트가 릴레이를 통해 %s origin에 도달했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "46d61509d2c12f2666fdd77e9e0845db436f300501998b5ba78b3f5c7ddd57a2"
     }
   },
   "translationAcceptance": {

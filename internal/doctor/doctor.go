@@ -9,6 +9,7 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -703,7 +704,7 @@ func checkClientProbe(ctx context.Context, paths host.Paths, opts Options) Check
 	}
 	link, addr, ok, err := probeLink(body)
 	if err != nil {
-		return Check{ID: id, Status: StatusFail, Evidence: EvidenceRealClient,
+		return Check{ID: id, Status: StatusFail, Evidence: EvidenceNotRun,
 			Message: "cannot build a client from the runtime config", Detail: err.Error()}
 	}
 	if !ok {
@@ -721,9 +722,16 @@ func checkClientProbe(ctx context.Context, paths host.Paths, opts Options) Check
 	}
 	res, err := probe(ctx, bin, link, addr, opts.ProbeURL, opts.ProbeExpect)
 	if err != nil {
-		return Check{ID: id, Status: StatusFail, Evidence: EvidenceRealClient,
-			Message: "a real client could not complete the request",
-			Detail:  err.Error(), Cause: "the tunnel, the credential or the origin is not usable"}
+		evidence := EvidenceRealClient
+		message := "a real client could not complete the request"
+		cause := "the tunnel, the credential or the origin is not usable"
+		if errors.Is(err, clientprobe.ErrNotStarted) {
+			evidence = EvidenceNotRun
+			message = "the real client did not start; no request was attempted"
+			cause = "the probe origin, temporary client configuration or executable could not be prepared"
+		}
+		return Check{ID: id, Status: StatusFail, Evidence: evidence,
+			Message: message, Detail: err.Error(), Cause: cause}
 	}
 	return Check{ID: id, Status: StatusOK, Evidence: EvidenceRealClient,
 		Message: fmt.Sprintf("a real client reached the origin through %s", addr),
@@ -818,9 +826,16 @@ func checkRelayProbe(ctx context.Context, paths host.Paths, opts Options) Check 
 	}
 	res, err := probe(ctx, addr, opts.ProbeURL, opts.ProbeExpect)
 	if err != nil {
-		return Check{ID: id, Status: StatusFail, Evidence: EvidenceRealClient,
-			Message: "a real request through the relay failed",
-			Detail:  err.Error(), Cause: "the listener, the backend or the stream config is not usable"}
+		evidence := EvidenceRealClient
+		message := "a real request through the relay failed"
+		cause := "the listener, the backend or the stream config is not usable"
+		if errors.Is(err, clientprobe.ErrNotStarted) {
+			evidence = EvidenceNotRun
+			message = "the relay request was not started"
+			cause = "the probe origin or relay listener connection could not be prepared"
+		}
+		return Check{ID: id, Status: StatusFail, Evidence: evidence,
+			Message: message, Detail: err.Error(), Cause: cause}
 	}
 	return Check{ID: id, Status: StatusOK, Evidence: EvidenceRealClient,
 		Message: fmt.Sprintf("a real HTTP client reached the origin through the relay to %s", backend),
