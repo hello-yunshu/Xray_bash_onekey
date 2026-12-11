@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "round": 46,
+  "date": "2026-12-12",
+  "candidateBase": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "catalogMessages": 1102,
+  "report": "../../report-round46-20261212.md",
+  "coverage": "../../menu-coverage-round46.json",
+  "pty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "Six real 40x24 partial captures on independent none/ws container",
+    "Compact breadcrumb/title/guidance preserve commit and client-unverified semantics",
+    "Missing menu.install.publicPort was caught in real PTY and replaced with menu.port.breadcrumb; unresolved-key regression added",
+    "No result-error 40-column or additional-locale coverage claimed"
+  ]
+}

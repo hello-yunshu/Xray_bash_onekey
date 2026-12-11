@@ -391,6 +391,36 @@ func TestPublicPortBusyPreviewUsesLocalizedReasonAndUncommittedState(t *testing.
 	}
 }
 
+func TestPublicPortPartialCompact40x24KeepsStateAndFits(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			cfg := config{lang: lang}
+			result := menuPortResult{oldPort: "18087", newPort: "18088", state: "COMMITTED", committed: true}
+			page, options, _ := menuPublicPortResultPageWidth(context.Background(), cfg, result, 40)
+			page.Footer = menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24}, "0", "menu.port.result.return")
+			var out bytes.Buffer
+			info := renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, menuResultPage(cfg, page, options))
+			if info.NeedsScroll {
+				t.Fatalf("%s: compact partial page needs scrolling: %+v", lang, info)
+			}
+			text := menuComparableText(out.String())
+			if strings.Contains(text, "menu.") {
+				t.Fatalf("%s: unresolved i18n key in compact page:\n%s", lang, out.String())
+			}
+			for _, want := range []string{
+				i18n.T(lang, "menu.port.breadcrumb"),
+				i18n.T(lang, "menu.port.result.partialTitle.compact"),
+				i18n.T(lang, "menu.result.verify.client"),
+				i18n.T(lang, "menu.port.result.partialNext.compact"),
+			} {
+				if !strings.Contains(text, menuComparableText(want)) {
+					t.Errorf("%s: missing compact row %q:\n%s", lang, want, out.String())
+				}
+			}
+		})
+	}
+}
+
 func TestPublicPortVerifiedRollbackDoesNotClaimNothingWasCommitted(t *testing.T) {
 	for _, lang := range []string{"en", "zh"} {
 		result := menuPortResult{

@@ -8178,6 +8178,48 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "2e12b99ab7884a3031913fed92c88cf99c6df2d83e2f5cdd9b5bc5dbc0462f34"
     },
+    "menu.port.breadcrumb": {
+      "source": "Port",
+      "context": "Short breadcrumb for port result pages on narrow terminals.",
+      "translations": {
+        "en": "Port",
+        "zh": "端口",
+        "fr": "Port",
+        "fa": "درگاه",
+        "ru": "Порт",
+        "ko": "포트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1500a7155631555872e9bf965c7440c2c8abeb7df1b9aeb848f70a67f12f776f"
+    },
+    "menu.port.result.partialTitle.compact": {
+      "source": "Committed; client not verified",
+      "context": "Narrow 40-column port result title; keeps commit and unverified-business states distinct without mid-word wrapping.",
+      "translations": {
+        "en": "Committed; client not verified",
+        "zh": "已提交；客户端未验证",
+        "fr": "Enregistré ; client non vérifié",
+        "fa": "ثبت شد؛ کلاینت بررسی نشد",
+        "ru": "Применено; клиент не проверен",
+        "ko": "반영됨; 클라이언트 미검증"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ecf92637982de9bf35f0ee741aac448478f9589da06fc363dbefb6219a952a43"
+    },
+    "menu.port.result.partialNext.compact": {
+      "source": "Check service and data plane first.",
+      "context": "Narrow 40-column port result guidance; preserves the instruction to inspect service and data plane first.",
+      "translations": {
+        "en": "Check service and data plane first.",
+        "zh": "请先检查服务与数据面。",
+        "fr": "Vérifiez d'abord service et données.",
+        "fa": "ابتدا سرویس و مسیر داده را بررسی کنید.",
+        "ru": "Сначала проверьте службу и данные.",
+        "ko": "먼저 서비스와 데이터 경로를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e2c5a01359fb84719842cf35f80f08f0d0a6025a8f79bc50b5953569c1f05bf9"
+    },
     "menu.port.result.partialNext": {
       "source": "Check the running service and data plane first.",
       "context": "Go CLI menu: port result next step when the business check is incomplete",

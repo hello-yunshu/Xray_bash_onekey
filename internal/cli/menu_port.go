@@ -493,7 +493,7 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 	for ctx.Err() == nil {
 		if !rendered {
 			var page menuPage
-			page, options, primary = menuPublicPortResultPage(ctx, cfg, result)
+			page, options, primary = menuPublicPortResultPageWidth(ctx, cfg, result, caps.Columns)
 			page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return")
 			renderTerminalMenuPage(opts.Out, caps, menuResultPage(cfg, page, options))
 			rendered = true
@@ -604,7 +604,12 @@ func menuPublicPortOutcomeUnknown(result menuPortResult) bool {
 // menuPublicPortResultPage keeps configuration commit and client verification
 // distinct, and formats both from the actual transaction report.
 func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortResult) (menuPage, []menuResultOption, string) {
+	return menuPublicPortResultPageWidth(ctx, cfg, result, 80)
+}
+
+func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuPortResult, columns int) (menuPage, []menuResultOption, string) {
 	upper := strings.ToUpper(result.state)
+	compact := columns > 0 && columns <= 60
 	if !result.committed && upper == "COMMITTED" {
 		result.committed = true
 	}
@@ -617,6 +622,9 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		titleTone := menuToneWarning
 		if result.clientOK {
 			titleKey, titleTone = "menu.port.result.okTitle", menuToneSuccess
+		}
+		if compact && titleKey == "menu.port.result.partialTitle" {
+			titleKey = "menu.port.result.partialTitle.compact"
 		}
 		rows = append(rows,
 			menuRow{Text: i18n.T(cfg.lang, titleKey), Tone: titleTone, Card: true, Wrap: true},
@@ -641,7 +649,7 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 			rows = append(rows,
 				menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.client"), Tone: menuToneWarning, Card: true, Wrap: true},
 				menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneMuted, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.partialNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(cfg.lang, map[bool]string{false: "menu.port.result.partialNext", true: "menu.port.result.partialNext.compact"}[compact]), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			options = append(options,
 				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
@@ -714,9 +722,13 @@ func menuPublicPortResultPage(ctx context.Context, cfg config, result menuPortRe
 		}
 		options = filtered
 	}
+	breadcrumbKey := "menu.action.publicPort"
+	if columns > 0 && columns <= 60 {
+		breadcrumbKey = "menu.port.breadcrumb"
+	}
 	return menuPage{
 		Title:      i18n.T(cfg.lang, "menu.category.1"),
-		Breadcrumb: i18n.T(cfg.lang, "menu.action.publicPort"),
+		Breadcrumb: i18n.T(cfg.lang, breadcrumbKey),
 		Summary:    rows,
 	}, options, action
 }
