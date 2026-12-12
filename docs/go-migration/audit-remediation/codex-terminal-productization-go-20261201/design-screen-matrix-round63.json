@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "round": 63,
+  "date": "2026-12-12",
+  "latestProductCommit": "b15852c27",
+  "latestEvidenceCommitBeforeLedger": "8b401520f",
+  "latestBinaryCandidate": "r62",
+  "latestBinarySha256": "c9c96f22defa9d9c6b7c1b73fa07f722af29406c8ce525f6266b544b013bea4c",
+  "overall": "18_IDS_BOUND_TO_REAL_EVIDENCE_WITH_EXPLICIT_CANDIDATES; UNIFORM_FINAL_SHA_AND_OWNER_SIGNOFF_OPEN",
+  "screens": [
+    {"id": "home-healthy", "evidence": "evidence/round59-20261212/screenshots/home-zh-80x24.png", "candidate": "r56b", "scope": "Real Reality node, active Xray; six languages and 40 columns also in Round59"},
+    {"id": "home-narrow", "evidence": "evidence/round59-20261212/screenshots/home-zh-40x24.png", "candidate": "r56b", "scope": "Real Reality node 40x24"},
+    {"id": "home-new", "evidence": "evidence/round57-20261212/screenshots/home-new-zh-80x24.png", "candidate": "r56b", "scope": "Empty root discovery only; not fresh install"},
+    {"id": "home-legacy", "evidence": "evidence/round57-20261212/screenshots/home-legacy-zh-80x24.png", "candidate": "r56b", "scope": "Read-only shell_version fixture; not real migration"},
+    {"id": "home-fault", "evidence": "evidence/round57-20261212/screenshots/home-fault-zh-80x24.png", "candidate": "r56b", "scope": "Xray actually stopped in disposable clone and restored"},
+    {"id": "home-relay", "evidence": "evidence/round57-20261212/screenshots/home-relay-zh-80x24.png", "candidate": "r56b", "scope": "Read-only role/stream fixture; not forwarding proof"},
+    {"id": "users", "evidence": "evidence/round60-20261212/screenshots/users-list-zh-80x24.png", "candidate": "r56b", "scope": "Real two-user list during add/remove flow; rendered from retained complete PTY"},
+    {"id": "add-user", "evidence": "evidence/round60-20261212/screenshots/advanced-staged-zh-80x24.png", "candidate": "r56b", "scope": "Real staged UUID page; actual add committed and removed"},
+    {"id": "remove-preview", "evidence": "evidence/round60-20261212/screenshots/remove-preview-zh-80x24.png", "candidate": "r56b", "scope": "Real non-primary target and risk preview"},
+    {"id": "port-preview", "evidence": "evidence/round55-20261212/screenshots/443-to-8443-04-preview.png", "candidate": "r54", "scope": "Real Nginx/TLS public 443 to 8443; Xray loopback 10000"},
+    {"id": "result-ok", "evidence": "evidence/round61-20261212/screenshots/port-ok-zh-80x40.png", "candidate": "r61", "scope": "Real direct Reality 8443 to 18445 with new-port client success; 80x40, restored to 8443"},
+    {"id": "result-error", "evidence": "evidence/round62-20261212/screenshots/port-error-en-40x24-nocolor.png", "candidate": "r62", "scope": "Real injected probe failure and verified rollback at 40x24 NO_COLOR; no SGR, current page reset"},
+    {"id": "result-partial", "evidence": "evidence/round62-20261212/screenshots/port-partial-nocolor-80x24.png", "candidate": "r62", "scope": "Real none/ws committed config without client verdict; NO_COLOR screen-reset proof"},
+    {"id": "result-cancel", "evidence": "evidence/round57-20261212/screenshots/result-cancel-zh-80x24.png", "candidate": "r56b", "scope": "Port 18447 preview canceled; config unchanged"},
+    {"id": "maintenance", "evidence": "evidence/round59-20261212/screenshots/maintenance-zh-80x24.png", "candidate": "r56b", "scope": "Real maintenance menu; not update/backup/restore E2E"},
+    {"id": "language", "evidence": "evidence/round59-20261212/screenshots/language-zh-80x24.png", "candidate": "r56b", "scope": "Language page; six languages at 80/40 in Round59"},
+    {"id": "home-en", "evidence": "evidence/round59-20261212/screenshots/home-en-80x24.png", "candidate": "r56b", "scope": "Real English home 80x24"},
+    {"id": "home-ascii", "evidence": "evidence/round57-20261212/screenshots/home-ascii-en-40x24.png", "candidate": "r56b", "scope": "ASCII 40x24; sanitized transcript had zero ESC and zero non-ASCII bytes"}
+  ],
+  "remaining": [
+    "Uniform final-HEAD recapture and independent final design/owner acceptance",
+    "Native RTL shaping and real Windows/mobile terminals",
+    "Full topology, immediate session disconnect, online translations, D2-07/D2-13 and OPS"
+  ]
+}
