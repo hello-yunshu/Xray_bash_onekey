@@ -55,4 +55,11 @@ Go user-message source scan passed (131 product Go sources)
 - 隐私扫描：78 个文件 0 findings。
 - 原始 PTY 61 个、最终屏幕文本 12 份、状态摘要、语义/网格检查和安装报告均在 `evidence/round74-20261212/`。
 
-最新提交 CI 以 GitHub Actions 实时结果为准。未合并 main、未打 tag、未发布、未操作生产 VPS。
+## 六、CI 失败与后续修正
+
+- `7f7d39eef` 的 7 项可见 CI 成功，`Go parity stage gate` 失败于 `TestShowLogSnapshotCancellationStopsLargeRead` 的 1 秒超时，而非菜单字段断言。
+- 原测试直接向 `writeLastLogLines` 传裸 pipe reader，且取消与 Scanner  read-ahead/EOF 存在竞态。修复后使用与生产一致的 `contextLogReader`，并在底层 Read 返回后优先报告 context cancellation；测试用可观测的阻塞 reader 在确定位置取消并释放。该用例连续 100 次通过，deploy 包通过。
+- 全量复测又发现 Round72 新增的 `TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit` 未注入 artifact resolver，可能访问 GitHub manifest。已补确定性 resolver，该用例 5 次及 deploy 全量通过，不再依赖网络。
+- `2c0a98fcc`（Round74 证据提交）8/8 可见 CI success。日志取消与 hermetic resolver 修正合并为 `b05faef2f`；该提交的全仓 test/vet、deploy/cli race 通过，最终 CI 以新 HEAD 为准。
+
+未合并 main、未打 tag、未发布、未操作生产 VPS。

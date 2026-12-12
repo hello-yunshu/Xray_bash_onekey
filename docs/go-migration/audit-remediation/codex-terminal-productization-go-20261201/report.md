@@ -1,6 +1,6 @@
 # 最新状态指针（2026-12-12，Round74）
 
-[Round74 报告](report-round74-20261212.md)完成六语 × 80/40 配置编辑非法值重试与取消矩阵 12/12，配置/metadata 哈希不变，pyte 网格和 CJK 显示宽度检查通过；真实 SNI 当前值 dry-run 返回 no-change。修复 reality-balance 编辑页仍显示不支持传输/路径的问题，primary/secondary 现在只显示 SNI，真实 secondary PTY 与单元回归通过。`7f7d39eef` 全仓 test/vet、cli/deploy/nginx race 和 1,111 条 catalog 校验通过。干净 HEAD 的用户消息扫描为 131 源 PASS；本地旧 105 项是未跟踪重复副本噪音，但动态消息完整性仍不能据此全部关闭。
+[Round74 报告](report-round74-20261212.md)完成六语 × 80/40 配置编辑非法值重试与取消矩阵 12/12，配置/metadata 哈希不变，pyte 网格和 CJK 显示宽度检查通过；真实 SNI 当前值 dry-run 返回 no-change。修复 reality-balance 编辑页仍显示不支持传输/路径的问题，primary/secondary 现在只显示 SNI，真实 secondary PTY 与单元回归通过。`7f7d39eef` 的菜单修复通过全仓 test/vet、cli/deploy/nginx race 和 1,111 条 catalog 校验；其 parity stage 暴露日志取消测试竞态，后续 `b05faef2f` 增强阻塞读后的取消优先级、将测试改为确定性阻塞，并隔离 Nginx resolver 网络依赖，最终全仓 test/vet、deploy/cli race 通过。`2c0a98fcc` 证据提交 8/8 CI success，`b05faef2f` CI 以实时结果为准。干净 HEAD 的用户消息扫描为 131 源 PASS；本地旧 105 项是未跟踪重复副本噪音，但动态消息完整性仍不能据此全部关闭。
 
 整体继续 **NO_GO / OPEN**：首次 balance 部署向导、完整最终视觉/owner 签收、Windows 原生构建、原生 RTL/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 未关闭。
 
