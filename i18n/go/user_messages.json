@@ -3607,7 +3607,7 @@
     },
     {
       "path": "internal/deploy/balance.go",
-      "literal": "refusing to remove the local %s backend: it is the loopback front this install owns",
+      "literal": "refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     },
