@@ -1,0 +1,18 @@
+{
+  "round": 78,
+  "date": "2026-12-13",
+  "productCommit": "01d57b26f",
+  "binarySha256": "a521df672de4f549b399a25093db48c335caf9d1ba4b803850c7b032b62b3330",
+  "catalogMessages": 1137,
+  "updates": [
+    {
+      "area": "first reality-balance primary deployment",
+      "status": "MENU_WIZARD_ARGS_AND_REAL_PREVIEW_CANCEL_PASS_REAL_INSTALL_OPEN",
+      "evidence": "evidence/round78-20261213/pty/ and internal/cli/menu_install_input_test.go",
+      "proven": "I -> 3 collects port, Reality SNI and optional initial backend; core-generated UUID/Reality key/shortId are not requested; dispatch uses existing xray install mode/role; cancel has zero artifact resolution/dispatch in unit test; real PTY preview and cancel pass.",
+      "notProven": "No confirmed real primary install succeeded through this new wizard because the disposable environment lacked a complete fresh Nginx installation. No secondary join or data-plane test was performed."
+    }
+  ],
+  "remaining": "Real primary install E2E, secure secondary identity synchronization/join, six-language/narrow wizard matrix, full 18-screen visual acceptance, other dynamic messages, online Actions, all topologies, native RTL/Windows/mobile, old-session timing, D2-07/D2-13 and OPS.",
+  "overallGoal": "NO_GO_OPEN"
+}

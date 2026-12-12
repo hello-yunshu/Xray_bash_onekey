@@ -1,4 +1,10 @@
-# 当前状态（2026-12-13，Round77）
+# 当前状态（2026-12-13，Round78）
+
+reality-balance primary 首次安装向导已接入 `I→3`，端口/SNI/可选初始后端经现有安装事务执行，UUID/Reality 密钥/shortId 不再要求普通用户填写。参数、取消、全仓 test/vet/cli race、1,137 catalog 和真实 PTY 预览/取消通过。**实际全新 primary 安装成功与 secondary 安全加入仍 OPEN**，不能把向导存在当成部署 E2E 完成。整体 **NO_GO / OPEN**。
+
+---
+
+## Round77 历史状态
 
 网络任务结果页已按“任务面包屑—结论—退出码—原因—下一步—返回”重构，六语测试与真实 zh 80×24、zh 40×24、en 80×24 PTY 通过；catalog **1,132**，全仓 Go test/vet/cli race 通过，最终修复提交 `3857edf02`；r77c 在 r55 真实添加/删除 ws 测试后端并精确恢复原 fragment 与 Xray 配置。这只是单类结果页改善，18 屏最终视觉/owner、其他任务页、首次 balance 部署向导、在线翻译、完整矩阵、原生 RTL/Windows/手机、全拓扑、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
 

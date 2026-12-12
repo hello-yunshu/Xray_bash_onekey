@@ -1,8 +1,8 @@
-# 终端产品化阶段中文验收报告（截至 Round77）
+# 终端产品化阶段中文验收报告（截至 Round78）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round77（最终修复提交 `3857edf02`）。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round78（产品提交 `01d57b26f`）。
 
 ## 一、总体结论
 
@@ -30,6 +30,7 @@
 14. **Round74/75 编辑与结果文案**：六语配置编辑非法值重试/取消 12/12 且零写入，SNI no-change 真实通过；balance 编辑页隐藏不支持的传输和路径。Round75 将 no-probe、reload-skipped 两条固定结果警告接入六语 catalog；真实添加结果 PTY 未进入操作，未计为通过。
 15. **Round76 证据门禁与错误文案**：`ad930f60c` 因两份 Round75 原始 PTY 文件名缺少 `.pty.log` 后缀而产生 150 项生产 ANSI 风险误分类；已原样改名、重算校验和，未改扫描器或阈值。`aa9ba72ca` 8/8 CI success。随后 12 类稳定 balance 错误接入六语展示，未知诊断保留；独立审查发现的数字主机参数类型与 `%q` 转义问题由 `97fa1913f` 修复，8/8 CI success。
 16. **Round77 网络结果页层级**：结果页改为具体任务面包屑、独立失败结论与退出码、简明原因、按任务区分的下一步及单一返回/提示，去除“操作无法开始”的重复嵌套。六语测试、40 列宽度测试、全仓 test/vet/cli race 和 catalog 1,132 通过；真实中文 80×24、40×24 与英文 80×24 PTY 通过。r77c 另在 r55 真实添加/删除 ws 测试后端并精确恢复原 fragment 与 Xray 配置；真实操作发现的确认参数顺序和成功重试文案已修复。该改善不覆盖其他任务结果页、新后端数据面或 18 屏最终签收。
+17. **Round78 primary 安装向导**：首次安装 `I→3` 支持 reality-balance primary，端口、SNI、可选初始后端经现有安装事务执行；UUID/Reality 密钥/shortId 由 core 自动生成。参数/取消回归、全仓 Go 门禁、catalog 1,137 和真实 PTY 预览/取消通过。实际全新 primary 安装成功及 secondary 自动加入未关闭。
 
 ## 三、真实截图与前后对照
 
@@ -78,11 +79,11 @@ Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/scree
 
 [菜单覆盖清单](menu-coverage-round69.json)逐项区分 REAL_E2E、REAL_PTY、CORE_TEST、FIXTURE 和 HISTORICAL。常用菜单已覆盖用户增删/UUID/分享/二维码、端口与传输、服务与日志、诊断、备份验证恢复、证书、更新、调度、迁移与修复等入口；普通流程无需填写 validator/systemd 路径。但“入口存在”不等于每个任务已在最终候选完成真实端到端复验。
 
-balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remove/add PTY、两真实 Xray 后端轮询、故障转移/恢复、未知 SNI/明文隔离和客户端数据面；TLS/WS 额外 loopback 删除缺陷也已在 Round70 修复。尚未关闭的是首次 balance 部署菜单向导与身份参数的普通用户引导，以及公网双主机/DNS/CA 和其他传输拓扑，不能把 CLI 安装成功扩大为完整菜单部署验收。
+balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remove/add PTY、两真实 Xray 后端轮询、故障转移/恢复、未知 SNI/明文隔离和客户端数据面；TLS/WS 额外 loopback 删除缺陷也已在 Round70 修复。Round78 已加入 primary 首次安装向导并自动生成本地身份，但实际全新 primary 菜单安装成功、secondary 安全加入/身份同步仍未关闭；公网双主机/DNS/CA 和其他传输拓扑也未覆盖，不能把 CLI 安装成功或向导预览扩大为完整菜单部署验收。
 
 ## 五、测试、CI、完整性与子 Agent
 
-- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`。Round74–76 再次完成全仓 test/vet、cli/deploy 等 race 与 catalog 校验；当前 catalog 为 **1,132** 条，最新产品修复为 `3857edf02`；Round76 的 `97fa1913f` 已完成独立审查修复。
+- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`。Round74–76 再次完成全仓 test/vet、cli/deploy 等 race 与 catalog 校验；当前 catalog 为 **1,137** 条，最新产品提交为 `01d57b26f`；Round77 最终修复为 `3857edf02`，Round76 的 `97fa1913f` 已经独立审查修复。
 - `b15852c27`、`ed8c81673`、`f8eb96449` 的 8 个可见运行均全部 success；这些只代表各自提交，不替代产品验收。
 - `af9b82d87`：stage、real-root、release qualification、preview、catalog、Privacy 成功；**Test Install failure**。True Fresh Install 的诊断显示 Microsoft Ubuntu 软件源 InRelease 返回 403，apt 更新失败，随后托管 Shell、配置、Xray 二进制/服务不存在；结果为 6 passed / 7 failed，release-gate 失败。不能据此认定是菜单代码回归，也不能宣称后续安装阶段已通过。记录见 [Round67 CI 摘要](evidence/round67-20261212/ci-af9b82d87.json)。
 - Round67 对 Round59、Round59 user-locales、Round60、Round61、Round66 及 8 个镜像证据目录执行逐清单 `shasum -a 256 -c`，**2,347 项全部 OK**；这只证明完整性，不证明视觉或业务合格。
@@ -106,11 +107,11 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 ## 七、账本索引
 
 - 最新顶层状态：`report.md`、`tasks.md`、`evidence-index.json`
-- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)、[Round74](report-round74-20261212.md)、[Round75](report-round75-20261213.md)、[Round76](report-round76-20261213.md)、[Round77](report-round77-20261213.md)；Round67 为证据与 CI 修正记录
-- 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round77.json`
+- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)、[Round74](report-round74-20261212.md)、[Round75](report-round75-20261213.md)、[Round76](report-round76-20261213.md)、[Round77](report-round77-20261213.md)、[Round78](report-round78-20261213.md)；Round67 为证据与 CI 修正记录
+- 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round78.json`
 - 视觉复核：`visual-review-round67.json`、`visual-review-round69.json`；完整性：各轮 `SHA256SUMS`
 - 证据完整性：`evidence/round75-20261213/SHA256SUMS`（Round76 已重算并验证 8/8）
-- 最新产品修复：`3857edf02`；候选 r65 的 `bbc385cc7`、r69、r76/r76b、r77/r77b/r77c 分别标注，不混用 SHA
+- 最新产品提交：`01d57b26f`；候选 r65 的 `bbc385cc7`、r69、r76/r76b、r77/r77b/r77c、r78/r78b 分别标注，不混用 SHA
 - Round76 新增真实六语 balance 错误页：[中文](evidence/round76-20261213/pty/rendered/zh-reality-primary-error.png)、[英文](evidence/round76-20261213/pty/rendered/en-reality-primary-error.png)、[法文](evidence/round76-20261213/pty/rendered/fr-reality-primary-error.png)、[波斯文重建图](evidence/round76-20261213/pty/rendered/fa-reality-primary-error.png)、[俄文](evidence/round76-20261213/pty/rendered/ru-reality-primary-error.png)、[韩文](evidence/round76-20261213/pty/rendered/ko-reality-primary-error.png)；它们只覆盖本次错误路径，不是 18 屏终审。
 - Round77 结果页前后结构：[中文 80×24](evidence/round77-20261213/pty/rendered/zh-remove-last-80x24.png)、[中文 40×24](evidence/round77-20261213/pty/rendered/zh-add-reserved-40x24.png)、[英文 80×24](evidence/round77-20261213/pty/rendered/en-remove-last-80x24.png)。
 - Round69 证据基线：`ed8c81673`；Round68/69 账本提交：`41f3158e7`
