@@ -5,7 +5,8 @@
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "ab5620bdb",
   "headNote": "Round72 Nginx repair product head; Round71 evidence is retained separately.",
-  "productCommit": "83d4872bfbab53d066688af67c6fe17142709ccd",
+  "productCommit": "8566f0645",
+  "round76EvidenceFixCommit": "aa9ba72ca",
   "round74CIFixCommit": "b05faef2f9db9ba8b3220518f2caba5be3b288f8",
   "round74MenuCommit": "7f7d39eef317de58be27de1f6a8bb47c01eb15c5",
   "round72ProductCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
@@ -17,7 +18,7 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "00e59fb51aa29352a3121500077a626f38469a138d361aab9eba957cd38e0251",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1113,
+  "catalogMessages": 1125,
   "currentEvidence": "evidence/round76-20261213/",
   "currentChecksums": "evidence/round76-20261213/SHA256SUMS",
   "currentReport": "report-round76-20261213.md",
@@ -87,7 +88,7 @@
     {
       "round": 76,
       "evidence": "evidence/round76-20261213/",
-      "note": "Renamed two raw Round75 PTY captures to .pty.log without changing bytes or scanner rules; recomputed Round75 checksums; local ANSI regression 101/0 and production-risk=0; ad930f60c failure retained."
+      "note": "aa9ba72ca fixes Round75 PTY evidence classification and passes eight CI runs; 8566f0645 localizes 12 stable balance errors in six languages (1125 catalog), preserves unknown diagnostics, passes full Go gates and seven main CI workflows, and captures six-language real preflight PTY without writes. First-deployment wizard, final visual/owner and native RTL remain open."
     },
     {
       "round": 75,
@@ -274,7 +275,7 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round75.json",
+  "currentMenuCoverage": "menu-coverage-round76.json",
   "round76Report": "report-round76-20261213.md",
   "round75Report": "report-round75-20261213.md",
   "round74Report": "report-round74-20261212.md",

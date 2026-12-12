@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "host": "controlled Ubuntu VM",
+  "container": "idleleo-r49-error-matrix",
+  "scope": "ordinary Reality node; preflight-only balance rejection paths",
+  "binary": {
+    "pathInsideContainer": "/tmp/idleleo-r76",
+    "sha256": "253b2ca5299adcad981d799d24678a7887d4c512df9a7f1e3bc6f78036d6cbc3",
+    "versionOutput": "idleleo 0.2.0-phase04（Go）",
+    "builtWith": "golang:1.27.4, CGO_ENABLED=0, -buildvcs=false -trimpath -ldflags='-s -w'"
+  },
+  "xray": {
+    "version": "Xray 26.11.9",
+    "serviceActiveBeforeAndAfter": true,
+    "listenerBeforeAndAfter": "*:8443",
+    "configSha256Before": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "configSha256After": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "changedByThisRound": false
+  },
+  "pty": {
+    "columns": 80,
+    "rows": 24,
+    "term": "xterm-256color",
+    "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+    "paths": ["3", "B", "2", "1 or 2"],
+    "mutationConfirmed": false,
+    "hostOrPortEntered": false
+  },
+  "renderer": {
+    "method": "raw PTY bytes decoded by pyte into 80x24 cells, then Pillow PNG; reconstructed terminal screen, not a design mockup or physical photograph",
+    "font": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "persianCaveat": "No native bidi/shaping/reading-order acceptance; evidence renderer does not prove a real Persian terminal."
+  }
+}

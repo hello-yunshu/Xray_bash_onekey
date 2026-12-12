@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -413,6 +414,32 @@ func TestMenuNetworkBalanceErrorTextLocalizesStableCoreErrors(t *testing.T) {
 		})
 	}
 
+	t.Run("numeric host remains a string", func(t *testing.T) {
+		raw := "a backend for host 123 already exists in /tmp/root/123.realityServers; remove it first"
+		for _, lang := range []string{"zh", "en"} {
+			got := menuNetworkBalanceErrorText(lang, raw)
+			if strings.Contains(got, "%!s") || strings.Contains(got, "%!") {
+				t.Fatalf("%s: numeric host was formatted as the wrong type: %q", lang, got)
+			}
+			if want := i18n.T(lang, "menu.network.balance.error.duplicateHost", "123"); got != want {
+				t.Fatalf("%s: got %q want %q", lang, got, want)
+			}
+		}
+	})
+
+	t.Run("quoted host is decoded once", func(t *testing.T) {
+		for _, host := range []string{`bad"host`, `bad\host`} {
+			raw := fmt.Sprintf(`invalid backend host %q: expected an IPv4 address, DNS name or IPv6 address`, host)
+			for _, lang := range []string{"zh", "en"} {
+				got := menuNetworkBalanceErrorText(lang, raw)
+				want := i18n.T(lang, "menu.network.balance.error.invalidHost", host)
+				if got != want || strings.Contains(got, `\\"`) {
+					t.Fatalf("%s host=%q: got %q want %q", lang, host, got, want)
+				}
+			}
+		}
+	})
+
 	const unknown = `nginx: [emerg] unexpected token in /managed/nginx.conf:42`
 	for _, lang := range []string{"zh", "en"} {
 		for _, diagnostic := range []string{unknown, "Operation failed: " + unknown} {
@@ -442,6 +469,24 @@ func TestMenuNetworkBalanceFailurePageLocalizesCoreReasonInSixLanguages(t *testi
 				t.Fatalf("%s: unresolved catalog key in result page: %q", lang, text)
 			}
 		})
+	}
+}
+
+func TestMenuNetworkTaskErrorLocalizesBalancePreflightReason(t *testing.T) {
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("\n")
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	raw := `upstream "ws" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary`
+	menuNetworkTaskError(context.Background(), bufio.NewScanner(in), opts,
+		config{lang: "zh"}, menuChoice{mode: "balance-add", cmd: "xray balance add"}, fmt.Errorf("%s", raw), nil)
+	text := stripTerminalControls(out.String())
+	compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+	want := i18n.T("zh", "menu.network.balance.error.realityUpstream", "ws")
+	if !strings.Contains(compact(text), compact(want)) {
+		t.Fatalf("preflight path did not localize reason: %q", text)
+	}
+	if strings.Contains(text, raw) || strings.Contains(text, "%!") {
+		t.Fatalf("raw reason or fmt artifact leaked: %q", text)
 	}
 }
 

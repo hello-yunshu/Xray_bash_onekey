@@ -1,0 +1,77 @@
+{
+  "round": 76,
+  "date": "2026-12-13",
+  "productCommit": "8566f0645",
+  "evidenceFixCommit": "aa9ba72ca",
+  "gates": [
+    {
+      "name": "go fmt, all tests, vet, cli race, catalog and build",
+      "result": "PASS",
+      "evidence": "gates/go-all-final.log",
+      "scope": "golang:1.27.4 on controlled Ubuntu VM; full go test ./..., go vet ./..., race ./internal/cli, translate_go.py --check 1125, idleleo-r76 build"
+    },
+    {
+      "name": "clean-worktree product Go user-message scan",
+      "result": "PASS",
+      "evidence": "gates/user-message-scan.txt",
+      "scope": "131 product Go sources at 8566f0645 in a detached clean worktree"
+    },
+    {
+      "name": "ANSI color regression",
+      "result": "PASS",
+      "evidence": "gates/color-output-final.log",
+      "scope": "101 passed, 0 failed; production-risk=0; docs=0"
+    },
+    {
+      "name": "evidence privacy hygiene",
+      "result": "PASS",
+      "evidence": "gates/evidence-hygiene.txt",
+      "scope": "0 findings across 51 reviewed files before final checksum-only additions"
+    },
+    {
+      "name": "real PTY semantic checks",
+      "result": "PASS",
+      "evidence": "pty/semantic-check.json",
+      "scope": "8/8: six reality-primary locales plus zh/en wrong-upstream; complete localized reason present, raw English reason absent outside en, no unresolved menu key"
+    },
+    {
+      "name": "runtime unchanged after no-write paths",
+      "result": "PASS",
+      "evidence": "gates/runtime-state.json",
+      "scope": "r49 config SHA before/after identical, Xray active and 8443 listener unchanged"
+    },
+    {
+      "name": "CI for evidence fix aa9ba72ca",
+      "result": "8_VISIBLE_RUNS_SUCCESS",
+      "evidence": "gates/ci-round76.json"
+    },
+    {
+      "name": "CI for product 8566f0645",
+      "result": "8_VISIBLE_RUNS_SUCCESS",
+      "evidence": "gates/ci-round76.json"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "evidence": "gates/ad930-test-install-failure.log",
+      "note": "ad930f60c Test Install failed with 150 ANSI production-risk findings caused by two misnamed PTY logs; fixed without changing scanner."
+    },
+    {
+      "evidence": "gates/go-all-first-harness-fail.log",
+      "note": "First full Go run failed only the new non-balance isolation assertion because raw English text was wrapped; assertion changed to whitespace-insensitive comparison. Product diagnostics were preserved."
+    },
+    {
+      "evidence": "gates/pty-run.log",
+      "note": "First PTY harness invocation failed before opening a session because pty was not imported; fixed before any container interaction. Later six-language run is separately archived."
+    }
+  ],
+  "notProven": [
+    "Successful balance mutation or data plane on the r76 binary",
+    "First reality-balance deployment wizard",
+    "Full final-SHA 18-screen design acceptance or owner approval",
+    "Native Persian RTL, Windows native, mobile SSH",
+    "All remaining dynamic message localization and online Actions generation",
+    "Full topology, old-session timing, D2-07/D2-13 and formal OPS closure"
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

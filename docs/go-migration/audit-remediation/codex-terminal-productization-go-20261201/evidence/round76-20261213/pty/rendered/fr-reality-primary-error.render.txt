@@ -1,0 +1,24 @@
+  Résultat réseau et sécurité
+
+  Échec de l’opération, code de sortie 1.
+  Détail : L’opération n’a pas pu démarrer : Ce nœud n’est pas confirmé comme
+  reality-balance primary ; ses backends Nginx ne peuvent donc pas être gérés
+  ici. Installez ou récupérez-le en reality-balance primary avant d’ajouter ou
+  de supprimer des backends.
+
+0  Retour
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

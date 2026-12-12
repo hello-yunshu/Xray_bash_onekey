@@ -1,8 +1,8 @@
 # 最新状态指针（2026-12-13，Round76）
 
-Round76 修复 `ad930f60c` Test Install 的证据分类失败：Round75 两份原始 PTY 帧改名为 `.pty.log`，控制序列原样保留，未修改扫描器或豁免规则；引用、SHA256SUMS 与验收报告同步更新。本地颜色回归 **101 passed / 0 failed**、`production-risk=0`，证据卫生 0 findings。失败提交仍如实记录，最终 CI 以 Round76 新 HEAD 为准。
+[Round76 报告](report-round76-20261213.md)完成两项工作：一是将 Round75 两份原始 PTY 帧原样改名为 `.pty.log`，修复 `ad930f60c` 的 150 项生产 ANSI 风险误分类，`aa9ba72ca` 8/8 CI success；二是把 12 类稳定的 balance 预检/执行错误接入六语展示映射，未知诊断与非 balance 任务保持原文，catalog **1,125** 条。`8566f0645` 的 7 个不同主工作流全部 success，全仓 test/vet/cli race、catalog 和 131 源用户消息扫描通过。
 
-[Round75 报告及后续修正](report-round75-20261213.md)记录 balance 两条固定警告六语化；catalog 1,113 条，`83d4872bf` 8/8 CI success。真实 PTY 重拍未进入添加流程，不计为通过。整体仍 **NO_GO / OPEN**，其他动态错误/消息、在线翻译、首次 balance 部署向导、视觉/owner、Windows 原生与全拓扑等未关闭。
+真实新二进制在 r49 完成 zh/en/fr/fa/ru/ko 的 reality-primary 拒绝页及 zh/en 的错误上游 PTY；均未进入写入步骤，配置哈希、Xray active 和 8443 监听不变。六语截图是真实 PTY 重建，但不是最终 18 屏视觉签收，波斯语原生 RTL 仍未验收。首次 reality-balance 部署向导因缺少两端身份同步协议继续 OPEN，其他动态消息、在线翻译、视觉/owner、Windows 原生与全拓扑等也未关闭。整体仍 **NO_GO / OPEN**。
 
 ---
 

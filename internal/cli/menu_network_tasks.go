@@ -617,22 +617,23 @@ func menuNetworkWarningText(lang, warning string) string {
 }
 
 var menuBalanceErrorPatterns = []struct {
-	re  *regexp.Regexp
-	key string
+	re      *regexp.Regexp
+	key     string
+	intArgs map[int]bool
 }{
-	{regexp.MustCompile(`^invalid backend host "([^"]*)": expected an IPv4 address, DNS name or IPv6 address$`), "menu.network.balance.error.invalidHost"},
-	{regexp.MustCompile(`^invalid backend host "([^"]*)"$`), "menu.network.balance.error.invalidHost"},
-	{regexp.MustCompile(`^backend port must be between 1 and 65535$`), "menu.network.balance.error.portRange"},
-	{regexp.MustCompile(`^port (\d+) is reserved by the managed install \(443/9403/9404/9443/9444\)$`), "menu.network.balance.error.portReserved"},
-	{regexp.MustCompile(`^backend weight must be between 0 and 100$`), "menu.network.balance.error.weightRange"},
-	{regexp.MustCompile(`^a backend for host (\S+) already exists in .*; remove it first$`), "menu.network.balance.error.duplicateHost"},
-	{regexp.MustCompile(`^refusing to remove the managed 127\.0\.0\.1 backend: it is the local Xray front this install owns$`), "menu.network.balance.error.managedLocal"},
-	{regexp.MustCompile(`^refusing to remove the last (\S+) backend: the upstream would have no server$`), "menu.network.balance.error.lastBackend"},
-	{regexp.MustCompile(`^no backend file .*; check 'xray balance list --upstream (\S+)'$`), "menu.network.balance.error.missingBackend"},
-	{regexp.MustCompile(`^upstream "([^"]+)" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary$`), "menu.network.balance.error.realityUpstream"},
-	{regexp.MustCompile(`^cannot confirm this is a reality-balance primary \(reality-nginx is not managed by 'xray balance'\); reinstall with --mode reality-balance --role primary to manage backends$`), "menu.network.balance.error.realityPrimary"},
-	{regexp.MustCompile(`^upstream "([^"]+)" is not available on a TLS install; use ws, grpc or xhttp$`), "menu.network.balance.error.tlsUpstream"},
-	{regexp.MustCompile(`^TLS mode "([^"]*)" has no managed Nginx upstream; 'xray balance' needs a reality-balance primary or a tls install$`), "menu.network.balance.error.noManagedUpstream"},
+	{re: regexp.MustCompile(`^invalid backend host (".*"): expected an IPv4 address, DNS name or IPv6 address$`), key: "menu.network.balance.error.invalidHost"},
+	{re: regexp.MustCompile(`^invalid backend host (".*")$`), key: "menu.network.balance.error.invalidHost"},
+	{re: regexp.MustCompile(`^backend port must be between 1 and 65535$`), key: "menu.network.balance.error.portRange"},
+	{re: regexp.MustCompile(`^port (\d+) is reserved by the managed install \(443/9403/9404/9443/9444\)$`), key: "menu.network.balance.error.portReserved", intArgs: map[int]bool{1: true}},
+	{re: regexp.MustCompile(`^backend weight must be between 0 and 100$`), key: "menu.network.balance.error.weightRange"},
+	{re: regexp.MustCompile(`^a backend for host (\S+) already exists in .*; remove it first$`), key: "menu.network.balance.error.duplicateHost"},
+	{re: regexp.MustCompile(`^refusing to remove the managed 127\.0\.0\.1 backend: it is the local Xray front this install owns$`), key: "menu.network.balance.error.managedLocal"},
+	{re: regexp.MustCompile(`^refusing to remove the last (\S+) backend: the upstream would have no server$`), key: "menu.network.balance.error.lastBackend"},
+	{re: regexp.MustCompile(`^no backend file .*; check 'xray balance list --upstream (\S+)'$`), key: "menu.network.balance.error.missingBackend"},
+	{re: regexp.MustCompile(`^upstream (".*") is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary$`), key: "menu.network.balance.error.realityUpstream"},
+	{re: regexp.MustCompile(`^cannot confirm this is a reality-balance primary \(reality-nginx is not managed by 'xray balance'\); reinstall with --mode reality-balance --role primary to manage backends$`), key: "menu.network.balance.error.realityPrimary"},
+	{re: regexp.MustCompile(`^upstream (".*") is not available on a TLS install; use ws, grpc or xhttp$`), key: "menu.network.balance.error.tlsUpstream"},
+	{re: regexp.MustCompile(`^TLS mode (".*") has no managed Nginx upstream; 'xray balance' needs a reality-balance primary or a tls install$`), key: "menu.network.balance.error.noManagedUpstream"},
 }
 
 // menuNetworkBalanceErrorText translates stable balance validation/precondition
@@ -656,12 +657,27 @@ func menuNetworkBalanceErrorText(lang, diagnostic string) string {
 			continue
 		}
 		args := make([]any, 0, len(matches)-1)
-		for _, match := range matches[1:] {
-			if value, err := strconv.Atoi(match); err == nil {
+		for index, match := range matches[1:] {
+			if pattern.intArgs[index+1] {
+				value, err := strconv.Atoi(match)
+				if err != nil {
+					return original
+				}
 				args = append(args, value)
-			} else {
-				args = append(args, match)
+				continue
 			}
+			// %q arguments are Go-quoted in the core diagnostic. Decode them
+			// before passing the value to the localized %q template; otherwise
+			// quotes/backslashes would be escaped a second time.
+			if strings.HasPrefix(match, `"`) && strings.HasSuffix(match, `"`) {
+				value, err := strconv.Unquote(match)
+				if err != nil {
+					return original
+				}
+				args = append(args, value)
+				continue
+			}
+			args = append(args, match)
 		}
 		return i18n.T(lang, pattern.key, args...)
 	}

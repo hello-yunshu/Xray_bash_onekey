@@ -1,8 +1,8 @@
 # 当前状态（2026-12-13，Round76）
 
-Round76 将 Round75 两份误命名的原始采集帧改为 `.pty.log`，修复 `ad930f60c` 的 150 项 `production-output-risk` 误分类；未修改产品、扫描器或门禁阈值。本地颜色回归 101/0、生产 ANSI 风险 0、证据卫生 0 findings，校验和已重算。最终 CI 以新 HEAD 为准。
+Round76 修复 Round75 PTY 证据分类，`aa9ba72ca` 8/8 CI success；随后将 12 类稳定 balance 错误六语化，catalog **1,125**，`8566f0645` 七个主工作流全部 success。全仓 test/vet/cli race、catalog、131 源用户消息扫描通过。真实新二进制六语预检失败 PTY 已采集，配置/服务未变；未知诊断保留，CLI/JSON/事务未改。
 
-Round75 已将 balance 两条固定结果警告六语化，catalog 1,113；其他动态错误/消息、首次 balance 部署向导、最终视觉/owner、Windows 原生、全拓扑、在线翻译、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
+首次 reality-balance 部署向导仍 OPEN：两端 UUID/Reality 密钥/shortId 等身份同步尚无安全加入协议，不把简单角色选择冒充完整向导。结果页长文案与语义叠加、最终视觉/owner、Windows 原生、全拓扑、在线翻译、其他动态消息、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
 
 ---
 
@@ -52,7 +52,7 @@ reality-balance 双容器正式安装、真实 Reality 客户端轮询、seconda
 | UX08 更新状态/检查/应用 | PARTIAL | 三个入口已区分且不会未授权自动 apply；受控真实 manifest、可信正向更新和 Bash/Go 对照仍属 D2-13 OPEN。 |
 | UX09 TTY/非交互/信号 | PARTIAL | Round68 无 TTY、/dev/null、单独 --json、管道均 rc2 且不等待，stdout 无 ESC；闲置 EOF/SIGINT 有界退出。stdout/stderr redirect、所有具体 JSON 命令及输入/事务阶段信号仍未全覆盖。 |
 | UX10 结果/错误/敏感数据 | PARTIAL | 端口、用户、备份、服务等结果改善；COMMITTED 不再冒充业务成功，剩余动态报告、失败/待恢复专页和下一步仍需逐项覆盖。 |
-| UX11 六语与 Actions | PARTIAL | catalog 1113、六语主流程与格式/宽度测试通过；Round75 关闭两条 balance 固定警告，剩余动态错误/人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
+| UX11 六语与 Actions | PARTIAL | catalog 1125、六语主流程与格式/宽度测试通过；Round75/76 关闭两条固定警告和 12 类 balance 稳定错误，未知诊断保留；剩余动态错误/人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
 | UX12 布局/降级/外部终端 | PARTIAL | 六语 80/40、代表 120/高度、NO_COLOR/ASCII 有证据；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 未实测。证据图字体回退只解决截图缺字，不证明真实终端字体。 |
 | UX13 独立产品验收 | PARTIAL | Round68 独立逐屏复核 12 PASS/5 PARTIAL/1 FAIL；Round69 关闭其中 5 个 targeted 项，remove-preview 未独立目视，language 的渲染 shaping 与原生 RTL 未关闭；owner 最新接受未完成。 |
 | D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新及 Bash/Go 对照没有被本轮关闭。 |
