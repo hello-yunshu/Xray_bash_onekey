@@ -1,8 +1,8 @@
-# 终端产品化阶段中文验收报告（截至 Round69）
+# 终端产品化阶段中文验收报告（截至 Round70）
 
 日期：2026-12-12。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round69。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round70。
 
 ## 一、总体结论
 
@@ -23,7 +23,8 @@
 7. **证据可读性和绑定修正**：Round67 按字符 cmap 选择 CJK/Arabic/DejaVu 字体，缺字直接失败，重渲染 Round59/60/61；中文成功页和波斯语本族名不再因 DejaVu 缺字显示方框。add-user 改绑真实名称输入/自动 UUID 首屏，home-relay 改绑真实安装后的 Round66 画面。产品代码未改变。
 8. **旧会话结论更精确**：Round63 观察到长请求在 COMMITTED 后约 39 秒以 curl 18 结束；旧 UUID 新连接为 curl 52 / HTTP 000 / 0 bytes。仍未证明所有旧会话被立即强断。
 9. **统一候选重拍与入口负例**：Round68 使用 r65 重拍 17 屏，home-relay 复用同 SHA Round66 画面；18/18 几何/关键文案检查通过，六语 36 个主屏/维护/语言帧宽度检查通过。闲置 EOF/SIGINT 有界退出，四种非 TTY 无命令调用均 rc2；真实 TLS/WS balance 只读列表通过。详见 [Round68 报告](report-round68-20261212.md)。
-10. **独立视觉驱动的针对性修复**：Round68 独立复核 12 PASS / 5 PARTIAL / 1 FAIL；Round69 为 relay 增加无色 `[x]`、明确用户选择与 S/C/U/R 关系、去除添加页重复标签、压缩维护更新分组。五项 targeted 复核关闭，result-ok 补到真实 80×24；remove-preview 未独立目视，波斯语渲染 shaping/原生 RTL 未关闭。详见 [Round69 报告](report-round69-20261212.md)。
+10. **独立视觉驱动的针对性修复**：Round68 独立复核 12 PASS / 5 PARTIAL / 1 FAIL；Round69 为 relay 增加无色 `[x]`、明确用户选择与 S/C/U/R 关系、去除添加页重复标签、压缩维护更新分组。五项 targeted 复核关闭，result-ok 补到真实 80×24；remove-preview 未独立目视。详见 [Round69 报告](report-round69-20261212.md)。
+11. **Round70 证据整形与 balance 缺陷修复**：用 `textbbox` 补偿 RTL 越界裁剪，54 帧重渲染，language 图独立 CLOSED（仅限重建图）；真实 TLS/WS 添加额外 loopback 后端后发现无法删除，已缩小保护到受管 `127.0.0.1`，完成菜单增删和全仓 test/vet/race，原 fragment 哈希不变。`27d94e4cc` 8 项 CI 全绿。详见 [Round70 报告](report-round70-20261212.md)。
 
 ## 三、真实截图与前后对照
 
