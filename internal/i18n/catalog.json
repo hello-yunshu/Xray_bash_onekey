@@ -10419,18 +10419,18 @@
       "sourceHash": "a7071962442d70a7bb4d885c2e019b4af69e9196f4f9d931bf66efcd2753d072"
     },
     "menu.network.balance.removeConfirm": {
-      "source": "Remove backend %s from upstream %s?",
-      "context": "Network balance: confirmation before removing a backend; args are host:port and upstream.",
+      "source": "Remove backend %[1]s from upstream %[2]s?",
+      "context": "Network balance: confirmation before removing a backend; arg 1 is host:port, arg 2 is upstream.",
       "translations": {
-        "en": "Remove backend %s from upstream %s?",
-        "zh": "从上游 %s 移除后端 %s？",
-        "fr": "Supprimer le backend %s de l’amont %s ?",
-        "fa": "حذف بالادست %s از %s؟",
-        "ru": "Удалить сервер %s из upstream %s?",
-        "ko": "upstream %s에서 백엔드 %s을(를) 제거할까요?"
+        "en": "Remove backend %[1]s from upstream %[2]s?",
+        "zh": "从上游 %[2]s 移除后端 %[1]s？",
+        "fr": "Supprimer le backend %[1]s de l’amont %[2]s ?",
+        "fa": "حذف بالادست %[1]s از %[2]s؟",
+        "ru": "Удалить сервер %[1]s из upstream %[2]s?",
+        "ko": "upstream %[2]s에서 백엔드 %[1]s을(를) 제거할까요?"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "7201c4fadc237f4c63c9ab2574b7a5de397cfe1f43e2f14ad082ae7fc8182088"
+      "sourceHash": "d9aa95ae010b6c86d35ff40a11ce5068eb3881a3c846b7707e137884c7e04c1a"
     },
     "menu.network.balance.result": {
       "source": "Upstream: %s · backends: %d · changed: %t",
@@ -10977,6 +10977,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e0688b6e3cfe398296b7d45f749edbf1b40ed63d8c911686946ee3c9a241003c"
+    },
+    "menu.network.result.next.success": {
+      "source": "Next: return to the previous page and verify the service and current connection status.",
+      "context": "Network task success: safe follow-up verification; does not claim client connectivity.",
+      "translations": {
+        "en": "Next: return to the previous page and verify the service and current connection status.",
+        "zh": "下一步：返回上一级，核对服务与当前连接状态。",
+        "fr": "Ensuite : revenez à la page précédente et vérifiez le service et l’état actuel de la connexion.",
+        "fa": "بعدی: به صفحه قبل بازگردید و سرویس و وضعیت فعلی اتصال را بررسی کنید.",
+        "ru": "Далее: вернитесь на предыдущую страницу и проверьте службу и текущее состояние подключения.",
+        "ko": "다음: 이전 페이지로 돌아가 서비스와 현재 연결 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a99335d1b66b609d238a44595088748c93a2ce00bb13ae9d5a8727d6c41bbee2"
     },
     "menu.network.result.next.balanceAdd": {
       "source": "Next: check the host, port, weight and existing backends, then retry if needed.",

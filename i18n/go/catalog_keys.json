@@ -857,6 +857,7 @@
     "menu.network.result.next.balanceAdd",
     "menu.network.result.next.balanceRemove",
     "menu.network.result.next.generic",
+    "menu.network.result.next.success",
     "menu.network.result.reason",
     "menu.network.result.success",
     "menu.network.result.title",

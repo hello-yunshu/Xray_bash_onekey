@@ -511,6 +511,37 @@ func TestMenuNetworkOtherTasksDoNotUseBalanceErrorMapping(t *testing.T) {
 	}
 }
 
+func TestMenuNetworkBalanceRemoveConfirmationBindsArgumentsByPosition(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		text := i18n.T(lang, "menu.network.balance.removeConfirm", "127.0.0.2:10001", "ws")
+		if !strings.Contains(text, "127.0.0.2:10001") || !strings.Contains(text, "ws") {
+			t.Fatalf("%s: confirmation lost arguments: %q", lang, text)
+		}
+		if strings.Contains(text, "上游 127.0.0.2:10001") || strings.Contains(text, "upstream 127.0.0.2:10001") {
+			t.Fatalf("%s: host:port was placed in the upstream position: %q", lang, text)
+		}
+		if strings.Contains(text, "%!") {
+			t.Fatalf("%s: fmt artifact in confirmation: %q", lang, text)
+		}
+	}
+}
+
+func TestMenuNetworkSuccessPageDoesNotOfferRetryAsNextStep(t *testing.T) {
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("0\n")
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+		config{lang: "zh"}, menuChoice{mode: "balance-add", key: "menu.action.balanceAdd"},
+		0, map[string]any{"upstream": "ws", "backends": []any{map[string]any{}}, "changed": true}, "")
+	text := stripTerminalControls(out.String())
+	if !strings.Contains(text, i18n.T("zh", "menu.network.result.next.success")) {
+		t.Fatalf("success next step missing: %q", text)
+	}
+	if strings.Contains(text, "再决定是否重试") || strings.Contains(text, "next.balanceAdd") {
+		t.Fatalf("success page reused failure retry guidance: %q", text)
+	}
+}
+
 func TestMenuNetworkFailurePageSeparatesHeadingReasonAndNextStep(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		t.Run(lang, func(t *testing.T) {

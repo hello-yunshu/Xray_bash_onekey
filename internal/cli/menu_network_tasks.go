@@ -590,7 +590,10 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.reason", first), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
 	}
-	nextKey := "menu.network.result.next.generic"
+	nextKey := "menu.network.result.next.success"
+	if failed {
+		nextKey = "menu.network.result.next.generic"
+	}
 	if failed && selected.mode == "balance-add" {
 		nextKey = "menu.network.result.next.balanceAdd"
 	} else if failed && selected.mode == "balance-remove" {
