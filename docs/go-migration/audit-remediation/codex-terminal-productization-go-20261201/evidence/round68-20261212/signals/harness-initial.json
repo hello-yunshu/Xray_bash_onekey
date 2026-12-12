@@ -1,0 +1,16 @@
+[
+  {
+    "case": "eof",
+    "hostExitCode": 0,
+    "error": null,
+    "newContainerResidualPids": [],
+    "status": "PASS"
+  },
+  {
+    "case": "sigint",
+    "hostExitCode": 130,
+    "error": null,
+    "newContainerResidualPids": [],
+    "status": "FAIL"
+  }
+]

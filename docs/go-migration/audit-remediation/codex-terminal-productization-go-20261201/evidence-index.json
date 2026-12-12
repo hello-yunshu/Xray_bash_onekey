@@ -1,20 +1,22 @@
 {
   "schemaVersion": 2,
-  "currentRound": 67,
+  "currentRound": 69,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "b15852c27",
-  "headNote": "Historical last fully green b15852c27 retained in this legacy field; current product commit is bbc385cc7 and Round67 evidence baseline is af9b82d87.",
-  "productCommit": "bbc385cc7",
+  "headNote": "Historical b15852c27 retained in this legacy field; current product commit is f8eb96449 and Round69 evidence follows ed8c81673.",
+  "productCommit": "f8eb9644956245c104960c2a0310249edb575f66",
   "evidenceHeadBeforeRound67Ledger": "af9b82d87",
-  "candidateBaseCommit": "bbc385cc7",
-  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
-  "catalogMessages": 1110,
-  "currentEvidence": "evidence/round67-20261212/evidence-index.json",
-  "currentChecksums": "evidence/round67-20261212/SHA256SUMS",
-  "currentReport": "report-round66-20261212.md",
+  "evidenceHeadBeforeRound68Ledger": "ed8c81673",
+  "candidateBaseCommit": "f8eb96449",
+  "candidateSha256": "e1fe0b7e0d634366de2a114c2bcc1ff2d3ff81b9931fa0155b2ffc8ee0a0f625",
+  "previousCandidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "catalogMessages": 1111,
+  "currentEvidence": "evidence/round69-20261212/evidence-index.json",
+  "currentChecksums": "evidence/round69-20261212/SHA256SUMS",
+  "currentReport": "report-round69-20261212.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "design-screen-matrix-round63.json",
+  "currentCoverage": "design-screen-matrix-round69.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
   "round59Report": "report-round59-20261212.md",
   "round60Evidence": "evidence/round60-20261212/evidence-index.json",
@@ -76,6 +78,16 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 69,
+      "evidence": "evidence/round69-20261212/",
+      "note": "Five targeted visual items closed; remove-preview not independently viewed; 6 r69 plus 12 retained screens; f8eb96449 eight CI success; overall NO_GO."
+    },
+    {
+      "round": 68,
+      "evidence": "evidence/round68-20261212/",
+      "note": "Uniform r65 18-screen recapture/reuse and 36 six-language frames; real port/user state restored; EOF/SIGINT/non-TTY and TLS/WS balance-list evidence. Visual owner acceptance and full goal remain open."
+    },
     {
       "round": 67,
       "evidence": "evidence/round67-20261212/",
@@ -221,7 +233,11 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round66.json",
+  "currentMenuCoverage": "menu-coverage-round69.json",
   "visualReviewRound67": "visual-review-round67.json",
+  "visualReviewRound69": "visual-review-round69.json",
+  "round69Report": "report-round69-20261212.md",
+  "round68Report": "report-round68-20261212.md",
+  "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
   "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open."
 }

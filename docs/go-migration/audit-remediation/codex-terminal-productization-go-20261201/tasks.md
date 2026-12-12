@@ -1,6 +1,6 @@
-# 当前状态（2026-12-12，Round67）
+# 当前状态（2026-12-12，Round69）
 
-[截至 Round67 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前汇总。Round67 只修正证据渲染与绑定；Round66 的 relay 安装/编辑/恢复为真实单次 E2E，balance 完整两后端仍开放。`af9b82d87` 的 Test Install 因外部 Microsoft 软件源 403、apt 失败而未通过，不能记为 CI 全绿。
+[Round69 报告](report-round69-20261212.md)是当前增量。独立视觉 Round68 的 5 个 PARTIAL 中，relay/users/add-user/maintenance/result-ok 已在 r69 targeted 复核关闭；remove-preview 因图片服务拦截未独立目视。波斯语证据图失败归因于渲染器缺少 shaping，原生 RTL 仍未实测。18 屏中只有 6 屏为 r69 新拍，12 屏保留 r65/Round68；最终统一 SHA 重拍和 owner 接受未完成。`f8eb96449` 的 8 个可见 CI、全仓 test/vet/race 和 1,111 条 catalog 校验通过。
 
 | 契约项 | 当前判定 | 真实证据与未覆盖边界 |
 |---|---|---|
@@ -9,14 +9,14 @@
 | UX03 安装/旧版/故障/relay | PARTIAL | 真实健康、故障、relay 安装/编辑已有证据；home-new 仅为空根发现，legacy 为只读夹具，证书临期/事务残留等完整场景未闭合，relay 探针 verdict 不回写首页。 |
 | UX04 常用任务可达性 | PARTIAL | 七类导航及用户、端口、备份、证书、服务、更新等入口存在；完整最终 SHA 任务矩阵、迁移激活、正向更新、balance 等仍有缺口。 |
 | UX05 普通用户输入 | PARTIAL | 自动 UUID、真实对象列表、端口预览和托管路径识别已落地；全部高级/维护流程的底层参数清理与失败恢复未逐一项验完。 |
-| UX06 取消/EOF/Ctrl-C | PARTIAL | 多流程默认取消、类型化输入及零写入回归通过；每一输入/确认/事务阶段的真实 PTY 信号与写入快照矩阵未完成。 |
+| UX06 取消/EOF/Ctrl-C | PARTIAL | 多流程默认取消、类型化输入及零写入回归通过；Round68 闲置首页 EOF rc0、SIGINT rc130 均有界退出且无新增残留。每一输入/确认/事务阶段的真实 PTY 信号与写入快照矩阵未完成；harness 杀宿主进程曾留下闲置容器进程。 |
 | UX07 公开端口与数据面 | PARTIAL（代表拓扑 PASS） | direct Reality 成功/失败回滚、none/ws partial、单一 Nginx/TLS 有真实客户端证据；其他传输/DNS/域名/公共 CA/全拓扑及旧会话断开未关闭。 |
 | UX08 更新状态/检查/应用 | PARTIAL | 三个入口已区分且不会未授权自动 apply；受控真实 manifest、可信正向更新和 Bash/Go 对照仍属 D2-13 OPEN。 |
-| UX09 TTY/非交互/信号 | PARTIAL | 真实 TTY 检测、非交互拒绝、EOF/取消与颜色降级有测试/PTY；pipe/redirect/idle SIGINT 全二进制最终矩阵仍需完整归档。 |
+| UX09 TTY/非交互/信号 | PARTIAL | Round68 无 TTY、/dev/null、单独 --json、管道均 rc2 且不等待，stdout 无 ESC；闲置 EOF/SIGINT 有界退出。stdout/stderr redirect、所有具体 JSON 命令及输入/事务阶段信号仍未全覆盖。 |
 | UX10 结果/错误/敏感数据 | PARTIAL | 端口、用户、备份、服务等结果改善；COMMITTED 不再冒充业务成功，剩余动态报告、失败/待恢复专页和下一步仍需逐项覆盖。 |
-| UX11 六语与 Actions | PARTIAL | catalog 1110、六语主流程与格式/宽度测试通过；剩余动态人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
+| UX11 六语与 Actions | PARTIAL | catalog 1111、六语主流程与格式/宽度测试通过；剩余动态人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
 | UX12 布局/降级/外部终端 | PARTIAL | 六语 80/40、代表 120/高度、NO_COLOR/ASCII 有证据；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 未实测。证据图字体回退只解决截图缺字，不证明真实终端字体。 |
-| UX13 独立产品验收 | PARTIAL | 多轮独立代码/视觉复核已执行；Round67 三项证据问题关闭，但统一最终 SHA 的 18 屏、独立终审和 owner 最新接受未完成。 |
+| UX13 独立产品验收 | PARTIAL | Round68 独立逐屏复核 12 PASS/5 PARTIAL/1 FAIL；Round69 关闭其中 5 个 targeted 项，remove-preview 未独立目视，language 的渲染 shaping 与原生 RTL 未关闭；owner 最新接受未完成。 |
 | D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新及 Bash/Go 对照没有被本轮关闭。 |
 | 34 OPS / 已批准差异 | 历史状态保留 | 本轮未重签 32 DUAL + OPS-14/27 两项 APPROVED_DIFF，也未降低门禁。 |
 | 整体 Goal | **NO_GO / OPEN** | 未合并 main、未打 tag、未发布、未操作生产 VPS；`RELEASE_AUTHORIZED=NO`。 |

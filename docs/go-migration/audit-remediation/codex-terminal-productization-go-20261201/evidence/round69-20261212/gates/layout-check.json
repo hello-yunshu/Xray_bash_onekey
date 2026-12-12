@@ -1,0 +1,132 @@
+{
+  "candidate": "r69 for 6 refreshed screens; r65/r68 unchanged captures for other 12",
+  "checks": [
+    {
+      "id": "home-healthy",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-narrow",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-new",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-legacy",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-fault",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-relay",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "users",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "add-user",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "remove-preview",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "port-preview",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "result-ok",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "result-error",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "result-partial",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "result-cancel",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "maintenance",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "language",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-en",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "home-ascii",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": 0,
+      "status": "PASS"
+    }
+  ],
+  "note": "Geometry only; not visual design acceptance."
+}

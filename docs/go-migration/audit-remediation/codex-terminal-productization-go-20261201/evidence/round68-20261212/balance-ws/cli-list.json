@@ -1,0 +1,18 @@
+{
+  "upstream": "ws",
+  "backends": [
+    {
+      "host": "127.0.0.1",
+      "port": 10000,
+      "weight": 50,
+      "file": "/etc/idleleo/conf/nginx/127.0.0.1.wsServers"
+    }
+  ],
+  "changed": false,
+  "probed": false,
+  "warnings": [],
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "menuRoute": "3 -> B -> 1 -> 2 (WebSocket)",
+  "scope": "Real managed TLS/WS read-only list only; no add/remove, no reality-balance primary, no two-backend data plane",
+  "uxGap": "The list still exposes the managed fragment path and raw table rather than a fully human-oriented result summary; path is read-only and not requested as operator input."
+}

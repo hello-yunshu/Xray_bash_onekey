@@ -1,18 +1,20 @@
-# 最新状态指针（2026-12-12，Round67）
+# 最新状态指针（2026-12-12，Round69）
 
-[截至 Round67 中文阶段验收报告](acceptance-report-round65-20261212.md)已汇总真实截图、前后对照、18 屏覆盖、菜单能力、CI/子 Agent 与未关闭项。Round67 未改产品代码：按字符覆盖修正证据渲染字体，重算 Round59/60/61 校验清单，将 add-user 改绑真实“名称输入/自动 UUID”首屏，并把 relay 首页改绑 Round66 真实安装后的画面。13 份清单共 2,347 项 SHA-256 复核全部一致；独立复核只关闭上述三项证据问题，不代替 owner 签收。
+[Round69 详细报告](report-round69-20261212.md)与[截至 Round68 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前入口。独立视觉复核 Round68 为 12 PASS / 5 PARTIAL / 1 FAIL；Round69 修复 relay `[x]`、用户对象选择提示、添加页重复名称标签和维护更新分组，五项 targeted 复核 CLOSED。remove-preview 因图片服务拦截未独立目视，保持 PARTIAL。
 
-[Round66 relay 报告](report-round66-20261212.md)记录真实安装 8/8、编辑到 18444/19444 后取得 `relay-backend-second`、恢复 18443/19443 后重新取得 `relay-backend-ok`。balance 仍只有 12 项核心测试和普通 Reality 前置拒绝，完整 primary/secondary 两后端 E2E 未做。
+波斯语 FAIL 已定位到证据渲染器逐字符绘制、未做 shaping；逻辑文本完整，但**原生 RTL 和证据图视觉质量均未验收**。Round69 的 18 屏中 6 屏为 r69 新拍，12 屏保留 r65/Round68 证据；不是统一最终 SHA 全量重拍，owner 也未接受。
 
-`af9b82d87` 的 stage、real-root、release qualification、preview、catalog 与 Privacy 成功，但 Test Install **failure**：True Fresh Install 因 `packages.microsoft.com` Ubuntu 源返回 403、apt 更新失败而中止，结果 6 passed / 7 failed，release-gate 随之失败。原始摘要见 [Round67 CI 记录](evidence/round67-20261212/ci-af9b82d87.json)，不得把该提交记为全绿。
-
-18 屏最新绑定见 [Round63 矩阵（经 Round67 修正）](design-screen-matrix-round63.json)：18/18 ID 有真实来源，但候选 SHA 不统一，home-new/legacy 仍只是发现/只读夹具，最终统一候选重拍、独立设计终审和 owner 接受继续开放。
+`f8eb96449` / r69 的全仓 test、vet、关键包 race、1,111 条 catalog 校验和 8 个可见 CI 全部成功。真实用户增删及 Reality 80×24 端口成功页完成后，配置均精确恢复。reality-balance 两后端、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 与 OPS 继续开放。
 
 **整体仍 NO_GO / OPEN。**
 
 ---
 
-# 历史状态指针（2026-12-12，Round65/64）
+# 历史状态指针（2026-12-12，Round68/67/66/65/64）
+
+Round68 完成 r65 统一候选 17 屏重拍与同 SHA relay 复用、36 帧六语、EOF/SIGINT、非 TTY 和 TLS/WS balance 只读列表；`ed8c81673` 8 项 CI 成功。
+
+Round67 修正证据字体与 add-user 绑定，13 份清单 2,347 项 SHA-256 一致；Round66 relay 真实安装 8/8、编辑与恢复后均取得预期后端内容。balance 完整 primary/secondary 两后端 E2E 未做。
 
 Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。
 
