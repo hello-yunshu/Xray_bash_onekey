@@ -1,0 +1,49 @@
+  Idleleo · Xray Manager  0.2.0-phase04
+
+  ● Xray: active
+  Nginx: Not applicable
+  Protocol: None + ws · Public entry port: 18128
+  Users: 1 · Certificate: not applicable
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 2
+  Menu › Users
+
+  1  List users
+  2  Add a user…
+  3  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 2
+  Users / Add a user…
+
+  Node: VLESS-ws-in · 18128
+  User name
+  UUID: generated automatically; advanced UUID options are available on the
+  confirmation page
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the user name
+r61en80x24nocolor
+  Add a user…
+
+  Target: r61en80x24nocolor
+  Inbound: VLESS-ws-in · 18128
+  A real-root user change writes system config and restarts a service. Confirm
+  its target and impact before continuing.
+  The Go transaction will add the user and validate the candidate config.
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  A  Advanced: choose UUID
+  Confirm action › 
