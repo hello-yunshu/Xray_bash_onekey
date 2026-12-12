@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "currentRound": 63,
+  "currentRound": 65,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "b15852c27",
-  "candidateBaseCommit": "b3f71a502",
-  "candidateSha256": "c9c96f22defa9d9c6b7c1b73fa07f722af29406c8ce525f6266b544b013bea4c",
+  "candidateBaseCommit": "bbc385cc7",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
   "catalogMessages": 1110,
-  "currentEvidence": "evidence/round63-20261212/evidence-index.json",
-  "currentChecksums": "evidence/round63-20261212/SHA256SUMS",
-  "currentReport": "report-round63-20261212.md",
+  "currentEvidence": "evidence/round65-20261212/evidence-index.json",
+  "currentChecksums": "evidence/round65-20261212/SHA256SUMS",
+  "currentReport": "report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round63.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
   "round59Report": "report-round59-20261212.md",
@@ -66,12 +66,22 @@
     "Sentence-level localization for remaining UsageErrors, unmapped dynamic doctor messages/detail and service/stats/ops reports",
     "Real online Actions translation generation",
     "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
-    "New full real relay/balance, DNS/domain, transport, migration, update, backup/restore and user-flow requalification",
+    "Full real relay/balance, DNS/domain, transport, migration, update and multi-topology backup/restore requalification; Round64 closes one none/ws create-verify-restore success path only, not failure/rollback or Bash/Go comparison",
     "D2-07 scheduled Xray/Nginx component-update handoff",
     "D2-13 trusted forward component update and Bash/Go comparison",
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 65,
+      "evidence": "evidence/round65-20261212/",
+      "note": "Long localized titles wrap at 40 columns; 18/18 add/remove/UUID width tests and full Go gates pass."
+    },
+    {
+      "round": 64,
+      "evidence": "evidence/round64-20261212/",
+      "note": "One real none/ws backup create/verify/dry-run/restore pass; marker removed, config exact, Xray active; failure paths and other topologies open."
+    },
     {
       "round": 63,
       "evidence": "evidence/round63-20261212/",
