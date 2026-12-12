@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "round": 66,
+  "date": "2026-12-12",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "catalogMessages": 1110,
+  "overall": "MENU_BREADTH_PRESENT; SEVERAL_REAL_FLOWS_VERIFIED; FULL_TASK_AND_FINAL_SHA_ACCEPTANCE_OPEN",
+  "evidenceClasses": {
+    "REAL_E2E": "Actual Go binary, PTY/CLI, disposable Docker/service and where applicable client data plane",
+    "REAL_PTY": "Actual menu output, not necessarily a completed mutation",
+    "CORE_TEST": "Go unit/integration test with stubbed external commands; not real service proof",
+    "FIXTURE": "Read-only or synthetic state; not a real topology",
+    "HISTORICAL": "Earlier candidate evidence; not silently transferred to r65"
+  },
+  "tasks": [
+    {"area": "users add/remove/UUID", "menu": "2 -> 1/2/3; A/U/R", "status": "REAL_E2E", "evidence": "round60/61/63/64: six-language add/remove, UUID staging, real commits and config restoration", "gap": "Immediate live-session disconnect and every cancellation/EOF stage"},
+    {"area": "backup create/verify/restore", "menu": "6 -> 3 -> 1/2/3", "status": "REAL_E2E_SINGLE_NONE_WS", "evidence": "round64: create, verify, marker add, dry-run, restore, exact config hash", "gap": "Failure rollback, GeoData, Nginx/TLS/Reality, cross-version and Bash/Go comparison"},
+    {"area": "relay install/edit", "menu": "R on first run; 3 -> B/A -> relay edit", "status": "REAL_E2E_SINGLE_RELAY", "evidence": "round66: 8/8 install checks, edit 18444->19444 and client content, restore 18443->19443", "gap": "Probe verdict persistence on home; other transports/topologies"},
+    {"area": "balance list/add/remove", "menu": "3 -> B/A -> balance actions", "status": "CORE_TEST_AND_PREREQUISITE_GATE", "evidence": "round66: 12/12 TestBalance* and ordinary-Reality refusal", "gap": "No reality-balance primary/secondary PTY or two-backend round-robin/SNI isolation E2E"},
+    {"area": "public port migration", "menu": "1 -> 4", "status": "REAL_E2E_REPRESENTATIVE_TOPOLOGIES", "evidence": "round51/52/53/55/61/62: direct Reality ok/error, none/ws partial, Nginx/TLS single topology", "gap": "Other transports, DNS/domain, public CA, certificate rotation and full locale/size matrix on final SHA"},
+    {"area": "doctor/client/relay probe", "menu": "D or 5 -> diagnostics -> 3", "status": "REAL_PTY_AND_CORE_PROBE_HISTORY", "evidence": "round35/56 and existing typed doctor flow; relay probe entry supports real HTTP origin", "gap": "Final-candidate relay probe result persistence to home and full dynamic-message localization"},
+    {"area": "service/logs/stats/ops", "menu": "5", "status": "REAL_PTY_HISTORICAL", "evidence": "round36-39 service/log/stats/ops pages", "gap": "Final-SHA full task matrix and remaining raw/dynamic output"},
+    {"area": "update/components/GeoData", "menu": "6 -> 1/2", "status": "CORE_AND_HISTORICAL", "evidence": "signed-channel and controlled update evidence in earlier rounds", "gap": "D2-07 scheduled handoff, D2-13 trusted forward update and Bash/Go comparison"},
+    {"area": "migration/repair", "menu": "6 -> 4", "status": "FIXTURE_AND_HISTORICAL", "evidence": "home-legacy/read-only audit and earlier drift/rollback tests", "gap": "Clean real migration ladder, activation, DNS/domain and cross-version requalification"},
+    {"area": "language/help", "menu": "7 or L", "status": "REAL_PTY_SIX_LANG", "evidence": "round59: six-language home/maintenance/language at 80/40; F23 NO_COLOR assertions", "gap": "Online Actions translation, all dynamic messages, native RTL/Windows/mobile"},
+    {"area": "certificates", "menu": "4", "status": "HISTORICAL_REAL_TOPOLOGY", "evidence": "Round26/55/56 certificate/TLS work", "gap": "Final-candidate issuance/renewal/rotation/public-CA matrix and formal OPS re-signoff"}
+  ],
+  "notAcceptableAsCompletionEvidence": [
+    "Menu route exists or unit test passes without real task execution",
+    "CI success replacing visual/interaction acceptance",
+    "Design preview presented as runtime screenshot",
+    "Historical PASS on another candidate/topology transferred to r65",
+    "Subagent review replacing product-owner signoff"
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}
