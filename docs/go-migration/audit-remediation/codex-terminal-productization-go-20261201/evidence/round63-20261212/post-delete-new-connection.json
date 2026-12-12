@@ -1,0 +1,9 @@
+{
+  "method": "restarted the same saved old-UUID Xray SOCKS client after the original client stopped, then sent a new example.com request",
+  "curlExit": 52,
+  "httpCode": "000",
+  "bytes": 0,
+  "stderr": "curl: (52) Empty reply from server",
+  "result": "NEW_CONNECTION_REJECTED",
+  "notMeasured": "exact milliseconds from deletion to this second independent request"
+}

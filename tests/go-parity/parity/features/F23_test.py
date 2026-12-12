@@ -412,7 +412,8 @@ def main(f):
                 f"{lang} menu shows the localized exit label", out.strip()[:220])
         f.check("1) status" not in out,
                 f"{lang} menu uses the task-based menu instead of the legacy status-first layout")
-        f.check("\x1b" not in out, f"{lang} PTY output contains no ANSI escapes")
+        without_clear = out.replace("\x1b[2J", "").replace("\x1b[H", "")
+        f.check("\x1b" not in without_clear, f"{lang} NO_COLOR menu has no colour or unsupported ANSI")
     f.write_json("tty.json", tty)
 
     # Explicit TTY help wraps at the actual 45-column width. Direct CLI help
@@ -428,7 +429,8 @@ def main(f):
                 f"{lang} explicit help wraps within 45 display columns", f"max={max_width}")
         f.check("change set-inbound-port" in normalized,
                 f"{lang} wrapped help keeps the complete change command token")
-        f.check("\x1b" not in out, f"{lang} NO_COLOR PTY help has no ANSI")
+        without_clear = out.replace("\x1b[2J", "").replace("\x1b[H", "")
+        f.check("\x1b" not in without_clear, f"{lang} NO_COLOR PTY help has no colour or unsupported ANSI")
     f.write_json("tty-help.json", tty_help)
 
     # ---- 6) Narrow-screen help ---------------------------------------------

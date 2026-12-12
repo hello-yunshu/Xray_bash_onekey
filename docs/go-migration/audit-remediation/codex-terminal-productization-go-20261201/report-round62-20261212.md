@@ -6,7 +6,7 @@
 
 ## 根因与修复
 
-`detectMenuTerminalCaps` 原先设置 `ScreenControl = Color`。设置 `NO_COLOR` 后虽然没有颜色，却也不再输出 `\x1b[2J\x1b[H`，导致新页面在滚动缓冲区中追加。40×24 故障页的最后 24 行顶部因此仍是旧预览的“连接链接已隐藏 / Confirm”等内容。
+`detectMenuTerminalCaps` 原先设置 `ScreenControl = Color`。设置 `NO_COLOR` 后虽然没有颜色，却也不再输出清屏与光标归位控制序列，导致新页面在滚动缓冲区中追加。40×24 故障页的最后 24 行顶部因此仍是旧预览的“连接链接已隐藏 / Confirm”等内容。
 
 修复后：
 

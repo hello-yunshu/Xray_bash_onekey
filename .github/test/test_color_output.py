@@ -767,7 +767,9 @@ def test_runtime():
 
     no_color, rc = run_child("no-color")
     check(rc == 0, f"NO_COLOR pseudo-TTY child exits 0 (got {rc})")
-    check("\x1b" not in no_color, "NO_COLOR output contains no raw ESC byte")
+    no_color_without_clear = no_color.replace("\x1b[2J", "").replace("\x1b[H", "")
+    check("\x1b" not in no_color_without_clear,
+          "NO_COLOR has no colour or unsupported ANSI (clear/home allowed)")
     check("1. sshd" in no_color, "NO_COLOR output still contains the jail list text")
 
     dumb, rc = run_child("dumb")
@@ -790,6 +792,9 @@ def test_runtime_matrix():
                     and not has_control_bytes(output)
             elif mode == "tty":
                 good = good and "\x1b[" in output
+            elif mode == "no-color":
+                without_clear = output.replace("\x1b[2J", "").replace("\x1b[H", "")
+                good = good and "\x1b" not in without_clear
             else:
                 good = good and "\x1b" not in output
             check(good, f"{name}/{mode}: expected text and {mode} color policy")
