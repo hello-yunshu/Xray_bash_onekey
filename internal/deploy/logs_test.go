@@ -89,15 +89,19 @@ func TestShowLogBoundsSnapshotAndFollowsAppends(t *testing.T) {
 
 func TestShowLogSnapshotCancellationStopsLargeRead(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
-	pr, pw := io.Pipe()
+	blocking := &cancelBlockingReader{started: make(chan struct{}), release: make(chan struct{})}
 	done := make(chan error, 1)
 	go func() {
-		done <- writeLastLogLines(ctx, pr, 20, io.Discard)
+		done <- writeLastLogLines(ctx, contextLogReader{ctx: ctx, r: blocking}, 20, io.Discard)
 	}()
-	if _, err := pw.Write([]byte("first-line\n")); err != nil {
-		t.Fatal(err)
+	select {
+	case <-blocking.started:
+	case <-time.After(time.Second):
+		cancel()
+		t.Fatal("snapshot did not reach its blocking read")
 	}
 	cancel()
+	close(blocking.release)
 	select {
 	case err := <-done:
 		if !errors.Is(err, context.Canceled) {
@@ -106,7 +110,25 @@ func TestShowLogSnapshotCancellationStopsLargeRead(t *testing.T) {
 	case <-time.After(time.Second):
 		t.Fatal("snapshot read did not observe cancellation")
 	}
-	_ = pw.Close()
+}
+
+// cancelBlockingReader returns one valid record and then blocks until its
+// context is already cancelled. The started channel makes the test cancel at a
+// deterministic point instead of racing bufio's read-ahead buffer.
+type cancelBlockingReader struct {
+	started chan struct{}
+	release chan struct{}
+	calls   int
+}
+
+func (r *cancelBlockingReader) Read(p []byte) (int, error) {
+	r.calls++
+	if r.calls == 1 {
+		return copy(p, "first-line\n"), nil
+	}
+	close(r.started)
+	<-r.release
+	return 0, io.EOF
 }
 
 func writeLog(t *testing.T, root, rel, body string) string {

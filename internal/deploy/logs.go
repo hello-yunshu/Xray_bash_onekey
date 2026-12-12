@@ -122,7 +122,14 @@ func (r contextLogReader) Read(p []byte) (int, error) {
 	if err := r.ctx.Err(); err != nil {
 		return 0, err
 	}
-	return r.r.Read(p)
+	n, err := r.r.Read(p)
+	// Cancellation can happen while a pipe or another bounded read is blocked.
+	// Give it precedence over a simultaneous EOF so Stop is not reported as a
+	// completed snapshot merely because the writer closed at the same time.
+	if ctxErr := r.ctx.Err(); ctxErr != nil {
+		return 0, ctxErr
+	}
+	return n, err
 }
 
 func writeLastLogLines(ctx context.Context, r io.Reader, count int, out io.Writer) error {

@@ -421,7 +421,10 @@ func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
 	if err := os.WriteFile(failingXray, []byte("#!/bin/sh\nfor arg in \"$@\"; do\n  if [ \"$arg\" = \"-test\" ]; then\n    echo synthetic xray validation failure >&2\n    exit 1\n  fi\ndone\nexit 0\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	oldInstall := installManagedNginx
+	oldResolve, oldInstall := resolveManagedNginx, installManagedNginx
+	resolveManagedNginx = func(context.Context, nginx.Options) (nginx.Artifact, error) {
+		return nginx.Artifact{Build: "test-build"}, nil
+	}
 	installManagedNginx = func(_ context.Context, spec nginx.InstallSpec) (nginx.InstallReport, error) {
 		if err := os.WriteFile(mainPath, []byte("repaired stream main\n"), 0o644); err != nil {
 			return nginx.InstallReport{}, err
@@ -431,7 +434,9 @@ func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
 		}
 		return nginx.InstallReport{ConfDir: filepath.Join(spec.Root, nginx.ConfDirRel), Verified: true}, nil
 	}
-	t.Cleanup(func() { installManagedNginx = oldInstall })
+	t.Cleanup(func() {
+		resolveManagedNginx, installManagedNginx = oldResolve, oldInstall
+	})
 
 	_, err := Install(context.Background(), InstallSpec{
 		Root: root, SourceBinary: failingXray, Mode: "reality-balance", BalanceRole: "primary",
