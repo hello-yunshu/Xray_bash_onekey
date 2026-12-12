@@ -111,6 +111,10 @@ type menuDailyData struct {
 	Role         menuDataValue[string]
 	TLS          menuDataValue[string]
 	Transport    menuDataValue[string]
+	// BalanceRole is the verified manager metadata role for reality-balance.
+	// Empty for ordinary nodes and legacy installs; the edit menu must not
+	// infer support for transports that this topology does not have.
+	BalanceRole  string
 	XrayService  menuDataValue[string]
 	NginxService menuDataValue[string]
 	PublicPort   menuDataValue[string]
@@ -181,6 +185,7 @@ func readMenuDailyData(ctx context.Context, root, lang string) menuDailyData {
 	}
 	data.TLS = menuKnownOrNotApplicable(metadata.TLS, "tls-mode-not-recorded")
 	data.Transport = menuKnownOrNotApplicable(metadata.Transport, "transport-not-recorded")
+	data.BalanceRole = metadata.BalanceRole
 	data.PendingTxn = readMenuPendingTxn(paths)
 	if state, err := legacybridge.StateOf(root); err != nil {
 		data.BridgeState = menuDataValue[string]{State: menuDataError, ReasonCode: "bridge-journal-unreadable"}

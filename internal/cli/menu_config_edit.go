@@ -113,10 +113,16 @@ func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
 		tls = strings.ToLower(strings.TrimSpace(data.TLS.Value))
 	}
 	fields := make([]menuConfigEditField, 0, 4)
-	fields = append(fields, menuConfigEditField{
-		Key: "transport", LabelKey: "menu.transport", Flag: "--transport",
-		Prompt: "menu.edit.transportPrompt", Current: transport,
-	})
+	// reality-balance supports only the raw Reality inbound. Offering a
+	// transport conversion here would lead to a predictable dry-run rejection
+	// and exposes unsupported topology choices instead of hiding them.
+	balance := data.BalanceRole == "primary" || data.BalanceRole == "secondary"
+	if !balance {
+		fields = append(fields, menuConfigEditField{
+			Key: "transport", LabelKey: "menu.transport", Flag: "--transport",
+			Prompt: "menu.edit.transportPrompt", Current: transport,
+		})
+	}
 	switch {
 	case tls == "tls":
 		fields = append(fields, menuConfigEditField{
@@ -129,13 +135,13 @@ func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
 			Prompt: "menu.edit.serverNamePrompt",
 		})
 	}
-	if strings.Contains(transport, "ws") || transport == "" {
+	if !balance && (strings.Contains(transport, "ws") || transport == "") {
 		fields = append(fields, menuConfigEditField{
 			Key: "ws-path", LabelKey: "menu.edit.field.wsPath", Flag: "--ws-path",
 			Prompt: "menu.edit.pathPrompt",
 		})
 	}
-	if strings.Contains(transport, "xhttp") || transport == "" {
+	if !balance && (strings.Contains(transport, "xhttp") || transport == "") {
 		fields = append(fields, menuConfigEditField{
 			Key: "xhttp-path", LabelKey: "menu.edit.field.xhttpPath", Flag: "--xhttp-path",
 			Prompt: "menu.edit.pathPrompt",

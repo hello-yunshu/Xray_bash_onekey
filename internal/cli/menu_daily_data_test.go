@@ -173,6 +173,28 @@ func menuDailyNodeFixture(t *testing.T, configJSON string) string {
 	return root
 }
 
+func TestReadMenuDailyDataCarriesBalanceRoleForEditApplicability(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":9443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"raw","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	metaPath := filepath.Join(root, "etc/idleleo/v1/metadata.json")
+	var meta store.Metadata
+	raw, err := os.ReadFile(metaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &meta); err != nil {
+		t.Fatal(err)
+	}
+	meta.BalanceRole = "secondary"
+	raw, _ = json.Marshal(meta)
+	if err := os.WriteFile(metaPath, raw, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	data := readMenuDailyData(context.Background(), root, "en")
+	if data.BalanceRole != "secondary" {
+		t.Fatalf("BalanceRole=%q, want secondary", data.BalanceRole)
+	}
+}
+
 func writeMenuDailyFixture(t *testing.T, root, rel string, content []byte, mode os.FileMode) {
 	t.Helper()
 	path := filepath.Join(root, rel)

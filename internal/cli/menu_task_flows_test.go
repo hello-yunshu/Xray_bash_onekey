@@ -78,6 +78,34 @@ func TestMenuConfigEditShowsFieldContextAndCancelBeforeDispatch(t *testing.T) {
 	}
 }
 
+func TestMenuConfigEditHidesUnsupportedBalanceTransports(t *testing.T) {
+	for _, role := range []string{"primary", "secondary"} {
+		data := menuDailyData{
+			TLS:         menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+			Transport:   menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+			BalanceRole: role,
+		}
+		fields := menuConfigEditFields(data)
+		if len(fields) != 1 || fields[0].Key != "domain" || fields[0].Flag != "--server-names" {
+			t.Fatalf("%s balance must offer only Reality SNI editing, got %#v", role, fields)
+		}
+	}
+
+	ordinary := menuDailyData{
+		TLS:       menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		Transport: menuDataValue[string]{State: menuDataKnown, Value: "xhttp"},
+	}
+	keys := map[string]bool{}
+	for _, field := range menuConfigEditFields(ordinary) {
+		keys[field.Key] = true
+	}
+	for _, want := range []string{"transport", "domain", "xhttp-path"} {
+		if !keys[want] {
+			t.Fatalf("ordinary Reality lost supported field %q: %#v", want, keys)
+		}
+	}
+}
+
 // TestMenuConfigEditRejectsInvalidValueLocally keeps the validation in the menu
 // layer: an unusable transport name must retry in place instead of dispatching a
 // command that can only fail.
