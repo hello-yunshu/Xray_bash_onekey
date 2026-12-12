@@ -1,14 +1,14 @@
-# 终端产品化阶段中文验收报告（截至 Round70）
+# 终端产品化阶段中文验收报告（截至 Round72）
 
 日期：2026-12-12。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round70。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round72。
 
 ## 一、总体结论
 
 **NO_GO / OPEN。`RELEASE_AUTHORIZED=NO`。**
 
-已经显著扩展真实 PTY、六语、窄屏、结果反馈、业务事务和 relay 证据，并修复独立审查发现的多项问题；Round69 已关闭 relay/users/add-user/maintenance/result-ok 的针对性视觉差距。但主契约要求的 remove-preview 独立目视、统一最终 SHA 全量重拍、owner 视觉接受、原生 RTL/Windows/手机、全拓扑复验、在线翻译、旧会话即时断开、reality-balance 两后端、D2-07/D2-13 和正式 OPS 仍未全部关闭。`f8eb96449` 的 8 个可见 CI 全部成功，但不能替代这些产品验收；`af9b82d87` 的 Test Install 失败历史继续保留。
+已经显著扩展真实 PTY、六语、窄屏、结果反馈、业务事务和 relay 证据，并修复独立审查发现的多项问题。Round72 已在私有 Docker 双节点完成 reality-balance 正式安装、真实 Reality 客户端轮询、secondary 停机/恢复、SNI/明文隔离和菜单删除/重加，并修复 Nginx same-build include 与事务恢复缺陷。但主契约要求的 7 张画面独立目视、统一最终 SHA 全量重拍、owner 视觉接受、首次 balance 部署向导、原生 RTL/Windows/手机、全拓扑复验、在线翻译、旧会话即时断开、D2-07/D2-13 和正式 OPS 仍未全部关闭。最终产品提交 `ab5620bdb` 的 CI 以实时对账为准；`af9b82d87` 的 Test Install 失败历史继续保留。
 
 因此，本报告是**有证据边界的阶段验收**，不是 Goal 完成声明。未合并 main、未打 tag、未正式发布、未操作生产 VPS。
 
@@ -25,6 +25,8 @@
 9. **统一候选重拍与入口负例**：Round68 使用 r65 重拍 17 屏，home-relay 复用同 SHA Round66 画面；18/18 几何/关键文案检查通过，六语 36 个主屏/维护/语言帧宽度检查通过。闲置 EOF/SIGINT 有界退出，四种非 TTY 无命令调用均 rc2；真实 TLS/WS balance 只读列表通过。详见 [Round68 报告](report-round68-20261212.md)。
 10. **独立视觉驱动的针对性修复**：Round68 独立复核 12 PASS / 5 PARTIAL / 1 FAIL；Round69 为 relay 增加无色 `[x]`、明确用户选择与 S/C/U/R 关系、去除添加页重复标签、压缩维护更新分组。五项 targeted 复核关闭，result-ok 补到真实 80×24；remove-preview 未独立目视。详见 [Round69 报告](report-round69-20261212.md)。
 11. **Round70 证据整形与 balance 缺陷修复**：用 `textbbox` 补偿 RTL 越界裁剪，54 帧重渲染，language 图独立 CLOSED（仅限重建图）；真实 TLS/WS 添加额外 loopback 后端后发现无法删除，已缩小保护到受管 `127.0.0.1`，完成菜单增删和全仓 test/vet/race，原 fragment 哈希不变。`27d94e4cc` 8 项 CI 全绿。详见 [Round70 报告](report-round70-20261212.md)。
+12. **Round71/72 reality-balance 数据面**：Round71 的普通 TCP 计数后端只证明 Nginx stream 轮询/SNI 隔离；Round72 进一步在两个独立 systemd 容器正式安装 primary/secondary，真实 Xray/VLESS/Reality 客户端完成 12/12 轮询、停 secondary 8/8、恢复后 rejoined、菜单重加后 8/8。未知 SNI 被拒、明文 HTTP 为 Nginx 400 且后端计数不增长。菜单删除/重加均有完整确认与结果帧。详见 [Round71](report-round71-20261212.md)、[Round72](report-round72-20261212.md)。
+13. **Round72 Nginx 安装事务修复**：同版本 repair 现在先补缺失 include 占位；节点部署延迟到真实 fragments 写入并 Finalize 后激活；NoService 不调用 systemd；pre-repair main/unit 纳入持久 journal 和失败恢复。新增四条针对性回归，全仓 test/vet/六包 race 通过。
 
 ## 三、真实截图与前后对照
 
@@ -73,7 +75,7 @@ Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/scree
 
 [菜单覆盖清单](menu-coverage-round69.json)逐项区分 REAL_E2E、REAL_PTY、CORE_TEST、FIXTURE 和 HISTORICAL。常用菜单已覆盖用户增删/UUID/分享/二维码、端口与传输、服务与日志、诊断、备份验证恢复、证书、更新、调度、迁移与修复等入口；普通流程无需填写 validator/systemd 路径。但“入口存在”不等于每个任务已在最终候选完成真实端到端复验。
 
-balance 当前有 `internal/deploy` 12 个 `TestBalance*`、普通 Reality 前置拒绝，以及 Round68 真实 TLS/WS 只读菜单/CLI 列表；没有 reality-balance primary/secondary 菜单 list/add/remove PTY、两后端轮询、未知 SNI/非 TLS 隔离和真实客户端完整 E2E。
+balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remove/add PTY、两真实 Xray 后端轮询、故障转移/恢复、未知 SNI/明文隔离和客户端数据面；TLS/WS 额外 loopback 删除缺陷也已在 Round70 修复。尚未关闭的是首次 balance 部署菜单向导与身份参数的普通用户引导，以及公网双主机/DNS/CA 和其他传输拓扑，不能把 CLI 安装成功扩大为完整菜单部署验收。
 
 ## 五、测试、CI、完整性与子 Agent
 
@@ -91,7 +93,7 @@ balance 当前有 `internal/deploy` 12 个 `TestBalance*`、普通 Reality 前�
 2. 完整六语 × 40/80/120 × 不同高度 × 彩色/ASCII/NO_COLOR/RTL 笛卡尔矩阵；目前仅代表组合。
 3. 原生波斯语 bidi/连写、Windows Terminal/ConPTY、真实手机 SSH。
 4. 删除用户前持续增长 + 内核 FIN/RST 精确时序及 WS、Reality/TLS 多传输验证。
-5. balance 完整 primary/secondary 两后端 E2E；relay 其他拓扑及首页探针 verdict 持久化。
+5. balance 首次部署的普通用户菜单向导/身份引导、公网双主机复验；relay 其他拓扑及首页探针 verdict 持久化。
 6. DNS/域名、其他传输、迁移激活、正向组件更新及多拓扑备份/恢复/失败回滚。
 7. Nginx/TLS 公共 CA/域名、证书轮换及双端口最终候选复验。
 8. 剩余动态 doctor/service/stats/ops/UsageError 句子级本地化与在线 Actions 翻译、第二次无变化验证。

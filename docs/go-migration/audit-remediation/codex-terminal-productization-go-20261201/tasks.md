@@ -1,4 +1,10 @@
-# 当前状态（2026-12-12，Round72）
+# 当前状态（2026-12-12，Round73）
+
+Windows OpenSSH/ConPTY→WSL 四组首页采集完成，但原生 Windows amd64 构建被既有 Unix-only 锁和 stat 代码阻断，不能宣称 Windows 原生验收。`48a28068e` 8/8 CI 成功。视觉独立目视为 7 PASS / 9 PARTIAL / 2 NOT_VIEWED，owner 未接受；在线翻译生成受 protected-ref 限制。整体 **NO_GO / OPEN**。
+
+---
+
+## Round72 历史状态
 
 reality-balance 双容器正式安装、真实 Reality 客户端轮询、secondary 故障/恢复、SNI/明文隔离和菜单删除/重加已通过；Nginx same-build 修复缺陷及事务恢复已修复，最终提交 `ab5620bdb`，候选 SHA-256 `c6880d26…d8d4`。视觉独立目视为 7 PASS / 4 PARTIAL / 7 NOT_VIEWED，owner 未接受。首次 balance 部署向导、原生 RTL、Windows/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 仍开放；整体 **NO_GO / OPEN**。
 

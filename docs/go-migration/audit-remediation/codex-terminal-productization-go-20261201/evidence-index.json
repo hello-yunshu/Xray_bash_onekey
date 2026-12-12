@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "currentRound": 72,
+  "currentRound": 73,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "ab5620bdb",
@@ -15,9 +15,9 @@
   "candidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
   "previousCandidateSha256": "bb8552190191b599693d607081273883ee2c457238638998ee414c1ff70b93f0",
   "catalogMessages": 1111,
-  "currentEvidence": "evidence/round72-20261212/evidence-index.json",
-  "currentChecksums": "evidence/round72-20261212/SHA256SUMS",
-  "currentReport": "report-round72-20261212.md",
+  "currentEvidence": "evidence/round73-20261212/",
+  "currentChecksums": "evidence/round73-20261212/SHA256SUMS",
+  "currentReport": "report-round73-20261212.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round69.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
@@ -81,6 +81,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 73,
+      "evidence": "evidence/round73-20261212/",
+      "note": "Windows OpenSSH/ConPTY to WSL four home captures; native windows/amd64 build blocked by existing Flock/Stat_t code; 48a28068e eight CI success; overall NO_GO."
+    },
     {
       "round": 72,
       "evidence": "evidence/round72-20261212/",
@@ -252,10 +257,12 @@
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
   "currentMenuCoverage": "menu-coverage-round72.json",
+  "round73Report": "report-round73-20261212.md",
   "round72Report": "report-round72-20261212.md",
   "round71Report": "report-round71-20261212.md",
   "round70Report": "report-round70-20261212.md",
-  "visualReviewRound72": "visual-review-round72.json: 7 PASS / 4 PARTIAL / 7 NOT_VIEWED among actually viewed 11; no FAIL; owner acceptance open",
+  "visualReviewRound72": "visual-review-round72.json: 7 PASS / 9 PARTIAL / 2 NOT_VIEWED after crop-assisted review; no FAIL; owner acceptance open",
+  "round73Ci": "evidence/round73-20261212/gates/ci-48a28068e.json: eight visible runs success for evidence head 48a28068e",
   "visualReviewRound67": "visual-review-round67.json",
   "visualReviewRound69": "visual-review-round69.json",
   "finalVisualReviewRound69": "visual-review-round69-final.json: 9 PASS / 1 FAIL language / 8 NOT_VIEWED; not ready for owner final visual acceptance",

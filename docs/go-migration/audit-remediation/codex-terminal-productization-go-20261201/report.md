@@ -1,4 +1,10 @@
-# 最新状态指针（2026-12-12，Round72）
+# 最新状态指针（2026-12-12，Round73）
+
+[Round73 报告](report-round73-20261212.md)取得 Windows 11 OpenSSH/ConPTY → WSL 的英/中/波斯语 80×24 与中文 40×24 首页会话；**Windows 原生 amd64 构建因既有 `syscall.Flock`、`syscall.Stat_t` 平台代码失败，原生 Windows 支持仍 OPEN**，WSL 结果不得冒充原生 Windows。`48a28068e` 的 8 个可见 CI 全部 success。18 屏独立目视为 7 PASS / 9 PARTIAL / 2 NOT_VIEWED，owner 未签收；在线翻译生成仍受 protected ref 限制。整体继续 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-12，Round72）
 
 [Round72 报告](report-round72-20261212.md)记录真实双容器 reality-balance primary/secondary 正式安装、真实 Nginx/Xray/Reality 客户端轮询、secondary 停机/恢复、未知 SNI/明文隔离，以及菜单删除/重加后端。12/12、停机 8/8、恢复补测 6/6、菜单重加后 8/8 成功，两端均有实际 accepted TCP 计数。首次 primary 安装暴露的 Nginx same-build include 修复缺陷已修复，延迟激活与 pre-repair main/unit 事务快照经定向回归；`998ddaf85` 的 gofmt 失败由 `ab5620bdb` 修复，最终二进制 SHA-256 仍为 `c6880d26…d8d4`，全仓 test/vet/六包 race 通过。
 
