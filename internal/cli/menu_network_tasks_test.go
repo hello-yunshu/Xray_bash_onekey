@@ -279,6 +279,55 @@ func TestMenuNetworkBalanceAddAndRemove(t *testing.T) {
 	})
 }
 
+func TestMenuNetworkBalanceWarningsAreLocalizedAndUnknownDiagnosticsPreserved(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, warning := range []string{menuBalanceNoProbeWarning, menuBalanceReloadWarning} {
+			got := menuNetworkWarningText(lang, warning)
+			if got == warning {
+				t.Fatalf("%s: known warning was not mapped: %q", lang, warning)
+			}
+			if got == "" || strings.Contains(got, "menu.network.balance.warning") {
+				t.Fatalf("%s: missing catalog translation: %q", lang, got)
+			}
+		}
+	}
+	const unknown = "external nginx diagnostic kept verbatim"
+	if got := menuNetworkWarningText("zh", unknown); got != unknown {
+		t.Fatalf("unknown diagnostic changed: %q", got)
+	}
+}
+
+func TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			in := strings.NewReader("\n")
+			opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+			report := map[string]any{
+				"upstream": "reality", "backends": []any{map[string]any{}}, "changed": true,
+				"warnings": []any{menuBalanceNoProbeWarning, menuBalanceReloadWarning, "external diagnostic"},
+			}
+			menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+				config{lang: lang}, menuChoice{mode: "balance-add"}, 0, report, "")
+			text := stripTerminalControls(out.String())
+			compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+			compactText := compact(text)
+			for _, raw := range []string{menuBalanceNoProbeWarning, menuBalanceReloadWarning} {
+				if strings.Contains(text, raw) {
+					t.Fatalf("%s: raw English warning leaked into result: %q", lang, raw)
+				}
+				localized := menuNetworkWarningText(lang, raw)
+				if !strings.Contains(compactText, compact(localized)) {
+					t.Fatalf("%s: localized warning missing: %q", lang, localized)
+				}
+			}
+			if !strings.Contains(text, "external diagnostic") {
+				t.Fatalf("%s: unknown diagnostic was hidden; output=%q", lang, out.String())
+			}
+		})
+	}
+}
+
 func TestMenuNetworkBlockApplyAndOffMapping(t *testing.T) {
 	t.Run("apply", func(t *testing.T) {
 		h := newMenuNetworkHarness(t, t.TempDir(), "1\n")

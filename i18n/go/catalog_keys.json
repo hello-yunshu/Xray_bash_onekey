@@ -805,6 +805,8 @@
     "menu.network.balance.portInvalid",
     "menu.network.balance.removeConfirm",
     "menu.network.balance.result",
+    "menu.network.balance.warning.noProbe",
+    "menu.network.balance.warning.reloadSkipped",
     "menu.network.balance.weight",
     "menu.network.balance.weightInvalid",
     "menu.network.block.applyConfirm",

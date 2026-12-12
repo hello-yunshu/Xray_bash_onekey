@@ -10278,6 +10278,34 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "6bd7b1c73c4d7de291c8050cffbec26981548af56cd05405f16c0aa3e70def99"
     },
+    "menu.network.balance.warning.noProbe": {
+      "source": "No backend liveness probe was run. Nginx removes a failed backend passively after repeated failures.",
+      "context": "Network balance: result warning that no backend liveness probe was run.",
+      "translations": {
+        "en": "No backend liveness probe was run. Nginx removes a failed backend passively after repeated failures.",
+        "zh": "未执行后端连通性探测。连续失败后，Nginx 会被动移除异常后端。",
+        "fr": "Aucune vérification de disponibilité du backend n’a été effectuée. Après plusieurs échecs, Nginx retire passivement le backend défaillant.",
+        "fa": "هیچ بررسی دسترس‌پذیری بالادست انجام نشد. پس از شکست‌های مکرر، Nginx بالادست ناموفق را به‌صورت غیرفعال حذف می‌کند.",
+        "ru": "Проверка доступности сервера не выполнялась. После нескольких ошибок Nginx пассивно исключает неисправный сервер.",
+        "ko": "백엔드 연결 가능 여부를 검사하지 않았습니다. 반복 실패 시 Nginx가 장애 백엔드를 수동적으로 제거합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5181a8cd7adccaad48c6eecd370be146b760e0be1f432d02028e475cf803f084"
+    },
+    "menu.network.balance.warning.reloadSkipped": {
+      "source": "This root does not manage the Nginx service, so reload was skipped. Reload Nginx manually after reviewing the configuration.",
+      "context": "Network balance: result warning when service management is unavailable and reload was skipped.",
+      "translations": {
+        "en": "This root does not manage the Nginx service, so reload was skipped. Reload Nginx manually after reviewing the configuration.",
+        "zh": "当前 root 不管理 Nginx 服务，因此已跳过重载。请检查配置后手动重载 Nginx。",
+        "fr": "Cette racine ne gère pas le service Nginx ; le rechargement a donc été ignoré. Rechargez Nginx manuellement après avoir vérifié la configuration.",
+        "fa": "این ریشه سرویس Nginx را مدیریت نمی‌کند، بنابراین بارگذاری مجدد انجام نشد. پس از بررسی پیکربندی، Nginx را دستی دوباره بارگذاری کنید.",
+        "ru": "Этот root не управляет службой Nginx, поэтому перезагрузка была пропущена. Проверив конфигурацию, перезагрузите Nginx вручную.",
+        "ko": "이 root는 Nginx 서비스를 관리하지 않아 다시 로드하지 않았습니다. 구성을 검토한 후 Nginx를 수동으로 다시 로드하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f86195a21c1df6b927332f439aadf893a320e403e0e44499096d3ebb9b272b2b"
+    },
     "menu.network.balance.weight": {
       "source": "Backend weight (1-100)",
       "context": "Network balance: optional weight prompt; blank preserves the displayed default 50.",

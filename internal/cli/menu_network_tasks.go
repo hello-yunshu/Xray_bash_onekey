@@ -570,7 +570,11 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	}
 	rows = append(rows, menuNetworkResultRows(cfg, selected.mode, report)...)
 	if warnings := menuNetworkStringSlice(report["warnings"]); len(warnings) > 0 {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", strings.Join(warnings, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
+		localized := make([]string, 0, len(warnings))
+		for _, warning := range warnings {
+			localized = append(localized, menuNetworkWarningText(cfg.lang, warning))
+		}
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", strings.Join(localized, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if warning := menuNetworkString(report, "warning"); warning != "" {
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", warning), Tone: menuToneMuted, Card: true, Wrap: true})
@@ -588,6 +592,24 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
 	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+}
+
+const (
+	menuBalanceNoProbeWarning = "no liveness probe was run; nginx removes a dead backend passively via max_fails=2 fail_timeout=10"
+	menuBalanceReloadWarning  = "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+)
+
+// menuNetworkWarningText translates stable core warnings at the presentation
+// boundary. Unknown diagnostics stay verbatim so no external error is hidden.
+func menuNetworkWarningText(lang, warning string) string {
+	switch strings.TrimSpace(warning) {
+	case menuBalanceNoProbeWarning:
+		return i18n.T(lang, "menu.network.balance.warning.noProbe")
+	case menuBalanceReloadWarning:
+		return i18n.T(lang, "menu.network.balance.warning.reloadSkipped")
+	default:
+		return warning
+	}
 }
 
 func menuNetworkResultRows(cfg config, mode string, report map[string]any) []menuRow {
