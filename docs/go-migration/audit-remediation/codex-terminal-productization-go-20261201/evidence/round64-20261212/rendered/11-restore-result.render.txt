@@ -1,0 +1,40 @@
+  从备份恢复…
+
+  恢复完成。
+  现有事务已恢复 2 个文件。
+  恢复前备份：/etc/idleleo/backup/pre-restore-20261212T050741Z.tar.gz
+  restored=2 preBackup=/etc/idleleo/backup/pre-restore-20261212T050741Z.tar.gz
+
+  0  返回上一级
+  选择操作 ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

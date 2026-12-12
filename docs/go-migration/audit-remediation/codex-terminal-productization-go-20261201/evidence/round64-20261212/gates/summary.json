@@ -1,0 +1,14 @@
+{
+  "archive": "/etc/idleleo/backup/manual-20261212T050724Z.tar.gz",
+  "beforeUsers": [
+    "me@hey.run"
+  ],
+  "afterUsers": [
+    "me@hey.run"
+  ],
+  "beforeConfigSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+  "afterConfigSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+  "markerRemoved": true,
+  "xray": "active",
+  "configRestoredExactly": true
+}
