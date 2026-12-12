@@ -1,16 +1,26 @@
-# 最新状态指针（2026-12-12，Round65）
+# 最新状态指针（2026-12-12，Round67）
 
-[截至 Round65 中文阶段验收报告](acceptance-report-round65-20261212.md)已汇总真实截图、前后对照、18 屏覆盖、菜单能力、CI/子 Agent 与未关闭项。Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。整体仍 **NO_GO / OPEN**。
+[截至 Round67 中文阶段验收报告](acceptance-report-round65-20261212.md)已汇总真实截图、前后对照、18 屏覆盖、菜单能力、CI/子 Agent 与未关闭项。Round67 未改产品代码：按字符覆盖修正证据渲染字体，重算 Round59/60/61 校验清单，将 add-user 改绑真实“名称输入/自动 UUID”首屏，并把 relay 首页改绑 Round66 真实安装后的画面。13 份清单共 2,347 项 SHA-256 复核全部一致；独立复核只关闭上述三项证据问题，不代替 owner 签收。
+
+[Round66 relay 报告](report-round66-20261212.md)记录真实安装 8/8、编辑到 18444/19444 后取得 `relay-backend-second`、恢复 18443/19443 后重新取得 `relay-backend-ok`。balance 仍只有 12 项核心测试和普通 Reality 前置拒绝，完整 primary/secondary 两后端 E2E 未做。
+
+`af9b82d87` 的 stage、real-root、release qualification、preview、catalog 与 Privacy 成功，但 Test Install **failure**：True Fresh Install 因 `packages.microsoft.com` Ubuntu 源返回 403、apt 更新失败而中止，结果 6 passed / 7 failed，release-gate 随之失败。原始摘要见 [Round67 CI 记录](evidence/round67-20261212/ci-af9b82d87.json)，不得把该提交记为全绿。
+
+18 屏最新绑定见 [Round63 矩阵（经 Round67 修正）](design-screen-matrix-round63.json)：18/18 ID 有真实来源，但候选 SHA 不统一，home-new/legacy 仍只是发现/只读夹具，最终统一候选重拍、独立设计终审和 owner 接受继续开放。
+
+**整体仍 NO_GO / OPEN。**
 
 ---
 
-# 历史状态指针（2026-12-12，Round64）
+# 历史状态指针（2026-12-12，Round65/64）
+
+Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。
 
 [Round64 备份恢复](report-round64-20261212.md)在 none/ws 一次性容器真实完成“创建→验证→新增 `r64restore` 标记用户→dry-run→确认恢复”。恢复 `restored=2`，生成独立 pre-restore 归档；标记用户消失，只剩 `me@hey.run`，Xray active，配置 SHA-256 精确恢复 `6badccfd…84fb`。这只关闭该拓扑的一次成功往返，不覆盖失败/回滚、GeoData、Nginx/TLS、Reality、跨版本或 Bash/Go 对照。
 
-`b15852c27` 的七条主 workflow 与 Privacy 全部 success；`35221fde1` 的 8 项可见 CI 也全部 success。18 屏矩阵已更新为 [Round63 绑定](design-screen-matrix-round63.json)，18/18 契约 ID 的文件存在，但候选 SHA 不统一，最终 owner 签收仍开放。
+`b15852c27` 的七条主 workflow 与 Privacy 全部 success；`35221fde1` 的 8 项可见 CI 也全部 success。这些是历史提交结论，不能覆盖 `af9b82d87` 的 Test Install 失败。
 
-**整体仍 NO_GO / OPEN。** 下方 Round63 保留旧会话 PARTIAL 时序与历史状态。
+下方 Round63 保留旧会话 PARTIAL 时序与历史状态。
 
 ---
 

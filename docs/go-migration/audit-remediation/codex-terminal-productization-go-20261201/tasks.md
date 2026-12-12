@@ -1,6 +1,31 @@
-# 当前状态（2026-12-12，Round65）
+# 当前状态（2026-12-12，Round67）
 
-已生成[截至 Round65 中文阶段验收报告](acceptance-report-round65-20261212.md)。长标题 40 列换行已修复，18/18 add/remove/UUID 六语宽度测试与全仓 test/vet/race 通过。Round59–65 的证据、CI、独立复核和未关闭项均已登记；整体仍 **NO_GO / OPEN**，不得将局部场景 PASS 视为 Goal 完成。
+[截至 Round67 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前汇总。Round67 只修正证据渲染与绑定；Round66 的 relay 安装/编辑/恢复为真实单次 E2E，balance 完整两后端仍开放。`af9b82d87` 的 Test Install 因外部 Microsoft 软件源 403、apt 失败而未通过，不能记为 CI 全绿。
+
+| 契约项 | 当前判定 | 真实证据与未覆盖边界 |
+|---|---|---|
+| UX01 首页与层级 | PARTIAL | 行式分组、紧凑状态、40 列与长标题换行有真实 PTY/测试；统一最终候选视觉终审和 owner 接受未完成。 |
+| UX02 页面/返回/结果留存 | PARTIAL | 独立结果态、显式返回、NO_COLOR 清屏与前后对照通过；并非所有任务都完成结构化结果与下一步。 |
+| UX03 安装/旧版/故障/relay | PARTIAL | 真实健康、故障、relay 安装/编辑已有证据；home-new 仅为空根发现，legacy 为只读夹具，证书临期/事务残留等完整场景未闭合，relay 探针 verdict 不回写首页。 |
+| UX04 常用任务可达性 | PARTIAL | 七类导航及用户、端口、备份、证书、服务、更新等入口存在；完整最终 SHA 任务矩阵、迁移激活、正向更新、balance 等仍有缺口。 |
+| UX05 普通用户输入 | PARTIAL | 自动 UUID、真实对象列表、端口预览和托管路径识别已落地；全部高级/维护流程的底层参数清理与失败恢复未逐一项验完。 |
+| UX06 取消/EOF/Ctrl-C | PARTIAL | 多流程默认取消、类型化输入及零写入回归通过；每一输入/确认/事务阶段的真实 PTY 信号与写入快照矩阵未完成。 |
+| UX07 公开端口与数据面 | PARTIAL（代表拓扑 PASS） | direct Reality 成功/失败回滚、none/ws partial、单一 Nginx/TLS 有真实客户端证据；其他传输/DNS/域名/公共 CA/全拓扑及旧会话断开未关闭。 |
+| UX08 更新状态/检查/应用 | PARTIAL | 三个入口已区分且不会未授权自动 apply；受控真实 manifest、可信正向更新和 Bash/Go 对照仍属 D2-13 OPEN。 |
+| UX09 TTY/非交互/信号 | PARTIAL | 真实 TTY 检测、非交互拒绝、EOF/取消与颜色降级有测试/PTY；pipe/redirect/idle SIGINT 全二进制最终矩阵仍需完整归档。 |
+| UX10 结果/错误/敏感数据 | PARTIAL | 端口、用户、备份、服务等结果改善；COMMITTED 不再冒充业务成功，剩余动态报告、失败/待恢复专页和下一步仍需逐项覆盖。 |
+| UX11 六语与 Actions | PARTIAL | catalog 1110、六语主流程与格式/宽度测试通过；剩余动态人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
+| UX12 布局/降级/外部终端 | PARTIAL | 六语 80/40、代表 120/高度、NO_COLOR/ASCII 有证据；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 未实测。证据图字体回退只解决截图缺字，不证明真实终端字体。 |
+| UX13 独立产品验收 | PARTIAL | 多轮独立代码/视觉复核已执行；Round67 三项证据问题关闭，但统一最终 SHA 的 18 屏、独立终审和 owner 最新接受未完成。 |
+| D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新及 Bash/Go 对照没有被本轮关闭。 |
+| 34 OPS / 已批准差异 | 历史状态保留 | 本轮未重签 32 DUAL + OPS-14/27 两项 APPROVED_DIFF，也未降低门禁。 |
+| 整体 Goal | **NO_GO / OPEN** | 未合并 main、未打 tag、未发布、未操作生产 VPS；`RELEASE_AUTHORIZED=NO`。 |
+
+---
+
+## Round65 历史状态（2026-12-12）
+
+长标题 40 列换行已修复，18/18 add/remove/UUID 六语宽度测试与全仓 test/vet/race 通过。Round59–65 的证据、CI、独立复核和未关闭项均已登记。
 
 ---
 

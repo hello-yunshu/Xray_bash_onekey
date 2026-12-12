@@ -1,14 +1,17 @@
 {
   "schemaVersion": 2,
-  "currentRound": 66,
+  "currentRound": 67,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "b15852c27",
+  "headNote": "Historical last fully green b15852c27 retained in this legacy field; current product commit is bbc385cc7 and Round67 evidence baseline is af9b82d87.",
+  "productCommit": "bbc385cc7",
+  "evidenceHeadBeforeRound67Ledger": "af9b82d87",
   "candidateBaseCommit": "bbc385cc7",
   "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
   "catalogMessages": 1110,
-  "currentEvidence": "evidence/round66-20261212/evidence-index.json",
-  "currentChecksums": "evidence/round66-20261212/SHA256SUMS",
+  "currentEvidence": "evidence/round67-20261212/evidence-index.json",
+  "currentChecksums": "evidence/round67-20261212/SHA256SUMS",
   "currentReport": "report-round66-20261212.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round63.json",
@@ -73,6 +76,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 67,
+      "evidence": "evidence/round67-20261212/",
+      "note": "Evidence glyph/add-user/home-relay corrections verified; 2347 checksum entries OK; af9b82d87 Test Install failed on Microsoft apt 403; no product code change."
+    },
     {
       "round": 66,
       "evidence": "evidence/round66-20261212/",
@@ -212,5 +220,8 @@
   "previousCiEvidence": "evidence/round43-20261212/ci-runs.json",
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
-  "round66Report": "report-round66-20261212.md"
+  "round66Report": "report-round66-20261212.md",
+  "currentMenuCoverage": "menu-coverage-round66.json",
+  "visualReviewRound67": "visual-review-round67.json",
+  "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open."
 }

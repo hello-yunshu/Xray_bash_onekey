@@ -1,0 +1,22 @@
+{
+  "round": 67,
+  "date": "2026-12-12",
+  "productCommit": "bbc385cc7",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "evidenceHeadBeforeLedger": "af9b82d87",
+  "report": "../../acceptance-report-round65-20261212.md",
+  "visualReview": "../../visual-review-round67.json",
+  "screenMatrix": "../../design-screen-matrix-round63.json",
+  "menuCoverage": "../../menu-coverage-round66.json",
+  "overall": "EVIDENCE_GLYPH_AND_BINDING_CORRECTIONS_VERIFIED; LATEST_TEST_INSTALL_FAILURE_RETAINED; FINAL_18_SCREEN_OWNER_ACCEPTANCE_OPEN",
+  "checksumVerification": "checksum-verification.json: 2347 listed entries across 13 manifests all OK",
+  "ci": "ci-af9b82d87.json: main Go/preview/privacy jobs success; Test Install and release-gate failure",
+  "productCodeChangedInRound67": false,
+  "limitations": [
+    "No uniform final-SHA recapture or owner signoff",
+    "Font fallback in evidence renderer does not prove native terminal shaping or font coverage",
+    "home-new remains empty-root discovery and home-legacy remains a read-only fixture",
+    "Balance two-backend E2E remains open",
+    "Microsoft apt repository 403 explains where True Fresh Install stopped; it does not prove all later install stages"
+  ]
+}

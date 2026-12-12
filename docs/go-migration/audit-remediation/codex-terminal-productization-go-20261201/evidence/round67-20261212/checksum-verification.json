@@ -1,0 +1,23 @@
+{
+  "round": 67,
+  "date": "2026-12-12",
+  "command": "In each directory: shasum -a 256 -c SHA256SUMS",
+  "result": "ALL_LISTED_FILES_OK",
+  "manifestChecks": [
+    {"directory": "evidence/round59-20261212", "entries": 183},
+    {"directory": "evidence/round59-20261212/user-locales", "entries": 151},
+    {"directory": "evidence/round60-20261212", "entries": 255},
+    {"directory": "evidence/round61-20261212", "entries": 271},
+    {"directory": "evidence/round66-20261212", "entries": 27},
+    {"directory": "evidence/rendered/r59-locales", "entries": 181},
+    {"directory": "evidence/rendered/r59-user-locales", "entries": 151},
+    {"directory": "evidence/rendered/r60-final", "entries": 130},
+    {"directory": "evidence/rendered/r61-final", "entries": 268},
+    {"directory": "evidence/screenshots/r59-locales", "entries": 181},
+    {"directory": "evidence/screenshots/r59-user-locales", "entries": 151},
+    {"directory": "evidence/screenshots/r60-final", "entries": 130},
+    {"directory": "evidence/screenshots/r61-final", "entries": 268}
+  ],
+  "totalEntries": 2347,
+  "note": "Manifest entries were counted as successful shasum OK lines. This verifies file integrity against the stored manifests, not product semantics or visual owner acceptance."
+}
