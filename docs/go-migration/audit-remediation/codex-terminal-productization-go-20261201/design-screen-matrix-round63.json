@@ -13,7 +13,7 @@
     {"id": "home-new", "evidence": "evidence/round57-20261212/screenshots/home-new-zh-80x24.png", "candidate": "r56b", "scope": "Empty root discovery only; not fresh install"},
     {"id": "home-legacy", "evidence": "evidence/round57-20261212/screenshots/home-legacy-zh-80x24.png", "candidate": "r56b", "scope": "Read-only shell_version fixture; not real migration"},
     {"id": "home-fault", "evidence": "evidence/round57-20261212/screenshots/home-fault-zh-80x24.png", "candidate": "r56b", "scope": "Xray actually stopped in disposable clone and restored"},
-    {"id": "home-relay", "evidence": "evidence/round57-20261212/screenshots/home-relay-zh-80x24.png", "candidate": "r56b", "scope": "Read-only role/stream fixture; not forwarding proof"},
+    {"id": "home-relay", "evidence": "evidence/round66-20261212/rendered/edit-second-00-home.png", "candidate": "r65", "scope": "Real installed relay after successful forwarding probe; home verdict remains 'unverified' because external probe was not persisted"},
     {"id": "users", "evidence": "evidence/round60-20261212/screenshots/users-list-zh-80x24.png", "candidate": "r56b", "scope": "Real two-user list during add/remove flow; rendered from retained complete PTY"},
     {"id": "add-user", "evidence": "evidence/round60-20261212/screenshots/advanced-staged-zh-80x24.png", "candidate": "r56b", "scope": "Real staged UUID page; actual add committed and removed"},
     {"id": "remove-preview", "evidence": "evidence/round60-20261212/screenshots/remove-preview-zh-80x24.png", "candidate": "r56b", "scope": "Real non-primary target and risk preview"},

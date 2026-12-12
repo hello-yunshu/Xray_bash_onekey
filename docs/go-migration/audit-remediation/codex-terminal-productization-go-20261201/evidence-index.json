@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "currentRound": 65,
+  "currentRound": 66,
   "date": "2026-12-12",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "b15852c27",
   "candidateBaseCommit": "bbc385cc7",
   "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
   "catalogMessages": 1110,
-  "currentEvidence": "evidence/round65-20261212/evidence-index.json",
-  "currentChecksums": "evidence/round65-20261212/SHA256SUMS",
-  "currentReport": "report-round65-20261212.md",
+  "currentEvidence": "evidence/round66-20261212/evidence-index.json",
+  "currentChecksums": "evidence/round66-20261212/SHA256SUMS",
+  "currentReport": "report-round66-20261212.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round63.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
@@ -60,6 +60,7 @@
     "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
   ],
   "openRequirements": [
+    "Full reality-balance primary/secondary PTY and two-backend round-robin/SNI isolation remains open; Round66 closes single-node relay install/edit/restore only, and relay home does not persist external probe verdicts.",
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
     "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
     "Nginx/TLS external-versus-internal dual-port preview and real topology evidence",
@@ -67,12 +68,16 @@
     "Sentence-level localization for remaining UsageErrors, unmapped dynamic doctor messages/detail and service/stats/ops reports",
     "Real online Actions translation generation",
     "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
-    "Full real relay/balance, DNS/domain, transport, migration, update and multi-topology backup/restore requalification; Round64 closes one none/ws create-verify-restore success path only, not failure/rollback or Bash/Go comparison",
     "D2-07 scheduled Xray/Nginx component-update handoff",
     "D2-13 trusted forward component update and Bash/Go comparison",
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 66,
+      "evidence": "evidence/round66-20261212/",
+      "note": "Real relay install/edit/restore and client forwarding 8/8; balance core tests only; full two-backend E2E open."
+    },
     {
       "round": 65,
       "evidence": "evidence/round65-20261212/",
@@ -205,5 +210,7 @@
     }
   ],
   "previousCiEvidence": "evidence/round43-20261212/ci-runs.json",
-  "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27"
+  "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
+  "round66Evidence": "evidence/round66-20261212/evidence-index.json",
+  "round66Report": "report-round66-20261212.md"
 }
