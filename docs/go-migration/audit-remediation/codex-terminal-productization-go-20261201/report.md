@@ -1,12 +1,28 @@
-# 最新状态指针（2026-12-12，Round44）
+# 最新状态指针（2026-12-12，Round57）
 
-当前入口为 [Round44 result-partial](report-round44-20261212.md)、[Round43 已验证回滚 result-error](report-round43-20261212.md)、[Round42 用户删除](report-round42-20261212.md)、[Round41 端口预检](report-round41-20261212.md)、[Round39 ops](report-round39-20261212.md)及 [Round38 stats](report-round38-20261212.md)。最新产品/菜单提交 `c8caf6d02`，Round44 证据提交 `40ba76e9a`；最终实测候选 `ef1cb9e6…`，catalog **1099**。
+当前入口为 [Round57 18 屏证据矩阵与主屏补拍](report-round57-20261212.md)、[18 屏绑定矩阵](design-screen-matrix-round57.json)、[Round56 TLS 探针兼容修复](report-round56-20261212.md)、[Round55 Nginx/TLS 双端口](report-round55-20261212.md)、[Round54 UUID/删除结果修正](report-round54-20261212.md)、[Round53 result-partial 六语 × 40/80/120](report-round53-20261212.md)、[Round52 result-error 六语 × 40/80/120](report-round52-20261212.md)、[Round51 result-ok 六语 80/40 列](report-round51-20261212.md)及 [Round50 高级 UUID](report-round50-20261212.md)。最新产品提交 `a525eed22`，TLS 最终实测候选 `afce7dd5…da7d`，catalog **1110**。
 
-本阶段新增 stats 结构化计数页与 ops 分页摘要/警告/端口/变更页；真实完成 443→8443 端口迁移和独立 Reality 客户端复验；实际添加并删除 `r40-preview`，删除后只剩主用户，但未验证该用户旧会话断开。端口预检已覆盖新主端口、Nginx 公网端口、新增传输与 direct TLS，并通过独立 P1 复审。真实六语提交前占用页证明零写入；真实 loopback 故障注入触发 `reality-handshake` 失败和旧链接回滚探针成功，取得中英文 80×24 契约 `result-error` 核心证据；独立 `none/ws` 容器取得中英文 80×24 `result-partial`，明确“已提交、未返回客户端探测结论”，不是超时或业务成功。
+Round50 为添加用户增加确认页 `A 高级选项：指定 UUID`，支持 32 位裸 UUID 规范化、暂存提示、再次进入留空恢复自动生成，并保证最终确认后才进入既有 Go 事务；真实添加预期 UUID 用户后通过菜单删除，配置精确恢复。独立只读代码复核无必须修复项，完整 test/vet/race/i18n 门禁通过。
 
-`c8caf6d02` 的 preview、catalog、real-root、release qualification、Test Install、Privacy 均 success；parity stage gate 首次因既有日志取消 1 秒时序测试失败，单独连续 5 次通过后原 SHA 重跑成功；七条受跟踪 PR workflow 的最新尝试均 success，详见 `evidence/round43-20261212/ci-runs.json`。
+Round51 在独立 Reality 副本真实完成 `8443→18445` 和 `8443↔18446` 往返迁移，取得 **24 份 result-ok**：六语 × 80/40 列 × 去程/回程；每份最终屏均有成功标题、端口和新端口客户端成功行。独立 doctor 经 `18445` 返回 HTTP 200、589 bytes、`REAL_CLIENT_PASS`。最终配置恢复 `49cb9b46…6d64d`、Xray active、监听 8443。这只代表 direct Reality/raw 拓扑，不代表 Nginx/TLS 或全部拓扑。
 
-**整体仍 NO_GO / OPEN。** `result-error/partial` 只完成中英文 80×24 核心证据，六语 × 尺寸/ASCII/RTL、独立设计复核与 owner 签收未完成；18 屏未全部最终接受。Nginx/TLS、relay/balance、DNS/域名、其他传输、更新、备份恢复和迁移仍需最终候选全拓扑复验；剩余动态消息、在线 Actions 翻译、Windows/手机、D2-07/D2-13 与正式 OPS 重签继续开放。CI 全绿不能替代这些产品验收。
+Round52 补齐 `result-error` 六语 × 40/80/120 列共 18 张结果屏，18/18 可见语义检查通过；其中 15 张为 `r50d` 新拍，zh/en/fr 40 列沿用 Round49 `c988c838…` 真实帧，已明确标注。每次故障注入后均恢复 `49cb9b46…6d64d`、Xray 8443 和空 OUTPUT 故障规则。
+
+Round53 在 `none/ws` loopback 容器补齐 `result-partial` 六语 × 40/80/120 列共 18 张最终候选结果屏，18/18 可见语义检查通过；最终 Xray active、监听 `127.0.0.1:18128`，未将 COMMITTED 冒充业务成功。
+
+Round54 修正高级 UUID 重入仍显示“自动生成”的矛盾，并把删除结果改为会话影响与列表核实专属指引；独立复核确认两项关闭。Round55 在真实 TLS/WS + Nginx 拓扑完成 `443→8443`，Xray 始终为 `127.0.0.1:10000`，双服务 active，OpenSSL 与真实 WS/TLS 客户端通过；菜单本身如实显示 partial。Round56 修复 TLS 客户端探针使用新版 Xray 已删除 `allowInsecure` 的问题，改为受管证书 SHA-256 固定，真实 TLS inbound 经 `18443` 获得 `REAL_CLIENT_PASS`，原 WS `10000` 回归通过。
+
+Round57 已把 18 个契约 ID 全部绑定到实际存在的真实截图/转录，并用 `r56b` 重拍首页、窄屏、英文、ASCII、new/legacy/fault/relay、维护、语言和取消共 12 个核心画面；ASCII 转录无 ESC/非 ASCII 字节。不同候选与只读夹具均在矩阵中明确标注，因此这不是统一最终 SHA 的 18/18 签收。
+
+`5b099625f`、`b62d4b117` 与 `a525eed22` 的七条 PR workflow 均全部 success；`a525eed22` 原始列表见 `evidence/round56-20261212/ci-runs.json`。
+
+**整体仍 NO_GO / OPEN。** 三类端口结果页尚缺 ASCII/NO_COLOR、其他高度与原生 RTL；Nginx/TLS 仅覆盖单一 TLS/WS 拓扑，relay/balance、DNS/域名、其他传输、更新、备份恢复和迁移仍需最终候选复验。18 屏最终独立设计复核、前后对照与 owner 签收、旧用户会话断开、剩余动态消息、在线 Actions 翻译、Windows/手机、D2-07/D2-13 与正式 OPS 重签继续开放。CI 全绿不能替代这些产品验收。
+
+---
+
+# 历史状态指针（2026-12-12，Round44）
+
+Round44 在独立 `none/ws` 容器取得中英文 80×24 `result-partial`，明确“已提交、未返回客户端探测结论”；Round43 取得真实回滚 `result-error`。Round40 曾完成 443→8443 direct Reality 成功迁移，Round42 实际删除 `r40-preview`。这些结论只适用于各自候选和范围，详见 [Round44 报告](report-round44-20261212.md)及 [Round43 报告](report-round43-20261212.md)。
 
 ---
 

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "round": 57,
+  "date": "2026-12-12",
+  "latestProductCommit": "a525eed22",
+  "coreScreenCandidate": "afce7dd5d1fee7cb98665165d4f858f16f5c71bbce08e9642a4350b370fdda7d",
+  "coreScreenCandidateLabel": "r56b",
+  "overall": "ALL_18_IDS_HAVE_RECENT_REAL_EVIDENCE; FINAL_OWNER_SIGNOFF_AND_FULL_FINAL_SHA_UNIFORMITY_OPEN",
+  "screens": [
+    {"id": "home-healthy", "evidence": "evidence/round57-20261212/screenshots/home-healthy-zh-80x24.png", "candidate": "r56b", "scope": "Real Reality node, active Xray, 80x24 zh"},
+    {"id": "home-narrow", "evidence": "evidence/round57-20261212/screenshots/home-narrow-zh-40x24.png", "candidate": "r56b", "scope": "Real Reality node, 40x24 zh"},
+    {"id": "home-new", "evidence": "evidence/round57-20261212/screenshots/home-new-zh-80x24.png", "candidate": "r56b", "scope": "Empty root discovery only; not a fresh install"},
+    {"id": "home-legacy", "evidence": "evidence/round57-20261212/screenshots/home-legacy-zh-80x24.png", "candidate": "r56b", "scope": "Read-only shell_version fixture; no real legacy migration"},
+    {"id": "home-fault", "evidence": "evidence/round57-20261212/screenshots/home-fault-zh-80x24.png", "candidate": "r56b", "scope": "Xray actually stopped in disposable clone and then restored active"},
+    {"id": "home-relay", "evidence": "evidence/round57-20261212/screenshots/home-relay-zh-80x24.png", "candidate": "r56b", "scope": "Read-only role/stream fixture; no real relay forwarding in this capture"},
+    {"id": "users", "evidence": "evidence/round50-20261212/screenshots/users-list-multi-zh-80x24.png", "candidate": "r50d", "scope": "Real two-user list and selection; r54/r56 only changed result guidance"},
+    {"id": "add-user", "evidence": "evidence/round54-20261212/screenshots/add-user-advanced-staged-zh-80x24.png", "candidate": "r54", "scope": "Advanced staged state; actual commit in r50d Round50 evidence"},
+    {"id": "remove-preview", "evidence": "evidence/round50-20261212/screenshots/remove-preview-final-zh-80x24.png", "candidate": "r50d", "scope": "Real non-primary target and risk preview"},
+    {"id": "port-preview", "evidence": "evidence/round55-20261212/screenshots/443-to-8443-04-preview.png", "candidate": "r54", "scope": "Real Nginx/TLS public 443 to 8443, Xray remains 10000; direct six-language previews also in Round51"},
+    {"id": "result-ok", "evidence": "evidence/round51-20261212/screenshots/port-result-zh-8443-18445-80x24.png", "candidate": "r50d", "scope": "Real direct Reality success; six languages at 80/40, independent new-port client pass"},
+    {"id": "result-error", "evidence": "evidence/round52-20261212/screenshots80/port-rollback-result-fa-80x24.png", "candidate": "r50d except zh/en/fr 40x24 from c988c838", "scope": "Real injected probe failure and verified rollback; six languages at 40/80/120"},
+    {"id": "result-partial", "evidence": "evidence/round53-20261212/screenshots80/port-partial-result-en-18117-18118-80x24.png", "candidate": "r50d", "scope": "Real none/ws committed config without client verdict; six languages at 40/80/120; Nginx/TLS partial in Round55"},
+    {"id": "result-cancel", "evidence": "evidence/round57-20261212/screenshots/result-cancel-zh-80x24.png", "candidate": "r56b", "scope": "Port 18447 preview canceled; config hash unchanged"},
+    {"id": "maintenance", "evidence": "evidence/round57-20261212/screenshots/maintenance-zh-80x24.png", "candidate": "r56b", "scope": "Real maintenance menu; not update/backup/restore E2E"},
+    {"id": "language", "evidence": "evidence/round57-20261212/screenshots/language-switched-en-80x24.png", "candidate": "r56b", "scope": "Language page and explicit --lang temporary session switch; persistence covered by Round47"},
+    {"id": "home-en", "evidence": "evidence/round57-20261212/screenshots/home-en-en-80x24.png", "candidate": "r56b", "scope": "Real English home 80x24"},
+    {"id": "home-ascii", "evidence": "evidence/round57-20261212/screenshots/home-ascii-en-40x24.png", "candidate": "r56b", "scope": "ASCII mode 40x24; byte-level assertion pending in final review"}
+  ],
+  "remaining": [
+    "Uniform final HEAD recapture where required by owner; r50d/r54/r56b differences are explicitly bound, not silently treated as one SHA",
+    "Independent final design review and product-owner visual acceptance",
+    "Six-language final matrix for home/users/add/remove/maintenance/language and ASCII/NO_COLOR/RTL",
+    "Full topology, session disconnect, online translations, Windows/mobile, D2-07/D2-13 and OPS"
+  ]
+}

@@ -1,8 +1,30 @@
-# 当前状态（2026-12-12，Round44）
+# 当前状态（2026-12-12，Round57）
 
-Round38/39 完成 stats 与 ops 结构化结果页；Round40 完成真实用户添加/删除取消、端口预览/取消及 443→8443 成功迁移；Round41 修复新端口占用预检并取得六语提交前错误页；Round42 实际删除 `r40-preview` 并复验保留主用户数据面；Round43 取得真实 `reality-handshake` 失败、旧链接验证恢复的中英文 80×24 `result-error`，修正回滚后仍称“未提交”的文案并补充失败原因；Round44 在独立 `none/ws` 容器取得中英文 80×24 `result-partial`，严格区分配置提交、服务运行和未验证客户端。
+Round57 将 18 个契约 ID 全部绑定到实际存在的真实证据，并用 r56b 重拍首页、窄屏、英文、ASCII、new/legacy/fault/relay、维护、语言和取消；ASCII 字节检查通过。绑定矩阵为 `design-screen-matrix-round57.json`，报告为 `report-round57-20261212.md`。这不是统一最终 SHA 的 18/18 签收：r50d/r54/r56b/c988c838 来源逐项标注，独立终审与 owner 接受仍开放。
 
-当前产品/菜单提交 `c8caf6d02`，候选 `ef1cb9e6…`，catalog 1099。全仓 Go test、vet、相关包 race、56 项 i18n 和用户消息扫描通过；最终 CI 以 Actions 与 Round43 CI 记录为准。**整体 NO_GO / OPEN**：结果页其余语言/尺寸、18 屏 owner 签收、Nginx/TLS/relay/DNS/更新/备份恢复全拓扑、旧用户会话断开证据、在线翻译、Windows/手机、D2-07/D2-13、正式 OPS 未关闭。详见 Round41–44 各报告与 `menu-coverage-round4*.json`。
+`a525eed22` 七项 PR workflow 全部 success。整体仍 **NO_GO / OPEN**：其余五语主屏、ASCII/RTL/其他高度、旧会话断开、relay/balance/DNS/其他传输、更新/备份恢复/迁移、在线翻译、Windows/手机、D2-07/D2-13、正式 OPS 未关闭。
+
+---
+
+## Round56 状态（2026-12-12）
+
+Round54 关闭高级 UUID 重入状态矛盾和删除结果指引问题；Round55 取得真实 Nginx/TLS `443→8443`、Xray 固定 `127.0.0.1:10000` 的双端口证据及真实 WS/TLS 客户端验证；Round56 修复新版 Xray TLS 探针的 `allowInsecure` 兼容问题，改为受管证书 pin，并经真实 `18443` TLS inbound 与 `10000` WS 回归取得 `REAL_CLIENT_PASS`。
+
+当前产品提交 `a525eed22`，最新 TLS 候选 `afce7dd5…da7d`，catalog 1110。`b62d4b117` 七项 PR workflow 全绿；`a525eed22` 待 CI 对账。**整体 NO_GO / OPEN**：18 屏最终 SHA 重拍/独立设计/owner 签收、ASCII/RTL/其他高度、旧会话断开、relay/balance/DNS/其他传输、更新/备份恢复/迁移、在线翻译、Windows/手机、D2-07/D2-13、正式 OPS 未关闭。详见 Round54–56 报告。
+
+---
+
+## Round53 状态（2026-12-12）
+
+Round46 完成端口结果页 40 列紧凑布局；Round47 补首页、语言、维护、取消、legacy/relay；Round48 取得六语 120×24 `result-partial`；Round49 取得六语 80×24 `result-error` 及 en/zh/fr 40×24；Round50 增加添加用户高级指定 UUID、多用户选择与删除证据；Round51 取得 direct Reality `result-ok` 六语 80/40 列共 24 份真实结果及新端口独立客户端通过；Round52 将 `result-error` 扩展到六语 × 40/80/120 列；Round53 将 `result-partial` 扩展到同矩阵，18/18 可见语义检查通过。
+
+当前产品提交 `5b099625f`，候选 `2396cc89…a9c2`，catalog 1107。Round50 的全仓 Go test、vet、CLI race、定向测试和 i18n 校验实际通过；独立只读代码复核无必须修复项。`5b099625f` 的七条 PR workflow 全部 success，见 `evidence/round51-20261212/ci-runs.json`。**整体 NO_GO / OPEN**：三类结果页的 ASCII/其他高度/RTL、Nginx/TLS 双端口及全拓扑、18 屏最终设计/owner 签收、旧用户会话断开、在线翻译、Windows/手机、D2-07/D2-13、正式 OPS 未关闭。详见 [Round50 报告](report-round50-20261212.md)、[Round51 报告](report-round51-20261212.md)、[Round52 报告](report-round52-20261212.md)、[Round53 报告](report-round53-20261212.md)与 `menu-coverage-round50.json`。
+
+---
+
+## Round44 状态（2026-12-12）
+
+Round38/39 完成 stats 与 ops 结构化结果页；Round40 完成真实用户添加/删除取消、端口预览/取消及 443→8443 成功迁移；Round41 修复新端口占用预检并取得六语提交前错误页；Round42 实际删除 `r40-preview` 并复验保留主用户数据面；Round43 取得真实 `reality-handshake` 失败、旧链接验证恢复的中英文 80×24 `result-error`；Round44 在独立 `none/ws` 容器取得中英文 80×24 `result-partial`。当时产品提交 `c8caf6d02`、候选 `ef1cb9e6…`、catalog 1099；历史范围不替代当前候选复验。
 
 ---
 
