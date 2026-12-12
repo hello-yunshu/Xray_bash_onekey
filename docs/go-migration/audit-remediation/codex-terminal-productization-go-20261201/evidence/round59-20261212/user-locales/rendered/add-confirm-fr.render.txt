@@ -1,0 +1,24 @@
+  Ajouter un utilisateur…
+
+  Cible : r59fr
+  Entrée : VLESS-ws-in · 18128
+  Une modification sur la racine réelle écrit la configuration système et
+  redémarre un service. Confirmez la cible et l’impact avant de continuer.
+  La transaction Go ajoutera l’utilisateur et vérifiera la configuration
+  candidate.
+  Annulation par défaut. Choisissez 1 pour continuer.
+
+  1  Continuer
+  0  Annuler
+  A  Avancé : choisir l’UUID
+  Confirmer l’action ›
+
+
+
+
+
+
+
+
+
+

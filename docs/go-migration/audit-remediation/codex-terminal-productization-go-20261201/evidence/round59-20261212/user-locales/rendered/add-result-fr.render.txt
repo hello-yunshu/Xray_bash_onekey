@@ -1,0 +1,24 @@
+  Ajouter un utilisateur…
+
+  Modification validée
+  État de la transaction : COMMITTED
+  Cible : r59fr
+  ✓ Configuration validée.
+  ! La connexion client n'a pas été vérifiée.
+  Ensuite : revenez et vérifiez la modification depuis la tâche cible.
+
+  0  Retour aux utilisateurs   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

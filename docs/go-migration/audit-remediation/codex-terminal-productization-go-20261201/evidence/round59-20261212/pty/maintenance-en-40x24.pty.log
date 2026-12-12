@@ -1,0 +1,32 @@
+[2J[H[1;36m  Idleleo / Xray  0.2.0-phase04[0m
+
+[0m  ● Xray active · Nginx N/A[0m
+[0m  Reality + raw · Public port 8443[0m
+[0m  Users 1 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m6
+[2J[H[1;36m  Maintenance and updates[0m
+
+[33m  Manager update source is not[0m
+[33m  configured. Checking and applying[0m
+[33m  are separate actions.[0m
+
+  [36m1[0m  Updates
+  [36m2[0m  Components & GeoData
+  [36m3[0m  Backup & restore
+  [36m4[0m  Migration & repair
+  [36m5[0m  Uninstall
+
+[2m  0  Back   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0m

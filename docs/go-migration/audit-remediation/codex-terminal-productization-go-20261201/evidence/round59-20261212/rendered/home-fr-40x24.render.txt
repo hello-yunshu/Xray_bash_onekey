@@ -1,0 +1,24 @@
+  Idleleo / Xray  0.2.0-phase04
+
+  ● Xray actif · Nginx S/O
+  Reality + raw · Port public 8443
+  Utilisateurs 1 · Cert. S/O
+
+  1  Nœuds et partage
+  2  Utilisateurs
+  3  Réseau et sécurité
+  4  Certificats
+  5  Exécution et diagnostic
+  6  Maintenance et mises à jour
+  7  Paramètres
+
+  0  Quitter   ·   ?  Aide
+  L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+

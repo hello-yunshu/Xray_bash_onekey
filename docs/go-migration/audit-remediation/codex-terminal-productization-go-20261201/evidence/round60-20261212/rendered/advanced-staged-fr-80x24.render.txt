@@ -1,0 +1,24 @@
+  Utilisateurs / Avancé : choisir l’UUID
+
+  UUID personnalisé en attente : laissez vide pour l’effacer ; 0 revient sans
+  le modifier.
+  Laissez vide pour générer automatiquement, ou saisissez l’UUID à attribuer.
+
+  0  Annuler   ·   ?  Aide   ·   L  Changer de langue
+
+  Nouvel UUID (laisser vide pour en générer un ; 0 annule)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
