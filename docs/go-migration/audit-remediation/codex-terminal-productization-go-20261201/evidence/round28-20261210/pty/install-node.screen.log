@@ -1,0 +1,62 @@
+[2J[H[1;36mIdleleo / Get started[0m
+
+[48;5;58;93m  ○ No managed proxy service is installed                    [0m
+[48;5;238;37m  No managed installation yet. Check the environment first.  [0m
+
+[2m─────────────────────────────────────────────────────────[0m
+[36mI[0m  Install proxy node
+[36mR[0m  Install relay node
+[36mM[0m  Check previous install
+[36mD[0m  Check system
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0mi
+[2J[H[1;36mInstall proxy node / Environment check[0m
+
+[32;1m✓ Managed root is writable[0m
+[32;1m✓ Service manager available[0m
+[32;1m✓ Container root writes are acknowledged[0m
+[32;1m✓ Public port is free[0m
+[2J[H[1;36mNode type[0m
+
+[2m──────────────────────────────[0m
+1  Reality, no domain needed
+2  TLS + xHTTP, needs a domain
+
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  Choose a node type › [0m1
+Public port [443]:
+› 443
+Camouflage server name [www.microsoft.com]:
+› 
+[2J[H[1;36mInstall proxy node / Change preview[0m
+
+[48;5;238;97m  Target: Reality, no domain needed                                           [0m
+[48;5;238;97m  Public port: 443                                                            [0m
+[48;5;238;97m  Camouflage server name: www.microsoft.com                                   [0m
+[48;5;58;93m  A managed Xray service will be installed and started. Clients need the new  [0m
+[48;5;58;93m  connection information.                                                     [0m
+[48;5;238;37m  The existing transaction, service check and rollback contract applies.      [0m
+[2J[H[1;36mInstall proxy node[0m
+
+[48;5;58;93m  Install the proxy node now?  [0m
+
+[48;5;235;37m  0  Default is cancel. Choose 1 to continue.  [0m
+
+[48;5;236;1;97m  Confirm action  [0m
+[48;5;236;1;97m  Confirm action › [0m1
+Resolving the verified Xray runtime…
+Runtime: managed  sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d
+Installing; this can take a minute.
+[2J[H[1;36mProxy node installation[0m
+
+[48;5;238;92m  ✓ Proxy node installed                                                   [0m
+[48;5;238;37m  Mode: reality / raw / Reality                                            [0m
+[48;5;238;37m  Service: active, enabled: enabled                                        [0m
+[48;5;238;37m  Config: /etc/idleleo/conf/xray/config.json                               [0m
+[48;5;238;37m  sha256=31d0b8df9b5750cdba66e154928adfb5e5955a9a1a263b4350058df25343610b  [0m
+[48;5;238;37m  Next: add a user, then hand out the connection information.              [0m
+
+[48;5;235;37m  0  Back  [0m
+
+[48;5;236;1;97m  Choose an action  [0m

@@ -1,0 +1,90 @@
+[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                          [0m
+[48;5;238;32m  Xray: active                               [0m
+[48;5;238;32m  Nginx: active                              [0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 8443  [0m
+[48;5;238;97m  Users: 1  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m1
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mView node details[0m
+[48;5;238;36m 2 [0m  [36mShow connection and sharing details[0m
+[48;5;238;36m 3 [0m  [36mInspect configuration summary[0m
+[48;5;238;36m 4 [0m  [36mChange public entry port[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m4
+[2J[H[48;5;238;97m  Enter the new public port (1–65535). Enter 0 to cancel.  [0m
+
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  › [0m1443
+[2J[H[1;36mChange public entry port[0m
+
+[48;5;238;97m  Current public port: 8443                                                [0m
+[48;5;238;97m  New public port: 1443                                                    [0m
+[48;5;238;97m  Transport: raw                                                           [0m
+[48;5;238;37m  This changes the client-facing entry port; it is separate from the Xray  [0m
+[48;5;238;37m  inbound port.                                                            [0m
+[48;5;238;97m  Review the validated impact before applying this public-port change.     [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.                                 [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mContinue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action › [0m1
+0
+0
+[2J[H[1;36mChange public entry port[0m
+
+[48;5;238;37m  Public port: 8443 → 1443                                  [0m
+[48;5;238;33m  Configuration committed; client connection not verified.  [0m
+[48;5;238;32m  ✓ Configuration committed.                                [0m
+[48;5;238;33m  ! Client connection was not verified.                     [0m
+[48;5;238;37m  Update the client connection information.                 [0m
+
+[48;5;238;37m  0  Return to node management   ·   ?  Help   ·   L  Change language  [0m
+
+0  Back
+[48;5;238;1;97m  Choose an action › [0m[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mView node details[0m
+[48;5;238;36m 2 [0m  [36mShow connection and sharing details[0m
+[48;5;238;36m 3 [0m  [36mInspect configuration summary[0m
+[48;5;238;36m 4 [0m  [36mChange public entry port[0m
+
+[48;5;238;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m[2J[H[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed                          [0m
+[48;5;238;32m  Xray: active                               [0m
+[48;5;238;32m  Nginx: active                              [0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 1443  [0m
+[48;5;238;97m  Users: 1  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNodes and sharing[0m
+[48;5;238;36m 2 [0m  [36mUsers[0m
+[48;5;238;36m 3 [0m  [36mNetwork and security[0m
+[48;5;238;36m 4 [0m  [36mCertificates[0m
+[48;5;238;36m 5 [0m  [36mRuntime and diagnostics[0m
+[48;5;238;36m 6 [0m  [36mMaintenance and updates[0m
+[48;5;238;36m 7 [0m  [36mSettings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action › [0m

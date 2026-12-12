@@ -1,0 +1,37 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.043s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.704s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.775s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.333s
+--- FAIL: TestMenuNetworkOtherTasksDoNotUseBalanceErrorMapping (0.00s)
+    menu_network_tasks_test.go:459: non-balance task diagnostic was unexpectedly rewritten: "  网络与安全结果\n\n  操作失败，退出码 1。\n  详细信息：refusing to remove the last reality backend: the upstream would\n  have no server\n"
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	3.627s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.077s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.232s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.226s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	13.964s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.087s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.213s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.063s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.300s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.036s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.310s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.130s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.031s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.506s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.362s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.214s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.012s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.020s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.018s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.101s
+FAIL

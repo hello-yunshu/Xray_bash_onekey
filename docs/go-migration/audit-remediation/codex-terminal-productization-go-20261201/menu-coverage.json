@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "currentRound": 30,
+  "date": "2026-12-11",
+  "productHead": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+  "candidateSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+  "currentCoverage": "menu-coverage-round30.json",
+  "currentScreenMatrix": "design-screen-matrix-round30.json",
+  "currentReport": "report-round30-20261211.md",
+  "currentEvidenceIndex": "evidence/round30-20261211/evidence-index.json",
+  "overall": "ROUND30_STAGE_DELIVERED_GOAL_NO_GO_OPEN",
+  "note": "This stable entry point intentionally points to the current round. The old d036074 17 PASS matrix is historical and must not be used as current candidate evidence.",
+  "history": [
+    {"round":28,"coverage":"menu-coverage-round28.json","matrix":"design-screen-matrix-round28.json"},
+    {"round":16,"candidateSha256":"d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7","note":"Historical full route list previously stored at this path; preserved in Git history."}
+  ]
+}

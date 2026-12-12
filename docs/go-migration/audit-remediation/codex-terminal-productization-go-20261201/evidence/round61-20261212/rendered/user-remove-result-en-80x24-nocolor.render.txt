@@ -1,0 +1,24 @@
+  Target: r61en80x24nocolor
+  Inbound: VLESS-ws-in · 18128
+  Other users and shared short IDs stay unchanged. Existing sessions may be
+  interrupted; applying removal writes config and restarts Xray, and new
+  connections for this user fail.
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action › 1
+
+  Remove a user…
+
+  Committed; verification incomplete
+  Transaction state: COMMITTED
+  Target: r61en80x24nocolor
+  ✓ Configuration committed.
+  ! Old-session disconnect timing was not verified; new connections for this
+  user should be rejected.
+  Next: return to the user list and confirm the entry is gone; verify any
+  active-client impact separately.
+
+  0  Return to Users   ·   ?  Help   ·   L  Change language
+  Choose an action ›

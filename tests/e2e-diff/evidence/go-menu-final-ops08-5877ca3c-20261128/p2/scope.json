@@ -1,0 +1,13 @@
+{
+  "edits": [],
+  "installs": [],
+  "only": "OPS-08",
+  "ops": [
+    "OPS-08"
+  ],
+  "runId": "go-menu-final-ops08-5877ca3c-20261128",
+  "sides": [
+    "bash",
+    "go"
+  ]
+}

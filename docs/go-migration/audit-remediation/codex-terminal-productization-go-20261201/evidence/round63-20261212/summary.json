@@ -1,0 +1,476 @@
+{
+  "deleteAtEpoch": 1797050209.77954,
+  "curlExit": "18",
+  "curlResult": "200 5013504 48.632228",
+  "curlStderr": "curl: (18) transfer closed with 14986496 bytes remaining to read\n",
+  "observedEndEpoch": 1797050250.8038797,
+  "secondsDeleteToObservedExit": 41.02433967590332,
+  "newConnectionFailedHarnessAttempt": {
+    "exit": 2,
+    "stdout": "",
+    "stderr": "curl: (2) no URL specified\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+    "note": "Invalid harness invocation; not a connectivity result. Valid post-delete result is in post-delete-new-connection.json (curl 52, HTTP 000, 0 bytes)."
+  },
+  "finalUsers": [
+    "me@hey.run"
+  ],
+  "xray": "active",
+  "samples": [
+    {
+      "t": 1797050212.8345575,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050213.2477045,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050213.6648724,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050214.082563,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050214.503165,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050214.9242501,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050215.3460464,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050215.760853,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050216.1872053,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050216.6104214,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050217.0402815,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050217.4556909,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050217.878817,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050218.295706,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050218.719684,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050219.1414447,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050219.564792,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050219.990804,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050220.4081895,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050220.8319597,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050221.2568426,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050221.676779,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050222.0896711,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050222.532482,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050222.9457,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050223.3671453,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050223.7832975,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050224.1998281,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050224.611841,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050225.0279562,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050225.440801,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050225.8655043,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050226.2946615,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050226.7453945,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050227.1759984,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050227.6008344,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050228.0216293,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050228.4362812,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050228.8538892,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050229.2736537,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050229.6936548,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050230.1244175,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050230.5440452,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050230.9735663,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050231.3986256,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050231.8348665,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050232.2555137,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050232.6834147,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050233.1085327,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050233.538407,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050233.9684758,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050234.402083,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050234.8731449,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050235.3042595,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050235.7269077,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050236.1579268,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050236.5865154,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050237.011775,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050237.4412398,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050237.8558888,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050238.2717543,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050238.6912951,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050239.100796,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050239.5329309,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050239.9507136,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050240.3783035,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050240.8040977,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050241.2205284,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050241.6420276,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050242.0642073,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050242.4898133,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050242.9056447,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050243.3187077,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050243.739971,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050244.1558623,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050244.578724,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050244.995904,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050245.4182398,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050245.8214173,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050246.2250502,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050246.6330817,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050247.054842,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050247.4686744,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050247.8818092,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050248.295141,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050248.7077987,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050249.1199036,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050249.5398703,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050249.9700382,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050250.3825192,
+      "exit": null,
+      "rchar": 210772
+    },
+    {
+      "t": 1797050250.803877,
+      "exit": "18",
+      "rchar": null
+    }
+  ],
+  "interpretation": "natural exit before max-time with timing supports disconnect; no exit until max-time supports only stalled reads"
+}

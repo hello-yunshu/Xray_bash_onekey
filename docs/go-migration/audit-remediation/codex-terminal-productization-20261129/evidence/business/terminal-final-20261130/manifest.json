@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "kind": "terminal-pty-evidence",
+  "taskMarker": "XRAY-GO-TERMINAL-FINAL-20261130",
+  "round": "docker-real-screens-20261130",
+  "candidate": {
+    "sha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c",
+    "version": "idleleo 0.2.0-phase04 (Go)",
+    "platform": "linux/arm64",
+    "buildCommand": "docker run --rm -v \"$PWD\":/src -w /src -v /tmp/idleleo-candidate/fix1:/out golang:1.27.4-bookworm sh -c 'CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo'",
+    "toolchain": "golang:1.27.4-bookworm; go1.27.4 linux/arm64",
+    "containerVerifiedSha256": "b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c"
+  },
+  "container": {
+    "image": "idleleo-phase02-test:24.04",
+    "imageId": "sha256:04437febd1d239bf2825054a09eba1ef4ffd86580cfb4fa3f3f9e1669e4f0458",
+    "base": "ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852",
+    "systemd": "running",
+    "xray": "Xray 26.11.9 (676eaf6)",
+    "xraySha256": "c2d1e66a130556d32089adcf38202fcb6f9027e41fb456cc2cda9a5fabdc093a",
+    "nginx": "nginx/1.24.0 (Ubuntu), real systemd unit used for the relay home",
+    "updateAsset": {
+      "version": "0.2.1-phase04",
+      "sha256": "473bd39538b59bc4d36f40f86921d1228c81530871a48402a9cdd7d40fcc9668",
+      "note": "second build from the same fixed source; served from a local signed Ed25519 manifest origin"
+    }
+  },
+  "rounds": [
+    {
+      "name": "round1",
+      "log": "logs/run.log",
+      "summary": "logs/summary.json",
+      "pass": 37,
+      "fail": 0,
+      "scope": "installed six-language home 40/80, real failed-service home, public-port success/failure/cancel with real Reality client on new port, old port dead, rollback, user add/remove with real data plane, language persistence"
+    },
+    {
+      "name": "round2",
+      "log": "logs/round2-run.log",
+      "summary": "logs/round2-summary.json",
+      "pass": 60,
+      "fail": 0,
+      "scope": "not-installed/legacy/relay homes zh+en, maintenance submenus and real results (update status/check/apply/cancel, GeoData status, backup create/restore preview, repair/bridge, uninstall cancel/real), certificates, runtime diagnostics, users add/share/UUID-cancel/remove with real data plane, port apply+failure with rollback"
+    },
+    {
+      "name": "round3",
+      "log": "logs/round3-run.log",
+      "summary": "logs/round3-summary.json",
+      "pass": 8,
+      "fail": 0,
+      "scope": "real failed-service home zh+en, language selector en/zh, ASCII home 40x24 (no ANSI, no non-ASCII)"
+    },
+    {
+      "name": "round4",
+      "log": "logs/round4-run.log",
+      "summary": "logs/round4-summary.json",
+      "pass": 7,
+      "fail": 0,
+      "scope": "relay home zh+en with a real active nginx service and relay ownership metadata; the relay branch reports the public port as unknown by design"
+    },
+    {
+      "name": "relay5-backend",
+      "log": "relay-round5/logs/backend-run.log",
+      "summary": "relay-round5/backend-summary.json",
+      "pass": 6,
+      "fail": 0,
+      "scope": "real Reality backend container on 8443 used as the relay upstream"
+    },
+    {
+      "name": "relay5-success",
+      "log": "relay-round5/logs/success-run.log",
+      "summary": "relay-round5/success-summary.json",
+      "pass": 12,
+      "fail": 0,
+      "scope": "product relay with managed nginx on 9443; real Reality client succeeds through relay -> backend -> example.com"
+    },
+    {
+      "name": "relay5-upstream-down",
+      "log": "relay-round5/logs/failure-upstream-run.log",
+      "summary": "relay-round5/upstream-down-summary.json",
+      "pass": 5,
+      "fail": 0,
+      "scope": "backend listener stopped while container/DNS stay up: data plane fails, shallow doctor stays healthy, deep client probe fails"
+    },
+    {
+      "name": "relay5-container-down",
+      "log": "relay-round5/logs/failure-run.log",
+      "summary": "relay-round5/fail-summary.json",
+      "pass": 5,
+      "fail": 0,
+      "scope": "backend container removed: nginx -t/doctor and real client report the broken forwarding"
+    },
+    {
+      "name": "legacy6",
+      "log": "legacy-round6/logs/migration-run.log",
+      "summary": "legacy-round6/summary.json",
+      "pass": 23,
+      "fail": 0,
+      "scope": "real install.sh M1 Reality install; bridge audit/prepare/validate/activate; xray service and real Reality client after migration"
+    }
+  ],
+  "terminal": {
+    "term": "xterm-256color",
+    "sizes": [
+      "40x24",
+      "80x24"
+    ],
+    "asciiSession": "TERM=dumb, IDLELEO_ASCII=1, NO_COLOR=1"
+  },
+  "sessions": [
+    {
+      "name": "home-en-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-en-40x24.pty.log",
+      "ptySha256": "ca4c995e0d445b87bec0b91e6011333e9da9709ad56b71b187947ad8f713c92b",
+      "screenFile": "pty/home-en-40x24.screen.log"
+    },
+    {
+      "name": "home-en-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-en-80x24.pty.log",
+      "ptySha256": "0cdaea7f8617a3ddc777d8ca57a67e88bc78dc8c00dcc93fd37cb980b3baddda",
+      "screenFile": "pty/home-en-80x24.screen.log"
+    },
+    {
+      "name": "home-fa-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-fa-40x24.pty.log",
+      "ptySha256": "4af21ef353a016c71c72ffabf58081b55c616a5d409a9868cffb2c1c1ee2b36a",
+      "screenFile": "pty/home-fa-40x24.screen.log"
+    },
+    {
+      "name": "home-fa-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-fa-80x24.pty.log",
+      "ptySha256": "5190283246a0fa8773466d469b5d4254e8609bef8dd565f82499a2210e86c3f3",
+      "screenFile": "pty/home-fa-80x24.screen.log"
+    },
+    {
+      "name": "home-fault-en-80x24",
+      "screen": "home-fault",
+      "pty": "pty/home-fault-en-80x24.pty.log",
+      "ptySha256": "c5d4b277e4acf138275c444133304fcea2da28b04c8a3bdb8662ec37263bdd52",
+      "screenFile": "pty/home-fault-en-80x24.screen.log"
+    },
+    {
+      "name": "home-fr-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-fr-40x24.pty.log",
+      "ptySha256": "ee037d4aa59fbfd52f3f0a674228f2a05df6aacd9aa858d0d5adfbe3de2706f6",
+      "screenFile": "pty/home-fr-40x24.screen.log"
+    },
+    {
+      "name": "home-fr-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-fr-80x24.pty.log",
+      "ptySha256": "cff37c5aeff3f5c288233465e8f76d913b66d4dd3c8956dd5b6eb7f9e0630cab",
+      "screenFile": "pty/home-fr-80x24.screen.log"
+    },
+    {
+      "name": "home-ko-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-ko-40x24.pty.log",
+      "ptySha256": "d128ddd37292af34acb2b4b2ec331ab85acdf4763f8e0f84bc3f0cde3934aadd",
+      "screenFile": "pty/home-ko-40x24.screen.log"
+    },
+    {
+      "name": "home-ko-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-ko-80x24.pty.log",
+      "ptySha256": "eddca342762087077f25616b25cd81619c1ec8dab9ac3a20f489d8634081fd4d",
+      "screenFile": "pty/home-ko-80x24.screen.log"
+    },
+    {
+      "name": "home-ru-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-ru-40x24.pty.log",
+      "ptySha256": "42f9e80a9e5c791059919746383fab45e943d2ecc5e5ae850182181eff1c020b",
+      "screenFile": "pty/home-ru-40x24.screen.log"
+    },
+    {
+      "name": "home-ru-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-ru-80x24.pty.log",
+      "ptySha256": "49759ff255ef6c7d68e68cef1a02d63feb25af84c9fd103c2fd3c46dc402bdfd",
+      "screenFile": "pty/home-ru-80x24.screen.log"
+    },
+    {
+      "name": "home-zh-40x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-zh-40x24.pty.log",
+      "ptySha256": "966a65ed56a840dcab310f3900306b6cd4c010afd74cf31266c673ef9a01563a",
+      "screenFile": "pty/home-zh-40x24.screen.log"
+    },
+    {
+      "name": "home-zh-80x24",
+      "screen": "home-healthy/home-narrow",
+      "pty": "pty/home-zh-80x24.pty.log",
+      "ptySha256": "3b213ebab6833c04d0cc2f5238a982ebb62545557613ce8465e0e38e41b8695d",
+      "screenFile": "pty/home-zh-80x24.screen.log"
+    },
+    {
+      "name": "language-persist-restart-ko-80x24",
+      "screen": "language",
+      "pty": "pty/language-persist-restart-ko-80x24.pty.log",
+      "ptySha256": "77681d26d63a9779dd93c6ed5fc0750e33004bfc44627841b8cbb7535677f220",
+      "screenFile": "pty/language-persist-restart-ko-80x24.screen.log"
+    },
+    {
+      "name": "language-persist-select-ko-80x24",
+      "screen": "language",
+      "pty": "pty/language-persist-select-ko-80x24.pty.log",
+      "ptySha256": "e3572502a55e463d1bf3c6fca7a4cb4b879b9c632f838a379e55e0e16a7f095d",
+      "screenFile": "pty/language-persist-select-ko-80x24.screen.log"
+    },
+    {
+      "name": "port-apply-rollback-en-80x24",
+      "screen": "port-preview/result-ok/result-error",
+      "pty": "pty/port-apply-rollback-en-80x24.pty.log",
+      "ptySha256": "bd31ae82741eb01612bd4f68758ae19fc97380c953c317616b16993bc0d8348e",
+      "screenFile": "pty/port-apply-rollback-en-80x24.screen.log"
+    },
+    {
+      "name": "port-apply-success-en-80x24",
+      "screen": "port-preview/result-ok/result-error",
+      "pty": "pty/port-apply-success-en-80x24.pty.log",
+      "ptySha256": "9c8d42936913c32320e37e07f336d4a6c6e926d14106d035413814a0a257e4b3",
+      "screenFile": "pty/port-apply-success-en-80x24.screen.log"
+    },
+    {
+      "name": "port-cancel-en-80x24",
+      "screen": "port-preview/result-ok/result-error",
+      "pty": "pty/port-cancel-en-80x24.pty.log",
+      "ptySha256": "7e577dada9885380cb96537ed24d9742f852dbeee20f81f50eafa3fc1fe3753a",
+      "screenFile": "pty/port-cancel-en-80x24.screen.log"
+    },
+    {
+      "name": "users-remove-bob-en-80x24",
+      "screen": "remove-preview",
+      "pty": "pty/users-remove-bob-en-80x24.pty.log",
+      "ptySha256": "474d07a4c2065d5eea1bc84836eb59136f0bc4568cb79631c2258cff9494f2da",
+      "screenFile": "pty/users-remove-bob-en-80x24.screen.log"
+    },
+    {
+      "name": "users-share-bob-en-80x24",
+      "screen": "users",
+      "pty": "pty/users-share-bob-en-80x24.pty.log",
+      "ptySha256": "0f032ba97310725675a96f44d2c73a3a8cc55bb54f67e957035a7bea40dad897",
+      "screenFile": "pty/users-share-bob-en-80x24.screen.log"
+    },
+    {
+      "name": "cert-cleanup-cancel-en-80x24",
+      "screen": "maintenance (certificate)",
+      "pty": "pty-round2/cert-cleanup-cancel-en-80x24.pty.log",
+      "ptySha256": "58627660d7ca6dba1f3f0df980ce6012e80accd366e196c025be413a2e900b6d",
+      "screenFile": "pty-round2/cert-cleanup-cancel-en-80x24.screen.log"
+    },
+    {
+      "name": "cert-schedule-zh-80x24",
+      "screen": "maintenance (certificate)",
+      "pty": "pty-round2/cert-schedule-zh-80x24.pty.log",
+      "ptySha256": "3eea80f9fe578cd3cedc4cf14732ffd4aedb4e88141fb424c08ffce15c2944b0",
+      "screenFile": "pty-round2/cert-schedule-zh-80x24.screen.log"
+    },
+    {
+      "name": "cert-status-en-80x24",
+      "screen": "maintenance (certificate)",
+      "pty": "pty-round2/cert-status-en-80x24.pty.log",
+      "ptySha256": "6052bbe6e9d32b912f3413ff960e93dd3443ed22857862c675e934da7e759e64",
+      "screenFile": "pty-round2/cert-status-en-80x24.screen.log"
+    },
+    {
+      "name": "diag-doctor-en-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-doctor-en-80x24.pty.log",
+      "ptySha256": "7f796cdf599c5a593dd5e29ffa6a63d2fc631a4b34cf3ada564b921b806218f1",
+      "screenFile": "pty-round2/diag-doctor-en-80x24.screen.log"
+    },
+    {
+      "name": "diag-logs-error-en-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-logs-error-en-80x24.pty.log",
+      "ptySha256": "2260fc2a06dccf8a030c96b99614f6de8ffd29eaac61567b2c72705e0a0982b6",
+      "screenFile": "pty-round2/diag-logs-error-en-80x24.screen.log"
+    },
+    {
+      "name": "diag-rill-zh-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-rill-zh-80x24.pty.log",
+      "ptySha256": "012d56b02ecbf71a12cbd6a09188e5e6c91e91c9ce08e3cbd7189d07e27c65d0",
+      "screenFile": "pty-round2/diag-rill-zh-80x24.screen.log"
+    },
+    {
+      "name": "diag-services-en-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-services-en-80x24.pty.log",
+      "ptySha256": "dc0b5cb4ffa25f7fdc69f6feb2b42a9cd3d38158013c95997635154b18ec8626",
+      "screenFile": "pty-round2/diag-services-en-80x24.screen.log"
+    },
+    {
+      "name": "diag-stats-zh-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-stats-zh-80x24.pty.log",
+      "ptySha256": "59a4c843829c1c0b135a018d897d976d56706ed1aa6c9a62d03494f8f4742378",
+      "screenFile": "pty-round2/diag-stats-zh-80x24.screen.log"
+    },
+    {
+      "name": "diag-status-en-80x24",
+      "screen": "maintenance (runtime diagnostics)",
+      "pty": "pty-round2/diag-status-en-80x24.pty.log",
+      "ptySha256": "a84a16c47e273a0b46aca0bc9018df17d09251e46b67eef42083b2cd05404fe8",
+      "screenFile": "pty-round2/diag-status-en-80x24.screen.log"
+    },
+    {
+      "name": "home-after-uninstall-en-80x24",
+      "screen": "home-new",
+      "pty": "pty-round2/home-after-uninstall-en-80x24.pty.log",
+      "ptySha256": "c738d3259f37beefd60a3e512f1dbfb133a2c04281cd5add8a216833ceee77cb",
+      "screenFile": "pty-round2/home-after-uninstall-en-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-en-80x24",
+      "screen": "home-legacy",
+      "pty": "pty-round2/home-legacy-en-80x24.pty.log",
+      "ptySha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5",
+      "screenFile": "pty-round2/home-legacy-en-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-zh-80x24",
+      "screen": "home-legacy",
+      "pty": "pty-round2/home-legacy-zh-80x24.pty.log",
+      "ptySha256": "576ea3f1dcfde1fa72c1571466f11a282feb9bb3eb982928eb9a21053edd56d1",
+      "screenFile": "pty-round2/home-legacy-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-new-en-80x24",
+      "screen": "home-new",
+      "pty": "pty-round2/home-new-en-80x24.pty.log",
+      "ptySha256": "e3324514cf05ed4e1f92d4f95771a513c5e9da369c695da5d41b529b2f4bd6bf",
+      "screenFile": "pty-round2/home-new-en-80x24.screen.log"
+    },
+    {
+      "name": "home-new-zh-80x24",
+      "screen": "home-new",
+      "pty": "pty-round2/home-new-zh-80x24.pty.log",
+      "ptySha256": "d8e8ccc717add41af776d3b25951668f14d484c74cbbc746f9e3c0b84fac8c00",
+      "screenFile": "pty-round2/home-new-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "pty": "pty-round2/home-relay-en-80x24.pty.log",
+      "ptySha256": "a75962dd36b351abec3066e5cd24972943d1c99dd20078928936eb0b192ae844",
+      "screenFile": "pty-round2/home-relay-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-zh-80x24",
+      "screen": "home-relay",
+      "pty": "pty-round2/home-relay-zh-80x24.pty.log",
+      "ptySha256": "4dfea9114b2c290e2330445c6ad8d9a8ce9b4f39594e49b80deb922d53320fbb",
+      "screenFile": "pty-round2/home-relay-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-backup-create-confirm-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-backup-create-confirm-zh-80x24.pty.log",
+      "ptySha256": "6892852908ad35138334bd8bf7a482ba122d8407c16a88921f1e01d4bda8da49",
+      "screenFile": "pty-round2/maint-backup-create-confirm-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-backup-restore-cancel-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-backup-restore-cancel-en-80x24.pty.log",
+      "ptySha256": "639ae5aa539fdccc06f5784541b0de0486b63469dcd6cf739b4fafe4f94fd39b",
+      "screenFile": "pty-round2/maint-backup-restore-cancel-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-backups-menu-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-backups-menu-en-80x24.pty.log",
+      "ptySha256": "eb9027a18ada4e8e52b7c1eadce12bf59fc90395775f97d40b1583f7d4b5fd99",
+      "screenFile": "pty-round2/maint-backups-menu-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-bridge-audit-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-bridge-audit-zh-80x24.pty.log",
+      "ptySha256": "79629ba04862f9050c2ef34aebbbb07d5cdad45f303827278193614ea6f2a25d",
+      "screenFile": "pty-round2/maint-bridge-audit-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-bridge-status-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-bridge-status-en-80x24.pty.log",
+      "ptySha256": "0eb4fdbdf74fa2a88f6c3c60a13221051df981a6b1e2f9b3573354683b75d7e4",
+      "screenFile": "pty-round2/maint-bridge-status-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-components-menu-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-components-menu-zh-80x24.pty.log",
+      "ptySha256": "21d349d03babe4a821c9adf9638c87b5ca747f442ff3c4daa205b2801f08d63b",
+      "screenFile": "pty-round2/maint-components-menu-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-geodata-status-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-geodata-status-en-80x24.pty.log",
+      "ptySha256": "c2c9d1e3609e3fd9487aa403374085768adb539631917ed83d335b0dcdfb877c",
+      "screenFile": "pty-round2/maint-geodata-status-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-migration-menu-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-migration-menu-zh-80x24.pty.log",
+      "ptySha256": "a05813888613d810ae8f6d46e205c64155cad3028259db855cfd0c6b3614ce28",
+      "screenFile": "pty-round2/maint-migration-menu-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-repair-dryrun-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-repair-dryrun-en-80x24.pty.log",
+      "ptySha256": "d797eb474d3293e49683a917d1f986871f53cb0e2a1a7eb25e731caa3a781552",
+      "screenFile": "pty-round2/maint-repair-dryrun-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-uninstall-cancel-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-uninstall-cancel-zh-80x24.pty.log",
+      "ptySha256": "4bc53920d7c1f7e579795be4671027e465076ce188e46db63219afbb437beede",
+      "screenFile": "pty-round2/maint-uninstall-cancel-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-uninstall-confirm-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-uninstall-confirm-en-80x24.pty.log",
+      "ptySha256": "6f9a2f4593ed6460b8f369678f06c2d508b457fb5bcfb9b9cbcad598f3fe7ca2",
+      "screenFile": "pty-round2/maint-uninstall-confirm-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-apply-cancel-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-apply-cancel-zh-80x24.pty.log",
+      "ptySha256": "6a8e67665c5cb398c21d4c0ac78ff7874c3b3e8f3b28702d187a06a554fcd4a5",
+      "screenFile": "pty-round2/maint-update-apply-cancel-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-apply-confirm-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-apply-confirm-en-80x24.pty.log",
+      "ptySha256": "3e3bf79eb85dbe2924aaeb10d35704b84e1cb4a194fc3ef3c779e3c106c86390",
+      "screenFile": "pty-round2/maint-update-apply-confirm-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-check-available-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-check-available-en-80x24.pty.log",
+      "ptySha256": "979a671357e7a7b3b2abfd0c8bb0d31345a83b935844a041290110e4ab6095c6",
+      "screenFile": "pty-round2/maint-update-check-available-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-check-unconfigured-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-check-unconfigured-en-80x24.pty.log",
+      "ptySha256": "b9f4f01cb85f231533c6cace3cb8704cb03ff26207ffcbbd305f68c0730bdacf",
+      "screenFile": "pty-round2/maint-update-check-unconfigured-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-check-up-to-date-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-check-up-to-date-en-80x24.pty.log",
+      "ptySha256": "c26e069e3d15ab99c0d9eded8d0ef3e89566a6617af9e0611c811ee2b9ec72e3",
+      "screenFile": "pty-round2/maint-update-check-up-to-date-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-status-configured-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-status-configured-en-80x24.pty.log",
+      "ptySha256": "2e78bf7a5bd96428ef5ee1d568b44cf6052aa4edfdd2a25542cd90e963d18dfe",
+      "screenFile": "pty-round2/maint-update-status-configured-en-80x24.screen.log"
+    },
+    {
+      "name": "maint-update-status-unconfigured-zh-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-update-status-unconfigured-zh-80x24.pty.log",
+      "ptySha256": "fa3055550816d67556942f94e390beb1c5cb46a7bfad1f9708530713830c884a",
+      "screenFile": "pty-round2/maint-update-status-unconfigured-zh-80x24.screen.log"
+    },
+    {
+      "name": "maint-updates-menu-en-80x24",
+      "screen": "maintenance",
+      "pty": "pty-round2/maint-updates-menu-en-80x24.pty.log",
+      "ptySha256": "2c7c6bef4f862ec1f6c7c299ffd77a9db9d1872ed211fcb23ced60b476ecb4c1",
+      "screenFile": "pty-round2/maint-updates-menu-en-80x24.screen.log"
+    },
+    {
+      "name": "port2-apply-en-80x24",
+      "screen": "port-preview/result-ok/result-error",
+      "pty": "pty-round2/port2-apply-en-80x24.pty.log",
+      "ptySha256": "9c8d42936913c32320e37e07f336d4a6c6e926d14106d035413814a0a257e4b3",
+      "screenFile": "pty-round2/port2-apply-en-80x24.screen.log"
+    },
+    {
+      "name": "port2-fail-en-80x24",
+      "screen": "port-preview/result-ok/result-error",
+      "pty": "pty-round2/port2-fail-en-80x24.pty.log",
+      "ptySha256": "bd31ae82741eb01612bd4f68758ae19fc97380c953c317616b16993bc0d8348e",
+      "screenFile": "pty-round2/port2-fail-en-80x24.screen.log"
+    },
+    {
+      "name": "users-add-carol-zh-80x24",
+      "screen": "add-user",
+      "pty": "pty-round2/users-add-carol-zh-80x24.pty.log",
+      "ptySha256": "479beaa06b98555ecc384365848c10007fbd361b287e356fb1d3f375488eac39",
+      "screenFile": "pty-round2/users-add-carol-zh-80x24.screen.log"
+    },
+    {
+      "name": "users-remove-carol-en-80x24",
+      "screen": "remove-preview",
+      "pty": "pty-round2/users-remove-carol-en-80x24.pty.log",
+      "ptySha256": "b0ea96d206cba735632b9aba5ca107d78b413c658fe5869772695c30476fb860",
+      "screenFile": "pty-round2/users-remove-carol-en-80x24.screen.log"
+    },
+    {
+      "name": "users-share-carol-en-80x24",
+      "screen": "users",
+      "pty": "pty-round2/users-share-carol-en-80x24.pty.log",
+      "ptySha256": "af3e1c94ab743d5c32a30be6521a583a3e9801c43aaf0b927e077f349f407d17",
+      "screenFile": "pty-round2/users-share-carol-en-80x24.screen.log"
+    },
+    {
+      "name": "users-uuid-cancel-zh-80x24",
+      "screen": "users",
+      "pty": "pty-round2/users-uuid-cancel-zh-80x24.pty.log",
+      "ptySha256": "13cdf4c4e4e5dffb995839c0bf79451a753a00984f7ba8d84ca496c31b4c0c09",
+      "screenFile": "pty-round2/users-uuid-cancel-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-ascii-en-40x24",
+      "screen": "home-ascii",
+      "pty": "pty-round3/home-ascii-en-40x24.pty.log",
+      "ptySha256": "b08bb3eea40ea964dfd39b0561414e7aed4c20f7dc86c4c2e8bb63c8cd8a2df4",
+      "screenFile": "pty-round3/home-ascii-en-40x24.screen.log"
+    },
+    {
+      "name": "home-fault-en-80x24",
+      "screen": "home-fault",
+      "pty": "pty-round3/home-fault-en-80x24.pty.log",
+      "ptySha256": "c5d4b277e4acf138275c444133304fcea2da28b04c8a3bdb8662ec37263bdd52",
+      "screenFile": "pty-round3/home-fault-en-80x24.screen.log"
+    },
+    {
+      "name": "home-fault-zh-80x24",
+      "screen": "home-fault",
+      "pty": "pty-round3/home-fault-zh-80x24.pty.log",
+      "ptySha256": "ec0e0765872f9201d9cbc57cbc37f7134dae64311025e4c2e710e7231b7fbc4d",
+      "screenFile": "pty-round3/home-fault-zh-80x24.screen.log"
+    },
+    {
+      "name": "language-en-80x24",
+      "screen": "language",
+      "pty": "pty-round3/language-en-80x24.pty.log",
+      "ptySha256": "fb18e18be9f87de6456771134d0ce9d7d31d02d8bf2226b2f60f58c8219c5d74",
+      "screenFile": "pty-round3/language-en-80x24.screen.log"
+    },
+    {
+      "name": "language-zh-80x24",
+      "screen": "language",
+      "pty": "pty-round3/language-zh-80x24.pty.log",
+      "ptySha256": "3c98e6b640714078053e0a3185d1b305a08ec27de70c87b9930b7f9737d80147",
+      "screenFile": "pty-round3/language-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "pty": "pty-round4/home-relay-en-80x24.pty.log",
+      "ptySha256": "15c3013dcd1d58eb8a1222a36420dc2d6ccb8b3c2bd1b6ac9aaae02a1250c3ea",
+      "screenFile": "pty-round4/home-relay-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-zh-80x24",
+      "screen": "home-relay",
+      "pty": "pty-round4/home-relay-zh-80x24.pty.log",
+      "ptySha256": "9b8cc22e71fbce2cde37e11ceaad2c945dec131340b01d679e2c4457730f04b0",
+      "screenFile": "pty-round4/home-relay-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-zh-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-zh-80x24.pty.log",
+      "ptySha256": "1849774b97d398951ac0607f8e709fd57c1b182a94bda6bddd8c4740a6ad2a67",
+      "screenFile": "relay-round5/pty/home-relay-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-upstream-down-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-upstream-down-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-upstream-down-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-down-en-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-down-en-80x24.pty.log",
+      "ptySha256": "3fce4c99dc6d9723be1425b210af687843ec020a03ef8c238b086c758e3e9e6a",
+      "screenFile": "relay-round5/pty/home-relay-down-en-80x24.screen.log"
+    },
+    {
+      "name": "home-relay-down-zh-80x24",
+      "screen": "home-relay",
+      "pty": "relay-round5/pty/home-relay-down-zh-80x24.pty.log",
+      "ptySha256": "1849774b97d398951ac0607f8e709fd57c1b182a94bda6bddd8c4740a6ad2a67",
+      "screenFile": "relay-round5/pty/home-relay-down-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-real-en-80x24",
+      "screen": "home-legacy",
+      "pty": "legacy-round6/pty/home-legacy-real-en-80x24.pty.log",
+      "ptySha256": "f52b9f57552285fb9d9192ec7efbf6d5ada80136d702b7699d1f24f4c2fd88a5",
+      "screenFile": "legacy-round6/pty/home-legacy-real-en-80x24.screen.log"
+    },
+    {
+      "name": "home-legacy-real-zh-80x24",
+      "screen": "home-legacy",
+      "pty": "legacy-round6/pty/home-legacy-real-zh-80x24.pty.log",
+      "ptySha256": "576ea3f1dcfde1fa72c1571466f11a282feb9bb3eb982928eb9a21053edd56d1",
+      "screenFile": "legacy-round6/pty/home-legacy-real-zh-80x24.screen.log"
+    },
+    {
+      "name": "home-after-migration-en-80x24",
+      "screen": "home-healthy",
+      "pty": "legacy-round6/pty/home-after-migration-en-80x24.pty.log",
+      "ptySha256": "a648e6dd5e564e244dd253592f1b45ee2232d6bbd56704b10ef7a963f9e4c3ab",
+      "screenFile": "legacy-round6/pty/home-after-migration-en-80x24.screen.log"
+    }
+  ],
+  "sessionsCount": 76,
+  "logs": {
+    "logs/run.log": "2b933eca442190f197d550156767067c025f96c9f0dc03bc336a8b1c3ca855c1",
+    "logs/summary.json": "c5b7ded6c50fabe61353a7f9da7f022dc07522c514abd414617faaeed045039c",
+    "logs/round2-run.log": "86270f9677c903b85ce39a8f0a2d14b0a00bc783f2662af3909705b3aacca3ed",
+    "logs/round2-summary.json": "02f72ac74f14a70d62acad8adac63ca396c20490472a44a529aea4bbf3f0c3be",
+    "logs/round3-run.log": "d33432fb9a83347445fcbdde80b1a1034f56f9750462e4daf7b40608e4f4fd35",
+    "logs/round3-summary.json": "8799a19d84e1e2d9f1841bf5b4fe36aa86a3207e0ccd932be492866700b8fa84",
+    "logs/round4-run.log": "cc3ff77877de27d372f82f262ea64d0ac6a2f1867f627a356cb60f0a7155941b",
+    "logs/round4-summary.json": "2b620cad20d7c53da748a829849976be798a2c411294e05470d15df02993bb48",
+    "logs/round2-install.json": "eba6adb58d89a618c64659bac1f6b7a604059324a30f5233b4a3e18954df76c8",
+    "logs/round3-install.json": "6c4b319b0157f0b27ec47f29b34972380a5eb822aecbcdb0e4cf262661c6ba0a",
+    "logs/round4-install.json": "2d24f4d645725da3ac3a974d1f65d6a6f99fa389967a49eb517e91f9b55e541e",
+    "logs/update-configure.json": "31954d9bd2c0f0f36ff2fd7a32995a1ed25d95238444370e70e84ba3d2815ff2",
+    "relay-round5/logs/backend-run.log": "f96acec1ad8f692d0a400d9440a1b3f061b771da50e99740e6f7fef18fb5f65a",
+    "relay-round5/logs/success-run.log": "49befc5e0f4f2ea5529d8f846d58cdf17af4cf1617cd6dfe4cb40d138659a0f7",
+    "relay-round5/logs/failure-upstream-run.log": "f8a5b116c55d4a3168944d644825dda28695efa65f33269b7d6b5e3fd85e336a",
+    "relay-round5/logs/failure-run.log": "09fc0254fb42ccd8a8171a131bd6c15d0b93404442eb6cfce9231dc4a050134d",
+    "legacy-round6/logs/bash-install-run.log": "2dfb19e5cba6df41f29579c99f885eb262d36ea4a65fc572eb5d7d30c32c7be8",
+    "legacy-round6/logs/migration-run.log": "59bfe72353ff35a1598e464f75c05676defb0b8107e80f19da3541ccb96acc09"
+  },
+  "drivers": {
+    "ptyCapture": "final-e2e/pty_capture.py sha256=8b4c2320341784d0b33c2edae70b5eb7885e964f6e953e7597c9a1063a445a3c",
+    "writeClient": "final-e2e/write_client.py sha256=89cd674223a594a4f51c7914daeb6bc13783ef2683f9d669c509b872b2d55753",
+    "round1Inside": "final-e2e/run_inside.sh sha256=59b543d0d10ccb6e85c518601386c8368cdf7fb99945ca341bd5cff262ea43ac",
+    "round2Inside": "final-e2e/run_round2_inside.sh sha256=3c0f99bb7f223270e8400e5b4be40df1d6001de9449937f16e19bf3cb201bb2a",
+    "round3Inside": "final-e2e/run_round3_inside.sh sha256=3b10f36736c2ef27ed5df8965d5e67c020dc78337aa7d3c31e83a33c16010469",
+    "round4Inside": "final-e2e/run_round4_inside.sh sha256=b7864324cbdc8865442930b310f6d61cc0a9c23e614f5e8e9d0303ce52805cda",
+    "relay5Launcher": "final-e2e/run_relay5.sh sha256=ef2d137160d06272a8707ca155798548fb25532e945bbc26abd9365467d342ce",
+    "relay5Backend": "final-e2e/run_relay5_backend.sh sha256=8e23ea85019117daa2884facdcf9df4225daffed2b9a79f1b70cfb0a3c4df4eb",
+    "relay5Success": "final-e2e/run_relay5_success.sh sha256=f147f97c3711f5272f0e878a9c108a384300d0e9bbd13cde13532f6c9fe282a5",
+    "relay5Failure": "final-e2e/run_relay5_failure.sh sha256=addde0a94c20166a64258800b883813c4674416417fdfbd45c7fe20b8ddee645",
+    "relay5Upstream": "final-e2e/run_relay5_failure_upstream.sh sha256=c2f3757cd8e694fd2c0d3209dcf4ad762dea2d5cba5c4c96cae1b2f70d164329",
+    "legacy6Launcher": "final-e2e/run_legacy6.sh sha256=1a673c991526ef4851a82c4971e0af5b8bd186c486e3cbf56fd16cb8510defef",
+    "legacy6Inside": "final-e2e/run_legacy6_inside.sh sha256=26ab83b8ee917548c98a48e165895da0802098d626470e55bd7080f3289452d1",
+    "phase04Runner": "final-e2e/run_phase04_exact.sh sha256=fedb68d850b0429c5832350cb16dca3ecca664dd769a02b9acffcf8c0b22b52e"
+  },
+  "redaction": "vless:// URIs and UUIDs are replaced before writing; transcripts contain no repository absolute paths, private keys or share links.",
+  "knownLimits": [
+    "Relay forwarding IS exercised on b23410e0: real Reality client relay:9443 -> backend:8443, plus upstream-listener-down and container-down failures. Shallow doctor/home cannot detect a dead upstream (shows Nginx active); only --deep --client-probe reports it.",
+    "Legacy IS a live Bash installation on b23410e0 (real install.sh M1 Reality), then migrated with the Go bridge; it is no longer a file fixture. Only one Reality profile and one version were exercised.",
+    "Only linux/arm64 was executed; amd64, RTL shaping, Windows Terminal, mobile SSH, standalone VM and public ACME remain NOT EVALUATED with retest steps in menu-coverage.json.",
+    "PNG/screen files are complete PTY transcripts (ANSI), not physical screenshots.",
+    "Round 1/2/3 and relay5/legacy6 were separate disposable containers; the candidate SHA was printed inside every container before the run.",
+    "The relay backend share JSON held a real UUID/URI and was deleted before commit; only redacted transcripts and counts are stored."
+  ]
+}

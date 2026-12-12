@@ -1,0 +1,15 @@
+{
+  "kind": "partial",
+  "mode": "ascii",
+  "size": [
+    80,
+    24
+  ],
+  "old": "18128",
+  "new": "18131",
+  "required": [
+    "menu.port.result.partialTitle",
+    "menu.result.verify.client"
+  ],
+  "status": "PASS"
+}

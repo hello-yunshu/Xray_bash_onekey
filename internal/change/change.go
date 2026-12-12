@@ -33,7 +33,7 @@ type Request struct {
 	Target    string
 	Mutate    func([]byte) ([]byte, error)
 	Validator runtime.XrayValidator
-	Service   runtime.CommandService
+	Service   runtime.ServiceApplier
 	Journal   Journal
 	LockPath  string
 	Fault     string
@@ -46,7 +46,14 @@ type Request struct {
 }
 
 // UsageError is a malformed request (exit 2).
-type UsageError struct{ Msg string }
+type UsageError struct {
+	Msg string
+	// Localized marks messages already passed through i18n.T at the call
+	// site. The CLI boundary must print them verbatim instead of treating the
+	// text as an untranslated core diagnostic. Zero value preserves the
+	// existing English/core-message behaviour.
+	Localized bool
+}
 
 func (e *UsageError) Error() string { return e.Msg }
 
@@ -70,10 +77,10 @@ func Apply(ctx context.Context, req Request) (Entry, error) {
 	if !allowedFaults[req.Fault] {
 		return Entry{}, &UsageError{Msg: "unknown fault injector"}
 	}
-	if req.Target == "" || req.Mutate == nil || req.Validator.Path == "" {
-		return Entry{}, &UsageError{Msg: "target, mutator and validator are required"}
+	if req.Target == "" || req.Mutate == nil || req.Validator.Path == "" || req.Service == nil {
+		return Entry{}, &UsageError{Msg: "target, mutator, validator, and service applier are required"}
 	}
-	entry := Entry{ID: req.ID, State: StatePrepared, Target: req.Target, ServicePath: req.Service.Path, StartedAt: now()}
+	entry := Entry{ID: req.ID, State: StatePrepared, Target: req.Target, ServicePath: req.Service.Description(), StartedAt: now()}
 	if entry.ID == "" {
 		entry.ID = fmt.Sprintf("%d-%d", time.Now().UnixNano(), os.Getpid())
 	}

@@ -1,0 +1,75 @@
+# Round30 子 Agent 记录（2026-12-11）
+
+| Agent | 实际范围 | 结果与边界 |
+|---|---|---|
+| 只读设计差距审查 | 对照 SCREEN_SPEC、当前菜单代码和 Round29 relay/partial 证据 | 确认强制背景、relay 下一步、partial 重复和首页重量为具体问题；未修改文件、未运行写操作。 |
+| 独立 Round30 视觉 QA | 只读审查当前 diff、真实 PNG、36 份用户/风险 render 与原始 PTY | 确认去背景/留白方向；发现 40 列法/俄用户页标题滚失 P1、partial 建议被过度删除 P2。未自行修复或宣布通过。 |
+| 主 Agent | 共享 menu.go/catalog 集成、真实构建、PTY/Docker/Xray/Nginx/HTTP/TLS 验证、提交与证据 | 采纳并修复 P1/P2；最终 36/36 语义、18/18 标题、relay 8/8；负责 NO_GO 结论。本轮没有多个 Agent 并发写共享文件，也没有 Agent 自行批准差异或发布。 |
+
+此前 Round28 的 A–E 分工与提交边界另见 [agent-handoffs-round28.md](agent-handoffs-round28.md)。以下为更早历史记录。
+
+---
+
+# 历史子 Agent 工作记录
+
+子 Agent 只提供被指派范围的审计/复审，未修改共享源文件、验收契约或正式账本；没有 Agent 自行批准整体差异、推送或宣称任务完成。主 Agent 负责集成、最终测试、证据与 NO_GO 结论。
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `independent_qa_s0` | 较早阶段独立视觉/交互审查 | NO_GO；当时指出首页重复标题、结果页层级和语言/页面证据不足。该旧候选结论用于追踪，不冒充当前候选复审。 |
+| `ui_route_audit` | 菜单路由只读盘点 | 定位首次安装 I/R 只是说明页、组件更新菜单入口缺失、测速/流量观察不足、旧版迁移执行缺失、常用传输/域名编辑入口缺失、证书续期仅 dry-run 等残项；仍未整体关闭。 |
+| `i18n_audit` | Go 人类可见消息与 Actions 翻译链审计 | 报告 411 GAP 不能直接等同 411 条漏译，也不能批量豁免；指出 Guard/防火墙/证书/doctor/备份等高优先级候选路径和 scanner 误报/机器消息需要分型。本轮 scanner 仍 411 GAP，未关闭。 |
+| `independent_qa_final` | 最新 SHA `01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a` 的只读视觉/交互复审 | NO_GO。确认备份确认默认取消、结构化备份结果和端口错误结果页局部通过；确认 `ROLLED_BACK` 真实结果。指出首页/用户层级差距、18 屏逐屏覆盖缺口、RTL/物理终端与产品负责人签收缺失。QA 曾误看相邻旧目录/改前图，已更正路径并撤回将旧备份裸输出判为当前缺陷的意见。 |
+
+## 主 Agent 集成轨迹
+
+- 对已修复的 redactor、systemd 健康门禁、首页标题和事务结果状态做针对性复核；不以历史测试输出替代最新候选测试。
+- 当前候选的真实 Docker closeout 与六语多尺寸 PTY 矩阵均绑定相同构建 SHA；首次菜单备份改造候选绕过默认取消确认，立即作废并修复；最终候选才作为有效验收证据。
+- 独立 QA 只给建议，整体 NO_GO 是主 Agent 根据唯一 GOAL/SCREEN_SPEC/screens.json 的逐项未满足项做出的判定。
+
+## 第七轮追加审计工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `bash_restore_audit` | 冻结 Bash 恢复函数与活动服务冲突 | 只读确认覆盖恢复在活动 Xray 上会因 `Text file busy` 失败，且对已经覆盖的早期文件没有完整事务回滚；未修改冻结 Bash、未把停服务试验作为修复。 |
+| `bash_update_audit` | 冻结 Bash 更新版本比较及安全复测边界 | 只读确认在线清单低于安装版本时 `xray_update` 在停止/下载前拒绝降级；正向 apply 必须等真实较新版本或可验证的受控签名通道，不应伪造版本。 |
+| `ownership_path_audit`（复审） | D2-07 Go ownership handoff 最小实现方案 | 确认无安全的已支持 handoff；明确需要共享更新锁、独立可恢复 journal、受限秘密归档、cron 写者核对和 `native` 原子切换前置条件。`auto_update.sh` / `ssl_update.sh` 仍无已验收 Go 等价任务，故本轮不应只删配置或放松 Guard。只提供审计与方案，没有写代码。 |
+
+主 Agent 独立修正 Bash 菜单 PTY 捕获器的提示同步和真实启动顺序，最终在 `.223` 隔离 Docker 复验拒绝降级及真实 Reality 数据面；详细失败/修复轨迹在 `evidence/business/bash-update-menu-20261207/attempts/chronology.md`。D2-07 仍为未通过，D2-13 仍 PARTIAL；没有 worker 自行签收或更改门槛。
+
+## 第十一轮追加审计工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `contract_status_audit` | 当前验收契约状态与开放项只读复核 | 复核现有记录后未发现可将 D2-07/08/13 或整体 Goal 判为已通过的新依据；沿用 fail-closed ownership、活动服务恢复缺陷和正向更新证据缺口。只读核对，没有改产品、账本或审批差异。 |
+| `ownership_handoff_recheck` | D2-07 与 D2-14 依赖关系只读复审 | 确认 bridge 已有 shared update lock、journal/rollback，但仍保留 `auto_update.sh` / `ssl_update.sh`；Go 没有完整 Xray/Nginx 更新等价执行器，且同根证书材料交接未建立。结论是保持 Guard fail-closed；要关闭需实现并验证 writer handoff，之后才可做 Bash→Go 同根证书清理和客户端数据面测试。只读审查，没有修改源码或批准差异。 |
+
+主 Agent 在 `.223` 新建隔离 Docker/systemd/Pebble 环境，对 Go Phase G 与冻结 Bash 证书菜单做真实运行，并自行维护生命周期日志、PTY/截图和 SHA-256 索引；本轮仅增补证据和结论文档，没有修改产品源码。独立 ownership 复审没有提供可以绕过既有 Guard 的依据。
+
+## 第十二轮追加审计与验证工作（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `go_runtime_update_audit` | Go Xray/Nginx 组件更新与 Bash cron 接管可行性只读审查 | 确认 `componentupdate` 有大小/SHA、降级拒绝、备份、健康检查和回滚，但没有签名 manifest 验证或共享锁；scheduler `auto-update` 只更新 Go 管理器，Bash Xray/Nginx cron 仍保留。主 Agent 因此保持 ownership Guard fail-closed，并补上组件手动替换共享锁；完整签名通道/定时 writer handoff 仍开放。Agent 未编辑或运行更新。 |
+
+主 Agent 修改 `internal/componentupdate.Apply` 获取共享 `UpdateLock`，新增锁占用零写入检查；在 `.223` pinned Go 1.27.4 构建真实二进制，使用 systemd、Xray 与真实 Reality 客户端完成 24/0 Phase E/F 回归，以及 `go test -race` / `go vet`。首次运行仅断言文案不匹配，原始日志保留，修正 harness 后在新容器复跑 24/0。该安全加固不关闭 D2-07；当前组件 manifest 仍没有签名验证，调度器完整 handoff 未完成。
+
+## 第十七轮追加独立审阅与同根复验（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `bash_update_audit` | D2-13 冻结 Bash 更新菜单和安全正向 apply 边界 | 确认冻结 Bash 只能实证拒绝 `26.10.31` 对已安装 `26.11.9` 的降级；正向应用必须有真实高版本，不得伪造上游/版本。Go manager 自更新不等于 Xray 核心更新。只读，未运行 Docker。 |
+| `go_runtime_update_audit` | D2-07 手动签名组件通道到 Bash 更新 cron 的 handoff | 确认仍缺双组件 feed、持锁 Apply 接口、保留 Bash 每日节奏/重试策略、明确无人值守许可和事务化移除 cron；建议未具备正式制品及签名发布路径前保留 Bash cron。只读，无产品修改。 |
+| `cert_parity_path` | Bash SSL cron 到 Go scheduler 的证书 writer handoff | 确认 Bridge 保留 `ssl_update.sh`，Activate 不提供 cert domain/account/webroot 配置；共享锁只串行化、不等于单 writer handoff。只读，无 Docker/产品修改。 |
+| `cert_same_root_e2e` | 同一个 Bash-owned TLS root 的 Go 状态和 cleanup 菜单复验 | 用当前授权分支源码重建候选，在一次性 `.223` Docker/systemd 内运行 Bash status→Go Bridge→Go status/cleanup dry-run；R01–R04 失败保留，R05 完整通过，证书/cron 哈希不变，TLS 与 Xray client 通过。只修改隔离 PTY runner，不改产品/正式账本；未删除证书或移除 cron。证据：[same-root round17](evidence/business/bash-go-cert-same-root-round17-20261207/README.md)。 |
+
+## 第十九轮追加独立审阅（2026-12-07）
+
+| Agent | 范围 | 结论/用途 |
+|---|---|---|
+| `round19_qa` | held-lock 改动、Go-owned 证书孤儿清理证据、Round19 报告/账本/索引的只读审阅 | 未发现阻止本轮提交的缺陷；确认本轮主张受限于 API prework 与本地 Pebble/Go-owned disposable root。指出调用方需保证 `ApplyWithLock` 执行期间不并发 `Release`；已在 API 注释写明。该 Agent 未编辑文件、未运行 Docker、未 stage/commit/push。 |
+
+
+## 第十三轮 CI 回归修复（2026-12-07）
+
+主 Agent 对推送提交 `0854b88f02807d27d44ffadb7c76b8977f048e99` 的全部 workflow 逐 SHA 读取；release qualification 的 F13 失败日志显示被拒 manifest 令 sandbox 根目录多出锁文件。未修改契约/断言门槛，而是先复现并将加锁延后到只读 manifest/asset 预检后，同时在锁内复读版本。F13 再测发现 JSON action 字段回归，又修复并以 Nginx 完整容器环境复跑 58/0。之后 pinned Go race/vet 和真实 Docker Phase E/F 24/0 均通过。失败、修复前失败尝试与最终原始产物已独立索引；本轮没有代理审批或改写历史通过记录。

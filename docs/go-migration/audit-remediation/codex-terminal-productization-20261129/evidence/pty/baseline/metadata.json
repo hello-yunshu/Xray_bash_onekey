@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "05293fdf27f861117dc5a31e15826954664386ee",
+  "toolchain": "go1.27.4",
+  "containerImage": "golang:1.27.4-bookworm",
+  "architecture": "linux/arm64",
+  "terminal": "expect-managed Docker PTY; TERM=xterm-256color",
+  "dimensions": ["40x24", "80x24", "120x24"],
+  "locale": "zh (explicit --lang zh)",
+  "colorModes": ["ANSI", "NO_COLOR=1"],
+  "root": "empty temporary container root",
+  "status": "captured before product changes; actual terminal transcript, not a screenshot or design mock"
+}

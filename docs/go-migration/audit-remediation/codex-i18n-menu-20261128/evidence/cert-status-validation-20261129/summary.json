@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "uncommitted certificate-status follow-up based on e901d756",
+  "toolchain": "golang:1.27.4-bookworm; Python host",
+  "runs": [
+    {
+      "name": "go-test-all",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go test -count=1 ./...",
+      "rc": 0,
+      "outputLog": "go-test-all.log",
+      "rcFile": "go-test-all.rc"
+    },
+    {
+      "name": "go-vet",
+      "command": "docker run --rm -v <workspace>:/src -w /src golang:1.27.4-bookworm go vet ./...",
+      "rc": 0,
+      "outputLog": "go-vet.log",
+      "rcFile": "go-vet.rc"
+    },
+    {
+      "name": "python-i18n",
+      "command": "python3 -m unittest discover -s i18n/tests -p test_*.py",
+      "rc": 0,
+      "outputLog": "python-i18n.log",
+      "rcFile": "python-i18n.rc"
+    },
+    {
+      "name": "go-catalog-check",
+      "command": "python3 i18n/tools/translate_go.py --check",
+      "rc": 0,
+      "outputLog": "go-catalog-check.log",
+      "rcFile": "go-catalog-check.rc"
+    }
+  ]
+}

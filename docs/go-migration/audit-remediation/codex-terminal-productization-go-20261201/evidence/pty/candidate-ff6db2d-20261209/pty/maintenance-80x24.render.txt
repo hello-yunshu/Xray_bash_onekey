@@ -1,0 +1,14 @@
+Maintenance and updates
+
+  Manager update source is not configured. Checking and applying are separate
+  actions.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Updates
+2  Components & GeoData
+3  Backup & restore
+4  Migration & repair
+5  Uninstall
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›

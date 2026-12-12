@@ -5,9 +5,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
 	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/pem"
 	"errors"
 	"os"
 	"path/filepath"
@@ -16,6 +21,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
 )
 
 func writeFile(t *testing.T, path, body string, mode os.FileMode) {
@@ -57,15 +63,43 @@ func manifestFor(t *testing.T, dir, component, version, asset string, data []byt
 		"sizeBytes":     len(data),
 		"url":           asset,
 	}
-	b, err := json.Marshal(m)
-	if err != nil {
-		t.Fatal(err)
-	}
+	b := signedManifestBytes(t, m)
 	path := filepath.Join(dir, component+"-"+version+".json")
 	if err := os.WriteFile(path, b, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	return path
+}
+
+func signedManifestBytes(t *testing.T, m map[string]any) []byte {
+	t.Helper()
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pubDER, err := x509.MarshalPKIXPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pubPath := filepath.Join(t.TempDir(), "release.pub")
+	if err := os.WriteFile(pubPath, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: pubDER}), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_RELEASE_PUBKEY_FILE", pubPath)
+	unsigned, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical, err := release.CanonicalManifest(unsigned)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m["signature"] = "ed25519:" + base64.StdEncoding.EncodeToString(ed25519.Sign(priv, canonical))
+	b, err := json.Marshal(m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
 }
 
 func seedXray(t *testing.T, root, version string) []byte {
@@ -123,6 +157,123 @@ func TestApplyXrayUpdateAndReinstall(t *testing.T) {
 	}
 }
 
+func TestApplyRefusesWhenSharedUpdateLockIsHeld(t *testing.T) {
+	root := sandbox(t)
+	old := seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	held, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer held.Release()
+
+	if _, err := Apply(context.Background(), Spec{Root: root, Component: KindXray, ManifestSource: manifest}); !errors.Is(err, host.ErrLocked) {
+		t.Fatalf("Apply with shared lock held: got %v, want %v", err, host.ErrLocked)
+	}
+	got, err := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, old) {
+		t.Fatal("locked update changed the installed Xray binary")
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup"))
+	if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("locked update created backup entries: %v", entries)
+	}
+}
+
+func TestApplyWithLockReusesAndPreservesCallerLock(t *testing.T) {
+	root := sandbox(t)
+	seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	held, err := host.AcquireUpdate(paths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer held.Release()
+
+	report, err := ApplyWithLock(context.Background(), Spec{
+		Root: root, Component: KindXray, ManifestSource: manifest,
+	}, held)
+	if err != nil {
+		t.Fatalf("ApplyWithLock: %v", err)
+	}
+	if report.Action != "update" || !report.Verified || !report.Health || report.BackupPath == "" {
+		t.Fatalf("unexpected report: %+v", report)
+	}
+	if !held.Holds(paths.LockFile()) {
+		t.Fatal("ApplyWithLock released or invalidated the caller's lock")
+	}
+	if other, err := host.AcquireUpdate(paths.LockFile()); err == nil {
+		other.Release()
+		t.Fatal("caller lock was not kept exclusive after ApplyWithLock")
+	} else if !errors.Is(err, host.ErrLocked) {
+		t.Fatalf("competing lock: got %v, want %v", err, host.ErrLocked)
+	}
+}
+
+func TestApplyWithLockRejectsNilOrWrongRootBeforeWrites(t *testing.T) {
+	root := sandbox(t)
+	old := seedXray(t, root, "1.8.20")
+	dir := t.TempDir()
+	candidate := []byte(xrayScript("1.8.24", true))
+	asset := filepath.Join(dir, "xray")
+	writeFile(t, asset, string(candidate), 0o644)
+	manifest := manifestFor(t, dir, KindXray, "1.8.24", asset, candidate)
+	spec := Spec{Root: root, Component: KindXray, ManifestSource: manifest}
+
+	if _, err := ApplyWithLock(context.Background(), spec, nil); err == nil {
+		t.Fatal("nil lock was accepted")
+	}
+
+	otherRoot := sandbox(t)
+	otherPaths, err := host.NewPaths(otherRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wrongLock, err := host.AcquireUpdate(otherPaths.LockFile())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer wrongLock.Release()
+	if _, err := ApplyWithLock(context.Background(), spec, wrongLock); err == nil {
+		t.Fatal("lock for another root was accepted")
+	}
+	got, err := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, old) {
+		t.Fatal("rejected held-lock request changed the installed Xray binary")
+	}
+	if entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup")); err == nil && len(entries) != 0 {
+		t.Fatalf("rejected held-lock request created backups: %v", entries)
+	} else if err != nil && !os.IsNotExist(err) {
+		t.Fatal(err)
+	}
+}
+
 func TestApplyXrayRefusesDowngrade(t *testing.T) {
 	root := sandbox(t)
 	old := seedXray(t, root, "1.8.24")
@@ -143,6 +294,13 @@ func TestApplyXrayRefusesDowngrade(t *testing.T) {
 	if entries, _ := os.ReadDir(filepath.Join(root, "etc/idleleo/backup")); len(entries) != 0 {
 		t.Fatal("downgrade created a backup")
 	}
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(paths.LockFile()); !os.IsNotExist(err) {
+		t.Fatalf("downgrade created or left a lock file: %v", err)
+	}
 }
 
 func TestApplyXrayDigestMismatchTouchesNothing(t *testing.T) {
@@ -162,6 +320,13 @@ func TestApplyXrayDigestMismatchTouchesNothing(t *testing.T) {
 	got, _ := os.ReadFile(filepath.Join(root, "usr/local/bin/xray"))
 	if !bytes.Equal(got, old) {
 		t.Fatal("digest mismatch modified the binary")
+	}
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(paths.LockFile()); !os.IsNotExist(err) {
+		t.Fatalf("digest rejection created or left a lock file: %v", err)
 	}
 }
 
@@ -265,6 +430,14 @@ func seedNginx(t *testing.T, root, version string) map[string]string {
 func TestApplyNginxUpdateAndRollback(t *testing.T) {
 	root := sandbox(t)
 	seedNginx(t, root, "1.24.0")
+	managedConfig := "events {}\nhttp { include /etc/idleleo/conf/nginx/*.conf; }\n"
+	oldConfig := filepath.Join(root, "usr/local/nginx/conf/nginx.conf")
+	if err := os.WriteFile(oldConfig, []byte(managedConfig), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(oldConfig, 0o640); err != nil {
+		t.Fatal(err)
+	}
 	dir := t.TempDir()
 	candidate := tarGz(t, map[string]string{
 		"nginx/sbin/nginx":      nginxScript(t, "1.24.1", true),
@@ -284,6 +457,17 @@ func TestApplyNginxUpdateAndRollback(t *testing.T) {
 	got, _ := os.ReadFile(filepath.Join(root, "usr/local/nginx/sbin/nginx"))
 	if !bytes.Equal(got, []byte(nginxScript(t, "1.24.1", true))) {
 		t.Fatal("nginx directory was not replaced")
+	}
+	gotConfig, err := os.ReadFile(oldConfig)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(gotConfig) != managedConfig {
+		t.Fatalf("managed nginx config was replaced by the archive default: %q", gotConfig)
+	}
+	configInfo, err := os.Stat(oldConfig)
+	if err != nil || configInfo.Mode().Perm() != 0o640 {
+		t.Fatalf("managed nginx config mode was not preserved: info=%v err=%v", configInfo, err)
 	}
 	if _, err := os.Stat(report.BackupPath); err != nil {
 		t.Fatalf("nginx backup missing: %v", err)

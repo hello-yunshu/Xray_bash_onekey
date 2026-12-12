@@ -1,0 +1,24 @@
+  Maintenance et mises à jour
+
+  La source de mise à jour du gestionnaire n’est pas configurée. La
+  vérification et l’application sont des actions distinctes.
+
+  1  Mises à jour
+  2  Composants et GeoData
+  3  Sauvegarde et restauration
+  4  Migration et réparation
+  5  Désinstallation
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

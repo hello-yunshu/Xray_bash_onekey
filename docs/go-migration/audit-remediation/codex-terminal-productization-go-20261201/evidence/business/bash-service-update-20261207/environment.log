@@ -1,0 +1,7 @@
+systemd_state=running
+image_id=sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a
+port_bindings={}
+frozen_bash_version=3.3.6
+frozen_bash_install_sha256=a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c
+xray_version=26.11.9
+xray_sha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d

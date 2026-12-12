@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "legacyVersion": "3.3.6",
+  "xrayVersion": "26.11.9",
+  "role": "node",
+  "tls": "TLS",
+  "transport": "onlyws",
+  "nginxRequired": true,
+  "port": 9443,
+  "userCount": 1,
+  "runtimePath": "/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "eae9abc1ebb15ad6cd12389e431b6d5447a64c92d518fa39a457b65a557bc718",
+  "runtimeBytes": 440,
+  "customDns": false,
+  "customRouting": false,
+  "customOutbounds": true,
+  "customItems": [],
+  "certFiles": [
+    {
+      "path": "qa-ca.crt",
+      "sha256": "310dc1d8f229b5465822ea507a7cc80dade9ce32fe6f8895db69fe282ce7e99d",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "xray.crt",
+      "sha256": "56f531e0bc7aa44dbf3fa521a9221933b8563385084ecb3662aca49ca2446e35",
+      "mode": "-rw-r-----"
+    },
+    {
+      "path": "xray.key",
+      "sha256": "bbe65529dd0128309a327c2b6d5802d8022dab22d8fd957e26ae2aaf96813be3",
+      "mode": "-rw-r-----"
+    }
+  ],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "/etc/systemd/system/nginx.service",
+      "present": false
+    },
+    "xray": {
+      "path": "/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "e12ab235f2cbc3e064364ad7f882ef063aea65aa2c6d69f9cad9e6de80faf035",
+      "user": "root",
+      "execStart": "/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "/etc/idleleo/install.sh",
+    "sha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "/etc/idleleo/install.sh",
+    "sha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "geoLegacyCron": false,
+  "projectCronLines": 2,
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [
+    {
+      "path": "etc/idleleo/cert/xray.key",
+      "oldMode": "0640",
+      "newMode": "0640",
+      "oldGid": 65534,
+      "newGid": 65534,
+      "reason": "private key is group/other readable"
+    }
+  ],
+  "findings": [
+    {
+      "code": "nginx-unit-missing",
+      "severity": "fix",
+      "message": "nginx.service is missing for a TLS/relay installation"
+    },
+    {
+      "code": "permissions-etc-idleleo-cert-xray.key",
+      "severity": "fix",
+      "message": "private key is group/other readable: 0640 -> 0640"
+    }
+  ],
+  "verdict": "needs-fix"
+}

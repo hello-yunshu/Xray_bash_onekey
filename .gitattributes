@@ -1,0 +1,4 @@
+# PTY and screen replay captures preserve terminal padding bytes verbatim.
+docs/go-migration/audit-remediation/codex-terminal-productization-20261129/evidence/** whitespace=-blank-at-eol,-blank-at-eof
+docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/*.log whitespace=-blank-at-eol,-blank-at-eof
+docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/** whitespace=-blank-at-eol,-blank-at-eof

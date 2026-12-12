@@ -1,0 +1,45 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;97m  [92m●[48;5;238;97m Xray: active                                    [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 443  [0m
+[48;5;238;97m  Users: 1 · Certificate: not applicable            [0m
+
+[2m──────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m4
+[2J[H[1;36mMenu › Certificates[0m
+
+[2m──────────────────────────────────────────────[0m
+[36mC[0m  Certificate tasks
+[2m   Status, issue, renew and safe cleanup[0m
+[36mA[0m  Automatic renewal
+[2m   Schedule status and managed renewal jobs[0m
+[36mL[0m  All tasks and legacy shortcuts
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0ma
+[2J[H[1;36mMenu › Certificates › Automatic renewal[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View renewal schedule
+[36m2[0m  Enable managed scheduler
+[36m3[0m  Disable managed scheduler
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+
+installed=false interval=3600s timer=not-installed releaseChannel=false
+jobs=auto-update,cert-renew,geodata-refresh,stats-collect
+degraded=auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)
+
+
+0  Back
+[48;5;236;1;97m  Choose an action › [0m

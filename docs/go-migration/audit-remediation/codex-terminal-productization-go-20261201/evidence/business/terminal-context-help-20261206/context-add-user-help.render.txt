@@ -1,0 +1,7 @@
+Help / Add a user…
+
+  The name must not contain spaces or slashes.
+  UUID: generated automatically by the core
+
+  0  Back
+  Choose an action ›

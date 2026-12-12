@@ -269,13 +269,126 @@ func TestEditPortOnlyTouchesPort(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	info, err := Share(g2.Config, 0, "", 0)
+	info, err := Share(g2.Config, 0, "198.51.100.25", 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if info.Port != 8080 {
 		t.Fatalf("share port = %d, want the edited port 8080", info.Port)
 	}
+}
+
+func TestEditRuntimeRejectsOccupiedNewPorts(t *testing.T) {
+	raw := editBase(t)
+	tests := []struct {
+		name    string
+		base    EditDefaults
+		request EditRequest
+		want    string
+	}{
+		{
+			name:    "direct xray listener",
+			base:    EditDefaults{Mode: ModeReality, PublicPort: 8443},
+			request: EditRequest{Port: 18443},
+			want:    "port 18443 is already in use",
+		},
+		{
+			name:    "nginx public listener",
+			base:    EditDefaults{Mode: ModeRealityNginx, PublicPort: 8443},
+			request: EditRequest{PublicPort: 18443},
+			want:    "public port 18443 is already in use",
+		},
+		{
+			name:    "added transport listener",
+			base:    EditDefaults{Mode: ModeReality, PublicPort: 8443},
+			request: EditRequest{Transport: TransportWS, WSPort: 18443},
+			want:    "ws port 18443 is already in use",
+		},
+		{
+			name:    "direct tls listener",
+			base:    EditDefaults{Mode: ModeTLSDirect},
+			request: EditRequest{Port: 18443},
+			want:    "port 18443 is already in use",
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			raw := raw
+			switch tc.base.Mode {
+			case ModeRealityNginx:
+				stubCanBind(t, func(string, int) bool { return true })
+				g, err := Generate(Spec{Mode: ModeRealityNginx, Transport: TransportRaw, Domain: "example.com", Port: 8443, PublicPort: 8443})
+				if err != nil {
+					t.Fatal(err)
+				}
+				raw = g.Config
+			case ModeTLSDirect:
+				raw = directTLSBase(t)
+			}
+			stubCanBind(t, func(_ string, port int) bool { return port != 18443 })
+			_, _, err := EditRuntime(raw, tc.base, tc.request)
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("EditRuntime error = %v, want %q", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestEditRuntimeAllowsPreservedLivePorts(t *testing.T) {
+	t.Run("direct reality", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(_ string, port int) bool { return port != 443 && port != 10000 })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Target: "www.example.org:443"}); err != nil {
+			t.Fatalf("ports already owned by the preserved config must not be probed as new: %v", err)
+		}
+	})
+	t.Run("listen change keeps existing transport exemptions", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Listen: "127.0.0.1"}); err != nil {
+			t.Fatalf("unchanged transport ports must survive a listen-address edit without self-probing: %v", err)
+		}
+	})
+	t.Run("removed transport port can be reused", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Transport: TransportGRPC, GRPCPort: 10000}); err != nil {
+			t.Fatalf("a port released by removing the old WS inbound must be reusable: %v", err)
+		}
+	})
+	t.Run("released transport port can become primary", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return false })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Transport: TransportRaw, Port: 10000}); err != nil {
+			t.Fatalf("a port released by removing WS must be reusable as the primary listener: %v", err)
+		}
+	})
+	t.Run("new primary cannot collide with retained transport", func(t *testing.T) {
+		raw := editBase(t)
+		stubCanBind(t, func(string, int) bool { return true })
+		_, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443}, EditRequest{Port: 10000})
+		if err == nil || !strings.Contains(err.Error(), "already used by another inbound") {
+			t.Fatalf("retained inbound collision must still be rejected, got %v", err)
+		}
+	})
+	t.Run("direct tls", func(t *testing.T) {
+		raw := directTLSBase(t)
+		stubCanBind(t, func(_ string, port int) bool { return port != 443 })
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeTLSDirect}, EditRequest{Domain: "example.com"}); err != nil {
+			t.Fatalf("a certificate/domain-only edit must not bind-probe the live port: %v", err)
+		}
+	})
+	t.Run("reality nginx front", func(t *testing.T) {
+		stubCanBind(t, func(_ string, port int) bool { return true })
+		g, err := Generate(Spec{Mode: ModeRealityNginx, Transport: TransportRaw, Domain: "example.com", Port: 8443, PublicPort: 8443})
+		if err != nil {
+			t.Fatal(err)
+		}
+		stubCanBind(t, func(_ string, port int) bool { return port != 8443 && port != realityBalanceBackendPort })
+		if _, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeRealityNginx, PublicPort: 8443}, EditRequest{Target: "www.example.org:443"}); err != nil {
+			t.Fatalf("the preserved Nginx and Xray listeners must not be treated as new: %v", err)
+		}
+	})
 }
 
 func TestEditTransportRebuildsInbounds(t *testing.T) {
@@ -300,6 +413,75 @@ func TestEditTransportRebuildsInbounds(t *testing.T) {
 	newClient := asMap(asSlice(asMap(in[0]["settings"])["clients"])[0])
 	if asString(oldClient["id"]) != asString(newClient["id"]) {
 		t.Fatalf("transport edit changed the UUID")
+	}
+}
+
+func TestEditXHTTPPathNormalizesSlashesAndPreservesTrailingSlash(t *testing.T) {
+	raw := editBase(t)
+	for _, tc := range []struct{ in, want string }{
+		{"custom", "/custom"},
+		{"/custom/", "/custom/"},
+		{"//custom//path//", "/custom/path/"},
+		{"custom//path", "/custom/path"},
+	} {
+		g, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},
+			EditRequest{Transport: TransportXHTTP, XHTTPPath: tc.in, XHTTPPathSet: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var path string
+		for _, inbound := range editInbounds(t, g.Config) {
+			stream := asMap(inbound["streamSettings"])
+			if asString(stream["network"]) != TransportXHTTP {
+				continue
+			}
+			path = asString(asMap(stream["xhttpSettings"])["path"])
+		}
+		if path != tc.want {
+			t.Fatalf("xhttp path %q rendered as %q, want %q", tc.in, path, tc.want)
+		}
+	}
+}
+
+// TestEditXHTTPPathRejectsBlankInput pins the security decision for the inputs
+// where the Bash menu and the Go CLI diverged: empty and whitespace-only paths
+// are refused instead of being silently ignored or rendered as "/ ".
+func TestEditXHTTPPathRejectsBlankInput(t *testing.T) {
+	raw := editBase(t)
+	for _, in := range []string{"", " ", "   ", "\t", " /custom "} {
+		_, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},
+			EditRequest{Transport: TransportXHTTP, XHTTPPath: in, XHTTPPathSet: true})
+		if err == nil {
+			t.Fatalf("xhttp path %q must be rejected", in)
+		}
+	}
+}
+
+// D10: NBSP, ideographic space and other Unicode spaces passed the ASCII check
+// and were silently trimmed or embedded into the rendered configuration.
+func TestEditXHTTPPathRejectsUnicodeWhitespace(t *testing.T) {
+	raw := editBase(t)
+	for _, in := range []string{
+		"/custom\u00a0path", // NBSP in the middle
+		"\u3000/custom",     // ideographic space
+		"/custom/ ",         // trailing ASCII space
+		"/custom\u2003",     // em space
+		"/custom\x0bpath",   // vertical tab
+	} {
+		if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},
+			EditRequest{Transport: TransportXHTTP, XHTTPPath: in, XHTTPPathSet: true}); err == nil {
+			t.Fatalf("xhttp path %q must be rejected", in)
+		}
+	}
+}
+
+func TestGenerateRejectsUnicodeWhitespaceXHTTPPath(t *testing.T) {
+	_, err := Generate(Spec{
+		Mode: ModeReality, Domain: "node.example.com",
+		Transport: TransportXHTTP, Path: "/custom\u00a0path",
+	})
+	if err == nil || !strings.Contains(err.Error(), "xhttp path") {
+		t.Fatalf("generate must reject a Unicode-whitespace xhttp path, got %v", err)
 	}
 }
 
@@ -418,6 +600,37 @@ func TestEditNoOpWhenNothingRequested(t *testing.T) {
 	after, _ := parseRuntime(g.Config)
 	if b, _ := json.Marshal(before); string(b) != string(mustMarshal(after)) {
 		t.Fatalf("no-op edit rewrote the config")
+	}
+}
+
+func TestEditPublicPortOnNginxFrontIsNotANoOp(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	base, err := Generate(Spec{Mode: ModeRealityNginx, Domain: "example.com", Port: 443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	patched, res, err := EditRuntime(base.Config,
+		EditDefaults{Mode: ModeRealityNginx, PublicPort: 443}, EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.NoChanges {
+		t.Fatalf("public-port edit on a front must not be reported as a no-op: %+v", res)
+	}
+	if res.PublicPort != 8443 || patched.PublicPort != 8443 {
+		t.Fatalf("public port not applied: result=%d generated=%d", res.PublicPort, patched.PublicPort)
+	}
+	if !strings.Contains(patched.NginxConf, "listen 8443") {
+		t.Fatalf("generated front does not listen on 8443:\n%s", patched.NginxConf)
+	}
+	// Passing the live value back must still be a no-op, not a needless reload.
+	_, same, err := EditRuntime(base.Config,
+		EditDefaults{Mode: ModeRealityNginx, PublicPort: 443}, EditRequest{PublicPort: 443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !same.NoChanges {
+		t.Fatalf("unchanged public port must stay a no-op: %+v", same)
 	}
 }
 

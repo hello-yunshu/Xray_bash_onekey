@@ -1,0 +1,35 @@
+vet-pass
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.021s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	2.266s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	13.580s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.074s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.049s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	(cached)
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	(cached)
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.106s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	4.212s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	1.670s

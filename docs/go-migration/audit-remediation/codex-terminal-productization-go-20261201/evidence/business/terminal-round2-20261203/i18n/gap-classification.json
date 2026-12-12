@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "checkerTotal": 411,
+  "checkerRuleLines": 408,
+  "realGapPerFile": {
+    "xray.go": 17,
+    "stats.go": 12,
+    "fail2ban.go": 9,
+    "xrayblock.go": 9,
+    "cert.go": 8,
+    "backup.go": 4,
+    "bridge.go": 4,
+    "net.go": 4,
+    "tcp.go": 4,
+    "cli.go": 2,
+    "language.go": 2,
+    "schedule.go": 2,
+    "doctor.go": 1,
+    "flags.go": 1,
+    "metadata.go": 1,
+    "speedtest.go": 1,
+    "update.go": 1,
+    "xraylogs.go": 1
+  },
+  "buckets": {
+    "machine-key-value": 263,
+    "format-only-template": 33,
+    "real-gap": 83,
+    "usage-error": 29
+  },
+  "samples": {
+    "machine-key-value": [
+      {
+        "file": "internal/cli/backup.go",
+        "line": 70,
+        "literal": "archive=%s sha256=%s files=%d bytes=%d\\n",
+        "reason": "key=value line parsed by scripts or logs"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 88,
+        "literal": "archive=%s files=%d createdAt=%s geodata=%t\\n",
+        "reason": "key=value line parsed by scripts or logs"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 124,
+        "literal": "dry-run: files=%d archive=%s\\n",
+        "reason": "key=value line parsed by scripts or logs"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 130,
+        "literal": "restored=%d archive=%s preBackup=%s\\n",
+        "reason": "key=value line parsed by scripts or logs"
+      }
+    ],
+    "format-only-template": [
+      {
+        "file": "internal/cli/backup.go",
+        "line": 122,
+        "literal": "%s %s\\n",
+        "reason": "rendered text comes from i18n.T; only the layout is literal"
+      },
+      {
+        "file": "internal/cli/balance.go",
+        "line": 72,
+        "literal": "%s\\t%d\\t%d\\t%s\\n",
+        "reason": "rendered text comes from i18n.T; only the layout is literal"
+      },
+      {
+        "file": "internal/cli/cli.go",
+        "line": 330,
+        "literal": "%s: %s -> %s (%s)\\n",
+        "reason": "rendered text comes from i18n.T; only the layout is literal"
+      },
+      {
+        "file": "internal/cli/cli.go",
+        "line": 391,
+        "literal": "%s=%s\\n",
+        "reason": "rendered text comes from i18n.T; only the layout is literal"
+      }
+    ],
+    "real-gap": [
+      {
+        "file": "internal/cli/backup.go",
+        "line": 181,
+        "literal": "nginx -t exited %d: %s",
+        "reason": "human-facing sentence without a catalog key"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 200,
+        "literal": "systemctl restart %s exited %d: %s",
+        "reason": "human-facing sentence without a catalog key"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 207,
+        "literal": "%s service is not active after restore (exit %d)",
+        "reason": "human-facing sentence without a catalog key"
+      },
+      {
+        "file": "internal/cli/backup.go",
+        "line": 212,
+        "literal": "the restored state has no xray or nginx service unit",
+        "reason": "human-facing sentence without a catalog key"
+      }
+    ],
+    "usage-error": [
+      {
+        "file": "internal/cli/cert.go",
+        "line": 92,
+        "literal": "--renew-before must be a duration such as 720h",
+        "reason": "argument validation error surfaced by the CLI"
+      },
+      {
+        "file": "internal/cli/guard.go",
+        "line": 48,
+        "literal": "--policy is required (isolate, reject or decoy)",
+        "reason": "argument validation error surfaced by the CLI"
+      },
+      {
+        "file": "internal/cli/net.go",
+        "line": 54,
+        "literal": "--domain is required",
+        "reason": "argument validation error surfaced by the CLI"
+      },
+      {
+        "file": "internal/cli/stats.go",
+        "line": 26,
+        "literal": "--interval and --samples require --watch\\n",
+        "reason": "argument validation error surfaced by the CLI"
+      }
+    ]
+  },
+  "perFile": {
+    "xray.go": 69,
+    "bridge.go": 46,
+    "cert.go": 32,
+    "fail2ban.go": 31,
+    "xrayblock.go": 31,
+    "tcp.go": 25,
+    "stats.go": 23,
+    "cli.go": 19,
+    "menu.go": 19,
+    "net.go": 19,
+    "backup.go": 12,
+    "guard.go": 11,
+    "xraylogs.go": 11,
+    "metadata.go": 9,
+    "update.go": 9,
+    "container.go": 7,
+    "schedule.go": 7,
+    "doctor.go": 6,
+    "speedtest.go": 4,
+    "balance.go": 3,
+    "language.go": 3,
+    "repair.go": 3,
+    "rill.go": 3,
+    "service.go": 3,
+    "nginxtls.go": 2,
+    "flags.go": 1
+  },
+  "catalogMessages": 549,
+  "catalogIncomplete": [],
+  "catalogIncompleteCount": 0,
+  "dynamicKeysChecked": 18,
+  "dynamicKeysMissing": [],
+  "checkerUnknownKeyComplaints": [
+    "menu.category.",
+    "menu.policy.",
+    "menu.upstream."
+  ],
+  "realGapCount": 83
+}

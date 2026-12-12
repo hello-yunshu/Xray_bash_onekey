@@ -115,13 +115,20 @@ var commandFlags = map[string]flagSpec{
 	"xray balance add":    specOf([]string{"upstream", "host", "port", "weight"}, "probe", "container"),
 	"xray balance remove": specOf([]string{"upstream", "host", "port"}, "container"),
 	"xray tls":            specOf([]string{"version"}, "container"),
+	"xray guard show":     specOf(nil),
+	"xray guard set": specOf(
+		[]string{"policy", "decoy-domain", "decoy-cert", "decoy-key", "decoy-ip"},
+		"dry-run", "container"),
+	"xray cert clear":  specOf([]string{"expected-plan-sha256"}, "include-plan-sha256", "yes", "dry-run", "container"),
+	"xray cert status": specOf([]string{"cert", "key"}),
 	"xray config edit": specOf(
 		[]string{"path", "listen", "port", "public-port", "transport", "ws-path", "xhttp-path",
 			"grpc-service-name", "target", "server-names", "uuid", "ws-port", "grpc-port", "xhttp-port",
-			"domain", "cert", "cert-key", "relay-target", "relay-listen-port",
+			"domain", "cert", "cert-key", "relay-target", "relay-listen-port", "host",
 			"short-id", "short-id-remove", "fp", "spx", "confirm-reality-rotation"},
 		"dry-run", "no-restart", "no-probe", "yes", "rewrite-config", "container", "allow-non-loopback",
 		"short-id-auto", "short-id-list", "rotate-reality-private-key"),
+	"xray logs show":   specOf([]string{"kind", "lines"}, "follow"),
 	"xray logs clean":  specOf(nil, "yes", "container"),
 	"xray logs rotate": specOf(nil, "container"),
 	"xray block": specOf([]string{"path", "kind", "value", "geodata-url"},
@@ -138,17 +145,17 @@ var commandFlags = map[string]flagSpec{
 	"fail2ban jail disable": specOf([]string{"name"}, "container"),
 	"xray user add": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "flow", "short-id", "level", "path", "fault", "xray", "api-server"},
-		"container", "experimental-hot"),
+		"container", "experimental-hot", "managed-systemd"),
 	"xray user remove": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "flow", "short-id", "level", "path", "fault", "xray", "api-server"},
-		"container", "experimental-hot"),
+		"container", "experimental-hot", "managed-systemd"),
 	"xray api status": specOf([]string{"sandbox", "path", "xray", "api-server"}),
 	"xray api enable": specOf(
 		[]string{"sandbox", "path", "validator", "service", "api-port", "fault", "xray", "api-server"},
 		"container"),
 	"xray user uuid": specOf(
 		[]string{"inbound", "sandbox", "validator", "service", "uuid", "email", "new-uuid", "path", "fault"},
-		"container", "dry-run"),
+		"container", "dry-run", "managed-systemd"),
 	"xray cert issue": specOf(
 		[]string{"domain", "webroot", "cert-out", "key-out", "directory", "account-dir", "account-key", "state", "cert-group", "renew-before", "ca-cert", "email", "reload-command"},
 		"production", "insecure-skip-verify", "no-staging-check", "takeover", "force"),
@@ -178,12 +185,13 @@ var commandFlags = map[string]flagSpec{
 	"schedule status": specOf(nil),
 
 	"update status":    specOf(nil),
+	"update component": specOf([]string{"manifest-url"}, "container"),
 	"update check":     specOf([]string{"manifest-url"}),
 	"update preflight": specOf([]string{"manifest", "component"}),
 	"update configure": specOf([]string{"manifest-url", "install-path"}, "container"),
 	"update apply":     specOf([]string{"manifest-url"}, "container"),
 
-	"stats": specOf([]string{"path", "pattern", "timeout"}),
+	"stats": specOf([]string{"path", "pattern", "timeout", "interval", "samples"}, "watch"),
 
 	"service status":  specOf([]string{"unit"}),
 	"service start":   specOf([]string{"unit"}, "container"),
@@ -212,11 +220,12 @@ var commandFlags = map[string]flagSpec{
 	"speedtest":   specOf([]string{"server", "bytes", "samples", "timeout"}),
 	"rill status": specOf(nil),
 
-	"doctor":         specOf(nil, "deep"),
+	"doctor":         specOf([]string{"probe-url", "probe-expect"}, "deep", "client-probe"),
 	"repair":         specOf(nil, "dry-run", "fix-lock", "container"),
 	"backup create":  specOf([]string{"out"}, "include-geodata", "container"),
 	"backup verify":  specOf([]string{"archive"}),
 	"backup restore": specOf([]string{"archive"}, "no-pre-backup", "dry-run", "container"),
+	"backup recover": specOf(nil, "json", "container", "dry-run"),
 }
 
 // checkFlags validates args against the command whitelist. ok is false when the
@@ -227,6 +236,9 @@ func checkFlags(opts Options, cfg config, args []string, key string) (rc int, ok
 		return 0, false
 	}
 	if bad := spec.checkUnknown(args); bad != "" {
+		// The parity suite (F08/F18/F19) pins this exact English token; localizing
+		// it is a stderr-contract change that needs the owner's approval, so the
+		// literal stays and the entry is justified in user_messages.json.
 		fmt.Fprintf(opts.Err, "unknown flag: %s\n", bad)
 		return 2, true
 	}

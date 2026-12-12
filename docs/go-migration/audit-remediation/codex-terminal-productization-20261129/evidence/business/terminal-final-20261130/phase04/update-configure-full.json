@@ -1,0 +1,1 @@
+channel=go manifest=http://127.0.0.1:18080/next/manifest.json installPath=mnt/full/opt/idleleo/bin/idleleo

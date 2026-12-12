@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "round": 36,
+  "date": "2026-12-11",
+  "productCommit": "8c524beef",
+  "candidateSha256": "d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0",
+  "report": "../../report-round36-20261211.md",
+  "coverage": "../../menu-coverage-round36.json",
+  "evidence": {
+    "pty": "pty/",
+    "rendered": "rendered/",
+    "screenshots": "screenshots/",
+    "gates": "gates/",
+    "run": "run.json",
+    "ci": "ci-runs.json"
+  },
+  "overall": "ROUND36_SERVICE_INCREMENT_GOAL_NO_GO_OPEN"
+}

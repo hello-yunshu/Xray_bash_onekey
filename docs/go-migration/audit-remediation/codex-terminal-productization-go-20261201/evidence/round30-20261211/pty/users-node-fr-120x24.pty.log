@@ -1,0 +1,59 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[33m  Xray : Inconnu[0m
+[33m  Nginx : Inconnu[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 2 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m2
+[2J[H[1;36m  Menu › Utilisateurs[0m
+
+  [36m1[0m  Lister les utilisateurs
+  [36m2[0m  Ajouter un utilisateur…
+  [36m3[0m  Supprimer un utilisateur…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Utilisateurs[0m
+
+[2m  Nœud : Reality · 8443 · Utilisateurs : 2[0m
+[33m  Sélectionnez d'abord un numéro d'utilisateur.[0m
+
+[0m  1  <primary-user> · Principal[0m
+[0m  2  visual-user[0m
+
+  [36mA[0m  Ajouter
+[2m  S  Partager[0m
+[2m  C  QR-code[0m
+[2m  U  UUID[0m
+[2m  R  Retirer[0m
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Utilisateurs[0m
+
+[2m  Nœud : Reality · 8443 · Utilisateurs : 2[0m
+[2m  Sélectionné : <primary-user>[0m
+[2m  L’utilisateur principal ne peut pas être supprimé. Le partage, le QR et la modification de l’UUID restent[0m
+[2m  disponibles.[0m
+
+[0m  1  ▸ <primary-user> · Principal[0m
+[0m  2  visual-user[0m
+
+  [36mA[0m  Ajouter
+  [36mS[0m  Partager
+  [36mC[0m  QR-code
+  [36mU[0m  UUID
+[2m  R  Retirer[0m
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m

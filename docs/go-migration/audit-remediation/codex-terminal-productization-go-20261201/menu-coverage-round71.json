@@ -1,0 +1,51 @@
+{
+  "round": 71,
+  "date": "2026-12-12",
+  "candidateSha256": "bb8552190191b599693d607081273883ee2c457238638998ee414c1ff70b93f0",
+  "flows": [
+    {
+      "area": "reality-balance list",
+      "route": "3 -> B -> 1 -> 1",
+      "status": "REAL_PTY_PRIMARY_FIXTURE",
+      "evidence": "evidence/round71-20261212/pty/03-list.pty.log",
+      "proven": "127.0.0.1:9443 weight 50 displayed after metadata/runtime fixture was made readable"
+    },
+    {
+      "area": "reality-balance add",
+      "route": "3 -> B -> 2 -> 1 -> host -> port -> weight -> 1",
+      "status": "REAL_PTY_ADD_SUCCESS",
+      "evidence": "evidence/round71-20261212/pty/04-add-host.pty.log through 08-add-result.pty.log",
+      "proven": "10.0.0.2:8443 weight 60 added through existing Go core; result warns no probe and skipped reload"
+    },
+    {
+      "area": "reality-balance remove managed primary",
+      "route": "3 -> B -> 3 -> 1 -> 2 -> 1",
+      "status": "EXPECTED_REJECTION_REAL_PTY",
+      "evidence": "evidence/round71-20261212/pty/09-remove-choice.pty.log through 11-remove-result.pty.log",
+      "proven": "Harness selected 2=127.0.0.1:9443; core refused removal of managed primary",
+      "notProven": "This was not the intended additional-backend removal and must not be counted as a successful remove flow"
+    },
+    {
+      "area": "reality-balance remove additional backend via menu",
+      "route": "3 -> B -> 3 -> 1 -> 1",
+      "status": "INCOMPLETE_TIMEOUT_NO_RESULT_FRAME",
+      "evidence": "evidence/round71-20261212/pty/12-remove-test-choice.pty.log and 13-remove-test-result.pty.log",
+      "notProven": "Confirmation input/final result not captured; CLI remove succeeded separately"
+    },
+    {
+      "area": "reality-balance remove additional backend via CLI",
+      "status": "REAL_CLI_SUCCESS",
+      "evidence": "evidence/round71-20261212/cli/r71-remove.json",
+      "proven": "10.0.0.2:8443 removed and only managed primary remained; changed=true"
+    },
+    {
+      "area": "Nginx stream data plane",
+      "status": "REAL_NGINX_TWO_PLAIN_TCP_BACKENDS_PASS",
+      "evidence": "evidence/round71-20261212/gates/dataplane.json",
+      "proven": "6 valid-SNI connections split 3/3; 3 unknown SNI plus 1 plain TCP caused no backend hits",
+      "notProven": "No Reality handshake/client, no full primary/secondary install, no persistent two-node service E2E"
+    }
+  ],
+  "installationGap": "First-run menu offers direct Reality and TLS XHTTP only. reality-balance primary/secondary deployment currently requires CLI flags; no ordinary-user menu wizard was proven for this topology.",
+  "overallGoal": "NO_GO_OPEN"
+}

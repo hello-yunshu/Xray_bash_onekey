@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "round": 39,
+  "date": "2026-12-12",
+  "productCommit": "5fa64fb9ce20cc0a24046e66f33e83e86d58e951",
+  "testClassifierCommit": "3300e735615bb25794f1ddbf3efddc0003875e6a",
+  "candidateSha256": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
+  "candidateBinding": "clean 5fa64fb9c archive rebuilt to the same SHA-256 as the PTY candidate; byte-identical comparison PASS",
+  "catalogMessages": 1099,
+  "overall": "OPS_STRUCTURED_PAGES_IMPROVED_GOAL_NO_GO_OPEN",
+  "routes": [
+    {
+      "task": "operations summary",
+      "route": "5 → D diagnostics → 2 View operations summary",
+      "core": "ops summary --json; unchanged ops.Summary/Report and change journal",
+      "status": "REAL_PTY_VERIFIED; FIXTURE_FAULT_STATES_UNIT_VERIFIED",
+      "evidence": "evidence/round39-20261212/screenshots/ops-summary-zh-80x24.png, ops-next-zh-80x24.png, ops-summary-en-40x24.png",
+      "gap": "No real certificate-due, pending-recovery or alerts-unreadable host fault injected; visual hierarchy remains provisional."
+    },
+    {
+      "task": "stats",
+      "status": "ROUND38_REAL_UNAVAILABLE_AND_FIXTURE_DATA",
+      "evidence": "menu-coverage-round38.json",
+      "gap": "No live nonzero counters."
+    },
+    {
+      "task": "rill",
+      "route": "5 → D → 4 View Rill status",
+      "status": "INHERITED_LEGACY_RAW_OUTPUT",
+      "gap": "Not changed."
+    }
+  ],
+  "remaining": [
+    "rill and remaining raw-output routes",
+    "final 18-screen design/owner review",
+    "live stats counters and ops fault-state PTY",
+    "six-language dynamic messages and online Actions translation",
+    "Windows/ConPTY, native RTL, mobile SSH and full size matrix",
+    "Nginx/TLS, relay, DNS/domain, update, restore, migration, port and user-flow requalification",
+    "D2-07, D2-13, formal OPS reconciliation"
+  ]
+}

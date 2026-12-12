@@ -1,0 +1,8 @@
+REALITY
+active
+49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json
+-P OUTPUT ACCEPT
+WS
+active
+6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb  /etc/idleleo/conf/xray/config.json
+LISTEN 0      4096       127.0.0.1:18128      0.0.0.0:*    users:(("xray",pid=13356,fd=3))

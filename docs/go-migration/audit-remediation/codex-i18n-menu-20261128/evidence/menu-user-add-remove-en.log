@@ -1,0 +1,82 @@
+2
+2
+new-user@example.invalid
+
+
+1
+3
+new-user@example.invalid
+
+1
+0
+0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › Menu › Users
+1 List users
+2 Add a user…
+3 Remove a user…
+0  Back    ?  Help    L  Change language
+Choose an action › User email label:
+› UUID (leave blank for core generation; enter 0 to cancel):
+› Xray config validator path (blank for default, 0 to cancel)
+[/sandbox/usr/local/bin/xray]:
+› Confirm action · Add a user…
+Target: new-user@example.invalid
+The Go transaction will add the user and validate the candidate config.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› 
+COMMITTED: <TEST_UUID> (1795862691366321724-8)
+
+Menu › Users
+1 List users
+2 Add a user…
+3 Remove a user…
+0  Back    ?  Help    L  Change language
+Choose an action › User email label:
+› Xray config validator path (blank for default, 0 to cancel)
+[/sandbox/usr/local/bin/xray]:
+› Confirm action · Remove a user…
+Target: new-user@example.invalid
+This removes the user and applies the config; new connections cannot use these
+credentials.
+Default is cancel. Choose 1 to continue.
+1 Continue 0 Cancel
+› 
+COMMITTED: <TEST_UUID> (1795862691378642375-8)
+note: Reality shortIds are inbound-level and not attributable to one user; all shortIds were kept. Run `xray edit --short-id-remove <sid>` only if you have verified the sid is unused.
+
+Menu › Users
+1 List users
+2 Add a user…
+3 Remove a user…
+0  Back    ?  Help    L  Change language
+Choose an action › Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/28 10:44:51.650546 [Info] infra/conf/serial: Reading config: &{Name:/sandbox/etc/idleleo/conf/xray/config.json Format:json}
+Configuration OK.

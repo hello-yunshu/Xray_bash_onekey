@@ -1,0 +1,11 @@
+{
+  "removed": [
+    "etc/systemd/system/xray.service",
+    "usr/local/bin/xray",
+    "etc/idleleo/v1/metadata.json"
+  ],
+  "serviceStopped": true,
+  "serviceDisabled": true,
+  "configPreserved": true,
+  "warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-11-30T12:26:13Z",
+  "results": [
+    {
+      "job": "cert-renew",
+      "result": "failed",
+      "detail": "refusing to reload a certificate whose private key is world-readable: /etc/idleleo/cert/privkey.pem mode 0644 is world-readable",
+      "at": "2026-11-30T12:26:13Z"
+    }
+  ]
+}

@@ -239,6 +239,11 @@ func requireRunRoot(root string) error {
 	return p.RequireSandbox()
 }
 
+// LoadConfig exposes the read-only scheduler configuration so a caller that
+// must look at the same directory the job writes (the terminal menu's GeoData
+// result page) never guesses a path.
+func LoadConfig(root string) (Config, error) { return loadConfig(root) }
+
 func loadConfig(root string) (Config, error) {
 	var cfg Config
 	b, err := os.ReadFile(path(root, ConfigRel))
@@ -822,6 +827,12 @@ func certRenewJob(ctx context.Context, root string, cfg Config, at string) JobRe
 			RenewBefore:    CertRenewWindow,
 			CertGroup:      managedCertGroup(path(root, cfg.CertFile)),
 		}
+		reloadDetail := ""
+		spec.ReloadFunc = func(reloadCtx context.Context) error {
+			var reloadErr error
+			reloadDetail, reloadErr = reloadServices(reloadCtx, root)
+			return reloadErr
+		}
 		res, rerr := renewCertificate(ctx, spec)
 		if rerr != nil {
 			return certFailure(ctx, root, cfg, at, fmt.Sprintf(
@@ -836,16 +847,12 @@ func certRenewJob(ctx context.Context, root string, cfg Config, at string) JobRe
 			return certFailure(ctx, root, cfg, at,
 				"renewal completed but no readable certificate was produced")
 		}
-		reloaded, rerr := reloadServices(ctx, root)
-		if rerr != nil {
-			return certFailure(ctx, root, cfg, at, "renewal succeeded but reload failed: "+rerr.Error())
-		}
 		if err := saveCertState(root, renewed, at); err != nil {
 			return certFailure(ctx, root, cfg, at, "renewal succeeded but state could not be saved: "+err.Error())
 		}
 		detail := fmt.Sprintf(
 			"%s renewed (sha256=%s); %s; expires in %d days",
-			renewed.Name, short(renewed.Fingerprint), reloaded, int(time.Until(renewed.NotAfter).Hours()/24))
+			renewed.Name, short(renewed.Fingerprint), reloadDetail, int(time.Until(renewed.NotAfter).Hours()/24))
 		if err := ClearAlert(root, "cert-renew"); err != nil {
 			detail += "; alert not cleared: " + err.Error()
 		}

@@ -1,0 +1,96 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: active        │ Reality + raw  ·  Public entry port: 443  [0m
+[48;5;238;37m  Nginx: Not applicable │ Users: 2  ·  Certificate: not applicable  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+[36m5[0m  Edit transport and domain…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m5
+[2J[H[1;36mEdit transport and domain…[0m
+
+[48;5;238;97m  Choose what to change  [0m
+
+[2m────────────────────────────────────────────────[0m
+[48;5;238;37m  Transport: raw  [0m
+[36m1[0m  Transport  ·  raw
+[36m2[0m  Camouflage domain (SNI)
+
+[48;5;235;37m  0  Cancel   ·   ?  Help   ·   L  Change language  [0m
+
+[48;5;236;1;97m  Choose an action  [0m
+2
+[2J[H[1;36mEdit transport and domain… / Camouflage domain (SNI)[0m
+
+[48;5;238;37m  The change goes through the shared transaction: the candidate configuration is validated,  [0m
+[48;5;238;37m  managed services restart, and a failure rolls back to the previous files.                  [0m
+
+[48;5;235;37m  0  Cancel   ·   ?  Help   ·   L  Change language  [0m
+
+[48;5;236;1;97m  New camouflage domain for SNI (0 cancels)  [0m
+staticview.microsoft.com
+0
+0
+[2J[H[1;36mEdit transport and domain…[0m
+
+[48;5;236;1;97m  Camouflage domain (SNI) → staticview.microsoft.com                                            [0m
+[48;5;238;37m  Changed fields: server-names                                                                  [0m
+[48;5;238;97m  Clients may need new connection information after this change.                                [0m
+[48;5;58;93m  ! share links use the Reality SNI as the dial host because --host was not given; pass --host  [0m
+[48;5;58;93m  <address clients dial> to hand out a usable link                                              [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Apply this change
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  Confirm action › [0m[2J[H[48;5;238;37m  Cancelled; no changes were made.  [0m
+[48;5;238;37m  No changes were written.          [0m
+[2J[H[1;36mMenu › Nodes and sharing[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  View node details
+[36m2[0m  Show connection and sharing details
+[36m3[0m  Inspect configuration summary
+[36m4[0m  Change public entry port
+[36m5[0m  Edit transport and domain…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: active        │ Reality + raw  ·  Public entry port: 443  [0m
+[48;5;238;37m  Nginx: Not applicable │ Users: 2  ·  Certificate: not applicable  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

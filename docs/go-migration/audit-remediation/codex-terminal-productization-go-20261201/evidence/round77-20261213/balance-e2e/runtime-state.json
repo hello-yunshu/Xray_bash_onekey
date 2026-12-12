@@ -1,0 +1,32 @@
+{
+  "container": "idleleo-r55-nginx",
+  "topology": "TLS/WS with managed Nginx and Xray loopback backend",
+  "binary": "/tmp/idleleo-r77c",
+  "binarySha256": "40dfc56bffee3bec99c90622f26e2ee0a0849753e85a0c579fc1dcd102025e16",
+  "testBackend": "127.0.0.2:10001",
+  "protectedBackend": "127.0.0.1:10000",
+  "before": {
+    "backendCount": 1,
+    "wsFragmentSha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+    "xrayConfigSha256": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b",
+    "xrayActive": true,
+    "nginxActive": true
+  },
+  "operations": [
+    "menu add ws 127.0.0.2:10001 weight 50 explicit confirmation; result backends=2 changed=true",
+    "menu remove ws select 127.0.0.2:10001 explicit confirmation; result backends=1 changed=true"
+  ],
+  "after": {
+    "backendCount": 1,
+    "testFragmentExists": false,
+    "wsFragmentSha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+    "xrayConfigSha256": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b",
+    "xrayActive": true,
+    "nginxActive": true
+  },
+  "notProven": [
+    "No second backend process listened on 127.0.0.2:10001; this proves menu add/remove and Nginx validation/reload, not client load balancing to that address.",
+    "No public DNS/CA or other topology was tested.",
+    "The first r77b run exposed reversed zh/fa/ko confirmation arguments and retry wording on success; r77c fixes and retests them. The archived passing transcripts are r77c; the superseded r77b attempt is described in the report and is not counted as final-pass evidence."
+  ]
+}

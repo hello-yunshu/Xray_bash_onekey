@@ -1,0 +1,200 @@
+[
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141030174699",
+    "name": "release-candidate-gate",
+    "state": "SKIPPED",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141030151617",
+    "name": "release-gate",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302127",
+    "name": "Install (reality_nginx)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302125",
+    "name": "True Fresh Mode (tls)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302038",
+    "name": "Minimal Bootstrap (debian:13-slim)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301993",
+    "name": "Install (reality)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302030",
+    "name": "Install (ws_grpc_xhttp)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302059",
+    "name": "Install (tls)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302057",
+    "name": "Minimal Bootstrap (debian:12-slim)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301995",
+    "name": "Minimal Bootstrap (ubuntu:26.04)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301978",
+    "name": "Minimal Bootstrap (quay.io/centos/centos:stream10)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301906",
+    "name": "True Fresh Install (Ubuntu 24.04)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399668/job/141029301529",
+    "name": "scan",
+    "state": "SUCCESS",
+    "workflow": "Privacy Guard"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301825",
+    "name": "Stats Readout (ubuntu:24.04)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301957",
+    "name": "rill-qualification",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302056",
+    "name": "True Fresh Mode (ws_grpc_xhttp)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399659/job/141029301383",
+    "name": "verify",
+    "state": "SUCCESS",
+    "workflow": "Go CLI catalog"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399721/job/141029301376",
+    "name": "integration",
+    "state": "SUCCESS",
+    "workflow": "Rill Xray Agent"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301942",
+    "name": "True Fresh Mode (reality_nginx)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399662/job/141029301250",
+    "name": "stage-parity",
+    "state": "SUCCESS",
+    "workflow": "Go parity stage gate"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301717",
+    "name": "Relay mixing and legacy-mode guards",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301818",
+    "name": "Minimal Bootstrap (ubuntu:24.04)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301952",
+    "name": "Stats Readout (debian:12-slim)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302017",
+    "name": "Install (relay)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301920",
+    "name": "Stats Readout (quay.io/centos/centos:stream10)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301975",
+    "name": "True Fresh Mode (relay)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029301950",
+    "name": "security-regression",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399683/job/141029302102",
+    "name": "True Fresh Mode (reality)",
+    "state": "SUCCESS",
+    "workflow": "Test Install"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399667/job/141029301149",
+    "name": "realroot",
+    "state": "SUCCESS",
+    "workflow": "Go real-root change acceptance (container)"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399650/job/141029300987",
+    "name": "native-core-release-qualification",
+    "state": "SUCCESS",
+    "workflow": "Go production parity release qualification"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399665/job/141029301181",
+    "name": "preview",
+    "state": "SUCCESS",
+    "workflow": "Go preview qualification (NOT FOR RELEASE)"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161399659/job/141029302691",
+    "name": "generate-review-artifact",
+    "state": "SKIPPED",
+    "workflow": "Go CLI catalog"
+  },
+  {
+    "link": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46161385622/job/141029259013",
+    "name": "scan",
+    "state": "SUCCESS",
+    "workflow": "Privacy Guard"
+  }
+]

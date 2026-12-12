@@ -1,0 +1,60 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m6
+[2J[H[1;36m  Maintenance et mises à jour[0m
+
+[33m  La source de mise à jour du gestionnaire n’est pas configurée. La[0m
+[33m  vérification et l’application sont des actions distinctes.[0m
+
+  [36m1[0m  Mises à jour
+  [36m2[0m  Composants et GeoData
+  [36m3[0m  Sauvegarde et restauration
+  [36m4[0m  Migration et réparation
+  [36m5[0m  Désinstallation
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0mL
+[2J[H[1;36m  Changer de langue[0m
+
+[2m  Utilisée pour cette session ; les paramètres système n’ont pas changé.[0m
+
+  1  简体中文
+  2  English
+  3  Français   ✓ Actuelle
+  4  فارسی
+  5  Русский
+  6  한국어
+
+[2m  0  Annuler[0m
+[1m  Choisissez une action › [0m

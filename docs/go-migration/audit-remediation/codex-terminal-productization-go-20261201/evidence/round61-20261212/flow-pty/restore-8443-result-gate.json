@@ -1,0 +1,15 @@
+{
+  "kind": "ok",
+  "mode": "color",
+  "size": [
+    80,
+    24
+  ],
+  "old": "18445",
+  "new": "8443",
+  "required": [
+    "menu.port.result.okTitle",
+    "menu.port.result.clientOK"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 1,
+  "candidateSourceSha": "963a6f841305762b9fdf47e4cb6d734b9e082fe0",
+  "sourceCommits": [
+    "630aecdb7",
+    "9a8ccc13f",
+    "aec743dc6",
+    "963a6f841"
+  ],
+  "privacyHygiene": "clean (0 findings; Round20 evidence and report scan)",
+  "indexedFileCount": 130,
+  "files": [
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/acceptance-ledger-round20-20261207.md",
+      "sizeBytes": 3360,
+      "sha256": "e6f6cd548496247f0f1e6e933e8a38d4a1de4732ae836250ddd0edfc824c8ab4",
+      "role": "Round20 audit deliverable"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/README.md",
+      "sizeBytes": 1826,
+      "sha256": "6036e6fbd9eeb47e65ce926dc9f9a97ad9e80736a17769a6833529535866c89c",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/apt-update.log",
+      "sizeBytes": 1638,
+      "sha256": "434f769fb5ca1a8ac864f0afa957396e934929a201706f083572b7424201136b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-activate.json",
+      "sizeBytes": 1037,
+      "sha256": "e9b06b1f1afe6d428c1db4fa75d5a0fa837201e6a61457b7a499e6cd2ae93134",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-audit.json",
+      "sizeBytes": 2614,
+      "sha256": "6adfcc80326f4edf13698be860bb0603e90e3fc383caf7e86e17069a7519df89",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-prepare-exit.txt",
+      "sizeBytes": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-prepare.err",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-prepare.json",
+      "sizeBytes": 1773,
+      "sha256": "79294b63d65f5ae38784866a3a42ce98fd2e431f38c3ba2b1827686c553a28ca",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-status.json",
+      "sizeBytes": 524,
+      "sha256": "95fd1809adda49f12f54245a5a324aab856ebf47155e7335020e1ce6ebf7b09e",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/bridge-validate.json",
+      "sizeBytes": 998,
+      "sha256": "5cd097c35e60198608b40670430975fa4d6a81aa74d6e990694181be5b7cdc5a",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/candidate.sha256",
+      "sizeBytes": 74,
+      "sha256": "d0f46f494c716bc6637401ead2156e59efe8603bedd31a8ad51613451eca42e7",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/cert-facts.log",
+      "sizeBytes": 126,
+      "sha256": "61ae8bfbcdf82eb188edc43881ddba5adf659792cd09805bd085a7a4ecc5d159",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/cert-pair-after.sha256",
+      "sizeBytes": 186,
+      "sha256": "ff6d875a795c8799fdd8a343bd082f20d652f0e20045cad651af9cfc97245cf4",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/cert-pair-before.sha256",
+      "sizeBytes": 186,
+      "sha256": "ff6d875a795c8799fdd8a343bd082f20d652f0e20045cad651af9cfc97245cf4",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/cron-after.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/cron-before.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/docker-container-id.txt",
+      "sizeBytes": 65,
+      "sha256": "e704fb6bbfc31f425ba8296849b8928c2b0e5ba1d24648956115202802a4423f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/docker-image-id.txt",
+      "sizeBytes": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/docker-network-id.txt",
+      "sizeBytes": 65,
+      "sha256": "3ae6dd1940098143197e800f77ddb56148b9bee2e29eb168ed96135ad462ae8f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/go-cert-cleanup-plan.json",
+      "sizeBytes": 2028,
+      "sha256": "60c9f05a931317e6ff034369d370ccb0076760daddd5f417ba5844f5d387a946",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/go-cert-status.json",
+      "sizeBytes": 572,
+      "sha256": "5f0c56ae132967614329dbcb20fc7b7820b8547b4959bc7fe5c0f423b89d708e",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/https-body-after.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/https-body-before.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/https-body.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/key-mode-after-bridge.txt",
+      "sizeBytes": 25,
+      "sha256": "25131d676801b65d12fa562ecd93fec9ff2be4f4ba7c5aeae0132f0e4e1215c1",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/nginx-access-after.log",
+      "sizeBytes": 646,
+      "sha256": "72b9d46ba323866471cdec72f9e9d6ecff88d0324412e8e71e6a1ec84434b2eb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/nginx-active.log",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/nginx-config-after-bridge.txt",
+      "sizeBytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/nginx-config-test.log",
+      "sizeBytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/nginx-install.log",
+      "sizeBytes": 2031,
+      "sha256": "6e53eca70bc65975e39ef7c4f8347b68109dd02b34c0a3bc4bae12899169bcab",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/openssl-cert-generation.log",
+      "sizeBytes": 3693,
+      "sha256": "5d427929a9ac80de88f54546010014cca2e43b315bb890293843eab903e05d8a",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/runner.log",
+      "sizeBytes": 369,
+      "sha256": "b84a80613008c3ff6001fadb3976b5ddc8822e9bc1b7440fe5dee39bb8b5f81f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/services-after-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/services-after-menu.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/services-before-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/systemd-state.txt",
+      "sizeBytes": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/tls-client-after.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/tls-client-before.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/tls-client-probe.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/trust-store-update.log",
+      "sizeBytes": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/upstream-http-after.log",
+      "sizeBytes": 60,
+      "sha256": "7a90d1a5fc15c08251b699aaf5e41a208923cc71d31e5e5192839ef44e2abac8",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/upstream-http.log",
+      "sizeBytes": 60,
+      "sha256": "567edf7f9d5c51caf0b0901af3278d19ca9df243fddaa50e25788b2f94d70f96",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-active.log",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-client-after.log",
+      "sizeBytes": 600,
+      "sha256": "cd4ddd35e3acb57b85287b46c45de1117220ae0c8dff6b39ffa2076920097afc",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-client-config-test.log",
+      "sizeBytes": 474,
+      "sha256": "27b3bffb793d919d887375fc838e30a9643f3425abbdbc846c32713bf9483e2d",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-client.log",
+      "sizeBytes": 600,
+      "sha256": "8b5db5180ff0b34ad55680ad5223880831113a43e1940db57a591271a24a6541",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-config-after-bridge.txt",
+      "sizeBytes": 484,
+      "sha256": "b72052dc57bdd9f0d69e24f5279be864a46fd4592afe7e3a9e284d3ea5fc8241",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-config-test.log",
+      "sizeBytes": 484,
+      "sha256": "33947b56d7b48d3432e6fbad96b0da6daf0f819a11397e16d5a373b6104afbd5",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-tls-client-after.txt",
+      "sizeBytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-tls-client-body-after.txt",
+      "sizeBytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-tls-client-body.txt",
+      "sizeBytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/logs/xray-tls-client-probe.txt",
+      "sizeBytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/pty/bash-cert-status.pty.log",
+      "sizeBytes": 10698,
+      "sha256": "53ec8f1aab141bf490a7ae45ec559ecf6b44c04273319a9fff169f208ae481cc",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/pty/go-cert-cleanup.pty.log",
+      "sizeBytes": 2821,
+      "sha256": "a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/pty/go-cert-status.pty.log",
+      "sizeBytes": 3314,
+      "sha256": "8db637be98a8899b6cbf5ef7a17e0a0c81a0847f3044d960a3d759eda20ccd9e",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/finalrun/run_inside.sh",
+      "sizeBytes": 11680,
+      "sha256": "486877cb3ced00c88167af5e8e245027a95a0cf28aa8eb82898c5d5466d17315",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/apt-update.log",
+      "sizeBytes": 1638,
+      "sha256": "279bbf9a80454f58497aa47b940ea4bd89832ec28cbdf1a1c034375cd8f76f7a",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-activate.json",
+      "sizeBytes": 1037,
+      "sha256": "24aff9bd437afd496658851d1146bfe7801f6ca3f7678769aa1a431e16b5c7d0",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-audit.json",
+      "sizeBytes": 2614,
+      "sha256": "f4d10a9cc39dad9260432360c7154fac67ce6289560e06c4d739621d17ccc7ec",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-prepare-exit.txt",
+      "sizeBytes": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-prepare.err",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-prepare.json",
+      "sizeBytes": 1773,
+      "sha256": "79294b63d65f5ae38784866a3a42ce98fd2e431f38c3ba2b1827686c553a28ca",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-status.json",
+      "sizeBytes": 524,
+      "sha256": "6e6e2bb03389834e2712b32b455c8d69d8fcd2e490ace2f3e1331940e49be922",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/bridge-validate.json",
+      "sizeBytes": 998,
+      "sha256": "7476af11c9303bb5f96133596df63a9366f11544e295a3fed2947db3221a8c76",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/candidate.sha256",
+      "sizeBytes": 74,
+      "sha256": "d0f46f494c716bc6637401ead2156e59efe8603bedd31a8ad51613451eca42e7",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/cert-facts.log",
+      "sizeBytes": 126,
+      "sha256": "6ca8ced98e36faa241b862cb1b0331fe2c2d882868ab09039f4cdfb7699dcfdd",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/cert-pair-after.sha256",
+      "sizeBytes": 186,
+      "sha256": "585506a5cb48d7948e5de446b7b44fd9482d3ff302c29db9210c3f7cc413fd82",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/cert-pair-before.sha256",
+      "sizeBytes": 186,
+      "sha256": "585506a5cb48d7948e5de446b7b44fd9482d3ff302c29db9210c3f7cc413fd82",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/cron-after.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/cron-before.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/docker-container-id.txt",
+      "sizeBytes": 65,
+      "sha256": "d57a7c0977b338cbc785bddf30b83209d2b5c724a4d7d937b375f0137e522d55",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/docker-image-id.txt",
+      "sizeBytes": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/docker-network-id.txt",
+      "sizeBytes": 65,
+      "sha256": "f6b6027ff2416feb50e20e89bd1b42477fc74820f32026d68682a85116b9ae68",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/go-cert-cleanup-plan.json",
+      "sizeBytes": 2028,
+      "sha256": "60c9f05a931317e6ff034369d370ccb0076760daddd5f417ba5844f5d387a946",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/go-cert-status.json",
+      "sizeBytes": 572,
+      "sha256": "1ebfbc2384243fdd303754d824a1b8c4e6af3ff2eaba1272b28aded73edc1d0b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/https-body-after.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/https-body-before.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/https-body.txt",
+      "sizeBytes": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/key-mode-after-bridge.txt",
+      "sizeBytes": 25,
+      "sha256": "25131d676801b65d12fa562ecd93fec9ff2be4f4ba7c5aeae0132f0e4e1215c1",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/nginx-access-after.log",
+      "sizeBytes": 640,
+      "sha256": "61ac9ba46f887804db04f4b01e3e4a1a5a54ff70ca4aeff15e7eeb363a23ba35",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/nginx-active.log",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/nginx-config-after-bridge.txt",
+      "sizeBytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/nginx-config-test.log",
+      "sizeBytes": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/nginx-install.log",
+      "sizeBytes": 2031,
+      "sha256": "9366e17eb4a7fea8b0101f1670d4465989cd114f335c69f7d3e7e0f08ee7a8af",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/openssl-cert-generation.log",
+      "sizeBytes": 3150,
+      "sha256": "19e0eb40117bde05ad1041ddb1b6bf93b9c412feecf936e8a72aadcb29cf6bb2",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/runner.log",
+      "sizeBytes": 369,
+      "sha256": "b84a80613008c3ff6001fadb3976b5ddc8822e9bc1b7440fe5dee39bb8b5f81f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/services-after-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/services-after-menu.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/services-before-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/systemd-state.txt",
+      "sizeBytes": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/tls-client-after.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/tls-client-before.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/tls-client-probe.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/trust-store-update.log",
+      "sizeBytes": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/upstream-http-after.log",
+      "sizeBytes": 60,
+      "sha256": "6b5d69d3fc46fbc6cc2de459ce0addd01e3f1a3162559ef2e819ec4a6c158fbf",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/upstream-http.log",
+      "sizeBytes": 60,
+      "sha256": "cb36150203c0b5c79b4b2097a1f7cb8f4dae0ed697c2d1942ce368494909eaad",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-active.log",
+      "sizeBytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-client-after.log",
+      "sizeBytes": 600,
+      "sha256": "69c7552d0773d2a56d6bb6df71c3e706530be1c5ec8a41c8d68501c246fa279d",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-client-config-test.log",
+      "sizeBytes": 474,
+      "sha256": "a7f3fff8eece55ba882b97b088432b235c0aebacf93f80c25b5bffeea77a7598",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-client.log",
+      "sizeBytes": 600,
+      "sha256": "0326e85743218122c7d1cab9e2bdb13bb5f08cc0c24c2f41fa3c46263d08b888",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-config-after-bridge.txt",
+      "sizeBytes": 484,
+      "sha256": "98f1d52dedd2dc6e56b44698a62416830f27c704e2537be56ec4ba88d46f382a",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-config-test.log",
+      "sizeBytes": 484,
+      "sha256": "1d97ccd99ac938bb257b6b4a51bf07d9aad263330f5056cca832aea7d40bab4f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-tls-client-after.txt",
+      "sizeBytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-tls-client-body-after.txt",
+      "sizeBytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-tls-client-body.txt",
+      "sizeBytes": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/logs/xray-tls-client-probe.txt",
+      "sizeBytes": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/pty/bash-cert-status.pty.log",
+      "sizeBytes": 10698,
+      "sha256": "f7c3e5b11a754b27a095029766e62f6ad1fe129eb96246234ea4ddb14e8cbbcc",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/pty/go-cert-cleanup.pty.log",
+      "sizeBytes": 2821,
+      "sha256": "a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/pty/go-cert-status.pty.log",
+      "sizeBytes": 3314,
+      "sha256": "6e0b8591d19eac224c8c5abb1a9dd2e2f31e36183a6e7afd6a4342e08155eea4",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/recheck/run_inside.sh",
+      "sizeBytes": 11680,
+      "sha256": "486877cb3ced00c88167af5e8e245027a95a0cf28aa8eb82898c5d5466d17315",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-postfix-20261207/run_inside.sh",
+      "sizeBytes": 11680,
+      "sha256": "486877cb3ced00c88167af5e8e245027a95a0cf28aa8eb82898c5d5466d17315",
+      "role": "post-fix same-root runtime verification"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/README.md",
+      "sizeBytes": 2436,
+      "sha256": "77b9bb90378e536590cefa66a4ad817fef40ffbf4162d896451b2ce81ca14fe0",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-activate.json",
+      "sizeBytes": 1037,
+      "sha256": "93744e444bc159e00ea468cd7749cce305f373448dccc70ccb42f9efc22d0397",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-audit.json",
+      "sizeBytes": 2551,
+      "sha256": "ac1e8355db7aaeb2685abdcfe05a785e511bfc5db5ca12c4959bb08f2d70f179",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-prepare.json",
+      "sizeBytes": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/bridge-status.json",
+      "sizeBytes": 524,
+      "sha256": "09efd1e082fc86adf55ec234692b6994d187e747d265296cd085c6538dfb55a2",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cert-pair-after.sha256",
+      "sizeBytes": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cert-pair-before.sha256",
+      "sizeBytes": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cron-after.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/cron-before.sha256",
+      "sizeBytes": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/runner-exit.txt",
+      "sizeBytes": 14,
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/runner.log",
+      "sizeBytes": 369,
+      "sha256": "b84a80613008c3ff6001fadb3976b5ddc8822e9bc1b7440fe5dee39bb8b5f81f",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/services-after-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/services-before-bridge.txt",
+      "sizeBytes": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/tls-client-after.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/bridge-audit-runtime-repro-20261207/logs/tls-client-before.txt",
+      "sizeBytes": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb",
+      "role": "pre-fix runtime reproduction"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-round20-20261207.md",
+      "sizeBytes": 7034,
+      "sha256": "5c1fb8af35fa5f59925bc65ed22f745935f1589debf7b56a2ae0e7aaf0428cec",
+      "role": "Round20 audit deliverable"
+    },
+    {
+      "path": "internal/legacybridge/audit.go",
+      "sizeBytes": 25412,
+      "sha256": "3057c31da5d950781747e998e3062b42cb1b97f74b627c369d24eea59518134b",
+      "role": "Round20 product delta"
+    },
+    {
+      "path": "internal/legacybridge/bridge.go",
+      "sizeBytes": 52069,
+      "sha256": "f58fc986111939a4f6bb109f07bbb53cd5f79d75bd6f55da00f4719bd97ad5ae",
+      "role": "Round20 product delta"
+    },
+    {
+      "path": "internal/legacybridge/bridge_test.go",
+      "sizeBytes": 34990,
+      "sha256": "460c6fe7006f300d08a0e72c0ed1198e8b0455d23ebac9b90e585507f1a5e7ab",
+      "role": "Round20 product delta"
+    }
+  ]
+}

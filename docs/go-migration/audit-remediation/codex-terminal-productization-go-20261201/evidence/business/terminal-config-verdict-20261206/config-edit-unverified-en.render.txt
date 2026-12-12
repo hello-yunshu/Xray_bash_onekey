@@ -1,0 +1,16 @@
+Edit transport and domain…
+
+  Camouflage domain (SNI) → staticview.microsoft.com
+  Configuration committed
+  ✓ Configuration committed.
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Update the client connection information before handing it out.
+  ! share links use the Reality SNI as the dial host because --host was not
+  given; pass --host <address clients dial> to hand out a usable link
+
+──────────────────────────────────────────────────────────────────────────────
+2  Execution details
+
+  0  Back
+  Choose an action ›

@@ -14,9 +14,10 @@ through the proxy, and then compares:
     config, 2 invalid arguments), and
   * the scheduled `stats-collect` job writing `schedule/stats.json`.
 
-`watch` and `reset` are not implemented in Go on purpose. The fixture asserts
-they are refused explicitly (unknown flag, exit 2) instead of being silently
-accepted, and records the Bash baseline exit-code differences in evidence.
+Go implements a bounded, read-only `--watch` mode that the Bash baseline does
+not provide. The fixture verifies multiple real samples and continues to
+assert that counter-mutating `--reset` is refused. It also records the Bash
+baseline exit-code differences in evidence.
 """
 import json
 import os
@@ -356,8 +357,19 @@ def main(f):
                 "stats queries leave the root tree byte-identical",
                 f"{before_config[:12]} -> {after_config[:12]}")
 
-        # 6) Explicit unsupported watch/reset instead of silent acceptance.
-        for flag in ("--watch", "--reset", "--yes"):
+        # 6) Go's bounded watch mode adds live sampling beyond Bash's snapshot.
+        watch = f.run([f.go, "--root", str(root), "stats", "--watch",
+                       "--samples", "2", "--interval", "250ms"], timeout=30)
+        f.check(watch.rc == 0, "stats --watch exits 0", f"rc={watch.rc} {watch.err[:200]}")
+        f.check("sample=1/2" in watch.out and "sample=2/2" in watch.out,
+                "stats --watch emits both bounded samples", watch.out[:1200])
+        f.check(up_name in watch.out and down_name in watch.out,
+                "stats --watch includes live inbound counters", watch.out[:1200])
+        f.write_json("watch-output.json", {"stdout": watch.out, "stderr": watch.err,
+                                            "exitCode": watch.rc})
+
+        # Counter mutation is deliberately not part of the Go stats contract.
+        for flag in ("--reset", "--yes"):
             refused = f.run([f.go, "--root", str(root), "stats", flag], timeout=30)
             f.check(refused.rc == 2, f"stats {flag} is refused with exit 2",
                     f"rc={refused.rc}")
@@ -387,7 +399,8 @@ def main(f):
         bad_json = f.run([f.go, "--root", str(root), "stats", "--path",
                           "etc/idleleo/conf/xray/bad.json"], timeout=30)
         f.check(bad_json.rc == 3, "invalid config JSON exits 3", f"rc={bad_json.rc}")
-        f.check("not valid JSON" in bad_json.err, "invalid JSON is explained",
+        f.check("not valid JSON" in bad_json.err or "不是合法的 JSON" in bad_json.err,
+                "invalid JSON is explained in the selected language",
                 bad_json.err.strip()[:160])
 
         missing_root = work / "empty-root"
@@ -399,7 +412,8 @@ def main(f):
         non_root = f.run(["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups",
                           str(f.go), "stats", "--json"], timeout=30)
         f.check(non_root.rc == 5, "non-root stats exits 5", f"rc={non_root.rc}")
-        f.check("requires root" in non_root.err, "non-root refusal is explicit",
+        f.check("requires root" in non_root.err or "需要 root 权限" in non_root.err,
+                "non-root refusal is explicit in the selected language",
                 non_root.err.strip()[:160])
         bash_non_root = f.run(["setpriv", "--reuid=65534", "--regid=65534",
                                "--clear-groups", "bash", str(script),
@@ -447,7 +461,8 @@ def main(f):
         f.check(not wait_port(api_port, timeout=1.0), "Xray API is down")
         down = f.run([f.go, "--root", str(root), "stats", "--json"], timeout=60)
         f.check(down.rc == 8, "stats with the API down exits 8", f"rc={down.rc}")
-        f.check("stats query failed" in down.err, "API-down error is explicit",
+        f.check("stats query failed" in down.err or "统计查询失败" in down.err,
+                "API-down error is explicit in the selected language",
                 down.err.strip()[:200])
         bash_down = baseline(f, script, config_path, xray, "--json")
         f.check(bash_down.rc == 2, "Bash API-down baseline exits 2 (documented divergence)",

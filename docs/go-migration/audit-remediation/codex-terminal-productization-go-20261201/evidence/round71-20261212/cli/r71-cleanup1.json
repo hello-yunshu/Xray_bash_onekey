@@ -1,0 +1,17 @@
+{
+  "upstream": "reality",
+  "backends": [
+    {
+      "host": "127.0.0.3",
+      "port": 19444,
+      "weight": 50,
+      "file": "/tmp/r71/etc/idleleo/conf/nginx/127.0.0.3.realityServers"
+    }
+  ],
+  "changed": true,
+  "file": "/tmp/r71/etc/idleleo/conf/nginx/127.0.0.2.realityServers",
+  "probed": false,
+  "warnings": [
+    "managed nginx service is not managed on this root; reload skipped, run 'systemctl reload nginx' manually"
+  ]
+}

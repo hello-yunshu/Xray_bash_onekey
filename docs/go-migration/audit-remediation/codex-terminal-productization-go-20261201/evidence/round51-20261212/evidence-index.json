@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "round": 51,
+  "date": "2026-12-12",
+  "candidateSha256": "2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2",
+  "report": "../../report-round51-20261212.md",
+  "checksums": "SHA256SUMS",
+  "overall": "DIRECT_REALITY_RESULT_OK_SIX_LANG_80_40; GOAL_NO_GO_OPEN",
+  "resultOkTranscripts": 24,
+  "matrix": {
+    "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+    "columns": [80, 40],
+    "rows": 24,
+    "directions": ["8443_to_18445_or_18446", "return_to_8443"],
+    "finalScreenSemanticChecks": "24/24 PASS"
+  },
+  "independentProbe": {
+    "port": 18445,
+    "validator": "ok",
+    "services": "ok",
+    "clientProbe": "REAL_CLIENT_PASS",
+    "http": "200 OK, 589 body bytes",
+    "summary": {"ok": 9, "warn": 2, "fail": 0, "skip": 2, "unknown": 0},
+    "report": "gates/client-probe-18445.json"
+  },
+  "restored": {
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "xray": "active",
+    "listener": "*:8443"
+  },
+  "limitations": [
+    "Direct Reality/raw only; no Nginx/TLS dual-port topology",
+    "No 120-column, alternate-height, ASCII/NO_COLOR or native RTL matrix",
+    "Persian preview PNG renderer failed on a combining character; raw and sanitized PTY remain",
+    "Not independent design signoff, owner acceptance, full topology requalification or overall GO"
+  ]
+}

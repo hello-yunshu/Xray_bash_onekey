@@ -1,0 +1,13 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+capture=bash bytes=10698
+Traceback (most recent call last):
+  File "/final-e2e/pty_capture.py", line 63, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/final-e2e/pty_capture.py", line 32, in main
+    wait('请输入选项:'.encode(),180)
+  File "/final-e2e/pty_capture.py", line 29, in wait
+    raise TimeoutError(repr(mark))
+TimeoutError: b'\xe8\xaf\xb7\xe8\xbe\x93\xe5\x85\xa5\xe9\x80\x89\xe9\xa1\xb9:'

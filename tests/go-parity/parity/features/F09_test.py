@@ -310,7 +310,7 @@ http {{}}
     guard_before = f.tree_digest(conf_dir)
     guards = [
         ("remove loopback", ["remove", "--upstream", "reality", "--host", "127.0.0.1"], 1,
-         "refusing to remove the local 127.0.0.1 backend"),
+         "refusing to remove the managed 127.0.0.1 backend"),
         ("reserved port", ["add", "--upstream", "reality", "--host", "10.0.0.3",
                            "--port", "443"], 1, "port 443 is reserved by the managed install"),
         ("invalid host", ["add", "--upstream", "reality", "--host", "bad host",
@@ -492,9 +492,9 @@ http {{
     # ---- S9: environment gates -----------------------------------------
     no_meta = work / "gate-no-metadata"
     write_text(no_meta / ".idleleo-phase01-sandbox", "I_ACCEPT_DISPOSABLE_SANDBOX\n")
-    r = f.run([f.go, "--root", no_meta, "xray", "balance", "add", "--upstream", "reality",
+    r = f.run([f.go, "--lang", "en", "--root", no_meta, "xray", "balance", "add", "--upstream", "reality",
                "--host", "10.0.0.9", "--port", "8443"])
-    f.check(r.rc == 3 and "缺少 manager metadata" in r.text,
+    f.check(r.rc == 3 and "manager metadata" in r.text,
             "root without metadata exits 3", r.text[:200])
     no_anchor = work / "gate-no-anchor"
     write_text(no_anchor / ".idleleo-phase01-sandbox", "I_ACCEPT_DISPOSABLE_SANDBOX\n")

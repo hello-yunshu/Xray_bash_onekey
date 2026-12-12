@@ -1,0 +1,41 @@
+?   	github.com/hello-yunshu/Xray_bash_onekey/artifacts/intake-20261121/xray-audit-20261121	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.029s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.244s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.015s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	2.217s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.283s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	13.642s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.123s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.273s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.266s
+--- FAIL: TestNginxWorkerGenerationRequiresANewDirectChild (1.00s)
+    guard_round3_test.go:202: a new live child should confirm the process generation: Nginx reload command succeeded but no new worker generation appeared within 1s
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	16.260s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.117s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.028s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.232s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.096s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	5.074s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.069s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.350s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.052s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.189s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.095s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.515s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.587s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.233s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.028s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.024s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.147s
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/e2e-diff/drivers	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/go-parity/acme	[no test files]
+FAIL

@@ -1,0 +1,209 @@
+{
+  "candidate": "r65",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 14,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 42,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-narrow",
+      "cols": 40,
+      "rows": 24,
+      "nonemptyRows": 14,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 30,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-new",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 9,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 41,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-legacy",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 9,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 41,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-fault",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 16,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 42,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-relay",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 16,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 52,
+      "missingRequiredText": []
+    },
+    {
+      "id": "users",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 12,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 47,
+      "missingRequiredText": []
+    },
+    {
+      "id": "add-user",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 6,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 42,
+      "missingRequiredText": []
+    },
+    {
+      "id": "remove-preview",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 9,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 78,
+      "missingRequiredText": []
+    },
+    {
+      "id": "port-preview",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 13,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 57,
+      "missingRequiredText": []
+    },
+    {
+      "id": "result-ok",
+      "cols": 80,
+      "rows": 40,
+      "nonemptyRows": 11,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 49,
+      "missingRequiredText": []
+    },
+    {
+      "id": "result-error",
+      "cols": 40,
+      "rows": 24,
+      "nonemptyRows": 14,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 38,
+      "missingRequiredText": []
+    },
+    {
+      "id": "result-partial",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 12,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 69,
+      "missingRequiredText": []
+    },
+    {
+      "id": "result-cancel",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 4,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 49,
+      "missingRequiredText": []
+    },
+    {
+      "id": "maintenance",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 9,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 48,
+      "missingRequiredText": []
+    },
+    {
+      "id": "language",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 10,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 34,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-en",
+      "cols": 80,
+      "rows": 24,
+      "nonemptyRows": 14,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 51,
+      "missingRequiredText": []
+    },
+    {
+      "id": "home-ascii",
+      "cols": 40,
+      "rows": 24,
+      "nonemptyRows": 14,
+      "overflowLines": 0,
+      "escapeInText": false,
+      "status": "PASS",
+      "maxWidth": 34,
+      "asciiEscBytes": 0,
+      "asciiNonASCIIBytes": 0,
+      "missingRequiredText": []
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "note": "Visible-text assertions and terminal geometry only; not independent visual design acceptance."
+}

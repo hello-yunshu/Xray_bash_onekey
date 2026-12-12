@@ -1,0 +1,38 @@
+[
+  {
+    "case": "no-tty",
+    "exitCode": 2,
+    "stdoutBytes": 868,
+    "stderrBytes": 41,
+    "stdoutHasESC": false,
+    "stderrRejectsTTY": true,
+    "status": "PASS"
+  },
+  {
+    "case": "dev-null",
+    "exitCode": 2,
+    "stdoutBytes": 868,
+    "stderrBytes": 41,
+    "stdoutHasESC": false,
+    "stderrRejectsTTY": true,
+    "status": "PASS"
+  },
+  {
+    "case": "json-alone",
+    "exitCode": 2,
+    "stdoutBytes": 0,
+    "stderrBytes": 41,
+    "stdoutHasESC": false,
+    "stderrRejectsTTY": true,
+    "status": "PASS"
+  },
+  {
+    "case": "pipe-stdin",
+    "exitCode": 2,
+    "stdoutBytes": 868,
+    "stderrBytes": 41,
+    "stdoutHasESC": false,
+    "stderrRejectsTTY": true,
+    "status": "PASS"
+  }
+]

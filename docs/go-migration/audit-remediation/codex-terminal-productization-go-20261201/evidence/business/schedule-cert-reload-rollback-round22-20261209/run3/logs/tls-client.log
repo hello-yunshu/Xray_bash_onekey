@@ -1,0 +1,51 @@
+depth=2 CN = Pebble Root CA 67e92a
+verify return:1
+depth=1 CN = Pebble Intermediate CA 23b07b
+verify return:1
+depth=0 
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:
+   i:CN = Pebble Intermediate CA 23b07b
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  8 18:20:39 2026 GMT; NotAfter: Mar  8 18:20:38 2027 GMT
+ 1 s:CN = Pebble Intermediate CA 23b07b
+   i:CN = Pebble Root CA 67e92a
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec  8 18:19:05 2026 GMT; NotAfter: Dec  8 18:19:05 2056 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBjzCCATSgAwIBAgIIQ7uiFdwUgDswCgYIKoZIzj0EAwIwKDEmMCQGA1UEAxMd
+UGViYmxlIEludGVybWVkaWF0ZSBDQSAyM2IwN2IwHhcNMjYxMjA4MTgyMDM5WhcN
+MjcwMzA4MTgyMDM4WjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfvZ+XJt3
+p7sMXJr6B5C2bfpslha1+t89Vh+D/wedXI8RdV4glnM3iEYWbXKqv8R+L4cV8Vum
+57m/4HUkOyxWaqNwMG4wDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUF
+BwMBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAU6uH/sDRmXUla1ZU/Sjpb9kCD
+WDcwGAYDVR0RAQH/BA4wDIIKbm9kZS5sb2NhbDAKBggqhkjOPQQDAgNJADBGAiEA
+2UaYCYZ0VTbPVKyxz9bJyK8XKLPunAAcThYSQlz7qDMCIQCk90PeU8TtKRAmwzxl
+B3if0HKT1o3P3jlccph9Dit4IQ==
+-----END CERTIFICATE-----
+subject=
+issuer=CN = Pebble Intermediate CA 23b07b
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1211 bytes and written 376 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE

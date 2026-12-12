@@ -1,0 +1,54 @@
+{
+  "testedSourceCommit": "a9b1ce1f5f10895d150394951e5aad027384ac07",
+  "candidateLinuxArm64Sha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+  "runtime": "golang:1.27.4-bookworm Docker PTY; network none; 80 columns; TERM=dumb; disposable empty root; six independent --lang launches",
+  "procedure": "At the home prompt enter 99; assert the exact locale invalid-choice message; assert the menu redraws; enter 0; capture process rc.",
+  "expectedMessages": {
+    "zh": "无效选项，请输入菜单编号。",
+    "en": "Invalid choice. Enter a menu number.",
+    "fr": "Choix invalide. Saisissez un numéro du menu.",
+    "fa": "گزینه نامعتبر است. شمارهٔ منو را وارد کنید.",
+    "ru": "Неверный выбор. Введите номер пункта меню.",
+    "ko": "잘못된 선택입니다. 메뉴 번호를 입력하세요."
+  },
+  "runs": {
+    "zh": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    },
+    "en": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    },
+    "fr": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    },
+    "fa": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    },
+    "ru": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    },
+    "ko": {
+      "rc": 0,
+      "invalidMessageObserved": true,
+      "menuRedrawn": true,
+      "exitAfterZero": true
+    }
+  },
+  "result": "All six real PTYs matched the correct localized error message, remained interactive, accepted exit, and returned rc=0. No configuration files were created or changed.",
+  "initialAttempt": "A sandboxed Docker attempt failed before process launch with permission denied on the local Docker socket; that setup attempt did not run the product. Corrected elevated isolated PTYs are captured here."
+}

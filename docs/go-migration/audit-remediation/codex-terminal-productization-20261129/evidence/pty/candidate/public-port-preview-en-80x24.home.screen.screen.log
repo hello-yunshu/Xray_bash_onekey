@@ -1,0 +1,19 @@
+[1;36mIdleleo · Xray Manager[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  Status: Installed  [0m
+[48;5;238;97m  Xray: active  ·  Nginx: Not applicable  [0m
+[48;5;238;97m  Role: Node  ·  Transport: raw  [0m
+[48;5;238;97m  Public entry port: 8443  ·  Users: 1  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  Nodes and sharing[0m
+[1m2  Users[0m
+[1m3  Network and security[0m
+[1m4  Certificates[0m
+[1m5  Runtime and diagnostics[0m
+[1m6  Maintenance and updates[0m
+[1m7  Settings[0m
+
+[48;5;238;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;238;1;97m  Choose an action

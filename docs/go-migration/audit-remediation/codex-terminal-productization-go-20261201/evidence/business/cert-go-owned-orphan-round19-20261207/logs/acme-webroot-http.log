@@ -1,0 +1,4 @@
+127.0.0.1 - - [07/Dec/2026 11:37:37] "GET / HTTP/1.1" 200 -
+172.19.0.2 - - [07/Dec/2026 11:37:37] "GET /.well-known/acme-challenge/<redacted-acme-token> HTTP/1.1" 200 -
+172.19.0.2 - - [07/Dec/2026 11:37:37] "GET /.well-known/acme-challenge/<redacted-acme-token> HTTP/1.1" 200 -
+172.19.0.2 - - [07/Dec/2026 11:37:37] "GET /.well-known/acme-challenge/<redacted-acme-token> HTTP/1.1" 200 -

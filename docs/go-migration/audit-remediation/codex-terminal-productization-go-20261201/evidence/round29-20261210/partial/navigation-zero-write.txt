@@ -1,0 +1,7 @@
+22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb  /etc/idleleo/conf/nginx/00-xray.conf
+18ce0662e5e6941393ed1693c0ebd9a60c5fa8509bfef2f24aef9fb51f289f10  /etc/idleleo/conf/nginx/01-xray-80.conf
+f2db9aaaa1312db9a51d3b0d516a019db9f048a54df63837eda2ebed7bc05a22  /etc/idleleo/conf/nginx/02-xray-server.conf
+055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14  /etc/idleleo/conf/nginx/127.0.0.1.wsServers
+28924d8c868aedb98e996bd4af1e3c4342d532e59f0ed7bd0e406905e0fb2fa0  /etc/idleleo/conf/nginx/nginx.default
+9ce4c6904ff0b310f3acf7ee63ab9883d6a8ba92e3dcb4e51d36e53960669b6e  /etc/idleleo/conf/xray/config.json
+identical=yes

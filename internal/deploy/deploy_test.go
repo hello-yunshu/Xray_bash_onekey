@@ -402,6 +402,57 @@ func TestManagedNginxFailureReportsResidualInstall(t *testing.T) {
 	}
 }
 
+func TestXrayValidationFailureRestoresPreRepairNginxMainAndUnit(t *testing.T) {
+	root := sandbox(t)
+	mainPath := filepath.Join(root, nginx.InstallDirRel, "conf", "nginx.conf")
+	unitPath := filepath.Join(root, nginx.UnitRel)
+	for path, body := range map[string]string{
+		mainPath: "original main config\n",
+		unitPath: "original nginx unit\n",
+	} {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	failingXray := filepath.Join(t.TempDir(), "xray")
+	if err := os.WriteFile(failingXray, []byte("#!/bin/sh\nfor arg in \"$@\"; do\n  if [ \"$arg\" = \"-test\" ]; then\n    echo synthetic xray validation failure >&2\n    exit 1\n  fi\ndone\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldResolve, oldInstall := resolveManagedNginx, installManagedNginx
+	resolveManagedNginx = func(context.Context, nginx.Options) (nginx.Artifact, error) {
+		return nginx.Artifact{Build: "test-build"}, nil
+	}
+	installManagedNginx = func(_ context.Context, spec nginx.InstallSpec) (nginx.InstallReport, error) {
+		if err := os.WriteFile(mainPath, []byte("repaired stream main\n"), 0o644); err != nil {
+			return nginx.InstallReport{}, err
+		}
+		if err := os.WriteFile(unitPath, []byte("repaired nginx unit\n"), 0o644); err != nil {
+			return nginx.InstallReport{}, err
+		}
+		return nginx.InstallReport{ConfDir: filepath.Join(spec.Root, nginx.ConfDirRel), Verified: true}, nil
+	}
+	t.Cleanup(func() {
+		resolveManagedNginx, installManagedNginx = oldResolve, oldInstall
+	})
+
+	_, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: failingXray, Mode: "reality-balance", BalanceRole: "primary",
+		Port: 8443, Domain: "example.com", NoService: true,
+	})
+	if err == nil || !strings.Contains(err.Error(), "installation rolled back") {
+		t.Fatalf("expected Xray validation failure and rollback: %v", err)
+	}
+	if got := readFile(t, mainPath); got != "original main config\n" {
+		t.Fatalf("Nginx main was not restored: %q", got)
+	}
+	if got := readFile(t, unitPath); got != "original nginx unit\n" {
+		t.Fatalf("Nginx unit was not restored: %q", got)
+	}
+}
+
 func TestManagedNginxResolveFailureClaimsNothing(t *testing.T) {
 	root := sandbox(t)
 	stubManagedNginx(t, fmt.Errorf("manifest rejected"), nil)

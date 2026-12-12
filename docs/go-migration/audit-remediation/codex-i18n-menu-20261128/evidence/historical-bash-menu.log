@@ -1,0 +1,40 @@
+spawn docker run --rm --read-only --network none --tmpfs /tmp:rw,noexec,nosuid,size=32m -it -e _TEST_MODE=1 -e TERM=dumb -v /private/tmp/xray-go-menu-20261128/historical-install.sh:/app/install.sh:ro golang:1.27.4-bookworm bash -c gettext() { printf "%s" "$1"; }; source /app/install.sh; menu
+
+╭─ Xray 管理脚... ─╮
+│                  │
+│ 当前模式: 未安装 │
+│ 当前语言: zh_CN  │
+│                  │
+├─ 版本检测 ───────┤
+│ 脚本:            │
+│ Xray:            │
+│ Nginx:           │
+├─ 运行状态 ───────┤
+│ Xray:            │
+│ Nginx:           │
+│ 连通性:          │
+├─ Rill Xray A... ─┤
+│                  │
+│ 检测：Rill       │
+│ 组件版本较旧...  │
+│                  │
+│ AI 判断: 未安装  │
+│ 服务: 未运行     │
+│ 路由辅助: 关闭   │
+╰──────────────────╯
+
+╭─ Xray 管理菜单 ──╮
+│                  │
+│  1. 安装向导     │
+│  2. 配置变更     │
+│  3. 查看信息     │
+│  4. Xray / TLS   │
+│  5. 更新向导     │
+│  6. 其他选项     │
+│  7. 备份恢复     │
+│  8. 修改语言 ... │
+│  9. Rill Xray... │
+│                  │
+│  0. 退出         │
+╰──────────────────╯
+请输入选项: 0

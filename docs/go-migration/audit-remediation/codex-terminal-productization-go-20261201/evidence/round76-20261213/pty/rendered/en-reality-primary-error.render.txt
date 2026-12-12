@@ -1,0 +1,24 @@
+  Network and security result
+
+  Operation failed with exit code 1.
+  Detail: Operation could not start: This node is not confirmed as a
+  reality-balance primary, so its Nginx backends cannot be managed here.
+  Install or recover it as reality-balance primary before adding or removing
+  backends.
+
+0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

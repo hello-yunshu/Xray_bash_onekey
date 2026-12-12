@@ -9,11 +9,14 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"os/user"
 	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 )
 
 // sandbox creates a marked disposable root with a realistic legacy layout.
@@ -199,6 +202,99 @@ func TestAuditRealityDirectConvertible(t *testing.T) {
 	if a.Entry.IsGoBridge {
 		t.Fatal("legacy entry must not be reported as Go")
 	}
+	if a.CertRenewal.InventoryComplete {
+		t.Fatal("fixture without an ACME account inventory must not be handoff-ready")
+	}
+}
+
+func TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot(t *testing.T) {
+	root := sandbox(t, "reality-direct")
+	key := filepath.Join(root, "etc/idleleo/cert/privkey.pem")
+	if err := os.Chmod(key, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Units: map[string]UnitInfo{"xray": {User: "root"}}}
+	a.scanPermissions(root)
+	if len(a.PermissionFixes) != 1 {
+		t.Fatalf("permission fixes=%+v, want one owner-only key fix", a.PermissionFixes)
+	}
+	fix := a.PermissionFixes[0]
+	if fix.Path != "etc/idleleo/cert/privkey.pem" || fix.OldMode != "0640" || fix.NewMode != "0600" || fix.OldGID != fix.NewGID {
+		t.Fatalf("unexpected root service key fix: %+v", fix)
+	}
+}
+
+func TestAuditAcceptsKeyReadableByXrayServiceGroup(t *testing.T) {
+	current, err := user.Current()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if current.Username == "root" {
+		t.Skip("requires a non-root test user to exercise group-readable key policy")
+	}
+	group, err := user.LookupGroupId(current.Gid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := sandbox(t, "reality-direct")
+	key := filepath.Join(root, "etc/idleleo/cert/privkey.pem")
+	if err := os.Chmod(key, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Units: map[string]UnitInfo{"xray": {User: current.Username, Group: group.Name}}}
+	a.scanPermissions(root)
+	if len(a.PermissionFixes) != 0 {
+		t.Fatalf("permission fixes=%+v, want the matching service group and 0640 mode accepted", a.PermissionFixes)
+	}
+}
+
+func TestScanUnitsFindsVendorUnitInsideInstallationRoot(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, filepath.Join(root, "usr/lib/systemd/system/nginx.service"), "[Service]\nExecStart=/usr/sbin/nginx\n", 0o644)
+	a := Audit{Root: root, Role: "node", NginxRequired: true, Units: map[string]UnitInfo{}}
+	a.scanUnits(root)
+	if !a.Units["nginx"].Present || a.Units["nginx"].ExecStart != "/usr/sbin/nginx" {
+		t.Fatalf("vendor nginx unit was not recognized: %+v", a.Units["nginx"])
+	}
+	if hasFinding(a, "nginx-unit-missing") {
+		t.Fatalf("vendor nginx unit was reported missing: %v", a.Findings)
+	}
+}
+
+func TestWriteSnapshotCopiesAuditedVendorUnit(t *testing.T) {
+	root := t.TempDir()
+	unit := filepath.Join(root, "usr/lib/systemd/system/nginx.service")
+	body := "[Service]\nExecStart=/usr/sbin/nginx\n"
+	writeFile(t, unit, body, 0o644)
+	a := Audit{Units: map[string]UnitInfo{"nginx": {Path: unit, Present: true}}}
+	if err := writeSnapshot(root, a); err != nil {
+		t.Fatal(err)
+	}
+	snapshot := filepath.Join(root, snapshotRel, "unit-nginx.service")
+	got, err := os.ReadFile(snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != body {
+		t.Fatalf("snapshot unit = %q, want %q", got, body)
+	}
+}
+
+func TestScanUnitsRejectsVendorUnitSymlinkOutsideInstallationRoot(t *testing.T) {
+	root := t.TempDir()
+	external := t.TempDir()
+	writeFile(t, filepath.Join(external, "systemd/system/nginx.service"), "[Service]\nExecStart=/usr/sbin/nginx\n", 0o644)
+	if err := os.Symlink(external, filepath.Join(root, "lib")); err != nil {
+		t.Fatal(err)
+	}
+	a := Audit{Root: root, Role: "node", NginxRequired: true, Units: map[string]UnitInfo{}}
+	a.scanUnits(root)
+	if a.Units["nginx"].Present {
+		t.Fatalf("audit read a systemd unit outside the selected root: %+v", a.Units["nginx"])
+	}
+	if !hasFinding(a, "nginx-unit-missing") {
+		t.Fatalf("missing unit finding for escaped candidate: %v", a.Findings)
+	}
 }
 
 func TestAuditXTLSBlocked(t *testing.T) {
@@ -242,6 +338,19 @@ func TestAuditPortConflictBlocked(t *testing.T) {
 	a, _ := AuditMigration(root)
 	if !hasFinding(a, "runtime-port-conflict") {
 		t.Fatalf("expected port conflict, got %v", a.Findings)
+	}
+}
+
+func TestAuditNginxFrontedPublicPortIsNotAConflict(t *testing.T) {
+	root := sandbox(t, "reality-nginx")
+	// The real installer records the public port (443, held by nginx) while the
+	// Xray inbound listens on a loopback upstream (9443). That must not be
+	// reported as a port conflict.
+	writeFile(t, filepath.Join(root, "etc/idleleo/conf/install_config.json"),
+		`{"tls":"Reality","port":443,"reality_add_nginx":"on","shell_version":"3.3.6"}`, 0o640)
+	a, _ := AuditMigration(root)
+	if hasFinding(a, "runtime-port-conflict") {
+		t.Fatalf("nginx-fronted install falsely reported a port conflict: %v", a.Findings)
 	}
 }
 
@@ -651,6 +760,102 @@ func TestRecoverActivatingRestoresEntryAndCron(t *testing.T) {
 	}
 	if !strings.Contains(string(b), "user-job") {
 		t.Fatalf("unrelated user cron line lost: %s", b)
+	}
+}
+
+func TestRewriteCrontabRemovesCertWriterOnlyAfterHandoff(t *testing.T) {
+	t.Run("retain without Go account handoff", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "root.cron")
+		content := "0 2 * * * /etc/idleleo/scripts/ssl_update.sh\n0 3 * * * /etc/idleleo/scripts/auto_update.sh\n"
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		removed, err := rewriteCrontabWithCertHandoff(path, false)
+		got, _ := os.ReadFile(path)
+		if err != nil || removed != 0 || !strings.Contains(string(got), "ssl_update.sh") {
+			t.Fatalf("non-handoff rewrite removed=%d err=%v cron=%q", removed, err, got)
+		}
+	})
+	t.Run("remove only after Go account handoff", func(t *testing.T) {
+		path := filepath.Join(t.TempDir(), "root.cron")
+		content := "0 2 * * * /etc/idleleo/scripts/ssl_update.sh\n0 3 * * * /etc/idleleo/scripts/auto_update.sh\nuser-job\n"
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		removed, err := rewriteCrontabWithCertHandoff(path, true)
+		got, _ := os.ReadFile(path)
+		if err != nil || removed != 1 || strings.Contains(string(got), "ssl_update.sh") || !strings.Contains(string(got), "auto_update.sh") || !strings.Contains(string(got), "user-job") {
+			t.Fatalf("handoff rewrite removed=%d err=%v cron=%q", removed, err, got)
+		}
+	})
+}
+
+func TestRollbackRemovesOnlyIdentityBoundStagedCertAccount(t *testing.T) {
+	root := t.TempDir()
+	keyPath := filepath.Join(root, "etc/idleleo/acme/acme/account.key")
+	statePath := filepath.Join(root, "etc/idleleo/acme/acme/account.json")
+	if err := os.MkdirAll(filepath.Dir(keyPath), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	key := []byte("synthetic test account key")
+	state := []byte("{\"accounts\":{\"https://ca.example/directory\":\"https://ca.example/acct/1\"}}\n")
+	if err := os.WriteFile(keyPath, key, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, state, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	keyIdentity, err := acme.FileIdentity(keyPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stateIdentity, err := acme.FileIdentity(statePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	j := Journal{
+		CertAccountStaged:        true,
+		CertAccountKeySHA256:     hashBytes(key),
+		CertAccountStateSHA256:   hashBytes(state),
+		CertAccountKeyIdentity:   keyIdentity,
+		CertAccountStateIdentity: stateIdentity,
+	}
+	if err := removeStagedCertAccount(root, j); err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{keyPath, statePath} {
+		if _, err := os.Lstat(path); !os.IsNotExist(err) {
+			t.Fatalf("staged account file %s remains after rollback (err=%v)", path, err)
+		}
+	}
+	if err := os.MkdirAll(filepath.Dir(statePath), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(keyPath, key, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, state, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeStagedCertAccount(root, j); err == nil {
+		t.Fatal("replacement files with identical content were accepted as staged artifacts")
+	}
+	for _, path := range []string{keyPath, statePath} {
+		if _, err := os.Stat(path); err != nil {
+			t.Fatalf("rollback removed a replacement artifact %s: %v", path, err)
+		}
+	}
+	if err := os.Remove(statePath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, []byte("changed"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeStagedCertAccount(root, j); err == nil {
+		t.Fatal("changed staged account state was removed")
+	}
+	if _, err := os.Stat(keyPath); err != nil {
+		t.Fatal("rollback removed the key before validating the whole account pair")
 	}
 }
 

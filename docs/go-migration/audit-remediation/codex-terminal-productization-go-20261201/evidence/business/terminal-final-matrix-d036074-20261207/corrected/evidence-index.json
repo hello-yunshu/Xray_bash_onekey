@@ -1,0 +1,168 @@
+{
+  "entry_count": 32,
+  "candidateCommit": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+  "candidateSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+  "redaction": "clean",
+  "files": [
+    {
+      "path": "logs/background-pixels.json",
+      "size_bytes": 74322,
+      "sha256": "adbfeb04a8f3ad1ec5ae98aec0a1c4fb3a20f6caf8f0f88362233a1dcff7d46f"
+    },
+    {
+      "path": "logs/cancel-zero-write.diff",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/candidate.sha256",
+      "size_bytes": 65,
+      "sha256": "610b98d1d578202400525ae9a63d24e09ac5a7c9f9321c8342c7d36b5fe36b36"
+    },
+    {
+      "path": "logs/capture-add-user-cancel.log",
+      "size_bytes": 52,
+      "sha256": "eb4310891faee75555d9e853660a93b9e6789dccf87aae04964f809fe92889af"
+    },
+    {
+      "path": "logs/capture-add-user-confirm.log",
+      "size_bytes": 46,
+      "sha256": "2acba0c447639697460af657076c12799272d08ff722738b21307ea3210ed9e8"
+    },
+    {
+      "path": "logs/capture-add-user-input.log",
+      "size_bytes": 44,
+      "sha256": "f15bf868aa598259abd3ab55587f6162e5ef691f47827f677cb5978690fec877"
+    },
+    {
+      "path": "logs/capture-add-user-result.log",
+      "size_bytes": 45,
+      "sha256": "53f2753d6db59d86ca6c23068e31c36d7b16a3415ab513a32e3c117abce5ebff"
+    },
+    {
+      "path": "logs/config-after-cancel.sha256",
+      "size_bytes": 101,
+      "sha256": "f6e64c41bba040a02af70d8401b5cf69c4aedc1c5a274c67e1467db60bb7e44b"
+    },
+    {
+      "path": "logs/config-before-cancel.sha256",
+      "size_bytes": 101,
+      "sha256": "f6e64c41bba040a02af70d8401b5cf69c4aedc1c5a274c67e1467db60bb7e44b"
+    },
+    {
+      "path": "logs/install-capture.log",
+      "size_bytes": 33,
+      "sha256": "2a8e3cc4b08e27aa44cca5527793c191a7e55af3d2975d343e1ddefa0c9b7326"
+    },
+    {
+      "path": "logs/user-exists.txt",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/xray-active.txt",
+      "size_bytes": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "pty/add-user-confirm-en-80x24.png",
+      "size_bytes": 23331,
+      "sha256": "5138387be12dfff7472d5edd1647dbfc04c169d917cdea3eedbf1bca0ff1c75e"
+    },
+    {
+      "path": "pty/add-user-confirm-en-80x24.pty.log",
+      "size_bytes": 2510,
+      "sha256": "f3209d23b3a7a63bbf69a31e4d38148cf2393fd4768ced09f05cbda8e1ce2841"
+    },
+    {
+      "path": "pty/add-user-confirm-en-80x24.render.txt",
+      "size_bytes": 601,
+      "sha256": "346eae3b8d391482a99b5c06835d7178e6b42bd19a8fb1db22842aafb92d13f1"
+    },
+    {
+      "path": "pty/add-user-confirm-en-80x24.screen.log",
+      "size_bytes": 2510,
+      "sha256": "f3209d23b3a7a63bbf69a31e4d38148cf2393fd4768ced09f05cbda8e1ce2841"
+    },
+    {
+      "path": "pty/add-user-input-en-80x24.png",
+      "size_bytes": 14205,
+      "sha256": "5110f4f455ab995da7e4345e00bf335ed7a23aa3d94d374ca40960084f337a61"
+    },
+    {
+      "path": "pty/add-user-input-en-80x24.pty.log",
+      "size_bytes": 1534,
+      "sha256": "24eaf5d5efb8d2f3372d5814fb875f14f60e2ce483487cdf93559f4511477352"
+    },
+    {
+      "path": "pty/add-user-input-en-80x24.render.txt",
+      "size_bytes": 203,
+      "sha256": "2bfe539d76f9812c467ad1872a431c4705b3c4671e7f1b3803aa6cc545079d2b"
+    },
+    {
+      "path": "pty/add-user-input-en-80x24.screen.log",
+      "size_bytes": 1534,
+      "sha256": "24eaf5d5efb8d2f3372d5814fb875f14f60e2ce483487cdf93559f4511477352"
+    },
+    {
+      "path": "pty/add-user-result-en-80x24.png",
+      "size_bytes": 20645,
+      "sha256": "608208fe02e7d3e75320aab84bc9ac715406b4bbad0857b3fd1d484f53c8e79b"
+    },
+    {
+      "path": "pty/add-user-result-en-80x24.pty.log",
+      "size_bytes": 3157,
+      "sha256": "8b3e34976d0daf2aec55fe6b1752d7a5f32ca89c4b8bfd698c06a50281612901"
+    },
+    {
+      "path": "pty/add-user-result-en-80x24.render.txt",
+      "size_bytes": 316,
+      "sha256": "ed399bc5967007d116615ca0effb95a55ed372fa9a77fc896df3dc2b667a97c7"
+    },
+    {
+      "path": "pty/add-user-result-en-80x24.screen.log",
+      "size_bytes": 3157,
+      "sha256": "8b3e34976d0daf2aec55fe6b1752d7a5f32ca89c4b8bfd698c06a50281612901"
+    },
+    {
+      "path": "pty/install-node.png",
+      "size_bytes": 23552,
+      "sha256": "f32eed169c8f77e3527b90459e8a3b51a87f1fcdd6c4f3e751cea028af1c602c"
+    },
+    {
+      "path": "pty/install-node.pty.log",
+      "size_bytes": 2975,
+      "sha256": "39f8de30657868b593fdc9c17c3f01cfa2e029555a90c0c14813e1cbe01fdf1c"
+    },
+    {
+      "path": "pty/install-node.render.txt",
+      "size_bytes": 344,
+      "sha256": "befe57f7e17e812db296c9563bc16f5d5eed94f150d2b392f1be7499f71c6e8f"
+    },
+    {
+      "path": "pty/install-node.screen.log",
+      "size_bytes": 2975,
+      "sha256": "39f8de30657868b593fdc9c17c3f01cfa2e029555a90c0c14813e1cbe01fdf1c"
+    },
+    {
+      "path": "pty/result-cancel-add-user-en-80x24.png",
+      "size_bytes": 9269,
+      "sha256": "fa070a108ab0874df1691096e94ab0b848e6956ad0d2e21a39fb2d51c124800e"
+    },
+    {
+      "path": "pty/result-cancel-add-user-en-80x24.pty.log",
+      "size_bytes": 1690,
+      "sha256": "d42efbcd60c7f1dd40ad51386209ddf398fa1f7c86b98ea0990bac6c209411a7"
+    },
+    {
+      "path": "pty/result-cancel-add-user-en-80x24.render.txt",
+      "size_bytes": 108,
+      "sha256": "6d0b6947752da073717f2a649d194156b860dbcca3696e11314866bdb5e02065"
+    },
+    {
+      "path": "pty/result-cancel-add-user-en-80x24.screen.log",
+      "size_bytes": 1690,
+      "sha256": "d42efbcd60c7f1dd40ad51386209ddf398fa1f7c86b98ea0990bac6c209411a7"
+    }
+  ]
+}

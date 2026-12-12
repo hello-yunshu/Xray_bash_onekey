@@ -1,0 +1,24 @@
+  Change language
+
+  A new choice is saved as the default when settings are writable; --lang
+  applies to this session only.
+
+  1  简体中文
+  2  English   ✓ Current
+  3  Français
+  4  فارسی
+  5  Русский
+  6  한국어
+
+  0  Cancel
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

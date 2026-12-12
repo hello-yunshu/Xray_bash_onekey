@@ -1,0 +1,41 @@
+# 第九轮增量验收账本 · 2026-12-07
+
+本账本沿用第八轮全量条目，并仅更新 D2-14：在 Ubuntu `.223` 一次性真实 Docker/systemd/Xray/Nginx 环境中，Bash 状态菜单与 Go 证书状态命令读取同一张 CA 签发测试证书；菜单和状态 JSON、TLS 客户端握手及服务配置检查有可复核证据。因 Go 管理菜单仍正确停留在 Bash-owned 迁移门禁，且完整签发/续期/清除与 Xray TLS 客户端数据面未完成，D2-14 仍 PARTIAL。主报告见 [report-round9-20261207.md](report-round9-20261207.md)，证据见 [D2-14 证书状态同任务实测](evidence/business/bash-go-cert-status-20261207/README.md)。
+
+| ID | 契约项 | 判定 | 可复核证据 / 依据 |
+| --- | --- | --- | --- |
+| D2-01 | 产品代码/分支状态核对 | PASS | 产品行为验收基线 `28b7316a62c0e865372db0c4603a6ae5d8972e95`；D2 证据隐私修正已推送至 `ef2bfc4d2525807415d8dfe295364289f7ceaaac`，八条 CI 均通过。仅有文档证据更改，候选源码未变；授权分支 `work/go-hardening-parity-20261119` 已推送，旧未跟踪产物未纳入 |
+| D2-02 | Bash v3.3.6 实际安装 | PASS | `clean-sequence/bash-install/runtime.json`、PTY 安装任务菜单与 Xray 配置测试；source commit `0fa7052e51b9bd7e6ffb46bc86befb006034da3c` |
+| D2-03 | Go migration 在不漂移的顺序下实际激活 | PASS | `clean-sequence/go/pty/go-migration-stage-clean-zh-80x24.screen.log`、`...validate...`、`...activate...`；service active。首次混合顺序 drift 失败另存且仍保留 |
+| D2-04 | Bash 用户增删 | PASS（隔离 Reality 夹具范围） | `evidence/business/bash-user-add-remove-20261207/pty/bash-add-user.screen.log` 与 `bash-remove-user.screen.log` 为真实冻结 Bash 菜单操作；新增用户真实 Reality 客户端返回 HTTP 301 / 167 字节，删除后相同凭据返回 HTTP 000 / curl 56，且 Xray 配置已无该用户、服务 active。汇总见 `logs/user-add-remove-data-plane.json`。初次遗漏辅助脚本的夹具失败另存并排除，完整复跑通过。
+| D2-05 | Go 用户增删 | PASS（隔离 Reality 夹具范围） | `evidence/business/go-user-add-remove-20261207/pty/go-add-user.screen.log` 与 `go-remove-user.screen.log` 为当前 Go 候选真实菜单操作；新增用户的真实 Reality 客户端返回 HTTP 301 / 167 字节；删除后同一凭据返回 HTTP 000 / curl 52 / 0 字节。配置确认用户已移除、Xray active、删除后配置测试通过。汇总见 `logs/user-add-remove-data-plane.json`；三类无效 runner 尝试另存 `attempts/` 并排除。
+| D2-06 | Bash 端口变更与恢复 | PASS（隔离 Reality 夹具范围） | `evidence/business/bash-service-update-20261207/pty/bash-port-to-8443.screen.log` 与 `bash-port-back-to-443.screen.log` 为真实 Bash 菜单操作 443→8443→443；对应监听记录分别为 `*:8443` 与恢复后的 `*:443`，Xray active 且两次配置测试 `Configuration OK`。真实 Reality 客户端在 8443 和恢复后的 443 均经 SOCKS 返回 HTTP 301 / 167 字节，见 `logs/port-data-plane.json`、`client-8443.log`、`client-443-restored.log`。两次无效夹具尝试另存 `attempts/`，不纳入产品判定。
+| D2-07 | Go 端口变更 | BLOCKED / 未通过 | `go-node-menu-clean...screen.log` 原始入口禁用；`go-port-to-8443-fixed...screen.log` 受控显示试验后核心拒绝 Bash-owned config。`logs/go-port-guard-result.log` 记录拒绝及未写入 postcondition。禁止降级 ownership Guard |
+| D2-08 | Bash 备份/恢复 | PARTIAL（活动服务下原缺陷仍在；停服条件路径成功） | 原活动服务恢复 `Text file busy` 与部分回退仍有效，见 `clean-sequence/bash-install/pty/bash-backup-restore-clean-zh-80x24.screen.log`、`bash-backup-restore-state.json`。新增 `evidence/business/bash-restore-stopped-20261207/` 以真实 Bash PTY 菜单先停 Xray、恢复、再启动；配置及 Xray 二进制 SHA 严格一致，配置测试通过，Reality 客户端 HTTP 301/167 字节。它不证明活动服务恢复已修复，也不授权隐藏停服前置条件。Go 对照见 D2-09。
+| D2-09 | Go 备份/验证/恢复 | PASS（事务/文件/服务/配置及恢复后真实客户端数据面） | `go-backup-create-clean...screen.log`、`go-backup-verify-result-clean...screen.log`、`go-backup-restore-preview...screen.log`、`go-backup-restore-apply...screen.log`；6 文件创建/校验/恢复，服务 active/config test 0；`go/go-after-restore-client-probe.json` 与同目录 `.log` 保留 UTC 时间、脱敏命令和 curl 原始 stdout；恢复后真实 Reality 客户端经 SOCKS 得到 HTTP 301 / 167 字节 |
+| D2-10 | Go 服务状态与日志 | PASS（只读） | `go-service-status-clean...screen.log`、`go-error-logs-clean...screen.log`；Xray active/enabled、Nginx absent、timer active；显示启动记录 |
+| D2-11 | Bash 服务状态与日志同任务对照 | PASS（服务状态与错误日志只读动作） | `evidence/business/bash-service-update-20261207/pty/bash-service-status.screen.log` 实际显示 `xray.service active (running)`；`bash-xray-error-log.screen.log` 实际显示 Xray 启动事件。隔离容器、冻结 Bash 3.3.6、真实 Xray 26.11.9；更新只读检查后真实 Xray Reality 客户端经 SOCKS 返回 HTTP 301 / 167 字节；修正夹具 `transport_mode=None` 后首页正确显示 Reality。
+| D2-12 | Go 更新检查 | PASS（隔离签名通道；只读检查） | `evidence/business/go-update-menu-20261207/`：当前候选在真实 Docker PTY 中分别以中/英文从维护菜单执行 update check；临时 Ed25519 manifest 与资产摘要均验证，报告可用版本且未安装。候选二进制、通道配置、Xray 配置操作前后 SHA-256 相同。正式发行通道仍未发布，本项不代表 apply/发布验收。此前未配置通道的 OPEN 运行保留为有效负例。 |
+| D2-13 | Bash 更新检查/应用同任务对照 | PARTIAL / 未通过 | 本轮在冻结 Bash 3.3.6 菜单中实走 `5→2`，真实显示在线 `26.10.31` 低于当前 `26.11.9` 并拒绝降级；同一运行前后脚本、Xray、安装元数据、运行配置、systemd 与 cron SHA 一致，Xray active/config-test 通过，Reality 客户端 HTTP 301/167 字节。因没有安全可用的新版本，未执行正向更新；Bash/Go update-apply 同任务对照仍缺。证据：`evidence/business/bash-update-menu-20261207/`。
+| D2-14 | Bash/Go TLS 证书同任务 | PARTIAL（状态读取与 Nginx TLS 通过；生命周期/Go 管理菜单/Xray TLS 数据面未闭合） | `evidence/business/bash-go-cert-status-20261207/` 的 r11：冻结 Bash 菜单状态显示 90 天；当前 Go 候选 PTY 显示 Bash-owned 迁移门禁，Go `xray cert status --json` 对相同字节证书报告 NotAfter/renewAt 与 89 天；证书链 `OK`、Nginx TLS 客户端 HTTP 200 / verify 0、Xray config test OK 且两服务 active。未证明 Go 普通管理菜单可在 Bash-owned 状态访问；没有签发/续期/清除同任务，也没有 Xray-over-TLS 用户数据面通过。
+| VIS-OWNER | d036074 实际终端界面负责人签收 | PASS | 用户明确回复“接受当前界面”；仅关闭该候选视觉签收，不代表整体 Goal 通过 |
+| D2-PORT-GUARD | Go 端口拒写保护 | PASS（拒写行为） | 真 PTY 显示拒绝原因；端口 443 不变，Xray active，config test exit 0。任务本身仍未通过 |
+| D2-PORT-GUARD-UX | Bash 所有权拒写后的用户指引 | PASS（窄范围 UI 修复） | 本轮 Docker PTY 80×24 显示管理权接管指引、不再给换端口重试、保留诊断/返回；Bash 标记、Xray 配置、Go metadata 哈希均未改变。该夹具未运行 Xray，不能关闭 D2-07 |
+| PRIVACY | clean-sequence evidence redaction | PASS（复验后） | `clean-sequence/SHA256SUMS` 全部校验；本轮验收包与报告文件的隐私扫描无命中（全仓扫描另外命中两条既有未跟踪旧日志的家目录路径，不纳入本次提交） |
+| GOAL-OVERALL | 完整终端产品化 Goal | NO_GO / OPEN | D2-07 遗留 Bash ownership 安全交接未通过；D2-08 原活动服务下恢复失败仍未修复（停服条件路径已通过，但不替代原路径）；D2-13 仅确认真实 Bash 菜单安全拒绝降级，正向更新与 Bash/Go 同任务 apply 对照仍未完成；D2-14 仅状态读取/Nginx TLS 客户端子集通过，Go 管理菜单迁移门禁、证书生命周期及 Xray TLS 客户端数据面仍缺。i18n 在线 Actions、原生 bidi、Windows/移动端仍开放或受环境阻断。D2-04 Bash 与 D2-05 Go 用户增删、D2-06 Bash 端口变更/恢复均已有真实客户端数据面验证；D2-12 Go 更新检查已在隔离签名通道真实菜单中复验通过，但正式发行通道与 apply 仍不在该项范围内。
+
+候选视觉与真实 Docker 业务资格分开判定。任何一行的 PASS 不自动传播到同任务矩阵或整体 DoD。
+
+
+## 第七轮增量（2026-12-07）
+
+冻结 Bash 更新菜单的降级拒绝路径已在 `.223` 一次性 Docker/systemd/Xray 环境实测，结果与严格边界见 [D2-13 增量证据](evidence/business/bash-update-menu-20261207/README.md)。该补测没有执行降级或更新应用，不改变本行 PARTIAL 判定。独立源码复核确认 D2-07 目前没有安全 ownership handoff：保留的 Bash 自动更新/证书 cron 没有已验收的 Go 等价写入方，必须继续保持 Guard fail-closed。
+
+## 第八轮增量（2026-12-07）
+
+在 `.223` 的一次性 systemd Docker 容器中，冻结 Bash 菜单完成备份→停服→恢复→服务重启，并通过 Xray 配置自检、严格配置/二进制 SHA 对比及真实 Reality 客户端 HTTP 301/167 字节探测。证据入口：[D2-08 条件恢复补充实测](evidence/business/bash-restore-stopped-20261207/README.md)。这只证明停服后的条件路径可用；原活动服务下 `Text file busy` 失败仍然存在，因此 D2-08 与整体 Goal 均不关闭。PTY 捕获和严格状态断言中的无效尝试均如实保留在 `attempts/chronology.md`。
+
+
+## 第九轮增量（2026-12-07）
+
+D2-14 仅收窄关闭到状态读取和可信 Nginx TLS 客户端验证：真实冻结 Bash 菜单对同字节 cert/key 报告 90 天；当前 Go 构建的证书命令按 X.509 到期字段报 89 天、具体 NotAfter/renewAt 和 timer 缺失。TLS client HTTP 200、verify 0；Xray/Nginx active，Xray config test OK。Go 交互入口在 Bash-owned 系统显示迁移门禁，不将其假装为普通维护菜单。完整生命周期与 Xray TLS 用户数据面未跑通，因此本行 PARTIAL，整体 NO_GO。唯一有效运行 r11；此前失败和候选错误尝试均保留并排除，细节见 [尝试时间线](evidence/business/bash-go-cert-status-20261207/attempts/chronology.md)。

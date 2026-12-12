@@ -1,0 +1,47 @@
+{
+  "source": {
+    "branch": "work/go-hardening-parity-20261119",
+    "head": "025a9d6d1901169718946938c2eba5d992c327fc",
+    "installShSha256": "b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373"
+  },
+  "runtime": {
+    "xray": "26.11.9",
+    "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "dockerImage": "idleleo-e2e:24.04",
+    "architecture": "linux/amd64",
+    "systemd": "running"
+  },
+  "restore": {
+    "menuResult": "成功",
+    "xrayActiveBefore": "active",
+    "xrayActiveAfter": "active",
+    "runtimeConfigShaBefore": "117b0d039b064f2f879b4590fcf261958162551a6801300ac22fec29950d4c2b",
+    "runtimeConfigShaAfter": "117b0d039b064f2f879b4590fcf261958162551a6801300ac22fec29950d4c2b",
+    "binaryShaBefore": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "binaryShaAfter": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "configTest": "Configuration OK"
+  },
+  "lifecycle": {
+    "afterMenuStop": "inactive",
+    "afterMenuStart": "active"
+  },
+  "clientProbes": {
+    "before": {
+      "curlExit": 0,
+      "httpStatus": 301,
+      "responseBytes": 167
+    },
+    "whileServerRemainedActiveAfterRestore": {
+      "curlExit": 0,
+      "httpStatus": 301,
+      "responseBytes": 167
+    },
+    "afterMenuStopStart": {
+      "curlExit": 0,
+      "httpStatus": 301,
+      "responseBytes": 167
+    }
+  },
+  "runnerExit": 0,
+  "interpretation": "Current branch Bash restore implementation passed active-service replacement and client probes. The historical pinned Bash baseline 0fa7052 remains separately failed and is not superseded for the Bash/Go comparison."
+}

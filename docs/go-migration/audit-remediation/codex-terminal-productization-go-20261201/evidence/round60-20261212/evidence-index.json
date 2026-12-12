@@ -1,0 +1,27 @@
+{
+  "round": 60,
+  "date": "2026-12-12",
+  "candidateSha256": "afce7dd5d1fee7cb98665165d4f858f16f5c71bbce08e9642a4350b370fdda7d",
+  "report": "../../report-round60-20261212.md",
+  "overall": "24_FINAL_SCREENS_PASS_REAL_ADD_REMOVE; CONFIG_RESTORED; GOAL_NO_GO_OPEN",
+  "matrix": "six languages x 80x24/40x24 x advanced-staged/remove-result",
+  "finalScreens": 24,
+  "flowCombinations": 12,
+  "gates": [
+    "gates/layout-check.json",
+    "gates/visible-semantic-check.json",
+    "gates/flow-results.json",
+    "gates/final-state.txt",
+    "gates/final-state-after-menu-cleanup.txt",
+    "gates/residual-r60-users.txt"
+  ],
+  "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+  "xray": "active",
+  "residualR60Users": [],
+  "limitations": [
+    "No native Persian bidi/shaping acceptance.",
+    "No ASCII/NO_COLOR or alternate-height result matrix in this round.",
+    "Harness failures are retained and excluded from pass count.",
+    "Does not prove old active-session forced disconnect or all cancellation/EOF paths."
+  ]
+}

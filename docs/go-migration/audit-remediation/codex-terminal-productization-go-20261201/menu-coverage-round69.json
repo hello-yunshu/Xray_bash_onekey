@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "round": 69,
+  "date": "2026-12-12",
+  "productCommit": "f8eb96449",
+  "candidateSha256": "e1fe0b7e0d634366de2a114c2bcc1ff2d3ff81b9931fa0155b2ffc8ee0a0f625",
+  "catalogMessages": 1111,
+  "overall": "FOCUSED_VISUAL_FIXES_AND_CI_PASS; FULL_GOAL_NO_GO_OPEN",
+  "changes": [
+    "Relay not-applicable category now has text [x] in addition to muted style and route block",
+    "Add-user input no longer repeats the name label above the prompt",
+    "Users selection hint explains S/C/U/R target the selected object",
+    "Maintenance update group distinguishes status/check/confirmed apply",
+    "Six-language catalog updated; offline Go validation passes"
+  ],
+  "evidence": {
+    "screens": "design-screen-matrix-round69.json: all 18 raw PTY captures from r69",
+    "visual": "visual-review-round69.json: five targeted CLOSED; remove-preview independent image review blocked",
+    "goGates": "evidence/round69-20261212/gates/go-test-all.log and vet-race-build.log",
+    "ci": "f8eb96449 eight visible runs success",
+    "state": "Reality 49cb9b46...6d64d / 8443; none/ws 6badccfd...84fb / 18128; exact config hashes restored"
+  },
+  "remaining": [
+    "Overall independent visual verdict and final owner acceptance for uniform r69 18 screens",
+    "Native RTL/shaping and real Windows/mobile terminals; evidence renderer Arabic shaping remains inadequate",
+    "Full six-language dynamic/result coverage and online Actions translation",
+    "All cancellation/EOF/signal/transaction stages and immediate old-session disconnect",
+    "reality-balance primary/secondary add/remove, two-backend round-robin, unknown-SNI/non-TLS isolation and client data plane",
+    "DNS/domain, other transports, migration, updates, multi-topology backup failure rollback, public CA and certificate rotation",
+    "D2-07, D2-13 and formal OPS reconciliation"
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

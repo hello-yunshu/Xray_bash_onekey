@@ -1,0 +1,24 @@
+Help / Change public entry port
+
+  Check the running service and data plane first.
+
+───────────────────────────────────────────────
+D  Run diagnostics
+2  Execution details
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

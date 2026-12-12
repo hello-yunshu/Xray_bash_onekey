@@ -1,0 +1,2 @@
+image-id=sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 repo-digests=["golang@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"]
+bash: line 1: go: command not found

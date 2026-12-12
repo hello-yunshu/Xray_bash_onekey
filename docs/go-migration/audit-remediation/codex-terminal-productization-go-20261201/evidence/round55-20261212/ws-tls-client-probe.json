@@ -1,0 +1,11 @@
+{
+  "port": 8443,
+  "internalXrayPort": 10000,
+  "network": "ws",
+  "security": "tls",
+  "httpStatus": "HTTP/1.1 200 OK",
+  "bodyBytes": 577,
+  "marker": "Example Domain",
+  "pass": true,
+  "certificateValidation": "independent openssl with CA and hostname passed; client allowInsecure only proves tunnel"
+}

@@ -1,0 +1,13 @@
+Idleleo / Get started
+
+  ○ No managed proxy service is installed
+  No managed installation yet. Check the environment first.
+
+─────────────────────────────────────────────────────────
+I  Install proxy node
+R  Install relay node
+M  Check previous install
+D  Check system
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0

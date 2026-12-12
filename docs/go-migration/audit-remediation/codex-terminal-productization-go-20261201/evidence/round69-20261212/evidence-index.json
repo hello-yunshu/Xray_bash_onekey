@@ -1,0 +1,34 @@
+{
+  "round": 69,
+  "date": "2026-12-12",
+  "productCommit": "f8eb9644956245c104960c2a0310249edb575f66",
+  "candidateSha256": "e1fe0b7e0d634366de2a114c2bcc1ff2d3ff81b9931fa0155b2ffc8ee0a0f625",
+  "report": "../../report-round69-20261212.md",
+  "matrix": "../../design-screen-matrix-round69.json",
+  "visualReview": "../../visual-review-round69.json",
+  "menuCoverage": "../../menu-coverage-round69.json",
+  "overall": "UNIFORM_R69_18_SCREENS; FIVE_TARGETED_VISUAL_ITEMS_CLOSED; REMOVE_PREVIEW_NOT_INDEPENDENTLY_VIEWED; FULL_GOAL_NO_GO_OPEN",
+  "goGates": {
+    "fullTest": "PASS",
+    "vet": "PASS",
+    "raceHostRuntimeChangeCLI": "PASS",
+    "i18nCatalog": "1111 messages PASS",
+    "logs": "gates/"
+  },
+  "ci": "f8eb96449 eight visible runs success",
+  "screens": {
+    "r69": "all 18: initial 6 targeted captures followed by 12 additional fresh captures",
+    "retainedR65Round68": []
+  },
+  "restoration": {
+    "reality": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d / *:8443 / active",
+    "noneWS": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb / 127.0.0.1:18128 / active"
+  },
+  "open": [
+    "Overall independent visual verdict and owner acceptance for the uniform r69 18 screens",
+    "Remove-preview independent visual review",
+    "Native Persian shaping and real Windows/mobile terminals",
+    "Balance reality primary/secondary two-backend E2E",
+    "Full topology, online translations, session timing, D2-07/D2-13 and OPS"
+  ]
+}

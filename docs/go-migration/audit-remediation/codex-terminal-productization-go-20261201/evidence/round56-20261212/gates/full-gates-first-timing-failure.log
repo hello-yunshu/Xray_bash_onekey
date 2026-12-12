@@ -1,0 +1,37 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.035s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.307s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	1.878s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.266s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	4.669s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	8.079s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.005s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.202s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.208s
+--- FAIL: TestShowLogSnapshotCancellationStopsLargeRead (1.00s)
+    logs_test.go:107: snapshot read did not observe cancellation
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	14.556s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.088s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.013s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.219s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.053s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	3.524s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.091s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.269s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.068s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.025s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.506s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.310s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.215s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.021s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.021s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.125s
+FAIL

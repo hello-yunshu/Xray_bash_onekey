@@ -1,0 +1,76 @@
+Idleleo · Xray Manager  0.2.0-phase04
+
+  Xray: Unknown
+  Protocol: Reality + raw · Public entry port: 443
+  Users: 1 · Certificate: not applicable
+
+──────────────────────────────────────────────────
+1  Nodes and sharing
+2  Users
+3  Network and security
+4  Certificates
+5  Runtime and diagnostics
+6  Maintenance and updates
+7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 1
+Menu › Nodes and sharing
+
+──────────────────────────────────────────────
+1  View node details
+2  Show connection and sharing details
+3  Inspect configuration summary
+4  Change public entry port
+5  Edit transport and domain…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 4
+  Enter the new public port (1–65535). Enter 0 to cancel.
+
+  0  Cancel
+  › 8443
+Nodes and sharing / Change public entry port
+
+  × Change did not complete
+  Reason: Operation failed: this root is managed by the Bash installer
+  (etc/idleleo/conf/install_config.json); refusing to edit only the Go copy
+  Public entry port: 443
+  Nothing was committed; the previous port remains in effect.
+  Go cannot change this port while Bash still owns the installation. Complete
+  the Go ownership handoff first.
+
+──────────────────────────────────────────────────────────────────────────────
+D  Run diagnostics
+2  View diagnostic details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+Menu › Nodes and sharing
+
+──────────────────────────────────────────────
+1  View node details
+2  Show connection and sharing details
+3  Inspect configuration summary
+4  Change public entry port
+5  Edit transport and domain…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+Idleleo · Xray Manager  0.2.0-phase04
+
+  Xray: Unknown
+  Protocol: Reality + raw · Public entry port: 443
+  Users: 1 · Certificate: not applicable
+
+──────────────────────────────────────────────────
+1  Nodes and sharing
+2  Users
+3  Network and security
+4  Certificates
+5  Runtime and diagnostics
+6  Maintenance and updates
+7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0

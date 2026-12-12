@@ -1,0 +1,123 @@
+name: Go CLI catalog
+
+on:
+  pull_request:
+    paths:
+      - 'internal/**'
+      - 'cmd/**'
+      - 'i18n/tools/translate_go.py'
+      - 'i18n/tools/go_fmt_validate.go'
+      - 'i18n/tools/translation_backend.py'
+      - 'i18n/tools/translation_glossary.py'
+      - 'i18n/tools/translation_overrides.py'
+      - 'i18n/tools/translation_terms.py'
+      - 'i18n/go/catalog_keys.json'
+      - 'i18n/glossary/**'
+      - 'i18n/overrides/go/**'
+      - 'i18n/tests/test_translate_go.py'
+      - 'i18n/tests/test_go_i18n_workflow.py'
+      - 'i18n/tools/check_go_i18n_workflow.py'
+      - 'i18n/tools/check_go_user_messages.py'
+      - 'i18n/go/user_messages.json'
+      - 'i18n/tools/requirements-go-translation.txt'
+      - '.github/workflows/go-i18n.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
+        with:
+          python-version: '3.12'
+      - name: Validate Go catalog and existing translation tooling
+        run: |
+          python -m unittest discover -s i18n/tests -p 'test_*.py'
+          python i18n/tools/check_go_user_messages.py
+          python i18n/tools/translate_go.py --check
+          go test ./internal/i18n ./internal/cli
+
+  generate-review-artifact:
+    # Provider credentials may only be used by code on a reviewed branch/ruleset.
+    if: github.event_name == 'workflow_dispatch' && github.ref_protected == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned translation dependencies
+        run: python -m pip install --disable-pip-version-check -r i18n/tools/requirements-go-translation.txt
+      - name: Compute translation cache key
+        id: cache-key
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, hashlib, json
+          from pathlib import Path
+
+          catalog = json.loads(Path("internal/i18n/catalog.json").read_text(encoding="utf-8"))
+          source_context = {
+              key: {"source": entry["source"], "context": entry["context"]}
+              for key, entry in sorted(catalog["messages"].items())
+          }
+          digest = hashlib.sha256(json.dumps(source_context, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+          inputs = [
+              "i18n/tools/translate_go.py",
+              "i18n/tools/go_fmt_validate.go",
+              "i18n/tools/translation_backend.py",
+              "i18n/tools/translation_glossary.py",
+              "i18n/tools/translation_overrides.py",
+              "i18n/tools/translation_terms.py",
+              "i18n/go/catalog_keys.json",
+              *glob.glob("i18n/glossary/**/*.json", recursive=True),
+              *glob.glob("i18n/overrides/go/*.json"),
+          ]
+          for name in sorted(inputs):
+              digest = hashlib.sha256((digest + name).encode() + Path(name).read_bytes()).hexdigest()
+          print(f"hash={digest[:32]}")
+          PY
+      - name: Restore Go translation cache
+        uses: actions/cache/restore@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: i18n/go/cache_*.json
+          key: go-i18n-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}-${{ github.run_id }}
+          restore-keys: |
+            go-i18n-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}-
+      - name: Generate candidate translations
+        run: python i18n/tools/translate_go.py --refresh-unreviewed
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          LIBRETRANSLATE_URL: ${{ secrets.LIBRETRANSLATE_URL }}
+          LIBRETRANSLATE_API_KEY: ${{ secrets.LIBRETRANSLATE_API_KEY }}
+          TRANSLATION_PROVIDER_CHAIN: ${{ vars.TRANSLATION_PROVIDER_CHAIN }}
+      - name: Save Go translation cache
+        if: always() && hashFiles('i18n/go/cache_*.json') != ''
+        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: i18n/go/cache_*.json
+          key: go-i18n-${{ runner.os }}-${{ steps.cache-key.outputs.hash }}-${{ github.run_id }}
+      - name: Validate candidate translations
+        run: python i18n/tools/translate_go.py --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: go-i18n-review-candidate
+          path: |
+            internal/i18n/catalog.json
+            i18n/go/cache_*.json
+          if-no-files-found: error

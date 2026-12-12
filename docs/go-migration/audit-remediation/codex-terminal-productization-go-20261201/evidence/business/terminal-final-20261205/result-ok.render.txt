@@ -1,0 +1,16 @@
+Nodes and sharing / Change public entry port
+
+  Public port changed successfully
+  443 → 8443
+  ✓ Configuration committed.
+  ✓ Configuration validated
+  ✓ Xray service is running
+  ✓ Client request on the new port succeeded
+  Update the client connection information.
+
+──────────────────────────────────────────
+1  View the new connection information
+2  Execution details
+
+  0  Return to node management
+  Choose an action ›

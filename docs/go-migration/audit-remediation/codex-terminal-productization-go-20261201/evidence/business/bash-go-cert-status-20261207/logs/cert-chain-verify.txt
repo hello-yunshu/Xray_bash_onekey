@@ -1,0 +1,1 @@
+/etc/idleleo/cert/xray.crt: OK

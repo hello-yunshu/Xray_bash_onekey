@@ -1,0 +1,5 @@
+--- /evidence/logs/config-before.sha256	2026-12-06 23:27:13.310403030 +0000
++++ /evidence/logs/config-after-restore.sha256	2026-12-06 23:27:35.078198019 +0000
+@@ -1 +1 @@
+-99c5b0abf923dc51a9a085954be933cf95c580f15d5cde927c95bb8a67718e89
++4aa4411d5b3f75099c23ec10b17bc37c99b958eb0d8cae734490b241610ffc3b

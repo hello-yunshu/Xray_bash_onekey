@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "action": "up-to-date",
+  "manifestUrl": "http://127.0.0.1:18080/go/manifest.json",
+  "platform": "linux-arm64",
+  "previousVersion": "0.3.0-phase04",
+  "newVersion": "0.3.0-phase04",
+  "installPath": "/opt/idleleo/bin/idleleo"
+}

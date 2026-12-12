@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "runId": "d2-07-component-update-lock-followup-20261207",
+  "fileCount": 36,
+  "totalBytes": 144119,
+  "redactedFiles": [
+    "phase-ef/logs/share.json"
+  ],
+  "redactionViolations": [],
+  "files": [
+    {
+      "path": "F13-fixed/baseline-compare.json",
+      "bytes": 1211,
+      "sha256": "df68e78ba85de12042098abb43a02ebdecf81b2be1dbf5aeaee72b1c0204b2a1"
+    },
+    {
+      "path": "F13-fixed/commands.log",
+      "bytes": 26612,
+      "sha256": "fd387225e7436da36adcbe61d918758ef52f17076001fb85d51fb41a4474929a"
+    },
+    {
+      "path": "F13-fixed/fixture-result.json",
+      "bytes": 247,
+      "sha256": "b69c8a0a7905d16c50f2fa0d863196dec325a3125c15151635ea83c83b76f1a3"
+    },
+    {
+      "path": "F13-fixed/observed.json",
+      "bytes": 327,
+      "sha256": "258eb8a8c6f3f84e19d156a48a82b9b1dbdf6edf35f9f87e0ede2a9fe1dd788d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2634,
+      "sha256": "ec5357af7761878cdc5152eb02ce24f45292363772fa131a2d89a6b9b5f949d4"
+    },
+    {
+      "path": "attempts/f13-before-report-preflight-fix.commands.log",
+      "bytes": 26892,
+      "sha256": "390f0c3c944f147aa550c3bdb54a073b50363772436f2edda816cf8db8455a3a"
+    },
+    {
+      "path": "build-provenance.json",
+      "bytes": 882,
+      "sha256": "654e37666029f00e5407f5e9542ad8cdeec0fe9773cac24468f97211f4871c5e"
+    },
+    {
+      "path": "phase-ef/logs/client-before.log",
+      "bytes": 589,
+      "sha256": "966acd8250e54f02416c8029a56265ab6c774609ef3964335166ecab32564ddc"
+    },
+    {
+      "path": "phase-ef/logs/inside.log",
+      "bytes": 2595,
+      "sha256": "bf703fa6cba41ac1112862efdb53040ff484ea900d91281ef84ada406fcdcacb"
+    },
+    {
+      "path": "phase-ef/logs/origin.log",
+      "bytes": 1410,
+      "sha256": "d8dc37a2857c014baaa8a73de74e0f1e3e9de2828f2bd12f4ed81bb40111bb0c"
+    },
+    {
+      "path": "phase-ef/logs/schedule-configure.log",
+      "bytes": 488,
+      "sha256": "416fbdb90f1aee8e2f7b7c84f435617bd2d5027b8522a2fe55baefe0b75c92e0"
+    },
+    {
+      "path": "phase-ef/logs/share.json",
+      "bytes": 246,
+      "sha256": "27776dd40a8491ab4db03134cff557a410ca66369d482c814451d2dc3043a7ce"
+    },
+    {
+      "path": "phase-ef/logs/update-configure.log",
+      "bytes": 93,
+      "sha256": "b4b6af24fdaeb4bd190ddec4b80f9d930a0ad3e0bf5c1cc230dec1dc595c3a37"
+    },
+    {
+      "path": "phase-ef/phase_ef_inside.sh",
+      "bytes": 11486,
+      "sha256": "8f8786768b2705a9f8000a0aafc40d9b282892f4888f80ad1868265af152552d"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.pty.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "phase-ef/pty/component-bad-digest.screen.log",
+      "bytes": 3468,
+      "sha256": "c11e491187c2b50db341ea373a3fc7891318e0b8c2aa7dc6c98fba382aac3d1f"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.pty.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "phase-ef/pty/component-downgrade.screen.log",
+      "bytes": 3245,
+      "sha256": "68ef6604b056a44fcfd8fec68a90bc0bc8be6847d56a161cf726477fe9e5fa3c"
+    },
+    {
+      "path": "phase-ef/pty/component-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "phase-ef/pty/component-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "phase-ef/pty/component-update-locked.pty.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "phase-ef/pty/component-update-locked.screen.log",
+      "bytes": 4608,
+      "sha256": "522ab54734470ecf9a28b21b5d4b8f4cbfda6b0e81d6423d26a498c2243a783d"
+    },
+    {
+      "path": "phase-ef/pty/component-update.pty.log",
+      "bytes": 5018,
+      "sha256": "fd4d2fee8e9975305107bcda95a8e31454ba7dbf518069a8acbd58fb378888e8"
+    },
+    {
+      "path": "phase-ef/pty/component-update.screen.log",
+      "bytes": 5018,
+      "sha256": "fd4d2fee8e9975305107bcda95a8e31454ba7dbf518069a8acbd58fb378888e8"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.pty.log",
+      "bytes": 4242,
+      "sha256": "6f76a7afe8ed0d3dd9954776e7aac240fbf70f152a2c5ad5715550f382db758a"
+    },
+    {
+      "path": "phase-ef/pty/geodata-bad-release.screen.log",
+      "bytes": 4242,
+      "sha256": "6f76a7afe8ed0d3dd9954776e7aac240fbf70f152a2c5ad5715550f382db758a"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.pty.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "phase-ef/pty/geodata-page.screen.log",
+      "bytes": 1777,
+      "sha256": "3f348afd7b6f302833b85b20c505aa8e206f9db87911a0c40f66c8c75c613ea3"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.pty.log",
+      "bytes": 3949,
+      "sha256": "5e2aec81f5a4aac7d77b78a71c153c677cae4563a1291a2e3a266e7795a49ddb"
+    },
+    {
+      "path": "phase-ef/pty/geodata-update.screen.log",
+      "bytes": 3949,
+      "sha256": "5e2aec81f5a4aac7d77b78a71c153c677cae4563a1291a2e3a266e7795a49ddb"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.pty.log",
+      "bytes": 2975,
+      "sha256": "c33ffb5f37a397507258cd39ae0db619bc739bda24ba076bdc2a1730b99999ad"
+    },
+    {
+      "path": "phase-ef/pty/install-proxy.screen.log",
+      "bytes": 2975,
+      "sha256": "c33ffb5f37a397507258cd39ae0db619bc739bda24ba076bdc2a1730b99999ad"
+    },
+    {
+      "path": "phase-ef/pty_capture.py",
+      "bytes": 4080,
+      "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d"
+    },
+    {
+      "path": "phase-ef/run_phase_ef.sh",
+      "bytes": 1523,
+      "sha256": "663d1f56eb6c5550ab76b4e3f61351dcfe6d33807f7ceef3e4062069f3b990f7"
+    },
+    {
+      "path": "phase-ef/summary.json",
+      "bytes": 403,
+      "sha256": "c2c667ddc3fb5964035bae8fb840ad6c382f20f39e07eaff0f903ddb46e9c246"
+    },
+    {
+      "path": "verification.log",
+      "bytes": 283,
+      "sha256": "1eebfb97671419305d78b97d4d592f8290ca9bf1c87bf0e03e2b6664bc2a4604"
+    }
+  ]
+}

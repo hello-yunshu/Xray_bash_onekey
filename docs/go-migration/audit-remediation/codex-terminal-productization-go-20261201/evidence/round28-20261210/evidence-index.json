@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "round": 28,
+  "date": "2026-12-10",
+  "branch": "work/go-hardening-parity-20261119",
+  "baseline": "c9ac2c2324b8b597eaae57f11e0fcdf95f534195",
+  "pushedCommits": [
+    {
+      "sha": "14949472edf801e54f885ce8c628a9e4ab2861ab",
+      "subject": "Improve menu task navigation and localized workflows"
+    },
+    {
+      "sha": "f5d310c45",
+      "subject": "Localize unmapped usage error summary"
+    },
+    {
+      "sha": "25ae0067c493c9ea0ecd43a5058efa9982a1ae28",
+      "subject": "Classify Windows terminal evidence in color scan"
+    },
+    {
+      "sha": "ccd97d623853b4ffd3468319697da7f1b28500e0",
+      "subject": "Record round28 verification evidence index"
+    },
+    {
+      "sha": "87d4ff0edbc038bcc701235c4b935373411ed1e1",
+      "subject": "Classify round28 scanner output as test evidence"
+    },
+    {
+      "sha": "55c7e7635d5087b46a846fa95b64ec964a3e19dc",
+      "subject": "Clarify user selection and language persistence"
+    },
+    {
+      "sha": "602ec568f9bd2a33847d44ea4fff5f55f43f6862",
+      "subject": "Block primary user removal before menu confirmation"
+    },
+    {
+      "sha": "602ec568f9bd2a33847d44ea4fff5f55f43f6862",
+      "subject": "Block primary user removal before menu confirmation"
+    },
+    {
+      "sha": "bdaaad207d17822d42c32c07abff28b96e91d047",
+      "subject": "Keep compact removal confirmation context visible"
+    }
+  ],
+  "finalHead": "bdaaad207d17822d42c32c07abff28b96e91d047",
+  "candidate": {
+    "binary": "idleleo",
+    "sha256": "c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789",
+    "recoverySha256": "edc70a348643823155813a54e27850ac0b3b876f686e3e23e18ed0948770a7ba",
+    "toolchain": "go1.27.4 linux/amd64, golang:1.27.4-bookworm, GOFLAGS=-mod=vendor",
+    "rebuiltOn": "Ubuntu .223 and initially reproduced in local OrbStack amd64 before the final two-file UX follow-up",
+    "note": "Final development candidate includes primary-user protection and compact low-height removal confirmation. Full real-node matrix was executed on 05b09705/602ec568f (354 checks/0 failed, 326 captures); final c06af69f re-shot all 72 removal/primary confirmation scenes. Other 216 semantic scenes are source-impact-scoped reuse, not binary-identical final-hash captures."
+  },
+  "verification": [
+    {
+      "name": "final go test ./...",
+      "result": "PASS rc=0",
+      "environment": "Ubuntu .223 Docker golang:1.27.4-bookworm; bdaaad207",
+      "evidence": "final-bdaaad207/gates/go-test-all.log"
+    },
+    {
+      "name": "final go vet ./...",
+      "result": "PASS rc=0",
+      "evidence": "final-bdaaad207/gates/go-vet-all.log",
+      "environment": "Ubuntu .223 Docker golang:1.27.4-bookworm; bdaaad207"
+    },
+    {
+      "name": "final affected-package race tests",
+      "result": "PASS rc=0",
+      "packages": [
+        "internal/cli",
+        "internal/change",
+        "internal/i18n",
+        "internal/host",
+        "internal/runtime"
+      ],
+      "evidence": "final-bdaaad207/gates/go-test-race.log",
+      "environment": "Ubuntu .223 Docker golang:1.27.4-bookworm; bdaaad207"
+    },
+    {
+      "name": "final go build idleleo and idleleo-recover",
+      "result": "PASS rc=0",
+      "sha256": "c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789",
+      "evidence": "final-bdaaad207/gates/SHA256SUMS",
+      "environment": "Ubuntu .223 Docker golang:1.27.4-bookworm; bdaaad207"
+    },
+    {
+      "name": "Python i18n unittest discover",
+      "result": "PASS 56/56",
+      "evidence": "final-bdaaad207/gates/i18n-python.log"
+    },
+    {
+      "name": "translate_go.py --check",
+      "result": "PASS 850 messages",
+      "evidence": "final-bdaaad207/gates/i18n-catalog.log"
+    },
+    {
+      "name": "check_go_user_messages.py",
+      "result": "PASS 126 product Go sources",
+      "evidence": "final-bdaaad207/gates/go-user-messages.log",
+      "note": "Pass means every finding is localized or precisely classified; 149 UsageErrors retain original diagnostics behind a localized summary, not sentence-level translation."
+    },
+    {
+      "name": "test_color_output.sh",
+      "result": "PASS 88/0",
+      "environment": "macOS local repository after Round28 scanner-log classification and regression assertion",
+      "evidence": "final-55c7e7635/color-output-rerun.log"
+    },
+    {
+      "name": "six-language task matrix + final confirmations",
+      "result": "288/288 target-page semantic PASS, 0 OPEN; full real-node script checks 354/0 and 326 captures; final 72 confirmation captures",
+      "environment": "602ec568f/05b09705 full real-node matrix; bdaaad207/c06af69f final fixture-backed confirmation replacement",
+      "evidence": "final-bdaaad207/matrix-validation.json",
+      "note": "216 non-confirmation scenes from 602ec568f; 72 remove/primary scenes re-shot on final c06af69f. Semantic pass is not full visual design signoff, native RTL shaping or proof of every business write."
+    },
+    {
+      "name": "real node/client",
+      "result": "PASS",
+      "detail": "Reality menu install; independent SOCKS client HTTP301/167; public port 443→8443 and second client HTTP301/167; old 443 closed"
+    },
+    {
+      "name": "user/backup/geodata/scheduler",
+      "result": "PASS targeted",
+      "detail": "User add/cancel and QR; backup create/verify; GeoData dual-file refresh; systemd timer install active/enabled then removed"
+    },
+    {
+      "name": "Windows OpenSSH/console",
+      "result": "PARTIAL",
+      "detail": "Real Windows console bytes, stty 80x24 and 24x40, English/Chinese/network frames. Not Windows Terminal desktop or native Windows ConPTY direct execution."
+    }
+  ],
+  "ci": {
+    "f5d310c45": {
+      "goPreview": "success 48405763345",
+      "goCliCatalog": "success 48405763590",
+      "privacyGuard": "success 48405763505 and 48405721901",
+      "goParityStage": "success 48405763397",
+      "goRealRoot": "success 48405763409",
+      "goProductionQualification": "success 48405763338",
+      "testInstall": "failure 48405763597 before color-evidence classification fix"
+    },
+    "25ae0067c": "superseded by ccd97d623 and 87d4ff0ed; its release qualification was cancelled by the newer push",
+    "ccd97d623": {
+      "goPreview": "success 48407970962",
+      "goCliCatalog": "success 48407971071",
+      "privacyGuard": "success 48407971034 and 48407935271",
+      "goParityStage": "success 48407970969",
+      "goRealRoot": "success 48407970953",
+      "goProductionQualification": "success 48407971134",
+      "testInstall": "failure 48407970887 security-regression: four ANSI literals in the newly committed Round28 scanner output; no product-output leak"
+    },
+    "87d4ff0ed": "color evidence classification fix pushed; superseded by the final UX follow-up before reading a complete final SHA set",
+    "55c7e7635": {
+      "goPreview": "success 48413842928",
+      "goCliCatalog": "success 48413842910",
+      "privacyGuard": "success 48413842819 and pull-request event 48413804011",
+      "goParityStage": "success 48413843034",
+      "goRealRoot": "success 48413842881",
+      "goProductionQualification": "success 48413842851",
+      "testInstall": "success 48413842843",
+      "raw": "final-55c7e7635/ci-runs.json"
+    },
+    "602ec568f": {
+      "goPreview": "success 48418788990",
+      "goCliCatalog": "success 48418791571",
+      "privacyGuard": "success 48418788985 and pull-request event 48418752706",
+      "goParityStage": "success 48418788996",
+      "goRealRoot": "success 48418789001",
+      "goProductionQualification": "success 48418788992",
+      "testInstall": "success 48418788981",
+      "raw": "final-602ec568f/ci-runs.json"
+    },
+    "bdaaad207": {
+      "goPreview": "success 48426918967",
+      "goCliCatalog": "success 48426919270",
+      "privacyGuard": "success 48426918947",
+      "goParityStage": "success 48426919039",
+      "goRealRoot": "success 48426919010",
+      "goProductionQualification": "success 48426919167",
+      "testInstall": "success 48426919174",
+      "raw": "final-bdaaad207/ci-runs.json"
+    }
+  },
+  "open": [
+    "D2-07 scheduled Xray/Nginx component-update handoff remains OPEN",
+    "D2-13 trusted forward component update remains PARTIAL/BLOCKED",
+    "149 core UsageErrors are localized-summary + raw-diagnostic, not individually translated",
+    "Historical doctor/service/stats/ops human reports need typed-report localization",
+    "Real online Actions translation not run without credentials",
+    "Full current-candidate 18-screen design requalification, Windows Terminal desktop, native RTL and mobile SSH not verified",
+    "Overall Goal NO_GO / OPEN; RELEASE_AUTHORIZED=NO"
+  ],
+  "privacy": {
+    "actions": "Redacted test account names, UUIDs, share URIs, Reality public key/short ID, private IPs and local home/work paths from Round28 evidence; removed unsanitized users PNG; scanned staged added lines.",
+    "limitation": "Binary PNG pixels cannot be proven clean by grep; only selected non-credential screenshots are retained. Raw QR/share frames are not included as PNG.",
+    "correction": "Independent QA found an unsanitized test email in the initially selected older users PNG. Current screenshot replaced with redacted 602ec568f image; current selected PNG/render email scan clean. Pushed historical blob was not rewritten; history cleanup would require separate authorization."
+  },
+  "finalEvidence": {
+    "root": "final-bdaaad207/",
+    "readme": "final-bdaaad207/README.md",
+    "sha256sums": "final-bdaaad207/SHA256SUMS",
+    "integrity": "41 files verified with shasum -a 256 -c",
+    "privacy": "Archived PTY/render tarballs scanned for email, UUID, URI, private IP, <evidence-home> and local macOS home; 0 findings. Selected non-credential PNGs only."
+  },
+  "finalVisualQA": {
+    "pass": 11,
+    "partial": 5,
+    "reused": 2,
+    "notVerified": 0,
+    "report": "../../visual-qa-round28-final.md",
+    "note": "Reused screens are old ff6db2d, not final-candidate passes. Overall visual GO not granted."
+  }
+}

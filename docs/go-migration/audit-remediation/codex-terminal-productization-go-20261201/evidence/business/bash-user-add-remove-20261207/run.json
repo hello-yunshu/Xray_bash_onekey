@@ -1,0 +1,24 @@
+{
+  "capturedAtUTC": "2026-12-06T21:35:46Z",
+  "containerImage": "idleleo-e2e:24.04",
+  "containerImageId": "image=sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "network": "bridge; no host port bindings",
+  "bashSourceCommit": "0fa7052e51b9bd7e6ffb46bc86befb006034da3c",
+  "bashInstallSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+  "xrayVersion": "26.11.9",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "addMenuClientProbe": {
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167
+  },
+  "deleteMenuSameCredentialProbe": {
+    "curlExit": 56,
+    "httpStatus": "000",
+    "responseBytes": 0,
+    "credentialStillInConfig": false
+  },
+  "xrayServiceAfterRemoval": "active",
+  "pass": true,
+  "scope": "Frozen Bash 3.3.6 Reality user-add/remove workflow in disposable Ubuntu Docker; real Xray 26.11.9 client on local SOCKS; this does not establish Go removal parity."
+}

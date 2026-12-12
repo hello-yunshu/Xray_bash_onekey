@@ -68,14 +68,9 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 	if err != nil {
 		return withAlerts(StatusReport{SchemaVersion: 1, Installed: false}), err
 	}
-	path, err := a.runtimePath(meta)
-	if err != nil {
-		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
-	}
 	report := StatusReport{
 		SchemaVersion: 1, Installed: true, Engine: meta.ActiveEngine,
 		Role: meta.Role, TLS: meta.TLS, Transport: meta.Transport,
-		Config:  ConfigStatus{Path: path},
 		Service: runtime.InspectServices(ctx, a.Paths.Root),
 		Drift:   []string{}, Warnings: []string{}, Alerts: alerts,
 	}
@@ -84,11 +79,18 @@ func (a *App) Status(ctx context.Context) (StatusReport, error) {
 		report.AlertsError = alertsErr.Error()
 	}
 	// Relay installations have no Xray runtime config; status must still work
-	// so the bridge can pre-validate a converted relay metadata.
+	// so the bridge can pre-validate a converted relay metadata. The check has
+	// to run before the config path is resolved, because a relay never creates
+	// etc/idleleo/conf/xray and resolving it would fail with ENOENT.
 	if meta.RuntimeSHA256 == "" {
 		report.Warnings = append(report.Warnings, "metadata-has-no-runtime-sha")
 		return report, nil
 	}
+	path, err := a.runtimePath(meta)
+	if err != nil {
+		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
+	}
+	report.Config.Path = path
 	view, err := store.LoadConfig(path)
 	if err != nil {
 		return withAlerts(StatusReport{SchemaVersion: 1, Installed: true}), err
@@ -215,6 +217,17 @@ func (a *App) ChangePort(ctx context.Context, override string, inbound, port int
 // transaction as ChangePort. The gate and the metadata drift check are
 // identical.
 func (a *App) ChangeUser(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
+	return a.changeUser(ctx, override, inbound, add, ident, spec, validatorPath,
+		runtime.CommandService{Path: servicePath}, fault, containerAck)
+}
+
+// ChangeUserWithService exposes the same guarded user transaction to trusted
+// in-process service adapters such as the fixed Xray systemd menu adapter.
+func (a *App) ChangeUserWithService(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
+	return a.changeUser(ctx, override, inbound, add, ident, spec, validatorPath, service, fault, containerAck)
+}
+
+func (a *App) changeUser(ctx context.Context, override string, inbound int, add bool, ident string, spec xraycfg.AddUserSpec, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserView, error) {
 	if err := a.beginSystemChange(fault, containerAck); err != nil {
 		return change.Entry{}, xraycfg.UserView{}, err
 	}
@@ -251,7 +264,7 @@ func (a *App) ChangeUser(ctx context.Context, override string, inbound int, add 
 		Target:    path,
 		Mutate:    mutate,
 		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
-		Service:   runtime.CommandService{Path: servicePath},
+		Service:   service,
 		Journal:   change.Journal{Path: a.Paths.JournalFile()},
 		LockPath:  a.Paths.LockFile(),
 		Fault:     fault,
@@ -310,6 +323,18 @@ func (a *App) EnableXrayAPI(ctx context.Context, override string, port int, vali
 // transaction as ChangeUser. All matched inbounds are rewritten inside one
 // mutation, so a failure leaves every user on the old UUID.
 func (a *App) ChangeUserUUID(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath, servicePath, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
+	return a.changeUserUUID(ctx, override, ident, newUUID, onlyInbound, restrictInbound, validatorPath,
+		runtime.CommandService{Path: servicePath}, fault, containerAck)
+}
+
+// ChangeUserUUIDWithService is the managed-adapter variant used by interactive
+// menus: it applies the same transaction but reloads through the trusted
+// systemd adapter instead of a caller-supplied command path.
+func (a *App) ChangeUserUUIDWithService(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
+	return a.changeUserUUID(ctx, override, ident, newUUID, onlyInbound, restrictInbound, validatorPath, service, fault, containerAck)
+}
+
+func (a *App) changeUserUUID(ctx context.Context, override, ident, newUUID string, onlyInbound int, restrictInbound bool, validatorPath string, service runtime.ServiceApplier, fault string, containerAck bool) (change.Entry, xraycfg.UserUUIDChange, error) {
 	if err := a.beginSystemChange(fault, containerAck); err != nil {
 		return change.Entry{}, xraycfg.UserUUIDChange{}, err
 	}
@@ -337,7 +362,7 @@ func (a *App) ChangeUserUUID(ctx context.Context, override, ident, newUUID strin
 			return out, nil
 		},
 		Validator: runtime.XrayValidator{Path: validatorPath, AssetDir: a.Paths.GeodataDir()},
-		Service:   runtime.CommandService{Path: servicePath},
+		Service:   service,
 		Journal:   change.Journal{Path: a.Paths.JournalFile()},
 		LockPath:  a.Paths.LockFile(),
 		Fault:     fault,

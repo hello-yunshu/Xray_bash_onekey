@@ -1,0 +1,1 @@
+certificate_and_key_byte_identical

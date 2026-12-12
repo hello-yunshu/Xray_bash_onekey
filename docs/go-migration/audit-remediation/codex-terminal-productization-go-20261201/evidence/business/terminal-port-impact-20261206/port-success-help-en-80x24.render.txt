@@ -1,0 +1,10 @@
+Help / Change public entry port
+
+  Update the client connection information.
+
+─────────────────────────────────────────
+1  View the new connection information
+2  Execution details
+
+  0  Back
+  Choose an action ›

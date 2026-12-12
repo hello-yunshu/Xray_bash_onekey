@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "branch": "work/go-hardening-parity-20261119",
+  "commit": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+  "overall": "NO_GO / OPEN",
+  "change": "Correct legacy Bash ownership rejection guidance in public-port menu; preserve the write guard.",
+  "validationBinary": {
+    "sha256": "29c0fffa842ad6600602db9aaeedc834ffb5ce19ebd161ffe6b64df1b6f89410",
+    "scope": "Go 1.27.4 Docker build from the relevant working source snapshot; not the frozen release candidate"
+  },
+  "checks": {
+    "goTest": "go test -count=1 ./internal/cli ./internal/i18n: PASS on Ubuntu .223 via Docker golang:1.27.4",
+    "i18n": "translate_go.py --check: 646 messages PASS",
+    "pty": "Docker idleleo-e2e:24.04, --network none, 80x24 PTY: refusal/guidance visible, retry absent, exit 0",
+    "postcondition": "install_config.json, Xray config, and manager metadata SHA-256 unchanged"
+  },
+  "evidenceRoot": "evidence/business/menu-ownership-guidance-20261207",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "90652f8b7d60929d05be29b6ae4fb51534b6d1736fbdd063189c4e885ddb0f4c",
+      "bytes": 2236
+    },
+    {
+      "path": "build.log",
+      "sha256": "5f3206d73ff8d678245aa1dae4488c929bb2868c125c86fdaea2fcb4922138f2",
+      "bytes": 341
+    },
+    {
+      "path": "go-regression.log",
+      "sha256": "c247af3aaa1e7d3b69401a2b02960505d68b5f581ebcc22a0449b3c182b202e6",
+      "bytes": 217
+    },
+    {
+      "path": "i18n-check.log",
+      "sha256": "91aabc6edd502523c238dfe9f968f9402be7188e28af0535a3d2a5170c8fe587",
+      "bytes": 35
+    },
+    {
+      "path": "ownership-guard.pty.log.gz",
+      "sha256": "ca1f29665b6aeb2f3103237cdc331a7cc48c9b106080b95badd6b39c7d50f4b7",
+      "bytes": 834
+    },
+    {
+      "path": "ownership-guard.screen.txt",
+      "sha256": "ac63dbd29fa5f23bdf700649ae6f3c2bdfdbd169caa57671eb9369f8d87187cc",
+      "bytes": 2709
+    },
+    {
+      "path": "run.json",
+      "sha256": "2d6137d2d3f49e4e38badcb4f52c9dad4cac63008bebe88e917ab29dcf77d8d7",
+      "bytes": 1176
+    }
+  ],
+  "scopeLimit": "This is not an Xray migration-ownership acceptance. Bash port-change/restore data plane is proven only in the isolated fixture; D2-07 remains BLOCKED / not passed.",
+  "githubCI": {
+    "headSha": "edc263d4bdd40799cfea44ec098cb35b79abc14a",
+    "prChecks": {
+      "success": 30,
+      "skipped": 2,
+      "failed": 0
+    },
+    "pushPrivacyGuardRun": "47696557800",
+    "result": "PASS"
+  },
+  "supplementalEvidence": {
+    "evidenceRoot": "evidence/business/bash-service-update-20261207",
+    "claims": {
+      "D2-11": "PASS: Bash service status and error-log menu actions were observed in a real PTY on isolated Ubuntu Docker; post-check Reality client returned HTTP 301 / 167 bytes. Corrected fixture transport_mode=None so home state is Reality.",
+      "D2-13": "PARTIAL / not passed: production read_version metadata-only call returned 0 and changed no tracked files; online Xray version was lower than runtime, and the update menu was not exercised.",
+      "clientProbe": "PASS: after read-only metadata check, real Xray 26.11.9 Reality client via local SOCKS returned HTTP 301 / 167 bytes; separate D2-06 probes also passed on port 8443 and restored 443.",
+      "D2-08": "PARTIAL: Bash backup creation succeeded, but restore menu reported Text file busy replacing active /usr/local/bin/xray; config reverted to port 443 and Xray remained active/config-valid, but full restore and post-restore client probe are not proven. Go restore and client probe PASS.",
+      "D2-06": "PASS (isolated Reality fixture): actual Bash menu changed 443->8443 and restored 443; Xray listener/config/service checks passed at both states; actual Xray Reality client returned HTTP 301 / 167 bytes on both 8443 and restored 443. Invalid fixture attempts are preserved under attempts/ and excluded.",
+      "D2-04": "PASS (frozen Bash, isolated Reality fixture): actual Bash menu added a user; real Xray client returned HTTP 301 / 167 bytes. The menu then removed that same user; its credentials returned HTTP 000 / curl 56, the config had no matching user, and Xray remained active. See additionalEvidence/bashUserAddRemove.",
+      "D2-05": "PASS (current Go candidate, isolated Reality fixture): actual Go menu added a user; real Xray client returned HTTP 301 / 167 bytes. The Go menu removed the user; the same credentials returned HTTP 000 / curl 52 / 0 bytes; config confirmed absence, Xray remained active, and the post-removal config test passed. Full artifacts are under additionalEvidence/goUserAddRemove.",
+      "D2-12": "PASS (isolated signed test channel only): current Go menu performed actual update check in Chinese and English real Docker PTYs, verified temporary Ed25519 manifest and asset digest, reported an available version and installed nothing. Candidate binary, release channel configuration, and Xray configuration hashes remained identical before/after. Official release channel and update apply qualification are not claimed."
+    },
+    "artifacts": [
+      {
+        "path": "README.md",
+        "sha256": "f942a81243422e34ec818fb5ed455a007e2e94ab7ecff26292d368d316ec8599",
+        "bytes": 3507
+      },
+      {
+        "path": "SHA256SUMS",
+        "sha256": "2ed90ee89a89abfd7a4632fc52c3bd12b4cb3ae4dd6ec6f7bd9bc7814eafe6e0",
+        "bytes": 7052
+      },
+      {
+        "path": "attempts/fixture-without-info/README.md",
+        "sha256": "93d71b4dee22f7094688c6fe25cff1037eea2ded8a4dc99344735c18b84e4ff5",
+        "bytes": 621
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/listeners-after-8443.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/port-data-plane.json",
+        "sha256": "7dc1fd3504df7cc966ece5e42a82b60b31ce4151f8391cb168de022fdfc2c04e",
+        "bytes": 239
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-test-after-443-restore.log",
+        "sha256": "6c9a4f320d65214c13d76bc4b96e10b0bbad8ac2a8c3c82b45c173094329197b",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/fixture-without-info/logs/xray-test-after-8443.log",
+        "sha256": "47cd21fb00ba1be0bd7c0fd6dc8795fd1ca0285d29c8e68ee5ec683ad023a0de",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "b1d37888ceadbf76169c6554c2d6aaea882f63ca5d89ea9dc618c60901de5897",
+        "bytes": 1120
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-back-to-443.screen.log",
+        "sha256": "6fb51ca6863e61fa99d25fa120c9c8487bc0385496d2543a3ec19ae8d204f270",
+        "bytes": 11742
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "7503dd8269cd549cdafa1651f14451427dd1f6d7e9d30bc95971ab59e1645d85",
+        "bytes": 1099
+      },
+      {
+        "path": "attempts/fixture-without-info/pty/bash-port-to-8443.screen.log",
+        "sha256": "ca0c284753f48298184892c023977a75b56d82027a692e92302aa2a25091ddeb",
+        "bytes": 11709
+      },
+      {
+        "path": "attempts/missing-frozen-scripts/README.md",
+        "sha256": "b8b208b8941bab358156b3b85bb2e9bda3f43d68ceb37330b05265db34dce4e9",
+        "bytes": 474
+      },
+      {
+        "path": "attempts/missing-frozen-scripts/logs/runner.log",
+        "sha256": "f8f0fa39619f15af2d2c3352edd76eb36f8d98ba2b494c28f579780d05a76178",
+        "bytes": 339
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/README.md",
+        "sha256": "c9cec19daf833212bfb5bfa50254b0f9508b11b9beb301544acdec0ba8ac3580",
+        "bytes": 932
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/listeners-after-8443.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/port-data-plane.json",
+        "sha256": "7dc1fd3504df7cc966ece5e42a82b60b31ce4151f8391cb168de022fdfc2c04e",
+        "bytes": 239
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-test-after-443-restore.log",
+        "sha256": "a60ca0366aa52491a92c1d095b506f6126bf7ee95b0339bc5c3c3d04b6ef3c8b",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/logs/xray-test-after-8443.log",
+        "sha256": "4119885e573a42296a79a51b61ef3466846630ee46d4d56ea59d471f0e4b5d0c",
+        "bytes": 432
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "55fb0b51789c9c2cc54264acfd4ec78f60a8e391ccb241aee840c18499e44884",
+        "bytes": 2593
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-back-to-443.screen.log",
+        "sha256": "eb53e23f9e0aaf2b1e44a2a4c75cb55c5b598e234635104e9b564b674f3607e0",
+        "bytes": 18773
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "e57b14ad9a83de73868bfd4a2a8c1c756000a32ceca29f1ad806c2efded10acd",
+        "bytes": 2580
+      },
+      {
+        "path": "attempts/wrong-inbound-tag/pty/bash-port-to-8443.screen.log",
+        "sha256": "af2aa5a16939c29ce1e9f0ab0dcadb76760c9f60f01621e4ed63ef3248c4d943",
+        "bytes": 18768
+      },
+      {
+        "path": "container-image.txt",
+        "sha256": "5b2a9c07ac456935e699016824e8e9d24973361d9120b6eb84decad252de35d1",
+        "bytes": 81
+      },
+      {
+        "path": "environment.log",
+        "sha256": "a1e9018f428ff548175e3ecc8e91e950f5258405a803e3ac81a7cc7ac16e4aff",
+        "bytes": 336
+      },
+      {
+        "path": "logs/bash-read-version.log",
+        "sha256": "dba377219c91e423d55a0091467e38d0e5b37a12a3824a9213b46d3c8b121283",
+        "bytes": 260
+      },
+      {
+        "path": "logs/client-443-restored.log",
+        "sha256": "eff5e6710b90c2119a3a883fb9af3211681ccce981baddd5e7a10c87c7ef26ba",
+        "bytes": 375
+      },
+      {
+        "path": "logs/client-8443.log",
+        "sha256": "c7405b7d4c509fd409409c1dfeafd5e5381f63cd3c9e8f429cc9b607460dbd0b",
+        "bytes": 376
+      },
+      {
+        "path": "logs/client-after-update-check.json",
+        "sha256": "4d9bc64de5cfd1e185f947340006dfa0c51fa05a2e0bf5a3af8c4ad990e135d9",
+        "bytes": 67
+      },
+      {
+        "path": "logs/client.log",
+        "sha256": "fe38384c526857d491b65dd65c534bfd113c0d91419f8ccd09c1f967a8f43d02",
+        "bytes": 373
+      },
+      {
+        "path": "logs/listeners-after-443-restore.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "logs/listeners-after-8443.txt",
+        "sha256": "07466c31f93916c7b3c10f032b79f9a317a7944c8a7d97504381effaf22b7e6f",
+        "bytes": 120
+      },
+      {
+        "path": "logs/listeners-before.txt",
+        "sha256": "bb110dc0f84f211962921f0a243fa548b6a8da49ec330e67828aa9612d5fb215",
+        "bytes": 120
+      },
+      {
+        "path": "logs/port-data-plane.json",
+        "sha256": "3fb671eb3545e9c94feaeccd62b8cf5b8ccab07246e2cc4634f7955ebeb50869",
+        "bytes": 239
+      },
+      {
+        "path": "logs/postconditions.txt",
+        "sha256": "6a13834e0214624b165e601aadd4c24fc28ab617e7b2b7b892b7c633631e62c4",
+        "bytes": 61
+      },
+      {
+        "path": "logs/update-check-final.json",
+        "sha256": "d570f10c98c79d1aa1a4d0449689aebbabf4c8fa585d46b3e5501569b9e63f26",
+        "bytes": 120
+      },
+      {
+        "path": "logs/update-check-hashes-after.txt",
+        "sha256": "c05e1e1a78fbc3145241e2e7f1a32576db06854a79221e6dfa1b46291de2d8d7",
+        "bytes": 779
+      },
+      {
+        "path": "logs/update-check-hashes-before.txt",
+        "sha256": "c05e1e1a78fbc3145241e2e7f1a32576db06854a79221e6dfa1b46291de2d8d7",
+        "bytes": 779
+      },
+      {
+        "path": "logs/update-check-hashes.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/update-check-xray-active-after.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/update-check-xray-test-after.log",
+        "sha256": "4be5704070edd89ad89a09ace4486f589d7002899c09c1ed085a41ac16deb6c9",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-active-after-443-restore.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-after-8443.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-after-client.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-active-before.txt",
+        "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+        "bytes": 7
+      },
+      {
+        "path": "logs/xray-enabled.txt",
+        "sha256": "e056a35db086947e2f5969d747f0a7517bff00c7ffff1f9e7b47b72bfac9d948",
+        "bytes": 8
+      },
+      {
+        "path": "logs/xray-error-tail.txt",
+        "sha256": "854f7c0d6b12c03e10793f2d760aab00c9bbc94a898fd27d45ba6c00f7d4854e",
+        "bytes": 64
+      },
+      {
+        "path": "logs/xray-test-after-443-restore.log",
+        "sha256": "89e7fc4a954df3d6fe141b20aad258e1acd1a4936d877dbf93182b100a0cbf9e",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test-after-8443.log",
+        "sha256": "659f830f7e14a9b2389d9f24ee2e8220a2668b90cb4c08eac927058bcd8d9b24",
+        "bytes": 591
+      },
+      {
+        "path": "logs/xray-test-after-client.log",
+        "sha256": "c16af33a60ecc57a792a40cd8335edfcfc1b90c8ab3cdd082773882fcf5bf707",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test-after.log",
+        "sha256": "c3e0b03ba438f6d36a5cea9e0e3d6b9e3bd45d64b5fa9b997f33cb832373d6f1",
+        "bytes": 432
+      },
+      {
+        "path": "logs/xray-test.log",
+        "sha256": "2e1d7daa487bec0fc2b92fe8f565c6926aab498b63c627e2650c175aa5875613",
+        "bytes": 432
+      },
+      {
+        "path": "pty/bash-port-back-to-443.pty.log.gz",
+        "sha256": "249021d6758b1fe52e0cc535ea936acb529495e1f142e80b1d22779d27dc742f",
+        "bytes": 2582
+      },
+      {
+        "path": "pty/bash-port-back-to-443.screen.log",
+        "sha256": "edc85bad4233e5f2d164baba812c5bb0301e8798b12e90dadd7a11ff1a38203e",
+        "bytes": 18802
+      },
+      {
+        "path": "pty/bash-port-to-8443.pty.log.gz",
+        "sha256": "2a9c83f1fee36a79eac90dc876c1ad6eb56d133fae8abae5531b020453399e84",
+        "bytes": 2571
+      },
+      {
+        "path": "pty/bash-port-to-8443.screen.log",
+        "sha256": "8648399549a1818e7f51e8ca0450002c3ff5607f55324c6815354b98699b47ad",
+        "bytes": 18750
+      },
+      {
+        "path": "pty/bash-service-status.pty.log.gz",
+        "sha256": "1560924ed6644dafcfa72d9162f20c794648b8a9e0de861aabefef6b83c85247",
+        "bytes": 1514
+      },
+      {
+        "path": "pty/bash-service-status.screen.log",
+        "sha256": "da961c38df729a792c5b664f4bf06835dc9dc928b74c6263ccafb197de4a438e",
+        "bytes": 11908
+      },
+      {
+        "path": "pty/bash-xray-error-log.pty.log.gz",
+        "sha256": "86d04d3e776c4849aa4ff56882f45a72300a69f7606511380ddd0ad89fa83e79",
+        "bytes": 778
+      },
+      {
+        "path": "pty/bash-xray-error-log.screen.log",
+        "sha256": "221d91e3fa7aac6815391ba5454a8574e22de00c0f88de9ded0f95c180eee57b",
+        "bytes": 4496
+      },
+      {
+        "path": "run.json",
+        "sha256": "5b1796e1962868aab997b7193ed723427ba2ed0ca1387be26725363849e80b37",
+        "bytes": 2606
+      },
+      {
+        "path": "run_fixture_inside.sh",
+        "sha256": "da233747332ecc196721a37b46de591181dfbada69e2b1a5b7e456fdfcb7d1aa",
+        "bytes": 16475
+      }
+    ],
+    "restoreAudit": {
+      "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence",
+      "artifacts": [
+        {
+          "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence/README.md",
+          "sha256": "fb305010b84ae5c49569b957c307fe08fc4c107d02c9b443d1c0b2fee1e4be7e",
+          "bytes": 5843
+        },
+        {
+          "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence/logs/task-comparison-clean-summary.json",
+          "sha256": "b338c5039835e4d8610345a0fc9cec33dacb37a006380d751660e273643b4cd8",
+          "bytes": 6070
+        },
+        {
+          "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence/bash-install/pty/bash-backup-restore-clean-zh-80x24.screen.log",
+          "sha256": "3b2d39f14aac41d3307a4b84a8c2be6bea587be678b4affb1800d70de88a6519",
+          "bytes": 7386
+        },
+        {
+          "path": "evidence/business/bash-go-task-comparison-20261207/clean-sequence/bash-install/bash-backup-restore-state.json",
+          "sha256": "8b0f0598c223f7b481f71d88c9461cd807da83274ee65b6ec81d7de1693ec19f",
+          "bytes": 328
+        }
+      ]
+    },
+    "rejectedEvidenceReuse": {
+      "reason": "Phase BCD was incorrectly considered for Bash data-plane reuse; audit of phase_bcd_inside.sh shows BIN=/opt/candidate/idleleo and the run summary records candidate SHA-256 3c6e0226..., so it exercised a Go candidate, not frozen Bash.",
+      "artifacts": [
+        {
+          "path": "evidence/business/terminal-round2-20261203/phase-bcd/phase_bcd_inside.sh",
+          "sha256": "168c2001c83de06569aa1839e1aaca259ae1b45ec8e3da85e770bde99feee536",
+          "bytes": 11231
+        },
+        {
+          "path": "evidence/business/terminal-round2-20261203/phase-bcd/summary.json",
+          "sha256": "2f5bb353c4dffc05f90c7fdd2788dd167a86b1514dc42755d7b8bc2397b5b589",
+          "bytes": 339
+        }
+      ]
+    },
+    "scopeLimit": "Bash port-change/restore data plane is proven only in the isolated fixture; this does not establish migration ownership transfer. D2-07 remains BLOCKED / not passed."
+  },
+  "additionalEvidence": {
+    "bashUserAddRemove": {
+      "evidenceRoot": "evidence/business/bash-user-add-remove-20261207",
+      "claim": "D2-04 PASS (isolated fixture only): Bash menu add -> real Reality client HTTP 301/167; Bash menu remove -> same credential HTTP 000/curl 56 and absent from config; Xray active.",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "5e09a140914a4dd9bc8a4ebccf1db254c172c691e7a72f63f7db0b88f208f8c2",
+          "bytes": 1952
+        },
+        {
+          "path": "SHA256SUMS",
+          "sha256": "1b384eb8f28a023c699c5833bb86d1463d74218f612cb8b356e5b5eeba3bfa53",
+          "bytes": 1524
+        },
+        {
+          "path": "container-image.txt",
+          "sha256": "cf93b21d2677bda3c21fda81e0c8f3a4bde07a6f3eadf898b92e5820f42af068",
+          "bytes": 78
+        },
+        {
+          "path": "environment.log",
+          "sha256": "d86a403a7923415ee2643ec4738c4f69f08f65eccfb169c9e5c9029b8d045fa8",
+          "bytes": 379
+        },
+        {
+          "path": "logs/client-added-user.log",
+          "sha256": "896b3cd685104f009336efc8ca11444263843b51986f766e5dda4912ff65ecba",
+          "bytes": 377
+        },
+        {
+          "path": "logs/client-removed-user.log",
+          "sha256": "a3b77bda6e3ab13292526ef945abec96b6caa60483953b1d5da0f90b56a0436e",
+          "bytes": 1092
+        },
+        {
+          "path": "logs/user-add-remove-data-plane.json",
+          "sha256": "5b99c3adfbc5b6622e765df280e593ca48dc7f14538b953001d564169317c157",
+          "bytes": 307
+        },
+        {
+          "path": "logs/xray-active-final.txt",
+          "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+          "bytes": 7
+        },
+        {
+          "path": "logs/xray-test-after-443-restore.log",
+          "sha256": "7f0b5910d6d149b45df6a6abedba221a6304464d836c5ec654853ee94b51cd5f",
+          "bytes": 432
+        },
+        {
+          "path": "pty/bash-add-user.pty.log.gz",
+          "sha256": "f750354ed73bd2c5bacf2d6f2d4aa5b952c72749e5999211334175615ebc8fac",
+          "bytes": 1154
+        },
+        {
+          "path": "pty/bash-add-user.screen.log",
+          "sha256": "85b3864ec18511d36c423bc1d0eb4c69526119869466d7d160365a473755ecfe",
+          "bytes": 11322
+        },
+        {
+          "path": "pty/bash-remove-user.pty.log.gz",
+          "sha256": "5cc347620553874d652751b180cf9ee55305ed59263c4b738c6e72db9edcfd94",
+          "bytes": 993
+        },
+        {
+          "path": "pty/bash-remove-user.screen.log",
+          "sha256": "47ae8d7dd4a581d41bad27a1ee0de61023b7b0903d49c3e7c52ba27b5c2f73fc",
+          "bytes": 10975
+        },
+        {
+          "path": "run.json",
+          "sha256": "dde764b793ff0b58d1d4358c94528e31e0d49ee270d55be6aa7248ef8ff8ac57",
+          "bytes": 986
+        },
+        {
+          "path": "run_fixture_inside.sh",
+          "sha256": "da233747332ecc196721a37b46de591181dfbada69e2b1a5b7e456fdfcb7d1aa",
+          "bytes": 16475
+        },
+        {
+          "path": "runner.log",
+          "sha256": "0c3267df6156d51e5aca91eb1613b030e914a72e5ca273e62e01d1b01148e16e",
+          "bytes": 347
+        },
+        {
+          "path": "source-sha256.txt",
+          "sha256": "031abee8d54219153c49b3aab93abdab08ac1758506858963db3f3aca4cae051",
+          "bytes": 497
+        },
+        {
+          "path": "xray-version.txt",
+          "sha256": "a10341b66200c08fd1b04ac1dadffb00fd89a1ba41e60ec04a6c305361fac882",
+          "bytes": 75
+        }
+      ]
+    },
+    "goUserAddRemove": {
+      "evidenceRoot": "evidence/business/go-user-add-remove-20261207",
+      "claim": "D2-05 PASS (isolated fixture): actual Go menu add then delete; real Reality client 301/167 before deletion and HTTP 000/curl 52/0 after; removed identity absent from config; Xray active/config-valid.",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "b7acefba16aa1dea5f1ce24f4c85cb79fdaa65ff59b44b99dd308aa11527003c",
+          "bytes": 1770
+        },
+        {
+          "path": "SHA256SUMS",
+          "sha256": "e30129758056116ebebf1c13887506bb0beae785db72516e243b5ad426b8f264",
+          "bytes": 4310
+        },
+        {
+          "path": "attempts/client-config-output-collision/README.md",
+          "sha256": "8225c16e5ea9909ccfb0c20e8687a167007b2f2dbbdbc51eab902066fc685bac",
+          "bytes": 392
+        },
+        {
+          "path": "attempts/client-config-output-collision/client-added-user.log",
+          "sha256": "567e899491aef2c403fdf5ccea1a5a315582d0d79173258b87cb768551c56981",
+          "bytes": 294
+        },
+        {
+          "path": "attempts/client-config-output-collision/client-config-test.log",
+          "sha256": "85121df770d5507d724409a3432b8bcb098d5600136160722c3936f5b6ff3872",
+          "bytes": 248
+        },
+        {
+          "path": "attempts/client-config-output-collision/go-add-user.screen.log",
+          "sha256": "d4e2988529208d3a131bbede13f0706dbdb68983426d9e4e53f4f25773467a3f",
+          "bytes": 4259
+        },
+        {
+          "path": "attempts/client-config-output-collision/go-remove-user.screen.log",
+          "sha256": "96fb1d1f5c05c84d9b241ebbfaf17c82bda2746a02a4db97d89f20a60c210614",
+          "bytes": 4458
+        },
+        {
+          "path": "attempts/missing-client-alias-and-input-escaping/README.md",
+          "sha256": "439927078790cb8056d5377e932cbba023cf42dc996dc05f86e0f72bbe3042a3",
+          "bytes": 356
+        },
+        {
+          "path": "attempts/missing-client-alias-and-input-escaping/client-added-user.log",
+          "sha256": "c8ea3a97ba9c9136ca569558bf0c0fb7f6c02f3501ab8d4bd0b96a24b6ca459e",
+          "bytes": 79
+        },
+        {
+          "path": "attempts/missing-client-alias-and-input-escaping/go-add-user.screen.log",
+          "sha256": "d4e2988529208d3a131bbede13f0706dbdb68983426d9e4e53f4f25773467a3f",
+          "bytes": 4259
+        },
+        {
+          "path": "attempts/missing-client-alias-and-input-escaping/go-remove-user.screen.log",
+          "sha256": "bc7cc75f1de5d7a48e14b264806cb771095b71e89e37a30bdd67da7e3453cb2a",
+          "bytes": 1594
+        },
+        {
+          "path": "attempts/selectable-user-index/README.md",
+          "sha256": "9274c1ccd02d9be0c3eebd95ec075a5dfc5c4c0b810897e704c5b1c44e5058a6",
+          "bytes": 344
+        },
+        {
+          "path": "attempts/selectable-user-index/client-added-user.log",
+          "sha256": "513d62b3cd798737bf2e19b0ad3b47c43054d7d75b8f2b3821575f6ac2273713",
+          "bytes": 294
+        },
+        {
+          "path": "attempts/selectable-user-index/config-users.txt",
+          "sha256": "d956c6b376d05daf8444aacd6efe49a7fd62870e99ea5ee352089284e35f0412",
+          "bytes": 66
+        },
+        {
+          "path": "attempts/selectable-user-index/go-remove-user.screen.log",
+          "sha256": "afb347d68067e8170c808ef7329811feb89c872ac2ee70c6ab5174f689db4f96",
+          "bytes": 3430
+        },
+        {
+          "path": "build/build-command.txt",
+          "sha256": "80be220789a9558d9ab85ae4390e7b7c854d312877725b17eea7ecbbc411cc53",
+          "bytes": 133
+        },
+        {
+          "path": "build/build-image-id.txt",
+          "sha256": "bb3f2a9c3a5c6a7514a0a2ba7f98b787e6edade982d2f193bd01f03a2ca7590f",
+          "bytes": 72
+        },
+        {
+          "path": "build/candidate-sha256.txt",
+          "sha256": "b6008b338dc31c79e6f90e4f09ab6865e3aa2a3f7c8e84d1c477ddfd1ba1bb14",
+          "bytes": 109
+        },
+        {
+          "path": "build/port-bindings.json",
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes": 3
+        },
+        {
+          "path": "build/runtime-image-id.txt",
+          "sha256": "c4a54584bb4c3c11b694218fdbde4eb07bec8925c3ca0de08abac5d2acf29d94",
+          "bytes": 72
+        },
+        {
+          "path": "build/runtime-image-ref.txt",
+          "sha256": "c4a54584bb4c3c11b694218fdbde4eb07bec8925c3ca0de08abac5d2acf29d94",
+          "bytes": 72
+        },
+        {
+          "path": "environment.log",
+          "sha256": "80c8c18ec54999996f77ce435f3a4c0876095b413f50eca4cf6ab70d399d404e",
+          "bytes": 399
+        },
+        {
+          "path": "logs/client-added-user.log",
+          "sha256": "f980d22158099fa0b370fc40f0987b16f853a644c8cbdccd6a61662e5a739249",
+          "bytes": 370
+        },
+        {
+          "path": "logs/client-config-test.log",
+          "sha256": "8589fd4ec2880267343d5816e775c5d3b54fb0b5837a534caa6c50703e734be9",
+          "bytes": 248
+        },
+        {
+          "path": "logs/client-removed-user.log",
+          "sha256": "b52720f8c5dda7971dc00b06f2f9ff824398b178fbcba4990ee80062ade1db9f",
+          "bytes": 370
+        },
+        {
+          "path": "logs/listeners-during-add-probe.txt.gz",
+          "sha256": "f563e5ec5406fc1b40c2474bf7191d485eda53617ba04b57c98ff18c8002a347",
+          "bytes": 126
+        },
+        {
+          "path": "logs/listeners-during-remove-probe.txt.gz",
+          "sha256": "f563e5ec5406fc1b40c2474bf7191d485eda53617ba04b57c98ff18c8002a347",
+          "bytes": 126
+        },
+        {
+          "path": "logs/state-after.json",
+          "sha256": "c0928734d6f6cf84363afe39e457c116687a5bf233a10142c4e2ed2af7112b36",
+          "bytes": 105
+        },
+        {
+          "path": "logs/state-before.json",
+          "sha256": "c0928734d6f6cf84363afe39e457c116687a5bf233a10142c4e2ed2af7112b36",
+          "bytes": 105
+        },
+        {
+          "path": "logs/user-add-remove-data-plane.json",
+          "sha256": "9c61326780d5a3bfcc6107427e878a3692b8f21ccb11c6de2e80d485584a56d4",
+          "bytes": 307
+        },
+        {
+          "path": "logs/xray-active-after-remove.txt",
+          "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+          "bytes": 7
+        },
+        {
+          "path": "logs/xray-active-before.txt",
+          "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+          "bytes": 7
+        },
+        {
+          "path": "logs/xray-active-final.txt",
+          "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+          "bytes": 7
+        },
+        {
+          "path": "logs/xray-test-after-remove.log",
+          "sha256": "67d78cb035c1307208ac248153498f5e0dc8bb55ebcd6568f11b7e2b54c577b2",
+          "bytes": 432
+        },
+        {
+          "path": "logs/xray-test-before.log",
+          "sha256": "d44658bfbe4dd1c96e49f27a624afffc04690aec9247542af3d283788c1e5e5e",
+          "bytes": 432
+        },
+        {
+          "path": "pty/go-add-user.pty.log.gz",
+          "sha256": "7a8a2673fe129aa1c5e73429e1e5e5be474df650e25c63ad0217748048bb5e4d",
+          "bytes": 906
+        },
+        {
+          "path": "pty/go-add-user.screen.log",
+          "sha256": "d4e2988529208d3a131bbede13f0706dbdb68983426d9e4e53f4f25773467a3f",
+          "bytes": 4259
+        },
+        {
+          "path": "pty/go-remove-user.pty.log.gz",
+          "sha256": "25ffeadf4e20115643ee4cf400726f4a3b3a3170d7b21d85d2684b9db87bf146",
+          "bytes": 972
+        },
+        {
+          "path": "pty/go-remove-user.screen.log",
+          "sha256": "96fb1d1f5c05c84d9b241ebbfaf17c82bda2746a02a4db97d89f20a60c210614",
+          "bytes": 4458
+        },
+        {
+          "path": "pty_capture.py",
+          "sha256": "708341b706b974c607feef7ea595990d2ef412fe1bbf787516c1f24d3d7de75d",
+          "bytes": 4080
+        },
+        {
+          "path": "run.json",
+          "sha256": "2528688761fd6f3888bf97ef97bb274d4aca478b9d08a5ffb92231e189d7983c",
+          "bytes": 1154
+        },
+        {
+          "path": "run_go_user_add_remove_inside.sh",
+          "sha256": "de8420a2fef4f0dd3a488155d8896c671e6f9d9f983c83b9e7a18fc2a0842d3c",
+          "bytes": 5694
+        },
+        {
+          "path": "runner.log",
+          "sha256": "0da968ed666a2cdbf2bfdde162d67f04cf280f44d04605a87235468dab7c5b48",
+          "bytes": 144
+        }
+      ]
+    },
+    "goUpdateCheck": {
+      "evidenceRoot": "evidence/business/go-update-menu-20261207",
+      "claim": "PASS (isolated signed test channel only): current Go menu performed actual update check in Chinese and English real Docker PTYs, verified temporary Ed25519 manifest and asset digest, reported an available version and installed nothing. Candidate binary, release channel configuration, and Xray configuration hashes remained identical before/after. Official release channel and update apply qualification are not claimed.",
+      "artifacts": [
+        {
+          "path": "README.md",
+          "sha256": "966257f7316580f25dca6b05f469d97b5d6b3cb96ff6e0e5648ba59b01ab51fa",
+          "bytes": 2116
+        },
+        {
+          "path": "SHA256SUMS",
+          "sha256": "acdc4e902cb19f4d0fc66b4c40ae4c8fb713002c0379155149681e825c584641",
+          "bytes": 1190
+        },
+        {
+          "path": "candidate-sha256.txt",
+          "sha256": "3086c63bebe0abb572ff03f2fdaad947ff2bfad3f9df46d8e778bffbf64935ef",
+          "bytes": 84
+        },
+        {
+          "path": "captured/after.txt",
+          "sha256": "276c62bb80accf18f44c01bf7d41439f517e559c7f49fbda8c10ce1dd92f237e",
+          "bytes": 290
+        },
+        {
+          "path": "captured/before.txt",
+          "sha256": "276c62bb80accf18f44c01bf7d41439f517e559c7f49fbda8c10ce1dd92f237e",
+          "bytes": 290
+        },
+        {
+          "path": "captured/configure.txt",
+          "sha256": "31954d9bd2c0f0f36ff2fd7a32995a1ed25d95238444370e70e84ba3d2815ff2",
+          "bytes": 145
+        },
+        {
+          "path": "captured/updates-check-en-80x24.pty.log.gz",
+          "sha256": "2fcde88b28732ce5cb0e6acac14d53a6753dbb2a30a531be643bdebb92c31441",
+          "bytes": 662
+        },
+        {
+          "path": "captured/updates-check-zh-80x24.pty.log.gz",
+          "sha256": "9456859e55406f507d0d08bd7a3261b46f29654b507ca11ba5e09353d139f42a",
+          "bytes": 705
+        },
+        {
+          "path": "captured/updates-navigation-en-80x24.pty.log.gz",
+          "sha256": "a2dfd372db62713375168808635ebab9fe54f1a67c464e7ad96601cb4e51e983",
+          "bytes": 531
+        },
+        {
+          "path": "captured/updates-navigation-zh-80x24.pty.log.gz",
+          "sha256": "f23fa7c8501e281e2ccab9ffb3dc9882172473a4d467a708e97061b837eae53a",
+          "bytes": 571
+        },
+        {
+          "path": "image-ids.txt",
+          "sha256": "7a98df9fc725cb0eb4f025e1f2bcb5043a916e4ffc32d1653245e14f55196919",
+          "bytes": 144
+        },
+        {
+          "path": "recheck-run.log",
+          "sha256": "467cf8687d3928a1e1252553d3335d4bf008b0daa311e4303c80a2ce5021ec63",
+          "bytes": 319
+        },
+        {
+          "path": "run.json",
+          "sha256": "67a2f44b1ef0b6909f609012132eab5ed43c63af02e77b21400048eb2d44c64f",
+          "bytes": 920
+        },
+        {
+          "path": "source-commit.txt",
+          "sha256": "0a436a5ddb3e27534b7c0b59fb6b5943d369039efc50ea787bd5f19641d96b90",
+          "bytes": 41
+        }
+      ]
+    }
+  }
+}

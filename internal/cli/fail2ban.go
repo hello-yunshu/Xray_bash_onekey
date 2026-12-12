@@ -6,6 +6,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
 // fail2banCommand owns the fail2ban vocabulary. Every mutating path writes only
@@ -92,7 +93,7 @@ func fail2banCommand(ctx context.Context, opts Options, cfg config, args []strin
 					return rc
 				}
 			} else {
-				fmt.Fprintln(opts.Out, "no Idleleo fail2ban manifest found; candidates:")
+				fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.fail2ban.manifest.missing"))
 				for _, c := range report.Candidates {
 					fmt.Fprintf(opts.Out, "  %s\n", c)
 				}

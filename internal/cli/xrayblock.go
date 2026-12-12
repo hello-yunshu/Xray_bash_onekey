@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/change"
@@ -285,7 +286,7 @@ func confirmBlock(opts Options, cfg config, args []string, prompt string) (int, 
 	}
 	fmt.Fprintln(opts.Out, prompt)
 	if !confirmEdit(opts) {
-		fmt.Fprintln(opts.Out, "aborted; nothing was changed")
+		fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "cli.block.aborted"))
 		return 1, false
 	}
 	return 0, true

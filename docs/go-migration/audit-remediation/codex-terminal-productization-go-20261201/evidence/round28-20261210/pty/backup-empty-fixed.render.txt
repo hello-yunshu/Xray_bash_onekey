@@ -1,0 +1,24 @@
+Restore from backup…
+
+  Backup archive path (enter 0 to cancel)
+  Choose a numbered backup archive. Newest archives are listed first.
+  1 manual-20261209T194256Z.tar.gz
+  Size: 1545 bytes · modified: 2026-12-09T19:42:56Z
+  A Enter archive path…
+
+  0  Cancel
+
+  Select an archive number, N/P for pages, A for path, or 0 to cancel:
+  Select an archive number, N/P for pages, A for path, or 0 to cancel: ›
+
+
+
+
+
+
+
+
+
+
+
+

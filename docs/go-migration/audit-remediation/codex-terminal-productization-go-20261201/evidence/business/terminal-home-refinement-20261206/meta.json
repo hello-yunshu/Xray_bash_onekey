@@ -1,0 +1,10 @@
+{
+  "candidate": "idleleo",
+  "sha256": "1819ef654c5f50c4cf3b49f3ab27c70db661e859518c0563d22c329f4f7ca2ed",
+  "go": "go1.27.4 linux/amd64",
+  "baseImage": "idleleo-r3-base:20261204",
+  "runtime": "Ubuntu 192.168.3.223; disposable privileged Docker container; Xray active",
+  "qa": "Independent read-only visual QA passed for English 80x24 home and add-user cancellation",
+  "configBeforeAfterSha256": "ea7d30314db57a74a8dc227b8ff91cf9b18f79de5d9e2184a4b74daaaa1ddfae",
+  "privacy": "PTY identity redacted; index rescan required to remain clean"
+}

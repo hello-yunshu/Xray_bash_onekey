@@ -1,0 +1,9 @@
+Workflow: Test Install
+Run: https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47815215020
+Commit: 376f3a3d375f3c3a8df215c44fd9589aadbb9dae
+Failed job: security-regression / Run Phase 1 regression tests
+Observed assertion: no production output path carries a literal ANSI escape (found 2)
+Exact findings:
+- .../evidence/business/cert-go-owned-orphan-round19-20261207/replay/capture_go_menu_base.py:14: URI regex parses captured PTY input.
+- .../evidence/business/cert-go-owned-orphan-round19-20261207/replay/capture_go_menu_base.py:15: FIELD regex redacts captured PTY input.
+The helper consumes/redacts captured PTY input; it is not product output. Failure count was 82 passed / 1 failed. The issue was fixed with an exact helper filename classification and a classification self-test. This first CI failure remains part of the record.

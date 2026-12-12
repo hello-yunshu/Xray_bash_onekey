@@ -1,0 +1,45 @@
+[
+  {
+    "at": 1796846898.837941,
+    "event": "spawn",
+    "cmd": [
+      "ssh",
+      "-tt",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=5",
+      "-o",
+      "StrictHostKeyChecking=no",
+      "-o",
+      "UserKnownHostsFile=/dev/null",
+      "winsrv",
+      "C:\\Windows\\System32\\OpenSSH\\ssh.exe -i C:\Users\<user>\\AppData\\Local\\Temp\\r28ssh\\id_r28 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=NUL -tt ubuntu@<private-ip> \"stty size; sudo docker exec -it idleleo-r28-pty env TERM=xterm-256color COLUMNS=40 LINES=24 /opt/candidate/idleleo --root / --lang zh\""
+    ],
+    "cols": 40,
+    "rows": 24
+  },
+  {
+    "at": 1796846905.945112,
+    "event": "input",
+    "input": "0",
+    "hex": "30",
+    "output_offset": 1089
+  },
+  {
+    "at": 1796846908.857772,
+    "event": "input",
+    "input": "ENTER",
+    "hex": "0d",
+    "output_offset": 1090
+  },
+  {
+    "at": 1796846908.894113,
+    "event": "exit",
+    "rc": 0,
+    "bytes": 1181,
+    "timed_out": false
+  }
+]

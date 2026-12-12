@@ -1,0 +1,62 @@
+{
+  "screens": 11,
+  "failed": [],
+  "checks": [
+    {
+      "screen": "user-remove-result-en-40x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-en-80x24-ascii",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-en-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-en-80x24-nocolor",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-en-80x40-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-fa-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-fr-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-ko-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-ru-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-zh-40x24-color",
+      "missing": [],
+      "status": "PASS"
+    },
+    {
+      "screen": "user-remove-result-zh-80x24-color",
+      "missing": [],
+      "status": "PASS"
+    }
+  ],
+  "note": "Persian final visual order not used for substring assertions; logical raw stream checked."
+}

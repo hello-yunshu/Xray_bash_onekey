@@ -1,0 +1,11 @@
+Go catalog validated: 965 messages
+.......................................Go catalog error: simulated provider failure
+....Go catalog error: simulated provider failure
+.............
+----------------------------------------------------------------------
+Ran 56 tests in 0.620s
+
+Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+OK

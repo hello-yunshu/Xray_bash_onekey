@@ -1,0 +1,5 @@
+sourceHead=e9e8e1a1742493831e54d8c9c5e6db3c49d2f36f+dirty-certclear-fix
+sourceInstallSha256=b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373
+goImage=golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+nodeImage=idleleo-e2e:24.04
+xraySha256=e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d

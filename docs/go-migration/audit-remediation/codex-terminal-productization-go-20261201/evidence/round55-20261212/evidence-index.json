@@ -1,0 +1,22 @@
+{
+  "round": 55,
+  "date": "2026-12-12",
+  "candidateSha256": "04ae8493a7ba625b128623b9041f641f0f667ea5ed182049780e719faec4ea25",
+  "report": "../../report-round55-20261212.md",
+  "overall": "NGINX_TLS_PUBLIC_443_TO_8443_XRAY_10000_VERIFIED; GOAL_NO_GO_OPEN",
+  "topology": "TLS/WS behind Nginx; self-signed node.local in disposable container",
+  "menuResult": "COMMITTED_PARTIAL_CLIENT_NOT_VERIFIED",
+  "independentChecks": [
+    "Nginx listens 8443 after migration",
+    "Xray remains 127.0.0.1:10000",
+    "xray and nginx active",
+    "OpenSSL CA/hostname verify return code 0 at 8443",
+    "doctor internal WS REAL_CLIENT_PASS",
+    "separate WS/TLS client through Nginx 8443 HTTP 200 Example Domain"
+  ],
+  "limitations": [
+    "Does not turn the menu partial frame into result-ok",
+    "Public DNS/CA not proven",
+    "Single TLS/WS topology only; relay/balance and other transports remain open"
+  ]
+}

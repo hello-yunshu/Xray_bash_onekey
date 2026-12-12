@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-12-12T12:59:34.071905+00:00",
+  "scope": "TWO_CONTAINER_REAL_NGINX_REAL_XRAY_REAL_CLIENT",
+  "roundRobin": {
+    "codes": [
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200"
+    ],
+    "http2xx3xx": 12,
+    "primaryAcceptedTcp": [
+      8,
+      14
+    ],
+    "secondaryAcceptedTcp": [
+      5,
+      11
+    ]
+  },
+  "secondaryDown": {
+    "active": "inactive",
+    "codes": [
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200"
+    ],
+    "http2xx3xx": 8,
+    "primaryAcceptedTcp": [
+      14,
+      22
+    ],
+    "secondaryAcceptedTcp": [
+      11,
+      11
+    ]
+  },
+  "secondaryRecovery": {
+    "active": "active",
+    "codes": [
+      "200"
+    ],
+    "tries": 1,
+    "http2xx3xx": 1,
+    "primaryAcceptedTcp": [
+      22,
+      22
+    ],
+    "secondaryAcceptedTcp": [
+      11,
+      12
+    ],
+    "rejoined": true
+  },
+  "isolation": {
+    "unknownSNI": "rc=1",
+    "plainTCP": "rc=0"
+  },
+  "finishedAt": "2026-12-12T13:00:14.359418+00:00",
+  "result": "FAIL"
+}

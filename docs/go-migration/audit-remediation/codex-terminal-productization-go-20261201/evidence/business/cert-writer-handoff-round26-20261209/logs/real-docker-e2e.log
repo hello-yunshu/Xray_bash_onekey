@@ -1,0 +1,7 @@
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+inventory=PASS domain=PASS blockers=0 audit_verdict=needs-fix
+go_writer_handoff=PASS bash_ssl_cron_removed=PASS
+native_cert_renew_job=enabled
+go_account_url_matches_legacy=PASS

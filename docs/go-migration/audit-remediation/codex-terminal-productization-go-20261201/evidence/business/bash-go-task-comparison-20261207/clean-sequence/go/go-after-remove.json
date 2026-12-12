@@ -1,0 +1,8 @@
+{
+  "clients": 1,
+  "configSha256": "56b63d5f070320169b043f66ec1d75b988ba2784da1aa80d3cae52661aeaa31a",
+  "bridgeState": "COMMITTED",
+  "service": "active",
+  "xrayConfigTestExit": 0,
+  "source": "post-removal bridge audit reported userCount=1; status --json matches metadata; xray run -test returned Configuration OK"
+}

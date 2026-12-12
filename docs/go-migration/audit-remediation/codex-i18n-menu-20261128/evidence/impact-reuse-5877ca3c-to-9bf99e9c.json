@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "baseCodeSha": "5877ca3c19901f36a769c0acbb848521fa282ad6",
+  "targetCodeSha": "9bf99e9c3da0f3ec0f29d43840d9fe3e0a7b82fa",
+  "changedFiles": [
+    "tests/e2e-diff/README.md",
+    "tests/e2e-diff/run_p2_matrix.sh"
+  ],
+  "diffSha256": "c7459322c884763a4fa2a167600fd3ed453680e2d98de55644c3dee1c8ec8511",
+  "reusableOps": [
+    "OPS-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-07",
+    "OPS-08",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "OPS-14",
+    "OPS-15",
+    "OPS-16",
+    "OPS-17a",
+    "OPS-17b",
+    "OPS-17c",
+    "OPS-18",
+    "OPS-19",
+    "OPS-20",
+    "OPS-21",
+    "OPS-22",
+    "OPS-23",
+    "OPS-24",
+    "OPS-25",
+    "OPS-26",
+    "OPS-27",
+    "OPS-28",
+    "OPS-29",
+    "OPS-31",
+    "OPS-32"
+  ],
+  "affectedOps": [
+    "OPS-30"
+  ],
+  "rationale": "The only candidate delta changes the isolated E2E IP-override fixture used by OPS-30 and its README. OPS-30 was re-run at the target candidate; all other OPS evidence is reusable under this test-only change."
+}

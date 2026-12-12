@@ -1,0 +1,22 @@
+{
+  "round": 69,
+  "date": "2026-12-12",
+  "candidate": "r69 / f8eb96449",
+  "scope": "Targeted recheck of six screens after Round68 12 PASS / 5 PARTIAL / 1 FAIL",
+  "independentReview": {
+    "home-relay": "CLOSED: [x] visible; read-only relay fixture only, not a fresh install",
+    "users": "CLOSED: two-user state and selection-before-S/C/U/R hint clear",
+    "add-user": "CLOSED: duplicate name label removed",
+    "maintenance": "CLOSED: actual maintenance page; compact status/check/apply summary; minor spacing non-blocking",
+    "remove-preview": "PARTIAL: independent image viewing was blocked by the image compliance service; visible text contains target, node, shared-shortID preservation, restart/session impact and default cancel; no independent visual PASS claimed",
+    "result-ok": "CLOSED: 80x24 success, port change and menu probe clear; not a second independent client"
+  },
+  "remainingFromRound68": [
+    "language FAIL was specifically broken Arabic shaping in the evidence renderer's per-cell drawing; logical Persian text is intact. Native terminal shaping remains untested and the renderer is not proof of product RTL quality.",
+    "result-ok height gap closed at 80x24",
+    "No owner final visual acceptance",
+    "Twelve of 18 current matrix images remain r65/Round68 captures, not uniform r69 recapture"
+  ],
+  "ci": "f8eb96449 eight visible runs success",
+  "overall": "FIVE_TARGETED_ITEMS_CLOSED; REMOVE_PREVIEW_VISUAL_UNVERIFIED; PERSIAN_NATIVE_RTL_AND_OWNER_ACCEPTANCE_OPEN"
+}

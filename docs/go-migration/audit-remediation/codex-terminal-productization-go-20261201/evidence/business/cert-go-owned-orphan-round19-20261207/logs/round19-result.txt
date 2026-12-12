@@ -1,0 +1,5 @@
+issue=Go public CLI xray cert issue against isolated local Pebble CA
+ownership=Go-created content-bound .managed-by-idleleo marker
+cleanup=ordinary Go menu preview; explicit Continue selection; actual removed=1
+cron=before/after SHA-256 unchanged
+post-delete=orphan absent; Xray/Nginx active; HTTPS and Xray-client probes HTTP 200

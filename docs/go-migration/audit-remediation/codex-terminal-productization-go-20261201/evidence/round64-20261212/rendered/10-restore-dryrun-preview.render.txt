@@ -1,0 +1,40 @@
+  从备份恢复…
+
+  将恢复的文件（仅预览）：
+  已选备份：/etc/idleleo/backup/manual-20261212T050724Z.tar.gz
+  预览：2 个文件，来自 /etc/idleleo/backup/manual-20261212T050724Z.tar.gz
+  dry-run: files=2 archive=/etc/idleleo/backup/manual-20261212T050724Z.tar.gz
+  已检查 2 个条目；将新增或替换 2 个文件。
+  替换：etc/idleleo/conf/xray/config.json
+  替换：etc/idleleo/v1/metadata.json
+  恢复会替换列表中的文件并保留恢复前备份；随后重启受管服务，若重启失败则回滚文件。
+  应用此次恢复以替换列表中的文件，并保留恢复前备份？
+  默认取消。选择 1 才会继续。
+
+  1  继续
+  0  取消
+  操作确认 ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

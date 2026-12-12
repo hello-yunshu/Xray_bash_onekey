@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "round": 32,
+  "date": "2026-12-11",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "b84cd76dc0e01087aab255a4a4553433b2a5cfb9",
+  "productHead": "386aa3a3dadea5f379d445daf8a85ee598c2ea51",
+  "candidateSha256": "589aba61d3496d9cc995e1389aa0dc602f3dbe4f120c8252f9343270beebe15d",
+  "candidateBuild": "golang:1.27.4 linux/amd64; CGO_ENABLED=0 GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false",
+  "scope": "doctor result-page productization across home D, diagnostics group and port-result D",
+  "catalogMessages": 948,
+  "gates": [
+    {
+      "name": "go test ./... -count=1",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-test-all.log"
+    },
+    {
+      "name": "go vet ./...",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-vet-all.log"
+    },
+    {
+      "name": "go test -race cli/change/legacybridge/i18n",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "gates/go-test-race.log"
+    },
+    {
+      "name": "Python i18n tests",
+      "result": "PASS 56/56",
+      "rc": 0
+    },
+    {
+      "name": "catalog",
+      "result": "PASS 948 messages",
+      "rc": 0
+    },
+    {
+      "name": "Go user-message scan",
+      "result": "PASS 127 sources",
+      "rc": 0
+    },
+    {
+      "name": "ANSI color suite",
+      "result": "PASS 92/0",
+      "rc": 0,
+      "evidence": "gates/color-output.log"
+    }
+  ],
+  "pty": {
+    "summary": "final2-<lang>-40x24 for zh/en/fr/fa/ru/ko; semantic check PASS",
+    "wide": "final2-zh-80x24 home/summary/all",
+    "backup": "B -> existing default-No confirmation -> 0 cancel; zero files created",
+    "navigation": "All checks -> 0 returns to same report; explicit recheck reloads; regression count 1/1/2",
+    "evidence": "pty/; rendered/; screenshots/; summary-check.json; run.json",
+    "limit": "Empty-root failure/skip state only; no healthy-node, relay, TLS-partial or real-client menu recapture."
+  },
+  "independentReview": {
+    "found": [
+      "multi-line detail first-line data loss",
+      "all-checks back triggered report reload",
+      "weak task test"
+    ],
+    "resolved": true,
+    "record": "agent-handoffs-round32.md",
+    "notVisualSignoff": true
+  },
+  "ci": {
+    "headSha": "386aa3a3dadea5f379d445daf8a85ee598c2ea51",
+    "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
+    "successfulWorkflowCount": 7,
+    "note": "Eight successful run records include Privacy Guard push and pull_request events. release-candidate-gate remains conditionally skipped inside Test Install. No old-SHA run counted.",
+    "evidence": "ci-runs.json"
+  },
+  "overall": "ROUND32_DOCTOR_UX_INCREMENT_GOAL_NO_GO_OPEN"
+}

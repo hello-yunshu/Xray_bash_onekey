@@ -1,0 +1,8 @@
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+2026/12/07 03:53:26.005457 [Info] infra/conf/serial: Reading config: &{Name:/tmp/client.json Format:json}
+2026/12/07 03:53:26.008110 [Warning] core: Xray 26.11.9 started
+2026/12/07 03:53:26.315127 from tcp:127.0.0.1:54786 accepted tcp:1.1.1.1:80
+2026/12/07 03:54:22.943092 from tcp:127.0.0.1:50134 accepted tcp:1.1.1.1:80
+2026/12/07 03:56:23.410229 from tcp:127.0.0.1:52120 accepted tcp:1.1.1.1:80
+2026/12/07 03:56:49.082909 from tcp:127.0.0.1:46584 accepted tcp:1.1.1.1:80

@@ -1,0 +1,5 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+CAPTURED bash-service-status bytes=11929
+CAPTURED bash-xray-error-log bytes=4536
+sha256sum: /etc/idleleo/scripts/auto_update.sh: No such file or directory
+sha256sum: /etc/idleleo/scripts/ssl_update.sh: No such file or directory

@@ -1,0 +1,5 @@
+{"phase": "E-F", "pass": 23, "fail": 1,
+ "candidateSha256": "c0db08ffa61d2bb9a9ba63dcce0845d08bc430a0ea41d351e1a61e3ac16c5f5f",
+ "xrayArtifactSha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+ "geodataGeoipSha256": "fa501dee7f3f3c50505b9011beb2d03e80ba96df8f690ca4137ea91f9318cf2f",
+ "geodataGeositeSha256": "8fdde2ae9bdfbc5105e01d31d0a786c31004c865340f475c8d7bcb0e769c75ca"}

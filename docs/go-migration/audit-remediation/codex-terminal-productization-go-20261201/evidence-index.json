@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "currentRound": 77,
+  "date": "2026-12-13",
+  "branch": "work/go-hardening-parity-20261119",
+  "productAndEvidenceHead": "ab5620bdb",
+  "headNote": "Round72 Nginx repair product head; Round71 evidence is retained separately.",
+  "productCommit": "3857edf02",
+  "round77InitialResultIteration": "15f9149e2",
+  "round76FinalProductCommit": "97fa1913f",
+  "round76InitialProductIteration": "8566f0645",
+  "round76EvidenceFixCommit": "aa9ba72ca",
+  "round74CIFixCommit": "b05faef2f9db9ba8b3220518f2caba5be3b288f8",
+  "round74MenuCommit": "7f7d39eef317de58be27de1f6a8bb47c01eb15c5",
+  "round72ProductCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "round72FixCommit": "998ddaf85225dc9d59e1bdbf087d30705376df57",
+  "gofmtCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "i18nFixCommit": "8537cc8a62483206f52496283c1066513785a93b",
+  "evidenceHeadBeforeRound67Ledger": "af9b82d87",
+  "evidenceHeadBeforeRound68Ledger": "ed8c81673",
+  "candidateBaseCommit": "7f7d39eef",
+  "candidateSha256": "00e59fb51aa29352a3121500077a626f38469a138d361aab9eba957cd38e0251",
+  "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
+  "catalogMessages": 1132,
+  "currentEvidence": "evidence/round77-20261213/",
+  "currentChecksums": "evidence/round77-20261213/SHA256SUMS",
+  "currentReport": "report-round77-20261213.md",
+  "acceptanceReport": "acceptance-report-round65-20261212.md",
+  "currentCoverage": "design-screen-matrix-round69.json",
+  "round59Evidence": "evidence/round59-20261212/evidence-index.json",
+  "round59Report": "report-round59-20261212.md",
+  "round60Evidence": "evidence/round60-20261212/evidence-index.json",
+  "round60Report": "report-round60-20261212.md",
+  "round61Evidence": "evidence/round61-20261212/evidence-index.json",
+  "round61Report": "report-round61-20261212.md",
+  "round62Evidence": "evidence/round62-20261212/evidence-index.json",
+  "round62Report": "report-round62-20261212.md",
+  "round55Report": "report-round55-20261212.md",
+  "round56Report": "report-round56-20261212.md",
+  "round54Report": "report-round54-20261212.md",
+  "round51Evidence": "evidence/round51-20261212/evidence-index.json",
+  "round51Report": "report-round51-20261212.md",
+  "round52Evidence": "evidence/round52-20261212/evidence-index.json",
+  "round52Report": "report-round52-20261212.md",
+  "round50Evidence": "evidence/round50-20261212/evidence-index.json",
+  "round50Report": "report-round50-20261212.md",
+  "round49Evidence": "evidence/round49-20261212/evidence-index.json",
+  "round49Report": "report-round49-20261212.md",
+  "round48Report": "report-round48-20261212.md",
+  "round47Report": "report-round47-20261212.md",
+  "round46Report": "report-round46-20261212.md",
+  "round44Evidence": "evidence/round44-20261212/evidence-index.json",
+  "round44Report": "report-round44-20261212.md",
+  "round43Report": "report-round43-20261212.md",
+  "round42Report": "report-round42-20261212.md",
+  "round41Report": "report-round41-20261212.md",
+  "round40Evidence": "evidence/round40-20261212/evidence-index.json",
+  "round39Report": "report-round39-20261212.md",
+  "round38Report": "report-round38-20261212.md",
+  "round37Evidence": "evidence/round37-20261212/evidence-index.json",
+  "round36Evidence": "evidence/round36-20261211/",
+  "round35Evidence": "evidence/round35-20261211/evidence-index.json",
+  "agentHandoffs": "agent-handoffs-round72.md (Round71-73; earlier agent-handoffs-round35.md retained)",
+  "ciForCurrentHead": "evidence/round56-20261212/ci-runs.json: seven tracked PR workflows all success for a525eed22",
+  "overall": "GOAL_NO_GO_OPEN",
+  "newlyClosedCoreEvidence": [
+    "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
+    "Round60: 24 advanced-UUID/remove-result screens across six languages at 80/40, real add/remove and exact config restoration",
+    "Round61: committed user result now says verification incomplete and uses warning tone; representative ASCII/height matrices",
+    "Round62: NO_COLOR retains screen clearing; four before/after result flows prove removal of previous-page residue",
+    "Add-user advanced custom UUID with staged confirmation and real commit/removal",
+    "Real multi-user selection and remove preview/result at zh 80x24",
+    "Direct Reality result-ok six languages at 80x24 and 40x24, 24 transcripts including returns",
+    "Independent new-port REAL_CLIENT_PASS at 18445 and exact config restoration to 8443",
+    "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
+  ],
+  "openRequirements": [
+    "Round72 closes real two-container reality-balance install, client round-robin, failure/recovery, isolation and menu remove/readd for the tested private-network scope. First-run balance deployment still needs formal CLI flags rather than a menu wizard; public DNS/CA/remote hosts and all topologies remain separate.",
+    "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
+    "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
+    "Nginx/TLS external-versus-internal dual-port preview and real topology evidence",
+    "Immediate deleted-user live-session disconnect remains unproven; Round63 observed delayed exit 18 about 39s after COMMITTED and separately reconfirmed new-connection rejection, but lacks pre-delete growth and kernel FIN/RST timing across transports",
+    "Sentence-level localization for remaining UsageErrors, unmapped dynamic doctor messages/detail and service/stats/ops reports",
+    "Real online Actions translation generation",
+    "Windows Terminal/ConPTY, native RTL shaping and mobile SSH verification",
+    "D2-07 scheduled Xray/Nginx component-update handoff",
+    "D2-13 trusted forward component update and Bash/Go comparison",
+    "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
+  ],
+  "history": [
+    {
+      "round": 77,
+      "evidence": "evidence/round77-20261213/",
+      "note": "Network result pages gain task breadcrumb, separate heading/exit code/reason/next step and one return prompt; six-language tests and real zh/en PTY pass. Real r77c ws add/remove restores fragment/config exactly; explicit confirmation argument positions and success next step fixed in 3857edf02. 1132 catalog and full Go gates. Not full 18-screen visual acceptance or new-backend data-plane proof."
+    },
+    {
+      "round": 76,
+      "evidence": "evidence/round76-20261213/",
+      "note": "aa9ba72ca fixes Round75 PTY classification and passes eight CI runs; 12 stable balance errors localized in six languages (1125 catalog). Initial 8566f0645 passed CI, then independent review found numeric-host/%q defects; 97fa1913f fixes them, r76b passes full Go gates and six-language real preflight PTY without writes; 97fa1913f has eight visible CI successes. First-deployment wizard, visual/owner and native RTL remain tracked."
+    },
+    {
+      "round": 75,
+      "evidence": "evidence/round75-20261213/",
+      "note": "Two stable balance warnings localized in six languages; unknown diagnostics preserved; 1113 catalog; 83d4872bf eight CI success; PTY harness did not reach add and is not counted."
+    },
+    {
+      "round": 74,
+      "evidence": "evidence/round74-20261212/",
+      "note": "Six-language config-edit invalid/cancel matrix and zero writes; SNI no-change; balance unsupported transport fields hidden; full Go gates and 1111 catalog pass."
+    },
+    {
+      "round": 73,
+      "evidence": "evidence/round73-20261212/",
+      "note": "Windows OpenSSH/ConPTY to WSL four home captures; native windows/amd64 build blocked by existing Flock/Stat_t code; 48a28068e eight CI success; overall NO_GO."
+    },
+    {
+      "round": 72,
+      "evidence": "evidence/round72-20261212/",
+      "note": "Real two-container reality-balance E2E and menu remove/readd pass; Nginx same-build include repair, deferred activation and pre-repair journal restoration; visual 7 PASS/4 PARTIAL/7 NOT_VIEWED."
+    },
+    {
+      "round": 71,
+      "evidence": "evidence/round71-20261212/",
+      "note": "Reality menu add and managed-primary rejection; real Nginx stream two-plain-TCP-backend round-robin/SNI isolation only; incomplete menu remove confirmation not claimed."
+    },
+    {
+      "round": 70,
+      "evidence": "evidence/round70-20261212/",
+      "note": "Persian evidence image CLOSED after RTL bbox fix; real TLS/WS balance add/remove and loopback removal fix pass; reality-balance two-backend and native RTL remain open."
+    },
+    {
+      "round": 69,
+      "evidence": "evidence/round69-20261212/",
+      "note": "Five targeted visual items closed; remove-preview not independently viewed; 6 r69 plus 12 retained screens; f8eb96449 eight CI success; overall NO_GO."
+    },
+    {
+      "round": 68,
+      "evidence": "evidence/round68-20261212/",
+      "note": "Uniform r65 18-screen recapture/reuse and 36 six-language frames; real port/user state restored; EOF/SIGINT/non-TTY and TLS/WS balance-list evidence. Visual owner acceptance and full goal remain open."
+    },
+    {
+      "round": 67,
+      "evidence": "evidence/round67-20261212/",
+      "note": "Evidence glyph/add-user/home-relay corrections verified; 2347 checksum entries OK; af9b82d87 Test Install failed on Microsoft apt 403; no product code change."
+    },
+    {
+      "round": 66,
+      "evidence": "evidence/round66-20261212/",
+      "note": "Real relay install/edit/restore and client forwarding 8/8; balance core tests only; full two-backend E2E open."
+    },
+    {
+      "round": 65,
+      "evidence": "evidence/round65-20261212/",
+      "note": "Long localized titles wrap at 40 columns; 18/18 add/remove/UUID width tests and full Go gates pass."
+    },
+    {
+      "round": 64,
+      "evidence": "evidence/round64-20261212/",
+      "note": "One real none/ws backup create/verify/dry-run/restore pass; marker removed, config exact, Xray active; failure paths and other topologies open."
+    },
+    {
+      "round": 63,
+      "evidence": "evidence/round63-20261212/",
+      "note": "PARTIAL: long request exit 18 about 39s after COMMITTED; old-UUID new connection empty reply; immediate forced disconnect not proven."
+    },
+    {
+      "round": 62,
+      "evidence": "evidence/round62-20261212/",
+      "note": "NO_COLOR retains screen control; four representative before/after result flows pass."
+    },
+    {
+      "round": 61,
+      "evidence": "evidence/round61-20261212/",
+      "note": "Committed user result qualified as verification incomplete; representative ASCII/height and real port matrices; NO_COLOR superseded by r62."
+    },
+    {
+      "round": 60,
+      "evidence": "evidence/round60-20261212/",
+      "note": "24 advanced-UUID/remove-result screens at six languages x 80/40, real add/remove and exact restoration."
+    },
+    {
+      "round": 59,
+      "evidence": "evidence/round59-20261212/",
+      "note": "66 real PTY frames for six-language home/maintenance/language and user flows."
+    },
+    {
+      "round": 57,
+      "evidence": "evidence/round57-20261212/",
+      "note": "All 18 IDs bound to real evidence; core screens recaptured on r56b, final owner/signoff still open."
+    },
+    {
+      "round": 56,
+      "evidence": "evidence/round56-20261212/",
+      "note": "TLS certificate pinning compatibility and REAL_CLIENT_PASS; a525eed22 seven CI workflows success."
+    },
+    {
+      "round": 55,
+      "evidence": "evidence/round55-20261212/",
+      "note": "Real Nginx/TLS 443 to 8443 with Xray loopback 10000."
+    },
+    {
+      "round": 54,
+      "evidence": "evidence/round54-20261212/",
+      "note": "Staged UUID state and deletion-specific result guidance."
+    },
+    {
+      "round": 52,
+      "evidence": "evidence/round52-20261212/",
+      "note": "result-error six languages at 40/80/120; 15 r50d + three Round49 carryovers."
+    },
+    {
+      "round": 51,
+      "evidence": "evidence/round51-20261212/",
+      "note": "result-ok 24 real transcripts and new-port client pass; seven CI workflows success."
+    },
+    {
+      "round": 50,
+      "evidence": "evidence/round50-20261212/",
+      "note": "Advanced UUID and user-management evidence; candidate 2396cc89."
+    },
+    {
+      "round": 49,
+      "evidence": "evidence/round49-20261212/",
+      "note": "result-error six-language 80x24 and en/zh/fr 40x24."
+    },
+    {
+      "round": 48,
+      "evidence": "evidence/round48-20261212/",
+      "note": "result-partial six-language 120x24."
+    },
+    {
+      "round": 47,
+      "evidence": "evidence/round47-20261212/",
+      "note": "Home/language/maintenance/cancel/legacy/relay."
+    },
+    {
+      "round": 46,
+      "evidence": "evidence/round46-20261212/",
+      "note": "Compact 40-column public-port result layout."
+    },
+    {
+      "round": 44,
+      "evidence": "evidence/round44-20261212/",
+      "note": "none/ws result-partial core zh/en 80x24."
+    },
+    {
+      "round": 43,
+      "evidence": "evidence/round43-20261212/",
+      "note": "Real Reality probe failure and verified rollback."
+    },
+    {
+      "round": 42,
+      "evidence": "evidence/round42-20261212/",
+      "note": "r40-preview actually removed; old-session disconnect not proven."
+    },
+    {
+      "round": 41,
+      "evidence": "evidence/round41-20261212/",
+      "note": "Port preflight fix and six-language preflight page."
+    },
+    {
+      "round": 40,
+      "evidence": "evidence/round40-20261212/",
+      "note": "Real user add/cancel and 443 to 8443 migration."
+    },
+    {
+      "round": 39,
+      "evidence": "evidence/round39-20261212/",
+      "note": "Structured ops pages."
+    },
+    {
+      "round": 38,
+      "evidence": "evidence/round38-20261212/",
+      "note": "Structured inbound stats."
+    },
+    {
+      "round": 37,
+      "evidence": "evidence/round37-20261212/",
+      "note": "Log snapshot/follow."
+    }
+  ],
+  "previousCiEvidence": "evidence/round43-20261212/ci-runs.json",
+  "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
+  "round66Evidence": "evidence/round66-20261212/evidence-index.json",
+  "round66Report": "report-round66-20261212.md",
+  "currentMenuCoverage": "menu-coverage-round77.json",
+  "round77Report": "report-round77-20261213.md",
+  "round76Report": "report-round76-20261213.md",
+  "round75Report": "report-round75-20261213.md",
+  "round74Report": "report-round74-20261212.md",
+  "round73Report": "report-round73-20261212.md",
+  "round72Report": "report-round72-20261212.md",
+  "round71Report": "report-round71-20261212.md",
+  "round70Report": "report-round70-20261212.md",
+  "visualReviewRound72": "visual-review-round72.json: 18/18 key-region visual inspection, 7 PASS / 11 PARTIAL / 0 FAIL; full-frame and owner acceptance open",
+  "round73Ci": "evidence/round73-20261212/gates/ci-48a28068e.json: eight visible runs success for evidence head 48a28068e",
+  "visualReviewRound67": "visual-review-round67.json",
+  "visualReviewRound69": "visual-review-round69.json",
+  "finalVisualReviewRound69": "visual-review-round69-final.json: 9 PASS / 1 FAIL language / 8 NOT_VIEWED; not ready for owner final visual acceptance",
+  "round69Report": "report-round69-20261212.md",
+  "round68Report": "report-round68-20261212.md",
+  "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
+  "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open."
+}

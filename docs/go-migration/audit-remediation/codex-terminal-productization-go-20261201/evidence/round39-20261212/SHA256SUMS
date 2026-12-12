@@ -1,0 +1,15 @@
+a33d11d301900884bc6acfea67b00056fc907cabcfc1bfe826a9aef8feee6bd0  ./ci-runs.json
+7d832a52265cf5e38ab0661ae6d8109823719e2124d656f3d95543e73a8d244d  ./evidence-index.json
+431be525f8694b31c4ca360133aba142a64a7b2f10b9b7c9b8ce3af21e788434  ./gates/cli-race-build.log
+3716e5c046b15db7842d1bc20b525b5c23155e96dba6bf8be9ecfa420f2751b6  ./gates/color-output.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./gates/go-test-all.rc
+e28db442724ca5cca5dd4db641632426394ba6fc5278e8215c0be528266392a0  ./gates/pty-capture.log
+0e5ebda6fa5e738dca0b708112c475b917b496d749a19fd800ce400b105eefe9  ./pty/ops-next-zh-80x24.pty.log
+719e16bb6525ca26e324e9998d70313ece1ed1c9ac8ec64a79be63acfb81e158  ./pty/ops-summary-en-40x24.pty.log
+a71456612d99a9fbbd8faf41f9a1eac7d54c38ed0ae7739ee2a9d43aec0d8ddf  ./pty/ops-summary-zh-80x24.pty.log
+4fa193cdeba82ff3f970cbc9de7beb3e3cd8f62465e19567882855d0c20bc8ae  ./rendered/ops-next-zh-80x24.render.txt
+13445a360744c71909a673f5c47257eefe6ded4043428f8ff9f2b770a44bbaa4  ./rendered/ops-summary-en-40x24.render.txt
+faa542ddc7a6c6164a9a02e6f8511e2f27c3dd20d07142071bc58cee54da1752  ./rendered/ops-summary-zh-80x24.render.txt
+ef797b4baf17e977b8d631c19f1ce71cfc6968765ae64a9b24957026201db366  ./screenshots/ops-next-zh-80x24.png
+abf204ee7337b72642bbbbf3c6cc6302c65b543c94b10c3676b116b579dc87ab  ./screenshots/ops-summary-en-40x24.png
+ecbe3fd10c99cd6e1452f4a14a7dff0a40f7984c2cb08fad50ef558d5b01a659  ./screenshots/ops-summary-zh-80x24.png

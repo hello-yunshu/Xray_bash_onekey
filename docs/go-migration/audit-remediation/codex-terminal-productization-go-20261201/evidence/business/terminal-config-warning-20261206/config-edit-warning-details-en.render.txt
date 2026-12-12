@@ -1,0 +1,11 @@
+Execution details
+
+  Changed fields: server-names
+  Transport: raw
+  share links use the Reality SNI as the dial host because --host was not
+  given; pass --host <address clients dial> to hand out a usable link
+  sha256: 6489678c037a88a2c027c4d47b0955ac717e723bbb578b003225988dc76e4b6a
+  backup: /etc/idleleo/backup/edit-20261206T053827
+
+  0  Return to Users   ·   ?  Help   ·   L  Change language
+  Choose an action ›

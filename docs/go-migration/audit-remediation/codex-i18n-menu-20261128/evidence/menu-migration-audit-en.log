@@ -1,0 +1,53 @@
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 6
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Preview directory and permission repair
+4 View legacy migration status
+5 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 5
+
+verdict: blocked
+role:  tls:  transport: 
+legacy:  xray:  users: 0 runtime: 
+entry: <TEMP_ROOT>/usr/bin/idleleo
+rill: absent installed=false mode= age=0s
+customItems: 0 permissionFixes: 0
+finding[block]: legacy-metadata-missing no install_config.json; cannot classify the installation
+
+Menu › Maintenance and updates
+1 Check for updates (never installs automatically)
+2 Create backup (includes keys)…
+3 Preview directory and permission repair
+4 View legacy migration status
+5 Inspect legacy Bash install (read-only)
+0  Back    ?  Help    L  Change language
+Choose an action › 0
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

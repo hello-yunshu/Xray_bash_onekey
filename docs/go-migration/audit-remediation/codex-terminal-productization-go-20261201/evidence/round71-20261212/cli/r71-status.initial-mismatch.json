@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "config": {
+    "path": "/tmp/r71/usr/local/etc/xray/config.json",
+    "sha256": "f4a1da11cf232f31d95cb8912022f87095402898ed6eab2e9260c223fd191260",
+    "matchesMetadata": false
+  },
+  "service": {
+    "xray": "sandbox-not-queried",
+    "nginx": "sandbox-not-queried",
+    "enabled": "sandbox-not-queried",
+    "source": "sandbox",
+    "sandbox": true
+  },
+  "drift": [
+    "runtime-config-sha-mismatch"
+  ],
+  "warnings": [
+    "custom-dns-present",
+    "custom-routing-present"
+  ]
+}

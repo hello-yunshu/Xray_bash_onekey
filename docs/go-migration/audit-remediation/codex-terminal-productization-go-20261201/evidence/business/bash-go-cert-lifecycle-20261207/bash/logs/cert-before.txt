@@ -1,0 +1,5 @@
+sha256 Fingerprint=EC:AC:7B:A2:81:77:78:B5:D6:D8:5F:C4:0F:C2:5C:8E:E9:C3:62:4B:3B:F6:7B:14:A4:E3:CC:F1:9A:DF:9F:81
+serial=20E46C0A7551103D
+issuer=CN = Pebble Intermediate CA 3bb4de
+notBefore=Dec  7 02:11:17 2026 GMT
+notAfter=Mar  7 02:11:16 2027 GMT

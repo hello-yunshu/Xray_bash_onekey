@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-29",
+  "candidateCommit": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+  "attempts": [
+    {
+      "runId": "go-menu-language-4d623f62-20261129",
+      "outcome": "harness-only failure before language selection",
+      "cause": "Driver waited for English initial prompt; clean fixture starts in Simplified Chinese."
+    },
+    {
+      "runId": "go-menu-language2-2c18c503",
+      "outcome": "harness-only failure before preference write",
+      "cause": "System-root container write requires --container; Go menu must use an explicit disposable sandbox root."
+    },
+    {
+      "runId": "go-menu-language3-b19b5ad7",
+      "outcome": "harness-only failure before preference write",
+      "cause": "Sandbox root lacked the required .idleleo-phase01-sandbox marker."
+    },
+    {
+      "runId": "go-menu-language4-c2e09380",
+      "outcome": "harness-only failure before preference write",
+      "cause": "Sandbox etc/idleleo directory was not created."
+    },
+    {
+      "runId": "go-menu-language5-205218a5",
+      "outcome": "Go menu selection and reopen succeeded; strict report was harness error",
+      "cause": "Menu return code was not copied to the expected OPS input file."
+    },
+    {
+      "runId": "go-menu-language6-898e3a1b",
+      "outcome": "Go menu selection and reopen succeeded; strict report was harness error",
+      "cause": "Return code was copied to the wrong standard filename."
+    },
+    {
+      "runId": "go-menu-language7-74765d7a",
+      "outcome": "PASS",
+      "cause": "Corrected prompt, disposable root/marker, preference path snapshots, and standard return-code wiring; Bash/Go preference hashes matched."
+    }
+  ],
+  "classification": "The first six attempts stopped in test setup/report wiring; none were classified as product failures. Final run is the only OPS-30 verdict counted by the strict ledger."
+}

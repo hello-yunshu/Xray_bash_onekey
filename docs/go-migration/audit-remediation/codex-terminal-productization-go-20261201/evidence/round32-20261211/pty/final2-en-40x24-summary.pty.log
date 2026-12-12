@@ -1,0 +1,33 @@
+[2J[H[1;36m  Idleleo / Get started[0m
+
+[33m  ○ No managed proxy service is[0m
+[33m  installed[0m
+[2m  No managed installation yet. Check[0m
+[2m  the environment first.[0m
+
+  [36mI[0m  Install proxy node
+  [36mR[0m  Install relay node
+  [36mM[0m  Check previous install
+  [36mD[0m  Check system
+
+[2m  0  Exit   ·   ?  Help[0m
+[2m  L  Change language[0m
+[1m  Choose an action › [0md
+[2J[H[1;36m  Health diagnostics[0m
+
+[31m  One or more checks failed[0m
+[2m  Pass 2 · warn 2 · fail 3 · unknown 0[0m
+[2m  · skipped 5[0m
+[1m  Needs attention[0m
+[31m  FAIL · managed directories · managed[0m
+[31m  layout is missing[0m
+[33m  Next: Open All checks for the[0m
+[33m  suggested command and technical[0m
+[33m  detail.[0m
+
+  [36m1[0m  View all checks
+  [36m2[0m  Run again
+  [36mB[0m  Create backup…
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m

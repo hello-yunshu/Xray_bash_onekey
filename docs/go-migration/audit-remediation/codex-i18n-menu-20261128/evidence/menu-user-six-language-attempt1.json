@@ -1,0 +1,92 @@
+{
+  "candidateCommit": "8e34dbe8",
+  "reason": "The historical reality-direct fixture contains a synthetic key rejected by Xray 26.11.9; the real menu reports the subcommand failure while keeping the root menu process rc=0.",
+  "assertionSummary": {
+    "operationsRejectedByActualXray": true,
+    "configsUnchangedAfterRejection": true,
+    "noTestUserWasCommitted": true,
+    "menuShellRc0DoesNotMeanMutationSucceeded": true
+  },
+  "runs": [
+    {
+      "lang": "zh",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED",
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-zh-attempt1.log"
+    },
+    {
+      "lang": "en",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-en-attempt1.log"
+    },
+    {
+      "lang": "fr",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-fr-attempt1.log"
+    },
+    {
+      "lang": "fa",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-fa-attempt1.log"
+    },
+    {
+      "lang": "ru",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-ru-attempt1.log"
+    },
+    {
+      "lang": "ko",
+      "menuProcessRc": 0,
+      "transactionStates": [
+        "REJECTED"
+      ],
+      "realXrayRejectedPlaceholderKey": true,
+      "configSemanticSHA256AfterFailure": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "initialConfigSemanticSHA256": "4dce1883369cfd4bee82efd97f8eaacc7806e8bcbae69b891d91747f6eb47f51",
+      "matchesInitialConfig": true,
+      "testUserAbsent": true,
+      "transcript": "evidence/menu-user-add-remove-ko-attempt1.log"
+    }
+  ],
+  "failureTranscriptsRedacted": true
+}

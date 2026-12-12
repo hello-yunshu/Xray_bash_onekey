@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "round": 50,
+  "date": "2026-12-12",
+  "candidateBaseCommit": "8987ad8ac2c2",
+  "candidateSha256": "2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2",
+  "catalogMessages": 1107,
+  "report": "../../report-round50-20261212.md",
+  "coverage": "../../menu-coverage-round50.json",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "finalPty": "pty/",
+  "sanitized": "sanitized/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "gates": "gates/",
+  "finalScreens": [
+    "add-user-name-final-zh-80x24",
+    "add-user-confirm-advanced-entry-zh-80x24",
+    "add-user-advanced-uuid-zh-80x24",
+    "add-user-uuid-staged-zh-80x24",
+    "add-user-uuid-cleared-zh-80x24",
+    "add-user-uuid-final-confirm-zh-80x24",
+    "add-user-uuid-result-zh-80x24",
+    "users-list-multi-zh-80x24",
+    "remove-preview-final-zh-80x24",
+    "remove-result-final-zh-80x24"
+  ],
+  "notes": [
+    "Final candidate actually added r50uuid with the expected custom UUID and then removed it",
+    "Configuration restored to 41a2a97a...1c60; Xray active on 127.0.0.1:18086",
+    "No new-user client verification or deleted-user live-session timing is claimed",
+    "One harness misroute created a user named like a UUID; it was removed through the menu and excluded from final evidence",
+    "Initial test failure due to a line-wrap-sensitive assertion is retained as superseded; final full gates passed",
+    "Earlier r50-temp frames remain process evidence and are not bound to the final r50d patch"
+  ]
+}

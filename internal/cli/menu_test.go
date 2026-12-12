@@ -1,0 +1,2429 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"encoding/pem"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
+)
+
+func TestMenuLanguagesAndStableNavigation(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var out, errOut bytes.Buffer
+		input := "7\n1\n0\n0\n"
+		code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", language}, Options{
+			In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 {
+			t.Fatalf("%s menu exit=%d stderr=%q", language, code, errOut.String())
+		}
+		if !strings.Contains(out.String(), "1  ") || !strings.Contains(out.String(), nativeLanguageName(language)) {
+			t.Errorf("%s menu did not render localized navigation and language names: %q", language, out.String())
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("%s menu stderr=%q", language, errOut.String())
+		}
+	}
+}
+
+func TestMenuHomeTitleDoesNotDuplicateProductName(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, titleKey := range []string{"menu.home.title.new", "menu.home.title.legacy"} {
+			got := menuHomeLabel(language, titleKey)
+			if strings.Count(got, "Idleleo") > 1 {
+				t.Errorf("%s %s title repeats product name: %q", language, titleKey, got)
+			}
+		}
+	}
+}
+
+func TestMenuNavigationTerminatesPromptWithoutTerminalEcho(t *testing.T) {
+	t.Setenv("NO_COLOR", "1")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{
+		In: strings.NewReader("4\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), "  Choose an action › \n  Menu › Certificates") {
+		t.Fatalf("page heading was not separated from the input prompt: %q", out.String())
+	}
+}
+
+func TestMenuZeroShortcutMatchesHomeAndSubmenuNavigation(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{
+		In: strings.NewReader("6\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu navigation rc=%d stderr=%q", code, errOut.String())
+	}
+	back := strings.Index(out.String(), "0  Back")
+	exit := strings.LastIndex(out.String(), "0  Exit")
+	if back < 0 || exit <= back {
+		t.Fatalf("home and nested pages must label 0 as Exit and Back respectively: %q", out.String())
+	}
+}
+
+func TestMenuSubmenuChoicesAreLocalizedAcrossSixLanguages(t *testing.T) {
+	for _, tc := range []struct {
+		category string
+		entry    string
+		sequence string
+		wantKey  string
+	}{
+		{category: "network", entry: "balance", sequence: "3\n12\n1\n0\n0\n", wantKey: "menu.upstream.reality"},
+		{category: "diagnostics", entry: "logs", sequence: "5\n5\n1\n0\n0\n", wantKey: "menu.logs.access"},
+		{category: "maintenance", entry: "backupRestore", sequence: "6\n3\n3\n0\n0\n0\n", wantKey: "menu.restore.archivePrompt"},
+	} {
+		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			var out, errOut bytes.Buffer
+			root := menuInstalledTestRoot(t)
+			code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+				In: strings.NewReader(tc.sequence), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 {
+				t.Fatalf("%s %s menu exit=%d stderr=%q", language, tc.entry, code, errOut.String())
+			}
+			want := i18n.T(language, tc.wantKey)
+			if !strings.Contains(out.String(), want) {
+				t.Errorf("%s %s submenu omitted localized label %q: %q", language, tc.entry, want, out.String())
+			}
+			if language != "en" && strings.Contains(out.String(), "Choose a ") {
+				t.Errorf("%s %s submenu leaked English prompt: %q", language, tc.entry, out.String())
+			}
+		}
+	}
+}
+
+func TestMaintenanceMenuSeparatesUpdateStatusCheckAndApplyRoutes(t *testing.T) {
+	want := map[string]string{
+		"update status": "update-status",
+		"update check":  "update-check",
+		"update apply":  "update-apply",
+	}
+	for _, action := range menuActions["6-updates"] {
+		if mode, ok := want[action.cmd]; ok {
+			delete(want, action.cmd)
+			if action.mode != mode {
+				t.Errorf("%q route mode=%q, want %q", action.cmd, action.mode, mode)
+			}
+		}
+	}
+	for command := range want {
+		t.Errorf("maintenance menu is missing %q route", command)
+	}
+}
+
+func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T) {
+	wantGroups := []string{
+		"menu.group.updates",
+		"menu.group.componentsGeoData",
+		"menu.group.backupRestore",
+		"menu.group.migrationRepair",
+		"menu.group.uninstall",
+	}
+	groups := menuActions["6"]
+	if len(groups) != len(wantGroups) {
+		t.Fatalf("maintenance top-level has %d entries, want %d: %#v", len(groups), len(wantGroups), groups)
+	}
+	for i, key := range wantGroups {
+		if groups[i].key != key {
+			t.Errorf("maintenance entry %d key=%q, want %q", i+1, groups[i].key, key)
+		}
+	}
+	// Component updates and GeoData updates are separate tasks, each with its own
+	// reachable entry and result page; the migration group exposes one ladder
+	// page plus the read-only repair preview and legacy audit.
+	wantRoutes := map[string]map[string]string{
+		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
+		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
+		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
+		"6-migration":  {"repair --dry-run": "", "bridge audit": "", "": "migration"},
+	}
+	for page, want := range wantRoutes {
+		if len(menuActions[page]) != len(want) {
+			t.Errorf("%s has %d routes, want %d", page, len(menuActions[page]), len(want))
+		}
+		for _, action := range menuActions[page] {
+			mode, ok := want[action.cmd]
+			if !ok || action.mode != mode {
+				t.Errorf("%s route %q mode=%q, expected mode %q", page, action.cmd, action.mode, mode)
+			}
+			delete(want, action.cmd)
+		}
+		for command := range want {
+			t.Errorf("%s is missing existing core route %q", page, command)
+		}
+	}
+	if groups[4].cmd != "xray uninstall" || groups[4].mode != "uninstall" {
+		t.Fatalf("uninstall route changed command/mode: %#v", groups[4])
+	}
+}
+
+func TestMenuComponentChannelCanBeConfiguredWithDefaultNoConfirmation(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	manifestURL := "https://updates.example.test/private/manifest.json"
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n1\n" + manifestURL + "\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("default-No component channel setup rc=%d stderr=%q", code, errOut.String())
+	}
+	path := filepath.Join(root, "etc/idleleo/component-update/channel.json")
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		t.Fatalf("default-No channel setup wrote a file: stat err=%v", err)
+	}
+}
+
+func TestMenuComponentChannelRetriesInvalidURLLocally(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In:  strings.NewReader("6\n2\n1\nhttp://updates.example.test/manifest.json\nhttps://updates.example.test/manifest.json\n0\n0\n0\n"),
+		Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("invalid-URL retry rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.component.channel.invalid")) {
+		t.Fatalf("invalid HTTPS URL was not rejected locally: %q", errOut.String())
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/component-update/channel.json")); !os.IsNotExist(err) {
+		t.Fatalf("invalid URL plus default-No confirmation wrote channel state: stat err=%v", err)
+	}
+}
+
+func TestMenuComponentChannelConfigurationUsesCoreAndDoesNotEchoFullURL(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	manifestURL := "https://updates.example.test/private/manifest.json?token=fixture-secret"
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n1\n" + manifestURL + "\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("component channel setup rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	body, err := os.ReadFile(filepath.Join(root, "etc/idleleo/component-update/channel.json"))
+	if err != nil {
+		t.Fatalf("channel was not written through the core: %v", err)
+	}
+	var saved struct {
+		SchemaVersion int    `json:"schemaVersion"`
+		ManifestURL   string `json:"manifestUrl"`
+	}
+	if err := json.Unmarshal(body, &saved); err != nil || saved.SchemaVersion != 1 || saved.ManifestURL != manifestURL {
+		t.Fatalf("saved channel differs from confirmed input: report=%+v err=%v", saved, err)
+	}
+	if strings.Contains(out.String(), manifestURL) || strings.Contains(out.String(), "fixture-secret") {
+		t.Fatalf("menu echoed the full operator-supplied URL: %q", out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.component.channel.saved")) {
+		t.Fatalf("saved result page missing: %q", out.String())
+	}
+}
+
+func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("maintenance page rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
+		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
+	}
+	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
+			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
+		}
+	}
+}
+
+func TestMaintenanceNestedBackReturnsToMaintenanceParent(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n0\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("nested maintenance navigation rc=%d stderr=%q", code, errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.action.updateStatus"))) {
+		t.Fatalf("back from Components & GeoData did not return to Maintenance; update group remained unreachable: %q", out.String())
+	}
+}
+
+func TestMaintenanceComponentsRouteShowsNotInstalledWithoutRunningGeodataJob(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("components status route rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.geodata.schedule.notInstalled"))) {
+		t.Fatalf("missing not-installed schedule state: %q", out.String())
+	}
+	if strings.Contains(out.String(), "geodata-refresh") || strings.Contains(out.String(), "job=") {
+		t.Fatalf("status route exposed job internals or ran a GeoData job: %q", out.String())
+	}
+	if got := strings.Count(out.String(), "0  Back"); got != 4 {
+		t.Fatalf("status result should render one return prompt before returning to its parent menu; got %d Back labels: %q", got, out.String())
+	}
+}
+
+func TestUpdateCheckSummaryFormatsCurrentAndLatestVersions(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		got := fmt.Sprintf(i18n.T(language, "menu.update.check.summary"), "1.2.3", "1.3.0")
+		if strings.Contains(got, "%!") || !strings.Contains(got, "1.2.3") || !strings.Contains(got, "1.3.0") {
+			t.Errorf("%s update check summary has a format mismatch: %q", language, got)
+		}
+	}
+}
+
+func TestMenuLocalConfigActionsAreDisabledWithoutLocalXray(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		root func(*testing.T) string
+	}{
+		{name: "not installed", root: func(*testing.T) string { return t.TempDir() }},
+		{name: "relay", root: menuDailyRelayFixture},
+	} {
+		for _, actionIndex := range []int{1, 3} { // show and config inspect
+			t.Run(fmt.Sprintf("%s/action-%d", tc.name, actionIndex), func(t *testing.T) {
+				root := tc.root(t)
+				var out, errOut bytes.Buffer
+				input := fmt.Sprintf("1\n%d\n0\n0\n", actionIndex)
+				code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+					In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+				})
+				if code != 0 {
+					t.Fatalf("menu exit=%d stderr=%q output=%q", code, errOut.String(), out.String())
+				}
+				if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
+					t.Fatalf("local-config action was not blocked as not applicable: stderr=%q output=%q", errOut.String(), out.String())
+				}
+				if tc.name == "not installed" && (strings.Contains(out.String(), "Nodes and sharing") || strings.Contains(out.String(), "1  Nodes")) {
+					t.Fatalf("an uninstalled root exposed installed-only node actions: %q", out.String())
+				}
+				if strings.Contains(errOut.String(), "exit code") {
+					t.Fatalf("disabled route reached command dispatch: stderr=%q", errOut.String())
+				}
+			})
+		}
+	}
+}
+
+func TestMenuLocalConfigActionsRemainAvailableForInstalledNode(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"main","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	data := readMenuDailyData(context.Background(), root, "en")
+	for _, actionIndex := range []int{0, 2} { // show and config inspect
+		action := menuActions["1"][actionIndex]
+		if !menuActionApplicable(data, action) {
+			t.Errorf("installed node action %q incorrectly blocked: state=%q", action.cmd, menuActionState(data, action))
+		}
+	}
+}
+
+func TestMenuUnknownStateNeverMarksInstallationBoundActionsAvailable(t *testing.T) {
+	data := emptyMenuDailyData()
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+		menuActionByCmd(t, "6-backups", "backup create"),
+		menuActionByCmd(t, "6", "xray uninstall"),
+	} {
+		if menuActionApplicable(data, action) {
+			t.Errorf("unknown install state incorrectly enabled %q", action.cmd)
+		}
+		if got := menuActionState(data, action); got != menuDataUnknown {
+			t.Errorf("unknown install state for %q = %q, want unknown", action.cmd, got)
+		}
+	}
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "5", "doctor"),
+		menuActionByCmd(t, "6-updates", "update status"),
+		menuActionByCmd(t, "6-updates", "update check"),
+		menuActionByCmd(t, "6-components", "schedule status"),
+		menuActionByCmd(t, "6-migration", "repair --dry-run"),
+		menuActionByCmd(t, "6-updates", "update apply"),
+		menuActionByCmd(t, "6-backups", "backup restore"),
+		menuActionByCmd(t, "3", "net firewall status"),
+		menuActionByCmd(t, "3", "tcp status"),
+		menuActionByCmd(t, "3", "fail2ban status"),
+		menuActionByCmd(t, "4", "xray cert status"),
+		menuActionByCmd(t, "4", "xray cert clear"),
+	} {
+		if !menuActionApplicable(data, action) {
+			t.Errorf("read-only diagnostic %q should remain reachable with unknown install state", action.cmd)
+		}
+	}
+}
+
+func TestMenuInstallationBoundActionsDisabledWhenNotInstalled(t *testing.T) {
+	data := emptyMenuDailyData()
+	markNotInstalled(&data)
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+		menuActionByCmd(t, "6-backups", "backup create"),
+		menuActionByCmd(t, "6", "xray uninstall"),
+	} {
+		if menuActionApplicable(data, action) {
+			t.Errorf("not-installed state incorrectly enabled %q", action.cmd)
+		}
+		if got := menuActionState(data, action); got != menuDataNotInstalled {
+			t.Errorf("not-installed state for %q = %q, want not-installed", action.cmd, got)
+		}
+	}
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "5", "doctor"),
+		menuActionByCmd(t, "6-updates", "update status"),
+		menuActionByCmd(t, "6-updates", "update check"),
+		menuActionByCmd(t, "3", "net firewall status"),
+		menuActionByCmd(t, "3", "tcp status"),
+		menuActionByCmd(t, "3", "fail2ban status"),
+		menuActionByCmd(t, "4", "xray cert status"),
+		menuActionByCmd(t, "4", "xray cert clear"),
+		menuActionByCmd(t, "6-updates", "update apply"),
+		menuActionByCmd(t, "6-backups", "backup restore"),
+	} {
+		if !menuActionApplicable(data, action) {
+			t.Errorf("read-only diagnostic %q should remain reachable before install", action.cmd)
+		}
+	}
+}
+
+func TestMenuLocalXrayActionsDisabledForRelayRole(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		Role:         menuDataValue[string]{State: menuDataKnown, Value: "relay"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataNotApplicable},
+	}
+	for _, action := range []menuChoice{
+		menuActionByCmd(t, "3", "xray guard show"),
+		menuActionByCmd(t, "3", "xray balance list"),
+	} {
+		if menuActionApplicable(data, action) {
+			t.Errorf("relay role incorrectly enabled local-Xray action %q", action.cmd)
+		}
+		if got := menuActionState(data, action); got != menuDataNotApplicable {
+			t.Errorf("relay state for %q = %q, want not-applicable", action.cmd, got)
+		}
+	}
+}
+
+func TestMenuComponentUpdateUsesItsOwnSignedChannel(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	managerRequests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { managerRequests++ }))
+	defer server.Close()
+	managerURL := server.URL + "/go-manager-release.json"
+	if _, err := release.Configure(context.Background(), root, managerURL, "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n2\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("component update menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.component.manifestMissing"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.component.channel.setupHint"))) ||
+		strings.Contains(text, menuComparableText("idleleo update component configure --manifest-url URL")) {
+		t.Fatalf("menu did not explain the in-menu signed channel setup: %q", out.String())
+	}
+	if strings.Contains(out.String()+errOut.String(), managerURL) {
+		t.Fatalf("menu leaked or reused the Go manager channel URL: %q", out.String())
+	}
+	if managerRequests != 0 {
+		t.Fatalf("read-only channel lookup made %d requests to the Go manager endpoint", managerRequests)
+	}
+}
+
+func TestMenuUpdateStatusReportsUnconfiguredWithoutDetails(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("update status menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.update.status.notConfigured"))) {
+		t.Fatalf("missing safe not-configured status and next step: %q", out.String())
+	}
+	if strings.Contains(out.String(), "manifestUrl") || strings.Contains(out.String(), "installPath") || strings.Contains(out.String(), "currentSha256") {
+		t.Fatalf("update status leaked internal report fields: %q", out.String())
+	}
+}
+
+func TestMenuUpdateStatusRedactsReleaseConfigurationDetails(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	statusRequests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		statusRequests++
+	}))
+	defer server.Close()
+	manifestURL := server.URL + "/private/manifest-secret.json"
+	installPath := "opt/private/idleleo-secret"
+	if _, err := release.Configure(context.Background(), root, manifestURL, installPath); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("update status menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.update.status.configured"))) ||
+		!strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.unknown"))) {
+		t.Fatalf("status omitted configured channel or unknown current version: %q", out.String())
+	}
+	for _, secret := range []string{manifestURL, server.URL, "private", "go", "manifestUrl", "installPath", "currentSha256"} {
+		if strings.Contains(out.String()+errOut.String(), secret) {
+			t.Errorf("status leaked %q: output=%q stderr=%q", secret, out.String(), errOut.String())
+		}
+	}
+	if statusRequests != 0 {
+		t.Fatalf("read-only update status performed %d network requests", statusRequests)
+	}
+}
+
+func TestMenuUpdateCheckUsesCoreAndRedactsManifestFailure(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"invalid":true}`))
+	}))
+	defer server.Close()
+	manifestURL := server.URL + "/private-manifest-secret.json"
+	if _, err := release.Configure(context.Background(), root, manifestURL, "opt/private/idleleo-secret"); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("update check menu rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.error"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.check.manifestUnverified"))) {
+		t.Fatalf("update check failure did not show a localized reason and next step: %q", out.String())
+	}
+	if strings.Contains(out.String()+errOut.String(), server.URL) || strings.Contains(out.String()+errOut.String(), "private-manifest-secret") {
+		t.Fatalf("update check leaked manifest details: output=%q stderr=%q", out.String(), errOut.String())
+	}
+}
+
+func TestMenuUpdateApplyDefaultsToCancelAfterVerifiedPrecheck(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	server, requests := menuSignedReleaseServer(t, "0.9.0")
+	defer server.Close()
+	if _, err := release.Configure(context.Background(), root, server.URL+"/manifest.json", "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	installPath := filepath.Join(root, "opt/idleleo/bin/idleleo")
+	if err := os.MkdirAll(filepath.Dir(installPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldBinary := []byte("existing test manager binary\n")
+	if err := os.WriteFile(installPath, oldBinary, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n3\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("update apply cancellation rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.apply.confirm"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.confirm.defaultNo"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.apply.cancelled"))) ||
+		!strings.Contains(text, "0.9.0") ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.check.verified"))) {
+		t.Fatalf("update apply was not an explicit default-No confirmation: %q", out.String())
+	}
+	if requests.manifests != 1 || requests.assets != 1 {
+		t.Fatalf("cancel should perform only pre-check; requests=%+v", requests)
+	}
+	got, err := os.ReadFile(installPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, oldBinary) {
+		t.Fatalf("cancelled update changed manager binary: %q", got)
+	}
+}
+
+func TestMenuUpdateApplyStopsWhenReleaseIsAlreadyCurrent(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	server, requests := menuSignedReleaseServer(t, "1.2.3")
+	defer server.Close()
+	if _, err := release.Configure(context.Background(), root, server.URL+"/manifest.json", "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	state, err := json.Marshal(release.State{
+		SchemaVersion: 1, Version: "1.2.3", SHA256: strings.Repeat("a", 64), AppliedAt: "2026-11-30T00:00:00Z",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeMenuDailyFixture(t, root, release.StateRel, state, 0o600)
+
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n3\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("up-to-date apply route rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.check.upToDate"))) ||
+		!strings.Contains(text, "1.2.3") || strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.apply.confirm"))) {
+		t.Fatalf("up-to-date release did not stop before confirmation: %q", out.String())
+	}
+	if requests.manifests != 1 || requests.assets != 1 {
+		t.Fatalf("up-to-date result should only perform pre-check; requests=%+v", requests)
+	}
+}
+
+func TestMenuUpdateApplyStopsOnFailedPrecheck(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	manifestRequests := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		manifestRequests++
+		_, _ = w.Write([]byte(`{"invalid":true}`))
+	}))
+	defer server.Close()
+	if _, err := release.Configure(context.Background(), root, server.URL+"/private-manifest.json", "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n3\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("failed update precheck rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := out.String() + errOut.String()
+	if !strings.Contains(menuComparableText(text), menuComparableText(i18n.T("en", "menu.update.error"))) ||
+		strings.Contains(menuComparableText(text), menuComparableText(i18n.T("en", "menu.update.apply.confirm"))) ||
+		strings.Contains(text, server.URL) {
+		t.Fatalf("failed precheck must show only a safe error and must not confirm/apply: %q", text)
+	}
+	if manifestRequests != 1 {
+		t.Fatalf("failed precheck fetched manifest %d times, want exactly once and no apply", manifestRequests)
+	}
+}
+
+func TestMenuUpdateApplyRequiresConfirmationAndCallsSharedCore(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	server, requests := menuSignedReleaseServer(t, "0.9.0")
+	defer server.Close()
+	if _, err := release.Configure(context.Background(), root, server.URL+"/manifest.json", "opt/idleleo/bin/idleleo"); err != nil {
+		t.Fatal(err)
+	}
+	installPath := filepath.Join(root, "opt/idleleo/bin/idleleo")
+	if err := os.MkdirAll(filepath.Dir(installPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	oldBinary := []byte("existing test manager binary\n")
+	if err := os.WriteFile(installPath, oldBinary, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("6\n1\n3\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("update apply core route rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.apply.confirm"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.error"))) ||
+		strings.Contains(out.String(), server.URL) {
+		t.Fatalf("confirmed core apply did not retain safe result: %q", out.String())
+	}
+	if requests.manifests != 2 || requests.assets != 2 {
+		t.Fatalf("apply must re-fetch and re-verify after pre-check; requests=%+v", requests)
+	}
+	got, err := os.ReadFile(installPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, oldBinary) {
+		t.Fatalf("invalid ELF fixture unexpectedly replaced manager binary: %q", got)
+	}
+}
+
+type menuReleaseRequestCounts struct {
+	manifests int
+	assets    int
+}
+
+func menuSignedReleaseServer(t *testing.T, version string) (*httptest.Server, *menuReleaseRequestCounts) {
+	t.Helper()
+	publicKey, privateKey, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	publicDER, err := x509.MarshalPKIXPublicKey(publicKey)
+	if err != nil {
+		t.Fatal(err)
+	}
+	publicPath := filepath.Join(t.TempDir(), "release-public.pem")
+	if err := os.WriteFile(publicPath, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: publicDER}), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("IDLELEO_RELEASE_PUBKEY_FILE", publicPath)
+
+	asset := []byte("menu release asset fixture")
+	assetHash := sha256.Sum256(asset)
+	manifest := release.Manifest{
+		SchemaVersion: 1,
+		Channel:       release.ChannelName,
+		Version:       version,
+		Assets: map[string]release.Asset{
+			release.Platform(): {
+				Name: "asset", SHA256: hex.EncodeToString(assetHash[:]), Size: int64(len(asset)),
+			},
+		},
+	}
+	unsigned, err := json.Marshal(manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical, err := release.CanonicalManifest(unsigned)
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest.Signature = "ed25519:" + base64.StdEncoding.EncodeToString(ed25519.Sign(privateKey, canonical))
+	manifestBytes, err := json.Marshal(manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	counts := &menuReleaseRequestCounts{}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/manifest.json":
+			counts.manifests++
+			_, _ = w.Write(manifestBytes)
+		case "/asset":
+			counts.assets++
+			_, _ = w.Write(asset)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	return server, counts
+}
+
+func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var out, errOut bytes.Buffer
+		root := t.TempDir()
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("m\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 {
+			t.Fatalf("%s migration audit menu exit=%d stderr=%q", language, code, errOut.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		for _, key := range []string{"menu.home.doctor", "menu.home.migrationAudit"} {
+			shortcut := strings.Join(strings.Fields(i18n.T(language, key)), " ")
+			if !strings.Contains(normalized, shortcut) {
+				t.Errorf("%s uninstalled home omitted safe next-step %q: %q", language, key, out.String())
+			}
+		}
+		auditAction := strings.Join(strings.Fields(i18n.T(language, "menu.home.migrationAudit")), " ")
+		if !strings.Contains(normalized, auditAction) || !strings.Contains(normalized, "verdict:") {
+			t.Errorf("%s did not reach the real read-only legacy audit: %q", language, out.String())
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("%s migration audit stderr=%q", language, errOut.String())
+		}
+	}
+}
+
+func TestMenuUninstallDefaultsToCancelAcrossLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuUninstallFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("6\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s uninstall cancellation exit=%d stderr=%q", language, code, errOut.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		if !strings.Contains(normalized, strings.Join(strings.Fields(i18n.T(language, "menu.confirm.uninstall")), " ")) ||
+			!strings.Contains(normalized, strings.Join(strings.Fields(i18n.T(language, "menu.confirm.defaultNo")), " ")) {
+			t.Errorf("%s uninstall confirmation was not localized/default-No: %q", language, out.String())
+		}
+		for _, rel := range []string{host.SandboxMarker, "usr/local/bin/xray", "etc/idleleo/v1/metadata.json", "etc/idleleo/conf/xray/config.json"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s cancelled uninstall changed %s: %v", language, rel, err)
+			}
+		}
+	}
+}
+
+func TestMenuUninstallUsesSharedCoreAndKeepsConfiguration(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuUninstallFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("6\n5\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s confirmed uninstall exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		normalized := strings.Join(strings.Fields(out.String()), " ")
+		removedPrefix := strings.SplitN(i18n.T(language, "xray.uninstall.removed"), "%s", 2)[0]
+		preserved := fmt.Sprintf(i18n.T(language, "xray.uninstall.configPreserved"), true)
+		if !strings.Contains(normalized, strings.Join(strings.Fields(removedPrefix), " ")) ||
+			!strings.Contains(normalized, strings.Join(strings.Fields(preserved), " ")) {
+			t.Errorf("%s localized uninstall result summary missing: %q", language, out.String())
+		}
+		for _, rel := range []string{"usr/local/bin/xray", "etc/idleleo/v1/metadata.json", "usr/local/nginx", "etc/idleleo/v1/nginx.json"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(err) {
+				t.Errorf("%s managed path %s remains after uninstall (err=%v)", language, rel, err)
+			}
+		}
+		for _, rel := range []string{"etc/idleleo/conf/xray/config.json", "etc/idleleo/conf/nginx/site.conf"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s configuration %s was not preserved: %v", language, rel, err)
+			}
+		}
+	}
+}
+
+func TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuCertCleanupFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("4\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s certificate cleanup cancellation exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		text := menuComparableText(out.String())
+		for _, key := range []string{"menu.certCleanup.impact", "menu.certCleanup.plan", "menu.confirm.certCleanup", "menu.confirm.defaultNo"} {
+			message := i18n.T(language, key)
+			if key == "menu.certCleanup.plan" {
+				message = fmt.Sprintf(message, 2, 1)
+			}
+			if !strings.Contains(text, menuComparableText(message)) {
+				t.Errorf("%s cleanup flow omitted localized %s: %q", language, key, out.String())
+			}
+		}
+		for _, rel := range []string{"etc/idleleo/cert/xray.crt", "etc/idleleo/cert/xray.key", "etc/idleleo/cert/third-party.pem"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); err != nil {
+				t.Errorf("%s cancelled cleanup changed %s: %v", language, rel, err)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(root, "var/lib/idleleo/certclear")); !os.IsNotExist(err) {
+			t.Errorf("%s cancelled cleanup wrote transaction state: %v", language, err)
+		}
+	}
+}
+
+func TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := menuCertCleanupFixture(t)
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
+			In: strings.NewReader("4\n5\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		})
+		if code != 0 || errOut.Len() != 0 {
+			t.Fatalf("%s confirmed certificate cleanup exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
+		}
+		text := menuComparableText(out.String())
+		if !strings.Contains(text, menuComparableText(fmt.Sprintf(i18n.T(language, "menu.certCleanup.done"), 2, 1))) {
+			t.Errorf("%s cleanup result not localized or incorrect: %q", language, out.String())
+		}
+		for _, rel := range []string{"etc/idleleo/cert/xray.crt", "etc/idleleo/cert/xray.key"} {
+			if _, err := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(err) {
+				t.Errorf("%s managed unused cert %s remains (err=%v)", language, rel, err)
+			}
+		}
+		if _, err := os.Stat(filepath.Join(root, "etc/idleleo/cert/third-party.pem")); err != nil {
+			t.Errorf("%s unknown third-party file was removed: %v", language, err)
+		}
+		if strings.Contains(out.String(), "cert clear:") || strings.Contains(out.String(), `"dryRun"`) {
+			t.Errorf("%s leaked CLI output through localized menu: %q", language, out.String())
+		}
+	}
+}
+
+func menuComparableText(value string) string {
+	clean := stripTerminalControls(value)
+	return strings.Join(strings.Fields(clean), "")
+}
+
+func menuActionByCmd(t *testing.T, page, cmd string) menuChoice {
+	t.Helper()
+	for _, action := range menuActions[page] {
+		if action.cmd == cmd {
+			return action
+		}
+	}
+	t.Fatalf("menu action %q is missing from page %q", cmd, page)
+	return menuChoice{}
+}
+
+func menuCertCleanupFixture(t *testing.T) string {
+	t.Helper()
+	root := menuInstalledTestRoot(t)
+	for _, rel := range []string{"etc/idleleo/conf/nginx", "usr/local/nginx/conf"} {
+		if err := os.MkdirAll(filepath.Join(root, rel), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write := func(rel string, body []byte, mode os.FileMode) string {
+		t.Helper()
+		path := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, body, mode); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	write(host.SandboxMarker, []byte(host.SandboxMarkerValue), 0o600)
+	writeMenuDailyCertificate(t, root, time.Now().Add(45*24*time.Hour))
+	cert, err := os.ReadFile(filepath.Join(root, "etc/idleleo/cert/xray.crt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := os.ReadFile(filepath.Join(root, "etc/idleleo/cert/xray.key"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("etc/idleleo/cert/third-party.pem", []byte("unowned certificate"), 0o600)
+	hash := func(raw []byte) string { sum := sha256.Sum256(raw); return hex.EncodeToString(sum[:]) }
+	marker := "managed-by=idleleo\nformat=2\n" +
+		"file=xray.crt\ttype=regular\tsha256=" + hash(cert) + "\n" +
+		"file=xray.key\ttype=regular\tsha256=" + hash(key) + "\n"
+	write("etc/idleleo/cert/.managed-by-idleleo", []byte(marker), 0o600)
+	return root
+}
+
+func menuInstalledTestRoot(t *testing.T) string {
+	t.Helper()
+	return menuDailyNodeFixture(t, `{"inbounds":[{"tag":"main","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+}
+
+func menuDailyRelayFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	metadata, err := json.Marshal(store.Metadata{
+		SchemaVersion: 1, ActiveEngine: "xray", Role: "relay", TLS: "None",
+		OwnedResources: []string{}, UpdatedAt: "2026-11-30T00:00:00Z",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeMenuDailyFixture(t, root, "etc/idleleo/v1/metadata.json", metadata, 0o600)
+	return root
+}
+
+func menuUninstallFixture(t *testing.T) string {
+	t.Helper()
+	root := t.TempDir()
+	write := func(rel string, data []byte, mode os.FileMode) {
+		t.Helper()
+		path := filepath.Join(root, rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, data, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(host.SandboxMarker, []byte(host.SandboxMarkerValue), 0o600)
+	config := []byte(`{"inbounds":[{"tag":"main","port":443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	write("etc/idleleo/conf/xray/config.json", config, 0o600)
+	metadata, err := json.Marshal(store.Metadata{
+		SchemaVersion: 1, ActiveEngine: "xray", Role: "node", TLS: "None", Transport: "ws",
+		RuntimeConfigPath: "etc/idleleo/conf/xray/config.json", RuntimeSHA256: store.HashBytes(config),
+		OwnedResources: []string{"usr/local/bin/xray", "etc/idleleo/conf/xray/config.json"}, UpdatedAt: "2026-11-29T00:00:00Z",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	write("etc/idleleo/v1/metadata.json", metadata, 0o600)
+	write("usr/local/bin/xray", []byte("test xray binary"), 0o755)
+	write("usr/local/bin/idleleo", []byte("test manager binary"), 0o755)
+	write("usr/local/nginx/sbin/nginx", []byte("test nginx binary"), 0o755)
+	write("etc/idleleo/v1/nginx.json", []byte(`{"managed":true}`), 0o600)
+	write("etc/idleleo/conf/nginx/site.conf", []byte("# retained fragment\n"), 0o600)
+	return root
+}
+
+func TestMenuInvalidInputAndEOFAreBounded(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader(strings.Repeat("x", 17*1024) + "\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 2 || !strings.Contains(errOut.String(), "too long") {
+		t.Fatalf("long input: code=%d stderr=%q", code, errOut.String())
+	}
+	var eofOut, eofErr bytes.Buffer
+	code = Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader(""), Out: &eofOut, Err: &eofErr, TTY: true,
+	})
+	if code != 0 || eofErr.Len() != 0 || !strings.Contains(eofOut.String(), "Get started") {
+		t.Fatalf("EOF: code=%d out=%q err=%q", code, eofOut.String(), eofErr.String())
+	}
+}
+
+func TestMenuReportsNonzeroCommandExitCode(t *testing.T) {
+	var out, errOut bytes.Buffer
+	dispatchMenuCommand(context.Background(), Options{Out: &out, Err: &errOut}, config{root: t.TempDir(), lang: "en"}, "invalid-command", nil)
+	if !strings.Contains(errOut.String(), "exit code 2") {
+		t.Fatalf("menu omitted non-zero command result: %q", errOut.String())
+	}
+}
+
+func TestGenericFailureHasLocalizedSummaryAndPreservesDiagnostic(t *testing.T) {
+	diagnostic := "lstat /sandbox/etc: no such file or directory"
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var errOut bytes.Buffer
+		code := fail(Options{Err: &errOut}, config{lang: language}, fmt.Errorf("%s", diagnostic))
+		if code != 1 {
+			t.Errorf("%s generic failure code=%d, want 1", language, code)
+		}
+		if !strings.Contains(errOut.String(), i18n.T(language, "operation_failed", diagnostic)) {
+			t.Errorf("%s missing localized summary or original diagnostic: %q", language, errOut.String())
+		}
+	}
+}
+
+func TestStatsMissingConfigUsesLocalizedSummaryAndStableExitCode(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		root := t.TempDir()
+		var out, errOut bytes.Buffer
+		code := Run(context.Background(), []string{"--root", root, "--lang", language, "stats", "--json"}, Options{
+			Out: &out, Err: &errOut,
+		})
+		if code != 3 {
+			t.Errorf("%s stats missing-config code=%d, want 3 (stderr=%q)", language, code, errOut.String())
+		}
+		want := i18n.T(language, "stats.configUnavailable", filepath.Join(root, "etc/idleleo/conf/xray/config.json"))
+		if errOut.String() != want {
+			t.Errorf("%s stats error=%q, want localized summary %q", language, errOut.String(), want)
+		}
+		if out.Len() != 0 {
+			t.Errorf("%s error text leaked to JSON stdout: %q", language, out.String())
+		}
+	}
+}
+
+func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	archive := filepath.Join(t.TempDir(), "state.tar.gz")
+	if code, _, errOut := run(t, "--root", root, "backup", "create", "--out", archive, "--container"); code != 0 {
+		t.Fatalf("backup create rc=%d stderr=%s", code, errOut)
+	}
+	config := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	original, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed := append(append([]byte(nil), original...), '\n')
+	if err := os.WriteFile(config, changed, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	var out, errOut bytes.Buffer
+	input := fmt.Sprintf("6\n3\n3\n%s\n0\n0\n0\n", archive)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu restore cancel rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	after, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(after, changed) {
+		t.Fatal("default-No restore changed the live config")
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/backup")); !os.IsNotExist(err) {
+		t.Fatalf("cancelled restore created a pre-restore backup: %v", err)
+	}
+	if !strings.Contains(out.String(), "dry-run:") || !strings.Contains(out.String(), "Default is cancel") || !strings.Contains(out.String(), "Cancelled") {
+		t.Fatalf("restore preview/cancel feedback missing: %q", out.String())
+	}
+}
+
+func TestMenuBackupCreateRendersStructuredLocalizedResult(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("6\n3\n1\n1\n0\n")
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: input, Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu backup create rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	for _, expected := range []string{"Backup created", "files", "Archive:", "SHA-256:"} {
+		if !strings.Contains(out.String(), expected) {
+			t.Errorf("backup result omitted %q: %q", expected, out.String())
+		}
+	}
+	if strings.Contains(out.String(), "archive=") || strings.Contains(out.String(), "files=") {
+		t.Fatalf("menu exposed raw CLI report instead of structured result: %q", out.String())
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup"))
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("menu did not create exactly one backup archive: entries=%d err=%v", len(entries), err)
+	}
+}
+
+func TestMenuBackupCreateDefaultNoDoesNotCreateArchive(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("6\n3\n1\n0\n0\n0\n0\n")
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: input, Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("cancelled menu backup rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), "Cancelled") {
+		t.Fatalf("backup cancellation was not made visible: %q", out.String())
+	}
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/backup")); !os.IsNotExist(err) {
+		t.Fatalf("default-No backup confirmation wrote an archive or directory: %v", err)
+	}
+}
+
+func TestMenuExposesPublicEntryPortWithoutInboundPortShortcut(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+		]},"streamSettings":{"network":"xhttp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.action.publicPort")) {
+		t.Fatalf("public-entry-port action missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.action.changePort")) {
+		t.Fatalf("advanced Xray inbound-port operation is exposed as a normal menu action: %q", out.String())
+	}
+}
+
+func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity(t *testing.T) {
+	for _, tc := range []struct {
+		state string
+		want  string
+	}{
+		{state: "NO_CHANGE", want: i18n.T("en", "menu.result.noChange")},
+		{state: "FAILED", want: i18n.T("en", "menu.port.result.uncommitted")},
+		{state: "ROLLED_BACK", want: i18n.T("en", "menu.port.result.rollbackUnknown")},
+		{state: "COMMITTED", want: i18n.T("en", "menu.port.result.partialTitle")},
+	} {
+		var out bytes.Buffer
+		menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "8443", "9443", tc.state)
+		if strings.Contains(out.String(), "%s") || !strings.Contains(out.String(), tc.want) {
+			t.Errorf("state %q rendered incorrectly, want %q and no format tokens: %q", tc.state, tc.want, out.String())
+		}
+	}
+}
+
+func TestPublicPortOwnershipFailureDoesNotSuggestChangingThePort(t *testing.T) {
+	for _, language := range []string{"en", "zh", "fr", "fa", "ru", "ko"} {
+		result := menuPortResult{
+			oldPort: "443", newPort: "8443",
+			state: "FAILED · this root is managed by the Bash installer (install_config.json); refusing to edit only the Go copy",
+		}
+		page, options, action := menuPublicPortResultPage(context.Background(), config{lang: language}, result)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 24}, menuResultPage(config{lang: language}, page, options))
+		got := menuComparableText(out.String())
+		if action != "doctor" {
+			t.Errorf("%s: action=%q, want diagnostics", language, action)
+		}
+		if !strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.ownershipNext"))) {
+			t.Errorf("%s: ownership guidance missing: %q", language, got)
+		}
+		if strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.failedNext"))) || strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.retry"))) {
+			t.Errorf("%s: ownership conflict still suggests a retry or different port: %q", language, got)
+		}
+	}
+}
+
+func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuPublicPortPreviewPage(config{lang: language}, "8443", "9443", "xhttp", false)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 80, Rows: 40}, page)
+		got := menuComparableText(out.String())
+		for _, expected := range []string{
+			"8443", "9443", "xhttp",
+			i18n.T(language, "menu.publicPort.clientWarn"),
+			i18n.T(language, "menu.publicPort.precheck"),
+			i18n.T(language, "menu.publicPort.showLinks"),
+			i18n.T(language, "menu.publicPort.confirmAction"),
+			i18n.T(language, "menu.cancel.default"),
+			i18n.T(language, "menu.publicPort.linksHint"),
+		} {
+			if !strings.Contains(got, menuComparableText(expected)) {
+				t.Errorf("%s public-port preview omitted %q: %q", language, expected, out.String())
+			}
+		}
+		// The preview must never print a credential link before the user asks.
+		if strings.Contains(out.String(), "vless://") {
+			t.Errorf("%s public-port preview leaked a connection link: %q", language, out.String())
+		}
+	}
+}
+
+func TestPublicPortPreviewCancelDoesNotConfirm(t *testing.T) {
+	page := menuPublicPortPreviewPage(config{lang: "en"}, "8443", "9443", "xhttp", false)
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("0\n")
+	if ok := menuPublicPortConfirm(context.Background(), bufio.NewScanner(input), Options{
+		In: input, Out: &out, Err: &errOut, TTY: true,
+	}, config{lang: "en"}, page, menuPortResult{oldPort: "8443", newPort: "9443"}); ok {
+		t.Fatalf("public-port preview accepted a default-cancel response")
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.publicPort.confirmPrompt")) {
+		t.Fatalf("preview did not render its confirm prompt: %q", out.String())
+	}
+}
+func TestMenuShareHostRequiresExplicitDialAddress(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		input string
+		want  string
+		ok    bool
+	}{
+		{name: "host accepted", input: "node.example.net\n", want: "node.example.net", ok: true},
+		{name: "cancel", input: "0\n", want: "", ok: false},
+		{name: "empty rejected", input: "\n", want: "", ok: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			in := strings.NewReader(tc.input)
+			scanner := bufio.NewScanner(in)
+			got, ok := menuShareHost(context.Background(), scanner, Options{
+				In: in, Out: &out, Err: &errOut, TTY: true,
+			}, config{root: "/", lang: "en"})
+			if got != tc.want || ok != tc.ok {
+				t.Fatalf("menuShareHost(%q)=(%q,%t), want (%q,%t); out=%q err=%q",
+					tc.input, got, ok, tc.want, tc.ok, out.String(), errOut.String())
+			}
+		})
+	}
+}
+
+func TestMenuShareHostPromptIsLocalizedInAllLanguages(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		if !i18n.Complete(language) {
+			t.Fatalf("%s catalog is incomplete", language)
+		}
+		if got := i18n.T(language, "menu.share.hostPrompt"); strings.Contains(got, "%!") || got == "" {
+			t.Errorf("%s share host prompt is not a plain localized string: %q", language, got)
+		}
+	}
+}
+
+func TestPublicPortApplyStateUsesChangedFieldsWhenNoChangesFlagIsSet(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		report string
+		want   string
+	}{
+		{name: "public entry changed", report: `{"dryRun":false,"noChanges":true,"changed":["public-port"]}`, want: "COMMITTED"},
+		{name: "actual no-op", report: `{"dryRun":false,"noChanges":true,"changed":[]}`, want: "NO_CHANGE"},
+		{name: "config committed", report: `{"dryRun":false,"noChanges":false,"changed":["config"],"newSha256":"abc"}`, want: "COMMITTED"},
+		{name: "dry run is not committed", report: `{"dryRun":true,"noChanges":false,"changed":["public-port"]}`, want: "UNKNOWN"},
+		{name: "invalid report", report: `{`, want: "UNKNOWN"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := menuPublicPortApplyState([]byte(tc.report)); got != tc.want {
+				t.Fatalf("menuPublicPortApplyState(%s)=%q, want %q", tc.report, got, tc.want)
+			}
+		})
+	}
+}
+
+func TestPublicPortFailureStateNamesOnlyStableFailurePoint(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		report string
+		want   string
+	}{
+		{name: "validation point", report: `{"failurePoint":"xray-test"}`, want: "FAILED · xray-test"},
+		{name: "control characters stripped", report: "{\"failurePoint\":\"reload\\u001b[31m\"}", want: "FAILED · reload[31m"},
+		{name: "empty report", report: `{}`, want: "FAILED"},
+		{name: "non-json output", report: `not json`, want: "FAILED"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := menuFailureState([]byte(tc.report)); got != tc.want {
+				t.Fatalf("menuFailureState(%s)=%q, want %q", tc.report, got, tc.want)
+			}
+		})
+	}
+	// A rejected preview must render the old port and the uncommitted notice,
+	// not a bare exit-code line.
+	var out bytes.Buffer
+	menuRenderPublicPortResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "8443", "9443", menuFailureState([]byte(`{"failurePoint":"xray-test"}`)))
+	if !strings.Contains(out.String(), "8443") || !strings.Contains(out.String(), "xray-test") {
+		t.Fatalf("rejected preview result lost the retained port or reason: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "Choose a different public port and retry.") {
+		t.Fatalf("failed result page omitted the next step: %q", out.String())
+	}
+}
+
+func TestUserMutationConfirmationRetainsTargetInboundAndConsequences(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuUserChangeConfirmPage(language, "remove-user", "chosen-user", "Reality · vless · xhttp · 8443", true)
+		var out, errOut bytes.Buffer
+		input := strings.NewReader("0\n")
+		if ok := menuConfirmPage(context.Background(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut}, config{lang: language}, page); ok {
+			t.Fatalf("%s user removal confirmation accepted a default-No response", language)
+		}
+		got := menuComparableText(out.String())
+		for _, expected := range []string{
+			"chosen-user", "Reality", "vless", "xhttp", "8443",
+			i18n.T(language, "menu.confirm.removeUser"),
+			i18n.T(language, "menu.confirm.removeUser.impact"),
+			i18n.T(language, "menu.confirm.rootUserChange"),
+			i18n.T(language, "menu.confirm.defaultNo"),
+			i18n.T(language, "menu.confirm.yes"),
+			i18n.T(language, "menu.cancel"),
+		} {
+			if !strings.Contains(got, menuComparableText(expected)) {
+				t.Errorf("%s user confirmation omitted %q: %q", language, expected, out.String())
+			}
+		}
+		if errOut.Len() != 0 {
+			t.Errorf("%s confirmation wrote stderr: %q", language, errOut.String())
+		}
+	}
+}
+
+func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.T) {
+	for _, language := range []string{"fr", "ru", "zh"} {
+		page := menuUserChangeConfirmPage(language, "remove-user", "chosen-user", "VLESS-Reality-in · 8443", true, true)
+		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		if info.NeedsScroll {
+			t.Errorf("%s compact removal confirmation still overflows: %+v", language, info)
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		got := menuComparableText(out.String())
+		for _, expected := range []string{
+			i18n.T(language, "menu.action.removeUser"),
+			"chosen-user", "8443",
+			i18n.T(language, "menu.confirm.removeUser.compactRisk"),
+			i18n.T(language, "menu.confirm.defaultNo"),
+			i18n.T(language, "menu.confirm.yes"),
+		} {
+			if !strings.Contains(got, menuComparableText(expected)) {
+				t.Errorf("%s compact confirmation omitted %q: %q", language, expected, out.String())
+			}
+		}
+	}
+}
+
+func TestUserMutationResultRendersTargetWithoutFormatArtifacts(t *testing.T) {
+	var out bytes.Buffer
+	menuRenderUserMutationResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "menu.action.addUser", "COMMITTED", "menu-qual@idleleo")
+	rendered := out.String()
+	if strings.Contains(rendered, "%!(EXTRA") || !strings.Contains(rendered, "Target: menu-qual@idleleo") || !strings.Contains(rendered, i18n.T("en", "menu.result.return")) {
+		t.Fatalf("user result target rendered incorrectly: %q", rendered)
+	}
+}
+
+func TestUserMutationFailurePreservesRollbackStateFromCore(t *testing.T) {
+	for _, tc := range []struct {
+		state string
+		raw   string
+	}{
+		{state: "ROLLED_BACK", raw: `{"state":"ROLLED_BACK"}`},
+		{state: "ROLLED_BACK", raw: `{"entry":{"state":"ROLLED_BACK"}}`},
+		{state: "RECOVERY_REQUIRED", raw: `{"state":"RECOVERY_REQUIRED"}`},
+	} {
+		if got := menuUserMutationFailureState([]byte(tc.raw)); got != tc.state {
+			t.Errorf("core state %q from %s was rendered as %q", tc.state, tc.raw, got)
+		}
+	}
+	if got := menuUserMutationFailureState([]byte(`{"entry":{"state":"FAILED"}}`)); got != "FAILED" {
+		t.Fatalf("unexpected state was not bounded to FAILED: %q", got)
+	}
+}
+
+func TestMenuBackupRestoreConfirmationUsesSharedRestoreCore(t *testing.T) {
+	root := fixture(t)
+	markSandbox(t, root)
+	archive := filepath.Join(t.TempDir(), "state.tar.gz")
+	if code, _, errOut := run(t, "--root", root, "backup", "create", "--out", archive, "--container"); code != 0 {
+		t.Fatalf("backup create rc=%d stderr=%s", code, errOut)
+	}
+	config := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	original, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed := append(append([]byte(nil), original...), '\n')
+	if err := os.WriteFile(config, changed, 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	var out, errOut bytes.Buffer
+	input := fmt.Sprintf("6\n3\n3\n%s\n1\n0\n0\n", archive)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu restore rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	after, err := os.ReadFile(config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(after, original) {
+		t.Fatal("confirmed restore did not restore the archived config")
+	}
+	entries, err := os.ReadDir(filepath.Join(root, "etc/idleleo/backup"))
+	if err != nil || len(entries) == 0 {
+		t.Fatalf("confirmed restore did not retain a pre-restore backup: entries=%d err=%v", len(entries), err)
+	}
+	if !strings.Contains(out.String(), "restored=") || !strings.Contains(out.String(), "preBackup=") {
+		t.Fatalf("restore outcome/pre-backup feedback missing: %q", out.String())
+	}
+}
+
+func TestFarsiDefaultNoUsesAcceptedASCIIConfirmationDigit(t *testing.T) {
+	text := i18n.T("fa", "menu.confirm.defaultNo")
+	if !strings.Contains(text, "1") || strings.Contains(text, "۱") {
+		t.Fatalf("Farsi confirmation must show the ASCII digit accepted by the menu parser: %q", text)
+	}
+}
+
+func TestMenuPlainModesControlOnlySupportedTerminalFeatures(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		term      string
+		noColor   bool
+		wantClear bool
+	}{
+		{name: "dumb disables all escape sequences", term: "dumb", noColor: true, wantClear: false},
+		{name: "NO_COLOR keeps screen control but removes colour", term: "xterm", noColor: true, wantClear: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("COLUMNS", "40")
+			t.Setenv("TERM", tc.term)
+			if tc.noColor {
+				t.Setenv("NO_COLOR", "1")
+			}
+			// bytes.Buffer has no terminal ioctl, so exercise the environment
+			// policy directly; real PTY captures cover emitted clear frames.
+			caps := menuTerminalCaps{TTY: true}
+			term := strings.TrimSpace(os.Getenv("TERM"))
+			_, noColor := os.LookupEnv("NO_COLOR")
+			caps.Color = term != "" && term != "dumb" && !noColor
+			caps.ScreenControl = term != "" && term != "dumb"
+			if caps.ScreenControl != tc.wantClear {
+				t.Fatalf("screen-control=%v, want %v", caps.ScreenControl, tc.wantClear)
+			}
+			if caps.Color {
+				t.Fatalf("NO_COLOR/dumb mode enabled colour")
+			}
+			var out bytes.Buffer
+			renderMenuPage(&out, caps, menuPage{Title: "plain"})
+			if tc.wantClear && !strings.HasPrefix(out.String(), "\x1b[2J\x1b[H") {
+				t.Fatalf("supported terminal did not clear before page: %q", out.String())
+			}
+			for _, sequence := range []string{"\x1b[31m", "\x1b[32m", "\x1b[33m", "\x1b[36m"} {
+				if strings.Contains(out.String(), sequence) {
+					t.Fatalf("NO_COLOR emitted colour %q: %q", sequence, out.String())
+				}
+			}
+			if tc.term == "dumb" && strings.Contains(out.String(), "\x1b[") {
+				t.Fatalf("dumb terminal emitted escape sequence: %q", out.String())
+			}
+		})
+	}
+}
+
+func TestTTYHelpWrapsByDisplayColumnsAndPreservesNonTTYOutput(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		var ttyOut bytes.Buffer
+		printHelp(Options{Out: &ttyOut, TTY: true}, language)
+		for lineNo, line := range strings.Split(strings.TrimSuffix(ttyOut.String(), "\n"), "\n") {
+			if width := displayColumns(line); width > 40 {
+				t.Errorf("%s help line %d is %d columns: %q", language, lineNo+1, width, line)
+			}
+		}
+		if !strings.Contains(strings.Join(strings.Fields(ttyOut.String()), " "), "change set-inbound-port") {
+			t.Errorf("%s wrapped help split or omitted the change command: %q", language, ttyOut.String())
+		}
+
+		var pipeOut bytes.Buffer
+		printHelp(Options{Out: &pipeOut, TTY: false}, language)
+		if want := i18n.T(language, "help", Version); pipeOut.String() != want {
+			t.Errorf("%s non-TTY help changed: got %q, want %q", language, pipeOut.String(), want)
+		}
+	}
+}
+
+func TestMenuShowsMetadataBackedProtocolWithoutMutatingRoot(t *testing.T) {
+	root := fixture(t)
+	before := snapshot(t, root)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	// The design home shows the security mode and transport as one line instead
+	// of separate "Role:"/"Transport:" labels; both still come from metadata.
+	for _, want := range []string{"Reality + tcp"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("menu omitted metadata backed value %q: %s", want, out.String())
+		}
+	}
+	if strings.Contains(out.String(), "Status: "+i18n.T("en", "menu.installed")) {
+		t.Error("installed home repeated the redundant installation status")
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("read-only home menu changed sandbox files")
+	}
+}
+
+func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "tcp"},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "443"},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable},
+		Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+			UserCount: menuDataValue[int]{State: menuDataKnown, Value: 3},
+		}}},
+	}
+	render := func(columns int) string {
+		t.Setenv("COLUMNS", strconv.Itoa(columns))
+		t.Setenv("LINES", "24")
+		var out bytes.Buffer
+		renderHomeData(Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"}, data)
+		return out.String()
+	}
+	wide, compact := render(80), render(40)
+	for name, frame := range map[string]string{"wide": wide} {
+		if strings.ContainsAny(frame, "─│") {
+			t.Fatalf("%s home should separate status groups with whitespace, not rules: %q", name, frame)
+		}
+		if !strings.Contains(frame, "Xray: active") || !strings.Contains(frame, "Reality + tcp") {
+			t.Fatalf("%s home lost the service/connection hierarchy: %q", name, frame)
+		}
+	}
+	if !strings.Contains(compact, "Xray active") || !strings.Contains(compact, "Reality + tcp") {
+		t.Fatalf("compact home lost the service/connection hierarchy: %q", compact)
+	}
+	if !strings.Contains(wide, "Reality + tcp") || !strings.Contains(wide, "Public entry port: 443") || !strings.Contains(wide, "Users: 3") {
+		t.Fatalf("wide home lost live connection summaries: %q", wide)
+	}
+}
+
+func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
+	t.Setenv("LINES", "40")
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}},
+			{"tag":"second","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"ws","security":"none"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	for _, want := range []string{"Select an inbound", "bob", i18n.T("en", "menu.users.hiddenCredentials")} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("user list omitted %q: %s", want, out.String())
+		}
+	}
+	for _, secret := range []string{"11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"} {
+		if strings.Contains(out.String(), secret) {
+			t.Fatalf("menu leaked a UUID: %s", out.String())
+		}
+	}
+	usersHeading := "\n  Users\n"
+	usersStart := strings.Index(out.String(), usersHeading)
+	if usersStart < 0 {
+		t.Fatalf("user list page missing: %q", out.String())
+	}
+	usersEnd := strings.Index(out.String()[usersStart+len(usersHeading):], "\n  Menu › Users")
+	if usersEnd < 0 {
+		t.Fatalf("user list did not return to its parent menu: %q", out.String())
+	}
+	usersPage := out.String()[usersStart : usersStart+len(usersHeading)+usersEnd]
+	if got := strings.Count(usersPage, "0  Back"); got != 1 {
+		t.Fatalf("user list must render one 0 Back footer, got %d: %q", got, usersPage)
+	}
+	if !strings.Contains(usersPage, "Choose an action") {
+		t.Fatalf("user list input prompt missing: %q", usersPage)
+	}
+}
+
+func TestMenuInboundSelectionRetriesInvalidInputInContext(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[
+		{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}]},"streamSettings":{"network":"tcp","security":"reality"}},
+		{"tag":"second","port":8443,"protocol":"vless","settings":{"clients":[{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}]},"streamSettings":{"network":"ws","security":"none"}}
+	],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	data := readMenuDailyData(context.Background(), root, "en")
+	var out, errOut bytes.Buffer
+	index, ok := menuSelectInbound(context.Background(), bufio.NewScanner(strings.NewReader("invalid\n2\n")), Options{
+		In: strings.NewReader(""), Out: &out, Err: &errOut,
+	}, config{root: root, lang: "en"}, data)
+	if !ok || index != data.Inbounds.Value[1].Index {
+		t.Fatalf("inbound selection=%d, ok=%t; want second inbound %d", index, ok, data.Inbounds.Value[1].Index)
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.inbound.select")) != 1 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid choice should retry in the existing page; stdout=%q stderr=%q", out.String(), errOut.String())
+	}
+}
+
+func TestMenuUserSelectionRetriesInvalidInputInContext(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+		{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+		{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+	]},"streamSettings":{"network":"tcp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	data := readMenuDailyData(context.Background(), root, "en")
+	var out, errOut bytes.Buffer
+	user, ok := menuSelectUser(context.Background(), bufio.NewScanner(strings.NewReader("invalid\n2\n")), Options{
+		In: strings.NewReader(""), Out: &out, Err: &errOut,
+	}, config{root: root, lang: "en"}, data, data.Inbounds.Value[0].Index, false)
+	if !ok || user != "bob" {
+		t.Fatalf("user selection=%q, ok=%t; want bob", user, ok)
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.users.select")) != 1 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid choice should retry in the existing page; stdout=%q stderr=%q", out.String(), errOut.String())
+	}
+}
+
+func TestMenuLogTypeRetriesInvalidInputWithoutRedispatch(t *testing.T) {
+	var out, errOut bytes.Buffer
+	args, ok := menuArgs(context.Background(), bufio.NewScanner(strings.NewReader("invalid\n2\n")), Options{
+		In: strings.NewReader(""), Out: &out, Err: &errOut,
+	}, config{lang: "en"}, menuChoice{mode: "logs"})
+	if !ok || !reflect.DeepEqual(args, []string{"--kind", "error"}) {
+		t.Fatalf("log choice args=%v, ok=%t; want error log", args, ok)
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.logs.prompt")) != 2 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid selection should repeat only the contextual prompt; stdout=%q stderr=%q", out.String(), errOut.String())
+	}
+}
+
+func TestMenuShareHostBlankInputRetries(t *testing.T) {
+	var out, errOut bytes.Buffer
+	host, ok := menuShareHost(context.Background(), bufio.NewScanner(strings.NewReader("\nedge.example.test\n")), Options{
+		In: strings.NewReader(""), Out: &out, Err: &errOut,
+	}, config{lang: "en"})
+	if !ok || host != "edge.example.test" {
+		t.Fatalf("share host=%q, ok=%t; want retried host", host, ok)
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.share.hostPrompt")) != 2 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("blank share host should retry in context; stdout=%q stderr=%q", out.String(), errOut.String())
+	}
+}
+
+func TestMenuUUIDChangeCancelAndEOFNeverDispatch(t *testing.T) {
+	for _, input := range []string{"2\n1\n1\nu\n0\n0\n", "2\n1\n1\nu\n"} {
+		t.Run(fmt.Sprintf("input_%d_bytes", len(input)), func(t *testing.T) {
+			root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}]},"streamSettings":{"network":"tcp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+			before := snapshot(t, root)
+			var out, errOut bytes.Buffer
+			code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+				In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 || errOut.Len() != 0 {
+				t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+			}
+			if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+				t.Fatalf("UUID cancel/EOF dispatched a mutation: before=%v after=%v", before, after)
+			}
+			if strings.Contains(out.String(), "COMMITTED") {
+				t.Fatalf("UUID cancel/EOF rendered a committed result: %q", out.String())
+			}
+		})
+	}
+}
+
+func TestMenuAddUserBlankNameRetriesWithoutLeavingTask(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"existing"}]},"streamSettings":{"network":"tcp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	before := snapshot(t, root)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n2\n\nnew-user\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid name did not retry cleanly; exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	// The add-user task owns a dedicated input page; a blank answer retries the
+	// same field in place instead of dropping back to the category menu.
+	if got := strings.Count(out.String(), i18n.T("en", "menu.addUser.prompt")); got < 2 {
+		t.Fatalf("add-user prompt should remain in context after blank input, shown %d times: %q", got, out.String())
+	}
+	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.addUser.uuidAutoWithAdvanced"))) {
+		t.Fatalf("add-user page did not state that the UUID is generated: %q", out.String())
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.addUser.nameLabel")) != 0 {
+		t.Fatalf("add-user page repeated the name label above its input prompt: %q", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("default-no confirmation after retried input changed sandbox files")
+	}
+}
+
+func TestMenuAddUserUsesDefaultUUIDAndCancelStopsBeforeWrite(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"existing"}
+		]},"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	before := snapshot(t, root)
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n2\nalice@example.test\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.cancelled")) {
+		t.Fatalf("cancel feedback missing: %s", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.prompt.uuidOptional")) || strings.Contains(out.String(), "Validator") {
+		t.Fatalf("ordinary add flow exposed advanced UUID or validator input: %s", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("default-no add confirmation changed sandbox files")
+	}
+}
+
+func TestMenuUserAddRendersTransactionWithoutCredentials(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"existing"}
+		]},"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	markSandbox(t, root)
+	validator := filepath.Join(root, "usr/local/bin/xray")
+	if err := os.MkdirAll(filepath.Dir(validator), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(validator, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In:  strings.NewReader("2\n2\nnew-user\n1\n0\n0\n"),
+		Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if !strings.Contains(out.String(), "new-user") || !strings.Contains(out.String(), "COMMITTED") {
+		t.Fatalf("safe transaction summary missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.prompt.uuidOptional")) || strings.Contains(out.String(), "Validator") {
+		t.Fatalf("ordinary add flow exposed advanced UUID or validator input: %q", out.String())
+	}
+	for _, secret := range []string{"11111111-1111-4111-8111-111111111111"} {
+		if strings.Contains(out.String(), secret) {
+			t.Fatalf("menu mutation leaked a UUID: %q", out.String())
+		}
+	}
+}
+
+func TestMenuASCIIUsesEphemeralEnglishAndPlainOutput(t *testing.T) {
+	root := t.TempDir()
+	before := snapshot(t, root)
+	t.Setenv("IDLELEO_ASCII", "1")
+	t.Setenv("NO_COLOR", "1")
+	t.Setenv("TERM", "dumb")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "zh"}, Options{
+		In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(out.String(), string(rune(27))+"[") || !strings.Contains(out.String(), "Choose an action >") {
+		t.Fatalf("ASCII override is not plain English output: %q", out.String())
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("temporary ASCII language changed persistent state")
+	}
+}
+
+func TestDisplayColumnsCountsWideAndCombiningRunes(t *testing.T) {
+	if got := displayColumns("한국어 e\u0301 فارسی"); got != 14 {
+		t.Fatalf("display columns=%d", got)
+	}
+}
+
+func TestLocalizedMenuAndRiskCopyFitSupportedWidths(t *testing.T) {
+	for _, columns := range []int{40, 80, 120} {
+		t.Setenv("COLUMNS", fmt.Sprint(columns))
+		for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			cfg := config{root: t.TempDir(), lang: language}
+			for _, render := range []func(Options, config){
+				renderHome,
+				func(opts Options, cfg config) { renderCategory(opts, cfg, "2") },
+			} {
+				var out bytes.Buffer
+				render(Options{Out: &out}, cfg)
+				for _, line := range strings.Split(out.String(), "\n") {
+					if got := displayColumns(line); got > columns {
+						t.Errorf("%s/%d-column menu line uses %d columns: %q", language, columns, got, line)
+					}
+				}
+			}
+			for _, key := range []string{"menu.confirm.removeUser", "menu.confirm.addUser", "menu.confirm.backup", "menu.confirm.defaultNo"} {
+				var out bytes.Buffer
+				writeWrapped(&out, i18n.T(language, key), columns)
+				for _, line := range strings.Split(out.String(), "\n") {
+					if got := displayColumns(line); got > columns {
+						t.Errorf("%s/%d-column risk copy %s uses %d columns: %q", language, columns, key, got, line)
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestUninstalledHomeShowsFirstRunActionsAndGuidance(t *testing.T) {
+	root := t.TempDir()
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("i\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	normalized := menuComparableText(out.String())
+	for _, want := range []string{
+		i18n.T("en", "menu.home.installProxy"),
+		i18n.T("en", "menu.home.installRelay"),
+		// Choosing I now runs the real first-install flow instead of pointing at
+		// the CLI, so the environment check and the node type are both visible.
+		i18n.T("en", "menu.install.check.heading"),
+		i18n.T("en", "menu.install.check.write"),
+		i18n.T("en", "menu.install.type.heading"),
+		i18n.T("en", "menu.install.type.reality"),
+		i18n.T("en", "menu.cancelled"),
+	} {
+		if !strings.Contains(normalized, menuComparableText(want)) {
+			t.Errorf("uninstalled home omitted %q: %q", want, out.String())
+		}
+	}
+	// Cancelling the node-type question must not create a managed installation.
+	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/v1/metadata.json")); err == nil {
+		t.Fatal("cancelled first install wrote installation metadata")
+	}
+	for _, inapplicable := range []string{
+		"1  " + i18n.T("en", "menu.category.1"),
+		"2  " + i18n.T("en", "menu.category.2"),
+		"7  " + i18n.T("en", "menu.category.7"),
+	} {
+		if strings.Contains(normalized, menuComparableText(inapplicable)) {
+			t.Errorf("first-run home must not present installed-only category %q as selectable: %q", inapplicable, out.String())
+		}
+	}
+	for _, available := range []string{i18n.T("en", "menu.help"), i18n.T("en", "menu.language"), i18n.T("en", "menu.exit")} {
+		if !strings.Contains(normalized, menuComparableText(available)) {
+			t.Errorf("first-run footer lost safe global action %q: %q", available, out.String())
+		}
+	}
+}
+
+func TestUninstalledHomeRejectsInstalledOnlyNumericCategories(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "en"}, Options{
+		In: strings.NewReader("1\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("uninstalled menu exit=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.category.1")) {
+		t.Fatalf("numeric category unexpectedly opened from first-run home: %q", out.String())
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.notApplicable")) {
+		t.Fatalf("numeric category rejection should explain non-applicability: %q", errOut.String())
+	}
+}
+
+func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", menuDailyRelayFixture(t), "--lang", "en"}, Options{
+		In: strings.NewReader("2\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
+		t.Errorf("relay home repeats the disabled Users category with an extra note: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+") [x]") {
+		t.Errorf("relay home must retain the visibly disabled Users category: %q", out.String())
+	}
+	if !strings.Contains(out.String(), Version) {
+		t.Errorf("relay home version should be inline with its title: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "D  "+i18n.T("en", "menu.port.result.runDiagnostics")) {
+		t.Errorf("relay home must expose the available diagnostics next step: %q", out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.xray")+i18n.T("en", "menu.label.separator")+i18n.T("en", "menu.notApplicable")) {
+		t.Errorf("relay home must state that local Xray is not applicable: %q", out.String())
+	}
+	if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
+		t.Errorf("relay user-management route was not blocked: stderr=%q", errOut.String())
+	}
+}
+
+func TestMenuInstallWarningRowKeepsNginxVersionInformational(t *testing.T) {
+	version := menuInstallWarningRow("nginx version: nginx/1.30.6")
+	if version.Tone != menuToneMuted || !strings.HasPrefix(version.Text, "i ") {
+		t.Fatalf("Nginx version should render as neutral information: %#v", version)
+	}
+	warning := menuInstallWarningRow("managed nginx: local-IP guard skipped")
+	if warning.Tone != menuToneWarning || !strings.HasPrefix(warning.Text, "! ") {
+		t.Fatalf("actionable warning lost its warning treatment: %#v", warning)
+	}
+}
+
+func TestMenuHomeTitleKeepsVersionInlineWithinCommonWidths(t *testing.T) {
+	compact := menuHomeTitle("en", 40, "menu.title", false)
+	if displayColumns(compact) > 40 || !strings.Contains(compact, Version) || !strings.HasPrefix(compact, "Idleleo ") {
+		t.Fatalf("compact home title does not fit or include version: %q (%d columns)", compact, displayColumns(compact))
+	}
+	wide := menuHomeTitle("en", 80, "menu.title", false)
+	if displayColumns(wide) > 80 || !strings.Contains(wide, Version) || !strings.Contains(wide, i18n.T("en", "menu.title")) {
+		t.Fatalf("wide home title does not retain localized title and version: %q", wide)
+	}
+	compactRelay := menuHomeTitle("en", 40, "menu.home.title.relay", true)
+	if displayColumns(compactRelay) > 40 || !strings.Contains(strings.ToLower(compactRelay), "relay") || !strings.Contains(compactRelay, Version) {
+		t.Fatalf("compact relay title lost role or version: %q", compactRelay)
+	}
+}
+
+func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "tcp"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 1}}}},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, data)
+	text := stripTestANSI(out.String())
+	for _, forbidden := range []string{"Installed", "Nginx: not applicable"} {
+		if strings.Contains(text, forbidden) {
+			t.Errorf("home panel kept redundant or inapplicable status %q: %q", forbidden, text)
+		}
+	}
+	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public entry port: 443") {
+		t.Fatalf("home panel omitted real applicable status: %q", text)
+	}
+	if strings.Contains(out.String(), "48;") || !strings.Contains(out.String(), "\x1b[32;1m●\x1b[0m") {
+		t.Fatalf("healthy service should colour only its marker and keep the default background: %q", out.String())
+	}
+
+	data.NginxService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	out.Reset()
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24}, data)
+	for _, line := range strings.Split(out.String(), "\n") {
+		if strings.Contains(line, "Xray: active") && strings.Contains(line, "Nginx: active") {
+			return
+		}
+	}
+	t.Fatalf("two healthy service facts were not paired: %q", out.String())
+}
+
+func TestInstalledHomeNarrowSummaryUsesThreeCompactFacts(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataUnknown},
+		NginxService: menuDataValue[string]{State: menuDataUnknown},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 2}}}},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 40, Rows: 24}, data)
+	lines := strings.Split(stripTestANSI(out.String()), "\n")
+	var facts []string
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "Xray") || strings.HasPrefix(trimmed, "● Xray") || strings.HasPrefix(trimmed, "Reality") || strings.HasPrefix(trimmed, "Users") {
+			facts = append(facts, trimmed)
+		}
+	}
+	if len(facts) != 3 {
+		t.Fatalf("narrow home facts=%d, want service/connection/users-cert three rows: %q", len(facts), facts)
+	}
+	for _, want := range []string{"Xray Unknown", "Nginx Unknown", "Reality + raw", "Public port 8443", "Users 2", "Cert N/A"} {
+		if !strings.Contains(strings.Join(facts, "\n"), want) {
+			t.Errorf("narrow home missing %q: %q", want, facts)
+		}
+	}
+	if strings.Contains(out.String(), "Public entry port:") || strings.Contains(out.String(), "Certificate:") {
+		t.Fatalf("narrow home retained long field labels: %q", out.String())
+	}
+}
+
+func TestInstalledHomeNarrowPacksNotApplicableService(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "443"},
+	}
+	var out bytes.Buffer
+	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 40, Rows: 24}, data)
+	if !strings.Contains(out.String(), "Xray active · Nginx N/A") {
+		t.Fatalf("N/A service did not share the compact status row: %q", out.String())
+	}
+}
+
+func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
+	t.Setenv("LINES", "40")
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}},
+			{"tag":"second","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"ws","security":"none"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	for _, want := range []string{
+		"A  " + i18n.T("en", "menu.action.addUser"),
+		"S  " + i18n.T("en", "menu.users.action.share"),
+		"R  " + i18n.T("en", "menu.action.removeUser"),
+		"▸ bob",
+	} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("users page omitted %q: %q", want, out.String())
+		}
+	}
+}
+
+func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	nodeSummary := fmt.Sprintf(i18n.T("en", "menu.users.nodeSummary"), "Reality · 443", 2)
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), nodeSummary) {
+		t.Fatalf("multi-user page omitted real node context %q: %q", nodeSummary, out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selectFirst")) {
+		t.Fatalf("multi-user page did not prompt for an object selection and actions: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) {
+		t.Fatalf("multi-user page implicitly selected an object: %q", out.String())
+	}
+}
+
+func TestUsersPageCompactHeightKeepsTitleAndActionsVisible(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			caps := menuTerminalCaps{Columns: 40, Rows: 24}
+			actions := []menuRow{
+				{Text: "A  " + i18n.T(lang, "menu.users.compact.add"), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(lang, "menu.users.compact.share"), Tone: menuToneAction},
+				{Text: "C  " + i18n.T(lang, "menu.users.compact.qr"), Tone: menuToneAction},
+				{Text: "U  " + i18n.T(lang, "menu.users.compact.uuid"), Tone: menuToneAction},
+				{Text: "R  " + i18n.T(lang, "menu.users.compact.remove"), Tone: menuToneMuted},
+			}
+			page := menuPage{
+				Breadcrumb: i18n.T(lang, "menu.category.2"),
+				Summary: []menuRow{
+					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummaryCompact"), "Reality · 8443", 2), Tone: menuToneMuted, Wrap: true},
+				},
+				Sections: []menuSection{
+					{Rows: []menuRow{{Text: "1  ▸ primary-user · " + i18n.T(lang, "menu.users.primary")}, {Text: "2  visual-user"}}},
+					{SeparatorBefore: true, Rows: actions},
+				},
+				Footer: menuShortcutRows(lang, caps, "0", "menu.back"),
+			}
+			rows := pageRowsForCaps(page, caps, false)
+			var text strings.Builder
+			for _, row := range rows {
+				text.WriteString(row.Text)
+				text.WriteByte('\n')
+			}
+			for _, want := range []string{i18n.T(lang, "menu.category.2"), "Reality", "8443", "visual-user", i18n.T(lang, "menu.users.compact.add"), i18n.T(lang, "menu.users.compact.remove")} {
+				if !strings.Contains(text.String(), want) {
+					t.Errorf("compact page omitted %q:\n%s", want, text.String())
+				}
+			}
+			if len(rows) > caps.Rows {
+				t.Fatalf("compact users page needs %d rows > %d; title would scroll away:\n%s", len(rows), caps.Rows, text.String())
+			}
+		})
+	}
+}
+
+func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%s", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.primaryProtectedShort")) {
+		t.Fatalf("primary R action lacks the compact protected marker: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) ||
+		strings.Contains(out.String(), i18n.T("en", "menu.users.primaryCannotRemove")) {
+		t.Fatalf("user list repeated selected state or dumped the full restriction before R: %q", out.String())
+	}
+}
+
+func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [
+			{"tag":"first","port":8443,"protocol":"vless","settings":{"clients":[
+				{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+				{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+			]},"streamSettings":{"network":"xhttp","security":"reality"}}
+		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	configPath := filepath.Join(root, "etc/idleleo/conf/xray/config.json")
+	before, err := os.ReadFile(configPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n1\nr\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
+	}
+	normalized := strings.Join(strings.Fields(out.String()), " ")
+	if !strings.Contains(normalized, i18n.T("en", "menu.users.primaryCannotRemove")) {
+		t.Fatalf("primary removal was not explained: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.confirm.removeUser.impact")) {
+		t.Fatalf("primary removal reached the confirmation page: %q", out.String())
+	}
+	after, err := os.ReadFile(configPath)
+	if err != nil || !bytes.Equal(before, after) {
+		t.Fatalf("primary-removal attempt changed config (read err=%v)", err)
+	}
+
+	out.Reset()
+	errOut.Reset()
+	code = Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n1\n2\nr\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 {
+		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser.compactRisk")) {
+		t.Fatalf("second user did not reach normal removal preview: %q", out.String())
+	}
+}
+
+func TestHomeFaultAdviceOnlyForKnownStoppedService(t *testing.T) {
+	base := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+	}
+	base.XrayService = menuDataValue[string]{State: menuDataKnown, Value: "failed"}
+	if _, ok := menuHomeAdvice("en", base); !ok {
+		t.Fatal("a known failed Xray service should produce one advice block")
+	}
+	base.XrayService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	if _, ok := menuHomeAdvice("en", base); ok {
+		t.Fatal("an active Xray service must not produce fault advice")
+	}
+	base.XrayService = menuDataValue[string]{State: menuDataUnknown}
+	if _, ok := menuHomeAdvice("en", base); ok {
+		t.Fatal("an unknown service state must not be rendered as a fault")
+	}
+}
+
+func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
+	var out bytes.Buffer
+	menuRenderUserMutationResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "menu.action.addUser", "COMMITTED", "user@example.test")
+	for _, want := range []string{
+		i18n.T("en", "menu.result.state.committed"),
+		i18n.T("en", "menu.result.verify.config"),
+		i18n.T("en", "menu.result.verify.client"),
+		i18n.T("en", "menu.result.nextStep"),
+	} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("committed result omitted %q: %q", want, out.String())
+		}
+	}
+	// The lead state is a warning, not a green success claim. Check the semantic
+	// tone directly because a non-TTY test buffer correctly suppresses ANSI.
+	page := menuUserMutationResultPage(config{lang: "en"}, "menu.action.addUser", "COMMITTED", "user@example.test")
+	if len(page.Summary) == 0 || page.Summary[0].Tone != menuToneWarning {
+		t.Fatalf("committed result title tone = %+v, want warning", page.Summary)
+	}
+}
+
+func TestRemoveUserResultUsesDeletionSpecificGuidanceAt40Columns(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		cfg := config{lang: lang}
+		page := menuUserMutationResultPage(cfg, "menu.action.removeUser", "COMMITTED", "removed-user@example.test")
+		page.Footer = menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24}, "0", "menu.result.return")
+		var out bytes.Buffer
+		info := renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		if info.NeedsScroll {
+			t.Fatalf("%s: remove result overflows 40x24: %+v", lang, info)
+		}
+		text := menuComparableText(out.String())
+		for _, want := range []string{"menu.result.state.committed", "menu.result.verify.removed", "menu.result.nextStep.remove"} {
+			if !strings.Contains(text, menuComparableText(i18n.T(lang, want))) {
+				t.Errorf("%s: missing %s:\n%s", lang, want, out.String())
+			}
+		}
+		if strings.Contains(text, menuComparableText(i18n.T(lang, "menu.result.verify.client"))) {
+			t.Errorf("%s: removal result still asks to verify the deleted user's connection", lang)
+		}
+		if strings.Contains(text, "menu.") {
+			t.Errorf("%s: unresolved key in remove result", lang)
+		}
+	}
+}
+
+func TestUserMutationResultTitlesAndRowsFit40Columns(t *testing.T) {
+	for _, action := range []string{"menu.action.addUser", "menu.action.removeUser", "menu.action.userUUID"} {
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			t.Run(action+"/"+lang, func(t *testing.T) {
+				page := menuUserMutationResultPage(config{lang: lang}, action, "COMMITTED", "user@example.test")
+				page.Footer = menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24}, "0", "menu.result.return")
+				var out bytes.Buffer
+				caps := menuTerminalCaps{Columns: 40, Rows: 24}
+				info := renderTerminalMenuPage(&out, caps, page)
+				if info.NeedsScroll {
+					t.Fatalf("%s/%s: result overflows 40x24: %+v", action, lang, info)
+				}
+				for _, line := range strings.Split(strings.ReplaceAll(out.String(), "\r\n", "\n"), "\n") {
+					line = stripTestANSI(line)
+					if width := displayColumns(line); width > 40 {
+						t.Fatalf("%s/%s: line width %d>40: %q", action, lang, width, line)
+					}
+				}
+				comparable := menuComparableText(out.String())
+				nextKey := "menu.result.nextStep"
+				if action == "menu.action.removeUser" {
+					nextKey = "menu.result.nextStep.remove"
+				}
+				for _, key := range []string{"menu.result.state.committed", nextKey} {
+					if !strings.Contains(comparable, menuComparableText(i18n.T(lang, key))) {
+						t.Errorf("missing %s", key)
+					}
+				}
+			})
+		}
+	}
+}
+
+func TestLanguagePageMarksCurrentChoiceAndPersistence(t *testing.T) {
+	var out bytes.Buffer
+	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"})
+	if !strings.Contains(out.String(), "✓ "+i18n.T("en", "menu.language.current")) {
+		t.Errorf("language page did not mark the current language: %q", out.String())
+	}
+	normalized := strings.Join(strings.Fields(out.String()), " ")
+	if !strings.Contains(normalized, i18n.T("en", "menu.language.persistence")) {
+		t.Errorf("language page did not explain persistence: %q", out.String())
+	}
+	out.Reset()
+	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en", langExplicit: true})
+	if !strings.Contains(out.String(), i18n.T("en", "menu.language.temporary")) {
+		t.Errorf("explicit --lang page did not disclose session-only behavior: %q", out.String())
+	}
+}
+
+func TestUsersPageShowsUUIDActionAndSelection(t *testing.T) {
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+		Index: 0, Protocol: "vless",
+		Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: []menuDailyUser{{Index: 0, DisplayName: "alice"}}},
+	}}}}
+	var out bytes.Buffer
+	opts := Options{In: strings.NewReader(""), Out: &out}
+	menuRenderUsers(opts, config{lang: "en"}, data, 0)
+	text := out.String()
+	for _, want := range []string{
+		"A  " + i18n.T("en", "menu.action.addUser"),
+		"S  " + i18n.T("en", "menu.users.action.share"),
+		"U  " + i18n.T("en", "menu.users.action.uuid"),
+		"R  " + i18n.T("en", "menu.action.removeUser"),
+		"alice",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("users page missing %q: %q", want, text)
+		}
+	}
+}
+
+func TestLegacyHomeRendersMigrationActions(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.Legacy = menuDataValue[menuLegacyInfo]{State: menuDataKnown, Value: menuLegacyInfo{Version: "3.3.6"}}
+	var out bytes.Buffer
+	renderHomeData(Options{In: strings.NewReader(""), Out: &out}, config{lang: "zh"}, data)
+	text := out.String()
+	for _, want := range []string{
+		i18n.T("zh", "menu.home.title.legacy"),
+		i18n.T("zh", "menu.home.legacyDetected"),
+		"M  " + i18n.T("zh", "menu.home.legacyPlan"),
+		"B  " + i18n.T("zh", "menu.home.legacyBackup"),
+		"D  " + i18n.T("zh", "menu.home.legacyCheck"),
+		"Bash 3.3.6",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("legacy home missing %q: %q", want, text)
+		}
+	}
+}
+
+func TestReadLegacyInfoDetectsBashInstall(t *testing.T) {
+	root := t.TempDir()
+	if _, ok := readLegacyInfo(root); ok {
+		t.Fatal("fresh root was classified as a legacy install")
+	}
+	for rel, body := range map[string]string{
+		"etc/idleleo/conf/install_config.json": `{"shell_version":"3.3.6","xray_version":"25.0","port":443,"role":"node","tls":"Reality"}`,
+		"usr/bin/idleleo":                      "#!/bin/sh\n",
+		"etc/idleleo/install.sh":               "#!/bin/sh\n",
+	} {
+		path := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(body), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	info, ok := readLegacyInfo(root)
+	if !ok || info.Version != "3.3.6" {
+		t.Fatalf("legacy info = %+v ok=%t", info, ok)
+	}
+}
+
+func TestInboundSelectionUsesSnapshotIndex(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.Inbounds = menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{
+		{Index: 4, Protocol: "vless"},
+		{Index: 9, Protocol: "vless"},
+	}}
+	in := strings.NewReader("2\n")
+	var out bytes.Buffer
+	idx, ok := menuSelectInbound(context.Background(), bufio.NewScanner(in), Options{In: in, Out: &out}, config{lang: "en"}, data)
+	if !ok || idx != 9 {
+		t.Fatalf("selected index = %d ok=%t; output=%q", idx, ok, out.String())
+	}
+}

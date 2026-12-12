@@ -1,0 +1,71 @@
+[2J[H[1;36m  Idleleo / Relay node 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Nginx: active[0m
+[2m  Xray: Not applicable[0m
+[2m  Listen: 0.0.0.0:18443[0m
+[2m  Relay target: 127.0.0.1:19443[0m
+[33m  Forwarding: unverified (needs a real client check)[0m
+
+  [36mD[0m  Run diagnostics
+
+  [36m1[0m  Nodes and sharing
+[2m  2  Users (Not applicable)[0m
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Menu › Network and security[0m
+
+  [36mG[0m  Guard and blocking
+[2m   Policy, decoy and blocked destinations[0m
+  [36mF[0m  Firewall and Fail2ban
+[2m   Allowed ports, protection and bans[0m
+  [36mT[0m  TCP and BBR
+[2m   Inspect, apply or roll back network tuning[0m
+  [36mB[0m  Load balancing and relay
+[2m   Upstreams, relay targets and backends[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m18
+[2J[H[1;36m  Edit relay target / Backend host:port[0m
+
+[2m  Current backend: 127.0.0.1:19443[0m
+[0m  Enter the upstream host:port that Nginx should forward to. Leave empty to keep the current[0m
+[0m  value.[0m
+
+[2m  0  Cancel   ·   ?  Help   ·   L  Change language[0m
+
+[1m  Backend host:port (empty = current)[0m
+127.0.0.1:19444
+[2J[H[1;36m  Edit relay target / Public listen port[0m
+
+[2m  Current listen port: 18443[0m
+[0m  This changes the Nginx relay listener, not the Xray inbound port. Leave empty to keep the[0m
+[0m  current value.[0m
+
+[2m  0  Cancel   ·   ?  Help   ·   L  Change language[0m
+
+[1m  Listen port (empty = current)[0m
+18444
+[2J[H[1;36m  Edit relay target[0m
+
+[0m  Backend: 127.0.0.1:19443 → 127.0.0.1:19444 · listen: 18443 → 18444[0m
+[33m  The managed Nginx configuration is validated and reloaded. Existing client connections may be[0m
+[33m  interrupted; the transaction restores the previous configuration if verification fails.[0m
+[33m  Default is cancel. Choose 1 to continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m1
+
+Relay updated: :18444 -> 127.0.0.1:19444nginx verified=true
+backup: /etc/idleleo/backup/edit-20261212T081424
+
+
+0  Back
+[1m  Choose an action › [0m

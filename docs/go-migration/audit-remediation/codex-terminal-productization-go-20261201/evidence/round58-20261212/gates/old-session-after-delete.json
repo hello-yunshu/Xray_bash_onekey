@@ -1,0 +1,9 @@
+{
+  "deleteAtEpoch": 1797043204.7977045,
+  "longRequestEnded": false,
+  "endObservedAtEpoch": 1797043234.8685658,
+  "secondsFromDeleteToEnd": 30.070861339569092,
+  "curlExitCode": -9,
+  "curlStdout": "",
+  "curlStderr": ""
+}

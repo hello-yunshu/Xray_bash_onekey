@@ -1,0 +1,5 @@
+{"phase": "B-C-D", "pass": 27, "fail": 0,
+ "candidateSha256": "3c6e02260510264d06cc3de69bd0e869114c337adbaf73d33d192753b001a8f7",
+ "runtimeConfigSha256": "68f4cec9a4dd6e670a0427db3d0c5f3a72e97e17f8606b7f5e4b86b3e4e35731",
+ "finalPort": "8443", "finalCamouflage": "staticview.microsoft.com",
+ "newUser": "e2e-bob", "newUserTraffic": "yes"}

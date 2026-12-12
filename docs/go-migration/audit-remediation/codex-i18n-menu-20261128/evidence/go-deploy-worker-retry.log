@@ -1,0 +1,4 @@
+=== RUN   TestNginxWorkerGenerationRequiresANewDirectChild
+--- PASS: TestNginxWorkerGenerationRequiresANewDirectChild (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	0.002s

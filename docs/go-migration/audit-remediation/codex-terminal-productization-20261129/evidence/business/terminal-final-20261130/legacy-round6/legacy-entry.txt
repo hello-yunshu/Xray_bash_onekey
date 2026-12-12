@@ -1,0 +1,2 @@
+lrwxrwxrwx 1 root root 23 Nov 30 12:21 /usr/bin/idleleo -> /etc/idleleo/install.sh
+/final-e2e/run_legacy6_inside.sh: line 72: file: command not found

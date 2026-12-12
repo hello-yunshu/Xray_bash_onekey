@@ -1,0 +1,17 @@
+Final Round19 CI commit: e6f4e753efabe6a36a101424da3754f6cdaa183c
+Branch: work/go-hardening-parity-20261119
+Result: 8/8 success (7 PR workflows plus push Privacy Guard)
+
+PR workflows:
+- Go CLI catalog: 47818237797 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237797
+- Privacy Guard: 47818237784 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237784
+- Test Install: 47818237700 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237700
+- Go production parity release qualification: 47818237684 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237684
+- Go preview qualification (NOT FOR RELEASE): 47818237671 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237671
+- Go parity stage gate: 47818237633 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237633
+- Go real-root change acceptance (container): 47818237598 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818237598
+
+Push workflow:
+- Privacy Guard: 47818208517 https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/47818208517
+
+All listed runs were queried by exact head SHA and returned conclusion=success. Earlier Test Install failures on 376f3a3d and d9a869f5 remain recorded separately; this record does not overwrite them.

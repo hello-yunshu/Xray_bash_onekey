@@ -1,0 +1,11 @@
+== relay5 backend ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+xray=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+systemd=running
+PASS backend reality install
+PASS backend metadata role=node
+PASS backend xray active
+PASS backend listens on 8443
+PASS backend xray -test
+PASS backend share report
+== backend summary pass=6 fail=0 ==

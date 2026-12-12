@@ -1,0 +1,6 @@
+Help / Legacy migration
+
+  View migration state
+
+  0  Back
+  Choose an action ›

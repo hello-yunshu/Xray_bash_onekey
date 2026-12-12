@@ -1,0 +1,3 @@
+cced1ee3eae47e0ac3b74c56a3e6c33e0806384d86d5cf329db89cb19129f150  /opt/candidate/idleleo
+31954d9bd2c0f0f36ff2fd7a32995a1ed25d95238444370e70e84ba3d2815ff2  /etc/idleleo/release/channel.json
+ea7d30314db57a74a8dc227b8ff91cf9b18f79de5d9e2184a4b74daaaa1ddfae  /etc/idleleo/conf/xray/config.json

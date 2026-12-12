@@ -1,0 +1,2 @@
+操作失败：nginx -t rejected the configuration (exit 1): nginx: [emerg] open() "/etc/idleleo/conf/nginx/03-isolate.conf" failed (2: No such file or directory) in /usr/local/nginx/conf/nginx.conf.repair:18
+nginx: configuration file /usr/local/nginx/conf/nginx.conf.repair test failed; managed Nginx is installed at /etc/idleleo/conf/nginx and can be removed with 'idleleo xray uninstall'

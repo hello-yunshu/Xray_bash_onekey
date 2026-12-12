@@ -13,11 +13,15 @@ package acme
 
 import (
 	"context"
+	"crypto"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
+	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
+	"encoding/hex"
 	"encoding/pem"
 	"errors"
 	"fmt"
@@ -48,6 +52,9 @@ type Config struct {
 	RenewBefore    time.Duration
 	Force          bool
 	ReloadCommand  string
+	// ReloadFunc lets an in-process caller validate and reload the newly
+	// installed pair while retaining ACME's atomic rollback snapshot.
+	ReloadFunc func(context.Context) error
 	// CertGroup switches the installed pair to the layered nginx model:
 	// directory 0750, certificate and key 0640, owned by root:<group>.
 	// Empty keeps the standalone 0644/0600 pair owned by the caller.
@@ -169,13 +176,13 @@ func Issue(ctx context.Context, cfg Config) (Result, error) {
 	// Ownership is recorded only after the new pair is live and accepted by the
 	// service. Doing it earlier would clear the user-managed marker even when a
 	// failed reload rolled the operator's certificate back into place.
-	if err := markManaged(cfg.CertFile, cfg.CertGroup); err != nil {
+	if err := markManaged(cfg.CertFile, cfg.KeyFile, cfg.CertGroup); err != nil {
 		return res, err
 	}
 	if err := clearUserManaged(cfg.CertFile); err != nil {
 		return res, err
 	}
-	res.Reloaded = cfg.ReloadCommand != ""
+	res.Reloaded = cfg.ReloadCommand != "" || cfg.ReloadFunc != nil
 	return res, nil
 }
 
@@ -183,14 +190,27 @@ func Issue(ctx context.Context, cfg Config) (Result, error) {
 // reload fails the newly installed pair is rolled back to the previous one, so
 // the service never keeps a certificate it refused to load.
 func reloadOrRestore(ctx context.Context, cfg Config, old pairSnapshot) error {
-	if cfg.ReloadCommand == "" {
+	if cfg.ReloadCommand == "" && cfg.ReloadFunc == nil {
 		return nil
 	}
-	if err := runReload(ctx, cfg.ReloadCommand); err != nil {
-		if restoreErr := old.restore(cfg.CertFile, cfg.KeyFile); restoreErr != nil {
-			return fmt.Errorf("certificate installed but reload failed, and restoring the previous pair also failed: %w (restore: %v)", err, restoreErr)
+	reload := func() error {
+		if cfg.ReloadFunc != nil {
+			return cfg.ReloadFunc(ctx)
 		}
-		return fmt.Errorf("certificate installed but reload failed; previous pair restored: %w", err)
+		return runReload(ctx, cfg.ReloadCommand)
+	}
+	reloadErr := reload()
+	if reloadErr != nil {
+		if restoreErr := old.restore(cfg.CertFile, cfg.KeyFile); restoreErr != nil {
+			return fmt.Errorf("certificate installed but reload failed, and restoring the previous pair also failed: %w (restore: %v)", reloadErr, restoreErr)
+		}
+		if old.certExisted && old.keyExisted {
+			if rollbackReloadErr := reload(); rollbackReloadErr != nil {
+				return fmt.Errorf("certificate installed but reload failed; previous pair restored, but reloading it also failed: %w (rollback reload: %v)", reloadErr, rollbackReloadErr)
+			}
+			return fmt.Errorf("certificate installed but reload failed; previous pair restored and reloaded: %w", reloadErr)
+		}
+		return fmt.Errorf("certificate installed but reload failed; previous pair restored: %w", reloadErr)
 	}
 	return nil
 }
@@ -241,6 +261,7 @@ func Preflight(ctx context.Context, cfg Config) error {
 	probe.CertFile = ""
 	probe.KeyFile = ""
 	probe.ReloadCommand = ""
+	probe.ReloadFunc = nil
 	client, _, err := newLegoClient(ctx, probe)
 	if err != nil {
 		return err
@@ -251,16 +272,20 @@ func Preflight(ctx context.Context, cfg Config) error {
 
 // Inspection is the read-only view printed by `cert renew --dry-run`.
 type Inspection struct {
-	Domain      string `json:"domain,omitempty"`
-	Certificate string `json:"certificateFile"`
-	Key         string `json:"keyFile"`
-	NotAfter    string `json:"notAfter,omitempty"`
-	RenewAt     string `json:"renewAt,omitempty"`
-	RenewBefore string `json:"renewBefore"`
-	Due         bool   `json:"due"`
-	Missing     bool   `json:"missing,omitempty"`
-	UserManaged bool   `json:"userManaged,omitempty"`
-	Reason      string `json:"reason,omitempty"`
+	Domain        string `json:"domain,omitempty"`
+	Certificate   string `json:"certificateFile"`
+	Key           string `json:"keyFile"`
+	NotBefore     string `json:"notBefore,omitempty"`
+	NotAfter      string `json:"notAfter,omitempty"`
+	RenewAt       string `json:"renewAt,omitempty"`
+	RenewBefore   string `json:"renewBefore"`
+	ElapsedDays   int    `json:"elapsedDays"`
+	RemainingDays int    `json:"remainingDays"`
+	Due           bool   `json:"due"`
+	Expired       bool   `json:"expired"`
+	Missing       bool   `json:"missing,omitempty"`
+	UserManaged   bool   `json:"userManaged,omitempty"`
+	Reason        string `json:"reason,omitempty"`
 }
 
 // Inspect reports certificate lifetime and the next renewal point without
@@ -271,7 +296,7 @@ func Inspect(certFile string, renewBefore time.Duration) (Inspection, error) {
 		RenewBefore: renewBefore.String(),
 		UserManaged: IsUserManaged(certFile),
 	}
-	notAfter, err := certNotAfter(certFile)
+	notBefore, notAfter, err := certValidity(certFile)
 	if err != nil {
 		if os.IsNotExist(err) {
 			ins.Due = true
@@ -281,10 +306,15 @@ func Inspect(certFile string, renewBefore time.Duration) (Inspection, error) {
 		}
 		return ins, err
 	}
+	now := time.Now()
+	ins.NotBefore = notBefore.UTC().Format(time.RFC3339)
 	ins.NotAfter = notAfter.UTC().Format(time.RFC3339)
 	renewAt := notAfter.Add(-renewBefore)
 	ins.RenewAt = renewAt.UTC().Format(time.RFC3339)
-	ins.Due = !time.Now().Before(renewAt)
+	ins.ElapsedDays = int(now.Sub(notBefore).Hours() / 24)
+	ins.RemainingDays = int(notAfter.Sub(now).Hours() / 24)
+	ins.Expired = !now.Before(notAfter)
+	ins.Due = !now.Before(renewAt)
 	switch {
 	case ins.UserManaged:
 		ins.Reason = "certificate is user-managed; renewal is external"
@@ -338,24 +368,16 @@ func validateDomain(domain string) error {
 	return nil
 }
 
-func loadOrCreateAccountKey(path string) (*ecdsa.PrivateKey, error) {
+func loadOrCreateAccountKey(path string) (crypto.Signer, error) {
 	if path == "" {
 		return nil, fmt.Errorf("account key file is required")
 	}
 	if raw, err := os.ReadFile(path); err == nil {
-		block, _ := pem.Decode(raw)
-		if block == nil {
-			return nil, fmt.Errorf("account key %s is not PEM", path)
-		}
-		key, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+		key, err := parseAccountKey(raw)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("parse account key %s: %w", path, err)
 		}
-		ec, ok := key.(*ecdsa.PrivateKey)
-		if !ok {
-			return nil, fmt.Errorf("account key %s is not ECDSA", path)
-		}
-		return ec, nil
+		return key, nil
 	}
 	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	if err != nil {
@@ -371,6 +393,42 @@ func loadOrCreateAccountKey(path string) (*ecdsa.PrivateKey, error) {
 	return key, nil
 }
 
+// parseAccountKey accepts the unencrypted PEM encodings emitted by acme.sh
+// (SEC1 EC and PKCS#1 RSA) as well as PKCS#8. It intentionally rejects
+// encrypted PEM and non-signing key types instead of silently creating a new
+// account key, which would break account continuity during a handoff.
+func parseAccountKey(raw []byte) (crypto.Signer, error) {
+	block, rest := pem.Decode(raw)
+	if block == nil || strings.TrimSpace(string(rest)) != "" {
+		return nil, fmt.Errorf("key is not a single PEM block")
+	}
+	var key any
+	var err error
+	switch block.Type {
+	case "EC PRIVATE KEY":
+		key, err = x509.ParseECPrivateKey(block.Bytes)
+	case "RSA PRIVATE KEY":
+		key, err = x509.ParsePKCS1PrivateKey(block.Bytes)
+	case "PRIVATE KEY":
+		key, err = x509.ParsePKCS8PrivateKey(block.Bytes)
+	default:
+		return nil, fmt.Errorf("unsupported PEM type %q", block.Type)
+	}
+	if err != nil {
+		return nil, err
+	}
+	signer, ok := key.(crypto.Signer)
+	if !ok {
+		return nil, fmt.Errorf("key type %T cannot sign ACME requests", key)
+	}
+	switch signer.(type) {
+	case *ecdsa.PrivateKey, *rsa.PrivateKey:
+		return signer, nil
+	default:
+		return nil, fmt.Errorf("unsupported ACME account key type %T", signer)
+	}
+}
+
 func firstCertificate(chain []byte) (*x509.Certificate, error) {
 	block, _ := pem.Decode(chain)
 	if block == nil || block.Type != "CERTIFICATE" {
@@ -380,15 +438,20 @@ func firstCertificate(chain []byte) (*x509.Certificate, error) {
 }
 
 func certNotAfter(path string) (time.Time, error) {
+	_, notAfter, err := certValidity(path)
+	return notAfter, err
+}
+
+func certValidity(path string) (time.Time, time.Time, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return time.Time{}, err
+		return time.Time{}, time.Time{}, err
 	}
 	cert, err := firstCertificate(raw)
 	if err != nil {
-		return time.Time{}, err
+		return time.Time{}, time.Time{}, err
 	}
-	return cert.NotAfter, nil
+	return cert.NotBefore, cert.NotAfter, nil
 }
 
 // validToken accepts only the RFC 8555 base64url token alphabet. A token is
@@ -659,11 +722,13 @@ func ManagedMarker(certFile string) string {
 	return filepath.Join(filepath.Dir(certFile), managedMarker)
 }
 
-// markManaged records that this manager issued the installed pair. The marker
-// lives in the certificate directory, which the layered model makes group
-// readable, so it must be chowned like the pair itself or the next
-// `verify_nginx_layered_permissions` pass would reject it.
-func markManaged(certFile, group string) error {
+// markManaged records that this manager issued the installed pair. The record
+// carries the content hashes of the certificate and key so a later cleanup can
+// prove ownership by file identity instead of trusting a name, a domain or the
+// directory marker alone. It lives in the certificate directory, which the
+// layered model makes group readable, so it must be chowned like the pair itself
+// or the next `verify_nginx_layered_permissions` pass would reject it.
+func markManaged(certFile, keyFile, group string) error {
 	dir := filepath.Dir(certFile)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
@@ -681,7 +746,24 @@ func markManaged(certFile, group string) error {
 		}
 		mode = 0o640
 	}
-	body := []byte("managed-by=idleleo\n")
+	// Ownership is bound to the relative path, the file type and the content
+	// digest. A bare digest would also claim an unregistered byte-identical copy
+	// somewhere in the same directory, which this manager never created.
+	body := []byte("managed-by=idleleo\nformat=2\n")
+	for _, file := range []string{certFile, keyFile} {
+		if file == "" {
+			continue
+		}
+		rel, err := filepath.Rel(dir, file)
+		if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+			return fmt.Errorf("ownership record for %s must stay inside %s", file, dir)
+		}
+		sum, err := fileSHA256(file)
+		if err != nil {
+			return fmt.Errorf("hash %s for the ownership record: %w", file, err)
+		}
+		body = append(body, []byte("file="+filepath.ToSlash(rel)+"\ttype=regular\tsha256="+sum+"\n")...)
+	}
 	if err := os.WriteFile(ManagedMarker(certFile), body, mode); err != nil {
 		return err
 	}
@@ -698,6 +780,15 @@ func clearUserManaged(certFile string) error {
 		return err
 	}
 	return nil
+}
+
+func fileSHA256(path string) (string, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(raw)
+	return hex.EncodeToString(sum[:]), nil
 }
 
 // migrateLegacyAccount moves account state out of <cert dir>/acme, where the

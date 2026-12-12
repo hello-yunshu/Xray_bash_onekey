@@ -1,0 +1,147 @@
+[H[2J[3J[1;32m╭─ [0mXray 管理脚本 [31m[3.3.6][0m  [1;32m─────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m 当前模式: Nginx+ws+TLS  ·  当前语言: zh_CN              [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m├─ [0m版本检测 [1;32m───────────────────────────────────────────────┤[0m
+[1;32m│[0m 脚本:   ·  Xray:   ·  Nginx:                            [1;32m │[0m
+[1;32m├─ [0m运行状态 [1;32m───────────────────────────────────────────────┤[0m
+[1;32m│[0m Xray: [32m运行中..[0m  ·  Nginx: [32m运行中..[0m  ·  连通性: [33m无法连通[0m [1;32m │[0m
+[1;32m├─ [0mRill Xray AI 运维助手 [1;32m──────────────────────────────────┤[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m 检测：Rill 组件版本较旧，请更新                         [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m AI 判断: 未安装  ·  服务: 未运行  ·  路由辅助: 关闭     [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+
+[1;32m╭─ [0mXray 管理菜单 [1;32m──────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 安装向导                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 配置变更                                            [1;32m │[0m
+[1;32m│[0m [32m 3.[0m 查看信息                                            [1;32m │[0m
+4
+[1;32m│[0m [32m 4.[0m Xray / TLS                                          [1;32m │[0m
+[1;32m│[0m [32m 5.[0m 更新向导                                            [1;32m │[0m
+[1;32m│[0m [32m 6.[0m 其他选项                                            [1;32m │[0m
+[1;32m│[0m [32m 7.[0m 备份恢复                                            [1;32m │[0m
+[1;32m│[0m [32m 8.[0m 修改语言 / Language                                 [1;32m │[0m
+[1;32m│[0m [32m 9.[0m Rill Xray AI 运维助手                               [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 退出                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: [H[2J[3J[1;32m╭─ [0mXray / TLS [1;32m─────────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 服务相关                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 证书相关                                            [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 返回                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: 2
+[H[2J[3J[1;32m╭─ [0m证书相关 [1;32m───────────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 证书状态                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 证书有效期                                          [1;32m │[0m
+[1;32m│[0m [32m 3.[0m 证书自动更新                                        [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 返回                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: 1
+
+[32m证书生成日期: 2026-09-07 02:11:24[0m
+[32m证书生成天数: 91[0m
+[32m证书剩余天数: [33m已过期[0m[0m
+
+
+[33m[警告][0m [43;30m 是否立即更新证书 [Y/[31mN[0m[43;30m]? [0m
+y
+[Mon Dec  7 02:11:27 UTC 2026] [1;32m===Starting cron===[0m
+[Mon Dec  7 02:11:27 UTC 2026] Renew: node.local
+[Mon Dec  7 02:11:27 UTC 2026] [1;32mRenewing: 'node.local'[0m
+[Mon Dec  7 02:11:27 UTC 2026] Renewing using Le_API=https://pebble:14000/dir
+[Mon Dec  7 02:11:27 UTC 2026] Using CA: https://pebble:14000/dir
+[Mon Dec  7 02:11:27 UTC 2026] Single domain='node.local'
+0
+0
+0
+[Mon Dec  7 02:11:28 UTC 2026] Getting webroot for domain='node.local'
+[Mon Dec  7 02:11:28 UTC 2026] Verifying: node.local
+[Mon Dec  7 02:11:28 UTC 2026] Processing. The CA is processing your order, please wait. (1/30)
+      [1;32m2[0m      [1;32m1[0m      [1;32m0[0m[Mon Dec  7 02:11:32 UTC 2026] [1;32mSuccess[0m
+[Mon Dec  7 02:11:32 UTC 2026] Verification finished, beginning signing.
+[Mon Dec  7 02:11:32 UTC 2026] Let's finalize the order.
+[Mon Dec  7 02:11:32 UTC 2026] Le_OrderFinalize='https://pebble:14000/finalize-order/-oqGtHBXOOdft9rUaKRx9zpXDv0GWzlOCOzSJMQYfPI'
+[Mon Dec  7 02:11:32 UTC 2026] Order status is 'processing', let's sleep and retry.
+[Mon Dec  7 02:11:32 UTC 2026] Sleeping for 5 seconds then retrying
+      [1;32m5[0m      [1;32m4[0m      [1;32m3[0m      [1;32m2[0m      [1;32m1[0m      [1;32m0[0m[Mon Dec  7 02:11:38 UTC 2026] Polling order status: https://pebble:14000/my-order/-oqGtHBXOOdft9rUaKRx9zpXDv0GWzlOCOzSJMQYfPI
+[Mon Dec  7 02:11:38 UTC 2026] Downloading cert.
+[Mon Dec  7 02:11:38 UTC 2026] Le_LinkCert='https://pebble:14000/certZ/18124535f6f9a603'
+[Mon Dec  7 02:11:39 UTC 2026] [1;32mCert success.[0m
+-----BEGIN CERTIFICATE-----
+MIIBjTCCATSgAwIBAgIIGBJFNfb5pgMwCgYIKoZIzj0EAwIwKDEmMCQGA1UEAxMd
+UGViYmxlIEludGVybWVkaWF0ZSBDQSAzYmI0ZGUwHhcNMjYxMjA3MDIxMTMyWhcN
+MjcwMzA3MDIxMTMxWjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUG3RXKEA
+IhiRFp5PToMjFacIF+NDNoQZlAf8E9369CAy+dqENgIsBnwlcKt1YUzZePt7/nW7
+ly+BZkhRuDDuJKNwMG4wDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUF
+BwMBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUXXIi1OqM9Z+Y6fHBuNq2VuqP
+DU8wGAYDVR0RAQH/BA4wDIIKbm9kZS5sb2NhbDAKBggqhkjOPQQDAgNHADBEAiB7
+yYgGKLZS7eqrcCOE0MeGv2hSgcT+Wp0AGs/HiJIhogIgfDw7rvwTAxyu5bl375pe
+EA9s1N1Qt8Z2EENrkdJBsu8=
+-----END CERTIFICATE-----
+[Mon Dec  7 02:11:39 UTC 2026] Your cert is in: [1;32m/home/<user>/node.local_ecc/node.local.cer[0m
+[Mon Dec  7 02:11:39 UTC 2026] Your cert key is in: [1;32m/home/<user>/node.local_ecc/node.local.key[0m
+[Mon Dec  7 02:11:39 UTC 2026] The intermediate CA cert is in: [1;32m/home/<user>/node.local_ecc/ca.cer[0m
+[Mon Dec  7 02:11:39 UTC 2026] And the full-chain cert is in: [1;32m/home/<user>/node.local_ecc/fullchain.cer[0m
+[Mon Dec  7 02:11:39 UTC 2026] Installing key to: /etc/idleleo/cert/xray.key
+[Mon Dec  7 02:11:39 UTC 2026] Installing full chain to: /etc/idleleo/cert/xray.crt
+[Mon Dec  7 02:11:39 UTC 2026] [1;32m===End cron===[0m
+[Mon Dec  7 02:11:39 UTC 2026] Installing key to: /etc/idleleo/cert/xray.key
+[Mon Dec  7 02:11:39 UTC 2026] Installing full chain to: /etc/idleleo/cert/xray.crt
+[Mon Dec  7 02:11:39 UTC 2026] Running reload cmd: chown -f root:idleleo-nginx /etc/idleleo/cert/xray.crt /etc/idleleo/cert/xray.key && chmod -f 640 /etc/idleleo/cert/xray.crt /etc/idleleo/cert/xray.key
+[Mon Dec  7 02:11:39 UTC 2026] [1;32mReload successful[0m
+[1;31m[错误][0m [41;30m 证书更新 失败! [0m
+[32m[OK][0m [42;30m 已恢复 Xray 原有运行状态 [0m
+
+回到菜单 [Enter] [H[2J[3J[1;32m╭─ [0m证书相关 [1;32m───────────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 证书状态                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 证书有效期                                          [1;32m │[0m
+[1;32m│[0m [32m 3.[0m 证书自动更新                                        [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 返回                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: [H[2J[3J[1;32m╭─ [0mXray / TLS [1;32m─────────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 服务相关                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 证书相关                                            [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 返回                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: [H[2J[3J[1;32m╭─ [0mXray 管理脚本 [31m[3.3.6][0m  [1;32m─────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m 当前模式: Nginx+ws+TLS  ·  当前语言: zh_CN              [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m├─ [0m版本检测 [1;32m───────────────────────────────────────────────┤[0m
+[1;32m│[0m 脚本:   ·  Xray:   ·  Nginx:                            [1;32m │[0m
+[1;32m├─ [0m运行状态 [1;32m───────────────────────────────────────────────┤[0m
+[1;32m│[0m Xray: [32m运行中..[0m  ·  Nginx: [32m运行中..[0m  ·  连通性: [33m无法连通[0m [1;32m │[0m
+[1;32m├─ [0mRill Xray AI 运维助手 [1;32m──────────────────────────────────┤[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m 检测：Rill 组件版本较旧，请更新                         [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m AI 判断: 未安装  ·  服务: 未运行  ·  路由辅助: 关闭     [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+
+[1;32m╭─ [0mXray 管理菜单 [1;32m──────────────────────────────────────────╮[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 1.[0m 安装向导                                            [1;32m │[0m
+[1;32m│[0m [32m 2.[0m 配置变更                                            [1;32m │[0m
+[1;32m│[0m [32m 3.[0m 查看信息                                            [1;32m │[0m
+[1;32m│[0m [32m 4.[0m Xray / TLS                                          [1;32m │[0m
+[1;32m│[0m [32m 5.[0m 更新向导                                            [1;32m │[0m
+[1;32m│[0m [32m 6.[0m 其他选项                                            [1;32m │[0m
+[1;32m│[0m [32m 7.[0m 备份恢复                                            [1;32m │[0m
+[1;32m│[0m [32m 8.[0m 修改语言 / Language                                 [1;32m │[0m
+[1;32m│[0m [32m 9.[0m Rill Xray AI 运维助手                               [1;32m │[0m
+[1;32m│[0m                                                         [1;32m │[0m
+[1;32m│[0m [32m 0.[0m 退出                                                [1;32m │[0m
+[1;32m╰──────────────────────────────────────────────────────────╯[0m
+请输入选项: 

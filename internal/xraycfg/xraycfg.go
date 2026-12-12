@@ -113,9 +113,14 @@ type Spec struct {
 	WSPort    int
 	GRPCPort  int
 	XHTTPPort int
-	// SkipPortProbe disables the pre-flight bind check. In-place edits set it
-	// because the running service legitimately owns the ports it preserves.
+	// SkipPortProbe disables the pre-flight bind check for config adoption.
 	SkipPortProbe bool
+	// PreservedPorts lists listener ports owned by the live config being
+	// edited. The service restart releases them before the new config starts,
+	// so the picker skips their bind probe; duplicate assignments are still
+	// rejected through used. A genuinely new primary/public port is checked
+	// separately by EditRuntime and is not in this set.
+	PreservedPorts map[int]bool
 	// RoutingBlock is the traffic-block state that must survive regeneration.
 	// Nil means this install never applied blocking, so the edit keeps the old
 	// behaviour of refusing any routing change.
@@ -262,7 +267,7 @@ func Generate(spec Spec) (Generated, error) {
 	// and rejects them as the operator-facing port for every Reality mode.
 	if spec.Mode == ModeReality || spec.Mode == ModeRealityNginx || spec.Mode == ModeRealityBalance {
 		if isRealityReservedPort(spec.Port) {
-			return Generated{}, fmt.Errorf("port %d is reserved for Reality internals (9403, 9404, 9443, 9444)", spec.Port)
+			return Generated{}, &RealityReservedPortError{Port: spec.Port}
 		}
 	}
 	if spec.PublicPort == 0 {
@@ -286,7 +291,7 @@ func Generate(spec Spec) (Generated, error) {
 	if (spec.Mode == ModeRealityNginx ||
 		(spec.Mode == ModeRealityBalance && spec.BalanceRole == BalanceRolePrimary)) &&
 		isRealityReservedPort(spec.PublicPort) {
-		return Generated{}, fmt.Errorf("public port %d is reserved for Reality internals (9403, 9404, 9443, 9444)", spec.PublicPort)
+		return Generated{}, &RealityReservedPortError{Port: spec.PublicPort, Public: true}
 	}
 	if spec.Listen == "" {
 		if spec.Mode == ModeReality || spec.Mode == ModeRealityBalance {
@@ -316,6 +321,14 @@ func Generate(spec Spec) (Generated, error) {
 	}
 	if !strings.HasPrefix(spec.Path, "/") {
 		spec.Path = "/" + spec.Path
+	}
+	if spec.Transport == TransportXHTTP {
+		// Install, generate, edit and share-link import all converge here. Keep
+		// the Xray and managed Nginx paths aligned after Nginx URI normalization.
+		if err := ValidateXHTTPPath(spec.Path); err != nil {
+			return Generated{}, err
+		}
+		spec.Path = normalizeXHTTPPath(spec.Path)
 	}
 	if spec.ServiceName == "" {
 		spec.ServiceName = defaultGRPCService
@@ -451,6 +464,7 @@ func Generate(spec Spec) (Generated, error) {
 	picker := newPortPicker(probeListen, spec.Mode == ModeReality || spec.Mode == ModeRealityNginx,
 		inboundPort, spec.PublicPort)
 	picker.skipBind = spec.SkipPortProbe
+	picker.preserved = spec.PreservedPorts
 	defs, err := buildInboundDefs(spec, g.Transport, inboundPort, picker)
 	if err != nil {
 		return Generated{}, err
@@ -542,12 +556,13 @@ func PortAvailable(listen string, port int) bool {
 // validated and probed; automatic values scan the Bash pool and skip ports that
 // are reserved, already assigned or in use.
 type portPicker struct {
-	used     map[int]bool
-	listen   string
-	reserved bool
-	// skipBind is set for in-place edits: the running service already owns the
-	// ports being preserved, so probing them would always report a false
-	// conflict. Range, duplicate and reserved-port checks still apply.
+	used      map[int]bool
+	preserved map[int]bool
+	listen    string
+	reserved  bool
+	// skipBind is set for config adoption, where existing listeners are not
+	// necessarily managed by this process. Range, duplicate and reserved-port
+	// checks still apply.
 	skipBind bool
 	warnings []string
 }
@@ -589,7 +604,7 @@ func (p *portPicker) pick(transport string, explicit int) (int, error) {
 		if p.used[explicit] {
 			return 0, fmt.Errorf("%s port %d is already used by another inbound", transport, explicit)
 		}
-		if !p.skipBind && !canBindTCP(probeAddr(p.listen), explicit) {
+		if !p.skipBind && !p.preserved[explicit] && !canBindTCP(probeAddr(p.listen), explicit) {
 			return 0, fmt.Errorf("%s port %d is already in use on %s", transport, explicit, p.listen)
 		}
 		p.used[explicit] = true
@@ -1095,6 +1110,21 @@ func buildTLSServerFragments(defs []inboundDef) map[string]string {
 		frags[name] = fmt.Sprintf("server 127.0.0.1:%d weight=50 max_fails=2 fail_timeout=10;\n", def.port)
 	}
 	return frags
+}
+
+// RealityReservedPortError identifies an operator-facing port rejected by the
+// Reality port policy while preserving the CLI diagnostic text.
+type RealityReservedPortError struct {
+	Port   int
+	Public bool
+}
+
+func (e *RealityReservedPortError) Error() string {
+	port := "port"
+	if e.Public {
+		port = "public port"
+	}
+	return fmt.Sprintf("%s %d is reserved for Reality internals (9403, 9404, 9443, 9444)", port, e.Port)
 }
 
 func isRealityReservedPort(p int) bool {

@@ -1,0 +1,23 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé               [0m
+[48;5;238;32m  Xray: actif                  [0m
+[48;5;238;37m  Nginx: Sans objet            [0m
+[48;5;238;97m  Rôle: Nœud                   [0m
+[48;5;238;97m  Transport: raw               [0m
+[48;5;238;97m  Port d’entrée public : 8443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 1    [0m
+
+[2m────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;238;37m  L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0

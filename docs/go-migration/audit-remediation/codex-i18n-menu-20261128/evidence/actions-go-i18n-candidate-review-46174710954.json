@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "runId": 46174710954,
+  "headCommit": "431b28d1fbcb1fcdd177570d721b873dfdb00d72",
+  "artifactId": 15275373418,
+  "artifactName": "go-i18n-review-candidate",
+  "catalogSha256": "bd164d892eb416377a79cc8789501b7c43363b9b29e7571b9ee39e40bbf05d15",
+  "messages": 173,
+  "allLocalesComplete": true,
+  "reviewStatusCounts": {
+    "unreviewed": 173
+  },
+  "candidateOnly": true,
+  "nativeReviewComplete": false,
+  "modelAssistedSample": [
+    {
+      "key": "menu.certStatus.resultSkipped",
+      "source": "skipped",
+      "candidate": {
+        "zh": "跳过",
+        "en": "skipped",
+        "fr": "sauté",
+        "fa": "پر کرده شد",
+        "ru": "пропущено",
+        "ko": "건너뛴"
+      },
+      "finding": "The Persian candidate \"پر کرده شد\" reads as \"was filled\" rather than \"skipped\". Keep the entire generated catalog candidate-only pending language review."
+    }
+  ],
+  "promotion": "none",
+  "notes": "Candidate validated with translate_go.py --check. The run predates the local Go fmt validator and key-manifest changes; it proves the previous workflow path and external artifact access, not the new validator workflow."
+}

@@ -1,0 +1,13 @@
+:
+› menu-final@idleleo
+Confirm action · Add a user…
+Target: menu-final@idleleo
+Inbound: VLESS-Reality-in · vless · raw · reality · 8443
+A real-root user change writes system config and restarts a service. Confirm its target and impact before continuing.
+[48;5;238;97m  The Go transaction will add the user and validate the candidate config.  [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  Continue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action ›

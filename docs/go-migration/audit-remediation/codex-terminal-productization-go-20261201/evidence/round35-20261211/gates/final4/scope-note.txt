@@ -1,0 +1,1 @@
+final4 targeted: cli/doctor/clientprobe/host go test PASS; catalog 1042 PASS; full-suite final3 rerun PASS; CI required for exact final4 full-suite confirmation.

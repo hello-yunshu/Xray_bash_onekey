@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "round": 47,
+  "reviewer": "independent general-purpose read-only agent",
+  "reviews": [
+    {
+      "scope": ["home-healthy", "home-narrow", "home-en", "home-ascii", "language"],
+      "verdict": "PASS",
+      "mustFix": [],
+      "note": "Real Nginx/certificate N/A and protocol/port differences are valid state-driven differences. ASCII reviewer found zero ESC and non-ASCII bytes. Temporary-language concern was resolved by cfg.langExplicit semantics and separate persistent-mode evidence."
+    },
+    {
+      "scope": ["home-new", "home-fault", "maintenance", "result-cancel", "language-saved-en-default", "language-persisted-current-en"],
+      "verdict": "PASS",
+      "mustFix": [],
+      "note": "Reviewer checked 24 rows/80 columns and found no overflow, mid-word issue, unresolved key or missing context. Zero-write evidence came from the main agent's before/after hash, not rerun by reviewer."
+    }
+  ],
+  "limits": [
+    "Not owner visual acceptance",
+    "Not all 18 screens",
+    "Reviewer did not rerun interactions in the second pass"
+  ]
+}

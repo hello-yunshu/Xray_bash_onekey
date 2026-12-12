@@ -1,0 +1,56 @@
+{
+  "round": 37,
+  "date": "2026-12-12",
+  "productCommit": "8dcd71e8fb6fe015b4a002fea5c008a9698a91e3",
+  "testClassifierCommit": "de27cfc836c4221a721006093080e04ab5fde705",
+  "candidateSha256": "b77acba2ead4475b25e071249e5e5f7427a326878d94aee5dadbeadf33aee9af",
+  "candidateSource": "clean git archive of 8dcd71e8f, built with golang:1.27.4-bookworm, CGO_ENABLED=0, -buildvcs=false, -trimpath",
+  "catalogMessages": 1073,
+  "scope": "Xray access/error log type selection, latest-200 snapshot, display pagination, refresh, sanitization, missing/empty/failure states and bounded follow stop semantics.",
+  "runtime": "Disposable idleleo-r34-visual Docker/systemd container on .223; Xray active; real /var/log/xray/access.log and error.log; no production VPS.",
+  "pty": {
+    "count": 6,
+    "sizes": [
+      "80x24",
+      "40x24"
+    ],
+    "screens": [
+      "logs-access-zh-80x24",
+      "logs-access-refreshed-zh-80x24",
+      "logs-error-en-40x24",
+      "logs-before-follow-zh-80x24",
+      "logs-follow-live-en-80x24",
+      "logs-follow-stopped-en-80x24"
+    ],
+    "note": "Real ANSI transcripts from the exact candidate, equal-length secret redaction, pyte/VT100 reconstruction and CJK-capable evidence renderer. Not design HTML or physical terminal photos."
+  },
+  "verification": {
+    "goTestAll": "PASS rc=0 on final product source; see gates/go-test-all.log",
+    "race": "PASS ./internal/cli ./internal/host after output-lock fix; deploy race also passed before the final context-reader-only test addition and full repository run",
+    "targeted": "PASS log pagination/UTF-8, six-language snapshot, main-menu route, follow stop/failure, cancellation and redaction tests",
+    "catalog": "1073 messages PASS in golang:1.27.4",
+    "sourceScan": "129 product Go sources PASS",
+    "colorOutput": "8dcd71e8f CI security-regression failed because the input regex was classified as output risk; narrow input-sanitizer classification and negative self-test added in de27cfc83; local result 99 passed, 0 failed",
+    "pty": "Actual access/error pages and follow live/stop captured; N/R/0 affordances visible in final frames. No real service restart or log cleanup was performed by this task."
+  },
+  "review": {
+    "independentAgents": [
+      "First review found follow cancellation during large-file scan (P1), unbounded unterminated pending data (P2), stop/deadline race and incomplete auth redaction. Fixed.",
+      "Second review confirmed cancellation/pending/output-lock/deadline issues closed; found Basic/JSON/cookie redaction gaps and whitespace-only long-line issue. Fixed and added tests."
+    ],
+    "remainingVisualGap": "Raw records are split by display width without word-aware continuation markers; density and hierarchy are improved versus raw journal dumping but not yet accepted as final visual design."
+  },
+  "ci": {
+    "for8dcd71e8f": "5 visible workflows success; Test Install failed at security-regression (96 passed, 1 failed), release-gate consequently failed; see ci-runs-8dcd71e8f.json and test-install-failure.log",
+    "forde27cfc83": "8 visible workflow records all success (8/8), including Test Install and Go production parity release qualification; see ci-runs.json. This does not constitute product visual/i18n/business acceptance.",
+    "observedAt": "2026-12-11T17:29:08Z"
+  },
+  "limits": [
+    "Only Chinese 80x24 and English 40x24/80x24 real PTY were captured; six-language page wording is unit-tested, not all locales and widths captured.",
+    "Missing/empty/read-error pages and 5-minute timeout are unit/injection tested, not all replayed as real host faults.",
+    "follow output remains a raw stream after the short introduction; it is not a full paginated log viewer and has no search/filter.",
+    "stats, ops, rill and many other raw-output routes remain for later rounds.",
+    "No full 18-screen signoff, owner acceptance, Nginx/TLS/relay/DNS/update/restore/migration requalification, online Actions translation, Windows/RTL/mobile verification or formal OPS reconciliation.",
+    "Overall GOAL remains NO_GO / OPEN."
+  ]
+}

@@ -21,6 +21,7 @@ What the fixture proves:
 * the Go version comparison matches Bash `version_compare` on one table.
 """
 import functools
+import atexit
 import hashlib
 import http.server
 import io
@@ -29,8 +30,10 @@ import os
 import re
 import shutil
 import sys
+import subprocess
 import tarfile
 import threading
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,6 +42,8 @@ from fixture_support import run_fixture  # noqa: E402
 MARKER = "I_ACCEPT_DISPOSABLE_SANDBOX\n"
 ZERO_SHA = "0" * 64
 NGINX_VERSION_RE = re.compile(r"nginx version:\s*nginx/([0-9]+(?:\.[0-9]+)*)")
+SIGNING_KEY = None
+SIGNING_WORK = None
 
 
 def sha256_bytes(data):
@@ -110,14 +115,32 @@ def serve_dir(directory):
 
 
 def manifest(component, version, data, url, sha=None, size=None):
-    return {
+    return sign_manifest({
         "schemaVersion": 1,
         "component": component,
         "version": version,
         "sha256": sha if sha is not None else sha256_bytes(data),
         "sizeBytes": len(data) if size is None else size,
         "url": url,
-    }
+    })
+
+
+def sign_manifest(value):
+    if SIGNING_KEY is None or SIGNING_WORK is None:
+        raise RuntimeError("component manifest signing key is not initialized")
+    unsigned = {k: v for k, v in value.items() if k != "signature"}
+    canonical = json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    src = SIGNING_WORK / "component-manifest.canonical.json"
+    sig = SIGNING_WORK / "component-manifest.signature"
+    src.write_bytes(canonical)
+    r = subprocess.run(["openssl", "pkeyutl", "-sign", "-inkey", str(SIGNING_KEY),
+                        "-rawin", "-in", str(src), "-out", str(sig)],
+                       capture_output=True, text=True, timeout=15)
+    if r.returncode:
+        raise RuntimeError("component manifest signing failed: " + r.stderr[:300])
+    signed = dict(unsigned)
+    signed["signature"] = "ed25519:" + __import__("base64").b64encode(sig.read_bytes()).decode()
+    return signed
 
 
 def seed_root(root):
@@ -195,6 +218,18 @@ def go_compare(f, root, installed, candidate):
 
 
 def main(f):
+    global SIGNING_KEY, SIGNING_WORK
+    SIGNING_WORK = Path(tempfile.mkdtemp(prefix="idleleo-component-signing-"))
+    atexit.register(shutil.rmtree, str(SIGNING_WORK), ignore_errors=True)
+    SIGNING_WORK.mkdir(parents=True, exist_ok=True)
+    SIGNING_KEY = SIGNING_WORK / "component-test.key"
+    pub = Path(f.evidence) / "component-verification.pub"
+    keygen = f.run(["openssl", "genpkey", "-algorithm", "ED25519", "-out", SIGNING_KEY], timeout=20, redact=True)
+    f.check(keygen.rc == 0, "ephemeral component signing key generated")
+    pubgen = f.run(["openssl", "pkey", "-in", SIGNING_KEY, "-pubout", "-out", pub], timeout=20, redact=True)
+    f.check(pubgen.rc == 0, "component verification key exported")
+    f.env["IDLELEO_RELEASE_PUBKEY_FILE"] = str(pub)
+
     f.need(f.bash_repo is not None,
            "F13 requires --bash-repo for the Bash version_compare baseline")
     install = f.bash_repo / "install.sh"
@@ -394,12 +429,12 @@ def main(f):
     r = f.run([f.go, "--root", groot, "update", "xray", "--manifest", bad_version])
     f.check(r.rc == 3, "non-dotted version exits 3", r.text[:200])
     bad_schema = write_text(serve / "bad-schema.json", json.dumps(
-        {**manifest("xray", "1.8.25", cand_new, f"{base}/xray-1.8.25"), "schemaVersion": 2}))
+        sign_manifest({**manifest("xray", "1.8.25", cand_new, f"{base}/xray-1.8.25"), "schemaVersion": 2})))
     r = f.run([f.go, "--root", groot, "update", "xray", "--manifest", bad_schema])
     f.check(r.rc == 3 and "schemaVersion" in r.text,
             "unsupported schemaVersion exits 3", r.text[:200])
     zero_size = write_text(serve / "zero-size.json", json.dumps(
-        {**manifest("xray", "1.8.25", cand_new, f"{base}/xray-1.8.25"), "sizeBytes": 0}))
+        sign_manifest({**manifest("xray", "1.8.25", cand_new, f"{base}/xray-1.8.25"), "sizeBytes": 0})))
     r = f.run([f.go, "--root", groot, "update", "xray", "--manifest", zero_size])
     f.check(r.rc == 3 and "sizeBytes" in r.text,
             "non-positive sizeBytes exits 3", r.text[:200])

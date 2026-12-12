@@ -1,0 +1,32 @@
+  Edit relay target
+
+  Backend: 127.0.0.1:19443 → 127.0.0.1:19444 · listen: 18443 → 18444
+  The managed Nginx configuration is validated and reloaded. Existing client connections may be
+  interrupted; the transaction restores the previous configuration if verification fails.
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

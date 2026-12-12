@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "runId": "terminal-final-matrix-d036074-20261207",
+  "branch": "work/go-hardening-parity-20261119",
+  "sourceCommit": "d036074b1c8bb1cbc500ef106c32b3848cf7a140",
+  "candidateSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+  "environment": "Ubuntu 24.04; disposable privileged Docker container idleleo-e2e:24.04; Xray 26.11.9",
+  "canonicalScreens": 18,
+  "captures": 37,
+  "pass": 48,
+  "fail": 0,
+  "backgroundPixelChecks": {
+    "captures": 37,
+    "failures": 0
+  },
+  "clientProbes": [
+    {
+      "port": 10808,
+      "http": 301,
+      "bytes": 167,
+      "purpose": "baseline client after install"
+    },
+    {
+      "port": 10808,
+      "http": 301,
+      "bytes": 167,
+      "purpose": "old client after occupied-port rollback"
+    },
+    {
+      "port": 10809,
+      "http": 301,
+      "bytes": 167,
+      "purpose": "new client after 443-to-8443 change"
+    }
+  ],
+  "redaction": "PTY redaction enabled at capture; connection material removed from persisted share output",
+  "evidenceRoot": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-final-matrix-d036074-20261207",
+  "phaseHCaptures": 37,
+  "semanticSupplementCaptures": 4,
+  "canonicalScreenEvidence": {
+    "directCurrentCandidate": 17,
+    "impactAnalysisReused": 1,
+    "reusedScreen": "home-relay",
+    "reusedSourceCommit": "c07430190b3cfe1ea39d738ffa3fde1d880bc123",
+    "reusedChangeSummary": "d036074 delta from c07430190 is one i18n catalog sourceHash only; no menu text/layout/runtime path change"
+  },
+  "semanticFixes": {
+    "addUserInput": "captured separately before typing",
+    "resultCancel": "captured from Users > Add a user input cancellation",
+    "cancelConfigHashSame": true,
+    "oldMisnamedFramesRenamed": "supplemental-*"
+  },
+  "languageRender": {
+    "ptyUnchanged": true,
+    "fontFallback": "multiscript; Arabic shaping applied for glyph review",
+    "nativeBidiProven": false
+  }
+}

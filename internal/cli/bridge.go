@@ -38,9 +38,15 @@ func bridgeCommand(ctx context.Context, opts Options, cfg config, args []string)
 		fmt.Fprintf(opts.Out, "entry: %s\n", audit.Entry.Path)
 		fmt.Fprintf(opts.Out, "rill: %s installed=%t mode=%s age=%ds\n",
 			audit.Rill.Status, audit.Rill.Installed, audit.Rill.Mode, audit.Rill.ObservationAgeSeconds)
+		fmt.Fprintf(opts.Out, "certRenewalInventory: complete=%t domain=%s writers=%d blockers=%d\n",
+			audit.CertRenewal.InventoryComplete, audit.CertRenewal.Domain,
+			len(audit.CertRenewal.OtherRenewalWriters), len(audit.CertRenewal.Blockers))
 		fmt.Fprintf(opts.Out, "customItems: %d permissionFixes: %d\n", len(audit.CustomItems), len(audit.PermissionFixes))
 		for _, f := range audit.Findings {
 			fmt.Fprintf(opts.Out, "finding[%s]: %s\n", f.Severity, f.Code+" "+f.Message)
+		}
+		for _, blocker := range audit.CertRenewal.Blockers {
+			fmt.Fprintf(opts.Out, "certRenewalBlocker: %s\n", blocker)
 		}
 		return 0
 	case "prepare":
@@ -207,6 +213,12 @@ func printAuditSummary(opts Options, root string, a legacybridge.Audit) {
 	fmt.Fprintf(opts.Out, "runtime=%s bytes=%d sha256=%s\n", a.RuntimePath, a.RuntimeBytes, a.RuntimeSHA256)
 	fmt.Fprintf(opts.Out, "certificates=%d nginxFiles=%d projectCronLines=%d geoLegacyCron=%t\n",
 		len(a.CertFiles), len(a.NginxFiles), a.ProjectCronLines, a.GeoLegacyCron)
+	fmt.Fprintf(opts.Out, "certRenewalInventory=complete:%t domain:%s writers:%d blockers:%d\n",
+		a.CertRenewal.InventoryComplete, a.CertRenewal.Domain,
+		len(a.CertRenewal.OtherRenewalWriters), len(a.CertRenewal.Blockers))
+	for _, blocker := range a.CertRenewal.Blockers {
+		fmt.Fprintf(opts.Out, "certRenewalBlocker: %s\n", blocker)
+	}
 	fmt.Fprintf(opts.Out, "entry=%s symlink=%t target=%s\n", a.Entry.Path, a.Entry.IsSymlink, a.Entry.LinkTarget)
 	fmt.Fprintf(opts.Out, "rill=status:%s installed:%t mode:%s observationAge:%ds sha256:%s\n",
 		a.Rill.Status, a.Rill.Installed, a.Rill.Mode, a.Rill.ObservationAgeSeconds, a.Rill.ObservationSHA256)
@@ -230,7 +242,7 @@ func printAuditSummary(opts Options, root string, a legacybridge.Audit) {
 func bridgeFail(opts Options, cfg config, err error) int {
 	var be *legacybridge.Error
 	if errors.As(err, &be) {
-		fmt.Fprint(opts.Err, be.Error()+"\n")
+		fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, be.Error())+"\n")
 		return be.Code
 	}
 	return fail(opts, cfg, err)

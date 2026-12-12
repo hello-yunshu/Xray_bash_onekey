@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "verify_index.py companion index generator",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4487,
+      "sha256": "13fbcd6599ebe9116b032d3e906084e997d2ed1dd0f8dc8e58f1d3e54997575e"
+    },
+    {
+      "path": "attempts/chronology.md",
+      "size": 1057,
+      "sha256": "1d1fd0955dec7bf5c6497c39b428c3a73357e50c87e08e2d13ed84a097b8cd35"
+    },
+    {
+      "path": "attempts/r01-bin-unset/apt-update.log",
+      "size": 1634,
+      "sha256": "41e9b0be3658947228fb7dcae44133dffa630967aa56e885e33e2c1f3185c651"
+    },
+    {
+      "path": "attempts/r01-bin-unset/cert-facts.log",
+      "size": 126,
+      "sha256": "5b98f7932a80d06527403cc61055f355d02b9afd132b841fade882111a90305a"
+    },
+    {
+      "path": "attempts/r01-bin-unset/cert-pair-before.sha256",
+      "size": 186,
+      "sha256": "f588cd4177bfd9b74b8771944943db7123a7d1fcf362b583394fc2c7d028790e"
+    },
+    {
+      "path": "attempts/r01-bin-unset/container-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r01-bin-unset/cron-before.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "attempts/r01-bin-unset/docker-container-id.txt",
+      "size": 65,
+      "sha256": "98effb12f8503b5821b15fc090102af395c29c2030c84a887a5d2a3b8441274c"
+    },
+    {
+      "path": "attempts/r01-bin-unset/docker-image-id.txt",
+      "size": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "attempts/r01-bin-unset/https-body-before.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r01-bin-unset/https-body.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r01-bin-unset/nginx-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r01-bin-unset/nginx-config-test.log",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r01-bin-unset/nginx-install.log",
+      "size": 2031,
+      "sha256": "99c956402b758d7e7cb7edde01ed04301211794700c8ceca6e893056c31cd1af"
+    },
+    {
+      "path": "attempts/r01-bin-unset/openssl-cert-generation.log",
+      "size": 3852,
+      "sha256": "e8d53bd5d3321686073684aa1898b261431a82646bd00d857b43ba008cb79272"
+    },
+    {
+      "path": "attempts/r01-bin-unset/run_inside.sh",
+      "size": 11538,
+      "sha256": "e04feb73d7c2c624044d3186c7cca8e3931e1f9e33d5cd5bb0a8a6120f101596"
+    },
+    {
+      "path": "attempts/r01-bin-unset/runner-exit.txt",
+      "size": 14,
+      "sha256": "ffa6b641c2887b8e44f188e13ecf738c310b98be6f76d86ba491a604044a2ec0"
+    },
+    {
+      "path": "attempts/r01-bin-unset/runner.log",
+      "size": 361,
+      "sha256": "d5bdd4df5a786f104144b5cf81e77b94d7c25fcb9a2a31d813afb23eb9ac80e0"
+    },
+    {
+      "path": "attempts/r01-bin-unset/services-before-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "attempts/r01-bin-unset/systemd-state.txt",
+      "size": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac"
+    },
+    {
+      "path": "attempts/r01-bin-unset/tls-client-before.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r01-bin-unset/tls-client-probe.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r01-bin-unset/trust-store-update.log",
+      "size": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r01-bin-unset/upstream-http.log",
+      "size": 60,
+      "sha256": "65180e795823c9241d3f2b22af7dc4890697d5af5a0fd7a6911d4e435635d760"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-client-config-test.log",
+      "size": 474,
+      "sha256": "0884ba027ebd8ce8c9e8ebe7c1d170b5738a62c492a2ebeb3ca2ec0b718c7ba8"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-client.log",
+      "size": 600,
+      "sha256": "655b9bbdc11162dc1b11ee35bf742a3876b66b0619b91ec18bce628b36264a13"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-config-test.log",
+      "size": 484,
+      "sha256": "b67e280d0f4801d5d36d04ec29a7033005eb6a251b02fae099eab086f88e8bc6"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-tls-client-body.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "attempts/r01-bin-unset/xray-tls-client-probe.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "attempts/r02-pty-args/apt-update.log",
+      "size": 1635,
+      "sha256": "b989a2857b9c5071f0a1f98f511c6fb5dbec8792dcbc7e40858271beef5e3e3b"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-activate.json",
+      "size": 1037,
+      "sha256": "9282ff17b62b6ab04083ca974976b94c5d18f9dc9a3160fd9819558622031711"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-audit.json",
+      "size": 2551,
+      "sha256": "879d50f5252187a990fa04014357f4076ea4c52093aaead7d99fc520488c51da"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-prepare-exit.txt",
+      "size": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-prepare.err",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-prepare.json",
+      "size": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-status.json",
+      "size": 524,
+      "sha256": "d912f79ed7d7539baeba5f04de48a145078ca5e9a3cc8b58844772e06d262adb"
+    },
+    {
+      "path": "attempts/r02-pty-args/bridge-validate.json",
+      "size": 998,
+      "sha256": "c079e93c8b4e95513dfd7660aac6ab4e8a63275b9fd599b9047a93478baec2dd"
+    },
+    {
+      "path": "attempts/r02-pty-args/cert-facts.log",
+      "size": 126,
+      "sha256": "12f5f912e1e596540efbcf52b9d8e1e7c0a16bf74805c1c3448ba85162b0ec9b"
+    },
+    {
+      "path": "attempts/r02-pty-args/cert-pair-before.sha256",
+      "size": 186,
+      "sha256": "316e7f52839b1ccb6acc8d540d9c85454ab1e66de0116fbdc4e0de97983047a3"
+    },
+    {
+      "path": "attempts/r02-pty-args/container-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r02-pty-args/cron-before.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "attempts/r02-pty-args/docker-container-id.txt",
+      "size": 65,
+      "sha256": "8afd2583ee3586a13636e0e28ef7400432550162110dad27f17e7c2245d50de7"
+    },
+    {
+      "path": "attempts/r02-pty-args/docker-image-id.txt",
+      "size": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "attempts/r02-pty-args/https-body-before.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r02-pty-args/https-body.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r02-pty-args/nginx-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r02-pty-args/nginx-config-test.log",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r02-pty-args/nginx-install.log",
+      "size": 2031,
+      "sha256": "4f5fc235510a89481561d7aa6e90ea8dda5580efe6fab25e5597d0fabe06e643"
+    },
+    {
+      "path": "attempts/r02-pty-args/openssl-cert-generation.log",
+      "size": 3996,
+      "sha256": "5ef81bf6e41e327aa2e989f7c5d2b05df9f415f1c51252d49f8fecdb8cf4964b"
+    },
+    {
+      "path": "attempts/r02-pty-args/pty/bash-cert-status.pty.log",
+      "size": 10698,
+      "sha256": "ddc2c41590729b139787ac475186f4e826ff408364b5aae8cc60c7c48a1e493c"
+    },
+    {
+      "path": "attempts/r02-pty-args/run_inside.sh",
+      "size": 11526,
+      "sha256": "77e8d7cf3d0a2489a80dd02d1bcacbe675eea1abdcbc5d15dac47db001392214"
+    },
+    {
+      "path": "attempts/r02-pty-args/runner-exit.txt",
+      "size": 14,
+      "sha256": "ffa6b641c2887b8e44f188e13ecf738c310b98be6f76d86ba491a604044a2ec0"
+    },
+    {
+      "path": "attempts/r02-pty-args/runner.log",
+      "size": 352,
+      "sha256": "5c26eb83c154fdae526ee8f5870a9b88f6d688937aa14d71c672032c731aa76a"
+    },
+    {
+      "path": "attempts/r02-pty-args/services-before-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "attempts/r02-pty-args/systemd-state.txt",
+      "size": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac"
+    },
+    {
+      "path": "attempts/r02-pty-args/tls-client-before.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r02-pty-args/tls-client-probe.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r02-pty-args/trust-store-update.log",
+      "size": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r02-pty-args/upstream-http.log",
+      "size": 60,
+      "sha256": "9a5a13d6cd4a4c90810c9b74dda513441d69bb74735531abbab1af06f0ef4b30"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-client-config-test.log",
+      "size": 474,
+      "sha256": "648918ae26aea0f1519683ec49bc66d888b53fc7cd5426ffe7eb283084208a42"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-client.log",
+      "size": 600,
+      "sha256": "96f7098c82766783b5717409f5beea0bf54801e92f8d69c30efb0bb69f92bfa5"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-config-test.log",
+      "size": 484,
+      "sha256": "64e61f0fe25f21ce8e33a51fe47b39313b91ec8bff24ca4f6e781261ff687311"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-tls-client-body.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "attempts/r02-pty-args/xray-tls-client-probe.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "attempts/r03-pty-exit/apt-update.log",
+      "size": 1635,
+      "sha256": "17d261deaaf315c207151b0a94e2c9291f6c27ea1132f4c0177f9e0d2ea404cd"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-activate.json",
+      "size": 1037,
+      "sha256": "e11af9c9a6dcf69762aa2aa929bab0efa5109be40bc3e3c58449424c52c38bef"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-audit.json",
+      "size": 2551,
+      "sha256": "36090714316ef1b9a16beac6a395a7eb9d5feff94c7e5454333b02437b62ac45"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-prepare-exit.txt",
+      "size": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-prepare.err",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-prepare.json",
+      "size": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-status.json",
+      "size": 524,
+      "sha256": "24bc73483895340988897847ee0e7d06950bf874c66fd5c408f0dfec975da264"
+    },
+    {
+      "path": "attempts/r03-pty-exit/bridge-validate.json",
+      "size": 998,
+      "sha256": "1df479a3ba6ea47f989f72245021fae514cec0eac0c39349c33a966690fe77ed"
+    },
+    {
+      "path": "attempts/r03-pty-exit/cert-facts.log",
+      "size": 126,
+      "sha256": "e4b2ab67342a0ade30c53a458f240f37fd9368155bf8e0b1c3f134344a91f786"
+    },
+    {
+      "path": "attempts/r03-pty-exit/cert-pair-before.sha256",
+      "size": 186,
+      "sha256": "d83fe9bf0c09858f6f44b3f8a277247a3c259240556ffab0639fba5458bac767"
+    },
+    {
+      "path": "attempts/r03-pty-exit/container-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r03-pty-exit/cron-before.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "attempts/r03-pty-exit/docker-container-id.txt",
+      "size": 65,
+      "sha256": "2dbd4be103cfd49155a91bc04a95d52eb49a15508c8ae976fd4b8f3fe47eb81d"
+    },
+    {
+      "path": "attempts/r03-pty-exit/docker-image-id.txt",
+      "size": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "attempts/r03-pty-exit/https-body-before.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r03-pty-exit/https-body.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r03-pty-exit/nginx-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r03-pty-exit/nginx-config-test.log",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r03-pty-exit/nginx-install.log",
+      "size": 2031,
+      "sha256": "efa1f50703aa2dcdb4f04ea1e1821b7817f533d497e71c84e3432e1b019609b0"
+    },
+    {
+      "path": "attempts/r03-pty-exit/openssl-cert-generation.log",
+      "size": 2237,
+      "sha256": "e6bde7bd57a7705340a6ee57c817d032d96ac6b2357ee95a10ca7d3bfd064264"
+    },
+    {
+      "path": "attempts/r03-pty-exit/pty/bash-cert-status.pty.log",
+      "size": 10698,
+      "sha256": "831955ec696f27614b9c5a1c09f1b8ec00aae7f9c9154b6c334dba2241024add"
+    },
+    {
+      "path": "attempts/r03-pty-exit/pty/go-cert-status.failed.pty.log",
+      "size": 3311,
+      "sha256": "50e9aab2d37234fa04f7a7fc444d029e7a6c4c7cbad3c7ed4677ba710fa7efc0"
+    },
+    {
+      "path": "attempts/r03-pty-exit/runner-exit.txt",
+      "size": 14,
+      "sha256": "ffa6b641c2887b8e44f188e13ecf738c310b98be6f76d86ba491a604044a2ec0"
+    },
+    {
+      "path": "attempts/r03-pty-exit/runner.log",
+      "size": 322,
+      "sha256": "64d1c69edcb2009fc3de42ff1cb5951d2afd04037ff8fb92598c8f2148b5f690"
+    },
+    {
+      "path": "attempts/r03-pty-exit/services-before-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "attempts/r03-pty-exit/systemd-state.txt",
+      "size": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac"
+    },
+    {
+      "path": "attempts/r03-pty-exit/tls-client-before.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r03-pty-exit/tls-client-probe.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r03-pty-exit/trust-store-update.log",
+      "size": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r03-pty-exit/upstream-http.log",
+      "size": 60,
+      "sha256": "3ba4d29fff75de6247354af00e174c51020f35f4565ae3d596f34321841bd1f7"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-client-config-test.log",
+      "size": 474,
+      "sha256": "70790f4bbe71a274aa8fee05c68ca6b54de700a23a25e7ffd27f115b8ba3ade4"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-client.log",
+      "size": 600,
+      "sha256": "68b84b526d0388f4a3097c4392851ea00cca965cb16cddcb9fc8f352e20330a1"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-config-test.log",
+      "size": 484,
+      "sha256": "190171cd95871cb72fcb7248c9d4598e9bc92d80855c7b63a9265bcd5a3ed1d1"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-tls-client-body.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "attempts/r03-pty-exit/xray-tls-client-probe.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/apt-update.log",
+      "size": 1635,
+      "sha256": "5c9551d3a342856d8ab8842d5f436cf0913c6b17ef4962b328278d4a55482896"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-activate.json",
+      "size": 1037,
+      "sha256": "4c636f8aa9e6d72fe30750cb38464c592c6c0468059260462b4be9879cd827f4"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-audit.json",
+      "size": 2551,
+      "sha256": "a8d2d461afb897a602ac3bfc285ca52e58afaacb0faeb467cacc67b0bcf1613c"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-prepare-exit.txt",
+      "size": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-prepare.err",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-prepare.json",
+      "size": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-status.json",
+      "size": 524,
+      "sha256": "8e5279d0156014484921802ee901cfe76a7f76eba30ae5c061c80ff8a6189177"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/bridge-validate.json",
+      "size": 998,
+      "sha256": "efe050412eee3deb5929c32eed253612be1086690f5afa8541123849438f59ab"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/cert-facts.log",
+      "size": 126,
+      "sha256": "888b59f28dafc179893d24f31b2d8eb75a4afcc86538c4d97a3c44f50b482483"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/cert-pair-before.sha256",
+      "size": 186,
+      "sha256": "801fbafc602b27f9ca25c5945104055c7de32c65e0bb52e665bd26041091bb8a"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/container-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/cron-before.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/docker-container-id.txt",
+      "size": 65,
+      "sha256": "a202f40f85bf474f146ac414a1b4d49cc36166586e5494291d2d090d6ef71cf8"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/docker-image-id.txt",
+      "size": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/https-body-before.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/https-body.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/nginx-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/nginx-config-test.log",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/nginx-install.log",
+      "size": 2031,
+      "sha256": "15f6bb2f512d91bf3ef91cf86843076ba4b5fada745303f611ce842f40f5aa1b"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/openssl-cert-generation.log",
+      "size": 4668,
+      "sha256": "0f7b7d70d11cc4d5e054f15dabf7244cb453f541a42a56dbaf5b5122ec9937af"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/runner-exit.txt",
+      "size": 14,
+      "sha256": "ffa6b641c2887b8e44f188e13ecf738c310b98be6f76d86ba491a604044a2ec0"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/runner.log",
+      "size": 337,
+      "sha256": "f48204b39bd62ae501808569c75e31082023db4518ea1e7e104574d88d3b61c0"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/services-before-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/systemd-state.txt",
+      "size": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/tls-client-before.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/tls-client-probe.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/trust-store-update.log",
+      "size": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/upstream-http.log",
+      "size": 60,
+      "sha256": "b243484bd9159257428c293a789a7a539e6ecacecd830745df56c82ae02f407e"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-client-config-test.log",
+      "size": 474,
+      "sha256": "944940b3f9f6f63f4307a21fc9c646f95b2d7a2094a33ac614160576fc55998b"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-client.log",
+      "size": 600,
+      "sha256": "a788bbc27dc1b9c8095eacdb7cf772d6794f00786c1e5973a2221851a3edf0fc"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-config-test.log",
+      "size": 484,
+      "sha256": "13892189a6419b67c228823fde03dab683989c7abfd6763012b762768732c95c"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-tls-client-body.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/logs/xray-tls-client-probe.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/pty/bash-cert-status.pty.log",
+      "size": 10698,
+      "sha256": "96725e52bebf20e1732c514a75e3516e2f75629760e047739e6c8b31f9a7e373"
+    },
+    {
+      "path": "attempts/r04-footer-spacing/pty/go-cert-status.failed.pty.log",
+      "size": 2028,
+      "sha256": "8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02"
+    },
+    {
+      "path": "attempts/r04-nextpty/run_inside.sh",
+      "size": 11526,
+      "sha256": "77e8d7cf3d0a2489a80dd02d1bcacbe675eea1abdcbc5d15dac47db001392214"
+    },
+    {
+      "path": "build-provenance.json",
+      "size": 1421,
+      "sha256": "d4fa34844f284f5bc651b244c62e836681a6c0fadd0ddd213ff7bb977dde4c38"
+    },
+    {
+      "path": "execution-summary.md",
+      "size": 1645,
+      "sha256": "5a9b9eef7906190286341d4420ff2634304ca7d42f69c0369874f0e316d60913"
+    },
+    {
+      "path": "logs/apt-update.log",
+      "size": 1635,
+      "sha256": "5c1f6c573216e148245b836095e5f88a580df79a3a3c6f3ad4a95e997ee782f4"
+    },
+    {
+      "path": "logs/bridge-activate.json",
+      "size": 1037,
+      "sha256": "93744e444bc159e00ea468cd7749cce305f373448dccc70ccb42f9efc22d0397"
+    },
+    {
+      "path": "logs/bridge-audit.json",
+      "size": 2551,
+      "sha256": "ac1e8355db7aaeb2685abdcfe05a785e511bfc5db5ca12c4959bb08f2d70f179"
+    },
+    {
+      "path": "logs/bridge-prepare-exit.txt",
+      "size": 15,
+      "sha256": "53d48803c39d124f7729d7836c7610e4a1c8023b5997d3fee7cf4be5375185f9"
+    },
+    {
+      "path": "logs/bridge-prepare.err",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/bridge-prepare.json",
+      "size": 1748,
+      "sha256": "30c8f3cea8e857578f2403eaa73236dbb98e4f63fc957d225e9a75ff1f4622f2"
+    },
+    {
+      "path": "logs/bridge-status.json",
+      "size": 524,
+      "sha256": "09efd1e082fc86adf55ec234692b6994d187e747d265296cd085c6538dfb55a2"
+    },
+    {
+      "path": "logs/bridge-validate.json",
+      "size": 998,
+      "sha256": "8b98854423c6675be8cc7c232cc12945182440185905029a5d773939b2ecb97c"
+    },
+    {
+      "path": "logs/cert-facts.log",
+      "size": 126,
+      "sha256": "f6c102a53955dfca847839b569743536952ea591415bcae8d85e7cfd5699e480"
+    },
+    {
+      "path": "logs/cert-pair-after.sha256",
+      "size": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a"
+    },
+    {
+      "path": "logs/cert-pair-before.sha256",
+      "size": 186,
+      "sha256": "5695351d6812cfb695db1d2eae5ebae85091ddc9078041ca13545bdaab2f877a"
+    },
+    {
+      "path": "logs/container-stdout.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/cron-after.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "logs/cron-before.sha256",
+      "size": 96,
+      "sha256": "a014c9180cc5d5974fa7280ba3920ed9c1c38dfbc2bf9d1b4161db4124a6849b"
+    },
+    {
+      "path": "logs/docker-container-id.txt",
+      "size": 65,
+      "sha256": "527dd190f585bd17c99fbd02c57c397a8e803ffbf8ce3fbf5bead93cb4dafcc1"
+    },
+    {
+      "path": "logs/docker-image-id.txt",
+      "size": 72,
+      "sha256": "50992e5fd1a59111ee458b62feed2ec73c8b7b6a029c10d95c1ce2af3bd8b7de"
+    },
+    {
+      "path": "logs/go-cert-cleanup-plan.json",
+      "size": 2073,
+      "sha256": "fde383d101fe9c3ce8b15e5a2d2c83234a7e7a5a8ee5cf4d5861cb0c24b1c44d"
+    },
+    {
+      "path": "logs/go-cert-status.json",
+      "size": 572,
+      "sha256": "92b4bf5a1f3515e989771b267333651991c42b550c76ac9000050278dccda37d"
+    },
+    {
+      "path": "logs/https-body-after.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "logs/https-body-before.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "logs/https-body.txt",
+      "size": 36,
+      "sha256": "2ce9dda6339332bf6b87c6552e0d92158a602ba7a48f423f2bb8c5e18dfc5cd9"
+    },
+    {
+      "path": "logs/nginx-access-after.log",
+      "size": 646,
+      "sha256": "d240daceba180ea678a2be1c325f36da659a2865857f608db920c14a63cd45fc"
+    },
+    {
+      "path": "logs/nginx-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "logs/nginx-config-after-bridge.txt",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "logs/nginx-config-test.log",
+      "size": 132,
+      "sha256": "c1d95d6441adac8d73265f026042743581500b1133052abc44ed98cf52bb6618"
+    },
+    {
+      "path": "logs/nginx-install.log",
+      "size": 2031,
+      "sha256": "02d81edf75fc10ecdf34050715c187967508b08616a6ccb80efe90a7dd6cac84"
+    },
+    {
+      "path": "logs/openssl-cert-generation.log",
+      "size": 3020,
+      "sha256": "1d213d0826ca04cc159be9cbc7e94981530906e885ffae32e183d5baab7a48e4"
+    },
+    {
+      "path": "logs/runner-exit.txt",
+      "size": 14,
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88"
+    },
+    {
+      "path": "logs/runner.log",
+      "size": 369,
+      "sha256": "b84a80613008c3ff6001fadb3976b5ddc8822e9bc1b7440fe5dee39bb8b5f81f"
+    },
+    {
+      "path": "logs/services-after-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "logs/services-after-menu.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "logs/services-before-bridge.txt",
+      "size": 14,
+      "sha256": "54233fea09439225592caba48eaef86204f35acbd98a0a8b8672f03f9ddc8cce"
+    },
+    {
+      "path": "logs/systemd-state.txt",
+      "size": 8,
+      "sha256": "a4ecc5c87d811bbff7a118c17ef8cf83318cb623a103c15b8549089aa2a7f0ac"
+    },
+    {
+      "path": "logs/tls-client-after.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "logs/tls-client-before.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "logs/tls-client-probe.txt",
+      "size": 38,
+      "sha256": "a2e986808a78ef29c48d9792a91d0f881f740b1e29798f80f88c54fb44c1aafb"
+    },
+    {
+      "path": "logs/trust-store-update.log",
+      "size": 222,
+      "sha256": "e781e543af683216507fb6823a30c700f4d935697b3a635bdab3b0214c0b9db8"
+    },
+    {
+      "path": "logs/upstream-http-after.log",
+      "size": 60,
+      "sha256": "df848cc3512be89a3966d88e6df0afcfe26292df81e76bb7779149d1b1d765f6"
+    },
+    {
+      "path": "logs/upstream-http.log",
+      "size": 60,
+      "sha256": "c9a2fa0dd60b2fb008b35926f9036690af61d9305123706c6fd5759b5edc80e1"
+    },
+    {
+      "path": "logs/xray-active.log",
+      "size": 7,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "path": "logs/xray-client-after.log",
+      "size": 600,
+      "sha256": "c1f0d8a177ed52a73d1a28e9c873cebd3285da6bfea9036c4f097e78adde04a0"
+    },
+    {
+      "path": "logs/xray-client-config-test.log",
+      "size": 474,
+      "sha256": "434d677f04ef03dc115c06a9c1d819bd164c635df7f35a27f7486cf1a283f306"
+    },
+    {
+      "path": "logs/xray-client.log",
+      "size": 600,
+      "sha256": "3ad110a2637e624bc6c6fffa081baab07cb70fd4a0a48590437c8395213e0e0d"
+    },
+    {
+      "path": "logs/xray-config-after-bridge.txt",
+      "size": 484,
+      "sha256": "4a3ba7e4f8968f389a320f9d30811a977ec6df3c4bf912ed25e13932314085c5"
+    },
+    {
+      "path": "logs/xray-config-test.log",
+      "size": 484,
+      "sha256": "83c3d474466c8420c11296c5f606f5f7cbc761d52ef6c9e5ea364abb56e940b0"
+    },
+    {
+      "path": "logs/xray-tls-client-after.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "logs/xray-tls-client-body-after.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "logs/xray-tls-client-body.txt",
+      "size": 46,
+      "sha256": "efaafa13302e19daf80b84b4259cb56e7322f7f21a99ab0f87f47c1f3de0e84f"
+    },
+    {
+      "path": "logs/xray-tls-client-probe.txt",
+      "size": 35,
+      "sha256": "6d9de711806dac7570124699f97d617970923a7e240e74044b6f888a5500a35b"
+    },
+    {
+      "path": "pty/bash-cert-status.pty.log",
+      "size": 10698,
+      "sha256": "c24472ba7fae81d88a8727e226f146085fa8d4450112fda26d8d752ed25bd51f"
+    },
+    {
+      "path": "pty/go-cert-cleanup.pty.log",
+      "size": 2821,
+      "sha256": "a988e2bcc26e770578d4bc28665ae316951f74c9201f92e389aa62df261cb0eb"
+    },
+    {
+      "path": "pty/go-cert-status.pty.log",
+      "size": 3314,
+      "sha256": "74113d689ddb5e399747435fc4f7065b96e6a63d0327a5e677889d759756f267"
+    },
+    {
+      "path": "pty/go-cert-status.failed.pty.log",
+      "size": 2028,
+      "sha256": "8b6e5ed3cf0347c7856eaa73074e8567b3608017267e0426d0d4e6eb7512fb02"
+    },
+    {
+      "path": "replay/bash_pty_capture.py",
+      "size": 2911,
+      "sha256": "1eac236c65e7c37b4fe214ee5de274a70ffefc3641ba7afa1700076961b2cf6e"
+    },
+    {
+      "path": "replay/capture_go_menu.py",
+      "size": 3419,
+      "sha256": "627c352e231bb0d02ac95cd56d92573dcbf951bc4df39832fa65cad3eff9b13c"
+    },
+    {
+      "path": "replay/run_host.sh",
+      "size": 1699,
+      "sha256": "6ace31220a5aaf170cabe60856a50098ee82a1d8da9707d03804da1373d377ce"
+    },
+    {
+      "path": "replay/run_inside.sh",
+      "size": 11526,
+      "sha256": "77e8d7cf3d0a2489a80dd02d1bcacbe675eea1abdcbc5d15dac47db001392214"
+    },
+    {
+      "path": "run_inside.sh",
+      "size": 11526,
+      "sha256": "77e8d7cf3d0a2489a80dd02d1bcacbe675eea1abdcbc5d15dac47db001392214"
+    },
+    {
+      "path": "verify_index.py",
+      "size": 911,
+      "sha256": "d058fb718a0827cddce4bbb08c29926164c8eae865dbcd1fa59de83b92b086e5"
+    }
+  ]
+}

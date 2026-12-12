@@ -1,0 +1,24 @@
+  All checks / Run and diagnostics
+
+  Pass 7 · warn 3 · fail 0 · unknown 0 · skipped 2
+  1 WARN · backup
+  2 WARN · update lock
+  3 WARN · geo data
+  4 PASS · managed directories
+  5 PASS · manager metadata
+  Page 1 / 3
+
+  N  Next page (N)
+  ?  Help
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+

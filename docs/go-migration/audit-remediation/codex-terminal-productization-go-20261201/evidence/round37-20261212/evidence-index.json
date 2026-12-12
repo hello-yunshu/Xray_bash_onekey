@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "round": 37,
+  "date": "2026-12-12",
+  "productCommit": "8dcd71e8fb6fe015b4a002fea5c008a9698a91e3",
+  "testClassifierCommit": "de27cfc836c4221a721006093080e04ab5fde705",
+  "candidateSha256": "b77acba2ead4475b25e071249e5e5f7427a326878d94aee5dadbeadf33aee9af",
+  "catalogMessages": 1073,
+  "report": "../../report-round37-20261212.md",
+  "coverage": "../../menu-coverage-round37.json",
+  "run": "run.json",
+  "ci": "ci-runs.json",
+  "ciForProductCommit": "ci-runs-8dcd71e8f.json",
+  "failedCiLog": "gates/test-install-failure.log",
+  "gates": "gates/",
+  "pty": "pty/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "renderer": "pty-render-cjk.py",
+  "checksums": "SHA256SUMS",
+  "hygiene": {
+    "command": "check_evidence_hygiene.py --mask round37-20261212 report-round37-20261212.md menu-coverage-round37.json",
+    "result": "0 findings in 23 files before final CI log/index/checksum generation; rerun before commit"
+  },
+  "overall": "GOAL_NO_GO_OPEN",
+  "limits": [
+    "Not final 18-screen visual signoff",
+    "Not all six languages, widths or fault states captured by real PTY",
+    "stats/ops/rill remain raw-output routes",
+    "Full topology business requalification, online Actions translation, external terminals, D2-07/D2-13 and formal OPS remain open"
+  ]
+}

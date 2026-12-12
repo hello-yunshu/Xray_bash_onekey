@@ -1,0 +1,73 @@
+{
+  "binary": "/tmp/idleleo-r76b",
+  "binarySha256": "9ac38f95c3b98fc00d9c226fce41761105e9e2581cc1321167e906d877e71c9d",
+  "container": "idleleo-r49-error-matrix",
+  "scope": "preflight-only rejection; no backend mutation",
+  "results": [
+    {
+      "lang": "zh",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "en",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "fr",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "fa",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "ru",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "ko",
+      "upstream": "reality",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "zh",
+      "upstream": "ws",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    },
+    {
+      "lang": "en",
+      "upstream": "ws",
+      "localizedReasonPresent": true,
+      "rawEnglishReasonAbsent": true,
+      "noUnresolvedMenuKey": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

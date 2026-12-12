@@ -1,0 +1,275 @@
+# 最新状态指针（2026-12-13，Round77）
+
+[Round77 报告](report-round77-20261213.md)修正网络任务结果页信息架构：具体任务面包屑、独立失败结论与退出码、简明原因、按添加/删除/其他任务区分的下一步，以及单一返回行/提示符；预检原因不再嵌套“操作无法开始”。初版 `15f9149e2` 后，真实增删又发现确认参数顺序和成功重试文案问题；`3857edf02` 已修复并补六语回归。r77c 全仓 test/vet/cli race 与 **1,132** catalog 通过，真实中文 80×24、40×24、英文 80×24 PTY 通过，并在 r55 完成真实 ws 后端添加/删除及原 fragment、Xray 配置精确恢复。
+
+这只关闭一类结果页的具体差距，**不是 18 屏整体视觉验收**。首次 balance 部署向导、其他页面/动态消息、在线翻译、完整尺寸矩阵、原生 RTL/Windows/手机、owner 接受、全拓扑、旧会话、D2-07/D2-13 和 OPS 继续 OPEN，整体仍 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-13，Round76）
+
+[Round76 报告](report-round76-20261213.md)完成两项工作：一是将 Round75 两份原始 PTY 帧原样改名为 `.pty.log`，修复 `ad930f60c` 的 150 项生产 ANSI 风险误分类，`aa9ba72ca` 8/8 CI success；二是把 12 类稳定的 balance 预检/执行错误接入六语展示映射，未知诊断与非 balance 任务保持原文，catalog **1,125** 条。初版 `8566f0645` 8/8 可见运行成功；独立审查发现数字主机参数类型与 `%q` 转义缺口，最终 `97fa1913f` 修复并补回归，r76b 全仓 test/vet/cli race、catalog 和 131 源用户消息扫描通过，`97fa1913f` 8/8 可见 CI 运行 success。
+
+真实新二进制在 r49 完成 zh/en/fr/fa/ru/ko 的 reality-primary 拒绝页及 zh/en 的错误上游 PTY；均未进入写入步骤，配置哈希、Xray active 和 8443 监听不变。六语截图是真实 PTY 重建，但不是最终 18 屏视觉签收，波斯语原生 RTL 仍未验收。首次 reality-balance 部署向导因缺少两端身份同步协议继续 OPEN，其他动态消息、在线翻译、视觉/owner、Windows 原生与全拓扑等也未关闭。整体仍 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-13，Round75）
+
+[Round75 报告](report-round75-20261213.md)将 balance 结果页的 no-probe、reload-skipped 两条固定英文警告接入六语 catalog，未知诊断保持原文；catalog 1,113 条。六语完整结果渲染测试、全仓 test/vet/cli race、用户消息扫描通过，`83d4872bf` 8/8 CI success。真实 PTY 重拍因临时 root 夹具问题未进入添加流程，已明确记为 harness 失败，不冒充通过。
+
+---
+
+# 历史状态指针（2026-12-12，Round74）
+
+[Round74 报告](report-round74-20261212.md)完成六语 × 80/40 配置编辑非法值重试与取消矩阵 12/12，配置/metadata 哈希不变，pyte 网格和 CJK 显示宽度检查通过；真实 SNI 当前值 dry-run 返回 no-change。修复 reality-balance 编辑页仍显示不支持传输/路径的问题，primary/secondary 现在只显示 SNI，真实 secondary PTY 与单元回归通过。`7f7d39eef` 的菜单修复通过全仓 test/vet、cli/deploy/nginx race 和 1,111 条 catalog 校验；其 parity stage 暴露日志取消测试竞态，后续 `b05faef2f` 增强阻塞读后的取消优先级、将测试改为确定性阻塞，并隔离 Nginx resolver 网络依赖，最终全仓 test/vet、deploy/cli race 通过。`2c0a98fcc` 证据提交 8/8 CI success，`b05faef2f` CI 以实时结果为准。干净 HEAD 的用户消息扫描为 131 源 PASS；本地旧 105 项是未跟踪重复副本噪音，但动态消息完整性仍不能据此全部关闭。
+
+整体继续 **NO_GO / OPEN**：首次 balance 部署向导、完整最终视觉/owner 签收、Windows 原生构建、原生 RTL/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 未关闭。
+
+---
+
+# 历史状态指针（2026-12-12，Round73）
+
+[Round73 报告](report-round73-20261212.md)取得 Windows 11 OpenSSH/ConPTY → WSL 的英/中/波斯语 80×24 与中文 40×24 首页会话；**Windows 原生 amd64 构建因既有 `syscall.Flock`、`syscall.Stat_t` 平台代码失败，原生 Windows 支持仍 OPEN**，WSL 结果不得冒充原生 Windows。`48a28068e` 的 8 个可见 CI 全部 success。18 屏独立目视为 7 PASS / 9 PARTIAL / 2 NOT_VIEWED，owner 未签收；在线翻译生成仍受 protected ref 限制。整体继续 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-12，Round72）
+
+[Round72 报告](report-round72-20261212.md)记录真实双容器 reality-balance primary/secondary 正式安装、真实 Nginx/Xray/Reality 客户端轮询、secondary 停机/恢复、未知 SNI/明文隔离，以及菜单删除/重加后端。12/12、停机 8/8、恢复补测 6/6、菜单重加后 8/8 成功，两端均有实际 accepted TCP 计数。首次 primary 安装暴露的 Nginx same-build include 修复缺陷已修复，延迟激活与 pre-repair main/unit 事务快照经定向回归；`998ddaf85` 的 gofmt 失败由 `ab5620bdb` 修复，最终二进制 SHA-256 仍为 `c6880d26…d8d4`，全仓 test/vet/六包 race 通过。
+
+[Round71 报告](report-round71-20261212.md)保留 Nginx stream 普通 TCP 计数后端仿真和菜单 add/受管主后端拒绝的边界；未把不完整的删除确认采集或零值 JSON 当作通过。
+
+独立视觉 Round72 实际目视 11/18：7 PASS、4 PARTIAL、0 FAIL，7 张仍 NOT_VIEWED；owner 未签收。reality-balance 首次部署仍需正式 CLI，菜单常用 list/add/remove 已实测。原生 RTL、Windows/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 继续开放。**整体仍 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-12，Round70）
+
+[Round70 报告](report-round70-20261212.md)记录两项实质进展：波斯语证据图经 bbox-aware RTL 整形后完整可辨，独立复核仅限该图 CLOSED；真实 TLS/WS balance 添加 `127.0.0.2:10001` 后发现所有 loopback 均无法删除的问题，已修复为只保护受管 `127.0.0.1`，并通过菜单添加/删除、定向回归、全仓 test/vet/race 与原 fragment 哈希复核。
+
+reality-balance primary/secondary 两后端轮询/SNI 隔离仍未验证；原生 RTL、Windows/手机、8 张图片独立目视、owner 接受、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 继续开放。`2bd840bb0` 的 catalog allowlist 失败由 `8537cc8a6` 修复；F09 旧文案断言由 `27d94e4cc` 精确更新。**`27d94e4cc` 的 8 个可见 CI 全部 success，包括 production parity release qualification。整体仍 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-12，Round69）
+
+[Round69 详细报告](report-round69-20261212.md)与[截至 Round68 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前入口。独立视觉复核 Round68 为 12 PASS / 5 PARTIAL / 1 FAIL；Round69 修复 relay `[x]`、用户对象选择提示、添加页重复名称标签和维护更新分组，五项 targeted 复核 CLOSED。remove-preview 因图片服务拦截未独立目视，保持 PARTIAL。
+
+波斯语 FAIL 已定位到证据渲染器逐字符绘制、未做 shaping；逻辑文本完整，但**原生 RTL 和证据图视觉质量均未验收**。Round69 的 **18/18 原始 PTY 已全部统一为 r69 新拍**，机器宽度检查通过；整体独立终审和 owner 接受仍未完成。
+
+`f8eb96449` / r69 的全仓 test、vet、关键包 race、1,111 条 catalog 校验和 8 个可见 CI 全部成功。真实用户增删及 Reality 80×24 端口成功页完成后，配置均精确恢复。reality-balance 两后端、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 与 OPS 继续开放。
+
+**整体仍 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-12，Round68/67/66/65/64）
+
+Round68 完成 r65 统一候选 17 屏重拍与同 SHA relay 复用、36 帧六语、EOF/SIGINT、非 TTY 和 TLS/WS balance 只读列表；`ed8c81673` 8 项 CI 成功。
+
+Round67 修正证据字体与 add-user 绑定，13 份清单 2,347 项 SHA-256 一致；Round66 relay 真实安装 8/8、编辑与恢复后均取得预期后端内容。balance 完整 primary/secondary 两后端 E2E 未做。
+
+Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。
+
+[Round64 备份恢复](report-round64-20261212.md)在 none/ws 一次性容器真实完成“创建→验证→新增 `r64restore` 标记用户→dry-run→确认恢复”。恢复 `restored=2`，生成独立 pre-restore 归档；标记用户消失，只剩 `me@hey.run`，Xray active，配置 SHA-256 精确恢复 `6badccfd…84fb`。这只关闭该拓扑的一次成功往返，不覆盖失败/回滚、GeoData、Nginx/TLS、Reality、跨版本或 Bash/Go 对照。
+
+`b15852c27` 的七条主 workflow 与 Privacy 全部 success；`35221fde1` 的 8 项可见 CI 也全部 success。这些是历史提交结论，不能覆盖 `af9b82d87` 的 Test Install 失败。
+
+下方 Round63 保留旧会话 PARTIAL 时序与历史状态。
+
+---
+
+# 历史状态指针（2026-12-12，Round63）
+
+[Round63 旧会话时序](report-round63-20261212.md)取得新的 PARTIAL 证据：真实删除 `r63session` 后，一个已收到 5,013,504 字节的长下载在约 39.2 秒（相对 COMMITTED）以 curl 18 异常关闭；重启同一旧 UUID 客户端后的新请求为 curl 52 / HTTP 000 / 0 bytes。由于删除前 I/O 采样未证明持续增长，也缺少内核 FIN/RST 时间线，仍不能宣称“立即强断所有旧会话”。配置恢复 `6badccfd…84fb`，Xray active。
+
+Round61/62 的结果文案与 NO_COLOR 修复已提交；旧安全探针已更新为“NO_COLOR 允许清屏/光标归位，但禁止颜色及其他未支持 ANSI”，本地颜色回归 **101/0**，F23 六语 NO_COLOR 菜单/帮助断言通过。完整 CI 以最新提交为准。
+
+**整体仍 NO_GO / OPEN。** 详见下方 Round62 及历史账本。
+
+---
+
+# 历史状态指针（2026-12-12，Round62）
+
+当前入口为 [Round62 NO_COLOR 屏幕控制修复](report-round62-20261212.md)、[Round61 结果文案与尺寸补测](report-round61-20261212.md)、[Round60 六语 UUID/删除结果 80/40](report-round60-20261212.md)及 [Round59 六语主屏/用户流程](report-round59-20261212.md)。该历史阶段产品提交 `b3f71a502`，候选 `r62` SHA-256 `c9c96f22…bea4c`，catalog **1110**。
+
+Round59 归档 36 个主屏/维护/语言帧和 30 个用户流程帧；独立复核确认网格层无超宽/超行，并指出添加结果的绿色 COMMITTED 可能误导。Round60 完成六语 × 80/40 的高级 UUID 暂存页和删除结果共 24 屏，每语/尺寸均真实添加并删除测试用户，配置精确恢复 `6badccfd…84fb`。
+
+Round61 将用户事务首行改为“已提交；验证未完成”并使用 warning tone，保留 COMMITTED、配置提交与客户端/会话风险说明；完成 11 个用户结果帧及真实 partial/ok/error/恢复场景，全仓 test/vet/race 通过。其 NO_COLOR 画面暴露旧页追加残留，因此不作为最终布局通过证据。
+
+Round62 将“颜色开关”和“屏幕控制”解耦：NO_COLOR 仍清屏但无 SGR，TERM=dumb/ASCII 继续零 ESC。4 个代表结果流重拍通过，首行不再残留上一页操作；修复前后转录均保留。Reality 与 none/ws 配置分别恢复 `49cb9b46…6d64d`、`6badccfd…84fb`，Xray active，临时 REJECT 已删除。
+
+`ff67f4034` 的七条 PR workflow 全部 success；`a740f4000`/`b3f71a502` 的最新 CI 以 Actions 实时结果为准。
+
+**整体仍 NO_GO / OPEN。** 目前只完成指定代表组合的 ASCII/NO_COLOR/高度补测，不是完整六语笛卡尔矩阵或统一最终 SHA 的 18 屏签收。原生 RTL、Windows/手机、owner 视觉接受、旧会话强断时序、Nginx/TLS 与 relay/balance/DNS/其他传输/更新/备份恢复/迁移全拓扑、剩余动态消息、在线翻译、D2-07/D2-13 和正式 OPS 重签继续开放。
+
+---
+
+# 历史状态指针（2026-12-12，Round57）
+
+当前入口为 [Round57 18 屏证据矩阵与主屏补拍](report-round57-20261212.md)、[18 屏绑定矩阵](design-screen-matrix-round57.json)、[Round56 TLS 探针兼容修复](report-round56-20261212.md)、[Round55 Nginx/TLS 双端口](report-round55-20261212.md)、[Round54 UUID/删除结果修正](report-round54-20261212.md)、[Round53 result-partial 六语 × 40/80/120](report-round53-20261212.md)、[Round52 result-error 六语 × 40/80/120](report-round52-20261212.md)、[Round51 result-ok 六语 80/40 列](report-round51-20261212.md)及 [Round50 高级 UUID](report-round50-20261212.md)。最新产品提交 `a525eed22`，TLS 最终实测候选 `afce7dd5…da7d`，catalog **1110**。
+
+Round50 为添加用户增加确认页 `A 高级选项：指定 UUID`，支持 32 位裸 UUID 规范化、暂存提示、再次进入留空恢复自动生成，并保证最终确认后才进入既有 Go 事务；真实添加预期 UUID 用户后通过菜单删除，配置精确恢复。独立只读代码复核无必须修复项，完整 test/vet/race/i18n 门禁通过。
+
+Round51 在独立 Reality 副本真实完成 `8443→18445` 和 `8443↔18446` 往返迁移，取得 **24 份 result-ok**：六语 × 80/40 列 × 去程/回程；每份最终屏均有成功标题、端口和新端口客户端成功行。独立 doctor 经 `18445` 返回 HTTP 200、589 bytes、`REAL_CLIENT_PASS`。最终配置恢复 `49cb9b46…6d64d`、Xray active、监听 8443。这只代表 direct Reality/raw 拓扑，不代表 Nginx/TLS 或全部拓扑。
+
+Round52 补齐 `result-error` 六语 × 40/80/120 列共 18 张结果屏，18/18 可见语义检查通过；其中 15 张为 `r50d` 新拍，zh/en/fr 40 列沿用 Round49 `c988c838…` 真实帧，已明确标注。每次故障注入后均恢复 `49cb9b46…6d64d`、Xray 8443 和空 OUTPUT 故障规则。
+
+Round53 在 `none/ws` loopback 容器补齐 `result-partial` 六语 × 40/80/120 列共 18 张最终候选结果屏，18/18 可见语义检查通过；最终 Xray active、监听 `127.0.0.1:18128`，未将 COMMITTED 冒充业务成功。
+
+Round54 修正高级 UUID 重入仍显示“自动生成”的矛盾，并把删除结果改为会话影响与列表核实专属指引；独立复核确认两项关闭。Round55 在真实 TLS/WS + Nginx 拓扑完成 `443→8443`，Xray 始终为 `127.0.0.1:10000`，双服务 active，OpenSSL 与真实 WS/TLS 客户端通过；菜单本身如实显示 partial。Round56 修复 TLS 客户端探针使用新版 Xray 已删除 `allowInsecure` 的问题，改为受管证书 SHA-256 固定，真实 TLS inbound 经 `18443` 获得 `REAL_CLIENT_PASS`，原 WS `10000` 回归通过。
+
+Round57 已把 18 个契约 ID 全部绑定到实际存在的真实截图/转录，并用 `r56b` 重拍首页、窄屏、英文、ASCII、new/legacy/fault/relay、维护、语言和取消共 12 个核心画面；ASCII 转录无 ESC/非 ASCII 字节。不同候选与只读夹具均在矩阵中明确标注，因此这不是统一最终 SHA 的 18/18 签收。
+
+`5b099625f`、`b62d4b117` 与 `a525eed22` 的七条 PR workflow 均全部 success；`a525eed22` 原始列表见 `evidence/round56-20261212/ci-runs.json`。
+
+**整体仍 NO_GO / OPEN。** 三类端口结果页尚缺 ASCII/NO_COLOR、其他高度与原生 RTL；Nginx/TLS 仅覆盖单一 TLS/WS 拓扑，relay/balance、DNS/域名、其他传输、更新、备份恢复和迁移仍需最终候选复验。18 屏最终独立设计复核、前后对照与 owner 签收、旧用户会话断开、剩余动态消息、在线 Actions 翻译、Windows/手机、D2-07/D2-13 与正式 OPS 重签继续开放。CI 全绿不能替代这些产品验收。
+
+---
+
+# 历史状态指针（2026-12-12，Round44）
+
+Round44 在独立 `none/ws` 容器取得中英文 80×24 `result-partial`，明确“已提交、未返回客户端探测结论”；Round43 取得真实回滚 `result-error`。Round40 曾完成 443→8443 direct Reality 成功迁移，Round42 实际删除 `r40-preview`。这些结论只适用于各自候选和范围，详见 [Round44 报告](report-round44-20261212.md)及 [Round43 报告](report-round43-20261212.md)。
+
+---
+
+# 历史状态指针（2026-12-12，Round37）
+
+[Round37 日志任务报告](report-round37-20261212.md)、[菜单覆盖](menu-coverage-round37.json)及 [Round37 证据索引](evidence/round37-20261212/evidence-index.json)。日志快照改为最新 200 条、N/P 分页、R 刷新和六语反馈；follow 明确停止与 5 分钟上限；增加控制序列/凭据脱敏及大文件取消检查。`de27cfc83` 的 CI 以 `evidence/round37-20261212/ci-runs.json` 为准。
+
+---
+
+# 历史状态指针（2026-12-11，Round36）
+
+[Round36 服务操作结果页报告](report-round36-20261211.md)、[菜单覆盖](menu-coverage-round36.json)及 [Round36 证据索引](evidence/round36-20261211/evidence-index.json)。服务状态改为 typed 页面；启停/重启明确对象与影响，取消可停留，执行后重新读取真实 active/inactive 状态，命令结束但状态不符时显示“未验证”。真实 PTY 验证 Xray 状态、取消和重启后 active；未主动制造停止 outage。
+
+---
+
+# 历史状态指针（2026-12-11，Round35）
+
+当前入口为 [Round35 取消/输入与真实探针报告](report-round35-20261211.md)、[Round34 信息层级与诊断索引报告](report-round34-20261211.md)、[Round33 真实服务与恢复报告](report-round33-20261211.md)、[菜单覆盖](menu-coverage-round35.json)、[18 屏补充矩阵](design-screen-matrix-round35-supplement.json)、[子 Agent 记录](agent-handoffs-round35.md)及 [Round35 证据索引](evidence/round35-20261211/evidence-index.json)。产品 HEAD `fecb70a2b`，候选 `1538cb8c…`，catalog **1042**。
+
+Round35 关闭备份取消停留、安装输入上下文/局部重试及固定 doctor 消息的一部分；新增 D→3 真实客户端/转发探测入口，区分通过、已尝试未通过和未运行，并修复 stderr 泄密与预检误标。默认 `finalrule` 下真实 VLESS/Reality 会话被私网/回环出站安全规则黑洞；临时最小测试放行后真实 HTTP 200/31 字节/marker 通过，配置已恢复。15 份 PTY、15 张重建 PNG、11 组可见语义检查、定向/全仓/race 与独立审查记录均保留。
+
+**这仍不是 18 屏最终签收或完整业务复验。** 完整 18 屏独立/owner 接受、全量六语动态消息、在线 Actions 翻译、Windows/RTL/手机、最终候选 Nginx/TLS/relay/更新/恢复全拓扑、D2-07/D2-13、正式 OPS 重签仍未关闭。整体 Goal 继续 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-11，Round34）
+
+Round34 将六语 40 列首页压缩为三行事实，去除用户页重复 Selected 和长限制，主用户 R 改为可停留阻止页；诊断改为失败优先分页索引、单项完整详情和限制帮助。最终 SHA 完成 45 份真实 PTY、45 张 VT100 重建 PNG，全仓 test/vet/race、56 项 i18n、965 catalog、127 源扫描、93 颜色和隐私检查通过，七个主 workflow、real-root acceptance 与 Privacy Guard 均 success。详见 [Round34 报告](report-round34-20261211.md)。
+
+Round33 在真实 Xray active/stopped、443→8443 与 18443 冲突中确认并修复“未验证回滚仍诱导重试”，`cd955b6be` 另覆盖 UNKNOWN/空事务结果；其 PTY 中间候选 SHA 未能由留存产物证明，已如实标注。
+
+---
+
+# 历史状态指针（2026-12-11，Round32）
+
+Round32 将首页 D、诊断组和端口结果页 D 接入结构化诊断摘要、全部检查、主动重跑与条件备份入口；`386aa3a3d` 及候选 `589aba61…` 的证据仍只代表空根目录失败/跳过场景，已由 Round33/34 的真实服务和索引化详情继续推进。详见 [Round32 报告](report-round32-20261211.md)。
+
+---
+
+# 历史状态指针（2026-12-11，Round31）
+
+Round31 完成 doctor 参数错误、4 条稳定 UsageError、bridge 摘要边界及 doctor 人类报告首批 21 个检查消息、4 类建议、5 条限制的六语化；`aa943a223` 七项 workflow success，catalog 894。其 CLI 翻译不等于菜单结果页产品化，Round32 已修复该调用链缺口。8 张 Reality 节点截图仍绑定旧屏幕候选 `74404987…`。详见 [Round31 报告](report-round31-20261211.md)。
+
+---
+
+# 历史状态指针（2026-12-11，Round30）
+
+当前验收入口为 [Round30 终端视觉降噪、窄屏可用性与真实状态补证](report-round30-20261211.md)、[Round30 菜单覆盖清单](menu-coverage-round30.json)、[Round30 18 屏证据矩阵](design-screen-matrix-round30.json)、[Round30 独立 QA 与修复闭环](visual-qa-round30.md)及[Round30 证据索引](evidence/round30-20261211/evidence-index.json)。产品提交 `62649fb18bf4c3c1122de3853707c8a4e76436f6` 的七项 GitHub Actions 均 success；证据提交为 `e37a0a588`。最终候选 `idleleo` SHA-256 `7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7`。
+
+本轮去除强制背景与装饰横线、统一两列留白，补拍真实 Xray active/inactive、relay 和 TLS partial，并修复独立 QA 发现的 40 列用户页标题滚失。最终六语用户/删除语义 36/36、40 列用户标题 18/18，relay 真实安装及 HTTP 转发 8/8。**整体 Goal 仍 NO_GO / OPEN**：D2-07、D2-13、高级人类报告本地化、在线翻译、Windows Terminal/RTL/手机和负责人最新视觉签收未关闭；CI 全绿不替代产品验收。
+
+---
+
+# 历史状态指针（2026-12-10，Round28）
+
+当前产品验收入口为 [Round28 终端信息架构、常用任务与六语续作](report-round28-20261210.md)、[Round28 菜单覆盖清单](menu-coverage-round28.json)、[18 屏证据矩阵](design-screen-matrix-round28.json)、[Round28 视觉复核](visual-review-round28.md)、[首轮独立视觉 QA](visual-qa-round28-independent.md)、[最终独立 QA：11 PASS / 5 PARTIAL / 2 REUSED](visual-qa-round28-final.md)及[证据索引](evidence/round28-20261210/evidence-index.json)。最后产品提交 `bdaaad207d17822d42c32c07abff28b96e91d047` 的 CI 结果以[最终证据索引](evidence/round28-20261210/evidence-index.json)为准；最终候选 `idleleo` SHA-256 为 `c06af69f360fc80e86d8cf1ef4ba13c42452df5a68ca9c8ec99d858448b90789`，全仓 Go 测试、vet、关键包 race、56 项 i18n 测试、850 条 catalog 与 126 源扫描通过。
+
+Round28 已改善网络/证书/运行/维护任务分组，接入备份选择、防火墙默认端口、用户二维码、relay 编辑、block/balance、完整调度器状态与安装/移除等常用流程，并修复多用户选择引导和语言持久化提示。这些是阶段交付，**不等于整体 Goal 验收通过**。D2-07、D2-13、149 条 UsageError 逐语翻译、doctor/service/stats/ops typed-report、真实在线翻译、最终候选 18 屏独立签收、Windows Terminal/RTL/手机实测仍未全部关闭；完整 Goal 继续 **NO_GO / OPEN**，`RELEASE_AUTHORIZED=NO`。
+
+Round26 的 D2-14 PASS、Round22/27 的历史视觉与 OPS 结论继续只适用于各自候选和范围，不因本轮 CI 全绿而转移或重签。以下历史正文保留原时间戳，不作为当前候选状态。
+
+---
+
+# 历史状态指针（2026-12-09，Round25）
+
+当前验收入口为[第二十五轮默认字体与证书盘点报告](report-round25-font-and-cert-inventory-20261209.md)、[第二十四轮视觉与环境报告](report-round24-visual-20261209.md)、[第二十三轮交付与 CI 报告](report-round23-delivery-20261209.md)、[第二十二轮验收账本](acceptance-ledger-round22-20261209.md)及[第二十二轮证据索引](evidence-index-round22-20261209.json)。冻结产品候选 `idleleo` SHA-256 为 `ff6db2da464f17b906f998176e147d68f9086bd85c6315ca1aadd7c0349f8665`；Round24主实机矩阵66/0、38帧，最新独立QA对18屏为18 PASS / 0 PARTIAL / 0 FAIL。Round22隔离Pebble续期与服务重载失败回滚流程为61 PASS / 0 FAIL。本轮只读证书续期来源盘点的定向测试与隔离CLI实测通过，但未执行Bash→Go writer handoff。D2-14、D2-07、D2-13及外部终端能力仍未全部完成；所有语言按宿主终端默认字体处理，不要求额外安装专用字体。完整 Goal 仍 **NO_GO / OPEN**。
+
+---
+
+ > **历史记录说明：** 以下主体内容是 2026-12-02 的历史审计，不代表当前候选或最新验收状态。当前状态请以本文件顶部的第二十二轮指针为准。
+
+日期：2026-12-02  
+分支：`work/go-hardening-parity-20261119`  
+起始 HEAD / 当时远程分支 HEAD：`d2151fa40981724edac398ebdc893687b86844e8`（本轮 `git fetch` 后仍一致）  
+当前候选 Go 二进制 SHA-256：`01a7553e0bb30178370987be2f8fb5a3af0ffaa0eb4080f1c34f662cd296e27a`  
+recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba966031d4ff7d6`  
+结论：**NO_GO（本轮实现与业务回归有实质进展，但整体验收仍不满足终端产品化主契约）**。
+
+## 执行摘要
+
+本轮继续在现有开发分支工作，未回退到任务包审计基线。逐项确认主分支/远程分支、分支名和工作树后继续集成。任务包中已归档的 `GOAL.md` 为主契约；局部分层背景参考图及 `SCREEN_SPEC.md`、`screens.json` 作为视觉/交互验收依据。旧工作树包含大量未跟踪历史审计材料，本轮只拟提交本目录新证据与本轮源文件，不纳入相邻旧目录。
+
+本轮确认并修复了三项可复现体验问题：
+
+1. 健康状态使用中性局部背景配绿色状态标志，避免整块高饱和绿底；标题重复已消除。
+2. 备份操作保留默认取消确认，再调用现有 Go `backup create --json` 业务核心；结果重组为本地化状态、文件数/大小、归档路径和 SHA-256，并保留明确返回。默认拒绝不创建归档有回归测试覆盖。
+3. 对外入口端口错误页不再输出内部命令退出码或叠加第二个通用返回提示；结果页等待用户明确输入返回键。
+
+另外修复了命令输出敏感字段脱敏误伤 `MainPID` 的问题，以及 Xray systemd 重启健康检查、回滚状态渲染和六语消息问题。菜单只通过既有 Go CLI 报告/事务入口执行；没有另建业务核心。
+
+## 验证结论
+
+- `go test ./... -count=1`：通过；`go vet ./...`：通过；`go test -race ./internal/host ./internal/runtime ./internal/change ./internal/cli -count=1`：通过。日志在 `evidence/logs-go-*.log`。
+- `python3 i18n/tools/translate_go.py --check`：通过，Go catalog 校验 355 条；i18n Python 单测 44 项通过，日志在 `evidence/logs-i18n-*.log`。
+- `python3 i18n/tools/check_go_user_messages.py`：失败，报告 411 个 GAP。审计确认其中既有静态人类可见消息，也含机器格式和扫描器误报；未批量豁免。全 CLI 六语用户可见文本覆盖仍未关闭。
+- 最新候选在真实 Docker/systemd、Xray `26.11.9`、Nginx 和 SOCKS 客户端环境执行 closeout：**86 PASS / 0 FAIL**；真实客户端验证 UUID 旋转、用户范围隔离、回滚后继续连接、Nginx 公有端口变更/失败回滚、备份恢复和 GeoData 本地签名源刷新。汇总 `evidence/business/terminal-final-20261202-confirmed/logs/closeout02-summary.json`。
+- 六语 × 40/80/120 列 × 24/40 行，7 个真实菜单场景均 36/36，共 252 个 PTY 捕获；另有故障回滚等场景，总计 261 个捕获。候选 SHA 与矩阵的绑定依据为同一次 closeout 的候选哈希、容器内 SHA 校验、summary 及 PTY 文件位于同一 `terminal-final-20261202-confirmed` 运行目录。矩阵不等价于 18 屏逐屏通过。
+- 本轮曾构建诊断候选 `6e7ae1c8…`，新备份页面一度绕过默认取消确认。发现后即将其标为无效尝试，补回确认与取消零写入测试，再构建/运行最终候选 `01a7553e…`。该无效尝试不作为通过证据；摘要见 `evidence/invalidated-backup-confirmation-attempt-20261202.md`。
+
+## 独立视觉复审
+
+独立 QA 对候选 `01a7553e…` 的 PTY 屏幕及参考图复核后仍判 **NO_GO**。QA 确认备份确认/结果页、端口错误页和故障回滚结果的本轮缺陷已修复。当前真实 PTY 重建图及旧候选对比图见 `evidence/screenshots/terminal-final-20261202-confirmed/`；这些是由完整 PTY transcript 重建的图像，不是物理终端拍照。
+
+仍未达到设计参考的主要差距：
+
+- 首页状态摘要还缺参考图的内部信息分组与更清晰的状态/菜单层级；用户列表仍是普通行条，缺少参考图式用户卡片/状态标识。
+- `screens.json` 定义 18 屏；本轮矩阵只覆盖若干通用页面/交互，不能代替 18 屏逐屏实现、真实路由和验收。首页首次安装、旧版、故障、relay，以及部分成功/错误/部分结果页面仍没有本候选的完整逐屏证据。
+- 没有真实物理终端、RTL shaping/阅读顺序验证或产品负责人视觉签收。PTy 字符流、渲染器截图不能证明真实终端字体与波斯语布局质量。
+- 菜单路由仍有产品缺口：首次安装 I/R 仅为说明/引导，旧版迁移执行流程不完整；常用传输/域名编辑缺菜单路径；证书续期仍以 dry-run 检查为主；组件更新和测速/流量监控的常用菜单能力不足。
+- 六语 catalog 完整性检查通过，但 411 GAP 审计未解决；不能以 355 条 catalog 验证或 252 个 PTY 捕获推断所有用户可见消息均已本地化。
+
+## 交付状态与发布边界
+
+最终任务账本见 `tasks.md`，18 屏矩阵见 `menu-coverage.json`，逐图对照见 `visual-review.md`，子 Agent 交接见 `agent-handoffs.md`，命令和文件映射见 `evidence-index.json`。此结论不是 Docker 开发候选版本通过声明。已按既有授权准备提交当前开发分支；不合并主线、不打 tag、不发布、不访问生产 VPS。待提交/推送后回填提交号和远程确认结果。
+
+## 后续首页布局候选
+
+候选 `5c5cdb07776375452fbb5cce2b19a3f553ba1cd350cfd6bbc131b4ed3f155b31` 在 80 列及以上分开服务健康和连接摘要，窄屏保留紧凑单卡。布局定向测试、全量 Go 测试、vet、关键包 race 和 355 条目录校验通过。该候选真实 Docker 回归已记录 Ubuntu ARM64 包索引下载失败，导致 jq 安装检查失败。后续已验证双入站、UUID 轮换、备份恢复和客户端连通，最终汇总为 85 通过、1 失败、261 份捕获。上文 86/0 与独立视觉判定对应 `01a7553e…`，本候选的最终结论单独记录。
+
+开发分支已推送菜单改进 `7486f7c9` 与终端兼容及证据门禁修复 `ff3851f4`。后者另做六语真实 PTY 验证，6/6 在 NO_COLOR 模式下无 ESC。原色彩扫描器本地生产输出风险计数为 0。远程门禁结果以各提交的 Actions 为准。
+
+提交 `461ffdd2` 的两个 Privacy Guard、Go parity stage gate、Go CLI catalog、预览资格与 Rill 作业已通过。查询时 Test Install、生产对等资格和容器变更验收继续运行。
+
+提交 `8b93b6df` 已核实为远程开发分支 HEAD。简化确认页的构建 SHA-256 为 `8169579f14f9b049f13ab784b6ff3fa48358dc42697fedb33c9f90c8bf915f35`。真实 Docker 回归已启动，使用修正后的采集器保留确认前的空输入。矩阵脚本的文件数断言仅验证采集数量，验收还需逐份核对本地化确认标题、保留的目标与端口、默认取消提示及停留位置。
+
+远程提交 `8b93b6df` 的 9 个 CI 作业均通过，[原始状态](evidence/ci-8b93b6df.json)。同源候选 `8169579f…` 的六语确认页 36/36 已通过实际转录检查。整体验收仍为 NO_GO。
+
+候选 `8169579f…` 的隔离 Docker 回归已完成，共 86 通过、0 失败、261 份捕获。正式矩阵中 36/36 UUID 确认页通过逐份检查。新增用户取消页显示未执行更改。取消后的配置检查未留下可核验输出，单独的新增用户提交和客户端结果仍开放。
+
+运行诊断新增六语流量采样入口，复用 Go 的只读统计查询。Docker 内真实 Xray HTTP 代理承载本地客户端请求后，在 80×24 PTY 通过菜单读取 3 次，上下行计数非零。后两次采样之间未继续送流，所以速率为 0。首次运行的固定 PATH 挂载错误及修复后转录均保留。结果仍沿用原 CLI 文本，产品化结果页与波斯语实际显示仍须复核。
+
+后续流量结果页已改为六语进度、上/下行累计字节和返回操作。[英文 80×24 PTY 重建](evidence/screenshots/traffic-result-en-80x24.png) 显示真实 Xray 转发后的读数 159 B / 395 B。Go CLI、i18n 包及 361 条目录检查通过。当前页面仍未展示采样间速率。
+
+后续候选接入现有采样间速率。隔离 Docker 内持续发送本地真实 Xray 代理请求，英文 80×24 PTY 显示上行 317.48 B/s、下行 788.72 B/s，验证脚本断言两项均为正值。Go CLI 测试及候选构建通过。[验证脚本](evidence/business/traffic-rate/verify.sh)与[转录](evidence/business/traffic-rate/traffic-en-80x24.pty.log)。
+
+速率结果页在同一候选中复测 zh、en、fr、fa、ru、ko。六份真实 Xray PTY 转录均包含本地化采样提示、上下行累计量与正速率，按 0 后重新显示诊断菜单。波斯语转录只验证文案和交互，字形与书写方向仍待终端复核。
+
+测速菜单已接入六语确认和结果。Ubuntu 隔离 Docker 的英文 80×24 PTY 验证默认取消、断网错误以及实际 Cloudflare 下载，结果 16.25 Mbps。候选由 367474fe 加源码补丁构建，哈希和转录见 evidence/business/speedtest-menu。Go CLI、i18n、测速包和 419 条目录校验通过。
+
+测速菜单的 zh/fr/fa/ru/ko 已在 Ubuntu 断网容器真实 PTY 补测，10 份转录分别验证取消及确认后失败。连同英文，六语的确认、默认取消和错误反馈均有运行证据。实际联网测速成功证据为英文。
+
+手动续期菜单复用现有调度器。候选 SHA-256 86d1694d9bc0776f4c88712e9445e5a36b399a3a1d99b7fdbbcfa58c111296e0，Ubuntu 真实 PTY 确认同时配置两任务时只执行 cert-renew。缺少证书时跳过；未标记沙箱被拒绝。首轮错误传入 --container 的失败转录保留。实际 ACME 签发及服务重载待验证。

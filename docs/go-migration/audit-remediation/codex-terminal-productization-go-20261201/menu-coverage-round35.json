@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "round": 35,
+  "date": "2026-12-11",
+  "baseline": "a2496ad1519fe16a49ddfc612811c5554e83d730",
+  "productHeads": {
+    "round33": "cd955b6bec8c1ccbcd76643d7d8315e2a84cb3f4",
+    "round34": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
+    "round35Initial": "e81d4a33264949ba2d14f1813569f82efc0df3e9",
+    "round35Final": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328"
+  },
+  "finalHead": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+  "catalogMessages": 1042,
+  "overall": "ROUND35_INPUT_CANCEL_AND_REAL_PROBE_INCREMENT_GOAL_NO_GO_OPEN",
+  "evidenceLevels": {
+    "PTY_BUSINESS_VERIFIED": "Real candidate in disposable systemd container with actual service/config evidence and PTY",
+    "PTY_VERIFIED": "Real PTY navigation/render evidence; no new successful write is implied",
+    "REAL_HTTP_PASS_WITH_TEST_FIXTURE_ALLOW": "Real Xray client and HTTP body passed only after a temporary 127.0.0.1:18080 freedom allow rule in the disposable test config; restored byte-for-byte afterwards",
+    "REAL_SESSION_HTTP_BLOCKED_BY_DEFAULT_GUARD": "Authenticated VLESS/Reality session reached direct outbound but Xray finalrule blackholed the loopback/private origin; no HTTP pass claimed",
+    "UNIT_VERIFIED": "Go/Python regression or isolated fixture only",
+    "CORE_ONLY": "CLI/core capability exists but this round did not execute it through the menu",
+    "BLOCKED": "External artifact, authorization or environment dependency remains"
+  },
+  "changedRoutes": [
+    {
+      "task": "backup create confirmation and cancellation",
+      "route": "doctor B / maintenance backup create → confirmation 0",
+      "core": "existing transactional backup create; cancellation dispatches nothing",
+      "status": "PTY_VERIFIED_ON_E81D4A332_AND_UNIT_VERIFIED_ON_FINAL",
+      "evidence": "pty/backup-confirm-zh.pty.log and backup-cancelled-zh.pty.log; TestMenuBackupCancelKeepsTaskTitleAndWaitsForReturn",
+      "proves": "Task-specific title '创建备份（包含密钥）…', default-no wording, 1 continue / 0 cancel, persistent cancelled page until explicit return.",
+      "gap": "No new successful backup creation or restore on the final candidate; inherited business evidence is not re-signed."
+    },
+    {
+      "task": "install port/domain/server-name input pages",
+      "route": "first install I → node type → public port / domain / SNI",
+      "core": "existing install planner and transaction; presentation and local validation only",
+      "status": "PTY_VERIFIED_ON_E81D4A332_AND_UNIT_VERIFIED_ON_FINAL",
+      "evidence": "pty/install-port-context-en.pty.log and install-port-invalid-en.pty.log; TestMenuInstallPortDefaultAndRetry",
+      "proves": "Port page retains Install proxy node / Node type context, shows Default: 443, retries bad input locally, and treats 0/EOF as cancel.",
+      "gap": "No complete menu-driven installation on the final candidate; the real Xray node was installed by CLI. Domain/SNI changes are unit-covered, not separately PTY-captured."
+    },
+    {
+      "task": "doctor localized findings",
+      "route": "D → 1 → check detail",
+      "core": "stable doctor message/cause keys; JSON English contract retained",
+      "status": "UNIT_AND_PTY_VERIFIED_FOR_MAPPED_FINDINGS",
+      "evidence": "30 additional check messages plus service-access/client-probe/relay mappings; six-language tests; final failure PTY",
+      "proves": "Mapped backup/lock/geodata/service/probe messages and both probe Cause classes display in the selected language while bounded technical Detail remains available.",
+      "gap": "Unmapped dynamic messages, raw technical Detail and other service/stats/ops reports are not all localized."
+    },
+    {
+      "task": "real client / relay probe from menu",
+      "route": "D → 3 → HTTP origin URL → optional response marker → result → 1 all checks / 2 again / 0 return",
+      "core": "existing doctor.RunWith and clientprobe.Probe/ProbeForward; no second network implementation or write transaction",
+      "status": "PTY_FAILED_DEFAULT_GUARD_AND_PTY_SUCCESS_WITH_TEMPORARY_TEST_ALLOW",
+      "evidence": "pty/probe-url-final-zh, probe-invalid-url-final-en, probe-marker-final-zh, probe-failed-*, probe-success-final-zh; logs/client-probe-success.json and default-fail.json",
+      "proves": "Ordinary operators supply only an HTTP URL and optional body marker. Invalid URLs retry locally; cancellation before dispatch; failed typed report remains visible; success only when the core returns status ok and marker validation passed.",
+      "gap": "No general internet DNS-path, TLS-origin, Nginx/TLS or relay topology was newly passed. Loopback/private origins may be blocked by the existing safety finalrule; the menu explains this and never weakens it."
+    },
+    {
+      "task": "per-check evidence semantics",
+      "route": "D → 1 → client-probe/relay-probe detail; D → 3 result",
+      "core": "JSON enum retained; ErrNotStarted distinguishes preflight/process-start/dial failures from a request attempt",
+      "status": "UNIT_AND_PTY_VERIFIED",
+      "evidence": "menuDoctorCheckEvidenceLabel; TestMenuDoctorProbeEvidenceMatchesCheckOutcomeInSixLanguages; TestClientProbeNotStartedErrorIsNotRun; TestRelayProbeNotStartedErrorIsNotRun",
+      "proves": "OK shows request passed; started-and-failed shows attempted but not passed; preflight/not-run shows no real request. Aggregate evidence is only raised by an OK probe.",
+      "gap": "Existing JSON field evidence=REAL_CLIENT_PASS remains on started-but-failed requests for compatibility; its historical enum name is not a success claim. Preflight failures now use NOT_RUN."
+    },
+    {
+      "task": "bounded and redacted client diagnostics",
+      "route": "doctor probe technical Detail",
+      "core": "mutex-protected 8 KiB tail buffer; max 400 characters appended to error; credential masking before tail",
+      "status": "UNIT_VERIFIED_AND_RACE_VERIFIED",
+      "evidence": "TestWithClientLogRedactsCredentialCanaries; TestBoundedLogKeepsNewestBytes; TestProbeFailureIncludesBoundedClientLogWithoutCredentials; race log",
+      "proves": "UUID, privateKey and pbk/sid canaries are removed; concurrent stderr writes/reads do not race; successful probes discard client logs.",
+      "gap": "The redactor is deliberately pattern-based and cannot promise to recognize every arbitrary secret format. Technical output remains sensitive and is sanitized again before public evidence commit."
+    },
+    {
+      "task": "low-level path inputs for ordinary users",
+      "route": "reachable common maintenance flows",
+      "core": "existing managed paths and archive chooser",
+      "status": "SOURCE_AUDIT_NO_REACHABLE_ORDINARY_PROMPT_FOUND",
+      "evidence": "Round35 search-agent audit plus main-flow route verification",
+      "proves": "menuChangePort validator/service inputs have no reachable change-port route; generic backup-verify/cert-issue path branches are preempted by typed maintenance tasks; service operations select Xray/Nginx.",
+      "gap": "Dead/unreachable legacy branches should still be removed or isolated in a later hardening pass; this is not counted as a user-facing defect fixed by deleting business logic."
+    }
+  ],
+  "inheritedRoutes": "All other tasks and statuses inherit menu-coverage-round34.json and its predecessors; no CORE_ONLY/UNIT_VERIFIED route was upgraded merely because CI or unrelated tests passed.",
+  "newOrRemainingProductGaps": [
+    "Full final-SHA 18-screen recapture, independent design signoff and owner visual acceptance remain open.",
+    "Doctor unmapped dynamic messages/Cause/Detail and service/stats/ops typed reports are not fully sentence-localized; online Actions translation generation has not run.",
+    "Windows Terminal/ConPTY, native RTL shaping, mobile SSH and exhaustive six-language × size matrix remain unverified.",
+    "Real Nginx/TLS, DNS/domain data plane, relay, port mutation, migration, update, backup-create/restore and full user flows were not requalified on this final candidate.",
+    "D2-07 and D2-13 remain open; formal OPS reconciliation and any approved difference are unchanged.",
+    "The first final3 full go test hit an existing deploy Nginx 1-second worker-generation timing failure; isolated rerun passed and the full suite was rerun. Neither the initial failure nor the rerun is hidden."
+  ],
+  "evidenceNote": "Round35 early seven PTY are bound to e81d4a332; final probe summary/input frames were captured on the pre-hardening 1540d237 candidate and result frames are recaptured on the final3 candidate after P1 fixes. run.json records exact per-file provenance; no single SHA is falsely assigned to every inherited artifact."
+}

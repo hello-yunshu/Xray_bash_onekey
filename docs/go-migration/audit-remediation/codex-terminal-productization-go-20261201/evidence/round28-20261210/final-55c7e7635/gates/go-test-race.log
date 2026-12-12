@@ -1,0 +1,5 @@
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	4.803s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	1.341s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	1.342s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	2.238s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	1.523s

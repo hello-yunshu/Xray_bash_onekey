@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "round": 35,
+  "date": "2026-12-11",
+  "scope": "Backup cancellation, install input context, doctor findings and real-request probe only; not an 18-screen signoff",
+  "baselineMatrix": "design-screen-matrix-round34-supplement.json",
+  "productCommit": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+  "screens": [
+    {
+      "evidenceId": "backup-confirm-and-cancelled",
+      "supportsContractIds": ["result-cancel", "maintenance"],
+      "status": "REAL_PTY_E81D4A332",
+      "languages": ["zh"],
+      "sizes": ["80x24"],
+      "evidence": "evidence/round35-20261211/screenshots/backup-confirm-zh.png and backup-cancelled-zh.png",
+      "proves": "Task title includes backup creation, default cancellation is explicit, 1/0 choices are short, and cancellation remains on a quiet result page until 0 return. No backup is claimed.",
+      "gap": "No successful backup create/restore on final candidate and no six-language final capture."
+    },
+    {
+      "evidenceId": "install-port-context-and-local-retry",
+      "supportsContractIds": ["add-user-or-install-input", "result-error"],
+      "status": "REAL_PTY_E81D4A332_AND_UNIT_FINAL",
+      "languages": ["en"],
+      "sizes": ["80x24"],
+      "evidence": "evidence/round35-20261211/screenshots/install-port-context-en.png and install-port-invalid-en.png",
+      "proves": "The input page retains install/node-type breadcrumb and default 443; invalid value is rejected in place with a bounded reason and retry prompt rather than aborting the whole flow.",
+      "gap": "No complete final-candidate menu install; domain/SNI input pages are covered by unit tests only."
+    },
+    {
+      "evidenceId": "doctor-real-probe-input-result-detail",
+      "supportsContractIds": ["home-fault", "result-error", "result-ok", "maintenance"],
+      "status": "REAL_PTY_FINAL4_FAILED_AND_PASS_WITH_TEST_FIXTURE_ALLOW",
+      "languages": ["zh", "en"],
+      "sizes": ["80x24"],
+      "evidence": "evidence/round35-20261211/screenshots/doctor-summary-final-zh.png, probe-url-final-zh.png, probe-invalid-url-final-en.png, probe-marker-final-zh.png, probe-failed-final4-zh.png, probe-detail-final4-zh.png, probe-success-final4-zh.png",
+      "proves": "D → 3 offers a single URL field and optional marker; failure and success are distinct stable result states. Evidence text says attempted-but-failed rather than real-client-pass; success is shown only for a core OK with HTTP 200 and marker. Full technical Detail and next actions remain available.",
+      "gap": "Success requires a temporary loopback-only allow in the disposable test Xray config because default finalrule blocks private/loopback origins. Default failure is also real evidence. No Nginx/TLS/relay/DNS-domain topology or owner signoff."
+    }
+  ],
+  "contractScreenChanges": {
+    "result-cancel": "Backup cancellation specifically improved and captured; other task cancellation stages are not all revalidated.",
+    "result-error": "Probe failure now has a persistent task result, localized fixed cause and honest evidence label; not a general redesign of every error page.",
+    "result-ok": "Real probe success captured with concrete HTTP status/body bytes; this is not a node install or full-system healthy verdict.",
+    "maintenance": "Backup confirm/cancel and doctor probe support the task-overview pattern; no all-task visual acceptance.",
+    "unchangedScreens": ["home-new", "home-legacy", "home-relay", "add-user", "remove-preview", "port-preview", "result-partial", "language", "home-ascii"],
+    "unchangedEvidence": "No new final-SHA independent capture for these screens; inherited evidence statuses remain unchanged."
+  },
+  "beforeAfter": [
+    {
+      "before": "Round34 report and PTY: backup confirmation used a generic title and cancellation feedback could be immediately cleared; install port prompt lacked task context and invalid input aborted.",
+      "after": "Round35 early PTY plus final unit tests: task-specific backup title and persistent cancelled page; titled/defaulted install input with local retry."
+    },
+    {
+      "before": "Doctor menu could display aggregate FILE_AND_SERVICE on a failed client-probe detail, while REAL_CLIENT_PASS in JSON was ambiguous; CLI-only --client-probe required flags.",
+      "after": "D → 3 URL/marker flow; per-check passed/attempted-failed/not-run semantics; preflight errors use NOT_RUN; bounded redacted client logs; six-language success/failure fixed messages."
+    }
+  ],
+  "summary": {
+    "contracted18UnconditionalPass": false,
+    "newContractedScreenSignoffs": 0,
+    "ownerSignoff": "NOT_OBTAINED",
+    "overall": "THREE_SPECIFIC_INTERACTION_INCREMENTS_IMPROVED; FULL_18_SCREEN_GOAL_STILL_NO_GO"
+  }
+}

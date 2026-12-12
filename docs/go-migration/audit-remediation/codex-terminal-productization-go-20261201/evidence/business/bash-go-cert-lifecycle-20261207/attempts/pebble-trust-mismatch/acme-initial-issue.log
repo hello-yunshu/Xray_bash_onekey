@@ -1,0 +1,39 @@
+[Mon Dec  7 02:06:38 UTC 2026] Using CA: https://pebble:14000/dir
+[Mon Dec  7 02:06:38 UTC 2026] Account key creation OK.
+[Mon Dec  7 02:06:38 UTC 2026] Registering account: https://pebble:14000/dir
+[Mon Dec  7 02:06:39 UTC 2026] Registered
+[Mon Dec  7 02:06:39 UTC 2026] ACCOUNT_THUMBPRINT='Ij9YG9EWYTAQMnsEdU5m-ZdUX-cVXgNk_RQvldygzDo'
+[Mon Dec  7 02:06:39 UTC 2026] Creating domain key
+[Mon Dec  7 02:06:39 UTC 2026] The domain key is here: /home/<user>/node.local_ecc/node.local.key
+[Mon Dec  7 02:06:39 UTC 2026] Single domain='node.local'
+[Mon Dec  7 02:06:40 UTC 2026] Getting webroot for domain='node.local'
+[Mon Dec  7 02:06:40 UTC 2026] Verifying: node.local
+[Mon Dec  7 02:06:40 UTC 2026] It seems the CA server is busy now, let's wait and retry. Sleeping for 1 seconds.
+[Mon Dec  7 02:06:41 UTC 2026] Processing. The CA is processing your order, please wait. (1/30)
+[Mon Dec  7 02:06:44 UTC 2026] Success
+[Mon Dec  7 02:06:44 UTC 2026] Verification finished, beginning signing.
+[Mon Dec  7 02:06:44 UTC 2026] Let's finalize the order.
+[Mon Dec  7 02:06:44 UTC 2026] Le_OrderFinalize='https://pebble:14000/finalize-order/Cs52je_3kbV39N6_pelhCcZWuDsYV_t-3z0O1YDUboQ'
+[Mon Dec  7 02:06:44 UTC 2026] Order status is 'processing', let's sleep and retry.
+[Mon Dec  7 02:06:44 UTC 2026] Sleeping for 5 seconds then retrying
+[Mon Dec  7 02:06:49 UTC 2026] Polling order status: https://pebble:14000/my-order/Cs52je_3kbV39N6_pelhCcZWuDsYV_t-3z0O1YDUboQ
+[Mon Dec  7 02:06:50 UTC 2026] Downloading cert.
+[Mon Dec  7 02:06:50 UTC 2026] Le_LinkCert='https://pebble:14000/certZ/0adc4d8f30495111'
+[Mon Dec  7 02:06:50 UTC 2026] Cert success.
+-----BEGIN CERTIFICATE-----
+MIIBjTCCATSgAwIBAgIICtxNjzBJUREwCgYIKoZIzj0EAwIwKDEmMCQGA1UEAxMd
+UGViYmxlIEludGVybWVkaWF0ZSBDQSAzYmI0ZGUwHhcNMjYxMjA3MDIwNjQ0WhcN
+MjcwMzA3MDIwNjQzWjAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQnKbFwOn
+JXuQhXJmQduqCVUnuM2X9TxFkT0Ojl0HjJOFOefdXTLFQpcnJu6oLTpWjIpG/Nxb
+D3iw41j2FkaP36NwMG4wDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUF
+BwMBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUXXIi1OqM9Z+Y6fHBuNq2VuqP
+DU8wGAYDVR0RAQH/BA4wDIIKbm9kZS5sb2NhbDAKBggqhkjOPQQDAgNHADBEAiBK
+bZcbt2Z+qxYsUROlgaTxqyJ7N549xdxKC/yK4FPAOQIgE6SyUs+//T5XZa6KHTuQ
+fMDFKF2yG3JZBUKl3pIvuVQ=
+-----END CERTIFICATE-----
+[Mon Dec  7 02:06:50 UTC 2026] Your cert is in: /home/<user>/node.local_ecc/node.local.cer
+[Mon Dec  7 02:06:50 UTC 2026] Your cert key is in: /home/<user>/node.local_ecc/node.local.key
+[Mon Dec  7 02:06:50 UTC 2026] The intermediate CA cert is in: /home/<user>/node.local_ecc/ca.cer
+[Mon Dec  7 02:06:50 UTC 2026] And the full-chain cert is in: /home/<user>/node.local_ecc/fullchain.cer
+[Mon Dec  7 02:06:50 UTC 2026] ARI suggestedWindow: 2027-02-04T02:06:43Z to 2027-02-06T02:06:43Z
+[Mon Dec  7 02:06:50 UTC 2026] Next renewal time picked from ARI window: 2027-02-04T04:13:33Z

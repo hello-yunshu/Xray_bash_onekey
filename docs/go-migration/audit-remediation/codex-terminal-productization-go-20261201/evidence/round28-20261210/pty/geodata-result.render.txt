@@ -1,0 +1,24 @@
+Component update
+
+  No signed Xray/Nginx component channel is configured.
+  Return and choose Configure signed component source. Updates still require
+  signature verification and explicit confirmation.
+
+  0  Back
+  Choose an action › 1
+Invalid choice. Enter a menu number.
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

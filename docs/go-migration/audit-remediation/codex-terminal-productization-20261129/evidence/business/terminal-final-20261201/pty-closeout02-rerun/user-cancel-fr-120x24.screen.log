@@ -1,0 +1,149 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé                                         [0m
+[48;5;238;32m  Xray: actif                                            [0m
+[48;5;238;32m  Nginx: actif                                           [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m2
+[2J[H[1;36mMenu › Utilisateurs[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mLister les utilisateurs[0m
+[48;5;238;36m 2 [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m 3 [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m A [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m S [0m  [36mAfficher les infos de connexion de l'utilisateur sélectionné[0m
+[48;5;238;36m U [0m  [36mModifier les identifiants de l’utilisateur sélectionné (UUID)[0m
+[48;5;238;36m R [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+[48;5;238;37m  Sélectionné : primary@example.invalid                                               [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  ▸ primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                     [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m A [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m S [0m  [36mAfficher les infos de connexion de l'utilisateur sélectionné[0m
+[48;5;238;36m U [0m  [36mModifier les identifiants de l’utilisateur sélectionné (UUID)[0m
+[48;5;238;36m R [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+[48;5;238;37m  Sélectionné : primary@example.invalid                                               [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  ▸ primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                     [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m A [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m S [0m  [36mAfficher les infos de connexion de l'utilisateur sélectionné[0m
+[48;5;238;36m U [0m  [36mModifier les identifiants de l’utilisateur sélectionné (UUID)[0m
+[48;5;238;36m R [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0mu
+Nouvel UUID (laisser vide pour en générer un ; 0 annule) [<uuid>]:
+› 
+[2J[H[1;36mModifier les identifiants de l’utilisateur[0m
+
+[48;5;238;1;97m  Cible: primary@example.invalid                                                                                                    [0m
+[48;5;238;37m  Entrée: VLESS-Reality-in · vless · raw · reality · 9443                                                              [0m
+[48;5;238;33m  Une modification sur la racine réelle écrit la configuration système et redémarre un service. Confirmez la cible et  [0m
+[48;5;238;33m  l’impact avant de continuer.                                                                                         [0m
+[48;5;238;97m  Modifier l’UUID redémarre Xray et coupe toutes les sessions actives. L’ancien UUID cesse immédiatement de            [0m
+[48;5;238;97m  fonctionner.                                                                                                         [0m
+[48;5;238;33m  Annulation par défaut. Choisissez 1 pour continuer.                                                                  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mContinuer[0m
+[48;5;238;37m  0  Annuler  [0m
+[48;5;238;1;97m  Confirmer l’action › [0m0
+[2J[H[48;5;238;37m  Annulé ; aucune modification effectuée.  [0m
+[48;5;238;37m  Aucune modification n'a été écrite.      [0m
+
+0  Retour
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mUtilisateurs[0m
+
+[48;5;238;37m  Les identifiants et liens de connexion sont masqués dans cette liste.  [0m
+[48;5;238;37m  Nombre d’utilisateurs : 2                                              [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  primary@example.invalid · Principal  [0m
+[48;5;238;97m  2  carol                   [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m A [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m S [0m  [36mAfficher les infos de connexion de l'utilisateur sélectionné[0m
+[48;5;238;36m U [0m  [36mModifier les identifiants de l’utilisateur sélectionné (UUID)[0m
+[48;5;238;36m R [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Utilisateurs[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mLister les utilisateurs[0m
+[48;5;238;36m 2 [0m  [36mAjouter un utilisateur…[0m
+[48;5;238;36m 3 [0m  [36mSupprimer un utilisateur…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé                                         [0m
+[48;5;238;32m  Xray: actif                                            [0m
+[48;5;238;32m  Nginx: actif                                           [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m

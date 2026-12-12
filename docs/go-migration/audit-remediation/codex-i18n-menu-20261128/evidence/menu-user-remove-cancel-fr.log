@@ -1,0 +1,58 @@
+2
+3
+primary@example.invalid
+
+0
+0
+0
+Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › Menu › Utilisateurs
+1 Lister les utilisateurs
+2 Ajouter un utilisateur…
+3 Supprimer un utilisateur…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Adresse e-mail de l’utilisateur:
+› Chemin du validateur de configuration Xray (vide pour la valeur par défaut, 0
+pour annuler) [/sandbox/usr/local/bin/xray]:
+› Confirmer l’action · Supprimer un utilisateur…
+Cible: primary@example.invalid
+L’utilisateur sera supprimé et la configuration appliquée ; les nouvelles
+connexions ne pourront plus utiliser ces identifiants.
+Annulation par défaut. Choisissez 1 pour continuer.
+1 Continuer 0 Annuler
+› Annulé ; aucune modification effectuée.
+Menu › Utilisateurs
+1 Lister les utilisateurs
+2 Ajouter un utilisateur…
+3 Supprimer un utilisateur…
+0  Retour    ?  Aide    L  Changer de langue
+Choisissez une action › Idleleo · Gestionnaire Xray 0.2.0-phase04
+État: Non installé
+Étape suivante : utilisez la commande d’installation existante pour un nouveau
+serveur. Pour une installation Bash existante, ouvrez d’abord Maintenance →
+Vérification de l’installation existante (lecture seule).
+------------------------------------------------------------------------------
+1 Nœuds et partage · Configuration, connexion et QR
+2 Utilisateurs · Consulter et gérer les identifiants
+3 Réseau et sécurité · Relais, backends, Guard, pare-feu
+4 Certificats · Validité et état du renouvellement
+5 Exécution et diagnostic · Trafic, journaux, services, contrôles de santé
+6 Maintenance et mises à jour · Sauvegarde, restauration, migration, mises à
+jour manuelles
+7 Paramètres · Langue et aide CLI
+0  Quitter    ?  Aide    L  Changer de langue
+Choisissez une action › 

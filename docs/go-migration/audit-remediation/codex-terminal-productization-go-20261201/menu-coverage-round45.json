@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "round": 45,
+  "date": "2026-12-12",
+  "candidateCommit": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "ef1cb9e67bd06df0f37335541a918f659e187985f5ef4f0710e7639c4095989c",
+  "overall": "RESULT_PARTIAL_ALL_SIX_LANG_80X24; RESULT_ERROR_ZH_EN_ONLY; FULL_MATRIX_AND_18_SIGNOFF_OPEN",
+  "screens": [
+    {
+      "contractId": "result-partial",
+      "status": "SIX_LANG_REAL_80X24_CORE",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "transactions": {
+        "en": "10086→18086",
+        "zh": "18086→18087",
+        "fr": "18087→18088",
+        "fa": "18088→18089",
+        "ru": "18089→18090",
+        "ko": "18090→18091"
+      },
+      "evidence": "partial-screenshots/ and Round44 screenshots for zh/en",
+      "gap": "40/120 columns, ASCII, native RTL and owner visual acceptance."
+    },
+    {
+      "contractId": "result-error",
+      "status": "ZH_EN_80X24_ONLY",
+      "failedExtensionLanguages": ["fr", "fa", "ru", "ko"],
+      "reason": "PTY harness synchronization and Python attribute errors; two attempts actually committed 18444 after fault removal and were restored through formal edits.",
+      "evidence": "Round43 for valid zh/en; incident and restoration in Round45 report/gates",
+      "notClaimed": "No fr/fa/ru/ko rollback screenshot or coverage from r45 incomplete captures."
+    }
+  ],
+  "realityRestoration": {
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "xrayActive": true,
+    "listener": "*:8443",
+    "clientProbe": "REAL_CLIENT_PASS HTTP 200/589 bytes",
+    "faultRulesRemaining": false
+  },
+  "remaining": [
+    "result-error fr/fa/ru/ko with fixed synchronization and state closed loop",
+    "both result screens at 40/120 columns and ASCII/RTL",
+    "18-screen final audit and owner signoff",
+    "full topology, session disconnect, update, backup/restore and OPS work"
+  ]
+}

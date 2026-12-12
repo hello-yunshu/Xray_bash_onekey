@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "round": 41,
+  "scope": "read-only review of the six changed implementation/test files",
+  "reviews": [
+    {
+      "phase": "initial",
+      "verdict": "P1_FOUND",
+      "location": "internal/xraycfg/edit.go preserved transport handling",
+      "finding": "Clearing transport exemptions on a listen-only edit caused unchanged WS/gRPC ports to be bind-probed against the running Xray listener, potentially rejecting a valid migration.",
+      "resolution": "Collected all pre-edit inbound ports as owned; kept duplicate assignment checks before bind probing; added listen-change, released-port reuse, released-port-to-primary and retained-inbound collision regressions."
+    },
+    {
+      "phase": "follow-up",
+      "verdict": "P1_CLOSED_NO_NEW_P0_P1",
+      "evidence": "Reviewer confirmed preserved-port handling and duplicate-first ordering in current edit.go/xraycfg.go.",
+      "residualNote": "External preemption of a port already in the old config predates this change and was not reproduced; it is not claimed as newly covered."
+    }
+  ],
+  "ciSubstitute": false
+}

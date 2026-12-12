@@ -1,0 +1,12 @@
+Proxy node installation
+
+  ✓ Proxy node installed
+  Mode: reality / raw / Reality
+  Service: active, enabled: enabled
+  Config: /etc/idleleo/conf/xray/config.json
+  sha256=8cdcf12641a2ef1c368ed82ba99c85db6222ede289084a71c0d49b317bf6dd5d
+  Next: add a user, then hand out the connection information.
+
+  0  Back
+
+  Choose an action

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-11-30T12:26:13Z",
+  "results": [
+    {
+      "job": "auto-update",
+      "result": "degraded",
+      "detail": "no Go release channel is configured; no automatic update runs (explicit product degradation, see `idleleo update configure`)",
+      "at": "2026-11-30T12:26:13Z"
+    }
+  ]
+}

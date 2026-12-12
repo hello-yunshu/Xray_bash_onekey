@@ -1,0 +1,8 @@
+{
+  "capture": "real Docker PTY; S opened old/new connection details",
+  "terminal": "80x24",
+  "credentialRows": "redacted in memory before writing screen reconstruction",
+  "rawTranscriptSha256": "9eb86e826106c776287f8d6c8465e80ee9805cdfc02bb9d9c6ffd1974cf3862c",
+  "isolatedFrameSha256": "ae0c26ce05c3a9a34373c402f74b8a41eb935a5455a7e6c74757cd24406ab528",
+  "renderOutput": "rendered - -> <HOST_HOME>/xray-go-work/candidate-round21/visual-followup-20261209/frames/port-preview-expanded-sanitized.render.txt , <HOST_HOME>/xray-go-work/candidate-round21/visual-followup-20261209/frames/port-preview-expanded-sanitized.png"
+}
