@@ -5532,6 +5532,62 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "e722d781d9ad9e71641412bcc9f4ee8948874faaa1258921cb8846879bef38ae"
     },
+    "menu.install.balance.backendPrompt": {
+      "source": "Initial secondary Reality backend host:port (optional; leave empty to add later)",
+      "context": "Reality-balance primary install: optional first secondary Xray/Reality backend, not a public Nginx endpoint.",
+      "translations": {
+        "en": "Initial secondary Reality backend host:port (optional; leave empty to add later)",
+        "zh": "初始 secondary Reality 后端地址 host:port（可选；留空可稍后添加）",
+        "fr": "Backend Reality secondaire initial host:port (facultatif ; laissez vide pour l’ajouter plus tard)",
+        "fa": "نشانی host:port بالادست Reality ثانویه اولیه (اختیاری؛ برای افزودن بعدی خالی بگذارید)",
+        "ru": "Адрес начального secondary-сервера Reality host:port (необязательно; оставьте пустым и добавьте позже)",
+        "ko": "초기 secondary Reality 백엔드 host:port(선택 사항; 나중에 추가하려면 비워 두세요)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "25902d497b90d9a97b9954e79ca1403626a6111b5312e91e330b628ea60e3047"
+    },
+    "menu.install.balance.backendInvalid": {
+      "source": "Enter the backend as host:port with a port from 1 to 65535, or leave it empty.",
+      "context": "Reality-balance primary install: invalid optional backend endpoint.",
+      "translations": {
+        "en": "Enter the backend as host:port with a port from 1 to 65535, or leave it empty.",
+        "zh": "请按 host:port 输入后端，端口需在 1 到 65535 之间；也可以留空。",
+        "fr": "Saisissez le backend au format host:port avec un port de 1 à 65535, ou laissez le champ vide.",
+        "fa": "بالادست را به‌صورت host:port با درگاه 1 تا 65535 وارد کنید یا خالی بگذارید.",
+        "ru": "Введите сервер в формате host:port с портом 1–65535 или оставьте поле пустым.",
+        "ko": "백엔드를 host:port 형식과 1–65535 포트로 입력하거나 비워 두세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "eda2ff2c93222734a66439f0492a5768210d3b3ca3ba2e86b03a06f7a55b7f8c"
+    },
+    "menu.install.balance.previewBackend": {
+      "source": "Initial secondary backend: %s",
+      "context": "Reality-balance primary install preview; %s is host:port or a dash when omitted.",
+      "translations": {
+        "en": "Initial secondary backend: %s",
+        "zh": "初始 secondary 后端：%s",
+        "fr": "Backend secondaire initial : %s",
+        "fa": "بالادست ثانویه اولیه: %s",
+        "ru": "Начальный secondary-сервер: %s",
+        "ko": "초기 secondary 백엔드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4dfc68cf14dd9e93d387a058e3d84c280fa0fd91264e05e0a8384f96f981abe3"
+    },
+    "menu.install.balance.identityAutomatic": {
+      "source": "The core generates the UUID, Reality key pair and short ID. Secondary nodes still need compatible connection identity; this wizard does not join them automatically.",
+      "context": "Reality-balance primary install: automatic local identity and explicit secondary-join boundary.",
+      "translations": {
+        "en": "The core generates the UUID, Reality key pair and short ID. Secondary nodes still need compatible connection identity; this wizard does not join them automatically.",
+        "zh": "UUID、Reality 密钥对和 shortId 由核心自动生成。secondary 节点仍需兼容的连接身份；本向导不会自动让它们加入。",
+        "fr": "Le cœur génère l’UUID, la paire de clés Reality et le short ID. Les nœuds secondaires doivent encore utiliser une identité de connexion compatible ; cet assistant ne les joint pas automatiquement.",
+        "fa": "UUID، جفت کلید Reality و shortId توسط هسته تولید می‌شوند. گره‌های ثانویه همچنان به هویت اتصال سازگار نیاز دارند؛ این ویزارد آن‌ها را به‌صورت خودکار متصل نمی‌کند.",
+        "ru": "Ядро создаёт UUID, пару ключей Reality и shortId. Secondary-узлам всё равно нужны совместимые данные подключения; мастер не выполняет их автоматическое присоединение.",
+        "ko": "UUID, Reality 키 쌍, shortId는 코어가 생성합니다. secondary 노드에는 호환되는 연결 ID가 여전히 필요하며, 이 마법사가 자동으로 참여시키지는 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d3c6b89e12a6bbb934f23f8b66b9295621abbf20f38d06d9e6202a149b673a72"
+    },
     "menu.install.preview.domain": {
       "source": "Domain: %s",
       "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
@@ -6007,6 +6063,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "7d1d44fd7cf1e6d8e6b88bd2f86fadbb8e511686bec8b15c4f06c6ea4cf50605"
+    },
+    "menu.install.type.realityBalancePrimary": {
+      "source": "Reality load balancer primary, manages Nginx",
+      "context": "First-run install type: reality-balance primary with managed Nginx and optional initial secondary backend.",
+      "translations": {
+        "en": "Reality load balancer primary, manages Nginx",
+        "zh": "Reality 负载均衡主节点（管理 Nginx）",
+        "fr": "Primaire d’équilibrage Reality, gère Nginx",
+        "fa": "گره اصلی توزیع بار Reality با مدیریت Nginx",
+        "ru": "Основной узел балансировки Reality с управлением Nginx",
+        "ko": "Reality 로드 밸런서 프라이머리, Nginx 관리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0ca321b869836b1b89689dd742e29497db077bd3c0eb430ba73bfef0f9e8c1a9"
     },
     "menu.action.speedtest": {
       "source": "Measure download speed",

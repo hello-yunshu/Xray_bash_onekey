@@ -25,18 +25,21 @@ import (
 // renders the real result.
 
 type menuInstallChoice struct {
-	mode      string // xraycfg mode: reality or tls
-	transport string // xraycfg transport
-	label     string // i18n key of the human option label
-	needs     bool   // whether a real certificate domain is required
+	mode          string // xraycfg mode: reality, reality-balance or tls
+	transport     string // xraycfg transport
+	label         string // i18n key of the human option label
+	breadcrumbKey string // optional short i18n key for input pages
+	needs         bool   // whether a real certificate domain is required
 	// camouflage marks Reality: the value is the SNI the node imitates, not a
 	// domain the operator owns, so it gets a safe default and different copy.
 	camouflage bool
 }
 
 var (
-	menuInstallReality = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
-	menuInstallTLSX    = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
+	menuInstallReality          = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
+	menuInstallTLSX             = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
+	menuInstallDispatch         = menuDispatchJSONErr
+	menuInstallArtifactResolver = menuInstallResolveArtifact
 )
 
 // menuInstallDefaultCamouflage is a well-known TLS site used as the Reality SNI
@@ -225,8 +228,15 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 			return
 		}
 	}
+	backend := ""
+	if choice.mode == "reality-balance" {
+		backend, ok = menuInstallReadOptionalBackend(ctx, scanner, opts, cfg, choice.breadcrumbKey)
+		if !ok {
+			return
+		}
+	}
 
-	menuInstallProxyPreview(opts, cfg, choice, port, domain)
+	menuInstallProxyPreview(opts, cfg, choice, port, domain, backend)
 	// A confirmation page accepts only an explicit "1"; it must not advertise
 	// "? Help"/"L Language", because anything that is not "1" is a No here and
 	// asking for help would silently cancel the install.
@@ -243,7 +253,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		return
 	}
 
-	art, err := menuInstallResolveArtifact(ctx, opts, cfg)
+	art, err := menuInstallArtifactResolver(ctx, opts, cfg)
 	if err != nil {
 		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, err)
 		return
@@ -258,11 +268,17 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	if domain != "" {
 		args = append(args, "--domain", domain)
 	}
+	if choice.mode == "reality-balance" {
+		args = append(args, "--role", "primary")
+		if backend != "" {
+			args = append(args, "--backend", backend)
+		}
+	}
 	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
 	}
 	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.install.running"))
-	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
+	code, raw, errRaw := menuInstallDispatch(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
 	if code != 0 {
 		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(fmt.Sprintf("%s (exit %d)", menuInstallReportError(raw, errRaw), code)))
 		return
@@ -313,7 +329,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
-func menuInstallProxyPreview(opts Options, cfg config, choice menuInstallChoice, port int, domain string) {
+func menuInstallProxyPreview(opts Options, cfg config, choice menuInstallChoice, port int, domain string, backend ...string) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	rows := []menuRow{
@@ -326,6 +342,16 @@ func menuInstallProxyPreview(opts Options, cfg config, choice menuInstallChoice,
 			key = "menu.install.preview.serverName"
 		}
 		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, key), sanitizeMenuText(domain)), Card: true})
+	}
+	if choice.mode == "reality-balance" {
+		target := "-"
+		if len(backend) > 0 && backend[0] != "" {
+			target = backend[0]
+		}
+		rows = append(rows,
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.balance.previewBackend"), sanitizeMenuText(target)), Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, "menu.install.balance.identityAutomatic"), Tone: menuToneMuted, Card: true, Wrap: true},
+		)
 	}
 	rows = append(rows,
 		menuRow{Text: i18n.T(cfg.lang, "menu.install.preview.impact"), Tone: menuToneWarning, Card: true, Wrap: true},
@@ -344,6 +370,7 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	choices := map[string]string{
 		"1": menuInstallReality.label,
 		"2": menuInstallTLSX.label,
+		"3": "menu.install.type.realityBalancePrimary",
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
@@ -351,6 +378,7 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		i18n.T(cfg.lang, "menu.install.type.prompt"), []menuRow{
 			{Text: "1  " + i18n.T(cfg.lang, menuInstallReality.label)},
 			{Text: "2  " + i18n.T(cfg.lang, menuInstallTLSX.label)},
+			{Text: "3  " + i18n.T(cfg.lang, "menu.install.type.realityBalancePrimary")},
 		})
 	value, ok := menuReadMappedOption(ctx, scanner, opts, cfg, i18n.T(cfg.lang, "menu.install.type.prompt"), choices)
 	if !ok {
@@ -358,6 +386,9 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	}
 	if value == menuInstallTLSX.label {
 		return menuInstallTLSX, true
+	}
+	if value == "menu.install.type.realityBalancePrimary" {
+		return menuInstallChoice{mode: "reality-balance", transport: "raw", label: value, breadcrumbKey: "menu.install.type.reality", camouflage: true}, true
 	}
 	return menuInstallReality, true
 }
@@ -388,6 +419,26 @@ func menuInstallReadDomain(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		"menu.install.domainPrompt", "", func(domain string) string {
 			if domain == "" || strings.ContainsAny(domain, " /\\") || !strings.Contains(domain, ".") {
 				return i18n.T(cfg.lang, "menu.install.invalidDomain")
+			}
+			return ""
+		})
+}
+
+func menuInstallReadOptionalBackend(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, breadcrumbKey string) (string, bool) {
+	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+		"menu.install.title.proxy", i18n.T(cfg.lang, breadcrumbKey),
+		"menu.install.balance.backendPrompt", "", func(value string) string {
+			value = strings.TrimSpace(value)
+			if value == "" {
+				return ""
+			}
+			host, portText, err := net.SplitHostPort(value)
+			if err != nil || strings.TrimSpace(host) == "" {
+				return i18n.T(cfg.lang, "menu.install.balance.backendInvalid")
+			}
+			port, err := strconv.Atoi(portText)
+			if err != nil || port < 1 || port > 65535 {
+				return i18n.T(cfg.lang, "menu.install.balance.backendInvalid")
 			}
 			return ""
 		})
