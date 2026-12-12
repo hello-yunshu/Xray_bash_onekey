@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -565,6 +566,9 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	} else {
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.failed", code), Tone: menuToneError, Card: true, Wrap: true})
 		if diagnostic != "" {
+			if selected.mode == "balance-add" || selected.mode == "balance-remove" {
+				diagnostic = menuNetworkBalanceErrorText(cfg.lang, diagnostic)
+			}
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", diagnostic), Tone: menuToneWarning, Card: true, Wrap: true})
 		}
 	}
@@ -610,6 +614,58 @@ func menuNetworkWarningText(lang, warning string) string {
 	default:
 		return warning
 	}
+}
+
+var menuBalanceErrorPatterns = []struct {
+	re  *regexp.Regexp
+	key string
+}{
+	{regexp.MustCompile(`^invalid backend host "([^"]*)": expected an IPv4 address, DNS name or IPv6 address$`), "menu.network.balance.error.invalidHost"},
+	{regexp.MustCompile(`^invalid backend host "([^"]*)"$`), "menu.network.balance.error.invalidHost"},
+	{regexp.MustCompile(`^backend port must be between 1 and 65535$`), "menu.network.balance.error.portRange"},
+	{regexp.MustCompile(`^port (\d+) is reserved by the managed install \(443/9403/9404/9443/9444\)$`), "menu.network.balance.error.portReserved"},
+	{regexp.MustCompile(`^backend weight must be between 0 and 100$`), "menu.network.balance.error.weightRange"},
+	{regexp.MustCompile(`^a backend for host (\S+) already exists in .*; remove it first$`), "menu.network.balance.error.duplicateHost"},
+	{regexp.MustCompile(`^refusing to remove the managed 127\.0\.0\.1 backend: it is the local Xray front this install owns$`), "menu.network.balance.error.managedLocal"},
+	{regexp.MustCompile(`^refusing to remove the last (\S+) backend: the upstream would have no server$`), "menu.network.balance.error.lastBackend"},
+	{regexp.MustCompile(`^no backend file .*; check 'xray balance list --upstream (\S+)'$`), "menu.network.balance.error.missingBackend"},
+	{regexp.MustCompile(`^upstream "([^"]+)" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary$`), "menu.network.balance.error.realityUpstream"},
+	{regexp.MustCompile(`^cannot confirm this is a reality-balance primary \(reality-nginx is not managed by 'xray balance'\); reinstall with --mode reality-balance --role primary to manage backends$`), "menu.network.balance.error.realityPrimary"},
+	{regexp.MustCompile(`^upstream "([^"]+)" is not available on a TLS install; use ws, grpc or xhttp$`), "menu.network.balance.error.tlsUpstream"},
+	{regexp.MustCompile(`^TLS mode "([^"]*)" has no managed Nginx upstream; 'xray balance' needs a reality-balance primary or a tls install$`), "menu.network.balance.error.noManagedUpstream"},
+}
+
+// menuNetworkBalanceErrorText translates stable balance validation/precondition
+// errors. The CLI already wraps these in operation_failed; remove only that
+// localized envelope before matching. Unrecognized diagnostics, including
+// nginx and filesystem details, are returned unchanged.
+func menuNetworkBalanceErrorText(lang, diagnostic string) string {
+	original := diagnostic
+	text := strings.TrimSpace(diagnostic)
+	for _, prefixLang := range []string{lang, "en"} {
+		prefix := strings.TrimSpace(i18n.T(prefixLang, "operation_failed", ""))
+		if prefix == "" || !strings.HasPrefix(text, prefix) {
+			continue
+		}
+		text = strings.TrimSpace(strings.TrimPrefix(text, prefix))
+		break
+	}
+	for _, pattern := range menuBalanceErrorPatterns {
+		matches := pattern.re.FindStringSubmatch(text)
+		if matches == nil {
+			continue
+		}
+		args := make([]any, 0, len(matches)-1)
+		for _, match := range matches[1:] {
+			if value, err := strconv.Atoi(match); err == nil {
+				args = append(args, value)
+			} else {
+				args = append(args, match)
+			}
+		}
+		return i18n.T(lang, pattern.key, args...)
+	}
+	return original
 }
 
 func menuNetworkResultRows(cfg config, mode string, report map[string]any) []menuRow {
@@ -700,7 +756,11 @@ func displayNetworkFact(value string) string {
 
 func menuNetworkTaskError(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, err error, report any) {
 	_ = report
-	diagnostic := i18n.T(cfg.lang, "menu.network.preconditionFailed", menuFirstLine(err.Error()))
+	reason := menuFirstLine(err.Error())
+	if selected.mode == "balance-add" || selected.mode == "balance-remove" {
+		reason = menuNetworkBalanceErrorText(cfg.lang, reason)
+	}
+	diagnostic := i18n.T(cfg.lang, "menu.network.preconditionFailed", reason)
 	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, 1, nil, diagnostic)
 }
 

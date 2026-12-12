@@ -10194,6 +10194,174 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d22be611ef298d414b9c5dc61de6d000bdc416ca73de90b824d0b7582e303088"
     },
+    "menu.network.balance.error.invalidHost": {
+      "source": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+      "context": "Network balance error: invalid backend host; %q is the supplied host.",
+      "translations": {
+        "en": "Backend host %q is invalid. Enter an IPv4 address, DNS name or IPv6 address.",
+        "zh": "后端主机 %q 无效。请输入 IPv4 地址、DNS 主机名或 IPv6 地址。",
+        "fr": "L’hôte de backend %q est invalide. Saisissez une adresse IPv4, un nom DNS ou une adresse IPv6.",
+        "fa": "میزبان بالادست %q نامعتبر است. نشانی IPv4، نام DNS یا نشانی IPv6 وارد کنید.",
+        "ru": "Недействительный хост сервера %q. Введите IPv4-адрес, DNS-имя или IPv6-адрес.",
+        "ko": "백엔드 호스트 %q이(가) 잘못되었습니다. IPv4 주소, DNS 이름 또는 IPv6 주소를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2e1224313ad23b96ddf0764192af20ead7d35328993bd95e6a8071b9d966f59f"
+    },
+    "menu.network.balance.error.portRange": {
+      "source": "The backend port must be between 1 and 65535.",
+      "context": "Network balance error: backend port outside the valid range.",
+      "translations": {
+        "en": "The backend port must be between 1 and 65535.",
+        "zh": "后端端口必须在 1 到 65535 之间。",
+        "fr": "Le port du backend doit être compris entre 1 et 65535.",
+        "fa": "درگاه بالادست باید بین 1 تا 65535 باشد.",
+        "ru": "Порт сервера должен быть от 1 до 65535.",
+        "ko": "백엔드 포트는 1에서 65535 사이여야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b80d0518f1388f870c3edbdfc61cb4adeea32ec24a700b003bb680dbc44fbd21"
+    },
+    "menu.network.balance.error.portReserved": {
+      "source": "Port %d is reserved by this managed installation. Choose another backend port (443, 9403, 9404, 9443 and 9444 are reserved).",
+      "context": "Network balance error: reserved backend port; %d is the requested port.",
+      "translations": {
+        "en": "Port %d is reserved by this managed installation. Choose another backend port (443, 9403, 9404, 9443 and 9444 are reserved).",
+        "zh": "端口 %d 已被当前受管安装保留。请改用其他后端端口（443、9403、9404、9443、9444 均已保留）。",
+        "fr": "Le port %d est réservé par cette installation gérée. Choisissez un autre port backend (443, 9403, 9404, 9443 et 9444 sont réservés).",
+        "fa": "درگاه %d برای این نصب مدیریت‌شده رزرو شده است. درگاه بالادست دیگری انتخاب کنید (443، 9403، 9404، 9443 و 9444 رزرو شده‌اند).",
+        "ru": "Порт %d зарезервирован этой управляемой установкой. Выберите другой порт сервера (443, 9403, 9404, 9443 и 9444 зарезервированы).",
+        "ko": "포트 %d은(는) 이 관리 설치에서 예약되어 있습니다. 다른 백엔드 포트를 선택하세요(443, 9403, 9404, 9443, 9444 예약)."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e838497eb4b877875d3972023d43aea7dbb38001f3be46a7f0543838421e6ea5"
+    },
+    "menu.network.balance.error.weightRange": {
+      "source": "The backend weight must be between 0 and 100.",
+      "context": "Network balance error: backend weight outside the valid range.",
+      "translations": {
+        "en": "The backend weight must be between 0 and 100.",
+        "zh": "后端权重必须在 0 到 100 之间。",
+        "fr": "Le poids du backend doit être compris entre 0 et 100.",
+        "fa": "وزن بالادست باید بین 0 تا 100 باشد.",
+        "ru": "Вес сервера должен быть от 0 до 100.",
+        "ko": "백엔드 가중치는 0에서 100 사이여야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "194c5e5427cd6ca73782a94ee42b9025a86ee242accdaff0b0a9b56d64cd5b71"
+    },
+    "menu.network.balance.error.duplicateHost": {
+      "source": "A backend for host %s already exists. Remove the existing backend first; the managed configuration keeps one port per host.",
+      "context": "Network balance error: duplicate backend host; %s is the host.",
+      "translations": {
+        "en": "A backend for host %s already exists. Remove the existing backend first; the managed configuration keeps one port per host.",
+        "zh": "主机 %s 的后端已存在。请先移除旧后端；受管配置中每个主机只保留一个端口。",
+        "fr": "Un backend existe déjà pour l’hôte %s. Supprimez d’abord le backend existant ; la configuration gérée conserve un port par hôte.",
+        "fa": "برای میزبان %s از قبل بالادست وجود دارد. ابتدا بالادست موجود را حذف کنید؛ پیکربندی مدیریت‌شده برای هر میزبان فقط یک درگاه نگه می‌دارد.",
+        "ru": "Сервер для хоста %s уже существует. Сначала удалите существующий сервер; управляемая конфигурация хранит один порт на хост.",
+        "ko": "호스트 %s의 백엔드가 이미 있습니다. 기존 백엔드를 먼저 제거하세요. 관리 구성은 호스트당 하나의 포트만 유지합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "05bc3b0c268aba3db3a2a696044f92ff5717b542705c867c7aa1d6b2ea8de44d"
+    },
+    "menu.network.balance.error.managedLocal": {
+      "source": "The managed 127.0.0.1 backend cannot be removed because it is the local Xray front owned by this installation.",
+      "context": "Network balance error: the protected local Xray backend cannot be removed.",
+      "translations": {
+        "en": "The managed 127.0.0.1 backend cannot be removed because it is the local Xray front owned by this installation.",
+        "zh": "无法移除受管的 127.0.0.1 后端：它是当前安装维护的本地 Xray 入口。",
+        "fr": "Le backend géré 127.0.0.1 ne peut pas être supprimé : il s’agit de l’entrée Xray locale appartenant à cette installation.",
+        "fa": "بالادست مدیریت‌شده 127.0.0.1 قابل حذف نیست؛ این بالادست ورودی محلی Xray متعلق به این نصب است.",
+        "ru": "Нельзя удалить управляемый сервер 127.0.0.1: это локальный вход Xray, принадлежащий этой установке.",
+        "ko": "관리 백엔드 127.0.0.1은(는) 제거할 수 없습니다. 이 설치가 소유한 로컬 Xray 진입점입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7699bed445326beeed0b7d3b60634007b4ac799cced9d4fd862152fc3f668e0b"
+    },
+    "menu.network.balance.error.lastBackend": {
+      "source": "The last %s backend cannot be removed because the upstream would have no server. Add a replacement backend before removing this one.",
+      "context": "Network balance error: refusing to remove the final upstream server; %s is the upstream name.",
+      "translations": {
+        "en": "The last %s backend cannot be removed because the upstream would have no server. Add a replacement backend before removing this one.",
+        "zh": "无法移除 %s 的最后一个后端，否则上游将没有可用服务器。请先添加替代后端，再移除当前后端。",
+        "fr": "Le dernier backend %s ne peut pas être supprimé : l’amont n’aurait plus aucun serveur. Ajoutez un backend de remplacement avant de supprimer celui-ci.",
+        "fa": "آخرین بالادست %s قابل حذف نیست، زیرا هیچ سروری برای بالادست باقی نمی‌ماند. پیش از حذف این مورد، بالادست جایگزین اضافه کنید.",
+        "ru": "Нельзя удалить последний сервер %s: в upstream не останется серверов. Сначала добавьте замену, затем удаляйте этот сервер.",
+        "ko": "%s의 마지막 백엔드는 제거할 수 없습니다. upstream에 서버가 없게 됩니다. 이 백엔드를 제거하기 전에 대체 백엔드를 추가하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f49dac8f50965d5673ef48c4b768ce36461b1d4c50490870a3c80be5fea346c5"
+    },
+    "menu.network.balance.error.missingBackend": {
+      "source": "The selected %s backend fragment no longer exists. Refresh the backend list and choose again; no file was changed.",
+      "context": "Network balance error: backend disappeared before removal; %s is the upstream name.",
+      "translations": {
+        "en": "The selected %s backend fragment no longer exists. Refresh the backend list and choose again; no file was changed.",
+        "zh": "所选的 %s 后端配置片段已不存在。请刷新后端列表后重新选择；没有文件被修改。",
+        "fr": "Le fragment backend %s sélectionné n’existe plus. Actualisez la liste et choisissez à nouveau ; aucun fichier n’a été modifié.",
+        "fa": "قطعه بالادست %s انتخاب‌شده دیگر وجود ندارد. فهرست بالادست‌ها را تازه کنید و دوباره انتخاب کنید؛ هیچ فایلی تغییر نکرد.",
+        "ru": "Выбранный фрагмент сервера %s больше не существует. Обновите список и выберите снова; файлы не изменялись.",
+        "ko": "선택한 %s 백엔드 프래그먼트가 더 이상 존재하지 않습니다. 백엔드 목록을 새로 고쳐 다시 선택하세요. 파일은 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5a6335cce789766b2654335fffbf0e27f34c05f444d761060aa02e2c4ff9fb01"
+    },
+    "menu.network.balance.error.realityUpstream": {
+      "source": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+      "context": "Network balance error: wrong upstream for a Reality install; %q is the requested upstream. Keep CLI and mode tokens unchanged.",
+      "translations": {
+        "en": "Upstream %q is unavailable on this Reality installation. Only reality is managed here; reality-nginx is not managed by xray balance. Use the reality-balance primary installation for balancing.",
+        "zh": "当前 Reality 安装不支持上游 %q。这里只管理 reality，不管理 reality 的 Nginx 配置；xray balance 不能用于该入口。请使用 reality-balance primary 安装进行负载均衡。",
+        "fr": "L’amont %q n’est pas disponible sur cette installation Reality. Seul reality est géré ici ; reality-nginx n’est pas géré par xray balance. Utilisez une installation reality-balance primary pour l’équilibrage.",
+        "fa": "بالادست %q در این نصب Reality در دسترس نیست. اینجا فقط reality مدیریت می‌شود؛ reality-nginx توسط xray balance مدیریت نمی‌شود. برای توزیع بار از نصب reality-balance primary استفاده کنید.",
+        "ru": "Upstream %q недоступен в этой установке Reality. Здесь управляется только reality; reality-nginx не управляется через xray balance. Для балансировки используйте установку reality-balance primary.",
+        "ko": "이 Reality 설치에서는 upstream %q을(를) 사용할 수 없습니다. 여기서는 reality만 관리하며 reality-nginx는 xray balance로 관리하지 않습니다. 로드 밸런싱에는 reality-balance primary 설치를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fdc24209b4ee6a7f841fa4f5e74c4dc93222aea08ffb26d24f2d9ba49dc5f642"
+    },
+    "menu.network.balance.error.realityPrimary": {
+      "source": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+      "context": "Network balance error: Reality node is not a confirmed balance primary.",
+      "translations": {
+        "en": "This node is not confirmed as a reality-balance primary, so its Nginx backends cannot be managed here. Install or recover it as reality-balance primary before adding or removing backends.",
+        "zh": "无法确认当前节点是 reality-balance primary，因此不能在这里管理其 Nginx 后端。请先以 reality-balance primary 安装或恢复节点，再添加或移除后端。",
+        "fr": "Ce nœud n’est pas confirmé comme reality-balance primary ; ses backends Nginx ne peuvent donc pas être gérés ici. Installez ou récupérez-le en reality-balance primary avant d’ajouter ou de supprimer des backends.",
+        "fa": "این گره به‌عنوان reality-balance primary تأیید نشده است، بنابراین بالادست‌های Nginx آن از اینجا قابل مدیریت نیستند. پیش از افزودن یا حذف بالادست، گره را به‌صورت reality-balance primary نصب یا بازیابی کنید.",
+        "ru": "Этот узел не подтверждён как reality-balance primary, поэтому его серверами Nginx нельзя управлять здесь. Перед добавлением или удалением серверов установите или восстановите его как reality-balance primary.",
+        "ko": "이 노드는 reality-balance primary로 확인되지 않아 여기서 Nginx 백엔드를 관리할 수 없습니다. 백엔드를 추가하거나 제거하기 전에 reality-balance primary로 설치 또는 복구하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8589e9a44d05b9ae6832c6fa3cafe93d2545db4ac6ca85f0506616e84679a219"
+    },
+    "menu.network.balance.error.tlsUpstream": {
+      "source": "Upstream %q is unavailable on this TLS installation. Choose ws, grpc or xhttp, matching an inbound enabled on this node.",
+      "context": "Network balance error: unsupported TLS upstream; %q is the requested name.",
+      "translations": {
+        "en": "Upstream %q is unavailable on this TLS installation. Choose ws, grpc or xhttp, matching an inbound enabled on this node.",
+        "zh": "当前 TLS 安装不支持上游 %q。请选择 ws、grpc 或 xhttp，并与本节点已启用的入站传输保持一致。",
+        "fr": "L’amont %q n’est pas disponible sur cette installation TLS. Choisissez ws, grpc ou xhttp, selon un transport entrant activé sur ce nœud.",
+        "fa": "بالادست %q در این نصب TLS در دسترس نیست. ws، grpc یا xhttp را انتخاب کنید که با ورودی فعال این گره مطابقت داشته باشد.",
+        "ru": "Upstream %q недоступен в этой установке TLS. Выберите ws, grpc или xhttp в соответствии с включённым на этом узле входящим транспортом.",
+        "ko": "이 TLS 설치에서는 upstream %q을(를) 사용할 수 없습니다. 이 노드에서 활성화된 인바운드 전송과 일치하는 ws, grpc 또는 xhttp를 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "957e1e9c53bffea285efddb2278ec43ea869a2d1a371515e92555d31d38c0b66"
+    },
+    "menu.network.balance.error.noManagedUpstream": {
+      "source": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+      "context": "Network balance error: topology has no managed upstream; %q is the TLS mode.",
+      "translations": {
+        "en": "TLS mode %q has no managed Nginx upstream. Balance management requires a reality-balance primary or a supported TLS installation with Nginx.",
+        "zh": "TLS 模式 %q 没有受管 Nginx 上游。负载均衡管理需要 reality-balance primary，或受支持且带 Nginx 的 TLS 安装。",
+        "fr": "Le mode TLS %q n’a pas d’amont Nginx géré. La gestion de l’équilibrage nécessite un reality-balance primary ou une installation TLS prise en charge avec Nginx.",
+        "fa": "حالت TLS %q هیچ بالادست Nginx مدیریت‌شده‌ای ندارد. مدیریت توزیع بار به reality-balance primary یا نصب TLS پشتیبانی‌شده همراه با Nginx نیاز دارد.",
+        "ru": "У режима TLS %q нет управляемого upstream Nginx. Для управления балансировкой нужен reality-balance primary или поддерживаемая установка TLS с Nginx.",
+        "ko": "TLS 모드 %q에는 관리 Nginx upstream이 없습니다. 로드 밸런싱 관리에는 reality-balance primary 또는 Nginx가 있는 지원되는 TLS 설치가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "beb275e6528088fb8d02dcd6ed4d2b84483eddf5da30908a7f2583ae9cbf6ab9"
+    },
     "menu.network.balance.host": {
       "source": "Backend host or IP address",
       "context": "Network balance: required backend host input prompt.",

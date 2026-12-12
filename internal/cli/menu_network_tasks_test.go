@@ -328,6 +328,140 @@ func TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages(t *testing.
 	}
 }
 
+func TestMenuNetworkBalanceErrorTextLocalizesStableCoreErrors(t *testing.T) {
+	tests := []struct {
+		name string
+		raw  string
+		key  string
+		args []any
+	}{
+		{
+			name: "invalid host",
+			raw:  `invalid backend host "bad host": expected an IPv4 address, DNS name or IPv6 address`,
+			key:  "menu.network.balance.error.invalidHost", args: []any{"bad host"},
+		},
+		{
+			name: "port range",
+			raw:  "backend port must be between 1 and 65535",
+			key:  "menu.network.balance.error.portRange",
+		},
+		{
+			name: "reserved port",
+			raw:  "port 9443 is reserved by the managed install (443/9403/9404/9443/9444)",
+			key:  "menu.network.balance.error.portReserved", args: []any{9443},
+		},
+		{
+			name: "weight range",
+			raw:  "backend weight must be between 0 and 100",
+			key:  "menu.network.balance.error.weightRange",
+		},
+		{
+			name: "duplicate host",
+			raw:  "a backend for host 10.0.0.3 already exists in /tmp/root/etc/idleleo/conf/nginx/10.0.0.3.realityServers; remove it first",
+			key:  "menu.network.balance.error.duplicateHost", args: []any{"10.0.0.3"},
+		},
+		{
+			name: "managed local",
+			raw:  "refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns",
+			key:  "menu.network.balance.error.managedLocal",
+		},
+		{
+			name: "last backend",
+			raw:  "refusing to remove the last reality backend: the upstream would have no server",
+			key:  "menu.network.balance.error.lastBackend", args: []any{"reality"},
+		},
+		{
+			name: "missing backend",
+			raw:  "no backend file /tmp/root/etc/idleleo/conf/nginx/10.0.0.3.realityServers; check 'xray balance list --upstream reality'",
+			key:  "menu.network.balance.error.missingBackend", args: []any{"reality"},
+		},
+		{
+			name: "reality upstream",
+			raw:  `upstream "ws" is not available on a Reality install; reality-nginx is not managed by 'xray balance' — reinstall with --mode reality-balance --role primary`,
+			key:  "menu.network.balance.error.realityUpstream", args: []any{"ws"},
+		},
+		{
+			name: "reality primary required",
+			raw:  `cannot confirm this is a reality-balance primary (reality-nginx is not managed by 'xray balance'); reinstall with --mode reality-balance --role primary to manage backends`,
+			key:  "menu.network.balance.error.realityPrimary",
+		},
+		{
+			name: "tls upstream",
+			raw:  `upstream "reality" is not available on a TLS install; use ws, grpc or xhttp`,
+			key:  "menu.network.balance.error.tlsUpstream", args: []any{"reality"},
+		},
+		{
+			name: "no managed upstream",
+			raw:  `TLS mode "none" has no managed Nginx upstream; 'xray balance' needs a reality-balance primary or a tls install`,
+			key:  "menu.network.balance.error.noManagedUpstream", args: []any{"none"},
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+				want := i18n.T(lang, tc.key, tc.args...)
+				if want == tc.key || strings.TrimSpace(want) == "" {
+					t.Fatalf("%s: missing catalog text for %s", lang, tc.key)
+				}
+				prefix := strings.TrimSpace(i18n.T(lang, "operation_failed", ""))
+				for _, diagnostic := range []string{tc.raw, prefix + tc.raw} {
+					if got := menuNetworkBalanceErrorText(lang, diagnostic); got != want {
+						t.Fatalf("%s: error mapping mismatch\nraw=%q\ngot=%q\nwant=%q", lang, diagnostic, got, want)
+					}
+				}
+			}
+		})
+	}
+
+	const unknown = `nginx: [emerg] unexpected token in /managed/nginx.conf:42`
+	for _, lang := range []string{"zh", "en"} {
+		for _, diagnostic := range []string{unknown, "Operation failed: " + unknown} {
+			if got := menuNetworkBalanceErrorText(lang, diagnostic); got != diagnostic {
+				t.Fatalf("%s: unknown diagnostic changed: got %q want %q", lang, got, diagnostic)
+			}
+		}
+	}
+}
+
+func TestMenuNetworkBalanceFailurePageLocalizesCoreReasonInSixLanguages(t *testing.T) {
+	const raw = "refusing to remove the last reality backend: the upstream would have no server"
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			in := strings.NewReader("\n")
+			opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+			diagnostic := strings.TrimSpace(i18n.T("en", "operation_failed", "")) + raw
+			menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+				config{lang: lang}, menuChoice{mode: "balance-remove"}, 1, nil, diagnostic)
+			text := stripTerminalControls(out.String())
+			compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+			if !strings.Contains(compact(text), compact(i18n.T(lang, "menu.network.balance.error.lastBackend", "reality"))) {
+				t.Fatalf("%s: localized reason missing from result page: %q", lang, text)
+			}
+			if strings.Contains(text, "menu.network.balance.error") {
+				t.Fatalf("%s: unresolved catalog key in result page: %q", lang, text)
+			}
+		})
+	}
+}
+
+func TestMenuNetworkOtherTasksDoNotUseBalanceErrorMapping(t *testing.T) {
+	const raw = "refusing to remove the last reality backend: the upstream would have no server"
+	if got := menuNetworkBalanceErrorText("zh", raw); got == raw {
+		t.Fatal("balance control mapping did not recognize its own fixture")
+	}
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("\n")
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+		config{lang: "zh"}, menuChoice{mode: "guard-policy"}, 1, nil, raw)
+	text := stripTerminalControls(out.String())
+	compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+	if !strings.Contains(compact(text), compact(raw)) {
+		t.Fatalf("non-balance task diagnostic was unexpectedly rewritten: %q", text)
+	}
+}
+
 func TestMenuNetworkBlockApplyAndOffMapping(t *testing.T) {
 	t.Run("apply", func(t *testing.T) {
 		h := newMenuNetworkHarness(t, t.TempDir(), "1\n")
