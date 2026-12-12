@@ -330,7 +330,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		}
 		installed, installErr := installManagedNginx(ctx, nginx.InstallSpec{
 			Root: paths.Root, Artifact: artifact,
-			Stream:  strings.Contains(generated.NginxConf, "stream {"),
+			Stream: strings.Contains(generated.NginxConf, "stream {"),
 			// Xray writes the real site fragments after this returns. Do not
 			// start/restart the front with empty placeholders in the interim;
 			// Finalize performs the authoritative config test and activation.
