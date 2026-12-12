@@ -1,0 +1,34 @@
+{
+  "round": 72,
+  "date": "2026-12-12",
+  "productCommit": "ab5620bdb09eb8070b68871df8ba6882ff19dedf",
+  "candidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
+  "updates": [
+    {
+      "area": "reality-balance primary/secondary installation",
+      "status": "REAL_CLI_INSTALL_E2E_NOT_FIRST_RUN_MENU_WIZARD",
+      "evidence": "evidence/round72-20261212/cli/primary-install-r2.json and secondary-install.json",
+      "gap": "First-run menu offers direct Reality and TLS XHTTP only; balance role, shared identity and backend flags remain formal CLI/advanced operations"
+    },
+    {
+      "area": "reality-balance list/remove/add",
+      "route": "3 -> B -> 1/2/3",
+      "status": "REAL_PTY_REMOVE_AND_READD_SUCCESS",
+      "evidence": "evidence/round72-20261212/pty/01-list through 09-add-result",
+      "proven": "Verified target choice 2=172.30.72.12:10444, default-cancel confirmation, remove backends=1, add weight=50 and backends=2; Nginx reload and service health"
+    },
+    {
+      "area": "real client data plane",
+      "status": "PASS_PRIVATE_DOCKER_TWO_NODE_SCOPE",
+      "evidence": "evidence/round72-20261212/gates/dataplane-verified.json",
+      "proven": "12/12 round robin; 8/8 during secondary outage; recovery and 6/6 supplementary; 8/8 after menu readd; unknown SNI and plain HTTP did not reach backends"
+    },
+    {
+      "area": "Nginx same-build repair and rollback",
+      "status": "FIXED_WITH_REGRESSION",
+      "evidence": "internal/nginx/install_test.go and internal/deploy/deploy_test.go; evidence/round72-20261212/logs/go-final-r7.log",
+      "proven": "Missing includes created before nginx -t; no premature activation; NoService suppresses service-manager calls; pre-repair main/unit restored on later Xray failure"
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

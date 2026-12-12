@@ -1,4 +1,10 @@
-# 当前状态（2026-12-12，Round70）
+# 当前状态（2026-12-12，Round72）
+
+reality-balance 双容器正式安装、真实 Reality 客户端轮询、secondary 故障/恢复、SNI/明文隔离和菜单删除/重加已通过；Nginx same-build 修复缺陷及事务恢复已修复，最终提交 `ab5620bdb`，候选 SHA-256 `c6880d26…d8d4`。视觉独立目视为 7 PASS / 4 PARTIAL / 7 NOT_VIEWED，owner 未接受。首次 balance 部署向导、原生 RTL、Windows/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 仍开放；整体 **NO_GO / OPEN**。
+
+---
+
+## Round70 历史状态
 
 波斯语证据渲染图已修复并获仅限图像的 CLOSED；原生 RTL 未验收。TLS/WS 额外 loopback 后端“可加不可删”已修复并完成真实菜单增删、全仓 test/vet/race 和原 fragment 恢复。reality-balance 两后端 E2E、8 图独立目视、owner 接受及全拓扑等仍开放；整体 **NO_GO / OPEN**。
 

@@ -1,0 +1,54 @@
+{
+  "round": 72,
+  "date": "2026-12-12",
+  "scope": "Independent visual QA of 18 contract IDs from round70 reconstructed PTY images; JPEG downscaling used to work around image-tool PNG compliance blocks",
+  "viewed": {
+    "PASS": [
+      "home-legacy",
+      "add-user",
+      "port-preview",
+      "result-cancel",
+      "maintenance",
+      "language",
+      "home-ascii"
+    ],
+    "PARTIAL": [
+      "home-relay",
+      "users",
+      "result-error",
+      "result-partial"
+    ],
+    "FAIL": [],
+    "NOT_VIEWED": [
+      "home-healthy",
+      "home-narrow",
+      "home-new",
+      "home-fault",
+      "remove-preview",
+      "result-ok",
+      "home-en"
+    ]
+  },
+  "notViewedReason": "Image compliance path still blocked seven files even after JPEG conversion; no grade inferred from transcript text",
+  "followups": [
+    {
+      "item": "users U-key semantics",
+      "verdict": "CLOSED_BY_SOURCE",
+      "evidence": "internal/cli/menu.go routes u to uuid-user; menu.userChange builds xray user change --new-uuid; six-language menu.users.action.uuid means change selected user's credentials (UUID), not view-only"
+    },
+    {
+      "item": "English result/relay/error frames",
+      "verdict": "CAPTURE_LANGUAGE_NOT_A_TRANSLATION_FAILURE",
+      "evidence": "Matrix identifies these as specific en or NO_COLOR test captures; six-language coverage is separately tracked and does not make every contract fixture Chinese"
+    },
+    {
+      "item": "result-ok arrow ambiguity raised in earlier review",
+      "verdict": "NOT_SUPPORTED_BY_SOURCE_OR_TRANSCRIPT",
+      "evidence": "Raw frame and i18n call render 8443 → 18445, not a range; independent agent did not view the image in round72"
+    }
+  ],
+  "rendererLimits": "Reconstructed images may show font spacing or missing glyph shapes; these are not attributed to a real terminal. No native RTL, Windows/ConPTY, physical terminal or mobile SSH proof.",
+  "ownerSignoff": "NOT_GRANTED",
+  "overall": "11 VIEWED / 7 NOT_VIEWED / 7 PASS / 4 PARTIAL / 0 FAIL; NOT_READY_FOR_FINAL_18_SCREEN_SIGNOFF",
+  "overallGoal": "NO_GO_OPEN"
+}

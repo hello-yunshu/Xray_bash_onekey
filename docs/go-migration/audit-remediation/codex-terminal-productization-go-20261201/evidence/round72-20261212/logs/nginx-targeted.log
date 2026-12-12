@@ -1,0 +1,12 @@
+=== RUN   TestInstallCreatesStreamPlaceholder
+--- PASS: TestInstallCreatesStreamPlaceholder (0.03s)
+=== RUN   TestInstallSkipsSameBuild
+--- PASS: TestInstallSkipsSameBuild (0.02s)
+=== RUN   TestStreamModeIncludesIsolate
+--- PASS: TestStreamModeIncludesIsolate (0.02s)
+=== RUN   TestSameBuildRepairsMainConfigDrift
+--- PASS: TestSameBuildRepairsMainConfigDrift (0.02s)
+=== RUN   TestSameBuildStreamRepairCreatesMissingIncludeTargetsBeforeConfigTest
+--- PASS: TestSameBuildStreamRepairCreatesMissingIncludeTargetsBeforeConfigTest (0.03s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	0.116s

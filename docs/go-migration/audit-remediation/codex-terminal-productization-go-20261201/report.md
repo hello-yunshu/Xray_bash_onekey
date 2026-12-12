@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-12，Round70）
+# 最新状态指针（2026-12-12，Round72）
+
+[Round72 报告](report-round72-20261212.md)记录真实双容器 reality-balance primary/secondary 正式安装、真实 Nginx/Xray/Reality 客户端轮询、secondary 停机/恢复、未知 SNI/明文隔离，以及菜单删除/重加后端。12/12、停机 8/8、恢复补测 6/6、菜单重加后 8/8 成功，两端均有实际 accepted TCP 计数。首次 primary 安装暴露的 Nginx same-build include 修复缺陷已修复，延迟激活与 pre-repair main/unit 事务快照经定向回归；`998ddaf85` 的 gofmt 失败由 `ab5620bdb` 修复，最终二进制 SHA-256 仍为 `c6880d26…d8d4`，全仓 test/vet/六包 race 通过。
+
+[Round71 报告](report-round71-20261212.md)保留 Nginx stream 普通 TCP 计数后端仿真和菜单 add/受管主后端拒绝的边界；未把不完整的删除确认采集或零值 JSON 当作通过。
+
+独立视觉 Round72 实际目视 11/18：7 PASS、4 PARTIAL、0 FAIL，7 张仍 NOT_VIEWED；owner 未签收。reality-balance 首次部署仍需正式 CLI，菜单常用 list/add/remove 已实测。原生 RTL、Windows/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 继续开放。**整体仍 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-12，Round70）
 
 [Round70 报告](report-round70-20261212.md)记录两项实质进展：波斯语证据图经 bbox-aware RTL 整形后完整可辨，独立复核仅限该图 CLOSED；真实 TLS/WS balance 添加 `127.0.0.2:10001` 后发现所有 loopback 均无法删除的问题，已修复为只保护受管 `127.0.0.1`，并通过菜单添加/删除、定向回归、全仓 test/vet/race 与原 fragment 哈希复核。
 
