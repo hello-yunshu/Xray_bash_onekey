@@ -261,6 +261,7 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 
 	var nginxDir string
 	var nginxFiles []string
+	var preNginxRepairStates []fileState
 	managedNginx := false
 	if requiresNginx(rep.Mode, spec.BalanceRole) {
 		if generated == nil {
@@ -307,10 +308,34 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 				localIP = detected
 			}
 		}
+		// The same-build repair path can rewrite the main config and unit before
+		// the Xray transaction snapshots its targets. Capture those pre-repair
+		// files now and add them to the same journal below, so a later Xray
+		// failure cannot leave repaired main config paired with rolled-back
+		// fragments. Missing files are intentionally not added: a fresh Nginx
+		// component remains installed after an Xray failure by existing policy.
+		for _, rel := range []string{nginx.InstallDirRel + "/conf/nginx.conf", nginx.UnitRel} {
+			path, joinErr := paths.Join(rel, false)
+			if joinErr != nil {
+				if os.IsNotExist(joinErr) {
+					continue
+				}
+				return Report{}, joinErr
+			}
+			state, captureErr := captureFile(path)
+			if captureErr != nil {
+				return Report{}, captureErr
+			}
+			preNginxRepairStates = append(preNginxRepairStates, state)
+		}
 		installed, installErr := installManagedNginx(ctx, nginx.InstallSpec{
 			Root: paths.Root, Artifact: artifact,
 			Stream:  strings.Contains(generated.NginxConf, "stream {"),
-			LocalIP: localIP, NoService: spec.NoService,
+			// Xray writes the real site fragments after this returns. Do not
+			// start/restart the front with empty placeholders in the interim;
+			// Finalize performs the authoritative config test and activation.
+			DeferService: true,
+			LocalIP:      localIP, NoService: spec.NoService,
 		})
 		if installErr != nil {
 			// Do not roll Nginx back here: it is a separate managed component and
@@ -356,6 +381,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	// Include pre-repair Nginx state after the regular targets. Restore walks
+	// backups in reverse, so main/unit state is restored before fragments.
+	backups = append(backups, preNginxRepairStates...)
 	snap := captureService(ctx, unitPath, paths.Root, spec.NoService)
 
 	// The durable journal must be fsynced before the first byte of live state

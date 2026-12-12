@@ -65,8 +65,12 @@ type InstallSpec struct {
 	// Xray inbounds, so the node fragments (00-xray.conf / 03-isolate.conf) are
 	// neither created nor included; only relay-stream.conf is.
 	RelayOnly bool
-	LocalIP   string
-	NoService bool
+	// DeferService leaves start/restart to Finalize after the caller has written
+	// the real site fragments. It prevents an intermediate empty include set
+	// from being reloaded during a same-build repair. Enablement still happens.
+	DeferService bool
+	LocalIP      string
+	NoService    bool
 }
 
 // InstallReport is the machine-readable result.
@@ -254,7 +258,12 @@ func Install(ctx context.Context, spec InstallSpec) (InstallReport, error) {
 		if err != nil {
 			return rep, err
 		}
-		if err := ensureService(ctx, paths.Root, spec.NoService, drifted, &rep); err != nil {
+		if spec.DeferService {
+			err = prepareServiceWithoutStart(ctx, paths.Root, spec.NoService, &rep)
+		} else {
+			err = ensureService(ctx, paths.Root, spec.NoService, drifted, &rep)
+		}
+		if err != nil {
 			return rep, err
 		}
 		return rep, nil
@@ -329,19 +338,8 @@ func Install(ctx context.Context, spec InstallSpec) (InstallReport, error) {
 	if err := writeAtomic(filepath.Join(confDir, "nginx.default"), rawMain, 0o644); err != nil {
 		return fail(err)
 	}
-	if spec.Stream && !spec.RelayOnly {
-		// Bash touches the include targets so nginx -t passes before the
-		// fragments are written by the Xray step. 03-isolate.conf is included
-		// from the http block, so it needs a placeholder too. Relay nodes have
-		// no Xray fragments, so they must not create these files (bash parity).
-		for _, name := range []string{MainConf, "03-isolate.conf"} {
-			placeholder := filepath.Join(confDir, name)
-			if _, statErr := os.Lstat(placeholder); os.IsNotExist(statErr) {
-				if err := writeAtomic(placeholder, nil, 0o644); err != nil {
-					return fail(err)
-				}
-			}
-		}
+	if _, err := ensureStreamIncludePlaceholders(paths, spec); err != nil {
+		return fail(err)
 	}
 	if paths.Root == "/" {
 		if err := ensureWorker(ctx); err != nil {
@@ -389,7 +387,12 @@ func Install(ctx context.Context, spec InstallSpec) (InstallReport, error) {
 	if err := writeAtomic(metaPath, metaBytes, 0o644); err != nil {
 		return fail(err)
 	}
-	if err := ensureService(ctx, paths.Root, spec.NoService, true, &rep); err != nil {
+	if spec.DeferService {
+		err = prepareServiceWithoutStart(ctx, paths.Root, spec.NoService, &rep)
+	} else {
+		err = ensureService(ctx, paths.Root, spec.NoService, true, &rep)
+	}
+	if err != nil {
 		return fail(err)
 	}
 	if backupDir := swap.backupDir; backupDir != "" {
@@ -1078,6 +1081,40 @@ func ensureWorker(ctx context.Context) error {
 	return nil
 }
 
+// ensureStreamIncludePlaceholders creates the include targets referenced by
+// the managed stream main config. The same files are needed by a same-build
+// repair before nginx -t validates a rewritten main config. Existing regular
+// fragments are never truncated; relay nodes have no Xray include targets.
+func ensureStreamIncludePlaceholders(paths host.Paths, spec InstallSpec) (bool, error) {
+	if !spec.Stream || spec.RelayOnly {
+		return false, nil
+	}
+	confDir, err := dirAt(paths, ConfDirRel)
+	if err != nil {
+		return false, err
+	}
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		return false, err
+	}
+	changed := false
+	for _, name := range []string{MainConf, "03-isolate.conf"} {
+		placeholder, err := paths.Join(ConfDirRel+"/"+name, true)
+		if err != nil {
+			return false, err
+		}
+		if _, statErr := os.Lstat(placeholder); statErr == nil {
+			continue
+		} else if !os.IsNotExist(statErr) {
+			return false, statErr
+		}
+		if err := writeAtomic(placeholder, nil, 0o644); err != nil {
+			return false, err
+		}
+		changed = true
+	}
+	return changed, nil
+}
+
 // repairManagedState re-applies the managed surface when a same-build install
 // finds the main config, the unit file or the layered permissions drifted. It
 // returns true when anything had to be fixed, which tells the caller whether a
@@ -1089,6 +1126,11 @@ func repairManagedState(ctx context.Context, paths host.Paths, installDir string
 	if err != nil {
 		return false, err
 	}
+	placeholdersChanged, err := ensureStreamIncludePlaceholders(paths, spec)
+	if err != nil {
+		return false, err
+	}
+	changed = changed || placeholdersChanged
 	opts := ConfigOptions{User: WorkerUser, Group: WorkerGroup, LocalIP: spec.LocalIP, Stream: spec.Stream, RelayOnly: spec.RelayOnly}
 	rewritten, warnings := RewriteMainConfigWithWarnings(string(rawMain), opts)
 	if rewritten != string(rawMain) {
@@ -1134,6 +1176,23 @@ func repairManagedState(ctx context.Context, paths host.Paths, installDir string
 		rep.Warnings = append(rep.Warnings, warning)
 	}
 	return changed, nil
+}
+
+// prepareServiceWithoutStart enables the managed unit but leaves activation to
+// Finalize. Node deployment uses this while real site fragments are pending.
+func prepareServiceWithoutStart(ctx context.Context, root string, noService bool, rep *InstallReport) error {
+	if noService || root != "/" {
+		return nil
+	}
+	if err := runService(ctx, "daemon-reload"); err != nil {
+		return err
+	}
+	if err := runService(ctx, "enable", ServiceName); err != nil {
+		return err
+	}
+	rep.ServiceEnabled = queryService(ctx, "is-enabled", ServiceName)
+	rep.ServiceActive = queryService(ctx, "is-active", ServiceName)
+	return nil
 }
 
 func ensureService(ctx context.Context, root string, noService, changed bool, rep *InstallReport) error {

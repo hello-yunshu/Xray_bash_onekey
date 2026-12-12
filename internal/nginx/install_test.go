@@ -500,6 +500,90 @@ func TestSameBuildRepairsMainConfigDrift(t *testing.T) {
 	}
 }
 
+func TestSameBuildStreamRepairCreatesMissingIncludeTargetsBeforeConfigTest(t *testing.T) {
+	stubRuntime(t)
+	root := t.TempDir()
+	art := sampleArtifact(t)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, Artifact: art, Stream: true, NoService: true,
+	}); err != nil {
+		t.Fatalf("first stream install: %v", err)
+	}
+	confDir := filepath.Join(root, ConfDirRel)
+	if err := os.RemoveAll(confDir); err != nil {
+		t.Fatal(err)
+	}
+	// Force main-config repair as observed when a seeded same-build Nginx tree
+	// points at a missing managed include directory.
+	mainPath := filepath.Join(root, InstallDirRel, "conf", "nginx.conf")
+	if err := os.WriteFile(mainPath, []byte(sampleMainConf), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	originalTest := runConfigTest
+	runConfigTest = func(_ context.Context, _ string, _ string, configPath string) error {
+		for _, name := range []string{MainConf, "03-isolate.conf"} {
+			if _, err := os.Stat(filepath.Join(confDir, name)); err != nil {
+				t.Fatalf("nginx -t for %s ran before %s existed: %v", configPath, name, err)
+			}
+		}
+		return nil
+	}
+	t.Cleanup(func() { runConfigTest = originalTest })
+
+	rep, err := Install(context.Background(), InstallSpec{
+		Root: root, Artifact: art, Stream: true, NoService: true,
+	})
+	if err != nil {
+		t.Fatalf("same-build stream repair: %v", err)
+	}
+	if !rep.AlreadyInstalled {
+		t.Fatalf("expected same-build repair path: %+v", rep)
+	}
+	for _, name := range []string{MainConf, "03-isolate.conf"} {
+		if info, err := os.Stat(filepath.Join(confDir, name)); err != nil || !info.Mode().IsRegular() {
+			t.Fatalf("%s was not restored as a regular placeholder: %v", name, err)
+		}
+	}
+}
+
+func TestDeferredServiceEnableDoesNotStartOrRestartNginx(t *testing.T) {
+	stubRuntime(t)
+	origService, origQuery := runService, queryService
+	t.Cleanup(func() { runService, queryService = origService, origQuery })
+	var calls []string
+	runService = func(_ context.Context, args ...string) error {
+		calls = append(calls, args[0])
+		return nil
+	}
+	queryService = func(_ context.Context, args ...string) string {
+		if args[0] == "is-enabled" {
+			return "enabled"
+		}
+		return "active"
+	}
+	rep := InstallReport{}
+	if err := prepareServiceWithoutStart(context.Background(), "/", false, &rep); err != nil {
+		t.Fatal(err)
+	}
+	for _, action := range calls {
+		switch action {
+		case "start", "restart", "reload":
+			t.Fatalf("deferred activation ran %q before fragments: %v", action, calls)
+		}
+	}
+	joined := strings.Join(calls, ",")
+	if !strings.Contains(joined, "enable") || !strings.Contains(joined, "daemon-reload") {
+		t.Fatalf("deferred activation must preserve enablement: %v", calls)
+	}
+	calls = nil
+	if err := prepareServiceWithoutStart(context.Background(), "/", true, &rep); err != nil {
+		t.Fatal(err)
+	}
+	if len(calls) != 0 {
+		t.Fatalf("NoService must suppress all service-manager calls: %v", calls)
+	}
+}
+
 func TestEnsureServiceSkipsRestartWhenUnchanged(t *testing.T) {
 	stubRuntime(t)
 	origService, origQuery := runService, queryService
