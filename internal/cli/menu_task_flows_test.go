@@ -391,6 +391,55 @@ func TestPublicPortBusyPreviewUsesLocalizedReasonAndUncommittedState(t *testing.
 	}
 }
 
+func TestAddUserAdvancedUUIDReturnsWithoutTransactionUnlessConfirmed(t *testing.T) {
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Tag: "VLESS-ws-in", Port: "18109"}}}}
+	newOpts := func(input string) (Options, *bytes.Buffer, *bytes.Buffer) {
+		var out, errOut bytes.Buffer
+		return Options{In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true}, &out, &errOut
+	}
+	t.Run("advanced cancel returns to confirmation then cancels", func(t *testing.T) {
+		opts, out, _ := newOpts("r50-temp\na\n0\n0\n0\n")
+		cmd, args, ok := menuUserChange(t.Context(), bufio.NewScanner(opts.In), opts, config{lang: "zh", root: t.TempDir()}, data, "add-user", 0, "")
+		if ok || cmd != "" || args != nil {
+			t.Fatalf("advanced/back/cancel must not produce a transaction: cmd=%q args=%v ok=%v", cmd, args, ok)
+		}
+		text := menuComparableText(out.String())
+		if !strings.Contains(text, menuComparableText(i18n.T("zh", "menu.addUser.advanced"))) {
+			t.Fatalf("advanced entry was not rendered:\n%s", out.String())
+		}
+	})
+	t.Run("custom uuid staged and returned only after final confirmation", func(t *testing.T) {
+		const uuid = "11111111-2222-3333-4444-555555555555"
+		opts, _, _ := newOpts("r50-temp\na\n11111111222233334444555555555555\n1\n")
+		cmd, args, ok := menuUserChange(t.Context(), bufio.NewScanner(opts.In), opts, config{lang: "zh", root: t.TempDir()}, data, "add-user", 0, "")
+		if !ok || cmd != "xray" || len(args) < 2 || args[0] != "user" || args[1] != "add" {
+			t.Fatalf("confirmed add command = %q %v, ok=%v", cmd, args, ok)
+		}
+		found := false
+		for i := 0; i+1 < len(args); i++ {
+			if args[i] == "--uuid" && args[i+1] == uuid {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("bare UUID was not canonicalized into final args: %v", args)
+		}
+	})
+	t.Run("blank on revisit clears staged uuid before confirmation", func(t *testing.T) {
+		const uuid = "11111111-2222-3333-4444-555555555555"
+		opts, _, _ := newOpts("r50-temp\na\n" + uuid + "\na\n\n1\n")
+		_, args, ok := menuUserChange(t.Context(), bufio.NewScanner(opts.In), opts, config{lang: "zh", root: t.TempDir()}, data, "add-user", 0, "")
+		if !ok {
+			t.Fatal("confirmation after blank UUID did not continue")
+		}
+		for i, arg := range args {
+			if arg == "--uuid" {
+				t.Fatalf("blank advanced input left staged UUID in args: %v (next=%v)", args, args[i+1])
+			}
+		}
+	})
+}
+
 func TestPublicPortPartialCompact40x24KeepsStateAndFits(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		t.Run(lang, func(t *testing.T) {

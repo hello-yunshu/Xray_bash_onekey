@@ -3132,7 +3132,7 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			}
 			summary = append(summary,
 				menuRow{Text: i18n.T(c.lang, "menu.addUser.nameLabel"), Tone: menuToneNormal, Card: true, Wrap: true},
-				menuRow{Text: i18n.T(c.lang, "menu.addUser.uuidAuto"), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(c.lang, "menu.addUser.uuidAutoWithAdvanced"), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			return menuInputPage{
 				// Title carries the parent (the users page) and the breadcrumb
@@ -3197,14 +3197,90 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		args = append(args, identFlag, ident)
 	}
 	compact := detectMenuTerminalCaps(opts.In, opts.Out).Rows < 32
-	page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
-	if !menuConfirmPage(ctx, scanner, opts, cfg, page) {
+	requestedUUID := ""
+	for {
+		page := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
+		if mode == "add-user" {
+			page.Sections[0].Rows = append(page.Sections[0].Rows, menuRow{Text: "A  " + i18n.T(cfg.lang, "menu.addUser.advanced"), Tone: menuToneAction})
+			if requestedUUID != "" {
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.addUser.uuidCustomSet"), Tone: menuToneMuted, Card: true, Wrap: true})
+			}
+		}
+		choice, confirmed := menuUserConfirmChoice(ctx, scanner, opts, cfg, page, mode == "add-user")
+		if confirmed {
+			break
+		}
+		if choice == "advanced" {
+			uuid, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+				return menuInputPage{
+					Title:      i18n.T(c.lang, "menu.category.2"),
+					Breadcrumb: i18n.T(c.lang, "menu.addUser.advanced"),
+					Summary: []menuRow{
+						{Text: i18n.T(c.lang, "menu.addUser.uuidAuto"), Tone: menuToneMuted, Card: true, Wrap: true},
+						{Text: i18n.T(c.lang, "menu.addUser.uuidPrompt"), Tone: menuToneNormal, Card: true, Wrap: true},
+					},
+					Prompt:     i18n.T(c.lang, "menu.prompt.newUUID"),
+					AllowEmpty: true,
+					Validate: func(value string) string {
+						if _, valid := normalizeMenuUUID(value); !valid {
+							return i18n.T(c.lang, "menu.addUser.uuidInvalid")
+						}
+						return ""
+					},
+				}
+			})
+			if normalized, valid := normalizeMenuUUID(uuid); ok && valid {
+				// An explicit blank restores core-generated UUID. "0" returns
+				// ok=false and deliberately preserves the staged value.
+				requestedUUID = normalized
+			}
+			cfg = menuSessionConfig(cfg)
+			continue
+		}
 		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
 			return menuUserChangeConfirmPage(c.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
 		}, "menu.result.return")
 		return "", nil, false
 	}
+	if requestedUUID != "" {
+		args = append(args, "--uuid", requestedUUID)
+	}
 	return "xray", append([]string{"user", strings.TrimSuffix(mode, "-user")}, args...), true
+}
+
+// normalizeMenuUUID keeps the menu tolerant of a bare 32-digit hex value,
+// while always passing the core its canonical RFC4122 representation. An
+// empty value means "let the core generate one"; the core remains authoritative
+// for UUID validity, duplicates and transaction changes.
+func normalizeMenuUUID(value string) (string, bool) {
+	clean := strings.ReplaceAll(strings.TrimSpace(value), "-", "")
+	if clean == "" {
+		return "", true
+	}
+	if len(clean) != 32 || strings.Trim(clean, "0123456789abcdefABCDEF") != "" {
+		return "", false
+	}
+	clean = strings.ToLower(clean)
+	return clean[0:8] + "-" + clean[8:12] + "-" + clean[12:16] + "-" + clean[16:20] + "-" + clean[20:32], true
+}
+
+func menuUserConfirmChoice(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, allowAdvanced bool) (string, bool) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	renderTerminalMenuPage(opts.Out, caps, page)
+	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
+	line, ok := menuReadLine(ctx, scanner, opts, caps)
+	if !ok {
+		return "cancel", false
+	}
+	choice := strings.ToLower(strings.TrimSpace(line))
+	if choice == "1" {
+		return "confirm", true
+	}
+	if allowAdvanced && choice == "a" {
+		return "advanced", false
+	}
+	return "cancel", false
 }
 
 func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoot bool, compact ...bool) menuPage {

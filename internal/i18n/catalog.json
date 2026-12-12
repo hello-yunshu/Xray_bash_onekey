@@ -6190,6 +6190,76 @@
       "sourceHash": "25eaf92664af9828ffa1c9cb42f88ac863e55d23c3c26a0a09c5cb30bcda6f7a",
       "reviewStatus": "owner-accepted"
     },
+    "menu.addUser.advanced": {
+      "source": "Advanced: choose UUID",
+      "context": "Add-user confirmation opens advanced UUID options without exposing validator or service paths.",
+      "translations": {
+        "en": "Advanced: choose UUID",
+        "zh": "高级选项：指定 UUID",
+        "fr": "Avancé : choisir l’UUID",
+        "fa": "پیشرفته: انتخاب UUID",
+        "ru": "Дополнительно: выбрать UUID",
+        "ko": "고급: UUID 지정"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f11dd9df55ef0e909fce4d662fc7f06b5d45bfd8a8fe9a7da233599f528a2669"
+    },
+    "menu.addUser.uuidAutoWithAdvanced": {
+      "source": "UUID: generated automatically; advanced UUID options are available on the confirmation page",
+      "context": "Add-user name input page; points to the separate advanced UUID page without exposing internal paths.",
+      "translations": {
+        "en": "UUID: generated automatically; advanced UUID options are available on the confirmation page",
+        "zh": "UUID：自动生成；确认页提供高级 UUID 选项",
+        "fr": "UUID généré automatiquement ; options UUID avancées sur la page de confirmation",
+        "fa": "UUID خودکار تولید می‌شود؛ گزینه‌های پیشرفته UUID در صفحه تأیید",
+        "ru": "UUID создаётся автоматически; дополнительные UUID-параметры — на странице подтверждения",
+        "ko": "UUID 자동 생성; 고급 UUID 옵션은 확인 페이지에 있습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c8e89ff1c5b0cd5fb87638b267669ef5cb0eb7be5ef325a106a3ff4f753a9ca8"
+    },
+    "menu.addUser.uuidPrompt": {
+      "source": "Leave blank for automatic generation, or enter the UUID to assign.",
+      "context": "Advanced add-user UUID page; blank preserves core-generated UUID.",
+      "translations": {
+        "en": "Leave blank for automatic generation, or enter the UUID to assign.",
+        "zh": "留空则自动生成；如需指定，请输入 UUID。",
+        "fr": "Laissez vide pour générer automatiquement, ou saisissez l’UUID à attribuer.",
+        "fa": "برای تولید خودکار خالی بگذارید یا UUID موردنظر را وارد کنید.",
+        "ru": "Оставьте пустым для автогенерации или введите назначаемый UUID.",
+        "ko": "자동 생성하려면 비워 두고, 지정하려면 UUID를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9ed0f4f6e03e1b03f58b4c55ebcbaed27a4e52c62fee4165f70836b71ae88fa6"
+    },
+    "menu.addUser.uuidCustomSet": {
+      "source": "Custom UUID: will be assigned on confirmation",
+      "context": "Add-user confirmation confirms that an advanced custom UUID is staged but not yet written.",
+      "translations": {
+        "en": "Custom UUID: will be assigned on confirmation",
+        "zh": "已指定自定义 UUID：确认后才会写入",
+        "fr": "UUID personnalisé : sera attribué après confirmation",
+        "fa": "UUID سفارشی: پس از تأیید اختصاص می‌یابد",
+        "ru": "Пользовательский UUID: будет назначен после подтверждения",
+        "ko": "사용자 지정 UUID: 확인 후 할당됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1720601aedfd300b3de1ad589335531c266aed7a59e6128bc5b3341d1563eef4"
+    },
+    "menu.addUser.uuidInvalid": {
+      "source": "Enter a 32-digit hexadecimal UUID, or leave blank for automatic generation.",
+      "context": "Local validation on advanced add-user UUID page; core remains authoritative.",
+      "translations": {
+        "en": "Enter a 32-digit hexadecimal UUID, or leave blank for automatic generation.",
+        "zh": "请输入 32 位十六进制 UUID，或留空自动生成。",
+        "fr": "Saisissez un UUID hexadécimal de 32 chiffres, ou laissez vide pour générer.",
+        "fa": "یک UUID شانزده‌رقمی هگز ۳۲ کاراکتری وارد کنید یا برای تولید خودکار خالی بگذارید.",
+        "ru": "Введите 32-значный шестнадцатеричный UUID или оставьте пустым для автогенерации.",
+        "ko": "32자리 16진수 UUID를 입력하거나 자동 생성하려면 비워 두세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "de99e117588db8e3aba21ecb3b3b9f1661cd78af46506eed70ea5627209720bf"
+    },
     "menu.addUser.uuidAuto": {
       "source": "UUID: generated automatically by the core",
       "context": "Go terminal menu: add-user page",

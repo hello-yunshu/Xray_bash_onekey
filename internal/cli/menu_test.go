@@ -1713,7 +1713,7 @@ func TestMenuAddUserBlankNameRetriesWithoutLeavingTask(t *testing.T) {
 	if got := strings.Count(out.String(), i18n.T("en", "menu.addUser.prompt")); got < 2 {
 		t.Fatalf("add-user prompt should remain in context after blank input, shown %d times: %q", got, out.String())
 	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.addUser.uuidAuto")) {
+	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.addUser.uuidAutoWithAdvanced"))) {
 		t.Fatalf("add-user page did not state that the UUID is generated: %q", out.String())
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
