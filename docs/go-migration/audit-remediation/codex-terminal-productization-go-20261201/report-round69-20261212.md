@@ -48,6 +48,17 @@ r69 独立复核确认 home-relay、users、add-user、maintenance、result-ok *
 
 `f8eb96449` 的 **8 个可见 CI 运行全部 success**，包括 Test Install、stage、real-root、release qualification、preview、catalog 和 Privacy。Round67 记录的 `af9b82d87` Microsoft apt 403 失败及 release-gate failure 不删除、不改写。
 
+### 统一 r69 后的最终视觉复核
+
+独立 Agent 对统一后的 18 屏给出 **9 PASS / 1 FAIL / 8 NOT_VIEWED**：
+
+- PASS：home-legacy、home-relay、users、add-user、result-error、result-partial、result-cancel、maintenance、home-ascii。
+- FAIL：language，仅指波斯语证据图断裂难读，不断言翻译字节损坏。
+- NOT_VIEWED：home-healthy、home-narrow、home-new、home-fault、remove-preview、port-preview、result-ok、home-en。图片查看路径被内容服务拦截，Agent 没有根据文本猜评。
+- 结论：**暂不宜提交 owner 最终视觉接受**。记录见 [visual-review-round69-final.json](visual-review-round69-final.json)。
+
+因此，“18/18 同候选重拍完成”只关闭证据来源统一性，不关闭视觉质量或 owner 验收。
+
 ## 五、仍未关闭
 
 1. 统一 r69 18 屏的整体独立设计终审、remove-preview 独立目视、owner 最新视觉接受。

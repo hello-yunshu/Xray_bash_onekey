@@ -236,6 +236,7 @@
   "currentMenuCoverage": "menu-coverage-round69.json",
   "visualReviewRound67": "visual-review-round67.json",
   "visualReviewRound69": "visual-review-round69.json",
+  "finalVisualReviewRound69": "visual-review-round69-final.json: 9 PASS / 1 FAIL language / 8 NOT_VIEWED; not ready for owner final visual acceptance",
   "round69Report": "report-round69-20261212.md",
   "round68Report": "report-round68-20261212.md",
   "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
