@@ -105,4 +105,4 @@ balance 当前有 `internal/deploy` 12 个 `TestBalance*`、普通 Reality 前�
 - 视觉复核：`visual-review-round67.json`、`visual-review-round69.json`；完整性：各轮 `SHA256SUMS`
 - 证据完整性：`evidence/round69-20261212/SHA256SUMS`
 - 最新产品提交：`f8eb96449`；候选 r65 的 `bbc385cc7` 与 r69 分别标注，不混用 SHA
-- Round69 证据基线：`ed8c81673`；本轮账本提交号在推送后由远程 HEAD 核实
+- Round69 证据基线：`ed8c81673`；Round68/69 账本提交：`41f3158e7`
