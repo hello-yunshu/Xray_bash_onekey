@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-12，Round62）
+# 最新状态指针（2026-12-12，Round63）
+
+[Round63 旧会话时序](report-round63-20261212.md)取得新的 PARTIAL 证据：真实删除 `r63session` 后，一个已收到 5,013,504 字节的长下载在约 39.2 秒（相对 COMMITTED）以 curl 18 异常关闭；重启同一旧 UUID 客户端后的新请求为 curl 52 / HTTP 000 / 0 bytes。由于删除前 I/O 采样未证明持续增长，也缺少内核 FIN/RST 时间线，仍不能宣称“立即强断所有旧会话”。配置恢复 `6badccfd…84fb`，Xray active。
+
+Round61/62 的结果文案与 NO_COLOR 修复已提交；旧安全探针已更新为“NO_COLOR 允许清屏/光标归位，但禁止颜色及其他未支持 ANSI”，本地颜色回归 **101/0**，F23 六语 NO_COLOR 菜单/帮助断言通过。完整 CI 以最新提交为准。
+
+**整体仍 NO_GO / OPEN。** 详见下方 Round62 及历史账本。
+
+---
+
+# 历史状态指针（2026-12-12，Round62）
 
 当前入口为 [Round62 NO_COLOR 屏幕控制修复](report-round62-20261212.md)、[Round61 结果文案与尺寸补测](report-round61-20261212.md)、[Round60 六语 UUID/删除结果 80/40](report-round60-20261212.md)及 [Round59 六语主屏/用户流程](report-round59-20261212.md)。最新产品提交 `b3f71a502`，候选 `r62` SHA-256 `c9c96f22…bea4c`，catalog **1110**。
 
