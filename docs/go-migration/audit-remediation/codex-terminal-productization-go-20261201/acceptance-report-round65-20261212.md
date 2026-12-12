@@ -1,8 +1,8 @@
-# 终端产品化阶段中文验收报告（截至 Round78）
+# 终端产品化阶段中文验收报告（截至 Round79）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round78（产品提交 `01d57b26f`）。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round79（产品提交 `01d57b26f`，真实安装证据独立编号）。
 
 ## 一、总体结论
 
@@ -30,7 +30,7 @@
 14. **Round74/75 编辑与结果文案**：六语配置编辑非法值重试/取消 12/12 且零写入，SNI no-change 真实通过；balance 编辑页隐藏不支持的传输和路径。Round75 将 no-probe、reload-skipped 两条固定结果警告接入六语 catalog；真实添加结果 PTY 未进入操作，未计为通过。
 15. **Round76 证据门禁与错误文案**：`ad930f60c` 因两份 Round75 原始 PTY 文件名缺少 `.pty.log` 后缀而产生 150 项生产 ANSI 风险误分类；已原样改名、重算校验和，未改扫描器或阈值。`aa9ba72ca` 8/8 CI success。随后 12 类稳定 balance 错误接入六语展示，未知诊断保留；独立审查发现的数字主机参数类型与 `%q` 转义问题由 `97fa1913f` 修复，8/8 CI success。
 16. **Round77 网络结果页层级**：结果页改为具体任务面包屑、独立失败结论与退出码、简明原因、按任务区分的下一步及单一返回/提示，去除“操作无法开始”的重复嵌套。六语测试、40 列宽度测试、全仓 test/vet/cli race 和 catalog 1,132 通过；真实中文 80×24、40×24 与英文 80×24 PTY 通过。r77c 另在 r55 真实添加/删除 ws 测试后端并精确恢复原 fragment 与 Xray 配置；真实操作发现的确认参数顺序和成功重试文案已修复。该改善不覆盖其他任务结果页、新后端数据面或 18 屏最终签收。
-17. **Round78 primary 安装向导**：首次安装 `I→3` 支持 reality-balance primary，端口、SNI、可选初始后端经现有安装事务执行；UUID/Reality 密钥/shortId 由 core 自动生成。参数/取消回归、全仓 Go 门禁、catalog 1,137 和真实 PTY 预览/取消通过。实际全新 primary 安装成功及 secondary 自动加入未关闭。
+17. **Round78/79 primary 安装向导**：首次安装 `I→3` 支持 reality-balance primary，UUID/Reality 密钥/shortId 由 core 自动生成；参数/取消回归、全仓 Go 门禁、catalog 1,137 和预览 PTY 通过。Round79 在一次性容器完成一次真实菜单安装，双服务 active/enabled、metadata 匹配、drift 为空、18443/9443 监听和 upstream 正常。但真实客户端 HTTP 探测因回环 origin 超时失败，安装结果帧未采集，带初始 backend 安装和 secondary 自动加入仍未关闭。
 
 ## 三、真实截图与前后对照
 
@@ -107,8 +107,8 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 ## 七、账本索引
 
 - 最新顶层状态：`report.md`、`tasks.md`、`evidence-index.json`
-- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)、[Round74](report-round74-20261212.md)、[Round75](report-round75-20261213.md)、[Round76](report-round76-20261213.md)、[Round77](report-round77-20261213.md)、[Round78](report-round78-20261213.md)；Round67 为证据与 CI 修正记录
-- 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round78.json`
+- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)、[Round74](report-round74-20261212.md)、[Round75](report-round75-20261213.md)、[Round76](report-round76-20261213.md)、[Round77](report-round77-20261213.md)、[Round78](report-round78-20261213.md)、[Round79](report-round79-20261213.md)；Round67 为证据与 CI 修正记录
+- 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round79.json`
 - 视觉复核：`visual-review-round67.json`、`visual-review-round69.json`；完整性：各轮 `SHA256SUMS`
 - 证据完整性：`evidence/round75-20261213/SHA256SUMS`（Round76 已重算并验证 8/8）
 - 最新产品提交：`01d57b26f`；候选 r65 的 `bbc385cc7`、r69、r76/r76b、r77/r77b/r77c、r78/r78b 分别标注，不混用 SHA

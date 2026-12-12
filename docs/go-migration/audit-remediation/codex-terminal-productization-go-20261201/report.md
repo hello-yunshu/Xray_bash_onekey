@@ -1,4 +1,10 @@
-# 最新状态指针（2026-12-13，Round78）
+# 最新状态指针（2026-12-13，Round79）
+
+[Round79 报告](report-round79-20261213.md)记录 primary 向导的一次真实菜单安装：在一次性容器生成全新配置，Xray/Nginx active/enabled、`matchesMetadata=true`、`drift=[]`、18443/9443 监听、reality upstream 正常。**安装后的真实客户端 HTTP 探测因回环 origin 超时失败，不能宣称数据面通过；安装结果页因采集器提前断开未留存。** 因此只关闭“向导可完成真实安装”的有限证据，结果 UI、外部 origin 数据面、带初始 backend 安装和 secondary 自动加入仍 OPEN。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-13，Round78）
 
 [Round78 报告](report-round78-20261213.md)已接入 reality-balance **primary** 首次安装向导：`I → 3` 只询问端口、伪装 SNI 和可选初始 secondary `host:port`，UUID/Reality 密钥/shortId 由 core 自动生成，复用既有 `xray install` 事务。参数/取消测试、全仓 Go 门禁、**1,137** catalog 和真实 PTY 预览/取消通过，`01d57b26f` 的 CI 以最终读取为准。
 

@@ -1,0 +1,22 @@
+{
+  "round": 79,
+  "date": "2026-12-13",
+  "productCommit": "01d57b26f",
+  "catalogMessages": 1137,
+  "updates": [
+    {
+      "area": "reality-balance primary first install",
+      "status": "REAL_MENU_INSTALL_SERVICE_AND_METADATA_PASS_RESULT_FRAME_MISSING",
+      "evidence": "evidence/round79-20261213/gates/status.json, balance.json, pty/03-home.pty.log",
+      "proven": "One confirmed menu install with auto-generated identity produced active/enabled Xray and Nginx, matching metadata, no drift, 18443 public Nginx and 9443 Xray listeners, and the managed reality upstream.",
+      "notProven": "Final install result-page frame was not captured because the harness detached early. No initial secondary backend was supplied. No public DNS/CA or remote host."
+    },
+    {
+      "area": "client data plane after primary install",
+      "status": "FAIL_LOOPBACK_ORIGIN_TIMEOUT",
+      "evidence": "evidence/round79-20261213/gates/doctor-client-probe.json",
+      "notProven": "Real client HTTP request did not complete against the temporary loopback origin; no data-plane pass is claimed and no safety routing was weakened."
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

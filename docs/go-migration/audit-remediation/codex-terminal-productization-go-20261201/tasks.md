@@ -1,4 +1,10 @@
-# 当前状态（2026-12-13，Round78）
+# 当前状态（2026-12-13，Round79）
+
+primary 向导已在一次性容器完成真实菜单安装：双服务 active/enabled、metadata 匹配、drift 为空、18443/9443 监听和受管 upstream 通过。真实客户端 HTTP 探测因回环 origin 超时 FAIL，未改安全规则，不宣称数据面通过；安装结果帧因采集器提前断开缺失，成功结果 UI 仍需补采。带初始 backend 安装、secondary 身份同步、外部 origin、18 屏终审、在线翻译、全拓扑等继续 OPEN。整体 **NO_GO / OPEN**。
+
+---
+
+## Round78 历史状态
 
 reality-balance primary 首次安装向导已接入 `I→3`，端口/SNI/可选初始后端经现有安装事务执行，UUID/Reality 密钥/shortId 不再要求普通用户填写。参数、取消、全仓 test/vet/cli race、1,137 catalog 和真实 PTY 预览/取消通过。**实际全新 primary 安装成功与 secondary 安全加入仍 OPEN**，不能把向导存在当成部署 E2E 完成。整体 **NO_GO / OPEN**。
 
