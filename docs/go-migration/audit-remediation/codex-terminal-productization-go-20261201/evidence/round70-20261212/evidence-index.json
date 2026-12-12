@@ -1,0 +1,49 @@
+{
+  "round": 70,
+  "date": "2026-12-12",
+  "productCommit": "2bd840bb05b53255a9032b0166c3ba4de748f972",
+  "i18nFixCommit": "8537cc8a62483206f52496283c1066513785a93b",
+  "candidateSha256": "bb8552190191b599693d607081273883ee2c457238638998ee414c1ff70b93f0",
+  "report": "../../report-round70-20261212.md",
+  "overall": "PERSIAN_EVIDENCE_IMAGE_CLOSED; TLS_WS_ADD_REMOVE_AND_LOOPBACK_FIX_PASS; REALITY_BALANCE_TWO_BACKEND_AND_NATIVE_RTL_OPEN",
+  "rendering": {
+    "frames": 54,
+    "layoutFailures": 0,
+    "languageIndependentReview": "CLOSED_FOR_RECONSTRUCTED_IMAGE_ONLY",
+    "nativeTerminalRTL": "NOT_PROVEN"
+  },
+  "balance": {
+    "realTopology": "TLS/WS + Nginx, Xray 127.0.0.1:10000, Nginx 0.0.0.0:8443",
+    "added": "127.0.0.2:10001 weight=10",
+    "removedWithR70": true,
+    "originalFragmentSha256": "055d51a04e8e43811a707b1d100cf121f70b72d2312f41bb8b118855529c2c14",
+    "originalFragmentUnchanged": true,
+    "services": [
+      "nginx active",
+      "xray active"
+    ],
+    "menuPhases": 9,
+    "notProven": [
+      "second live backend",
+      "round robin",
+      "unknown SNI/non-TLS isolation",
+      "reality-balance primary/secondary"
+    ]
+  },
+  "tests": {
+    "goTestAll": "PASS",
+    "goVetAll": "PASS",
+    "raceHostRuntimeChangeCLI deploy": "PASS",
+    "catalogMessages": 1111,
+    "catalogCheck": "PASS",
+    "cliCatalogCI8537cc8a6": "success"
+  },
+  "open": [
+    "Eight images remain NOT_VIEWED by independent visual QA",
+    "Native RTL, Windows and mobile terminals",
+    "reality-balance two-backend E2E",
+    "Full topology, online translations, session timing, D2-07/D2-13, OPS and owner acceptance"
+  ],
+  "ci": "27d94e4cc eight visible runs success including F09/release qualification",
+  "parityFixCommit": "27d94e4ccbce7c1af515d313ebeb5fc75393da0f"
+}

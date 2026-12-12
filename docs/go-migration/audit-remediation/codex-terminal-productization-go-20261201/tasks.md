@@ -1,4 +1,10 @@
-# 当前状态（2026-12-12，Round69）
+# 当前状态（2026-12-12，Round70）
+
+波斯语证据渲染图已修复并获仅限图像的 CLOSED；原生 RTL 未验收。TLS/WS 额外 loopback 后端“可加不可删”已修复并完成真实菜单增删、全仓 test/vet/race 和原 fragment 恢复。reality-balance 两后端 E2E、8 图独立目视、owner 接受及全拓扑等仍开放；整体 **NO_GO / OPEN**。
+
+---
+
+## Round69 历史状态
 
 [Round69 报告](report-round69-20261212.md)是当前增量。独立视觉 Round68 的 5 个 PARTIAL 中，relay/users/add-user/maintenance/result-ok 已在 r69 targeted 复核关闭；remove-preview 因图片服务拦截未独立目视。波斯语证据图失败归因于渲染器缺少 shaping，原生 RTL 仍未实测。**18/18 已全部统一为 r69 原始 PTY 新拍**；整体独立终审和 owner 接受未完成。`f8eb96449` 的 8 个可见 CI、全仓 test/vet/race 和 1,111 条 catalog 校验通过。
 

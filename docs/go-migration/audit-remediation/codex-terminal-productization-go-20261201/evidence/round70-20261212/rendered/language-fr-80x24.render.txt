@@ -1,0 +1,24 @@
+  Changer de langue
+
+  Utilisée pour cette session ; les paramètres système n’ont pas changé.
+
+  1  简体中文
+  2  English
+  3  Français   ✓ Actuelle
+  4  فارسی
+  5  Русский
+  6  한국어
+
+  0  Annuler
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+

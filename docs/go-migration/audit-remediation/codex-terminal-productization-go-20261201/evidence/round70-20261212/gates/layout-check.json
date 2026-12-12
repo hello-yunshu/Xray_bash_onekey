@@ -1,0 +1,331 @@
+{
+  "frames": 54,
+  "failed": 0,
+  "checks": [
+    {
+      "frame": "add-user.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-ascii.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-en-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-en-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-en.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-fa-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-fa-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-fault.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-fr-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-fr-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-healthy.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-ko-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-ko-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-legacy.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-narrow.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-new.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-relay.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-ru-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-ru-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-zh-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "home-zh-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-en-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-en-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-fa-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-fa-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-fr-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-fr-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-ko-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-ko-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-ru-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-ru-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-zh-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language-zh-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "language.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-en-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-en-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-fa-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-fa-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-fr-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-fr-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-ko-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-ko-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-ru-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-ru-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-zh-40x24.render",
+      "cols": 40,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance-zh-80x24.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "maintenance.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "port-preview.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "remove-preview.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "result-cancel.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "result-error.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "result-ok.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "result-partial.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    },
+    {
+      "frame": "users.render",
+      "cols": 80,
+      "overflowLines": 0,
+      "status": "PASS"
+    }
+  ],
+  "note": "Geometry only. RTL bbox-aware evidence reconstruction; not native terminal acceptance."
+}

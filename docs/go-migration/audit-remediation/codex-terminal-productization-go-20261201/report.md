@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-12，Round69）
+# 最新状态指针（2026-12-12，Round70）
+
+[Round70 报告](report-round70-20261212.md)记录两项实质进展：波斯语证据图经 bbox-aware RTL 整形后完整可辨，独立复核仅限该图 CLOSED；真实 TLS/WS balance 添加 `127.0.0.2:10001` 后发现所有 loopback 均无法删除的问题，已修复为只保护受管 `127.0.0.1`，并通过菜单添加/删除、定向回归、全仓 test/vet/race 与原 fragment 哈希复核。
+
+reality-balance primary/secondary 两后端轮询/SNI 隔离仍未验证；原生 RTL、Windows/手机、8 张图片独立目视、owner 接受、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 继续开放。`2bd840bb0` 的 catalog allowlist 失败由 `8537cc8a6` 修复；F09 旧文案断言由 `27d94e4cc` 精确更新。**`27d94e4cc` 的 8 个可见 CI 全部 success，包括 production parity release qualification。整体仍 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-12，Round69）
 
 [Round69 详细报告](report-round69-20261212.md)与[截至 Round68 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前入口。独立视觉复核 Round68 为 12 PASS / 5 PARTIAL / 1 FAIL；Round69 修复 relay `[x]`、用户对象选择提示、添加页重复名称标签和维护更新分组，五项 targeted 复核 CLOSED。remove-preview 因图片服务拦截未独立目视，保持 PARTIAL。
 

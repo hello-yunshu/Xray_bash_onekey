@@ -1,0 +1,4 @@
+2026-12-12T11:35:55.2104949Z FAIL remove loopback rc=1: 操作失败：refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns
+2026-12-12T11:35:55.5655468Z == F09: 64 passed, 1 failed, 0.91s ==
+2026-12-12T11:36:40.9229844Z RELEASE BLOCKED: core fixture failed
+2026-12-12T11:36:40.9244327Z F09 FAIL
