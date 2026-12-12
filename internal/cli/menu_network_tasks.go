@@ -560,16 +560,18 @@ func menuNetworkDispatchCapture(ctx context.Context, opts Options, cfg config, s
 }
 
 func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice, code int, report map[string]any, diagnostic string) {
-	rows := make([]menuRow, 0, 6)
+	rows := make([]menuRow, 0, 8)
+	failed := code != 0
 	if code == 0 {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.success"), Tone: menuToneSuccess, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.network.result.success"), Tone: menuToneSuccess, Card: true, Wrap: true})
 	} else {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.failed", code), Tone: menuToneError, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.network.result.failed"), Tone: menuToneError, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.exitCode", code), Tone: menuToneMuted, Card: true})
 		if diagnostic != "" {
 			if selected.mode == "balance-add" || selected.mode == "balance-remove" {
 				diagnostic = menuNetworkBalanceErrorText(cfg.lang, diagnostic)
 			}
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", diagnostic), Tone: menuToneWarning, Card: true, Wrap: true})
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.reason", diagnostic), Tone: menuToneWarning, Card: true, Wrap: true})
 		}
 	}
 	rows = append(rows, menuNetworkResultRows(cfg, selected.mode, report)...)
@@ -578,24 +580,38 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		for _, warning := range warnings {
 			localized = append(localized, menuNetworkWarningText(cfg.lang, warning))
 		}
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", strings.Join(localized, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.warning", strings.Join(localized, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if warning := menuNetworkString(report, "warning"); warning != "" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", warning), Tone: menuToneMuted, Card: true, Wrap: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.warning", warning), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if raw := menuNetworkString(report, "raw"); raw != "" {
 		if first := menuFirstLine(raw); first != "" {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.error", first), Tone: menuToneMuted, Card: true, Wrap: true})
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.reason", first), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
 	}
+	nextKey := "menu.network.result.next.generic"
+	if failed && selected.mode == "balance-add" {
+		nextKey = "menu.network.result.next.balanceAdd"
+	} else if failed && selected.mode == "balance-remove" {
+		nextKey = "menu.network.result.next.balanceRemove"
+	}
+	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, nextKey), Tone: menuToneMuted, Card: true, Wrap: true})
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
+	breadcrumb := i18n.T(cfg.lang, "menu.category.3")
+	if selected.key != "" {
+		breadcrumb = i18n.T(cfg.lang, selected.key)
+	}
 	renderTerminalMenuPage(opts.Out, caps, menuPage{
 		Title:          i18n.T(cfg.lang, "menu.network.result.title"),
+		Breadcrumb:     breadcrumb,
 		Summary:        rows,
+		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
+		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	})
-	menuPauseAfterOutput(ctx, scanner, opts, cfg)
+	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
 const (
@@ -776,8 +792,10 @@ func menuNetworkTaskError(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	if selected.mode == "balance-add" || selected.mode == "balance-remove" {
 		reason = menuNetworkBalanceErrorText(cfg.lang, reason)
 	}
-	diagnostic := i18n.T(cfg.lang, "menu.network.preconditionFailed", reason)
-	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, 1, nil, diagnostic)
+	// The result page supplies the localized failure heading and Reason label,
+	// so the underlying precondition is enough; do not nest a second
+	// "operation could not start" sentence inside it.
+	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, 1, nil, reason)
 }
 
 func menuNetworkPauseCancelled(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {

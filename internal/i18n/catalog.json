@@ -10922,19 +10922,103 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "b911081af2b10bf66bcb69bbb9b0adbb0d424cf1ae2d1af45bc80a12b8854d9f"
     },
-    "menu.network.result.failed": {
-      "source": "Operation failed with exit code %d.",
-      "context": "Network task: non-zero CLI exit code.",
+    "menu.network.result.reason": {
+      "source": "Reason: %s",
+      "context": "Network task: localized or preserved failure reason; %s is the diagnostic.",
       "translations": {
-        "en": "Operation failed with exit code %d.",
-        "zh": "操作失败，退出码 %d。",
-        "fr": "Échec de l’opération, code de sortie %d.",
-        "fa": "عملیات با کد خروج %d ناموفق بود.",
-        "ru": "Операция завершилась с кодом %d.",
-        "ko": "작업이 종료 코드 %d로 실패했습니다."
+        "en": "Reason: %s",
+        "zh": "原因：%s",
+        "fr": "Raison : %s",
+        "fa": "دلیل: %s",
+        "ru": "Причина: %s",
+        "ko": "원인: %s"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "c61ecaef96dc609392d47a81bdcafd800dbe494bc502f5ae4a719b5590fdb052"
+      "sourceHash": "234f5629410807c4f450d942f4bbfd832a0455b8dd6eaf918f1b6d1a2cd8c564"
+    },
+    "menu.network.result.exitCode": {
+      "source": "Exit code: %d",
+      "context": "Network task: secondary machine exit-code fact, not the main failure heading.",
+      "translations": {
+        "en": "Exit code: %d",
+        "zh": "退出码：%d",
+        "fr": "Code de sortie : %d",
+        "fa": "کد خروج: %d",
+        "ru": "Код выхода: %d",
+        "ko": "종료 코드: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "56c3cc0eecd6a2959875d8d72e535d11f5ca8c40c28a269375132c6be701e6a8"
+    },
+    "menu.network.result.warning": {
+      "source": "Warnings: %s",
+      "context": "Network task: one or more warning details; %s may contain newline-separated warnings.",
+      "translations": {
+        "en": "Warnings: %s",
+        "zh": "注意事项：%s",
+        "fr": "Avertissements : %s",
+        "fa": "هشدارها: %s",
+        "ru": "Предупреждения: %s",
+        "ko": "경고: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "be00c6ba4bc01c3ac54d1189d51af08f32885da42b93b9a0116600618fca6cf2"
+    },
+    "menu.network.result.next.generic": {
+      "source": "Next: return to the previous page and check the current status before retrying.",
+      "context": "Network result: generic safe next step; does not assert recovery or connectivity.",
+      "translations": {
+        "en": "Next: return to the previous page and check the current status before retrying.",
+        "zh": "下一步：返回上一级核对当前状态，再决定是否重试。",
+        "fr": "Ensuite : revenez à la page précédente et vérifiez l’état actuel avant de réessayer.",
+        "fa": "بعدی: به صفحه قبل بازگردید و پیش از تلاش دوباره وضعیت فعلی را بررسی کنید.",
+        "ru": "Далее: вернитесь на предыдущую страницу и проверьте текущее состояние перед повтором.",
+        "ko": "다음: 이전 페이지로 돌아가 현재 상태를 확인한 후 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e0688b6e3cfe398296b7d45f749edbf1b40ed63d8c911686946ee3c9a241003c"
+    },
+    "menu.network.result.next.balanceAdd": {
+      "source": "Next: check the host, port, weight and existing backends, then retry if needed.",
+      "context": "Balance add failure: actionable checks without exposing validator or service-manager paths.",
+      "translations": {
+        "en": "Next: check the host, port, weight and existing backends, then retry if needed.",
+        "zh": "下一步：核对主机、端口、权重和现有后端；确认后再重试。",
+        "fr": "Ensuite : vérifiez l’hôte, le port, le poids et les backends existants, puis réessayez si nécessaire.",
+        "fa": "بعدی: میزبان، درگاه، وزن و بالادست‌های موجود را بررسی کنید و در صورت نیاز دوباره تلاش کنید.",
+        "ru": "Далее: проверьте хост, порт, вес и существующие серверы, затем при необходимости повторите.",
+        "ko": "다음: 호스트, 포트, 가중치와 기존 백엔드를 확인한 후 필요하면 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3d71ceb6ae5ac6cd67af3bcf8037a59aca54da9005b05f82d632b586ae3c6ba"
+    },
+    "menu.network.result.next.balanceRemove": {
+      "source": "Next: refresh the backend list and check the selected backend and protection conditions before retrying.",
+      "context": "Balance remove failure: refresh selection and verify protected local/last-backend conditions.",
+      "translations": {
+        "en": "Next: refresh the backend list and check the selected backend and protection conditions before retrying.",
+        "zh": "下一步：刷新后端列表，核对所选后端及保护条件后再重试。",
+        "fr": "Ensuite : actualisez la liste des backends et vérifiez le backend sélectionné et les conditions de protection avant de réessayer.",
+        "fa": "بعدی: فهرست بالادست‌ها را تازه کنید و پیش از تلاش دوباره، بالادست انتخاب‌شده و شرایط حفاظتی را بررسی کنید.",
+        "ru": "Далее: обновите список серверов и проверьте выбранный сервер и условия защиты перед повтором.",
+        "ko": "다음: 백엔드 목록을 새로 고치고 선택한 백엔드와 보호 조건을 확인한 후 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "28e9d22941bb1ee31f1cc4de667c9f46bf5c6ea0bb57eb39d34ebf1095908ee6"
+    },
+    "menu.network.result.failed": {
+      "source": "Operation not completed.",
+      "context": "Network task: main failure heading. Does not claim rollback or recovery.",
+      "translations": {
+        "en": "Operation not completed.",
+        "zh": "操作未完成。",
+        "fr": "L’opération n’a pas été terminée.",
+        "fa": "عملیات تکمیل نشد.",
+        "ru": "Операция не завершена.",
+        "ko": "작업이 완료되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7affa5ea54454e633b1e4681960016ff543df5338b1ea575a4df307be2ae909e"
     },
     "menu.network.result.success": {
       "source": "Operation completed successfully.",

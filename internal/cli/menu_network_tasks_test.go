@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -488,6 +489,9 @@ func TestMenuNetworkTaskErrorLocalizesBalancePreflightReason(t *testing.T) {
 	if strings.Contains(text, raw) || strings.Contains(text, "%!") {
 		t.Fatalf("raw reason or fmt artifact leaked: %q", text)
 	}
+	if strings.Contains(text, i18n.T("zh", "menu.network.preconditionFailed", "")) {
+		t.Fatalf("precondition envelope duplicated the reason heading: %q", text)
+	}
 }
 
 func TestMenuNetworkOtherTasksDoNotUseBalanceErrorMapping(t *testing.T) {
@@ -504,6 +508,79 @@ func TestMenuNetworkOtherTasksDoNotUseBalanceErrorMapping(t *testing.T) {
 	compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
 	if !strings.Contains(compact(text), compact(raw)) {
 		t.Fatalf("non-balance task diagnostic was unexpectedly rewritten: %q", text)
+	}
+}
+
+func TestMenuNetworkFailurePageSeparatesHeadingReasonAndNextStep(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			var out, errOut bytes.Buffer
+			in := strings.NewReader("0\n")
+			opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+			menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+				config{lang: lang}, menuChoice{mode: "balance-remove", key: "menu.action.balanceRemove"},
+				1, nil, "refusing to remove the last reality backend: the upstream would have no server")
+			text := stripTerminalControls(out.String())
+			compact := func(s string) string { return strings.Join(strings.Fields(s), "") }
+			compactText := compact(text)
+			for _, key := range []string{
+				"menu.network.result.failed",
+				"menu.network.result.exitCode",
+				"menu.network.result.reason",
+				"menu.network.balance.error.lastBackend",
+				"menu.network.result.next.balanceRemove",
+				"menu.action.balanceRemove",
+				"menu.back",
+			} {
+				var want string
+				switch key {
+				case "menu.network.result.exitCode":
+					want = i18n.T(lang, key, 1)
+				case "menu.network.balance.error.lastBackend":
+					want = i18n.T(lang, key, "reality")
+				case "menu.network.result.reason":
+					want = i18n.T(lang, key, i18n.T(lang, "menu.network.balance.error.lastBackend", "reality"))
+				default:
+					want = i18n.T(lang, key)
+				}
+				if !strings.Contains(compactText, compact(want)) {
+					t.Fatalf("%s: missing %s text %q in %q", lang, key, want, text)
+				}
+			}
+			if strings.Count(text, i18n.T(lang, "menu.back")) != 1 {
+				t.Fatalf("%s: duplicated return row: %q", lang, text)
+			}
+			if strings.Count(text, i18n.T(lang, "menu.prompt")) != 1 {
+				t.Fatalf("%s: duplicated prompt: %q", lang, text)
+			}
+			if strings.Contains(text, "menu.network.result") || strings.Contains(text, "menu.action.balanceRemove") {
+				t.Fatalf("%s: unresolved catalog key: %q", lang, text)
+			}
+		})
+	}
+}
+
+func TestMenuNetworkFailurePage40ColumnsKeepsNextStepAndNoOverflow(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	t.Setenv("LINES", "24")
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("0\n")
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	menuNetworkShowResult(context.Background(), bufio.NewScanner(in), opts,
+		config{lang: "zh"}, menuChoice{mode: "balance-add", key: "menu.action.balanceAdd"},
+		1, nil, "port 9443 is reserved by the managed install (443/9403/9404/9443/9444)")
+	ansi := regexp.MustCompile(`\x1b\[[0-?]*[ -/]*[@-~]`)
+	text := ansi.ReplaceAllString(out.String(), "")
+	for _, line := range strings.Split(text, "\n") {
+		if width := displayColumns(line); width > 40 {
+			t.Fatalf("line overflows 40 columns (width=%d): %q", width, line)
+		}
+	}
+	if !strings.Contains(text, "下一步") || !strings.Contains(text, "退出码") {
+		t.Fatalf("40-column result lost next step or exit-code fact: %q", text)
+	}
+	if strings.Count(text, i18n.T("zh", "menu.back")) != 1 || strings.Count(text, i18n.T("zh", "menu.prompt")) != 1 {
+		t.Fatalf("duplicate return/prompt in 40-column result: %q", text)
 	}
 }
 
