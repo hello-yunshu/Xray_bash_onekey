@@ -5,7 +5,8 @@
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "ab5620bdb",
   "headNote": "Round72 Nginx repair product head; Round71 evidence is retained separately.",
-  "productCommit": "15f9149e2",
+  "productCommit": "3857edf02",
+  "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
   "round76InitialProductIteration": "8566f0645",
   "round76EvidenceFixCommit": "aa9ba72ca",
@@ -20,7 +21,7 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "00e59fb51aa29352a3121500077a626f38469a138d361aab9eba957cd38e0251",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1131,
+  "catalogMessages": 1132,
   "currentEvidence": "evidence/round77-20261213/",
   "currentChecksums": "evidence/round77-20261213/SHA256SUMS",
   "currentReport": "report-round77-20261213.md",
@@ -90,7 +91,7 @@
     {
       "round": 77,
       "evidence": "evidence/round77-20261213/",
-      "note": "Network result pages gain task breadcrumb, separate heading/exit code/reason/next step and one return prompt; six-language tests and real zh 80x24, zh 40x24, en 80x24 PTY pass; 1131 catalog and full Go gates. Not full 18-screen visual acceptance."
+      "note": "Network result pages gain task breadcrumb, separate heading/exit code/reason/next step and one return prompt; six-language tests and real zh/en PTY pass. Real r77c ws add/remove restores fragment/config exactly; explicit confirmation argument positions and success next step fixed in 3857edf02. 1132 catalog and full Go gates. Not full 18-screen visual acceptance or new-backend data-plane proof."
     },
     {
       "round": 76,
