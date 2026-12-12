@@ -1,4 +1,18 @@
-# 当前状态（2026-12-12，Round63）
+# 当前状态（2026-12-12，Round65）
+
+已生成[截至 Round65 中文阶段验收报告](acceptance-report-round65-20261212.md)。长标题 40 列换行已修复，18/18 add/remove/UUID 六语宽度测试与全仓 test/vet/race 通过。Round59–65 的证据、CI、独立复核和未关闭项均已登记；整体仍 **NO_GO / OPEN**，不得将局部场景 PASS 视为 Goal 完成。
+
+---
+
+## Round64 状态（2026-12-12）
+
+Round64 在 none/ws 一次性容器完成真实菜单备份创建、归档验证、标记用户新增、恢复 dry-run 和实际恢复；`restored=2`，pre-restore 归档独立保留。标记用户消失、配置哈希精确恢复、Xray active。该成功路径只适用于当前单节点，失败/回滚、其他拓扑、GeoData、跨版本和 Bash/Go 对照仍开放。
+
+`b15852c27` 七项主 workflow 与 Privacy 全绿，`35221fde1` 8 项可见 CI 全绿；Round63 矩阵 18/18 ID 文件存在，但最终统一 SHA 与 owner 签收未完成。整体继续 **NO_GO / OPEN**。
+
+---
+
+## Round63 状态（2026-12-12）
 
 Round63 对旧会话断开取得新的 PARTIAL 时序：删除后约 39.2 秒（相对 COMMITTED）长请求以 curl 18 异常结束；旧 UUID 新连接再次为 curl 52 / HTTP 000 / 0 bytes。因删除前持续增长和内核 FIN/RST 未被证明，立即强断仍开放，产品文案继续保留“断开时刻尚未验证”。
 

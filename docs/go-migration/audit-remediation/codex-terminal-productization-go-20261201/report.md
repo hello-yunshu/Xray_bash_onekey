@@ -1,4 +1,20 @@
-# 最新状态指针（2026-12-12，Round63）
+# 最新状态指针（2026-12-12，Round65）
+
+[截至 Round65 中文阶段验收报告](acceptance-report-round65-20261212.md)已汇总真实截图、前后对照、18 屏覆盖、菜单能力、CI/子 Agent 与未关闭项。Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。整体仍 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-12，Round64）
+
+[Round64 备份恢复](report-round64-20261212.md)在 none/ws 一次性容器真实完成“创建→验证→新增 `r64restore` 标记用户→dry-run→确认恢复”。恢复 `restored=2`，生成独立 pre-restore 归档；标记用户消失，只剩 `me@hey.run`，Xray active，配置 SHA-256 精确恢复 `6badccfd…84fb`。这只关闭该拓扑的一次成功往返，不覆盖失败/回滚、GeoData、Nginx/TLS、Reality、跨版本或 Bash/Go 对照。
+
+`b15852c27` 的七条主 workflow 与 Privacy 全部 success；`35221fde1` 的 8 项可见 CI 也全部 success。18 屏矩阵已更新为 [Round63 绑定](design-screen-matrix-round63.json)，18/18 契约 ID 的文件存在，但候选 SHA 不统一，最终 owner 签收仍开放。
+
+**整体仍 NO_GO / OPEN。** 下方 Round63 保留旧会话 PARTIAL 时序与历史状态。
+
+---
+
+# 历史状态指针（2026-12-12，Round63）
 
 [Round63 旧会话时序](report-round63-20261212.md)取得新的 PARTIAL 证据：真实删除 `r63session` 后，一个已收到 5,013,504 字节的长下载在约 39.2 秒（相对 COMMITTED）以 curl 18 异常关闭；重启同一旧 UUID 客户端后的新请求为 curl 52 / HTTP 000 / 0 bytes。由于删除前 I/O 采样未证明持续增长，也缺少内核 FIN/RST 时间线，仍不能宣称“立即强断所有旧会话”。配置恢复 `6badccfd…84fb`，Xray active。
 
@@ -10,7 +26,7 @@ Round61/62 的结果文案与 NO_COLOR 修复已提交；旧安全探针已更�
 
 # 历史状态指针（2026-12-12，Round62）
 
-当前入口为 [Round62 NO_COLOR 屏幕控制修复](report-round62-20261212.md)、[Round61 结果文案与尺寸补测](report-round61-20261212.md)、[Round60 六语 UUID/删除结果 80/40](report-round60-20261212.md)及 [Round59 六语主屏/用户流程](report-round59-20261212.md)。最新产品提交 `b3f71a502`，候选 `r62` SHA-256 `c9c96f22…bea4c`，catalog **1110**。
+当前入口为 [Round62 NO_COLOR 屏幕控制修复](report-round62-20261212.md)、[Round61 结果文案与尺寸补测](report-round61-20261212.md)、[Round60 六语 UUID/删除结果 80/40](report-round60-20261212.md)及 [Round59 六语主屏/用户流程](report-round59-20261212.md)。该历史阶段产品提交 `b3f71a502`，候选 `r62` SHA-256 `c9c96f22…bea4c`，catalog **1110**。
 
 Round59 归档 36 个主屏/维护/语言帧和 30 个用户流程帧；独立复核确认网格层无超宽/超行，并指出添加结果的绿色 COMMITTED 可能误导。Round60 完成六语 × 80/40 的高级 UUID 暂存页和删除结果共 24 屏，每语/尺寸均真实添加并删除测试用户，配置精确恢复 `6badccfd…84fb`。
 
