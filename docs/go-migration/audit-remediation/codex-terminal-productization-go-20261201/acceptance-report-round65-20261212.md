@@ -2,7 +2,7 @@
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round76（产品提交 `8566f0645`）。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round76（最终产品修复 `97fa1913f`，初版 `8566f0645`）。
 
 ## 一、总体结论
 
@@ -81,7 +81,7 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 
 ## 五、测试、CI、完整性与子 Agent
 
-- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`。Round74–76 再次完成全仓 test/vet、cli/deploy 等 race 与 catalog 校验；当前 catalog 为 **1,125** 条，最新产品提交为 `8566f0645`。
+- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`。Round74–76 再次完成全仓 test/vet、cli/deploy 等 race 与 catalog 校验；当前 catalog 为 **1,125** 条，最新产品修复为 `97fa1913f`（初版 `8566f0645` 经独立审查后修正参数类型与引号解码）。
 - `b15852c27`、`ed8c81673`、`f8eb96449` 的 8 个可见运行均全部 success；这些只代表各自提交，不替代产品验收。
 - `af9b82d87`：stage、real-root、release qualification、preview、catalog、Privacy 成功；**Test Install failure**。True Fresh Install 的诊断显示 Microsoft Ubuntu 软件源 InRelease 返回 403，apt 更新失败，随后托管 Shell、配置、Xray 二进制/服务不存在；结果为 6 passed / 7 failed，release-gate 失败。不能据此认定是菜单代码回归，也不能宣称后续安装阶段已通过。记录见 [Round67 CI 摘要](evidence/round67-20261212/ci-af9b82d87.json)。
 - Round67 对 Round59、Round59 user-locales、Round60、Round61、Round66 及 8 个镜像证据目录执行逐清单 `shasum -a 256 -c`，**2,347 项全部 OK**；这只证明完整性，不证明视觉或业务合格。
@@ -109,6 +109,6 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 - 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round76.json`
 - 视觉复核：`visual-review-round67.json`、`visual-review-round69.json`；完整性：各轮 `SHA256SUMS`
 - 证据完整性：`evidence/round75-20261213/SHA256SUMS`（Round76 已重算并验证 8/8）
-- 最新产品提交：`8566f0645`；候选 r65 的 `bbc385cc7`、r69、r76 及后续各轮分别标注，不混用 SHA
+- 最新产品修复：`97fa1913f`；候选 r65 的 `bbc385cc7`、r69、r76/r76b 及后续各轮分别标注，不混用 SHA
 - Round76 新增真实六语 balance 错误页：[中文](evidence/round76-20261213/pty/rendered/zh-reality-primary-error.png)、[英文](evidence/round76-20261213/pty/rendered/en-reality-primary-error.png)、[法文](evidence/round76-20261213/pty/rendered/fr-reality-primary-error.png)、[波斯文重建图](evidence/round76-20261213/pty/rendered/fa-reality-primary-error.png)、[俄文](evidence/round76-20261213/pty/rendered/ru-reality-primary-error.png)、[韩文](evidence/round76-20261213/pty/rendered/ko-reality-primary-error.png)；它们只覆盖本次错误路径，不是 18 屏终审。
 - Round69 证据基线：`ed8c81673`；Round68/69 账本提交：`41f3158e7`

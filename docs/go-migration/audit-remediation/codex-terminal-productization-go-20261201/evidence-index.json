@@ -5,7 +5,8 @@
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "ab5620bdb",
   "headNote": "Round72 Nginx repair product head; Round71 evidence is retained separately.",
-  "productCommit": "8566f0645",
+  "productCommit": "97fa1913f",
+  "round76InitialProductIteration": "8566f0645",
   "round76EvidenceFixCommit": "aa9ba72ca",
   "round74CIFixCommit": "b05faef2f9db9ba8b3220518f2caba5be3b288f8",
   "round74MenuCommit": "7f7d39eef317de58be27de1f6a8bb47c01eb15c5",
@@ -88,7 +89,7 @@
     {
       "round": 76,
       "evidence": "evidence/round76-20261213/",
-      "note": "aa9ba72ca fixes Round75 PTY evidence classification and passes eight CI runs; 8566f0645 localizes 12 stable balance errors in six languages (1125 catalog), preserves unknown diagnostics, passes full Go gates and seven main CI workflows, and captures six-language real preflight PTY without writes. First-deployment wizard, final visual/owner and native RTL remain open."
+      "note": "aa9ba72ca fixes Round75 PTY classification and passes eight CI runs; 12 stable balance errors localized in six languages (1125 catalog). Initial 8566f0645 passed CI, then independent review found numeric-host/%q defects; 97fa1913f fixes them, r76b passes full Go gates and six-language real preflight PTY without writes; 97fa1913f has eight visible CI successes. First-deployment wizard, visual/owner and native RTL remain tracked."
     },
     {
       "round": 75,

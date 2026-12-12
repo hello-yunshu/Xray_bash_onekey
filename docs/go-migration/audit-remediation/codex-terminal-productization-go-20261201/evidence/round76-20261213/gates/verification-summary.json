@@ -1,20 +1,21 @@
 {
   "round": 76,
   "date": "2026-12-13",
-  "productCommit": "8566f0645",
+  "productCommit": "97fa1913f",
+  "initialProductIteration": "8566f0645",
   "evidenceFixCommit": "aa9ba72ca",
   "gates": [
     {
-      "name": "go fmt, all tests, vet, cli race, catalog and build",
+      "name": "final r76b go fmt, all tests, vet, cli race, catalog and build",
       "result": "PASS",
-      "evidence": "gates/go-all-final.log",
-      "scope": "golang:1.27.4 on controlled Ubuntu VM; full go test ./..., go vet ./..., race ./internal/cli, translate_go.py --check 1125, idleleo-r76 build"
+      "evidence": "gates/go-all-r76b.log",
+      "scope": "golang:1.27.4 on controlled Ubuntu VM; full go test ./..., go vet ./..., race ./internal/cli, translate_go.py --check 1125, idleleo-r76b build"
     },
     {
       "name": "clean-worktree product Go user-message scan",
       "result": "PASS",
       "evidence": "gates/user-message-scan.txt",
-      "scope": "131 product Go sources at 8566f0645 in a detached clean worktree"
+      "scope": "131 product Go sources at 97fa1913f in a detached clean worktree"
     },
     {
       "name": "ANSI color regression",
@@ -46,7 +47,12 @@
       "evidence": "gates/ci-round76.json"
     },
     {
-      "name": "CI for product 8566f0645",
+      "name": "CI for initial product 8566f0645",
+      "result": "8_VISIBLE_RUNS_SUCCESS",
+      "evidence": "gates/ci-round76.json"
+    },
+    {
+      "name": "CI for final parameter fix 97fa1913f",
       "result": "8_VISIBLE_RUNS_SUCCESS",
       "evidence": "gates/ci-round76.json"
     }
@@ -63,6 +69,10 @@
     {
       "evidence": "gates/pty-run.log",
       "note": "First PTY harness invocation failed before opening a session because pty was not imported; fixed before any container interaction. Later six-language run is separately archived."
+    },
+    {
+      "evidence": "gates/go-all-r76b.log and independent review d05e3ad6",
+      "note": "Review caught numeric-host coercion to int for %s and quoted-argument escaping in initial 8566f0645; fixed by explicit argument types and strconv.Unquote in 97fa1913f with new regressions. This supersedes the initial implementation, not the historical evidence."
     }
   ],
   "notProven": [

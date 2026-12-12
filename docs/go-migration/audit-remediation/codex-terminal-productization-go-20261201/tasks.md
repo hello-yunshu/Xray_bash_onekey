@@ -1,6 +1,6 @@
 # 当前状态（2026-12-13，Round76）
 
-Round76 修复 Round75 PTY 证据分类，`aa9ba72ca` 8/8 CI success；随后将 12 类稳定 balance 错误六语化，catalog **1,125**，`8566f0645` 七个主工作流全部 success。全仓 test/vet/cli race、catalog、131 源用户消息扫描通过。真实新二进制六语预检失败 PTY 已采集，配置/服务未变；未知诊断保留，CLI/JSON/事务未改。
+Round76 修复 Round75 PTY 证据分类，`aa9ba72ca` 8/8 CI success；随后将 12 类稳定 balance 错误六语化，catalog **1,125**。初版 `8566f0645` 8/8 可见运行成功；独立审查发现数字主机 int/`%s` 和 `%q` 转义缺口，`97fa1913f` 已修复并补回归，r76b 全仓 test/vet/cli race、catalog、131 源用户消息扫描及真实六语 PTY 通过，`97fa1913f` 8/8 可见 CI 运行 success。配置/服务未变；未知诊断保留，CLI/JSON/事务未改。
 
 首次 reality-balance 部署向导仍 OPEN：两端 UUID/Reality 密钥/shortId 等身份同步尚无安全加入协议，不把简单角色选择冒充完整向导。结果页长文案与语义叠加、最终视觉/owner、Windows 原生、全拓扑、在线翻译、其他动态消息、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
 

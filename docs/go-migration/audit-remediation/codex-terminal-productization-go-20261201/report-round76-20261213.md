@@ -1,8 +1,8 @@
 # Round76：证据分类修复与 balance 错误原因六语化
 
-日期：2026-12-13。证据修复 `aa9ba72ca`，产品提交 `8566f0645`。产品候选 `/tmp/idleleo-r76` SHA-256 `253b2ca5299adcad981d799d24678a7887d4c512df9a7f1e3bc6f78036d6cbc3`。
+日期：2026-12-13。证据修复 `aa9ba72ca`，初版产品提交 `8566f0645`，独立审查后的参数修复 `97fa1913f`。最终产品候选 `/tmp/idleleo-r76b` SHA-256 `9ac38f95c3b98fc00d9c226fce41761105e9e2581cc1321167e906d877e71c9d`。
 
-**结论：Round75 的 Test Install 证据分类失败已修复，`aa9ba72ca` 8/8 CI success；`8566f0645` 的 7 个不同主工作流全部 success。12 类 balance 稳定错误已在菜单展示层六语化，并由真实新二进制 PTY 验证六条语言路径。整体 Goal 仍 NO_GO / OPEN。**
+**结论：Round75 的 Test Install 证据分类失败已修复，`aa9ba72ca` 8/8 CI success；`8566f0645` 的 8 个可见运行全部 success。12 类 balance 稳定错误已在菜单展示层六语化。独立审查发现数字主机被误判为 `%s` 的 int 参数及 `%q` 二次转义风险，`97fa1913f` 已修复并补回归，r76b 全量门禁和真实六语 PTY 通过。`97fa1913f` 的 8 个可见 CI 运行全部 success。整体 Goal 仍 NO_GO / OPEN。**
 
 ## 一、CI 失败的真实原因与修复
 
@@ -40,9 +40,17 @@
 
 最终在 golang:1.27.4 容器完成：gofmt 检查、`go test ./... -count=1`、`go vet ./...`、`go test -race ./internal/cli -count=1`、`translate_go.py --check`（1,125 messages）及 Linux 二进制构建。干净 Git worktree 中 `check_go_user_messages.py` 对 **131** 个产品 Go 源通过。
 
+### 独立审查后的参数修复
+
+只读代码审查确认 dispatch 和 ListBalance 两条错误路径均进入映射，同时发现初版把所有纯数字捕获自动转成 `int`：若主机名为 `123`，重复主机译文的 `%s` 会产生 `%!s(int=123)`。此外，`%q` 捕获没有按 Go 引号语法解码，含引号或反斜杠的主机可能二次转义或无法匹配。
+
+`97fa1913f` 改为每个正则捕获显式声明 int/string，并对带引号的参数执行 `strconv.Unquote`；解码失败时保留原文。新增数字主机、`bad"host`、`bad\host` 和 `menuNetworkTaskError` 预检整链回归。r76b 全仓 test/vet/cli race、catalog 和构建再次通过。
+
+提交记录边界：`97fa1913f` 同时包含主 Agent 此前已暂存的 Round76 证据文件，实际是“参数修复 + 证据快照”，不是纯代码提交；已推送，未通过强推改写历史。最终账本由后续文档提交绑定到该 HEAD。
+
 ## 三、真实 PTY 与无写入证据
 
-在 `.223` 的一次性容器 `idleleo-r49-error-matrix`（普通 Reality，Xray active，`*:8443`）运行新 `/tmp/idleleo-r76`：
+在 `.223` 的一次性容器 `idleleo-r49-error-matrix`（普通 Reality，Xray active，`*:8443`）运行最终 `/tmp/idleleo-r76b`（初版 r76 的同路径证据作为中间迭代保留）：
 
 - 中文、英文、法文、波斯文、俄文、韩文均经 `3 → B → 2 → 1` 到达“不是 reality-balance primary”的真实预检失败页；
 - 中文、英文另经 `3 → B → 2 → 2` 验证 Reality 节点选择 `ws` 的不适用错误；
@@ -63,5 +71,6 @@
 - 只读搜索 Agent 定位了 balance 错误产生位置和渲染入口；其建议“直接改 core”未被采用，主 Agent 选择保持 CLI/JSON 稳定的展示层映射。
 - 第二个只读安装调查返回了若干未核实的文件/符号描述；主 Agent 直接读码确认 `menu_install.go`、`xrayInstall`、`specFromFlags` 和 `deploy.Install`，未采用其中关于 secondary backend 必填等错误推测，也未让 Agent 修改文件。
 - 第三个独立视觉审查已发起；返回后只采纳能由实际截图和源码复核的具体问题，不替代 owner 签收。
+- 代码审查 Agent `d05e3ad6-b56f-4fb7-86de-c67ae5a92b36` 发现数字主机 int/`%s` 与 `%q` 转义缺口；主 Agent 已在 `97fa1913f` 修复并补回归，未让 Agent 修改或批准最终代码。详见 [子 Agent 记录](agent-handoffs-round76.md)。
 
 未合并 main、未打 tag、未发布、未操作生产 VPS。

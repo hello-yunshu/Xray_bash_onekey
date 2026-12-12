@@ -1,7 +1,8 @@
 {
   "round": 76,
   "date": "2026-12-13",
-  "productCommit": "8566f0645",
+  "productCommit": "97fa1913f",
+  "initialProductIteration": "8566f0645",
   "evidenceFixCommit": "aa9ba72ca",
   "catalogMessages": 1125,
   "updates": [

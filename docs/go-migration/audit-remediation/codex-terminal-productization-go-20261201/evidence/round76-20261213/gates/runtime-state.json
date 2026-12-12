@@ -4,8 +4,8 @@
   "container": "idleleo-r49-error-matrix",
   "scope": "ordinary Reality node; preflight-only balance rejection paths",
   "binary": {
-    "pathInsideContainer": "/tmp/idleleo-r76",
-    "sha256": "253b2ca5299adcad981d799d24678a7887d4c512df9a7f1e3bc6f78036d6cbc3",
+    "pathInsideContainer": "/tmp/idleleo-r76b",
+    "sha256": "9ac38f95c3b98fc00d9c226fce41761105e9e2581cc1321167e906d877e71c9d",
     "versionOutput": "idleleo 0.2.0-phase04（Go）",
     "builtWith": "golang:1.27.4, CGO_ENABLED=0, -buildvcs=false -trimpath -ldflags='-s -w'"
   },
