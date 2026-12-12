@@ -28,6 +28,7 @@
   ],
   "notViewedReason": "Image compliance service repeatedly blocked the agent's viewing path; no visual grade inferred from text",
   "conclusion": "NOT_READY_FOR_OWNER_FINAL_VISUAL_ACCEPTANCE; the eight unseen images must be reviewed and readable Persian shaping/RTL evidence obtained",
+  "rendererExperiment": "A Pillow Raqm/HarfBuzz whole-run RTL draw experiment was tried after the review and still did not produce readable Persian; it was not substituted for the FAIL evidence. Native terminal RTL remains unproven.",
   "ownerSignoff": "NOT_GRANTED",
   "overallGoal": "NO_GO_OPEN"
 }
