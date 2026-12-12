@@ -6,140 +6,140 @@
   "latestEvidenceCommitBeforeLedger": "8b401520f",
   "latestBinaryCandidate": "r69",
   "latestBinarySha256": "e1fe0b7e0d634366de2a114c2bcc1ff2d3ff81b9931fa0155b2ffc8ee0a0f625",
-  "overall": "18_IDS_BOUND; 6_R69_REFRESHED_AND_12_R65_RETENTION; VISUAL_RTL_AND_OWNER_ACCEPTANCE_OPEN",
+  "overall": "UNIFORM_R69_18_SCREENS; MACHINE_CHECKS_PASS; VISUAL_RTL_AND_OWNER_ACCEPTANCE_OPEN",
   "screens": [
     {
       "id": "home-healthy",
       "evidence": "evidence/round69-20261212/screenshots/home-healthy.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 real Reality/Xray 80x24; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/home-healthy.pty.log"
     },
     {
       "id": "home-narrow",
       "evidence": "evidence/round69-20261212/screenshots/home-narrow.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 real Reality/Xray 40x24; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/home-narrow.pty.log"
     },
     {
       "id": "home-new",
       "evidence": "evidence/round69-20261212/screenshots/home-new.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 empty-root discovery; not fresh install; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 empty-root discovery; not fresh install",
       "rawPty": "evidence/round68-20261212/pty/home-new.pty.log"
     },
     {
       "id": "home-legacy",
       "evidence": "evidence/round69-20261212/screenshots/home-legacy.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 read-only shell_version fixture; not migration; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 read-only shell_version fixture; not migration",
       "rawPty": "evidence/round68-20261212/pty/home-legacy.pty.log"
     },
     {
       "id": "home-fault",
       "evidence": "evidence/round69-20261212/screenshots/home-fault.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 actual Xray stopped then restored active; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/home-fault.pty.log"
     },
     {
       "id": "home-relay",
       "evidence": "evidence/round69-20261212/screenshots/home-relay.png",
       "candidate": "r69",
-      "scope": "r69 read-only relay root fixture with [x] marker; not a new install",
+      "scope": "Fresh r69 read-only relay-root capture for [x]; not a new install; Round66 real install/edit evidence separate",
       "rawPty": "evidence/round68-20261212/pty/home-relay.pty.log"
     },
     {
       "id": "users",
       "evidence": "evidence/round69-20261212/screenshots/users.png",
       "candidate": "r69",
-      "scope": "r69 real two-user state and new selection/action hint",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/users.pty.log"
     },
     {
       "id": "add-user",
       "evidence": "evidence/round69-20261212/screenshots/add-user.png",
       "candidate": "r69",
-      "scope": "r69 real input page after duplicate-label removal",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/add-user.pty.log"
     },
     {
       "id": "remove-preview",
       "evidence": "evidence/round69-20261212/screenshots/remove-preview.png",
       "candidate": "r69",
-      "scope": "r69 real temporary target and risk preview",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/remove-preview.pty.log"
     },
     {
       "id": "port-preview",
       "evidence": "evidence/round69-20261212/screenshots/port-preview.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 real 8443->18447 preview; canceled; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/port-preview.pty.log"
     },
     {
       "id": "result-ok",
       "evidence": "evidence/round69-20261212/screenshots/result-ok.png",
       "candidate": "r69",
-      "scope": "r69 real Reality 8443->18445 at 80x24; menu probe; restored to 8443",
+      "scope": "Fresh r69 real Reality 8443->18445 at 80x24; menu probe; restored",
       "rawPty": "evidence/round68-20261212/pty/result-ok.pty.log"
     },
     {
       "id": "result-error",
       "evidence": "evidence/round69-20261212/screenshots/result-error.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 injected probe failure/verified rollback, 40x24 NO_COLOR; restored; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 injected probe failure/verified rollback at 40x24 NO_COLOR; restored",
       "rawPty": "evidence/round68-20261212/pty/result-error.pty.log"
     },
     {
       "id": "result-partial",
       "evidence": "evidence/round69-20261212/screenshots/result-partial.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 none/ws 18128->18131 committed/client unverified; restored; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 none/ws 18128->18131 committed/client unverified; restored",
       "rawPty": "evidence/round68-20261212/pty/result-partial.pty.log"
     },
     {
       "id": "result-cancel",
       "evidence": "evidence/round69-20261212/screenshots/result-cancel.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 port 18447 canceled; config unchanged; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/result-cancel.pty.log"
     },
     {
       "id": "maintenance",
       "evidence": "evidence/round69-20261212/screenshots/maintenance.png",
       "candidate": "r69",
-      "scope": "r69 real maintenance page with compact update status/check/apply summary",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/maintenance.pty.log"
     },
     {
       "id": "language",
       "evidence": "evidence/round69-20261212/screenshots/language.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 language page; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/language.pty.log"
     },
     {
       "id": "home-en",
       "evidence": "evidence/round69-20261212/screenshots/home-en.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 real English home; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/home-en.pty.log"
     },
     {
       "id": "home-ascii",
       "evidence": "evidence/round69-20261212/screenshots/home-ascii.png",
-      "candidate": "r65 (Round68 capture; unchanged shared layout)",
-      "scope": "Fresh r65 ASCII 40x24; zero ESC/non-ASCII in raw transcript; retained from Round68 because this focused patch did not alter that screen",
+      "candidate": "r69",
+      "scope": "Fresh r69 capture in the final uniform 18-screen batch; see report for fixture/topology limits",
       "rawPty": "evidence/round68-20261212/pty/home-ascii.pty.log"
     }
   ],
   "remaining": [
-    "Independent targeted r69 visual closure and owner acceptance",
-    "Full uniform final-SHA recapture of all 18 screens (12 retained r65 captures currently)",
+    "Independent overall design verdict and owner acceptance; remove-preview image review blocked in prior targeted check",
     "Native RTL shaping and real Windows/mobile terminals",
-    "Full topology, immediate session disconnect, online translations, balance two-backend E2E, D2-07/D2-13 and OPS"
+    "Full six-language dynamic/result matrix and online Actions translations",
+    "Full topology, session timing, balance two-backend E2E, D2-07/D2-13 and OPS"
   ],
   "latestEvidenceCommitBeforeRound68": "ed8c81673"
 }

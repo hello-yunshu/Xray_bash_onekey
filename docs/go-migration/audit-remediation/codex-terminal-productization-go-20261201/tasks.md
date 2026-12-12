@@ -1,6 +1,6 @@
 # 当前状态（2026-12-12，Round69）
 
-[Round69 报告](report-round69-20261212.md)是当前增量。独立视觉 Round68 的 5 个 PARTIAL 中，relay/users/add-user/maintenance/result-ok 已在 r69 targeted 复核关闭；remove-preview 因图片服务拦截未独立目视。波斯语证据图失败归因于渲染器缺少 shaping，原生 RTL 仍未实测。18 屏中只有 6 屏为 r69 新拍，12 屏保留 r65/Round68；最终统一 SHA 重拍和 owner 接受未完成。`f8eb96449` 的 8 个可见 CI、全仓 test/vet/race 和 1,111 条 catalog 校验通过。
+[Round69 报告](report-round69-20261212.md)是当前增量。独立视觉 Round68 的 5 个 PARTIAL 中，relay/users/add-user/maintenance/result-ok 已在 r69 targeted 复核关闭；remove-preview 因图片服务拦截未独立目视。波斯语证据图失败归因于渲染器缺少 shaping，原生 RTL 仍未实测。**18/18 已全部统一为 r69 原始 PTY 新拍**；整体独立终审和 owner 接受未完成。`f8eb96449` 的 8 个可见 CI、全仓 test/vet/race 和 1,111 条 catalog 校验通过。
 
 | 契约项 | 当前判定 | 真实证据与未覆盖边界 |
 |---|---|---|

@@ -31,7 +31,7 @@
 
 ### 当前代表画面
 
-Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/screenshots/)和[矩阵](design-screen-matrix-round69.json)。其中 6 屏为 r69 新拍，12 屏保留 r65/Round68 来源。重点画面：
+Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/screenshots/)和[矩阵](design-screen-matrix-round69.json)。**18/18 原始 PTY 均来自同一 r69 候选**，但夹具和业务适用范围逐项标注。重点画面：
 
 - [中文首页 80×24](evidence/round69-20261212/screenshots/home-healthy.png)
 - [中文首页 40×24](evidence/round69-20261212/screenshots/home-narrow.png)
@@ -63,7 +63,7 @@ Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/scree
 
 ## 四、18 屏覆盖与菜单能力
 
-[Round69 矩阵](design-screen-matrix-round69.json)已核对 **18/18 契约 ID 与证据文件存在**，但只有 6 屏为 r69 新拍，12 屏保留 r65/Round68 来源，不是统一最终 SHA：
+[Round69 矩阵](design-screen-matrix-round69.json)已核对 **18/18 契约 ID、证据文件与 r69 候选来源**；统一 SHA 重拍已完成，但不代表每屏都是真实安装/迁移或完整业务 E2E：
 
 - 真实运行/业务：home-healthy/narrow/fault、users、add/remove、port-preview、三类结果、取消、维护、语言、英文和 ASCII。
 - 受限场景：home-new 只是空根发现而不是全新安装；home-legacy 是只读 `shell_version` 夹具而不是真实迁移；Round69 home-relay 是只读 relay root 展示 `[x]`，Round66 真实安装/编辑证据另行保留，首页 verdict 未持久化。
@@ -86,7 +86,7 @@ balance 当前有 `internal/deploy` 12 个 `TestBalance*`、普通 Reality 前�
 
 ## 六、仍未关闭的验收项
 
-1. 其余 12 屏统一最终 SHA 重拍、remove-preview 独立目视、整体设计终审和 owner 最新接受；用户明确不满意仍是独立阻断。
+1. 统一 r69 18 屏的整体设计终审、remove-preview 独立目视和 owner 最新接受；用户明确不满意仍是独立阻断。
 2. 完整六语 × 40/80/120 × 不同高度 × 彩色/ASCII/NO_COLOR/RTL 笛卡尔矩阵；目前仅代表组合。
 3. 原生波斯语 bidi/连写、Windows Terminal/ConPTY、真实手机 SSH。
 4. 删除用户前持续增长 + 内核 FIN/RST 精确时序及 WS、Reality/TLS 多传输验证。

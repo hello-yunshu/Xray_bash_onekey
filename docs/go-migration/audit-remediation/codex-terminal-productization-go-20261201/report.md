@@ -2,7 +2,7 @@
 
 [Round69 详细报告](report-round69-20261212.md)与[截至 Round68 中文阶段验收报告](acceptance-report-round65-20261212.md)是当前入口。独立视觉复核 Round68 为 12 PASS / 5 PARTIAL / 1 FAIL；Round69 修复 relay `[x]`、用户对象选择提示、添加页重复名称标签和维护更新分组，五项 targeted 复核 CLOSED。remove-preview 因图片服务拦截未独立目视，保持 PARTIAL。
 
-波斯语 FAIL 已定位到证据渲染器逐字符绘制、未做 shaping；逻辑文本完整，但**原生 RTL 和证据图视觉质量均未验收**。Round69 的 18 屏中 6 屏为 r69 新拍，12 屏保留 r65/Round68 证据；不是统一最终 SHA 全量重拍，owner 也未接受。
+波斯语 FAIL 已定位到证据渲染器逐字符绘制、未做 shaping；逻辑文本完整，但**原生 RTL 和证据图视觉质量均未验收**。Round69 的 **18/18 原始 PTY 已全部统一为 r69 新拍**，机器宽度检查通过；整体独立终审和 owner 接受仍未完成。
 
 `f8eb96449` / r69 的全仓 test、vet、关键包 race、1,111 条 catalog 校验和 8 个可见 CI 全部成功。真实用户增删及 Reality 80×24 端口成功页完成后，配置均精确恢复。reality-balance 两后端、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 与 OPS 继续开放。
 

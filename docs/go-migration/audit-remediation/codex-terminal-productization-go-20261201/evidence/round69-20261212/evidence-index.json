@@ -7,7 +7,7 @@
   "matrix": "../../design-screen-matrix-round69.json",
   "visualReview": "../../visual-review-round69.json",
   "menuCoverage": "../../menu-coverage-round69.json",
-  "overall": "FIVE_TARGETED_VISUAL_ITEMS_CLOSED; REMOVE_PREVIEW_NOT_INDEPENDENTLY_VIEWED; FULL_GOAL_NO_GO_OPEN",
+  "overall": "UNIFORM_R69_18_SCREENS; FIVE_TARGETED_VISUAL_ITEMS_CLOSED; REMOVE_PREVIEW_NOT_INDEPENDENTLY_VIEWED; FULL_GOAL_NO_GO_OPEN",
   "goGates": {
     "fullTest": "PASS",
     "vet": "PASS",
@@ -17,15 +17,15 @@
   },
   "ci": "f8eb96449 eight visible runs success",
   "screens": {
-    "r69": ["home-relay", "users", "add-user", "remove-preview", "maintenance", "result-ok"],
-    "retainedR65Round68": ["home-healthy", "home-narrow", "home-new", "home-legacy", "home-fault", "port-preview", "result-error", "result-partial", "result-cancel", "language", "home-en", "home-ascii"]
+    "r69": "all 18: initial 6 targeted captures followed by 12 additional fresh captures",
+    "retainedR65Round68": []
   },
   "restoration": {
     "reality": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d / *:8443 / active",
     "noneWS": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb / 127.0.0.1:18128 / active"
   },
   "open": [
-    "Uniform final-SHA recapture of 12 retained screens and owner acceptance",
+    "Overall independent visual verdict and owner acceptance for the uniform r69 18 screens",
     "Remove-preview independent visual review",
     "Native Persian shaping and real Windows/mobile terminals",
     "Balance reality primary/secondary two-backend E2E",

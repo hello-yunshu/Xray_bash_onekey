@@ -39,17 +39,18 @@ r69 独立复核确认 home-relay、users、add-user、maintenance、result-ok *
 
 ## 四、18 屏与 CI
 
-[Round69 矩阵](design-screen-matrix-round69.json)中：
+[Round69 矩阵](design-screen-matrix-round69.json)的 **18/18 原始 PTY 均来自同一 r69 候选**：
 
-- **6 屏为 r69 新拍**：home-relay、users、add-user、remove-preview、maintenance、result-ok。
-- **12 屏沿用 r65/Round68**：本轮聚焦补丁未改变这些页面的共享布局，但它们不是统一 r69 新拍。
+- 首轮重拍 home-relay、users、add-user、remove-preview、maintenance、result-ok。
+- 随后补拍其余 home/language/port/error/partial/cancel 等 12 屏，完成统一候选覆盖；不再是 r65/r69 混合矩阵。
 - 18/18 文件存在，显示宽度检查 0 溢出；这只是机器检查，不是设计签收。
+- home-new/legacy 仍为发现/只读夹具，home-relay 为只读 relay root，不能据此扩大业务结论。
 
 `f8eb96449` 的 **8 个可见 CI 运行全部 success**，包括 Test Install、stage、real-root、release qualification、preview、catalog 和 Privacy。Round67 记录的 `af9b82d87` Microsoft apt 403 失败及 release-gate failure 不删除、不改写。
 
 ## 五、仍未关闭
 
-1. 12 屏统一最终候选重拍、remove-preview 独立目视、owner 最新视觉接受。
+1. 统一 r69 18 屏的整体独立设计终审、remove-preview 独立目视、owner 最新视觉接受。
 2. 原生波斯语 RTL/shaping、Windows/ConPTY、真实手机 SSH；证据渲染器需要可靠 shaping 或真实终端截图才能继续改善视觉证据。
 3. 完整六语业务结果矩阵、剩余动态消息与在线 Actions 翻译。
 4. 每一输入/确认/事务阶段的取消、EOF、Ctrl-C 与零写入；删除用户旧会话即时断开。
