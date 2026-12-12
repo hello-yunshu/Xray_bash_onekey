@@ -1,8 +1,8 @@
-# 终端产品化阶段中文验收报告（截至 Round74）
+# 终端产品化阶段中文验收报告（截至 Round76）
 
-日期：2026-12-12。授权开发分支：`work/go-hardening-parity-20261119`。
+日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round74。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round76。
 
 ## 一、总体结论
 
@@ -27,6 +27,8 @@
 11. **Round70 证据整形与 balance 缺陷修复**：用 `textbbox` 补偿 RTL 越界裁剪，54 帧重渲染，language 图独立 CLOSED（仅限重建图）；真实 TLS/WS 添加额外 loopback 后端后发现无法删除，已缩小保护到受管 `127.0.0.1`，完成菜单增删和全仓 test/vet/race，原 fragment 哈希不变。`27d94e4cc` 8 项 CI 全绿。详见 [Round70 报告](report-round70-20261212.md)。
 12. **Round71/72 reality-balance 数据面**：Round71 的普通 TCP 计数后端只证明 Nginx stream 轮询/SNI 隔离；Round72 进一步在两个独立 systemd 容器正式安装 primary/secondary，真实 Xray/VLESS/Reality 客户端完成 12/12 轮询、停 secondary 8/8、恢复后 rejoined、菜单重加后 8/8。未知 SNI 被拒、明文 HTTP 为 Nginx 400 且后端计数不增长。菜单删除/重加均有完整确认与结果帧。详见 [Round71](report-round71-20261212.md)、[Round72](report-round72-20261212.md)。
 13. **Round72 Nginx 安装事务修复**：同版本 repair 现在先补缺失 include 占位；节点部署延迟到真实 fragments 写入并 Finalize 后激活；NoService 不调用 systemd；pre-repair main/unit 纳入持久 journal 和失败恢复。新增四条针对性回归，全仓 test/vet/六包 race 通过。
+14. **Round74/75 编辑与结果文案**：六语配置编辑非法值重试/取消 12/12 且零写入，SNI no-change 真实通过；balance 编辑页隐藏不支持的传输和路径。Round75 将 no-probe、reload-skipped 两条固定结果警告接入六语 catalog，未知诊断保持原文，catalog 增至 1,113；真实添加结果 PTY 未进入操作，未计为通过。
+15. **Round76 证据门禁修复**：`ad930f60c` 因两份 Round75 原始 PTY 文件名缺少 `.pty.log` 后缀而产生 150 项生产 ANSI 风险误分类；已原样改名、重算校验和，未改扫描器或阈值。本地颜色回归 101/0、生产风险 0，证据卫生 0 findings；新 HEAD 的完整 CI 仍需以实时结果为准。
 
 ## 三、真实截图与前后对照
 
@@ -79,7 +81,7 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 
 ## 五、测试、CI、完整性与子 Agent
 
-- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`，catalog 1,111 条。
+- `r61` 全仓 test/vet/race 通过；`r65` 在标题换行修复后再次通过。`r69` / `f8eb96449` 再次通过全仓 test、vet、host/runtime/change/cli race，日志见 `evidence/round69-20261212/gates/`；候选 SHA-256 为 `e1fe0b7e…f625`。Round74/75 再次完成全仓 test/vet、cli/deploy 等 race 与 catalog 校验；当前 catalog 为 **1,113** 条，最新产品提交为 `83d4872bf`。
 - `b15852c27`、`ed8c81673`、`f8eb96449` 的 8 个可见运行均全部 success；这些只代表各自提交，不替代产品验收。
 - `af9b82d87`：stage、real-root、release qualification、preview、catalog、Privacy 成功；**Test Install failure**。True Fresh Install 的诊断显示 Microsoft Ubuntu 软件源 InRelease 返回 403，apt 更新失败，随后托管 Shell、配置、Xray 二进制/服务不存在；结果为 6 passed / 7 failed，release-gate 失败。不能据此认定是菜单代码回归，也不能宣称后续安装阶段已通过。记录见 [Round67 CI 摘要](evidence/round67-20261212/ci-af9b82d87.json)。
 - Round67 对 Round59、Round59 user-locales、Round60、Round61、Round66 及 8 个镜像证据目录执行逐清单 `shasum -a 256 -c`，**2,347 项全部 OK**；这只证明完整性，不证明视觉或业务合格。
@@ -103,9 +105,9 @@ balance 在 Round72 已补齐真实 primary/secondary 安装、菜单 list/remov
 ## 七、账本索引
 
 - 最新顶层状态：`report.md`、`tasks.md`、`evidence-index.json`
-- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)；Round67 为证据与 CI 修正记录
-- 18 屏：`design-screen-matrix-round69.json`；菜单覆盖：`menu-coverage-round69.json`
+- 本轮详细报告：Round59–66、[Round68](report-round68-20261212.md)、[Round69](report-round69-20261212.md)、[Round74](report-round74-20261212.md)、[Round75](report-round75-20261213.md)、[Round76](report-round76-20261213.md)；Round67 为证据与 CI 修正记录
+- 18 屏：`design-screen-matrix-round69.json`；最新菜单覆盖：`menu-coverage-round75.json`
 - 视觉复核：`visual-review-round67.json`、`visual-review-round69.json`；完整性：各轮 `SHA256SUMS`
-- 证据完整性：`evidence/round69-20261212/SHA256SUMS`
-- 最新产品提交：`f8eb96449`；候选 r65 的 `bbc385cc7` 与 r69 分别标注，不混用 SHA
+- 证据完整性：`evidence/round75-20261213/SHA256SUMS`（Round76 已重算并验证 8/8）
+- 最新产品提交：`83d4872bf`；候选 r65 的 `bbc385cc7`、r69 及后续各轮分别标注，不混用 SHA
 - Round69 证据基线：`ed8c81673`；Round68/69 账本提交：`41f3158e7`

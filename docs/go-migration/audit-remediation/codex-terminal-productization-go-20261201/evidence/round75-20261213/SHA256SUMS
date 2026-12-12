@@ -4,5 +4,5 @@ d46f53876ab64c47aa729f015dc80091f7d6d5df7283afb52b00e5f12271c156  gates/go-all-p
 35f82cfb27f2e425b77db1f35d26af213cbf87de2d61ade5408492c2e16584b0  gates/privacy.txt
 4a2b1828ea7b7998a722a8f01369a97b7dc00386da0c12c792c981a896fa896b  gates/result-page-initial-harness-fail.log
 c45a51207d03a9e8704eecae865f6c47c7513db07498d8589407fc4c14a7baa3  gates/user-message-scan.txt
-aa3bbec6cf814050c7a981c5dd2b8f9b9677eb1fcca1f5de00df97e46f7c2ad1  pty/harness-did-not-reach-add.en.log
-50b11c6b5d368ebbfc12fdb2d856fc7e5fa5a533d4eda5fb9d0666ee8b2c6325  pty/harness-did-not-reach-add.zh.log
+aa3bbec6cf814050c7a981c5dd2b8f9b9677eb1fcca1f5de00df97e46f7c2ad1  pty/harness-did-not-reach-add.en.pty.log
+50b11c6b5d368ebbfc12fdb2d856fc7e5fa5a533d4eda5fb9d0666ee8b2c6325  pty/harness-did-not-reach-add.zh.pty.log

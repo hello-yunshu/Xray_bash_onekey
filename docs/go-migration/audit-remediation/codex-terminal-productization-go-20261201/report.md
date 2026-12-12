@@ -1,6 +1,14 @@
-# 最新状态指针（2026-12-13，Round75）
+# 最新状态指针（2026-12-13，Round76）
 
-[Round75 报告](report-round75-20261213.md)将 balance 结果页的 no-probe、reload-skipped 两条固定英文警告接入六语 catalog，未知诊断保持原文；catalog 1,113 条。六语完整结果渲染测试、全仓 test/vet/cli race、用户消息扫描通过，`83d4872bf` 8/8 CI success。真实 PTY 重拍因临时 root 夹具问题未进入添加流程，已明确记为 harness 失败，不冒充通过。整体仍 **NO_GO / OPEN**，其他动态消息、在线翻译、首次 balance 部署向导、视觉/owner、Windows 原生与全拓扑等未关闭。
+Round76 修复 `ad930f60c` Test Install 的证据分类失败：Round75 两份原始 PTY 帧改名为 `.pty.log`，控制序列原样保留，未修改扫描器或豁免规则；引用、SHA256SUMS 与验收报告同步更新。本地颜色回归 **101 passed / 0 failed**、`production-risk=0`，证据卫生 0 findings。失败提交仍如实记录，最终 CI 以 Round76 新 HEAD 为准。
+
+[Round75 报告及后续修正](report-round75-20261213.md)记录 balance 两条固定警告六语化；catalog 1,113 条，`83d4872bf` 8/8 CI success。真实 PTY 重拍未进入添加流程，不计为通过。整体仍 **NO_GO / OPEN**，其他动态错误/消息、在线翻译、首次 balance 部署向导、视觉/owner、Windows 原生与全拓扑等未关闭。
+
+---
+
+# 历史状态指针（2026-12-13，Round75）
+
+[Round75 报告](report-round75-20261213.md)将 balance 结果页的 no-probe、reload-skipped 两条固定英文警告接入六语 catalog，未知诊断保持原文；catalog 1,113 条。六语完整结果渲染测试、全仓 test/vet/cli race、用户消息扫描通过，`83d4872bf` 8/8 CI success。真实 PTY 重拍因临时 root 夹具问题未进入添加流程，已明确记为 harness 失败，不冒充通过。
 
 ---
 

@@ -14,7 +14,7 @@
     {
       "area": "real PTY recapture",
       "status": "HARNESS_DID_NOT_REACH_ADD_NOT_A_PRODUCT_RESULT",
-      "evidence": "evidence/round75-20261213/pty/harness-did-not-reach-add.*.log",
+      "evidence": "evidence/round75-20261213/pty/harness-did-not-reach-add.*.pty.log",
       "notProven": "No new real balance add result PTY was captured in round75; Round72 real menu remove/readd evidence remains the business-flow evidence"
     }
   ],

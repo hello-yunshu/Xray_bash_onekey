@@ -32,12 +32,20 @@ Round72 的真实中文菜单结果页仍直接显示：
 
 本轮只关闭两条已知警告的展示缺口，不代表 doctor/service/stats/ops 等全部动态报告已完成六语化，也不等于在线 Actions 翻译已经运行。新词条为 unreviewed，继续走现有翻译审查体系。
 
+## 后续 CI 证据分类修正
+
+证据提交 `ad930f60c` 的 Test Install / security-regression 曾失败：ANSI 门禁把上述两份不含 `.pty.log` 后缀的原始采集帧归为 `production-output-risk`，共报告 150 项；没有修改扫描器或豁免规则。Round76 将两份文件原样改名为 `harness-did-not-reach-add.en.pty.log` 与 `harness-did-not-reach-add.zh.pty.log`，保留全部终端控制序列，并同步更新本报告、覆盖清单和 SHA256SUMS。
+
+本地同一颜色回归随后为 **101 passed / 0 failed**，ANSI 盘点为 `production-risk=0`；证据卫生检查 0 findings。`ad930f60c` 的失败记录继续保留，不改写成该提交 8/8 通过；修正后的最终 CI 以新 HEAD 实时结果为准。
+
 ## 证据
 
 - [最终定向测试与 catalog](evidence/round75-20261213/gates/final-targeted.log)
 - [全量 Go 测试/vet/race](evidence/round75-20261213/gates/go-all-pre-catalog-reorder.log)
 - [用户消息扫描](evidence/round75-20261213/gates/user-message-scan.txt)
 - [失败采集说明](evidence/round75-20261213/pty/)
-- CI：`83d4872bf` 8/8 success。
+- [Round76 颜色门禁复跑](evidence/round76-20261213/gates/color-output.log)
+- [Round76 证据卫生](evidence/round76-20261213/gates/evidence-hygiene.txt)
+- CI：`83d4872bf` 8/8 success；`ad930f60c` 的 Test Install 因上述证据命名失败，已由 Round76 修正，最终以新 HEAD 为准。
 
 未合并 main、未打 tag、未发布、未操作生产 VPS。
