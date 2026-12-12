@@ -2785,7 +2785,11 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 	stateKey := "menu.result.state.committed"
 	switch upper {
 	case "COMMITTED":
-		tone = menuToneSuccess
+		// The user-mutation flow verifies and restarts the managed service but
+		// does not prove client connectivity or live-session impact. Lead with
+		// that incomplete verification so a green transaction cannot be read as
+		// a business-level success; retain the config row as a separate fact.
+		tone = menuToneWarning
 		stateKey = "menu.result.state.committed"
 	case "ROLLED_BACK":
 		tone = menuToneError

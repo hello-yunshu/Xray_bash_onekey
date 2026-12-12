@@ -2226,6 +2226,7 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 	var out bytes.Buffer
 	menuRenderUserMutationResult(Options{In: strings.NewReader(""), Out: &out}, config{root: "/", lang: "en"}, "menu.action.addUser", "COMMITTED", "user@example.test")
 	for _, want := range []string{
+		i18n.T("en", "menu.result.state.committed"),
 		i18n.T("en", "menu.result.verify.config"),
 		i18n.T("en", "menu.result.verify.client"),
 		i18n.T("en", "menu.result.nextStep"),
@@ -2233,6 +2234,12 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("committed result omitted %q: %q", want, out.String())
 		}
+	}
+	// The lead state is a warning, not a green success claim. Check the semantic
+	// tone directly because a non-TTY test buffer correctly suppresses ANSI.
+	page := menuUserMutationResultPage(config{lang: "en"}, "menu.action.addUser", "COMMITTED", "user@example.test")
+	if len(page.Summary) == 0 || page.Summary[0].Tone != menuToneWarning {
+		t.Fatalf("committed result title tone = %+v, want warning", page.Summary)
 	}
 }
 
@@ -2247,7 +2254,7 @@ func TestRemoveUserResultUsesDeletionSpecificGuidanceAt40Columns(t *testing.T) {
 			t.Fatalf("%s: remove result overflows 40x24: %+v", lang, info)
 		}
 		text := menuComparableText(out.String())
-		for _, want := range []string{"menu.result.verify.removed", "menu.result.nextStep.remove"} {
+		for _, want := range []string{"menu.result.state.committed", "menu.result.verify.removed", "menu.result.nextStep.remove"} {
 			if !strings.Contains(text, menuComparableText(i18n.T(lang, want))) {
 				t.Errorf("%s: missing %s:\n%s", lang, want, out.String())
 			}

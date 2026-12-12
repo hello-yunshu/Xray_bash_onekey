@@ -2775,18 +2775,18 @@
       "sourceHash": "f42670aa45fc0d2d2886a9b2fffb2bcbd29aec9073f4490bbcfc8a344501f231"
     },
     "menu.result.state.committed": {
-      "source": "Change committed",
+      "source": "Committed; verification incomplete",
       "context": "Go CLI menu: user transaction result state",
       "translations": {
-        "en": "Change committed",
-        "zh": "变更已提交",
-        "fr": "Modification validée",
-        "fa": "تغییر ثبت شد",
-        "ru": "Изменение зафиксировано",
-        "ko": "변경이 커밋되었습니다"
+        "en": "Committed; verification incomplete",
+        "zh": "已提交；验证未完成",
+        "fr": "Validé ; vérification incomplète",
+        "fa": "ثبت شد؛ تأیید کامل نشده است",
+        "ru": "Выполнено; проверка не завершена",
+        "ko": "커밋됨; 검증 미완료"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "14e27a26f9ce21097ab02884234e9a4a7bcaa76610063756aa531d38c9ffed66"
+      "sourceHash": "442ceee7759eab59253c7633d535f867c75a2327766c92413a352df4b82beb60"
     },
     "menu.result.state.failed": {
       "source": "Change failed",
