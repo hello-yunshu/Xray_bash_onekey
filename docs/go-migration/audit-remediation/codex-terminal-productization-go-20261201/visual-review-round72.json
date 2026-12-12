@@ -21,16 +21,15 @@
       "home-narrow",
       "home-new",
       "home-en",
-      "remove-preview"
-    ],
-    "FAIL": [],
-    "NOT_VIEWED": [
+      "remove-preview",
       "home-fault",
       "result-ok"
-    ]
+    ],
+    "FAIL": [],
+    "NOT_VIEWED": []
   },
-  "partialVisibility": "home-healthy/home-narrow/home-new/home-en were viewed in body crops but their title/first status line was outside the crop; remove-preview showed impact/default-cancel/confirmation controls but not the top object identity. Earlier four PARTIAL reflect topology/language/scope notes.",
-  "notViewedReason": "Image compliance path still blocked home-fault and result-ok even after JPEG conversion and crops; no grade inferred from transcript text",
+  "partialVisibility": "home-healthy/home-narrow/home-new/home-en were viewed in body crops but their title/first status line was outside the crop; remove-preview showed impact/default-cancel/confirmation controls but not the top object identity; home-fault and result-ok key body/action bands were viewed after full-image blocks, but their top title/status was not all visible. Earlier four PARTIAL reflect topology/language/scope notes.",
+  "notViewedReason": "NONE_FOR_KEY_REGIONS; full-frame independent visual signoff remains limited for cropped screens",
   "followups": [
     {
       "item": "users U-key semantics",
@@ -50,6 +49,6 @@
   ],
   "rendererLimits": "Reconstructed images may show font spacing or missing glyph shapes; these are not attributed to a real terminal. No native RTL, Windows/ConPTY, physical terminal or mobile SSH proof.",
   "ownerSignoff": "NOT_GRANTED",
-  "overall": "16 VIEWED (11 full/initial + 5 partial crops) / 2 NOT_VIEWED / 7 PASS / 9 PARTIAL / 0 FAIL; NOT_READY_FOR_FINAL_18_SCREEN_SIGNOFF",
+  "overall": "18/18 have at least key-region visual inspection / 7 PASS / 11 PARTIAL / 0 FAIL; cropped top/status and topology-scope limitations mean NOT_READY_FOR_FINAL_FULL_FRAME_SIGNOFF",
   "overallGoal": "NO_GO_OPEN"
 }

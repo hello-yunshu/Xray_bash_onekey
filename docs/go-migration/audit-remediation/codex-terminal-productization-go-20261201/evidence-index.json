@@ -53,7 +53,7 @@
   "round37Evidence": "evidence/round37-20261212/evidence-index.json",
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
-  "agentHandoffs": "agent-handoffs-round35.md",
+  "agentHandoffs": "agent-handoffs-round72.md (Round71-73; earlier agent-handoffs-round35.md retained)",
   "ciForCurrentHead": "evidence/round56-20261212/ci-runs.json: seven tracked PR workflows all success for a525eed22",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
