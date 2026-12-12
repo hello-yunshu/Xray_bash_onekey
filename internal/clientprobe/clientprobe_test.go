@@ -100,6 +100,36 @@ func TestWriteClientConfigIsPrivateAndComplete(t *testing.T) {
 	}
 }
 
+func TestWriteClientConfigTLSPinsManagedCertWithoutAllowInsecure(t *testing.T) {
+	link := Link{
+		UUID: "11111111-1111-1111-1111-111111111111", SNI: "node.local",
+		Network: "ws", Path: "/ray/", Security: "tls",
+		PinnedPeerCertSHA256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+	}
+	path, cleanup, err := writeClientConfig(link, "127.0.0.1:8443", 1080)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+	body, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cfg map[string]any
+	if err := json.Unmarshal(body, &cfg); err != nil {
+		t.Fatal(err)
+	}
+	out := cfg["outbounds"].([]any)[0].(map[string]any)
+	stream := out["streamSettings"].(map[string]any)
+	tlsSettings := stream["tlsSettings"].(map[string]any)
+	if tlsSettings["pinnedPeerCertSha256"] != link.PinnedPeerCertSHA256 || tlsSettings["serverName"] != "node.local" {
+		t.Fatalf("TLS settings = %v", tlsSettings)
+	}
+	if _, exists := tlsSettings["allowInsecure"]; exists {
+		t.Fatalf("removed Xray allowInsecure field was generated: %v", tlsSettings)
+	}
+}
+
 func TestProbeRefusesMissingBinary(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()

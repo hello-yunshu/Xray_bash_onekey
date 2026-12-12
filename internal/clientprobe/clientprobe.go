@@ -47,6 +47,10 @@ type Link struct {
 	// listener can be probed, but the result only proves the tunnel; it says
 	// nothing about the certificate chain or the public hostname.
 	Security string
+	// PinnedPeerCertSHA256 optionally pins the managed leaf certificate. It
+	// keeps local/self-signed TLS probes valid without the removed
+	// allowInsecure escape hatch; empty means normal system CA validation.
+	PinnedPeerCertSHA256 string
 }
 
 // Result records what the origin actually returned.
@@ -256,10 +260,12 @@ func writeClientConfig(link Link, addr string, socksPort int) (string, func(), e
 		stream["security"] = "reality"
 		stream["realitySettings"] = reality
 	case "tls":
-		// The client validates the tunnel, not the public certificate. The
-		// report must keep that boundary explicit.
 		stream["security"] = "tls"
-		stream["tlsSettings"] = map[string]any{"serverName": link.SNI, "allowInsecure": true}
+		tlsSettings := map[string]any{"serverName": link.SNI}
+		if link.PinnedPeerCertSHA256 != "" {
+			tlsSettings["pinnedPeerCertSha256"] = link.PinnedPeerCertSHA256
+		}
+		stream["tlsSettings"] = tlsSettings
 	default:
 		stream["security"] = "none"
 	}

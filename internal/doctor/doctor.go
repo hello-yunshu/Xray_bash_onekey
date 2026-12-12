@@ -5,6 +5,7 @@ package doctor
 
 import (
 	"context"
+	"crypto/sha256"
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/json"
@@ -702,7 +703,7 @@ func checkClientProbe(ctx context.Context, paths host.Paths, opts Options) Check
 		return Check{ID: id, Status: StatusSkip, Evidence: EvidenceNotRun,
 			Message: "runtime config unreadable, client probe not run"}
 	}
-	link, addr, ok, err := probeLink(body)
+	link, addr, ok, err := probeLink(paths, body)
 	if err != nil {
 		return Check{ID: id, Status: StatusFail, Evidence: EvidenceNotRun,
 			Message: "cannot build a client from the runtime config", Detail: err.Error()}
@@ -844,7 +845,7 @@ func checkRelayProbe(ctx context.Context, paths host.Paths, opts Options) Check 
 
 // probeLink projects the first user-bearing vless inbound onto a client link.
 // It never mutates the config and never persists the derived key.
-func probeLink(body []byte) (clientprobe.Link, string, bool, error) {
+func probeLink(paths host.Paths, body []byte) (clientprobe.Link, string, bool, error) {
 	var doc struct {
 		Inbounds []struct {
 			Listen   string `json:"listen"`
@@ -865,7 +866,10 @@ func probeLink(body []byte) (clientprobe.Link, string, bool, error) {
 					ServerNames []string `json:"serverNames"`
 				} `json:"realitySettings"`
 				TLS struct {
-					ServerName string `json:"serverName"`
+					ServerName   string `json:"serverName"`
+					Certificates []struct {
+						CertificateFile string `json:"certificateFile"`
+					} `json:"certificates"`
 				} `json:"tlsSettings"`
 				WS struct {
 					Path string `json:"path"`
@@ -915,6 +919,12 @@ func probeLink(body []byte) (clientprobe.Link, string, bool, error) {
 			if in.Stream.TLS.ServerName != "" {
 				link.SNI = in.Stream.TLS.ServerName
 			}
+			for _, cert := range in.Stream.TLS.Certificates {
+				pinManagedTLSCertificate(paths, cert.CertificateFile, &link)
+				if link.PinnedPeerCertSHA256 != "" {
+					break
+				}
+			}
 		}
 		listen := in.Listen
 		if listen == "" || listen == "0.0.0.0" || listen == "::" || listen == "[::]" {
@@ -923,6 +933,39 @@ func probeLink(body []byte) (clientprobe.Link, string, bool, error) {
 		return link, net.JoinHostPort(listen, strconv.Itoa(in.Port)), true, nil
 	}
 	return clientprobe.Link{}, "", false, nil
+}
+
+// pinManagedTLSCertificate derives the leaf pin from the certificate the
+// managed inbound actually loads. A missing/unreadable file is not a hard
+// probe error: public certificates can still validate normally. Sandbox roots
+// map the absolute managed path beneath the sandbox and reject traversal or
+// symlink components through the existing Paths.Join guard.
+func pinManagedTLSCertificate(paths host.Paths, certFile string, link *clientprobe.Link) {
+	certFile = strings.TrimSpace(certFile)
+	if certFile == "" || link == nil {
+		return
+	}
+	certFile = filepath.Clean(certFile)
+	rel := strings.TrimPrefix(certFile, string(filepath.Separator))
+	if paths.Root != "/" {
+		if inside, err := filepath.Rel(paths.Root, certFile); err == nil && inside != ".." &&
+			!strings.HasPrefix(inside, ".."+string(filepath.Separator)) {
+			rel = inside
+		}
+	}
+	path, err := paths.Join(rel, false)
+	if err != nil {
+		return
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return
+	}
+	block, _ := pem.Decode(raw)
+	if block == nil || block.Type != "CERTIFICATE" || len(block.Bytes) == 0 {
+		return
+	}
+	link.PinnedPeerCertSHA256 = fmt.Sprintf("%x", sha256.Sum256(block.Bytes))
 }
 
 func firstString(values []string) string {

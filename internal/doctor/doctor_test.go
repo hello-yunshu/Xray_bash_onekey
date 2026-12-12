@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 func writeFile(t *testing.T, root, rel string, body []byte, mode os.FileMode) string {
@@ -78,6 +79,39 @@ func writeCert(t *testing.T, root string, notAfter time.Time, mode os.FileMode) 
 	body := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
 	writeFile(t, root, "etc/idleleo/cert/xray.crt", body, 0o644)
 	writeFile(t, root, "etc/idleleo/cert/xray.key", []byte("test-key"), mode)
+}
+
+func TestProbeLinkTLSPinsManagedCertificateInsideSandbox(t *testing.T) {
+	root := t.TempDir()
+	certPath := "etc/idleleo/cert/custom.crt"
+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmpl := &x509.Certificate{SerialNumber: big.NewInt(1), Subject: pkix.Name{CommonName: "node.local"}, NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour), DNSNames: []string{"node.local"}}
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, certPath, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}), 0o644)
+	paths, err := host.NewPaths(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := fmt.Sprintf("%x", sha256.Sum256(der))
+	for _, certFile := range []string{"/" + certPath, filepath.Join(root, certPath)} {
+		body := []byte(`{"inbounds":[{"protocol":"vless","listen":"127.0.0.1","port":10000,"settings":{"clients":[{"id":"11111111-1111-1111-1111-111111111111"}]},"streamSettings":{"network":"ws","security":"tls","tlsSettings":{"serverName":"node.local","certificates":[{"certificateFile":"` + certFile + `"}]},"wsSettings":{"path":"/ray/"}}}]}`)
+		link, addr, ok, err := probeLink(paths, body)
+		if err != nil || !ok {
+			t.Fatalf("cert %q: probeLink ok=%v err=%v", certFile, ok, err)
+		}
+		if addr != "127.0.0.1:10000" || link.Security != "tls" || link.SNI != "node.local" {
+			t.Fatalf("unexpected link/address: %+v %q", link, addr)
+		}
+		if link.PinnedPeerCertSHA256 != want {
+			t.Fatalf("cert %q: pin=%q want=%q", certFile, link.PinnedPeerCertSHA256, want)
+		}
+	}
 }
 
 func TestRunHealthySandbox(t *testing.T) {
