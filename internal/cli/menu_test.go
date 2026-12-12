@@ -1467,9 +1467,9 @@ func TestFarsiDefaultNoUsesAcceptedASCIIConfirmationDigit(t *testing.T) {
 
 func TestMenuPlainModesControlOnlySupportedTerminalFeatures(t *testing.T) {
 	for _, tc := range []struct {
-		name          string
-		term          string
-		noColor       bool
+		name      string
+		term      string
+		noColor   bool
 		wantClear bool
 	}{
 		{name: "dumb disables all escape sequences", term: "dumb", noColor: true, wantClear: false},
