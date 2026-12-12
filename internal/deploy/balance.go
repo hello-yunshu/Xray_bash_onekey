@@ -175,8 +175,8 @@ func AddBalance(ctx context.Context, spec BalanceSpec) (BalanceReport, error) {
 	return rep, nil
 }
 
-// RemoveBalance deletes one backend file. The local loopback backend and the
-// last remaining backend of an upstream are refused.
+// RemoveBalance deletes one backend file. The managed 127.0.0.1 backend and
+// the last remaining backend of an upstream are refused.
 func RemoveBalance(ctx context.Context, spec BalanceSpec) (BalanceReport, error) {
 	paths, _, suffix, dir, err := balanceTarget(spec)
 	if err != nil {
@@ -186,8 +186,10 @@ func RemoveBalance(ctx context.Context, spec BalanceSpec) (BalanceReport, error)
 	if err != nil {
 		return BalanceReport{}, err
 	}
-	if ip := net.ParseIP(backendHost); ip != nil && ip.IsLoopback() {
-		return BalanceReport{}, fmt.Errorf("refusing to remove the local %s backend: it is the loopback front this install owns", backendHost)
+	if backendHost == "127.0.0.1" {
+		// Other loopback addresses are valid additional test/local backends;
+		// only the fragment generated for the owned Xray listener is protected.
+		return BalanceReport{}, fmt.Errorf("refusing to remove the managed 127.0.0.1 backend: it is the local Xray front this install owns")
 	}
 	if err := requireWriteAccess(paths, spec.AllowContainerWrites); err != nil {
 		return BalanceReport{}, err
