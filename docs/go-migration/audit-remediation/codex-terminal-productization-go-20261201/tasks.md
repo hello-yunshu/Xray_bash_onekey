@@ -1,4 +1,14 @@
-# 当前状态（2026-12-12，Round57）
+# 当前状态（2026-12-12，Round62）
+
+Round59/60 将六语主屏、维护、语言和用户增删流程扩展到真实 PTY 矩阵；Round60 的 24 个 UUID/删除结果屏覆盖六语 × 80/40，全部真实增删并恢复配置。Round61 将用户结果首行改为“已提交；验证未完成”的警示语义，避免把 COMMITTED 误读为业务成功，并补 ASCII/NO_COLOR/40 行代表场景及真实 ok/error/partial 迁移。
+
+Round61 的 NO_COLOR 证据暴露旧页追加残留；Round62 已将颜色与屏幕控制解耦，NO_COLOR 保留清屏但无 SGR，TERM=dumb/ASCII 保持零 ESC。4 个代表结果流完成前后对照并通过。当前产品提交 `b3f71a502`，候选 `c9c96f22…bea4c`，catalog 1110；全仓 test/vet/race 通过。详见 Round59–62 报告。
+
+**整体仍 NO_GO / OPEN**：这些是指定代表组合，不是完整六语 × 尺寸/模式矩阵或统一最终 SHA 的 18 屏签收。原生 RTL、Windows/手机、owner 视觉接受、旧会话强断、Nginx/TLS、relay/balance/DNS/其他传输、更新/备份恢复/迁移、在线翻译、D2-07/D2-13、正式 OPS 未关闭。
+
+---
+
+## Round57 状态（2026-12-12）
 
 Round57 将 18 个契约 ID 全部绑定到实际存在的真实证据，并用 r56b 重拍首页、窄屏、英文、ASCII、new/legacy/fault/relay、维护、语言和取消；ASCII 字节检查通过。绑定矩阵为 `design-screen-matrix-round57.json`，报告为 `report-round57-20261212.md`。这不是统一最终 SHA 的 18/18 签收：r50d/r54/r56b/c988c838 来源逐项标注，独立终审与 owner 接受仍开放。
 

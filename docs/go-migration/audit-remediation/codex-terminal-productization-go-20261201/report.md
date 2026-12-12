@@ -1,4 +1,20 @@
-# 最新状态指针（2026-12-12，Round57）
+# 最新状态指针（2026-12-12，Round62）
+
+当前入口为 [Round62 NO_COLOR 屏幕控制修复](report-round62-20261212.md)、[Round61 结果文案与尺寸补测](report-round61-20261212.md)、[Round60 六语 UUID/删除结果 80/40](report-round60-20261212.md)及 [Round59 六语主屏/用户流程](report-round59-20261212.md)。最新产品提交 `b3f71a502`，候选 `r62` SHA-256 `c9c96f22…bea4c`，catalog **1110**。
+
+Round59 归档 36 个主屏/维护/语言帧和 30 个用户流程帧；独立复核确认网格层无超宽/超行，并指出添加结果的绿色 COMMITTED 可能误导。Round60 完成六语 × 80/40 的高级 UUID 暂存页和删除结果共 24 屏，每语/尺寸均真实添加并删除测试用户，配置精确恢复 `6badccfd…84fb`。
+
+Round61 将用户事务首行改为“已提交；验证未完成”并使用 warning tone，保留 COMMITTED、配置提交与客户端/会话风险说明；完成 11 个用户结果帧及真实 partial/ok/error/恢复场景，全仓 test/vet/race 通过。其 NO_COLOR 画面暴露旧页追加残留，因此不作为最终布局通过证据。
+
+Round62 将“颜色开关”和“屏幕控制”解耦：NO_COLOR 仍清屏但无 SGR，TERM=dumb/ASCII 继续零 ESC。4 个代表结果流重拍通过，首行不再残留上一页操作；修复前后转录均保留。Reality 与 none/ws 配置分别恢复 `49cb9b46…6d64d`、`6badccfd…84fb`，Xray active，临时 REJECT 已删除。
+
+`ff67f4034` 的七条 PR workflow 全部 success；`a740f4000`/`b3f71a502` 的最新 CI 以 Actions 实时结果为准。
+
+**整体仍 NO_GO / OPEN。** 目前只完成指定代表组合的 ASCII/NO_COLOR/高度补测，不是完整六语笛卡尔矩阵或统一最终 SHA 的 18 屏签收。原生 RTL、Windows/手机、owner 视觉接受、旧会话强断时序、Nginx/TLS 与 relay/balance/DNS/其他传输/更新/备份恢复/迁移全拓扑、剩余动态消息、在线翻译、D2-07/D2-13 和正式 OPS 重签继续开放。
+
+---
+
+# 历史状态指针（2026-12-12，Round57）
 
 当前入口为 [Round57 18 屏证据矩阵与主屏补拍](report-round57-20261212.md)、[18 屏绑定矩阵](design-screen-matrix-round57.json)、[Round56 TLS 探针兼容修复](report-round56-20261212.md)、[Round55 Nginx/TLS 双端口](report-round55-20261212.md)、[Round54 UUID/删除结果修正](report-round54-20261212.md)、[Round53 result-partial 六语 × 40/80/120](report-round53-20261212.md)、[Round52 result-error 六语 × 40/80/120](report-round52-20261212.md)、[Round51 result-ok 六语 80/40 列](report-round51-20261212.md)及 [Round50 高级 UUID](report-round50-20261212.md)。最新产品提交 `a525eed22`，TLS 最终实测候选 `afce7dd5…da7d`，catalog **1110**。
 
