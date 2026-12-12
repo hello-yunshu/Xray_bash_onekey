@@ -1,0 +1,46 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : None + ws · Port d’entrée public : 18124[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Menu › Nœuds et partage[0m
+
+  [36m1[0m  Afficher les détails du nœud
+  [36m2[0m  Afficher les informations de connexion et de partage
+  [36m3[0m  Inspecter le résumé de configuration
+  [36m4[0m  Modifier le port d’entrée public
+  [36m5[0m  Modifier le transport et le domaine…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m4
+[2J[H[0m  Saisissez le nouveau port public (1–65535). 0 pour annuler.[0m
+
+[2m  0  Annuler[0m
+[1m  › [0m18125
+[2J[H[1;36m  Nœuds et partage / Modifier le port d’entrée public[0m
+
+[0m  Nœud : ws[0m
+[2m  Port actuel : 18124[0m
+[0m  Nouveau port : 18125[0m
+[33m  Les clients doivent mettre à jour le port de connexion.[0m
+[2m  Cela déplace l’écoute directe de Xray ; il n’y a pas de façade Nginx séparée.[0m
+[2m  Vérifie les conflits de port et la configuration applicable avant le changement.[0m
+[2m  La validation et la reprise sur échec passent par la transaction existante.[0m
+[2m  Les liens de connexion sont masqués ; appuyez sur S pour les afficher dans ce terminal.[0m
+
+  [36mS[0m  Afficher les liens de connexion avant/après
+  [36m1[0m  Confirmer le changement
+[2m  0  Annuler (par défaut)[0m
+[1m  Confirmer › [0m

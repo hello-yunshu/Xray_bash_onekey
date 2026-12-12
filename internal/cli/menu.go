@@ -2805,18 +2805,27 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 		{Text: i18n.T(lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
 		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
 	}
+	isRemove := actionKey == "menu.action.removeUser"
 	if upper == "COMMITTED" {
 		// A committed transaction is not a proven client connection; keep the
 		// two facts visibly separate so the UI never implies more than it knows.
+		clientVerdict := i18n.T(lang, "menu.result.verify.client")
+		if isRemove {
+			clientVerdict = i18n.T(lang, "menu.result.verify.removed")
+		}
 		rows = append(rows,
 			menuRow{Text: "✓ " + i18n.T(lang, "menu.result.verify.config"), Tone: menuToneSuccess, Wrap: true, Card: true},
-			menuRow{Text: "! " + i18n.T(lang, "menu.result.verify.client"), Tone: menuToneWarning, Wrap: true, Card: true},
+			menuRow{Text: "! " + clientVerdict, Tone: menuToneWarning, Wrap: true, Card: true},
 		)
 		if actionKey == "menu.action.userUUID" {
 			rows = append(rows, menuRow{Text: "! " + i18n.T(lang, "menu.result.verify.credentials"), Tone: menuToneWarning, Wrap: true, Card: true})
 		}
 	}
-	rows = append(rows, menuRow{Text: i18n.T(lang, "menu.result.nextStep"), Tone: menuToneMuted, Wrap: true, Card: true})
+	nextKey := "menu.result.nextStep"
+	if isRemove {
+		nextKey = "menu.result.nextStep.remove"
+	}
+	rows = append(rows, menuRow{Text: i18n.T(lang, nextKey), Tone: menuToneMuted, Wrap: true, Card: true})
 	return menuPage{
 		Title:          i18n.T(lang, actionKey),
 		Summary:        rows,
@@ -3212,11 +3221,15 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		}
 		if choice == "advanced" {
 			uuid, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+				uuidState := i18n.T(c.lang, "menu.addUser.uuidAuto")
+				if requestedUUID != "" {
+					uuidState = i18n.T(c.lang, "menu.addUser.uuidStaged")
+				}
 				return menuInputPage{
 					Title:      i18n.T(c.lang, "menu.category.2"),
 					Breadcrumb: i18n.T(c.lang, "menu.addUser.advanced"),
 					Summary: []menuRow{
-						{Text: i18n.T(c.lang, "menu.addUser.uuidAuto"), Tone: menuToneMuted, Card: true, Wrap: true},
+						{Text: uuidState, Tone: menuToneMuted, Card: true, Wrap: true},
 						{Text: i18n.T(c.lang, "menu.addUser.uuidPrompt"), Tone: menuToneNormal, Card: true, Wrap: true},
 					},
 					Prompt:     i18n.T(c.lang, "menu.prompt.newUUID"),

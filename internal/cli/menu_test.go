@@ -2236,6 +2236,31 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 	}
 }
 
+func TestRemoveUserResultUsesDeletionSpecificGuidanceAt40Columns(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		cfg := config{lang: lang}
+		page := menuUserMutationResultPage(cfg, "menu.action.removeUser", "COMMITTED", "removed-user@example.test")
+		page.Footer = menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24}, "0", "menu.result.return")
+		var out bytes.Buffer
+		info := renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		if info.NeedsScroll {
+			t.Fatalf("%s: remove result overflows 40x24: %+v", lang, info)
+		}
+		text := menuComparableText(out.String())
+		for _, want := range []string{"menu.result.verify.removed", "menu.result.nextStep.remove"} {
+			if !strings.Contains(text, menuComparableText(i18n.T(lang, want))) {
+				t.Errorf("%s: missing %s:\n%s", lang, want, out.String())
+			}
+		}
+		if strings.Contains(text, menuComparableText(i18n.T(lang, "menu.result.verify.client"))) {
+			t.Errorf("%s: removal result still asks to verify the deleted user's connection", lang)
+		}
+		if strings.Contains(text, "menu.") {
+			t.Errorf("%s: unresolved key in remove result", lang)
+		}
+	}
+}
+
 func TestLanguagePageMarksCurrentChoiceAndPersistence(t *testing.T) {
 	var out bytes.Buffer
 	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"})

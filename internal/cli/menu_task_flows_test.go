@@ -425,6 +425,20 @@ func TestAddUserAdvancedUUIDReturnsWithoutTransactionUnlessConfirmed(t *testing.
 			t.Fatalf("bare UUID was not canonicalized into final args: %v", args)
 		}
 	})
+	t.Run("revisit shows staged state without printing uuid", func(t *testing.T) {
+		const uuid = "11111111-2222-3333-4444-555555555555"
+		opts, out, _ := newOpts("r50-temp\na\n" + uuid + "\na\n0\n0\n0\n")
+		if _, _, ok := menuUserChange(t.Context(), bufio.NewScanner(opts.In), opts, config{lang: "zh", root: t.TempDir()}, data, "add-user", 0, ""); ok {
+			t.Fatal("cancel path produced a transaction")
+		}
+		text := menuComparableText(out.String())
+		if !strings.Contains(text, menuComparableText(i18n.T("zh", "menu.addUser.uuidStaged"))) {
+			t.Fatalf("revisited advanced page did not disclose staged UUID state:\n%s", out.String())
+		}
+		if strings.Contains(out.String(), uuid) {
+			t.Fatal("advanced page disclosed the staged UUID value")
+		}
+	})
 	t.Run("blank on revisit clears staged uuid before confirmation", func(t *testing.T) {
 		const uuid = "11111111-2222-3333-4444-555555555555"
 		opts, _, _ := newOpts("r50-temp\na\n" + uuid + "\na\n\n1\n")

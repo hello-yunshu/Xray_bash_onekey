@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "round": 54,
+  "date": "2026-12-12",
+  "candidateSha256": "04ae8493a7ba625b128623b9041f641f0f667ea5ed182049780e719faec4ea25",
+  "catalogMessages": 1110,
+  "report": "../../report-round54-20261212.md",
+  "checksums": "SHA256SUMS",
+  "overall": "TWO_LOCAL_UX_FIXES_VERIFIED; GOAL_NO_GO_OPEN",
+  "fixes": [
+    "Advanced UUID revisit now shows staged state without printing the UUID",
+    "Committed remove-user result uses deletion-specific session and next-step guidance"
+  ],
+  "realPty": [
+    "add-user-advanced-staged-zh-80x24",
+    "remove-result-guidance-zh-80x24"
+  ],
+  "gates": "Full go test/vet/CLI race and 1110-message i18n check passed on .223",
+  "limitations": [
+    "Only two affected zh 80x24 screens recaptured on r54; six-language 40-column removal layout is render-test coverage",
+    "Earlier Round50-53 evidence remains bound to r50d/c988c838 as labeled",
+    "Not final 18-screen signoff or overall GO"
+  ]
+}

@@ -2718,6 +2718,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d85ad38e7458783498e155b56dbf87545a6d1c5d3c2ae2490c6f31b0d9d6f87d"
     },
+    "menu.result.nextStep.remove": {
+      "source": "Next: return to the user list and confirm the entry is gone; verify any active-client impact separately.",
+      "context": "Committed remove-user result next step; does not ask to verify the deleted user connection.",
+      "translations": {
+        "en": "Next: return to the user list and confirm the entry is gone; verify any active-client impact separately.",
+        "zh": "下一步：返回用户列表确认条目已消失；如有活跃客户端，请另行核实其会话影响。",
+        "fr": "Ensuite : revenez à la liste des utilisateurs pour confirmer la disparition de l’entrée ; vérifiez séparément l’impact sur les clients actifs.",
+        "fa": "بعدی: به فهرست کاربران بازگردید و حذف ورودی را تأیید کنید؛ اثر بر کلاینت‌های فعال را جداگانه بررسی کنید.",
+        "ru": "Далее: вернитесь к списку пользователей и убедитесь, что запись исчезла; влияние на активных клиентов проверьте отдельно.",
+        "ko": "다음: 사용자 목록으로 돌아가 항목이 사라졌는지 확인하고, 활성 클라이언트에 대한 영향은 별도로 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3479739bf90e5054518f713d1cf35369a018b047089986610162ccea518e062"
+    },
     "menu.result.nextStep": {
       "source": "Next: return and verify the change from the target task.",
       "context": "Go CLI menu: result next step",
@@ -2815,6 +2829,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "c42b0856e771df03f9e8fe944de4250c9595739f04fbccc8b77d6ca0115c1ccf"
+    },
+    "menu.result.verify.removed": {
+      "source": "Old-session disconnect timing was not verified; new connections for this user should be rejected.",
+      "context": "Committed remove-user result: distinguishes unverified live-session impact from expected new-connection rejection.",
+      "translations": {
+        "en": "Old-session disconnect timing was not verified; new connections for this user should be rejected.",
+        "zh": "旧会话断开时刻尚未验证；该用户的新连接应被拒绝。",
+        "fr": "Le moment de déconnexion des sessions existantes n’a pas été vérifié ; les nouvelles connexions de cet utilisateur doivent être refusées.",
+        "fa": "زمان قطع نشست‌های موجود تأیید نشده است؛ اتصال‌های جدید این کاربر باید رد شوند.",
+        "ru": "Время разрыва существующих сеансов не проверено; новые подключения этого пользователя должны отклоняться.",
+        "ko": "기존 세션 연결 해제 시점은 검증되지 않았으며, 이 사용자의 새 연결은 거부되어야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1d208d2655be0703d069418bfeb1ece85995b007cd940eaaab7f2d50cb433834"
     },
     "menu.result.verify.client": {
       "source": "Client connection was not verified.",
@@ -6203,6 +6231,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "f11dd9df55ef0e909fce4d662fc7f06b5d45bfd8a8fe9a7da233599f528a2669"
+    },
+    "menu.addUser.uuidStaged": {
+      "source": "A custom UUID is staged. Leave blank to clear it; 0 returns without changing it.",
+      "context": "Advanced add-user UUID page when a value is already staged; does not print the UUID.",
+      "translations": {
+        "en": "A custom UUID is staged. Leave blank to clear it; 0 returns without changing it.",
+        "zh": "已暂存自定义 UUID：留空可清除；0 返回且保留当前值。",
+        "fr": "UUID personnalisé en attente : laissez vide pour l’effacer ; 0 revient sans le modifier.",
+        "fa": "UUID سفارشی موقتاً ثبت شده است؛ برای پاک کردن خالی بگذارید؛ 0 بدون تغییر برمی‌گردد.",
+        "ru": "Пользовательский UUID выбран: оставьте пустым для сброса; 0 возвращает без изменения.",
+        "ko": "사용자 지정 UUID가 임시 설정됨: 지우려면 비워 두고, 0은 변경 없이 돌아갑니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d69473f99f227856aaf23a49e56fb6205c0fa43fb8ea18b5bc60a73cc7ede45c"
     },
     "menu.addUser.uuidAutoWithAdvanced": {
       "source": "UUID: generated automatically; advanced UUID options are available on the confirmation page",
