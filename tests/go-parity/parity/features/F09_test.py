@@ -310,7 +310,7 @@ http {{}}
     guard_before = f.tree_digest(conf_dir)
     guards = [
         ("remove loopback", ["remove", "--upstream", "reality", "--host", "127.0.0.1"], 1,
-         "refusing to remove the local 127.0.0.1 backend"),
+         "refusing to remove the managed 127.0.0.1 backend"),
         ("reserved port", ["add", "--upstream", "reality", "--host", "10.0.0.3",
                            "--port", "443"], 1, "port 443 is reserved by the managed install"),
         ("invalid host", ["add", "--upstream", "reality", "--host", "bad host",
