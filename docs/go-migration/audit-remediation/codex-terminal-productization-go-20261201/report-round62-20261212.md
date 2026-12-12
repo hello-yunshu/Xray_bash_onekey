@@ -12,7 +12,7 @@
 
 - `Color`：仍受 `TERM` 和 `NO_COLOR` 控制；
 - `ScreenControl`：只在 `TERM` 非空且不是 `dumb` 时启用；
-- `TERM=dumb` / ASCII：继续零 ESC；
+- `TERM=dumb`：继续零 ESC。ASCII 模式本身只替换字符；本轮“ASCII 零 ESC”证据同时设置了 `NO_COLOR=1 TERM=dumb`，不是对 ASCII 独立模式的保证；
 - NO_COLOR + xterm：清屏和光标归位保留，但不输出 SGR 颜色。
 
 新增回归测试直接验证环境到 caps 的策略及页面清屏行为；真实 PTY 另行验证输出，避免 bytes.Buffer 没有 ioctl 而造成伪 TTY 测试误判。

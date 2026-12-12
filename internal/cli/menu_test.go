@@ -2295,6 +2295,39 @@ func TestRemoveUserResultUsesDeletionSpecificGuidanceAt40Columns(t *testing.T) {
 	}
 }
 
+func TestUserMutationResultTitlesAndRowsFit40Columns(t *testing.T) {
+	for _, action := range []string{"menu.action.addUser", "menu.action.removeUser", "menu.action.userUUID"} {
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			t.Run(action+"/"+lang, func(t *testing.T) {
+				page := menuUserMutationResultPage(config{lang: lang}, action, "COMMITTED", "user@example.test")
+				page.Footer = menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24}, "0", "menu.result.return")
+				var out bytes.Buffer
+				caps := menuTerminalCaps{Columns: 40, Rows: 24}
+				info := renderTerminalMenuPage(&out, caps, page)
+				if info.NeedsScroll {
+					t.Fatalf("%s/%s: result overflows 40x24: %+v", action, lang, info)
+				}
+				for _, line := range strings.Split(strings.ReplaceAll(out.String(), "\r\n", "\n"), "\n") {
+					line = stripTestANSI(line)
+					if width := displayColumns(line); width > 40 {
+						t.Fatalf("%s/%s: line width %d>40: %q", action, lang, width, line)
+					}
+				}
+				comparable := menuComparableText(out.String())
+				nextKey := "menu.result.nextStep"
+				if action == "menu.action.removeUser" {
+					nextKey = "menu.result.nextStep.remove"
+				}
+				for _, key := range []string{"menu.result.state.committed", nextKey} {
+					if !strings.Contains(comparable, menuComparableText(i18n.T(lang, key))) {
+						t.Errorf("missing %s", key)
+					}
+				}
+			})
+		}
+	}
+}
+
 func TestLanguagePageMarksCurrentChoiceAndPersistence(t *testing.T) {
 	var out bytes.Buffer
 	chooseMenuLanguage(context.Background(), bufio.NewScanner(strings.NewReader("0\n")), Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"})

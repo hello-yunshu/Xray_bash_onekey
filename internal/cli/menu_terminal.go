@@ -280,7 +280,10 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			}
 			title += page.Breadcrumb
 		}
-		add(menuRow{Text: title, Tone: menuToneTitle})
+		// Titles and breadcrumbs are content too: a long localized action name
+		// must wrap instead of overflowing a 40-column terminal. Keep the title
+		// tone on every continuation row.
+		add(menuRow{Text: title, Tone: menuToneTitle, Wrap: true})
 		rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 	}
 	if includeOverflow && page.OverflowNotice != "" {

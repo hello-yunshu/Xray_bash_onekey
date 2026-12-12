@@ -5,10 +5,11 @@
   "curlStderr": "curl: (18) transfer closed with 14986496 bytes remaining to read\n",
   "observedEndEpoch": 1797050250.8038797,
   "secondsDeleteToObservedExit": 41.02433967590332,
-  "newConnection": {
+  "newConnectionFailedHarnessAttempt": {
     "exit": 2,
     "stdout": "",
-    "stderr": "curl: (2) no URL specified\ncurl: try 'curl --help' or 'curl --manual' for more information\n"
+    "stderr": "curl: (2) no URL specified\ncurl: try 'curl --help' or 'curl --manual' for more information\n",
+    "note": "Invalid harness invocation; not a connectivity result. Valid post-delete result is in post-delete-new-connection.json (curl 52, HTTP 000, 0 bytes)."
   },
   "finalUsers": [
     "me@hey.run"
