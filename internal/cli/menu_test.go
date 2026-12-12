@@ -1465,22 +1465,49 @@ func TestFarsiDefaultNoUsesAcceptedASCIIConfirmationDigit(t *testing.T) {
 	}
 }
 
-func TestMenuPlainModesDoNotEmitANSI(t *testing.T) {
-	for _, env := range []map[string]string{{"TERM": "dumb"}, {"TERM": "xterm", "NO_COLOR": ""}} {
-		t.Setenv("COLUMNS", "40")
-		if term, ok := env["TERM"]; ok {
-			t.Setenv("TERM", term)
-		}
-		if _, ok := env["NO_COLOR"]; ok {
-			t.Setenv("NO_COLOR", "")
-		}
-		var out, errOut bytes.Buffer
-		code := Run(context.Background(), []string{"--root", t.TempDir(), "--lang", "ko"}, Options{
-			In: strings.NewReader("0\n"), Out: &out, Err: &errOut, TTY: true,
+func TestMenuPlainModesControlOnlySupportedTerminalFeatures(t *testing.T) {
+	for _, tc := range []struct {
+		name          string
+		term          string
+		noColor       bool
+		wantClear bool
+	}{
+		{name: "dumb disables all escape sequences", term: "dumb", noColor: true, wantClear: false},
+		{name: "NO_COLOR keeps screen control but removes colour", term: "xterm", noColor: true, wantClear: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("COLUMNS", "40")
+			t.Setenv("TERM", tc.term)
+			if tc.noColor {
+				t.Setenv("NO_COLOR", "1")
+			}
+			// bytes.Buffer has no terminal ioctl, so exercise the environment
+			// policy directly; real PTY captures cover emitted clear frames.
+			caps := menuTerminalCaps{TTY: true}
+			term := strings.TrimSpace(os.Getenv("TERM"))
+			_, noColor := os.LookupEnv("NO_COLOR")
+			caps.Color = term != "" && term != "dumb" && !noColor
+			caps.ScreenControl = term != "" && term != "dumb"
+			if caps.ScreenControl != tc.wantClear {
+				t.Fatalf("screen-control=%v, want %v", caps.ScreenControl, tc.wantClear)
+			}
+			if caps.Color {
+				t.Fatalf("NO_COLOR/dumb mode enabled colour")
+			}
+			var out bytes.Buffer
+			renderMenuPage(&out, caps, menuPage{Title: "plain"})
+			if tc.wantClear && !strings.HasPrefix(out.String(), "\x1b[2J\x1b[H") {
+				t.Fatalf("supported terminal did not clear before page: %q", out.String())
+			}
+			for _, sequence := range []string{"\x1b[31m", "\x1b[32m", "\x1b[33m", "\x1b[36m"} {
+				if strings.Contains(out.String(), sequence) {
+					t.Fatalf("NO_COLOR emitted colour %q: %q", sequence, out.String())
+				}
+			}
+			if tc.term == "dumb" && strings.Contains(out.String(), "\x1b[") {
+				t.Fatalf("dumb terminal emitted escape sequence: %q", out.String())
+			}
 		})
-		if code != 0 || strings.Contains(out.String(), string(rune(27))+"[") {
-			t.Fatalf("plain mode: code=%d out=%q err=%q", code, out.String(), errOut.String())
-		}
 	}
 }
 

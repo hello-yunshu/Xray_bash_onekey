@@ -104,7 +104,11 @@ func detectMenuTerminalCaps(in io.Reader, out io.Writer) menuTerminalCaps {
 	term := strings.TrimSpace(os.Getenv("TERM"))
 	_, noColor := os.LookupEnv("NO_COLOR")
 	caps.Color = term != "" && term != "dumb" && !noColor
-	caps.ScreenControl = caps.Color
+	// NO_COLOR suppresses styling, not screen management. Without a clear and
+	// home sequence, successive pages append in the scrollback and a short
+	// terminal can show the previous page's actions above the new result.
+	// TERM=dumb remains the opt-out for all escape/control sequences.
+	caps.ScreenControl = term != "" && term != "dumb"
 	caps.ASCII = os.Getenv("IDLELEO_ASCII") == "1"
 	return caps
 }
