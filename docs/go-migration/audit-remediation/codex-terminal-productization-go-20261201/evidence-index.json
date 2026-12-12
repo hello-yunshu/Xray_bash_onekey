@@ -10,6 +10,7 @@
   "currentEvidence": "evidence/round65-20261212/evidence-index.json",
   "currentChecksums": "evidence/round65-20261212/SHA256SUMS",
   "currentReport": "report-round65-20261212.md",
+  "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round63.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
   "round59Report": "report-round59-20261212.md",
