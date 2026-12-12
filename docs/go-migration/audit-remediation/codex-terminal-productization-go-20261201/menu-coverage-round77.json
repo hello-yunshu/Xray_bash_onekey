@@ -1,0 +1,27 @@
+{
+  "round": 77,
+  "date": "2026-12-13",
+  "productCommit": "15f9149e2",
+  "binarySha256": "a1a9a52dc91bff3f4d9cfca847eecbcb3487b4dee983adb8bb13b4d312f3203c",
+  "catalogMessages": 1131,
+  "updates": [
+    {
+      "area": "network task result information hierarchy",
+      "status": "SIX_LANG_TEST_AND_REAL_PTY_PASS",
+      "evidence": "evidence/round77-20261213/ and internal/cli/menu_network_tasks_test.go",
+      "proven": "Specific task breadcrumb, separate failure heading and exit-code fact, localized reason, contextual next step, one return row and one prompt; six-language tests and real zh 80x24, zh 40x24, en 80x24 PTY pass.",
+      "notProven": "No rollback/recovery or client-data-plane claim; this is a preflight rejection on an ordinary Reality node, not a successful balance mutation."
+    },
+    {
+      "area": "overall 18-screen visual acceptance",
+      "status": "OPEN",
+      "reason": "Only one network result family changed and was inspected. Full final-SHA matrix, independent review and owner acceptance remain incomplete."
+    },
+    {
+      "area": "first reality-balance deployment wizard",
+      "status": "OPEN",
+      "reason": "Requires a secure primary/secondary identity and key synchronization design; no pseudo-wizard was added."
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

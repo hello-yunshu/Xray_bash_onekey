@@ -1,8 +1,14 @@
-# 当前状态（2026-12-13，Round76）
+# 当前状态（2026-12-13，Round77）
+
+网络任务结果页已按“任务面包屑—结论—退出码—原因—下一步—返回”重构，六语测试与真实 zh 80×24、zh 40×24、en 80×24 PTY 通过；catalog **1,131**，全仓 Go test/vet/cli race 通过，产品提交 `15f9149e2`。这只是单类结果页改善，18 屏最终视觉/owner、其他任务页、首次 balance 部署向导、在线翻译、完整矩阵、原生 RTL/Windows/手机、全拓扑、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
+
+---
+
+## Round76 历史状态
 
 Round76 修复 Round75 PTY 证据分类，`aa9ba72ca` 8/8 CI success；随后将 12 类稳定 balance 错误六语化，catalog **1,125**。初版 `8566f0645` 8/8 可见运行成功；独立审查发现数字主机 int/`%s` 和 `%q` 转义缺口，`97fa1913f` 已修复并补回归，r76b 全仓 test/vet/cli race、catalog、131 源用户消息扫描及真实六语 PTY 通过，`97fa1913f` 8/8 可见 CI 运行 success。配置/服务未变；未知诊断保留，CLI/JSON/事务未改。
 
-首次 reality-balance 部署向导仍 OPEN：两端 UUID/Reality 密钥/shortId 等身份同步尚无安全加入协议，不把简单角色选择冒充完整向导。结果页长文案与语义叠加、最终视觉/owner、Windows 原生、全拓扑、在线翻译、其他动态消息、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
+首次 reality-balance 部署向导仍 OPEN：两端 UUID/Reality 密钥/shortId 等身份同步尚无安全加入协议，不把简单角色选择冒充完整向导。其他任务结果页与长文案、最终视觉/owner、Windows 原生、全拓扑、在线翻译、其他动态消息、旧会话、D2-07/D2-13 和 OPS 仍开放。整体 **NO_GO / OPEN**。
 
 ---
 
