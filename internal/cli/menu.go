@@ -1738,7 +1738,7 @@ func menuCategoryRows(lang string, disabled map[string]bool) []menuRow {
 		label := id + "  " + i18n.T(lang, "menu.category."+id)
 		tone := menuToneAction
 		if disabled[id] {
-			label += " (" + i18n.T(lang, "menu.notApplicable") + ")"
+			label += " (" + i18n.T(lang, "menu.notApplicable") + ") [x]"
 			tone = menuToneMuted
 		}
 		rows = append(rows, menuRow{Text: label, ASCIIText: label, Tone: tone})
@@ -3144,7 +3144,6 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 				summary = append(summary, menuRow{Text: i18n.T(c.lang, "menu.addUser.node", sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
 			}
 			summary = append(summary,
-				menuRow{Text: i18n.T(c.lang, "menu.addUser.nameLabel"), Tone: menuToneNormal, Card: true, Wrap: true},
 				menuRow{Text: i18n.T(c.lang, "menu.addUser.uuidAutoWithAdvanced"), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			return menuInputPage{

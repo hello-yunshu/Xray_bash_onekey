@@ -262,7 +262,7 @@ func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
 		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
 	}
-	for _, key := range []string{"menu.group.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
 		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
 			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
 		}
@@ -1743,6 +1743,9 @@ func TestMenuAddUserBlankNameRetriesWithoutLeavingTask(t *testing.T) {
 	if !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.addUser.uuidAutoWithAdvanced"))) {
 		t.Fatalf("add-user page did not state that the UUID is generated: %q", out.String())
 	}
+	if strings.Count(out.String(), i18n.T("en", "menu.addUser.nameLabel")) != 0 {
+		t.Fatalf("add-user page repeated the name label above its input prompt: %q", out.String())
+	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("default-no confirmation after retried input changed sandbox files")
 	}
@@ -1937,8 +1940,8 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
 		t.Errorf("relay home repeats the disabled Users category with an extra note: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+")") {
-		t.Errorf("relay home must retain the disabled Users category: %q", out.String())
+	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+") [x]") {
+		t.Errorf("relay home must retain the visibly disabled Users category: %q", out.String())
 	}
 	if !strings.Contains(out.String(), Version) {
 		t.Errorf("relay home version should be inline with its title: %q", out.String())
@@ -2116,7 +2119,7 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 		t.Fatalf("multi-user page omitted real node context %q: %q", nodeSummary, out.String())
 	}
 	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selectFirst")) {
-		t.Fatalf("multi-user page did not prompt for an object selection: %q", out.String())
+		t.Fatalf("multi-user page did not prompt for an object selection and actions: %q", out.String())
 	}
 	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) {
 		t.Fatalf("multi-user page implicitly selected an object: %q", out.String())

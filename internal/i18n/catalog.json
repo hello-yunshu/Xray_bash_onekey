@@ -3671,18 +3671,18 @@
       "sourceHash": "b41e0e748737800c8491596ee3286fb49a72ae0de6da0298f731a10847983064"
     },
     "menu.users.selectFirst": {
-      "source": "Select a user number first.",
-      "context": "Go CLI menu: user action needs a selected object",
+      "source": "Select a user number first; then use S, C, U or R for that user.",
+      "context": "Go CLI menu: explain that object actions apply to the selected user",
       "translations": {
-        "en": "Select a user number first.",
-        "zh": "请先选择用户编号。",
-        "fr": "Sélectionnez d'abord un numéro d'utilisateur.",
-        "fa": "ابتدا شماره کاربر را انتخاب کنید.",
-        "ru": "Сначала выберите номер пользователя.",
-        "ko": "먼저 사용자 번호를 선택하세요."
+        "en": "Select a user number first; then use S, C, U or R for that user.",
+        "zh": "先选择用户编号，再对该用户使用 S、C、U 或 R。",
+        "fr": "Sélectionnez d’abord un numéro d’utilisateur, puis utilisez S, C, U ou R pour cet utilisateur.",
+        "fa": "ابتدا شماره کاربر را انتخاب کنید؛ سپس برای همان کاربر از S، C، U یا R استفاده کنید.",
+        "ru": "Сначала выберите номер пользователя, затем используйте S, C, U или R для этого пользователя.",
+        "ko": "먼저 사용자 번호를 선택한 다음 해당 사용자에게 S, C, U 또는 R을 사용하세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "9caaee16e721d0a0eeb252011221b9c8bdb58e186d0130c80be380ed390689ef"
+      "sourceHash": "35a38c356eecc2411c37eb02ee1875471d0f297b043eb09670c32ce5503ce5ac"
     },
     "menu.users.selected": {
       "source": "Selected: %s",
@@ -15541,6 +15541,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "1c06e9f05b1a195ce021c4ac21d05eab3687aa244e64c8780de5238dd193fdd9"
+    },
+    "menu.maintenance.updatesGroup": {
+      "source": "Updates: status / check / confirmed apply",
+      "context": "Go terminal menu: short maintenance group summary for update status, explicit check and confirmed apply",
+      "translations": {
+        "en": "Updates: status / check / confirmed apply",
+        "zh": "更新：状态 / 检查 / 确认后应用",
+        "fr": "Mises à jour : état / vérification / application confirmée",
+        "fa": "به‌روزرسانی: وضعیت / بررسی / اعمال با تأیید",
+        "ru": "Обновления: статус / проверка / применение после подтверждения",
+        "ko": "업데이트: 상태 / 확인 / 승인 후 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bc6a1daa944ae31d352fecb8c383d207b7a21809638e5cfc1f745d056a76c2ce"
     }
   },
   "translationAcceptance": {

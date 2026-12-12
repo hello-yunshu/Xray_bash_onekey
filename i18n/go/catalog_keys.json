@@ -747,6 +747,7 @@
     "menu.maintenance.status.ready",
     "menu.maintenance.status.unconfigured",
     "menu.maintenance.status.unknown",
+    "menu.maintenance.updatesGroup",
     "menu.maintenance.verify.ok",
     "menu.maintenance.verify.summary",
     "menu.migrate.activate.cron",

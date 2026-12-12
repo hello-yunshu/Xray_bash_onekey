@@ -31,7 +31,14 @@ func renderMaintenanceCategory(opts Options, cfg config) {
 	caps.Rows = max(1, caps.Rows-1)
 	rows := make([]menuRow, 0, len(menuActions["6"]))
 	for i, action := range menuActions["6"] {
-		rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, i18n.T(cfg.lang, action.key)), Tone: menuToneAction})
+		label := i18n.T(cfg.lang, action.key)
+		if action.target == "6-updates" {
+			// The short group summary distinguishes status, explicit check and
+			// confirmed apply without repeating all three long action labels on
+			// the maintenance home.
+			label = i18n.T(cfg.lang, "menu.maintenance.updatesGroup")
+		}
+		rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, label), Tone: menuToneAction, Wrap: true})
 	}
 	page := menuPage{
 		Title:          i18n.T(cfg.lang, "menu.category.6"),
