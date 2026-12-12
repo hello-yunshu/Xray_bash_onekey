@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-12，Round73）
+# 最新状态指针（2026-12-12，Round74）
+
+[Round74 报告](report-round74-20261212.md)完成六语 × 80/40 配置编辑非法值重试与取消矩阵 12/12，配置/metadata 哈希不变，pyte 网格和 CJK 显示宽度检查通过；真实 SNI 当前值 dry-run 返回 no-change。修复 reality-balance 编辑页仍显示不支持传输/路径的问题，primary/secondary 现在只显示 SNI，真实 secondary PTY 与单元回归通过。`7f7d39eef` 全仓 test/vet、cli/deploy/nginx race 和 1,111 条 catalog 校验通过。干净 HEAD 的用户消息扫描为 131 源 PASS；本地旧 105 项是未跟踪重复副本噪音，但动态消息完整性仍不能据此全部关闭。
+
+整体继续 **NO_GO / OPEN**：首次 balance 部署向导、完整最终视觉/owner 签收、Windows 原生构建、原生 RTL/手机、全拓扑、在线翻译、旧会话时序、D2-07/D2-13 和 OPS 未关闭。
+
+---
+
+# 历史状态指针（2026-12-12，Round73）
 
 [Round73 报告](report-round73-20261212.md)取得 Windows 11 OpenSSH/ConPTY → WSL 的英/中/波斯语 80×24 与中文 40×24 首页会话；**Windows 原生 amd64 构建因既有 `syscall.Flock`、`syscall.Stat_t` 平台代码失败，原生 Windows 支持仍 OPEN**，WSL 结果不得冒充原生 Windows。`48a28068e` 的 8 个可见 CI 全部 success。18 屏独立目视为 7 PASS / 9 PARTIAL / 2 NOT_VIEWED，owner 未签收；在线翻译生成仍受 protected ref 限制。整体继续 **NO_GO / OPEN**。
 

@@ -1,14 +1,14 @@
-# 终端产品化阶段中文验收报告（截至 Round72）
+# 终端产品化阶段中文验收报告（截至 Round74）
 
 日期：2026-12-12。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round72。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round74。
 
 ## 一、总体结论
 
 **NO_GO / OPEN。`RELEASE_AUTHORIZED=NO`。**
 
-已经显著扩展真实 PTY、六语、窄屏、结果反馈、业务事务和 relay 证据，并修复独立审查发现的多项问题。Round72 已在私有 Docker 双节点完成 reality-balance 正式安装、真实 Reality 客户端轮询、secondary 停机/恢复、SNI/明文隔离和菜单删除/重加，并修复 Nginx same-build include 与事务恢复缺陷。但主契约要求的 7 张画面独立目视、统一最终 SHA 全量重拍、owner 视觉接受、首次 balance 部署向导、原生 RTL/Windows/手机、全拓扑复验、在线翻译、旧会话即时断开、D2-07/D2-13 和正式 OPS 仍未全部关闭。最终产品提交 `ab5620bdb` 的 CI 以实时对账为准；`af9b82d87` 的 Test Install 失败历史继续保留。
+已经显著扩展真实 PTY、六语、窄屏、结果反馈、业务事务和 relay 证据，并修复独立审查发现的多项问题。Round72 已在私有 Docker 双节点完成 reality-balance 正式安装、真实 Reality 客户端轮询、secondary 停机/恢复、SNI/明文隔离和菜单删除/重加，并修复 Nginx same-build include 与事务恢复缺陷。Round74 又完成六语编辑取消/零写入矩阵并隐藏 balance 不支持的传输字段。但主契约要求的完整全帧独立终审、统一最终 SHA 全量重拍、owner 视觉接受、首次 balance 部署向导、Windows 原生构建、原生 RTL/手机、全拓扑复验、在线翻译、旧会话即时断开、D2-07/D2-13 和正式 OPS 仍未全部关闭。最终产品提交 `7f7d39eef` 的 CI 以实时对账为准；`af9b82d87` 的 Test Install 失败历史继续保留。
 
 因此，本报告是**有证据边界的阶段验收**，不是 Goal 完成声明。未合并 main、未打 tag、未正式发布、未操作生产 VPS。
 

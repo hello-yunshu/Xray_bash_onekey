@@ -1,4 +1,10 @@
-# 当前状态（2026-12-12，Round73）
+# 当前状态（2026-12-12，Round74）
+
+六语 × 80/40 配置编辑非法重试/取消 12/12 且零写入，SNI no-change 真实通过；balance 编辑页已隐藏不支持的传输和路径，真实 secondary 仅显示 SNI。`7f7d39eef` 全仓 test/vet、关键包 race、1,111 catalog 通过。整体 **NO_GO / OPEN**，首次 balance 部署向导、最终视觉/owner、Windows 原生、全拓扑、在线翻译、动态消息、旧会话、D2-07/D2-13 和 OPS 仍开放。
+
+---
+
+## Round73 历史状态
 
 Windows OpenSSH/ConPTY→WSL 四组首页采集完成，但原生 Windows amd64 构建被既有 Unix-only 锁和 stat 代码阻断，不能宣称 Windows 原生验收。`48a28068e` 8/8 CI 成功。视觉独立目视为 7 PASS / 9 PARTIAL / 2 NOT_VIEWED，owner 未接受；在线翻译生成受 protected-ref 限制。整体 **NO_GO / OPEN**。
 

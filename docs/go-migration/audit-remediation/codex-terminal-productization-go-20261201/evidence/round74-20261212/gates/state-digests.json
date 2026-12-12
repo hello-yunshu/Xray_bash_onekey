@@ -1,0 +1,178 @@
+{
+  "scope": "SIX_LANG_CONFIG_EDIT_INVALID_THEN_CANCEL_REAL_PTY",
+  "before": {
+    "files": {
+      "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+      "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+    },
+    "xray": "active",
+    "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+  },
+  "runs": [
+    {
+      "name": "zh-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "en-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "fr-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "fa-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "ru-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "ko-80x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "zh-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "en-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "fr-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "fa-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "ru-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    },
+    {
+      "name": "ko-40x24",
+      "error": "",
+      "stateUnchanged": true,
+      "after": {
+        "files": {
+          "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+          "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+        },
+        "xray": "active",
+        "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+      }
+    }
+  ],
+  "after": {
+    "files": {
+      "etc/idleleo/conf/xray/config.json": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d  /etc/idleleo/conf/xray/config.json",
+      "etc/idleleo/v1/metadata.json": "fcbe87f13234b58cc107cbb987bec74385321a9d6e65f45b67b545cc5a02531b  /etc/idleleo/v1/metadata.json"
+    },
+    "xray": "active",
+    "digest": "4179cf66ed24393ef370430a0e9d960b73adc0c75d83e010340b7dead5d4b428"
+  },
+  "allStateUnchanged": true
+}
