@@ -4,10 +4,10 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"path/filepath"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
-	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
@@ -28,7 +28,7 @@ type menuNodeReport struct {
 // fingerprints from the operator-facing overview.
 func menuNodeTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, details bool) {
 	cfg = menuSessionConfig(cfg)
-	report, errRaw, ok := menuNodeLoad(ctx, opts, cfg)
+	report, ok := menuNodeLoad(ctx, opts, cfg)
 	report.NginxState = data.NginxService.State
 	report.PublicPort = data.PublicPort
 	report.UserCount, report.UserCountOK = menuKnownUserCount(data)
@@ -40,16 +40,20 @@ func menuNodeTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg
 		cfg = menuSessionConfig(cfg)
 		if !ok {
 			rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.node.unavailable"), Tone: menuToneError, Wrap: true, Card: true}}
-			if detail := menuFirstLine(host.RedactDiagnostic(string(errRaw))); detail != "" {
-				rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
-			}
 			action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
 				Title: i18n.T(cfg.lang, "menu.node.title"), Breadcrumb: i18n.T(cfg.lang, "menu.category.1"), Summary: rows,
-			}, []menuResultOption{{Key: "R", LabelKey: "menu.doctor.recheck"}}, "menu.back")
-			if action != "R" {
+			}, []menuResultOption{
+				{Key: "R", LabelKey: "menu.doctor.recheck"},
+				{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+			}, "menu.back")
+			switch action {
+			case "R":
+				report, ok = menuNodeLoad(ctx, opts, cfg)
+			case "D":
+				menuDoctorTask(ctx, scanner, opts, cfg)
+			default:
 				return
 			}
-			report, errRaw, ok = menuNodeLoad(ctx, opts, cfg)
 			continue
 		}
 		if details {
@@ -82,27 +86,44 @@ func menuNodeTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg
 	}
 }
 
-func menuNodeLoad(ctx context.Context, opts Options, cfg config) (menuNodeReport, []byte, bool) {
-	_, statusRaw, statusErr := menuNodeDispatch(ctx, opts, cfg, "status", []string{"--json"})
+func menuNodeLoad(ctx context.Context, opts Options, cfg config) (menuNodeReport, bool) {
+	_, statusRaw, _ := menuNodeDispatch(ctx, opts, cfg, "status", []string{"--json"})
 	if ctx.Err() != nil {
-		return menuNodeReport{}, nil, false
+		return menuNodeReport{}, false
 	}
 	var report menuNodeReport
 	if err := json.Unmarshal(statusRaw, &report.Status); err != nil || report.Status.SchemaVersion != 1 || !report.Status.Installed {
-		detail := statusErr
-		if len(detail) == 0 {
-			detail = []byte(i18n.T(cfg.lang, "menu.ops.invalidReport"))
-		}
-		return menuNodeReport{}, detail, false
+		return menuNodeReport{}, false
 	}
-	_, configRaw, configErr := menuNodeDispatch(ctx, opts, cfg, "config", []string{"inspect", "--json"})
+	args := []string{"inspect", "--json"}
+	if path := strings.TrimSpace(report.Status.Config.Path); path != "" {
+		relative, ok := menuNodeRuntimeRelativePath(cfg.root, path)
+		if !ok {
+			return menuNodeReport{}, false
+		}
+		// status returns the resolved root-prefixed path. The CLI --path flag
+		// is root-relative and rejects absolute paths, so carry back only the
+		// verified root-relative portion rather than inspecting another file.
+		args = append(args, "--path", relative)
+	}
+	_, configRaw, _ := menuNodeDispatch(ctx, opts, cfg, "config", args)
 	if err := json.Unmarshal(configRaw, &report.Config); err != nil {
-		if len(configErr) > 0 {
-			return menuNodeReport{}, configErr, false
-		}
-		return menuNodeReport{}, []byte(i18n.T(cfg.lang, "menu.ops.invalidReport")), false
+		return menuNodeReport{}, false
 	}
-	return report, append(statusErr, configErr...), true
+	return report, true
+}
+
+func menuNodeRuntimeRelativePath(root, resolved string) (string, bool) {
+	root = filepath.Clean(strings.TrimSpace(root))
+	resolved = filepath.Clean(strings.TrimSpace(resolved))
+	if root == "." || root == "" {
+		root = "/"
+	}
+	relative, err := filepath.Rel(root, resolved)
+	if err != nil || relative == "." || relative == ".." || strings.HasPrefix(relative, ".."+string(filepath.Separator)) || filepath.IsAbs(relative) {
+		return "", false
+	}
+	return filepath.ToSlash(relative), true
 }
 
 func menuNodeSummaryRows(lang string, report menuNodeReport) []menuRow {

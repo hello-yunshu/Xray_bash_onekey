@@ -179,23 +179,86 @@ func TestMenuNodeTaskRetriesInvalidReport(t *testing.T) {
 	old := menuNodeDispatch
 	t.Cleanup(func() { menuNodeDispatch = old })
 	calls := 0
-	menuNodeDispatch = func(_ context.Context, _ Options, _ config, cmd string, _ []string) (int, []byte, []byte) {
+	menuNodeDispatch = func(_ context.Context, _ Options, _ config, cmd string, args []string) (int, []byte, []byte) {
 		calls++
 		if cmd == "status" && calls == 1 {
 			return 0, []byte(`{"schemaVersion":99,"installed":true}`), nil
 		}
 		if cmd == "status" {
-			raw, _ := json.Marshal(testMenuNodeReport().Status)
+			status := testMenuNodeReport().Status
+			status.Config.Path = "/sandbox/etc/idleleo/conf/xray/config.json"
+			raw, _ := json.Marshal(status)
 			return 0, raw, nil
+		}
+		if cmd != "config" || len(args) == 0 {
+			t.Fatalf("unexpected config dispatch: %s %v", cmd, args)
+		}
+		if len(args) != 4 || args[0] != "inspect" || args[1] != "--json" || args[2] != "--path" || args[3] != "etc/idleleo/conf/xray/config.json" {
+			t.Fatalf("config inspect did not reuse root-relative status path: %v", args)
 		}
 		raw, _ := json.Marshal(testMenuNodeReport().Config)
 		return 0, raw, nil
 	}
 	var out, errOut bytes.Buffer
 	in := strings.NewReader("R\n0\n")
-	menuNodeTask(context.Background(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{lang: "en"}, menuDailyData{}, false)
+	menuNodeTask(context.Background(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{lang: "en", root: "/sandbox"}, menuDailyData{}, false)
 	if calls != 3 || !strings.Contains(out.String(), i18n.T("en", "menu.node.title")) {
 		t.Fatalf("invalid report retry did not recover: calls=%d out=%q err=%q", calls, out.String(), errOut.String())
+	}
+}
+
+func TestMenuNodeUsesStatusRuntimePathForNonDefaultConfig(t *testing.T) {
+	defaultConfig := `{"inbounds":[{"tag":"default-file","port":8443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`
+	customConfig := `{"inbounds":[{"tag":"custom-file","port":9443,"protocol":"vless","settings":{"clients":[]},"streamSettings":{"network":"ws","security":"none"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`
+	root := menuDailyNodeFixture(t, defaultConfig)
+	customRel := "etc/idleleo/conf/xray/custom.json"
+	writeMenuDailyFixture(t, root, customRel, []byte(customConfig), 0o600)
+	metadataPath := filepath.Join(root, "etc/idleleo/v1/metadata.json")
+	rawMetadata, err := os.ReadFile(metadataPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var metadata store.Metadata
+	if err := json.Unmarshal(rawMetadata, &metadata); err != nil {
+		t.Fatal(err)
+	}
+	metadata.RuntimeConfigPath = customRel
+	metadata.RuntimeSHA256 = store.HashBytes([]byte(customConfig))
+	rawMetadata, _ = json.Marshal(metadata)
+	if err := os.WriteFile(metadataPath, rawMetadata, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("1\n3\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("non-default runtime path route failed: rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText("custom-file")) || !strings.Contains(text, "9443") {
+		t.Fatalf("custom runtime config was not inspected: %q", out.String())
+	}
+	if strings.Contains(out.String(), "default-file") {
+		t.Fatalf("menu inspected the default config instead of status runtime path: %q", out.String())
+	}
+}
+
+func TestMenuNodeFailureDoesNotRenderRawHostPath(t *testing.T) {
+	old := menuNodeDispatch
+	t.Cleanup(func() { menuNodeDispatch = old })
+	menuNodeDispatch = func(_ context.Context, _ Options, _ config, _ string, _ []string) (int, []byte, []byte) {
+		return 1, nil, []byte("symlink refused: /private/host/root/etc/idleleo/conf/xray/config.json")
+	}
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("0\n")
+	menuNodeTask(context.Background(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{lang: "en"}, menuDailyData{}, false)
+	if strings.Contains(out.String(), "/private/host") || strings.Contains(out.String(), "symlink refused") {
+		t.Fatalf("node failure leaked raw host diagnostic: %q", out.String())
+	}
+	comparable := menuComparableText(out.String())
+	if !strings.Contains(comparable, menuComparableText(i18n.T("en", "menu.node.unavailable"))) || !strings.Contains(comparable, menuComparableText(i18n.T("en", "menu.port.result.runDiagnostics"))) {
+		t.Fatalf("failure lost safe explanation or diagnostics action: %q", out.String())
 	}
 }
 
