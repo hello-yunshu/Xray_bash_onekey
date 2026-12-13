@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round92）
+# 当前状态（2026-12-13，Round93）
+
+端口失败建议已按 failurePoint、回滚/恢复和 reserved/busy/ownership 分流；`r93c` 全仓 Go 门禁、1,292 catalog、137 源扫描及六语七组组件 PTY 通过，独立审查问题关闭。未做新的真实端口故障注入/数据面验证，真实 reserved/busy+recovery 组合仍未动态复现。
+
+用户动作目标/刷新的动态覆盖、完整六语矩阵、其他报告、18 屏 owner、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round93 报告](report-round93-20261213.md)。
+
+---
+
+## Round92 历史状态
 
 用户页已收敛为“编号选择 → 显示该用户动作”，修复大写 S/C/U/R 静默无效；非交互选择状态与 primary 显示一致。最终 `r92c` 通过全仓 Go 门禁、1,284 catalog、137 源扫描和真实/隔离多用户 PTY，`f38c850bc` CI 7/7 + push Privacy Guard 成功。未执行真实分享/UUID/删除变更，真实节点配置未被测试修改。
 

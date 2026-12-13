@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round92）
+# 终端产品化阶段中文验收报告（截至 Round93）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round92（最终产品提交 `f38c850bc`，候选 `r92c`，1,284 catalog，CI 7/7 PR + push Privacy Guard 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–92 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round93（产品提交 `a04645837`，候选 `r93c`，1,292 catalog，CI 7/7 PR + push Privacy Guard 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–93 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round93 增量**：端口失败页按握手/服务/事务阶段及 reserved、busy、ownership、恢复状态提供下一步，修正 reserved 覆盖回滚状态和回滚文案矛盾。全仓 Go 门禁、137 源扫描、六语组件 PTY 与独立审查通过；未做新的真实网络故障注入，组件夹具不冒充真实数据面。整体仍 **NO_GO / OPEN**。详见 [Round93 报告](report-round93-20261213.md)。
 
 **Round92 增量**：用户页未选对象时收起 S/C/U/R，选择后显示绑定对象与动作；修复审查发现的大写快捷键失效，并统一非交互渲染。真实单用户和一次性多用户副本的中英文/40 列 PTY 通过，真实配置未改。未做真实分享/UUID/删除 E2E，因此只是交互改善，不是 Goal 验收。整体仍 **NO_GO / OPEN**。详见 [Round92 报告](report-round92-20261213.md)。
 

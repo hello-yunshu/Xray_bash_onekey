@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-13，Round92）
+# 最新状态指针（2026-12-13，Round93）
+
+端口失败页已按真实阶段、回滚状态和冲突类型给出下一步，不再笼统建议换端口；reserved 不再覆盖真实 rollback/recovery，reserved/busy 优先于普通阶段建议，已验证回滚不再与“状态未知”文案矛盾。`r93c` 通过全仓 test/vet、CLI race、**1,292** catalog、137 源扫描及六语七组组件 PTY，独立审查 MAJOR/矛盾项复核关闭。
+
+本轮没有进行新的真实端口故障注入或客户端数据面 E2E；PTY 是明确标注的 `ROLLED_BACK + 旧链接探测成功` 组件夹具，不是生产故障截图。真实 reserved/busy+recovery 组合、完整拓扑与六语矩阵、其他报告、18 屏 owner、secondary、旧会话、原生终端、在线翻译和 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round93 报告](report-round93-20261213.md)。
+
+---
+
+# 历史状态指针（2026-12-13，Round92）
 
 用户工作区已改为“先选对象再显示动作”：多用户未选时仅显示 A 添加和编号提示，选中后显示已选用户及 S/C/U/R；单用户仍自动选中，primary 保护与原事务入口不变。独立审查发现的大写快捷键失效已修复，并补齐非交互渲染、弱断言和波斯语问题。`r92c` 通过全仓 test/vet、CLI race、**1,284** catalog、137 源扫描及真实单用户 + 隔离多用户 zh/en/40 列 PTY，产品 `f38c850bc` 的 7/7 PR + push Privacy Guard 成功。真实配置 SHA 未变，测试副本已删除。
 

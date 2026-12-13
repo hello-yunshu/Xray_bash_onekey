@@ -1,0 +1,24 @@
+{
+  "round": 93,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "ffa765640376ffc8ca95ede4943bbfdcaf8865ab",
+  "finalProductCommit": "a046458374121eca01a0c3fcb4b21403a209523f",
+  "candidate": "idleleo-r93c",
+  "candidateSha256": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
+  "catalogMessages": 1292,
+  "ci": "7/7 pull_request checks and push Privacy Guard success at a04645837; see ci-product-head.json.",
+  "scope": {
+    "route": "1 -> change public entry port -> failure/rolled-back result",
+    "before": "FailurePoint existed only in details; guidance generally told users to choose another port. reserved state overwrite could hide rollback/recovery; reserved/busy did not take precedence over stage advice; verified transaction rollback could contradict unknown-state guidance.",
+    "after": "Extracts failurePoint into result and shows a stable stage. Guidance follows ownership/reserved/busy/recovery/stage, with verified rollback distinctions. Reserved apply only overrides state when no rollback was attempted. Main page omits raw probe/backup path; Details retains existing technical evidence.",
+    "unchanged": "No port transaction, probe, rollback, confirmation or link-generation implementation replaced. No real port mutation was performed for this round."
+  },
+  "verification": {
+    "goGates": "r93c: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1292 passed.",
+    "userMessages": "Clean detached worktree at a04645837: 137 product Go sources passed.",
+    "componentPTY": "Same production result-page functions driven by a temporary Go test binary with an explicit ROLLED_BACK + verified old-link probe fixture. zh 80x24/40x24 and en/fr/fa/ru/ko 80x24 all exited 0. Clearly labeled failure-fixture, not real network fault injection.",
+    "independentReview": "Initial MAJORs: reserved overwrite of recovery and reserved/busy priority; MINOR: contradictory verified rollback text, detail-leak assertion scope and weak retry assertion. Major findings and the contradiction were CLOSED in re-review; no new BLOCKER/MAJOR. Reviewer static-only.",
+    "notProven": "No new real port failure injection, reserved/busy+recovery apply combination, client data-plane test, full six-language size matrix or redaction of technical Details."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}
