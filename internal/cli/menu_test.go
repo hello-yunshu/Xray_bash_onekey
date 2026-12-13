@@ -1721,8 +1721,24 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 	if !strings.Contains(compact, "Xray active") || !strings.Contains(compact, "Reality + tcp") {
 		t.Fatalf("compact home lost the service/connection hierarchy: %q", compact)
 	}
-	if !strings.Contains(wide, "Reality + tcp") || !strings.Contains(wide, "Public entry port: 443") || !strings.Contains(wide, "Users: 3") {
+	if !strings.Contains(wide, "Reality + tcp") || !strings.Contains(wide, "Public port 443") || !strings.Contains(wide, "Users 3") {
 		t.Fatalf("wide home lost live connection summaries: %q", wide)
+	}
+	plainWide := stripTerminalControls(wide)
+	for _, pair := range [][2]string{
+		{"Protocol: Reality + tcp", "Public port 443"},
+		{"Users 3", "Cert N/A"},
+	} {
+		found := false
+		for _, line := range strings.Split(plainWide, "\n") {
+			if strings.Contains(line, pair[0]) && strings.Contains(line, pair[1]) {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("wide home facts were not paired on one line: %v\n%s", pair, plainWide)
+		}
 	}
 }
 
@@ -2151,7 +2167,7 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 			t.Errorf("home panel kept redundant or inapplicable status %q: %q", forbidden, text)
 		}
 	}
-	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public entry port: 443") {
+	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public port 443") {
 		t.Fatalf("home panel omitted real applicable status: %q", text)
 	}
 	if strings.Contains(out.String(), "48;") || !strings.Contains(out.String(), "\x1b[32;1m●\x1b[0m") {
@@ -2200,6 +2216,49 @@ func TestInstalledHomeNarrowSummaryUsesThreeCompactFacts(t *testing.T) {
 	}
 	if strings.Contains(out.String(), "Public entry port:") || strings.Contains(out.String(), "Certificate:") {
 		t.Fatalf("narrow home retained long field labels: %q", out.String())
+	}
+}
+
+func TestInstalledHomeSixLanguageFactsFitTerminalWidth(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 2}}}},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataNotApplicable},
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, columns := range []int{40, 80} {
+			t.Run(fmt.Sprintf("%s-%d", lang, columns), func(t *testing.T) {
+				page := menuPage{
+					Title:          menuHomeTitle(lang, columns, "menu.title", false),
+					OverflowNotice: i18n.T(lang, "menu.overflow"),
+					Footer:         menuShortcutRows(lang, menuTerminalCaps{Columns: columns}, "0", "menu.exit"),
+				}
+				serviceRows := []menuRow{
+					menuServiceRow(lang, "menu.xray", data.XrayService),
+					menuServiceRow(lang, "menu.nginx", data.NginxService),
+				}
+				if columns <= 60 {
+					serviceRows[0].Text = menuCompactServiceRow(lang, "menu.xray", data.XrayService)
+					serviceRows[1].Text = i18n.T(lang, "menu.home.compact.serviceNA", i18n.T(lang, "menu.nginx"))
+				}
+				page.Summary = append(page.Summary, menuSummaryPair(serviceRows[0], serviceRows[1], columns)...)
+				page.Summary = append(page.Summary, menuHomeConnectionFacts(lang, columns, data)...)
+				page.Sections = []menuSection{{SeparatorBefore: true, Rows: menuCategoryRows(lang, nil)}}
+				for _, row := range pageRowsForCaps(page, menuTerminalCaps{Columns: columns, Rows: 24}, true) {
+					if got := displayColumns(row.Text); got > columns {
+						t.Fatalf("home line width %d > %d: %q", got, columns, row.Text)
+					}
+					if strings.Contains(row.Text, "menu.") {
+						t.Fatalf("unresolved catalog key: %q", row.Text)
+					}
+				}
+			})
+		}
 	}
 }
 

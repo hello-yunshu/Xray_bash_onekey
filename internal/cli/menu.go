@@ -1475,51 +1475,7 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 				serviceRows[i].AccentMarker = true
 			}
 		}
-		hasProtocol := false
-		compactFacts := caps.Columns <= 60
-		if protocol := menuProtocolText(data); protocol != "" {
-			hasProtocol = true
-			if !compactFacts {
-				protocol = menuLabel(cfg.lang, "menu.summary.protocol", protocol)
-			}
-			if data.PublicPort.State == menuDataKnown {
-				port := fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)
-				if compactFacts {
-					port = fmt.Sprintf(i18n.T(cfg.lang, "menu.home.compact.port"), data.PublicPort.Value)
-				}
-				summaryRows = append(summaryRows, menuSummaryPair(
-					menuRow{Text: protocol},
-					menuRow{Text: port},
-					caps.Columns)...)
-			} else {
-				summaryRows = append(summaryRows, menuRow{Text: protocol})
-			}
-		}
-		if !hasProtocol && data.PublicPort.State == menuDataKnown {
-			port := fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.publicPort"), data.PublicPort.Value)
-			if compactFacts {
-				port = fmt.Sprintf(i18n.T(cfg.lang, "menu.home.compact.port"), data.PublicPort.Value)
-			}
-			summaryRows = append(summaryRows, menuRow{Text: port})
-		}
-		usersRow, hasUsers := menuRow{}, false
-		if count, ok := menuKnownUserCount(data); ok {
-			usersKey := "menu.summary.users"
-			if compactFacts {
-				usersKey = "menu.home.compact.users"
-			}
-			usersRow = menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, usersKey), count)}
-			hasUsers = true
-		}
-		certRow, hasCert := menuCertificateRow(cfg.lang, data, compactFacts)
-		switch {
-		case hasUsers && hasCert:
-			summaryRows = append(summaryRows, menuSummaryPair(usersRow, certRow, caps.Columns)...)
-		case hasUsers:
-			summaryRows = append(summaryRows, usersRow)
-		case hasCert:
-			summaryRows = append(summaryRows, certRow)
-		}
+		summaryRows = append(summaryRows, menuHomeConnectionFacts(cfg.lang, caps.Columns, data)...)
 	}
 	// Keep health rows and connection facts in one aligned panel without
 	// applying a service's health color to an unrelated port or protocol.
@@ -1642,6 +1598,44 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		menuSection{Rows: menuCategoryRows(cfg.lang, disabled)},
 	)
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// menuHomeConnectionFacts builds the protocol/port and users/certificate rows.
+// Short labels keep the design's compact summary; menuSummaryPair still falls
+// back to separate rows when a locale cannot fit both facts at the current
+// width. Unknown or unreadable values are never replaced with healthy facts.
+func menuHomeConnectionFacts(lang string, columns int, data menuDailyData) []menuRow {
+	var rows []menuRow
+	protocol := menuProtocolText(data)
+	if protocol != "" && columns > 60 {
+		protocol = menuLabel(lang, "menu.summary.protocol", protocol)
+	}
+	if protocol != "" {
+		if data.PublicPort.State == menuDataKnown {
+			port := fmt.Sprintf(i18n.T(lang, "menu.home.compact.port"), data.PublicPort.Value)
+			rows = append(rows, menuSummaryPair(menuRow{Text: protocol}, menuRow{Text: port}, columns)...)
+		} else {
+			rows = append(rows, menuRow{Text: protocol})
+		}
+	} else if data.PublicPort.State == menuDataKnown {
+		port := fmt.Sprintf(i18n.T(lang, "menu.home.compact.port"), data.PublicPort.Value)
+		rows = append(rows, menuRow{Text: port})
+	}
+	usersRow, hasUsers := menuRow{}, false
+	if count, ok := menuKnownUserCount(data); ok {
+		usersRow = menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.home.compact.users"), count)}
+		hasUsers = true
+	}
+	certRow, hasCert := menuCertificateRow(lang, data, true)
+	switch {
+	case hasUsers && hasCert:
+		rows = append(rows, menuSummaryPair(usersRow, certRow, columns)...)
+	case hasUsers:
+		rows = append(rows, usersRow)
+	case hasCert:
+		rows = append(rows, certRow)
+	}
+	return rows
 }
 
 // menuHomeTitle keeps the product version in the title region without spending
