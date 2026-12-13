@@ -306,6 +306,15 @@ func TestMenuPaginatedResultKeepsFixedActionsVisibleAndFrameBounded(t *testing.T
 	}
 }
 
+func TestMenuInstallPagerStatusFitsFortyColumnsInSixLanguages(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		text := fmt.Sprintf(i18n.T(lang, "menu.result.pageStatus"), 2, 2)
+		if got := displayColumns("  " + text); got > 40 {
+			t.Fatalf("%s pager status width=%d > 40: %q", lang, got, text)
+		}
+	}
+}
+
 func TestMenuInstallFailureDistinguishesRecoveryRequired(t *testing.T) {
 	input := strings.NewReader("0\n")
 	var out bytes.Buffer

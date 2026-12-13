@@ -2817,18 +2817,18 @@
       "sourceHash": "47ef5d7d1075e8b5060d2041a53c092bf48bf258fa764c9d680bbf771973845f"
     },
     "menu.result.pageStatus": {
-      "source": "Page %d of %d · N next · P previous",
-      "context": "Paginated result page: keyboard action to show the next/previous bounded terminal page, not terminal scrollback.",
+      "source": "Page %d/%d · N next · P back",
+      "context": "Compact paginated result status for narrow terminals; N and P are keyboard keys and are also explained in the footer.",
       "translations": {
-        "en": "Page %d of %d · N next · P previous",
-        "zh": "第 %d / %d 页 · N 下一页 · P 上一页",
-        "fr": "Page %d sur %d · N suivante · P précédente",
-        "fa": "صفحه %d از %d · N بعدی · P قبلی",
-        "ru": "Страница %d из %d · N дальше · P назад",
-        "ko": "%d / %d 페이지 · N 다음 · P 이전"
+        "en": "Page %d/%d · N next · P back",
+        "zh": "第 %d/%d 页 · N 下页 · P 上页",
+        "fr": "Page %d/%d · N suiv. · P préc.",
+        "fa": "صفحه %d/%d · N بعدی · P قبلی",
+        "ru": "Стр. %d/%d · N далее · P назад",
+        "ko": "%d/%d 페이지 · N 다음 · P 이전"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "961aaad09e510598a05d3aa3e2e91de80ab990c55fec3a1ced929751fa55d881"
+      "sourceHash": "10f8f8e67e68a0cd7cdc6bbd6fd6ad74a81e0e278a5fd51ea28742cb982cad4f"
     },
     "menu.result.state.committed": {
       "source": "Committed; verification incomplete",
