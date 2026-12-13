@@ -336,7 +336,12 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 
 // menuResultPage adds localized follow-up actions to a result frame.
 func menuResultPagerFooter(lang, backKey string, page, count int, caps menuTerminalCaps) []menuRow {
-	footer := menuShortcutRows(lang, caps, "0", backKey)
+	// Paged network/install results own N/P. Keep the footer limited to keys
+	// this loop actually handles; menuShortcutRows would advertise ?/L here.
+	footer := []menuRow{{Text: "0  " + i18n.T(lang, backKey), Tone: menuToneShortcut}}
+	if lang == "fa" && !caps.ASCII {
+		footer[0].Text = i18n.T(lang, backKey) + "  0"
+	}
 	if count > 1 {
 		footer = append(footer,
 			menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction},
