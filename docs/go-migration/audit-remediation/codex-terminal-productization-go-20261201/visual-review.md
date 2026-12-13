@@ -1,6 +1,20 @@
-# 当前视觉与设计对照（2026-12-14，Round103）
+# 当前视觉与设计对照（2026-12-14，Round107）
 
-## Round103 分享/QR 结果页局部复核
+## Round107 18 屏结构复核与前后变化
+
+当前真实产品证据为 [Round107 屏幕矩阵](design-screen-matrix-round107.json) 和 [截图目录](evidence/round107-20261214/rendered/)。这些 PNG 均由脱敏后的真实 PTY 字节经终端网格重建，不是 HTML 设计样例，也不是物理终端照片。17 屏来自 r107b，`result-error` 来自 r107c；逐屏 SHA 与候选绑定在 `capture-records.json`。
+
+- **Before**：Round105 曾提供 14 张旧 r81e 画面并误标为 r104c；该候选绑定已失效。更早的 Round81e 可作为旧设计基线，但不能把“文本相同”当作最新代码或设计通过。
+- **After**：首页服务状态合并为设计中的双状态行，协议/端口与用户/证书保持紧凑摘要；40 列页脚保留语言项；relay 改为端口/后端摘要和一条适用性说明；用户列表去掉重复已选行；删除预览拆成四条具体后果；维护父项使用短标签。
+- **独立判定（r107b）**：18 份 VT 全部读取，9 张 PNG 可见、9 张被图片服务拦截。8 屏为 PASS/PASS，9 屏为 PASS/NOT_VIEWED，`result-error` 为 PARTIAL/PASS，无 FAIL。这里的 PASS 只指该轮文本/已查看图像的结构复核，不是完整交互、六语或 owner 签收。
+- **r107c 收敛**：错误页的长阶段解释移入“执行详情”，首屏缩短下一步并再次完成真实 REJECT/回滚。最终帧尚未取得独立复审 PASS，不能沿用或提前升级为 PASS。
+- **仍存差距**：标题版本未按参考右端对齐；120 列内容宽度策略、六语长文案/RTL、40 行和矮屏、结果页完整操作、relay 禁用项实际拒绝等仍需按各自范围验证。9 张 NOT_VIEWED 不猜评。
+
+结论：**18/18 采集齐全，但设计符合性终审和 owner acceptance 均未完成；整体 NO_GO / OPEN。**
+
+---
+
+## 历史：Round103 分享/QR 结果页局部复核
 
 - r103e 独立视觉 QA 对信息层级、状态、返回操作和凭据提醒为 PASS，对 40 列数字/单位断行及 ASCII 撇号为 PARTIAL。r103h 已缩短尺寸文案并使用 ASCII apostrophe，重拍 40×24 可见完整 `63×40（列×行）`；尚未重新取得独立视觉 PASS，也不是 owner 签收。
 - 真实证据：[40×24 QR 降级](evidence/round103-20261214/rendered/r103h-qr-zh-40x24.png)、[80×24 QR 降级](evidence/round103-20261214/rendered/r103h-qr-zh-80x24.png)、[ASCII 降级](evidence/round103-20261214/rendered/r103h-qr-en-ascii-80x40.png)、[80×50 公开占位图](evidence/round103-20261214/rendered/r103h-qr-zh-80x50-redacted.png)。最后一张的矩阵占位是证据脱敏，不是产品界面；真实矩阵经 zbar 解码一致，但为避免公开测试凭据不保留可解码 QR。

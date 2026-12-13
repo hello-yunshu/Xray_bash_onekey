@@ -10,9 +10,10 @@
   "capturedScreens": 18,
   "totalScreens": 18,
   "missingScreens": [],
+  "sixLanguageHome": "18/18 prompt/width/height/no-key; first exits 16/18, en/fr-40 retried rc=0; healthy home only",
   "notProven": [
     "independent visual conformance and owner acceptance",
-    "six-language current-SHA PTY matrix",
+    "six-language non-home screens and 40-row matrix",
     "real secondary/all topologies",
     "live session disconnect",
     "native RTL/Windows/mobile",
