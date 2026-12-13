@@ -28,7 +28,7 @@
     "realPTY": "zh 80x24/40x24 cancel, en/zh 80x24/40x24 apply, r104b 40x24 five-page long preview; successful sessions rc=0 except explicitly recorded fixture-marker failure/collector timeout",
     "filesystem": "cancel unchanged; two managed files removed in each successful apply; third-party.pem preserved; long-preview cancellation preserved all 15 long pairs",
     "independentReview": "initial REQUEST_CHANGES; all MAJOR/MINOR subsequently CLOSED in scoped rereview; no overall Goal approval",
-    "newHeadCI": "PENDING_OBSERVATION"
+    "newHeadCI": "67465e55a 8/8 runs success after same-SHA Test Install rerun; first reality apt 403 and earlier stale-allowlist failures retained"
   },
   "overallGoal": "GOAL_NO_GO_OPEN"
 }
