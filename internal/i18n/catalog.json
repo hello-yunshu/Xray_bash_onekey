@@ -17768,6 +17768,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "e3b79936e588ea7c342039b22b30e746c87497be2420fb53bc6b58f2092a1fd1"
     },
+    "menu.network.guard.status.detailsShort": {
+      "source": "Details",
+      "context": "Go menu Guard status compact action label for narrow terminals",
+      "translations": {
+        "en": "Details",
+        "zh": "查看详情",
+        "fr": "Détails",
+        "fa": "جزئیات",
+        "ru": "Подробности",
+        "ko": "세부 정보"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "79c810f82ba4ff2d300dc50da2e9408af41c391b330b362ca081f1729e0edd80"
+    },
     "menu.network.guard.status.unavailable": {
       "source": "Guard status is unavailable; no policy or settings were changed.",
       "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",

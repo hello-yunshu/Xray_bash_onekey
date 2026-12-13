@@ -925,6 +925,7 @@
     "menu.network.guard.status.decoyDomain",
     "menu.network.guard.status.denyPort",
     "menu.network.guard.status.details",
+    "menu.network.guard.status.detailsShort",
     "menu.network.guard.status.drift",
     "menu.network.guard.status.evidenceCount",
     "menu.network.guard.status.facts",

@@ -130,7 +130,7 @@ func menuNetworkGuardStatusTask(ctx context.Context, scanner *bufio.Scanner, opt
 			Breadcrumb: i18n.T(cfg.lang, "menu.ia.guard"),
 			Summary:    menuNetworkGuardSummaryRows(cfg.lang, status),
 		}, []menuResultOption{
-			{Key: "2", LabelKey: "menu.network.guard.status.details"},
+			{Key: "2", LabelKey: "menu.network.guard.status.detailsShort"},
 			{Key: "R", LabelKey: "menu.doctor.recheck"},
 			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
 		}, "menu.back")
@@ -194,6 +194,16 @@ func menuNetworkGuardSummaryRows(lang string, status deploy.SNIGuardStatus) []me
 	} else if status.Status == "not-applicable" || status.Status == "configured" || status.Status == "runtime-unverified" {
 		tone = menuToneNormal
 	}
+	rows := []menuRow{
+		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
+	}
+	if status.Status != "not-applicable" || len(status.Warnings) > 0 {
+		rows = append(rows, menuNetworkGuardFactsRow(lang, status))
+	}
+	return rows
+}
+
+func menuNetworkGuardFactsRow(lang string, status deploy.SNIGuardStatus) menuRow {
 	policy := i18n.T(lang, "menu.unknown")
 	if status.Policy != "" {
 		switch status.Policy {
@@ -205,15 +215,14 @@ func menuNetworkGuardSummaryRows(lang string, status deploy.SNIGuardStatus) []me
 	if status.Enabled {
 		enabled = i18n.T(lang, "menu.enabled")
 	}
-	rows := []menuRow{
-		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
-		{Text: i18n.T(lang, "menu.network.guard.status.facts", enabled, policy, len(status.Warnings)), Tone: menuToneMuted, Wrap: true, Card: true},
-	}
-	return rows
+	return menuRow{Text: i18n.T(lang, "menu.network.guard.status.facts", enabled, policy, len(status.Warnings)), Tone: menuToneMuted, Wrap: true, Card: true}
 }
 
 func menuNetworkGuardDetailRows(lang string, status deploy.SNIGuardStatus) []menuRow {
 	rows := menuNetworkGuardSummaryRows(lang, status)
+	if status.Status == "not-applicable" && len(status.Warnings) == 0 {
+		rows = append(rows, menuNetworkGuardFactsRow(lang, status))
+	}
 	yesNo := func(value bool) string {
 		if value {
 			return i18n.T(lang, "menu.yes")
