@@ -1,0 +1,24 @@
+{
+  "round": 107,
+  "date": "2026-12-14",
+  "productCommit": "21d790129f203372bf5a305267f64dd23fd9c8aa",
+  "candidateSha256": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
+  "candidateBinding": "17 r107b frames plus r107c result-error; see matrix and capture records",
+  "catalogMessages": 1372,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "screenCoverage": "design-screen-matrix-round107.json",
+  "capturedScreens": 18,
+  "totalScreens": 18,
+  "missingScreens": [],
+  "notProven": [
+    "independent visual conformance and owner acceptance",
+    "six-language current-SHA PTY matrix",
+    "real secondary/all topologies",
+    "live session disconnect",
+    "native RTL/Windows/mobile",
+    "online Actions translation generation",
+    "D2/OPS and other pre-existing gaps"
+  ],
+  "ci": "local full Go gates + race + catalog + 56 i18n tests passed; pushed HEAD CI pending",
+  "round106PortEvidence": "evidence/round106-20261214/ retained as earlier r106a runs; r107b unified matrix supersedes for current candidate"
+}

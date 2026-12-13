@@ -4,7 +4,9 @@
   "productCommit": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
   "candidate": "r104c",
   "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
-  "scope": "Partial latest-candidate recapture of the 18 contracted screens; not 18/18 completion and not owner acceptance.",
+  "supersededByRound": 107,
+  "supersessionReason": "Post-capture audit found the PTY harness still execed /tmp/idleleo-r81e. The recorded r104c file hash did not prove the process identity. These frames are old-r81e historical captures, not r104c evidence.",
+  "scope": "INVALID_FOR_LATEST_CANDIDATE: originally claimed partial latest-candidate recapture; retained only as historical r81e/harness incident record. See design-screen-matrix-round107.json.",
   "capturedCount": 14,
   "totalScreens": 18,
   "screens": [

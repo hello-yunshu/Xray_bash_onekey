@@ -1,0 +1,205 @@
+{
+  "round": 107,
+  "date": "2026-12-14",
+  "productCommit": "21d790129f203372bf5a305267f64dd23fd9c8aa",
+  "candidate": "r107b+r107c",
+  "candidateSha256": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
+  "candidateBinding": "17 screens captured on r107b; result-error recaptured on r107c after failure-hierarchy fix. r107c does not change business core. Per-frame SHA is authoritative.",
+  "supersedes": "Round105 14-screen latest-candidate claim: the PTY module executed old r81e despite recorded r104c hash. Round105 frames remain historical r81e evidence only.",
+  "capturedCount": 18,
+  "totalScreens": 18,
+  "capturePresence": "18/18",
+  "visualConformance": "NOT_OWNER_ACCEPTED",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "0ca155ea0baae7f34f860fb396b05c0d2ebfef0130a42271e3bebdad472c397e",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-narrow",
+      "columns": 40,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-new",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-legacy",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-fault",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "c74d16391d3b91519898ec8508b25e8dd5425ce3a949c819f6458018183afc43",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-relay",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "0782a48a1a84f3d7289d44688cdd09bf8a5ebda9850d84118b46a23186caf5ab",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "users",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "97a8e0bc5a46947571e67a527181e42746b84e2d96fbcf3522ed13576739e07b",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "add-user",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "6b6ec82e4cc62c9f11200e06af8d7ba5436b3f97cfdafa8049aebd7f6c3ea2f0",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "fef3ac0447f53d13f2aa6f0f38a7e1132c68150a9920b0b7104e5dcb9c235564",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "port-preview",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "3b053775a96c62efdbd76c261215fcc818628ffa9bc72b393bcd024776e0bdf4",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-ok",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-error",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "e6440f77acc66b721086be481e344be3903e8f0565e89722bf07b7a79c59cbca",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-partial",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-cancel",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "maintenance",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "dffd19a7d99b09f111ade15d9a8404ffc98b3f09150720631a71ca80d6ebdca2",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "language",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-en",
+      "columns": 80,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "e060838585b7eb4cbcb630259b269e0ed0803cbf196cac2381106611a7f460b1",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-ascii",
+      "columns": 40,
+      "rows": 24,
+      "capture": "PRESENT",
+      "candidateSha256": "ff745e8715dd6cfe34d4b97924d63b8f6f3d77c68d7a953bf1f49a4c88b961fb",
+      "rawSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+      "visual": "PENDING_INDEPENDENT_REVIEW",
+      "ownerAcceptance": "NOT_GRANTED"
+    }
+  ],
+  "realTransactions": {
+    "users": "r81u02/r81u03 added and removed via real menu; final primary-only, config SHA exactly restored",
+    "portOk": "8443->18445 committed; core real VLESS+Reality TLS and authenticated HTTP probe passed; restored 18445->8443",
+    "portError": "temporary iptables REJECT 18445; new-port probe failed; old-link/rollback verified; config SHA restored; rule removed",
+    "partial": "none/ws 18087->18088 committed; service/config validated, client unverified; final disposable container port 18088",
+    "homeFault": "real Xray stop/start and recovery; config unchanged",
+    "relay": "temporary metadata/fragment restored byte-for-byte; no real forwarding claim"
+  },
+  "ownerAcceptance": "NOT_GRANTED",
+  "overall": "CAPTURE_18_18_BUT_GOAL_NO_GO_OPEN"
+}

@@ -1,0 +1,62 @@
+{
+  "port-preview": {
+    "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+    "source": "idleleo-r34-visual",
+    "size": [
+      80,
+      24
+    ],
+    "mode": "color",
+    "rawSha256": "3b053775a96c62efdbd76c261215fcc818628ffa9bc72b393bcd024776e0bdf4",
+    "rawBytes": 589,
+    "captureStatus": "CAPTURED",
+    "realTransaction": "real 8443->18445 dry-run preview; zero apply at capture",
+    "evidenceTreatment": "sanitizer applied before export; no secret found in these frames",
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "result-ok": {
+    "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+    "source": "idleleo-r34-visual",
+    "size": [
+      80,
+      24
+    ],
+    "mode": "color",
+    "rawSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
+    "rawBytes": 423,
+    "captureStatus": "CAPTURED",
+    "realTransaction": "real 8443->18445 commit; core Xray VLESS+Reality client TLS+HTTP probe passed; later restored",
+    "evidenceTreatment": "sanitizer applied before export; no secret found in these frames",
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "result-error": {
+    "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+    "source": "idleleo-r34-visual",
+    "size": [
+      80,
+      24
+    ],
+    "mode": "NO_COLOR",
+    "rawSha256": "e6440f77acc66b721086be481e344be3903e8f0565e89722bf07b7a79c59cbca",
+    "rawBytes": 584,
+    "captureStatus": "CAPTURED",
+    "realTransaction": "real temporary iptables REJECT 18445, new-port probe failed, old-link probe and rollback verified; rule removed",
+    "evidenceTreatment": "sanitizer applied before export; no secret found in these frames",
+    "ownerAcceptance": "NOT_GRANTED"
+  },
+  "result-partial": {
+    "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+    "source": "r106-partial",
+    "size": [
+      80,
+      24
+    ],
+    "mode": "color",
+    "rawSha256": "29d24cc8ba4daaf65678d9a7e1a96eee24e4a4dea725aa214cf6724c34824611",
+    "rawBytes": 478,
+    "captureStatus": "CAPTURED",
+    "realTransaction": "real none/ws 10086->18086 commit; no Reality probe, client unverified; second 18086->18087 run also passed",
+    "evidenceTreatment": "sanitizer applied before export; no secret found in these frames",
+    "ownerAcceptance": "NOT_GRANTED"
+  }
+}

@@ -1,4 +1,17 @@
-# Round104 子 Agent 与主 Agent 记录（2026-12-14）
+# Round105–107 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round105 独立视觉 Agent | 只读对照 SCREEN_SPEC 复核 14 屏 VT/PNG | 指出首页状态层级、relay、用户操作、删除预览、维护标签和 40 列页脚差距；7 张 PNG 可看、7 张 NOT_VIEWED。其评审对象后来被证实实际是旧 r81e，因此差距用于设计线索，不作为 r104c/r107b 运行证明。 |
+| Round107 独立代码审查 Agent | 只读审查六个产品文件 diff | 无 MAJOR；MINOR 为六语页脚回归覆盖不足，已补六语 × Unicode/ASCII。审查者估计 fr/ru 超宽与实际 displayColumns 不符，最终测试通过。NIT 注释已更新；root 文案策略未扩大修改。未运行 Go 测试，不批准整体 Goal。 |
+| Round107 独立视觉 Agent | 只读复核 18 屏 VT/PNG | 18 文本均读、9 PNG 可见、9 被图片服务拦截；8 屏 PASS/PASS，9 屏 PASS/NOT_VIEWED，result-error PARTIAL/PASS。主 Agent 随后将长阶段说明移入详情并缩短下一步，r107c 真实重拍，但尚未取得复审 PASS，更不是 owner 签收。 |
+| 主 Agent | PTY 身份审计、r106a 端口事务、r107b/c 共享菜单/catalog/测试、真实用户与端口 E2E、恢复、脱敏、门禁、提交与账本 | 产品提交 `a69c9a5b8` 与 `21d790129`；最终 HEAD 8/8 CI。18/18 证据齐全但明确不是视觉/Goal 通过。没有 Agent 自行修改共享文件、批准差异、降低门禁、合并 main、发布或操作生产 VPS。 |
+
+详见 `evidence/round107-20261214/agent-work-record.json`。
+
+---
+
+# 历史：Round104 子 Agent 与主 Agent 记录（2026-12-14）
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|

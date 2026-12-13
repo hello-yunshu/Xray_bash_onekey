@@ -1,8 +1,16 @@
-# 最新状态指针（2026-12-14，Round105）
+# 最新状态指针（2026-12-14，Round107）
 
-最新候选 r104c 已真实重拍 14/18 个契约屏：首页四种形态、语言、维护、home-new/legacy/fault/relay、users、add-user、remove-preview、result-cancel。13 屏 VT 文本与 Round81e 相同，home-relay 仅脱敏差异；r34 配置和用户状态精确恢复，r55 relay 临时改动已恢复。`port-preview`、`result-ok`、`result-error`、`result-partial` 因专用端口/partial 容器未重建，明确保持 NOT_RECAPTURED。
+产品提交 `a69c9a5b8`，候选 r107b（SHA-256 `ff745e87…961fb`）已完成 **18/18 契约屏真实 PTY 采集与 PNG/VT 重建**。本轮按独立复核实际修正首页状态编组、40 列页脚、relay 摘要、用户重复已选信息、删除风险分段和维护短标签；1,372 条 catalog、全量 Go test/vet、CLI+deploy race 和 56 项 i18n 测试通过。
 
-r34 的 109 个历史 PTY 进程已按精确 PID 清理，Xray 未重启且配置 SHA 不变。图片服务拦截了部分 PNG，未猜评；owner 视觉签收仍未取得。Round104 证书清理与 Round103 分享/QR 改进及 CI 证据继续有效，`67465e55a` 8/8 CI 成功。整体 **NO_GO / OPEN**。详见 [Round105 报告](report-round105-20261214.md)。
+真实用户增删后配置精确恢复；Reality `8443→18445` 新端口客户端探测成功并恢复，REJECT 故障后旧链接验证与回滚通过，none/ws partial 保持“已提交、业务未验证”，没有冒充成功。采集器现在同时校验二进制 SHA 与实际 exec 路径。
+
+**重要更正：Round105 的 14 帧实际仍由旧 r81e PTY 产生，其 r104c 候选绑定失效，已标为历史事故记录。** 18/18 仅指采集齐全；独立视觉结论、owner 接受、六语全矩阵及 secondary/topology/session/RTL/Windows/mobile/OPS 等仍 OPEN。整体 **NO_GO / OPEN**。详见 [Round107 报告](report-round107-20261214.md)。
+
+---
+
+# 历史状态指针（Round105，已被 Round107 更正）
+
+Round105 曾报告 r104c 重拍 14/18，但后续发现实际 PTY 执行旧 r81e，故该“最新候选”结论无效，仅保留为历史记录。详见 [Round105 报告](report-round105-20261214.md)。
 
 ---
 

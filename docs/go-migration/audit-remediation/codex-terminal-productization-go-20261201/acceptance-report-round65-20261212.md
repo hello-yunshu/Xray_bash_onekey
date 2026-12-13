@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round105）
+# 终端产品化阶段中文验收报告（截至 Round107）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round105（产品提交 `38d6d2a47`，采集候选 `r104c`，1,364 catalog；CI 修复 HEAD `67465e55a` 8/8 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–105 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN` 与屏幕矩阵；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round107（最终产品提交 `21d790129`，1,372 catalog，8/8 CI；17 屏 r107b + r107c 错误页），下方 Round80 及更早内容作为历史验收记录保留。Round81–107 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN` 与屏幕矩阵；本文件不是统一最终签收。
+
+**Round107 增量**：完成 18/18 契约屏真实 PTY 采集和 PNG/VT，修正首页、窄屏页脚、relay、用户、删除预览、维护和错误结果层级。真实用户增删、Reality 新端口客户端成功/恢复、REJECT 回滚及 none/ws partial 通过。查明 Round105 实际执行旧 r81e，r104c 绑定作废并保留更正记录。独立视觉仍有 NOT_VIEWED，错误页 r107c 尚待复审，owner 未签收，其他 Goal 项未关闭；整体 **NO_GO / OPEN**。详见 [Round107 报告](report-round107-20261214.md)。
 
 **Round105 增量**：真实重拍 14/18 屏，13 屏文本与 Round81e 一致，home-relay 仅脱敏差异；r34 用户/配置与 r55 relay 状态均恢复。四个端口/partial 屏未重拍，图片服务拦截的帧未猜评，owner 视觉签收仍未取得；整体 **NO_GO / OPEN**。详见 [Round105 报告](report-round105-20261214.md)。
 

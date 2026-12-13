@@ -1,19 +1,32 @@
 {
   "schemaVersion": 2,
-  "currentRound": 105,
+  "currentRound": 107,
   "date": "2026-12-14",
-  "productHead": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
-  "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
-  "catalogMessages": 1364,
-  "currentCoverage": "menu-coverage-round105.json",
-  "currentScreenMatrix": "design-screen-matrix-round105.json",
-  "currentReport": "report-round105-20261214.md",
-  "currentEvidenceIndex": "evidence/round105-20261214/",
+  "productHead": "21d790129f203372bf5a305267f64dd23fd9c8aa",
+  "candidateSha256": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
+  "catalogMessages": 1372,
+  "currentCoverage": "menu-coverage-round107.json",
+  "currentScreenMatrix": "design-screen-matrix-round107.json",
+  "currentReport": "report-round107-20261214.md",
+  "currentEvidenceIndex": "evidence/round107-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round105 recaptured 14/18 contracted screens; port-preview/result-ok/result-error/result-partial remain open. Round104 certificate cleanup and Round103 share/QR evidence retained.",
+  "note": "Round107 captured 18/18 screens on verified r107b and made structural hierarchy fixes; visual/owner acceptance and broad Goal requirements remain open. Round105 r104c binding is invalid because PTY actually executed r81e.",
   "history": [
     {
+      "round": 107,
+      "coverage": "design-screen-matrix-round107.json",
+      "capturedScreens": 18,
+      "totalScreens": 18
+    },
+    {
+      "round": 106,
+      "report": "report-round106-20261214.md",
+      "evidence": "evidence/round106-20261214/"
+    },
+    {
       "round": 105,
+      "superseded": true,
+      "supersessionReason": "PTY executed old r81e; r104c hash did not identify process",
       "coverage": "design-screen-matrix-round105.json",
       "capturedScreens": 14,
       "totalScreens": 18

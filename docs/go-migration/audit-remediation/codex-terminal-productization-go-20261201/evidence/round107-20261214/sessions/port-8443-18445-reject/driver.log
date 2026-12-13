@@ -1,0 +1,5 @@
+captured 03-port-input.pty.log bytes=743
+captured 04-preview.pty.log bytes=1229
+captured 05-result.pty.log bytes=1639
+R61_PORT_PASS error nocolor 80 24 8443 18445
+FAULT_REMOVED 18445

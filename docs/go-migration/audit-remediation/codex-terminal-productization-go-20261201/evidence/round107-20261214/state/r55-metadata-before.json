@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "activeEngine": "xray",
+  "provenance": "native",
+  "role": "node",
+  "tls": "TLS",
+  "transport": "ws",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b",
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service",
+    "etc/idleleo/conf/nginx/00-xray.conf",
+    "etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+    "etc/idleleo/conf/nginx/01-xray-80.conf",
+    "etc/idleleo/conf/nginx/02-xray-server.conf"
+  ],
+  "updatedAt": "2026-12-12T01:40:57Z",
+  "install": {
+    "engineVersion": "26.11.9",
+    "port": 8443
+  }
+}
