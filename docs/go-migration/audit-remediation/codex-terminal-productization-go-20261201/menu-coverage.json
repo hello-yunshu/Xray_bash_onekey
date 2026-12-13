@@ -13,6 +13,14 @@
   "note": "18/18 real home PTY across six languages and 40/80/120. No other-screen or owner approval claimed.",
   "history": [
     {
+      "round": 102,
+      "evidence": "evidence/round102-20261214/",
+      "report": "report-round102-20261214.md",
+      "coverage": "menu-coverage-round102.json",
+      "productCommit": "342cb7767",
+      "note": "Three real 40-column ASCII/NO_COLOR/dumb home PTY cases; physical terminal/Windows/mobile/RTL remain open."
+    },
+    {
       "round": 100,
       "coverage": "menu-coverage-round100.json"
     },

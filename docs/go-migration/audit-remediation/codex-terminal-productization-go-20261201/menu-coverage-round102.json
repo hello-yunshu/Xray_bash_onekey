@@ -1,0 +1,14 @@
+{
+  "round": 102,
+  "date": "2026-12-14",
+  "productCommit": "342cb7767",
+  "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "scope": "40x24 home ASCII and plain-text compatibility",
+  "cases": [
+    {"name": "ascii-en-40", "cleanExit": true, "asciiGlyphs": true, "ansiColor": true, "note": "ASCII substitution does not imply NO_COLOR."},
+    {"name": "plain-en-40", "cleanExit": true, "escBytes": 0, "utf8MarkersRetained": true},
+    {"name": "ascii-zh-40", "cleanExit": true, "englishFallback": true, "escBytes": 0, "asciiGlyphs": true}
+  ],
+  "notProven": ["physical non-UTF8 terminal", "Windows ConPTY", "mobile SSH", "native RTL"],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

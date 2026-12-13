@@ -3,7 +3,7 @@
 ## Round100 六语首页独立复核
 
 - 18 组真实 PTY 技术检查通过；独立视觉 QA 对 zh/en/fr/fa/ru/ko 均为 **PARTIAL**，不是 PASS，也不是 owner 签收。详见 [审查记录](evidence/round100-20261214/reviews/home-visual-review.json)。
-- 主要差距：版本紧随标题而非参考右对齐；80/120 内容宽度相同；英文 40 列页脚两行；法语长标签和波斯语字形/RTL 仍需直接目视；ASCII 本轮未采样，记 NOT_VIEWED。
+- 主要差距：版本紧随标题而非参考右对齐；80/120 内容宽度相同；英文 40 列页脚两行；法语长标签和波斯语字形/RTL 仍需直接目视。ASCII 已在 Round102 补采，不再是 NOT_VIEWED；物理非 UTF-8 终端仍未实测。
 - 标题右对齐实验因真实 TTY/尺寸探测路径不一致、未产生可见效果而撤销，未提交；不能宣称该差距已修复。
 - 补充真实只读屏：[维护与更新](evidence/round100-20261214/rendered/maintenance-zh-80.png)、[语言选择](evidence/round100-20261214/rendered/language-zh-80.png)，均为 r99b 真实 PTY；尚未做独立视觉判定。
 
