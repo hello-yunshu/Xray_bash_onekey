@@ -1,6 +1,14 @@
-# 当前状态（2026-12-13，Round79）
+# 当前状态（2026-12-13，Round80）
 
-primary 向导已在一次性容器完成真实菜单安装：双服务 active/enabled、metadata 匹配、drift 为空、18443/9443 监听和受管 upstream 通过。真实客户端 HTTP 探测因回环 origin 超时 FAIL，未改安全规则，不宣称数据面通过；安装结果帧因采集器提前断开缺失，成功结果 UI 仍需补采。带初始 backend 安装、secondary 身份同步、外部 origin、18 屏终审、在线翻译、全拓扑等继续 OPEN。整体 **NO_GO / OPEN**。
+安装结果页已补齐并统一退出码/原因/警告/下一步，取消后停留，balance 面包屑和两条稳定警告完成六语化；安装、用户、网络、端口结果接入 `N/P` 分页。六语真实全新 primary 安装矩阵、最终法语 40 列翻页、全仓 test/vet/race、1,148 catalog、131 源消息扫描和三个产品 SHA 各 8/8 CI 通过。单 primary 容器经公共 HTTP origin 取得 `REAL_CLIENT_PASS`（HTTP 200/589 字节），未改安全规则。
+
+用户/网络/端口分页仍需各自真实 PTY 代表证据；带初始 backend 安装、secondary 身份同步、18 屏最终视觉/owner、原生 RTL/Windows/手机、全拓扑、旧会话、在线翻译、D2-07/D2-13 和 OPS 继续 OPEN。整体 **NO_GO / OPEN**。
+
+---
+
+## Round79 历史状态
+
+primary 向导已在一次性容器完成真实菜单安装：双服务 active/enabled、metadata 匹配、drift 为空、18443/9443 监听和受管 upstream 通过。真实客户端 HTTP 探测因回环 origin 超时 FAIL，未改安全规则；安装结果帧因采集器提前断开缺失。Round80 已补取结果帧并用公共 HTTP origin 关闭该单 primary 数据面失败边界，但 Round79 原始失败记录保留。
 
 ---
 

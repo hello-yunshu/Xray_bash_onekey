@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 79,
+  "currentRound": 80,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "ab5620bdb",
-  "headNote": "Round72 Nginx repair product head; Round71 evidence is retained separately.",
-  "productCommit": "01d57b26f",
+  "productAndEvidenceHead": "02d038d47",
+  "headNote": "Round80 final pager wording/product head; evidence commit follows.",
+  "productCommit": "02d038d47",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -20,12 +20,12 @@
   "evidenceHeadBeforeRound67Ledger": "af9b82d87",
   "evidenceHeadBeforeRound68Ledger": "ed8c81673",
   "candidateBaseCommit": "7f7d39eef",
-  "candidateSha256": "00e59fb51aa29352a3121500077a626f38469a138d361aab9eba957cd38e0251",
+  "candidateSha256": "ec927d47bb50f05c9f46728a63677ea2f72c7b208ca8640f2f23055e9ddfabf7",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1137,
-  "currentEvidence": "evidence/round79-20261213/",
-  "currentChecksums": "evidence/round79-20261213/SHA256SUMS",
-  "currentReport": "report-round79-20261213.md",
+  "catalogMessages": 1148,
+  "currentEvidence": "evidence/round80-20261213/",
+  "currentChecksums": "evidence/round80-20261213/SHA256SUMS",
+  "currentReport": "report-round80-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round69.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
@@ -62,7 +62,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "agent-handoffs-round72.md (Round71-73; earlier agent-handoffs-round35.md retained)",
-  "ciForCurrentHead": "evidence/round56-20261212/ci-runs.json: seven tracked PR workflows all success for a525eed22",
+  "ciForCurrentHead": "evidence/round80-20261213/ci-runs.json: 8 visible runs success for 02d038d47; ca0051ed5 and 073ae16d9 also 8/8",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -76,7 +76,8 @@
     "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
   ],
   "openRequirements": [
-    "Round72 closes real two-container reality-balance install, client round-robin, failure/recovery, isolation and menu remove/readd for the tested private-network scope. First-run balance deployment still needs formal CLI flags rather than a menu wizard; public DNS/CA/remote hosts and all topologies remain separate.",
+    "Round80 closes real install result/cancel/breadcrumb, six-language warnings and bounded install pager; single-primary Reality REAL_CLIENT_PASS with public HTTP origin. Initial secondary install, secure identity sync/join and all topologies remain open.",
+    "User/network/port result pagination has repository regression tests but representative real PTY pagination remains to be captured; other maintenance/log/advanced reports still need productization.",
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
     "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
     "Nginx/TLS external-versus-internal dual-port preview and real topology evidence",
@@ -89,6 +90,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 80,
+      "evidence": "evidence/round80-20261213/",
+      "note": "Real six-language fresh primary install matrix; final French 40x24 pager PTY and VT screens; cancellation and balance context; 1148 catalog and full gates; 8/8 CI for three product SHAs; REAL_CLIENT_PASS to public HTTP example origin. Overall NO_GO: secondary join, 18-screen owner review, other real pager flows and broader topology/OPS remain."
+    },
     {
       "round": 79,
       "evidence": "evidence/round79-20261213/",
@@ -294,7 +300,7 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round79.json",
+  "currentMenuCoverage": "menu-coverage-round80.json",
   "round79Report": "report-round79-20261213.md",
   "round78Report": "report-round78-20261213.md",
   "round77Report": "report-round77-20261213.md",
@@ -313,5 +319,7 @@
   "round69Report": "report-round69-20261212.md",
   "round68Report": "report-round68-20261212.md",
   "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
-  "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open."
+  "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open.",
+  "round80InitialProductCommit": "ca0051ed5",
+  "round80FooterFixCommit": "073ae16d9"
 }

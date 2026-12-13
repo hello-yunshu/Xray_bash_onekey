@@ -1,0 +1,50 @@
+{
+  "round": 80,
+  "date": "2026-12-13",
+  "productCommits": ["ca0051ed5", "073ae16d9", "02d038d47"],
+  "finalCandidateSHA256": "ec927d47bb50f05c9f46728a63677ea2f72c7b208ca8640f2f23055e9ddfabf7",
+  "catalogMessages": 1148,
+  "updates": [
+    {
+      "area": "first-install proxy result",
+      "status": "REAL_PTY_SIX_LANGUAGE_MATRIX_AND_FINAL_NARROW_PAGER_PASS",
+      "evidence": "evidence/round80-20261213/pty/matrix, evidence/round80-20261213/pty/final, evidence/round80-20261213/rendered",
+      "proven": "Six real fresh primary installs returned exit 0. Result includes context, headline, exit code, mode, localized service state, config hash, Nginx boundary and next step. Final French 40x24 N/P round trip was VT-rendered without clipped pager status.",
+      "notProven": "Not every language was re-shot after the final pager-only wording commit; zh/fa final subset and fr final pager were rechecked. No claim of all terminal heights or native RTL."
+    },
+    {
+      "area": "first-install cancellation and balance context",
+      "status": "REAL_PTY_PASS",
+      "evidence": "evidence/round80-20261213/pty/final/zh-80-cancel, pty/matrix/zh-80",
+      "proven": "Cancellation remains on a titled page until explicit return; SNI and optional secondary input use the primary-balance breadcrumb. No dispatch after cancellation in unit test."
+    },
+    {
+      "area": "stable installer warnings and failure semantics",
+      "status": "UNIT_AND_REAL_SUCCESS_WARNING_PASS_FAILURE_RECOVERY_UNTESTED_IN_CORE",
+      "evidence": "gates/full-gates.txt; internal/cli/menu_install_input_test.go",
+      "proven": "Nginx syntax and existing-config adopt warnings are localized in six languages; unknown diagnostics are preserved. Recovery-required wording is selected for explicit rollback-failure text.",
+      "notProven": "No new real rollback-fault injection was run in this round. Unit coverage does not prove every core failure report is classified correctly."
+    },
+    {
+      "area": "user/network/port result pagination",
+      "status": "IMPLEMENTED_WITH_CLI_REGRESSION_TESTS_NOT_ALL_REAL_PTY_FLOWS",
+      "evidence": "gates/full-gates.txt; internal/cli/menu_flow.go; internal/cli/menu_network_tasks.go; internal/cli/menu_port.go; internal/cli/menu.go",
+      "proven": "Shared height measurement, N/P handling, fixed port actions and user ?/L rebuild passed internal/cli and repository tests. Network footer no longer advertises unsupported ?/L.",
+      "notProven": "Real PTY pagination was exercised for install result only. User, network and port pager interactions still need representative real PTY evidence."
+    },
+    {
+      "area": "single-primary Reality client data plane",
+      "status": "REAL_CLIENT_PASS_PUBLIC_HTTP_ORIGIN",
+      "evidence": "evidence/round80-20261213/gates/doctor-http-example.json, status.json, balance.json",
+      "proven": "REAL_CLIENT_PASS through the managed Reality listener to http://example.com/, HTTP 200 and 589 body bytes; metadata matches and drift is empty.",
+      "notProven": "One disposable container and no secondary. Not secondary data plane, public DNS/CA, all transports, old-session disconnect or production VPS."
+    },
+    {
+      "area": "initial secondary backend and identity join",
+      "status": "OPEN",
+      "evidence": "internal/cli/menu_install.go supports optional host:port; no final real --backend install",
+      "notProven": "A supplied backend has not been validated in a fresh final install. Secure compatible identity synchronization/join remains unavailable and must not require private-key copying."
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

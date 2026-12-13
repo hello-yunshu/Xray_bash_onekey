@@ -1,8 +1,8 @@
-# 终端产品化阶段中文验收报告（截至 Round79）
+# 终端产品化阶段中文验收报告（截至 Round80）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round79（产品提交 `01d57b26f`，真实安装证据独立编号）。
+文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round80（最终产品提交 `02d038d47`，候选 SHA-256 `ec927d47…fabf7`）。
 
 ## 一、总体结论
 
@@ -31,12 +31,15 @@
 15. **Round76 证据门禁与错误文案**：`ad930f60c` 因两份 Round75 原始 PTY 文件名缺少 `.pty.log` 后缀而产生 150 项生产 ANSI 风险误分类；已原样改名、重算校验和，未改扫描器或阈值。`aa9ba72ca` 8/8 CI success。随后 12 类稳定 balance 错误接入六语展示，未知诊断保留；独立审查发现的数字主机参数类型与 `%q` 转义问题由 `97fa1913f` 修复，8/8 CI success。
 16. **Round77 网络结果页层级**：结果页改为具体任务面包屑、独立失败结论与退出码、简明原因、按任务区分的下一步及单一返回/提示，去除“操作无法开始”的重复嵌套。六语测试、40 列宽度测试、全仓 test/vet/cli race 和 catalog 1,132 通过；真实中文 80×24、40×24 与英文 80×24 PTY 通过。r77c 另在 r55 真实添加/删除 ws 测试后端并精确恢复原 fragment 与 Xray 配置；真实操作发现的确认参数顺序和成功重试文案已修复。该改善不覆盖其他任务结果页、新后端数据面或 18 屏最终签收。
 17. **Round78/79 primary 安装向导**：首次安装 `I→3` 支持 reality-balance primary，UUID/Reality 密钥/shortId 由 core 自动生成；参数/取消回归、全仓 Go 门禁、catalog 1,137 和预览 PTY 通过。Round79 在一次性容器完成一次真实菜单安装，双服务 active/enabled、metadata 匹配、drift 为空、18443/9443 监听和 upstream 正常。但真实客户端 HTTP 探测因回环 origin 超时失败，安装结果帧未采集，带初始 backend 安装和 secondary 自动加入仍未关闭。
+18. **Round80 安装结果、分页与客户端复核**：真实结果帧已补齐，取消后停留，balance 面包屑和两条稳定警告六语化；安装/用户/网络/端口结果接入按实际高度计算的 `N/P`。六语全新 primary 安装矩阵、最终法语 40 列翻页、全仓 test/vet/race、1,148 catalog、131 源扫描和三个 SHA 各 8/8 CI 通过。最终单 primary 容器经公共 HTTP origin 取得 `REAL_CLIENT_PASS`，HTTP 200/589 字节。用户/网络/端口分页尚缺各自真实 PTY 代表证据；secondary、18 屏终审、全拓扑和 OPS 不因此关闭。
 
 ## 三、真实截图与前后对照
 
 以下均由真实 PTY 字节经 VT100/pyte 重建，**不是设计样例，也不是物理终端照片**。Round67 的字体回退只修正证据图片渲染，不证明 Windows、手机或原生波斯语终端的字体、bidi/shaping 和阅读顺序。
 
 ### 当前代表画面
+
+Round80 新增真实安装结果与窄屏分页：[中文 80×24 成功](evidence/round80-20261213/rendered/m-zh-80.png)、[英文 80×24 成功](evidence/round80-20261213/rendered/m-en-80.png)、[法语 40×24 第一页](evidence/round80-20261213/rendered/r80f-fr-01-page1.png)、[法语 40×24 第二页](evidence/round80-20261213/rendered/r80f-fr-02-page2.png)、[波斯语 40×24 结果](evidence/round80-20261213/rendered/m-fa-40.png)。这些是真实 PTY/VT 截图，不是设计样例；波斯语图仍不证明原生 RTL。
 
 Round69 的 18 屏入口为 [screenshots 目录](evidence/round69-20261212/screenshots/)和[矩阵](design-screen-matrix-round69.json)。**18/18 原始 PTY 均来自同一 r69 候选**，但夹具和业务适用范围逐项标注。重点画面：
 

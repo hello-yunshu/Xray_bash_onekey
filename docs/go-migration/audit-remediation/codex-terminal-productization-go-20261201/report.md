@@ -1,6 +1,14 @@
-# 最新状态指针（2026-12-13，Round79）
+# 最新状态指针（2026-12-13，Round80）
 
-[Round79 报告](report-round79-20261213.md)记录 primary 向导的一次真实菜单安装：在一次性容器生成全新配置，Xray/Nginx active/enabled、`matchesMetadata=true`、`drift=[]`、18443/9443 监听、reality upstream 正常。**安装后的真实客户端 HTTP 探测因回环 origin 超时失败，不能宣称数据面通过；安装结果页因采集器提前断开未留存。** 因此只关闭“向导可完成真实安装”的有限证据，结果 UI、外部 origin 数据面、带初始 backend 安装和 secondary 自动加入仍 OPEN。整体 **NO_GO / OPEN**。
+[Round80 报告](report-round80-20261213.md)已补齐真实安装结果帧：结论、退出码、模式/服务/配置、Nginx 验证边界、警告、下一步和显式返回；取消后停留，balance 输入上下文纠正，稳定警告六语化。安装/用户/网络/端口结果接入按真实高度计算的 `N/P` 分页，最终 `02d038d47` 的法语 40 列两页经 VT100 视口复核，六语真实安装矩阵和全仓 test/vet/race、1,148 catalog、131 源消息扫描通过，三个产品 SHA 均核对 8/8 CI。
+
+最终候选还通过 `REAL_CLIENT_PASS`：真实客户端经受管 Reality listener 到达 `http://example.com/`，HTTP 200、589 字节、标记匹配；未放宽 `finalrule`。这只适用于单 primary 一次性容器和公共 HTTP origin。**带初始 secondary 安装、安全身份同步、18 屏最终视觉/owner、其他任务真实 PTY 分页、原生 RTL/Windows/手机、全拓扑、旧会话、D2-07/D2-13 与 OPS 仍 OPEN。整体 NO_GO / OPEN。**
+
+---
+
+# 历史状态指针（2026-12-13，Round79）
+
+[Round79 报告](report-round79-20261213.md)记录 primary 向导的一次真实菜单安装：在一次性容器生成全新配置，Xray/Nginx active/enabled、`matchesMetadata=true`、`drift=[]`、18443/9443 监听、reality upstream 正常。**安装后的真实客户端 HTTP 探测因回环 origin 超时失败，不能宣称数据面通过；安装结果页因采集器提前断开未留存。** Round80 已用受控公共 HTTP origin 取得单 primary 真实客户端通过，并补齐结果页；Round79 的失败历史不被改写。带初始 backend 安装和 secondary 自动加入仍 OPEN。
 
 ---
 

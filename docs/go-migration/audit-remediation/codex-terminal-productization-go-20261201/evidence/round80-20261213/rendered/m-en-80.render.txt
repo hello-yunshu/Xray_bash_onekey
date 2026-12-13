@@ -1,0 +1,24 @@
+  Proxy node installation / Installation result
+
+  ✓ Proxy node installed
+  Exit code: 0
+  Mode: reality-balance / raw / Reality
+  Service: active, enabled: enabled
+  Config: /etc/idleleo/conf/xray/config.json
+  sha256=75cef3e6eb2a90af83701b76996bb1c5cd7692c67bef34a349b3b5a9250e0e4d
+  ✓ Nginx front verified: yes
+  ! Nginx configuration syntax was verified. Routing and client connectivity
+  still require separate verification.
+  Next: add a user, then hand out the connection information.
+
+  0  Return to Get started
+
+  Choose an action
+
+
+
+
+
+
+
+
