@@ -212,8 +212,10 @@ func menuNetworkFirewallSummaryRows(lang string, report netcfg.StatusReport) []m
 		return []menuRow{{Text: i18n.T(lang, "menu.network.firewall.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true}}
 	}
 	present, missing := menuNetworkFirewallRuleCounts(report.Checks)
-	tone := menuToneSuccess
-	if missing > 0 {
+	tone := menuToneNormal
+	if len(report.Checks) > 0 && missing == 0 {
+		tone = menuToneSuccess
+	} else if missing > 0 {
 		tone = menuToneWarning
 	}
 	return []menuRow{

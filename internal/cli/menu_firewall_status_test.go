@@ -55,6 +55,16 @@ func TestMenuFirewallStatusSummaryLocalizedAndBounded(t *testing.T) {
 	}
 }
 
+func TestMenuFirewallStatusZeroChecksIsNotSuccess(t *testing.T) {
+	report := testMenuFirewallStatus()
+	report.Checks = nil
+	rows := menuNetworkFirewallSummaryRows("en", report)
+	last := rows[len(rows)-1]
+	if last.Tone == menuToneSuccess {
+		t.Fatalf("zero live checks used success tone: %+v", last)
+	}
+}
+
 func TestMenuFirewallStatusNotConfiguredDoesNotClaimNoSystemFirewall(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		text := menuRowsText(menuNetworkFirewallSummaryRows(lang, netcfg.StatusReport{}))
