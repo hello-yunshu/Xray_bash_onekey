@@ -327,7 +327,7 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			return ""
 		}
 		for _, option := range options {
-			if choice == option.Key {
+			if strings.EqualFold(choice, option.Key) {
 				return option.Key
 			}
 		}

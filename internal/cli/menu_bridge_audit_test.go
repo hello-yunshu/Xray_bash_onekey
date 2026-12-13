@@ -67,6 +67,25 @@ func TestMenuBridgeAuditDetailsShowStableCodesOnly(t *testing.T) {
 	}
 }
 
+func TestMenuBridgeAuditTopologyUsesClosedEnums(t *testing.T) {
+	for _, value := range []string{"/private/host/install_config.json", "TLS\n/secret/path", "Reality;rm -rf /"} {
+		audit := testMenuBridgeAudit()
+		audit.Role = value
+		audit.TLS = value
+		audit.Transport = value
+		text := menuRowsText(menuBridgeAuditSummaryRows("en", audit))
+		if strings.Contains(text, value) || strings.Contains(text, "/private/host") || strings.Contains(text, "/secret/path") {
+			t.Fatalf("unsafe topology value %q was displayed: %q", value, text)
+		}
+	}
+	if got := menuBridgeTLS("en", "Reality"); got != "Reality" {
+		t.Fatalf("valid TLS enum changed: %q", got)
+	}
+	if got := menuBridgeTransport("en", "onlygrpc"); got != "onlygrpc" {
+		t.Fatalf("valid legacy transport changed: %q", got)
+	}
+}
+
 func TestMenuBridgeAuditUnknownVerdictIsNotSuccess(t *testing.T) {
 	if got := menuBridgeVerdictTone(""); got == menuToneSuccess {
 		t.Fatal("empty verdict used success tone")
@@ -121,6 +140,51 @@ func TestMenuBridgeAuditCompactLayoutAndManyFindings(t *testing.T) {
 		if got := len(pageRowsForCaps(build(rows, i, len(pages)), caps, false)); got > caps.Rows {
 			t.Fatalf("page %d rows=%d > %d", i, got, caps.Rows)
 		}
+	}
+}
+
+func TestMenuBridgeAuditNavigationDoesNotEnterMigrationWriteFlow(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		input       string
+		want        string
+		allowLadder bool
+	}{
+		{name: "details and back", input: "6\n4\n3\n2\n0\n0\n0\n", want: "legacy-metadata-missing"},
+		{name: "recheck", input: "6\n4\n3\nr\n0\n0\n0\n", want: i18n.T("en", "menu.bridge.verdict.blocked")},
+		{name: "diagnostics", input: "6\n4\n3\nd\n0\n0\n0\n0\n", want: i18n.T("en", "menu.doctor.title")},
+		{name: "migration ladder only", input: "6\n4\n3\nm\n0\n0\n0\n0\n", want: i18n.T("en", "menu.migrate.step.status"), allowLadder: true},
+		{name: "eof", input: "6\n4\n3\n", want: i18n.T("en", "menu.bridge.title")},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := menuInstalledTestRoot(t)
+			var out, errOut bytes.Buffer
+			code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+				In: strings.NewReader(tc.input), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 || errOut.Len() != 0 {
+				t.Fatalf("navigation rc=%d stderr=%q", code, errOut.String())
+			}
+			normalized := menuComparableText(out.String())
+			if !strings.Contains(normalized, menuComparableText(tc.want)) {
+				t.Fatalf("navigation did not render %q: %q", tc.want, out.String())
+			}
+			if !tc.allowLadder {
+				for _, forbidden := range []string{
+					i18n.T("en", "menu.migrate.step.prepare"),
+					i18n.T("en", "menu.migrate.step.activate"),
+				} {
+					if strings.Contains(out.String(), forbidden) {
+						t.Fatalf("read-only navigation entered migration/write flow via %q", forbidden)
+					}
+				}
+			}
+			for _, forbidden := range []string{"bridge prepare", "bridge activate", "bridge validate"} {
+				if strings.Contains(out.String(), forbidden) {
+					t.Fatalf("navigation dispatched migration write command %q", forbidden)
+				}
+			}
+		})
 	}
 }
 

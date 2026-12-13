@@ -50,15 +50,10 @@ func menuBridgeAuditSummaryRows(lang string, audit legacybridge.Audit) []menuRow
 	verdict := menuBridgeVerdict(lang, audit.Verdict)
 	tone := menuBridgeVerdictTone(audit.Verdict)
 	blocks, fixes, warns := menuBridgeFindingCounts(audit.Findings)
-	role := menuNodeValue(lang, audit.Role)
-	if strings.EqualFold(audit.Role, "node") {
-		role = i18n.T(lang, "menu.role.node")
-	} else if strings.EqualFold(audit.Role, "relay") {
-		role = i18n.T(lang, "menu.role.relay")
-	}
+	role := menuBridgeRole(lang, audit.Role)
 	rows := []menuRow{
 		{Text: i18n.T(lang, "menu.bridge.verdict", verdict), Tone: tone, Wrap: true, Card: true},
-		{Text: i18n.T(lang, "menu.bridge.topology", role, menuNodeValue(lang, audit.TLS), menuNodeValue(lang, audit.Transport), audit.UserCount), Tone: menuToneNormal, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.bridge.topology", role, menuBridgeTLS(lang, audit.TLS), menuBridgeTransport(lang, audit.Transport), audit.UserCount), Tone: menuToneNormal, Wrap: true, Card: true},
 		{Text: i18n.T(lang, "menu.bridge.findingCounts", blocks, fixes, warns), Tone: menuToneMuted, Wrap: true, Card: true},
 		{Text: i18n.T(lang, "menu.bridge.customLine", menuBridgeBoolCount(audit.CustomDNS), menuBridgeBoolCount(audit.CustomRouting), menuBridgeBoolCount(audit.CustomOutbounds), len(audit.CustomItems)), Tone: menuToneMuted, Wrap: true, Card: true},
 	}
@@ -174,6 +169,35 @@ func menuBridgeFindingTone(severity string) menuTone {
 		return menuToneWarning
 	default:
 		return menuToneMuted
+	}
+}
+
+func menuBridgeRole(lang, role string) string {
+	switch {
+	case strings.EqualFold(role, "node"):
+		return i18n.T(lang, "menu.role.node")
+	case strings.EqualFold(role, "relay"):
+		return i18n.T(lang, "menu.role.relay")
+	default:
+		return i18n.T(lang, "menu.unknown")
+	}
+}
+
+func menuBridgeTLS(lang, value string) string {
+	switch value {
+	case "Reality", "TLS", "None":
+		return value
+	default:
+		return i18n.T(lang, "menu.unknown")
+	}
+}
+
+func menuBridgeTransport(lang, value string) string {
+	switch value {
+	case "raw", "multi", "none", "stream", "onlyws", "onlygrpc", "onlyxhttp", "wsxhttp", "ws", "grpc", "xhttp", "tcp":
+		return value
+	default:
+		return i18n.T(lang, "menu.unknown")
 	}
 }
 
