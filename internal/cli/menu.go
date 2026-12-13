@@ -57,7 +57,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "net-firewall-status", key: "menu.action.firewall", cmd: "net firewall status", mode: "firewall-status"},
 		{ID: "firewall-apply", key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
 		{ID: "firewall-revert", key: "menu.action.firewallRevert", cmd: "net firewall revert", mode: "confirm-net"},
-		{ID: "tcp-status", key: "menu.action.tcp", cmd: "tcp status"},
+		{ID: "tcp-status", key: "menu.action.tcp", cmd: "tcp status", mode: "tcp-status"},
 		{ID: "tcp-plan", key: "menu.action.tcpPlan", cmd: "tcp plan"},
 		{ID: "tcp-apply", key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"},
 		{ID: "tcp-rollback", key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"},
@@ -367,6 +367,9 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if runMenuNetworkTask(ctx, scanner, opts, displayCfg, selected, data) {
+			continue
+		}
+		if runMenuTCPStatusTask(ctx, scanner, opts, displayCfg, selected) {
 			continue
 		}
 		if selected.mode == "backup-restore" {

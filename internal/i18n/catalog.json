@@ -10838,6 +10838,202 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "8bbd1a7bd92bd94e5c3a47f7e6f9c34e9357942334e855d11cb2c8f014c86bf3"
     },
+    "menu.tcp.status.details": {
+      "source": "View available algorithms and transaction profile",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "View available algorithms and transaction profile",
+        "zh": "查看可用算法与事务配置档",
+        "fr": "Voir les algorithmes disponibles et le profil de transaction",
+        "fa": "مشاهده الگوریتم‌های موجود و پروفایل تراکنش",
+        "ru": "Посмотреть доступные алгоритмы и профиль транзакции",
+        "ko": "사용 가능한 알고리즘 및 트랜잭션 프로필 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8954129adb7d125c52c5fecceb245d01a833531a0450faddbaf6124cf9360b81"
+    },
+    "menu.tcp.status.unavailable": {
+      "source": "TCP status is unavailable; no changes were made.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "TCP status is unavailable; no changes were made.",
+        "zh": "无法读取 TCP 状态；未执行修改。",
+        "fr": "État TCP indisponible ; aucune modification effectuée.",
+        "fa": "وضعیت TCP در دسترس نیست؛ تغییری انجام نشد.",
+        "ru": "Состояние TCP недоступно; изменения не выполнялись.",
+        "ko": "TCP 상태를 읽을 수 없어 변경하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e2053c3025dc34a136067095d52e3845946dec11a566183a9056be04a5424f5e"
+    },
+    "menu.tcp.status.unsupported": {
+      "source": "TCP sysctl management is available only on Linux. Other platforms are shown as unsupported; no settings were changed.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "TCP sysctl management is available only on Linux. Other platforms are shown as unsupported; no settings were changed.",
+        "zh": "TCP sysctl 管理仅适用于 Linux。其他平台显示为不支持；未修改任何设置。",
+        "fr": "La gestion sysctl TCP est disponible uniquement sous Linux. Les autres plateformes sont marquées non prises en charge ; aucun paramètre modifié.",
+        "fa": "مدیریت sysctl TCP فقط در لینوکس در دسترس است. سایر سیستم‌عامل‌ها پشتیبانی‌نشده نمایش داده می‌شوند و تنظیمی تغییر نمی‌کند.",
+        "ru": "Управление TCP sysctl доступно только в Linux. Другие платформы помечаются как неподдерживаемые; параметры не изменяются.",
+        "ko": "TCP sysctl 관리는 Linux에서만 가능합니다. 다른 플랫폼은 미지원으로 표시되며 설정이 변경되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5d0241d77530aca24b23b9c8a1de6c6e9013bc100f823cfef563e5842e5749a0"
+    },
+    "menu.tcp.status.runtime": {
+      "source": "Congestion control: %s · queue discipline: %s",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "Congestion control: %s · queue discipline: %s",
+        "zh": "拥塞控制：%s · 队列规则：%s",
+        "fr": "Contrôle de congestion : %s · discipline de file : %s",
+        "fa": "کنترل ازدحام: %s · انضباط صف: %s",
+        "ru": "Контроль перегрузки: %s · дисциплина очереди: %s",
+        "ko": "혼잡 제어: %s · 큐 규칙: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94d38c70863f975c872179916472549781b5bd792126859b08e7f7a79188c58a"
+    },
+    "menu.tcp.status.fileAbsent": {
+      "source": "No Idleleo-managed TCP configuration file is present.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "No Idleleo-managed TCP configuration file is present.",
+        "zh": "尚无 Idleleo 托管的 TCP 配置文件。",
+        "fr": "Aucun fichier de configuration TCP géré par Idleleo n’est présent.",
+        "fa": "هیچ فایل پیکربندی TCP مدیریت‌شده Idleleo وجود ندارد.",
+        "ru": "Управляемый Idleleo файл конфигурации TCP отсутствует.",
+        "ko": "Idleleo가 관리하는 TCP 구성 파일이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "42940da57f1f2d2837a48b98d6f90f5c2ab6a96d0b42546ece1608f3d6c2152b"
+    },
+    "menu.tcp.status.fileOwned": {
+      "source": "The TCP configuration file is managed by Idleleo.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "The TCP configuration file is managed by Idleleo.",
+        "zh": "TCP 配置文件由 Idleleo 托管。",
+        "fr": "Le fichier de configuration TCP est géré par Idleleo.",
+        "fa": "فایل پیکربندی TCP توسط Idleleo مدیریت می‌شود.",
+        "ru": "Файл конфигурации TCP управляется Idleleo.",
+        "ko": "TCP 구성 파일은 Idleleo가 관리합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d6fc028e40d8f11b8c3a1680ee374686782f4808bf18f828cc3137a40324a9f"
+    },
+    "menu.tcp.status.fileForeign": {
+      "source": "A TCP configuration file exists but is not owned by Idleleo; this menu will not claim it as managed.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "A TCP configuration file exists but is not owned by Idleleo; this menu will not claim it as managed.",
+        "zh": "TCP 配置文件存在，但不归 Idleleo 所有；本菜单不会将其视为托管文件。",
+        "fr": "Un fichier de configuration TCP existe mais n’appartient pas à Idleleo ; le menu ne le déclarera pas géré.",
+        "fa": "فایل پیکربندی TCP وجود دارد اما متعلق به Idleleo نیست؛ این منو آن را مدیریت‌شده اعلام نمی‌کند.",
+        "ru": "Файл конфигурации TCP существует, но не принадлежит Idleleo; меню не считает его управляемым.",
+        "ko": "TCP 구성 파일이 있지만 Idleleo 소유가 아니며 메뉴에서 관리 파일로 표시하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08baac959dfafaa892aad7e57d8c626d071de3642d8970e2ca22eacbe4ffabaf"
+    },
+    "menu.tcp.status.stateNone": {
+      "source": "No TCP transaction journal is present.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "No TCP transaction journal is present.",
+        "zh": "没有 TCP 事务记录。",
+        "fr": "Aucun journal de transaction TCP présent.",
+        "fa": "هیچ گزارش تراکنش TCP وجود ندارد.",
+        "ru": "Журнал транзакций TCP отсутствует.",
+        "ko": "TCP 트랜잭션 기록이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a715fa0438e7fac80e01289dc307ff927ccba83ea08076559ee758fdac494727"
+    },
+    "menu.tcp.status.statePending": {
+      "source": "A previous TCP transaction is pending recovery. Review rollback before applying another profile.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "A previous TCP transaction is pending recovery. Review rollback before applying another profile.",
+        "zh": "此前的 TCP 事务仍待恢复。应用其他配置档前请先检查回滚。",
+        "fr": "Une transaction TCP précédente est en attente de récupération. Vérifiez l’annulation avant d’appliquer un autre profil.",
+        "fa": "تراکنش TCP قبلی در انتظار بازیابی است. پیش از اعمال پروفایل دیگر، بازگردانی را بررسی کنید.",
+        "ru": "Предыдущая TCP-транзакция ожидает восстановления. Проверьте откат перед применением другого профиля.",
+        "ko": "이전 TCP 트랜잭션이 복구 대기 중입니다. 다른 프로필을 적용하기 전에 롤백을 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "394bb6fbe65e091cfa767970115c1ae0c4985a246c5e5f777c2844de3bb6a850"
+    },
+    "menu.tcp.status.stateCompleted": {
+      "source": "A historical TCP transaction record is present and is not marked pending; this is not a new health verification.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "A historical TCP transaction record is present and is not marked pending; this is not a new health verification.",
+        "zh": "存在非待恢复的历史 TCP 事务记录；这不代表重新完成了一次健康验证。",
+        "fr": "Un historique de transaction TCP non en attente est présent ; cela ne constitue pas une nouvelle vérification de santé.",
+        "fa": "سابقه تراکنش TCP غیرمعلق وجود دارد؛ این به معنای تأیید سلامت جدید نیست.",
+        "ru": "Имеется историческая запись TCP-транзакции без отметки ожидания; это не новая проверка исправности.",
+        "ko": "대기 중이 아닌 과거 TCP 트랜잭션 기록이 있습니다. 이는 새로운 상태 검증이 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3bb6bf400b2d74e8ee77a481c46ed0c610b192e3a7fba6d3a893b7bad28555bb"
+    },
+    "menu.tcp.status.issues": {
+      "source": "Conflicts: %d · status warnings: %d. Open details for available algorithms; raw paths and diagnostics stay in CLI/advanced view.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "Conflicts: %d · status warnings: %d. Open details for available algorithms; raw paths and diagnostics stay in CLI/advanced view.",
+        "zh": "冲突：%d · 状态警告：%d。详情可查看可用算法；原始路径与诊断保留在 CLI/高级视图。",
+        "fr": "Conflits : %d · avertissements d’état : %d. Les détails affichent les algorithmes disponibles ; les chemins et diagnostics bruts restent dans la vue CLI/avancée.",
+        "fa": "تعارض‌ها: %d · هشدارهای وضعیت: %d. برای الگوریتم‌های موجود جزئیات را ببینید؛ مسیرها و تشخیص‌های خام در نمای CLI/پیشرفته می‌مانند.",
+        "ru": "Конфликты: %d · предупреждения состояния: %d. В подробностях — доступные алгоритмы; исходные пути и диагностика остаются в CLI/расширенном виде.",
+        "ko": "충돌: %d · 상태 경고: %d. 세부 정보에서 사용 가능한 알고리즘을 확인하세요. 원본 경로와 진단은 CLI/고급 보기에 유지됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "af01ccff922246636aa66c1c8c9c345366e5c0ee10b56bfba09a6aed82de0f47"
+    },
+    "menu.tcp.status.available": {
+      "source": "Available congestion algorithms: %s",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "Available congestion algorithms: %s",
+        "zh": "可用拥塞控制算法：%s",
+        "fr": "Algorithmes de contrôle de congestion disponibles : %s",
+        "fa": "الگوریتم‌های کنترل ازدحام موجود: %s",
+        "ru": "Доступные алгоритмы контроля перегрузки: %s",
+        "ko": "사용 가능한 혼잡 제어 알고리즘: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "db75c0157e100a27ea8692e1ad423658fda406b421e24ff79830e1c638acb537"
+    },
+    "menu.tcp.status.profile": {
+      "source": "Transaction profile: %s",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "Transaction profile: %s",
+        "zh": "事务配置档：%s",
+        "fr": "Profil de transaction : %s",
+        "fa": "پروفایل تراکنش: %s",
+        "ru": "Профиль транзакции: %s",
+        "ko": "트랜잭션 프로필: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0a47fe5499a5e95fda775142be56d4312633c60e7f34dd6cca0a7ae021f9d273"
+    },
+    "menu.tcp.status.advancedNote": {
+      "source": "Apply, plan and rollback remain separate explicit actions. This status page never writes sysctl or service configuration.",
+      "context": "Go menu TCP status: read-only runtime congestion, qdisc, managed file and journal summary",
+      "translations": {
+        "en": "Apply, plan and rollback remain separate explicit actions. This status page never writes sysctl or service configuration.",
+        "zh": "应用、预览和回滚仍是独立的显式操作。本状态页不会写入 sysctl 或服务配置。",
+        "fr": "Appliquer, prévisualiser et annuler restent des actions explicites distinctes. Cette page d’état n’écrit jamais la configuration sysctl ou service.",
+        "fa": "اعمال، پیش‌نمایش و بازگردانی اقدامات صریح و جداگانه‌ای هستند. این صفحه وضعیت هرگز sysctl یا پیکربندی سرویس را نمی‌نویسد.",
+        "ru": "Применение, план и откат остаются отдельными явными действиями. Эта страница состояния не изменяет sysctl или конфигурацию служб.",
+        "ko": "적용, 계획 및 롤백은 별도의 명시적 작업으로 유지됩니다. 이 상태 페이지는 sysctl이나 서비스 구성을 작성하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3935be3e12b00109113bf83757e90114cd18beccb41f9494961cecca36a48b44"
+    },
     "menu.network.firewall.confirmApply": {
       "source": "Current: %s\nNew: %s\nCurrent families: %s\nFamily mode: %s",
       "context": "Firewall apply: confirmation with old/new tcp=/udp= facts, old families, selected family mode.",
