@@ -4,7 +4,8 @@
 
 当前真实产品证据为 [Round107 屏幕矩阵](design-screen-matrix-round107.json) 和 [截图目录](evidence/round107-20261214/rendered/)。这些 PNG 均由脱敏后的真实 PTY 字节经终端网格重建，不是 HTML 设计样例，也不是物理终端照片。17 屏来自 r107b，`result-error` 来自 r107c；逐屏 SHA 与候选绑定在 `capture-records.json`。
 
-- **Before**：Round105 曾提供 14 张旧 r81e 画面并误标为 r104c；该候选绑定已失效。更早的 Round81e 可作为旧设计基线，但不能把“文本相同”当作最新代码或设计通过。
+- **Before/After 实图**：[首页](evidence/round107-20261214/before-after/before-after-home-healthy.png)、[用户列表](evidence/round107-20261214/before-after/before-after-users.png)、[删除预览](evidence/round107-20261214/before-after/before-after-remove-preview.png)、[错误结果](evidence/round107-20261214/before-after/before-after-result-error.png)。左侧为历史 r81e PTY 重建，右侧为本轮 r107 真实 PTY 重建；拼接图只加版本标题，不冒充同一时刻或物理终端照片。
+- **Before 证据纠错**：Round105 曾提供 14 张旧 r81e 画面并误标为 r104c；该候选绑定已失效。更早的 Round81e 可作为旧设计基线，但不能把“文本相同”当作最新代码或设计通过。
 - **After**：首页服务状态合并为设计中的双状态行，协议/端口与用户/证书保持紧凑摘要；40 列页脚保留语言项；relay 改为端口/后端摘要和一条适用性说明；用户列表去掉重复已选行；删除预览拆成四条具体后果；维护父项使用短标签。
 - **独立判定（r107b）**：18 份 VT 全部读取，9 张 PNG 可见、9 张被图片服务拦截。8 屏为 PASS/PASS，9 屏为 PASS/NOT_VIEWED，`result-error` 为 PARTIAL/PASS，无 FAIL。这里的 PASS 只指该轮文本/已查看图像的结构复核，不是完整交互、六语或 owner 签收。
 - **r107c 收敛**：错误页的长阶段解释移入“执行详情”，首屏缩短下一步并再次完成真实 REJECT/回滚。最终帧尚未取得独立复审 PASS，不能沿用或提前升级为 PASS。
