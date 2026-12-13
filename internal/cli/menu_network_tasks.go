@@ -42,6 +42,12 @@ func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		}
 		menuNetworkFirewallStatus(ctx, scanner, opts, cfg, selected)
 		return true
+	case "guard-status":
+		if selected.cmd != "xray guard show" {
+			return false
+		}
+		menuNetworkGuardStatusTask(ctx, scanner, opts, cfg, selected)
+		return true
 	case "guard-policy":
 		if selected.cmd != "xray guard set" {
 			return false
@@ -105,6 +111,129 @@ func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 	default:
 		return false
 	}
+}
+
+func menuNetworkGuardStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		status, err := menuNetworkGuardStatus(cfg.root)
+		if err != nil {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.guard.status.unavailable")
+			return
+		}
+		if !menuNetworkGuardKnownStatus(status.Status) {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.guard.status.unavailable")
+			return
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:      i18n.T(cfg.lang, selected.key),
+			Breadcrumb: i18n.T(cfg.lang, "menu.ia.guard"),
+			Summary:    menuNetworkGuardSummaryRows(cfg.lang, status),
+		}, []menuResultOption{
+			{Key: "2", LabelKey: "menu.network.guard.status.details"},
+			{Key: "R", LabelKey: "menu.doctor.recheck"},
+			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		}, "menu.back")
+		switch action {
+		case "2":
+			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+				return menuPage{Title: i18n.T(c.lang, selected.key), Breadcrumb: i18n.T(c.lang, "menu.ia.guard"), Summary: menuNetworkGuardDetailRows(c.lang, status)}
+			}, "menu.back", false)
+		case "R":
+			continue
+		case "D":
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+func menuNetworkGuardKnownStatus(status string) bool {
+	switch status {
+	case "not-applicable", "active", "configured", "runtime-unverified", "drift", "inconsistent":
+		return true
+	default:
+		return false
+	}
+}
+
+func menuNetworkGuardDNSName(value string) bool {
+	if len(value) > 253 || !strings.Contains(value, ".") {
+		return false
+	}
+	for _, label := range strings.Split(value, ".") {
+		if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+			return false
+		}
+		for _, r := range label {
+			if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' {
+				continue
+			}
+			return false
+		}
+	}
+	return true
+}
+
+func menuNetworkGuardSummaryRows(lang string, status deploy.SNIGuardStatus) []menuRow {
+	stateKey := map[string]string{
+		"not-applicable":     "menu.network.guard.status.notApplicable",
+		"active":             "menu.network.guard.status.active",
+		"configured":         "menu.network.guard.status.configured",
+		"runtime-unverified": "menu.network.guard.status.runtimeUnverified",
+		"drift":              "menu.network.guard.status.drift",
+		"inconsistent":       "menu.network.guard.status.inconsistent",
+	}[status.Status]
+	if stateKey == "" {
+		stateKey = "menu.network.guard.status.unavailable"
+	}
+	tone := menuToneWarning
+	if status.Status == "active" {
+		tone = menuToneSuccess
+	} else if status.Status == "not-applicable" || status.Status == "configured" || status.Status == "runtime-unverified" {
+		tone = menuToneNormal
+	}
+	policy := i18n.T(lang, "menu.unknown")
+	if status.Policy != "" {
+		switch status.Policy {
+		case "isolate", "reject", "decoy":
+			policy = i18n.T(lang, "menu.policy."+status.Policy)
+		}
+	}
+	enabled := i18n.T(lang, "menu.disabled")
+	if status.Enabled {
+		enabled = i18n.T(lang, "menu.enabled")
+	}
+	rows := []menuRow{
+		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.guard.status.facts", enabled, policy, len(status.Warnings)), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+	return rows
+}
+
+func menuNetworkGuardDetailRows(lang string, status deploy.SNIGuardStatus) []menuRow {
+	rows := menuNetworkGuardSummaryRows(lang, status)
+	yesNo := func(value bool) string {
+		if value {
+			return i18n.T(lang, "menu.yes")
+		}
+		return i18n.T(lang, "menu.no")
+	}
+	rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.guard.status.applicability", yesNo(status.Applicable), yesNo(status.ManagedFront), yesNo(status.MetadataSynced)), Tone: menuToneMuted, Wrap: true, Card: true})
+	if status.DenyPort > 0 && status.DenyPort <= 65535 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.guard.status.denyPort", status.DenyPort), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	if domain := sanitizeMenuText(status.DecoyDomain); domain != "" && menuNetworkGuardDNSName(domain) {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.guard.status.decoyDomain", domain), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	if len(status.Evidence) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.guard.status.evidenceCount", len(status.Evidence)), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	if len(status.Warnings) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.guard.status.warningNote", len(status.Warnings)), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	return rows
 }
 
 func menuNetworkGuardPolicy(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {

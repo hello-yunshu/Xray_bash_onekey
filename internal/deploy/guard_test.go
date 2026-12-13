@@ -356,6 +356,84 @@ func TestInspectSNIGuardDoesNotInventDefault(t *testing.T) {
 	}
 }
 
+func TestInspectSNIGuardUnreadableFrontIsUnknownNotNotApplicable(t *testing.T) {
+	root := seedGuardInstall(t)
+	conf := filepath.Join(root, nginxDirRel, nginx.MainConf)
+	if err := os.Remove(conf); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(conf, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	st, err := InspectSNIGuard(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Status != "inconsistent" || st.Applicable || len(st.Warnings) == 0 {
+		t.Fatalf("unreadable front must be inconsistent/unknown, not not-applicable: %+v", st)
+	}
+}
+
+func TestInspectSNIGuardDecoyServerNameMustBeVerified(t *testing.T) {
+	for name, fragment := range map[string]string{
+		"missing server_name":  "server {\n listen 127.0.0.1:9444 ssl;\n}\n",
+		"invalid domain":       "server {\n server_name /private/host;\n listen 127.0.0.1:9444 ssl;\n}\n",
+		"multiple server_name": "server {\n server_name decoy.example.com;\n server_name /private/host;\n listen 127.0.0.1:9444 ssl;\n}\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			oldResolve := guardResolveHost
+			guardResolveHost = func(string) ([]string, error) { return []string{"127.0.0.1"}, nil }
+			t.Cleanup(func() { guardResolveHost = oldResolve })
+			root := seedGuardInstall(t)
+			if _, err := SetSNIGuard(context.Background(), SNIGuardSpec{Root: root, Policy: SNIPolicyDecoy, DecoyDomain: "decoy.example.com"}); err != nil {
+				t.Fatal(err)
+			}
+			writeGuardTestFile(t, filepath.Join(root, nginxDirRel, guardDecoyFrag), []byte(fragment))
+			st, err := InspectSNIGuard(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if st.Status != "inconsistent" || st.MetadataSynced || st.DecoyDomain != "" {
+				t.Fatalf("unverified deployed decoy domain must not be replaced by metadata or marked synced: %+v", st)
+			}
+		})
+	}
+}
+
+func TestInspectSNIGuardNonDecoyHidesStaleMetadataDomain(t *testing.T) {
+	root := seedGuardInstall(t)
+	meta := loadGuardTestMetadata(t, root)
+	meta.SNIGuard = &store.SNIGuardState{Enabled: true, Policy: SNIPolicyIsolate, DecoyDomain: "stale.example.com"}
+	writeGuardTestFile(t, filepath.Join(root, "etc/idleleo/v1/metadata.json"), mustJSON(t, meta))
+	st, err := InspectSNIGuard(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Status != "configured" || !st.MetadataSynced || st.DecoyDomain != "" {
+		t.Fatalf("stale decoy domain leaked into non-decoy policy: %+v", st)
+	}
+}
+
+func TestInspectSNIGuardDecoyRequiresMetadataDomain(t *testing.T) {
+	oldResolve := guardResolveHost
+	guardResolveHost = func(string) ([]string, error) { return []string{"127.0.0.1"}, nil }
+	t.Cleanup(func() { guardResolveHost = oldResolve })
+	root := seedGuardInstall(t)
+	if _, err := SetSNIGuard(context.Background(), SNIGuardSpec{Root: root, Policy: SNIPolicyDecoy, DecoyDomain: "decoy.example.com"}); err != nil {
+		t.Fatal(err)
+	}
+	meta := loadGuardTestMetadata(t, root)
+	meta.SNIGuard.DecoyDomain = ""
+	writeGuardTestFile(t, filepath.Join(root, "etc/idleleo/v1/metadata.json"), mustJSON(t, meta))
+	st, err := InspectSNIGuard(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Status != "drift" || st.MetadataSynced {
+		t.Fatalf("empty metadata decoy domain must not be treated as synchronized: %+v", st)
+	}
+}
+
 func TestInspectSNIGuardReportsUnsyncedMetadata(t *testing.T) {
 	root := seedGuardInstall(t)
 	st, err := InspectSNIGuard(root)

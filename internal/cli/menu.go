@@ -52,7 +52,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.removeUser", cmd: "xray user remove", mode: "remove-user"},
 	},
 	"3": {
-		{ID: "guard-status", key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
+		{ID: "guard-status", key: "menu.action.guardStatus", cmd: "xray guard show", mode: "guard-status"},
 		{key: "menu.action.guardPolicy", cmd: "xray guard set", mode: "guard-policy"},
 		{ID: "net-firewall-status", key: "menu.action.firewall", cmd: "net firewall status", mode: "firewall-status"},
 		{ID: "firewall-apply", key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
@@ -2157,7 +2157,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		return menuInstalledManagerState(data)
 	case "logs-follow":
 		return menuInstalledManagerState(data)
-	case "local-xray-config":
+	case "local-xray-config", "guard-status":
 		if action.cmd == "show" || action.cmd == "config inspect" {
 			if data.Installation.State != menuDataKnown {
 				return data.Installation.State

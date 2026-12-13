@@ -296,6 +296,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "d3553bbcaea6920c005749b7520f852315c0906571523b986c668f0fbe48c050"
     },
+    "menu.action.guardStatus": {
+      "source": "View Guard status",
+      "context": "Go menu Guard read-only status route; the advanced CLI keeps menu.action.guard wording",
+      "translations": {
+        "en": "View Guard status",
+        "zh": "查看 Guard 状态",
+        "fr": "Afficher l’état Guard",
+        "fa": "مشاهده وضعیت Guard",
+        "ru": "Показать состояние Guard",
+        "ko": "Guard 상태 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b5876427f9c3f7a2f2ddf112fabe7c80b9edf84f0b458b8a3fdf5071bd30007e"
+    },
     "menu.action.help": {
       "source": "View CLI command help",
       "context": "Go CLI message and menu: menu.action.help",
@@ -17739,6 +17753,202 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "a752d5511ed488ea27c7d65e649698d64acf828bf5d8d2988613a760e8edaab7"
+    },
+    "menu.network.guard.status.details": {
+      "source": "View applicability, metadata and evidence summary",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "View applicability, metadata and evidence summary",
+        "zh": "查看适用范围、元数据与证据摘要",
+        "fr": "Voir l’applicabilité, les métadonnées et le résumé des preuves",
+        "fa": "مشاهده کاربردپذیری، فراداده و خلاصه شواهد",
+        "ru": "Показать применимость, метаданные и сводку доказательств",
+        "ko": "적용 범위, 메타데이터 및 증거 요약 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3b79936e588ea7c342039b22b30e746c87497be2420fb53bc6b58f2092a1fd1"
+    },
+    "menu.network.guard.status.unavailable": {
+      "source": "Guard status is unavailable; no policy or settings were changed.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Guard status is unavailable; no policy or settings were changed.",
+        "zh": "无法读取 Guard 状态；未修改策略或设置。",
+        "fr": "État Guard indisponible ; aucune politique ni aucun paramètre modifié.",
+        "fa": "وضعیت Guard در دسترس نیست؛ سیاست یا تنظیماتی تغییر نکرد.",
+        "ru": "Состояние Guard недоступно; политика и настройки не изменялись.",
+        "ko": "Guard 상태를 사용할 수 없으며 정책이나 설정이 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3be9a89c8a56841e66a720013ba753b345c3c198dffc4eac18864338550f1ef7"
+    },
+    "menu.network.guard.status.notApplicable": {
+      "source": "No managed Reality+Nginx unknown-SNI front was detected. Guard is not applicable to this node.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "No managed Reality+Nginx unknown-SNI front was detected. Guard is not applicable to this node.",
+        "zh": "未检测到受管 Reality+Nginx 未知 SNI 入口；Guard 不适用于此节点。",
+        "fr": "Aucun frontal Reality+Nginx managé à SNI inconnu détecté. Guard n’est pas applicable à ce nœud.",
+        "fa": "ورودی مدیریت‌شده Reality+Nginx برای SNI ناشناخته شناسایی نشد؛ Guard برای این گره کاربرد ندارد.",
+        "ru": "Управляемый фронт Reality+Nginx с неизвестным SNI не обнаружен; Guard неприменим к этому узлу.",
+        "ko": "관리되는 Reality+Nginx unknown-SNI 프런트가 감지되지 않아 이 노드에는 Guard가 적용되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "14c185785d38469ec2d0f7bfa063139d462b7652d3772fc938b82b7f70c0d986"
+    },
+    "menu.network.guard.status.active": {
+      "source": "The configured Guard policy has verified live managed-Nginx runtime state.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "The configured Guard policy has verified live managed-Nginx runtime state.",
+        "zh": "已配置的 Guard 策略具有经过验证的 Nginx 运行时状态。",
+        "fr": "La politique Guard configurée a un état d’exécution Nginx managé vérifié.",
+        "fa": "سیاست پیکربندی‌شده Guard وضعیت اجرایی تأییدشده Nginx مدیریت‌شده دارد.",
+        "ru": "Для настроенной политики Guard подтверждено рабочее состояние управляемого Nginx.",
+        "ko": "구성된 Guard 정책의 관리 Nginx 런타임 상태가 확인되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "de5059ece6e6d21f129013a12808c6aaf760dbd90ab88641f172b31a28ccf3dc"
+    },
+    "menu.network.guard.status.configured": {
+      "source": "Guard policy artifacts are configured, but live runtime state is not verified.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Guard policy artifacts are configured, but live runtime state is not verified.",
+        "zh": "Guard 策略文件已配置，但运行时状态尚未验证。",
+        "fr": "Les artefacts de politique Guard sont configurés, mais l’état d’exécution n’est pas vérifié.",
+        "fa": "آثار سیاست Guard پیکربندی شده‌اند، اما وضعیت اجرایی تأیید نشده است.",
+        "ru": "Артефакты политики Guard настроены, но рабочее состояние не подтверждено.",
+        "ko": "Guard 정책 아티팩트는 구성되었으나 실행 상태는 확인되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fbf63082c4ac745ac299458f0ed14bf1da3e82f3a6cd8f00aadfefb1e5be3d71"
+    },
+    "menu.network.guard.status.runtimeUnverified": {
+      "source": "Nginx is alive, but this policy’s loaded runtime state could not be verified.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Nginx is alive, but this policy’s loaded runtime state could not be verified.",
+        "zh": "Nginx 正在运行，但无法验证此策略是否已加载。",
+        "fr": "Nginx est actif, mais l’état chargé de cette politique n’a pas pu être vérifié.",
+        "fa": "Nginx فعال است، اما وضعیت بارگذاری این سیاست تأیید نشد.",
+        "ru": "Nginx работает, но загрузка этой политики не подтверждена.",
+        "ko": "Nginx가 실행 중이지만 이 정책의 로드 상태를 확인할 수 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a7f417b89114b923e18cdc29eff32fa5095b9bf0e5cd9bc0380b86ec05b015e"
+    },
+    "menu.network.guard.status.drift": {
+      "source": "Deployed Guard artifacts and manager metadata disagree. Review details; no automatic repair was made.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Deployed Guard artifacts and manager metadata disagree. Review details; no automatic repair was made.",
+        "zh": "部署的 Guard 文件与管理器元数据不一致。请查看详情；未自动修复。",
+        "fr": "Les artefacts Guard déployés divergent des métadonnées du gestionnaire. Consultez les détails ; aucune réparation automatique.",
+        "fa": "آثار Guard مستقرشده با فراداده مدیر ناسازگارند. جزئیات را ببینید؛ تعمیر خودکار انجام نشد.",
+        "ru": "Развёрнутые артефакты Guard расходятся с метаданными менеджера. См. подробности; автопочинка не выполнялась.",
+        "ko": "배포된 Guard 아티팩트와 관리자 메타데이터가 일치하지 않습니다. 세부 정보를 확인하세요. 자동 복구되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c2cf3c3770bcf75b2fbf220f191fb7e1f620021c66d42f94b8d234dbc6897fe"
+    },
+    "menu.network.guard.status.inconsistent": {
+      "source": "Guard deployment is incomplete or inconsistent. Protection must not be assumed from fragment files alone.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Guard deployment is incomplete or inconsistent. Protection must not be assumed from fragment files alone.",
+        "zh": "Guard 部署不完整或不一致；不能仅凭片段文件认定已有防护。",
+        "fr": "Le déploiement Guard est incomplet ou incohérent. Ne présumez pas la protection à partir des fragments seuls.",
+        "fa": "استقرار Guard ناقص یا ناسازگار است. نباید تنها با دیدن فایل‌های قطعه، حفاظت را فرض کرد.",
+        "ru": "Развёртывание Guard неполное или противоречивое. Нельзя считать защиту активной только по наличию фрагментов.",
+        "ko": "Guard 배포가 불완전하거나 일관되지 않습니다. 프래그먼트 파일만으로 보호된다고 가정하면 안 됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d78f95cdfdcee877627cb652f5a490ef3248f07b1d08df351d7f30c56febf5b9"
+    },
+    "menu.network.guard.status.facts": {
+      "source": "Enabled: %s · Policy: %s · warnings: %d",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Enabled: %s · Policy: %s · warnings: %d",
+        "zh": "已启用：%s · 策略：%s · 警告：%d",
+        "fr": "Activé : %s · Politique : %s · avertissements : %d",
+        "fa": "فعال: %s · سیاست: %s · هشدارها: %d",
+        "ru": "Включено: %s · Политика: %s · предупреждения: %d",
+        "ko": "활성화: %s · 정책: %s · 경고: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c70061d0eca71bca526e40ce714f3a3e68545e92dc2caf9d807a244ef77210df"
+    },
+    "menu.network.guard.status.applicability": {
+      "source": "Applicable: %s · managed front: %s · metadata synchronized: %s",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Applicable: %s · managed front: %s · metadata synchronized: %s",
+        "zh": "适用：%s · 受管入口：%s · 元数据一致：%s",
+        "fr": "Applicable : %s · frontal managé : %s · métadonnées synchronisées : %s",
+        "fa": "کاربردپذیر: %s · ورودی مدیریت‌شده: %s · فراداده همگام: %s",
+        "ru": "Применимо: %s · управляемый фронт: %s · метаданные синхронизированы: %s",
+        "ko": "적용 가능: %s · 관리 프런트: %s · 메타데이터 동기화: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "812a65fc6c1ff9568a41e4e7b935dbb699b61ef740273afcefe4e9f20a0092a6"
+    },
+    "menu.network.guard.status.denyPort": {
+      "source": "Deny upstream port: %d",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Deny upstream port: %d",
+        "zh": "拒绝上游端口：%d",
+        "fr": "Port upstream de refus : %d",
+        "fa": "درگاه upstream رد: %d",
+        "ru": "Порт upstream отказа: %d",
+        "ko": "거부 업스트림 포트: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9eda97a4ec4834833ed807060055d427b0d7ed230a23a36f6625f7abe5bf56dd"
+    },
+    "menu.network.guard.status.decoyDomain": {
+      "source": "Decoy domain: %s",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Decoy domain: %s",
+        "zh": "诱饵域名：%s",
+        "fr": "Domaine leurre : %s",
+        "fa": "دامنه طعمه: %s",
+        "ru": "Домен-приманка: %s",
+        "ko": "미끼 도메인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f4a23ef5edbaad70a8ff6eab4ea6bb42cf0e2fb730f4f059ede116b99a903d17"
+    },
+    "menu.network.guard.status.evidenceCount": {
+      "source": "Read-only evidence items: %d. Paths and raw diagnostics remain in the advanced CLI.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Read-only evidence items: %d. Paths and raw diagnostics remain in the advanced CLI.",
+        "zh": "只读证据项：%d。路径和原始诊断保留在高级 CLI。",
+        "fr": "Éléments de preuve en lecture seule : %d. Chemins et diagnostics bruts restent dans la CLI avancée.",
+        "fa": "موارد شواهد فقط‌خواندنی: %d. مسیرها و تشخیص‌های خام در CLI پیشرفته می‌مانند.",
+        "ru": "Элементов доказательств только для чтения: %d. Пути и необработанная диагностика остаются в расширенном CLI.",
+        "ko": "읽기 전용 증거 항목: %d. 경로와 원시 진단은 고급 CLI에만 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "97f6c072902fdfbb4ae4f7f547ace0be1a32c068061b11aa672323b108dda986"
+    },
+    "menu.network.guard.status.warningNote": {
+      "source": "Warnings: %d. Use diagnostics or the advanced CLI for bounded review; raw paths are not repeated here.",
+      "context": "Go menu SNI Guard read-only status: actual policy, runtime verification, metadata agreement and bounded warning counts; evidence paths and raw warnings stay hidden",
+      "translations": {
+        "en": "Warnings: %d. Use diagnostics or the advanced CLI for bounded review; raw paths are not repeated here.",
+        "zh": "警告：%d。请使用诊断或高级 CLI 审查；本页不重复原始路径。",
+        "fr": "Avertissements : %d. Utilisez les diagnostics ou la CLI avancée ; les chemins bruts ne sont pas répétés ici.",
+        "fa": "هشدارها: %d. برای بررسی از تشخیص یا CLI پیشرفته استفاده کنید؛ مسیرهای خام اینجا تکرار نمی‌شوند.",
+        "ru": "Предупреждения: %d. Используйте диагностику или расширенный CLI; исходные пути здесь не повторяются.",
+        "ko": "경고: %d. 진단 또는 고급 CLI로 검토하세요. 원시 경로는 이 페이지에 반복하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5f1314ce93470631dd2f9c4950e36f991fff1f7624c16d62591c2ea1d268917a"
     }
   },
   "translationAcceptance": {

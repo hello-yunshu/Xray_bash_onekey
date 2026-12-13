@@ -369,11 +369,25 @@ func InspectSNIGuard(root string) (SNIGuardStatus, error) {
 	}
 	nginxDir, err := paths.Join(nginxDirRel, false)
 	if err != nil {
+		if pathErr, ok := err.(*os.PathError); ok && os.IsNotExist(pathErr) {
+			return st, nil
+		}
+		st.Status = "inconsistent"
+		st.Warnings = append(st.Warnings, "managed front path could not be resolved; applicability is unknown")
 		return st, nil
 	}
 	xrayConf := filepath.Join(nginxDir, nginx.MainConf)
 	body, err := os.ReadFile(xrayConf)
 	if err != nil {
+		if os.IsNotExist(err) {
+			// Absence of the managed stream map is a real not-applicable
+			// signal; an unreadable existing file is not proof of absence.
+			if _, statErr := os.Stat(xrayConf); statErr != nil && os.IsNotExist(statErr) {
+				return st, nil
+			}
+		}
+		st.Status = "inconsistent"
+		st.Warnings = append(st.Warnings, "managed front configuration could not be read; applicability is unknown")
 		return st, nil
 	}
 	text := string(body)
@@ -382,6 +396,8 @@ func InspectSNIGuard(root string) (SNIGuardStatus, error) {
 	}
 	loc := guardDenyServer.FindStringSubmatchIndex(text)
 	if loc == nil {
+		st.Status = "inconsistent"
+		st.Warnings = append(st.Warnings, "managed front map has no recognizable Guard deny upstream; applicability is unknown")
 		return st, nil
 	}
 	st.Applicable = true
@@ -419,13 +435,23 @@ func InspectSNIGuard(root string) (SNIGuardStatus, error) {
 	isolateFrag := filepath.Join(nginxDir, guardIsolateFrag)
 	hasDecoy := fileExists(decoyFrag)
 	hasIsolate := fileExists(isolateFrag)
+	decoyDomainVerified := false
 	if hasDecoy {
 		st.Evidence = append(st.Evidence, decoyFrag)
-		if raw, err := os.ReadFile(decoyFrag); err == nil {
-			if m := guardDecoyServerName.FindStringSubmatch(string(raw)); m != nil {
-				st.DecoyDomain = strings.TrimSpace(m[1])
-			}
+		raw, readErr := os.ReadFile(decoyFrag)
+		if readErr != nil {
+			return inconsistent("decoy fragment exists but its server_name could not be read")
 		}
+		matches := guardDecoyServerName.FindAllStringSubmatch(string(raw), -1)
+		if len(matches) != 1 {
+			return inconsistent("decoy fragment must contain exactly one recognizable server_name")
+		}
+		domain := strings.TrimSpace(matches[0][1])
+		if validateDecoyDomain(domain) != nil {
+			return inconsistent("decoy fragment server_name is not a single valid DNS domain")
+		}
+		st.DecoyDomain = domain
+		decoyDomainVerified = true
 	}
 	if hasIsolate {
 		st.Evidence = append(st.Evidence, isolateFrag)
@@ -505,13 +531,23 @@ func InspectSNIGuard(root string) (SNIGuardStatus, error) {
 		st.Warnings = append(st.Warnings, fmt.Sprintf("metadata policy %q does not match deployed policy %q", meta.SNIGuard.Policy, st.Policy))
 		return st, nil
 	}
-	if st.DecoyDomain == "" {
-		st.DecoyDomain = meta.SNIGuard.DecoyDomain
-	} else if meta.SNIGuard.DecoyDomain != "" && st.DecoyDomain != meta.SNIGuard.DecoyDomain {
+	if !decoyDomainVerified && st.Policy == SNIPolicyDecoy {
 		st.MetadataSynced = false
-		st.Status = "drift"
-		st.Warnings = append(st.Warnings, fmt.Sprintf("metadata decoy domain %q does not match the deployed domain %q", meta.SNIGuard.DecoyDomain, st.DecoyDomain))
+		st.Status = "inconsistent"
+		st.Warnings = append(st.Warnings, "deployed decoy domain is unverified; metadata was not substituted")
 		return st, nil
+	}
+	if st.Policy != SNIPolicyDecoy {
+		// A domain left in metadata from an earlier decoy policy is not the
+		// active policy's domain and must not be displayed as one.
+		st.DecoyDomain = ""
+	} else {
+		if meta.SNIGuard.DecoyDomain == "" || st.DecoyDomain != meta.SNIGuard.DecoyDomain {
+			st.MetadataSynced = false
+			st.Status = "drift"
+			st.Warnings = append(st.Warnings, "metadata decoy domain is missing or does not match the verified deployed domain")
+			return st, nil
+		}
 	}
 	// Only now is every artifact/metadata comparison known to agree.
 	st.MetadataSynced = true
