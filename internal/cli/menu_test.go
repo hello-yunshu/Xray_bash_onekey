@@ -2233,23 +2233,13 @@ func TestInstalledHomeSixLanguageFactsFitTerminalWidth(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		for _, columns := range []int{40, 80} {
 			t.Run(fmt.Sprintf("%s-%d", lang, columns), func(t *testing.T) {
-				page := menuPage{
-					Title:          menuHomeTitle(lang, columns, "menu.title", false),
-					OverflowNotice: i18n.T(lang, "menu.overflow"),
-					Footer:         menuShortcutRows(lang, menuTerminalCaps{Columns: columns}, "0", "menu.exit"),
+				caps := menuTerminalCaps{Columns: columns, Rows: 24}
+				page := menuHomeInstalledPage(config{lang: lang}, caps, data)
+				rows := pageRowsForCaps(page, caps, false)
+				if len(rows) > caps.Rows {
+					t.Fatalf("home needs %d rows > %d; overflow=%q", len(rows), caps.Rows, page.OverflowNotice)
 				}
-				serviceRows := []menuRow{
-					menuServiceRow(lang, "menu.xray", data.XrayService),
-					menuServiceRow(lang, "menu.nginx", data.NginxService),
-				}
-				if columns <= 60 {
-					serviceRows[0].Text = menuCompactServiceRow(lang, "menu.xray", data.XrayService)
-					serviceRows[1].Text = i18n.T(lang, "menu.home.compact.serviceNA", i18n.T(lang, "menu.nginx"))
-				}
-				page.Summary = append(page.Summary, menuSummaryPair(serviceRows[0], serviceRows[1], columns)...)
-				page.Summary = append(page.Summary, menuHomeConnectionFacts(lang, columns, data)...)
-				page.Sections = []menuSection{{SeparatorBefore: true, Rows: menuCategoryRows(lang, nil)}}
-				for _, row := range pageRowsForCaps(page, menuTerminalCaps{Columns: columns, Rows: 24}, true) {
+				for _, row := range rows {
 					if got := displayColumns(row.Text); got > columns {
 						t.Fatalf("home line width %d > %d: %q", got, columns, row.Text)
 					}

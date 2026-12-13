@@ -1417,6 +1417,10 @@ func renderHomeData(opts Options, cfg config, data menuDailyData) {
 // renderHomeInstalled keeps the established healthy-home summary and adds one
 // concrete recovery hint when a managed service is known to be stopped.
 func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data menuDailyData) {
+	renderTerminalMenuPage(opts.Out, caps, menuHomeInstalledPage(cfg, caps, data))
+}
+
+func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData) menuPage {
 	page := menuPage{
 		Title:          menuHomeTitle(cfg.lang, caps.Columns, "menu.title", false),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
@@ -1499,7 +1503,7 @@ func renderHomeInstalled(opts Options, cfg config, caps menuTerminalCaps, data m
 	}
 	page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: menuCategoryRows(cfg.lang, nil)})
 	page.Prompt = ""
-	renderTerminalMenuPage(opts.Out, caps, page)
+	return page
 }
 
 // renderHomeNotInstalled mirrors the design's first-run page: no managed
