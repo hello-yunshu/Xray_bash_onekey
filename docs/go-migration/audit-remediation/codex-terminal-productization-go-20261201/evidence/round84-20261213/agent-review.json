@@ -11,8 +11,8 @@
     {
       "type": "general_purpose_task",
       "assignment": "Independent static review of repair confirmation, exit-code/report semantics, navigation, container flags, i18n and sensitive details",
-      "status": "NO_REVIEW_RESULT_YET_AT_EVIDENCE_CUTOFF",
-      "disposition": "No independent approval is claimed. Main Agent's own tests and review are not a substitute for the requested independent audit. If findings arrive later they must be handled in a follow-up commit and evidence update."
+      "status": "STOPPED_WITHOUT_RESULT",
+      "disposition": "The agent was stopped by the runtime before returning. No independent approval or findings are claimed. Main Agent's own tests and review are not a substitute for the requested independent audit; a later review must be a fresh, explicitly recorded task."
     }
   ],
   "overallGoal": "NO_GO_OPEN"

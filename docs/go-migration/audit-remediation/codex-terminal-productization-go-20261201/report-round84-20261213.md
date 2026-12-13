@@ -2,7 +2,7 @@
 
 日期：2026-12-13。
 
-基线：Round83 账本提交 `06435f9b6`。最终候选 `idleleo-r84b` SHA-256：`b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756`。catalog **1,187** 条。最终产品提交：`31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c`；该 SHA 的 CLI catalog、Privacy Guard、preview、real-root、Test Install、production parity qualification、parity stage **7/7 PR 检查 success**，同 SHA push Privacy Guard 亦成功。
+基线：Round83 账本提交 `06435f9b6`。最终候选 `idleleo-r84b` SHA-256：`b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756`。catalog **1,187** 条。最终产品提交：`31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c`；该 SHA 的 CLI catalog、Privacy Guard、preview、real-root、Test Install、production parity qualification、parity stage **7/7 PR 检查 success**，同 SHA push Privacy Guard 亦成功。证据提交 `d09a134ba` 的 7/7 PR 检查与 push Privacy Guard 同样全部成功。
 
 **结论：`6 → 4 → 2` 的“预览目录与权限修复”已不再输出原始 `action:/remaining:/summary` 行，改为结构化 dry-run 摘要、本地化动作分类、显式确认执行和真实结果。取消不会写入；确认后的模式修复由既有 `repair.Run` 完成。全仓 Go 门禁、1,187 catalog、134 源消息扫描和三组真实 PTY 通过。该关闭仅限 repair 预览/执行这一路由，整体 Goal 仍 NO_GO / OPEN。**
 
@@ -54,7 +54,7 @@
 ## 4. 子 Agent 记录
 
 - 只读底层输入审计：因首次结果未能区分旧函数和当前可达路径，主 Agent 重新直接追踪，未采用其“修改备份/证书”建议。
-- 独立 repair 安全审查：截至本轮证据汇总时尚未返回结论，状态如实记为 `NO_REVIEW_RESULT_YET_AT_EVIDENCE_CUTOFF`，不宣称独立审查通过，也不把主 Agent 自测替代独立审计。若后续返回可复现问题，将追加修复并更新证据。
+- 独立 repair 安全审查：子 Agent 最终被运行环境停止，未返回审查结论，状态如实记为 `STOPPED_WITHOUT_RESULT`；不宣称独立审查通过，也不把主 Agent 自测替代独立审计。后续需以新的明确任务重新审查。
 - 主 Agent 负责范围核对、实现、测试、构建、真实 PTY、证据和最终验收。
 
 ## 5. 未关闭 / 不得扩大解释
