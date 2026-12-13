@@ -1218,6 +1218,87 @@ func TestPublicPortOwnershipFailureDoesNotSuggestChangingThePort(t *testing.T) {
 	}
 }
 
+func TestPublicPortFailureGuidanceMatchesFailureStage(t *testing.T) {
+	for _, tc := range []struct {
+		point string
+		want  string
+	}{
+		{"reality-handshake", "menu.port.result.partialNext"},
+		{"nginx-test", "menu.port.result.next.serviceValidation"},
+		{"nginx-reload", "menu.port.result.next.serviceValidation"},
+		{"xray-test", "menu.port.result.next.serviceValidation"},
+		{"xray-restart", "menu.port.result.next.serviceValidation"},
+		{"preflight", "menu.port.result.next.transactionFailure"},
+		{"backup", "menu.port.result.next.transactionFailure"},
+		{"", "menu.port.result.failedNext"},
+	} {
+		result := menuPortResult{state: "FAILED", failurePoint: tc.point}
+		if got := menuPublicPortFailureGuidance(result); got != tc.want {
+			t.Errorf("point %q guidance=%q want %q", tc.point, got, tc.want)
+		}
+	}
+	for _, state := range []string{"RECOVERY_REQUIRED", "ROLLED_BACK"} {
+		result := menuPortResult{state: state, failurePoint: "reality-handshake"}
+		if got := menuPublicPortFailureGuidance(result); got != "menu.port.result.partialNext" {
+			t.Errorf("%s must prioritize rollback/recovery verification, got %q", state, got)
+		}
+	}
+	verifiedRollback := menuPortResult{state: "ROLLED_BACK", failurePoint: "reality-handshake", rollbackOK: true}
+	if got := menuPublicPortFailureGuidance(verifiedRollback); got != "menu.port.result.next.realityHandshake" {
+		t.Fatalf("verified rollback handshake guidance=%q", got)
+	}
+	verifiedTransactionRollback := menuPortResult{state: "ROLLED_BACK", failurePoint: "backup", rollbackOK: true}
+	if got := menuPublicPortFailureGuidance(verifiedTransactionRollback); got != "menu.port.result.partialNext" {
+		t.Fatalf("verified transaction rollback must not claim rollback state unknown: %q", got)
+	}
+	for _, tc := range []struct {
+		result menuPortResult
+		want   string
+	}{
+		{menuPortResult{state: "FAILED", failurePoint: "xray-test", reservedPort: 9443}, "menu.port.result.failedNext"},
+		{menuPortResult{state: "FAILED", failurePoint: "xray-test", busyPort: 9443}, "menu.port.result.next.busyPort"},
+	} {
+		if got := menuPublicPortFailureGuidance(tc.result); got != tc.want {
+			t.Errorf("reserved/busy priority got %q want %q", got, tc.want)
+		}
+	}
+	if got := menuPublicPortFailureGuidance(menuPortResult{state: "FAILED", failurePoint: "future-stage"}); got != "menu.port.result.failedNext" {
+		t.Fatalf("unknown stage guidance=%q", got)
+	}
+}
+
+func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		cfg := config{lang: lang}
+		raw := []byte(`{"failurePoint":"reality-handshake","realityProbe":"failed: dial tcp 203.0.113.10:9443 timeout","realityRollbackProbe":"ok: old link still completes a vless+reality handshake+request","backupDir":"/private/host/backup"}`)
+		result := menuNewPortResult(cfg, "8443", "9443", "ROLLED_BACK", raw, nil)
+		page, options, action := menuPublicPortResultPage(context.Background(), cfg, result)
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 40}, menuResultPage(cfg, page, options))
+		got := menuComparableText(out.String())
+		for _, key := range []string{"menu.port.result.stage.realityHandshake", "menu.port.result.next.realityHandshake"} {
+			if !strings.Contains(got, menuComparableText(i18n.T(lang, key))) {
+				t.Errorf("%s missing %s: %q", lang, key, out.String())
+			}
+		}
+		if strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.failedNext"))) {
+			t.Errorf("%s still gives blanket choose-another-port advice: %q", lang, out.String())
+		}
+		if action != "retry" {
+			t.Errorf("%s action=%q, want existing retry/edit flow", lang, action)
+		}
+		for _, leaked := range []string{"203.0.113.10", "/private/host/backup", "dial tcp"} {
+			// Main page must not print raw probe/backup details; Details owns them.
+			if strings.Contains(stripTestANSI(out.String()), leaked) {
+				t.Errorf("%s main failure page leaked %q", lang, leaked)
+			}
+		}
+		// result.detail intentionally retains the existing technical backup/probe
+		// evidence for the on-demand Details page; this test makes no claim that
+		// those advanced fields are redacted.
+	}
+}
+
 func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
 	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		page := menuPublicPortPreviewPage(config{lang: language}, "8443", "9443", "xhttp", false)

@@ -34,6 +34,7 @@ type menuPortResult struct {
 	linksFail    bool
 	probe        string
 	rollback     string
+	failurePoint string
 	detail       []menuRow
 	retryable    bool
 	committed    bool
@@ -219,7 +220,13 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	code, raw, errRaw = menuDispatchJSONErr(ctx, opts, editCfg, "xray", applyArgs)
 	state := menuPortTransactionOutcome(code, raw, editFailure)
 	if reserved != nil {
-		state = menuFailureState(raw)
+		attempted, _ := deploy.EditRollbackStatus(editFailure)
+		if code != 0 && !attempted {
+			// A rejected reserved port never entered rollback. Do not let the
+			// generic nil/unknown apply outcome imply recovery is pending; a
+			// real rollback/recovery state above must always be preserved.
+			state = menuFailureState(raw)
+		}
 	}
 	result := menuNewPortResult(cfg, data.PublicPort.Value, strconv.Itoa(port), state, raw, errRaw)
 	if reserved != nil {
@@ -426,6 +433,7 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 	if json.Unmarshal(raw, &report) == nil {
 		result.probe = strings.TrimSpace(report.RealityProbe)
 		result.rollback = strings.TrimSpace(report.RealityRollbackProbe)
+		result.failurePoint = strings.TrimSpace(report.FailurePoint)
 		if report.Transport != "" {
 			result.transport = report.Transport
 		}
@@ -598,14 +606,52 @@ func menuPublicPortResultHelp(ctx context.Context, scanner *bufio.Scanner, opts 
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
+func menuPublicPortFailureStageKey(point string) string {
+	switch point {
+	case "reality-handshake":
+		return "menu.port.result.stage.realityHandshake"
+	case "nginx-test", "nginx-reload":
+		return "menu.port.result.stage.nginx"
+	case "xray-test", "xray-restart":
+		return "menu.port.result.stage.xray"
+	case "preflight", "config-write", "nginx-write", "backup":
+		return "menu.port.result.stage.transaction"
+	default:
+		return ""
+	}
+}
+
 func menuPublicPortFailureGuidance(result menuPortResult) string {
 	if menuPortOwnershipHandoffRequired(result) {
 		return "menu.port.result.ownershipNext"
 	}
-	if !menuPublicPortRecoveryUnverified(result) {
+	if result.reservedPort != 0 {
 		return "menu.port.result.failedNext"
 	}
-	return "menu.port.result.partialNext"
+	if result.busyPort != 0 {
+		return "menu.port.result.next.busyPort"
+	}
+	if menuPublicPortRecoveryUnverified(result) {
+		return "menu.port.result.partialNext"
+	}
+	switch result.failurePoint {
+	case "reality-handshake":
+		if strings.Contains(strings.ToUpper(result.state), "ROLLED_BACK") && result.rollbackOK {
+			return "menu.port.result.next.realityHandshake"
+		}
+		return "menu.port.result.partialNext"
+	case "nginx-test", "nginx-reload", "xray-test", "xray-restart":
+		return "menu.port.result.next.serviceValidation"
+	case "preflight", "config-write", "nginx-write", "backup":
+		if strings.Contains(strings.ToUpper(result.state), "ROLLED_BACK") && result.rollbackOK {
+			return "menu.port.result.partialNext"
+		}
+		return "menu.port.result.next.transactionFailure"
+	}
+	if strings.Contains(strings.ToUpper(result.state), "ROLLED_BACK") {
+		return "menu.port.result.partialNext"
+	}
+	return "menu.port.result.failedNext"
 }
 
 // A legacy ownership guard cannot be cleared by choosing another port. Keep
@@ -691,7 +737,11 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 			detail = i18n.T(cfg.lang, "menu.install.portBusy", result.busyPort)
 		}
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
-		if detail != "" && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
+		stageKey := menuPublicPortFailureStageKey(result.failurePoint)
+		if stageKey != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, stageKey), Tone: menuToneWarning, Card: true, Wrap: true})
+		}
+		if detail != "" && !(stageKey != "" && detail == result.failurePoint) && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
 		} else if strings.Contains(upper, "ROLLED_BACK") && result.probe != "" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneError, Card: true, Wrap: true})
