@@ -271,11 +271,21 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
 				continue
 			}
-			if _, ok := menuActions[choice]; ok {
-				if choice == "2" && menuRoleIsRelay(data) {
+			if choice == "2" {
+				if menuRoleIsRelay(data) {
 					fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.notApplicable"))
 					continue
 				}
+				// Users is an object workspace, not a launcher for three
+				// separate commands. Select an inbound only when necessary;
+				// the workspace owns A/S/C/U/R and explicit object selection.
+				// It shares the legacy category page's core transactions.
+				if inboundIndex, ok := menuSelectInbound(ctx, scanner, opts, displayCfg, data); ok {
+					menuUsersPage(ctx, scanner, opts, displayCfg, data, inboundIndex)
+				}
+				continue
+			}
+			if _, ok := menuActions[choice]; ok {
 				page = choice
 				continue
 			}

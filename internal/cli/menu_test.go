@@ -1599,7 +1599,7 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 	}
 }
 
-func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
+func TestMenuUsersDirectSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 	t.Setenv("LINES", "40")
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [
@@ -1612,7 +1612,7 @@ func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
@@ -1632,9 +1632,9 @@ func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 	if usersStart < 0 {
 		t.Fatalf("user list page missing: %q", out.String())
 	}
-	usersEnd := strings.Index(out.String()[usersStart+len(usersHeading):], "\n  Menu › Users")
+	usersEnd := strings.Index(out.String()[usersStart+len(usersHeading):], "\n  Idleleo · Xray Manager")
 	if usersEnd < 0 {
-		t.Fatalf("user list did not return to its parent menu: %q", out.String())
+		t.Fatalf("user list did not return directly to home: %q", out.String())
 	}
 	usersPage := out.String()[usersStart : usersStart+len(usersHeading)+usersEnd]
 	if got := strings.Count(usersPage, "0  Back"); got != 1 {
@@ -1642,6 +1642,25 @@ func TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 	}
 	if !strings.Contains(usersPage, "Choose an action") {
 		t.Fatalf("user list input prompt missing: %q", usersPage)
+	}
+}
+
+func TestMenuUsersDirectSingleInboundSkipsLegacyCategory(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":8443,"protocol":"vless","settings":{"clients":[
+		{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}
+	]},"streamSettings":{"network":"raw","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader("2\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("direct users exit=%d stderr=%q", code, errOut.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.inbound.select")) {
+		t.Fatalf("single inbound should not add a selection step: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "▸ alice") || !strings.Contains(out.String(), "A  "+i18n.T("en", "menu.users.compact.add")) {
+		t.Fatalf("2 did not open the object workspace directly: %q", out.String())
 	}
 }
 
@@ -1708,7 +1727,7 @@ func TestMenuShareHostBlankInputRetries(t *testing.T) {
 }
 
 func TestMenuUUIDChangeCancelAndEOFNeverDispatch(t *testing.T) {
-	for _, input := range []string{"2\n1\n1\nu\n0\n0\n", "2\n1\n1\nu\n"} {
+	for _, input := range []string{"2\n1\nu\n0\n0\n", "2\n1\nu\n"} {
 		t.Run(fmt.Sprintf("input_%d_bytes", len(input)), func(t *testing.T) {
 			root := menuDailyNodeFixture(t, `{"inbounds":[{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[{"id":"11111111-1111-4111-8111-111111111111","email":"alice"}]},"streamSettings":{"network":"tcp","security":"reality"}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 			before := snapshot(t, root)
@@ -1734,7 +1753,7 @@ func TestMenuAddUserBlankNameRetriesWithoutLeavingTask(t *testing.T) {
 	before := snapshot(t, root)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n2\n\nnew-user\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\na\n\nnew-user\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || !strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
 		t.Fatalf("invalid name did not retry cleanly; exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
@@ -1764,7 +1783,7 @@ func TestMenuAddUserUsesDefaultUUIDAndCancelStopsBeforeWrite(t *testing.T) {
 	var out, errOut bytes.Buffer
 	before := snapshot(t, root)
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n2\nalice@example.test\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\na\nalice@example.test\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
@@ -1796,7 +1815,7 @@ func TestMenuUserAddRendersTransactionWithoutCredentials(t *testing.T) {
 	}
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In:  strings.NewReader("2\n2\nnew-user\n1\n0\n0\n"),
+		In:  strings.NewReader("2\na\nnew-user\n1\n0\n0\n"),
 		Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
@@ -2086,7 +2105,7 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
@@ -2113,7 +2132,7 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
@@ -2179,7 +2198,7 @@ func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
 		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu rc=%d stderr=%s", code, errOut.String())
@@ -2208,7 +2227,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	}
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n1\nr\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n1\nr\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
@@ -2228,7 +2247,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	out.Reset()
 	errOut.Reset()
 	code = Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\n2\nr\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n2\nr\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
