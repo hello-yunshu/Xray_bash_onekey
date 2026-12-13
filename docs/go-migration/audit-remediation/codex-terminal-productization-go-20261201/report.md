@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-13，Round94）
+# 最新状态指针（2026-12-13，Round95）
+
+TCP 优化已从原始命令输出改为“计划 → 风险确认 → 结果/恢复”的统一流程：预览只显示 BBR/fq 两项受管值，冲突、第三方文件和不支持能力会阻断 Apply；结果区分成功、无需变更、drift、权限和恢复未验证，长页支持 40 列分页。独立审查发现的“日志后权限错误误导”和“文件已恢复后回滚重试误判 drift”均已修复并复核 CLOSED。
+
+最终候选 `ce03115c…5ee5a8` 通过全仓 test/vet、CLI+TCP race、1,318 catalog；`082f6794c` 的 7/7 PR + push Privacy Guard 成功。真实 `.223` 菜单任务 PTY 完成 `fq_codel/cubic → fq/bbr → fq_codel/cubic`，托管文件与日志清理；OPS-18 临时 Azure VM 也完成真实 CLI/core 应用与回滚。六语只读预览已实拍，但真实写入仅英语且不是首页连续导航；未验证真实故障注入和 Xray 数据面收益。
+
+其他报告、完整六语/尺寸矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译和正式 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round95 报告](report-round95-20261213.md)。
+
+---
+
+# 历史状态指针（2026-12-13，Round94）
 
 常用用户增删/UUID 与服务操作不要求填写 validator/systemd 路径；审计发现唯一保留这类自由输入的 `change-port` 是未注册的遗留死路由，已删除函数和主循环分支，并加防回归检查。全量 test/vet、CLI race 通过；真实添加用户流程到达确认页，未出现底层参数，真实配置 SHA 未变、未新增用户。
 

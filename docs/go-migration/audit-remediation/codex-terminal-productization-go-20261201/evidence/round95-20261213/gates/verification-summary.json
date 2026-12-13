@@ -1,0 +1,106 @@
+{
+  "candidate": "r95e for read-only six-language matrix; r95f for real mutation task",
+  "productCommits": [
+    "50999a44e2072acc3799b24ef6185bb1f1aac567",
+    "082f6794c85b845ee0077c1677fc2fd065070c5b"
+  ],
+  "realReadOnlyMatrix": [
+    {
+      "label": "plan-zh-80x24",
+      "lang": "zh",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "P 优化\r\n\r\n\u001b[2m  0  返回上一级   ·   ?  帮助   ·   L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  菜单 › 网络与安全\u001b[0m\r\n\r\n  \u001b[36mG\u001b[0m  Guard 与阻断\r\n\u001b[2m   安全策略、诱饵与阻断目标\u001b[0m\r\n  \u001b[36mF\u001b[0m  防火墙与 Fail2ban\r\n\u001b[2m   放行端口、防护状态与封禁管理\u001b[0m\r\n  \u001b[36mT\u001b[0m  TCP 与 BBR\r\n\u001b[2m   查看、应用或回滚网络调优\u001b[0m\r\n  \u001b[36mB\u001b[0m  负载均衡与中转\r\n\u001b[2m   上游、中转目标与后端管理\u001b[0m\r\n  \u001b[36mA\u001b[0m  全部任务与旧版数字入口\r\n\r\n\u001b[2m  0  返回上一级   ·   ?  帮助   ·   L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · Xray 管理器 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m Xray：运行中\u001b[0m\r\n\u001b[2m  Nginx：不适用\u001b[0m\r\n\u001b[0m  协议：Reality + raw · 对外入口端口：8443\u001b[0m\r\n\u001b[0m  用户数：1 · 证书：不适用\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  节点与分享\r\n  \u001b[36m2\u001b[0m  用户管理\r\n  \u001b[36m3\u001b[0m  网络与安全\r\n  \u001b[36m4\u001b[0m  证书管理\r\n  \u001b[36m5\u001b[0m  运行与诊断\r\n  \u001b[36m6\u001b[0m  维护与更新\r\n  \u001b[36m7\u001b[0m  系统设置\r\n\r\n\u001b[2m  0  退出   ·   ?  帮助   ·   L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-en-80x24",
+      "lang": "en",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": " tuning\u001b[0m\r\n  \u001b[36mB\u001b[0m  Load balancing and relay\r\n\u001b[2m   Upstreams, relay targets and backends\u001b[0m\r\n  \u001b[36mA\u001b[0m  All tasks and legacy shortcuts\r\n\r\n\u001b[2m  0  Back   ·   ?  Help   ·   L  Change language\u001b[0m\r\n\u001b[1m  Choose an action › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · Xray Manager 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m Xray: active\u001b[0m\r\n\u001b[2m  Nginx: Not applicable\u001b[0m\r\n\u001b[0m  Protocol: Reality + raw · Public entry port: 8443\u001b[0m\r\n\u001b[0m  Users: 1 · Certificate: not applicable\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  Nodes and sharing\r\n  \u001b[36m2\u001b[0m  Users\r\n  \u001b[36m3\u001b[0m  Network and security\r\n  \u001b[36m4\u001b[0m  Certificates\r\n  \u001b[36m5\u001b[0m  Runtime and diagnostics\r\n  \u001b[36m6\u001b[0m  Maintenance and updates\r\n  \u001b[36m7\u001b[0m  Settings\r\n\r\n\u001b[2m  0  Exit   ·   ?  Help   ·   L  Change language\u001b[0m\r\n\u001b[1m  Choose an action › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-fr-80x24",
+      "lang": "fr",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "cibles de relais et serveurs dorsaux\u001b[0m\r\n  \u001b[36mA\u001b[0m  Toutes les tâches et raccourcis numériques\r\n\r\n\u001b[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue\u001b[0m\r\n\u001b[1m  Choisissez une action › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m Xray : actif\u001b[0m\r\n\u001b[2m  Nginx : Sans objet\u001b[0m\r\n\u001b[0m  Protocole : Reality + raw · Port d’entrée public : 8443\u001b[0m\r\n\u001b[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  Nœuds et partage\r\n  \u001b[36m2\u001b[0m  Utilisateurs\r\n  \u001b[36m3\u001b[0m  Réseau et sécurité\r\n  \u001b[36m4\u001b[0m  Certificats\r\n  \u001b[36m5\u001b[0m  Exécution et diagnostic\r\n  \u001b[36m6\u001b[0m  Maintenance et mises à jour\r\n  \u001b[36m7\u001b[0m  Paramètres\r\n\r\n\u001b[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\u001b[0m\r\n\u001b[1m  Choisissez une action › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-fa-80x24",
+      "lang": "fa",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "عمال یا بازگردانی تنظیمات شبکه\u001b[0m\r\n  \u001b[36mB\u001b[0m  توزیع بار و رله\r\n\u001b[2m   بالادستی‌ها، هدف رله و بک‌اندها\u001b[0m\r\n  \u001b[36mA\u001b[0m  همه کارها و میانبرهای عددی قدیمی\r\n\r\n\u001b[2m  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\u001b[0m\r\n\u001b[1m  یک گزینه انتخاب کنید › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · مدیر Xray 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m سرویس Xray: فعال\u001b[0m\r\n\u001b[2m  سرویس Nginx: قابل اعمال نیست\u001b[0m\r\n\u001b[0m  پروتکل: Reality + raw · درگاه ورودی عمومی: 8443\u001b[0m\r\n\u001b[0m  تعداد کاربران: 1 · گواهی: قابل اعمال نیست\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  گره‌ها و اشتراک\r\n  \u001b[36m2\u001b[0m  کاربران\r\n  \u001b[36m3\u001b[0m  شبکه و امنیت\r\n  \u001b[36m4\u001b[0m  گواهی‌ها\r\n  \u001b[36m5\u001b[0m  اجرا و عیب‌یابی\r\n  \u001b[36m6\u001b[0m  نگهداری و به‌روزرسانی\r\n  \u001b[36m7\u001b[0m  تنظیمات\r\n\r\n\u001b[2m  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\u001b[0m\r\n\u001b[1m  یک گزینه انتخاب کنید › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-ru-80x24",
+      "lang": "ru",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "а нагрузки и ретрансляция\r\n\u001b[2m   Upstream, цели ретрансляции и бэкенды\u001b[0m\r\n  \u001b[36mA\u001b[0m  Все задачи и старые числовые команды\r\n\r\n\u001b[2m  0  Назад   ·   ?  Справка   ·   L  Сменить язык\u001b[0m\r\n\u001b[1m  Выберите действие › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · Менеджер Xray 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m Xray: работает\u001b[0m\r\n\u001b[2m  Nginx: Не применяется\u001b[0m\r\n\u001b[0m  Протокол: Reality + raw · Публичный входной порт: 8443\u001b[0m\r\n\u001b[0m  Пользователей: 1 · Сертификат: не применяется\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  Узлы и ссылки\r\n  \u001b[36m2\u001b[0m  Пользователи\r\n  \u001b[36m3\u001b[0m  Сеть и безопасность\r\n  \u001b[36m4\u001b[0m  Сертификаты\r\n  \u001b[36m5\u001b[0m  Работа и диагностика\r\n  \u001b[36m6\u001b[0m  Обслуживание и обновления\r\n  \u001b[36m7\u001b[0m  Настройки\r\n\r\n\u001b[2m  0  Выход   ·   ?  Справка   ·   L  Сменить язык\u001b[0m\r\n\u001b[1m  Выберите действие › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-ko-80x24",
+      "lang": "ko",
+      "columns": 80,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "�뉴 › 네트워크 및 보안\u001b[0m\r\n\r\n  \u001b[36mG\u001b[0m  Guard 및 차단\r\n\u001b[2m   정책, 디코이 및 차단된 대상\u001b[0m\r\n  \u001b[36mF\u001b[0m  방화벽 및 Fail2ban\r\n\u001b[2m   허용 포트, 보호 및 차단 관리\u001b[0m\r\n  \u001b[36mT\u001b[0m  TCP 및 BBR\r\n\u001b[2m   네트워크 튜닝 확인, 적용 또는 되돌리기\u001b[0m\r\n  \u001b[36mB\u001b[0m  로드 밸런싱 및 중계\r\n\u001b[2m   업스트림, 중계 대상 및 백엔드\u001b[0m\r\n  \u001b[36mA\u001b[0m  모든 작업 및 이전 숫자 바로가기\r\n\r\n\u001b[2m  0  뒤로   ·   ?  도움말   ·   L  언어 변경\u001b[0m\r\n\u001b[1m  작업을 선택하세요 › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo · Xray 관리자 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  \u001b[32;1m●\u001b[0m\u001b[0m Xray: 실행 중\u001b[0m\r\n\u001b[2m  Nginx: 해당 없음\u001b[0m\r\n\u001b[0m  프로토콜: Reality + raw · 공개 진입 포트: 8443\u001b[0m\r\n\u001b[0m  사용자 수: 1 · 인증서: 해당 없음\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  노드 및 공유\r\n  \u001b[36m2\u001b[0m  사용자 관리\r\n  \u001b[36m3\u001b[0m  네트워크 및 보안\r\n  \u001b[36m4\u001b[0m  인증서 관리\r\n  \u001b[36m5\u001b[0m  실행 및 진단\r\n  \u001b[36m6\u001b[0m  유지 관리 및 업데이트\r\n  \u001b[36m7\u001b[0m  시스템 설정\r\n\r\n\u001b[2m  0  종료   ·   ?  도움말   ·   L  언어 변경\u001b[0m\r\n\u001b[1m  작업을 선택하세요 › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-zh-40x24",
+      "lang": "zh",
+      "columns": 40,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "单 › 网络与安全 › TCP 与 BBR\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  查看 TCP 调优状态\r\n  \u001b[36m2\u001b[0m  TCP 优化预览\r\n  \u001b[36m3\u001b[0m  应用 TCP 优化\r\n  \u001b[36m4\u001b[0m  回滚 TCP 优化\r\n\r\n\u001b[2m  0  返回上一级   ·   ?  帮助\u001b[0m\r\n\u001b[2m  L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  菜单 › 网络与安全\u001b[0m\r\n\r\n  \u001b[36mG\u001b[0m  Guard 与阻断\r\n  \u001b[36mF\u001b[0m  防火墙与 Fail2ban\r\n  \u001b[36mT\u001b[0m  TCP 与 BBR\r\n  \u001b[36mB\u001b[0m  负载均衡与中转\r\n  \u001b[36mA\u001b[0m  全部任务与旧版数字入口\r\n\r\n\u001b[2m  0  返回上一级   ·   ?  帮助\u001b[0m\r\n\u001b[2m  L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo / Xray 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  ● Xray 运行中 · Nginx 不适用\u001b[0m\r\n\u001b[0m  Reality + raw · 端口 8443\u001b[0m\r\n\u001b[0m  用户 1 · 证书不适用\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  节点与分享\r\n  \u001b[36m2\u001b[0m  用户管理\r\n  \u001b[36m3\u001b[0m  网络与安全\r\n  \u001b[36m4\u001b[0m  证书管理\r\n  \u001b[36m5\u001b[0m  运行与诊断\r\n  \u001b[36m6\u001b[0m  维护与更新\r\n  \u001b[36m7\u001b[0m  系统设置\r\n\r\n\u001b[2m  0  退出   ·   ?  帮助\u001b[0m\r\n\u001b[2m  L  切换语言\u001b[0m\r\n\u001b[1m  选择操作 › \u001b[0mq\r\n"
+    },
+    {
+      "label": "plan-en-40x24",
+      "lang": "en",
+      "columns": 40,
+      "rows": 24,
+      "reachedPlan": true,
+      "cleanExit": false,
+      "error": "  Menu › Network and security\u001b[0m\r\n\r\n  \u001b[36mG\u001b[0m  Guard and blocking\r\n  \u001b[36mF\u001b[0m  Firewall and Fail2ban\r\n  \u001b[36mT\u001b[0m  TCP and BBR\r\n  \u001b[36mB\u001b[0m  Load balancing and relay\r\n  \u001b[36mA\u001b[0m  All tasks and legacy shortcuts\r\n\r\n\u001b[2m  0  Back   ·   ?  Help\u001b[0m\r\n\u001b[2m  L  Change language\u001b[0m\r\n\u001b[1m  Choose an action › \u001b[0m0\r\n\u001b[2J\u001b[H\u001b[1;36m  Idleleo / Xray 0.2.0-phase04\u001b[0m\r\n\r\n\u001b[0m  ● Xray active · Nginx N/A\u001b[0m\r\n\u001b[0m  Reality + raw · Public port 8443\u001b[0m\r\n\u001b[0m  Users 1 · Cert N/A\u001b[0m\r\n\r\n  \u001b[36m1\u001b[0m  Nodes and sharing\r\n  \u001b[36m2\u001b[0m  Users\r\n  \u001b[36m3\u001b[0m  Network and security\r\n  \u001b[36m4\u001b[0m  Certificates\r\n  \u001b[36m5\u001b[0m  Runtime and diagnostics\r\n  \u001b[36m6\u001b[0m  Maintenance and updates\r\n  \u001b[36m7\u001b[0m  Settings\r\n\r\n\u001b[2m  0  Exit   ·   ?  Help\u001b[0m\r\n\u001b[2m  L  Change language\u001b[0m\r\n\u001b[1m  Choose an action › \u001b[0mq\r\n"
+    }
+  ],
+  "realMutation": {
+    "applyRc": 0,
+    "rollbackRc": 0,
+    "before": {
+      "qdisc": "fq_codel",
+      "congestion": "cubic"
+    },
+    "afterApply": {
+      "qdisc": "fq",
+      "congestion": "bbr"
+    },
+    "afterRollback": {
+      "qdisc": "fq_codel",
+      "congestion": "cubic"
+    },
+    "managedFileAbsentAfterRollback": true,
+    "journalAbsentAfterRollback": true,
+    "entry": "temporary Go test binary invoking the real menu TCP task with tcpcfg.Manager; not a home-to-mutation navigation capture",
+    "host": ".223 disposable container with host network; not production VPS"
+  },
+  "limits": [
+    "Read-only matrix process exit was not cleanly collected; target result frames were captured before return.",
+    "No Xray client throughput/data-plane assertion for TCP tuning.",
+    "Component fixture frames use a fake service and are explicitly separate from real mutation evidence."
+  ]
+}

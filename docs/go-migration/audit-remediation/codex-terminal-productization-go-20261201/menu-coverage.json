@@ -1,27 +1,70 @@
 {
   "schemaVersion": 2,
-  "currentRound": 94,
+  "currentRound": 95,
   "date": "2026-12-13",
-  "productHead": "16254ea3e6c1450aecc92ad8513ead87455df769",
-  "candidateSha256": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
-  "catalogMessages": 1292,
-  "currentCoverage": "menu-coverage-round94.json",
+  "productHead": "082f6794c85b845ee0077c1677fc2fd065070c5b",
+  "candidateSha256": "ce03115cfc126bde2f45e8c41807f0d1fd7fab0acffbf651ff7dc13c235ee5a8",
+  "catalogMessages": 1318,
+  "currentCoverage": "menu-coverage-round95.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round94-20261213.md",
-  "currentEvidenceIndex": "evidence/round94-20261213/",
+  "currentReport": "report-round95-20261213.md",
+  "currentEvidenceIndex": "evidence/round95-20261213/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Stable current-round pointer. Round94 removes an unreachable legacy change-port input path, not full menu or Goal qualification. Real user add/UUID/remove/share transactions, clean PTY exit and full cancellation E2E, backup/object-input review, real port fault injection/data plane, reserved/busy+recovery combination, full locale/size matrix, user action target/refresh coverage, other reports, 18-screen owner, secondary/topology/native/session work, online translations and OPS remain open.",
+  "note": "Stable current-round pointer. Round95 productizes TCP preview/apply/rollback with real English task-entry mutation PTY and ephemeral-host core evidence; full home-to-write navigation, six-language mutation, fault injection, data plane, other reports, 18-screen owner, secondary/topology/native/session work, online translations and OPS remain open.",
   "history": [
-    {"round":94,"coverage":"menu-coverage-round94.json"},
-    {"round":92,"coverage":"menu-coverage-round92.json"},
-    {"round":91,"coverage":"menu-coverage-round91.json"},
-    {"round":90,"coverage":"menu-coverage-round90.json"},
-    {"round":89,"coverage":"menu-coverage-round89.json"},
-    {"round":88,"coverage":"menu-coverage-round88.json"},
-    {"round":87,"coverage":"menu-coverage-round87.json"},
-    {"round":86,"coverage":"menu-coverage-round86.json"},
-    {"round":85,"coverage":"menu-coverage-round85.json"},
-    {"round":28,"coverage":"menu-coverage-round28.json","matrix":"design-screen-matrix-round28.json"},
-    {"round":16,"candidateSha256":"d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7","note":"Historical full route list previously stored at this path; preserved in Git history."}
+    {
+      "round": 95,
+      "coverage": "menu-coverage-round95.json"
+    },
+    {
+      "round": 94,
+      "coverage": "menu-coverage-round94.json"
+    },
+    {
+      "round": 94,
+      "coverage": "menu-coverage-round94.json"
+    },
+    {
+      "round": 92,
+      "coverage": "menu-coverage-round92.json"
+    },
+    {
+      "round": 91,
+      "coverage": "menu-coverage-round91.json"
+    },
+    {
+      "round": 90,
+      "coverage": "menu-coverage-round90.json"
+    },
+    {
+      "round": 89,
+      "coverage": "menu-coverage-round89.json"
+    },
+    {
+      "round": 88,
+      "coverage": "menu-coverage-round88.json"
+    },
+    {
+      "round": 87,
+      "coverage": "menu-coverage-round87.json"
+    },
+    {
+      "round": 86,
+      "coverage": "menu-coverage-round86.json"
+    },
+    {
+      "round": 85,
+      "coverage": "menu-coverage-round85.json"
+    },
+    {
+      "round": 28,
+      "coverage": "menu-coverage-round28.json",
+      "matrix": "design-screen-matrix-round28.json"
+    },
+    {
+      "round": 16,
+      "candidateSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
+      "note": "Historical full route list previously stored at this path; preserved in Git history."
+    }
   ]
 }

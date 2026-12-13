@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round94）
+# 终端产品化阶段中文验收报告（截至 Round95）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round94（产品提交 `16254ea3e`，候选 `r94a`，1,292 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–94 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round95（最终产品提交 `082f6794c`，候选 `r95final/r95f`，1,318 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–95 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round95 增量**：TCP 预览/应用/回滚已产品化，阻断条件、风险确认、结果与恢复状态分层；恢复日志后的权限错误和回滚重试误判两个 MAJOR 已修复并复核关闭。最终全量 Go 门禁、race、catalog 和 7/7 PR + push Privacy Guard 通过；真实英文菜单任务 PTY 与临时 Azure VM 完成 BBR/fq 应用及回滚，`.223` 宿主基线恢复。六语真实只读预览和明确标注的组件结果帧分别归档。完整首页连续写入、六语真实变更、真实故障注入、Xray 数据面收益及其他 Goal 项仍未关闭，整体 **NO_GO / OPEN**。详见 [Round95 报告](report-round95-20261213.md)。
 
 **Round94 增量**：确认常用用户/服务流程不要求底层路径，删除未注册 `change-port` 的 validator/service 遗留输入；全量 Go 门禁通过，真实添加确认页无底层参数且配置未变。取消后干净退出未由本轮采集完成，不记为通过；整体仍 **NO_GO / OPEN**。详见 [Round94 报告](report-round94-20261213.md)。
 

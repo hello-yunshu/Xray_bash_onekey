@@ -1,0 +1,24 @@
+{
+  "workflowRun": 49131122839,
+  "job": 151134231500,
+  "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49131122839",
+  "headSha": "50999a44e2072acc3799b24ef6185bb1f1aac567",
+  "event": "push",
+  "environment": "GitHub-hosted ephemeral Azure Linux VM; privileged container with host network; not production VPS",
+  "kernel": "7.0.0-1020-azure",
+  "applied": {
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr"
+  },
+  "after": {
+    "net.core.default_qdisc": "fq_codel",
+    "net.ipv4.tcp_congestion_control": "cubic"
+  },
+  "managedFileRemovedAfterRollback": true,
+  "recoveryUnverified": {
+    "apply": false,
+    "rollback": false
+  },
+  "scope": "Real CLI/core apply/rollback only; no menu PTY mutation and no Xray client throughput/data-plane assertion.",
+  "note": "Workflow result and artifact JSON agree. Artifact binary and full source inventory intentionally not committed."
+}
