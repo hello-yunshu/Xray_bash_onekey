@@ -70,6 +70,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.balanceAdd", cmd: "xray balance add", mode: "balance-add"},
 		{key: "menu.action.balanceRemove", cmd: "xray balance remove", mode: "balance-remove"},
 		{key: "menu.action.relayEdit", cmd: "xray config edit", mode: "relay-edit"},
+		{ID: "fail2ban-uninstall", key: "menu.action.fail2banUninstall", cmd: "fail2ban uninstall", mode: "fail2ban-uninstall"},
 	},
 	"4": {
 		{key: "menu.action.certs", cmd: "xray cert status", mode: "cert-status"},

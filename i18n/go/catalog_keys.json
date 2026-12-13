@@ -213,6 +213,7 @@
     "menu.action.editConfig",
     "menu.action.fail2ban",
     "menu.action.fail2banInstall",
+    "menu.action.fail2banUninstall",
     "menu.action.firewall",
     "menu.action.firewallApply",
     "menu.action.firewallRevert",

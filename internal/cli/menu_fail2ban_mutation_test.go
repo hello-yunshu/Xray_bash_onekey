@@ -7,6 +7,29 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
+func TestMenuFail2banUninstallIsRegisteredWithLocalizedLabel(t *testing.T) {
+	var action menuChoice
+	ok := false
+	for _, candidate := range menuActions["3"] {
+		if menuRouteID(candidate) == "fail2ban-uninstall" {
+			action, ok = candidate, true
+			break
+		}
+	}
+	if !ok || action.cmd != "fail2ban uninstall" || action.mode != "fail2ban-uninstall" {
+		t.Fatalf("uninstall route is not registered: %+v ok=%v", action, ok)
+	}
+	if action.key != "menu.action.fail2banUninstall" {
+		t.Fatalf("uninstall label key=%q", action.key)
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		label := i18n.T(lang, action.key)
+		if label == action.key || label == "" {
+			t.Fatalf("%s missing uninstall label: %q", lang, label)
+		}
+	}
+}
+
 func TestMenuFail2banInstallShowsValidatedSummaryWithoutPaths(t *testing.T) {
 	h := newMenuNetworkHarness(t, t.TempDir(), "1\n0\n")
 	menuNetworkDispatchCommand = func(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {

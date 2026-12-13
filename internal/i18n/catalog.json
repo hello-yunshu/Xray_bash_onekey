@@ -18607,6 +18607,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8bf6f96e32c625789fbf198b506ba795a0acc135d54913ba78279008aff49dbb"
+    },
+    "menu.action.fail2banUninstall": {
+      "source": "Remove Fail2ban rules",
+      "context": "Menu action: remove only Idleleo-managed Fail2ban jails and preserve third-party files",
+      "translations": {
+        "en": "Remove Fail2ban rules",
+        "zh": "移除 Fail2ban 规则",
+        "fr": "Supprimer les règles Fail2ban",
+        "fa": "حذف قواعد Fail2ban",
+        "ru": "Удалить правила Fail2ban",
+        "ko": "Fail2ban 규칙 제거"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "deb11547b052e048c265c3ac7604bfdf8af76dc0ef4efd7f6cc5cfbf220ec5fe"
     }
   },
   "translationAcceptance": {

@@ -38,7 +38,7 @@ type menuIADefinition struct {
 // whose top-level presentation changed. New routes are appended to the
 // original list, so old automation keeps its meaning.
 var menuLegacyRouteOrder = map[string][]string{
-	"3": {"guard-status", "guard-policy", "net-firewall-status", "firewall-apply", "firewall-revert", "tcp-status", "tcp-plan", "tcp-apply", "tcp-rollback", "fail2ban-status", "confirm-system", "balance"},
+	"3": {"guard-status", "guard-policy", "net-firewall-status", "firewall-apply", "firewall-revert", "tcp-status", "tcp-plan", "tcp-apply", "tcp-rollback", "fail2ban-status", "confirm-system", "balance", "fail2ban-uninstall"},
 	"4": {"cert-status", "cert-renew-check", "cert-issue", "schedule-status", "cert-cleanup", "cert-renew-now"},
 	"5": {"status", "ops", "doctor", "stats", "logs", "logs-follow", "service-status", "service-start", "service-stop", "service-restart", "rill", "traffic-sample", "speedtest"},
 }
@@ -60,7 +60,7 @@ var menuIADefinitions = map[string]menuIADefinition{
 	},
 	"3-firewall": {
 		Parent: "3", TitleKey: "menu.ia.firewall",
-		Sections: []menuIASection{{TitleKey: "menu.ia.firewallActions", Actions: []string{"net-firewall-status", "firewall-apply", "firewall-revert", "fail2ban-status", "confirm-system"}}},
+		Sections: []menuIASection{{TitleKey: "menu.ia.firewallActions", Actions: []string{"net-firewall-status", "firewall-apply", "firewall-revert", "fail2ban-status", "confirm-system", "fail2ban-uninstall"}}},
 	},
 	"3-tcp": {
 		Parent: "3", TitleKey: "menu.ia.tcp",
