@@ -1,0 +1,44 @@
+{
+  "round": 99,
+  "date": "2026-12-14",
+  "baseEvidenceHead": "84d02907414a1ba3841f2f6147d518b07e78415a",
+  "productCommit": "f38a113fe",
+  "candidate": "r99b",
+  "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "catalogMessages": 1347,
+  "scope": "Installed healthy home connection-fact density; no new task route",
+  "changes": [
+    "Protocol/port and users/certificate use compact labels at all widths.",
+    "menuSummaryPair retains width-aware fallback to separate rows.",
+    "Shared helper used by the real home and six-language renderer tests."
+  ],
+  "verification": {
+    "fullGoTestVetRaceCatalogBuild": "PASS r99a",
+    "realPTY": "zh 80x24 and 40x24 on r34; clean exit after CR rerun for 40x24",
+    "sixLanguage": "renderer-level 40/80 width checks for zh/en/fr/fa/ru/ko; not six real PTY captures",
+    "configuration": "r34 Xray config SHA unchanged",
+    "ciFinal": "8/8 success at 342cb7767",
+    "priorFailure": "f38a113fe rill-qualification 5s timeout; did not reproduce on final SHA, root cause not separately proven"
+  },
+  "visual": {
+    "before": "r81e home had separate protocol, port, users and certificate rows on r34.",
+    "after": "r99a 80-column r34 shows protocol+port and users+certificate on two rows; 40-column remains compact.",
+    "ownerAcceptance": "NOT_GRANTED",
+    "full18ScreenRecapture": "OPEN",
+    "independentVisualQA": "NOT_RUN_FOR_R99"
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "productCommits": [
+    "f38a113fe",
+    "342cb7767"
+  ],
+  "finalProductCommit": "342cb7767",
+  "finalCandidate": "r99b",
+  "finalCandidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "ptyCandidate": "r99a",
+  "ptyCandidateSha256": "f579c208500d658aa586922cc37fdf964e30cab461e79f7e3b8ae7974fabc308",
+  "review": {
+    "minor": "Initial six-language test manually assembled service rows and omitted height; fixed by extracting menuHomeInstalledPage and asserting actual row count <=24.",
+    "finalIndependentVerdict": "NOT_REQUESTED_AFTER_TEST_ONLY_FOLLOWUP"
+  }
+}

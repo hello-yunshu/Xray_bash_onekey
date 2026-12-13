@@ -1,0 +1,9 @@
+Run 49149511188 (Test Install), job rill-qualification, step "Run Rill qualification".
+Conclusion: failure.
+
+Observed failure:
+subprocess.TimeoutExpired: Command '['bash', '-c', 'source "$1"; rxa_candidate_guard "$2"', '_', 'scripts/rill_xray_agent_manager.sh', 'install.sh']' timed out after 5 seconds
+legacy Rill candidate-guard compatibility failed
+
+Scope note:
+f38a113fe changes only Go home summary presentation and tests; it does not modify scripts/rill_xray_agent_manager.sh, install.sh or the Rill workflow. This is an observed CI failure, not yet proven flaky/environmental. The final 342cb7767 run must be checked for reproduction; do not rerun failed jobs until the current SHA result is known.

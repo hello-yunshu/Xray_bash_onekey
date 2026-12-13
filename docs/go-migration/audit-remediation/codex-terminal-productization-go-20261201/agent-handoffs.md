@@ -1,4 +1,11 @@
-# Round94–98 子 Agent 与主 Agent 记录（2026-12-13/14）
+# Round94–99 子 Agent 与主 Agent 记录（2026-12-13/14）
+
+| Round99 首页审查 Agent | 只读审查首页短标签、配对 fallback 与六语测试 | 发现 MINOR：六语用例手工拼装服务行、未断言实际高度。主 Agent 抽出 `menuHomeInstalledPage`，改为直接测量真实首页模型并断言 24 行高度；`342cb7767` 全量门禁通过。审查者未批准整体 Goal 或视觉。 |
+| 主 Agent | 首页 helper、真实 r34 PTY、六语宽度/高度测试、门禁与账本 | `f38a113fe` 初次提交，`342cb7767` 测试/重构修正；无并行 Agent 写共享文件。Rill CI 失败单独记录，未擅自判为无关或重标成功。 |
+
+---
+
+# 历史记录：Round94–98
 
 | Round98 流量/测速审查 Agent #1 | 只读审查取消、坏报告、脱敏、速率与结果页 | 发现测速 seam 返回值不一致（MAJOR 编译）、流量非零退出仍可能显示计数（MAJOR）、正文切语不重建（MINOR）。主 Agent 全部修复并补回归。 |
 | Round98 复核 Agent #2 | 只读复核最终 traffic/speedtest、分页与测试缺口 | 结论 NONE（无新 MAJOR/MINOR），仅限静态指定范围；未运行测试，未批准整体 Goal、视觉或其他路由。记录于 `evidence/round98-20261214/reviews/agent-review.json`。 |

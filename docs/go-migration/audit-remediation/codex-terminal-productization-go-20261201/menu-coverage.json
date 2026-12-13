@@ -1,17 +1,21 @@
 {
   "schemaVersion": 2,
-  "currentRound": 98,
+  "currentRound": 99,
   "date": "2026-12-14",
-  "productHead": "3cac987091693e3c93080057d9ac52d9879874e1",
-  "candidateSha256": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
+  "productHead": "342cb7767",
+  "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
   "catalogMessages": 1347,
-  "currentCoverage": "menu-coverage-round98.json",
+  "currentCoverage": "menu-coverage-round99.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round98-20261214.md",
-  "currentEvidenceIndex": "evidence/round98-20261214/",
+  "currentReport": "report-round99-20261214.md",
+  "currentEvidenceIndex": "evidence/round99-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round98 productizes traffic and host speedtest result pages. Six-language traffic PTY and real Xray/Cloudflare evidence PASS within scope; no Xray client throughput, production StatsService mutation, full visual sign-off or Goal completion claimed.",
+  "note": "Round99 compacts home facts. Real zh 80/40 PTY and six-language page-model width/height checks pass; no full visual sign-off. Final CI and Rill failure tracked separately.",
   "history": [
+    {
+      "round": 99,
+      "coverage": "menu-coverage-round99.json"
+    },
     {
       "round": 98,
       "coverage": "menu-coverage-round98.json"
