@@ -493,6 +493,7 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 	pageIndex := 0
 	pageCount := 1
 	for ctx.Err() == nil {
+		framePainted := false
 		if !rendered {
 			var page menuPage
 			page, options, primary = menuPublicPortResultPageWidth(ctx, cfg, result, caps.Columns)
@@ -513,8 +514,11 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			pageIndex = min(pageIndex, pageCount-1)
 			renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, pageCount))
 			rendered = true
+			framePainted = true
 		}
-		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		if !framePainted {
+			writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		}
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
 			return "done"
@@ -552,6 +556,7 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			}
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 	}
 	return "done"
 }

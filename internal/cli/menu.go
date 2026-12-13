@@ -2896,7 +2896,7 @@ func menuPauseAfterOutput(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	if !caps.TTY || ctx.Err() != nil {
 		return
 	}
-	fmt.Fprintf(opts.Out, "\n0  %s\n", i18n.T(cfg.lang, "menu.back"))
+	fmt.Fprintf(opts.Out, "\n  0  %s\n", i18n.T(cfg.lang, "menu.back"))
 	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
@@ -3263,9 +3263,14 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			cfg = menuSessionConfig(cfg)
 			continue
 		}
-		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
-			return menuUserChangeConfirmPage(c.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
-		}, "menu.result.return")
+		// Paint the cancellation once, without a nested read loop. The caller's
+		// menuPauseAfterOutput owns the single 0 return; using
+		// menuRenderTaskCancelled here made the operator press 0 twice after
+		// confirming cancellation (once for each nested wait).
+		cancelled := menuUserChangeConfirmPage(cfg.lang, mode, ident, inboundSummary, cfg.root == "/", compact)
+		cancelled.Summary = []menuRow{{Text: i18n.T(cfg.lang, "menu.cancelled"), Tone: menuToneMuted, Card: true, Wrap: true}}
+		cancelled.Sections = nil
+		renderTerminalMenuPage(opts.Out, detectMenuTerminalCaps(opts.In, opts.Out), cancelled)
 		return "", nil, false
 	}
 	if requestedUUID != "" {

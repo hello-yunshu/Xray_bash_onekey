@@ -146,7 +146,6 @@ func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, 
 		pages := menuPaginateResultRows(base.Summary, caps, build)
 		pageIndex = min(pageIndex, len(pages)-1)
 		renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, len(pages)))
-		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
 			return cfg

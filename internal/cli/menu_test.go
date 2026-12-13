@@ -1252,6 +1252,24 @@ func TestPublicPortPreviewCancelDoesNotConfirm(t *testing.T) {
 		t.Fatalf("preview did not render its confirm prompt: %q", out.String())
 	}
 }
+func TestPublicPortResultPageOwnsSinglePrompt(t *testing.T) {
+	result := menuPortResult{oldPort: "8443", newPort: "18445", state: "COMMITTED", committed: true, clientOK: true}
+	page, options, _ := menuPublicPortResultPageWidth(context.Background(), config{lang: "en"}, result, 80)
+	page = menuResultPage(config{lang: "en"}, page, options)
+	page.Footer = menuResultPagerFooter("en", "menu.port.result.return", 0, 1, menuTerminalCaps{Columns: 80, Rows: 24})
+	page.Prompt = i18n.T("en", "menu.prompt")
+	rows := pageRowsForCaps(page, menuTerminalCaps{Columns: 80, Rows: 24}, false)
+	prompts := 0
+	for _, row := range rows {
+		if strings.Contains(row.Text, i18n.T("en", "menu.prompt")) {
+			prompts++
+		}
+	}
+	if prompts != 1 {
+		t.Fatalf("result page contains %d prompt rows, want exactly 1", prompts)
+	}
+}
+
 func TestMenuShareHostRequiresExplicitDialAddress(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
