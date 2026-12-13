@@ -1,0 +1,16 @@
+saved bridge-zh-80-summary 1890
+saved bridge-zh-80-findings 2202
+saved bridge-zh-80-returned-summary 2844
+saved bridge-zh-80-recheck 3486
+PASS bridge-zh-80 clean-exit
+saved bridge-zh-40-summary 1986
+saved bridge-zh-40-findings 2311
+saved bridge-zh-40-returned-summary 2988
+saved bridge-zh-40-recheck 3665
+PASS bridge-zh-40 clean-exit
+saved bridge-en-80-summary 2038
+saved bridge-en-80-findings 2368
+saved bridge-en-80-returned-summary 3082
+saved bridge-en-80-recheck 3796
+PASS bridge-en-80 clean-exit
+R85_BRIDGE_PTY_OK

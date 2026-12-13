@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round84）
+# 当前状态（2026-12-13，Round85）
+
+`6 → 4 → 3` 与未安装首页 `M` 的旧版迁移审计已改为结构化、六语、脱敏页面；复用 `legacybridge.AuditMigration`，保留迁移阶梯和全部写入阻断。未知 verdict 使用警示色，role/TLS/transport 使用封闭枚举，finding 只显示白名单稳定代码；详情在 40 列首屏即可到达。最终 `r85d` 通过全仓 Go test/vet、CLI race、1,209 catalog、135 源消息扫描及 zh/en/fr/fa/ru/ko 七组真实 PTY（40/80 列，均干净退出）。独立审查指出的未知状态、权限 code、topology 原文回显已修复并静态复核 CLOSED；`0cb1b3092` 的 7/7 PR CI 与 push Privacy Guard 成功。最终产品 SHA `63a03ab5a` 的 CI 以证据快照为准，不能提前宣称全绿。
+
+本轮只关闭 bridge audit 这一具体报告/导航缺口及共享结果键大小写问题。其他原始报告、完整六语宽高矩阵、18 屏 owner 签收、真实旧版迁移执行、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round85 报告](report-round85-20261213.md)。
+
+---
+
+## Round84 历史状态
 
 `6 → 4 → 2` 目录与权限修复已接入结构化 dry-run 预览、本地化分类、二次确认执行、结果/诊断入口；复用现有 repair core 和写入门禁。取消零写入、确认恢复受管目录模式由真实 core 沙箱测试证明。最终 `r84b` 通过全仓 Go test/vet/race、1,187 catalog、134 源消息扫描及 zh/en 三组真实 PTY；产品提交 `31dd8c63c` 的 7/7 PR CI 成功。真实节点只 dry-run，未宣称完成实际修复。
 

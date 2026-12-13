@@ -1,0 +1,24 @@
+  菜单 › 维护与更新 › 迁移与修复
+
+  1  旧版迁移步骤…
+  2  预览目录与权限修复
+  3  检查旧版 Bash 安装（只读）
+
+  0  返回上一级   ·   ?  帮助   ·   L  切换语言
+  选择操作 › 3
+
+verdict: blocked
+role:  tls:  transport:
+legacy:  xray:  users: 0 runtime:
+entry: /usr/bin/idleleo
+rill: absent installed=false mode= age=0s
+certRenewalInventory: complete=false domain= writers=0 blockers=0
+customItems: 0 permissionFixes: 0
+finding[block]: legacy-metadata-missing no install_config.json; cannot classify
+the installation
+
+
+  0  返回上一级
+  选择操作 ›
+
+

@@ -1,0 +1,45 @@
+{
+  "round": 85,
+  "date": "2026-12-13",
+  "workers": [
+    {
+      "id": "10f74879-2d22-4446-880e-6f3c33a004d9",
+      "type": "search",
+      "scope": "Read-only search for remaining raw CLI output and low-level path prompts; initial review of bridge audit.",
+      "result": "Returned five suggestions. Main agent rejected the claim that current port UI still asks for validator/service after tracing menuActions: change-port has no current action-table entry and public-port uses its own workflow. Did not adopt a proposed activation shortcut that could imply bypassing blocked findings.",
+      "modifiedFiles": []
+    },
+    {
+      "id": "8adc722d-9423-4dca-bc02-a2ad567ec6df",
+      "type": "general_purpose_task",
+      "scope": "Independent read-only security/navigation review of the uncommitted and then committed bridge audit changes; resumed after fixes.",
+      "initialFindings": [
+        "BLOCKER: audit.TLS/Transport could echo non-enum values from a damaged legacy config through generic sanitization.",
+        "MAJOR: permission-derived finding codes could expose managed relative paths.",
+        "MAJOR: empty/unknown verdict used success color.",
+        "MINOR: route tests did not cover all navigation choices."
+      ],
+      "finalStatus": "CLOSED for the identified topology/code/verdict issues at 0cb1b3092; reviewer found no new obvious issue on static reinspection. It did not run tests, builds or PTY.",
+      "modifiedFiles": []
+    },
+    {
+      "id": "1522973b-7854-4baa-8577-55bfb9d6efa7",
+      "type": "general_purpose_task",
+      "scope": "Bounded review of committed 368390c64.",
+      "result": "Reported no BLOCKER; identified unknown-verdict success tone and permission-code path disclosure. Both were fixed in 9c54fbd64 and later covered by tests.",
+      "modifiedFiles": []
+    }
+  ],
+  "mainAgentVerification": [
+    "Full go test ./..., go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1 and translate_go.py --check passed for final r85d code.",
+    "Fresh detached product worktree user-message scan: 135 product Go sources passed.",
+    "Final r85d real PTY: zh 80x24, zh 40x24, en 80x24, fr/fa/ru/ko 40x24; summary, details, back, lowercase recheck and clean process exit.",
+    "Independent review was static only and is not a substitute for runtime evidence or owner visual acceptance."
+  ],
+  "notClaimed": [
+    "No independent reviewer approved the whole Goal, evidence ledger or release.",
+    "No owner visual signoff was granted.",
+    "No six-language 80/120-column or 40-row full-task matrix was completed by this round.",
+    "No migration write/activation was executed against either live test node."
+  ]
+}
