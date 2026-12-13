@@ -3305,8 +3305,12 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	if mode == "remove-user" {
 		verbKey, impactKey = "menu.action.removeUser", "menu.confirm.removeUser"
 	}
+	targetLabelKey := "menu.confirm.target"
+	if mode == "remove-user" {
+		targetLabelKey = "menu.userChange.user"
+	}
 	rows := []menuRow{
-		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(ident)), Tone: menuToneTitle, Card: true, Wrap: true},
+		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, targetLabelKey), sanitizeMenuText(ident)), Tone: menuToneTitle, Card: true, Wrap: true},
 	}
 	if inboundSummary != "" {
 		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
@@ -3331,15 +3335,26 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	if !(lowHeight && mode == "remove-user") {
 		rows = append(rows, menuRow{Text: i18n.T(lang, impactKey), Tone: menuToneNormal, Card: true, Wrap: true})
 	}
-	rows = append(rows,
-		menuRow{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
-	)
+	if mode != "remove-user" {
+		// Removal puts the default directly on the 0 action to avoid repeating
+		// the same cancellation instruction twice on a short preview.
+		rows = append(rows,
+			menuRow{Text: i18n.T(lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
+		)
+	}
+	confirmKey := "menu.confirm.yes"
+	cancelKey := "menu.cancel"
+	if mode == "remove-user" {
+		confirmKey = "menu.userChange.confirmRemove"
+		cancelKey = "menu.cancel.default"
+	}
 	return menuPage{
-		Title:   i18n.T(lang, verbKey),
-		Summary: rows,
+		Title:      i18n.T(lang, "menu.category.2"),
+		Breadcrumb: i18n.T(lang, verbKey),
+		Summary:    rows,
 		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "1  " + i18n.T(lang, "menu.confirm.yes"), Tone: menuToneAction},
-			{Text: "0  " + i18n.T(lang, "menu.cancel"), Tone: menuToneShortcut},
+			{Text: "1  " + i18n.T(lang, confirmKey), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(lang, cancelKey), Tone: menuToneShortcut},
 		}}},
 		OverflowNotice: i18n.T(lang, "menu.overflow"),
 	}

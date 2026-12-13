@@ -3558,6 +3558,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "4556303ef49a9a2fa09c60d32faedcc464f5cec9142a929b0e62f32c7682636f"
     },
+    "menu.userChange.confirmRemove": {
+      "source": "Confirm removal",
+      "context": "Go CLI menu: explicit positive action on the user removal confirmation",
+      "translations": {
+        "en": "Confirm removal",
+        "zh": "确认移除",
+        "fr": "Confirmer la suppression",
+        "fa": "تأیید حذف",
+        "ru": "Подтвердить удаление",
+        "ko": "제거 확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c9a028f12b26405f6d23923ffb490d98e1411157b043ab4a9283cb068062c042"
+    },
     "menu.userChange.inbound": {
       "source": "Inbound",
       "context": "Go CLI menu: label the selected inbound in an add/remove user confirmation preview",
@@ -3599,6 +3613,20 @@
       },
       "reviewStatus": "reviewed",
       "sourceHash": "f1d54256da2ecf4ce840408177cf2adb58436499bdb5ea5c5d14f1fece3ba23d"
+    },
+    "menu.userChange.user": {
+      "source": "User",
+      "context": "Go CLI menu: object label for the account being removed",
+      "translations": {
+        "en": "User",
+        "zh": "用户",
+        "fr": "Utilisateur",
+        "fa": "کاربر",
+        "ru": "Пользователь",
+        "ko": "사용자"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "38b96731a96ecec5f5671b95933fb6886d3efef4910c6e927683c2932c08c5d7"
     },
     "menu.userChange.uuidImpact": {
       "source": "Changing the UUID restarts Xray and disconnects every live session. The old UUID stops working immediately.",

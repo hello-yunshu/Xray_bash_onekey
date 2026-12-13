@@ -1349,12 +1349,14 @@ func TestUserMutationConfirmationRetainsTargetInboundAndConsequences(t *testing.
 		got := menuComparableText(out.String())
 		for _, expected := range []string{
 			"chosen-user", "Reality", "vless", "xhttp", "8443",
+			i18n.T(language, "menu.category.2"),
+			i18n.T(language, "menu.action.removeUser"),
+			i18n.T(language, "menu.userChange.user"),
 			i18n.T(language, "menu.confirm.removeUser"),
 			i18n.T(language, "menu.confirm.removeUser.impact"),
 			i18n.T(language, "menu.confirm.rootUserChange"),
-			i18n.T(language, "menu.confirm.defaultNo"),
-			i18n.T(language, "menu.confirm.yes"),
-			i18n.T(language, "menu.cancel"),
+			i18n.T(language, "menu.userChange.confirmRemove"),
+			i18n.T(language, "menu.cancel.default"),
 		} {
 			if !strings.Contains(got, menuComparableText(expected)) {
 				t.Errorf("%s user confirmation omitted %q: %q", language, expected, out.String())
@@ -1367,7 +1369,7 @@ func TestUserMutationConfirmationRetainsTargetInboundAndConsequences(t *testing.
 }
 
 func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.T) {
-	for _, language := range []string{"fr", "ru", "zh"} {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		page := menuUserChangeConfirmPage(language, "remove-user", "chosen-user", "VLESS-Reality-in · 8443", true, true)
 		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, page)
 		if info.NeedsScroll {
@@ -1377,11 +1379,13 @@ func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.
 		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
 		got := menuComparableText(out.String())
 		for _, expected := range []string{
+			i18n.T(language, "menu.category.2"),
 			i18n.T(language, "menu.action.removeUser"),
+			i18n.T(language, "menu.userChange.user"),
 			"chosen-user", "8443",
 			i18n.T(language, "menu.confirm.removeUser.compactRisk"),
-			i18n.T(language, "menu.confirm.defaultNo"),
-			i18n.T(language, "menu.confirm.yes"),
+			i18n.T(language, "menu.userChange.confirmRemove"),
+			i18n.T(language, "menu.cancel.default"),
 		} {
 			if !strings.Contains(got, menuComparableText(expected)) {
 				t.Errorf("%s compact confirmation omitted %q: %q", language, expected, out.String())
