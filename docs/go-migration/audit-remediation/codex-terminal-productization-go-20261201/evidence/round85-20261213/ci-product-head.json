@@ -5,30 +5,20 @@
   "summary": {
     "runs": 8,
     "pullRequestRuns": 7,
-    "allCompletedSuccess": false
+    "allCompletedSuccess": true,
+    "testInstall": "initial run cancelled by a later same-branch push; rerun 49098739288 succeeded at the same SHA"
   },
   "runs": [
     {
-      "conclusion": "",
+      "conclusion": "success",
       "createdAt": "2026-12-13T10:32:06Z",
       "databaseId": 49098739310,
       "event": "pull_request",
       "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
       "name": "Go real-root change acceptance (container)",
-      "status": "queued",
-      "updatedAt": "2026-12-13T10:32:06Z",
+      "status": "completed",
+      "updatedAt": "2026-12-13T10:39:13Z",
       "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739310"
-    },
-    {
-      "conclusion": "",
-      "createdAt": "2026-12-13T10:32:06Z",
-      "databaseId": 49098739288,
-      "event": "pull_request",
-      "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
-      "name": "Test Install",
-      "status": "queued",
-      "updatedAt": "2026-12-13T10:32:06Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739288"
     },
     {
       "conclusion": "success",
@@ -40,17 +30,6 @@
       "status": "completed",
       "updatedAt": "2026-12-13T10:33:41Z",
       "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739325"
-    },
-    {
-      "conclusion": "",
-      "createdAt": "2026-12-13T10:32:06Z",
-      "databaseId": 49098739352,
-      "event": "pull_request",
-      "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
-      "name": "Go production parity release qualification",
-      "status": "in_progress",
-      "updatedAt": "2026-12-13T10:34:08Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739352"
     },
     {
       "conclusion": "success",
@@ -66,6 +45,17 @@
     {
       "conclusion": "success",
       "createdAt": "2026-12-13T10:32:06Z",
+      "databaseId": 49098739373,
+      "event": "pull_request",
+      "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-13T10:35:53Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739373"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T10:32:06Z",
       "databaseId": 49098739314,
       "event": "pull_request",
       "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
@@ -77,13 +67,24 @@
     {
       "conclusion": "success",
       "createdAt": "2026-12-13T10:32:06Z",
-      "databaseId": 49098739373,
+      "databaseId": 49098739352,
       "event": "pull_request",
       "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
-      "name": "Privacy Guard",
+      "name": "Go production parity release qualification",
       "status": "completed",
-      "updatedAt": "2026-12-13T10:35:53Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739373"
+      "updatedAt": "2026-12-13T10:36:26Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739352"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T10:32:06Z",
+      "databaseId": 49098739288,
+      "event": "pull_request",
+      "headSha": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+      "name": "Test Install",
+      "status": "completed",
+      "updatedAt": "2026-12-13T10:47:33Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098739288"
     },
     {
       "conclusion": "success",
@@ -97,5 +98,5 @@
       "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49098723388"
     }
   ],
-  "note": "Early snapshot; in-progress runs are not claimed as success."
+  "note": "CI applies to product commit 63a03ab5a. It does not close owner visual acceptance, all-locale matrix, secondary/topology/native-terminal, old-session, OPS or overall Goal requirements."
 }

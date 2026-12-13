@@ -3,7 +3,7 @@
 377e2c524d197c4aae6854a2e903046fc5d71ce6c0b9ac6c8865ddb73e8a83cc  before-r84b/before-r84b-zh-80-raw-audit.pty.log
 7aed08ba2dac5bbaaec71d72390815ccbd289159453926ef44c2a8e6f7b23e6c  before-r84b/before-r84b-zh-80-raw-audit.render.txt
 3550eb6560e0e877f69b56a2ff076b368daeded1e588999dc678c733c1afb088  ci-product-head-0cb1b3092.json
-ed85a36d2b97274a3485b5b5eb6f0337d7c30f27df8650dfcf0882f446f86a64  ci-product-head.json
+c3e33f2779fcbbb3be49506e57732880ebc6f60c2b58377afec9330215260d01  ci-product-head.json
 bbca62c2aec1715520a33610ae6df67846980dbfeeaef6f25453f7b677668cd0  gates/before-r84b-pty.log
 96e244f4341376fb60121241cf67deb416a7a7491cb3abf1300dbfb173850847  gates/candidate-sha256.txt
 e125ea887f7085d5874f2ffb2187e9f7a5861f0c329c95981c1b530330c7a162  gates/full-gates.log
