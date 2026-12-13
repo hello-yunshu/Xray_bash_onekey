@@ -1,0 +1,15 @@
+saved users-real-zh-80-single-selected 937
+PASS users-real-zh-80 clean-exit
+saved users-fixture-zh-80-unselected 889
+saved users-fixture-zh-80-r-without-selection 1250
+saved users-fixture-zh-80-selected 1663
+PASS users-fixture-zh-80 clean-exit
+saved users-fixture-en-80-unselected 883
+saved users-fixture-en-80-r-without-selection 1218
+saved users-fixture-en-80-selected 1606
+PASS users-fixture-en-80 clean-exit
+saved users-fixture-zh-40-unselected 844
+saved users-fixture-zh-40-r-without-selection 1211
+saved users-fixture-zh-40-selected 1617
+PASS users-fixture-zh-40 clean-exit
+R92_USERS_PTY_OK

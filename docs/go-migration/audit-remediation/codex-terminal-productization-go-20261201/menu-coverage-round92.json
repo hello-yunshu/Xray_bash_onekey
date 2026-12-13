@@ -1,0 +1,28 @@
+{
+  "round": 92,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "bf9a0cfd69fc83257adda2bc3654db622f1a760c",
+  "finalProductCommit": "f38c850bcb643a55294869d2a80a2a9a0643a5ef",
+  "candidate": "idleleo-r92c",
+  "candidateSha256": "bfb3fcb0041b2040d8466f3bf69eb15f373ced7f564de0437981787a75baaf81",
+  "catalogMessages": 1284,
+  "scope": {
+    "route": "2 -> user workspace -> select inbound if prompted",
+    "before": "Multi-user page showed A/S/C/U/R even with no selected object, merely muted, and repeated a long S/C/U/R selection instruction. A case refactor initially made uppercase actions silently ineffective because the inner switch used original case.",
+    "after": "Before selection only A and chooseObject prompt are shown. Number selection reveals S/C/U/R and Selected user plus list cursor. Sole user auto-selects. Existing action handlers receive the selected DisplayName and retain confirmations/primary protection. Noninteractive renderer has consistent selection and primary state.",
+    "unchanged": "No user business logic, UUID generation, deletion transaction, inbound selection or primary protection was replaced. No real share/UUID/delete mutation was run for this round."
+  },
+  "verification": {
+    "goGates": "r92c: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1284 passed.",
+    "userMessages": "Clean detached worktree at f38c850bc: 137 product Go sources passed.",
+    "realPTY": [
+      "Real r34 one-user zh 80x24 auto-selected and clean exit",
+      "Disposable two-user /tmp/r92-root zh 80x24 unselected, uppercase R no dispatch, selected actions, clean exit",
+      "Same fixture en 80x24 and zh 40x24 flows passed"
+    ],
+    "realStatePreservation": "Real config SHA256 stayed 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d; fixture removed and no r92-second in real config.",
+    "independentReview": "Initial review found uppercase MAJOR plus renderer/test/Persian MINORs. All were CLOSED in focused re-review. Broader dynamic target-binding/refresh/full-locale coverage remains open.",
+    "notProven": "No actual share/QR/UUID/delete execution in this round; no dynamic test of every selected action target, shortened-list refresh, complete six-language matrix or 18-screen owner acceptance."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}
