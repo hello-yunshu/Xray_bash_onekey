@@ -1,17 +1,21 @@
 {
   "schemaVersion": 2,
-  "currentRound": 99,
+  "currentRound": 100,
   "date": "2026-12-14",
   "productHead": "342cb7767",
   "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
   "catalogMessages": 1347,
-  "currentCoverage": "menu-coverage-round99.json",
+  "currentCoverage": "menu-coverage-round100.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round99-20261214.md",
-  "currentEvidenceIndex": "evidence/round99-20261214/",
+  "currentReport": "report-round100-20261214.md",
+  "currentEvidenceIndex": "evidence/round100-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round99 compacts home facts. Real zh 80/40 PTY and six-language page-model width/height checks pass; no full visual sign-off. Final CI and Rill failure tracked separately.",
+  "note": "18/18 real home PTY across six languages and 40/80/120. No other-screen or owner approval claimed.",
   "history": [
+    {
+      "round": 100,
+      "coverage": "menu-coverage-round100.json"
+    },
     {
       "round": 99,
       "coverage": "menu-coverage-round99.json"

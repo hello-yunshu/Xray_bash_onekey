@@ -1,92 +1,90 @@
 {
-  "round": 98,
-  "productCommit": "3cac987091693e3c93080057d9ac52d9879874e1",
-  "observedAt": "2026-12-14T02:35:00Z",
+  "headSha": "84d029074",
   "runs": [
     {
-      "conclusion": "",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174734,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842089,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
       "name": "Test Install",
-      "status": "queued",
-      "updatedAt": "2026-12-13T18:30:02Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174734"
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:41:29Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842089"
     },
     {
       "conclusion": "success",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174640,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842060,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:37:20Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842060"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842075,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
       "name": "Go preview qualification (NOT FOR RELEASE)",
       "status": "completed",
-      "updatedAt": "2026-12-13T18:30:47Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174640"
+      "updatedAt": "2026-12-13T18:37:03Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842075"
     },
     {
       "conclusion": "success",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174857,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
-      "name": "Privacy Guard",
-      "status": "completed",
-      "updatedAt": "2026-12-13T18:31:57Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174857"
-    },
-    {
-      "conclusion": "",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174803,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
-      "name": "Go production parity release qualification",
-      "status": "in_progress",
-      "updatedAt": "2026-12-13T18:32:01Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174803"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174658,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842078,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
       "name": "Go CLI catalog",
       "status": "completed",
-      "updatedAt": "2026-12-13T18:32:24Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174658"
+      "updatedAt": "2026-12-13T18:37:34Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842078"
     },
     {
       "conclusion": "success",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174839,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
-      "name": "Go parity stage gate",
-      "status": "completed",
-      "updatedAt": "2026-12-13T18:32:35Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174839"
-    },
-    {
-      "conclusion": "success",
-      "createdAt": "2026-12-13T18:30:02Z",
-      "databaseId": 49147174676,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842091,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
       "name": "Go real-root change acceptance (container)",
       "status": "completed",
-      "updatedAt": "2026-12-13T18:33:17Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174676"
+      "updatedAt": "2026-12-13T18:39:17Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842091"
     },
     {
       "conclusion": "success",
-      "createdAt": "2026-12-13T18:29:51Z",
-      "databaseId": 49147156672,
-      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842085,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:39:18Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842085"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:36:12Z",
+      "databaseId": 49147842082,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:39:27Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147842082"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:36:02Z",
+      "databaseId": 49147823763,
+      "headSha": "84d02907414a1ba3841f2f6147d518b07e78415a",
       "name": "Privacy Guard",
       "status": "completed",
-      "updatedAt": "2026-12-13T18:30:57Z",
-      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147156672"
+      "updatedAt": "2026-12-13T18:37:23Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147823763"
     }
   ],
   "matchedChecks": 8,
-  "completed": 6,
-  "success": 6,
-  "allCompletedSuccess": false,
-  "note": "Initial/current observation before evidence commit; queued and in-progress are not successes."
+  "completed": 8,
+  "success": 8,
+  "allCompletedSuccess": true,
+  "note": "Restored from the earlier complete observation after a bounded latest-run query omitted this older SHA."
 }

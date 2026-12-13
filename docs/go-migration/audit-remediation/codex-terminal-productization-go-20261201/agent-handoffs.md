@@ -1,4 +1,11 @@
-# Round94–99 子 Agent 与主 Agent 记录（2026-12-13/14）
+# Round94–100 子 Agent 与主 Agent 记录（2026-12-13/14）
+
+| Round100 首页视觉 QA Agent | 只读对照 SCREEN_SPEC 与 18 组真实首页 VT/PNG | 六语均 PARTIAL；指出标题未右对齐、120 列无宽度利用差异、40 列页脚/长标签、RTL 未目视、ASCII NOT_VIEWED。未修改文件，未替 owner 签收。 |
+| 主 Agent | 六语 PTY 矩阵、验证、补充维护/语言帧、标题对齐实验与回退 | 18/18 技术检查通过；标题右对齐实验在真实 PTY 未生效，已完整撤销且未提交。没有把 PARTIAL 改写为 PASS，没有宣称 Goal 完成。 |
+
+---
+
+# 历史记录：Round94–99
 
 | Round99 首页审查 Agent | 只读审查首页短标签、配对 fallback 与六语测试 | 发现 MINOR：六语用例手工拼装服务行、未断言实际高度。主 Agent 抽出 `menuHomeInstalledPage`，改为直接测量真实首页模型并断言 24 行高度；`342cb7767` 全量门禁通过。审查者未批准整体 Goal 或视觉。 |
 | 主 Agent | 首页 helper、真实 r34 PTY、六语宽度/高度测试、门禁与账本 | `f38a113fe` 初次提交，`342cb7767` 测试/重构修正；无并行 Agent 写共享文件。Rill CI 失败单独记录，未擅自判为无关或重标成功。 |
