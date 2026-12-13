@@ -32,7 +32,21 @@
 
 没有修改业务命令、配置生成、事务、回滚、安全 finalrule、CLI/JSON schema 或机器枚举。
 
-## 2. 真实验证
+## 2. 改造前后对照
+
+历史图来自 r69（产品提交 `f8eb96449`）或 r81d 中间帧，只作同路径对照；最终图来自 r81e。均为真实 PTY/VT 重建，不是设计稿。
+
+| 项目 | 改造前 | 改造后 | 真实图对照 |
+|---|---|---|---|
+| 用户入口 | 首页 `2` 先进入“列出/添加/删除”分类，再选择 `1` 才到对象列表 | 单入站 `2` 直接到对象工作区；多入站先选节点；`A/S/C/U/R` 保持同一事务入口 | [before](evidence/round69-20261212/rendered/users.png) → [after](evidence/round81-20261213/screens-final-r81e/users.png) |
+| 删除预览 | 标题只有“删除用户…”，字段为“目标”，按钮为“继续/取消”，默认说明另占一行 | “用户管理 / 删除用户”、用户对象、入站与具体风险；“确认移除”和“取消（默认）” | [before](evidence/round69-20261212/rendered/remove-preview.png) → [after](evidence/round81-20261213/screens-final-r81e/remove-preview.png) |
+| 结果提示符 | 分页改造后曾重复两个“选择操作”；去重后又短暂缺少 `›` | 每页恰好一个 `选择操作 ›`，无效输入才局部补提示；ASCII 使用 `>` | [r81d 中间帧](evidence/round81-20261213/screens-final/rendered/result-ok.png) → [r81e 最终帧](evidence/round81-20261213/screens-final-r81e/result-ok.png) |
+| 取消返回 | 取消结果的只读等待和旧输出暂停串行，需多按一次 `0` | 取消页后一次 `0` 回用户列表，再一次回首页；旧暂停页脚统一两列缩进 | [取消结果](evidence/round81-20261213/screens-final-r81e/result-cancel.png)、[一次返回后的用户页](evidence/round81-20261213/pty/direct-users/users-after-one-return.pty.log) |
+| 首页与维护 | 七类编号、真实状态和维护分组已存在 | 本轮没有为制造差异而重排；首页继续保留真实证书建议。维护首项长标签留作后续优化 | [r81e 首页](evidence/round81-20261213/screens-final-r81e/home-healthy.png)、[维护页](evidence/round81-20261213/screens-final-r81e/maintenance.png) |
+
+这些对照证明本轮发生了导航、对象语义和结果循环的实际变化，不宣称所有页面已达到最终设计目标。
+
+## 3. 真实验证
 
 ### 构建、测试与 CI
 
@@ -79,7 +93,7 @@
 
 证据：`pty/port-results/`、`gates/port-*.json`。
 
-## 3. 18 屏与视觉审查边界
+## 4. 18 屏与视觉审查边界
 
 最终 r81e 已取得 **18/18 真实 PTY、脱敏日志、VT 文本和 PNG**，并由主线逐屏核对唯一输入提示符与光标字形，结果 **18/18 通过**。每屏来源、尺寸、真实事务或 fixture 性质见 `design-screen-matrix-round81.json` 和 `screens-final-r81e/summary.json`。`home-new` 使用空 root，`home-legacy` 使用只读 Bash 版本夹具，`home-relay` 使用临时角色元数据和未被 Nginx 引用的 fragment，并在采集后逐字节恢复原 metadata；这些不能冒充新安装、真实迁移或 relay 客户端转发验证。
 
@@ -87,7 +101,7 @@
 
 可直接打开 [Round81 审查索引](evidence/round81-20261213/review-index.html) 查看最终图、VT 文本和原始 PTY。`SHA256SUMS` 覆盖 354 个选定证据文件。
 
-## 4. 仍未关闭
+## 5. 仍未关闭
 
 1. 18 屏最终独立视觉结论与用户/owner 接受；维护首页仍有较长的“状态/检查/应用”组合标签，可继续缩短。
 2. secondary 安全身份同步/自动加入。Round72 的双后端数据面依赖预先提供兼容身份，不是普通用户安全加入流程。
