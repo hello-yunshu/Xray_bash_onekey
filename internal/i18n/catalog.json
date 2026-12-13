@@ -18637,18 +18637,18 @@
       "sourceHash": "67fb930d476808f778e1fe2edd8c96ed1ff3aca4791cb6e2808400d0f118cb5b"
     },
     "menu.uninstall.resultConfigNote": {
-      "source": "Managed components are removed; the retained Xray configuration and managed Nginx fragments are not removed by this keep-configuration uninstall. Reinstall may reuse them.",
+      "source": "The keep-configuration uninstall preserves the Xray configuration and managed Nginx fragments when present. Reinstall may reuse them.",
       "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
       "translations": {
-        "en": "Managed components are removed; the retained Xray configuration and managed Nginx fragments are not removed by this keep-configuration uninstall. Reinstall may reuse them.",
-        "zh": "受管组件已移除；本次保留配置的卸载不会删除 Xray 配置和受管 Nginx 片段。重新安装时可能复用这些内容。",
-        "fr": "Les composants gérés sont supprimés ; cette désinstallation avec conservation ne supprime pas la configuration Xray ni les fragments Nginx gérés. Une réinstallation peut les réutiliser.",
-        "fa": "اجزای مدیریت‌شده حذف می‌شوند؛ این حذف با حفظ پیکربندی، پیکربندی Xray و قطعه‌های Nginx مدیریت‌شده را حذف نمی‌کند. نصب دوباره ممکن است از آنها استفاده کند.",
-        "ru": "Управляемые компоненты удаляются; при этом варианте с сохранением конфигурации конфигурация Xray и управляемые фрагменты Nginx не удаляются. Повторная установка может их использовать.",
-        "ko": "관리 구성 요소가 제거되며, 구성 보존 uninstall은 Xray 구성과 관리 Nginx 조각을 제거하지 않습니다. 다시 설치할 때 이를 재사용할 수 있습니다."
+        "en": "The keep-configuration uninstall preserves the Xray configuration and managed Nginx fragments when present. Reinstall may reuse them.",
+        "zh": "保留配置的卸载会保留仍存在的 Xray 配置和受管 Nginx 片段；重新安装时可能复用。",
+        "fr": "La désinstallation avec conservation préserve la configuration Xray et les fragments Nginx gérés lorsqu’ils sont présents. Une réinstallation peut les réutiliser.",
+        "fa": "حذف با حفظ پیکربندی، پیکربندی Xray و قطعه‌های Nginx مدیریت‌شده را در صورت وجود حفظ می‌کند؛ نصب دوباره ممکن است از آنها استفاده کند.",
+        "ru": "При удалении с сохранением конфигурации сохраняются существующая конфигурация Xray и управляемые фрагменты Nginx; повторная установка может их использовать.",
+        "ko": "구성 보존 제거 시 기존 Xray 구성과 관리 Nginx 조각이 유지됩니다. 다시 설치할 때 재사용할 수 있습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "fdd71fa71c8f8451ecfab65b30e42caf687cf477bac1ac52536c7ecc5a2c36e2"
+      "sourceHash": "db1ce83570ab2ba27e61ae1c736d131a2c1c83565cea14e0c36fb0d5708902fa"
     },
     "menu.uninstall.statusUnavailable": {
       "source": "The installation state could not be verified, so uninstall was not started.",
