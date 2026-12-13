@@ -191,15 +191,18 @@ func menuTCPShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options
 	case action == "apply" && !result.Changed:
 		stateKey, tone = "menu.tcp.result.unchanged", menuToneWarning
 	}
-	rows := []menuRow{
-		{Text: i18n.T(cfg.lang, stateKey), Tone: tone, Wrap: true, Card: true},
-		{Text: i18n.T(cfg.lang, "menu.tcp.result.nextStatus"), Tone: menuToneMuted, Wrap: true, Card: true},
-	}
-	menuShowResult(ctx, scanner, opts, cfg, menuPage{
-		Title:      i18n.T(cfg.lang, selected.key),
-		Breadcrumb: i18n.T(cfg.lang, "menu.ia.tcp"),
-		Summary:    rows,
-	}, nil, "menu.back")
+	showNext := err == nil || !result.RecoveryUnverified
+	menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+		rows := []menuRow{{Text: i18n.T(c.lang, stateKey), Tone: tone, Wrap: true, Card: true}}
+		if showNext {
+			rows = append(rows, menuRow{Text: i18n.T(c.lang, "menu.tcp.result.nextStatus"), Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+		return menuPage{
+			Title:      i18n.T(c.lang, selected.key),
+			Breadcrumb: i18n.T(c.lang, "menu.ia.tcp"),
+			Summary:    rows,
+		}
+	}, "menu.back", true)
 }
 
 func menuTCPPlanErrorKey(err error) string {

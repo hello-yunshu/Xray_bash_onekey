@@ -154,6 +154,34 @@ func TestMenuTCPSixLanguagePagesFit40x24(t *testing.T) {
 	}
 }
 
+func TestMenuTCPRecoveryResultPaginatesAt40x24(t *testing.T) {
+	selected := menuChoice{ID: "tcp-rollback", key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuPage{
+			Title:      i18n.T(lang, selected.key),
+			Breadcrumb: i18n.T(lang, "menu.ia.tcp"),
+			Summary:    []menuRow{{Text: i18n.T(lang, "menu.tcp.result.recovery"), Tone: menuToneError, Wrap: true, Card: true}},
+		}
+		caps := menuTerminalCaps{Columns: 40, Rows: 23}
+		build := func(summary []menuRow, index, count int) menuPage {
+			p := page
+			p.Summary = menuResultWithPageStatus(lang, summary, index, count)
+			p.Footer = menuResultPagerFooter(lang, "menu.back", index, count, caps)
+			p.Prompt = i18n.T(lang, "menu.prompt")
+			return p
+		}
+		pages := menuPaginateResultRowsWithOptions(page.Summary, caps, build, true)
+		if len(pages) == 0 {
+			t.Fatalf("%s produced no result pages", lang)
+		}
+		for i, rows := range pages {
+			if got := len(pageRowsForCaps(build(rows, i, len(pages)), caps, false)); got > caps.Rows {
+				t.Errorf("%s page %d needs %d rows, limit %d", lang, i+1, got, caps.Rows)
+			}
+		}
+	}
+}
+
 func TestMenuTCPApplyCancelAndConfirmUseTransactionService(t *testing.T) {
 	selected := menuChoice{ID: "tcp-apply", key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"}
 	fake := &fakeMenuTCPActions{plan: testMenuTCPPlan()}
