@@ -20,6 +20,7 @@ func testMenuBridgeAudit() legacybridge.Audit {
 			{Code: "legacy-unit-missing", Severity: "fix", Message: "missing /private/host/etc/systemd unit"},
 			{Code: "port-conflict", Severity: "block", Message: "conflict at /private/host"},
 			{Code: "custom-dns-present", Severity: "warn", Message: "custom DNS at /private/host"},
+			{Code: "permissions-etc-idleleo-conf-xray-config", Severity: "fix", Message: "mode includes /private/host/etc/idleleo/conf/xray/config.json"},
 		},
 	}
 }
@@ -31,7 +32,7 @@ func TestMenuBridgeAuditLocalizesSummaryWithoutRawPaths(t *testing.T) {
 		text := menuRowsText(rows)
 		for _, want := range []string{
 			i18n.T(lang, "menu.bridge.verdict.needsFix"),
-			i18n.T(lang, "menu.bridge.findingCounts", 1, 1, 1),
+			i18n.T(lang, "menu.bridge.findingCounts", 1, 2, 1),
 			i18n.T(lang, "menu.bridge.customLine", 1, 1, 1, 1),
 			i18n.T(lang, "menu.bridge.certIncomplete"),
 		} {
@@ -49,24 +50,55 @@ func TestMenuBridgeAuditLocalizesSummaryWithoutRawPaths(t *testing.T) {
 
 func TestMenuBridgeAuditDetailsShowStableCodesOnly(t *testing.T) {
 	text := menuRowsText(menuBridgeAuditDetailRows("en", testMenuBridgeAudit()))
-	for _, want := range []string{"legacy-unit-missing", "port-conflict", "custom-dns-present", "block", "fix", "warn"} {
+	for _, want := range []string{"legacy-unit-missing", "port-conflict", "custom-dns-present", "permissions-managed-path", "block", "fix", "warn"} {
 		if !strings.Contains(text, want) {
 			t.Errorf("details omitted %q: %q", want, text)
 		}
 	}
-	if strings.Contains(text, "/private/host") || strings.Contains(text, "missing /private") {
-		t.Fatalf("details leaked raw finding message/path: %q", text)
+	for _, leaked := range []string{"/private/host", "missing /private", "permissions-etc-idleleo", "node.example.invalid"} {
+		if strings.Contains(text, leaked) {
+			t.Fatalf("details leaked raw finding message/path/domain %q: %q", leaked, text)
+		}
+	}
+	for _, unsafe := range []string{"../../private", "UPPER CASE", "bad\nnewline", "permissions-/etc/idleleo/conf"} {
+		if got := menuBridgeFindingCode("en", unsafe); got == unsafe && got != "permissions-managed-path" {
+			t.Errorf("unsafe finding code %q passed through unchanged as %q", unsafe, got)
+		}
+	}
+}
+
+func TestMenuBridgeAuditUnknownVerdictIsNotSuccess(t *testing.T) {
+	if got := menuBridgeVerdictTone(""); got == menuToneSuccess {
+		t.Fatal("empty verdict used success tone")
+	}
+	if got := menuBridgeVerdictTone("future-state"); got != menuToneWarning {
+		t.Fatalf("unknown verdict tone=%v, want warning", got)
 	}
 }
 
 func TestMenuBridgeAuditCompactLayoutAndManyFindings(t *testing.T) {
+	caps := menuTerminalCaps{Columns: 40, Rows: 23}
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		audit := testMenuBridgeAudit()
 		page := menuPage{Title: i18n.T(lang, "menu.bridge.title"), Breadcrumb: i18n.T(lang, "menu.group.migrationRepair"), Summary: menuBridgeAuditSummaryRows(lang, audit)}
 		var out bytes.Buffer
-		info := renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 23}, page)
+		info := renderTerminalMenuPage(&out, caps, page)
 		if info.NeedsScroll {
 			t.Errorf("%s bridge summary needs scroll at 40x24: %+v", lang, info)
+		}
+
+		detailPage := page
+		detailPage.Summary = menuBridgeAuditDetailRows(lang, audit)
+		build := func(rows []menuRow, index, count int) menuPage {
+			p := detailPage
+			p.Summary = menuResultWithPageStatus(lang, rows, index, count)
+			p.Footer = menuResultPagerFooter(lang, "menu.back", index, count, caps)
+			p.Prompt = i18n.T(lang, "menu.prompt")
+			return p
+		}
+		pages := menuPaginateResultRowsWithOptions(detailPage.Summary, caps, build, false)
+		if len(pages) == 0 || !strings.Contains(menuRowsText(pages[0]), "legacy-unit-missing") {
+			t.Errorf("%s first detail page hides finding codes behind repeated summary: %q", lang, menuRowsText(pages[0]))
 		}
 	}
 	audit := testMenuBridgeAudit()
@@ -74,7 +106,6 @@ func TestMenuBridgeAuditCompactLayoutAndManyFindings(t *testing.T) {
 		audit.Findings = append(audit.Findings, legacybridge.Finding{Code: "stable-test-code", Severity: "warn", Message: "/private/host/raw"})
 	}
 	page := menuPage{Title: "audit", Summary: menuBridgeAuditDetailRows("en", audit)}
-	caps := menuTerminalCaps{Columns: 40, Rows: 23}
 	build := func(rows []menuRow, index, count int) menuPage {
 		p := page
 		p.Summary = menuResultWithPageStatus("en", rows, index, count)

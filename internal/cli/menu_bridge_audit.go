@@ -48,13 +48,7 @@ func menuBridgeAuditTask(ctx context.Context, scanner *bufio.Scanner, opts Optio
 
 func menuBridgeAuditSummaryRows(lang string, audit legacybridge.Audit) []menuRow {
 	verdict := menuBridgeVerdict(lang, audit.Verdict)
-	tone := menuToneSuccess
-	switch audit.Verdict {
-	case legacybridge.VerdictBlocked:
-		tone = menuToneError
-	case legacybridge.VerdictNeedsFix:
-		tone = menuToneWarning
-	}
+	tone := menuBridgeVerdictTone(audit.Verdict)
 	blocks, fixes, warns := menuBridgeFindingCounts(audit.Findings)
 	role := menuNodeValue(lang, audit.Role)
 	if strings.EqualFold(audit.Role, "node") {
@@ -80,16 +74,17 @@ func menuBridgeAuditSummaryRows(lang string, audit legacybridge.Audit) []menuRow
 }
 
 func menuBridgeAuditDetailRows(lang string, audit legacybridge.Audit) []menuRow {
-	rows := menuBridgeAuditSummaryRows(lang, audit)
+	blocks, fixes, warns := menuBridgeFindingCounts(audit.Findings)
+	rows := []menuRow{
+		{Text: i18n.T(lang, "menu.bridge.verdict", menuBridgeVerdict(lang, audit.Verdict)), Tone: menuBridgeVerdictTone(audit.Verdict), Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.bridge.findingCounts", blocks, fixes, warns), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
 	if len(audit.Findings) == 0 {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.noFindings"), Tone: menuToneNormal, Wrap: true, Card: true})
 	}
 	for _, finding := range audit.Findings {
 		severity := menuBridgeSeverity(lang, finding.Severity)
-		code := menuFirstLine(finding.Code)
-		if code == "" {
-			code = i18n.T(lang, "menu.unknown")
-		}
+		code := menuBridgeFindingCode(lang, finding.Code)
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.findingLine", severity, code), Tone: menuBridgeFindingTone(finding.Severity), Wrap: true, Card: true})
 	}
 	if len(audit.CertRenewal.Blockers) > 0 {
@@ -110,6 +105,39 @@ func menuBridgeFindingCounts(findings []legacybridge.Finding) (blocks, fixes, wa
 		}
 	}
 	return
+}
+
+func menuBridgeVerdictTone(verdict string) menuTone {
+	switch verdict {
+	case legacybridge.VerdictConvertible:
+		return menuToneSuccess
+	case legacybridge.VerdictNeedsFix:
+		return menuToneWarning
+	case legacybridge.VerdictBlocked:
+		return menuToneError
+	default:
+		return menuToneWarning
+	}
+}
+
+func menuBridgeFindingCode(lang, code string) string {
+	code = menuFirstLine(code)
+	if code == "" {
+		return i18n.T(lang, "menu.unknown")
+	}
+	if strings.HasPrefix(code, "permissions-") {
+		return "permissions-managed-path"
+	}
+	if len(code) > 64 {
+		return "unclassified-finding"
+	}
+	for _, r := range code {
+		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' || strings.ContainsRune("-_.", r) {
+			continue
+		}
+		return "unclassified-finding"
+	}
+	return code
 }
 
 func menuBridgeVerdict(lang, verdict string) string {
