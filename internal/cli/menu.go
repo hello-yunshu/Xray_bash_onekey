@@ -422,6 +422,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuStatusTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
+		if selected.cmd == "show" || selected.cmd == "config inspect" {
+			menuNodeTask(ctx, scanner, opts, displayCfg, data, selected.cmd == "config inspect")
+			continue
+		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, scanner, opts, displayCfg)
 			continue
@@ -2144,7 +2148,26 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		return menuInstalledManagerState(data)
 	case "logs-follow":
 		return menuInstalledManagerState(data)
-	case "local-xray-config", "balance", "balance-add", "balance-remove", "traffic-sample",
+	case "local-xray-config":
+		if action.cmd == "show" || action.cmd == "config inspect" {
+			if data.Installation.State != menuDataKnown {
+				return data.Installation.State
+			}
+			if !data.Installation.Value {
+				return menuDataNotInstalled
+			}
+			if menuRoleIsRelay(data) {
+				return menuDataNotApplicable
+			}
+			if data.Role.State != menuDataKnown {
+				return data.Role.State
+			}
+			// Read-only inspection remains useful when metadata drift blocks
+			// sharing and mutation; the typed report itself states the boundary.
+			return menuDataKnown
+		}
+		return menuLocalXrayConfigState(data)
+	case "balance", "balance-add", "balance-remove", "traffic-sample",
 		"xray-block-status", "xray-block-apply", "xray-block-remove":
 		return menuLocalXrayConfigState(data)
 	case "users", "add-user", "remove-user":

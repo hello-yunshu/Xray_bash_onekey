@@ -16213,6 +16213,174 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "bc6a1daa944ae31d352fecb8c383d207b7a21809638e5cfc1f745d056a76c2ce"
+    },
+    "menu.node.title": {
+      "source": "Node overview",
+      "context": "Go menu node workspace title for the typed read-only configuration overview",
+      "translations": {
+        "en": "Node overview",
+        "zh": "节点概览",
+        "fr": "Vue d’ensemble du nœud",
+        "fa": "نمای کلی گره",
+        "ru": "Обзор узла",
+        "ko": "노드 개요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ac8502c094e543c161bcb6e8fd226c1d460a97871378d316ae41897611674a73"
+    },
+    "menu.node.details": {
+      "source": "Listeners and preserved configuration",
+      "context": "Go menu node action opening inbound listeners and preserved configuration sections",
+      "translations": {
+        "en": "Listeners and preserved configuration",
+        "zh": "监听对象与配置保留详情",
+        "fr": "Écoutes et configuration conservée",
+        "fa": "شنونده‌ها و پیکربندی حفظ‌شده",
+        "ru": "Прослушивание и сохранённая конфигурация",
+        "ko": "리스너 및 보존된 구성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "301f84f1682aa657ca59c60315f26d35bd14bc748b55c31a1835cc60738cb872"
+    },
+    "menu.node.unavailable": {
+      "source": "Node configuration is unavailable. No healthy state or successful inspection is inferred.",
+      "context": "Go menu node overview error when the existing status or config JSON cannot be read",
+      "translations": {
+        "en": "Node configuration is unavailable. No healthy state or successful inspection is inferred.",
+        "zh": "无法读取节点配置；不会据此推断健康状态或检查成功。",
+        "fr": "Configuration du nœud indisponible. Aucun état sain ni inspection réussie n’en est déduit.",
+        "fa": "پیکربندی گره در دسترس نیست؛ سلامت یا موفقیت بازرسی از آن استنباط نمی‌شود.",
+        "ru": "Конфигурация узла недоступна. Здоровое состояние или успешная проверка не предполагаются.",
+        "ko": "노드 구성을 사용할 수 없습니다. 정상 상태나 검사 성공으로 해석하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7f1e3160c9a28fb936b72956282bb43709bab6a130afd06eb7a895a7f7ae55d8"
+    },
+    "menu.node.inboundCount": {
+      "source": "Configured inbound objects: %d · open details for listeners and preserved sections",
+      "context": "Go menu node summary count from the existing config inspect projection",
+      "translations": {
+        "en": "Configured inbound objects: %d · open details for listeners and preserved sections",
+        "zh": "已配置入站对象：%d · 可在详情中查看监听与保留段",
+        "fr": "Objets entrants configurés : %d · détails des écoutes et sections conservées",
+        "fa": "اشیای ورودی پیکربندی‌شده: %d · برای شنونده‌ها و بخش‌های حفظ‌شده جزئیات را باز کنید",
+        "ru": "Настроенные входящие объекты: %d · подробности прослушивания и сохранённых разделов",
+        "ko": "구성된 인바운드 객체: %d · 세부 정보에서 리스너와 보존된 섹션 확인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "500554e96b998f28c24e3a5154e287d1d0fb727a383cc2990f0c8f5728cd9fb3"
+    },
+    "menu.node.listeners": {
+      "source": "Inbound listeners",
+      "context": "Go menu node details section listing non-secret inbound protocol facts",
+      "translations": {
+        "en": "Inbound listeners",
+        "zh": "入站监听对象",
+        "fr": "Écoutes entrantes",
+        "fa": "شنونده‌های ورودی",
+        "ru": "Входящие прослушивания",
+        "ko": "인바운드 리스너"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a815f3c21292baacc43272f28d9bd08b461b095311f33b91c79453b98ae46c87"
+    },
+    "menu.node.noInbounds": {
+      "source": "No inbound objects were found in the readable configuration.",
+      "context": "Go menu node details warning for an empty inbound list",
+      "translations": {
+        "en": "No inbound objects were found in the readable configuration.",
+        "zh": "可读取的配置中没有入站对象。",
+        "fr": "Aucun objet entrant trouvé dans la configuration lisible.",
+        "fa": "در پیکربندی خوانا شیء ورودی یافت نشد.",
+        "ru": "В читаемой конфигурации входящие объекты не найдены.",
+        "ko": "읽을 수 있는 구성에서 인바운드 객체를 찾지 못했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0aad0bb7e50082b1fd77066752644520d72ee9122a897edcb46a401da814428d"
+    },
+    "menu.node.inboundLine": {
+      "source": "#%d · %s · port %s · %s / %s · listen %s",
+      "context": "Go menu node inbound line: index, protocol, port, transport, security and listen address; no credentials",
+      "translations": {
+        "en": "#%d · %s · port %s · %s / %s · listen %s",
+        "zh": "#%[1]d · %[2]s · 端口 %[3]s · %[4]s / %[5]s · 监听 %[6]s",
+        "fr": "#%[1]d · %[2]s · port %[3]s · %[4]s / %[5]s · écoute %[6]s",
+        "fa": "#%[1]d · %[2]s · درگاه %[3]s · %[4]s / %[5]s · گوش‌دادن %[6]s",
+        "ru": "#%[1]d · %[2]s · порт %[3]s · %[4]s / %[5]s · прослушивание %[6]s",
+        "ko": "#%[1]d · %[2]s · 포트 %[3]s · %[4]s / %[5]s · 수신 %[6]s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8eed64b57285d22bfa8833e128ee4ae541c75684ad14b097781691ba65bfbc32"
+    },
+    "menu.node.inboundTag": {
+      "source": "Tag: %s",
+      "context": "Go menu node inbound tag; operator-defined identifier, sanitized and never interpreted as a path",
+      "translations": {
+        "en": "Tag: %s",
+        "zh": "标签：%s",
+        "fr": "Étiquette : %s",
+        "fa": "برچسب: %s",
+        "ru": "Тег: %s",
+        "ko": "태그: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "20d0a26bfc3b5f3b2759fbecc64cbeedba58504d3d642d41d85c1e4e37301ec2"
+    },
+    "menu.node.preservedTitle": {
+      "source": "Preserved custom sections",
+      "context": "Go menu node details heading for DNS, routing and outbounds preservation facts",
+      "translations": {
+        "en": "Preserved custom sections",
+        "zh": "自定义段保留情况",
+        "fr": "Sections personnalisées conservées",
+        "fa": "بخش‌های سفارشی حفظ‌شده",
+        "ru": "Сохранённые пользовательские разделы",
+        "ko": "보존된 사용자 지정 섹션"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "baa4706ceb5b669c029e344721a58363ba3705836aa3bef50e8a383276e15d7a"
+    },
+    "menu.node.preservedLine": {
+      "source": "DNS: %s · routing: %s · outbounds: %s",
+      "context": "Go menu node details boolean presence of custom DNS, routing and outbounds sections",
+      "translations": {
+        "en": "DNS: %s · routing: %s · outbounds: %s",
+        "zh": "DNS：%s · 路由：%s · 出站：%s",
+        "fr": "DNS : %s · routage : %s · sorties : %s",
+        "fa": "DNS: %s · مسیریابی: %s · خروجی‌ها: %s",
+        "ru": "DNS: %s · маршрутизация: %s · исходящие: %s",
+        "ko": "DNS: %s · 라우팅: %s · 아웃바운드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "708d1a58cf8b0bb7d18ca42c8c09d11a1d74f56af5ba0729e7fff23ba774349f"
+    },
+    "menu.node.sections": {
+      "source": "Top-level sections: %s",
+      "context": "Go menu node details lists configuration top-level names only, never values or secrets",
+      "translations": {
+        "en": "Top-level sections: %s",
+        "zh": "顶层配置段：%s",
+        "fr": "Sections de premier niveau : %s",
+        "fa": "بخش‌های سطح بالا: %s",
+        "ru": "Разделы верхнего уровня: %s",
+        "ko": "최상위 섹션: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b3a3c8f370b0eb71fe3cb07179238aeb1f0a8e58a191aae9b52ec69fa08ce8ba"
+    },
+    "menu.node.customSections": {
+      "source": "Additional custom top-level sections: %s",
+      "context": "Go menu node details lists unrecognized custom top-level names only; raw values are not shown",
+      "translations": {
+        "en": "Additional custom top-level sections: %s",
+        "zh": "其他自定义顶层段：%s",
+        "fr": "Sections personnalisées supplémentaires de premier niveau : %s",
+        "fa": "بخش‌های سفارشی اضافی سطح بالا: %s",
+        "ru": "Дополнительные пользовательские разделы верхнего уровня: %s",
+        "ko": "추가 사용자 지정 최상위 섹션: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "002c63d9c8256c0cb0cc846e933dfefdc453e8e9098cc5115b1f097e2051fc74"
     }
   },
   "translationAcceptance": {
