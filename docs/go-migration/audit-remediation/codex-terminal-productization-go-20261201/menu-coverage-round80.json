@@ -27,10 +27,10 @@
     },
     {
       "area": "user/network/port result pagination",
-      "status": "IMPLEMENTED_WITH_CLI_REGRESSION_TESTS_NOT_ALL_REAL_PTY_FLOWS",
-      "evidence": "gates/full-gates.txt; internal/cli/menu_flow.go; internal/cli/menu_network_tasks.go; internal/cli/menu_port.go; internal/cli/menu.go",
-      "proven": "Shared height measurement, N/P handling, fixed port actions and user ?/L rebuild passed internal/cli and repository tests. Network footer no longer advertises unsupported ?/L.",
-      "notProven": "Real PTY pagination was exercised for install result only. User, network and port pager interactions still need representative real PTY evidence."
+      "status": "REAL_PTY_40X12_NETWORK_USER_PORT_PAGER_PASS",
+      "evidence": "pty/short-40x12/network, pty/short-40x12/user, pty/short-40x12/port, gates/full-gates.txt",
+      "proven": "At 40x12, network failure used 3 pages with N/P round trip, user add used 3 pages and was then removed successfully, and port failure used 5 pages with fixed actions. Details and next steps remained reachable. Redundant overflow notices were removed from paged frames.",
+      "notProven": "This is short-terminal evidence, not the 40x24 design matrix or every language. Other maintenance/log/advanced reports remain outside these three result flows."
     },
     {
       "area": "single-primary Reality client data plane",
@@ -41,9 +41,10 @@
     },
     {
       "area": "initial secondary backend and identity join",
-      "status": "OPEN",
-      "evidence": "internal/cli/menu_install.go supports optional host:port; no final real --backend install",
-      "notProven": "A supplied backend has not been validated in a fresh final install. Secure compatible identity synchronization/join remains unavailable and must not require private-key copying."
+      "status": "INITIAL_BACKEND_WRITE_PASS_SECONDARY_IDENTITY_AND_DATAPLANE_OPEN",
+      "evidence": "pty/initial-backend-100x24; gates/initial-backend-balance.json; gates/initial-backend-status.json",
+      "proven": "A real menu install with documentation address 192.0.2.10:19443 succeeded and wrote a second upstream with weight 50; probed=false. Services active, metadata matched, drift empty.",
+      "notProven": "The address was intentionally unreachable and is not a compatible secondary. Secure identity synchronization/join, backend liveness and secondary data plane remain open; private-key copying is not an acceptable product flow."
     }
   ],
   "overallGoal": "NO_GO_OPEN"

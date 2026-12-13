@@ -3,9 +3,9 @@
   "currentRound": 80,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "02d038d47",
+  "productAndEvidenceHead": "0458f447f",
   "headNote": "Round80 final pager wording/product head; evidence commit follows.",
-  "productCommit": "02d038d47",
+  "productCommit": "0458f447f",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -77,7 +77,7 @@
   ],
   "openRequirements": [
     "Round80 closes real install result/cancel/breadcrumb, six-language warnings and bounded install pager; single-primary Reality REAL_CLIENT_PASS with public HTTP origin. Initial secondary install, secure identity sync/join and all topologies remain open.",
-    "User/network/port result pagination has repository regression tests but representative real PTY pagination remains to be captured; other maintenance/log/advanced reports still need productization.",
+    "Network/user/port result pagination now has real 40x12 PTY evidence, but 40x24/six-language matrices and other maintenance/log/advanced reports remain open.",
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
     "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
     "Nginx/TLS external-versus-internal dual-port preview and real topology evidence",
@@ -93,7 +93,7 @@
     {
       "round": 80,
       "evidence": "evidence/round80-20261213/",
-      "note": "Real six-language fresh primary install matrix; final French 40x24 pager PTY and VT screens; cancellation and balance context; 1148 catalog and full gates; 8/8 CI for three product SHAs; REAL_CLIENT_PASS to public HTTP example origin. Overall NO_GO: secondary join, 18-screen owner review, other real pager flows and broader topology/OPS remain."
+      "note": "Real six-language fresh primary installs; install/network/user/port pager PTY (40x24 and 40x12), cancellation, warnings; initial backend write verified with unreachable documentation address; REAL_CLIENT_PASS public HTTP origin. 1148 catalog, full gates and CI. Overall NO_GO: compatible secondary identity/dataplane, 18-screen owner review, broader topology/OPS remain."
     },
     {
       "round": 79,
@@ -321,5 +321,8 @@
   "round68Ci": "evidence/round68-20261212/ci-ed8c81673.json: eight visible runs success for ed8c81673",
   "round67Note": "Evidence glyph fallback and add-user binding corrected; no product code change. Final owner/uniform-SHA acceptance remains open.",
   "round80InitialProductCommit": "ca0051ed5",
-  "round80FooterFixCommit": "073ae16d9"
+  "round80FooterFixCommit": "073ae16d9",
+  "round80PagingFixCommit": "7fe4bcf34",
+  "round80PortNoticeFixCommit": "0458f447f",
+  "round80PortCandidateSha256": "18fc31d7101c52202be6b7d977b2162f42640acbe06ac9d05fb61dfc7d03d8da"
 }
