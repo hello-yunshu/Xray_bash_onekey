@@ -2406,32 +2406,26 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if selected >= len(users) {
 				selected = -1
 			}
-			objectTone := menuToneAction
-			if selected < 0 {
-				// Keep the shortcuts visible, but do not present S/C/U/R as ready to
-				// act when this node has multiple users and no object is selected.
-				objectTone = menuToneMuted
-			}
-			removeTone := objectTone
-			if selected >= 0 && users[selected].Primary {
-				// The core deliberately preserves the first/primary identity. Make
-				// that constraint visible before a confirmation can collect input.
-				removeTone = menuToneMuted
-			}
 			actionKeys := []string{"menu.action.addUser", "menu.users.action.share", "menu.users.action.qr", "menu.users.action.uuid", "menu.action.removeUser"}
 			if caps.Rows < 32 {
 				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
-			removeLabel := i18n.T(cfg.lang, actionKeys[4])
-			if selected >= 0 && users[selected].Primary {
-				removeLabel += " · " + i18n.T(cfg.lang, "menu.users.primaryProtectedShort")
-			}
-			actions = []menuRow{
-				{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction},
-				{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: objectTone},
-				{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: objectTone},
-				{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: objectTone},
-				{Text: "R  " + removeLabel, Tone: removeTone},
+			actions = []menuRow{{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction}}
+			if selected >= 0 {
+				removeTone := menuToneAction
+				removeLabel := i18n.T(cfg.lang, actionKeys[4])
+				if users[selected].Primary {
+					// The core deliberately preserves the first/primary identity. Make
+					// that constraint visible before a confirmation can collect input.
+					removeTone = menuToneMuted
+					removeLabel += " · " + i18n.T(cfg.lang, "menu.users.primaryProtectedShort")
+				}
+				actions = append(actions,
+					menuRow{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: menuToneAction},
+					menuRow{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: menuToneAction},
+					menuRow{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: menuToneAction},
+					menuRow{Text: "R  " + removeLabel, Tone: removeTone},
+				)
 			}
 			if caps.Rows >= 32 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
@@ -2446,7 +2440,9 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			}
 			if selected < 0 && len(users) > 0 {
-				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selectFirst"), Tone: menuToneWarning, Wrap: true, Card: true})
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.chooseObject"), Tone: menuToneWarning, Wrap: true, Card: true})
+			} else if selected >= 0 {
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selected", sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Wrap: true, Card: true})
 			}
 			rows := make([]menuRow, 0, len(users))
 			for i, user := range users {
@@ -2474,8 +2470,8 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		if !ok {
 			return
 		}
-		choice := strings.TrimSpace(line)
-		switch strings.ToLower(choice) {
+		choice := strings.ToLower(strings.TrimSpace(line))
+		switch choice {
 		case "0", "q", "b", "back":
 			return
 		case "?", "l":
@@ -2496,6 +2492,53 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				return help
 			})
 			continue
+		case "s", "c", "u", "r":
+			if !known {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
+				continue
+			}
+			if selected < 0 {
+				// Re-render the workspace so the selection prompt and the reduced
+				// action bar stay visible instead of printing a transient error.
+				continue
+			}
+			user := users[selected].DisplayName
+			switch choice {
+			case "s", "c":
+				menuUsersShare(ctx, scanner, opts, cfg, user, inboundIndex, choice == "c")
+			case "r":
+				if users[selected].Primary {
+					menuShowResult(ctx, scanner, opts, cfg, menuPage{
+						Title:      i18n.T(cfg.lang, "menu.category.2"),
+						Breadcrumb: i18n.T(cfg.lang, "menu.action.removeUser"),
+						Summary: []menuRow{{
+							Text: i18n.T(cfg.lang, "menu.users.primaryCannotRemove"),
+							Tone: menuToneWarning, Wrap: true, Card: true,
+						}},
+					}, nil, "menu.back")
+					continue
+				}
+				if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "remove-user", inboundIndex, user); ok && ctx.Err() == nil {
+					fmt.Fprintln(opts.Out)
+					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+					fmt.Fprintln(opts.Out)
+				} else {
+					menuPauseAfterOutput(ctx, scanner, opts, cfg)
+				}
+				data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+				selected = -1
+			case "u":
+				if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "uuid-user", inboundIndex, user); ok && ctx.Err() == nil {
+					fmt.Fprintln(opts.Out)
+					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+					fmt.Fprintln(opts.Out)
+				} else {
+					menuPauseAfterOutput(ctx, scanner, opts, cfg)
+				}
+				data = readMenuDailyData(ctx, cfg.root, cfg.lang)
+				selected = -1
+			}
+			continue
 		case "a":
 			if !known {
 				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2504,71 +2547,6 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "add-user", inboundIndex, ""); ok && ctx.Err() == nil {
 				fmt.Fprintln(opts.Out)
 				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, flagValue(rest, "--email"))
-				fmt.Fprintln(opts.Out)
-			} else {
-				menuPauseAfterOutput(ctx, scanner, opts, cfg)
-			}
-			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
-			selected = -1
-			continue
-		case "s", "c":
-			if !known {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-				continue
-			}
-			if selected < 0 {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
-				continue
-			}
-			menuUsersShare(ctx, scanner, opts, cfg, users[selected].DisplayName, inboundIndex, choice == "c")
-			continue
-		case "r":
-			if !known {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-				continue
-			}
-			if selected < 0 {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
-				continue
-			}
-			if users[selected].Primary {
-				// Do not print the only explanation to stderr and immediately
-				// clear it on the next list frame. Keep the blocked result on
-				// screen until the operator explicitly returns; no dispatch.
-				menuShowResult(ctx, scanner, opts, cfg, menuPage{
-					Title:      i18n.T(cfg.lang, "menu.category.2"),
-					Breadcrumb: i18n.T(cfg.lang, "menu.action.removeUser"),
-					Summary: []menuRow{{
-						Text: i18n.T(cfg.lang, "menu.users.primaryCannotRemove"),
-						Tone: menuToneWarning, Wrap: true, Card: true,
-					}},
-				}, nil, "menu.back")
-				continue
-			}
-			user := users[selected].DisplayName
-			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "remove-user", inboundIndex, user); ok && ctx.Err() == nil {
-				fmt.Fprintln(opts.Out)
-				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
-				fmt.Fprintln(opts.Out)
-			} else {
-				menuPauseAfterOutput(ctx, scanner, opts, cfg)
-			}
-			data = readMenuDailyData(ctx, cfg.root, cfg.lang)
-			selected = -1
-			continue
-		case "u":
-			if !known {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-				continue
-			}
-			if selected < 0 {
-				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.users.selectFirst"))
-				continue
-			}
-			user := users[selected].DisplayName
-			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "uuid-user", inboundIndex, user); ok && ctx.Err() == nil {
-				fmt.Fprintln(opts.Out)
-				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
 				fmt.Fprintln(opts.Out)
 			} else {
 				menuPauseAfterOutput(ctx, scanner, opts, cfg)
@@ -2652,6 +2630,11 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 	} else {
 		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
 		page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
+		if len(users) == 1 {
+			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selected", sanitizeMenuText(users[0].DisplayName)), Tone: menuToneMuted, Wrap: true, Card: true})
+		} else if len(users) > 1 {
+			page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.chooseObject"), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
 		rows := make([]menuRow, 0, len(users))
 		for i, user := range users {
 			label := strings.TrimSpace(user.DisplayName)
@@ -2661,19 +2644,31 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 			if user.Primary {
 				label += " · " + i18n.T(cfg.lang, "menu.users.primary")
 			}
+			if len(users) == 1 {
+				label = "▸ " + label
+			}
 			rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
 		}
 		if len(rows) == 0 {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 		}
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: rows})
-		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction},
-			{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
-			{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: menuToneAction},
-			{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
-			{Text: "R  " + i18n.T(cfg.lang, "menu.action.removeUser"), Tone: menuToneAction},
-		}})
+		actions := []menuRow{{Text: "A  " + i18n.T(cfg.lang, "menu.action.addUser"), Tone: menuToneAction}}
+		if len(users) == 1 {
+			removeTone := menuToneAction
+			removeLabel := i18n.T(cfg.lang, "menu.action.removeUser")
+			if users[0].Primary {
+				removeTone = menuToneMuted
+				removeLabel += " · " + i18n.T(cfg.lang, "menu.users.primaryProtectedShort")
+			}
+			actions = append(actions,
+				menuRow{Text: "S  " + i18n.T(cfg.lang, "menu.users.action.share"), Tone: menuToneAction},
+				menuRow{Text: "C  " + i18n.T(cfg.lang, "menu.users.action.qr"), Tone: menuToneAction},
+				menuRow{Text: "U  " + i18n.T(cfg.lang, "menu.users.action.uuid"), Tone: menuToneAction},
+				menuRow{Text: "R  " + removeLabel, Tone: removeTone},
+			)
+		}
+		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: actions})
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
 }

@@ -3782,6 +3782,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "35a38c356eecc2411c37eb02ee1875471d0f297b043eb09670c32ce5503ce5ac"
     },
+    "menu.users.chooseObject": {
+      "source": "Enter a user number to see actions for that user. A adds a new user.",
+      "context": "Go CLI user workspace: compact selection prompt before object actions are revealed",
+      "translations": {
+        "en": "Enter a user number to see actions for that user. A adds a new user.",
+        "zh": "输入用户编号查看该用户可执行的操作；A 添加用户。",
+        "fr": "Saisissez un numéro d’utilisateur pour voir ses actions. A ajoute un utilisateur.",
+        "fa": "برای دیدن اقدام‌های آن کاربر شماره او را وارد کنید؛ A کاربر جدید می‌افزاید.",
+        "ru": "Введите номер пользователя, чтобы увидеть действия. A — добавить пользователя.",
+        "ko": "사용자 번호를 입력하면 해당 사용자 작업이 표시됩니다. A는 사용자 추가입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2f63cdebbe2ed4144cecd68af63c2e56b299a50d0d542a329b7569fb71628bab"
+    },
     "menu.users.selected": {
       "source": "Selected: %s",
       "context": "Go CLI menu: selected user indicator",

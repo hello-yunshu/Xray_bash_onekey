@@ -1238,6 +1238,7 @@
     "menu.users.action.qr",
     "menu.users.action.share",
     "menu.users.action.uuid",
+    "menu.users.chooseObject",
     "menu.users.compact.add",
     "menu.users.compact.qr",
     "menu.users.compact.remove",

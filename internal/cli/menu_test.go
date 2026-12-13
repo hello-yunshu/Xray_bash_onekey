@@ -2159,20 +2159,35 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 		],"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\nS\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.share.hostPrompt")) {
+		t.Fatalf("uppercase S without selection entered the share host prompt: %q", out.String())
 	}
 	nodeSummary := fmt.Sprintf(i18n.T("en", "menu.users.nodeSummary"), "Reality · 443", 2)
 	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), nodeSummary) {
 		t.Fatalf("multi-user page omitted real node context %q: %q", nodeSummary, out.String())
 	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selectFirst")) {
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.chooseObject")) {
 		t.Fatalf("multi-user page did not prompt for an object selection and actions: %q", out.String())
 	}
-	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) {
+	if strings.Contains(out.String(), "Selected:") {
 		t.Fatalf("multi-user page implicitly selected an object: %q", out.String())
+	}
+	lastFrame := out.String()
+	if idx := strings.LastIndex(lastFrame, "\x1b[2J\x1b[H"); idx >= 0 {
+		lastFrame = lastFrame[idx:]
+	}
+	for _, hidden := range []string{"S  " + i18n.T("en", "menu.users.compact.share"), "C  " + i18n.T("en", "menu.users.compact.qr"), "U  " + i18n.T("en", "menu.users.compact.uuid"), "R  " + i18n.T("en", "menu.users.compact.remove")} {
+		if strings.Contains(lastFrame, hidden) {
+			t.Fatalf("unselected object action remained visible %q: %q", hidden, lastFrame)
+		}
+	}
+	if !strings.Contains(lastFrame, "A  "+i18n.T("en", "menu.users.compact.add")) {
+		t.Fatalf("add action missing before selection: %q", lastFrame)
 	}
 }
 
@@ -2233,9 +2248,9 @@ func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
 	if !strings.Contains(out.String(), i18n.T("en", "menu.users.primaryProtectedShort")) {
 		t.Fatalf("primary R action lacks the compact protected marker: %q", out.String())
 	}
-	if strings.Contains(out.String(), i18n.T("en", "menu.users.selected")) ||
+	if !strings.Contains(out.String(), "Selected: alice") ||
 		strings.Contains(out.String(), i18n.T("en", "menu.users.primaryCannotRemove")) {
-		t.Fatalf("user list repeated selected state or dumped the full restriction before R: %q", out.String())
+		t.Fatalf("user list lacks selected object or dumped the full restriction before R: %q", out.String())
 	}
 }
 
@@ -2254,7 +2269,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	}
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("2\n1\nr\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("2\n1\nR\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu exit=%d stderr=%q", code, errOut.String())
@@ -2412,6 +2427,8 @@ func TestUsersPageShowsUUIDActionAndSelection(t *testing.T) {
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"U  " + i18n.T("en", "menu.users.action.uuid"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
+		"Selected: alice",
+		"▸ alice",
 		"alice",
 	} {
 		if !strings.Contains(text, want) {
