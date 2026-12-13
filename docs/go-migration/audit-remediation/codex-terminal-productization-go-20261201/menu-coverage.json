@@ -1,17 +1,25 @@
 {
   "schemaVersion": 2,
-  "currentRound": 95,
+  "currentRound": 96,
   "date": "2026-12-13",
-  "productHead": "082f6794c85b845ee0077c1677fc2fd065070c5b",
-  "candidateSha256": "ce03115cfc126bde2f45e8c41807f0d1fd7fab0acffbf651ff7dc13c235ee5a8",
-  "catalogMessages": 1318,
-  "currentCoverage": "menu-coverage-round95.json",
+  "productHead": "686c10f9add87bec55e3d22284986a9418b52846",
+  "candidateSha256": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
+  "catalogMessages": 1330,
+  "currentCoverage": "menu-coverage-round96.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round95-20261213.md",
-  "currentEvidenceIndex": "evidence/round95-20261213/",
+  "currentReport": "report-round96-20261214.md",
+  "currentEvidenceIndex": "evidence/round96-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Stable current-round pointer. Round95 productizes TCP preview/apply/rollback with real English task-entry mutation PTY and ephemeral-host core evidence; full home-to-write navigation, six-language mutation, fault injection, data plane, other reports, 18-screen owner, secondary/topology/native/session work, online translations and OPS remain open.",
+  "note": "Round96 improves Fail2ban install/uninstall truthfulness and exposes the previously unregistered uninstall route. No real install/uninstall mutation this round; other reports, full six-language matrix, 18-screen owner, secondary/topology/native/session/online translation/OPS remain open.",
   "history": [
+    {
+      "round": 96,
+      "coverage": "menu-coverage-round96.json"
+    },
+    {
+      "round": 95,
+      "coverage": "menu-coverage-round95.json"
+    },
     {
       "round": 95,
       "coverage": "menu-coverage-round95.json"

@@ -1,0 +1,52 @@
+{
+  "round": 96,
+  "date": "2026-12-14",
+  "baseEvidenceHead": "397afc59df393be0c69746a3349fdc71da28cec0",
+  "productCommits": [
+    "5ec05fa3b46898da1330bc477e7647d717600031",
+    "686c10f9add87bec55e3d22284986a9418b52846"
+  ],
+  "finalProductCommit": "686c10f9add87bec55e3d22284986a9418b52846",
+  "candidate": "r96c",
+  "candidateSha256": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
+  "catalogMessages": 1330,
+  "scope": "Fail2ban install/uninstall result pages, core report truthfulness and actual menu registration",
+  "routes": [
+    {
+      "id": "fail2ban-install",
+      "navigation": "3 -> F -> 5 (existing legacy numeric position; visible in firewall task group)",
+      "state": "PRODUCTIZED_AND_COMPONENT_PTY",
+      "after": "Typed jail/file/restart summary; invalid zero-exit JSON fails closed; warnings and paths sanitized.",
+      "notProven": "No real install/service restart this round; no active-jail or failure injection through the real menu."
+    },
+    {
+      "id": "fail2ban-uninstall",
+      "navigation": "3 -> F -> 6 (newly appended route; old legacy numeric positions unchanged)",
+      "state": "REGISTERED_REAL_PTY_CONFIRM_CANCEL_AND_COMPONENT_RESULT",
+      "before": "Task existed but was absent from menuActions; direct task tests could not prove user reachability; result breadcrumb had no label.",
+      "after": "Appended route and six-language label; typed removed/preserved/restart summary; second force confirmation retained; incomplete success report fails closed.",
+      "realPTY": "r34 using r96c reached the Chinese uninstall confirmation via 3 -> F -> 6, no unresolved menu key; chose 0. No deletion. Xray config SHA unchanged and Fail2ban manifest absent.",
+      "notProven": "No real uninstall or force cleanup; no real restart failure; French 40-column collector timed out after output and is not a clean-exit proof."
+    }
+  ],
+  "coreFixes": [
+    "Unowned conflicting jail no longer reported Written and sshd no longer suggests trust when not written.",
+    "Unknown .local files surviving forced cleanup now appear in Preserved.",
+    "Only report semantics/preserved listing changed; no deletion or overwrite boundary was expanded."
+  ],
+  "review": {
+    "initial": "No MAJOR; five MINOR findings.",
+    "final": "All five CLOSED in scoped re-review; additional sshd TrustHint issue fixed by main agent and covered by test.",
+    "notCovered": "Overall Goal, other menu routes and visual owner acceptance."
+  },
+  "verification": {
+    "fullGoTest": "PASS final r96c tree",
+    "goVet": "PASS",
+    "race": "PASS ./internal/cli and ./internal/deploy",
+    "catalog": "PASS 1330",
+    "ciAtFirstProductCommit": "8/8 success at 5ec05fa3b",
+    "ciAtFinalProductCommit": "See ci-product-head.json; Test Install was still in progress at the last pre-ledger observation.",
+    "privacy": "No /private/host, /etc/fail2ban or unresolved menu key in component PTY forbidden-token checks; final evidence scan recorded separately in SHA256 generation."
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

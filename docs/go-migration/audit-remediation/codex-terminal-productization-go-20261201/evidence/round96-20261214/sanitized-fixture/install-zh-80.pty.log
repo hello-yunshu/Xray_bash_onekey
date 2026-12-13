@@ -1,0 +1,19 @@
+=== RUN   TestR96CaptureFail2banResult
+  现在安装托管 Fail2ban 规则？
+  默认取消。选择 1 才会继续。
+
+  1  继续
+  0  取消
+  操作确认 › 
+  网络与安全结果 / 安装 Fail2ban 规则
+
+  ✓ 操作已成功完成。
+  已写入 jail：1 · 跳过：1 · 文件：2 · Fail2ban 已重启：true
+  下一步：返回上一级，核对服务与当前连接状态。
+
+  0  返回上一级
+
+  选择操作 ›
+
+--- PASS: TestR96CaptureFail2banResult (0.00s)
+PASS

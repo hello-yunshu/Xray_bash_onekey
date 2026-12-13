@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round95）
+# 当前状态（2026-12-14，Round96）
+
+Fail2ban 安装/卸载结果已类型化并隐藏路径/raw，core 修正冲突 jail、TrustHint 和强制卸载保留计数；独立审查 5 个 MINOR 全部关闭。卸载路由已真实注册到 `3 → F → 6` 并补齐六语标签，真实 r34 到达确认页后取消，零删除。全量 Go 门禁、race 和 1,330 catalog 通过，最终 CI 以 Round96 快照为准。
+
+未执行真实 Fail2ban 安装/卸载或故障注入；完整六语真实变更、其他报告、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round96 报告](report-round96-20261214.md)。
+
+---
+
+## Round95 历史状态
 
 TCP 预览、直接应用、回滚和结果页已产品化并复用现有事务 core；阻断条件不再能进入确认执行，恢复/权限/drift/noop 状态分开表达，长结果支持 40 列分页。恢复后重试的两个 MAJOR 已修复并复核关闭。最终全量 Go 门禁和 1,318 catalog 通过，`082f6794c` CI 7/7 PR + push Privacy Guard 成功。
 

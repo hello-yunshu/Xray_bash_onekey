@@ -1,0 +1,24 @@
+=== RUN   TestR96CaptureFail2banResult
+  Install the managed Fail2ban jails now?
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action ›
+  Network and security result / Install Fail2ban rules
+
+  × Operation not completed.
+  Exit code: 1
+  Reason: The operations summary returned an unreadable report.
+  Next: return to the previous page and check the current status before
+  retrying.
+
+  0  Back
+
+  Choose an action ›
+
+--- PASS: TestR96CaptureFail2banResult (0.00s)
+PASS
+
+
+
