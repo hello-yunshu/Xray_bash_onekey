@@ -11062,6 +11062,370 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "3935be3e12b00109113bf83757e90114cd18beccb41f9494961cecca36a48b44"
     },
+    "menu.tcp.plan.unavailable": {
+      "source": "TCP tuning preview is unavailable; no changes were made.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "TCP tuning preview is unavailable; no changes were made.",
+        "zh": "无法生成 TCP 优化预览；未执行修改。",
+        "fr": "Aperçu du réglage TCP indisponible ; aucune modification effectuée.",
+        "fa": "پیش‌نمایش تنظیم TCP در دسترس نیست؛ تغییری انجام نشد.",
+        "ru": "Предпросмотр настройки TCP недоступен; изменения не выполнялись.",
+        "ko": "TCP 최적화 미리보기를 사용할 수 없어 변경하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d6630f482ff4c1386b2fc212a5e582b20173ef79a227b5142ef774f751ed7913"
+    },
+    "menu.tcp.plan.ready": {
+      "source": "Ready to preview the managed BBR + fq profile. Review the two kernel values before applying.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Ready to preview the managed BBR + fq profile. Review the two kernel values before applying.",
+        "zh": "以下为受管 BBR + fq 配置预览。应用前请核对两项内核值。",
+        "fr": "Profil BBR + fq géré prêt à être prévisualisé. Vérifiez les deux valeurs du noyau avant d’appliquer.",
+        "fa": "پروفایل مدیریت‌شده BBR + fq برای پیش‌نمایش آماده است. پیش از اعمال، دو مقدار هسته را بررسی کنید.",
+        "ru": "Готов предпросмотр управляемого профиля BBR + fq. Перед применением проверьте два значения ядра.",
+        "ko": "관리되는 BBR + fq 프로필 미리보기입니다. 적용 전 두 커널 값을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cdf03523e607d4854ff6e36cfc6a02d46c03ce4ca12dbc3a63287f25926291dd"
+    },
+    "menu.tcp.plan.unsupported": {
+      "source": "TCP tuning is unsupported on this platform. No kernel settings or files were changed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "TCP tuning is unsupported on this platform. No kernel settings or files were changed.",
+        "zh": "当前平台不支持 TCP 优化；未修改内核设置或文件。",
+        "fr": "Le réglage TCP n’est pas pris en charge sur cette plateforme. Aucun paramètre du noyau ni fichier modifié.",
+        "fa": "تنظیم TCP در این پلتفرم پشتیبانی نمی‌شود؛ هیچ تنظیم هسته یا فایلی تغییر نکرد.",
+        "ru": "Настройка TCP не поддерживается на этой платформе; параметры ядра и файлы не изменялись.",
+        "ko": "이 플랫폼에서는 TCP 최적화를 지원하지 않으며 커널 설정이나 파일이 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5feaecba10d801b035707031ba1ace56d3afc2c568b71b6367a2245abbc03b84"
+    },
+    "menu.tcp.plan.blocked": {
+      "source": "TCP tuning cannot be applied because a conflict, unmanaged file, or unsupported kernel capability was detected.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "TCP tuning cannot be applied because a conflict, unmanaged file, or unsupported kernel capability was detected.",
+        "zh": "检测到配置冲突、非托管文件或内核能力不足，无法应用 TCP 优化。",
+        "fr": "Réglage TCP impossible : conflit, fichier non géré ou capacité du noyau non prise en charge détecté.",
+        "fa": "به دلیل وجود تعارض، فایل غیرمدیریت‌شده یا نبود قابلیت هسته، تنظیم TCP قابل اعمال نیست.",
+        "ru": "Применение TCP невозможно: обнаружен конфликт, неуправляемый файл или неподдерживаемая возможность ядра.",
+        "ko": "충돌, 비관리 파일 또는 지원되지 않는 커널 기능이 감지되어 TCP 최적화를 적용할 수 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ff0a501c6493361a77998d3e2c65c912ed1d840569f2ce0eaee1a93b2d6a8480"
+    },
+    "menu.tcp.plan.blockedNext": {
+      "source": "Resolve the external conflict before applying. This menu never overwrites third-party files.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Resolve the external conflict before applying. This menu never overwrites third-party files.",
+        "zh": "应用前请先解决外部冲突；本菜单不会覆盖第三方文件。",
+        "fr": "Résolvez le conflit externe avant d’appliquer. Ce menu n’écrase jamais les fichiers tiers.",
+        "fa": "پیش از اعمال، تعارض خارجی را برطرف کنید؛ این منو هرگز فایل‌های شخص ثالث را بازنویسی نمی‌کند.",
+        "ru": "Перед применением устраните внешний конфликт; меню никогда не перезаписывает сторонние файлы.",
+        "ko": "적용 전에 외부 충돌을 해결하세요. 이 메뉴는 타사 파일을 덮어쓰지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f2ea5e9264b37fcdb9609581a03c8038b11a947f019cfd441127b968d2f45ed"
+    },
+    "menu.tcp.plan.noop": {
+      "source": "The managed TCP profile is already reflected in the planned values; no change is needed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "The managed TCP profile is already reflected in the planned values; no change is needed.",
+        "zh": "计划中的值已与受管 TCP 配置一致，无需变更。",
+        "fr": "Les valeurs prévues correspondent déjà au profil TCP géré ; aucun changement nécessaire.",
+        "fa": "مقادیر برنامه‌ریزی‌شده از قبل با پروفایل TCP مدیریت‌شده مطابقت دارند؛ تغییری لازم نیست.",
+        "ru": "Запланированные значения уже соответствуют управляемому TCP-профилю; изменения не нужны.",
+        "ko": "계획된 값이 이미 관리 TCP 프로필과 일치하여 변경할 필요가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "998b281edc3c48869943bc1c471d2690a8a3cd2ff8b2cd5ca1631992149c86ac"
+    },
+    "menu.tcp.plan.profile": {
+      "source": "Profile: %s",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Profile: %s",
+        "zh": "配置档：%s",
+        "fr": "Profil : %s",
+        "fa": "پروفایل: %s",
+        "ru": "Профиль: %s",
+        "ko": "프로필: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ebf8f32409b2adebfb9fa8605b0ab2458a5825d9fe363eea61bc326b308b4239"
+    },
+    "menu.tcp.plan.change": {
+      "source": "%s: %s → %s",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "%s: %s → %s",
+        "zh": "%s：%s → %s",
+        "fr": "%s : %s → %s",
+        "fa": "%s: %s ← %s",
+        "ru": "%s: %s → %s",
+        "ko": "%s: %s → %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cad473483a1736b4062535ef8eb4e54dbb093d57f4a4478fc0ca9763ecb54161"
+    },
+    "menu.tcp.plan.conflicts": {
+      "source": "Detected blocking findings: %d. Raw file paths and diagnostics remain in the advanced CLI.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Detected blocking findings: %d. Raw file paths and diagnostics remain in the advanced CLI.",
+        "zh": "检测到 %d 项阻断问题。原始文件路径和诊断保留在高级 CLI。",
+        "fr": "Constatations bloquantes détectées : %d. Les chemins et diagnostics bruts restent dans la CLI avancée.",
+        "fa": "%d مورد مسدودکننده شناسایی شد. مسیرها و تشخیص‌های خام در CLI پیشرفته باقی می‌مانند.",
+        "ru": "Обнаружено блокирующих проблем: %d. Исходные пути и диагностика остаются в расширенном CLI.",
+        "ko": "차단 문제 %d개가 감지되었습니다. 원본 경로와 진단은 고급 CLI에만 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "345a058f0095346cc90d5eb022937436697436b9b21c4f61ffd5ebd8087f479a"
+    },
+    "menu.tcp.plan.persistence": {
+      "source": "Applies the two managed kernel values now and persists them after reboot; no kernel or third-party software is installed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Applies the two managed kernel values now and persists them after reboot; no kernel or third-party software is installed.",
+        "zh": "立即应用两项受管内核值，并在重启后保留；不安装内核或第三方软件。",
+        "fr": "Applique immédiatement les deux valeurs gérées du noyau et les conserve après redémarrage ; aucun noyau ni logiciel tiers installé.",
+        "fa": "do مقدار مدیریت‌شده هسته را فوری اعمال می‌کند و پس از راه‌اندازی مجدد حفظ می‌کند؛ هیچ هسته یا نرم‌افزار شخص ثالثی نصب نمی‌شود.",
+        "ru": "Два управляемых значения ядра применяются сразу и сохраняются после перезагрузки; ядро и стороннее ПО не устанавливаются.",
+        "ko": "관리되는 커널 값 두 개를 즉시 적용하고 재부팅 후에도 유지합니다. 커널이나 타사 소프트웨어는 설치하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "70d9fa650b1b4ffdead3368f862e753193b14c0acbec0615935567b64fde52cb"
+    },
+    "menu.tcp.plan.apply": {
+      "source": "Apply this profile",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Apply this profile",
+        "zh": "应用此配置",
+        "fr": "Appliquer ce profil",
+        "fa": "اعمال این پروفایل",
+        "ru": "Применить этот профиль",
+        "ko": "이 프로필 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a9bac0c13a44f2d440fc347cd937e6a0faf183dca1d12eb97f3097dc4d3e826a"
+    },
+    "menu.tcp.plan.confirmImpact": {
+      "source": "Apply BBR + fq? The managed file and two kernel values change; the rollback journal and third-party drift protection are enabled.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Apply BBR + fq? The managed file and two kernel values change; the rollback journal and third-party drift protection are enabled.",
+        "zh": "应用 BBR + fq？将修改托管文件和两项内核值，并启用回滚日志与第三方漂移保护。",
+        "fr": "Appliquer BBR + fq ? Le fichier géré et deux valeurs du noyau changent ; journal d’annulation et protection contre les modifications tierces sont activés.",
+        "fa": "BBR + fq اعمال شود؟ فایل مدیریت‌شده و دو مقدار هسته تغییر می‌کنند؛ گزارش بازگردانی و محافظت در برابر تغییر شخص ثالث فعال است.",
+        "ru": "Применить BBR + fq? Изменятся управляемый файл и два значения ядра; включены журнал отката и защита от сторонних изменений.",
+        "ko": "BBR + fq를 적용할까요? 관리 파일과 커널 값 두 개가 변경되며 롤백 저널과 타사 드리프트 보호가 활성화됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "33e264a8f99cf64fd5b6413092f1616a1e841bd392cb8e1226e9e9c7c8b82b47"
+    },
+    "menu.tcp.key.qdisc": {
+      "source": "Queue discipline",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Queue discipline",
+        "zh": "队列规则",
+        "fr": "Discipline de file",
+        "fa": "انضباط صف",
+        "ru": "Дисциплина очереди",
+        "ko": "큐 규칙"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d2d22e000be9dd0188fdd2d26b712d4002283edba588fafbef1f24f4aa3a799e"
+    },
+    "menu.tcp.key.congestion": {
+      "source": "Congestion control",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Congestion control",
+        "zh": "拥塞控制",
+        "fr": "Contrôle de congestion",
+        "fa": "کنترل ازدحام",
+        "ru": "Контроль перегрузки",
+        "ko": "혼잡 제어"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d288f674350bec4f13eee6548e2d71e77d3b881f3ed4f4659b454dfea8d0842c"
+    },
+    "menu.tcp.rollback.impact": {
+      "source": "Restore the file and kernel values recorded in the TCP journal. Third-party drift is refused; no journal means no rollback is needed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Restore the file and kernel values recorded in the TCP journal. Third-party drift is refused; no journal means no rollback is needed.",
+        "zh": "按 TCP 日志恢复文件和内核值。第三方变更会被拒绝；没有日志则无需回滚。",
+        "fr": "Restaure le fichier et les valeurs du noyau enregistrés dans le journal TCP. Les modifications tierces sont refusées ; sans journal, aucun retour nécessaire.",
+        "fa": "فایل و مقادیر هسته ثبت‌شده در گزارش TCP بازیابی شوند. تغییرات شخص ثالث رد می‌شوند؛ نبود گزارش یعنی نیازی به بازگردانی نیست.",
+        "ru": "Восстановить файл и значения ядра из TCP-журнала. Сторонние изменения отклоняются; без журнала откат не нужен.",
+        "ko": "TCP 저널에 기록된 파일과 커널 값을 복원합니다. 타사 변경은 거부되며 저널이 없으면 롤백이 필요하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "78c368d51f2d8486dcb3a6745fff38baafd17eb1ed3998f4474f89cac3cf3512"
+    },
+    "menu.tcp.result.unknown": {
+      "source": "The TCP operation returned an unrecognized result. Check its status and transaction journal before retrying.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "The TCP operation returned an unrecognized result. Check its status and transaction journal before retrying.",
+        "zh": "TCP 操作返回了无法识别的结果。重试前请检查状态和事务日志。",
+        "fr": "L’opération TCP a renvoyé un résultat non reconnu. Vérifiez l’état et le journal avant de réessayer.",
+        "fa": "عملیات TCP نتیجه ناشناخته‌ای برگرداند. پیش از تلاش دوباره، وضعیت و گزارش تراکنش را بررسی کنید.",
+        "ru": "TCP-операция вернула нераспознанный результат. Перед повтором проверьте состояние и журнал транзакций.",
+        "ko": "TCP 작업이 인식되지 않은 결과를 반환했습니다. 다시 시도하기 전에 상태와 트랜잭션 저널을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "646aaffbfeba9c5f2051879ea770f9125d3038fff7a1b71f1ab97ed36eab304b"
+    },
+    "menu.tcp.result.applied": {
+      "source": "TCP tuning was applied and the core verified the requested runtime values.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "TCP tuning was applied and the core verified the requested runtime values.",
+        "zh": "TCP 优化已应用，核心已验证请求的运行时值。",
+        "fr": "Réglage TCP appliqué et valeurs runtime demandées vérifiées par le cœur.",
+        "fa": "تنظیم TCP اعمال شد و هسته مقادیر زمان اجرای درخواستی را تأیید کرد.",
+        "ru": "Настройка TCP применена; ядро проверило запрошенные значения времени выполнения.",
+        "ko": "TCP 최적화가 적용되었고 코어가 요청된 런타임 값을 검증했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6346a495138890fe9fa318209dd37f5b956122dc7d26d19da9f5669984dc14b8"
+    },
+    "menu.tcp.result.unchanged": {
+      "source": "The TCP core did not report a committed change or an explicit no-op. Check current status before drawing a conclusion.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "The TCP core did not report a committed change or an explicit no-op. Check current status before drawing a conclusion.",
+        "zh": "TCP 核心未报告已提交变更，也未明确报告无需操作。得出结论前请检查当前状态。",
+        "fr": "Le cœur TCP n’a signalé ni changement validé ni absence d’opération. Vérifiez l’état actuel avant de conclure.",
+        "fa": "هسته TCP نه تغییر ثبت‌شده و نه عدم نیاز به عملیات را گزارش کرد. پیش از نتیجه‌گیری وضعیت فعلی را بررسی کنید.",
+        "ru": "TCP-ядро не сообщило ни о зафиксированном изменении, ни об отсутствии операции. Проверьте текущее состояние перед выводами.",
+        "ko": "TCP 코어가 커밋된 변경이나 명시적인 무작업을 보고하지 않았습니다. 결론을 내리기 전에 현재 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ac776bf9e1dc4c742839e10c799bc3a79b128989d29ca972718a8ffa2dbd332a"
+    },
+    "menu.tcp.result.noop": {
+      "source": "No TCP change was needed; the profile was already applied.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "No TCP change was needed; the profile was already applied.",
+        "zh": "无需修改 TCP；该配置此前已生效。",
+        "fr": "Aucun changement TCP nécessaire ; le profil était déjà appliqué.",
+        "fa": "هیچ تغییر TCP لازم نبود؛ پروفایل از قبل اعمال شده بود.",
+        "ru": "Изменение TCP не требуется; профиль уже применён.",
+        "ko": "TCP 변경이 필요하지 않습니다. 프로필이 이미 적용되어 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3461840c981075bd3699ca12fa195caa1d07c0dadabc5c7398774ebd5e0ced22"
+    },
+    "menu.tcp.result.rollbackDone": {
+      "source": "The recorded TCP transaction was rolled back and its journal was removed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "The recorded TCP transaction was rolled back and its journal was removed.",
+        "zh": "已回滚记录的 TCP 事务，并删除对应日志。",
+        "fr": "La transaction TCP enregistrée a été annulée et son journal supprimé.",
+        "fa": "تراکنش TCP ثبت‌شده بازگردانی شد و گزارش آن حذف شد.",
+        "ru": "Записанная TCP-транзакция откачена, её журнал удалён.",
+        "ko": "기록된 TCP 트랜잭션을 롤백하고 저널을 제거했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "242f7f0191c2690cd87fcf54744be972852158983105b77e1fd4dd7aa9de20a4"
+    },
+    "menu.tcp.result.rollbackNone": {
+      "source": "There is no project-owned TCP transaction journal to roll back. Nothing was changed.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "There is no project-owned TCP transaction journal to roll back. Nothing was changed.",
+        "zh": "没有可回滚的项目 TCP 事务日志；未修改任何内容。",
+        "fr": "Aucun journal de transaction TCP appartenant au projet à annuler. Rien n’a été modifié.",
+        "fa": "هیچ گزارش تراکنش TCP متعلق به پروژه برای بازگردانی وجود ندارد؛ چیزی تغییر نکرد.",
+        "ru": "Нет управляемого проектом журнала TCP-транзакций для отката; ничего не изменено.",
+        "ko": "롤백할 프로젝트 소유 TCP 트랜잭션 저널이 없으며 변경된 내용도 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cf8f633e50c044946fbcf342bd25cdfa2bbad9bbb1fa710884550951db1e6fbf"
+    },
+    "menu.tcp.result.nextStatus": {
+      "source": "Open 3 → T → 1 to review current runtime state. Raw diagnostics remain available through the advanced CLI.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Open 3 → T → 1 to review current runtime state. Raw diagnostics remain available through the advanced CLI.",
+        "zh": "可打开 3 → T → 1 查看当前运行状态。原始诊断仍可通过高级 CLI 获取。",
+        "fr": "Ouvrez 3 → T → 1 pour vérifier l’état runtime. Les diagnostics bruts restent disponibles dans la CLI avancée.",
+        "fa": "برای بررسی وضعیت زمان اجرا، 3 ← T ← 1 را باز کنید. تشخیص‌های خام همچنان از CLI پیشرفته در دسترس‌اند.",
+        "ru": "Откройте 3 → T → 1 для проверки состояния. Исходная диагностика доступна в расширенном CLI.",
+        "ko": "현재 런타임 상태는 3 → T → 1에서 확인하세요. 원본 진단은 고급 CLI에서 볼 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a9871414842c19a240b645a70c9baf146615f1c9b0f7a785b59f063b6ab464ad"
+    },
+    "menu.tcp.result.drift": {
+      "source": "TCP mutation was refused because third-party drift or a conflicting configuration was detected. Existing files were not overwritten; review the system configuration manually.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "TCP mutation was refused because third-party drift or a conflicting configuration was detected. Existing files were not overwritten; review the system configuration manually.",
+        "zh": "检测到第三方变更或配置冲突，TCP 修改已拒绝。未覆盖现有文件；请人工检查系统配置。",
+        "fr": "Modification TCP refusée : dérive tierce ou configuration en conflit détectée. Les fichiers existants n’ont pas été écrasés ; vérifiez manuellement la configuration.",
+        "fa": "تغییر TCP به دلیل تغییر شخص ثالث یا پیکربندی متعارض رد شد. فایل‌های موجود بازنویسی نشدند؛ پیکربندی سیستم را دستی بررسی کنید.",
+        "ru": "Изменение TCP отклонено: обнаружены сторонние изменения или конфликт. Существующие файлы не перезаписаны; проверьте конфигурацию вручную.",
+        "ko": "타사 드리프트 또는 충돌 구성이 감지되어 TCP 변경이 거부되었습니다. 기존 파일을 덮어쓰지 않았으므로 시스템 구성을 수동으로 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "89cf2cce7f05e75fb5c771d2faa9c4cc1aad893a98116cfe00d318c9205761c9"
+    },
+    "menu.tcp.result.permission": {
+      "source": "Permission denied. No permission bypass was attempted; use an authorized root or marked disposable test environment.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "Permission denied. No permission bypass was attempted; use an authorized root or marked disposable test environment.",
+        "zh": "权限不足。未尝试绕过权限；请使用获授权的 root 或带标记的一次性测试环境。",
+        "fr": "Autorisation refusée. Aucun contournement tenté ; utilisez un environnement root autorisé ou un bac à sable jetable marqué.",
+        "fa": "مجوز رد شد. هیچ دور زدن مجوزی انجام نشد؛ از root مجاز یا محیط آزمایشی یک‌بارمصرف نشان‌دار استفاده کنید.",
+        "ru": "В доступе отказано. Обход прав не выполнялся; используйте авторизованный root или маркированную одноразовую среду.",
+        "ko": "권한이 거부되었습니다. 권한 우회를 시도하지 않았으며 승인된 root 또는 표시된 일회용 테스트 환경을 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f21d8fe8d0feefc3d8b823fd3a87375bddf29d660e5b94e7c65923f97f83f850"
+    },
+    "menu.tcp.result.unsupported": {
+      "source": "This kernel or platform does not provide the required TCP capability. No kernel replacement or third-party installation was attempted.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "This kernel or platform does not provide the required TCP capability. No kernel replacement or third-party installation was attempted.",
+        "zh": "当前内核或平台不具备所需 TCP 能力；未尝试更换内核或安装第三方组件。",
+        "fr": "Ce noyau ou cette plateforme n’offre pas la capacité TCP requise. Aucun remplacement de noyau ni installation tierce tenté.",
+        "fa": "این هسته یا پلتفرم قابلیت مورد نیاز TCP را ندارد؛ هیچ تعویض هسته یا نصب شخص ثالثی انجام نشد.",
+        "ru": "Это ядро или платформа не поддерживает требуемую возможность TCP. Замена ядра и установка сторонних компонентов не выполнялись.",
+        "ko": "이 커널 또는 플랫폼에 필요한 TCP 기능이 없습니다. 커널 교체나 타사 설치를 시도하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b01fe10b6f819e7baf767534cffa0bca38f0476b4fb7d0f14d64f4c80b370132"
+    },
+    "menu.tcp.result.recovery": {
+      "source": "The TCP operation did not return a verified safe outcome. A journal or partially applied state may remain; do not retry blindly. Open TCP status and use explicit rollback, or review advanced CLI diagnostics.",
+      "context": "Go menu TCP actions: typed plan, explicit confirmation and truthful transaction result",
+      "translations": {
+        "en": "The TCP operation did not return a verified safe outcome. A journal or partially applied state may remain; do not retry blindly. Open TCP status and use explicit rollback, or review advanced CLI diagnostics.",
+        "zh": "TCP 操作未返回已验证的安全结果。可能仍保留日志或部分应用状态；请勿盲目重试。请打开 TCP 状态并执行明确回滚，或查看高级 CLI 诊断。",
+        "fr": "L’opération TCP n’a pas renvoyé de résultat sûr vérifié. Un journal ou un état partiellement appliqué peut subsister ; ne réessayez pas aveuglément. Ouvrez l’état TCP et utilisez l’annulation explicite, ou consultez les diagnostics CLI avancés.",
+        "fa": "عملیات TCP نتیجه امن تأییدشده‌ای برنگرداند. ممکن است گزارش یاوضعیت اعمال جزئی باقی بماند؛ کورکورانه دوباره تلاش نکنید. وضعیت TCP را باز کنید و بازگردانی صریح را انتخاب کنید یا تشخیص‌های CLI پیشرفته را ببینید.",
+        "ru": "TCP-операция не вернула проверенный безопасный результат. Возможен журнал или частично применённое состояние; не повторяйте вслепую. Откройте состояние TCP и выполните явный откат либо проверьте диагностику расширенного CLI.",
+        "ko": "TCP 작업이 검증된 안전한 결과를 반환하지 않았습니다. 저널 또는 부분 적용 상태가 남아 있을 수 있으므로 무작정 다시 시도하지 마세요. TCP 상태를 열고 명시적 롤백을 사용하거나 고급 CLI 진단을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8fa0e32010ec4c578340ab8ba87d64d12497368776880dd1db7c859c19688c40"
+    },
     "menu.network.firewall.confirmApply": {
       "source": "Current: %s\nNew: %s\nCurrent families: %s\nFamily mode: %s",
       "context": "Firewall apply: confirmation with old/new tcp=/udp= facts, old families, selected family mode.",

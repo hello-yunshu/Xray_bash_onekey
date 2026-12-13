@@ -23,8 +23,8 @@ var menuTCPStatus = func(cfg config) (tcpcfg.Status, error) {
 }
 
 func runMenuTCPStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) bool {
-	if selected.mode != "tcp-status" || selected.cmd != "tcp status" {
-		return false
+	if menuRouteID(selected) != "tcp-status" || selected.cmd != "tcp status" {
+		return runMenuTCPActionTask(ctx, scanner, opts, cfg, selected)
 	}
 	cfg = menuSessionConfig(cfg)
 	for ctx.Err() == nil {
