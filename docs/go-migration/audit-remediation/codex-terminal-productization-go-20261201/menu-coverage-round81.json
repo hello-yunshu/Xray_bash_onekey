@@ -1,0 +1,99 @@
+{
+  "round": 81,
+  "date": "2026-12-13",
+  "productCommits": [
+    "9d04350cdac3dc09a795ebf5d68e4c7af43bec43",
+    "8b6a2748be2a14974e8de780b15017819edf3c27",
+    "fb91fbee1dce826db8751865a4a1a1b120d6288a",
+    "d801c2e3c48f444a3725cc0dfc71419f3cc2d2e5",
+    "b87072b37434a2134c4f9aea4b813f0721c28df9",
+    "58dac19b1583cdc218d19c9a24c4fe69dec5c42d"
+  ],
+  "finalCandidateSHA256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
+  "catalogMessages": 1150,
+  "routes": [
+    {
+      "area": "users object workspace",
+      "route": "home 2 -> [inbound selection only if needed] -> object list",
+      "status": "REAL_PTY_DIRECT_AND_MULTI_INBOUND_UNIT_PASS",
+      "actions": "A add; number select; S share; C QR; U UUID; R remove; 0 back",
+      "coreEntry": "existing menuUsersPage/menuUserChange and xray user commands",
+      "evidence": [
+        "evidence/round81-20261213/pty/direct-users/users.pty.log",
+        "internal/cli/menu_test.go:TestMenuUsersDirectSingleInboundSkipsLegacyCategory",
+        "internal/cli/menu_test.go:TestMenuUserListSelectsInboundAndNeverDisplaysUUIDs"
+      ],
+      "notProven": "Multi-inbound direct selection is unit-tested; final real PTY used one inbound. Old numeric category sequence is no longer the primary route."
+    },
+    {
+      "area": "user removal preview and cancellation",
+      "route": "2 -> select user -> R -> 0 -> one return",
+      "status": "SIX_LANGUAGE_12_CASES_CANCEL_ZERO_WRITE_AND_REAL_ADD_REMOVE_PASS",
+      "evidence": [
+        "evidence/round81-20261213/pty/user-preview/summary.json",
+        "evidence/round81-20261213/pty/direct-users/cancel-result.pty.log",
+        "evidence/round81-20261213/pty/direct-users/users-after-one-return.pty.log"
+      ],
+      "proven": "Titled Users/Remove action, real user and inbound, explicit Confirm removal, Cancel (default), no config change on 0. Real temporary-user add/remove committed and original config hash restored.",
+      "notProven": "The 12-language preview captures used r81a and legacy 2->3 route; direct route and single-return behavior separately checked on r81d. Cancel PTY cleanup rc=-9 is recorded as harness limitation."
+    },
+    {
+      "area": "port result-ok",
+      "route": "1 -> 4 -> port -> 1",
+      "status": "REAL_REALITY_CHANGE_CLIENT_PASS_AND_RESTORE",
+      "evidence": [
+        "evidence/round81-20261213/pty/port-results/result-ok",
+        "evidence/round81-20261213/pty/port-results/result-ok-restore"
+      ],
+      "proven": "8443->18445 and back to 8443; configuration validation, active Xray and real new-port client probe passed; exact original config SHA and metadata restored.",
+      "notProven": "One disposable direct-Reality topology, not Nginx/TLS public entry, DNS/domain or all transports."
+    },
+    {
+      "area": "port result-error",
+      "route": "1 -> 4 -> 18445 -> 1 with controlled loopback REJECT",
+      "status": "REAL_FAILURE_AND_VERIFIED_ROLLBACK_40X24_NO_COLOR",
+      "evidence": [
+        "evidence/round81-20261213/pty/port-results/result-error"
+      ],
+      "proven": "Client probe failed, original config/service reported restored, old public port retained and retry/next actions visible. Fault rule removed and 8443 listener recovered.",
+      "notProven": "Not every failure point or rollback-recovery state was injected."
+    },
+    {
+      "area": "port result-partial",
+      "route": "1 -> 4 -> 18086 -> 1 on real none/ws loopback node",
+      "status": "REAL_COMMITTED_CLIENT_UNVERIFIED",
+      "evidence": [
+        "evidence/round81-20261213/pty/port-results/result-partial"
+      ],
+      "proven": "10086->18086 committed, config validated and Xray active; no Reality probe verdict, so UI says client unverified. It does not claim data-plane success.",
+      "notProven": "No independent WS client request was made; not a timeout-but-committed Reality scenario."
+    },
+    {
+      "area": "six-language home",
+      "route": "installed home in zh/en/fr/fa/ru/ko",
+      "status": "REAL_PTY_36_OF_36_LAYOUT_PASS",
+      "evidence": [
+        "evidence/round81-20261213/pty/home-locales/summary.json"
+      ],
+      "proven": "All six languages at 40/80/120 columns and 24/40 rows; seven categories, localized labels, no unresolved menu keys or over-width emitted rows; prompt visible. Real certificate-due advice present.",
+      "notProven": "Not healthy/no-warning state, task pages, native RTL shaping, owner visual acceptance or every terminal."
+    },
+    {
+      "area": "secondary secure join",
+      "route": "not implemented as a user-facing enrollment flow",
+      "status": "OPEN",
+      "evidence": [
+        "report-round72-20261212.md",
+        "report-round80-20261213.md"
+      ],
+      "proven": "Round72 real two-backend data plane used identical operator-provisioned UUID/Reality key/shortId/SNI. Round80 initial backend address writes upstream only.",
+      "notProven": "No secure identity synchronization/join, ordinary-user pairing, liveness proof for an arbitrary secondary or automatic compatible enrollment. Private-key copying is not an acceptable solution."
+    }
+  ],
+  "cliCompatibility": {
+    "xrayUserCommands": "unchanged",
+    "jsonSchemaAndExitCodes": "unchanged",
+    "legacyNumericMenuPath": "The former category page remains registered internally, but home 2 now opens the object workspace directly. Tests were updated to the new actual key sequences; this is an interactive navigation change, not a CLI contract change."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

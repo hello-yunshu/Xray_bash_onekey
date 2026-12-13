@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "round": 81,
+  "date": "2026-12-13",
+  "productHead": "58dac19b1583cdc218d19c9a24c4fe69dec5c42d",
+  "candidate": "r81e",
+  "candidateSha256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
+  "overall": "FINAL_RECAPTURE_IN_PROGRESS; NO_OWNER_SIGNOFF; GOAL_NO_GO_OPEN",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-healthy.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-healthy.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-narrow",
+      "columns": 40,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-narrow.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-narrow.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-new",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-new.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-new.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-legacy",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-legacy.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-legacy.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-fault",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-fault.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-fault.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-relay",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-relay.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-relay.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "users",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/users.png",
+      "rawPty": "evidence/round81-20261213/screens-final/users.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "add-user",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/add-user.png",
+      "rawPty": "evidence/round81-20261213/screens-final/add-user.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/remove-preview.png",
+      "rawPty": "evidence/round81-20261213/screens-final/remove-preview.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "port-preview",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/port-preview.png",
+      "rawPty": "evidence/round81-20261213/screens-final/port-preview.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-ok",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/result-ok.png",
+      "rawPty": "evidence/round81-20261213/screens-final/result-ok.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-error",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/result-error.png",
+      "rawPty": "evidence/round81-20261213/screens-final/result-error.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-partial",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/result-partial.png",
+      "rawPty": "evidence/round81-20261213/screens-final/result-partial.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "result-cancel",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/result-cancel.png",
+      "rawPty": "evidence/round81-20261213/screens-final/result-cancel.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "maintenance",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/maintenance.png",
+      "rawPty": "evidence/round81-20261213/screens-final/maintenance.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "language",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/language.png",
+      "rawPty": "evidence/round81-20261213/screens-final/language.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-en",
+      "columns": 80,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-en.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-en.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    },
+    {
+      "id": "home-ascii",
+      "columns": 40,
+      "rows": 24,
+      "evidence": "evidence/round81-20261213/screens-final/home-ascii.png",
+      "rawPty": "evidence/round81-20261213/screens-final/home-ascii.pty.log",
+      "status": "PENDING_FINAL_CAPTURE",
+      "visualReview": "NOT_VIEWED",
+      "ownerAcceptance": "NOT_GRANTED"
+    }
+  ],
+  "remaining": [
+    "Final uniform-SHA capture and independent visual review",
+    "Owner acceptance; machine layout checks and PTY semantics are not substitutes",
+    "Native RTL, Windows and mobile terminals",
+    "Full topology, secure secondary join, old-session timing, online translations, D2-07/D2-13 and OPS"
+  ],
+  "intermediateCandidate": {
+    "r81d": "a081865465ec66fa9950ee56533b29dfafea7c106db83968d95f475b92e98104",
+    "reason": "18-screen captures lacked prompt cursor after duplicate-prompt removal; superseded by r81e recapture"
+  }
+}

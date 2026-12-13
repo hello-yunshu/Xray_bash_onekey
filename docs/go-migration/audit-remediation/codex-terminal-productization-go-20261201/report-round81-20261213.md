@@ -1,0 +1,97 @@
+# Round81：用户直达、删除预览、结果页提示与六语首页矩阵
+
+日期：2026-12-13。
+
+产品提交：`9d04350cd`（删除预览层级、对象与默认动作）、`8b6a2748b`（首页 `2` 直达用户对象工作区）、`fb91fbee1`（取消返回与重复 prompt）、`d801c2e3c`（同步格式输出 allowlist）、`b87072b37`（声明式 prompt 保留光标）、`58dac19b1`（测试尾随空格断言）。最终候选 `idleleo-r81e` SHA-256：`64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255`。catalog **1,150** 条。r81d `a0818654…e98104` 的 18 屏仅为中间证据，因为其结果页缺少输入光标。
+
+**结论：本轮修复了三处可实际观察的交互问题，并取得六语首页 36/36 真实 PTY 布局检查、六语删除预览 12/12 取消零写入，以及真实端口成功/失败回滚/业务未验证三类结果证据。它们不构成 18 屏最终 owner 签收，也不关闭 secondary 安全加入、全拓扑、原生 RTL/Windows/手机、旧会话、在线翻译、D2-07/D2-13 或 OPS。整体 Goal 仍 NO_GO / OPEN。**
+
+## 1. 实际产品变化
+
+### 用户入口少一层
+
+- 已安装节点首页选择 `2`：只有一个 VLESS inbound 时直接进入真实用户对象列表；多个 inbound 时先选择节点。
+- 对象页继续使用 `A` 添加、数字选择用户、`S` 分享、`C` 二维码、`U` UUID、`R` 删除，`0` 返回。
+- 没有新增第二套用户或事务逻辑；仍调用原有 `menuUsersPage`、`menuUserChange` 和受管 `xray user` core。
+- 顶层旧 `2 → 1/2/3` 不再是主路径。CLI 的 `xray user list/add/remove/uuid`、参数、JSON、事务与回滚不变。
+
+### 删除预览符合对象确认结构
+
+- 标题改为“用户管理 / 删除用户…”，不再只有泛化的“删除用户…”。
+- 对象字段由“目标”改为“用户”，保留真实邮箱、inbound、端口和具体风险。
+- 肯定键改为“确认移除”，`0` 直接标为“取消（默认）”；删除页不再重复同一句默认取消说明。
+- 只有输入 `1` 才执行；其他输入不确认。新增两个六语词条：`menu.userChange.user`、`menu.userChange.confirmRemove`。
+
+### 结果页和取消返回
+
+- 端口结果构造器已把唯一 prompt 纳入完整页面，交互循环不再追加第二个“选择操作”。无效输入后的局部重试仍只补一个 prompt。
+- 声明式页面由统一渲染器补齐缺失的输入光标；已有 `>`/`›` 的完整 prompt 不重复追加，并去掉无意义的尾随空格。
+- 通用只读分页结果同样删除重复 prompt。
+- 用户确认页取消后只绘制取消结论，由现有暂停逻辑负责一次 `0` 返回，不再嵌套两层读取、要求多按一次 `0`。
+- 旧暂停页脚补齐与其他页面一致的两列缩进；`i18n/go/user_messages.json` 中同一格式输出的精确 allowlist 字面量同步更新，未新增豁免类别。
+
+没有修改业务命令、配置生成、事务、回滚、安全 finalrule、CLI/JSON schema 或机器枚举。
+
+## 2. 真实验证
+
+### 构建、测试与 CI
+
+在 `.223` 的 Go 1.27.4 容器实际执行：
+
+- `gofmt -l cmd internal` 无输出；
+- `go test ./... -count=1` 通过；
+- `go vet ./...` 通过；
+- `CGO_ENABLED=1 go test -race ./internal/cli -count=1` 通过；
+- `translate_go.py --check`：**1,150 messages**；
+- `d801c2e3c` 干净 detached worktree 的 `check_go_user_messages.py`：**131 product Go sources** 通过；
+- `d801c2e3c` 的 **8/8 可见 CI workflow success**，快照 `ci-final.json`。
+
+`fb91fbee1` 的 catalog workflow 曾因旧 allowlist 字面量失败，Test Install 因后续推送取消；没有把这些运行记为通过。失败原因和 `d801c2e3c` 修复记录保存在 `gates/ci-fb91-failure-excerpt.txt`。
+
+### 六语首页矩阵
+
+子 Agent 在真实 TLS+WS/Nginx 容器 `idleleo-r55-nginx` 上采集六种语言 × 40/80/120 列 × 24/40 行，共 **36/36 PASS**。每帧保留脱敏 PTY、pyte VT 文本和 PNG，并逐帧记录七类编号、语言、未解析 catalog key、越界输出、prompt 可见性与证书建议。
+
+该节点真实证书状态为 0 天，因此首页带有证书续期建议；这不是无警告的 `home-healthy`。波斯语只证明 VT 单元格重建和布局检查，不证明原生 bidi/RTL shaping。
+
+证据：`pty/home-locales/`，汇总 `pty/home-locales/summary.json`。
+
+### 用户删除预览、取消与真实增删
+
+在真实 Reality 容器 `idleleo-r34-visual` 上：
+
+- 六语 × 80/40 共 **12/12** 删除确认与取消用例通过；每次取消前后配置 SHA 不变。
+- 预览包含用户上下文、对象、inbound、确认移除和默认取消。
+- 真实添加临时用户并取得 COMMITTED，随后通过同一受管用户流程删除；最终只剩原主用户，配置精确恢复 `49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d`，Xray active。
+- 12 个独立取消 PTY 的采集器清理超时被记为 `rc=-9`，没有伪称这些进程干净退出；添加、首次删除和同 PTY 闭环均有 `rc=0` 记录。harness 失败单独保留。
+- 该批使用的是 `r81a` 与旧 `2 → 3` 路由；最终 `2` 直达路径另由 `r81d` 真实 PTY 验证：`2` 到对象页、`A` 到添加页、取消后一次 `0` 回用户列表、再一次 `0` 回首页。
+
+证据：`pty/user-preview/` 及其 `summary.json`。最终直达/返回补充帧在 `pty/direct-users/`。
+
+### 真实端口三类结果
+
+在独立一次性容器执行，未操作生产 VPS：
+
+- **result-ok**：`idleleo-r81-port` 上 Reality `8443 → 18445`，真实配置校验、Xray active 和新端口客户端请求通过；随后 `18445 → 8443` 恢复，配置 SHA 精确回到 `49cb9b46…6d64d`，metadata 匹配、drift 为空。
+- **result-error**：同一容器注入针对 `127.0.0.1:18445` 的临时 iptables REJECT，客户端探测失败，核心回滚并明确“原配置和服务已验证恢复”；40×24 NO_COLOR 采集。故障规则已删除，8443 恢复监听。
+- **result-partial**：独立 `idleleo-r81-partial` 通过正式 `xray install --mode none --transport ws --listen 127.0.0.1 --port 10086 --binary /usr/local/bin/xray --container` 安装，再执行 `10086 → 18086`。配置提交、Xray active，但 none/ws 没有 Reality 探测裁决，页面明确“客户端连接未验证 / 未返回探测结论”，没有冒充数据面成功。
+- 修复后的 `r81d` 成功结果最终清屏帧经 VT 重建只有一个 prompt；重复“选择操作”已消失。
+
+证据：`pty/port-results/`、`gates/port-*.json`。
+
+## 3. 18 屏与视觉审查边界
+
+本轮以同一最终候选重拍/核验 18 个契约 ID；每屏来源、尺寸、真实事务或 fixture 性质见 `design-screen-matrix-round81.json`。`home-new` 使用空 root，`home-legacy` 使用只读 Bash 版本夹具，`home-relay` 使用临时角色元数据和未被 Nginx 引用的 fragment，并在采集后逐字节恢复原 metadata；这些不能冒充新安装、真实迁移或 relay 客户端转发验证。
+
+机器布局检查、PTY 语义断言和真实事务结果不能替代人工视觉签收。当前图片查看路径对终端 PNG 仍返回合规拦截，未能由主 Agent 完成全部图像目视；因此视觉项如实保留 `NOT_VIEWED` / 历史 `PARTIAL`，不填写 owner 接受。可直接查看本目录 PNG 与 `.render.txt` 进行终审。
+
+## 4. 仍未关闭
+
+1. 18 屏最终独立视觉结论与用户/owner 接受；维护首页仍有较长的“状态/检查/应用”组合标签，可继续缩短。
+2. secondary 安全身份同步/自动加入。Round72 的双后端数据面依赖预先提供兼容身份，不是普通用户安全加入流程。
+3. 旧会话强断时序、全拓扑、DNS/域名、公共 CA、证书轮换、迁移/更新、多拓扑备份恢复与失败回滚。
+4. 原生 RTL、Windows 原生 amd64、真实手机 SSH；本轮波斯语证据仍是 VT/字体重建。
+5. 其他维护、日志、高级报告的 typed result、六语化和分页；不能宣称所有页面已统一。
+6. 在线 Actions 增量翻译、第二次无变化验证、D2-07、D2-13 与正式 OPS 34 类重签。
+
+未合并 main、未打 tag、未正式发布、未操作生产 VPS。

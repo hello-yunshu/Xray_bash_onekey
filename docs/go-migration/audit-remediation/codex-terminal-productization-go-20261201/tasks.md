@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round80）
+# 当前状态（2026-12-13，Round81）
+
+本轮已让首页 `2` 直达用户对象工作区（多入站先选节点），删除预览补齐用户上下文、确认移除和默认取消，修复端口/分页结果重复 prompt 与用户取消后的嵌套等待。六语首页 36/36 真实 PTY 布局检查、六语删除预览 12/12 取消零写入、真实用户增删恢复和端口 ok/error/partial 三类结果已留存。catalog **1,150**，全仓 test/vet、CLI race、131 源消息扫描通过，`d801c2e3c` 8/8 CI success。
+
+18 屏最终统一视觉/owner、secondary 安全加入、全拓扑、原生 RTL/Windows/手机、旧会话、在线翻译、其他任务页、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round81 报告](report-round81-20261213.md)。
+
+---
+
+## Round80 历史状态
 
 安装结果页已补齐并统一退出码/原因/警告/下一步，取消后停留，balance 面包屑和两条稳定警告完成六语化；安装、用户、网络、端口结果接入 `N/P` 分页。六语真实全新 primary 安装矩阵、最终法语 40 列翻页、全仓 test/vet/race、1,148 catalog、131 源消息扫描和三个产品 SHA 各 8/8 CI 通过。单 primary 容器经公共 HTTP origin 取得 `REAL_CLIENT_PASS`（HTTP 200/589 字节），未改安全规则。
 

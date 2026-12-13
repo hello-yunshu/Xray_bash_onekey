@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 80,
+  "currentRound": 81,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "0458f447f",
-  "headNote": "Round80 final pager wording/product head; evidence commit follows.",
-  "productCommit": "0458f447f",
+  "productAndEvidenceHead": "58dac19b1",
+  "headNote": "Round81 final prompt fix/test head; evidence commit follows. d801c2e3c 8/8 CI preceded the cursor fix.",
+  "productCommit": "58dac19b1583cdc218d19c9a24c4fe69dec5c42d",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -20,14 +20,14 @@
   "evidenceHeadBeforeRound67Ledger": "af9b82d87",
   "evidenceHeadBeforeRound68Ledger": "ed8c81673",
   "candidateBaseCommit": "7f7d39eef",
-  "candidateSha256": "ec927d47bb50f05c9f46728a63677ea2f72c7b208ca8640f2f23055e9ddfabf7",
+  "candidateSha256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1148,
-  "currentEvidence": "evidence/round80-20261213/",
-  "currentChecksums": "evidence/round80-20261213/SHA256SUMS",
-  "currentReport": "report-round80-20261213.md",
+  "catalogMessages": 1150,
+  "currentEvidence": "evidence/round81-20261213/",
+  "currentChecksums": "evidence/round81-20261213/SHA256SUMS",
+  "currentReport": "report-round81-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "design-screen-matrix-round69.json",
+  "currentCoverage": "design-screen-matrix-round81.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
   "round59Report": "report-round59-20261212.md",
   "round60Evidence": "evidence/round60-20261212/evidence-index.json",
@@ -61,8 +61,8 @@
   "round37Evidence": "evidence/round37-20261212/evidence-index.json",
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
-  "agentHandoffs": "agent-handoffs-round72.md (Round71-73; earlier agent-handoffs-round35.md retained)",
-  "ciForCurrentHead": "evidence/round80-20261213/ci-runs.json: 8 visible runs success for 02d038d47; ca0051ed5 and 073ae16d9 also 8/8",
+  "agentHandoffs": "agent-handoffs-round81.md (Round81 parallel capture and read-only audits); agent-handoffs-round80.md retained",
+  "ciForCurrentHead": "PENDING final CI read for 58dac19b1; b87072b37 catalog/parity failures were prompt trailing-space assertions fixed in 58dac19b1; d801c2e3c had 8/8 success before cursor fix.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -76,7 +76,8 @@
     "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
   ],
   "openRequirements": [
-    "Round80 closes real install result/cancel/breadcrumb, six-language warnings and bounded install pager; single-primary Reality REAL_CLIENT_PASS with public HTTP origin. Initial secondary install, secure identity sync/join and all topologies remain open.",
+    "Round81 adds direct user workspace, clearer removal preview, single result prompt/cancel return, 36/36 six-language home layout checks and 12/12 zero-write removal cancels. Final uniform 18-screen visual/owner acceptance remains open; see design-screen-matrix-round81.json.",
+    "Round81 real port ok/error/partial evidence is captured on r81d or explicitly intermediate r81a-era logs; secure secondary join, all topologies, native RTL/Windows/mobile and other task pages remain open.",
     "Network/user/port result pagination now has real 40x12 PTY evidence, but 40x24/six-language matrices and other maintenance/log/advanced reports remain open.",
     "Full final-SHA recapture, independent design review and owner acceptance for all 18 contracted screens",
     "Complete six-language result matrices for ASCII/NO_COLOR/alternate heights and native RTL; Round61/62 cover representative flows only, and three error 40-column legacy-SHA carryovers remain",
@@ -90,6 +91,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 81,
+      "evidence": "evidence/round81-20261213/",
+      "note": "Direct users 2->object workspace; removal preview hierarchy/default labels; duplicate prompt and nested cancel wait fixed. 1150 catalog, full Go gates, 131-source clean scan, d801c2e3c 8/8 CI. 36/36 home matrix and 12/12 removal cancels; real port results. Overall NO_GO pending final 18-screen/owner and broader external requirements."
+    },
     {
       "round": 80,
       "evidence": "evidence/round80-20261213/",
@@ -300,7 +306,7 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round80.json",
+  "currentMenuCoverage": "menu-coverage-round81.json",
   "round79Report": "report-round79-20261213.md",
   "round78Report": "report-round78-20261213.md",
   "round77Report": "report-round77-20261213.md",
