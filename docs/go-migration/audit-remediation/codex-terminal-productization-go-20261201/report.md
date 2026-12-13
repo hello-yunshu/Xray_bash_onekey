@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-13，Round89）
+# 最新状态指针（2026-12-13，Round90）
+
+`3 → F → 4` Fail2ban 状态已接入独立只读页，修复了“任务函数存在但菜单漏注册 mode”的实际接线缺陷。页面显示安装状态、jail 数、当前/累计封禁和逐 jail 详情，支持 `2/R/D/0`，不展示 banned IP、raw 或路径；缺失/异常计数、部分 jail 查询失败、缺失/重复 Jail list 均 fail-closed，失败页不再展开原始 stderr。`r90d` 通过全仓 test/vet、CLI race、**1,267** catalog、137 源扫描及六语七组真实 PTY（14 张实际渲染图），产品 `b6312dd97` 的 7/7 PR + push Privacy Guard 全部成功；独立审查的 MAJOR/MINOR 均复核 CLOSED。
+
+本轮没有执行 Fail2ban 安装、卸载、封禁或解封，真实两节点均为已安装、0 jail；有活跃 jail/封禁、guard 与其他报告、完整六语宽高矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译和 OPS 仍 OPEN。整体 **NO_GO / OPEN**。详见 [Round90 报告](report-round90-20261213.md)。
+
+---
+
+# 历史状态指针（2026-12-13，Round89）
 
 `3 → G → 3` 阻断状态已与变更结果分离：只有 configured/applied 且无 drift 才显示正向状态；未配置、已配置未应用和 drift 分别表达，自定义域名/IP 只显示数量，国家、策略和 geo 详情有界展示。无效 JSON 缺少 `configured` 时 fail-closed，不再误报“未配置”。`r89a` 通过全仓 test/vet、CLI race、**1,259** catalog、137 源扫描及三组真实 PTY；真实节点为未配置/未应用且各有 2 条警告，未执行 apply/off。
 

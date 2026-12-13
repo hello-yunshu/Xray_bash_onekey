@@ -1,0 +1,32 @@
+{
+  "round": 90,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "00690eeaa02d11cdef2fa14d131f7ce5576c24c3",
+  "featureCommit": "f7c034157fbb7ec8f179215fb08e5d7cb7e76e7f",
+  "finalProductCommit": "b6312dd97f7cb8b2ddfe5e92af6fde00ad49c12d",
+  "candidate": "idleleo-r90d",
+  "candidateSha256": "e2287b6c5cbebec53e0888c1a2f0401fbbffcbbbd511d152c535335b17f85da7",
+  "catalogMessages": 1267,
+  "ci": "7/7 pull_request checks and push Privacy Guard success at b6312dd97; see evidence/round90-20261213/ci-product-head.json.",
+  "scope": {
+    "route": "3 -> F -> 4 (Network and security -> Firewall and Fail2ban -> View Fail2ban status)",
+    "before": "The task function existed but the registered menu choice lacked mode=fail2ban-status. Actual menu selection fell through to generic installed=true raw output and a pause; no structured totals, details or recheck loop.",
+    "after": "Registers the route and separates read-only status from mutation results. Shows not-installed, installed-with-totals, or unavailable. Totals include jail count and current/reported-total bans; details show validated per-jail name/counts and only announce raw availability. 2 details, R read-only recheck, D diagnostics, 0 back. Nonzero status has a dedicated bounded failure page with R/D.",
+    "failClosed": "Missing/wrong installed or jails fields, non-object jail, invalid name, missing/negative/fractional/non-number counters and sum overflow are unavailable. Core errors on missing/duplicate jail lists, any failed jail query, and incomplete or non-integer counters instead of returning a partial summary. Error page does not render stderr or raw JSON.",
+    "unchanged": "No install, uninstall, ban, unban or firewall mutation is invoked by this route. Advanced CLI and JSON schemas retain bannedIPs/raw and existing error behavior. No real jail mutation was performed."
+  },
+  "verification": {
+    "goGates": "r90d source: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1267 messages passed.",
+    "userMessages": "Fresh clean detached worktree at b6312dd97: 137 product Go sources passed. f7c034157 had a stale allowlist entry for errors.New text; removed in b6312dd97 and superseded.",
+    "realPTY": [
+      "Reality zh 80x24 summary/details/back/r/clean exit",
+      "TLS+WS+Nginx zh 40x24 same flow/clean exit",
+      "Reality en/fr/fa/ru/ko 80x24 same flow/clean exit"
+    ],
+    "realObservation": "Both nodes had fail2ban-client installed and reported zero jails and an empty jail list. No active jail or banned IP was observed through the real menu.",
+    "evidenceArtifacts": "21 sanitized PTY transcripts (7 locales/layouts x summary/details/recheck), 14 rendered PNG + 14 render.txt summary/details images, gates and candidate digest under evidence/round90-20261213/.",
+    "independentReview": "Initial CHANGES_REQUESTED identified weak jail validation, silent partial jail reads and raw diagnostic exposure. All three findings and route registration were verified CLOSED after fixes. A final MINOR strict-integer parsing finding was also CLOSED after strconv.Atoi and regression additions. Reviewer was static-only and did not approve the whole Goal.",
+    "notProven": "No real install/uninstall/jail/ban/unban mutation, active jail, banned IP, runtime jail failure or missing-counter host. Those states are fixture/unit verified only. Full six-language by width/height matrix, native RTL, 120 columns/40 rows, NO_COLOR/ASCII and other report pages remain open."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

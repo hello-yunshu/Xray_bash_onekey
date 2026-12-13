@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round89）
+# 当前状态（2026-12-13，Round90）
+
+`3 → F → 4` Fail2ban 状态已完成真实路由注册、结构化计数/详情、只读重查和脱敏失败页；核心不再跳过单个 jail 失败或接受不完整计数。最终 `r90d` 通过全仓 Go test/vet、CLI race、1,267 catalog、137 源消息扫描及 zh/en/fr/fa/ru/ko 七组真实 PTY，`b6312dd97` CI 7/7 + push Privacy Guard 成功，独立审查发现的问题全部复核关闭。
+
+未执行真实安装/卸载/封禁/解封，活跃 jail 与部分失败仍只有 fixture；Guard 等其他结果页、真实 iptables/TCP 写入、Rill active/stale、block drift、完整六语/宽高矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round90 报告](report-round90-20261213.md)。
+
+---
+
+## Round89 历史状态
 
 Round85–89 已结构化迁移审计、防火墙、TCP、Rill 与 block 状态页；只读查询不再套用变更成功结果，敏感路径、SHA、原始条目和诊断不进入普通正文。最终 `r89a` 通过全仓 Go test/vet、CLI race、1,259 catalog、137 源消息扫描及 zh/en 三组真实 PTY。真实节点 block 未配置/未应用，apply/off、drift 修复和数据面未测。
 
