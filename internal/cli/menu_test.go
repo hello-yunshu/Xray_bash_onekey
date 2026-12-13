@@ -262,7 +262,7 @@ func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
 		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
 	}
-	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+	for _, key := range []string{"menu.maintenance.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
 		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
 			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
 		}
@@ -1479,8 +1479,10 @@ func TestUserMutationConfirmationRetainsTargetInboundAndConsequences(t *testing.
 			i18n.T(language, "menu.category.2"),
 			i18n.T(language, "menu.action.removeUser"),
 			i18n.T(language, "menu.userChange.user"),
-			i18n.T(language, "menu.confirm.removeUser"),
-			i18n.T(language, "menu.confirm.removeUser.impact"),
+			i18n.T(language, "menu.userChange.removeNewConnections"),
+			i18n.T(language, "menu.userChange.removeOtherUsers"),
+			i18n.T(language, "menu.userChange.removeSessions"),
+			i18n.T(language, "menu.userChange.removeApply"),
 			i18n.T(language, "menu.confirm.rootUserChange"),
 			i18n.T(language, "menu.userChange.confirmRemove"),
 			i18n.T(language, "menu.cancel.default"),
@@ -1510,7 +1512,10 @@ func TestRemoveUserConfirmationCompactHeightKeepsContextAndDefaultNo(t *testing.
 			i18n.T(language, "menu.action.removeUser"),
 			i18n.T(language, "menu.userChange.user"),
 			"chosen-user", "8443",
-			i18n.T(language, "menu.confirm.removeUser.compactRisk"),
+			i18n.T(language, "menu.userChange.removeNewConnections"),
+			i18n.T(language, "menu.userChange.removeOtherUsers"),
+			i18n.T(language, "menu.userChange.removeSessions"),
+			i18n.T(language, "menu.userChange.removeApply"),
 			i18n.T(language, "menu.userChange.confirmRemove"),
 			i18n.T(language, "menu.cancel.default"),
 		} {
@@ -1714,7 +1719,7 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 		if strings.ContainsAny(frame, "─│") {
 			t.Fatalf("%s home should separate status groups with whitespace, not rules: %q", name, frame)
 		}
-		if !strings.Contains(frame, "Xray: active") || !strings.Contains(frame, "Reality + tcp") {
+		if !strings.Contains(frame, "Xray active") || !strings.Contains(frame, "Reality + tcp") {
 			t.Fatalf("%s home lost the service/connection hierarchy: %q", name, frame)
 		}
 	}
@@ -1726,7 +1731,7 @@ func TestInstalledHomeSeparatesConnectionSummaryOnWideTerminals(t *testing.T) {
 	}
 	plainWide := stripTerminalControls(wide)
 	for _, pair := range [][2]string{
-		{"Protocol: Reality + tcp", "Public port 443"},
+		{"Reality + tcp", "Public port 443"},
 		{"Users 3", "Cert N/A"},
 	} {
 		found := false
@@ -2103,8 +2108,8 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
 	}
-	if strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
-		t.Errorf("relay home repeats the disabled Users category with an extra note: %q", out.String())
+	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayLocalNA")) {
+		t.Errorf("relay home lacks the one explicit local-user applicability note: %q", out.String())
 	}
 	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+") [x]") {
 		t.Errorf("relay home must retain the visibly disabled Users category: %q", out.String())
@@ -2115,8 +2120,8 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if !strings.Contains(out.String(), "D  "+i18n.T("en", "menu.port.result.runDiagnostics")) {
 		t.Errorf("relay home must expose the available diagnostics next step: %q", out.String())
 	}
-	if !strings.Contains(out.String(), i18n.T("en", "menu.xray")+i18n.T("en", "menu.label.separator")+i18n.T("en", "menu.notApplicable")) {
-		t.Errorf("relay home must state that local Xray is not applicable: %q", out.String())
+	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayLocalNA")) {
+		t.Errorf("relay home must state that local Xray and users are not applicable: %q", out.String())
 	}
 	if !strings.Contains(menuComparableText(errOut.String()), menuComparableText(i18n.T("en", "menu.notApplicable"))) {
 		t.Errorf("relay user-management route was not blocked: stderr=%q", errOut.String())
@@ -2162,12 +2167,12 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 	var out bytes.Buffer
 	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24, Color: true}, data)
 	text := stripTestANSI(out.String())
-	for _, forbidden := range []string{"Installed", "Nginx: not applicable"} {
+	for _, forbidden := range []string{"Installed", "Nginx: not applicable", "Nginx: N/A"} {
 		if strings.Contains(text, forbidden) {
-			t.Errorf("home panel kept redundant or inapplicable status %q: %q", forbidden, text)
+			t.Errorf("home panel kept redundant or long status %q: %q", forbidden, text)
 		}
 	}
-	if !strings.Contains(text, "Xray: active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public port 443") {
+	if !strings.Contains(text, "Xray active") || !strings.Contains(text, "Reality + tcp") || !strings.Contains(text, "Public port 443") {
 		t.Fatalf("home panel omitted real applicable status: %q", text)
 	}
 	if strings.Contains(out.String(), "48;") || !strings.Contains(out.String(), "\x1b[32;1m●\x1b[0m") {
@@ -2178,7 +2183,7 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 	out.Reset()
 	renderHomeInstalled(Options{Out: &out}, config{lang: "en"}, menuTerminalCaps{Columns: 80, Rows: 24}, data)
 	for _, line := range strings.Split(out.String(), "\n") {
-		if strings.Contains(line, "Xray: active") && strings.Contains(line, "Nginx: active") {
+		if strings.Contains(line, "Xray active") && strings.Contains(line, "Nginx active") {
 			return
 		}
 	}
@@ -2252,6 +2257,22 @@ func TestInstalledHomeSixLanguageFactsFitTerminalWidth(t *testing.T) {
 	}
 }
 
+func TestHomeNarrowFooterKeepsLanguageOnTheShortcutLine(t *testing.T) {
+	for _, lang := range []string{"zh", "en"} {
+		for _, ascii := range []bool{false, true} {
+			rows := menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: ascii}, "0", "menu.exit")
+			if len(rows) != 1 {
+				t.Fatalf("%s ascii=%v 40-column footer wrapped into %d rows: %#v", lang, ascii, len(rows), rows)
+			}
+			for _, want := range []string{i18n.T(lang, "menu.exit"), i18n.T(lang, "menu.help"), i18n.T(lang, "menu.language.short")} {
+				if !strings.Contains(rows[0].Text, want) {
+					t.Errorf("%s ascii=%v narrow footer omitted %q: %q", lang, ascii, want, rows[0].Text)
+				}
+			}
+		}
+	}
+}
+
 func TestInstalledHomeNarrowPacksNotApplicableService(t *testing.T) {
 	data := menuDailyData{
 		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
@@ -2287,7 +2308,7 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
 	for _, want := range []string{
-		"A  " + i18n.T("en", "menu.action.addUser"),
+		"A  " + i18n.T("en", "menu.users.compact.add"),
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
 		"▸ bob",
@@ -2397,7 +2418,7 @@ func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
 	if !strings.Contains(out.String(), i18n.T("en", "menu.users.primaryProtectedShort")) {
 		t.Fatalf("primary R action lacks the compact protected marker: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "Selected: alice") ||
+	if !strings.Contains(out.String(), "▸ alice") ||
 		strings.Contains(out.String(), i18n.T("en", "menu.users.primaryCannotRemove")) {
 		t.Fatalf("user list lacks selected object or dumped the full restriction before R: %q", out.String())
 	}
@@ -2427,7 +2448,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	if !strings.Contains(normalized, i18n.T("en", "menu.users.primaryCannotRemove")) {
 		t.Fatalf("primary removal was not explained: %q", out.String())
 	}
-	if strings.Contains(out.String(), i18n.T("en", "menu.confirm.removeUser.impact")) {
+	if strings.Contains(out.String(), i18n.T("en", "menu.userChange.removeApply")) {
 		t.Fatalf("primary removal reached the confirmation page: %q", out.String())
 	}
 	after, err := os.ReadFile(configPath)
@@ -2443,7 +2464,7 @@ func TestUsersPageBlocksPrimaryRemovalBeforeConfirmation(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("non-primary preview exit=%d stderr=%q", code, errOut.String())
 	}
-	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.confirm.removeUser.compactRisk")) {
+	if !strings.Contains(strings.Join(strings.Fields(out.String()), " "), i18n.T("en", "menu.userChange.removeApply")) {
 		t.Fatalf("second user did not reach normal removal preview: %q", out.String())
 	}
 }
@@ -2576,7 +2597,6 @@ func TestUsersPageShowsUUIDActionAndSelection(t *testing.T) {
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"U  " + i18n.T("en", "menu.users.action.uuid"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
-		"Selected: alice",
 		"▸ alice",
 		"alice",
 	} {

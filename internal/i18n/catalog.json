@@ -1374,6 +1374,62 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "aab5918b964264622cea4c846b20f94115b66d854bb64bb82652f55fa1fe4af0"
     },
+    "menu.userChange.removeNewConnections": {
+      "source": "After removal is active, this user cannot establish new connections.",
+      "context": "Go remove-user preview: precise new-connection effect; no immediate disconnect promise",
+      "translations": {
+        "zh": "移除生效后，该用户将无法建立新连接。",
+        "en": "After removal is active, this user cannot establish new connections.",
+        "fr": "Une fois la suppression active, cet utilisateur ne peut plus établir de nouvelles connexions.",
+        "fa": "پس از اعمال حذف، این کاربر نمی‌تواند اتصال جدیدی برقرار کند.",
+        "ru": "После применения удаления этот пользователь не сможет устанавливать новые соединения.",
+        "ko": "제거가 적용된 후 이 사용자는 새 연결을 만들 수 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fa51bc2a7b469cab8a0e5e2ce65020a89a90b54a71a3139cd561199651a2a553"
+    },
+    "menu.userChange.removeOtherUsers": {
+      "source": "Other users and shared short IDs remain unchanged.",
+      "context": "Go remove-user preview: blast radius for other accounts and shared short IDs",
+      "translations": {
+        "zh": "其他用户和共享 short ID 保持不变。",
+        "en": "Other users and shared short IDs remain unchanged.",
+        "fr": "Les autres utilisateurs et les short ID partagés restent inchangés.",
+        "fa": "سایر کاربران و short IDهای مشترک بدون تغییر می‌مانند.",
+        "ru": "Другие пользователи и общие short ID не изменятся.",
+        "ko": "다른 사용자와 공유 short ID는 변경되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8f388a2dc8ad8fa2acfa8e422e4cf25eb8973881a6962d956e46572b2b7af771"
+    },
+    "menu.userChange.removeSessions": {
+      "source": "Existing sessions may continue or be interrupted depending on the live connection; immediate disconnection is not promised.",
+      "context": "Go remove-user preview: honest existing-session boundary pending live-session proof",
+      "translations": {
+        "zh": "既有会话可能继续或中断，取决于实时连接；不承诺立即断开。",
+        "en": "Existing sessions may continue or be interrupted depending on the live connection; immediate disconnection is not promised.",
+        "fr": "Les sessions existantes peuvent continuer ou être interrompues selon la connexion active ; une déconnexion immédiate n’est pas garantie.",
+        "fa": "نشست‌های موجود ممکن است بسته به اتصال زنده ادامه یابند یا قطع شوند؛ قطع فوری تضمین نمی‌شود.",
+        "ru": "Существующие сеансы могут продолжиться или прерваться в зависимости от соединения; немедленное отключение не гарантируется.",
+        "ko": "기존 세션은 활성 연결에 따라 계속되거나 중단될 수 있으며 즉시 연결 해제를 보장하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f29e06daf64a89a901002a8741638f3caa157cfcc2afb06b7af208908a08a74d"
+    },
+    "menu.userChange.removeApply": {
+      "source": "Confirming writes the managed config and restarts Xray through the existing transaction.",
+      "context": "Go remove-user preview: actual write and service impact",
+      "translations": {
+        "zh": "确认后将通过现有事务写入受管配置并重启 Xray。",
+        "en": "Confirming writes the managed config and restarts Xray through the existing transaction.",
+        "fr": "La confirmation écrit la configuration gérée et redémarre Xray via la transaction existante.",
+        "fa": "با تأیید، پیکربندی مدیریت‌شده نوشته و Xray از طریق تراکنش موجود راه‌اندازی مجدد می‌شود.",
+        "ru": "Подтверждение записывает управляемую конфигурацию и перезапускает Xray через существующую транзакцию.",
+        "ko": "확인하면 기존 트랜잭션을 통해 관리형 구성을 기록하고 Xray를 재시작합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7a000b8c3f7f7a8711e752102e9b38eddba0b35cc7b59d89212edc6fc9c6af6a"
+    },
     "menu.confirm.restore": {
       "source": "Apply this restore to replace the listed files and keep a pre-restore backup?",
       "context": "Go CLI menu: explicit confirmation for the previewed backup restore",
@@ -1906,6 +1962,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "7975bb1554e3bf1eeb62dad5eed5137dc9810c868555cee78cc853273a7361ad"
     },
+    "menu.home.relayLocalNA": {
+      "source": "Local Xray and user management are not applicable.",
+      "context": "Go home relay applicability note: no local Xray users",
+      "translations": {
+        "zh": "本机 Xray 与用户管理不适用。",
+        "en": "Local Xray and user management are not applicable.",
+        "fr": "Xray local et gestion des utilisateurs non applicables.",
+        "fa": "Xray محلی و مدیریت کاربران نامرتبط است.",
+        "ru": "Локальный Xray и управление пользователями неприменимы.",
+        "ko": "로컬 Xray 및 사용자 관리에 해당하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0898f15161d71c82f14053a14cfdf93781f1a3a371238f0a7a0d40d4c531af5c"
+    },
     "menu.home.relayPort": {
       "source": "Relay · public port %s",
       "context": "Go CLI menu: relay home public port summary",
@@ -1919,6 +1989,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "2b924917e3e71ed49e8d1ef847ce516ea652669e3e4909114136cdbffc694e76"
+    },
+    "menu.home.relaySummary": {
+      "source": "Relay · public port %s · backend %s",
+      "context": "Go home relay summary: public listener port and one real configured backend address",
+      "translations": {
+        "zh": "中转 · 端口 %s · 后端 %s",
+        "en": "Relay · public port %s · backend %s",
+        "fr": "Relais · port public %s · backend %s",
+        "fa": "رله · درگاه عمومی %s · بک‌اند %s",
+        "ru": "Ретранслятор · порт %s · бэкенд %s",
+        "ko": "중계 · 공용 포트 %s · 백엔드 %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f5116953ebc52f87e384eb083f32d87a3c57eb3ab2c4bff00a17dbe5547d7125"
     },
     "menu.home.runDiagnostics": {
       "source": "Run diagnostics",
@@ -2087,6 +2171,20 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "714df50d62a373e6dc3ca501673cb0034e5f376300f94fcc3bfb9016ff000e88"
+    },
+    "menu.language.short": {
+      "source": "Language",
+      "context": "Go menu shortcut: concise language label for narrow terminals",
+      "translations": {
+        "zh": "语言",
+        "en": "Language",
+        "fr": "Langue",
+        "fa": "زبان",
+        "ru": "Язык",
+        "ko": "언어"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a93139104936314ba18ed1b971cb0c2e0dc5e83b130b250aa767424d5298f5ca"
     },
     "menu.language.current": {
       "source": "Current",
@@ -17067,6 +17165,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "bc6a1daa944ae31d352fecb8c383d207b7a21809638e5cfc1f745d056a76c2ce"
+    },
+    "menu.maintenance.updates": {
+      "source": "Updates",
+      "context": "Go terminal menu: update status, check and apply group destination",
+      "translations": {
+        "zh": "更新",
+        "en": "Updates",
+        "fr": "Mises à jour",
+        "fa": "به‌روزرسانی",
+        "ru": "Обновления",
+        "ko": "업데이트"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b151f72b133625c5f1ca283cb2d04a4c68d610f424e1fc7e2e025de01ac27540"
     },
     "menu.node.title": {
       "source": "Node overview",

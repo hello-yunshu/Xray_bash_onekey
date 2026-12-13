@@ -338,7 +338,8 @@ func TestRenderRelayHomeDistinguishesNginxFromForwarding(t *testing.T) {
 	renderHomeData(Options{In: strings.NewReader(""), Out: &out}, config{lang: "en"}, data)
 	text := out.String()
 	for _, want := range []string{
-		"10.0.0.5:443", "0.0.0.0:8443",
+		"10.0.0.5:443", "8443",
+		i18n.T("en", "menu.home.relayLocalNA"),
 		i18n.T("en", "menu.home.relayForwardUnverified"),
 	} {
 		if !strings.Contains(text, want) {
@@ -351,8 +352,8 @@ func TestRenderRelayHomeDistinguishesNginxFromForwarding(t *testing.T) {
 	if strings.Contains(text, i18n.T("en", "menu.home.relayPort")) {
 		t.Errorf("relay home repeats the listener's public port: %q", text)
 	}
-	if strings.Contains(text, i18n.T("en", "menu.home.relayNoXray")) {
-		t.Errorf("relay home repeats the disabled Users category: %q", text)
+	if !strings.Contains(text, i18n.T("en", "menu.home.relayLocalNA")) {
+		t.Errorf("relay home omitted the combined local Xray/users applicability note: %q", text)
 	}
 }
 

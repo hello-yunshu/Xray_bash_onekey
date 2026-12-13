@@ -662,19 +662,29 @@ func menuShortcutRows(lang string, caps menuTerminalCaps, navigationKey, navigat
 		}
 		return key + "  " + label
 	}
+	languageMessage := "menu.language.short"
+	if caps.Columns > 60 {
+		languageMessage = "menu.language"
+	}
 	items := []string{
 		shortcut(navigationKey, navigationMessage),
 		shortcut("?", "menu.help"),
-		shortcut("L", "menu.language"),
+		shortcut("L", languageMessage),
 	}
-	combined := strings.Join(items, "   ·   ")
+	separator := "   ·   "
+	if caps.Columns <= 60 {
+		// The reference narrow footer uses two spaces, not a wide dotted
+		// separator. Reclaiming those columns keeps L on the same line.
+		separator = "  "
+	}
+	combined := strings.Join(items, separator)
 	// The renderer adds the shared two-column gutter; budget it so a 40-column
 	// terminal never wraps the shortcut toolbar unintentionally.
 	limit := max(1, caps.Columns-2)
 	if displayColumns(combined) <= limit {
 		return []menuRow{{Text: combined, Tone: menuToneShortcut}}
 	}
-	first := items[0] + "   ·   " + items[1]
+	first := items[0] + separator + items[1]
 	if displayColumns(first) <= limit {
 		return []menuRow{{Text: first, Tone: menuToneShortcut}, {Text: items[2], Tone: menuToneShortcut}}
 	}
@@ -1360,9 +1370,12 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 		// its actual state; the value itself carries N/A or unknown.
 		serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.nginx", data.NginxService))
 		servicesHealthy := len(serviceRows) == 2 && serviceRows[0].Tone == menuToneHealthy && serviceRows[1].Tone == menuToneHealthy
-		if len(serviceRows) == 2 && (servicesHealthy || caps.Columns <= 60) {
+		if len(serviceRows) == 2 {
 			left, right := serviceRows[0], serviceRows[1]
-			if caps.Columns <= 60 {
+			if caps.Columns <= 80 {
+				// The design keeps both service states on one line. Use the
+				// short labels at every supported width; when a translation
+				// still cannot fit, menuSummaryPair retains two honest rows.
 				left.Text = menuCompactServiceRow(cfg.lang, "menu.xray", data.XrayService)
 				right.Text = menuCompactServiceRow(cfg.lang, "menu.nginx", data.NginxService)
 				if data.NginxService.State == menuDataNotApplicable {
@@ -1372,11 +1385,6 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 					left.Text = i18n.T(cfg.lang, "menu.home.compact.serviceNA", i18n.T(cfg.lang, "menu.xray"))
 				}
 			}
-			if caps.Columns <= 60 {
-				// Keep concise labels even when the pair is too wide for one
-				// line; otherwise the fallback silently restores long text.
-				serviceRows[0].Text, serviceRows[1].Text = left.Text, right.Text
-			}
 			paired := menuSummaryPair(left, right, caps.Columns)
 			if len(paired) == 1 {
 				if servicesHealthy {
@@ -1384,8 +1392,15 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 					paired[0].AccentMarker = true
 				} else if left.Tone == right.Tone {
 					paired[0].Tone = left.Tone
+				} else {
+					// Do not paint a combined row healthy merely because one
+					// service is active; only the leading status marker is green.
+					paired[0].Tone = menuToneNormal
+					paired[0].AccentMarker = left.AccentMarker || right.AccentMarker
 				}
 				serviceRows = paired
+			} else if caps.Columns <= 80 {
+				serviceRows[0].Text, serviceRows[1].Text = left.Text, right.Text
 			}
 		}
 		for i := range serviceRows {
@@ -1484,14 +1499,14 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		nginx.Tone = menuToneNormal
 		nginx.AccentMarker = true
 	}
-	card := []menuRow{
-		nginx,
-		menuServiceRow(cfg.lang, "menu.xray", menuDataValue[string]{State: menuDataNotApplicable}),
-	}
+	card := []menuRow{nginx}
 	if data.Relay.State == menuDataKnown {
+		port := menuRelayListenerPort(data.Relay)
+		if port == "" {
+			port = i18n.T(cfg.lang, "menu.unknown")
+		}
 		card = append(card,
-			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), data.Relay.Value.Listener), Tone: menuToneMuted, Wrap: true},
-			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayTarget"), data.Relay.Value.Backend), Tone: menuToneMuted, Wrap: true},
+			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relaySummary"), port, sanitizeMenuText(data.Relay.Value.Backend)), Tone: menuToneMuted, Wrap: true},
 		)
 	} else {
 		tone := menuToneMuted
@@ -1500,6 +1515,7 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 		}
 		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayConfigMissing"), Tone: tone, Wrap: true})
 	}
+	card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayLocalNA"), Tone: menuToneMuted, Wrap: true})
 	// Forwarding is only healthy when a real client verified it. A stopped local
 	// Nginx is a known outage; everything else stays explicitly unverified.
 	if data.Forwarding.State == menuDataKnown && !data.Forwarding.Value {
@@ -1526,7 +1542,7 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 func menuHomeConnectionFacts(lang string, columns int, data menuDailyData) []menuRow {
 	var rows []menuRow
 	protocol := menuProtocolText(data)
-	if protocol != "" && columns > 60 {
+	if protocol != "" && columns > 80 {
 		protocol = menuLabel(lang, "menu.summary.protocol", protocol)
 	}
 	if protocol != "" {
@@ -2235,7 +2251,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if selected >= len(users) {
 				selected = -1
 			}
-			actionKeys := []string{"menu.action.addUser", "menu.users.action.share", "menu.users.action.qr", "menu.users.action.uuid", "menu.action.removeUser"}
+			actionKeys := []string{"menu.users.compact.add", "menu.users.action.share", "menu.users.action.qr", "menu.users.action.uuid", "menu.action.removeUser"}
 			if caps.Rows < 32 {
 				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
@@ -2270,8 +2286,6 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			}
 			if selected < 0 && len(users) > 0 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.chooseObject"), Tone: menuToneWarning, Wrap: true, Card: true})
-			} else if selected >= 0 {
-				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.selected", sanitizeMenuText(users[selected].DisplayName)), Tone: menuToneMuted, Wrap: true, Card: true})
 			}
 			rows := make([]menuRow, 0, len(users))
 			for i, user := range users {
@@ -3184,14 +3198,22 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 		rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.userChange.inbound"), sanitizeMenuText(inboundSummary)), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if mode == "remove-user" {
-		riskKey := "menu.confirm.removeUser.impact"
-		if lowHeight {
-			// Preserve the complete object/session risk semantics without the
-			// duplicate long root-change paragraph that pushed the title and
-			// target off a 40x24 screen.
-			riskKey = "menu.confirm.removeUser.compactRisk"
+		// Keep object identity, effects on new/existing sessions, and the
+		// write/restart consequence as separate scanning lines. Do not promise
+		// immediate disconnection: the core only guarantees rejection of new
+		// connections after the new config is active.
+		rows = append(rows, menuRow{Text: "", Card: false})
+		for _, item := range []struct {
+			key  string
+			tone menuTone
+		}{
+			{"menu.userChange.removeNewConnections", menuToneNormal},
+			{"menu.userChange.removeOtherUsers", menuToneMuted},
+			{"menu.userChange.removeSessions", menuToneMuted},
+			{"menu.userChange.removeApply", menuToneWarning},
+		} {
+			rows = append(rows, menuRow{Text: i18n.T(lang, item.key), Tone: item.tone, Card: true, Wrap: true})
 		}
-		rows = append(rows, menuRow{Text: i18n.T(lang, riskKey), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if mode == "uuid-user" {
 		verbKey = "menu.action.userUUID"
@@ -3200,7 +3222,7 @@ func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoo
 	if realRoot && (!lowHeight || mode != "remove-user") {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.confirm.rootUserChange"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
-	if !(lowHeight && mode == "remove-user") {
+	if mode != "remove-user" {
 		rows = append(rows, menuRow{Text: i18n.T(lang, impactKey), Tone: menuToneNormal, Card: true, Wrap: true})
 	}
 	if mode != "remove-user" {

@@ -33,10 +33,9 @@ func renderMaintenanceCategory(opts Options, cfg config) {
 	for i, action := range menuActions["6"] {
 		label := i18n.T(cfg.lang, action.key)
 		if action.target == "6-updates" {
-			// The short group summary distinguishes status, explicit check and
-			// confirmed apply without repeating all three long action labels on
-			// the maintenance home.
-			label = i18n.T(cfg.lang, "menu.maintenance.updatesGroup")
+			// The parent menu names the destination only. Status, remote check
+			// and confirmed apply remain separate choices on the nested page.
+			label = i18n.T(cfg.lang, "menu.maintenance.updates")
 		}
 		rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, label), Tone: menuToneAction, Wrap: true})
 	}
