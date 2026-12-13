@@ -1,17 +1,24 @@
 {
   "schemaVersion": 2,
-  "currentRound": 103,
+  "currentRound": 104,
   "date": "2026-12-14",
-  "productHead": "5d16a8d4cbc491db121c70c0f20336bab9c1d2e6",
-  "candidateSha256": "87077a024e851b8cfd45133b7e22f1e13f5d6e787df37fba9855ca554aaca71d",
-  "catalogMessages": 1354,
-  "currentCoverage": "menu-coverage-round103.json",
+  "productHead": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
+  "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+  "catalogMessages": 1364,
+  "currentCoverage": "menu-coverage-round104.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round103-20261214.md",
-  "currentEvidenceIndex": "evidence/round103-20261214/",
+  "currentReport": "report-round104-20261214.md",
+  "currentEvidenceIndex": "evidence/round104-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round103 S/C/main share result and QR fallback verified on r103h; six-language share, phone/client and owner approval remain open. Round100 home matrix: 18/18 real PTY across six languages and 40/80/120; no other-screen or owner approval claimed.",
+  "note": "Round104 certificate cleanup adds paginated plans, classified retention reasons and verified apply results. Other routes, six-language real PTY, visual owner acceptance and overall Goal remain open. Round103 S/C/main share and QR evidence remains retained.",
   "history": [
+    {
+      "round": 104,
+      "coverage": "menu-coverage-round104.json",
+      "candidate": "r104c",
+      "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+      "catalogMessages": 1364
+    },
     {
       "round": 103,
       "coverage": "menu-coverage-round103.json",

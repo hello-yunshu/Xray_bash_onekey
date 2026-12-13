@@ -1,4 +1,13 @@
-# Round103 子 Agent 与主 Agent 记录（2026-12-14）
+# Round104 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round104 证书清理审查 Agent | 只读审查计划绑定、默认取消、结果真实性、reason 分类、分页与测试 | 首轮 REQUEST_CHANGES：长预览无分页、空/错 apply JSON 假成功、reason 顺序和安全测试不足；修复后复核关闭，最后 Removed 计数与 context 取消两项也 CLOSED，限定范围无新阻断。未独立复跑 Go/PTY，不批准整体 Goal。详见 `evidence/round104-20261214/reviews/agent-review.json`。 |
+| 主 Agent | `menu_cert_cleanup.go`、`menu.go`、六语 catalog、测试、r104a–c 构建、真实 PTY、脱敏和账本 | r104c 全量 test/vet/race/catalog/build 通过；真实取消/删除和 30 项长计划 5 页 PTY 已取证。第一次 fixture 沙箱标记失败与采集器超时如实保留，未把失败写成成功。没有改变 core 删除/事务规则，没有降低门禁。 |
+
+---
+
+# 历史记录：Round103
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|

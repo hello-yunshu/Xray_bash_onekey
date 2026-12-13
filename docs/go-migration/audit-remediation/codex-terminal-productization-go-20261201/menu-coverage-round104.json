@@ -1,0 +1,34 @@
+{
+  "round": 104,
+  "date": "2026-12-14",
+  "productCommit": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
+  "candidate": "r104c",
+  "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+  "catalogMessages": 1364,
+  "routes": [
+    {
+      "id": "cert-cleanup",
+      "navigation": "4 -> 5 (legacy numeric certificate cleanup route)",
+      "state": "PRODUCTIZED_PREVIEW_PAGINATION_REASON_SUMMARY_VERIFIED_APPLY",
+      "notProven": "all reason categories via real PTY, real ACME state, active-reference refusal, transaction interruption/rollback, six-language PTY matrix, owner visual acceptance"
+    }
+  ],
+  "securityAndTruthfulness": [
+    "Existing deploy.ClearCertificates remains the only deletion and ownership/reference-scanning implementation.",
+    "Dry-run plan SHA is requested and apply passes the same expected hash.",
+    "Two explicit confirmations are required: 1 to leave the complete preview and 1 at the compact default-No confirmation; 0/EOF/context cancellation before apply makes no apply dispatch.",
+    "Apply response must match plan hash and dryRun=false; Removed must equal deletePlanned and Skipped must equal keptPlanned.",
+    "Unknown or malformed apply response is resultUnconfirmed, not a zero-value success.",
+    "Keep reasons are grouped into localized counts; raw keep paths/warnings and stderr are not expanded in the menu.",
+    "Sandbox delete paths are root-relative in the menu; real root paths remain absolute."
+  ],
+  "verification": {
+    "fullGoTestVetCLIDeployRaceCatalogBuild": "PASS r104c",
+    "sixLanguageCancelAndApplyCoreTests": "PASS",
+    "realPTY": "zh 80x24/40x24 cancel, en/zh 80x24/40x24 apply, r104b 40x24 five-page long preview; successful sessions rc=0 except explicitly recorded fixture-marker failure/collector timeout",
+    "filesystem": "cancel unchanged; two managed files removed in each successful apply; third-party.pem preserved; long-preview cancellation preserved all 15 long pairs",
+    "independentReview": "initial REQUEST_CHANGES; all MAJOR/MINOR subsequently CLOSED in scoped rereview; no overall Goal approval",
+    "newHeadCI": "PENDING_OBSERVATION"
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

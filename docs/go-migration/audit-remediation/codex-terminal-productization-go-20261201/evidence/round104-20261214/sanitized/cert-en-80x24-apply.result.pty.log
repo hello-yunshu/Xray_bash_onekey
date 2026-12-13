@@ -1,0 +1,48 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[33m  Xray: Unknown[0m
+[33m  Nginx: Unknown[0m
+[0m  Protocol: Reality + xhttp · Public port 443[0m
+[0m  Users 0 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m4
+[2J[H[1;36m  Menu › Certificates[0m
+
+  [36mC[0m  Certificate tasks
+[2m   Status, issue, renew and safe cleanup[0m
+  [36mA[0m  Automatic renewal
+[2m   Schedule status and managed renewal jobs[0m
+  [36mL[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Clean unused managed certificates… / Certificates[0m
+
+[33m  Only certificates with verified project ownership and no active references[0m
+[33m  will be removed. Files with unclear ownership or active references are kept.[0m
+[1m  Planned changes: remove 2 item(s); keep 1.[0m
+[0m  Planned for removal: etc/idleleo/cert/xray.crt[0m
+[0m  Planned for removal: etc/idleleo/cert/xray.key[0m
+[2m  Kept because project ownership is not proven: 1 item(s).[0m
+[33m  Remove the listed certificate files? The action uses the ownership and[0m
+[33m  live-reference checks shown above.[0m
+[33m  Default is cancel. Choose 1 to continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m1
+[2J[H[1;36m  Clean unused managed certificates… / Certificates[0m
+
+[31m  Certificate cleanup could not be completed. No success is claimed.[0m
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m
