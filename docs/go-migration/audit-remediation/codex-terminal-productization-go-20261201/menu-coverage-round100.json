@@ -1,0 +1,26 @@
+{
+  "round": 100,
+  "date": "2026-12-14",
+  "productCommit": "342cb7767",
+  "candidate": "r99b",
+  "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "catalogMessages": 1347,
+  "scope": "Installed healthy home only: six languages × 40/80/120 columns × 24 rows",
+  "matrix": {
+    "total": 18,
+    "cleanExit": 18,
+    "promptDetected": 18,
+    "widthAndHeightPass": 18,
+    "noCatalogKey": 18,
+    "source": "real idleleo-r34-visual read-only PTY",
+    "configShaUnchanged": true
+  },
+  "notProven": [
+    "Other 14 design screens at this product SHA",
+    "40-row height, NO_COLOR/ASCII, physical terminal, Windows/mobile",
+    "Native RTL shaping",
+    "Fault, certificate-due, unknown, relay or transaction-pending home variants",
+    "Independent visual verdict and owner acceptance"
+  ],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}
