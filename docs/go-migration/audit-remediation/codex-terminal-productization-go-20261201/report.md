@@ -1,8 +1,8 @@
 # 最新状态指针（2026-12-14，Round103）
 
-所选用户 S 分享和主菜单 `1 → 2` 已统一到结构化结果页：复用现有 `xray share --json`，校验用户绑定和必要字段，只显示目标、主动请求的 URI 与凭据提醒，不再输出独立 `uuid=` 或 ClashYAML；坏报告/错用户不显示链接。r34 取消零 dispatch 且配置未变，一次性测试容器完成用户页与主菜单真实成功 PTY。r103c 全量 Go 门禁、race、1,350 catalog 和构建通过。
+所选用户 S、C 与主菜单 `1 → 2` 已统一到结构化分享结果页：复用现有 `xray share --json`，校验非空用户绑定和必要字段，不显示独立 `uuid=` 或 ClashYAML；坏报告/空用户/错用户不显示链接。QR 失败、ASCII、终端不足或超宽均保留完整 URI，长 URI 的自动折行高度参与分页但不插入破坏复制的换行。r34 取消零 dispatch 且配置未变；r103h 四组真实 QR/ASCII PTY 均 rc=0，完整矩阵与 `qrencode` 一致，zbar 解码 URI 完全匹配。
 
-C 二维码仍是旧文本路径，六语真实分享、多用户/inbound、客户端导入未验证；18 屏 owner、其他拓扑和既有 Goal 项继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round103 报告](report-round103-20261214.md)。
+r103h 全量 Go 门禁、CLI+deploy race、1,354 catalog 和构建通过；最终限定范围独立审查 PASS。未做手机扫码、真实客户端导入、六语分享矩阵或 owner 视觉签收；18 屏、其他拓扑和既有 Goal 项继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round103 报告](report-round103-20261214.md)。
 
 ---
 

@@ -1,4 +1,14 @@
-# Round94–100 子 Agent 与主 Agent 记录（2026-12-13/14）
+# Round103 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round103 分享代码审查 Agent | 只读审查主菜单路由、用户绑定、控制字符、QR 与分页 | 首轮发现主菜单绕过、用户绑定、中间测试描述及长 URI 高度/硬换行风险；最终限定复核 PASS，五项 CLOSED、无新报告问题。未复跑 Go 测试或 PTY，不批准整体 Goal。完整过程见 `evidence/round103-20261214/review.json`。 |
+| Round103 视觉 QA Agent | 只读查看四张脱敏 PTY 重建 PNG | 总评 PARTIAL：层级/状态/操作/提醒 PASS；指出数字单位断行和 ASCII 撇号。主 Agent 在 r103h 修复并重拍，但未取得复审 PASS，更不是 owner 签收。 |
+| 主 Agent | 共享 `menu.go`/`menu_share.go`/`menu_terminal.go`、catalog、测试、r103c–h 构建、真实 PTY、zbar、脱敏与账本 | r103h 全量 test/vet/race/catalog/build 通过；四组 QR/ASCII PTY rc=0，zbar URI 完全一致。中途关于“标题滚出”的未经证实判断已更正，CRLF 损坏的脱敏图已重做。没有 Agent 自行降低门禁、合并 main、发布或操作生产 VPS。 |
+
+---
+
+# 历史记录：Round94–100
 
 | Round100 首页视觉 QA Agent | 只读对照 SCREEN_SPEC 与 18 组真实首页 VT/PNG | 六语均 PARTIAL；指出标题未右对齐、120 列无宽度利用差异、40 列页脚/长标签、RTL 未目视、ASCII NOT_VIEWED。未修改文件，未替 owner 签收。 |
 | 主 Agent | 六语 PTY 矩阵、验证、补充维护/语言帧、标题对齐实验与回退 | 18/18 技术检查通过；标题右对齐实验在真实 PTY 未生效，已完整撤销且未提交。没有把 PARTIAL 改写为 PASS，没有宣称 Goal 完成。 |

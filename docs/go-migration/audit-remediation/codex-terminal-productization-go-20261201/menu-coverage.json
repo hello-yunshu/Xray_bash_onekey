@@ -2,19 +2,22 @@
   "schemaVersion": 2,
   "currentRound": 103,
   "date": "2026-12-14",
-  "productHead": "9a6816887",
-  "candidateSha256": "dab984ba4b026a1420077621d03e23520f106806b21e68872bebf58e170b8899",
-  "catalogMessages": 1350,
+  "productHead": "5d16a8d4cbc491db121c70c0f20336bab9c1d2e6",
+  "candidateSha256": "87077a024e851b8cfd45133b7e22f1e13f5d6e787df37fba9855ca554aaca71d",
+  "catalogMessages": 1354,
   "currentCoverage": "menu-coverage-round103.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
   "currentReport": "report-round103-20261214.md",
   "currentEvidenceIndex": "evidence/round103-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "18/18 real home PTY across six languages and 40/80/120. No other-screen or owner approval claimed.",
+  "note": "Round103 S/C/main share result and QR fallback verified on r103h; six-language share, phone/client and owner approval remain open. Round100 home matrix: 18/18 real PTY across six languages and 40/80/120; no other-screen or owner approval claimed.",
   "history": [
     {
       "round": 103,
-      "coverage": "menu-coverage-round103.json"
+      "coverage": "menu-coverage-round103.json",
+      "candidate": "r103h",
+      "candidateSha256": "87077a024e851b8cfd45133b7e22f1e13f5d6e787df37fba9855ca554aaca71d",
+      "catalogMessages": 1354
     },
     {
       "round": 102,

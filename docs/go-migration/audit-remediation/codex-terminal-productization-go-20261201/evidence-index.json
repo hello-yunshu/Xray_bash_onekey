@@ -3,9 +3,9 @@
   "currentRound": 103,
   "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "9a6816887",
-  "headNote": "Round100 home PTY matrix evidence commit ec9aa731f; product remains 342cb7767.",
-  "productCommit": "9a6816887",
+  "productAndEvidenceHead": "5d16a8d4c",
+  "headNote": "Round103 QR/share product commit 5d16a8d4c; evidence ledger follows in the evidence commit.",
+  "productCommit": "5d16a8d4cbc491db121c70c0f20336bab9c1d2e6",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -22,7 +22,7 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1350,
+  "catalogMessages": 1354,
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
   "currentEvidence": "evidence/round103-20261214/",
@@ -69,7 +69,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round99 independent review found test assembly/height MINOR; fixed with real menuHomeInstalledPage. No overall Goal/visual approval.",
-  "ciForCurrentHead": "evidence/round103-20261214/ci-product-head.json: initial 4/8 success; final observation pending.",
+  "ciForCurrentHead": "PENDING_AFTER_QR_PRODUCT_COMMIT. Evidence commit f985e4b3a: 8/8 runs and 7/7 workflows success in evidence/round103-20261214/ci-product-head.json; it does not cover QR changes.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -106,8 +106,8 @@
       "evidence": "evidence/round103-20261214/",
       "report": "report-round103-20261214.md",
       "coverage": "menu-coverage-round103.json",
-      "productCommit": "9a6816887",
-      "note": "Safe selected-user share result for S and main 1->2; QR unchanged; no Goal approval."
+      "productCommit": "5d16a8d4c",
+      "note": "S/C/main share unified; QR size/failure/ASCII fallbacks; r103h PTY+zbar; no phone/client/six-language or Goal approval."
     },
     {
       "round": 102,

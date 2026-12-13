@@ -1,8 +1,8 @@
 # 当前状态（2026-12-14，Round103）
 
-用户分享与主菜单分享统一为安全结果页，报告绑定所选用户并隐藏独立 UUID/ClashYAML；真实取消、成功和主菜单修复后 PTY 已取证。最终 `9a6816887`，r103c 全量门禁通过，CI 以 `ci-product-head.json` 最终观察为准。
+用户 S/C 与主菜单分享统一为安全结果页，报告绑定非空所选用户并隐藏独立 UUID/ClashYAML；真实取消、成功、主菜单和 QR/ASCII PTY 已取证。r103h 全量门禁通过，catalog 1,354；产品提交 `5d16a8d4c` 已推送，新 HEAD CI 以最终快照为准。既有 `f985e4b3a` 证据提交 8/8 runs 成功，但不覆盖当前二维码差异。
 
-二维码、六语真实分享、多对象/客户端导入、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、D2/OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round103 报告](report-round103-20261214.md)。
+六语真实分享、多对象/客户端导入、手机扫码、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、D2/OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round103 报告](report-round103-20261214.md)。
 
 ---
 

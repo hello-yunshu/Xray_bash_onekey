@@ -1,0 +1,40 @@
+  Show QR code for selected user / Users
+
+  User share-test - reality/raw - share.example.test:8443
+  QR block graphics are unavailable in ASCII mode. The complete connection
+  link is shown below.
+  vless://<REDACTED_URI>
+  This link contains the selected user's credentials. Send it only to that
+  user; do not post it publicly.
+
+  0  Return to Users
+
+  Choose an action >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

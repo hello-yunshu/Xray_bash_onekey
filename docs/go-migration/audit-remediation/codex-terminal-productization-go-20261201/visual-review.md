@@ -1,4 +1,14 @@
-# 当前视觉与设计对照（2026-12-14，Round100）
+# 当前视觉与设计对照（2026-12-14，Round103）
+
+## Round103 分享/QR 结果页局部复核
+
+- r103e 独立视觉 QA 对信息层级、状态、返回操作和凭据提醒为 PASS，对 40 列数字/单位断行及 ASCII 撇号为 PARTIAL。r103h 已缩短尺寸文案并使用 ASCII apostrophe，重拍 40×24 可见完整 `63×40（列×行）`；尚未重新取得独立视觉 PASS，也不是 owner 签收。
+- 真实证据：[40×24 QR 降级](evidence/round103-20261214/rendered/r103h-qr-zh-40x24.png)、[80×24 QR 降级](evidence/round103-20261214/rendered/r103h-qr-zh-80x24.png)、[ASCII 降级](evidence/round103-20261214/rendered/r103h-qr-en-ascii-80x40.png)、[80×50 公开占位图](evidence/round103-20261214/rendered/r103h-qr-zh-80x50-redacted.png)。最后一张的矩阵占位是证据脱敏，不是产品界面；真实矩阵经 zbar 解码一致，但为避免公开测试凭据不保留可解码 QR。
+- 长 URI 不再被程序插入硬换行；终端自动折行高度计入分页。该结论仅限分享页和本次 227 字符 Reality 测试 URI，不代表所有长链接、六语或极端高度均完成视觉验收。
+
+---
+
+# 历史视觉入口（Round100）
 
 ## Round100 六语首页独立复核
 
