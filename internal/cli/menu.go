@@ -125,7 +125,7 @@ var menuActions = map[string][]menuChoice{
 	},
 	"6-migration": {
 		{key: "menu.action.migrationLadder", mode: "migration"},
-		{key: "menu.action.repairPreview", cmd: "repair --dry-run"},
+		{key: "menu.action.repairPreview", cmd: "repair --dry-run", mode: "repair-preview"},
 		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
 	},
 	"7": {

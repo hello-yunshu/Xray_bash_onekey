@@ -65,6 +65,8 @@ func runMenuMaintenanceTask(ctx context.Context, scanner *bufio.Scanner, opts Op
 		menuMaintenanceBackupVerify(ctx, scanner, opts, cfg)
 	case "backup-recover":
 		menuMaintenanceBackupRecover(ctx, scanner, opts, cfg)
+	case "repair-preview":
+		menuMaintenanceRepairPreview(ctx, scanner, opts, cfg)
 	case "cert-renew-check":
 		menuMaintenanceCertRenewCheck(ctx, scanner, opts, cfg, data)
 	case "cert-issue":

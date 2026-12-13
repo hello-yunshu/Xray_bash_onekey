@@ -163,7 +163,7 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
 		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
-		"6-migration":  {"repair --dry-run": "", "bridge audit": "", "": "migration"},
+		"6-migration":  {"repair --dry-run": "repair-preview", "bridge audit": "", "": "migration"},
 	}
 	for page, want := range wantRoutes {
 		if len(menuActions[page]) != len(want) {

@@ -16368,6 +16368,244 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "b3a3c8f370b0eb71fe3cb07179238aeb1f0a8e58a191aae9b52ec69fa08ce8ba"
     },
+    "menu.repair.preview.clean": {
+      "source": "No directory or permission repair is needed.",
+      "context": "Go menu repair dry-run summary when the existing core reports no planned actions",
+      "translations": {
+        "en": "No directory or permission repair is needed.",
+        "zh": "无需修复目录或权限。",
+        "fr": "Aucune réparation de dossier ou de permission nécessaire.",
+        "fa": "نیازی به تعمیر پوشه یا مجوز نیست.",
+        "ru": "Восстановление каталогов или прав не требуется.",
+        "ko": "디렉터리 또는 권한 복구가 필요하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c391d3f2a10cbcf04d2dcb9a17161f3d5690924b9e62d733dac973b4161bcb04"
+    },
+    "menu.repair.preview.changes": {
+      "source": "Planned repair actions: %d",
+      "context": "Go menu repair dry-run count before explicit confirmation",
+      "translations": {
+        "en": "Planned repair actions: %d",
+        "zh": "计划修复操作：%d 项",
+        "fr": "Actions de réparation prévues : %d",
+        "fa": "اقدام‌های تعمیر برنامه‌ریزی‌شده: %d",
+        "ru": "Запланированные действия восстановления: %d",
+        "ko": "예정된 복구 작업: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "78ce1d8bcd19d670766f3b595860feb150e6f471c17f20d3f3ab5658a727dde5"
+    },
+    "menu.repair.preview.scope": {
+      "source": "Only managed directories, file modes, the Xray group and stale update staging are in scope. Configuration contents and user data are not rewritten.",
+      "context": "Go menu repair preview impact boundary; no arbitrary paths or config rewrite",
+      "translations": {
+        "en": "Only managed directories, file modes, the Xray group and stale update staging are in scope. Configuration contents and user data are not rewritten.",
+        "zh": "范围仅限受管目录、文件权限、Xray 用户组和过期更新暂存；不会改写配置内容或用户数据。",
+        "fr": "Seuls les dossiers gérés, les modes de fichiers, le groupe Xray et les fichiers temporaires de mise à jour sont concernés. Le contenu de la configuration et les données utilisateur ne sont pas réécrits.",
+        "fa": "دامنه فقط پوشه‌های مدیریت‌شده، حالت فایل‌ها، گروه Xray و مرحله‌بندی قدیمی به‌روزرسانی است؛ محتوای پیکربندی و داده‌های کاربر بازنویسی نمی‌شوند.",
+        "ru": "Затрагиваются только управляемые каталоги, режимы файлов, группа Xray и устаревшие временные данные обновления. Содержимое конфигурации и пользовательские данные не переписываются.",
+        "ko": "관리되는 디렉터리, 파일 모드, Xray 그룹 및 오래된 업데이트 임시 파일만 대상입니다. 구성 내용과 사용자 데이터는 다시 작성하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "09014e557b9c2a1500bcab3f1fff2e37351928841fe8fa5eeb334a946753b1b6"
+    },
+    "menu.repair.preview.remaining": {
+      "source": "Unresolved checks: %d. Run diagnostics after the preview or repair; raw filesystem errors stay in the CLI report.",
+      "context": "Go menu repair count of remaining checks without exposing raw host paths or errors",
+      "translations": {
+        "en": "Unresolved checks: %d. Run diagnostics after the preview or repair; raw filesystem errors stay in the CLI report.",
+        "zh": "未解决检查：%d 项。可在预览或修复后运行诊断；底层文件系统错误保留在 CLI 报告中。",
+        "fr": "Contrôles non résolus : %d. Lancez un diagnostic après l’aperçu ou la réparation ; les erreurs système brutes restent dans le rapport CLI.",
+        "fa": "بررسی‌های حل‌نشده: %d. پس از پیش‌نمایش یا تعمیر عیب‌یابی را اجرا کنید؛ خطاهای خام سیستم فایل در گزارش CLI می‌مانند.",
+        "ru": "Нерешённые проверки: %d. После просмотра или восстановления запустите диагностику; необработанные ошибки файловой системы остаются в отчёте CLI.",
+        "ko": "해결되지 않은 검사: %d개. 미리 보기 또는 복구 후 진단을 실행하세요. 원시 파일 시스템 오류는 CLI 보고서에만 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0942154f69d99b596a04d090468ba7e731e2c09147aa3e58ab8de28adabc14cc"
+    },
+    "menu.repair.preview.apply": {
+      "source": "Apply these reversible repairs",
+      "context": "Go menu repair action opening the explicit execution confirmation",
+      "translations": {
+        "en": "Apply these reversible repairs",
+        "zh": "执行这些可逆修复",
+        "fr": "Appliquer ces réparations réversibles",
+        "fa": "اعمال این تعمیرهای برگشت‌پذیر",
+        "ru": "Применить эти обратимые исправления",
+        "ko": "이러한 가역적 복구 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12fdc0c896533cd806b684108b6b8956870b20579ad51bb1fbf515ffc0e76bea"
+    },
+    "menu.repair.preview.details": {
+      "source": "View repair action categories",
+      "context": "Go menu repair action opening localized counts by repair category",
+      "translations": {
+        "en": "View repair action categories",
+        "zh": "查看修复操作分类",
+        "fr": "Voir les catégories d’actions de réparation",
+        "fa": "مشاهده دسته‌های اقدام تعمیر",
+        "ru": "Посмотреть категории исправлений",
+        "ko": "복구 작업 범주 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "97b058a09651167003aab7cb62251466c029bc6c5e2e88769d4d1cbd691d940e"
+    },
+    "menu.repair.preview.confirm": {
+      "source": "Only the listed managed repair scope will change. The existing update lock, validation and rollback-safe core checks still apply.",
+      "context": "Go menu repair confirmation impact before calling the existing repair core without dry-run",
+      "translations": {
+        "en": "Only the listed managed repair scope will change. The existing update lock, validation and rollback-safe core checks still apply.",
+        "zh": "只会改变所列受管修复范围；现有更新锁、校验和安全回滚核心检查仍然生效。",
+        "fr": "Seule la portée de réparation gérée indiquée sera modifiée. Le verrou de mise à jour, la validation et les contrôles de récupération du cœur existant restent applicables.",
+        "fa": "فقط دامنه تعمیر مدیریت‌شده فهرست‌شده تغییر می‌کند؛ قفل به‌روزرسانی، اعتبارسنجی و بررسی‌های هسته امن همچنان اعمال می‌شوند.",
+        "ru": "Изменится только указанная управляемая область восстановления. Существующая блокировка обновлений, проверка и безопасное восстановление ядра сохраняются.",
+        "ko": "나열된 관리 복구 범위만 변경됩니다. 기존 업데이트 잠금, 검증 및 복구 안전 핵심 검사가 계속 적용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cc35f07ddc2edaeb8b0651ca82ef4e87027c72dc4458ce29c678e715227cb7db"
+    },
+    "menu.repair.action.directories": {
+      "source": "Create missing managed directories: %d",
+      "context": "Go menu repair localized category count for create-directory actions; paths stay in CLI JSON",
+      "translations": {
+        "en": "Create missing managed directories: %d",
+        "zh": "创建缺失的受管目录：%d 项",
+        "fr": "Créer les dossiers gérés manquants : %d",
+        "fa": "ایجاد پوشه‌های مدیریت‌شده غایب: %d",
+        "ru": "Создать отсутствующие управляемые каталоги: %d",
+        "ko": "누락된 관리 디렉터리 만들기: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7533aad86294b35c4674dbcb963d9cb010e679faedfa5222c2d0ceebff21de1e"
+    },
+    "menu.repair.action.permissions": {
+      "source": "Correct managed file or directory modes: %d",
+      "context": "Go menu repair localized category count for chmod actions",
+      "translations": {
+        "en": "Correct managed file or directory modes: %d",
+        "zh": "修正受管文件或目录权限：%d 项",
+        "fr": "Corriger les modes de fichiers ou dossiers gérés : %d",
+        "fa": "اصلاح حالت فایل‌ها یا پوشه‌های مدیریت‌شده: %d",
+        "ru": "Исправить режимы управляемых файлов или каталогов: %d",
+        "ko": "관리 파일 또는 디렉터리 모드 수정: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "be20d443011bec5336b6ceb658e81fd382f78382f5b4c81ef5990e89ca9941fa"
+    },
+    "menu.repair.action.group": {
+      "source": "Restore the Xray service group: %d",
+      "context": "Go menu repair localized category count for service-group ownership actions",
+      "translations": {
+        "en": "Restore the Xray service group: %d",
+        "zh": "恢复 Xray 服务用户组：%d 项",
+        "fr": "Restaurer le groupe du service Xray : %d",
+        "fa": "بازیابی گروه سرویس Xray: %d",
+        "ru": "Восстановить группу службы Xray: %d",
+        "ko": "Xray 서비스 그룹 복원: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8ba6472ba9a5745d77d66f0777076d6ecac8e717707448fd31acba63f438577c"
+    },
+    "menu.repair.action.locks": {
+      "source": "Remove stale locks or abandoned update staging: %d",
+      "context": "Go menu repair localized category count for stale lock and abandoned staging cleanup",
+      "translations": {
+        "en": "Remove stale locks or abandoned update staging: %d",
+        "zh": "清理过期锁或废弃更新暂存：%d 项",
+        "fr": "Supprimer les verrous périmés ou fichiers temporaires de mise à jour abandonnés : %d",
+        "fa": "حذف قفل‌های قدیمی یا مرحله‌بندی رها‌شده به‌روزرسانی: %d",
+        "ru": "Удалить устаревшие блокировки или брошенные временные данные обновления: %d",
+        "ko": "오래된 잠금 또는 중단된 업데이트 임시 파일 제거: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94f106f2abface74a100020de4afec85cf776823bb88188998fc6b75d855c372"
+    },
+    "menu.repair.action.other": {
+      "source": "Other managed repair actions: %d",
+      "context": "Go menu repair fallback count for a future or unrecognized action label; raw English is not treated as localized prose",
+      "translations": {
+        "en": "Other managed repair actions: %d",
+        "zh": "其他受管修复操作：%d 项",
+        "fr": "Autres actions de réparation gérées : %d",
+        "fa": "سایر اقدام‌های تعمیر مدیریت‌شده: %d",
+        "ru": "Другие управляемые действия восстановления: %d",
+        "ko": "기타 관리 복구 작업: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "57f75e264d72b98f1c36a56c58016e47b78d3571fb558cb21eb512828c212fc3"
+    },
+    "menu.repair.result.unavailable": {
+      "source": "The repair report is unavailable or unreadable. No successful repair or healthy state is inferred; use diagnostics or the CLI for details.",
+      "context": "Go menu repair invalid report or command failure without rendering raw host paths",
+      "translations": {
+        "en": "The repair report is unavailable or unreadable. No successful repair or healthy state is inferred; use diagnostics or the CLI for details.",
+        "zh": "修复报告不可用或无法解析；不会推断修复成功或状态健康。请使用诊断或 CLI 查看详情。",
+        "fr": "Rapport de réparation indisponible ou illisible. Aucune réparation réussie ni aucun état sain n’en sont déduits ; utilisez le diagnostic ou la CLI pour les détails.",
+        "fa": "گزارش تعمیر در دسترس نیست یا خوانا نیست؛ موفقیت تعمیر یا سلامت از آن استنباط نمی‌شود. برای جزئیات از عیب‌یابی یا CLI استفاده کنید.",
+        "ru": "Отчёт о восстановлении недоступен или нечитаем. Успешное восстановление или здоровое состояние не предполагаются; подробности доступны в диагностике или CLI.",
+        "ko": "복구 보고서를 사용할 수 없거나 읽을 수 없습니다. 복구 성공 또는 정상 상태로 해석하지 않으며, 진단이나 CLI에서 자세히 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dd207e6d431512acfe7c98f33d8ff13c0805c2edeeca3e96f2ff0fa0fac1b86c"
+    },
+    "menu.repair.result.healthy": {
+      "source": "Repair completed; no remaining repair check was reported.",
+      "context": "Go menu repair result only when the existing core reports healthy true",
+      "translations": {
+        "en": "Repair completed; no remaining repair check was reported.",
+        "zh": "修复完成；核心未报告剩余修复检查项。",
+        "fr": "Réparation terminée ; aucun contrôle de réparation restant signalé.",
+        "fa": "تعمیر کامل شد؛ بررسی تعمیر باقی‌مانده‌ای گزارش نشد.",
+        "ru": "Восстановление завершено; оставшихся проверок не сообщено.",
+        "ko": "복구가 완료되었으며 남은 복구 검사가 보고되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4a33a5d547c4abf1885152673f23da8206bed74612cf558b7afe6508109c1b54"
+    },
+    "menu.repair.result.unresolved": {
+      "source": "Repair ran, but some checks remain unresolved. Run diagnostics and review the CLI report before considering the node healthy.",
+      "context": "Go menu repair warning result when actions ran but healthy is false",
+      "translations": {
+        "en": "Repair ran, but some checks remain unresolved. Run diagnostics and review the CLI report before considering the node healthy.",
+        "zh": "修复已执行，但仍有未解决检查。请运行诊断并查看 CLI 报告，不要据此认定节点健康。",
+        "fr": "La réparation a été exécutée, mais certains contrôles restent non résolus. Lancez un diagnostic et consultez le rapport CLI avant de considérer le nœud sain.",
+        "fa": "تعمیر اجرا شد، اما برخی بررسی‌ها حل‌نشده مانده‌اند. پیش از سالم دانستن گره، عیب‌یابی و گزارش CLI را بررسی کنید.",
+        "ru": "Восстановление выполнено, но часть проверок осталась нерешённой. Запустите диагностику и просмотрите отчёт CLI, прежде чем считать узел здоровым.",
+        "ko": "복구가 실행되었지만 일부 검사가 해결되지 않았습니다. 노드가 정상이라고 판단하기 전에 진단을 실행하고 CLI 보고서를 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3ec3b98134f89d9b85c0d7afefe3c771caa178cbc390933ee42a6e401746b318"
+    },
+    "menu.repair.result.actions": {
+      "source": "Completed or recorded repair actions: %d",
+      "context": "Go menu repair result action count; does not imply all checks healthy",
+      "translations": {
+        "en": "Completed or recorded repair actions: %d",
+        "zh": "已完成或记录的修复操作：%d 项",
+        "fr": "Actions de réparation terminées ou consignées : %d",
+        "fa": "اقدام‌های تعمیر تکمیل‌شده یا ثبت‌شده: %d",
+        "ru": "Выполненные или записанные действия восстановления: %d",
+        "ko": "완료되거나 기록된 복구 작업: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c4f2b90c8134f7d34e46a0fd149fe87c53a02c6043349bcbf3c80ab3ee366284"
+    },
+    "menu.repair.result.remaining": {
+      "source": "Remaining unresolved checks: %d",
+      "context": "Go menu repair result remaining count without raw filesystem details",
+      "translations": {
+        "en": "Remaining unresolved checks: %d",
+        "zh": "剩余未解决检查：%d 项",
+        "fr": "Contrôles non résolus restants : %d",
+        "fa": "بررسی‌های حل‌نشده باقی‌مانده: %d",
+        "ru": "Оставшиеся нерешённые проверки: %d",
+        "ko": "남은 해결되지 않은 검사: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d4a97317a17e64f2f43676fdf7bbfa0af60e06071cb79c8570490e133e6e5a4"
+    },
     "menu.node.customSections": {
       "source": "Additional custom top-level sections: %s",
       "context": "Go menu node details lists unrecognized custom top-level names only; raw values are not shown",
