@@ -17277,6 +17277,160 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "002c63d9c8256c0cb0cc846e933dfefdc453e8e9098cc5115b1f097e2051fc74"
+    },
+    "menu.enabled": {
+      "source": "Enabled",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Enabled",
+        "zh": "已启用",
+        "fr": "Activé",
+        "fa": "فعال",
+        "ru": "Включено",
+        "ko": "활성화됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6f42c2a7a1274e7c35e4611579f7cc38c61471bfae672266e380bb3c4e4082bd"
+    },
+    "menu.disabled": {
+      "source": "Disabled",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Disabled",
+        "zh": "已停用",
+        "fr": "Désactivé",
+        "fa": "غیرفعال",
+        "ru": "Отключено",
+        "ko": "비활성화됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6503fa263266f15e119368790a815c34402a446857faaefca5bd1cf1157fd829"
+    },
+    "menu.rill.status.absent": {
+      "source": "Rill is not installed or no agent state was found.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Rill is not installed or no agent state was found.",
+        "zh": "未安装 Rill，或未发现代理状态。",
+        "fr": "Rill n’est pas installé ou aucun état d’agent n’a été trouvé.",
+        "fa": "Rill نصب نشده یا وضعیت عاملی یافت نشد.",
+        "ru": "Rill не установлен или состояние агента не найдено.",
+        "ko": "Rill이 설치되지 않았거나 에이전트 상태를 찾을 수 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b8cc79a8888ba2ecf61750dddd1177165cf424b0c00f29986dff28d866e46819"
+    },
+    "menu.rill.status.unobserved": {
+      "source": "Rill is installed, but no observation has been received yet.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Rill is installed, but no observation has been received yet.",
+        "zh": "Rill 已安装，但尚未收到观察数据。",
+        "fr": "Rill est installé, mais aucune observation n’a encore été reçue.",
+        "fa": "Rill نصب شده اما هنوز مشاهده‌ای دریافت نشده است.",
+        "ru": "Rill установлен, но наблюдения ещё не получены.",
+        "ko": "Rill이 설치되었지만 아직 관측 데이터가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "90328e984e707cb7f99e20acb9fc761a8d2dcd0c5225d34793dcbe34514bc159"
+    },
+    "menu.rill.status.active": {
+      "source": "The latest Rill observation is within the freshness window.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "The latest Rill observation is within the freshness window.",
+        "zh": "最新 Rill 观察数据仍在有效期内。",
+        "fr": "La dernière observation Rill se trouve dans la fenêtre de fraîcheur.",
+        "fa": "آخرین مشاهده Rill در بازه تازگی است.",
+        "ru": "Последнее наблюдение Rill находится в пределах окна актуальности.",
+        "ko": "최신 Rill 관측 데이터가 최신 상태 유지 기간 안에 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "674f5c92508bc0b36e7e5b3e65533264e3f52795d590b0b3ab92e8dd0bce6ccc"
+    },
+    "menu.rill.status.stale": {
+      "source": "The latest Rill observation is stale; check the agent and its data pipeline.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "The latest Rill observation is stale; check the agent and its data pipeline.",
+        "zh": "最新 Rill 观察数据已过期；请检查代理及其数据链路。",
+        "fr": "La dernière observation Rill est obsolète ; vérifiez l’agent et son pipeline de données.",
+        "fa": "آخرین مشاهده Rill قدیمی است؛ عامل و خط داده آن را بررسی کنید.",
+        "ru": "Последнее наблюдение Rill устарело; проверьте агент и канал данных.",
+        "ko": "최신 Rill 관측 데이터가 오래되었습니다. 에이전트와 데이터 파이프라인을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bf1adabe40c1fd740fb74850e58e64dbcc9a703d520033b3b466acf804e1e160"
+    },
+    "menu.rill.status.unknown": {
+      "source": "Rill state is unknown; no healthy status is inferred.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Rill state is unknown; no healthy status is inferred.",
+        "zh": "Rill 状态未知；不会推断为健康。",
+        "fr": "État Rill inconnu ; aucun statut sain n’est déduit.",
+        "fa": "وضعیت Rill نامشخص است؛ سلامت آن فرض نمی‌شود.",
+        "ru": "Состояние Rill неизвестно; исправность не предполагается.",
+        "ko": "Rill 상태를 알 수 없으며 정상으로 추정하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ba6fb5e97ba3c12c7f2dce180dad78f14ec999dcead1fc9b8de3ebfd6dfc3723"
+    },
+    "menu.rill.status.enabled": {
+      "source": "Configuration enabled: %s",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Configuration enabled: %s",
+        "zh": "配置启用状态：%s",
+        "fr": "Activation de la configuration : %s",
+        "fa": "فعال بودن پیکربندی: %s",
+        "ru": "Конфигурация включена: %s",
+        "ko": "구성 활성화: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "363ef7ad35b90e9b801fc95e9ba6c07af5a7471d6e932aca908de1d2bba5938c"
+    },
+    "menu.rill.status.observationAge": {
+      "source": "Latest observation age: %d seconds",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Latest observation age: %d seconds",
+        "zh": "最新观察数据年龄：%d 秒",
+        "fr": "Âge de la dernière observation : %d secondes",
+        "fa": "عمر آخرین مشاهده: %d ثانیه",
+        "ru": "Возраст последнего наблюдения: %d секунд",
+        "ko": "최신 관측 데이터 경과 시간: %d초"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "470c4dd66c5dfc65d1bcd9260ed7e1aaabd104d2db19867ed79fc7101a23fee7"
+    },
+    "menu.rill.status.warning": {
+      "source": "The agent reported a configuration or observation warning. Use diagnostics or the CLI for advanced details.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "The agent reported a configuration or observation warning. Use diagnostics or the CLI for advanced details.",
+        "zh": "代理报告了配置或观察警告。高级详情请使用诊断或 CLI。",
+        "fr": "L’agent a signalé un avertissement de configuration ou d’observation. Utilisez le diagnostic ou la CLI pour les détails avancés.",
+        "fa": "عامل هشدار پیکربندی یا مشاهده گزارش کرد. برای جزئیات پیشرفته از تشخیص یا CLI استفاده کنید.",
+        "ru": "Агент сообщил о предупреждении конфигурации или наблюдения. Для расширенных сведений используйте диагностику или CLI.",
+        "ko": "에이전트가 구성 또는 관측 경고를 보고했습니다. 자세한 내용은 진단 또는 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "53ccb0d9a84191fc9a2af0151cce9897fc04c506790e0b7be35dcb114b14b7c6"
+    },
+    "menu.rill.status.note": {
+      "source": "Rill is an observation integration. This read-only page does not start, stop or reconfigure it.",
+      "context": "Go menu Rill status: read-only agent observation summary",
+      "translations": {
+        "en": "Rill is an observation integration. This read-only page does not start, stop or reconfigure it.",
+        "zh": "Rill 是观察集成。本只读页不会启动、停止或重新配置它。",
+        "fr": "Rill est une intégration d’observation. Cette page en lecture seule ne le démarre, ne l’arrête ni ne le reconfigure.",
+        "fa": "Rill یک یکپارچه‌سازی مشاهده است. این صفحه فقط‌خواندنی آن را شروع، متوقف یا پیکربندی نمی‌کند.",
+        "ru": "Rill — интеграция наблюдения. Эта страница только для чтения не запускает, не останавливает и не перенастраивает его.",
+        "ko": "Rill은 관측 통합입니다. 이 읽기 전용 페이지는 Rill을 시작, 중지 또는 재구성하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "42301b5262f928afc5ff9fbd17093f368de5dba2672528ccc72e6f5db1fa87bf"
     }
   },
   "translationAcceptance": {

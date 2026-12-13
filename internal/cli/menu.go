@@ -92,7 +92,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "service-start", key: "menu.action.serviceStart", cmd: "service start", mode: "service-start"},
 		{ID: "service-stop", key: "menu.action.serviceStop", cmd: "service stop", mode: "service-stop"},
 		{ID: "service-restart", key: "menu.action.serviceRestart", cmd: "service restart", mode: "service-restart"},
-		{ID: "rill", key: "menu.action.rill", cmd: "rill status"},
+		{ID: "rill", key: "menu.action.rill", cmd: "rill status", mode: "rill-status"},
 		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3", mode: "traffic-sample"},
 		{ID: "speedtest", key: "menu.action.speedtest", cmd: "speedtest", mode: "speedtest"},
 	},
@@ -370,6 +370,9 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if runMenuTCPStatusTask(ctx, scanner, opts, displayCfg, selected) {
+			continue
+		}
+		if runMenuRillStatusTask(ctx, scanner, opts, displayCfg, selected) {
 			continue
 		}
 		if selected.mode == "backup-restore" {
