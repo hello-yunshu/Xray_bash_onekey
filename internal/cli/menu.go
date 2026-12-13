@@ -1359,9 +1359,9 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 	}
 	var serviceRows, summaryRows []menuRow
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
-		// Show only services relevant to this node role. On a healthy two-service
-		// node, pair both states in one status row; if either is unhealthy, keep
-		// separate rows so its warning tone stays attached to the affected service.
+		// Show only services relevant to this node role. Pair both states in one
+		// row when they fit; if a translation cannot fit, retain separate rows so
+		// each state stays readable and its warning tone remains attached.
 		if data.XrayService.State != menuDataNotApplicable {
 			serviceRows = append(serviceRows, menuServiceRow(cfg.lang, "menu.xray", data.XrayService))
 		}

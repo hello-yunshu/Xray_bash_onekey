@@ -18570,12 +18570,12 @@
       "source": "Failed stage: real VLESS+Reality client handshake through the requested public port. Configuration validation alone does not prove forwarding.",
       "context": "Go menu public-port result: stable failure stage and cause-specific next action; raw failurePoint and probe errors stay in details",
       "translations": {
+        "zh": "失败阶段：经请求端口进行真实 VLESS+Reality 客户端握手；配置校验不等于转发成功。",
         "en": "Failed stage: real VLESS+Reality client handshake through the requested public port. Configuration validation alone does not prove forwarding.",
-        "zh": "失败阶段：经请求的对外端口进行真实 VLESS+Reality 客户端握手。配置校验通过不等于转发成功。",
         "fr": "Étape en échec : handshake client VLESS+Reality réel via le port public demandé. La validation de config ne prouve pas le transfert.",
-        "fa": "مرحله ناموفق: دست‌دادن واقعی کلاینت VLESS+Reality از درگاه عمومی درخواستی. اعتبارسنجی پیکربندی به معنای عبور ترافیک نیست.",
-        "ru": "Сбой на этапе реального VLESS+Reality handshake через запрошенный публичный порт. Проверка конфигурации не доказывает прохождение трафика.",
-        "ko": "실패 단계: 요청한 공개 포트를 통한 실제 VLESS+Reality 클라이언트 핸드셰이크. 구성 검증만으로 포워딩이 증명되지 않습니다."
+        "fa": "مرحله ناموفق: دست‌دادن واقعی کلاینت VLESS+Reality از درگاه درخواستی؛ اعتبارسنجی پیکربندی به معنای عبور ترافیک نیست.",
+        "ru": "Сбой: реальный VLESS+Reality handshake через запрошенный порт; проверка конфигурации не доказывает прохождение трафика.",
+        "ko": "실패 단계: 요청 포트를 통한 실제 VLESS+Reality 클라이언트 핸드셰이크. 구성 검증만으로 포워딩이 증명되지 않습니다."
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "d23000866881c0634ccf0817f35f46e58813eaba130bf15f72ab0c25a919f839"
@@ -18623,18 +18623,18 @@
       "sourceHash": "c6c5676420c1bf48fa6551a91a480db791bc9dc23e5af6046221f2899fd5da45"
     },
     "menu.port.result.next.realityHandshake": {
-      "source": "First check DNS, firewall/security-group rules and the listener for the requested port, then run diagnostics or retry the client probe. Changing to another port alone will not fix an unreachable path.",
+      "source": "Check the requested port DNS, firewall and listener, then run diagnostics. Changing ports alone cannot repair an unreachable path.",
       "context": "Go menu public-port result: stable failure stage and cause-specific next action; raw failurePoint and probe errors stay in details",
       "translations": {
-        "en": "First check DNS, firewall/security-group rules and the listener for the requested port, then run diagnostics or retry the client probe. Changing to another port alone will not fix an unreachable path.",
-        "zh": "请先检查请求端口的 DNS、防火墙/安全组和监听状态，再运行诊断或重试客户端探测；仅换端口不能修复不可达链路。",
-        "fr": "Vérifiez d’abord DNS, pare-feu/groupe de sécurité et l’écoute du port demandé, puis lancez les diagnostics ou relancez la sonde. Changer de port ne réparera pas un chemin inaccessible.",
-        "fa": "نخست DNS، دیوار آتش/گروه امنیتی و شنونده درگاه درخواستی را بررسی کنید، سپس تشخیص یا آزمون کلاینت را دوباره اجرا کنید. تغییر تنها درگاه، مسیر غیرقابل‌دسترس را ترمیم نمی‌کند.",
-        "ru": "Сначала проверьте DNS, firewall/security group и прослушивание запрошенного порта, затем запустите диагностику или повторную проверку клиента. Одна смена порта не устранит недоступность пути.",
-        "ko": "먼저 요청 포트의 DNS, 방화벽/보안 그룹 및 리스너를 확인한 후 진단을 실행하거나 클라이언트 프로브를 재시도하세요. 포트만 바꿔도 연결 경로가 복구되지 않습니다."
+        "zh": "检查请求端口的 DNS、防火墙和监听状态，再运行诊断；仅换端口不能修复不可达链路。",
+        "en": "Check the requested port DNS, firewall and listener, then run diagnostics. Changing ports alone cannot repair an unreachable path.",
+        "fr": "Vérifiez le DNS, le pare-feu et l’écoute du port demandé, puis lancez les diagnostics. Changer de port ne répare pas un chemin inaccessible.",
+        "fa": "DNS، دیوار آتش و شنونده درگاه درخواستی را بررسی کنید، سپس تشخیص را اجرا کنید. تغییر درگاه به‌تنهایی مسیر غیرقابل‌دسترس را ترمیم نمی‌کند.",
+        "ru": "Проверьте DNS, firewall и прослушивание запрошенного порта, затем запустите диагностику. Смена порта сама по себе не устранит недоступность.",
+        "ko": "요청 포트의 DNS, 방화벽과 리스너를 확인한 후 진단을 실행하세요. 포트만 변경해서는 연결 경로를 복구할 수 없습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "3ce8b9b152615270aa7584c258ef5f93bb4717640aca85ca1c13c6cb10417723"
+      "sourceHash": "7c64bb05ce67a5c4311cfb964b7693c3987fdea011fe0a45959872e13543ac58"
     },
     "menu.port.result.next.serviceValidation": {
       "source": "Check the affected Xray/Nginx service and its configuration diagnostics first. Do not keep changing the port until the service validates and runs.",

@@ -448,6 +448,9 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 		}
 		if report.FailurePoint != "" {
 			result.detail = append(result.detail, menuRow{Text: "failurePoint: " + sanitizeMenuText(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true})
+			if stageKey := menuPublicPortFailureStageKey(report.FailurePoint); stageKey != "" {
+				result.detail = append(result.detail, menuRow{Text: i18n.T(cfg.lang, stageKey), Tone: menuToneMuted, Card: true, Wrap: true})
+			}
 		}
 		if report.RealityProbe != "" {
 			result.detail = append(result.detail, menuRow{Text: "realityProbe: " + sanitizeMenuText(report.RealityProbe), Tone: menuToneMuted, Card: true, Wrap: true})
@@ -738,9 +741,10 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		}
 		rows = append(rows, menuRow{Text: "× " + i18n.T(cfg.lang, "menu.port.result.errorTitle"), Tone: menuToneError, Card: true})
 		stageKey := menuPublicPortFailureStageKey(result.failurePoint)
-		if stageKey != "" {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, stageKey), Tone: menuToneWarning, Card: true, Wrap: true})
-		}
+		// The localized stage explanation is added to result.detail when the
+		// typed report is parsed. It stays out of the primary result so recovery
+		// and the next action remain visible; unknown stages keep their bounded
+		// generic reason below.
 		if detail != "" && !(stageKey != "" && detail == result.failurePoint) && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
 		} else if strings.Contains(upper, "ROLLED_BACK") && result.probe != "" {

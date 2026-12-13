@@ -1295,10 +1295,18 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 		var out bytes.Buffer
 		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 40}, menuResultPage(cfg, page, options))
 		got := menuComparableText(out.String())
-		for _, key := range []string{"menu.port.result.stage.realityHandshake", "menu.port.result.next.realityHandshake"} {
-			if !strings.Contains(got, menuComparableText(i18n.T(lang, key))) {
-				t.Errorf("%s missing %s: %q", lang, key, out.String())
-			}
+		if !strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.next.realityHandshake"))) {
+			t.Errorf("%s missing concise primary next action: %q", lang, out.String())
+		}
+		if strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.stage.realityHandshake"))) {
+			t.Errorf("%s long stage explanation must stay out of the primary result: %q", lang, out.String())
+		}
+		detailText := make([]string, 0, len(result.detail))
+		for _, row := range result.detail {
+			detailText = append(detailText, row.Text)
+		}
+		if !strings.Contains(menuComparableText(strings.Join(detailText, "\n")), menuComparableText(i18n.T(lang, "menu.port.result.stage.realityHandshake"))) {
+			t.Errorf("%s failure stage was lost from Details", lang)
 		}
 		if strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.failedNext"))) {
 			t.Errorf("%s still gives blanket choose-another-port advice: %q", lang, out.String())
@@ -2258,7 +2266,7 @@ func TestInstalledHomeSixLanguageFactsFitTerminalWidth(t *testing.T) {
 }
 
 func TestHomeNarrowFooterKeepsLanguageOnTheShortcutLine(t *testing.T) {
-	for _, lang := range []string{"zh", "en"} {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		for _, ascii := range []bool{false, true} {
 			rows := menuShortcutRows(lang, menuTerminalCaps{Columns: 40, Rows: 24, ASCII: ascii}, "0", "menu.exit")
 			if len(rows) != 1 {
