@@ -500,15 +500,8 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "share" && inboundIndex != nil {
-			args = append(args, "--inbound", strconv.Itoa(*inboundIndex))
-			args = append(args, "--user", shareUser)
-			// Reality links still need the address clients dial; the SNI is the
-			// camouflage identity, so the menu asks for it instead of inventing it.
-			host, ok := menuShareHost(ctx, scanner, opts, displayCfg)
-			if !ok {
-				continue
-			}
-			args = append(args, "--host", host)
+			menuUsersShare(ctx, scanner, opts, displayCfg, shareUser, *inboundIndex, false)
+			continue
 		}
 		cmd, commandArgs, _ := strings.Cut(selected.cmd, " ")
 		var rest []string

@@ -80,10 +80,17 @@ func TestMenuShareURIControlCharactersAreRemoved(t *testing.T) {
 }
 
 func TestMenuShareInvalidReportHasNoURI(t *testing.T) {
-	if _, ok := menuShareReportValid(0, []byte(`{"shareUri":"vless://secret@host","uuid":"x"}`)); ok {
-		t.Fatal("report missing required mode/host/port accepted")
+	valid := `{"mode":"reality","transport":"raw","email":"alice","host":"host","port":443,"shareUri":"vless://secret@host"}`
+	if _, ok := menuShareReportValid(0, []byte(`{"shareUri":"vless://secret@host","uuid":"x"}`), "alice"); ok {
+		t.Fatal("report missing required mode/transport/host/port accepted")
 	}
-	if _, ok := menuShareReportValid(8, []byte(`{"mode":"reality","host":"host","port":443,"shareUri":"vless://secret@host"}`)); ok {
+	if _, ok := menuShareReportValid(8, []byte(valid), "alice"); ok {
 		t.Fatal("nonzero exit accepted")
+	}
+	if _, ok := menuShareReportValid(0, []byte(valid), "bob"); ok {
+		t.Fatal("report for a different selected user accepted")
+	}
+	if _, ok := menuShareReportValid(0, []byte(valid), "alice"); !ok {
+		t.Fatal("valid matching report rejected")
 	}
 }

@@ -25,12 +25,15 @@ type menuShareReport struct {
 
 var menuShareDispatch = menuDispatchJSONErr
 
-func menuShareReportValid(code int, raw []byte) (menuShareReport, bool) {
+func menuShareReportValid(code int, raw []byte, selectedUser string) (menuShareReport, bool) {
 	var info menuShareReport
 	if code != 0 || json.Unmarshal(raw, &info) != nil {
 		return info, false
 	}
-	if info.Mode == "" || info.Host == "" || info.Port < 1 || info.Port > 65535 || info.ShareURI == "" {
+	if info.Mode == "" || info.Transport == "" || info.Host == "" || info.Port < 1 || info.Port > 65535 || info.ShareURI == "" {
+		return info, false
+	}
+	if selectedUser != "" && info.Email != selectedUser {
 		return info, false
 	}
 	return info, true
@@ -42,7 +45,7 @@ func menuUsersShareJSON(ctx context.Context, scanner *bufio.Scanner, opts Option
 	if ctx.Err() != nil {
 		return
 	}
-	info, ok := menuShareReportValid(code, raw)
+	info, ok := menuShareReportValid(code, raw, user)
 	cfg = menuSessionConfig(cfg)
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{
 		Title:      i18n.T(cfg.lang, "menu.users.action.share"),
