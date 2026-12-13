@@ -32,7 +32,7 @@ func menuBridgeAuditTask(ctx context.Context, scanner *bufio.Scanner, opts Optio
 		switch action {
 		case "2":
 			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
-				return menuPage{Title: i18n.T(c.lang, "menu.bridge.title"), Breadcrumb: i18n.T(c.lang, "menu.bridge.findings"), Summary: menuBridgeAuditDetailRows(c.lang, audit)}
+				return menuPage{Title: i18n.T(c.lang, "menu.bridge.title"), Breadcrumb: i18n.T(c.lang, "menu.group.migrationRepair"), Summary: menuBridgeAuditDetailRows(c.lang, audit)}
 			}, "menu.back", false)
 		case "M":
 			menuMigrationTask(ctx, scanner, opts, cfg, data)
