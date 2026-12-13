@@ -1,3 +1,20 @@
+# Round94–97 子 Agent 与主 Agent 记录（2026-12-13/14）
+
+| 参与者 | 实际范围 | 结果、提交与边界 |
+|---|---|---|
+| Round94 独立只读审查 | `16254ea3e` 删除不可达 `change-port`、用户/服务路径输入与回归测试 | verdict NONE：未发现误删可达功能；动态 PTY 未由审查者执行。工作区含空格的未跟踪 `menu 2.go/menu 3.go` 不参与 Go 构建，未认定为该提交缺陷。 |
+| Round94 账本 Agent | 仅更新 Round94 evidence-index、coverage、CI、agent-review、SHA256SUMS | 主 Agent 复核 7 项校验和与 JSON 后提交 `13313f8ed`；未改产品代码、未宣称 Goal 完成。 |
+| Round95 TCP 审查 Agent #1 | 只读审查 TCP plan/apply/rollback 产品页与 core | MAJOR：日志写入后的 permission 错误被误显示为普通预检权限问题。主 Agent 增加 `RecoveryUnverified`、菜单优先恢复文案及测试。 |
+| Round95 TCP 审查 Agent #2 | 复核恢复标记与回滚路径 | MAJOR：文件已恢复但 runtime/日志清理失败后，重试被误判为第三方 drift。主 Agent 允许精确 original-hash 的幂等恢复，并补两类重试与 drift 拒绝测试。 |
+| Round95 TCP 审查 Agent #3 | 聚焦复核重试修复 | CLOSED（仅该 scoped diff）；未运行测试或批准整体 Goal。 |
+| Round96 Fail2ban 审查 Agent | 安装/卸载 typed report、force、路径/IP/raw 泄漏 | 无 MAJOR，5 个 MINOR：卸载坏报告仍成功、冲突 jail 计数失真、force 保留计数、重启文案、warning/raw 脱敏。主 Agent 全部修复并复核 CLOSED；另修 sshd 未写入仍给 TrustHint。 |
+| Round97 卸载审查 Agent #1/#2 | 卸载预检、取消、dispatch、报告真实性、warning 脱敏 | 发现部分删除失败仍绿色成功、IP 泄漏、context.Background；后续又发现 purge 同类静默错误及文本 CLI 隐藏 warnings。主 Agent 逐项修复。最终未取得全 CLOSED 签字，`evidence/round97-20261214/reviews/agent-review.json` 明确保留此限制。 |
+| 主 Agent | 路由/共享接口、catalog、core 最小修复、全量构建与测试、真实 PTY/Docker/OPS 证据、正式账本与推送 | Round94 `16254ea3e`、Round95 `50999a44e`+`082f6794c`、Round96 `5ec05fa3b`+`686c10f9a`、Round97 `fef5de325`+`1b5ed87f5`；账本分别见各轮报告。没有 Agent 自行合并 main、打 tag、发布、操作生产 VPS 或降低门禁。 |
+
+并行边界：上述 Agent 均为只读审查或限定账本写入，没有多个 Agent 同时重写 `menu.go`/catalog；主 Agent 负责全部共享文件集成和最终结论。局部审查 CLOSED 不等于 `MENU_PRODUCT_QUALIFICATION`、`I18N_QUALIFICATION` 或 Goal 整体通过。
+
+---
+
 # Round30 子 Agent 记录（2026-12-11）
 
 | Agent | 实际范围 | 结果与边界 |

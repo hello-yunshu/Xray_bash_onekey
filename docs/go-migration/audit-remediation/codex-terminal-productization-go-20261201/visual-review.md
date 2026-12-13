@@ -1,4 +1,29 @@
-# 当前视觉入口（2026-12-11，Round30）
+# 当前视觉与设计对照（2026-12-14，Round97）
+
+## 18 屏主矩阵
+
+当前统一设计证据是 [Round81e 18 屏矩阵](design-screen-matrix-round81.json)与 [截图目录](evidence/round81-20261213/screens-final-r81e/)：18/18 有真实 PTY 转录、VT 文本和重建 PNG，18/18 提示符检查通过；独立视觉 QA 为 17 PASS，`add-user` 因静态重建图未绘制硬件光标记为 FAIL_VISIBLE_HARDWARE_CURSOR_NOT_RENDERED，原始 PTY 已确认 `输入用户名称 ›`。**所有 ownerAcceptance 均为 NOT_GRANTED，不能写成 18/18 签收。** 其中 home-new/home-legacy/home-relay 使用明确标注的只读 fixture，result-partial/error 等真实事务范围见矩阵字段。
+
+Round82–94 主要改善状态页、对象选择、结果建议、路径输入和证据真实性，并未重新统一拍摄最终 SHA 的 18 屏。Round95–97 新增页面如下：
+
+- TCP 六语真实“不支持能力”预览：[中文 80×24](evidence/round95-20261213/rendered/plan-zh-80x24.png)、[英文 40×24](evidence/round95-20261213/rendered/plan-en-40x24.png)、[法语](evidence/round95-20261213/rendered/plan-fr-80x24.png)、[波斯语](evidence/round95-20261213/rendered/plan-fa-80x24.png)、[俄语](evidence/round95-20261213/rendered/plan-ru-80x24.png)、[韩语](evidence/round95-20261213/rendered/plan-ko-80x24.png)。
+- TCP 真实 Apply/Rollback 结果：[应用](evidence/round95-20261213/rendered-real-mutation/apply.png)、[回滚](evidence/round95-20261213/rendered-real-mutation/rollback.png)；英语任务入口，非首页连续导航。
+- Fail2ban 组件结果（明确 fixture，不是真实安装/卸载）：[中文安装](evidence/round96-20261214/rendered-fixture/install-zh-80.png)、[中文卸载](evidence/round96-20261214/rendered-fixture/uninstall-zh-80.png)、[法语 40 列](evidence/round96-20261214/rendered-fixture/uninstall-fr-40.png)。
+- Xray 卸载真实沙箱 core 结果：[中文](evidence/round97-20261214/rendered/uninstall-zh-80.png)、[法语 40 列](evidence/round97-20261214/rendered/uninstall-fr-40.png)、[英文](evidence/round97-20261214/rendered/uninstall-en-80.png)。注意：英文文件名 `uninstall-en-80` 是采集器命名错误，内容实际执行了确认卸载，不能作为取消截图引用。
+
+## 与 SCREEN_SPEC 的差距（当前仍未关闭）
+
+1. 最新产品 SHA 没有重新统一拍摄 18 屏；r81e 的视觉结论不能自动覆盖 Round82–97 的所有共享布局变化。
+2. 中文 40 列出现句号单独换行，法语长标题/长标签存在不自然断词；本轮未改全局换行器。
+3. 部分结果页信息仍偏长，尤其卸载影响与恢复警告；虽已支持分页，但首屏信息密度和主动作层级仍需 owner 目视确认。
+4. 六语证据不均衡：TCP 有六语只读预览，卸载有六语测试但只有 zh/fr/en PTY；原生 RTL shaping、Windows、手机 SSH 未实测。
+5. 上述 PNG 均由真实 PTY 字节经终端网格重建，不是设计样例，也不是物理终端照片；fixture 图片已与真实业务图片分目录。
+
+**结论：READY_FOR_OWNER_VISUAL_REVIEW 的证据仍不完整，整体 NO_GO / OPEN。** 只有用户明确接受当前实际界面并满足其余菜单/六语门禁后，才能改为菜单验收 GO。
+
+---
+
+# 历史视觉入口（2026-12-11，Round30）
 
 最新实际截图、before/after、18 屏限定判定和独立 QA 修复闭环见 [Round30 报告](report-round30-20261211.md)、[Round30 视觉 QA](visual-qa-round30.md) 与 [Round30 屏幕矩阵](design-screen-matrix-round30.json)。这些截图来自真实 PTY/服务，不是 HTML 设计稿；当前结论是特定视觉与窄屏差距已关闭，**不是 18/18 无条件签收，也不是整体 Goal GO**。
 
