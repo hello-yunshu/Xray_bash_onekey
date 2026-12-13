@@ -72,7 +72,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round99 independent review found test assembly/height MINOR; fixed with real menuHomeInstalledPage. No overall Goal/visual approval.",
-  "ciForCurrentHead": "Product 21d790129: 8/8 success. Evidence head 85fe5205d: 8/8 success; see evidence/round107-20261214/ci-evidence-head-85fe5205d.json. Later task-locale evidence requires separate CI.",
+  "ciForCurrentHead": "Evidence/report head 4ae892182: 8/8 success including Test Install and production parity qualification; see evidence/round107-20261214/ci-head-4ae892182.json. Product cc1dfcee8 local full gates passed; earlier same-SHA cancelled runs were superseded by later evidence-head CI. CI does not establish owner visual acceptance or Goal completion.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
