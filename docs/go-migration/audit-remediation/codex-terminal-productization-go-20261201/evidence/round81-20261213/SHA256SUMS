@@ -122,7 +122,7 @@ fd7a3bb716069c01919467fa7754753c64ec1ac8bb1c71938100eee85620580c  pty/home-local
 537a1c69fc8f3cd69292db09db15b4d58f8701e6d1a1bf31c4e2b461ffe15356  pty/home-locales/rendered/home-zh-80x24.render.txt
 5585e536c0c6214fbe4cee9c81215f4bbbc6cf3c5ad249fe38aeac407c5e01fd  pty/home-locales/rendered/home-zh-80x40.png
 6af568e67c3d3b1b941ccfcd50f32d2594fc0849e937b731528463b0567e3c8e  pty/home-locales/rendered/home-zh-80x40.render.txt
-64af998dda486d6d5d30affee612eed471183869950fd14010cd3509a083c6a3  pty/home-locales/summary.json
+cd1cfff191c638943e83186974859794c0203aa21a0a56d215336c13690829fc  pty/home-locales/summary.json
 721351b73476b266073903a0c89dde34833b524c668ca5ca8c4c8b4452dcc860  pty/port-results/result-error/03-port-input.pty 2.log
 721351b73476b266073903a0c89dde34833b524c668ca5ca8c4c8b4452dcc860  pty/port-results/result-error/03-port-input.pty.log
 5937991d654ba38bc12337a06cb8811f0e5281b7507029532a1accbebb2f1419  pty/port-results/result-error/04-preview.pty 2.log
@@ -218,7 +218,7 @@ bafef9317921221985cbc9ab7f7d7f248740a730897fec0893f41889b9aa1d40  pty/user-previ
 28a1fd9562dac0ccf310c2460bd8867513c1013bf6dbbed504fbaf79c846a87e  pty/user-preview/remove-select-ru-80x24.pty.log
 c61525a82d00f64498ed2bcf1c98390c499ae4f2df76d3f9cb8c85092ee2ec00  pty/user-preview/remove-select-zh-40x24.pty.log
 ebd1e4aec1ab6f4dec8e41265d562dc3664238bc87961a50e2d779f4566c2004  pty/user-preview/remove-select-zh-80x24.pty.log
-867f63f45d9ddc4b2c5ddb9323c3b87befed274fecd31b3af89eb415fd82afce  pty/user-preview/summary.json
+ef8c3a50588b616b327b6f6a142002f7fbc9746e556452659d8ad9c74d36e8b7  pty/user-preview/summary.json
 fd57f4da4b969f10602025f65ebd2070c91493167126b32dd05ba79854246294  pty/user-preview/users-en-40x24.pty.log
 cc1caff40adfdc36f89776a29657f7b7bff5b65bf3a358dabc1abf3092d1b081  pty/user-preview/users-en-80x24.pty.log
 4d4d6a4628f8ed17af1c28c74d467079f1f0b500a89f23e5e112ae877858776a  pty/user-preview/users-fa-40x24.pty.log
@@ -232,7 +232,7 @@ e2f5320aa8a408518e1dec969544be0ba20be79343d59c6af346b4ee365c09fe  pty/user-previ
 d27e1cc9843fafb2981600dea6b0411495009a9fcc4c08419c2c3a6c24f66557  pty/user-preview/users-zh-40x24.pty.log
 aaee3468d34adf634b65100ab880066a87dd0f200c353afc460005e6e0ab7c07  pty/user-preview/users-zh-80x24.pty.log
 a92ceb92bfb7f59d14179b4898fa850f470fb03b8a11e7db1e4c47f0e4330434  review-index.html
-42f5636f7817f0f1a2222194712cb8414c7f1786d4260de1f063fd175fd53dc5  screens-final/capture-records.json
+731df74bd15952ca3c46e1624882d9fd024fac85674d991ac8c23b4a61b16893  screens-final/capture-records.json
 dec5e517d890ff0767e45aa5b8e20fb4e72f56c041c3aed7ff6a595f1c3c8870  screens-final/raw/add-user.pty.log
 3578a8795056c8fb984c457e8c6fea0d9ca333922e442a6941ae64855b9d1287  screens-final/raw/home-ascii.pty.log
 e8f5b60c9fb59e5ebb3be038267738534636c2009afd29311e5abb75da346a85  screens-final/raw/home-en.pty.log
@@ -341,7 +341,7 @@ cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066  screens-final-
 740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68  screens-final-r81e/result-partial.pty.log
 48ef7467cc632e909a047e1025ecd30686206b8e197cbc752cb16d97d1eadf4b  screens-final-r81e/result-partial.render.txt
 31a274934a287eabd00533e634f9d2dce3261f278cd5ae692d2e61ab03a00fbc  screens-final-r81e/state/99-final.json
-399f8918a2e216ab620d8d8c5db86fc2ebb8894622edf312008a7425e501405b  screens-final-r81e/state/capture-records.json
+0c5ef8d821c15d4c49d5ffc36e30c8f0a64aacd85084ce22c4a533fed2bd8289  screens-final-r81e/state/capture-records.json
 be3f8c39a4f00cdae2d506f329dead8ce68b95530fab74b5a327ffd3fc253ea7  screens-final-r81e/state/home-fault-after.json
 a3f5ab895ed52330b9aeb5fa8d2d2fcae22cc01e15ee37aab0fc4518dc9e433a  screens-final-r81e/state/ok-attempt.json
 183d76e3051c494e9acea41146250b043dd2230b9347b177420e60a69bb34bbb  screens-final-r81e/state/partial-after.json

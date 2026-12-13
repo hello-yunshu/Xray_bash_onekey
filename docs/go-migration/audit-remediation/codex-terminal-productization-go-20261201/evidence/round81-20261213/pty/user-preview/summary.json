@@ -3779,7 +3779,7 @@
         "impact": "Additional same-PTY closure only: module/session helper mistake after cancellation while waiting for the legacy pause. No delete navigation or write."
       }
     ],
-    "remote_raw_root": "/home/ubuntu/r81-user-preview/raw",
+    "remote_raw_root": "<sanitized-host-path>/r81-user-preview/raw",
     "export_policy": "Only sanitized .pty.log files and this single summary.json are copied locally. Rendered screens, scripts and unsanitized raw bytes remain remote."
   },
   "result_scope": "All required 12 independent confirm/cancel cases and first final deletion passed; same-PTY closure also passed after two additional harness-navigation failures were archived. Client connectivity and old-session disconnect timing remain unverified."

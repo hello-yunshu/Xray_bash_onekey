@@ -3,7 +3,7 @@
   "date": "2026-12-13",
   "scope": "six-language installed home page at fixed PTY geometry; no task/port/user action",
   "candidate": {
-    "hostPath": "/home/ubuntu/r43-clean/idleleo-r81a",
+    "hostPath": "<sanitized-host-path>/r43-clean/idleleo-r81a",
     "containerPath": "/tmp/idleleo-r81a",
     "sha256": "62e2e2d1ee732bbcaaaeff732114a4d7d27bab16528da5bf1438cf73db2e9e55",
     "sha256VerifiedBeforeRun": true,
