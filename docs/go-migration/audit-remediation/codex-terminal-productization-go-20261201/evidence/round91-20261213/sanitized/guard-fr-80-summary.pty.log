@@ -1,0 +1,52 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m3
+[2J[H[1;36m  Menu › Réseau et sécurité[0m
+
+  [36mG[0m  Guard et blocage
+[2m   Stratégie, leurre et destinations bloquées[0m
+  [36mF[0m  Pare-feu et Fail2ban
+[2m   Ports autorisés, protection et bannissements[0m
+  [36mT[0m  TCP et BBR
+[2m   Inspecter, appliquer ou annuler les réglages réseau[0m
+  [36mB[0m  Équilibrage de charge et relais
+[2m   Amonts, cibles de relais et serveurs dorsaux[0m
+  [36mA[0m  Toutes les tâches et raccourcis numériques
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0mg
+[2J[H[1;36m  Menu › Réseau et sécurité › Guard et blocage[0m
+
+  [36m1[0m  Afficher l’état Guard
+  [36m2[0m  Modifier la politique de sécurité
+  [36m3[0m  Afficher l’état du blocage
+  [36m4[0m  Appliquer les règles de blocage
+  [36m5[0m  Désactiver le blocage
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Afficher l’état Guard / Guard et blocage[0m
+
+[0m  Aucun frontal Reality+Nginx managé à SNI inconnu détecté. Guard n’est pas[0m
+[0m  applicable à ce nœud.[0m
+
+  [36m2[0m  Détails
+  [36mR[0m  Exécuter à nouveau
+  [36mD[0m  Lancer le diagnostic
+
+[2m  0  Retour[0m
+[1m  Choisissez une action › [0m

@@ -1,0 +1,33 @@
+{
+  "round": 91,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "c9e1de30ff80f580165f0a6441a2cea4cac39de9",
+  "functionalCommit": "4c29b8aa7ba30cec2de000bdb6ee8cd8a71055f2",
+  "finalProductCommit": "3a6c892eb4d51935beebe567a881d664242490ce",
+  "candidate": "idleleo-r91f",
+  "candidateSha256": "083d7af5be9437b690d9dfb5523515bd4b083a23cf795a3880fc5a8f28cce3a1",
+  "catalogMessages": 1283,
+  "ci": "7/7 pull_request checks and push Privacy Guard success at 3a6c892eb; see ci-product-head.json.",
+  "scope": {
+    "route": "3 -> G -> 1 (Guard and blocking -> View Guard status)",
+    "before": "Registered as local-xray-config; actual menu fell through to generic xray guard show and printed tls/applicable/status/policy, evidence paths and raw warning lines.",
+    "after": "Dedicated guard-status route and localized summary/details. State distinguishes N/A, active, configured, runtime-unverified, drift and inconsistent. Facts move to details for a clean N/A summary. 2 details, R recheck, D diagnostics, 0 back. No raw evidence/warning text.",
+    "coreIntegrity": "Unreadable existing front or unrecognized deny upstream is inconsistent, not N/A. Decoy requires exactly one valid deployed server_name; no metadata substitution. Non-decoy clears stale domain; decoy metadata domain must be present and equal. Unknown status/error fail closed.",
+    "unchanged": "xray guard set policy flow and advanced CLI/JSON fields remain. No isolate/reject/decoy policy change was executed on either real node."
+  },
+  "verification": {
+    "goGates": "r91f: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1 and translate_go.py --check 1283 passed.",
+    "userMessages": "Clean detached worktree at 3a6c892eb: 137 product Go sources passed.",
+    "realPTY": [
+      "Reality zh 80x24 summary/details/back/r/clean exit",
+      "TLS+WS+Nginx zh 40x24 same flow/clean exit",
+      "Reality en/fr/fa/ru/ko 80x24 same flow/clean exit"
+    ],
+    "realObservation": "Both nodes reported applicable=false, managedFront=false, enabled=false, status=not-applicable, zero evidence and warnings. No real active/drift/decoy Guard state was observed.",
+    "evidenceArtifacts": "21 sanitized transcripts, 14 rendered PNG + render.txt, full gates, PTY log and candidate digest under evidence/round91-20261213/.",
+    "independentReview": "Initial CHANGES_REQUESTED identified false N/A and decoy metadata provenance; follow-up found multiple server_name and stale/empty metadata domain gaps. All reported MAJOR/MINOR were CLOSED in focused static re-reviews, with no remaining confirmed BLOCKER/MAJOR in scope. Reviewer did not run tests or approve the whole Goal.",
+    "visualReview": "Independent visual review suggested reducing N/A density and shortening actions; implemented for r91f. User object-action IA and port failure recommendation remain open; result-partial was NOT_VIEWED by that reviewer.",
+    "notProven": "No real Guard policy mutation, active/drift/inconsistent/decoy deployment, full locale-by-size matrix, native RTL or 120-column/40-row verification."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

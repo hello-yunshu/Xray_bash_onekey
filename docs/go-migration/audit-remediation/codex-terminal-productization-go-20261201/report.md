@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-13，Round90）
+# 最新状态指针（2026-12-13，Round91）
+
+`3 → G → 1` Guard 状态已结构化并接入 `2/R/D/0`，不再输出 evidence 路径和原始 warning。更关键的是，独立审查促使 core 修复了两类虚假结论：已有前置配置不可读不再误报“不适用”，decoy 域名不再由元数据冒充已核实；多个 `server_name`、陈旧/空元数据域名也已 fail-closed 或判 drift。`r91f` 通过全仓 test/vet、CLI race、**1,283** catalog、137 源扫描及六语七组真实 PTY（14 张最终图），审查问题全部 CLOSED。真实两节点均为 not-applicable，未做 Guard 变更。
+
+视觉复核后的 N/A 摘要已去重、动作已缩短；用户对象选择和端口失败建议仍未关闭。active/drift/decoy 真实部署、其他报告、完整尺寸矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译和 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round91 报告](report-round91-20261213.md)。
+
+---
+
+# 历史状态指针（2026-12-13，Round90）
 
 `3 → F → 4` Fail2ban 状态已接入独立只读页，修复了“任务函数存在但菜单漏注册 mode”的实际接线缺陷。页面显示安装状态、jail 数、当前/累计封禁和逐 jail 详情，支持 `2/R/D/0`，不展示 banned IP、raw 或路径；缺失/异常计数、部分 jail 查询失败、缺失/重复 Jail list 均 fail-closed，失败页不再展开原始 stderr。`r90d` 通过全仓 test/vet、CLI race、**1,267** catalog、137 源扫描及六语七组真实 PTY（14 张实际渲染图），产品 `b6312dd97` 的 7/7 PR + push Privacy Guard 全部成功；独立审查的 MAJOR/MINOR 均复核 CLOSED。
 

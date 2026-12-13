@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round90）
+# 当前状态（2026-12-13，Round91）
+
+Guard 只读状态已完成结构化、六语真实 PTY 和独立审查闭环；core 不再把读取失败当 N/A，也不用元数据填补未核实的 decoy 域名。最终 `r91f` 通过全仓 Go test/vet、CLI race、1,283 catalog 和 137 源扫描，七组真实流程 rc=0。真实节点仅覆盖 N/A，active/drift/decoy 仍为 fixture；未执行策略变更。
+
+用户列表的对象操作 IA、端口失败原因化建议、其他报告页、真实 iptables/TCP 写入、Rill active/stale、block drift、完整六语/宽高矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round91 报告](report-round91-20261213.md)。
+
+---
+
+## Round90 历史状态
 
 `3 → F → 4` Fail2ban 状态已完成真实路由注册、结构化计数/详情、只读重查和脱敏失败页；核心不再跳过单个 jail 失败或接受不完整计数。最终 `r90d` 通过全仓 Go test/vet、CLI race、1,267 catalog、137 源消息扫描及 zh/en/fr/fa/ru/ko 七组真实 PTY，`b6312dd97` CI 7/7 + push Privacy Guard 成功，独立审查发现的问题全部复核关闭。
 

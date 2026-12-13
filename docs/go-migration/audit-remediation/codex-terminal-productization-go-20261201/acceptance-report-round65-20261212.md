@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round90）
+# 终端产品化阶段中文验收报告（截至 Round91）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round90（最终产品提交 `b6312dd97`，候选 `r90d`，1,267 catalog，CI 7/7 PR + push Privacy Guard 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–90 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round91（最终产品提交 `3a6c892eb`，候选 `r91f`，1,283 catalog；CI 以最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–91 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round91 增量**：Guard 状态页完成真实路由、六语摘要/详情/重查和脱敏；独立审查推动 core 修复“读取失败误报 N/A”和“decoy 域名/元数据假同步”，多 `server_name`、陈旧或空元数据域名也已收紧。全仓 Go 门禁、137 源扫描、七组真实 PTY 和审查复核通过。真实节点只有 N/A，未变更 Guard；整体仍 **NO_GO / OPEN**。详见 [Round91 报告](report-round91-20261213.md)。
 
 **Round90 增量**：Fail2ban 状态已接入 `3 → F → 4` 真实菜单，修复漏注册 mode 导致的通用输出；严格校验并完整汇总 jail 计数，部分查询失败/缺失或重复列表/异常计数 fail-closed；失败页不展开原始 IP、路径或 stderr。六语七组真实 PTY、14 张实际渲染图、全仓 Go 门禁和独立审查复核通过。真实节点均为已安装、0 jail，未做任何 Fail2ban 变更；因此它只关闭一个具体只读路由，不改变整体 **NO_GO / OPEN**。详见 [Round90 报告](report-round90-20261213.md)。
 
