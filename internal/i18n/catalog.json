@@ -18621,6 +18621,174 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "deb11547b052e048c265c3ac7604bfdf8af76dc0ef4efd7f6cc5cfbf220ec5fe"
+    },
+    "menu.uninstall.resultSummary": {
+      "source": "Removed entries: %d · service stopped: %t · service disabled: %t · configuration preserved: %t",
+      "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
+      "translations": {
+        "en": "Removed entries: %d · service stopped: %t · service disabled: %t · configuration preserved: %t",
+        "zh": "移除条目：%d · 服务已停止：%t · 服务已禁用：%t · 配置已保留：%t",
+        "fr": "Entrées supprimées : %d · service arrêté : %t · service désactivé : %t · configuration conservée : %t",
+        "fa": "موارد حذف‌شده: %d · سرویس متوقف شد: %t · سرویس غیرفعال شد: %t · پیکربندی حفظ شد: %t",
+        "ru": "Удалено записей: %d · служба остановлена: %t · автозапуск отключён: %t · конфигурация сохранена: %t",
+        "ko": "제거된 항목: %d · 서비스 중지: %t · 서비스 비활성화: %t · 구성 보존: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "67fb930d476808f778e1fe2edd8c96ed1ff3aca4791cb6e2808400d0f118cb5b"
+    },
+    "menu.uninstall.resultConfigNote": {
+      "source": "Managed components are removed; the retained Xray configuration and managed Nginx fragments are not removed by this keep-configuration uninstall. Reinstall may reuse them.",
+      "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
+      "translations": {
+        "en": "Managed components are removed; the retained Xray configuration and managed Nginx fragments are not removed by this keep-configuration uninstall. Reinstall may reuse them.",
+        "zh": "受管组件已移除；本次保留配置的卸载不会删除 Xray 配置和受管 Nginx 片段。重新安装时可能复用这些内容。",
+        "fr": "Les composants gérés sont supprimés ; cette désinstallation avec conservation ne supprime pas la configuration Xray ni les fragments Nginx gérés. Une réinstallation peut les réutiliser.",
+        "fa": "اجزای مدیریت‌شده حذف می‌شوند؛ این حذف با حفظ پیکربندی، پیکربندی Xray و قطعه‌های Nginx مدیریت‌شده را حذف نمی‌کند. نصب دوباره ممکن است از آنها استفاده کند.",
+        "ru": "Управляемые компоненты удаляются; при этом варианте с сохранением конфигурации конфигурация Xray и управляемые фрагменты Nginx не удаляются. Повторная установка может их использовать.",
+        "ko": "관리 구성 요소가 제거되며, 구성 보존 uninstall은 Xray 구성과 관리 Nginx 조각을 제거하지 않습니다. 다시 설치할 때 이를 재사용할 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fdd71fa71c8f8451ecfab65b30e42caf687cf477bac1ac52536c7ecc5a2c36e2"
+    },
+    "menu.uninstall.statusUnavailable": {
+      "source": "The installation state could not be verified, so uninstall was not started.",
+      "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
+      "translations": {
+        "en": "The installation state could not be verified, so uninstall was not started.",
+        "zh": "无法核实安装状态，因此未开始卸载。",
+        "fr": "L’état de l’installation n’a pas pu être vérifié ; désinstallation non démarrée.",
+        "fa": "وضعیت نصب قابل بررسی نبود؛ بنابراین حذف آغاز نشد.",
+        "ru": "Состояние установки проверить не удалось, поэтому удаление не запущено.",
+        "ko": "설치 상태를 확인할 수 없어 제거를 시작하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fe0b145af8aff21b5827f00b5c3cadaedba5da42df27f2c1bc82cbc8f3631610"
+    },
+    "menu.uninstall.failureNext": {
+      "source": "Uninstall did not return a verified complete result. Configuration may be preserved, but check service and component status before retrying; path-bearing details remain in the advanced CLI.",
+      "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
+      "translations": {
+        "en": "Uninstall did not return a verified complete result. Configuration may be preserved, but check service and component status before retrying; path-bearing details remain in the advanced CLI.",
+        "zh": "卸载未返回已验证的完整结果。配置可能仍被保留，但重试前请检查服务和组件状态；含路径的详情请查看高级 CLI。",
+        "fr": "La désinstallation n’a pas renvoyé de résultat complet vérifié. La configuration est peut-être conservée, mais vérifiez les services et composants avant de réessayer ; les détails avec chemins restent dans la CLI avancée.",
+        "fa": "حذف نتیجه کامل تأییدشده‌ای برنگرداند. ممکن است پیکربندی حفظ شده باشد، اما پیش از تلاش دوباره وضعیت سرویس و اجزا را بررسی کنید؛ جزئیات شامل مسیر در CLI پیشرفته است.",
+        "ru": "Удаление не вернуло проверенный полный результат. Конфигурация могла сохраниться, но перед повтором проверьте службы и компоненты; детали с путями доступны в расширенном CLI.",
+        "ko": "제거가 검증된 전체 결과를 반환하지 않았습니다. 구성은 보존되었을 수 있으므로 다시 시도하기 전에 서비스와 구성 요소 상태를 확인하세요. 경로가 포함된 세부 정보는 고급 CLI에 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4fbdbcfdd1ce1723c9d861d6b7b473b55e9a80392a09339d7007d5d1e0bb7482"
+    },
+    "menu.uninstall.warning.pathHidden": {
+      "source": "A path-bearing uninstall warning was hidden from this summary; use the advanced CLI for details.",
+      "context": "Go menu Xray uninstall: typed removal/service/config-preservation result and conservative failure guidance",
+      "translations": {
+        "en": "A path-bearing uninstall warning was hidden from this summary; use the advanced CLI for details.",
+        "zh": "含路径的卸载警告已从摘要中隐藏；详情请使用高级 CLI。",
+        "fr": "Un avertissement de désinstallation contenant un chemin a été masqué ; utilisez la CLI avancée pour les détails.",
+        "fa": "هشدار حذف شامل مسیر از این خلاصه پنهان شد؛ برای جزئیات از CLI پیشرفته استفاده کنید.",
+        "ru": "Предупреждение об удалении с путём скрыто; подробности доступны в расширенном CLI.",
+        "ko": "경로가 포함된 제거 경고는 요약에서 숨겼습니다. 자세한 내용은 고급 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d7ea8b5f768a3b7473a6e3e7800299d6b695301c5dd46cd670c7ceb647f70a28"
+    },
+    "menu.uninstall.resultWarnings": {
+      "source": "The command returned a report, but one or more cleanup steps need verification. This is not a verified complete uninstall.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "The command returned a report, but one or more cleanup steps need verification. This is not a verified complete uninstall.",
+        "zh": "命令已返回报告，但一个或多个清理步骤仍需核实；这不是已验证的完整卸载。",
+        "fr": "La commande a renvoyé un rapport, mais une ou plusieurs étapes de nettoyage doivent être vérifiées. Désinstallation complète non vérifiée.",
+        "fa": "فرمان گزارش برگرداند، اما یک یا چند مرحله پاک‌سازی نیاز به بررسی دارد. این حذف کامل تأییدشده نیست.",
+        "ru": "Команда вернула отчёт, но один или несколько шагов очистки требуют проверки. Полное удаление не подтверждено.",
+        "ko": "명령이 보고서를 반환했지만 하나 이상의 정리 단계를 확인해야 합니다. 검증된 완전한 제거가 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e914c4ceefed9c38710d3134571f25a3a21df0b04c3c05902e158cea8c420f8b"
+    },
+    "menu.uninstall.warning.stopFailed": {
+      "source": "Xray service stop was not confirmed; check the service before assuming traffic has stopped.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "Xray service stop was not confirmed; check the service before assuming traffic has stopped.",
+        "zh": "未能确认 Xray 服务已停止；在假定流量已中断前请检查服务。",
+        "fr": "L’arrêt du service Xray n’a pas été confirmé ; vérifiez le service avant de supposer le trafic arrêté.",
+        "fa": "توقف سرویس Xray تأیید نشد؛ پیش از فرض توقف ترافیک، سرویس را بررسی کنید.",
+        "ru": "Остановка службы Xray не подтверждена; проверьте службу, прежде чем считать трафик остановленным.",
+        "ko": "Xray 서비스 중지가 확인되지 않았습니다. 트래픽이 중단되었다고 가정하기 전에 서비스를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c785923aaf4622c6a8ace953e31bf4ad577e90008d0585d5494899b12d8738e0"
+    },
+    "menu.uninstall.warning.disableFailed": {
+      "source": "Xray service disable was not confirmed; check its boot-start state.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "Xray service disable was not confirmed; check its boot-start state.",
+        "zh": "未能确认 Xray 服务已禁用；请检查开机启动状态。",
+        "fr": "La désactivation du service Xray n’a pas été confirmée ; vérifiez son démarrage au boot.",
+        "fa": "غیرفعال‌سازی سرویس Xray تأیید نشد؛ وضعیت شروع هنگام بوت را بررسی کنید.",
+        "ru": "Отключение автозапуска Xray не подтверждено; проверьте состояние загрузки.",
+        "ko": "Xray 서비스 비활성화가 확인되지 않았습니다. 부팅 시작 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9390a8bf1db3c45b9c2906fb23b4d21bcba35ee69a1e06558a9f8c47bc1c4bd8"
+    },
+    "menu.uninstall.warning.unitRemoval": {
+      "source": "A managed Xray service unit may remain; verify remaining service metadata before reinstalling.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "A managed Xray service unit may remain; verify remaining service metadata before reinstalling.",
+        "zh": "可能仍有受管 Xray service unit；重新安装前请检查残留服务元数据。",
+        "fr": "Une unité de service Xray gérée peut subsister ; vérifiez les métadonnées de service avant une réinstallation.",
+        "fa": "ممکن است unit سرویس مدیریت‌شده Xray باقی مانده باشد؛ پیش از نصب دوباره فراداده سرویس را بررسی کنید.",
+        "ru": "Управляемый unit службы Xray мог остаться; проверьте метаданные службы перед повторной установкой.",
+        "ko": "관리 Xray 서비스 unit이 남아 있을 수 있습니다. 다시 설치하기 전에 남은 서비스 메타데이터를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "58cffaf13aa8c73c97f96cf4e805f0198601fcb9f518d192b6372f9f6344ee73"
+    },
+    "menu.uninstall.warning.componentRemoval": {
+      "source": "Some managed Xray files may remain; verify remaining components before reinstalling.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "Some managed Xray files may remain; verify remaining components before reinstalling.",
+        "zh": "部分受管 Xray 文件可能仍存在；重新安装前请检查残留组件。",
+        "fr": "Certains fichiers Xray gérés peuvent subsister ; vérifiez les composants restants avant une réinstallation.",
+        "fa": "ممکن است برخی فایل‌های مدیریت‌شده Xray باقی مانده باشند؛ پیش از نصب دوباره اجزای باقی‌مانده را بررسی کنید.",
+        "ru": "Некоторые управляемые файлы Xray могли остаться; проверьте компоненты перед повторной установкой.",
+        "ko": "일부 관리 Xray 파일이 남아 있을 수 있습니다. 다시 설치하기 전에 남은 구성 요소를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e31ae69df7de511bb5f312cd8dc159bf58d24f57b2b4b48e386c46c8a23a5143"
+    },
+    "menu.uninstall.warning.detailHidden": {
+      "source": "An additional uninstall warning contains host-specific detail and is hidden here; review the advanced CLI output if needed.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "An additional uninstall warning contains host-specific detail and is hidden here; review the advanced CLI output if needed.",
+        "zh": "另一条卸载警告包含主机特定信息，已在此隐藏；需要时请查看高级 CLI 输出。",
+        "fr": "Un autre avertissement de désinstallation contient des détails propres à l’hôte et est masqué ; consultez la CLI avancée si nécessaire.",
+        "fa": "هشدار حذف دیگری شامل جزئیات مختص میزبان است و اینجا پنهان شده است؛ در صورت نیاز خروجی CLI پیشرفته را ببینید.",
+        "ru": "Дополнительное предупреждение об удалении содержит сведения о хосте и скрыто; при необходимости проверьте вывод расширенного CLI.",
+        "ko": "추가 제거 경고에 호스트별 세부 정보가 있어 여기서는 숨겼습니다. 필요하면 고급 CLI 출력을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9c0450943d1792a1ab6045b180e08ffd9e31b5c2ecfd1af8d7e6ffe0975a3953"
+    },
+    "menu.uninstall.warning.purgeRemoval": {
+      "source": "Purge cleanup was incomplete; some configuration, Nginx or log directories may remain. Verify them before assuming all data was removed.",
+      "context": "Go menu Xray uninstall: conservative warning states without host paths or identifiers",
+      "translations": {
+        "en": "Purge cleanup was incomplete; some configuration, Nginx or log directories may remain. Verify them before assuming all data was removed.",
+        "zh": "彻底清理未完成；部分配置、Nginx 或日志目录可能仍存在。在假定所有数据已删除前请先核实。",
+        "fr": "Le nettoyage complet est incomplet ; certains répertoires de configuration, Nginx ou de journaux peuvent subsister. Vérifiez-les avant de supposer toutes les données supprimées.",
+        "fa": "پاک‌سازی کامل ناتمام ماند؛ ممکن است برخی پوشه‌های پیکربندی، Nginx یا گزارش باقی مانده باشند. پیش از فرض حذف همه داده‌ها، آنها را بررسی کنید.",
+        "ru": "Полная очистка не завершена; некоторые каталоги конфигурации, Nginx или журналов могли остаться. Проверьте их, прежде чем считать все данные удалёнными.",
+        "ko": "완전 정리가 완료되지 않아 일부 구성, Nginx 또는 로그 디렉터리가 남아 있을 수 있습니다. 모든 데이터가 삭제되었다고 가정하기 전에 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0b2c55a53b4bedc59f0b38bf95c726de309d4244ca18c3e4019890078ad93d60"
     }
   },
   "translationAcceptance": {

@@ -829,12 +829,10 @@ func TestMenuUninstallUsesSharedCoreAndKeepsConfiguration(t *testing.T) {
 		if code != 0 || errOut.Len() != 0 {
 			t.Fatalf("%s confirmed uninstall exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
 		}
-		normalized := strings.Join(strings.Fields(out.String()), " ")
-		removedPrefix := strings.SplitN(i18n.T(language, "xray.uninstall.removed"), "%s", 2)[0]
-		preserved := fmt.Sprintf(i18n.T(language, "xray.uninstall.configPreserved"), true)
-		if !strings.Contains(normalized, strings.Join(strings.Fields(removedPrefix), " ")) ||
-			!strings.Contains(normalized, strings.Join(strings.Fields(preserved), " ")) {
-			t.Errorf("%s localized uninstall result summary missing: %q", language, out.String())
+		normalized := menuComparableText(out.String())
+		summary := menuComparableText(i18n.T(language, "menu.uninstall.resultSummary", 4, false, false, true))
+		if !strings.Contains(normalized, summary) {
+			t.Errorf("%s localized uninstall result summary missing %q: %q", language, summary, out.String())
 		}
 		for _, rel := range []string{"usr/local/bin/xray", "etc/idleleo/v1/metadata.json", "usr/local/nginx", "etc/idleleo/v1/nginx.json"} {
 			if _, err := os.Stat(filepath.Join(root, rel)); !os.IsNotExist(err) {

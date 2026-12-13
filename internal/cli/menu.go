@@ -390,12 +390,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "uninstall" {
-			if args, ok := menuUninstall(ctx, scanner, opts, displayCfg); ok && ctx.Err() == nil {
-				fmt.Fprintln(opts.Out)
-				dispatchMenuCommand(ctx, opts, displayCfg, "xray", append([]string{"uninstall"}, args...))
-				fmt.Fprintln(opts.Out)
-			}
-			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+			menuUninstallTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "cert-cleanup" {

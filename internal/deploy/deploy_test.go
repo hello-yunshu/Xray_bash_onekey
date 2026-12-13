@@ -502,6 +502,37 @@ func TestFinalizeFailureMentionsManagedNginx(t *testing.T) {
 	}
 }
 
+func TestUninstallReportsIgnoredComponentRemovalFailure(t *testing.T) {
+	root := sandbox(t)
+	stubManagedNginx(t, nil, nil)
+	if _, err := Install(context.Background(), InstallSpec{
+		Root: root, SourceBinary: stubXray(t), Mode: "tls",
+		Port: 8443, Domain: "example.com", NoService: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	binPath := filepath.Join(root, binaryRel)
+	if err := os.Remove(binPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(binPath, "nested"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	report, err := Uninstall(context.Background(), UninstallSpec{Root: root, KeepNginxConf: true})
+	if err != nil {
+		t.Fatalf("uninstall returned error: %v", err)
+	}
+	found := false
+	for _, warning := range report.Warnings {
+		if strings.Contains(warning, "component removal was incomplete") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("removal failure hidden from warnings: %+v", report)
+	}
+}
+
 func TestUninstallAbortsBeforeXrayWhenNginxStopFails(t *testing.T) {
 	root := sandbox(t)
 	stubManagedNginx(t, nil, nil)

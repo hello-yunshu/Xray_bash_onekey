@@ -779,14 +779,20 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		if paths.Root == "/" {
 			if err := service(ctx, "stop", "xray"); err == nil {
 				rep.ServiceStopped = true
+			} else {
+				rep.Warnings = append(rep.Warnings, "xray service stop failed; verify the service before considering uninstall complete")
 			}
 			if err := service(ctx, "disable", "xray"); err == nil {
 				rep.ServiceDisabled = true
+			} else {
+				rep.Warnings = append(rep.Warnings, "xray service disable failed; verify boot state before considering uninstall complete")
 			}
 			_ = service(ctx, "daemon-reload")
 		}
 		if err := os.Remove(unitPath); err == nil {
 			rep.Removed = append(rep.Removed, unitRel)
+		} else if !os.IsNotExist(err) {
+			rep.Warnings = append(rep.Warnings, "xray unit removal failed; verify remaining managed service metadata")
 		}
 	}
 	for _, rel := range []string{binaryRel, paths.ManagerMetadata()} {
@@ -796,6 +802,8 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 		}
 		if err := os.Remove(p); err == nil {
 			rep.Removed = append(rep.Removed, rel)
+		} else if !os.IsNotExist(err) {
+			rep.Warnings = append(rep.Warnings, "managed xray component removal was incomplete; verify remaining files before reinstall")
 		}
 	}
 	// The managed front is part of the product: stop it and remove its tree and
@@ -823,6 +831,8 @@ func Uninstall(ctx context.Context, spec UninstallSpec) (UninstallReport, error)
 			}
 			if err := os.RemoveAll(p); err == nil {
 				rep.Removed = append(rep.Removed, rel)
+			} else {
+				rep.Warnings = append(rep.Warnings, "purge removal was incomplete; verify retained configuration/log directories before considering uninstall complete")
 			}
 		}
 	} else {

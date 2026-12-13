@@ -912,6 +912,9 @@ func xrayUninstall(ctx context.Context, opts Options, cfg config, args []string)
 	}
 	fmt.Fprint(opts.Out, i18n.T(cfg.lang, "xray.uninstall.removed", strings.Join(report.Removed, ",")))
 	fmt.Fprint(opts.Out, i18n.T(cfg.lang, "xray.uninstall.configPreserved", report.ConfigPreserved))
+	for _, warning := range report.Warnings {
+		fmt.Fprintf(opts.Err, "warning=%s\n", warning)
+	}
 	return 0
 }
 
