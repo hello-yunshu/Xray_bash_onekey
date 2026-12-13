@@ -243,6 +243,13 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 			continue // ours, rewrite below
 		}
 		delete(files, rel)
+		for i := range rep.Jails {
+			if rep.Jails[i].Written && fail2banJailOwnsFile(rep.Jails[i].Name, rel) {
+				rep.Jails[i].Written = false
+				rep.Jails[i].Reason = "existing unowned file left untouched"
+				rep.Jails[i].LogPath = ""
+			}
+		}
 		rep.Warnings = append(rep.Warnings,
 			fmt.Sprintf("left %s untouched: it exists but was not created by Idleleo", path))
 	}
@@ -308,7 +315,14 @@ func InstallFail2ban(ctx context.Context, spec Fail2banSpec) (Fail2banReport, er
 
 	// Suggest, never apply: a dynamic client address would put a stranger on
 	// the whitelist, so the operator types the command themselves.
-	if sshJail.Written {
+	sshJailWritten := false
+	for _, jail := range rep.Jails {
+		if jail.Name == "sshd" && jail.Written {
+			sshJailWritten = true
+			break
+		}
+	}
+	if sshJailWritten {
 		if ip := sshClientIP(); ip != "" {
 			rep.SSHClientIP = ip
 			rep.TrustHint = "idleleo fail2ban trust add --jail sshd --ip " + ip
@@ -383,6 +397,11 @@ func UninstallFail2ban(ctx context.Context, spec UninstallFail2banSpec) (Uninsta
 		}
 		for _, rel := range knownFail2banArtifacts() {
 			owned[rel] = true
+		}
+		for _, rel := range actual {
+			if !owned[rel] && strings.HasSuffix(rel, ".local") {
+				rep.Preserved = append(rep.Preserved, filepath.Join(paths.Root, rel))
+			}
 		}
 	}
 
@@ -475,6 +494,15 @@ func knownFail2banArtifacts() []string {
 		fail2banFilterDirRel + "/nginx-no-host.conf",
 		fail2banFilterDirRel + "/nginx-tls-error.conf",
 		fail2banRestartDropinRel,
+	}
+}
+
+func fail2banJailOwnsFile(jail, rel string) bool {
+	switch jail {
+	case "sshd", "nginx-badbots", "nginx-botsearch", "nginx-no-host", "nginx-tls-error":
+		return rel == fail2banJailDirRel+"/"+jail+".local"
+	default:
+		return false
 	}
 }
 

@@ -642,7 +642,14 @@ func menuNetworkFail2banInstall(ctx context.Context, scanner *bufio.Scanner, opt
 		menuPauseAfterOutput(ctx, scanner, opts, cfg)
 		return
 	}
-	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, menuNetworkContainerArgs(nil))
+	execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, menuNetworkContainerArgs(nil), "")
+	if execution.code == 0 {
+		if _, ok := menuFail2banInstallReportView(execution.report); !ok {
+			execution.code = 1
+			execution.diagnostic = i18n.T(cfg.lang, "menu.ops.invalidReport")
+		}
+	}
+	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
 }
 
 func menuNetworkFail2banUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
@@ -665,6 +672,12 @@ func menuNetworkFail2banUninstall(ctx context.Context, scanner *bufio.Scanner, o
 		// missing ownership metadata. The core still restricts deletion to
 		// fixed project artifacts and preserves third-party jails.
 		execution = menuNetworkDispatchCapture(ctx, opts, cfg, selected, append(args, "--force"), "")
+	}
+	if execution.code == 0 {
+		if _, ok := menuFail2banUninstallReportView(execution.report); !ok {
+			execution.code = 1
+			execution.diagnostic = i18n.T(cfg.lang, "menu.ops.invalidReport")
+		}
 	}
 	menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
 }
@@ -1119,6 +1132,8 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		if diagnostic != "" {
 			if selected.mode == "balance-add" || selected.mode == "balance-remove" {
 				diagnostic = menuNetworkBalanceErrorText(cfg.lang, diagnostic)
+			} else if selected.mode == "confirm-system" || selected.mode == "fail2ban-uninstall" {
+				diagnostic = menuNetworkFail2banErrorText(cfg.lang, diagnostic)
 			}
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.reason", diagnostic), Tone: menuToneWarning, Card: true, Wrap: true})
 		}
@@ -1132,9 +1147,13 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.warning", strings.Join(localized, "\n")), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	if warning := menuNetworkString(report, "warning"); warning != "" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.warning", warning), Tone: menuToneMuted, Card: true, Wrap: true})
+		localized := warning
+		if selected.mode == "confirm-system" || selected.mode == "fail2ban-uninstall" {
+			localized = menuNetworkWarningText(cfg.lang, warning)
+		}
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.warning", localized), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
-	if raw := menuNetworkString(report, "raw"); raw != "" {
+	if raw := menuNetworkString(report, "raw"); raw != "" && selected.mode != "confirm-system" && selected.mode != "fail2ban-uninstall" {
 		if first := menuFirstLine(raw); first != "" {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.network.result.reason", first), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
@@ -1169,14 +1188,43 @@ const (
 
 // menuNetworkWarningText translates stable core warnings at the presentation
 // boundary. Unknown diagnostics stay verbatim so no external error is hidden.
+func menuNetworkFail2banErrorText(lang, diagnostic string) string {
+	if strings.Contains(diagnostic, "fail2ban is not installed; install it first") {
+		return i18n.T(lang, "menu.network.fail2ban.error.notInstalled")
+	}
+	if strings.Contains(diagnostic, "no fail2ban manifest found") {
+		return i18n.T(lang, "menu.network.fail2ban.error.manifestRequired")
+	}
+	clean := menuFirstLine(host.RedactDiagnostic(diagnostic))
+	if strings.ContainsAny(clean, "/\\") || strings.Contains(clean, "permission denied") || strings.Contains(clean, "operation not permitted") {
+		return i18n.T(lang, "menu.network.fail2ban.error.fileOperation")
+	}
+	return clean
+}
+
 func menuNetworkWarningText(lang, warning string) string {
-	switch strings.TrimSpace(warning) {
-	case menuBalanceNoProbeWarning:
+	trimmed := strings.TrimSpace(warning)
+	switch {
+	case trimmed == menuBalanceNoProbeWarning:
 		return i18n.T(lang, "menu.network.balance.warning.noProbe")
-	case menuBalanceReloadWarning:
+	case trimmed == menuBalanceReloadWarning:
 		return i18n.T(lang, "menu.network.balance.warning.reloadSkipped")
+	case strings.HasPrefix(trimmed, "left ") && strings.HasSuffix(trimmed, " untouched: it exists but was not created by Idleleo"):
+		return i18n.T(lang, "menu.network.fail2ban.warning.foreignPreserved")
+	case trimmed == "the fail2ban package is still installed; only the Idleleo jails were removed":
+		return i18n.T(lang, "menu.network.fail2ban.warning.packageRemains")
+	case trimmed == "sandbox root: systemd service not touched":
+		return i18n.T(lang, "menu.network.fail2ban.warning.serviceNotTouched")
+	case strings.HasPrefix(trimmed, "restart fail2ban failed:"):
+		return i18n.T(lang, "menu.network.fail2ban.warning.restartFailed")
+	case strings.HasPrefix(trimmed, "enable fail2ban failed:"):
+		return i18n.T(lang, "menu.network.fail2ban.warning.enableFailed")
 	default:
-		return warning
+		clean := menuFirstLine(host.RedactDiagnostic(trimmed))
+		if strings.ContainsAny(clean, "/\\") {
+			return i18n.T(lang, "menu.network.fail2ban.warning.detailHidden")
+		}
+		return clean
 	}
 }
 
@@ -1248,6 +1296,75 @@ func menuNetworkBalanceErrorText(lang, diagnostic string) string {
 	return original
 }
 
+type menuFail2banMutationView struct {
+	written   int
+	skipped   int
+	files     int
+	removed   int
+	preserved int
+	restarted bool
+}
+
+func menuFail2banInstallReportView(report map[string]any) (menuFail2banMutationView, bool) {
+	jails, exists := report["jails"].([]any)
+	if !exists {
+		return menuFail2banMutationView{}, false
+	}
+	view := menuFail2banMutationView{}
+	for _, value := range jails {
+		jail, ok := value.(map[string]any)
+		if !ok {
+			return menuFail2banMutationView{}, false
+		}
+		name := menuNetworkString(jail, "name")
+		if !menuNetworkBoundedEnum(name, 48) {
+			return menuFail2banMutationView{}, false
+		}
+		written, ok := jail["written"].(bool)
+		if !ok {
+			return menuFail2banMutationView{}, false
+		}
+		if written {
+			view.written++
+		} else {
+			view.skipped++
+		}
+	}
+	files, exists := report["files"].([]any)
+	if !exists {
+		return menuFail2banMutationView{}, false
+	}
+	for _, file := range files {
+		if _, ok := file.(string); !ok {
+			return menuFail2banMutationView{}, false
+		}
+	}
+	view.files = len(files)
+	restarted, ok := report["serviceRestarted"].(bool)
+	if !ok {
+		return menuFail2banMutationView{}, false
+	}
+	view.restarted = restarted
+	return view, true
+}
+
+func menuFail2banUninstallReportView(report map[string]any) (menuFail2banMutationView, bool) {
+	removed, removedOK := report["removed"].([]any)
+	preserved, preservedOK := report["preserved"].([]any)
+	restarted, restartOK := report["serviceRestarted"].(bool)
+	if !removedOK || !preservedOK || !restartOK {
+		return menuFail2banMutationView{}, false
+	}
+	for _, list := range [][]any{removed, preserved} {
+		for _, value := range list {
+			if _, ok := value.(string); !ok {
+				return menuFail2banMutationView{}, false
+			}
+		}
+	}
+	return menuFail2banMutationView{removed: len(removed), preserved: len(preserved), restarted: restarted}, true
+}
+
 func menuNetworkResultRows(cfg config, mode string, report map[string]any) []menuRow {
 	row := func(key string, args ...any) menuRow {
 		return menuRow{Text: i18n.T(cfg.lang, key, args...), Tone: menuToneMuted, Card: true, Wrap: true}
@@ -1266,12 +1383,13 @@ func menuNetworkResultRows(cfg config, mode string, report map[string]any) []men
 			domain := menuNetworkString(report, "decoyDomain")
 			return []menuRow{row("menu.network.guard.resultPolicy", policyLabel, displayNetworkFact(domain))}
 		}
-	case "confirm-system", "fail2ban-uninstall":
-		if installed, ok := report["installed"].(bool); ok {
-			return []menuRow{row("menu.network.fail2ban.resultStatus", installed, len(menuNetworkSlice(report["jails"])))}
+	case "confirm-system":
+		if view, ok := menuFail2banInstallReportView(report); ok {
+			return []menuRow{row("menu.network.fail2ban.resultInstall", view.written, view.skipped, view.files, view.restarted)}
 		}
-		if removed := menuNetworkSlice(report["removed"]); removed != nil {
-			return []menuRow{row("menu.network.fail2ban.resultRemoved", len(removed), report["serviceRestarted"] == true)}
+	case "fail2ban-uninstall":
+		if view, ok := menuFail2banUninstallReportView(report); ok {
+			return []menuRow{row("menu.network.fail2ban.resultUninstall", view.removed, view.preserved, view.restarted)}
 		}
 	case "balance-add", "balance-remove":
 		if upstream := menuNetworkString(report, "upstream"); upstream != "" {

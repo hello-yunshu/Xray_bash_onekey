@@ -18453,6 +18453,160 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8bb8325cfc452024050024cdebaf888e773355f466feaf415caf1fcd86710f12"
+    },
+    "menu.network.fail2ban.resultInstall": {
+      "source": "Jails written: %d · skipped: %d · files: %d · Fail2ban restarted: %t",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "Jails written: %d · skipped: %d · files: %d · Fail2ban restarted: %t",
+        "zh": "已写入 jail：%d · 跳过：%d · 文件：%d · Fail2ban 已重启：%t",
+        "fr": "Jails écrits : %d · ignorés : %d · fichiers : %d · Fail2ban redémarré : %t",
+        "fa": "jailهای نوشته‌شده: %d · ردشده: %d · فایل‌ها: %d · Fail2ban راه‌اندازی مجدد شد: %t",
+        "ru": "Записано jail: %d · пропущено: %d · файлов: %d · Fail2ban перезапущен: %t",
+        "ko": "작성된 jail: %d · 건너뜀: %d · 파일: %d · Fail2ban 재시작: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bdfde1e64abdd09015ff2ef103e14861aea2c87ae5bbc7fc69e0c2f3eee93cad"
+    },
+    "menu.network.fail2ban.resultUninstall": {
+      "source": "Removed files: %d · third-party files preserved: %d · Fail2ban restarted: %t",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "Removed files: %d · third-party files preserved: %d · Fail2ban restarted: %t",
+        "zh": "已删除文件：%d · 保留第三方文件：%d · Fail2ban 已重启：%t",
+        "fr": "Fichiers supprimés : %d · fichiers tiers conservés : %d · Fail2ban redémarré : %t",
+        "fa": "فایل‌های حذف‌شده: %d · فایل‌های شخص ثالث حفظ‌شده: %d · Fail2ban راه‌اندازی مجدد شد: %t",
+        "ru": "Удалено файлов: %d · сохранено сторонних: %d · Fail2ban перезапущен: %t",
+        "ko": "제거된 파일: %d · 보존된 타사 파일: %d · Fail2ban 재시작: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d96bb97c4416b0fe27e27ee7196477bc7de9f0f5f0e240052f2218d4c64d00a3"
+    },
+    "menu.network.fail2ban.warning.foreignPreserved": {
+      "source": "A third-party or differently authored file was left untouched.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "A third-party or differently authored file was left untouched.",
+        "zh": "已保留第三方或内容不同的既有文件，未覆盖。",
+        "fr": "Un fichier tiers ou au contenu différent a été conservé sans modification.",
+        "fa": "یک فایل شخص ثالث یا با محتوای متفاوت بدون تغییر حفظ شد.",
+        "ru": "Сторонний или иной по содержимому файл оставлен без изменений.",
+        "ko": "타사 파일 또는 내용이 다른 기존 파일을 덮어쓰지 않고 보존했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f208b05fba2876c66646a76e7ada4955cd8d2b9ec47e8c2bf23fdf3da7a4e2d9"
+    },
+    "menu.network.fail2ban.warning.packageRemains": {
+      "source": "Only Idleleo-managed jails were removed; the Fail2ban package remains installed.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "Only Idleleo-managed jails were removed; the Fail2ban package remains installed.",
+        "zh": "仅移除 Idleleo 管理的 jail；Fail2ban 软件包仍保留安装。",
+        "fr": "Seules les jails gérées par Idleleo ont été supprimées ; le paquet Fail2ban reste installé.",
+        "fa": "فقط jailهای مدیریت‌شده Idleleo حذف شدند؛ بسته Fail2ban همچنان نصب است.",
+        "ru": "Удалены только jail, управляемые Idleleo; пакет Fail2ban остаётся установленным.",
+        "ko": "Idleleo가 관리하는 jail만 제거했으며 Fail2ban 패키지는 계속 설치되어 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a7300c2ba97f5f07d250aa555cecc9cb315bbe8d49dfc509dff80b6bcc079273"
+    },
+    "menu.network.fail2ban.warning.serviceNotTouched": {
+      "source": "This is a disposable sandbox root; the systemd service was not changed.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "This is a disposable sandbox root; the systemd service was not changed.",
+        "zh": "当前为一次性沙箱 root；未修改 systemd 服务。",
+        "fr": "Racine de test jetable ; le service systemd n’a pas été modifié.",
+        "fa": "این یک root آزمایشی یک‌بارمصرف است؛ سرویس systemd تغییر نکرد.",
+        "ru": "Это одноразовая песочница; служба systemd не изменялась.",
+        "ko": "일회용 샌드박스 root이므로 systemd 서비스를 변경하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "416232fad17a39f3563369367a1201d22ef2b8fc30065c351f72288c8a6c1ca0"
+    },
+    "menu.network.fail2ban.warning.restartFailed": {
+      "source": "Fail2ban did not restart successfully. Check the service before treating the jail changes as active.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "Fail2ban did not restart successfully. Check the service before treating the jail changes as active.",
+        "zh": "Fail2ban 未能成功重启。确认 jail 变更已生效前请先检查服务。",
+        "fr": "Fail2ban n’a pas redémarré correctement. Vérifiez le service avant de considérer les modifications de jails comme actives.",
+        "fa": "Fail2ban با موفقیت راه‌اندازی مجدد نشد. پیش از فعال دانستن تغییرات jail، سرویس را بررسی کنید.",
+        "ru": "Fail2ban не перезапустился. Проверьте службу, прежде чем считать изменения jail активными.",
+        "ko": "Fail2ban이 재시작되지 않았습니다. jail 변경이 활성화되었다고 판단하기 전에 서비스를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "58b48d478122b94a8fa8038a2ec7345c28920d4909ac5989f928768ffabd7f97"
+    },
+    "menu.network.fail2ban.warning.enableFailed": {
+      "source": "The configuration was written, but Fail2ban could not be enabled for boot. Check the service settings.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "The configuration was written, but Fail2ban could not be enabled for boot. Check the service settings.",
+        "zh": "配置已写入，但未能设置 Fail2ban 开机启用。请检查服务设置。",
+        "fr": "Configuration écrite, mais l’activation au démarrage de Fail2ban a échoué. Vérifiez les paramètres du service.",
+        "fa": "پیکربندی نوشته شد، اما فعال‌سازی Fail2ban برای بوت ممکن نشد. تنظیمات سرویس را بررسی کنید.",
+        "ru": "Конфигурация записана, но включить автозапуск Fail2ban не удалось. Проверьте настройки службы.",
+        "ko": "구성은 작성되었지만 Fail2ban 부팅 활성화에 실패했습니다. 서비스 설정을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4bba5d3826374e40d243c7bde6e94cef55bfe686dfd246631ccd6bf48b5d9c90"
+    },
+    "menu.network.fail2ban.error.notInstalled": {
+      "source": "Fail2ban is not installed. Install the distribution package first; the Go menu does not run the OS package manager, and no managed configuration was written.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "Fail2ban is not installed. Install the distribution package first; the Go menu does not run the OS package manager, and no managed configuration was written.",
+        "zh": "尚未安装 Fail2ban。请先由系统软件包管理器安装；Go 菜单不会调用系统包管理器，也未写入托管配置。",
+        "fr": "Fail2ban n’est pas installé. Installez d’abord le paquet de la distribution ; le menu Go n’exécute pas le gestionnaire de paquets et aucune configuration gérée n’a été écrite.",
+        "fa": "Fail2ban نصب نیست. ابتدا بسته توزیع را نصب کنید؛ منوی Go مدیر بسته سیستم را اجرا نمی‌کند و هیچ پیکربندی مدیریت‌شده‌ای نوشته نشده است.",
+        "ru": "Fail2ban не установлен. Сначала установите пакет дистрибутива; Go-меню не запускает менеджер пакетов, управляемая конфигурация не записывалась.",
+        "ko": "Fail2ban이 설치되어 있지 않습니다. 먼저 배포판 패키지를 설치하세요. Go 메뉴는 OS 패키지 관리자를 실행하지 않으며 관리 구성도 작성하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5ce2ed34f1381e83789054336c4bf09a4e102c30eee8ab0401ee8b2ea99b02d4"
+    },
+    "menu.network.fail2ban.error.manifestRequired": {
+      "source": "No ownership manifest was found. Review the listed candidates before explicitly confirming the limited forced cleanup; third-party files remain protected.",
+      "context": "Go menu Fail2ban install/uninstall: typed counts and localized safety guidance; paths stay in CLI diagnostics",
+      "translations": {
+        "en": "No ownership manifest was found. Review the listed candidates before explicitly confirming the limited forced cleanup; third-party files remain protected.",
+        "zh": "未找到所有权清单。请先核对候选文件，再明确确认有限的强制清理；第三方文件仍受保护。",
+        "fr": "Aucun manifeste de propriété trouvé. Vérifiez les candidats avant de confirmer explicitement le nettoyage forcé limité ; les fichiers tiers restent protégés.",
+        "fa": "هیچ مانیفست مالکیتی یافت نشد. پیش از تأیید صریح پاک‌سازی اجباری محدود، نامزدهای فهرست‌شده را بررسی کنید؛ فایل‌های شخص ثالث همچنان محافظت می‌شوند.",
+        "ru": "Манифест владельца не найден. Проверьте кандидатов перед явным подтверждением ограниченной принудительной очистки; сторонние файлы защищены.",
+        "ko": "소유권 매니페스트를 찾을 수 없습니다. 제한된 강제 정리를 명시적으로 확인하기 전에 후보를 검토하세요. 타사 파일은 계속 보호됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "052f3b729c4bea683883bda81fcc59e83ad4c87af4555141cee4a91b3bdfa34d"
+    },
+    "menu.network.fail2ban.error.fileOperation": {
+      "source": "The managed Fail2ban file operation failed or was denied. No successful cleanup is assumed; check permissions and service status, and use the advanced CLI for the path-bearing diagnostic.",
+      "context": "Go menu Fail2ban mutation: path-free file-operation failure and hidden path-bearing warning",
+      "translations": {
+        "en": "The managed Fail2ban file operation failed or was denied. No successful cleanup is assumed; check permissions and service status, and use the advanced CLI for the path-bearing diagnostic.",
+        "zh": "受管 Fail2ban 文件操作失败或被拒绝。不能假定清理已成功；请检查权限和服务状态，路径详情请使用高级 CLI。",
+        "fr": "L’opération sur les fichiers Fail2ban gérés a échoué ou été refusée. Aucun nettoyage réussi n’est supposé ; vérifiez les permissions et le service, et utilisez la CLI avancée pour le diagnostic avec chemin.",
+        "fa": "عملیات فایل مدیریت‌شده Fail2ban ناموفق بود یا رد شد. هیچ پاک‌سازی موفقی فرض نمی‌شود؛ مجوزها و وضعیت سرویس را بررسی کنید و برای تشخیص شامل مسیر از CLI پیشرفته استفاده کنید.",
+        "ru": "Операция с управляемым файлом Fail2ban завершилась ошибкой или отказана. Успешная очистка не предполагается; проверьте права и службу, а диагностику с путём смотрите в расширенном CLI.",
+        "ko": "관리 Fail2ban 파일 작업이 실패하거나 거부되었습니다. 정리가 성공했다고 가정하지 마세요. 권한과 서비스 상태를 확인하고 경로가 포함된 진단은 고급 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4e3592be17466c0f85446c8a1ddeaa58bcc06c995fc9e7f8fd4d324604a56a00"
+    },
+    "menu.network.fail2ban.warning.detailHidden": {
+      "source": "A path-bearing warning was hidden from this summary; review service status or the advanced CLI for details.",
+      "context": "Go menu Fail2ban mutation: path-free file-operation failure and hidden path-bearing warning",
+      "translations": {
+        "en": "A path-bearing warning was hidden from this summary; review service status or the advanced CLI for details.",
+        "zh": "含路径的警告已从摘要中隐藏；请查看服务状态或高级 CLI 了解详情。",
+        "fr": "Un avertissement contenant un chemin a été masqué dans ce résumé ; vérifiez l’état du service ou la CLI avancée pour les détails.",
+        "fa": "هشداری شامل مسیر از این خلاصه پنهان شد؛ برای جزئیات وضعیت سرویس یا CLI پیشرفته را بررسی کنید.",
+        "ru": "Предупреждение с путём скрыто из сводки; подробности смотрите в состоянии службы или расширенном CLI.",
+        "ko": "경로가 포함된 경고는 요약에서 숨겼습니다. 자세한 내용은 서비스 상태 또는 고급 CLI에서 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8bf6f96e32c625789fbf198b506ba795a0acc135d54913ba78279008aff49dbb"
     }
   },
   "translationAcceptance": {

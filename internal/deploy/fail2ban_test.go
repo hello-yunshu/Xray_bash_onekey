@@ -245,6 +245,11 @@ func TestFail2banInstallKeepsForeignFiles(t *testing.T) {
 	if readFile(t, foreign) != "[nginx-badbots]\nenabled = false\n" {
 		t.Fatal("a pre-existing jail file was overwritten")
 	}
+	for _, jail := range report.Jails {
+		if jail.Name == "nginx-badbots" && jail.Written {
+			t.Fatalf("conflicting unowned jail was reported as written: %+v", jail)
+		}
+	}
 	found := false
 	for _, w := range report.Warnings {
 		if strings.Contains(w, "left "+foreign+" untouched") {
@@ -254,9 +259,35 @@ func TestFail2banInstallKeepsForeignFiles(t *testing.T) {
 	if !found {
 		t.Fatalf("warnings = %v, want an explicit untouched notice", report.Warnings)
 	}
+	for _, jail := range report.Jails {
+		if jail.Name == "nginx-badbots" && jail.LogPath != "" {
+			t.Fatalf("unowned conflicting jail retained a log path: %+v", jail)
+		}
+	}
 	manifest := loadFail2banManifest(mustPaths(t, root))
 	if manifest.contains("etc/fail2ban/jail.d/nginx-badbots.local") {
 		t.Fatal("a foreign file must never enter the manifest")
+	}
+}
+
+func TestFail2banInstallConflictDoesNotSuggestSSHDTrust(t *testing.T) {
+	root := sandbox(t)
+	seedFail2banPackage(t, root)
+	stubService(t, func(context.Context, ...string) error { return nil }, func(context.Context, ...string) string { return "active" })
+	stubFail2ban(t, &fail2banStub{}, "203.0.113.20")
+	foreign := filepath.Join(root, "etc/fail2ban/jail.d/sshd.local")
+	if err := os.MkdirAll(filepath.Dir(foreign), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(foreign, []byte("[sshd]\nenabled = false\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	report, err := InstallFail2ban(context.Background(), Fail2banSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.SSHClientIP != "" || report.TrustHint != "" {
+		t.Fatalf("unwritten sshd jail produced trust suggestion: %+v", report)
 	}
 }
 
@@ -335,6 +366,9 @@ func TestFail2banUninstallWithoutManifestNeedsForce(t *testing.T) {
 	}
 	if !containsString(report.Removed, managed) {
 		t.Fatalf("removed = %v, want %s", report.Removed, managed)
+	}
+	if !containsString(report.Preserved, foreign) {
+		t.Fatalf("preserved = %v, want %s", report.Preserved, foreign)
 	}
 }
 
