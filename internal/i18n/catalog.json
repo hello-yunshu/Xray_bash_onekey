@@ -16368,6 +16368,314 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "b3a3c8f370b0eb71fe3cb07179238aeb1f0a8e58a191aae9b52ec69fa08ce8ba"
     },
+    "menu.bridge.title": {
+      "source": "Legacy migration audit",
+      "context": "Go menu read-only bridge audit title; not a migration execution page",
+      "translations": {
+        "en": "Legacy migration audit",
+        "zh": "旧版迁移审计",
+        "fr": "Audit de migration legacy",
+        "fa": "بازرسی مهاجرت نسخه قدیمی",
+        "ru": "Аудит миграции с прежней версии",
+        "ko": "레거시 마이그레이션 감사"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "704e1cea8f5279e0875c200678cc67a92a6092bf6b4fc5d6723237b33543b74c"
+    },
+    "menu.bridge.verdict": {
+      "source": "Migration assessment: %s",
+      "context": "Go menu bridge audit verdict line",
+      "translations": {
+        "en": "Migration assessment: %s",
+        "zh": "迁移评估：%s",
+        "fr": "Évaluation de la migration : %s",
+        "fa": "ارزیابی مهاجرت: %s",
+        "ru": "Оценка миграции: %s",
+        "ko": "마이그레이션 평가: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0c7915ee8131ce97a94647721044d96e519c47ddb43979bcef866aabcc0b886f"
+    },
+    "menu.bridge.verdict.convertible": {
+      "source": "Convertible after the existing preflight; not yet migrated",
+      "context": "Go menu bridge verdict convertible does not mean migration completed",
+      "translations": {
+        "en": "Convertible after the existing preflight; not yet migrated",
+        "zh": "通过既有预检后可转换；尚未完成迁移",
+        "fr": "Convertible après le précontrôle existant ; migration non effectuée",
+        "fa": "پس از پیش‌بررسی موجود قابل تبدیل؛ هنوز مهاجرت نشده است",
+        "ru": "Возможно после существующей предстраховочной проверки; ещё не перенесено",
+        "ko": "기존 사전 검사 후 전환 가능하며 아직 마이그레이션되지 않음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aa7ed9871a2bdc51ab63888b3fb177e2040ed693bda9eee33ae53bcb7bc298fd"
+    },
+    "menu.bridge.verdict.needsFix": {
+      "source": "Managed fixes are required before migration",
+      "context": "Go menu bridge verdict needs-fix",
+      "translations": {
+        "en": "Managed fixes are required before migration",
+        "zh": "迁移前需要执行受管修复",
+        "fr": "Des réparations gérées sont nécessaires avant la migration",
+        "fa": "پیش از مهاجرت به تعمیرهای مدیریت‌شده نیاز است",
+        "ru": "Перед миграцией требуются управляемые исправления",
+        "ko": "마이그레이션 전 관리 복구가 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23df3fa24da7515a3fb9d6b2de65ecf169e60db4bb492b64d72fbca7fe528016"
+    },
+    "menu.bridge.verdict.blocked": {
+      "source": "Migration is blocked by audit findings; do not start activation",
+      "context": "Go menu bridge verdict blocked safety warning",
+      "translations": {
+        "en": "Migration is blocked by audit findings; do not start activation",
+        "zh": "审计发现阻断项，迁移已阻止；请勿启动激活",
+        "fr": "Migration bloquée par les conclusions de l’audit ; ne lancez pas l’activation",
+        "fa": "یافته‌های بازرسی مهاجرت را مسدود کرده‌اند؛ فعال‌سازی را شروع نکنید",
+        "ru": "Миграция заблокирована результатами аудита; не запускайте активацию",
+        "ko": "감사 결과로 마이그레이션이 차단되었습니다. 활성화를 시작하지 마세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8865ecea191d4f3665925bec57f4c5168cbb7c5b41bdf8ba7fc594a027239883"
+    },
+    "menu.bridge.verdict.unknown": {
+      "source": "Unknown assessment; no migration readiness is inferred",
+      "context": "Go menu bridge audit unrecognized verdict",
+      "translations": {
+        "en": "Unknown assessment; no migration readiness is inferred",
+        "zh": "未知评估结果；不会推断已具备迁移条件",
+        "fr": "Évaluation inconnue ; aucune préparation à la migration n’en est déduite",
+        "fa": "ارزیابی ناشناخته؛ آمادگی مهاجرت استنباط نمی‌شود",
+        "ru": "Неизвестная оценка; готовность к миграции не предполагается",
+        "ko": "알 수 없는 평가이며 마이그레이션 준비 상태로 해석하지 않습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d0ce8c85a78281c0d40b47eaf224529afe40d18812461f097ed8368933e799d1"
+    },
+    "menu.bridge.topology": {
+      "source": "Role: %s · TLS: %s · transport: %s · users: %d",
+      "context": "Go menu bridge audit non-secret topology and user count",
+      "translations": {
+        "en": "Role: %s · TLS: %s · transport: %s · users: %d",
+        "zh": "角色：%s · TLS：%s · 传输：%s · 用户：%d",
+        "fr": "Rôle : %s · TLS : %s · transport : %s · utilisateurs : %d",
+        "fa": "نقش: %s · TLS: %s · انتقال: %s · کاربران: %d",
+        "ru": "Роль: %s · TLS: %s · транспорт: %s · пользователи: %d",
+        "ko": "역할: %s · TLS: %s · 전송: %s · 사용자: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6335f5f226fe17b24ca2ccdd0ec9071b868ed53098a76fdf8e05bd5475b4507a"
+    },
+    "menu.bridge.findingCounts": {
+      "source": "Blockers: %d · fixes: %d · warnings: %d",
+      "context": "Go menu bridge audit finding severity counts",
+      "translations": {
+        "en": "Blockers: %d · fixes: %d · warnings: %d",
+        "zh": "阻断：%d · 待修复：%d · 警告：%d",
+        "fr": "Blocages : %d · réparations : %d · avertissements : %d",
+        "fa": "مسدودکننده: %d · تعمیرها: %d · هشدارها: %d",
+        "ru": "Блокирующие: %d · исправления: %d · предупреждения: %d",
+        "ko": "차단: %d · 수정: %d · 경고: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ccff3005dc0bc0809a937241c29bf8041eea362245eeafb5759a01245b66ed5c"
+    },
+    "menu.bridge.customLine": {
+      "source": "Custom DNS: %d · routing: %d · outbounds: %d · external items requiring review: %d",
+      "context": "Go menu bridge audit custom-section presence and external-item counts; booleans rendered as 0/1 counts",
+      "translations": {
+        "en": "Custom DNS: %d · routing: %d · outbounds: %d · external items requiring review: %d",
+        "zh": "自定义 DNS：%d · 路由：%d · 出站：%d · 需人工审查的外部项：%d",
+        "fr": "DNS personnalisé : %d · routage : %d · sorties : %d · éléments externes à examiner : %d",
+        "fa": "DNS سفارشی: %d · مسیریابی: %d · خروجی‌ها: %d · موارد خارجی نیازمند بررسی: %d",
+        "ru": "Пользовательский DNS: %d · маршрутизация: %d · исходящие: %d · внешние элементы для проверки: %d",
+        "ko": "사용자 지정 DNS: %d · 라우팅: %d · 아웃바운드: %d · 검토 필요 외부 항목: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2c6a71ec063c9f3f88acb180b36e53a06e38faf131817ef5006a54eba55501d7"
+    },
+    "menu.bridge.certComplete": {
+      "source": "Certificate renewal inventory complete · other writers: %d · blockers: %d",
+      "context": "Go menu bridge certificate renewal audit summary when inventory is complete",
+      "translations": {
+        "en": "Certificate renewal inventory complete · other writers: %d · blockers: %d",
+        "zh": "证书续期清单完整 · 其他写入方：%d · 阻断项：%d",
+        "fr": "Inventaire de renouvellement de certificat complet · autres rédacteurs : %d · blocages : %d",
+        "fa": "فهرست تمدید گواهی کامل است · نویسندگان دیگر: %d · مسدودکننده‌ها: %d",
+        "ru": "Инвентаризация продления сертификата завершена · другие записывающие: %d · блокировки: %d",
+        "ko": "인증서 갱신 인벤토리 완료 · 다른 기록 주체: %d · 차단: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "412fcdfb4d41ab3b065e329fdb73b64694506e45b0a39693aa0595856c18edcb"
+    },
+    "menu.bridge.certIncomplete": {
+      "source": "Certificate renewal inventory is incomplete; migration handoff is not confirmed",
+      "context": "Go menu bridge certificate inventory incomplete warning",
+      "translations": {
+        "en": "Certificate renewal inventory is incomplete; migration handoff is not confirmed",
+        "zh": "证书续期清单不完整；迁移接管尚未确认",
+        "fr": "Inventaire de renouvellement de certificat incomplet ; le transfert de migration n’est pas confirmé",
+        "fa": "فهرست تمدید گواهی ناقص است؛ تحویل مهاجرت تأیید نشده است",
+        "ru": "Инвентаризация продления сертификата неполна; передача при миграции не подтверждена",
+        "ko": "인증서 갱신 인벤토리가 불완전하며 마이그레이션 인계가 확인되지 않았습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ea96e004227f3bd4cfe06f5ff5595d083ccbdfc909d5e7e2f8d19f350a7f2da8"
+    },
+    "menu.bridge.permissionFixes": {
+      "source": "Permission changes planned for activation: %d",
+      "context": "Go menu bridge count of permission fixes recorded by existing audit",
+      "translations": {
+        "en": "Permission changes planned for activation: %d",
+        "zh": "激活时计划调整的权限：%d 项",
+        "fr": "Modifications de permissions prévues à l’activation : %d",
+        "fa": "تغییرهای مجوز برنامه‌ریزی‌شده برای فعال‌سازی: %d",
+        "ru": "Изменения прав, планируемые при активации: %d",
+        "ko": "활성화 시 변경 예정 권한: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0d08868f3bed6a72c07fdac75897eba5068f7e55e5e2df7848c35ba36e37aecb"
+    },
+    "menu.bridge.findings": {
+      "source": "View finding codes and renewal blockers",
+      "context": "Go menu bridge action opening stable finding codes and blocker counts",
+      "translations": {
+        "en": "View finding codes and renewal blockers",
+        "zh": "查看发现代码与续期阻断项",
+        "fr": "Voir les codes de conclusion et blocages de renouvellement",
+        "fa": "مشاهده کدهای یافته و مسدودکننده‌های تمدید",
+        "ru": "Посмотреть коды находок и блокировки продления",
+        "ko": "발견 코드 및 갱신 차단 항목 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6af303dd531bb94235494471953ccf0c641ce821a2fbf71416c3398d243cef64"
+    },
+    "menu.bridge.openMigration": {
+      "source": "Open migration steps",
+      "context": "Go menu bridge action opening the existing migration ladder; does not execute a step",
+      "translations": {
+        "en": "Open migration steps",
+        "zh": "打开迁移步骤",
+        "fr": "Ouvrir les étapes de migration",
+        "fa": "باز کردن مراحل مهاجرت",
+        "ru": "Открыть шаги миграции",
+        "ko": "마이그레이션 단계 열기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "300e87b65af905e045564b20df3e4bfab35a241d101e11a758c8db7ecb75bcbb"
+    },
+    "menu.bridge.severity.block": {
+      "source": "BLOCK",
+      "context": "Go menu bridge finding severity block label",
+      "translations": {
+        "en": "BLOCK",
+        "zh": "阻断",
+        "fr": "BLOCAGE",
+        "fa": "مسدودکننده",
+        "ru": "БЛОК",
+        "ko": "차단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3ecb3ab56e98f38a27757b2e754aa2efd6e6400b3e51365a4288730eeb605c0"
+    },
+    "menu.bridge.severity.fix": {
+      "source": "FIX",
+      "context": "Go menu bridge finding severity fix label",
+      "translations": {
+        "en": "FIX",
+        "zh": "待修复",
+        "fr": "RÉPARATION",
+        "fa": "تعمیر",
+        "ru": "ИСПРАВИТЬ",
+        "ko": "수정"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "16a2b897634b4f7fc667e32b89439e1dadcd083f564d3e3e74133a33a7d55c1d"
+    },
+    "menu.bridge.severity.warn": {
+      "source": "WARN",
+      "context": "Go menu bridge finding severity warning label",
+      "translations": {
+        "en": "WARN",
+        "zh": "警告",
+        "fr": "AVERTISSEMENT",
+        "fa": "هشدار",
+        "ru": "ПРЕДУПРЕЖДЕНИЕ",
+        "ko": "경고"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "496faab97ffd98224a821f9049446674ec25d974252a69ad0f8d81f7552b7e7d"
+    },
+    "menu.bridge.severity.unknown": {
+      "source": "UNKNOWN",
+      "context": "Go menu bridge unrecognized finding severity",
+      "translations": {
+        "en": "UNKNOWN",
+        "zh": "未知",
+        "fr": "INCONNU",
+        "fa": "ناشناخته",
+        "ru": "НЕИЗВЕСТНО",
+        "ko": "알 수 없음"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3aeacd1ed816b4c63df49abb90d0cfef88e5dd9c961220244a64dcec1ef6dfb"
+    },
+    "menu.bridge.findingLine": {
+      "source": "%s · %s",
+      "context": "Go menu bridge finding line shows localized severity and stable code only; raw message is omitted",
+      "translations": {
+        "en": "%s · %s",
+        "zh": "%s · %s",
+        "fr": "%s · %s",
+        "fa": "%s · %s",
+        "ru": "%s · %s",
+        "ko": "%s · %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1a0022b3cff5cb91c91d0b722cfb6580cad614f7bac4281e8135186a9241d588"
+    },
+    "menu.bridge.noFindings": {
+      "source": "No audit findings were recorded. This is not proof that migration has been validated or completed.",
+      "context": "Go menu bridge empty findings caution",
+      "translations": {
+        "en": "No audit findings were recorded. This is not proof that migration has been validated or completed.",
+        "zh": "未记录审计发现；这不能证明迁移已验证或已完成。",
+        "fr": "Aucune conclusion d’audit enregistrée. Cela ne prouve pas que la migration a été validée ou terminée.",
+        "fa": "یافته بازرسی ثبت نشده است؛ این اثبات اعتبارسنجی یا تکمیل مهاجرت نیست.",
+        "ru": "Находки аудита не записаны. Это не доказывает, что миграция проверена или завершена.",
+        "ko": "기록된 감사 발견이 없습니다. 이는 마이그레이션이 검증되거나 완료되었음을 의미하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0e90946ec88e0d25c8efaf9f2348f568c34c43323c4f3a55c991dde266d00cde"
+    },
+    "menu.bridge.certBlockerCount": {
+      "source": "Certificate renewal blockers recorded by core: %d. Review the CLI audit before migration.",
+      "context": "Go menu bridge certificate blocker count without raw path or command details",
+      "translations": {
+        "en": "Certificate renewal blockers recorded by core: %d. Review the CLI audit before migration.",
+        "zh": "核心记录的证书续期阻断项：%d 个。迁移前请查看 CLI 审计。",
+        "fr": "Blocages de renouvellement de certificat enregistrés par le cœur : %d. Consultez l’audit CLI avant la migration.",
+        "fa": "مسدودکننده‌های تمدید گواهی ثبت‌شده توسط هسته: %d. پیش از مهاجرت بازرسی CLI را بررسی کنید.",
+        "ru": "Блокировки продления сертификата, записанные ядром: %d. Перед миграцией просмотрите аудит CLI.",
+        "ko": "핵심에 기록된 인증서 갱신 차단 항목: %d개. 마이그레이션 전 CLI 감사를 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7319ab8e8463b0dd0dea8fc179a2770aee6d5d5d61e83ed4a4a4386cb73996d5"
+    },
+    "menu.bridge.unavailable": {
+      "source": "Migration audit is unavailable or unreadable. No migration readiness is inferred; use diagnostics or the CLI for details.",
+      "context": "Go menu bridge audit error without raw host paths",
+      "translations": {
+        "en": "Migration audit is unavailable or unreadable. No migration readiness is inferred; use diagnostics or the CLI for details.",
+        "zh": "迁移审计不可用或无法解析；不会推断具备迁移条件。请使用诊断或 CLI 查看详情。",
+        "fr": "Audit de migration indisponible ou illisible. Aucune préparation à la migration n’en est déduite ; utilisez le diagnostic ou la CLI.",
+        "fa": "بازرسی مهاجرت در دسترس نیست یا خوانا نیست؛ آمادگی مهاجرت استنباط نمی‌شود. از عیب‌یابی یا CLI استفاده کنید.",
+        "ru": "Аудит миграции недоступен или нечитаем; готовность к миграции не предполагается. Используйте диагностику или CLI.",
+        "ko": "마이그레이션 감사를 사용할 수 없거나 읽을 수 없습니다. 마이그레이션 준비 상태로 해석하지 않으며 진단이나 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8e3688964b86683b6453a1805f84d6271902137a45e19b984a69da1902625f50"
+    },
     "menu.repair.preview.clean": {
       "source": "No directory or permission repair is needed.",
       "context": "Go menu repair dry-run summary when the existing core reports no planned actions",

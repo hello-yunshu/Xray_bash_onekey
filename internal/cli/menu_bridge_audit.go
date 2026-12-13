@@ -1,0 +1,157 @@
+package cli
+
+import (
+	"bufio"
+	"context"
+	"strings"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
+)
+
+func menuBridgeAuditTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData) {
+	cfg = menuSessionConfig(cfg)
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		audit, err := legacybridge.AuditMigration(cfg.root)
+		if err != nil || audit.SchemaVersion != 1 {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.action.migrationAudit", "menu.bridge.unavailable")
+			return
+		}
+		options := []menuResultOption{
+			{Key: "2", LabelKey: "menu.bridge.findings"},
+			{Key: "M", LabelKey: "menu.bridge.openMigration"},
+			{Key: "R", LabelKey: "menu.doctor.recheck"},
+			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:      i18n.T(cfg.lang, "menu.bridge.title"),
+			Breadcrumb: i18n.T(cfg.lang, "menu.group.migrationRepair"),
+			Summary:    menuBridgeAuditSummaryRows(cfg.lang, audit),
+		}, options, "menu.back")
+		switch action {
+		case "2":
+			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+				return menuPage{Title: i18n.T(c.lang, "menu.bridge.title"), Breadcrumb: i18n.T(c.lang, "menu.bridge.findings"), Summary: menuBridgeAuditDetailRows(c.lang, audit)}
+			}, "menu.back", false)
+		case "M":
+			menuMigrationTask(ctx, scanner, opts, cfg, data)
+		case "R":
+			continue
+		case "D":
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+func menuBridgeAuditSummaryRows(lang string, audit legacybridge.Audit) []menuRow {
+	verdict := menuBridgeVerdict(lang, audit.Verdict)
+	tone := menuToneSuccess
+	switch audit.Verdict {
+	case legacybridge.VerdictBlocked:
+		tone = menuToneError
+	case legacybridge.VerdictNeedsFix:
+		tone = menuToneWarning
+	}
+	blocks, fixes, warns := menuBridgeFindingCounts(audit.Findings)
+	role := menuNodeValue(lang, audit.Role)
+	if strings.EqualFold(audit.Role, "node") {
+		role = i18n.T(lang, "menu.role.node")
+	} else if strings.EqualFold(audit.Role, "relay") {
+		role = i18n.T(lang, "menu.role.relay")
+	}
+	rows := []menuRow{
+		{Text: i18n.T(lang, "menu.bridge.verdict", verdict), Tone: tone, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.bridge.topology", role, menuNodeValue(lang, audit.TLS), menuNodeValue(lang, audit.Transport), audit.UserCount), Tone: menuToneNormal, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.bridge.findingCounts", blocks, fixes, warns), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.bridge.customLine", menuBridgeBoolCount(audit.CustomDNS), menuBridgeBoolCount(audit.CustomRouting), menuBridgeBoolCount(audit.CustomOutbounds), len(audit.CustomItems)), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+	if audit.CertRenewal.InventoryComplete {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.certComplete", len(audit.CertRenewal.OtherRenewalWriters), len(audit.CertRenewal.Blockers)), Tone: menuToneNormal, Wrap: true, Card: true})
+	} else {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.certIncomplete"), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	if len(audit.PermissionFixes) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.permissionFixes", len(audit.PermissionFixes)), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	return rows
+}
+
+func menuBridgeAuditDetailRows(lang string, audit legacybridge.Audit) []menuRow {
+	rows := menuBridgeAuditSummaryRows(lang, audit)
+	if len(audit.Findings) == 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.noFindings"), Tone: menuToneNormal, Wrap: true, Card: true})
+	}
+	for _, finding := range audit.Findings {
+		severity := menuBridgeSeverity(lang, finding.Severity)
+		code := menuFirstLine(finding.Code)
+		if code == "" {
+			code = i18n.T(lang, "menu.unknown")
+		}
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.findingLine", severity, code), Tone: menuBridgeFindingTone(finding.Severity), Wrap: true, Card: true})
+	}
+	if len(audit.CertRenewal.Blockers) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.bridge.certBlockerCount", len(audit.CertRenewal.Blockers)), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	return rows
+}
+
+func menuBridgeFindingCounts(findings []legacybridge.Finding) (blocks, fixes, warns int) {
+	for _, finding := range findings {
+		switch finding.Severity {
+		case "block":
+			blocks++
+		case "fix":
+			fixes++
+		case "warn":
+			warns++
+		}
+	}
+	return
+}
+
+func menuBridgeVerdict(lang, verdict string) string {
+	switch verdict {
+	case legacybridge.VerdictConvertible:
+		return i18n.T(lang, "menu.bridge.verdict.convertible")
+	case legacybridge.VerdictNeedsFix:
+		return i18n.T(lang, "menu.bridge.verdict.needsFix")
+	case legacybridge.VerdictBlocked:
+		return i18n.T(lang, "menu.bridge.verdict.blocked")
+	default:
+		return i18n.T(lang, "menu.bridge.verdict.unknown")
+	}
+}
+
+func menuBridgeSeverity(lang, severity string) string {
+	switch severity {
+	case "block":
+		return i18n.T(lang, "menu.bridge.severity.block")
+	case "fix":
+		return i18n.T(lang, "menu.bridge.severity.fix")
+	case "warn":
+		return i18n.T(lang, "menu.bridge.severity.warn")
+	default:
+		return i18n.T(lang, "menu.bridge.severity.unknown")
+	}
+}
+
+func menuBridgeFindingTone(severity string) menuTone {
+	switch severity {
+	case "block":
+		return menuToneError
+	case "fix", "warn":
+		return menuToneWarning
+	default:
+		return menuToneMuted
+	}
+}
+
+func menuBridgeBoolCount(value bool) int {
+	if value {
+		return 1
+	}
+	return 0
+}

@@ -163,7 +163,7 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
 		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
-		"6-migration":  {"repair --dry-run": "repair-preview", "bridge audit": "", "": "migration"},
+		"6-migration":  {"repair --dry-run": "repair-preview", "bridge audit": "bridge-audit", "": "migration"},
 	}
 	for page, want := range wantRoutes {
 		if len(menuActions[page]) != len(want) {
@@ -782,8 +782,13 @@ func TestUninstalledMenuRecommendsAndRunsReadOnlyLegacyAudit(t *testing.T) {
 			}
 		}
 		auditAction := strings.Join(strings.Fields(i18n.T(language, "menu.home.migrationAudit")), " ")
-		if !strings.Contains(normalized, auditAction) || !strings.Contains(normalized, "verdict:") {
-			t.Errorf("%s did not reach the real read-only legacy audit: %q", language, out.String())
+		auditTitle := strings.Join(strings.Fields(i18n.T(language, "menu.bridge.title")), " ")
+		auditVerdict := strings.Join(strings.Fields(i18n.T(language, "menu.bridge.verdict.blocked")), " ")
+		if !strings.Contains(normalized, auditAction) || !strings.Contains(normalized, auditTitle) || !strings.Contains(normalized, auditVerdict) {
+			t.Errorf("%s did not reach the real structured read-only legacy audit: %q", language, out.String())
+		}
+		if strings.Contains(out.String(), "verdict:") || strings.Contains(out.String(), "finding[") {
+			t.Errorf("%s home migration shortcut printed raw audit fields: %q", language, out.String())
 		}
 		if errOut.Len() != 0 {
 			t.Errorf("%s migration audit stderr=%q", language, errOut.String())

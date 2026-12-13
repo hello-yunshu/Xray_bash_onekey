@@ -126,7 +126,7 @@ var menuActions = map[string][]menuChoice{
 	"6-migration": {
 		{key: "menu.action.migrationLadder", mode: "migration"},
 		{key: "menu.action.repairPreview", cmd: "repair --dry-run", mode: "repair-preview"},
-		{key: "menu.action.migrationAudit", cmd: "bridge audit"},
+		{key: "menu.action.migrationAudit", cmd: "bridge audit", mode: "bridge-audit"},
 	},
 	"7": {
 		{key: "menu.action.language", mode: "language"},
@@ -250,8 +250,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 				menuDoctorTask(ctx, scanner, opts, displayCfg)
 				continue
 			case "m":
-				dispatchMenuCommand(ctx, opts, displayCfg, "bridge", []string{"audit"})
-				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
+				menuBridgeAuditTask(ctx, scanner, opts, displayCfg, data)
 				continue
 			case "i":
 				if data.Installation.State == menuDataNotInstalled {
@@ -420,6 +419,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if menuRouteID(selected) == "status" {
 			menuStatusTask(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "bridge-audit" {
+			menuBridgeAuditTask(ctx, scanner, opts, displayCfg, data)
 			continue
 		}
 		if selected.cmd == "show" || selected.cmd == "config inspect" {
