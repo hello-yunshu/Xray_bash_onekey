@@ -1258,11 +1258,15 @@ func TestPublicPortResultPageOwnsSinglePrompt(t *testing.T) {
 	page = menuResultPage(config{lang: "en"}, page, options)
 	page.Footer = menuResultPagerFooter("en", "menu.port.result.return", 0, 1, menuTerminalCaps{Columns: 80, Rows: 24})
 	page.Prompt = i18n.T("en", "menu.prompt")
-	rows := pageRowsForCaps(page, menuTerminalCaps{Columns: 80, Rows: 24}, false)
+	caps := menuTerminalCaps{Columns: 80, Rows: 24}
+	rows := pageRowsForCaps(page, caps, false)
 	prompts := 0
 	for _, row := range rows {
 		if strings.Contains(row.Text, i18n.T("en", "menu.prompt")) {
 			prompts++
+			if strings.TrimSpace(row.Text) != i18n.T("en", "menu.prompt")+" ›" {
+				t.Fatalf("result prompt lost its cursor: %q", row.Text)
+			}
 		}
 	}
 	if prompts != 1 {

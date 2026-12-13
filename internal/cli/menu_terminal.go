@@ -385,8 +385,15 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 		if len(rows) > 0 && rows[len(rows)-1].Text != "" {
 			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: ""}})
 		}
-		// The caller owns the exact prompt; tests pin it as the final row.
-		add(menuRow{Text: page.Prompt, Tone: menuToneInput})
+		// Declarative page prompts contain the localized label; the renderer
+		// owns the same cursor as writeMenuPrompt. Previously the result loops
+		// appended that cursor separately, and removing the duplicate prompt
+		// also removed the visible marker.
+		prompt := strings.TrimSpace(page.Prompt)
+		if !strings.HasSuffix(prompt, ">") && !strings.HasSuffix(prompt, "›") {
+			prompt += " " + menuPromptCursorForCaps(caps)
+		}
+		add(menuRow{Text: prompt, Tone: menuToneInput})
 	}
 	return rows
 }
