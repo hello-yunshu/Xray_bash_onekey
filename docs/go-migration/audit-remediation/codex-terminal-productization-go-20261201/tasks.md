@@ -1,4 +1,12 @@
-# 当前状态（2026-12-14，Round96）
+# 当前状态（2026-12-14，Round97）
+
+Xray 卸载结果页已接入共享 core，显示实际移除/服务/配置状态；清理警告不再静默，未知主机细节不进入菜单。六语取消与真实沙箱卸载测试通过，三组真实 core PTY 通过；未对真实节点卸载，也未验证真实 systemd/Nginx 故障、purge 或重装恢复。
+
+全量 Go 门禁、race 和 1,342 catalog 通过；`fef5de325` CI 8/8，最终 `1b5ed87f5` 以快照为准。独立审查的最终全 CLOSED 未取得，已保留真实记录。其他报告、完整六语 PTY、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round97 报告](report-round97-20261214.md)。
+
+---
+
+## Round96 历史状态
 
 Fail2ban 安装/卸载结果已类型化并隐藏路径/raw，core 修正冲突 jail、TrustHint 和强制卸载保留计数；独立审查 5 个 MINOR 全部关闭。卸载路由已真实注册到 `3 → F → 6` 并补齐六语标签，真实 r34 到达确认页后取消，零删除。全量 Go 门禁、race 和 1,330 catalog 通过，最终 CI 以 Round96 快照为准。
 

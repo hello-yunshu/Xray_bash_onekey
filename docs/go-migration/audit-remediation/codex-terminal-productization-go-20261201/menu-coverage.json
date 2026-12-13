@@ -1,17 +1,25 @@
 {
   "schemaVersion": 2,
-  "currentRound": 96,
+  "currentRound": 97,
   "date": "2026-12-13",
-  "productHead": "686c10f9add87bec55e3d22284986a9418b52846",
-  "candidateSha256": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
-  "catalogMessages": 1330,
-  "currentCoverage": "menu-coverage-round96.json",
+  "productHead": "1b5ed87f52237be2af3007eeb5110cb996a2561b",
+  "candidateSha256": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51",
+  "catalogMessages": 1342,
+  "currentCoverage": "menu-coverage-round97.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round96-20261214.md",
-  "currentEvidenceIndex": "evidence/round96-20261214/",
+  "currentReport": "report-round97-20261214.md",
+  "currentEvidenceIndex": "evidence/round97-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round96 improves Fail2ban install/uninstall truthfulness and exposes the previously unregistered uninstall route. No real install/uninstall mutation this round; other reports, full six-language matrix, 18-screen owner, secondary/topology/native/session/online translation/OPS remain open.",
+  "note": "Round97 products uninstall results and surfaces incomplete cleanup warnings. Six-language sandbox real uninstall passed; no real VPS/node uninstall, full home-to-result capture, purge/reinstall or other Goal items claimed.",
   "history": [
+    {
+      "round": 97,
+      "coverage": "menu-coverage-round97.json"
+    },
+    {
+      "round": 96,
+      "coverage": "menu-coverage-round96.json"
+    },
     {
       "round": 96,
       "coverage": "menu-coverage-round96.json"

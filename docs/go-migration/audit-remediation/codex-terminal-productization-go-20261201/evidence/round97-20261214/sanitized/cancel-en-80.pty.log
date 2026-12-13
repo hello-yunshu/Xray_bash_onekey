@@ -1,0 +1,26 @@
+=== RUN   TestR97CaptureUninstall
+  Uninstall managed Xray (keep configuration)…
+
+  This removes managed Xray/Nginx files inside this sandbox. Configuration and
+  managed Nginx fragments are kept; system services are untouched.
+  Continue? This removes managed Xray/Nginx services and binaries; Xray
+  configuration and managed Nginx fragments are kept.
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action › 
+  Uninstall managed Xray (keep configuration)… / Maintenance and updates
+
+  Removed entries: 4 · service stopped: false · service disabled: false ·
+  configuration preserved: true
+  Managed components are removed; the retained Xray configuration and managed
+  Nginx fragments are not removed by this keep-configuration uninstall.
+  Reinstall may reuse them.
+
+  0  Back
+
+  Choose an action ›
+
+--- PASS: TestR97CaptureUninstall (0.00s)
+PASS

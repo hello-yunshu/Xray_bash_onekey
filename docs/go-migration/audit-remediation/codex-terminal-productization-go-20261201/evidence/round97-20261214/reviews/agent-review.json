@@ -1,0 +1,28 @@
+{
+  "round": 97,
+  "reviewer": "independent_general_purpose_read_only_agent",
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "issue": "Partial deletion errors ignored by core could still show green complete uninstall; fixed conditional config note.",
+      "resolution": "Core records stop/disable/unit/binary/metadata failures as warnings. Menu uses warning state and explicitly says result is not verified complete."
+    },
+    {
+      "severity": "MINOR",
+      "issue": "Unknown warnings could reveal IP/hostname.",
+      "resolution": "Known stable warnings localized; all unknown warnings replaced by generic hidden-detail notice."
+    },
+    {
+      "severity": "MINOR",
+      "issue": "Preflight used context.Background.",
+      "resolution": "menuUninstallStatus accepts and propagates ctx."
+    },
+    {
+      "severity": "MAJOR_FOLLOWUP",
+      "issue": "Purge RemoveAll errors were also ignored and text CLI hid report warnings.",
+      "resolution": "Purge errors now append warnings; text CLI prints warning lines; menu maps purge warning to six-language guidance."
+    }
+  ],
+  "scope": "Scoped uninstall review. The final agent response did not issue a final all-CLOSED verdict after the follow-up fixes; main agent implemented the requested minimum changes and ran focused/full tests. Do not describe this as a signed-off independent final review.",
+  "notApproved": ["Overall Goal", "Other routes", "Visual owner acceptance", "Real production-node uninstall"]
+}

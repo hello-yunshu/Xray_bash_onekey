@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-14，Round96）
+# 最新状态指针（2026-12-14，Round97）
+
+Xray 卸载已改为类型化结果页，显示实际移除条目、服务状态和配置保留标志；有警告时明确“不是已验证的完整卸载”，未知主机细节不进入摘要。core 不再静默忽略 Xray 与 purge 清理失败，普通 CLI 也会输出 warnings。六语取消/共享 core 沙箱卸载测试通过，zh/fr/en 三组真实 core PTY rc=0 且配置保留断言通过；没有对真实节点执行卸载。
+
+`r97c` 通过全仓 test/vet、CLI+deploy race 和 1,342 catalog；`fef5de325` 8/8 CI 成功，最终文案提交 `1b5ed87f5` 以快照为准。独立审查推动修复了部分删除假成功、IP 泄漏、context、purge 和 CLI warnings，但最终复核未给全 CLOSED 签字，已如实记录。
+
+其他报告、完整六语 PTY、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译和 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round97 报告](report-round97-20261214.md)。
+
+---
+
+# 历史状态指针（2026-12-14，Round96）
 
 Fail2ban 安装/卸载已改为类型校验的数量摘要、保留文件与重启状态；损坏的成功 JSON 不再显示成功，路径/raw 不再进入这两个结果页。独立审查的 5 个 MINOR 和额外 sshd TrustHint 状态问题均已修复。PTY 审计还发现卸载任务实际未注册，已追加到 `3 → F → 6` 并补六语标签，旧数字位置不变。
 

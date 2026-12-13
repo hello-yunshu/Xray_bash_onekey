@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round96）
+# 终端产品化阶段中文验收报告（截至 Round97）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round96（最终产品提交 `686c10f9a`，候选 `r96c`，1,330 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–96 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round97（最终产品提交 `1b5ed87f5`，候选 `r97c`，1,342 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–97 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round97 增量**：Xray 卸载已有结构化结果和警告感知状态，core 不再静默忽略 Xray/purge 清理失败；六语共享 core 沙箱卸载与三组真实 core PTY 通过，配置保留得到核对。未对真实节点卸载，真实 systemd/Nginx 故障、purge、重装恢复和其他 Goal 项仍未关闭；独立审查最终全 CLOSED 未取得。整体 **NO_GO / OPEN**。详见 [Round97 报告](report-round97-20261214.md)。
 
 **Round96 增量**：Fail2ban 安装/卸载结果已类型化，损坏报告不再显示成功，路径/raw 与第三方保留语义得到收敛；独立审查 5 个 MINOR 和 sshd TrustHint 相邻问题已修复。PTY 审计发现并修复了卸载任务未注册的问题，真实 r34 已从 `3 → F → 6` 到达确认页并取消。未执行真实安装/卸载，其他 Goal 项仍未关闭，整体 **NO_GO / OPEN**。详见 [Round96 报告](report-round96-20261214.md)。
 

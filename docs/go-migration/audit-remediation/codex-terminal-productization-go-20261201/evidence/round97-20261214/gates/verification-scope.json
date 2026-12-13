@@ -1,0 +1,26 @@
+{
+  "fixture": "Temporary Go test entry invoking real menuUninstallTask and real deploy.Uninstall in a disposable sandbox root; not r34 and not a mock business result.",
+  "cases": [
+    {
+      "file": "cancel-en-80.pty.log",
+      "realUninstall": true,
+      "configurationPreservedAsserted": true
+    },
+    {
+      "file": "uninstall-fr-40.pty.log",
+      "realUninstall": true,
+      "configurationPreservedAsserted": true
+    },
+    {
+      "file": "uninstall-zh-80.pty.log",
+      "realUninstall": true,
+      "configurationPreservedAsserted": true
+    }
+  ],
+  "sixLanguageE2E": "TestMenuUninstallUsesSharedCoreAndKeepsConfiguration passed for zh/en/fr/fa/ru/ko in full package run; verifies managed files removed and Xray/Nginx config preserved.",
+  "notProven": [
+    "Real r34/Xray production-node uninstall",
+    "purge deletion behavior through menu (menu intentionally keep-config)",
+    "complete home-to-uninstall PTY capture in one session"
+  ]
+}

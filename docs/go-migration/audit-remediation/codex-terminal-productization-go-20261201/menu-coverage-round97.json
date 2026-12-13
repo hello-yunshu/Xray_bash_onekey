@@ -1,0 +1,40 @@
+{
+  "round": 97,
+  "date": "2026-12-14",
+  "baseEvidenceHead": "3f286a57a76ea816332d176142e3311d38cdef63",
+  "productCommits": [
+    "fef5de325208ee618db00487269dc3b59c9ed7ed",
+    "1b5ed87f52237be2af3007eeb5110cb996a2561b"
+  ],
+  "candidate": "r97c",
+  "candidateSha256": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51",
+  "catalogMessages": 1342,
+  "routes": [
+    {
+      "id": "uninstall",
+      "navigation": "6 -> 5",
+      "state": "PRODUCTIZED_SANDBOX_REAL_E2E",
+      "before": "Existing preflight/confirmation then raw xray uninstall output and generic pause; core could silently ignore some removal errors.",
+      "after": "Typed report, actual counts/booleans, conditional preservation note, warning-aware incomplete state, paginated result, no raw paths/IP/host warning leakage.",
+      "realEvidence": "Six-language cancel and shared-core sandbox uninstall tests PASS; zh/en/fr PTY rc=0 with real deploy.Uninstall and config-preserved assertion.",
+      "notProven": "No real r34/r55 uninstall, no real systemd/Nginx failure, no purge/reinstall recovery, no full home-to-result PTY in one capture."
+    },
+    {
+      "id": "menu-label-audit",
+      "state": "PASS",
+      "evidence": "TestEveryRegisteredMenuActionHasSixLanguageLabel traverses all menuActions pages and verifies non-empty resolved zh/en/fr/fa/ru/ko labels."
+    }
+  ],
+  "coreChanges": [
+    "Xray stop/disable/unit/binary/metadata failures now append warnings instead of being silently ignored.",
+    "Purge RemoveAll failures now append warnings.",
+    "Text CLI prints warnings; JSON report remains the machine interface."
+  ],
+  "review": {
+    "first": "MAJOR: partial deletion failure could be green success; MINOR: warning IP leak and lost context.",
+    "second": "Additional purge silent failure and hidden text-CLI warnings found; fixed before commit.",
+    "scope": "Keep-config menu flow and directly related uninstall truthfulness; not a full-menu or Goal approval."
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "ciAtFinalProductCommit": "8/8 success at 1b5ed87f5"
+}
