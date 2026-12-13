@@ -1,17 +1,23 @@
 {
   "schemaVersion": 2,
-  "currentRound": 104,
+  "currentRound": 105,
   "date": "2026-12-14",
   "productHead": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
   "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
   "catalogMessages": 1364,
-  "currentCoverage": "menu-coverage-round104.json",
-  "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round104-20261214.md",
-  "currentEvidenceIndex": "evidence/round104-20261214/",
+  "currentCoverage": "menu-coverage-round105.json",
+  "currentScreenMatrix": "design-screen-matrix-round105.json",
+  "currentReport": "report-round105-20261214.md",
+  "currentEvidenceIndex": "evidence/round105-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round104 certificate cleanup adds paginated plans, classified retention reasons and verified apply results. Other routes, six-language real PTY, visual owner acceptance and overall Goal remain open. Round103 S/C/main share and QR evidence remains retained.",
+  "note": "Round105 recaptured 14/18 contracted screens; port-preview/result-ok/result-error/result-partial remain open. Round104 certificate cleanup and Round103 share/QR evidence retained.",
   "history": [
+    {
+      "round": 105,
+      "coverage": "design-screen-matrix-round105.json",
+      "capturedScreens": 14,
+      "totalScreens": 18
+    },
     {
       "round": 104,
       "coverage": "menu-coverage-round104.json",

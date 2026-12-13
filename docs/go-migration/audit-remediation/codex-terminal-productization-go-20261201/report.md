@@ -1,8 +1,8 @@
-# 最新状态指针（2026-12-14，Round104）
+# 最新状态指针（2026-12-14，Round105）
 
-证书清理已统一为结构化预览与结果页：完整删除计划按真实高度分页并支持 N/P，`1` 进入紧凑的默认 No 确认；保留项按活动引用、用户标记、所有权、扫描不完整、特殊文件和 ACME 等原因显示分类数量，不展开原始路径/警告。计划 SHA 仍绑定 apply，异常或不一致的 apply 响应显示“结果无法确认”，不再出现零值成功。六语 core 取消/删除测试、全量 Go 门禁、race、1,364 catalog 和 r104c 构建通过。
+最新候选 r104c 已真实重拍 14/18 个契约屏：首页四种形态、语言、维护、home-new/legacy/fault/relay、users、add-user、remove-preview、result-cancel。13 屏 VT 文本与 Round81e 相同，home-relay 仅脱敏差异；r34 配置和用户状态精确恢复，r55 relay 临时改动已恢复。`port-preview`、`result-ok`、`result-error`、`result-partial` 因专用端口/partial 容器未重建，明确保持 NOT_RECAPTURED。
 
-真实一次性沙箱完成 80/40 列取消与确认删除，两个受管测试文件删除、第三方文件保留；30 个删除项的 40×24 长预览真实分为 5 页，N/P、返回和提示符均可见，取消零 apply。独立审查的 MAJOR/MINOR 已在限定复核中 CLOSED。未逐类实拍所有保留原因、真实 ACME/活动引用/事务回滚、六语 PTY 或 owner 视觉签收；18 屏、其他拓扑和既有 Goal 项继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round104 报告](report-round104-20261214.md)。
+r34 的 109 个历史 PTY 进程已按精确 PID 清理，Xray 未重启且配置 SHA 不变。图片服务拦截了部分 PNG，未猜评；owner 视觉签收仍未取得。Round104 证书清理与 Round103 分享/QR 改进及 CI 证据继续有效，`67465e55a` 8/8 CI 成功。整体 **NO_GO / OPEN**。详见 [Round105 报告](report-round105-20261214.md)。
 
 ---
 

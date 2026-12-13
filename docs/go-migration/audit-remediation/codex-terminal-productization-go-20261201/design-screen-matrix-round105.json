@@ -1,0 +1,41 @@
+{
+  "round": 105,
+  "date": "2026-12-14",
+  "productCommit": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
+  "candidate": "r104c",
+  "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+  "scope": "Partial latest-candidate recapture of the 18 contracted screens; not 18/18 completion and not owner acceptance.",
+  "capturedCount": 14,
+  "totalScreens": 18,
+  "screens": [
+    {"id": "home-healthy", "state": "CAPTURED", "textComparedWithR81e": "IDENTICAL", "source": "r34 read-only", "visual": "IMAGE_SERVICE_BLOCKED"},
+    {"id": "home-narrow", "state": "CAPTURED", "textComparedWithR81e": "IDENTICAL", "source": "r34 40x24", "visual": "IMAGE_SERVICE_BLOCKED"},
+    {"id": "home-new", "state": "CAPTURED_FIXTURE", "textComparedWithR81e": "IDENTICAL", "source": "r55 synthetic empty root"},
+    {"id": "home-legacy", "state": "CAPTURED_FIXTURE", "textComparedWithR81e": "IDENTICAL", "source": "r55 synthetic legacy root"},
+    {"id": "home-fault", "state": "CAPTURED_REAL_STOP_START", "textComparedWithR81e": "IDENTICAL", "recovery": "Xray active and config SHA unchanged"},
+    {"id": "home-relay", "state": "CAPTURED_TEMP_METADATA", "textComparedWithR81e": "ONLY_EVIDENCE_REDACTION_DIFFERENCE", "difference": "r81e masks listener/target as XXXXXXX; r105 raw VT retains documentation test addresses 0.0.0.0 and 192.0.2.10:19443. No layout difference.", "recovery": "metadata SHA identical and temporary fragment removed"},
+    {"id": "users", "state": "CAPTURED_REAL_TWO_TEMP_USERS", "textComparedWithR81e": "IDENTICAL", "visual": "MAIN_AGENT_VIEWED_NO_NEW_LAYOUT_ISSUE", "recovery": "both temporary users removed; exact config SHA restored"},
+    {"id": "add-user", "state": "CAPTURED_BEFORE_NAME", "textComparedWithR81e": "IDENTICAL", "prompt": "输入用户名称 ›"},
+    {"id": "remove-preview", "state": "CAPTURED_REAL_CONFIRMATION", "textComparedWithR81e": "IDENTICAL", "visual": "IMAGE_SERVICE_BLOCKED"},
+    {"id": "result-cancel", "state": "CAPTURED_REAL_CANCEL", "textComparedWithR81e": "IDENTICAL"},
+    {"id": "maintenance", "state": "CAPTURED", "textComparedWithR81e": "IDENTICAL"},
+    {"id": "language", "state": "CAPTURED", "textComparedWithR81e": "IDENTICAL"},
+    {"id": "home-en", "state": "CAPTURED", "textComparedWithR81e": "IDENTICAL"},
+    {"id": "home-ascii", "state": "CAPTURED_40X24_ASCII", "textComparedWithR81e": "IDENTICAL"},
+    {"id": "port-preview", "state": "NOT_RECAPTURED", "reason": "required idleleo-r81-port container/fixture was absent; no fabricated preview"},
+    {"id": "result-ok", "state": "NOT_RECAPTURED", "reason": "requires real 8443->18445 transaction and product client probe fixture"},
+    {"id": "result-error", "state": "NOT_RECAPTURED", "reason": "requires temporary iptables REJECT and verified rollback fixture"},
+    {"id": "result-partial", "state": "NOT_RECAPTURED", "reason": "requires absent idleleo-r81-partial none/ws transaction fixture"}
+  ],
+  "r34Recovery": {
+    "staleProcessesTerminated": 109,
+    "processCleanupScope": "only historical /tmp/idleleo-r* interactive CLI PIDs; Xray service untouched",
+    "pidsCurrentBefore": 905,
+    "pidsCurrentAfter": 32,
+    "xray": "active",
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "temporaryUsers": "r81u02/r81u03 removed"
+  },
+  "ownerAcceptance": "NOT_GRANTED",
+  "overall": "OPEN_4_PORT_SCREENS_AND_VISUAL_SIGNOFF"
+}

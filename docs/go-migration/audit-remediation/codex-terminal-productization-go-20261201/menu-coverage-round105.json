@@ -1,0 +1,13 @@
+{
+  "round": 105,
+  "date": "2026-12-14",
+  "productCommit": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
+  "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "screenCoverage": "design-screen-matrix-round105.json",
+  "capturedScreens": 14,
+  "totalScreens": 18,
+  "missingScreens": ["port-preview", "result-ok", "result-error", "result-partial"],
+  "notProven": ["owner visual acceptance", "six-language current-SHA matrix", "real secondary/all topologies", "live session disconnect", "native RTL/Windows/mobile", "D2/OPS"],
+  "ci": "67465e55a 8/8 success from Round104; evidence-only Round105 changes do not alter product binary"
+}

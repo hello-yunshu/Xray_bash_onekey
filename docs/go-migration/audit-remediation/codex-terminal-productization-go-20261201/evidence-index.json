@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "currentRound": 104,
+  "currentRound": 105,
   "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "67465e55a",
-  "headNote": "Round104 product 38d6d2a47, evidence c02521e6b, CI-fix HEAD 67465e55a: 8/8 runs success after same-SHA Test Install rerun; historical failures retained.",
+  "headNote": "Round105 recaptured 14/18 screens on r104c; four port/partial screens remain NOT_RECAPTURED. Product/CI head remains Round104 67465e55a.",
   "productCommit": "38d6d2a47e79abcc5d70af499a22dc7c36e2e115",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
@@ -25,11 +25,11 @@
   "catalogMessages": 1364,
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round104-20261214/",
-  "currentChecksums": "evidence/round104-20261214/SHA256SUMS",
-  "currentReport": "report-round104-20261214.md",
+  "currentEvidence": "evidence/round105-20261214/",
+  "currentChecksums": "evidence/round105-20261214/SHA256SUMS",
+  "currentReport": "report-round105-20261214.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round104.json",
+  "currentCoverage": "menu-coverage-round105.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
   "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
   "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
@@ -69,7 +69,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round99 independent review found test assembly/height MINOR; fixed with real menuHomeInstalledPage. No overall Goal/visual approval.",
-  "ciForCurrentHead": "67465e55a: 8/8 runs and 7/7 workflows success. First reality apt-source 403 failed then same-SHA --failed rerun passed; stale allowlist fixed in this HEAD. See evidence/round104-20261214/ci-head.json.",
+  "ciForCurrentHead": "Round104 CI-fix HEAD 67465e55a: 8/8 success; see evidence/round104-20261214/ci-head.json. Round105 is evidence-only.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -101,6 +101,14 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 105,
+      "evidence": "evidence/round105-20261214/",
+      "report": "report-round105-20261214.md",
+      "screenMatrix": "design-screen-matrix-round105.json",
+      "productCommit": "38d6d2a47",
+      "note": "14/18 latest-candidate screens recaptured; 4 port/partial screens open; no owner acceptance."
+    },
     {
       "round": 104,
       "evidence": "evidence/round104-20261214/",
@@ -526,5 +534,6 @@
   "candidateSha256Round96": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
   "candidateSha256Round97": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51",
   "candidateSha256Round98": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
-  "candidateSha256Round99": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99"
+  "candidateSha256Round99": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
+  "currentScreenMatrix": "design-screen-matrix-round105.json"
 }

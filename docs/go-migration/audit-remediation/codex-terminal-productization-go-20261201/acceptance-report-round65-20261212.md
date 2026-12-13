@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round104）
+# 终端产品化阶段中文验收报告（截至 Round105）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round104（最终产品提交 `38d6d2a47`，门禁候选 `r104c`，1,364 catalog；新 HEAD CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–104 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round105（产品提交 `38d6d2a47`，采集候选 `r104c`，1,364 catalog；CI 修复 HEAD `67465e55a` 8/8 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–105 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN` 与屏幕矩阵；本文件不是统一最终签收。
+
+**Round105 增量**：真实重拍 14/18 屏，13 屏文本与 Round81e 一致，home-relay 仅脱敏差异；r34 用户/配置与 r55 relay 状态均恢复。四个端口/partial 屏未重拍，图片服务拦截的帧未猜评，owner 视觉签收仍未取得；整体 **NO_GO / OPEN**。详见 [Round105 报告](report-round105-20261214.md)。
 
 **Round104 增量**：证书清理完成分页计划、分类保留理由、紧凑确认和 apply 报告一致性校验，复用既有 core 与计划 SHA，不改变删除/事务规则。六语 core 测试、真实取消/删除和 40 列 30 项长计划 5 页 PTY 通过，第三方文件在真实删除中保留。所有保留原因实拍、真实 ACME/引用/回滚、六语 PTY 和 owner 视觉验收仍未关闭，整体 **NO_GO / OPEN**。详见 [Round104 报告](report-round104-20261214.md)。
 
