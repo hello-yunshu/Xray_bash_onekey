@@ -1777,7 +1777,7 @@
     },
     {
       "path": "internal/cli/menu.go",
-      "literal": "\n0  %s\n",
+      "literal": "\n  0  %s\n",
       "kind": "machine",
       "reason": "Format-only template; every visible word comes from a catalog key."
     },
