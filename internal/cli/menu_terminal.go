@@ -50,7 +50,12 @@ type menuRow struct {
 	Tone         menuTone
 	AccentMarker bool // Color leading ●/* markers without coloring the full status sentence.
 	Wrap         bool
-	Card         bool
+	// MeasureTerminalWrap reserves the physical rows an unwrapped long token
+	// occupies through automatic terminal wrapping, but emits its text once.
+	// Use for copyable URIs where inserted newlines or indentation would alter
+	// the value; unlike Wrap, it never splits the rendered bytes.
+	MeasureTerminalWrap bool
+	Card                bool
 }
 
 // menuSection groups related rows. BlankBefore adds one visual gap before the
@@ -82,8 +87,13 @@ type menuRenderInfo struct {
 
 // detectMenuTerminalCaps requires usable terminal ioctls on both streams.
 // Character devices such as /dev/null are not treated as terminals.
-func detectMenuTerminalCaps(in io.Reader, out io.Writer) menuTerminalCaps {
-	caps := menuTerminalCaps{Columns: 80, Rows: 24}
+func detectMenuTerminalCaps(in io.Reader, out io.Writer) (caps menuTerminalCaps) {
+	caps = menuTerminalCaps{Columns: 80, Rows: 24}
+	defer func() {
+		// renderMenuPage clamps too; keep measurement and pagination on the
+		// same width when COLUMNS came from the environment on a non-TTY.
+		caps.Columns = min(max(caps.Columns, 20), 120)
+	}()
 	inFile, inOK := in.(*os.File)
 	outFile, outOK := out.(*os.File)
 	if !inOK || !outOK || !hasTerminalWindow(inFile) || !hasTerminalWindow(outFile) {
@@ -160,6 +170,9 @@ func renderMenuPage(out io.Writer, caps menuTerminalCaps, page menuPage) menuRen
 		info.RowsWritten = len(rows)
 	}
 	for _, row := range rows {
+		if row.NoWrite {
+			continue
+		}
 		text := menuRowDisplayText(row.menuRow, caps)
 		if caps.Color {
 			if row.AccentMarker {
@@ -220,6 +233,9 @@ type renderedMenuRow struct {
 	// Bar marks a row that came from page.Footer. Footer rows use the same
 	// muted foreground as shortcuts; section actions retain their key accent.
 	Bar bool
+	// NoWrite reserves a continuation line for automatic terminal wrapping.
+	// The source text is emitted by the first row only.
+	NoWrite bool
 }
 
 func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow {
@@ -318,6 +334,15 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 			wrapWidth := max(1, width-displayColumns(gutter))
 			for _, part := range wrapMenuDescription(text, wrapWidth) {
 				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}})
+			}
+			return
+		}
+		if row.MeasureTerminalWrap {
+			used := displayColumns(text)
+			lineCount := max(1, (used+max(1, width)-1)/max(1, width))
+			rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: text, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}})
+			for i := 1; i < lineCount; i++ {
+				rows = append(rows, renderedMenuRow{NoWrite: true})
 			}
 			return
 		}

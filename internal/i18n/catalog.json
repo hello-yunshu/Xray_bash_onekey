@@ -3027,10 +3027,10 @@
       "sourceHash": "a61be0343154ae40ce9d77e8c1a22f9a6c585d83a59fb32445d5edca494d37d2"
     },
     "menu.share.credentialNotice": {
-      "source": "This link contains the selected user’s credentials. Send it only to that user; do not post it publicly.",
+      "source": "This link contains the selected user's credentials. Send it only to that user; do not post it publicly.",
       "context": "Go menu share result: explicit credential handling notice after the operator requests a connection link.",
       "translations": {
-        "en": "This link contains the selected user’s credentials. Send it only to that user; do not post it publicly.",
+        "en": "This link contains the selected user's credentials. Send it only to that user; do not post it publicly.",
         "zh": "此链接包含所选用户的凭据，只能发给该用户，请勿公开发布。",
         "fr": "Ce lien contient les identifiants de l’utilisateur sélectionné. Transmettez-le uniquement à cette personne ; ne le publiez pas.",
         "fa": "این پیوند شامل اعتبارنامه‌های کاربر انتخاب‌شده است. آن را فقط برای همان کاربر بفرستید و عمومی نکنید.",
@@ -3038,7 +3038,7 @@
         "ko": "이 링크에는 선택한 사용자의 자격 증명이 포함되어 있습니다. 해당 사용자에게만 보내고 공개하지 마세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "6ec7a310efe738613574bd37df830bdcc0166e74c76ff909fa6d007a48d95cdc"
+      "sourceHash": "8317bafd84f7b1e51f935ccb31147c0b85bb0dbdff88c3afe8a51ff62e24ebe3"
     },
     "menu.share.invalidReport": {
       "source": "Connection details are unavailable. No link was displayed.",
@@ -18901,6 +18901,62 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "9ed8953ff442e67c21095ccbc06f20faf3dad16f8f5081b78ba099a746739712"
+    },
+    "menu.share.qrUnavailable": {
+      "source": "The QR code could not be generated. The complete connection link is shown below.",
+      "context": "Go menu QR share result: QR cannot be generated; the complete link remains available.",
+      "translations": {
+        "en": "The QR code could not be generated. The complete connection link is shown below.",
+        "zh": "无法生成二维码。完整连接链接显示在下方。",
+        "fr": "Impossible de générer le code QR. Le lien de connexion complet est affiché ci-dessous.",
+        "fa": "کد QR تولید نشد. پیوند کامل اتصال در زیر نمایش داده شده است.",
+        "ru": "Не удалось создать QR-код. Полная ссылка на подключение показана ниже.",
+        "ko": "QR 코드를 생성할 수 없습니다. 전체 연결 링크가 아래에 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4371d68faf734e34f8d9c550af7db2162cf18067a990542acc1d983f31386329"
+    },
+    "menu.share.qrTooSmall": {
+      "source": "QR code not shown. The full result needs %[1]dx%[2]d (columns x rows). Enlarge the terminal and retry, or copy the complete link below.",
+      "context": "Go menu QR share result: terminal too small for the complete QR matrix and page; the complete link remains available.",
+      "translations": {
+        "en": "QR code not shown. The full result needs %[1]dx%[2]d (columns x rows). Enlarge the terminal and retry, or copy the complete link below.",
+        "zh": "未显示二维码。完整结果需要 %[1]d×%[2]d（列×行）。请放大终端后重试，或复制下方完整链接。",
+        "fr": "Code QR non affiché. Le résultat complet nécessite %[1]dx%[2]d (colonnes x lignes). Agrandissez le terminal et réessayez, ou copiez le lien complet ci-dessous.",
+        "fa": "کد QR نمایش داده نشد. نتیجه کامل به %[1]d×%[2]d (ستون × ردیف) نیاز دارد. پایانه را بزرگ‌تر کنید و دوباره تلاش کنید، یا پیوند کامل زیر را کپی کنید.",
+        "ru": "QR-код не показан. Для полного результата нужно %[1]dx%[2]d (столбцы x строки). Увеличьте терминал и повторите попытку либо скопируйте полную ссылку ниже.",
+        "ko": "QR 코드가 표시되지 않았습니다. 전체 결과에는 %[1]d×%[2]d(열×행)가 필요합니다. 터미널을 확대한 후 다시 시도하거나 아래의 전체 링크를 복사하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "23499db65dc2ee22f530340925fc9e00a7ef529039c94dcc23d9155844ecfde1"
+    },
+    "menu.share.qrTooWide": {
+      "source": "QR code not shown: this link produces a code wider than the menu’s 120-column layout. Copy the complete link below.",
+      "context": "Go menu QR share result: QR matrix exceeds the supported 120-column layout; the complete link remains available.",
+      "translations": {
+        "en": "QR code not shown: this link produces a code wider than the menu’s 120-column layout. Copy the complete link below.",
+        "zh": "未显示二维码：此链接生成的二维码超过菜单支持的 120 列布局宽度。请复制下方完整链接。",
+        "fr": "Code QR non affiché : ce lien produit un code plus large que la mise en page de 120 colonnes du menu. Copiez le lien complet ci-dessous.",
+        "fa": "کد QR نمایش داده نشد: این پیوند کدی عریض‌تر از چیدمان ۱۲۰ ستونی منو تولید می‌کند. پیوند کامل زیر را کپی کنید.",
+        "ru": "QR-код не показан: по этой ссылке получается код шире поддерживаемых меню 120 столбцов. Скопируйте полную ссылку ниже.",
+        "ko": "QR 코드가 표시되지 않았습니다. 이 링크는 메뉴의 120열 레이아웃보다 넓은 코드를 생성합니다. 아래의 전체 링크를 복사하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c4cafe957a559c61175af1b06c748d3aa5724f58b625075d36785d499560bf4"
+    },
+    "menu.share.qrAscii": {
+      "source": "QR block graphics are unavailable in ASCII mode. The complete connection link is shown below.",
+      "context": "Go menu QR share result: ASCII terminal cannot render QR block graphics; the complete link remains available.",
+      "translations": {
+        "en": "QR block graphics are unavailable in ASCII mode. The complete connection link is shown below.",
+        "zh": "ASCII 模式无法显示二维码块图形。完整连接链接显示在下方。",
+        "fr": "Les graphiques en blocs QR sont indisponibles en mode ASCII. Le lien de connexion complet est affiché ci-dessous.",
+        "fa": "گرافیک بلوکی QR در حالت ASCII در دسترس نیست. پیوند کامل اتصال در زیر نمایش داده شده است.",
+        "ru": "Блочная графика QR недоступна в режиме ASCII. Полная ссылка на подключение показана ниже.",
+        "ko": "ASCII 모드에서는 QR 블록 그래픽을 사용할 수 없습니다. 전체 연결 링크가 아래에 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7a95057e54249a90bb11cca44e1ca9f905e389312e6e8a7981cd2a11f1e2e7f6"
     }
   },
   "translationAcceptance": {
