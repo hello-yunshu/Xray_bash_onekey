@@ -24,6 +24,7 @@ var (
 	menuNetworkDispatchCommand = dispatch
 	menuNetworkInContainer     = host.InContainer
 	menuNetworkGuardStatus     = deploy.InspectSNIGuard
+	menuFirewallStatus         = netcfg.Status
 )
 
 // runMenuNetworkTask owns the interactive network/security tasks that need
@@ -34,6 +35,12 @@ func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 	cfg = menuSessionConfig(cfg)
 	_ = data // The bounded snapshot is advisory; live reads below authorize defaults.
 	switch selected.mode {
+	case "firewall-status":
+		if selected.cmd != "net firewall status" {
+			return false
+		}
+		menuNetworkFirewallStatus(ctx, scanner, opts, cfg, selected)
+		return true
 	case "guard-policy":
 		if selected.cmd != "xray guard set" {
 			return false
@@ -161,6 +168,124 @@ func menuNetworkGuardPolicy(ctx context.Context, scanner *bufio.Scanner, opts Op
 	}
 	args = menuNetworkContainerArgs(args)
 	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, args)
+}
+
+func menuNetworkFirewallStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		report, err := menuFirewallStatus(ctx, cfg.root)
+		if err != nil {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.firewall.status.unavailable")
+			return
+		}
+		options := []menuResultOption{
+			{Key: "2", LabelKey: "menu.network.firewall.status.details"},
+			{Key: "R", LabelKey: "menu.doctor.recheck"},
+			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:      i18n.T(cfg.lang, selected.key),
+			Breadcrumb: i18n.T(cfg.lang, "menu.ia.firewall"),
+			Summary:    menuNetworkFirewallSummaryRows(cfg.lang, report),
+		}, options, "menu.back")
+		switch action {
+		case "2":
+			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+				return menuPage{
+					Title:      i18n.T(c.lang, selected.key),
+					Breadcrumb: i18n.T(c.lang, "menu.ia.firewall"),
+					Summary:    menuNetworkFirewallDetailRows(c.lang, report),
+				}
+			}, "menu.back", false)
+		case "R":
+			continue
+		case "D":
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+func menuNetworkFirewallSummaryRows(lang string, report netcfg.StatusReport) []menuRow {
+	if !report.Installed {
+		return []menuRow{{Text: i18n.T(lang, "menu.network.firewall.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true}}
+	}
+	present, missing := menuNetworkFirewallRuleCounts(report.Checks)
+	tone := menuToneSuccess
+	if missing > 0 {
+		tone = menuToneWarning
+	}
+	return []menuRow{
+		{Text: i18n.T(lang, "menu.network.firewall.status.managed"), Tone: menuToneNormal, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.firewall.status.ports", displayNetworkFact(joinPorts(report.Ports.TCP)), displayNetworkFact(joinPorts(report.Ports.UDP)), displayNetworkFact(strings.Join(report.Families, ","))), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.firewall.status.rules", len(report.Checks), present, missing), Tone: tone, Wrap: true, Card: true},
+	}
+}
+
+func menuNetworkFirewallDetailRows(lang string, report netcfg.StatusReport) []menuRow {
+	rows := menuNetworkFirewallSummaryRows(lang, report)
+	if !report.Installed {
+		return rows
+	}
+	if len(report.Checks) == 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.firewall.status.noChecks"), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	for _, check := range report.Checks {
+		family := menuNetworkFirewallFamily(lang, check.Family)
+		input := menuNetworkFirewallPresence(lang, check.Input)
+		output := menuNetworkFirewallPresence(lang, check.Output)
+		rows = append(rows, menuRow{
+			Text: i18n.T(lang, "menu.network.firewall.status.ruleLine", family, check.Proto, check.Port, input, output),
+			Tone: menuNetworkFirewallRuleTone(check.Input, check.Output), Wrap: true, Card: true,
+		})
+	}
+	if len(report.Warnings) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.firewall.status.warningCount", len(report.Warnings)), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	return rows
+}
+
+func menuNetworkFirewallRuleCounts(checks []netcfg.PortStatus) (present, missing int) {
+	for _, check := range checks {
+		for _, state := range []string{check.Input, check.Output} {
+			if state == "present" {
+				present++
+			} else {
+				missing++
+			}
+		}
+	}
+	return
+}
+
+func menuNetworkFirewallRuleTone(input, output string) menuTone {
+	if input == "present" && output == "present" {
+		return menuToneSuccess
+	}
+	return menuToneWarning
+}
+
+func menuNetworkFirewallFamily(lang, family string) string {
+	switch family {
+	case "iptables":
+		return "IPv4"
+	case "ip6tables":
+		return "IPv6"
+	default:
+		return i18n.T(lang, "menu.unknown")
+	}
+}
+
+func menuNetworkFirewallPresence(lang, state string) string {
+	switch state {
+	case "present":
+		return i18n.T(lang, "menu.network.firewall.status.present")
+	case "missing":
+		return i18n.T(lang, "menu.network.firewall.status.missing")
+	default:
+		return i18n.T(lang, "menu.unknown")
+	}
 }
 
 func menuNetworkFirewall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {

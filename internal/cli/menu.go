@@ -54,7 +54,7 @@ var menuActions = map[string][]menuChoice{
 	"3": {
 		{ID: "guard-status", key: "menu.action.guard", cmd: "xray guard show", mode: "local-xray-config"},
 		{key: "menu.action.guardPolicy", cmd: "xray guard set", mode: "guard-policy"},
-		{ID: "net-firewall-status", key: "menu.action.firewall", cmd: "net firewall status"},
+		{ID: "net-firewall-status", key: "menu.action.firewall", cmd: "net firewall status", mode: "firewall-status"},
 		{ID: "firewall-apply", key: "menu.action.firewallApply", cmd: "net firewall apply", mode: "confirm-net"},
 		{ID: "firewall-revert", key: "menu.action.firewallRevert", cmd: "net firewall revert", mode: "confirm-net"},
 		{ID: "tcp-status", key: "menu.action.tcp", cmd: "tcp status"},

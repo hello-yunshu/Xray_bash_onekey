@@ -10950,6 +10950,160 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "7c9192b5d796e0d9d95d5d48e186970555de6e737845ea0bec4eeb617b4ba94e"
     },
+    "menu.network.firewall.status.details": {
+      "source": "View per-port rule checks",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "View per-port rule checks",
+        "zh": "查看逐端口规则检查",
+        "fr": "Voir les contrôles de règles par port",
+        "fa": "مشاهده بررسی قواعد هر درگاه",
+        "ru": "Посмотреть проверки правил для каждого порта",
+        "ko": "포트별 규칙 검사 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a3f607e978263d2d3a576e28834df6665f15f12e3a08d22109e44b2844ebe247"
+    },
+    "menu.network.firewall.status.unavailable": {
+      "source": "Firewall status is unavailable; no changes were made.",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "Firewall status is unavailable; no changes were made.",
+        "zh": "无法读取防火墙状态；未执行修改。",
+        "fr": "État du pare-feu indisponible ; aucune modification effectuée.",
+        "fa": "وضعیت دیوار آتش در دسترس نیست؛ تغییری انجام نشد.",
+        "ru": "Состояние брандмауэра недоступно; изменения не выполнялись.",
+        "ko": "방화벽 상태를 읽을 수 없어 변경하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "654e937a3229dfaa000974bed40634714c7991a14e24539726ebf5fcd0a9c85d"
+    },
+    "menu.network.firewall.status.notConfigured": {
+      "source": "No Idleleo-managed firewall policy is configured. This does not prove that the system has no firewall.",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "No Idleleo-managed firewall policy is configured. This does not prove that the system has no firewall.",
+        "zh": "尚未配置 Idleleo 托管的防火墙策略。这并不代表系统没有防火墙。",
+        "fr": "Aucune politique de pare-feu gérée par Idleleo n’est configurée. Cela ne prouve pas que le système n’a pas de pare-feu.",
+        "fa": "هیچ سیاست دیوار آتش مدیریت‌شده Idleleo پیکربندی نشده است؛ این به معنای نبود دیوار آتش در سیستم نیست.",
+        "ru": "Управляемая Idleleo политика брандмауэра не настроена. Это не доказывает отсутствие брандмауэра в системе.",
+        "ko": "Idleleo가 관리하는 방화벽 정책이 구성되지 않았습니다. 이는 시스템에 방화벽이 없다는 의미가 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08e4ae5b5f4c7b9d1d13739ab063699834dc4bc4f6d31a56e7a03f88b98fa58d"
+    },
+    "menu.network.firewall.status.managed": {
+      "source": "Idleleo-managed firewall policy is present. Only managed ports are checked; unmanaged rules are not listed.",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "Idleleo-managed firewall policy is present. Only managed ports are checked; unmanaged rules are not listed.",
+        "zh": "存在 Idleleo 托管的防火墙策略。仅检查托管端口，不列出非托管规则。",
+        "fr": "La politique de pare-feu gérée par Idleleo est présente. Seuls les ports gérés sont contrôlés ; les règles non gérées ne sont pas listées.",
+        "fa": "سیاست دیوار آتش مدیریت‌شده Idleleo وجود دارد. فقط درگاه‌های مدیریت‌شده بررسی می‌شوند و قواعد مدیریت‌نشده فهرست نمی‌شوند.",
+        "ru": "Присутствует управляемая Idleleo политика брандмауэра. Проверяются только управляемые порты; неуправляемые правила не перечисляются.",
+        "ko": "Idleleo가 관리하는 방화벽 정책이 있습니다. 관리되는 포트만 검사하며 비관리 규칙은 나열하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "325bc1c0dff988fb15c18a382ef1da38dbbcf8adbb729a90aa7f9788f9f98cd5"
+    },
+    "menu.network.firewall.status.ports": {
+      "source": "TCP: %s · UDP: %s · families: %s",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "TCP: %s · UDP: %s · families: %s",
+        "zh": "TCP：%s · UDP：%s · 协议族：%s",
+        "fr": "TCP : %s · UDP : %s · familles : %s",
+        "fa": "TCP: %s · UDP: %s · خانواده‌ها: %s",
+        "ru": "TCP: %s · UDP: %s · семейства: %s",
+        "ko": "TCP: %s · UDP: %s · 주소 체계: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ba0247d0b220019ff211b7cc0622235c8742738ac272507aae950641555e26fd"
+    },
+    "menu.network.firewall.status.rules": {
+      "source": "Rule checks: %d objects · present %d · missing %d (INPUT and OUTPUT counted separately)",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "Rule checks: %d objects · present %d · missing %d (INPUT and OUTPUT counted separately)",
+        "zh": "规则检查：%d 个对象 · 存在 %d · 缺失 %d（INPUT 与 OUTPUT 分别计数）",
+        "fr": "Contrôles de règles : %d objets · présents %d · manquants %d (INPUT et OUTPUT comptés séparément)",
+        "fa": "بررسی قواعد: %d شیء · موجود %d · ناموجود %d (INPUT و OUTPUT جداگانه شمرده می‌شوند)",
+        "ru": "Проверки правил: %d объектов · присутствует %d · отсутствует %d (INPUT и OUTPUT считаются отдельно)",
+        "ko": "규칙 검사: %d개 객체 · 존재 %d · 누락 %d(INPUT과 OUTPUT을 각각 집계)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "84cd9369966dbfa4847c41334f01da4e6c8bf039fc47a7ac725e348590029d94"
+    },
+    "menu.network.firewall.status.noChecks": {
+      "source": "No managed port rules need a live check.",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "No managed port rules need a live check.",
+        "zh": "没有需要实时检查的托管端口规则。",
+        "fr": "Aucune règle de port gérée ne nécessite de contrôle en direct.",
+        "fa": "هیچ قاعده درگاه مدیریت‌شده‌ای به بررسی زنده نیاز ندارد.",
+        "ru": "Нет управляемых правил портов, требующих проверки в реальном времени.",
+        "ko": "실시간 검사가 필요한 관리 포트 규칙이 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "78fe0b875547cfbf7cd6591806d83191e0cc89a51545d45882ea8a6d013431f0"
+    },
+    "menu.network.firewall.status.ruleLine": {
+      "source": "%s · %s/%d · INPUT %s · OUTPUT %s",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "%s · %s/%d · INPUT %s · OUTPUT %s",
+        "zh": "%s · %s/%d · INPUT %s · OUTPUT %s",
+        "fr": "%s · %s/%d · INPUT %s · OUTPUT %s",
+        "fa": "%s · %s/%d · INPUT %s · OUTPUT %s",
+        "ru": "%s · %s/%d · INPUT %s · OUTPUT %s",
+        "ko": "%s · %s/%d · INPUT %s · OUTPUT %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f138eea76ab153f8bf76e26ee4a38aaafbb3b8bb52f21d1d841d2b626856e82b"
+    },
+    "menu.network.firewall.status.warningCount": {
+      "source": "Some status warnings need advanced review; this page does not change rules. Warnings: %d",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "Some status warnings need advanced review; this page does not change rules. Warnings: %d",
+        "zh": "部分状态警告需要高级审查；本页不会修改规则。警告数：%d",
+        "fr": "Certains avertissements d’état nécessitent un examen avancé ; cette page ne modifie pas les règles. Avertissements : %d",
+        "fa": "برخی هشدارهای وضعیت به بررسی پیشرفته نیاز دارند؛ این صفحه قواعد را تغییر نمی‌دهد. هشدارها: %d",
+        "ru": "Некоторые предупреждения состояния требуют расширенной проверки; эта страница не изменяет правила. Предупреждений: %d",
+        "ko": "일부 상태 경고는 고급 검토가 필요하며 이 페이지는 규칙을 변경하지 않습니다. 경고: %d개"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d01d27cbbf338041978061dfeda608074e51992a03dc1f6d1dfc5b03ce1a627d"
+    },
+    "menu.network.firewall.status.present": {
+      "source": "present",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "present",
+        "zh": "存在",
+        "fr": "présent",
+        "fa": "موجود",
+        "ru": "присутствует",
+        "ko": "존재"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "06148c324a84a57ef98a8c430342ff23a5f0b18e791a09a911c247373fbf960f"
+    },
+    "menu.network.firewall.status.missing": {
+      "source": "missing",
+      "context": "Go menu firewall status: structured read-only managed policy and live rule presence",
+      "translations": {
+        "en": "missing",
+        "zh": "缺失",
+        "fr": "manquant",
+        "fa": "ناموجود",
+        "ru": "отсутствует",
+        "ko": "누락"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2585eb204b2b5606b766b6272f1d1f9988f5945f72081d0faeacdeb134c39658"
+    },
     "menu.network.firewall.revertImpact": {
       "source": "Revert removes all Idleleo-managed TCP/UDP port rules while keeping the managed address-family state. Unmanaged rules are untouched; verify that required access remains open.",
       "context": "Firewall revert: removes only managed rules and preserves family state.",
