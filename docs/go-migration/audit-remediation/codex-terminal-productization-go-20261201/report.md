@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-13，Round88）
+# 最新状态指针（2026-12-13，Round89）
+
+`3 → G → 3` 阻断状态已与变更结果分离：只有 configured/applied 且无 drift 才显示正向状态；未配置、已配置未应用和 drift 分别表达，自定义域名/IP 只显示数量，国家、策略和 geo 详情有界展示。无效 JSON 缺少 `configured` 时 fail-closed，不再误报“未配置”。`r89a` 通过全仓 test/vet、CLI race、**1,259** catalog、137 源扫描及三组真实 PTY；真实节点为未配置/未应用且各有 2 条警告，未执行 apply/off。
+
+Round85–89 的改进仍只是逐路由收敛，不是全菜单或 Goal 验收。真实阻断数据面、Fail2ban/guard 结果语义、TCP 写入、Rill active/stale、完整六语矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round89 报告](report-round89-20261213.md)。
+
+---
+
+# 历史状态指针（2026-12-13，Round88）
 
 Round85–88 连续把四类原始报告改为结构化只读页：迁移审计、防火墙、TCP、Rill。它们复用现有 Go typed core，不显示状态文件路径、SHA、证书域名或原始警告；提供摘要、适用边界、详情/重查/诊断和返回。每轮均通过全仓 Go test/vet、CLI race、catalog 与真实 PTY。当前 catalog **1,245**，消息扫描 **137** 源；Round87 产品 `d7d1b729d` 7/7 PR CI 成功，Round88 `6629c8a67` 以自身 CI 快照为准。
 

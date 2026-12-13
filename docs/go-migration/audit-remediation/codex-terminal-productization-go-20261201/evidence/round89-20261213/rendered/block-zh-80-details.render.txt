@@ -1,0 +1,24 @@
+  查看阻断状态 / Guard 与阻断
+
+  尚未配置 Idleleo 阻断策略；这不代表其他工具也放行全部流量。
+  已配置：false · 已应用：false · 漂移：false · 自有规则：0
+  广告：false · 私网 IP 阻断：false · BitTorrent 阻断：false
+  自定义域名：0 项 · 自定义 IP：0 项 · 警告：2
+  国家/地区：-
+  域名策略：AsIs · 流量探测：false
+  Geosite：缺失 · GeoIP：缺失
+
+  0  返回上一级
+
+  选择操作 ›
+
+
+
+
+
+
+
+
+
+
+

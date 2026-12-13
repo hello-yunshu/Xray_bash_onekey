@@ -1,8 +1,8 @@
-# 当前状态（2026-12-13，Round88）
+# 当前状态（2026-12-13，Round89）
 
-Round85–88 已结构化迁移审计、防火墙、TCP 与 Rill 状态页；复用 legacybridge/netcfg/tcpcfg/Rill 现有核心，保留写操作的独立确认、事务和回滚。最终 Rill `r88a` 通过全量 Go test/vet、CLI race、1,245 catalog、137 源消息扫描及 zh/en 三组真实 PTY；独立静态审查 NONE。真实 Rill 仅验证 absent，active/stale 未实测。
+Round85–89 已结构化迁移审计、防火墙、TCP、Rill 与 block 状态页；只读查询不再套用变更成功结果，敏感路径、SHA、原始条目和诊断不进入普通正文。最终 `r89a` 通过全仓 Go test/vet、CLI race、1,259 catalog、137 源消息扫描及 zh/en 三组真实 PTY。真实节点 block 未配置/未应用，apply/off、drift 修复和数据面未测。
 
-其他只读报告与结果页仍需逐路由统一，完整六语/宽高矩阵、18 屏 owner、真实 iptables/TCP 写入与数据面、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round88 报告](report-round88-20261213.md)。
+Fail2ban/guard 等其他结果页、真实 iptables/TCP 写入、Rill active/stale、完整六语/宽高矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round89 报告](report-round89-20261213.md)。
 
 ---
 

@@ -1,0 +1,98 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Menu › Network and security[0m
+
+  [36mG[0m  Guard and blocking
+[2m   Policy, decoy and blocked destinations[0m
+  [36mF[0m  Firewall and Fail2ban
+[2m   Allowed ports, protection and bans[0m
+  [36mT[0m  TCP and BBR
+[2m   Inspect, apply or roll back network tuning[0m
+  [36mB[0m  Load balancing and relay
+[2m   Upstreams, relay targets and backends[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0mg
+[2J[H[1;36m  Menu › Network and security › Guard and blocking[0m
+
+  [36m1[0m  View Guard policy
+  [36m2[0m  Change security policy
+  [36m3[0m  Show blocking status
+  [36m4[0m  Apply blocking rules
+  [36m5[0m  Turn blocking off
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Show blocking status / Guard and blocking[0m
+
+[0m  No Idleleo blocking policy is configured. This does not claim that all[0m
+[0m  traffic is allowed by other tools.[0m
+[2m  Configured: false · applied: false · drift: false · owned rules: 0[0m
+[2m  Ads: false · private IP blocking: false · BitTorrent blocking: false[0m
+[2m  Custom domains: 0 items · custom IPs: 0 items · warnings: 2[0m
+
+  [36m2[0m  View countries, sniffing and geo asset state
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  Show blocking status / Guard and blocking[0m
+
+[0m  No Idleleo blocking policy is configured. This does not claim that all[0m
+[0m  traffic is allowed by other tools.[0m
+[2m  Configured: false · applied: false · drift: false · owned rules: 0[0m
+[2m  Ads: false · private IP blocking: false · BitTorrent blocking: false[0m
+[2m  Custom domains: 0 items · custom IPs: 0 items · warnings: 2[0m
+[2m  Countries/regions: -[0m
+[2m  Domain strategy: AsIs · sniffing enabled: false[0m
+[2m  Geosite: missing · GeoIP: missing[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m
+0
+[2J[H[1;36m  Show blocking status / Guard and blocking[0m
+
+[0m  No Idleleo blocking policy is configured. This does not claim that all[0m
+[0m  traffic is allowed by other tools.[0m
+[2m  Configured: false · applied: false · drift: false · owned rules: 0[0m
+[2m  Ads: false · private IP blocking: false · BitTorrent blocking: false[0m
+[2m  Custom domains: 0 items · custom IPs: 0 items · warnings: 2[0m
+
+  [36m2[0m  View countries, sniffing and geo asset state
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+[1m  Choose an action › [0mr
+[2J[H[1;36m  Show blocking status / Guard and blocking[0m
+
+[0m  No Idleleo blocking policy is configured. This does not claim that all[0m
+[0m  traffic is allowed by other tools.[0m
+[2m  Configured: false · applied: false · drift: false · owned rules: 0[0m
+[2m  Ads: false · private IP blocking: false · BitTorrent blocking: false[0m
+[2m  Custom domains: 0 items · custom IPs: 0 items · warnings: 2[0m
+
+  [36m2[0m  View countries, sniffing and geo asset state
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m

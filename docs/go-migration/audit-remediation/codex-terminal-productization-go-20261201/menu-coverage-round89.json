@@ -1,0 +1,29 @@
+{
+  "round": 89,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "53f1a321b21e8a1f9f0e74e7fa6ff387e1f04474",
+  "finalProductCommit": "761025762dd6baa49a2d47c431b2aede6decba2f",
+  "candidate": "idleleo-r89a",
+  "candidateSha256": "1598cd3a4379f27294740f3cb4172611bb2e96ce4c33b028e06850ecb3a6d006",
+  "catalogMessages": 1259,
+  "scope": {
+    "route": "3 -> G -> 3 (Network and security -> Guard and blocking -> Show blocking status)",
+    "before": "Read-only status reused the mutation result frame with a green operation-success heading and generic next step, then raw typed result/warnings. It did not offer a dedicated recheck loop.",
+    "after": "Separates read-only state from operation results. Shows not-configured/configured-applied-no-drift/attention, configured/applied/drift and owned-rule counts, policy toggles, custom-list item counts and warning count. Details show bounded countries, domain strategy, sniffing and geo asset state. 2 details, R recheck, D diagnostics, 0 back.",
+    "failClosed": "A zero exit without a boolean configured field is treated as status unavailable; missing JSON fields cannot silently become not-configured/false.",
+    "unchanged": "xray block apply/off commands, confirmations, routing-rule transaction and result pages remain unchanged. No apply/off was run for this verification."
+  },
+  "verification": {
+    "goGates": "r89a: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1259 messages passed.",
+    "userMessages": "Fresh clean detached worktree at 761025762: 137 product Go sources passed.",
+    "realPTY": [
+      "Reality zh 80x24 status/details/back/r/clean exit",
+      "TLS+WS+Nginx zh 40x24 same flow/clean exit",
+      "Reality en 80x24 same flow/clean exit"
+    ],
+    "realObservation": "Both nodes had configured=false, applied=false, drift=false, zero owned/custom items and two warnings. The page explicitly said this does not prove other tools allow all traffic and retained warning count.",
+    "unitCoverage": "Six-language rows, applied/drift/unconfigured semantics, custom item counts without item/IP/domain disclosure, bounded country/strategy/geo details, invalid report fail-closed and read-only r dispatch.",
+    "notProven": "No real configured/applied blocking policy, drift repair, geo update, apply/off transaction or blocked traffic data-plane test. Those states are fixture-only. Fail2ban read-only result semantics and other guard reports still need separate review."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}
