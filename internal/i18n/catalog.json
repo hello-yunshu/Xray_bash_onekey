@@ -3012,6 +3012,48 @@
       "reviewStatus": "reviewed",
       "sourceHash": "e7cd9e32fdc87c415a2345142e1978d4bd931c5e98ab5a3d790b6dc48ca005d0"
     },
+    "menu.share.target": {
+      "source": "User %s · %s/%s · %s:%d",
+      "context": "Go menu share result: selected user connection target; machine mode/transport/host and numeric port are data.",
+      "translations": {
+        "en": "User %s · %s/%s · %s:%d",
+        "zh": "用户 %s · %s/%s · %s:%d",
+        "fr": "Utilisateur %s · %s/%s · %s:%d",
+        "fa": "کاربر %s · %s/%s · %s:%d",
+        "ru": "Пользователь %s · %s/%s · %s:%d",
+        "ko": "사용자 %s · %s/%s · %s:%d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a61be0343154ae40ce9d77e8c1a22f9a6c585d83a59fb32445d5edca494d37d2"
+    },
+    "menu.share.credentialNotice": {
+      "source": "This link contains the selected user’s credentials. Send it only to that user; do not post it publicly.",
+      "context": "Go menu share result: explicit credential handling notice after the operator requests a connection link.",
+      "translations": {
+        "en": "This link contains the selected user’s credentials. Send it only to that user; do not post it publicly.",
+        "zh": "此链接包含所选用户的凭据，只能发给该用户，请勿公开发布。",
+        "fr": "Ce lien contient les identifiants de l’utilisateur sélectionné. Transmettez-le uniquement à cette personne ; ne le publiez pas.",
+        "fa": "این پیوند شامل اعتبارنامه‌های کاربر انتخاب‌شده است. آن را فقط برای همان کاربر بفرستید و عمومی نکنید.",
+        "ru": "Ссылка содержит учётные данные выбранного пользователя. Передавайте её только этому пользователю и не публикуйте.",
+        "ko": "이 링크에는 선택한 사용자의 자격 증명이 포함되어 있습니다. 해당 사용자에게만 보내고 공개하지 마세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6ec7a310efe738613574bd37df830bdcc0166e74c76ff909fa6d007a48d95cdc"
+    },
+    "menu.share.invalidReport": {
+      "source": "Connection details are unavailable. No link was displayed.",
+      "context": "Go menu share result: invalid or incomplete share report fails closed without printing a URI.",
+      "translations": {
+        "en": "Connection details are unavailable. No link was displayed.",
+        "zh": "无法获取连接信息，未显示任何链接。",
+        "fr": "Informations de connexion indisponibles. Aucun lien affiché.",
+        "fa": "اطلاعات اتصال در دسترس نیست؛ هیچ پیوندی نمایش داده نشد.",
+        "ru": "Данные подключения недоступны; ссылка не показана.",
+        "ko": "연결 정보를 사용할 수 없어 링크를 표시하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7ece15ceba86801c90c8cae72697a5224e2c635a909a4c7301c1a5dd2c54ebf3"
+    },
     "menu.share.hostPrompt": {
       "source": "Enter the address clients dial (host or IP). Enter 0 to cancel.",
       "context": "Go CLI menu: dial address required for a Reality share link",

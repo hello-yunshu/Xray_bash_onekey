@@ -2494,10 +2494,11 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 	if !ok {
 		return
 	}
-	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user, "--host", hostValue}
-	if qr {
-		args = append(args, "--qr")
+	if !qr {
+		menuUsersShareJSON(ctx, scanner, opts, cfg, user, inboundIndex, hostValue, path)
+		return
 	}
+	args := []string{"share", "--path", path, "--inbound", strconv.Itoa(inboundIndex), "--user", user, "--host", hostValue, "--qr"}
 	fmt.Fprintln(opts.Out)
 	dispatchMenuCommand(ctx, opts, cfg, "xray", args)
 	fmt.Fprintln(opts.Out)
