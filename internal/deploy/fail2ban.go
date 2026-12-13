@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -507,10 +508,21 @@ func Fail2banBanned(ctx context.Context, jail string) (Fail2banStatus, error) {
 		return Fail2banStatus{}, err
 	}
 	status.Raw = out
-	for _, name := range activeJails(out) {
+	names, listOK := parseActiveJails(out)
+	if !listOK {
+		return Fail2banStatus{}, errors.New("fail2ban-client status did not return a jail list")
+	}
+	seen := make(map[string]bool, len(names))
+	for _, name := range names {
+		if seen[name] {
+			return Fail2banStatus{}, fmt.Errorf("fail2ban-client status returned duplicate jail %s", name)
+		}
+		seen[name] = true
 		rt, err := readJailRuntime(ctx, bin, name)
 		if err != nil {
-			continue
+			// A partial list would understate both jail count and ban totals.
+			// Fail the read rather than presenting those totals as complete.
+			return Fail2banStatus{}, err
 		}
 		status.Jails = append(status.Jails, rt)
 	}
@@ -925,12 +937,21 @@ func readJailRuntime(ctx context.Context, bin, jail string) (JailRuntime, error)
 		return JailRuntime{}, fmt.Errorf("fail2ban-client status %s failed (exit %d): %s", jail, res.ExitCode, msg)
 	}
 	rt := JailRuntime{Name: jail, BannedIPs: parseBannedIPs(res.Stdout)}
-	rt.CurrentlyBanned = parseIntField(res.Stdout, "Currently banned")
-	rt.TotalBanned = parseIntField(res.Stdout, "Total banned")
+	var currentOK, totalOK bool
+	rt.CurrentlyBanned, currentOK = parseIntField(res.Stdout, "Currently banned")
+	rt.TotalBanned, totalOK = parseIntField(res.Stdout, "Total banned")
+	if !currentOK || !totalOK {
+		return JailRuntime{}, fmt.Errorf("fail2ban-client status %s returned incomplete ban counters", jail)
+	}
 	return rt, nil
 }
 
 func activeJails(out string) []string {
+	names, _ := parseActiveJails(out)
+	return names
+}
+
+func parseActiveJails(out string) ([]string, bool) {
 	for _, line := range strings.Split(out, "\n") {
 		idx := strings.Index(line, "Jail list:")
 		if idx < 0 {
@@ -943,9 +964,9 @@ func activeJails(out string) []string {
 				names = append(names, name)
 			}
 		}
-		return names
+		return names, true
 	}
-	return nil
+	return nil, false
 }
 
 func parseBannedIPs(out string) []string {
@@ -964,19 +985,19 @@ func parseBannedIPs(out string) []string {
 	return ips
 }
 
-func parseIntField(out, label string) int {
+func parseIntField(out, label string) (int, bool) {
 	for _, line := range strings.Split(out, "\n") {
 		idx := strings.Index(line, label+":")
 		if idx < 0 {
 			continue
 		}
 		value := strings.TrimSpace(line[idx+len(label)+1:])
-		var n int
-		if _, err := fmt.Sscanf(value, "%d", &n); err == nil {
-			return n
+		n, err := strconv.Atoi(value)
+		if err == nil && n >= 0 {
+			return n, true
 		}
 	}
-	return 0
+	return 0, false
 }
 
 // updateTrustFile rewrites our managed trust file, one section per jail.

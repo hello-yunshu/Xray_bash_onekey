@@ -338,6 +338,52 @@ func TestFail2banUninstallWithoutManifestNeedsForce(t *testing.T) {
 	}
 }
 
+func TestFail2banBannedRejectsPartialJailFailure(t *testing.T) {
+	stubFail2ban(t, &fail2banStub{
+		statusOut: "Status\n|- Number of jail:\t2\n`- Jail list:\tsshd, nginx-idleleo\n",
+		jails: map[string]string{
+			"sshd": "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\t2\n   `- Total banned:\t9\n",
+		},
+	}, "")
+	if _, err := Fail2banBanned(context.Background(), ""); err == nil || !strings.Contains(err.Error(), "nginx-idleleo") {
+		t.Fatalf("partial jail read error = %v, want the failed jail without a partial summary", err)
+	}
+}
+
+func TestFail2banBannedRejectsMissingOrDuplicateJailList(t *testing.T) {
+	for name, out := range map[string]string{
+		"missing list":   "Status\n|- Number of jail:\t0\n",
+		"duplicate list": "Status\n`- Jail list:\tsshd, sshd\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			stubFail2ban(t, &fail2banStub{statusOut: out, jails: map[string]string{
+				"sshd": "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\t0\n   `- Total banned:\t0\n",
+			}}, "")
+			if _, err := Fail2banBanned(context.Background(), ""); err == nil {
+				t.Fatal("malformed or duplicate jail list was accepted")
+			}
+		})
+	}
+}
+
+func TestFail2banBannedRequiresBothNonNegativeCounters(t *testing.T) {
+	for name, body := range map[string]string{
+		"missing current": "Status for the jail: sshd\n|- Actions\n   `- Total banned:\t9\n",
+		"missing total":   "Status for the jail: sshd\n|- Actions\n   `- Currently banned:\t2\n",
+		"negative":        "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\t-1\n   `- Total banned:\t9\n",
+		"not numeric":     "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\tunknown\n   `- Total banned:\t9\n",
+		"numeric suffix":  "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\t2junk\n   `- Total banned:\t9\n",
+		"extra text":      "Status for the jail: sshd\n|- Actions\n   |- Currently banned:\t2 extra\n   `- Total banned:\t9\n",
+	} {
+		t.Run(name, func(t *testing.T) {
+			stubFail2ban(t, &fail2banStub{jails: map[string]string{"sshd": body}}, "")
+			if _, err := Fail2banBanned(context.Background(), "sshd"); err == nil || !strings.Contains(err.Error(), "incomplete ban counters") {
+				t.Fatalf("invalid runtime counters error = %v", err)
+			}
+		})
+	}
+}
+
 func TestFail2banUnbanVerifiesLiveList(t *testing.T) {
 	stubFail2ban(t, &fail2banStub{
 		statusOut: "Status\n|- Number of jail:\t1\n`- Jail list:\tsshd\n",

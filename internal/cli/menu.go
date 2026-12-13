@@ -61,7 +61,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "tcp-plan", key: "menu.action.tcpPlan", cmd: "tcp plan"},
 		{ID: "tcp-apply", key: "menu.action.tcpApply", cmd: "tcp apply", mode: "tcp-confirm"},
 		{ID: "tcp-rollback", key: "menu.action.tcpRollback", cmd: "tcp rollback", mode: "tcp-confirm"},
-		{ID: "fail2ban-status", key: "menu.action.fail2ban", cmd: "fail2ban status"},
+		{ID: "fail2ban-status", key: "menu.action.fail2ban", cmd: "fail2ban status", mode: "fail2ban-status"},
 		{key: "menu.action.fail2banInstall", cmd: "fail2ban install", mode: "confirm-system"},
 		{key: "menu.action.balance", cmd: "xray balance list", mode: "balance"},
 		{key: "menu.action.blockStatus", cmd: "xray block status", mode: "xray-block-status"},

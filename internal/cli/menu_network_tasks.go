@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net"
 	"regexp"
 	"strconv"
@@ -69,7 +70,7 @@ func runMenuNetworkTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		if selected.cmd != "fail2ban status" {
 			return false
 		}
-		menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, nil)
+		menuNetworkFail2banStatus(ctx, scanner, opts, cfg, selected)
 		return true
 	case "balance-add", "balance-remove":
 		want := "xray balance add"
@@ -341,6 +342,160 @@ func menuNetworkFirewall(ctx context.Context, scanner *bufio.Scanner, opts Optio
 	}
 	args = menuNetworkContainerArgs(args)
 	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, args)
+}
+
+func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, nil, "")
+		if execution.code != 0 {
+			action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+				Title:      i18n.T(cfg.lang, selected.key),
+				Breadcrumb: i18n.T(cfg.lang, "menu.ia.firewall"),
+				Summary: []menuRow{
+					{Text: "× " + i18n.T(cfg.lang, "menu.network.result.failed"), Tone: menuToneError, Card: true, Wrap: true},
+					{Text: i18n.T(cfg.lang, "menu.network.fail2ban.status.unavailable"), Tone: menuToneWarning, Card: true, Wrap: true},
+					{Text: i18n.T(cfg.lang, "menu.network.result.exitCode", execution.code), Tone: menuToneMuted, Card: true},
+					{Text: i18n.T(cfg.lang, "menu.network.result.next.generic"), Tone: menuToneMuted, Card: true, Wrap: true},
+				},
+			}, []menuResultOption{
+				{Key: "R", LabelKey: "menu.doctor.recheck"},
+				{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+			}, "menu.back")
+			switch action {
+			case "R":
+				continue
+			case "D":
+				menuDoctorTask(ctx, scanner, opts, cfg)
+				continue
+			default:
+				return
+			}
+		}
+		if _, ok := menuNetworkFail2banReportView(execution.report); !ok {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.fail2ban.status.unavailable")
+			return
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:      i18n.T(cfg.lang, selected.key),
+			Breadcrumb: i18n.T(cfg.lang, "menu.ia.firewall"),
+			Summary:    menuNetworkFail2banStatusRows(cfg.lang, execution.report),
+		}, []menuResultOption{
+			{Key: "2", LabelKey: "menu.network.fail2ban.status.details"},
+			{Key: "R", LabelKey: "menu.doctor.recheck"},
+			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		}, "menu.back")
+		switch action {
+		case "2":
+			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+				return menuPage{Title: i18n.T(c.lang, selected.key), Breadcrumb: i18n.T(c.lang, "menu.ia.firewall"), Summary: menuNetworkFail2banDetailRows(c.lang, execution.report)}
+			}, "menu.back", false)
+		case "R":
+			continue
+		case "D":
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+type menuFail2banJailView struct {
+	name    string
+	current int
+	total   int
+}
+
+type menuFail2banReportView struct {
+	installed    bool
+	jails        []menuFail2banJailView
+	current      int
+	total        int
+	rawAvailable bool
+}
+
+// menuNetworkFail2banReportView validates every counter before the menu can
+// present a total. JSON zero values and missing fields must not become a
+// plausible healthy/empty status.
+func menuNetworkFail2banReportView(report map[string]any) (menuFail2banReportView, bool) {
+	installed, ok := report["installed"].(bool)
+	if !ok {
+		return menuFail2banReportView{}, false
+	}
+	rawJails, exists := report["jails"]
+	if !exists {
+		return menuFail2banReportView{}, false
+	}
+	items, ok := rawJails.([]any)
+	if !ok {
+		return menuFail2banReportView{}, false
+	}
+	view := menuFail2banReportView{installed: installed, jails: make([]menuFail2banJailView, 0, len(items)), rawAvailable: menuNetworkString(report, "raw") != ""}
+	maxInt := int(^uint(0) >> 1)
+	for _, value := range items {
+		jail, ok := value.(map[string]any)
+		if !ok {
+			return menuFail2banReportView{}, false
+		}
+		name := menuNetworkString(jail, "name")
+		if !menuNetworkBoundedEnum(name, 48) {
+			return menuFail2banReportView{}, false
+		}
+		current, currentOK := menuNetworkNonNegativeInt(jail["currentlyBanned"], maxInt)
+		total, totalOK := menuNetworkNonNegativeInt(jail["totalBanned"], maxInt)
+		if !currentOK || !totalOK || current > maxInt-view.current || total > maxInt-view.total {
+			return menuFail2banReportView{}, false
+		}
+		view.jails = append(view.jails, menuFail2banJailView{name: name, current: current, total: total})
+		view.current += current
+		view.total += total
+	}
+	return view, true
+}
+
+func menuNetworkNonNegativeInt(value any, maxInt int) (int, bool) {
+	number, ok := value.(float64)
+	if !ok || number < 0 || math.IsNaN(number) || math.IsInf(number, 0) || number != math.Trunc(number) || number >= float64(maxInt) {
+		return 0, false
+	}
+	return int(number), true
+}
+
+func menuNetworkFail2banUnavailableRows(lang string) []menuRow {
+	return []menuRow{{Text: i18n.T(lang, "menu.network.fail2ban.status.unavailable"), Tone: menuToneError, Wrap: true, Card: true}}
+}
+
+func menuNetworkFail2banStatusRows(lang string, report map[string]any) []menuRow {
+	view, ok := menuNetworkFail2banReportView(report)
+	if !ok {
+		return menuNetworkFail2banUnavailableRows(lang)
+	}
+	if !view.installed {
+		return []menuRow{{Text: i18n.T(lang, "menu.network.fail2ban.status.notInstalled"), Tone: menuToneWarning, Wrap: true, Card: true}}
+	}
+	return []menuRow{
+		{Text: i18n.T(lang, "menu.network.fail2ban.status.installed"), Tone: menuToneNormal, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.fail2ban.status.totals", len(view.jails), view.current, view.total), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.fail2ban.status.note"), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+}
+
+func menuNetworkFail2banDetailRows(lang string, report map[string]any) []menuRow {
+	view, ok := menuNetworkFail2banReportView(report)
+	if !ok {
+		return menuNetworkFail2banUnavailableRows(lang)
+	}
+	rows := menuNetworkFail2banStatusRows(lang, report)
+	for _, jail := range view.jails {
+		rows = append(rows, menuRow{
+			Text: i18n.T(lang, "menu.network.fail2ban.status.jailLine", jail.name, jail.current, jail.total),
+			Tone: menuToneMuted, Wrap: true, Card: true,
+		})
+	}
+	if view.rawAvailable {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.network.fail2ban.status.rawAvailable"), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	return rows
 }
 
 func menuNetworkFail2banInstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
@@ -973,7 +1128,7 @@ func menuNetworkResultRows(cfg config, mode string, report map[string]any) []men
 			domain := menuNetworkString(report, "decoyDomain")
 			return []menuRow{row("menu.network.guard.resultPolicy", policyLabel, displayNetworkFact(domain))}
 		}
-	case "confirm-system", "fail2ban-uninstall", "fail2ban-status":
+	case "confirm-system", "fail2ban-uninstall":
 		if installed, ok := report["installed"].(bool); ok {
 			return []menuRow{row("menu.network.fail2ban.resultStatus", installed, len(menuNetworkSlice(report["jails"])))}
 		}

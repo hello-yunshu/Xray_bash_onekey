@@ -17627,6 +17627,118 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "c8f38ceff759133e91ce1737dc246cbe1fa931f43e7bfa5b3ab4b335dcd73123"
+    },
+    "menu.network.fail2ban.status.details": {
+      "source": "View per-jail ban counts",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "View per-jail ban counts",
+        "zh": "查看各 jail 封禁计数",
+        "fr": "Voir les comptages de bannissement par jail",
+        "fa": "مشاهده شمارش مسدودسازی هر jail",
+        "ru": "Посмотреть счётчики блокировок по jail",
+        "ko": "jail별 차단 횟수 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "efb4e06b32fcfc2dea95ccad5b1d5dfd75c9e536d14480ff417e7bc9dd6122c9"
+    },
+    "menu.network.fail2ban.status.unavailable": {
+      "source": "Fail2ban status is unavailable; no installation or jail settings were changed.",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "Fail2ban status is unavailable; no installation or jail settings were changed.",
+        "zh": "无法读取 Fail2ban 状态；未修改安装或 jail 设置。",
+        "fr": "État Fail2ban indisponible ; aucune installation ni paramètre jail modifié.",
+        "fa": "وضعیت Fail2ban در دسترس نیست؛ نصب یا تنظیمات jail تغییر نکرد.",
+        "ru": "Состояние Fail2ban недоступно; установка и настройки jail не изменялись.",
+        "ko": "Fail2ban 상태를 사용할 수 없으며 설치 또는 jail 설정이 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0a1b7da721579c0c1063a784bfced263cd92861663289d007bfbf6a6f0e56361"
+    },
+    "menu.network.fail2ban.status.notInstalled": {
+      "source": "Fail2ban is not installed or no usable status was found. This does not claim the host has no other brute-force protection.",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "Fail2ban is not installed or no usable status was found. This does not claim the host has no other brute-force protection.",
+        "zh": "未安装 Fail2ban，或没有可用状态；这不代表主机没有其他暴力破解防护。",
+        "fr": "Fail2ban n’est pas installé ou aucun état utilisable trouvé. Cela ne signifie pas que l’hôte n’a aucune autre protection.",
+        "fa": "Fail2ban نصب نیست یا وضعیت قابل‌استفاده‌ای یافت نشد؛ این به معنای نبود محافظت دیگر روی میزبان نیست.",
+        "ru": "Fail2ban не установлен или нет доступного состояния. Это не означает отсутствие другой защиты на хосте.",
+        "ko": "Fail2ban이 설치되지 않았거나 사용 가능한 상태가 없습니다. 호스트에 다른 보호가 없다는 의미가 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c55be0d921b5e26783b7991ae0c4b819b8c611abf5a5339e141473c269a15ca"
+    },
+    "menu.network.fail2ban.status.installed": {
+      "source": "Fail2ban status is available. Query success is not presented as a successful installation or jail change.",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "Fail2ban status is available. Query success is not presented as a successful installation or jail change.",
+        "zh": "Fail2ban 状态可用。查询成功不代表安装或 jail 变更成功。",
+        "fr": "État Fail2ban disponible. La réussite de la requête ne signifie pas une installation ou modification de jail réussie.",
+        "fa": "وضعیت Fail2ban در دسترس است. موفقیت query به معنای نصب یا تغییر موفق jail نیست.",
+        "ru": "Состояние Fail2ban доступно. Успех запроса не означает успешную установку или изменение jail.",
+        "ko": "Fail2ban 상태를 사용할 수 있습니다. 조회 성공이 설치 또는 jail 변경 성공을 의미하지는 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aaa7543fb9bcc808983ed1cdcf4e20a5fe6e84314c9154492c72c2d76f5df9f7"
+    },
+    "menu.network.fail2ban.status.totals": {
+      "source": "Jails: %d · currently banned: %d · total banned (reported): %d",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "Jails: %d · currently banned: %d · total banned (reported): %d",
+        "zh": "Jail：%d · 当前封禁：%d · 累计封禁（报告值）：%d",
+        "fr": "Jails : %d · bannis actuellement : %d · total banni (signalé) : %d",
+        "fa": "Jailها: %d · مسدود فعلی: %d · مجموع مسدودشده (گزارش‌شده): %d",
+        "ru": "Jail: %d · сейчас заблокировано: %d · всего блокировок (по отчёту): %d",
+        "ko": "Jail: %d개 · 현재 차단: %d · 총 차단(보고값): %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ce0ab98ff747086b1012ae2bad9d4d6f5f3fe21e69dad34243de9065dbcc8b26"
+    },
+    "menu.network.fail2ban.status.note": {
+      "source": "Banned IP addresses are intentionally omitted from this summary. Use the advanced CLI only when object-level review is required.",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "Banned IP addresses are intentionally omitted from this summary. Use the advanced CLI only when object-level review is required.",
+        "zh": "本摘要有意不显示被封 IP。需要对象级审查时请使用高级 CLI。",
+        "fr": "Les adresses IP bannies sont volontairement omises de ce résumé. Utilisez la CLI avancée pour un examen par objet.",
+        "fa": "نشانی‌های IP مسدودشده عمداً در این خلاصه نمایش داده نمی‌شوند. برای بررسی شیءمحور از CLI پیشرفته استفاده کنید.",
+        "ru": "Заблокированные IP намеренно опущены в сводке. Для проверки по объектам используйте расширенный CLI.",
+        "ko": "이 요약에서는 차단된 IP 주소를 표시하지 않습니다. 객체 수준 검토가 필요하면 고급 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0c3a956c5b477149c82b4d2b251258e975be1f5a48dcd9ec88fb67e0f650b758"
+    },
+    "menu.network.fail2ban.status.jailLine": {
+      "source": "%s · currently banned: %d · total banned: %d",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "%s · currently banned: %d · total banned: %d",
+        "zh": "%s · 当前封禁：%d · 累计封禁：%d",
+        "fr": "%s · bannis actuellement : %d · total : %d",
+        "fa": "%s · مسدود فعلی: %d · مجموع: %d",
+        "ru": "%s · сейчас: %d · всего: %d",
+        "ko": "%s · 현재 차단: %d · 총 차단: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "540d199a2921c16d1991db5df5fff30c0ce534140c1a9b29cadb46280a983ce8"
+    },
+    "menu.network.fail2ban.status.rawAvailable": {
+      "source": "The core also returned raw status text; it remains available through the advanced CLI and is not repeated here.",
+      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "translations": {
+        "en": "The core also returned raw status text; it remains available through the advanced CLI and is not repeated here.",
+        "zh": "核心还返回了原始状态文本；它保留在高级 CLI，本页不重复显示。",
+        "fr": "Le cœur a aussi renvoyé un état brut ; il reste disponible dans la CLI avancée et n’est pas répété ici.",
+        "fa": "هسته متن وضعیت خام نیز بازگرداند؛ آن در CLI پیشرفته موجود است و در این صفحه تکرار نمی‌شود.",
+        "ru": "Ядро также вернуло необработанный текст состояния; он доступен в расширенном CLI и не повторяется здесь.",
+        "ko": "코어가 원시 상태 텍스트도 반환했습니다. 고급 CLI에서 확인할 수 있으며 이 페이지에는 반복하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a752d5511ed488ea27c7d65e649698d64acf828bf5d8d2988613a760e8edaab7"
     }
   },
   "translationAcceptance": {
