@@ -1,14 +1,16 @@
-# 终端产品化阶段中文验收报告（截至 Round80）
+# 终端产品化阶段中文验收报告（截至 Round89）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；内容已更新至 Round80（最终产品提交 `02d038d47`，候选 SHA-256 `ec927d47…fabf7`）。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round89（产品提交 `761025762`，候选 `r89a`），下方 Round80 及更早内容作为历史验收记录保留。Round81–89 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
 
 ## 一、总体结论
 
 **NO_GO / OPEN。`RELEASE_AUTHORIZED=NO`。**
 
 已经显著扩展真实 PTY、六语、窄屏、结果反馈、业务事务和 relay 证据，并修复独立审查发现的多项问题。Round72 已在私有 Docker 双节点完成 reality-balance 正式安装、真实 Reality 客户端轮询、secondary 停机/恢复、SNI/明文隔离和菜单删除/重加，并修复 Nginx same-build include 与事务恢复缺陷。Round74 又完成六语编辑取消/零写入矩阵并隐藏 balance 不支持的传输字段。但主契约要求的完整全帧独立终审、统一最终 SHA 全量重拍、owner 视觉接受、首次 balance 部署向导、Windows 原生构建、原生 RTL/手机、全拓扑复验、在线翻译、旧会话即时断开、D2-07/D2-13 和正式 OPS 仍未全部关闭。最终产品提交 `7f7d39eef` 的 CI 以实时对账为准；`af9b82d87` 的 Test Install 失败历史继续保留。
+
+Round85–89 又分别将迁移审计、防火墙、TCP、Rill 和 block 状态从原始输出/变更结果版式改为结构化只读页，复用现有 Go typed core，隐藏路径、SHA、自定义条目和原始诊断，并增加重查、详情与诊断入口。每轮全仓 Go test/vet、CLI race、catalog 与 zh/en 代表 PTY 通过；Round85 另有六语 bridge PTY。真实证据边界仍然明确：防火墙与 block 实拍主要是未配置状态，TCP 未执行应用/回滚，Rill 仅验证 absent，真实 iptables/阻断数据面与 active/stale 代理未验收。
 
 因此，本报告是**有证据边界的阶段验收**，不是 Goal 完成声明。未合并 main、未打 tag、未正式发布、未操作生产 VPS。
 
