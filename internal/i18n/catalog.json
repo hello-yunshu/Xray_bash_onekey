@@ -884,6 +884,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "c17c6dffd89e7460f18a75b7592466b1d6d7abcbcb8e99fc43fac135bf59529a"
     },
+    "menu.certCleanup.previewContinue": {
+      "source": "Review the plan above, then choose 1 to continue or 0 to cancel.",
+      "context": "Go menu certificate cleanup: preview pager action hint before the compact default-No confirmation.",
+      "translations": {
+        "en": "Review the plan above, then choose 1 to continue or 0 to cancel.",
+        "zh": "请核对上方计划：选择 1 继续，选择 0 取消。",
+        "fr": "Vérifiez le plan ci-dessus, puis choisissez 1 pour continuer ou 0 pour annuler.",
+        "fa": "طرح بالا را بررسی کنید؛ سپس برای ادامه 1 و برای لغو 0 را انتخاب کنید.",
+        "ru": "Проверьте план выше, затем выберите 1 для продолжения или 0 для отмены.",
+        "ko": "위 계획을 검토한 후 1을 선택하여 계속하거나 0을 선택하여 취소하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24df8106759294549b5862431f73a7473a1be761f04f711b192a11a7c056602f"
+    },
     "menu.certCleanup.removePath": {
       "source": "Planned for removal: %s",
       "context": "Go CLI menu: exact certificate cleanup path preview.",
@@ -897,6 +911,20 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "01e40a62d9db53d690706b573f482f2890d86912581f2fc8b85abb22c5f7bc19"
+    },
+    "menu.certCleanup.resultUnconfirmed": {
+      "source": "The cleanup response could not be verified against the approved plan. Removal result is unconfirmed; no success is claimed.",
+      "context": "Go menu certificate cleanup: apply JSON is empty, mismatched or inconsistent with the approved plan; do not claim success.",
+      "translations": {
+        "en": "The cleanup response could not be verified against the approved plan. Removal result is unconfirmed; no success is claimed.",
+        "zh": "无法根据已批准的计划核验清理响应。删除结果尚未确认，不能宣称成功。",
+        "fr": "La réponse de nettoyage n’a pas pu être vérifiée par rapport au plan approuvé. Le résultat de suppression est incertain ; aucun succès n’est revendiqué.",
+        "fa": "پاسخ پاک‌سازی با طرح تأییدشده قابل بررسی نبود. نتیجه حذف تأیید نشده است؛ موفقیت اعلام نمی‌شود.",
+        "ru": "Ответ очистки не удалось сверить с утверждённым планом. Результат удаления не подтверждён; успех не заявляется.",
+        "ko": "승인된 계획과 정리 응답을 검증할 수 없습니다. 삭제 결과를 확인할 수 없어 성공으로 표시하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "895de6d5caeeb622cdac3cb50e8e63e380c0d2f172e518b654140678b315a3d7"
     },
     "menu.certStatus.durationDays": {
       "source": "%d days",
@@ -18957,6 +18985,118 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "7a95057e54249a90bb11cca44e1ca9f905e389312e6e8a7981cd2a11f1e2e7f6"
+    },
+    "menu.certCleanup.failed": {
+      "source": "Certificate cleanup could not be completed. No success is claimed.",
+      "context": "Go menu certificate cleanup: preview/apply/JSON failure without claiming cleanup success.",
+      "translations": {
+        "en": "Certificate cleanup could not be completed. No success is claimed.",
+        "zh": "证书清理未能完成，不能宣称已成功。",
+        "fr": "Le nettoyage des certificats n’a pas pu être terminé ; aucun succès n’est revendiqué.",
+        "fa": "پاک‌سازی گواهی‌ها کامل نشد؛ موفقیت اعلام نمی‌شود.",
+        "ru": "Очистку сертификатов не удалось завершить; успех не заявляется.",
+        "ko": "인증서 정리를 완료하지 못했으며 성공으로 표시하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7731a5f88dcbdc8eed6a1aa23cd43172f0abe0fc57263d8c2274cc02843c3b15"
+    },
+    "menu.certCleanup.keep.other": {
+      "source": "Kept for another protected or unverified reason: %d item(s).",
+      "context": "Go menu certificate cleanup: generic retained count without exposing raw diagnostics or paths.",
+      "translations": {
+        "en": "Kept for another protected or unverified reason: %d item(s).",
+        "zh": "因其他受保护或未核实原因而保留：%d 项。",
+        "fr": "Conservés pour une autre raison protégée ou non vérifiée : %d élément(s).",
+        "fa": "به دلیل دیگری محافظت‌شده یا تأییدنشده نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены по другой защищённой или непроверенной причине: %d.",
+        "ko": "다른 보호되거나 확인되지 않은 사유로 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a44ecce17467c4a3b253405d6022777725a83d626c1d7ec358483aef9dea1ce"
+    },
+    "menu.certCleanup.keep.inUse": {
+      "source": "Kept because an effective configuration still references them: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count for active configuration references.",
+      "translations": {
+        "en": "Kept because an effective configuration still references them: %d item(s).",
+        "zh": "仍被有效配置引用而保留：%d 项。",
+        "fr": "Conservés car une configuration effective les référence encore : %d élément(s).",
+        "fa": "به دلیل ارجاع پیکربندی فعال نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены, так как на них ссылается действующая конфигурация: %d.",
+        "ko": "유효한 구성이 계속 참조하여 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "aec21a0f6c37d9bf8879412c1776ebffd41525121b7d557f43fcc6eebbf7f65e"
+    },
+    "menu.certCleanup.keep.userManaged": {
+      "source": "Kept because a user-managed marker protects them: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count for explicit user-managed markers.",
+      "translations": {
+        "en": "Kept because a user-managed marker protects them: %d item(s).",
+        "zh": "受用户管理标记保护而保留：%d 项。",
+        "fr": "Conservés car un marqueur géré par l’utilisateur les protège : %d élément(s).",
+        "fa": "به دلیل نشانگر مدیریت کاربر نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены из-за маркера пользовательского управления: %d.",
+        "ko": "사용자 관리 표시로 보호되어 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6d9e50ef0fc5721f072ea64b2bedf0772cf6b1cdac8a7b7126a72986e3d0f358"
+    },
+    "menu.certCleanup.keep.ownership": {
+      "source": "Kept because project ownership is not proven: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count for unverified ownership.",
+      "translations": {
+        "en": "Kept because project ownership is not proven: %d item(s).",
+        "zh": "无法证明项目所有权而保留：%d 项。",
+        "fr": "Conservés car l’appartenance au projet n’est pas prouvée : %d élément(s).",
+        "fa": "به دلیل اثبات‌نشدن مالکیت پروژه نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены, так как владение проектом не доказано: %d.",
+        "ko": "프로젝트 소유권이 증명되지 않아 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a2dff20164772a9c479513f12301f0153fa4e85b91da046f49d6e61dd0140cec"
+    },
+    "menu.certCleanup.keep.scanIncomplete": {
+      "source": "Kept because configuration scanning or ownership reading was incomplete: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count when scanning cannot prove absence of references.",
+      "translations": {
+        "en": "Kept because configuration scanning or ownership reading was incomplete: %d item(s).",
+        "zh": "配置扫描或所有权读取不完整而保留：%d 项。",
+        "fr": "Conservés car l’analyse de la configuration ou la lecture de la propriété est incomplète : %d élément(s).",
+        "fa": "به دلیل ناقص‌بودن پویش پیکربندی یا خواندن مالکیت نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены из-за неполного сканирования конфигурации или чтения владельца: %d.",
+        "ko": "구성 검사 또는 소유권 읽기가 불완전하여 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6929a00218592968aa5cea5b9bdccb0b18a96727323dc94d337b8b70ce3950a8"
+    },
+    "menu.certCleanup.keep.special": {
+      "source": "Kept as empty directories, links, special files or unsupported entries: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count for non-regular and unsupported entries.",
+      "translations": {
+        "en": "Kept as empty directories, links, special files or unsupported entries: %d item(s).",
+        "zh": "作为空目录、链接、特殊文件或不支持的条目而保留：%d 项。",
+        "fr": "Conservés comme dossiers vides, liens, fichiers spéciaux ou éléments non pris en charge : %d élément(s).",
+        "fa": "به شکل پوشه خالی، پیوند، فایل ویژه یا مورد پشتیبانی‌نشده نگه داشته شده‌اند: %d مورد.",
+        "ru": "Сохранены как пустые каталоги, ссылки, специальные или неподдерживаемые объекты: %d.",
+        "ko": "빈 디렉터리, 링크, 특수 파일 또는 지원되지 않는 항목으로 유지됨: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "50de5a827d30110684c9abf34d92ffeb1d55a39bbb959615d9d3de767586057f"
+    },
+    "menu.certCleanup.keep.acme": {
+      "source": "Kept external ACME accounts, renewal state, CA material or hooks: %d item(s).",
+      "context": "Go menu certificate cleanup: retained count for external ACME state.",
+      "translations": {
+        "en": "Kept external ACME accounts, renewal state, CA material or hooks: %d item(s).",
+        "zh": "保留外部 ACME 账户、续期状态、CA 材料或钩子：%d 项。",
+        "fr": "Comptes ACME externes, état de renouvellement, matériel d’AC ou hooks conservés : %d élément(s).",
+        "fa": "حساب‌های ACME خارجی، وضعیت تمدید، مواد CA یا قلاب‌ها نگه داشته شده‌اند: %d مورد.",
+        "ru": "Внешние учётные записи ACME, состояние продления, материалы CA и хуки сохранены: %d.",
+        "ko": "외부 ACME 계정, 갱신 상태, CA 자료 또는 후크를 유지함: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "249729edc73a1dfd3612f3d6e95ca64e7e4fed263e6fed162324a2721dccfb76"
     }
   },
   "translationAcceptance": {

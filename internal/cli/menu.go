@@ -19,7 +19,6 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
-	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
@@ -395,7 +394,6 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "cert-cleanup" {
 			menuCertCleanup(ctx, scanner, opts, displayCfg)
-			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "doctor" || selected.cmd == "doctor" {
@@ -1047,82 +1045,6 @@ func menuRenderUpdateResult(opts Options, cfg config, titleKey string, rows []me
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
-}
-
-// menuCertCleanup previews through the CLI, then requires an explicit default-No
-// confirmation before the same CLI/deploy core applies its ownership-aware plan.
-func menuCertCleanup(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
-	previewArgs := []string{"cert", "clear", "--dry-run", "--json", "--include-plan-sha256"}
-	if cfg.root != "/" || host.InContainer() {
-		previewArgs = append(previewArgs, "--container")
-	}
-	var previewOut, previewErr bytes.Buffer
-	previewOpts := opts
-	previewOpts.Out, previewOpts.Err = &previewOut, &previewErr
-	previewCfg := cfg
-	previewCfg.json = true
-	if code := dispatch(ctx, previewOpts, previewCfg, "xray", previewArgs); code != 0 {
-		if previewErr.Len() > 0 {
-			fmt.Fprint(opts.Err, previewErr.String())
-		}
-		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
-		return
-	}
-	var report deploy.ClearCertsReport
-	if err := json.Unmarshal(previewOut.Bytes(), &report); err != nil {
-		fmt.Fprintf(opts.Err, "%s: %v\n", i18n.T(cfg.lang, "menu.unavailable"), err)
-		return
-	}
-	if report.Missing {
-		writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.certCleanup.none"), terminalColumns(opts))
-		return
-	}
-	if report.PlanSHA256 == "" {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-		return
-	}
-	remove, keep := 0, 0
-	for _, item := range report.Planned {
-		if item.Action == "delete" {
-			remove++
-			writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certCleanup.removePath"), stripTerminalControls(item.Path)), terminalColumns(opts))
-		} else {
-			keep++
-		}
-	}
-	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.certCleanup.impact"), terminalColumns(opts))
-	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certCleanup.plan"), remove, keep), terminalColumns(opts))
-	if remove == 0 {
-		return
-	}
-	if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.certCleanup") {
-		menuRenderCancelled(opts, cfg)
-		return
-	}
-	if ctx.Err() != nil {
-		fmt.Fprintln(opts.Out)
-		return
-	}
-	applyArgs := []string{"cert", "clear", "--yes", "--json", "--expected-plan-sha256", report.PlanSHA256}
-	if cfg.root != "/" || host.InContainer() {
-		applyArgs = append(applyArgs, "--container")
-	}
-	var applyOut, applyErr bytes.Buffer
-	applyOpts := opts
-	applyOpts.Out, applyOpts.Err = &applyOut, &applyErr
-	if code := dispatch(ctx, applyOpts, previewCfg, "xray", applyArgs); code != 0 {
-		if applyErr.Len() > 0 {
-			fmt.Fprint(opts.Err, applyErr.String())
-		}
-		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
-		return
-	}
-	var result deploy.ClearCertsReport
-	if err := json.Unmarshal(applyOut.Bytes(), &result); err != nil {
-		fmt.Fprintf(opts.Err, "%s: %v\n", i18n.T(cfg.lang, "menu.unavailable"), err)
-		return
-	}
-	writeWrapped(opts.Out, fmt.Sprintf(i18n.T(cfg.lang, "menu.certCleanup.done"), len(result.Removed), len(result.Skipped)), terminalColumns(opts))
 }
 
 func menuUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {

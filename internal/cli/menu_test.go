@@ -852,7 +852,7 @@ func TestMenuCertificateCleanupDefaultsToCancelAcrossLanguages(t *testing.T) {
 		root := menuCertCleanupFixture(t)
 		var out, errOut bytes.Buffer
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("4\n5\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("4\n5\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 || errOut.Len() != 0 {
 			t.Fatalf("%s certificate cleanup cancellation exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
@@ -883,7 +883,7 @@ func TestMenuCertificateCleanupUsesSharedCoreAndPreservesUnknownFiles(t *testing
 		root := menuCertCleanupFixture(t)
 		var out, errOut bytes.Buffer
 		code := Run(context.Background(), []string{"--root", root, "--lang", language}, Options{
-			In: strings.NewReader("4\n5\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+			In: strings.NewReader("4\n5\n1\n1\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 		})
 		if code != 0 || errOut.Len() != 0 {
 			t.Fatalf("%s confirmed certificate cleanup exit=%d stderr=%q output=%q", language, code, errOut.String(), out.String())
