@@ -456,15 +456,6 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
 			continue
 		}
-		if selected.mode == "change-port" {
-			if args, ok := menuChangePort(ctx, scanner, opts, displayCfg); ok && ctx.Err() == nil {
-				fmt.Fprintln(opts.Out)
-				dispatchMenuCommand(ctx, opts, displayCfg, "change", append([]string{"set-inbound-port"}, args...))
-				fmt.Fprintln(opts.Out)
-			}
-			menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
-			continue
-		}
 		if selected.mode == "public-port" {
 			// The task owns its result page, retry and return shortcut; a generic
 			// pause here would duplicate the Back affordance and append a raw
@@ -1179,77 +1170,6 @@ func menuUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 	}
 	args := []string{"--keep-nginx-conf"}
 	if cfg.root != "/" || host.InContainer() {
-		args = append(args, "--container")
-	}
-	return args, true
-}
-
-func menuChangePort(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
-	paths, err := host.NewPaths(cfg.root)
-	if err != nil {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
-		return nil, false
-	}
-	view, err := (&app.App{Paths: paths, Lang: cfg.lang}).Inspect("")
-	if err != nil || len(view.Inbounds) == 0 {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.port.unavailable"))
-		return nil, false
-	}
-	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.port.choose"), terminalColumns(opts))
-	for choice, inbound := range view.Inbounds {
-		fmt.Fprintf(opts.Out, "%s\n", fmt.Sprintf(i18n.T(cfg.lang, "menu.port.item"), choice+1,
-			stripTerminalControls(inbound.Tag), stripTerminalControls(inbound.Protocol), stripTerminalControls(inbound.Port)))
-	}
-	indexRaw, ok := menuRead(ctx, scanner, opts, cfg, "menu.port.index")
-	if !ok {
-		return nil, false
-	}
-	choice := 1
-	if indexRaw != "" {
-		choice, err = strconv.Atoi(indexRaw)
-	}
-	if err != nil || choice < 1 || choice > len(view.Inbounds) {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return nil, false
-	}
-	inbound := &view.Inbounds[choice-1]
-	portRaw, ok := menuRead(ctx, scanner, opts, cfg, "menu.port.new")
-	if !ok {
-		return nil, false
-	}
-	port, err := strconv.Atoi(portRaw)
-	if err != nil || port < 1 || port > 65535 || strconv.Itoa(port) == inbound.Port {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return nil, false
-	}
-	validatorDefault := "/usr/local/bin/xray"
-	if cfg.root != "/" {
-		validatorDefault = cfg.root + "/usr/local/bin/xray"
-	}
-	validator, ok := readDefault(ctx, scanner, opts, cfg, "menu.prompt.validator", validatorDefault)
-	if !ok || validator == "" {
-		return nil, false
-	}
-	service := ""
-	if cfg.root == "/" {
-		service, ok = menuRead(ctx, scanner, opts, cfg, "menu.prompt.service")
-		if !ok || service == "" {
-			return nil, false
-		}
-	}
-	impact := fmt.Sprintf(i18n.T(cfg.lang, "menu.port.impact"), choice,
-		stripTerminalControls(inbound.Tag), stripTerminalControls(inbound.Protocol), stripTerminalControls(inbound.Port), port)
-	writeWrapped(opts.Out, impact, terminalColumns(opts))
-	writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.port.transaction"), terminalColumns(opts))
-	if !menuConfirm(ctx, scanner, opts, cfg, "menu.confirm.port") {
-		menuRenderCancelled(opts, cfg)
-		return nil, false
-	}
-	args := []string{"--sandbox", cfg.root, "--inbound", strconv.Itoa(inbound.Index), "--port", strconv.Itoa(port), "--validator", validator}
-	if service != "" {
-		args = append(args, "--service", service)
-	}
-	if cfg.root == "/" && host.InContainer() {
 		args = append(args, "--container")
 	}
 	return args, true

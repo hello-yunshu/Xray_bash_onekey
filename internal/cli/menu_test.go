@@ -1157,6 +1157,27 @@ func TestMenuBackupCreateDefaultNoDoesNotCreateArchive(t *testing.T) {
 	}
 }
 
+func TestAdvancedInboundPortRouteHasNoInteractiveValidatorPrompt(t *testing.T) {
+	for _, actions := range menuActions {
+		for _, action := range actions {
+			if action.mode == "change-port" || action.cmd == "change set-inbound-port" {
+				t.Fatalf("legacy advanced inbound-port route is registered in ordinary menu: %+v", action)
+			}
+		}
+	}
+	// Ordinary user mutations derive the validator from the managed install;
+	// only the explicit advanced CLI may ask for a validator/service override.
+	source, err := os.ReadFile("menu.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, token := range []string{`"menu.prompt.validator"`, `"menu.prompt.service"`, `selected.mode == "change-port"`} {
+		if strings.Contains(string(source), token) {
+			t.Fatalf("menu.go retains unreachable low-level input/route %s", token)
+		}
+	}
+}
+
 func TestMenuExposesPublicEntryPortWithoutInboundPortShortcut(t *testing.T) {
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
