@@ -19,7 +19,7 @@
 
 ## 2. 验证
 
-在 `.223` 的 Go 1.27.4 容器执行并通过：
+在受控构建机的 Go 1.27.4 容器执行并通过：
 
 - `gofmt -l cmd internal` 无输出；
 - `go test ./... -count=1`；
@@ -38,9 +38,9 @@ VT 重建未出现原始 JSON、配置哈希或重复 prompt。两节点配置�
 
 ## 3. CI 与证据卫生
 
-`2b3c791eb` 的 CLI catalog、Test Install、real-root、preview、production qualification 成功；parity 与 Privacy Guard 因 Round81 已提交 JSON 中的 `/home/ubuntu` 采集路径失败。该问题不是状态页代码缺陷。
+`2b3c791eb` 的 CLI catalog、Test Install、real-root、preview、production qualification 成功；parity 与 Privacy Guard 因 Round81 已提交 JSON 中的构建宿主个人目录路径失败。该问题不是状态页代码缺陷。
 
-已将 4 个 Round81 元数据文件中的宿主路径替换为 `<sanitized-host-path>`，重算 SHA256SUMS，并在 `2aa7c5964` 推送。`git ls-files` 全量扫描当时为 0 个 `/home/ubuntu` 或 `/Users/yunshu` 命中；新 HEAD 的 CI 以最终读取为准。没有修改 hygiene 规则或添加豁免。
+已将 4 个 Round81 元数据文件中的宿主路径替换为 `<sanitized-host-path>`，重算 SHA256SUMS，并在 `2aa7c5964` 推送。`git ls-files` 全量扫描当时为 0 个构建宿主或本机个人目录命中；新 HEAD 的 CI 以最终读取为准。没有修改 hygiene 规则或添加豁免。
 
 ## 4. 未关闭
 
