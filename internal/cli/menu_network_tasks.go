@@ -440,9 +440,138 @@ func menuNetworkBalance(ctx context.Context, scanner *bufio.Scanner, opts Option
 }
 
 func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {
-	// Keep the existing typed status JSON/table as the authoritative report;
-	// this mode exists so route integrators can expose a distinct menu action.
-	menuNetworkDispatchAndPause(ctx, scanner, opts, cfg, selected, nil)
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, nil, "")
+		if execution.code != 0 {
+			menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
+			return
+		}
+		if _, ok := execution.report["configured"].(bool); !ok {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.block.status.unavailable")
+			return
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:      i18n.T(cfg.lang, selected.key),
+			Breadcrumb: i18n.T(cfg.lang, "menu.ia.guard"),
+			Summary:    menuNetworkBlockStatusRows(cfg.lang, execution.report),
+		}, []menuResultOption{
+			{Key: "2", LabelKey: "menu.network.block.status.details"},
+			{Key: "R", LabelKey: "menu.doctor.recheck"},
+			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		}, "menu.back")
+		switch action {
+		case "2":
+			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+				return menuPage{Title: i18n.T(c.lang, selected.key), Breadcrumb: i18n.T(c.lang, "menu.ia.guard"), Summary: menuNetworkBlockDetailRows(c.lang, execution.report)}
+			}, "menu.back", false)
+		case "R":
+			continue
+		case "D":
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		default:
+			return
+		}
+	}
+}
+
+func menuNetworkBlockStatusRows(lang string, report map[string]any) []menuRow {
+	configured := report["configured"] == true
+	applied := report["applied"] == true
+	drift := report["drift"] == true
+	tone := menuToneNormal
+	stateKey := "menu.network.block.status.notConfigured"
+	if configured && applied && !drift {
+		stateKey = "menu.network.block.status.applied"
+		tone = menuToneSuccess
+	} else if drift || configured && !applied {
+		stateKey = "menu.network.block.status.attention"
+		tone = menuToneWarning
+	}
+	owned := intFromMenuJSON(report["ownedRuleCount"])
+	warnings := len(menuNetworkStringSlice(report["warnings"]))
+	return []menuRow{
+		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.block.status.facts", configured, applied, drift, owned), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.block.status.policies", report["ads"] == true, report["privateIp"] == true, report["bittorrent"] == true), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(lang, "menu.network.block.status.custom", menuNetworkBlockCustomCount(report["customDomains"]), menuNetworkBlockCustomCount(report["customIps"]), warnings), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+}
+
+func menuNetworkBlockDetailRows(lang string, report map[string]any) []menuRow {
+	rows := menuNetworkBlockStatusRows(lang, report)
+	countries := menuNetworkStringSlice(report["countries"])
+	safeCountries := make([]string, 0, len(countries))
+	for _, country := range countries {
+		country = strings.TrimSpace(country)
+		if len(country) > 0 && len(country) <= 8 {
+			safeCountries = append(safeCountries, country)
+		}
+		if len(safeCountries) == 24 {
+			break
+		}
+	}
+	countryText := strings.Join(safeCountries, ", ")
+	if countryText == "" {
+		countryText = "-"
+	}
+	strategy := menuNetworkString(report, "domainStrategy")
+	if !menuNetworkBoundedEnum(strategy, 32) {
+		strategy = i18n.T(lang, "menu.unknown")
+	}
+	rows = append(rows,
+		menuRow{Text: i18n.T(lang, "menu.network.block.status.countries", countryText), Tone: menuToneMuted, Wrap: true, Card: true},
+		menuRow{Text: i18n.T(lang, "menu.network.block.status.sniffing", strategy, report["sniffingEnabled"] == true), Tone: menuToneMuted, Wrap: true, Card: true},
+		menuRow{Text: i18n.T(lang, "menu.network.block.status.geo", menuNetworkBlockGeoState(lang, report["geosite"]), menuNetworkBlockGeoState(lang, report["geoip"])), Tone: menuToneMuted, Wrap: true, Card: true},
+	)
+	return rows
+}
+
+func intFromMenuJSON(value any) int {
+	switch v := value.(type) {
+	case float64:
+		return int(v)
+	case int:
+		return v
+	default:
+		return 0
+	}
+}
+
+func menuNetworkBlockCustomCount(value any) int {
+	item, ok := value.(map[string]any)
+	if !ok {
+		return 0
+	}
+	return len(menuNetworkSlice(item["items"]))
+}
+
+func menuNetworkBlockGeoState(lang string, value any) string {
+	item, ok := value.(map[string]any)
+	if !ok {
+		return i18n.T(lang, "menu.unknown")
+	}
+	switch {
+	case item["missing"] == true:
+		return i18n.T(lang, "menu.network.block.status.geoMissing")
+	case item["stale"] == true:
+		return i18n.T(lang, "menu.network.block.status.geoStale")
+	default:
+		return i18n.T(lang, "menu.network.block.status.geoPresent")
+	}
+}
+
+func menuNetworkBoundedEnum(value string, limit int) bool {
+	if value == "" || len(value) > limit {
+		return false
+	}
+	for _, r := range value {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '_' || r == '-' || r == '.' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 func menuNetworkBlockApply(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, selected menuChoice) {

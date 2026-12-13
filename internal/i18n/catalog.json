@@ -17431,6 +17431,202 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "42301b5262f928afc5ff9fbd17093f368de5dba2672528ccc72e6f5db1fa87bf"
+    },
+    "menu.network.block.status.details": {
+      "source": "View countries, sniffing and geo asset state",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "View countries, sniffing and geo asset state",
+        "zh": "查看国家/地区、流量探测与地理资源状态",
+        "fr": "Voir les pays, la détection de trafic et l’état des ressources géographiques",
+        "fa": "مشاهده کشورها، تشخیص ترافیک و وضعیت منابع جغرافیایی",
+        "ru": "Посмотреть страны, sniffing и состояние георесурсов",
+        "ko": "국가, 스니핑 및 지리 자산 상태 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dbe5485e9fa956ce201cdf0518b39b467aca46fdd0f7918cb27f66b3d9c2877a"
+    },
+    "menu.network.block.status.unavailable": {
+      "source": "Blocking status is unavailable; no rules or configuration were changed.",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Blocking status is unavailable; no rules or configuration were changed.",
+        "zh": "无法读取阻断状态；未修改规则或配置。",
+        "fr": "État du blocage indisponible ; aucune règle ou configuration modifiée.",
+        "fa": "وضعیت مسدودسازی در دسترس نیست؛ قاعده یا پیکربندی تغییر نکرد.",
+        "ru": "Состояние блокировки недоступно; правила и конфигурация не изменялись.",
+        "ko": "차단 상태를 사용할 수 없으며 규칙이나 구성이 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7c8d52c02fbe7d9007f5303747857ce21066d06d333bd3e33eaf91104a2f06ba"
+    },
+    "menu.network.block.status.notConfigured": {
+      "source": "No Idleleo blocking policy is configured. This does not claim that all traffic is allowed by other tools.",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "No Idleleo blocking policy is configured. This does not claim that all traffic is allowed by other tools.",
+        "zh": "尚未配置 Idleleo 阻断策略；这不代表其他工具也放行全部流量。",
+        "fr": "Aucune politique de blocage Idleleo configurée. Cela ne signifie pas que les autres outils autorisent tout le trafic.",
+        "fa": "هیچ سیاست مسدودسازی Idleleo پیکربندی نشده است؛ این به معنای اجازه همه ترافیک توسط ابزارهای دیگر نیست.",
+        "ru": "Политика блокировки Idleleo не настроена. Это не означает, что другие инструменты разрешают весь трафик.",
+        "ko": "Idleleo 차단 정책이 구성되지 않았습니다. 다른 도구가 모든 트래픽을 허용한다는 의미가 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e574d4e606ac2b753888aa9b4abcfcd7c9fe6f2cee83be3ab11f6ef7e913d9b2"
+    },
+    "menu.network.block.status.applied": {
+      "source": "The managed blocking policy is configured, applied and has no reported drift.",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "The managed blocking policy is configured, applied and has no reported drift.",
+        "zh": "托管阻断策略已配置、已应用，且未报告漂移。",
+        "fr": "La politique de blocage gérée est configurée, appliquée et aucune dérive n’est signalée.",
+        "fa": "سیاست مسدودسازی مدیریت‌شده پیکربندی و اعمال شده و انحرافی گزارش نشده است.",
+        "ru": "Управляемая политика блокировки настроена, применена и дрейф не обнаружен.",
+        "ko": "관리 차단 정책이 구성 및 적용되었으며 보고된 드리프트가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30fcf9f05a1f016cdcd9b754b2a1a035afcd277caaa8670d5f1c20f81364781e"
+    },
+    "menu.network.block.status.attention": {
+      "source": "Blocking configuration or live application needs attention; review the facts below before changing rules.",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Blocking configuration or live application needs attention; review the facts below before changing rules.",
+        "zh": "阻断配置或实际应用需要处理；修改规则前请核对以下状态。",
+        "fr": "La configuration ou l’application du blocage demande attention ; vérifiez les faits ci-dessous avant de modifier les règles.",
+        "fa": "پیکربندی یا اعمال زنده مسدودسازی نیازمند بررسی است؛ پیش از تغییر قواعد، وضعیت زیر را ببینید.",
+        "ru": "Конфигурация или применение блокировки требуют внимания; проверьте факты ниже перед изменением правил.",
+        "ko": "차단 구성 또는 실제 적용에 주의가 필요합니다. 규칙을 변경하기 전에 아래 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "51cf994db0abb6ac744242e134e0362403e9f3ba80ee962a665833a75dc7096b"
+    },
+    "menu.network.block.status.facts": {
+      "source": "Configured: %t · applied: %t · drift: %t · owned rules: %d",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Configured: %t · applied: %t · drift: %t · owned rules: %d",
+        "zh": "已配置：%t · 已应用：%t · 漂移：%t · 自有规则：%d",
+        "fr": "Configuré : %t · appliqué : %t · dérive : %t · règles gérées : %d",
+        "fa": "پیکربندی‌شده: %t · اعمال‌شده: %t · انحراف: %t · قواعد مدیریت‌شده: %d",
+        "ru": "Настроено: %t · применено: %t · дрейф: %t · собственные правила: %d",
+        "ko": "구성됨: %t · 적용됨: %t · 드리프트: %t · 소유 규칙: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b63e31d49467ddfb347eb557c3cddb27f7abdc2d57e3ec98d7f638c0fe941f57"
+    },
+    "menu.network.block.status.policies": {
+      "source": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Ads: %t · private IP blocking: %t · BitTorrent blocking: %t",
+        "zh": "广告：%t · 私网 IP 阻断：%t · BitTorrent 阻断：%t",
+        "fr": "Publicités : %t · blocage IP privées : %t · blocage BitTorrent : %t",
+        "fa": "تبلیغات: %t · مسدودسازی IP خصوصی: %t · مسدودسازی BitTorrent: %t",
+        "ru": "Реклама: %t · блокировка частных IP: %t · блокировка BitTorrent: %t",
+        "ko": "광고: %t · 사설 IP 차단: %t · BitTorrent 차단: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7fb3874bd1d026f9e66d7db9da271cc2572c40351f5374b7d32b36e88b17eba6"
+    },
+    "menu.network.block.status.custom": {
+      "source": "Custom domains: %d items · custom IPs: %d items · warnings: %d",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Custom domains: %d items · custom IPs: %d items · warnings: %d",
+        "zh": "自定义域名：%d 项 · 自定义 IP：%d 项 · 警告：%d",
+        "fr": "Domaines personnalisés : %d · IP personnalisées : %d · avertissements : %d",
+        "fa": "دامنه‌های سفارشی: %d مورد · IPهای سفارشی: %d مورد · هشدارها: %d",
+        "ru": "Свои домены: %d · свои IP: %d · предупреждения: %d",
+        "ko": "사용자 지정 도메인: %d개 · 사용자 지정 IP: %d개 · 경고: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb21039db3536713f9169f8c33b4d736262c53aabe17f6f138556ad4a898440d"
+    },
+    "menu.network.block.status.countries": {
+      "source": "Countries/regions: %s",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Countries/regions: %s",
+        "zh": "国家/地区：%s",
+        "fr": "Pays/régions : %s",
+        "fa": "کشورها/مناطق: %s",
+        "ru": "Страны/регионы: %s",
+        "ko": "국가/지역: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cf438eece2a73dfacfff9d6916b81f935f8f1155ef47135692d2f02f6fa5e72b"
+    },
+    "menu.network.block.status.sniffing": {
+      "source": "Domain strategy: %s · sniffing enabled: %t",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Domain strategy: %s · sniffing enabled: %t",
+        "zh": "域名策略：%s · 流量探测：%t",
+        "fr": "Stratégie de domaine : %s · détection activée : %t",
+        "fa": "استراتژی دامنه: %s · تشخیص ترافیک: %t",
+        "ru": "Стратегия домена: %s · sniffing включён: %t",
+        "ko": "도메인 전략: %s · 스니핑 활성화: %t"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9372ef31dc0668877d3c94ef2281cf6e41b83bf449970b59846de2b2f94e2dcb"
+    },
+    "menu.network.block.status.geo": {
+      "source": "Geosite: %s · GeoIP: %s",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "Geosite: %s · GeoIP: %s",
+        "zh": "Geosite：%s · GeoIP：%s",
+        "fr": "Geosite : %s · GeoIP : %s",
+        "fa": "Geosite: %s · GeoIP: %s",
+        "ru": "Geosite: %s · GeoIP: %s",
+        "ko": "Geosite: %s · GeoIP: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a6fc204b11c1415773e0bf9576f4364ad0743c6efbb3d9d63e6cecc4313b04b4"
+    },
+    "menu.network.block.status.geoMissing": {
+      "source": "missing",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "missing",
+        "zh": "缺失",
+        "fr": "manquant",
+        "fa": "ناموجود",
+        "ru": "отсутствует",
+        "ko": "누락"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5b3002ab2e4612e9ef6214d3033d91b1f42d011380e75536c55b673ab124ec95"
+    },
+    "menu.network.block.status.geoStale": {
+      "source": "stale",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "stale",
+        "zh": "过期",
+        "fr": "obsolète",
+        "fa": "قدیمی",
+        "ru": "устарел",
+        "ko": "오래됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "620627f6abb0cff166162dd0379a986ca6d63068dd1ac508e0e626d5327a8980"
+    },
+    "menu.network.block.status.geoPresent": {
+      "source": "present",
+      "context": "Go menu Xray block status: read-only configuration, application, custom-list counts and geo state",
+      "translations": {
+        "en": "present",
+        "zh": "存在",
+        "fr": "présent",
+        "fa": "موجود",
+        "ru": "присутствует",
+        "ko": "존재"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c8f38ceff759133e91ce1737dc246cbe1fa931f43e7bfa5b3ab4b335dcd73123"
     }
   },
   "translationAcceptance": {
