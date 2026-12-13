@@ -1,0 +1,1 @@
+Go user-message source scan passed (132 product Go sources)

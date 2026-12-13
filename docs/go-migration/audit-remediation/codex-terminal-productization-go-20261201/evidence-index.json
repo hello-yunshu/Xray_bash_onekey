@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 81,
+  "currentRound": 82,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "58dac19b1",
+  "productAndEvidenceHead": "2aa7c5964",
   "headNote": "Round81 final prompt fix/test head; evidence commit follows. d801c2e3c 8/8 CI preceded the cursor fix.",
-  "productCommit": "58dac19b1583cdc218d19c9a24c4fe69dec5c42d",
+  "productCommit": "2b3c791eb24a4f7e6d74314bfecf0dbbd435568f",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -20,12 +20,12 @@
   "evidenceHeadBeforeRound67Ledger": "af9b82d87",
   "evidenceHeadBeforeRound68Ledger": "ed8c81673",
   "candidateBaseCommit": "7f7d39eef",
-  "candidateSha256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
+  "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1150,
-  "currentEvidence": "evidence/round81-20261213/",
-  "currentChecksums": "evidence/round81-20261213/SHA256SUMS",
-  "currentReport": "report-round81-20261213.md",
+  "catalogMessages": 1158,
+  "currentEvidence": "evidence/round82-20261213/",
+  "currentChecksums": "evidence/round82-20261213/SHA256SUMS",
+  "currentReport": "report-round82-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "design-screen-matrix-round81.json",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
@@ -91,6 +91,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 82,
+      "evidence": "evidence/round82-20261213/",
+      "note": "Structured status --json menu page with six-language stable warnings and details; three real PTY flows and full Go gates. Round81 host-path metadata sanitized. Overall NO_GO for remaining task pages, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
     {
       "round": 81,
       "evidence": "evidence/round81-20261213/",
@@ -306,7 +311,7 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round81.json",
+  "currentMenuCoverage": "menu-coverage-round82.json",
   "round79Report": "report-round79-20261213.md",
   "round78Report": "report-round78-20261213.md",
   "round77Report": "report-round77-20261213.md",

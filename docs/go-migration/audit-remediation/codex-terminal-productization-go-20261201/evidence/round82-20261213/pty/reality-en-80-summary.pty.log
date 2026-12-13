@@ -1,0 +1,54 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m5
+[2J[H[1;36m  Menu › Runtime and diagnostics[0m
+
+  [36mS[0m  Services
+[2m   Status, start, stop and restart[0m
+  [36mL[0m  Logs and traffic
+[2m   Log snapshots, follow and bounded samples[0m
+  [36mD[0m  Diagnostics and speed
+[2m   Health checks, overview, Rill and speed test[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0md
+[2J[H[1;36m  Menu › Runtime and diagnostics › Diagnostics and speed[0m
+
+  [36m1[0m  View runtime status
+  [36m2[0m  View operations summary
+  [36m3[0m  Run health checks
+  [36m4[0m  View Rill status
+  [36m5[0m  Measure download speed
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  View runtime status / Diagnostics and speed[0m
+
+[1m  xray · role: node · TLS: Reality · transport: raw[0m
+[32;1m  Xray: active · Nginx: inactive · autostart: enabled[0m
+[0m  Configuration matches managed metadata[0m
+[2m  Drift: 0 · warnings: 2 · scheduled alerts: 0[0m
+[33m  Custom DNS configuration is present; managed edits preserve it[0m
+[33m  Custom routing configuration is present; managed edits preserve it[0m
+
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+  [36m2[0m  View warnings and alert details
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m
