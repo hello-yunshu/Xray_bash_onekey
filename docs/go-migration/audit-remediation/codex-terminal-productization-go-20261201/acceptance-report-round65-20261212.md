@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round93）
+# 终端产品化阶段中文验收报告（截至 Round94）
 
 日期：2026-12-13。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round93（产品提交 `a04645837`，候选 `r93c`，1,292 catalog，CI 7/7 PR + push Privacy Guard 成功），下方 Round80 及更早内容作为历史验收记录保留。Round81–93 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round94（产品提交 `16254ea3e`，候选 `r94a`，1,292 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–94 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round94 增量**：确认常用用户/服务流程不要求底层路径，删除未注册 `change-port` 的 validator/service 遗留输入；全量 Go 门禁通过，真实添加确认页无底层参数且配置未变。取消后干净退出未由本轮采集完成，不记为通过；整体仍 **NO_GO / OPEN**。详见 [Round94 报告](report-round94-20261213.md)。
 
 **Round93 增量**：端口失败页按握手/服务/事务阶段及 reserved、busy、ownership、恢复状态提供下一步，修正 reserved 覆盖回滚状态和回滚文案矛盾。全仓 Go 门禁、137 源扫描、六语组件 PTY 与独立审查通过；未做新的真实网络故障注入，组件夹具不冒充真实数据面。整体仍 **NO_GO / OPEN**。详见 [Round93 报告](report-round93-20261213.md)。
 

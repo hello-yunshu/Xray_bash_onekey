@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round93）
+# 当前状态（2026-12-13，Round94）
+
+常用菜单不再保留 validator/service 自由输入：用户变更自动使用受管路径，服务只选 Xray/Nginx；未注册的旧 `change-port` 死路由及提示已删除。全量 Go 门禁通过，真实添加确认页无底层参数且零写入。取消后的干净退出未由本轮采集器证明，已如实标注。
+
+真实用户变更/分享、备份对象选择、完整六语矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round94 报告](report-round94-20261213.md)。
+
+---
+
+## Round93 历史状态
 
 端口失败建议已按 failurePoint、回滚/恢复和 reserved/busy/ownership 分流；`r93c` 全仓 Go 门禁、1,292 catalog、137 源扫描及六语七组组件 PTY 通过，独立审查问题关闭。未做新的真实端口故障注入/数据面验证，真实 reserved/busy+recovery 组合仍未动态复现。
 
