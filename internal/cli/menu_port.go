@@ -490,12 +490,25 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 	var options []menuResultOption
 	var primary string
 	rendered := false
+	pageIndex := 0
+	pageCount := 1
 	for ctx.Err() == nil {
 		if !rendered {
 			var page menuPage
 			page, options, primary = menuPublicPortResultPageWidth(ctx, cfg, result, caps.Columns)
-			page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.port.result.return")
-			renderTerminalMenuPage(opts.Out, caps, menuResultPage(cfg, page, options))
+			page = menuResultPage(cfg, page, options)
+			base := page
+			build := func(summary []menuRow, index, count int) menuPage {
+				p := base
+				p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
+				p.Footer = menuResultPagerFooter(cfg.lang, "menu.port.result.return", index, count, caps)
+				p.Prompt = i18n.T(cfg.lang, "menu.prompt")
+				return p
+			}
+			pages := menuPaginateResultRowsWithOptions(base.Summary, caps, build, true)
+			pageCount = len(pages)
+			pageIndex = min(pageIndex, pageCount-1)
+			renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, pageCount))
 			rendered = true
 		}
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
@@ -506,6 +519,11 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		choice := strings.TrimSpace(line)
 		if choice == "" || choice == "0" {
 			return "done"
+		}
+		if nextPage, handled := menuResultPageIndex(choice, pageIndex, pageCount); handled {
+			pageIndex = nextPage
+			rendered = false
+			continue
 		}
 		if choice == "?" {
 			menuPublicPortResultHelp(ctx, scanner, opts, cfg, caps, result, options, primary)

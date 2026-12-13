@@ -225,6 +225,69 @@ func pageRows(page menuPage, width int, includeOverflow bool) []renderedMenuRow 
 	return pageRowsForCaps(page, menuTerminalCaps{Columns: width}, includeOverflow)
 }
 
+// menuPaginateResultRows splits semantic result rows across bounded terminal
+// pages. The page builder owns the localized title, footer, status and prompt,
+// so long titles are included in the height calculation. The first result row
+// (the headline) is repeated on continuation pages. Rows are never truncated;
+// an exceptionally tall row stays intact and the overflow notice remains
+// truthful if even an otherwise empty page cannot hold it.
+func menuPaginateResultRows(rows []menuRow, caps menuTerminalCaps, build func([]menuRow, int, int) menuPage) [][]menuRow {
+	return menuPaginateResultRowsWithOptions(rows, caps, build, true)
+}
+
+// menuPaginateResultRowsWithOptions allows task pages whose first row is a
+// scope/detail line rather than an outcome headline to disable repetition.
+// The builder's fixed action sections are included in every height sample.
+func menuPaginateResultRowsWithOptions(rows []menuRow, caps menuTerminalCaps, build func([]menuRow, int, int) menuPage, repeatHeadline bool) [][]menuRow {
+	if caps.Rows < 4 {
+		caps.Rows = 24
+	}
+	frameHeight := func(summary []menuRow, count int) int {
+		return len(pageRowsForCaps(build(summary, 0, count), caps, false))
+	}
+	total := frameHeight(rows, 1)
+	if total <= caps.Rows {
+		return [][]menuRow{append([]menuRow{}, rows...)}
+	}
+
+	// Build greedily from the real page renderer. Trying the next semantic row
+	// and measuring the complete frame naturally accounts for wrapped titles,
+	// section separators, pager status, footer and prompt without constants.
+	var pages [][]menuRow
+	remaining := append([]menuRow{}, rows...)
+	for pageIndex := 0; len(remaining) > 0 || pageIndex == 0; pageIndex++ {
+		page := []menuRow{}
+		if pageIndex > 0 && repeatHeadline && len(rows) > 1 {
+			page = append(page, rows[0])
+		}
+		consumed := 0
+		for len(remaining) > 0 {
+			candidate := append(append([]menuRow{}, page...), remaining[0])
+			if consumed > 0 && len(pageRowsForCaps(build(candidate, pageIndex, 2), caps, false)) > caps.Rows {
+				break
+			}
+			if consumed == 0 && pageIndex > 0 && len(page) > 0 {
+				// A repeated headline is helpful but optional. If fixed follow-up
+				// actions leave too little room, omit it on this continuation
+				// rather than overflow or hide the first detail row.
+				withoutHeadline := candidate[1:]
+				if len(pageRowsForCaps(build(withoutHeadline, pageIndex, 2), caps, false)) <= caps.Rows {
+					candidate = withoutHeadline
+				}
+			}
+			page = candidate
+			remaining = remaining[1:]
+			consumed++
+		}
+		if len(page) == 0 {
+			page = append(page, remaining[0])
+			remaining = remaining[1:]
+		}
+		pages = append(pages, page)
+	}
+	return pages
+}
+
 // pageRowsForCaps lays out rows with the same ASCII substitution and width
 // reserves that the renderer will apply. Wrapping the terminal-only ASCII text
 // (rather than the Unicode source) keeps ASCII fallback glyphs from surviving

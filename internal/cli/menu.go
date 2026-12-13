@@ -2841,7 +2841,7 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 // menuShowUserMutationResult keeps the result frame on screen until the
 // operator returns and honours ?/L like the rest of the navigation-level pages.
 func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) {
-	menuReadonlyPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+	menuReadonlyPaginatedPage(ctx, scanner, opts, cfg, func(c config) menuPage {
 		return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
 	})
 }

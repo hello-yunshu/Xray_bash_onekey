@@ -2774,6 +2774,62 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "f42670aa45fc0d2d2886a9b2fffb2bcbd29aec9073f4490bbcfc8a344501f231"
     },
+    "menu.result.return.install": {
+      "source": "Return to Get started",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Return to Get started",
+        "zh": "返回开始使用",
+        "fr": "Retour à la prise en main",
+        "fa": "بازگشت به شروع",
+        "ru": "Вернуться к началу работы",
+        "ko": "시작하기로 돌아가기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d428175cdbfd6706729ec5a5cc16d4d7597bbfc6bb71ed47e4ff1e2a879831b8"
+    },
+    "menu.result.nextPage": {
+      "source": "Next page (N)",
+      "context": "Paginated result page: keyboard action to show the next/previous bounded terminal page, not terminal scrollback.",
+      "translations": {
+        "en": "Next page (N)",
+        "zh": "下一页（N）",
+        "fr": "Page suivante (N)",
+        "fa": "صفحه بعد (N)",
+        "ru": "Следующая страница (N)",
+        "ko": "다음 페이지(N)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "040c451ac97bc39bb524dc26fb56be2e7eb1a01809c6796e1d837ea8285d9964"
+    },
+    "menu.result.previousPage": {
+      "source": "Previous page (P)",
+      "context": "Paginated result page: keyboard action to show the next/previous bounded terminal page, not terminal scrollback.",
+      "translations": {
+        "en": "Previous page (P)",
+        "zh": "上一页（P）",
+        "fr": "Page précédente (P)",
+        "fa": "صفحه قبل (P)",
+        "ru": "Предыдущая страница (P)",
+        "ko": "이전 페이지(P)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "47ef5d7d1075e8b5060d2041a53c092bf48bf258fa764c9d680bbf771973845f"
+    },
+    "menu.result.pageStatus": {
+      "source": "Page %d of %d · N next · P previous",
+      "context": "Paginated result page: keyboard action to show the next/previous bounded terminal page, not terminal scrollback.",
+      "translations": {
+        "en": "Page %d of %d · N next · P previous",
+        "zh": "第 %d / %d 页 · N 下一页 · P 上一页",
+        "fr": "Page %d sur %d · N suivante · P précédente",
+        "fa": "صفحه %d از %d · N بعدی · P قبلی",
+        "ru": "Страница %d из %d · N дальше · P назад",
+        "ko": "%d / %d 페이지 · N 다음 · P 이전"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "961aaad09e510598a05d3aa3e2e91de80ab990c55fec3a1ced929751fa55d881"
+    },
     "menu.result.state.committed": {
       "source": "Committed; verification incomplete",
       "context": "Go CLI menu: user transaction result state",
@@ -5798,6 +5854,62 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "52f9461f382800b510d0b5c8c34630ce0bf3987ae7e6043bad55a69b7587012f"
     },
+    "menu.install.result.breadcrumb": {
+      "source": "Installation result",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Installation result",
+        "zh": "安装结果",
+        "fr": "Résultat de l’installation",
+        "fa": "نتیجه نصب",
+        "ru": "Результат установки",
+        "ko": "설치 결과"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dc177f094c22924c241dec0748921481511260e9caba4736cf57d02fba65ef93"
+    },
+    "menu.install.result.exitCode": {
+      "source": "Exit code: %d",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Exit code: %d",
+        "zh": "退出码：%d",
+        "fr": "Code de sortie : %d",
+        "fa": "کد خروج: %d",
+        "ru": "Код выхода: %d",
+        "ko": "종료 코드: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9dac93feb942adc90ef1cf1265f8e6ccbe753c6a485fffd2a6d7df09d015ad53"
+    },
+    "menu.install.result.reason": {
+      "source": "Reason: %s",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Reason: %s",
+        "zh": "原因：%s",
+        "fr": "Raison : %s",
+        "fa": "دلیل: %s",
+        "ru": "Причина: %s",
+        "ko": "원인: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ae1f1fca717ebf982c25162b7ff56db1aee9c00d5e0ce3d33c4087342d28f35f"
+    },
+    "menu.install.result.recoveryNext": {
+      "source": "Recovery is still required. Keep the recovery journal and use the supported xray recovery flow before retrying.",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Recovery is still required. Keep the recovery journal and use the supported xray recovery flow before retrying.",
+        "zh": "仍需恢复。请保留恢复记录，并使用受支持的 xray 恢复流程；恢复完成前不要重试安装。",
+        "fr": "Une récupération est encore nécessaire. Conservez le journal de récupération et utilisez le flux de récupération xray pris en charge avant de réessayer.",
+        "fa": "همچنان به بازیابی نیاز است. گزارش بازیابی را نگه دارید و پیش از تلاش دوباره از فرایند پشتیبانی‌شده بازیابی xray استفاده کنید.",
+        "ru": "Требуется восстановление. Сохраните журнал восстановления и используйте поддерживаемый процесс восстановления xray перед повторной попыткой.",
+        "ko": "복구가 아직 필요합니다. 복구 기록을 보관하고 지원되는 xray 복구 절차를 완료한 뒤 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "927a4ed035d8223048394fc7b1a9b9992b71cdaffcd8dd89d7b93d7b10e3b10c"
+    },
     "menu.install.result.fail": {
       "source": "Installation did not complete",
       "context": "Go menu first-run installation: environment check, inputs, impact preview, confirm and result.",
@@ -5923,6 +6035,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "c7a67edaab7de5d57f455b0e9ad469565912b62ba0e843a50801a703808e468d"
+    },
+    "menu.install.warning.nginxSyntaxOnly": {
+      "source": "Nginx configuration syntax was verified. Routing and client connectivity still require separate verification.",
+      "context": "Install result warning: syntax validation does not prove routing or client data-plane connectivity.",
+      "translations": {
+        "en": "Nginx configuration syntax was verified. Routing and client connectivity still require separate verification.",
+        "zh": "Nginx 配置语法已验证。路由与客户端连通性仍需单独验证。",
+        "fr": "La syntaxe de la configuration Nginx a été vérifiée. Le routage et la connectivité client doivent encore être vérifiés séparément.",
+        "fa": "نحو پیکربندی Nginx بررسی شد. مسیریابی و اتصال کلاینت همچنان به بررسی جداگانه نیاز دارند.",
+        "ru": "Синтаксис конфигурации Nginx проверен. Маршрутизация и подключение клиентов по-прежнему требуют отдельной проверки.",
+        "ko": "Nginx 구성 문법이 검증되었습니다. 라우팅과 클라이언트 연결은 별도로 확인해야 합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4649766f18278867927c4fd4e97dd47da06b020aecbae2e2df55394b815e439f"
+    },
+    "menu.install.warning.configAdopted": {
+      "source": "Existing runtime config was adopted unchanged: %s. Review it before changing settings; use explicit replacement only when you intend to regenerate it.",
+      "context": "Install result warning for an existing runtime config adopted unchanged; path is preserved as the first formatting argument.",
+      "translations": {
+        "en": "Existing runtime config was adopted unchanged: %s. Review it before changing settings; use explicit replacement only when you intend to regenerate it.",
+        "zh": "已原样采用现有运行配置：%s。修改设置前请先核对；只有明确需要重新生成时才选择替换配置。",
+        "fr": "La configuration d’exécution existante a été reprise sans modification : %s. Vérifiez-la avant de modifier les paramètres ; ne demandez son remplacement que si vous souhaitez explicitement la régénérer.",
+        "fa": "پیکربندی موجود بدون تغییر پذیرفته شد: %s. پیش از تغییر تنظیمات آن را بررسی کنید؛ تنها زمانی جایگزینی را انتخاب کنید که عمداً قصد تولید دوباره آن را دارید.",
+        "ru": "Существующая рабочая конфигурация принята без изменений: %s. Проверьте её перед изменением настроек; замену выбирайте только при явном намерении сгенерировать её заново.",
+        "ko": "기존 런타임 구성이 변경되지 않은 상태로 채택되었습니다: %s. 설정을 변경하기 전에 확인하세요. 다시 생성하려는 경우에만 명시적으로 교체를 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4a3b1f03f86b2f01f959312a8f63a546dc1e15aaf1a673ec5dd3ceeb0a64dce3"
     },
     "menu.install.result.title.relay": {
       "source": "Relay node installation",
@@ -6077,6 +6217,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "0ca321b869836b1b89689dd742e29497db077bd3c0eb430ba73bfef0f9e8c1a9"
+    },
+    "menu.install.balance.task": {
+      "source": "Reality balance primary",
+      "context": "Go menu first-run installation: task context, result hierarchy and return navigation.",
+      "translations": {
+        "en": "Reality balance primary",
+        "zh": "Reality 负载均衡主节点",
+        "fr": "Nœud principal d’équilibrage Reality",
+        "fa": "گره اصلی متعادل‌سازی Reality",
+        "ru": "Основной узел балансировки Reality",
+        "ko": "Reality 부하 분산 주 노드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8eeb351767d49b32c6ca984786d70d661b7156e9910f0faa24dc26598ef818c6"
     },
     "menu.action.speedtest": {
       "source": "Measure download speed",

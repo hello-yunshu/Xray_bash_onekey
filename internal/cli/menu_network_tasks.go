@@ -600,21 +600,17 @@ func menuNetworkShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		nextKey = "menu.network.result.next.balanceRemove"
 	}
 	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, nextKey), Tone: menuToneMuted, Card: true, Wrap: true})
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	caps.Rows = max(1, caps.Rows-1)
-	breadcrumb := i18n.T(cfg.lang, "menu.category.3")
-	if selected.key != "" {
-		breadcrumb = i18n.T(cfg.lang, selected.key)
-	}
-	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title:          i18n.T(cfg.lang, "menu.network.result.title"),
-		Breadcrumb:     breadcrumb,
-		Summary:        rows,
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	})
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
+		breadcrumb := i18n.T(c.lang, "menu.category.3")
+		if selected.key != "" {
+			breadcrumb = i18n.T(c.lang, selected.key)
+		}
+		return menuPage{
+			Title:      i18n.T(c.lang, "menu.network.result.title"),
+			Breadcrumb: breadcrumb,
+			Summary:    rows,
+		}
+	}, "menu.back", true)
 }
 
 const (

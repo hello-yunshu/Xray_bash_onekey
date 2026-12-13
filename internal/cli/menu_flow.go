@@ -76,6 +76,12 @@ func menuReadonlyPage(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	return menuReadonlyPageLoop(ctx, scanner, opts, cfg, paint, nil, false)
 }
 
+// menuReadonlyPaginatedPage adds N/P to a read-only result whose paint function
+// can rebuild the complete localized page after help or a language change.
+func menuReadonlyPaginatedPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
+	return menuReadonlyPaginatedPageLoop(ctx, scanner, opts, cfg, paint)
+}
+
 // menuReadonlyPageAfterPaint is the same loop when the caller has already drawn
 // the frame (a result page renders, then prints the failing command's reason,
 // then waits); it must not draw a second copy on top.
@@ -114,6 +120,48 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 			continue
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+	}
+	return cfg
+}
+
+func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	pageIndex := 0
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		base := paint(cfg)
+		build := func(summary []menuRow, index, count int) menuPage {
+			p := base
+			p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
+			if count > 1 {
+				p.Footer = menuResultPagerFooter(cfg.lang, "menu.result.return", index, count, caps)
+			}
+			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
+			return p
+		}
+		pages := menuPaginateResultRows(base.Summary, caps, build)
+		pageIndex = min(pageIndex, len(pages)-1)
+		renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, len(pages)))
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return cfg
+		}
+		choice := strings.TrimSpace(line)
+		if choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back") {
+			return cfg
+		}
+		if nextPage, handled := menuResultPageIndex(choice, pageIndex, len(pages)); handled {
+			pageIndex = nextPage
+			continue
+		}
+		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, nil); handled {
+			cfg = next
+			pageIndex = 0
+		} else {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		}
 	}
 	return cfg
 }
@@ -287,6 +335,86 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 }
 
 // menuResultPage adds localized follow-up actions to a result frame.
+func menuResultPagerFooter(lang, backKey string, page, count int, caps menuTerminalCaps) []menuRow {
+	footer := menuShortcutRows(lang, caps, "0", backKey)
+	if count > 1 {
+		footer = append(footer,
+			menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction},
+			menuRow{Text: "P  " + i18n.T(lang, "menu.result.previousPage"), Tone: menuToneAction},
+		)
+	}
+	return footer
+}
+
+func menuResultWithPageStatus(lang string, rows []menuRow, page, count int) []menuRow {
+	if count <= 1 {
+		return rows
+	}
+	out := append([]menuRow{}, rows...)
+	return append(out, menuRow{Text: i18n.T(lang, "menu.result.pageStatus", page+1, count), Tone: menuToneMuted, Card: true})
+}
+
+func menuResultPageIndex(choice string, pageIndex, pageCount int) (int, bool) {
+	switch {
+	case strings.EqualFold(choice, "n") || strings.EqualFold(choice, "next"):
+		if pageIndex+1 < pageCount {
+			return pageIndex + 1, true
+		}
+		return pageIndex, true
+	case strings.EqualFold(choice, "p") || strings.EqualFold(choice, "prev"):
+		if pageIndex > 0 {
+			return pageIndex - 1, true
+		}
+		return pageIndex, true
+	}
+	return pageIndex, false
+}
+
+// menuShowPaginatedResult retains a structured result until explicit return,
+// adding N/P only when the complete page would exceed the terminal height.
+// The page builder owns localized chrome and any follow-up actions.
+func menuShowPaginatedResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page func(config) menuPage, backKey string, repeatHeadline bool) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	pageIndex := 0
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		base := page(cfg)
+		build := func(summary []menuRow, index, count int) menuPage {
+			p := base
+			p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
+			// Action sections are part of the fixed result chrome. Account for
+			// their height by retaining them on every page.
+			p.Footer = menuResultPagerFooter(cfg.lang, backKey, index, count, caps)
+			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
+			p.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
+			return p
+		}
+		pages := menuPaginateResultRowsWithOptions(base.Summary, caps, build, repeatHeadline)
+		pageIndex = min(pageIndex, len(pages)-1)
+		renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, len(pages)))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return
+		}
+		choice := strings.TrimSpace(line)
+		switch {
+		case choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back"):
+			return
+		case strings.EqualFold(choice, "n") || strings.EqualFold(choice, "next"):
+			if pageIndex+1 < len(pages) {
+				pageIndex++
+			}
+		case strings.EqualFold(choice, "p") || strings.EqualFold(choice, "prev"):
+			if pageIndex > 0 {
+				pageIndex--
+			}
+		default:
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		}
+	}
+}
+
 func menuResultPage(cfg config, page menuPage, options []menuResultOption) menuPage {
 	page.Sections = append([]menuSection{}, page.Sections...)
 	if len(options) > 0 {

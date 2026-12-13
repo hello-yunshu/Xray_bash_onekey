@@ -36,8 +36,14 @@ type menuInstallChoice struct {
 }
 
 var (
-	menuInstallReality          = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
-	menuInstallTLSX             = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
+	menuInstallReality = menuInstallChoice{mode: "reality", transport: "raw", label: "menu.install.type.reality", camouflage: true}
+	menuInstallTLSX    = menuInstallChoice{mode: "tls", transport: "xhttp", label: "menu.install.type.tls", needs: true}
+	menuInstallBalance = menuInstallChoice{
+		mode: "reality-balance", transport: "raw",
+		label:         "menu.install.type.realityBalancePrimary",
+		breadcrumbKey: "menu.install.balance.task",
+		camouflage:    true,
+	}
 	menuInstallDispatch         = menuDispatchJSONErr
 	menuInstallArtifactResolver = menuInstallResolveArtifact
 )
@@ -167,14 +173,111 @@ func menuInstallResolveArtifact(ctx context.Context, opts Options, cfg config) (
 	return art, nil
 }
 
-func menuInstallRenderFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, err error) {
+func menuInstallRenderFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, taskKey string, code int, err error) {
+	reason := sanitizeMenuText(err.Error())
+	if reason == "" {
+		reason = i18n.T(cfg.lang, "menu.install.result.fail")
+	}
+	nextKey := "menu.install.result.failNext"
+	if strings.Contains(reason, "rollback failed") || strings.Contains(reason, "recovery journal kept") || strings.Contains(reason, "RECOVERY_REQUIRED") {
+		// A failed rollback is not a verified rollback. Do not tell the operator
+		// that the installer cleaned up after itself when the core explicitly
+		// says recovery is still required.
+		nextKey = "menu.install.result.recoveryNext"
+	}
 	rows := []menuRow{
 		{Text: "× " + i18n.T(cfg.lang, "menu.install.result.fail"), Tone: menuToneError, Card: true, Wrap: true},
-		{Text: sanitizeMenuText(err.Error()), Tone: menuToneMuted, Card: true, Wrap: true},
-		{Text: i18n.T(cfg.lang, "menu.install.result.failNext"), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, "menu.install.result.reason", reason), Tone: menuToneWarning, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, nextKey), Tone: menuToneMuted, Card: true, Wrap: true},
 	}
-	menuRenderUpdateResult(opts, cfg, titleKey, rows)
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	resultTaskKey := "menu.install.result.title." + strings.TrimPrefix(taskKey, "menu.install.title.")
+	menuInstallShowResult(ctx, scanner, opts, cfg, resultTaskKey, code, rows)
+}
+
+func menuInstallBreadcrumb(lang, breadcrumbKey string) string {
+	if breadcrumbKey != "" {
+		return i18n.T(lang, breadcrumbKey)
+	}
+	return i18n.T(lang, "menu.home.title.new")
+}
+
+func menuInstallResultRows(lang string, exitCode int, rows []menuRow) []menuRow {
+	if exitCode < 0 || len(rows) == 0 {
+		return rows
+	}
+	exitRow := menuRow{Text: i18n.T(lang, "menu.install.result.exitCode", exitCode), Tone: menuToneMuted, Card: true}
+	ordered := make([]menuRow, 0, len(rows)+1)
+	ordered = append(ordered, rows[0], exitRow)
+	ordered = append(ordered, rows[1:]...)
+	return ordered
+}
+
+func menuInstallResultPage(lang, titleKey string, rows []menuRow, page, pageCount int) menuPage {
+	if pageCount > 1 {
+		rows = append([]menuRow{}, rows...)
+		rows = append(rows, menuRow{
+			Text: i18n.T(lang, "menu.result.pageStatus", page+1, pageCount),
+			Tone: menuToneMuted, Card: true,
+		})
+	}
+	footer := []menuRow{{Text: "0  " + i18n.T(lang, "menu.result.return.install"), Tone: menuToneShortcut}}
+	if pageCount > 1 {
+		footer = append(footer, menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction})
+		footer = append(footer, menuRow{Text: "P  " + i18n.T(lang, "menu.result.previousPage"), Tone: menuToneAction})
+	}
+	return menuPage{
+		Title:          i18n.T(lang, titleKey),
+		Breadcrumb:     i18n.T(lang, "menu.install.result.breadcrumb"),
+		Summary:        rows,
+		Footer:         footer,
+		Prompt:         i18n.T(lang, "menu.prompt"),
+		OverflowNotice: i18n.T(lang, "menu.overflow"),
+	}
+}
+
+func menuInstallShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, exitCode int, rows []menuRow) {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
+	pageIndex := 0
+	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		localizedRows := menuInstallResultRows(cfg.lang, exitCode, rows)
+		build := func(summary []menuRow, page, count int) menuPage {
+			return menuInstallResultPage(cfg.lang, titleKey, summary, page, count)
+		}
+		pageRows := menuPaginateResultRows(localizedRows, caps, build)
+		pageIndex = min(pageIndex, len(pageRows)-1)
+		page := build(pageRows[pageIndex], pageIndex, len(pageRows))
+		renderTerminalMenuPage(opts.Out, caps, page)
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return
+		}
+		choice := strings.TrimSpace(line)
+		switch {
+		case choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back"):
+			return
+		case strings.EqualFold(choice, "n") || strings.EqualFold(choice, "next"):
+			if pageIndex+1 < len(pageRows) {
+				pageIndex++
+			}
+		case strings.EqualFold(choice, "p") || strings.EqualFold(choice, "prev"):
+			if pageIndex > 0 {
+				pageIndex--
+			}
+		default:
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		}
+	}
+}
+
+func menuInstallShowCancelled(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, choice menuInstallChoice) {
+	menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
+		return menuPage{
+			Title:      i18n.T(c.lang, titleKey),
+			Breadcrumb: menuInstallBreadcrumb(c.lang, choice.breadcrumbKey),
+		}
+	}, "menu.result.return.install")
 }
 
 // menuInstallProxy implements the first-run proxy install: environment check,
@@ -223,7 +326,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 			return
 		}
 	} else if choice.camouflage {
-		domain, ok = menuInstallReadServerName(ctx, scanner, opts, cfg)
+		domain, ok = menuInstallReadServerName(ctx, scanner, opts, cfg, choice.breadcrumbKey)
 		if !ok {
 			return
 		}
@@ -246,7 +349,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
 		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
 	}) {
-		menuRenderCancelled(opts, cfg)
+		menuInstallShowCancelled(ctx, scanner, opts, cfg, titleKey, choice)
 		return
 	}
 	if ctx.Err() != nil {
@@ -255,7 +358,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 
 	art, err := menuInstallArtifactResolver(ctx, opts, cfg)
 	if err != nil {
-		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, err)
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, 1, err)
 		return
 	}
 
@@ -280,7 +383,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	fmt.Fprintln(opts.Out, i18n.T(cfg.lang, "menu.install.running"))
 	code, raw, errRaw := menuInstallDispatch(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
 	if code != 0 {
-		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(fmt.Sprintf("%s (exit %d)", menuInstallReportError(raw, errRaw), code)))
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, code, errors.New(menuInstallReportError(raw, errRaw)))
 		return
 	}
 	var report struct {
@@ -296,7 +399,7 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		Warnings       []string `json:"warnings"`
 	}
 	if err := json.Unmarshal(raw, &report); err != nil {
-		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, code, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
 		return
 	}
 
@@ -310,9 +413,9 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.install.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
 	rows = append(rows,
-		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.target"), report.Mode, report.Transport, report.TLS), Tone: menuToneMuted, Card: true, Wrap: true},
-		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.service"), report.ServiceActive, report.ServiceEnabled), Tone: menuToneMuted, Card: true, Wrap: true},
-		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.config"), sanitizeMenuText(report.ConfigPath), report.ConfigSHA256), Tone: menuToneMuted, Card: true, Wrap: true},
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.target"), sanitizeMenuText(report.Mode), sanitizeMenuText(report.Transport), sanitizeMenuText(report.TLS)), Tone: menuToneMuted, Card: true, Wrap: true},
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.service"), localizedServiceState(cfg.lang, report.ServiceActive), localizedServiceState(cfg.lang, report.ServiceEnabled)), Tone: menuToneMuted, Card: true, Wrap: true},
+		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.config"), sanitizeMenuText(report.ConfigPath), sanitizeMenuText(report.ConfigSHA256)), Tone: menuToneMuted, Card: true, Wrap: true},
 	)
 	if report.NginxManaged {
 		mark := "!"
@@ -322,11 +425,10 @@ func menuInstallProxy(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		rows = append(rows, menuRow{Text: fmt.Sprintf("%s %s", mark, fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.nginx"), menuLocalizedBool(cfg.lang, report.NginxVerified))), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
 	for _, w := range report.Warnings {
-		rows = append(rows, menuRow{Text: "! " + sanitizeMenuText(w), Tone: menuToneWarning, Card: true, Wrap: true})
+		rows = append(rows, menuInstallWarningRow(menuInstallLocalizedWarning(cfg.lang, w)))
 	}
 	rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.install.result.next"), Tone: menuToneMuted, Card: true, Wrap: true})
-	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.proxy", rows)
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	menuInstallShowResult(ctx, scanner, opts, cfg, "menu.install.result.title.proxy", code, rows)
 }
 
 func menuInstallProxyPreview(opts Options, cfg config, choice menuInstallChoice, port int, domain string, backend ...string) {
@@ -370,7 +472,7 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	choices := map[string]string{
 		"1": menuInstallReality.label,
 		"2": menuInstallTLSX.label,
-		"3": "menu.install.type.realityBalancePrimary",
+		"3": menuInstallBalance.label,
 	}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
@@ -387,8 +489,8 @@ func menuInstallChooseType(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if value == menuInstallTLSX.label {
 		return menuInstallTLSX, true
 	}
-	if value == "menu.install.type.realityBalancePrimary" {
-		return menuInstallChoice{mode: "reality-balance", transport: "raw", label: value, breadcrumbKey: "menu.install.type.reality", camouflage: true}, true
+	if value == menuInstallBalance.label {
+		return menuInstallBalance, true
 	}
 	return menuInstallReality, true
 }
@@ -446,9 +548,12 @@ func menuInstallReadOptionalBackend(ctx context.Context, scanner *bufio.Scanner,
 
 // menuInstallReadServerName collects the Reality camouflage SNI. It defaults to
 // a public TLS site so a first install never guesses a value silently.
-func menuInstallReadServerName(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
+func menuInstallReadServerName(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, breadcrumbKey string) (string, bool) {
+	if breadcrumbKey == "" {
+		breadcrumbKey = menuInstallReality.label
+	}
 	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
-		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.type.reality"),
+		"menu.install.title.proxy", i18n.T(cfg.lang, breadcrumbKey),
 		"menu.install.serverNamePrompt", menuInstallDefaultCamouflage, func(value string) string {
 			if value == "" || strings.ContainsAny(value, " /\\") || !strings.Contains(value, ".") {
 				return i18n.T(cfg.lang, "menu.install.invalidServerName")
@@ -510,7 +615,7 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneShortcut}},
 		Prompt:  i18n.T(cfg.lang, "menu.confirm.heading"),
 	}) {
-		menuRenderCancelled(opts, cfg)
+		menuInstallShowCancelled(ctx, scanner, opts, cfg, titleKey, menuInstallChoice{})
 		return
 	}
 	if ctx.Err() != nil {
@@ -523,7 +628,7 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	}
 	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "xray", append([]string{"install"}, args...))
 	if code != 0 {
-		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(fmt.Sprintf("%s (exit %d)", menuInstallReportError(raw, errRaw), code)))
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, code, errors.New(menuInstallReportError(raw, errRaw)))
 		return
 	}
 	var report struct {
@@ -534,7 +639,7 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		Warnings      []string `json:"warnings"`
 	}
 	if err := json.Unmarshal(raw, &report); err != nil {
-		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
+		menuInstallRenderFailure(ctx, scanner, opts, cfg, titleKey, code, errors.New(i18n.T(cfg.lang, "menu.install.result.invalidReport")))
 		return
 	}
 	rows := []menuRow{
@@ -544,10 +649,30 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		{Text: i18n.T(cfg.lang, "menu.install.relay.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true},
 	}
 	for _, w := range report.Warnings {
-		rows = append(rows, menuInstallWarningRow(w))
+		rows = append(rows, menuInstallWarningRow(menuInstallLocalizedWarning(cfg.lang, w)))
 	}
-	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.relay", rows)
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	menuInstallShowResult(ctx, scanner, opts, cfg, "menu.install.result.title.relay", code, rows)
+}
+
+const menuInstallNginxSyntaxWarning = "nginx-syntax-verified; routing verified only by the Docker e2e harness"
+
+func menuInstallLocalizedWarning(lang, warning string) string {
+	warning = strings.TrimSpace(warning)
+	if warning == menuInstallNginxSyntaxWarning {
+		return i18n.T(lang, "menu.install.warning.nginxSyntaxOnly")
+	}
+	// deploy.Install uses this exact stable sentence for an existing config.
+	// Preserve its path argument and do not guess translations for arbitrary
+	// diagnostics from the service or shell.
+	const prefix = "existing runtime config "
+	const suffix = " adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly"
+	if strings.HasPrefix(warning, prefix) && strings.HasSuffix(warning, suffix) {
+		path := strings.TrimSuffix(strings.TrimPrefix(warning, prefix), suffix)
+		if path != "" {
+			return fmt.Sprintf(i18n.T(lang, "menu.install.warning.configAdopted"), sanitizeMenuText(path))
+		}
+	}
+	return warning
 }
 
 func menuInstallWarningRow(w string) menuRow {
