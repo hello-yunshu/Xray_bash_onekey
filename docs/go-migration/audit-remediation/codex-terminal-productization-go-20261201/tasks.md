@@ -1,4 +1,12 @@
-# 当前状态（2026-12-13，Round83）
+# 当前状态（2026-12-13，Round84）
+
+`6 → 4 → 2` 目录与权限修复已接入结构化 dry-run 预览、本地化分类、二次确认执行、结果/诊断入口；复用现有 repair core 和写入门禁。取消零写入、确认恢复受管目录模式由真实 core 沙箱测试证明。最终 `r84b` 通过全仓 Go test/vet/race、1,187 catalog、134 源消息扫描及 zh/en 三组真实 PTY；产品提交 `31dd8c63c` 的 7/7 PR CI 成功。真实节点只 dry-run，未宣称完成实际修复。
+
+其他报告页、六语真实 PTY 全矩阵、18 屏 owner 签收、secondary 安全加入、全拓扑、原生 RTL/Windows/手机、旧会话、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round84 报告](report-round84-20261213.md)。
+
+---
+
+## Round83 历史状态
 
 本轮把 `1 → 1` 节点查看从原始 `authority`/`inbound[...]` 行改为结构化概览，`1 → 3` 与概览 `2` 显示监听对象、配置保留段和顶层段名；复用 status/config inspect 与首页只读快照，不暴露路径、SHA 或凭据。Reality 中文/英文 80×24、TLS+WS+Nginx 中文 40×24 和直接配置详情真实 PTY 通过；全仓 test/vet、CLI race、**1,170** catalog、133 源消息扫描通过，最终产品提交 `de8ba550b`，该 SHA 的 7 个 PR 检查全部成功。
 

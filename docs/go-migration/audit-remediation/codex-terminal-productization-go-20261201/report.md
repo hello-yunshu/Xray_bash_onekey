@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-13，Round83）
+# 最新状态指针（2026-12-13，Round84）
+
+[Round84 报告](report-round84-20261213.md)已把 `6 → 4 → 2` 目录与权限修复从原始 `action/remaining` 输出改为结构化预览、本地化动作分类、显式确认执行和真实结果；复用既有 repair core、锁与写入门禁，不展开宿主路径。最终候选 `r84b` 通过全仓 test/vet/race、**1,187** catalog、134 源消息扫描，以及 Reality 中文/英文 80×24、Nginx 中文 40×24 真实 PTY。沙箱测试证明取消不改权限、确认后由 core 恢复目录模式；真实节点仅 dry-run。产品提交 `31dd8c63c` 的 7/7 PR CI 成功。
+
+本轮只关闭 repair 预览/执行这一具体路由。其他原始报告、fr/fa/ru/ko 真实 PTY、18 屏 owner 签收、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 仍 OPEN。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-13，Round83）
 
 [Round83 报告](report-round83-20261213.md)已将 `1 → 1` 从 `authority`、`inbound[...]` 原始行改为结构化节点概览，并把 `1 → 3`／概览 `2` 接入监听对象与配置保留详情。摘要包含服务、配置一致性、对外端口、真实用户数和入站数量；详情区分内部监听与对外入口，Nginx 按 ownership 显示不适用或真实状态。Reality 中文/英文 80×24、TLS+WS+Nginx 中文 40×24、直接配置详情真实 PTY 通过；全仓 test/vet、CLI race、**1,170** catalog 和 133 源消息扫描通过；最终产品 SHA `de8ba550b` 的 7 个 PR 检查全部成功。
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "currentRound": 83,
+  "currentRound": 84,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "0419ea4f2",
@@ -22,13 +22,15 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1170,
-  "currentEvidence": "evidence/round83-20261213/",
-  "currentChecksums": "evidence/round83-20261213/SHA256SUMS",
-  "currentReport": "report-round83-20261213.md",
+  "catalogMessages": 1187,
+  "currentEvidence": "evidence/round84-20261213/",
+  "currentChecksums": "evidence/round84-20261213/SHA256SUMS",
+  "currentReport": "report-round84-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round83.json",
+  "currentCoverage": "menu-coverage-round84.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
+  "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
+  "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
   "productCommitRound83": "de8ba550bf61632b197767841cb242e811a6f44f",
   "candidateSha256Round83": "d9792fcf3dfdabb1653ebc850038bd20e3a342b93ab475a6f6435437a9e573ed",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
@@ -94,6 +96,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 84,
+      "evidence": "evidence/round84-20261213/",
+      "note": "Structured repair dry-run preview, localized categories, explicit confirmation and result; real core sandbox cancel/confirm mode evidence and zh/en real PTY. Overall NO_GO for other reports, all-locale live PTY, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
     {
       "round": 83,
       "evidence": "evidence/round83-20261213/",
