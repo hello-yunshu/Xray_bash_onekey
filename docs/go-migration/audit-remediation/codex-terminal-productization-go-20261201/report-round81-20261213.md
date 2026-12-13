@@ -44,7 +44,7 @@
 - `CGO_ENABLED=1 go test -race ./internal/cli -count=1` 通过；
 - `translate_go.py --check`：**1,150 messages**；
 - `d801c2e3c` 干净 detached worktree 的 `check_go_user_messages.py`：**131 product Go sources** 通过；
-- `d801c2e3c` 的 **8/8 可见 CI workflow success**，快照 `ci-final.json`。
+- `58dac19b1` 的 **8 个 workflow 名称均有同 SHA 成功结论**，最终快照 `ci-final-58dac19b1.json`。Test Install 与 production qualification 曾被后续证据推送的并发 CI 取消，已在同一 SHA 重跑成功；旧 Privacy Guard 取消运行由同 SHA 新成功运行取代，取消历史保留。`d801c2e3c` 曾在光标修复前取得 8/8 success，但不替代最终产品 SHA。
 
 `fb91fbee1` 的 catalog workflow 曾因旧 allowlist 字面量失败，Test Install 因后续推送取消；没有把这些运行记为通过。失败原因和 `d801c2e3c` 修复记录保存在 `gates/ci-fb91-failure-excerpt.txt`。
 
@@ -75,15 +75,17 @@
 - **result-ok**：`idleleo-r81-port` 上 Reality `8443 → 18445`，真实配置校验、Xray active 和新端口客户端请求通过；随后 `18445 → 8443` 恢复，配置 SHA 精确回到 `49cb9b46…6d64d`，metadata 匹配、drift 为空。
 - **result-error**：同一容器注入针对 `127.0.0.1:18445` 的临时 iptables REJECT，客户端探测失败，核心回滚并明确“原配置和服务已验证恢复”；40×24 NO_COLOR 采集。故障规则已删除，8443 恢复监听。
 - **result-partial**：独立 `idleleo-r81-partial` 通过正式 `xray install --mode none --transport ws --listen 127.0.0.1 --port 10086 --binary /usr/local/bin/xray --container` 安装，再执行 `10086 → 18086`。配置提交、Xray active，但 none/ws 没有 Reality 探测裁决，页面明确“客户端连接未验证 / 未返回探测结论”，没有冒充数据面成功。
-- 修复后的 `r81d` 成功结果最终清屏帧经 VT 重建只有一个 prompt；重复“选择操作”已消失。
+- 修复后的 `r81e` 成功结果最终清屏帧经 VT 重建只有一个 `选择操作 ›`；重复“选择操作”和缺失光标均已消除。
 
 证据：`pty/port-results/`、`gates/port-*.json`。
 
 ## 3. 18 屏与视觉审查边界
 
-本轮以同一最终候选重拍/核验 18 个契约 ID；每屏来源、尺寸、真实事务或 fixture 性质见 `design-screen-matrix-round81.json`。`home-new` 使用空 root，`home-legacy` 使用只读 Bash 版本夹具，`home-relay` 使用临时角色元数据和未被 Nginx 引用的 fragment，并在采集后逐字节恢复原 metadata；这些不能冒充新安装、真实迁移或 relay 客户端转发验证。
+最终 r81e 已取得 **18/18 真实 PTY、脱敏日志、VT 文本和 PNG**，并由主线逐屏核对唯一输入提示符与光标字形，结果 **18/18 通过**。每屏来源、尺寸、真实事务或 fixture 性质见 `design-screen-matrix-round81.json` 和 `screens-final-r81e/summary.json`。`home-new` 使用空 root，`home-legacy` 使用只读 Bash 版本夹具，`home-relay` 使用临时角色元数据和未被 Nginx 引用的 fragment，并在采集后逐字节恢复原 metadata；这些不能冒充新安装、真实迁移或 relay 客户端转发验证。
 
-机器布局检查、PTY 语义断言和真实事务结果不能替代人工视觉签收。当前图片查看路径对终端 PNG 仍返回合规拦截，未能由主 Agent 完成全部图像目视；因此视觉项如实保留 `NOT_VIEWED` / 历史 `PARTIAL`，不填写 owner 接受。可直接查看本目录 PNG 与 `.render.txt` 进行终审。
+独立浏览器 Agent 实际查看了最终 18 张 PNG：**17 张 PASS**；`add-user` 被报 FAIL，原因是静态图没有可见的硬件插入光标。原始 PTY 字节与 VT 文本均确认存在 `输入用户名称 ›`，因此该 FAIL 被准确归类为“静态证据未绘制硬件光标”，不是缺少提示符或无法输入。记录保留在 `visual-review-round81.json`，没有把它改写成 18/18 视觉 PASS，也没有伪造光标方块。**owner 接受仍 NOT_GRANTED，18 屏最终设计签收继续 OPEN。**
+
+可直接打开 [Round81 审查索引](evidence/round81-20261213/review-index.html) 查看最终图、VT 文本和原始 PTY。`SHA256SUMS` 覆盖 354 个选定证据文件。
 
 ## 4. 仍未关闭
 

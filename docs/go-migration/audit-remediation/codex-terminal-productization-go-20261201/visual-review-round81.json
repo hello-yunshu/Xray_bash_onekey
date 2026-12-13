@@ -1,0 +1,48 @@
+{
+  "round": 81,
+  "date": "2026-12-13",
+  "reviewer": "independent browser-use agent; not the implementing agent",
+  "candidate": "r81e",
+  "candidateSha256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
+  "method": "Browser loaded the local evidence review index and opened the actual r81e PNG images directly after the index script defect was reported. The implementing agent separately checked sanitized PTY bytes and pyte VT text for every final frame.",
+  "pass": [
+    "home-healthy",
+    "home-narrow",
+    "home-new",
+    "home-legacy",
+    "home-fault",
+    "home-relay",
+    "users",
+    "remove-preview",
+    "port-preview",
+    "result-ok",
+    "result-error",
+    "result-partial",
+    "result-cancel",
+    "maintenance",
+    "language",
+    "home-en",
+    "home-ascii"
+  ],
+  "fail": {
+    "add-user": "The reviewer reported no visible blinking/hardware input cursor after the localized prompt. The final PTY bytes and VT text do contain '输入用户名称 ›'; the static renderer does not draw the terminal hardware cursor. This is retained as a visual-evidence limitation and not misreported as an absent prompt or as owner acceptance."
+  },
+  "machineChecks": {
+    "total": 18,
+    "artifacts": 18,
+    "promptLabelAndGlyphPresent": 18,
+    "duplicatePromptObserved": 0,
+    "overflowObservedByReviewer": 0,
+    "misleadingSuccessObserved": 0,
+    "resultOkRealClientProbe": true,
+    "resultErrorRealRollback": true,
+    "resultPartialClientUnverified": true
+  },
+  "reviewerInconsistencies": [
+    "The first r81d review gave inconsistent comments about result-partial and a possible cursor; it is not used as the final r81e verdict.",
+    "The reviewer described result-error as not showing 40x24 NO_COLOR in its prose, although the capture metadata and invocation specify 40x24 NO_COLOR. This does not change the PASS for visible layout; the dimension remains bound to the PTY harness record.",
+    "The review-index JavaScript bug produced [object Object] titles during the review. It was fixed after the report; image verdicts were based on directly opened image URLs and are retained."
+  ],
+  "ownerSignoff": "NOT_GRANTED",
+  "overall": "17_QA_PASS_1_EVIDENCE_CURSOR_LIMIT; NOT_18_OF_18_OWNER_ACCEPTED; GOAL_NO_GO_OPEN"
+}

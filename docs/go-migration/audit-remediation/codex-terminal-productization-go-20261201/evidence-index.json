@@ -62,7 +62,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "agent-handoffs-round81.md (Round81 parallel capture and read-only audits); agent-handoffs-round80.md retained",
-  "ciForCurrentHead": "PENDING final CI read for 58dac19b1; b87072b37 catalog/parity failures were prompt trailing-space assertions fixed in 58dac19b1; d801c2e3c had 8/8 success before cursor fix.",
+  "ciForCurrentHead": "evidence/round81-20261213/ci-final-58dac19b1.json: 7 successful current runs plus one earlier cancelled Privacy Guard superseded by successful rerun 49067685949; Test Install and production qualification cancelled by concurrent evidence push were rerun successfully at same SHA",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -330,5 +330,13 @@
   "round80FooterFixCommit": "073ae16d9",
   "round80PagingFixCommit": "7fe4bcf34",
   "round80PortNoticeFixCommit": "0458f447f",
-  "round80PortCandidateSha256": "18fc31d7101c52202be6b7d977b2162f42640acbe06ac9d05fb61dfc7d03d8da"
+  "round80PortCandidateSha256": "18fc31d7101c52202be6b7d977b2162f42640acbe06ac9d05fb61dfc7d03d8da",
+  "visualReview": "visual-review-round81.json",
+  "round81Visual": {
+    "artifacts": 18,
+    "promptPass": 18,
+    "independentQaPass": 17,
+    "addUser": "FAIL only for static hardware cursor not drawn by evidence renderer; prompt glyph present and PTY input verified",
+    "ownerAcceptance": "NOT_GRANTED"
+  }
 }
