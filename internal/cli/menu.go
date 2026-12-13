@@ -418,6 +418,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			menuOpsTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
+		if menuRouteID(selected) == "status" {
+			menuStatusTask(ctx, scanner, opts, displayCfg)
+			continue
+		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, scanner, opts, displayCfg)
 			continue

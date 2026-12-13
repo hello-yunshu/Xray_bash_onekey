@@ -15724,6 +15724,118 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "93d3c3502d119ad84e2ef5fb2db3ba221e03e5ee500b57df08e7a9beffb9900c"
     },
+    "menu.status.alertLine": {
+      "source": "Scheduled alert · %s · result: %s · %s",
+      "context": "Go menu status report: scheduled alert job, result and timestamp are machine data",
+      "translations": {
+        "en": "Scheduled alert · %s · result: %s · %s",
+        "zh": "计划任务告警 · %s · 结果：%s · %s",
+        "fr": "Alerte planifiée · %s · résultat : %s · %s",
+        "fa": "هشدار زمان‌بندی‌شده · %s · نتیجه: %s · %s",
+        "ru": "Предупреждение планировщика · %s · результат: %s · %s",
+        "ko": "예약 알림 · %s · 결과: %s · %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8ffb8fb8cb13182936faeb0c47a7fc166d9d73478c025c73e6d30c48f1ab392b"
+    },
+    "menu.status.configMatched": {
+      "source": "Configuration matches managed metadata",
+      "context": "Go menu status report: runtime configuration fingerprint matches ownership metadata",
+      "translations": {
+        "en": "Configuration matches managed metadata",
+        "zh": "配置与受管元数据一致",
+        "fr": "La configuration correspond aux métadonnées gérées",
+        "fa": "پیکربندی با فراداده مدیریت‌شده مطابق است",
+        "ru": "Конфигурация соответствует управляемым метаданным",
+        "ko": "구성이 관리되는 메타데이터와 일치합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3a0d224abde05336837ae905d7332d3a2577f2ba208c5ca843d9976d04344690"
+    },
+    "menu.status.configMismatch": {
+      "source": "Configuration differs from managed metadata; mutation and sharing stay blocked until reconciled",
+      "context": "Go menu status report: runtime configuration drift warning and next safety boundary",
+      "translations": {
+        "en": "Configuration differs from managed metadata; mutation and sharing stay blocked until reconciled",
+        "zh": "配置与受管元数据不一致；在恢复一致前，修改与分享仍会被阻止",
+        "fr": "La configuration diffère des métadonnées gérées ; les modifications et le partage restent bloqués jusqu’à conciliation",
+        "fa": "پیکربندی با فراداده مدیریت‌شده متفاوت است؛ تا تطبیق مجدد، تغییر و اشتراک‌گذاری مسدود می‌ماند",
+        "ru": "Конфигурация отличается от управляемых метаданных; изменения и публикация ссылок заблокированы до сверки",
+        "ko": "구성이 관리되는 메타데이터와 다릅니다. 일치할 때까지 변경 및 공유가 차단됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e9e5c093d4d5fd2cde7577ad03fb4c2e470d84779721f76413dba327510f5db8"
+    },
+    "menu.status.counts": {
+      "source": "Drift: %d · warnings: %d · scheduled alerts: %d",
+      "context": "Go menu status summary counts from the existing status JSON",
+      "translations": {
+        "en": "Drift: %d · warnings: %d · scheduled alerts: %d",
+        "zh": "漂移：%d · 警告：%d · 计划任务告警：%d",
+        "fr": "Dérive : %d · avertissements : %d · alertes planifiées : %d",
+        "fa": "انحراف: %d · هشدارها: %d · هشدارهای زمان‌بندی: %d",
+        "ru": "Дрейф: %d · предупреждения: %d · alertы планировщика: %d",
+        "ko": "드리프트: %d · 경고: %d · 예약 알림: %d"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8f878a2b039d8e11d98e5743bfa1d35fbc84a05bb67114e40e493e088009efe2"
+    },
+    "menu.status.details": {
+      "source": "View warnings and alert details",
+      "context": "Go menu status action opening all warning, drift and alert details",
+      "translations": {
+        "en": "View warnings and alert details",
+        "zh": "查看警告与告警详情",
+        "fr": "Voir les avertissements et le détail des alertes",
+        "fa": "مشاهده هشدارها و جزئیات هشدارها",
+        "ru": "Посмотреть предупреждения и сведения об alertах",
+        "ko": "경고 및 알림 세부 정보 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "34d6420e909a0b71db7b007e95f7c78d30f265aad77c6312042085c873ab682b"
+    },
+    "menu.status.warning.customDNS": {
+      "source": "Custom DNS configuration is present; managed edits preserve it",
+      "context": "Go menu status stable warning custom-dns-present",
+      "translations": {
+        "en": "Custom DNS configuration is present; managed edits preserve it",
+        "zh": "存在自定义 DNS 配置；受管修改会保留它",
+        "fr": "Configuration DNS personnalisée présente ; les modifications gérées la conservent",
+        "fa": "پیکربندی DNS سفارشی وجود دارد؛ تغییرات مدیریت‌شده آن را حفظ می‌کنند",
+        "ru": "Присутствует пользовательская конфигурация DNS; управляемые изменения сохраняют её",
+        "ko": "사용자 지정 DNS 구성이 있으며 관리되는 변경 시 유지됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b6cc3695e36ba50bfa6863e322b5d98f3534912e89af381876979791f02b0f4f"
+    },
+    "menu.status.warning.customRouting": {
+      "source": "Custom routing configuration is present; managed edits preserve it",
+      "context": "Go menu status stable warning custom-routing-present",
+      "translations": {
+        "en": "Custom routing configuration is present; managed edits preserve it",
+        "zh": "存在自定义路由配置；受管修改会保留它",
+        "fr": "Routage personnalisé présent ; les modifications gérées le conservent",
+        "fa": "مسیریابی سفارشی وجود دارد؛ تغییرات مدیریت‌شده آن را حفظ می‌کنند",
+        "ru": "Присутствует пользовательская маршрутизация; управляемые изменения сохраняют её",
+        "ko": "사용자 지정 라우팅 구성이 있으며 관리되는 변경 시 유지됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b24d7c736561280dc6aeb9c55b41a0a6260fe4b3257f7ded8dd2e3c3a7f76fc"
+    },
+    "menu.status.warning.metadataNoSHA": {
+      "source": "Installation metadata has no runtime configuration fingerprint; this is expected for some relay roles",
+      "context": "Go menu status stable warning metadata-has-no-runtime-sha",
+      "translations": {
+        "en": "Installation metadata has no runtime configuration fingerprint; this is expected for some relay roles",
+        "zh": "安装元数据没有运行时配置指纹；部分中转角色属于这种情况",
+        "fr": "Les métadonnées d’installation n’ont pas d’empreinte de configuration runtime ; c’est attendu pour certains rôles de relais",
+        "fa": "فراداده نصب اثر انگشت پیکربندی زمان اجرا ندارد؛ برای برخی نقش‌های رله این مورد انتظار است",
+        "ru": "В метаданных установки нет отпечатка runtime-конфигурации; для некоторых ролей реле это ожидаемо",
+        "ko": "설치 메타데이터에 런타임 구성 지문이 없으며 일부 릴레이 역할에서는 정상입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "838148ed2e6eb9f7f70c30b03c892a647d28a05d33b4fb5b711a12e964b9b8f4"
+    },
     "menu.stats.unavailable": {
       "source": "Traffic statistics are unavailable. This is not proof that traffic is zero.",
       "context": "Go menu read-only traffic statistics from existing Xray stat JSON; counters and raw names are machine data.",
