@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round97）
+# 终端产品化阶段中文验收报告（截至 Round98）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round97（最终产品提交 `1b5ed87f5`，候选 `r97c`，1,342 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–97 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round98（产品提交 `3cac98709`，候选 `r98c`，1,347 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–98 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round98 增量**：流量采样与主机测速已完成结果页产品化，严格区分累计计数、最后区间速率、计数器重置与不可用状态；测速默认取消、失败不显示伪速度，并明确只代表主机下载。六语流量真实 PTY 全部干净退出，真实 Xray StatsService 沙箱、r34 未配置失败页和真实 Cloudflare 菜单测速均已取证；法语 40 列标点换行得到修复。未在受管节点启用 StatsService，未验证 Xray 客户端吞吐，测速六语真实 PTY、18 屏 owner 和其他 Goal 项仍未关闭；整体 **NO_GO / OPEN**。详见 [Round98 报告](report-round98-20261214.md)。
 
 **Round97 增量**：Xray 卸载已有结构化结果和警告感知状态，core 不再静默忽略 Xray/purge 清理失败；六语共享 core 沙箱卸载与三组真实 core PTY 通过，配置保留得到核对。未对真实节点卸载，真实 systemd/Nginx 故障、purge、重装恢复和其他 Goal 项仍未关闭；独立审查最终全 CLOSED 未取得。整体 **NO_GO / OPEN**。详见 [Round97 报告](report-round97-20261214.md)。
 

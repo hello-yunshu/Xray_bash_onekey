@@ -1,0 +1,92 @@
+{
+  "round": 98,
+  "productCommit": "3cac987091693e3c93080057d9ac52d9879874e1",
+  "observedAt": "2026-12-14T02:35:00Z",
+  "runs": [
+    {
+      "conclusion": "",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174734,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Test Install",
+      "status": "queued",
+      "updatedAt": "2026-12-13T18:30:02Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174734"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174640,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:30:47Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174640"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174857,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:31:57Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174857"
+    },
+    {
+      "conclusion": "",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174803,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Go production parity release qualification",
+      "status": "in_progress",
+      "updatedAt": "2026-12-13T18:32:01Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174803"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174658,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:32:24Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174658"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174839,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:32:35Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174839"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:30:02Z",
+      "databaseId": 49147174676,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:33:17Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147174676"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-13T18:29:51Z",
+      "databaseId": 49147156672,
+      "headSha": "3cac987091693e3c93080057d9ac52d9879874e1",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-13T18:30:57Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49147156672"
+    }
+  ],
+  "matchedChecks": 8,
+  "completed": 6,
+  "success": 6,
+  "allCompletedSuccess": false,
+  "note": "Initial/current observation before evidence commit; queued and in-progress are not successes."
+}

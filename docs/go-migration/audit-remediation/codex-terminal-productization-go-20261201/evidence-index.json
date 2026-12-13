@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 97,
-  "date": "2026-12-13",
+  "currentRound": 98,
+  "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "1b5ed87f52237be2af3007eeb5110cb996a2561b",
-  "headNote": "Round97 final product head 1b5ed87f5; ledger HEAD is separate. CI snapshot records pending/running checks explicitly.",
-  "productCommit": "1b5ed87f52237be2af3007eeb5110cb996a2561b",
+  "productAndEvidenceHead": "3cac987091693e3c93080057d9ac52d9879874e1",
+  "headNote": "Round98 product head 3cac98709; evidence/ledger HEAD is separate. CI snapshot records queued/in-progress checks explicitly.",
+  "productCommit": "3cac987091693e3c93080057d9ac52d9879874e1",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -22,14 +22,14 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1342,
+  "catalogMessages": 1347,
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round97-20261214/",
-  "currentChecksums": "evidence/round97-20261214/SHA256SUMS",
-  "currentReport": "report-round97-20261214.md",
+  "currentEvidence": "evidence/round98-20261214/",
+  "currentChecksums": "evidence/round98-20261214/SHA256SUMS",
+  "currentReport": "report-round98-20261214.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round97.json",
+  "currentCoverage": "menu-coverage-round98.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
   "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
   "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
@@ -68,8 +68,8 @@
   "round37Evidence": "evidence/round37-20261212/evidence-index.json",
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
-  "agentHandoffs": "Round97 independent review found and drove fixes for partial-delete success and warning leakage; follow-up purge/CLI issues fixed. Final independent all-CLOSED verdict NOT issued, see reviews/agent-review.json.",
-  "ciForCurrentHead": "evidence/round97-20261214/ci-product-head.json: 7/7 pull_request checks plus push Privacy Guard success at 1b5ed87f5",
+  "agentHandoffs": "Round98 independent review found and drove fixes for seam mismatch, nonzero-exit counters and language rebuilding; second scoped static review NONE. No overall Goal or visual approval.",
+  "ciForCurrentHead": "evidence/round98-20261214/ci-product-head.json: 6/8 success at observation; Test Install queued and release qualification in progress. Final ledger update required.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -83,6 +83,7 @@
     "result-error six languages at 40/80/120 columns; 15 r50d captures plus three Round49 40-column carryovers"
   ],
   "openRequirements": [
+    "Round98 covers traffic/speedtest only. Latest-SHA 18-screen recapture/owner acceptance, speedtest six-language PTY, other raw reports, Xray client throughput, StatsService-enabled node verification and all pre-existing topology/session/native-terminal/OPS gaps remain open.",
     "Round81 adds direct user workspace, clearer removal preview, single result prompt/cancel return, 36/36 six-language home layout checks and 12/12 zero-write removal cancels. Final uniform 18-screen visual/owner acceptance remains open; see design-screen-matrix-round81.json.",
     "Round81 real port ok/error/partial evidence is captured on r81d or explicitly intermediate r81a-era logs; secure secondary join, all topologies, native RTL/Windows/mobile and other task pages remain open.",
     "Network/user/port result pagination now has real 40x12 PTY evidence, but 40x24/six-language matrices and other maintenance/log/advanced reports remain open.",
@@ -98,6 +99,14 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 98,
+      "evidence": "evidence/round98-20261214/",
+      "report": "report-round98-20261214.md",
+      "coverage": "menu-coverage-round98.json",
+      "productCommit": "3cac98709",
+      "note": "Structured traffic and host-speedtest results, six-language real traffic PTY, real Xray/r34 failure/Cloudflare success; no client throughput, StatsService mutation or Goal approval."
+    },
     {
       "round": 97,
       "evidence": "evidence/round97-20261214/",
@@ -473,5 +482,6 @@
   "candidateSha256Round89": "1598cd3a4379f27294740f3cb4172611bb2e96ce4c33b028e06850ecb3a6d006",
   "candidateSha256Round95": "ce03115cfc126bde2f45e8c41807f0d1fd7fab0acffbf651ff7dc13c235ee5a8",
   "candidateSha256Round96": "b29bb029ee7a321237c899cbc5e9742016cbb0dca610b11c4ecfffc365cba515",
-  "candidateSha256Round97": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51"
+  "candidateSha256Round97": "0fec840f01e2435fc3e1a602549f206022197a796ede58c3d82d779a5e65bc51",
+  "candidateSha256Round98": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a"
 }

@@ -1,4 +1,12 @@
-# 当前状态（2026-12-14，Round97）
+# 当前状态（2026-12-14，Round98）
+
+流量采样和主机测速已复用现有 Go stats/speedtest core，完成结果层级、失败校验、脱敏、分页返回和默认取消；累计计数与区间速率分开，counter reset 不再显示旧速率，测速明确不代表 Xray 客户端吞吐。六语流量真实 PTY 全部干净退出，真实 Xray 沙箱、r34 失败页和 Cloudflare 菜单测速均有证据；未修改 r34/r55 统计配置，未验证客户端数据面。
+
+全量 Go 门禁、race 和 1,347 catalog 通过；`3cac98709` 的最终 CI 以 `ci-product-head.json` 为准。第二轮静态审查 NONE 仅限指定范围。其他原始报告、测速六语真实 PTY、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round98 报告](report-round98-20261214.md)。
+
+---
+
+## Round97 历史状态
 
 Xray 卸载结果页已接入共享 core，显示实际移除/服务/配置状态；清理警告不再静默，未知主机细节不进入菜单。六语取消与真实沙箱卸载测试通过，三组真实 core PTY 通过；未对真实节点卸载，也未验证真实 systemd/Nginx 故障、purge 或重装恢复。
 

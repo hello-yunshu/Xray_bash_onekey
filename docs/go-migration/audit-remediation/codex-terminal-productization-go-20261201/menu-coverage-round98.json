@@ -1,0 +1,51 @@
+{
+  "round": 98,
+  "date": "2026-12-14",
+  "baseEvidenceHead": "f41de7dba31616ce2f2ca02b84373c50a617cf75",
+  "productCommits": ["3cac987091693e3c93080057d9ac52d9879874e1"],
+  "finalProductCommit": "3cac987091693e3c93080057d9ac52d9879874e1",
+  "candidate": "r98c",
+  "candidateSha256": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
+  "catalogMessages": 1347,
+  "scope": "Traffic sampling, host speedtest result pages, localized diagnostic details and closing-punctuation wrapping",
+  "routes": [
+    {
+      "id": "traffic-sample",
+      "navigation": "5 -> L -> 4 (legacy numeric position 12 retained)",
+      "state": "PRODUCTIZED_SIX_LANGUAGE_PTY_AND_REAL_XRAY_SANDBOX",
+      "before": "Raw watch JSON/key-value output and generic pause; no structured success/failure hierarchy.",
+      "after": "Latest sample only; per-inbound cumulative totals and final-interval rates; reset/unavailable states; fail-closed report validation; sanitized first-line detail; paginated return.",
+      "realEvidence": "Six-language full home-to-result-to-return PTY sessions, all clean exit. Real Xray StatsService and local HTTP traffic in disposable container. r34 real missing-API failure page with unchanged config SHA.",
+      "notProven": "No StatsService enabled/changed on r34/r55; no Xray client throughput; no all-height/ASCII matrix; no owner visual acceptance."
+    },
+    {
+      "id": "speedtest",
+      "navigation": "5 -> D -> 5 (legacy numeric position 13 retained)",
+      "state": "PRODUCTIZED_REAL_CLOUDFLARE_MENU_SUCCESS_AND_CANCEL",
+      "before": "Simple confirm, raw command output and generic pause; cancel consumed an extra pause line.",
+      "after": "Impact confirmation and default No; cancel returns directly; typed/validated result; host-only scope; localized failure detail and next step; paginated return.",
+      "realEvidence": "Real menu Cloudflare success 39.34 Mbps with host-only note and clean exit; English cancel zero-dispatch test and clean PTY. Separate CLI 10 MB sample 35.21 Mbps.",
+      "notProven": "No Xray client throughput/latency, no real-network failure matrix through menu, no all-language speedtest PTY (six-language unit rendering only)."
+    },
+    {
+      "id": "shared-wrap",
+      "state": "FIXED_NARROW_PUNCTUATION",
+      "after": "Closing punctuation tokens stay with preceding word; French 40-column PTY confirms no lone leading semicolon.",
+      "notProven": "Not a full bidi, typography or 18-screen design approval."
+    }
+  ],
+  "review": {
+    "initial": "MAJOR seam compile mismatch, MAJOR nonzero-exit counters, MINOR language rebuild issue; fixed.",
+    "second": "NONE in static scoped re-review; no dynamic execution or overall Goal approval.",
+    "notCovered": "Overall Goal, all menu routes, visual owner acceptance, production mutations and client data plane."
+  },
+  "verification": {
+    "fullGoTest": "PASS r98c after disk cleanup rerun; first run failed only doctor disk warning at 905 MiB",
+    "goVet": "PASS",
+    "race": "PASS ./internal/cli and ./internal/deploy",
+    "catalog": "PASS 1347",
+    "build": "PASS linux/amd64 CGO_ENABLED=0",
+    "ciAtProductCommit": "8 checks observed queued/in_progress at initial snapshot; final status recorded in ci-product-head.json"
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

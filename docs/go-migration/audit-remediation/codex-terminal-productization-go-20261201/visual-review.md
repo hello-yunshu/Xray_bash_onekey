@@ -1,4 +1,17 @@
-# 当前视觉与设计对照（2026-12-14，Round97）
+# 当前视觉与设计对照（2026-12-14，Round98）
+
+## Round98 新增真实结果画面
+
+以下均为 `r98b/r98c` 真实 Go 二进制的 PTY 字节重建，不是设计样例：
+
+- 流量采样：[中文 80×24](evidence/round98-20261214/rendered/traffic-zh-80-result.png)、[英文](evidence/round98-20261214/rendered/traffic-en-80-result.png)、[法文 40×24](evidence/round98-20261214/rendered/traffic-fr-40-result.png)、[波斯文](evidence/round98-20261214/rendered/traffic-fa-80-result.png)、[俄文](evidence/round98-20261214/rendered/traffic-ru-80-result.png)、[韩文](evidence/round98-20261214/rendered/traffic-ko-80-result.png)。
+- 失败与测速：[r34 统计未配置](evidence/round98-20261214/rendered/traffic-r34-failure-zh-80-result.png)、[Cloudflare 主机测速成功](evidence/round98-20261214/rendered/speedtest-success-zh-80-result.png)、[英文取消确认](evidence/round98-20261214/rendered/speedtest-cancel-en-80.png)。
+- 改进前后：旧流量页直接输出原始 watch 数据并追加通用暂停；新页有任务面包屑、采样口径、入站分组、累计/速率分层和单一返回。法文 40 列原先把 `;` 单独放到行首，本轮共享换行器将结束标点与前词保留，重拍图确认消失。
+- 局限：页面仍采用现有卡片/留白语言，未由独立视觉 QA 或 owner 对这两张新页作设计签收；波斯文等图像不证明原生 bidi shaping。本轮没有重拍最新 SHA 的 18 屏。
+
+---
+
+# 历史视觉入口（Round97）
 
 ## 18 屏主矩阵
 
@@ -13,8 +26,8 @@ Round82–94 主要改善状态页、对象选择、结果建议、路径输入�
 
 ## 与 SCREEN_SPEC 的差距（当前仍未关闭）
 
-1. 最新产品 SHA 没有重新统一拍摄 18 屏；r81e 的视觉结论不能自动覆盖 Round82–97 的所有共享布局变化。
-2. 中文 40 列出现句号单独换行，法语长标题/长标签存在不自然断词；本轮未改全局换行器。
+1. 最新产品 SHA 没有重新统一拍摄 18 屏；r81e 的视觉结论不能自动覆盖 Round82–98 的所有共享布局变化。
+2. Round98 已修复独立结束标点词被推到续行行首的问题，并有法语 40 列回归；中文句号单独换行、法语长标题/长标签断词等其他窄屏排版仍未全面审计。
 3. 部分结果页信息仍偏长，尤其卸载影响与恢复警告；虽已支持分页，但首屏信息密度和主动作层级仍需 owner 目视确认。
 4. 六语证据不均衡：TCP 有六语只读预览，卸载有六语测试但只有 zh/fr/en PTY；原生 RTL shaping、Windows、手机 SSH 未实测。
 5. 上述 PNG 均由真实 PTY 字节经终端网格重建，不是设计样例，也不是物理终端照片；fixture 图片已与真实业务图片分目录。
