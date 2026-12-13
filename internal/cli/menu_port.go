@@ -196,7 +196,8 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		transport = i18n.T(cfg.lang, "menu.unknown")
 	}
 	inboundIndex, users := menuPortInbound(data)
-	page := menuPublicPortPreviewPage(cfg, data.PublicPort.Value, strconv.Itoa(port), transport, direct)
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	page := menuPublicPortPreviewPageWidth(cfg, data.PublicPort.Value, strconv.Itoa(port), transport, direct, caps.Columns)
 	if !menuPublicPortConfirm(ctx, scanner, opts, cfg, page, menuPortResult{
 		oldPort:   data.PublicPort.Value,
 		newPort:   strconv.Itoa(port),
@@ -205,7 +206,7 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		users:     users,
 	}) {
 		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
-			return menuPublicPortPreviewPage(c, data.PublicPort.Value, strconv.Itoa(port), transport, direct)
+			return menuPublicPortPreviewPageWidth(c, data.PublicPort.Value, strconv.Itoa(port), transport, direct, caps.Columns)
 		}, "menu.result.return.nodes")
 		return menuPortResult{}, false
 	}
@@ -261,26 +262,52 @@ func menuPortTransactionOutcome(code int, raw []byte, failure error) string {
 // the requested port, what it does to clients, and the actions. Credential links
 // stay behind an explicit key so a screenshot or a scrollback never leaks them.
 func menuPublicPortPreviewPage(cfg config, oldPort, newPort, transport string, direct bool) menuPage {
+	return menuPublicPortPreviewPageWidth(cfg, oldPort, newPort, transport, direct, 80)
+}
+
+func menuPublicPortPreviewPageWidth(cfg config, oldPort, newPort, transport string, direct bool, columns int) menuPage {
 	noteKey := "menu.publicPort.note"
 	if direct {
 		noteKey = "menu.publicPort.note.direct"
 	}
+	clientKey, precheckKey, transactionKey, linksKey := "menu.publicPort.clientWarn", "menu.publicPort.precheck", "menu.publicPort.transactionNote", "menu.publicPort.linksHint"
+	breadcrumbKey := "menu.action.publicPort"
+	showLinksKey := "menu.publicPort.showLinks"
+	compact := columns > 0 && columns <= 60
+	if compact {
+		breadcrumbKey = "menu.port.breadcrumb"
+		clientKey = "menu.publicPort.compact.clientWarn"
+		if direct {
+			noteKey = "menu.publicPort.compact.direct"
+		} else {
+			noteKey = "menu.publicPort.compact.nginx"
+		}
+		precheckKey = "menu.publicPort.compact.precheck"
+		transactionKey = ""
+		linksKey = ""
+		showLinksKey = "menu.publicPort.compact.showLinks"
+	}
+	summary := []menuRow{
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.node"), stripTerminalControls(transport)), Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.current"), oldPort), Tone: menuToneMuted, Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.new"), newPort), Tone: menuToneAction, Card: true},
+		{Text: i18n.T(cfg.lang, clientKey), Tone: menuToneWarning, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, noteKey), Tone: menuToneMuted, Card: true, Wrap: true},
+		{Text: i18n.T(cfg.lang, precheckKey), Tone: menuToneMuted, Card: true, Wrap: true},
+	}
+	if transactionKey != "" {
+		summary = append(summary, menuRow{Text: i18n.T(cfg.lang, transactionKey), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if linksKey != "" {
+		summary = append(summary, menuRow{Text: i18n.T(cfg.lang, linksKey), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
 	return menuPage{
 		Title:          i18n.T(cfg.lang, "menu.category.1"),
-		Breadcrumb:     i18n.T(cfg.lang, "menu.action.publicPort"),
+		Breadcrumb:     i18n.T(cfg.lang, breadcrumbKey),
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-		Summary: []menuRow{
-			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.node"), stripTerminalControls(transport)), Card: true},
-			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.current"), oldPort), Tone: menuToneMuted, Card: true},
-			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.new"), newPort), Tone: menuToneAction, Card: true},
-			{Text: i18n.T(cfg.lang, "menu.publicPort.clientWarn"), Tone: menuToneWarning, Card: true, Wrap: true},
-			{Text: i18n.T(cfg.lang, noteKey), Tone: menuToneMuted, Card: true, Wrap: true},
-			{Text: i18n.T(cfg.lang, "menu.publicPort.precheck"), Tone: menuToneMuted, Card: true, Wrap: true},
-			{Text: i18n.T(cfg.lang, "menu.publicPort.transactionNote"), Tone: menuToneMuted, Card: true, Wrap: true},
-			{Text: i18n.T(cfg.lang, "menu.publicPort.linksHint"), Tone: menuToneMuted, Card: true, Wrap: true},
-		},
+		Summary:        summary,
 		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
-			{Text: "S  " + i18n.T(cfg.lang, "menu.publicPort.showLinks"), Tone: menuToneAction},
+			{Text: "S  " + i18n.T(cfg.lang, showLinksKey), Tone: menuToneAction},
 			{Text: "1  " + i18n.T(cfg.lang, "menu.publicPort.confirmAction"), Tone: menuToneAction},
 			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel.default"), Tone: menuToneShortcut},
 		}}},

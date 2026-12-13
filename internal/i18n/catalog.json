@@ -2690,6 +2690,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "8d5ba26bb01de1c996b8033166aba152e357e9e2d40642cea7d188e662c062c8"
     },
+    "menu.publicPort.compact.nginx": {
+      "source": "Updates the public Nginx entry; the backend stays unchanged.",
+      "context": "Go menu 40-column public-port preview: Nginx topology impact",
+      "translations": {
+        "zh": "更新 Nginx 对外入口，后端保持不变。",
+        "en": "Updates the public Nginx entry; the backend stays unchanged.",
+        "fr": "Met à jour l’entrée Nginx publique ; backend inchangé.",
+        "fa": "ورودی عمومی Nginx به‌روز می‌شود؛ بک‌اند بدون تغییر است.",
+        "ru": "Обновляет публичный вход Nginx; бэкенд не меняется.",
+        "ko": "공개 Nginx 진입점을 업데이트하고 백엔드는 유지합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "64eda494f3ee38e68609298b384efa1d12c87159b2b94301ba270fc708430fb4"
+    },
     "menu.publicPort.note.direct": {
       "source": "This moves the direct Xray listener; there is no separate Nginx front.",
       "context": "Go CLI menu: menu.publicPort.note.direct",
@@ -2703,6 +2717,20 @@
       },
       "reviewStatus": "owner-accepted",
       "sourceHash": "baeeb3618dd6cbc43667bd55a0e2bdf3ffc9b04e790cbe9b543dc8d08cd8a049"
+    },
+    "menu.publicPort.compact.direct": {
+      "source": "Moves the direct Xray port; no separate Nginx front.",
+      "context": "Go menu 40-column public-port preview: direct topology impact",
+      "translations": {
+        "zh": "移动直连 Xray 端口；无独立 Nginx 前置。",
+        "en": "Moves the direct Xray port; no separate Nginx front.",
+        "fr": "Déplace le port Xray direct ; pas de façade Nginx.",
+        "fa": "درگاه مستقیم Xray جابه‌جا می‌شود؛ Nginx جداگانه‌ای نیست.",
+        "ru": "Перемещает прямой порт Xray; отдельного Nginx нет.",
+        "ko": "직접 Xray 포트를 이동하며 별도 Nginx 프런트가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b33262acc110e7792f6d0860299c75db24102e144525742830157602d330455"
     },
     "menu.publicPort.preview": {
       "source": "Current public port: %s\nNew public port: %s\nTransport: %s",
@@ -8528,6 +8556,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "87518c323929bdb866d7533eb80e2ac3195718dd08843319ffd52f82c71e03d1"
     },
+    "menu.publicPort.compact.clientWarn": {
+      "source": "Update the client connection port.",
+      "context": "Go menu 40-column public-port preview: client impact",
+      "translations": {
+        "zh": "客户端需更新连接端口。",
+        "en": "Update the client connection port.",
+        "fr": "Mettez à jour le port de connexion client.",
+        "fa": "درگاه اتصال کلاینت را به‌روزرسانی کنید.",
+        "ru": "Обновите порт подключения клиента.",
+        "ko": "클라이언트 연결 포트를 업데이트하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8d2e917653a069ec60e9e7a200f6c205c01032dcfbc6125c8c39b1cf25576aaf"
+    },
     "menu.publicPort.precheck": {
       "source": "Checks for port conflicts and applicable config before the change.",
       "context": "Go CLI menu: public port preview pre-check note",
@@ -8541,6 +8583,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "fdb5788c833daed3b8906a80f2b41d076a87fb7088196678baba5e422a9f8ab4"
+    },
+    "menu.publicPort.compact.precheck": {
+      "source": "Checks port and config before apply; failures use transaction recovery.",
+      "context": "Go menu 40-column public-port preview: preflight and rollback assurance",
+      "translations": {
+        "zh": "应用前检查端口与配置；失败按现有事务恢复。",
+        "en": "Checks port and config before apply; failures use transaction recovery.",
+        "fr": "Contrôles port/config avant application ; reprise transactionnelle en cas d’échec.",
+        "fa": "بررسی درگاه و پیکربندی پیش از اعمال؛ بازیابی تراکنشی هنگام خطا.",
+        "ru": "Проверка порта и конфигурации; при сбое — восстановление транзакцией.",
+        "ko": "적용 전 포트와 구성을 검사하고 실패 시 트랜잭션으로 복구합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9d83e180eda168898ec51a5c27e79377ed927a6066f93bea8168bddd4b0d98e1"
     },
     "menu.publicPort.transactionNote": {
       "source": "Validation and failure recovery run through the existing transaction.",
@@ -8583,6 +8639,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "36c55ebc1f47b75ddd498d0e6bee9530126b3f266f7444dd3a607d6e381b22b7"
+    },
+    "menu.publicPort.compact.showLinks": {
+      "source": "Links",
+      "context": "Go menu 40-column public-port preview: show old/new connection links",
+      "translations": {
+        "zh": "查看链接",
+        "en": "Links",
+        "fr": "Liens",
+        "fa": "پیوندها",
+        "ru": "Ссылки",
+        "ko": "링크"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c1fc85160ef0cebc0861e37d40876925043d5a2d5af368e02e636c809e16637"
     },
     "menu.publicPort.linksHeading": {
       "source": "Connection links (sensitive)",

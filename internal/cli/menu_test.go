@@ -1352,6 +1352,27 @@ func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
 	}
 }
 
+func TestPublicPortPreviewCompactSixLanguageFits24Rows(t *testing.T) {
+	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuPublicPortPreviewPageWidth(config{lang: language}, "8443", "18445", "raw", true, 40)
+		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		if info.NeedsScroll {
+			t.Errorf("%s compact port preview still needs scroll: %+v", language, info)
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, page)
+		got := menuComparableText(out.String())
+		for _, key := range []string{"menu.publicPort.compact.clientWarn", "menu.publicPort.compact.direct", "menu.publicPort.compact.precheck", "menu.publicPort.compact.showLinks", "menu.publicPort.confirmAction", "menu.cancel.default"} {
+			if !strings.Contains(got, menuComparableText(i18n.T(language, key))) {
+				t.Errorf("%s compact preview omitted %s: %q", language, key, out.String())
+			}
+		}
+		if !strings.Contains(got, "8443") || !strings.Contains(got, "18445") {
+			t.Errorf("%s compact preview lost old/new ports", language)
+		}
+	}
+}
+
 func TestPublicPortPreviewCancelDoesNotConfirm(t *testing.T) {
 	page := menuPublicPortPreviewPage(config{lang: "en"}, "8443", "9443", "xhttp", false)
 	var out, errOut bytes.Buffer
