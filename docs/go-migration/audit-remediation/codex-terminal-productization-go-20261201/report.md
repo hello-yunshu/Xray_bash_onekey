@@ -1,4 +1,17 @@
-# 最新状态指针（2026-12-13，Round85）
+# 最新状态指针（2026-12-13，Round88）
+
+Round85–88 连续把四类原始报告改为结构化只读页：迁移审计、防火墙、TCP、Rill。它们复用现有 Go typed core，不显示状态文件路径、SHA、证书域名或原始警告；提供摘要、适用边界、详情/重查/诊断和返回。每轮均通过全仓 Go test/vet、CLI race、catalog 与真实 PTY。当前 catalog **1,245**，消息扫描 **137** 源；Round87 产品 `d7d1b729d` 7/7 PR CI 成功，Round88 `6629c8a67` 以自身 CI 快照为准。
+
+这些不是全菜单完成：真实 iptables 托管规则、TCP 应用/回滚与 BBR、真实 active/stale Rill 尚未验证；block/guard/fail2ban 等只读结果版式仍需统一，完整六语宽高矩阵、18 屏 owner、secondary、全拓扑、旧会话、原生终端、在线翻译、OPS 等继续 OPEN。整体 **NO_GO / OPEN**。
+
+- [Round88 Rill](report-round88-20261213.md)
+- [Round87 TCP](report-round87-20261213.md)
+- [Round86 防火墙](report-round86-20261213.md)
+- [Round85 迁移审计](report-round85-20261213.md)
+
+---
+
+# 历史状态指针（2026-12-13，Round85）
 
 [Round85 报告](report-round85-20261213.md)已将 `6 → 4 → 3` 和未安装首页 `M` 的旧版迁移审计从原始 `verdict:`/`finding[...]` 输出改为结构化、六语、脱敏页面。结论、拓扑、阻断/修复/警告、自定义项、续期清单和权限修复数分层展示；详情只显示白名单稳定代码，`M` 仍进入受门禁的迁移阶梯。最终 `r85d` 通过全仓 test/vet、CLI race、**1,209** catalog、135 源消息扫描及六种语言七组真实 PTY；独立审查发现的未知状态、权限 code 与 topology 回显已修复并静态复核 CLOSED。`0cb1b3092` 的 7/7 PR CI 成功；最终 `63a03ab5a` 以其自身 CI 快照为准。
 

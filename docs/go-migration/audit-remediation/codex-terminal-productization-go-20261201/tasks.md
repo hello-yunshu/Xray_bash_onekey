@@ -1,8 +1,8 @@
-# 当前状态（2026-12-13，Round85）
+# 当前状态（2026-12-13，Round88）
 
-`6 → 4 → 3` 与未安装首页 `M` 的旧版迁移审计已改为结构化、六语、脱敏页面；复用 `legacybridge.AuditMigration`，保留迁移阶梯和全部写入阻断。未知 verdict 使用警示色，role/TLS/transport 使用封闭枚举，finding 只显示白名单稳定代码；详情在 40 列首屏即可到达。最终 `r85d` 通过全仓 Go test/vet、CLI race、1,209 catalog、135 源消息扫描及 zh/en/fr/fa/ru/ko 七组真实 PTY（40/80 列，均干净退出）。独立审查指出的未知状态、权限 code、topology 原文回显已修复并静态复核 CLOSED；`0cb1b3092` 的 7/7 PR CI 与 push Privacy Guard 成功。最终产品 SHA `63a03ab5a` 的 CI 以证据快照为准，不能提前宣称全绿。
+Round85–88 已结构化迁移审计、防火墙、TCP 与 Rill 状态页；复用 legacybridge/netcfg/tcpcfg/Rill 现有核心，保留写操作的独立确认、事务和回滚。最终 Rill `r88a` 通过全量 Go test/vet、CLI race、1,245 catalog、137 源消息扫描及 zh/en 三组真实 PTY；独立静态审查 NONE。真实 Rill 仅验证 absent，active/stale 未实测。
 
-本轮只关闭 bridge audit 这一具体报告/导航缺口及共享结果键大小写问题。其他原始报告、完整六语宽高矩阵、18 屏 owner 签收、真实旧版迁移执行、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round85 报告](report-round85-20261213.md)。
+其他只读报告与结果页仍需逐路由统一，完整六语/宽高矩阵、18 屏 owner、真实 iptables/TCP 写入与数据面、secondary、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 继续 OPEN。整体 **NO_GO / OPEN**。详见 [Round88 报告](report-round88-20261213.md)。
 
 ---
 

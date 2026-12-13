@@ -1,0 +1,28 @@
+{
+  "round": 88,
+  "date": "2026-12-13",
+  "baseProductCommit": "d7d1b729dcf6037f463a6776f07b0d1feb2117fd",
+  "finalProductCommit": "6629c8a671314b4e8427756aefe6a5050a9d04f7",
+  "candidate": "idleleo-r88a",
+  "candidateSha256": "267d0c530baa6be3dfbe4a08fbbe10c415894bc4152045f2dd1cba90183e71a6",
+  "catalogMessages": 1245,
+  "scope": {
+    "route": "5 -> D -> 4 (Run and diagnostics -> Diagnostics -> View Rill status)",
+    "before": "Generic output printed installed/status/enabled/mode/observationAge plus binary/config/observation paths, config/observation hashes and raw warning=... .",
+    "after": "Directly reuses legacybridge.RillStatus. Shows absent/unobserved/active/stale/unknown state, enablement or N/A, observation age when available, warning availability and read-only integration note. R rechecks, D opens doctor, 0 returns. Paths, hashes, mode and raw warning text are not rendered.",
+    "unchanged": "Rill core, observation files and CLI/JSON output unchanged; no start/stop/reconfigure action exists in this page."
+  },
+  "verification": {
+    "goGates": "r88a: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1245 messages passed.",
+    "userMessages": "Fresh clean detached worktree at 6629c8a67: 137 product Go sources passed.",
+    "realPTY": [
+      "Reality zh 80x24 absent status/recheck/clean exit",
+      "TLS+WS+Nginx zh 40x24 same flow/clean exit",
+      "Reality en 80x24 same flow/clean exit"
+    ],
+    "unitCoverage": "Six-language absent/unobserved/active/stale/unknown states, path/SHA/raw-warning suppression, active/unknown tone, N/A enablement and r/0 navigation.",
+    "independentReview": "General-purpose read-only static review reported NONE for BLOCKER/MAJOR; it did not run tests. Real absent PTY was subsequently supplied by the main agent; active remains unobserved.",
+    "notProven": "No real Rill installation, active observation, stale agent, invalid config or data pipeline was tested. Those states are fixture-only. fr/fa/ru/ko live PTY and D navigation beyond this route remain open."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

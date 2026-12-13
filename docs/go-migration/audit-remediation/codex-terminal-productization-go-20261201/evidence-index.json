@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 85,
+  "currentRound": 88,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "PENDING_ROUND85_EVIDENCE_COMMIT",
-  "headNote": "Final product 63a03ab5a; its own CI is recorded in evidence/round85-20261213/ci-product-head.json. 0cb1b3092 had 7/7 PR checks plus push Privacy Guard. Update this note after the evidence commit and its own CI observation; do not claim unobserved evidence-head CI.",
-  "productCommit": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+  "productAndEvidenceHead": "PENDING_ROUND88_EVIDENCE_COMMIT",
+  "headNote": "Round88 product 6629c8a67 CI is recorded in its own evidence snapshot. Round87 d7d1b729d and Round86 evidence d2e9c7703 each have 7/7 PR plus push Privacy Guard success. Update after the final evidence commit and observe its own CI.",
+  "productCommit": "6629c8a671314b4e8427756aefe6a5050a9d04f7",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -22,12 +22,12 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1209,
-  "currentEvidence": "evidence/round85-20261213/",
-  "currentChecksums": "evidence/round85-20261213/SHA256SUMS",
-  "currentReport": "report-round85-20261213.md",
+  "catalogMessages": 1245,
+  "currentEvidence": "evidence/round88-20261213/",
+  "currentChecksums": "evidence/round88-20261213/SHA256SUMS",
+  "currentReport": "report-round88-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round85.json",
+  "currentCoverage": "menu-coverage-round88.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
   "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
   "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
@@ -96,6 +96,30 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 86,
+      "evidence": "evidence/round86-20261213/",
+      "report": "report-round86-20261213.md",
+      "coverage": "menu-coverage-round86.json",
+      "productCommit": "b4a8b6377",
+      "note": "Structured firewall status; real unconfigured PTY; real iptables managed rules open."
+    },
+    {
+      "round": 87,
+      "evidence": "evidence/round87-20261213/",
+      "report": "report-round87-20261213.md",
+      "coverage": "menu-coverage-round87.json",
+      "productCommit": "d7d1b729d",
+      "note": "Structured TCP status; real cubic/unknown-qdisc PTY; apply/rollback open."
+    },
+    {
+      "round": 88,
+      "evidence": "evidence/round88-20261213/",
+      "report": "report-round88-20261213.md",
+      "coverage": "menu-coverage-round88.json",
+      "productCommit": "6629c8a67",
+      "note": "Structured Rill status; real absent PTY; active/stale open."
+    },
     {
       "round": 85,
       "evidence": "evidence/round85-20261213/",
@@ -334,7 +358,7 @@
   "round63Ci": "evidence/round63-20261212/ci-runs-b15852c27.json: eight visible workflow runs all success for b15852c27",
   "round66Evidence": "evidence/round66-20261212/evidence-index.json",
   "round66Report": "report-round66-20261212.md",
-  "currentMenuCoverage": "menu-coverage-round85.json",
+  "currentMenuCoverage": "menu-coverage-round88.json",
   "round79Report": "report-round79-20261213.md",
   "round78Report": "report-round78-20261213.md",
   "round77Report": "report-round77-20261213.md",
@@ -368,5 +392,7 @@
     "ownerAcceptance": "NOT_GRANTED"
   },
   "productCommitRound85": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
-  "candidateSha256Round85": "8dcf778279836b26816a127cc4a69170968847b32947475f3b0dada0fe407308"
+  "candidateSha256Round85": "8dcf778279836b26816a127cc4a69170968847b32947475f3b0dada0fe407308",
+  "productCommitRound88": "6629c8a671314b4e8427756aefe6a5050a9d04f7",
+  "candidateSha256Round88": "267d0c530baa6be3dfbe4a08fbbe10c415894bc4152045f2dd1cba90183e71a6"
 }
