@@ -53,7 +53,7 @@
     "publicRedactedImages": "zbar rc=4, zero decoded bytes",
     "phoneCamera": "NOT_PERFORMED",
     "finalScopedIndependentReview": "PASS; five requested fixes CLOSED; not overall Goal approval",
-    "newHeadCI": "PENDING_AFTER_COMMIT_AND_PUSH"
+    "newHeadCI": "c1e707c29 evidence HEAD 8/8 success; product 5d16a8d4c 4 success/4 cancelled by later evidence push"
   },
   "overallGoal": "GOAL_NO_GO_OPEN"
 }

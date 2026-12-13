@@ -69,7 +69,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round99 independent review found test assembly/height MINOR; fixed with real menuHomeInstalledPage. No overall Goal/visual approval.",
-  "ciForCurrentHead": "PENDING_AFTER_QR_PRODUCT_COMMIT. Evidence commit f985e4b3a: 8/8 runs and 7/7 workflows success in evidence/round103-20261214/ci-product-head.json; it does not cover QR changes.",
+  "ciForCurrentHead": "c1e707c29 evidence HEAD: 8/8 runs and 7/7 workflows success. Product 5d16a8d4c: 4 success, 4 cancelled by later evidence push; cancellation history retained. See evidence/round103-20261214/ci-product-head.json.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
