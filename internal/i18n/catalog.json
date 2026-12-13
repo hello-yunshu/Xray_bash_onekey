@@ -5308,6 +5308,48 @@
       "sourceHash": "7be5788dbb8865b76848c0072c83bed1874a1f8ac0394753ec776e27d7e5784e",
       "reviewStatus": "unreviewed"
     },
+    "menu.traffic.sampleHint": {
+      "source": "Latest sample. Totals are cumulative since Xray started; rates cover the final interval. Queries do not reset counters.",
+      "context": "Go diagnostics traffic sampling: latest bounded sample, cumulative totals and interval rates; machine names and units are data.",
+      "translations": {
+        "en": "Latest sample. Totals are cumulative since Xray started; rates cover the final interval. Queries do not reset counters.",
+        "zh": "显示最后一次采样。总量为 Xray 启动以来的累计值，速率为最后一个采样区间；查询不会重置计数器。",
+        "fr": "Dernier relevé. Les totaux sont cumulés depuis le démarrage de Xray ; les débits couvrent le dernier intervalle. Les requêtes ne remettent pas les compteurs à zéro.",
+        "fa": "آخرین خوانش. مجموع‌ها از آغاز Xray تجمعی‌اند و نرخ‌ها مربوط به فاصله پایانی‌اند؛ پرس‌وجوها شمارنده‌ها را بازنشانی نمی‌کنند.",
+        "ru": "Последний замер. Итоги накоплены с запуска Xray, скорость указана за последний интервал. Запросы не сбрасывают счётчики.",
+        "ko": "마지막 샘플입니다. 합계는 Xray 시작 이후 누적값이며 속도는 마지막 구간의 값입니다. 조회해도 카운터가 초기화되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "837d8445ae87aa291a32d0e4509b872d95d66290fe426cbf1e078c8356706c79"
+    },
+    "menu.traffic.rateLine": {
+      "source": "Uplink rate: %s · Downlink rate: %s",
+      "context": "Go diagnostics traffic sampling: latest bounded sample, cumulative totals and interval rates; machine names and units are data.",
+      "translations": {
+        "en": "Uplink rate: %s · Downlink rate: %s",
+        "zh": "上行速率：%s · 下行速率：%s",
+        "fr": "Débit montant : %s · Débit descendant : %s",
+        "fa": "نرخ بالارونده: %s · نرخ پایین‌رونده: %s",
+        "ru": "Исходящая скорость: %s · Входящая скорость: %s",
+        "ko": "업링크 속도: %s · 다운링크 속도: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "68551290f9d4ca663acb82aa05a3b3a85da6b3544a993dd58060bdcc45f7eb85"
+    },
+    "menu.traffic.counterReset": {
+      "source": "counter reset",
+      "context": "Go diagnostics traffic sampling: latest bounded sample, cumulative totals and interval rates; machine names and units are data.",
+      "translations": {
+        "en": "counter reset",
+        "zh": "计数器已重置",
+        "fr": "compteur remis à zéro",
+        "fa": "بازنشانی شمارنده",
+        "ru": "счётчик сброшен",
+        "ko": "카운터 초기화됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f5449c561f2628e88b254eea2f2e6a8e67d13fae1d75e78adce582a5e273ed37"
+    },
     "menu.traffic.unavailable": {
       "source": "Traffic readings are unavailable. Check the Xray service and its statistics settings.",
       "context": "Traffic sample result or progress in the Go diagnostic menu",
@@ -18789,6 +18831,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "0b2c55a53b4bedc59f0b38bf95c726de309d4244ca18c3e4019890078ad93d60"
+    },
+    "menu.speedtest.running": {
+      "source": "Running one bounded host download sample; this usually finishes within 15 seconds.",
+      "context": "Go diagnostics speedtest: confirmed bounded host download in progress",
+      "translations": {
+        "en": "Running one bounded host download sample; this usually finishes within 15 seconds.",
+        "zh": "正在执行一次有上限的本机下载采样，通常会在 15 秒内完成。",
+        "fr": "Exécution d’un échantillon de téléchargement hôte limité ; fin généralement sous 15 secondes.",
+        "fa": "در حال اجرای یک نمونه دانلود محدود از میزبان؛ معمولاً تا ۱۵ ثانیه تمام می‌شود.",
+        "ru": "Выполняется один ограниченный замер загрузки хоста; обычно не дольше 15 секунд.",
+        "ko": "제한된 호스트 다운로드 샘플 1회를 실행 중이며 보통 15초 이내에 완료됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "29b744e8aa47f88e0d0b35909501680721f664cd5b84b1f2c6a02562425d7af0"
+    },
+    "menu.speedtest.hostOnly": {
+      "source": "This measures host download connectivity to the selected test endpoint, not Xray client throughput or latency.",
+      "context": "Go diagnostics speedtest: host-only scope, not Xray client data plane",
+      "translations": {
+        "en": "This measures host download connectivity to the selected test endpoint, not Xray client throughput or latency.",
+        "zh": "这测量的是本机到测试端点的下载连通性，不代表 Xray 客户端吞吐或延迟。",
+        "fr": "Ce test mesure le débit descendant de l’hôte vers le point de test, pas le débit ou la latence du client Xray.",
+        "fa": "این آزمون دانلود میزبان تا نقطه آزمون را می‌سنجد، نه توان یا تأخیر کلاینت Xray را.",
+        "ru": "Измеряется скорость загрузки хоста до выбранной точки, а не пропускная способность или задержка клиента Xray.",
+        "ko": "이는 선택한 테스트 엔드포인트에 대한 호스트 다운로드 연결을 측정하며 Xray 클라이언트 처리량이나 지연이 아닙니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9ed8953ff442e67c21095ccbc06f20faf3dad16f8f5081b78ba099a746739712"
     }
   },
   "translationAcceptance": {

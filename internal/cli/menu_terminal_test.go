@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
@@ -333,6 +334,24 @@ func stripTestANSI(value string) string {
 		b.WriteByte(value[i])
 	}
 	return b.String()
+}
+
+func TestMenuWrapKeepsClosingPunctuationWithPreviousWord(t *testing.T) {
+	lines := wrapMenuDescription("compteurs depuis le démarrage de Xray ; les débits", 36)
+	if len(lines) < 2 {
+		t.Fatalf("expected a narrow wrap: %#v", lines)
+	}
+	for _, line := range lines[1:] {
+		trimmed := strings.TrimSpace(line)
+		first, _ := utf8.DecodeRuneInString(trimmed)
+		if trimmed == "" || strings.ContainsRune(";,.:!?)]}", first) {
+			t.Fatalf("closing punctuation began a continuation line: %#v", lines)
+		}
+	}
+	joined := strings.Join(lines, " ")
+	if !strings.Contains(joined, "Xray ;") {
+		t.Fatalf("punctuation attachment changed source wording: %#v", lines)
+	}
 }
 
 func TestWrappedASCIICardKeepsTerminalOnlyGlyph(t *testing.T) {

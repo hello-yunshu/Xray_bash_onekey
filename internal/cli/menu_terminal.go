@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"golang.org/x/sys/unix"
 )
@@ -416,6 +417,19 @@ func wrapMenuDescription(text string, width int) []string {
 			available = 1
 		}
 		words := strings.Fields(body)
+		// French and several RTL locales put a space before closing punctuation.
+		// Keep such tokens with the preceding word so a narrow terminal cannot
+		// start a line with a lone semicolon, comma, colon or bracket.
+		joined := make([]string, 0, len(words))
+		for _, word := range words {
+			r, _ := utf8.DecodeRuneInString(word)
+			if len(joined) > 0 && strings.ContainsRune(";,.:!?)]}،؛،。、，；：！？）〕」』】", r) {
+				joined[len(joined)-1] += " " + word
+				continue
+			}
+			joined = append(joined, word)
+		}
+		words = joined
 		line := indent
 		used := 0
 		for _, word := range words {
