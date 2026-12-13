@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 82,
+  "currentRound": 83,
   "date": "2026-12-13",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "2aa7c5964",
-  "headNote": "Round81 final prompt fix/test head; evidence commit follows. d801c2e3c 8/8 CI preceded the cursor fix.",
-  "productCommit": "2b3c791eb24a4f7e6d74314bfecf0dbbd435568f",
+  "productAndEvidenceHead": "de8ba550b",
+  "headNote": "Round83 final product head de8ba550b has 7/7 successful PR checks. Evidence commit follows; do not infer evidence-head CI before it is observed.",
+  "productCommit": "de8ba550bf61632b197767841cb242e811a6f44f",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -22,12 +22,15 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1158,
-  "currentEvidence": "evidence/round82-20261213/",
-  "currentChecksums": "evidence/round82-20261213/SHA256SUMS",
-  "currentReport": "report-round82-20261213.md",
+  "catalogMessages": 1170,
+  "currentEvidence": "evidence/round83-20261213/",
+  "currentChecksums": "evidence/round83-20261213/SHA256SUMS",
+  "currentReport": "report-round83-20261213.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "design-screen-matrix-round81.json",
+  "currentCoverage": "menu-coverage-round83.json",
+  "designScreenCoverage": "design-screen-matrix-round81.json",
+  "productCommitRound83": "de8ba550bf61632b197767841cb242e811a6f44f",
+  "candidateSha256Round83": "d9792fcf3dfdabb1653ebc850038bd20e3a342b93ab475a6f6435437a9e573ed",
   "round59Evidence": "evidence/round59-20261212/evidence-index.json",
   "round59Report": "report-round59-20261212.md",
   "round60Evidence": "evidence/round60-20261212/evidence-index.json",
@@ -91,6 +94,11 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 83,
+      "evidence": "evidence/round83-20261213/",
+      "note": "Structured node overview and config-preservation details for 1->1/1->3; real before/after PTY on Reality and TLS+WS+Nginx, 40x24 and 80x24, six-language unit/layout tests and full Go gates. Overall NO_GO for other task pages, all-locale live PTY, owner visual acceptance, secondary/topology/native terminals/OPS."
+    },
     {
       "round": 82,
       "evidence": "evidence/round82-20261213/",

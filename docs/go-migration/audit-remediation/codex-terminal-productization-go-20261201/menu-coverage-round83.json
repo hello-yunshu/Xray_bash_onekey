@@ -1,0 +1,75 @@
+{
+  "round": 83,
+  "date": "2026-12-13",
+  "productCommit": "de8ba550bf61632b197767841cb242e811a6f44f",
+  "initialProductCommit": "6d32caf42049a14b612c349555101d79e84dd015",
+  "reviewFixCommit": "de8ba550bf61632b197767841cb242e811a6f44f",
+  "candidate": "idleleo-r83e",
+  "candidateSha256": "d9792fcf3dfdabb1653ebc850038bd20e3a342b93ab475a6f6435437a9e573ed",
+  "catalogMessages": 1170,
+  "updates": [
+    {
+      "area": "node overview",
+      "route": "1 -> 1 (Nodes and sharing -> View node details)",
+      "coreEntry": "existing status --json, config inspect --json and readMenuDailyData; no second business/status implementation",
+      "status": "STRUCTURED_NODE_OVERVIEW_REAL_PTY_PASS",
+      "proven": "Reality zh 80x24, TLS+WS+Nginx zh 40x24 and Reality en 80x24 opened the typed overview. Xray/Nginx/autostart, localized role, TLS/transport, metadata match, public port, real user count and inbound count displayed. 2 opened listener/preserved-section details; 0 returned to overview and then the group. No raw JSON, path, SHA, UUID or share URI displayed.",
+      "evidence": [
+        "evidence/round83-20261213/pty",
+        "evidence/round83-20261213/rendered",
+        "evidence/round83-20261213/gates/full-gates.log",
+        "internal/cli/menu_node_test.go"
+      ],
+      "notProven": "Only zh/en real PTY combinations; fr/fa/ru/ko are unit/layout-tested, not captured live. Multi-inbound pagination is fixture-tested. Does not close sharing, user mutations, every report page, owner acceptance or all topologies."
+    },
+    {
+      "area": "configuration inspection",
+      "route": "1 -> 3 (Inspect configuration summary), and 1 -> 1 -> 2",
+      "coreEntry": "existing config inspect --json / store.ConfigView",
+      "status": "STRUCTURED_CONFIG_DETAILS_REAL_PTY_PASS",
+      "proven": "Listener index, protocol, port, transport, security, listen address, tag, custom DNS/routing/outbounds presence and top-level section names displayed. Direct 1->3 and overview 2->0 navigation exercised. Long/multi-inbound content uses existing pagination.",
+      "evidence": [
+        "evidence/round83-20261213/pty/reality-en-80-direct-details.pty.log",
+        "evidence/round83-20261213/rendered/reality-zh-80-details.png",
+        "evidence/round83-20261213/rendered/tls-zh-40-details.png"
+      ],
+      "notProven": "Raw CLI config inspect output remains unchanged for scripts; this closure applies only to the interactive menu."
+    },
+    {
+      "area": "read-only drift boundary",
+      "route": "1 -> 1 and 1 -> 3 when runtime SHA differs from metadata",
+      "coreEntry": "existing menuActionState plus unchanged share/mutation gates",
+      "status": "UNIT_TESTED",
+      "proven": "Read-only inspection is allowed for an installed non-relay node during metadata drift and the overview states that mutation/sharing stay blocked. xray share remains unavailable in the same fixture. No write gate was removed.",
+      "evidence": [
+        "internal/cli/menu_node_test.go"
+      ],
+      "notProven": "No real-drift PTY mutation test was performed in this round."
+    },
+    {
+      "area": "independent review hardening",
+      "route": "1 -> 1 / 1 -> 3 with non-default runtimeConfigPath or unreadable config",
+      "coreEntry": "existing status.Config.Path and config inspect --path; no arbitrary host path accepted",
+      "status": "UNIT_AND_REAL_CLI_REGRESSION_PASS",
+      "proven": "A real CLI fixture with runtimeConfigPath=etc/idleleo/conf/xray/custom.json and a distinct inbound 9443 displays custom-file, not the default 8443 file. A failing dispatch containing a private host path is not rendered; the safe unavailable explanation and R/D actions remain.",
+      "evidence": [
+        "internal/cli/menu_node_test.go"
+      ],
+      "notProven": "The failure screen itself was fixture-tested, not captured from a real symlink/permission fault in the managed containers."
+    }
+  ],
+  "beforeAfter": {
+    "beforeBinary": "idleleo-r82a",
+    "beforeCommit": "2b3c791eb24a4f7e6d74314bfecf0dbbd435568f",
+    "evidence": "evidence/round83-20261213/before-rendered",
+    "observed": "The same 1->1 route printed authority and inbound[...] raw lines, followed only by the generic Back pause. After the change it presents a bounded node summary, public/user facts, explicit details action and structured preserved-section view."
+  },
+  "cliCompatibility": {
+    "showCommand": "unchanged",
+    "configInspectCommand": "unchanged",
+    "jsonSchema": "unchanged",
+    "exitCodes": "unchanged",
+    "note": "Only interactive menu dispatch and read-only action applicability changed. Invalid schema/report data or an unsafe runtime path shows an explicit unavailable state with R retry and D diagnostics; raw stderr is not rendered by the menu. config inspect reuses status.Config.Path after root-relative validation. The standalone CLI diagnostics remain unchanged."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

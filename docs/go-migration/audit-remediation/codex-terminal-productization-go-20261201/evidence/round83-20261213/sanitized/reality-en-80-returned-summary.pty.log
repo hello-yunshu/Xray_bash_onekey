@@ -1,0 +1,68 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Menu › Nodes and sharing[0m
+
+  [36m1[0m  View node details
+  [36m2[0m  Show connection and sharing details
+  [36m3[0m  Inspect configuration summary
+  [36m4[0m  Change public entry port
+  [36m5[0m  Edit transport and domain…
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Node overview / Nodes and sharing[0m
+
+[1m  Xray · role: Node · TLS: Reality · transport: raw[0m
+[0m  Xray: active · Nginx: Not applicable · autostart: enabled[0m
+[0m  Configuration matches managed metadata[0m
+[0m  Public entry port: 8443[0m
+[0m  Users: 1[0m
+[2m  Configured inbound objects: 1 · open details for listeners and preserved[0m
+[2m  sections[0m
+
+  [36m2[0m  Listeners and preserved configuration
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  Node overview / Listeners and preserved configuration[0m
+
+[1m  Inbound listeners[0m
+[0m  #0 · vless · port 8443 · raw / reality · listen 0.0.0.0[0m
+[2m  Tag: VLESS-Reality-in[0m
+[1m  Preserved custom sections[0m
+[0m  DNS: yes · routing: yes · outbounds: yes[0m
+[2m  Top-level sections: dns, inbounds, log, outbounds, routing[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m
+0
+[2J[H[1;36m  Node overview / Nodes and sharing[0m
+
+[1m  Xray · role: Node · TLS: Reality · transport: raw[0m
+[0m  Xray: active · Nginx: Not applicable · autostart: enabled[0m
+[0m  Configuration matches managed metadata[0m
+[0m  Public entry port: 8443[0m
+[0m  Users: 1[0m
+[2m  Configured inbound objects: 1 · open details for listeners and preserved[0m
+[2m  sections[0m
+
+  [36m2[0m  Listeners and preserved configuration
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m

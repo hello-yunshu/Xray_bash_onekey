@@ -1,8 +1,14 @@
-# 最新状态指针（2026-12-13，Round82）
+# 最新状态指针（2026-12-13，Round83）
+
+[Round83 报告](report-round83-20261213.md)已将 `1 → 1` 从 `authority`、`inbound[...]` 原始行改为结构化节点概览，并把 `1 → 3`／概览 `2` 接入监听对象与配置保留详情。摘要包含服务、配置一致性、对外端口、真实用户数和入站数量；详情区分内部监听与对外入口，Nginx 按 ownership 显示不适用或真实状态。Reality 中文/英文 80×24、TLS+WS+Nginx 中文 40×24、直接配置详情真实 PTY 通过；全仓 test/vet、CLI race、**1,170** catalog 和 133 源消息扫描通过；最终产品 SHA `de8ba550b` 的 7 个 PR 检查全部成功。
+
+本轮只关闭“节点查看/配置检查原始输出”这一具体缺口。fr/fa/ru/ko 本轮仅有单元与分页测试，`rill` 和其他维护/高级报告、六语真实 PTY 全矩阵、18 屏 owner 接受、secondary 安全加入、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 仍 OPEN。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（2026-12-13，Round82）
 
 [Round82 报告](report-round82-20261213.md)已将 `5 → D → 1` 的运行状态改为复用 `status --json` 的结构化页面：角色、服务、配置一致性、drift/警告/告警计数、完整详情、R 重新检查和诊断入口。Reality 中文/英文 80×24 与 TLS+Nginx 中文 40×24 真实 PTY 通过；全仓 test/vet、CLI race、**1,158** catalog 和 132 源消息扫描通过。
-
-本轮只关闭“运行状态原始输出”这一具体缺口。`rill` 和其他维护/高级报告、六语真实 PTY 全矩阵、18 屏 owner 接受、secondary 安全加入、全拓扑、旧会话、原生 RTL/Windows/手机、在线翻译、D2-07/D2-13 与 OPS 仍 OPEN。整体 **NO_GO / OPEN**。
 
 ---
 
