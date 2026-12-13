@@ -138,6 +138,9 @@ func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, 
 				p.Footer = menuResultPagerFooter(cfg.lang, "menu.result.return", index, count, caps)
 			}
 			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
+			if count > 1 {
+				p.OverflowNotice = ""
+			}
 			return p
 		}
 		pages := menuPaginateResultRows(base.Summary, caps, build)
@@ -392,7 +395,11 @@ func menuShowPaginatedResult(ctx context.Context, scanner *bufio.Scanner, opts O
 			// their height by retaining them on every page.
 			p.Footer = menuResultPagerFooter(cfg.lang, backKey, index, count, caps)
 			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
-			p.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
+			if count > 1 {
+				p.OverflowNotice = ""
+			} else if p.OverflowNotice == "" {
+				p.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
+			}
 			return p
 		}
 		pages := menuPaginateResultRowsWithOptions(base.Summary, caps, build, repeatHeadline)

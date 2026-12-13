@@ -225,14 +225,19 @@ func menuInstallResultPage(lang, titleKey string, rows []menuRow, page, pageCoun
 		footer = append(footer, menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction})
 		footer = append(footer, menuRow{Text: "P  " + i18n.T(lang, "menu.result.previousPage"), Tone: menuToneAction})
 	}
-	return menuPage{
-		Title:          i18n.T(lang, titleKey),
-		Breadcrumb:     i18n.T(lang, "menu.install.result.breadcrumb"),
-		Summary:        rows,
-		Footer:         footer,
-		Prompt:         i18n.T(lang, "menu.prompt"),
-		OverflowNotice: i18n.T(lang, "menu.overflow"),
+	resultPage := menuPage{
+		Title:      i18n.T(lang, titleKey),
+		Breadcrumb: i18n.T(lang, "menu.install.result.breadcrumb"),
+		Summary:    rows,
+		Footer:     footer,
+		Prompt:     i18n.T(lang, "menu.prompt"),
 	}
+	if pageCount <= 1 {
+		// Keep the truthful warning for an exceptional single row that is
+		// taller than the viewport; normal multi-page frames use N/P instead.
+		resultPage.OverflowNotice = i18n.T(lang, "menu.overflow")
+	}
+	return resultPage
 }
 
 func menuInstallShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, exitCode int, rows []menuRow) {
