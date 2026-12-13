@@ -30,7 +30,7 @@
   },
   "verification": {
     "goGates": "Final r85d: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1209 messages all passed.",
-    "userMessages": "Fresh detached worktree at 63a03ab5a: 135 product Go sources passed.",
+    "userMessages": "Fresh clean detached worktree at 63a03ab5a, verified before scanning: 135 product Go sources passed.",
     "realPTY": [
       "Reality container zh 80x24: summary/details/back/lowercase-r recheck/clean exit",
       "TLS+WS+Nginx container zh 40x24: same flow/clean exit",
