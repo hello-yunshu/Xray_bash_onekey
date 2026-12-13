@@ -1,0 +1,23 @@
+{
+  "round": 103,
+  "date": "2026-12-14",
+  "productCommits": ["94b2098d2", "9a6816887"],
+  "finalProductCommit": "9a6816887",
+  "candidate": "r103c",
+  "candidateSha256": "dab984ba4b026a1420077621d03e23520f106806b21e68872bebf58e170b8899",
+  "catalogMessages": 1350,
+  "routes": [
+    {"id": "users-share", "navigation": "2 -> select user -> S", "state": "PRODUCTIZED_REAL_PTY", "notProven": "six-language PTY, multi-user/inbound matrix, real client import"},
+    {"id": "node-share", "navigation": "1 -> 2", "state": "PRODUCTIZED_REAL_PTY_AFTER_REVIEW_FIX", "notProven": "other node topologies and public host inference"},
+    {"id": "users-qr", "navigation": "2 -> select user -> C", "state": "LEGACY_TEXT_PATH_UNCHANGED", "notProven": "qrencode presence/missing failure, scanability, structured result page"}
+  ],
+  "security": [
+    "Uses existing xray share JSON generation; no second share/configuration business logic.",
+    "Requires mode/transport/host/valid port/URI and matching selected email.",
+    "Standalone uuid= and ClashYAML are not rendered in menu result.",
+    "URI control/bidi characters removed; errors/warnings sanitized to first line.",
+    "Evidence URIs and test UUIDs are redacted."
+  ],
+  "verification": {"fullGoTestVetCLIRaceCatalogBuild": "PASS r103c", "r34Cancel": "PASS config unchanged", "mainAndUserShareSuccess": "PASS disposable test-user PTY"},
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

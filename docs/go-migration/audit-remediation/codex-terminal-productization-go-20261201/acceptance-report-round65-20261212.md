@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round100）
+# 终端产品化阶段中文验收报告（截至 Round103）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round100（产品基线 `342cb7767`，门禁候选 `r99b`，1,347 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–100 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round103（最终产品提交 `9a6816887`，门禁候选 `r99b`，1,347 catalog；CI 以本轮最终快照为准），下方 Round80 及更早内容作为历史验收记录保留。Round81–103 的逐轮证据见对应 `report-roundNN` 与 `menu-coverage-roundNN`；本文件不是统一最终签收。
+
+**Round103 增量**：用户 S 与主菜单 `1 → 2` 分享统一为结构化结果页，复用既有 JSON core、校验所选用户，隐藏独立 UUID/ClashYAML；真实取消与成功 PTY 已取证。二维码、六语真实分享、多对象和客户端导入仍未关闭，整体 **NO_GO / OPEN**。详见 [Round103 报告](report-round103-20261214.md)。
 
 **Round100 增量**：六语 × 40/80/120 首页真实 PTY 18/18 干净退出，通过行宽、24 行高度、提示符和裸词条检查，r34 配置未变。仅覆盖首页健康/N/A 状态；其余设计屏最新 SHA 重拍、异常状态、40 行、NO_COLOR/ASCII、原生终端和 owner 验收仍未关闭，整体 **NO_GO / OPEN**。详见 [Round100 报告](report-round100-20261214.md)。
 

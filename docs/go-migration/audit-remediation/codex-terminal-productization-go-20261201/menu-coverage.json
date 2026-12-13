@@ -1,17 +1,21 @@
 {
   "schemaVersion": 2,
-  "currentRound": 100,
+  "currentRound": 103,
   "date": "2026-12-14",
-  "productHead": "342cb7767",
-  "candidateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
-  "catalogMessages": 1347,
-  "currentCoverage": "menu-coverage-round100.json",
+  "productHead": "9a6816887",
+  "candidateSha256": "dab984ba4b026a1420077621d03e23520f106806b21e68872bebf58e170b8899",
+  "catalogMessages": 1350,
+  "currentCoverage": "menu-coverage-round103.json",
   "currentScreenMatrix": "design-screen-matrix-round81.json",
-  "currentReport": "report-round100-20261214.md",
-  "currentEvidenceIndex": "evidence/round100-20261214/",
+  "currentReport": "report-round103-20261214.md",
+  "currentEvidenceIndex": "evidence/round103-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
   "note": "18/18 real home PTY across six languages and 40/80/120. No other-screen or owner approval claimed.",
   "history": [
+    {
+      "round": 103,
+      "coverage": "menu-coverage-round103.json"
+    },
     {
       "round": 102,
       "evidence": "evidence/round102-20261214/",

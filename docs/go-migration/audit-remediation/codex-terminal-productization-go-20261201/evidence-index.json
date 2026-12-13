@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "currentRound": 100,
+  "currentRound": 103,
   "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "ec9aa731f",
+  "productAndEvidenceHead": "9a6816887",
   "headNote": "Round100 home PTY matrix evidence commit ec9aa731f; product remains 342cb7767.",
-  "productCommit": "342cb7767",
+  "productCommit": "9a6816887",
   "round77FinalProductCommit": "3857edf02",
   "round77InitialResultIteration": "15f9149e2",
   "round76FinalProductCommit": "97fa1913f",
@@ -22,14 +22,14 @@
   "candidateBaseCommit": "7f7d39eef",
   "candidateSha256": "b997a8cec308246fa2ac4facdd7d903614fc6872e4e3a58d00f81c9303320426",
   "previousCandidateSha256": "c6880d2678bac5a487aeb06677aa7fa813b0ebb57472fa570efefe581d48d8d4",
-  "catalogMessages": 1347,
+  "catalogMessages": 1350,
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round100-20261214/",
-  "currentChecksums": "evidence/round100-20261214/SHA256SUMS",
-  "currentReport": "report-round100-20261214.md",
+  "currentEvidence": "evidence/round103-20261214/",
+  "currentChecksums": "evidence/round103-20261214/SHA256SUMS",
+  "currentReport": "report-round103-20261214.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round100.json",
+  "currentCoverage": "menu-coverage-round103.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
   "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
   "candidateSha256Round84": "b85ed387521514a43c97649d8081ac8003b2d16ecca32d2a37ec0258a99a5756",
@@ -69,7 +69,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round99 independent review found test assembly/height MINOR; fixed with real menuHomeInstalledPage. No overall Goal/visual approval.",
-  "ciForCurrentHead": "Product 342cb7767 8/8 success. Evidence-head CI to be observed after ec9aa731f.",
+  "ciForCurrentHead": "evidence/round103-20261214/ci-product-head.json: initial 4/8 success; final observation pending.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -101,6 +101,14 @@
     "Formal OPS 34-category reconciliation and any difference approval remain unchanged"
   ],
   "history": [
+    {
+      "round": 103,
+      "evidence": "evidence/round103-20261214/",
+      "report": "report-round103-20261214.md",
+      "coverage": "menu-coverage-round103.json",
+      "productCommit": "9a6816887",
+      "note": "Safe selected-user share result for S and main 1->2; QR unchanged; no Goal approval."
+    },
     {
       "round": 102,
       "evidence": "evidence/round102-20261214/",
