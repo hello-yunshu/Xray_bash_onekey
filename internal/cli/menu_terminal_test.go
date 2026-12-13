@@ -39,7 +39,7 @@ func TestRenderMenuPagePreservesStructureAndWrapsOnlyDescriptions(t *testing.T) 
 		"  1  Nodes and sharing\n",
 		"  This explanatory sentence",
 		"  /a/very/long/path/that/must/not/be/truncated/or/wrapped\n",
-		"Choose > \n",
+		"Choose >\n",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("rendered page omitted %q:\n%s", want, text)
@@ -91,7 +91,7 @@ func TestRenderMenuPageWidthsAndScrollNotice(t *testing.T) {
 		if !strings.Contains(text, "Content exceeds terminal height") {
 			t.Errorf("columns=%d omitted scroll affordance", columns)
 		}
-		if !strings.HasSuffix(text, page.Prompt+"\n") {
+		if !strings.HasSuffix(text, strings.TrimSpace(page.Prompt)+"\n") {
 			t.Errorf("columns=%d did not leave prompt as final output row: %q", columns, text)
 		}
 		rowsByWidth[columns] = info.RowsWritten
@@ -154,7 +154,7 @@ func TestRenderMenuPageUsesGutterWhitespaceAndSemanticForeground(t *testing.T) {
 	if strings.Contains(plain.String(), "\x1b[") || strings.ContainsAny(plain.String(), "─│") {
 		t.Fatalf("ASCII/plain layout emitted ANSI or Unicode rules: %q", plain.String())
 	}
-	for _, want := range []string{"  Home", "  Xray: running", "  1  Nodes", "  0  Exit", "  Choose > "} {
+	for _, want := range []string{"  Home", "  Xray: running", "  1  Nodes", "  0  Exit", "  Choose >"} {
 		if !strings.Contains(plain.String(), want+"\n") {
 			t.Errorf("row %q lacks the shared gutter: %q", want, plain.String())
 		}
