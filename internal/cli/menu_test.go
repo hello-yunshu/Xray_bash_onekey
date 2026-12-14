@@ -492,6 +492,27 @@ func TestMenuComponentUpdateUsesItsOwnSignedChannel(t *testing.T) {
 	}
 }
 
+func TestMenuComponentPreflightStableDetailsAreLocalized(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		serviceSource := "preflight never replaces the artifact or restarts a service; run `idleleo update xray` to activate"
+		got := menuComponentPreflightDetail(lang, "xray", serviceSource)
+		want := i18n.T(lang, "menu.component.preflight.serviceStarts", "xray")
+		if got != want || !strings.Contains(got, "idleleo update xray") {
+			t.Errorf("%s service detail=%q, want %q with command", lang, got, want)
+		}
+		clientSource := "requires an activated service and a real client; check after activation with `idleleo doctor --deep`"
+		got = menuComponentPreflightDetail(lang, "xray", clientSource)
+		want = i18n.T(lang, "menu.component.preflight.clientConnects")
+		if got != want || !strings.Contains(got, "idleleo doctor --deep") {
+			t.Errorf("%s client detail=%q, want %q with command", lang, got, want)
+		}
+		unknown := "future stable diagnostic"
+		if got := menuComponentPreflightDetail(lang, "xray", unknown); got != unknown {
+			t.Errorf("%s unknown detail was rewritten: %q", lang, got)
+		}
+	}
+}
+
 func TestMenuUpdateStatusReportsUnconfiguredWithoutDetails(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", menuInstalledTestRoot(t), "--lang", "en"}, Options{

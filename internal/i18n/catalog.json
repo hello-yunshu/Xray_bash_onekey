@@ -19601,6 +19601,34 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "9d00ef270931c478140f6b1e87af0d49366d604fc3e0f2bcaea7029b6a4835be"
+    },
+    "menu.component.preflight.serviceStarts": {
+      "source": "Preflight never replaces the artifact or restarts a service. Run `idleleo update %s` to activate.",
+      "context": "Go menu component preflight service-starts explanation; component name and command remain copyable.",
+      "translations": {
+        "en": "Preflight never replaces the artifact or restarts a service. Run `idleleo update %s` to activate.",
+        "zh": "预检不会替换组件或重启服务。请运行 `idleleo update %s` 激活。",
+        "fr": "La prévérification ne remplace pas l’artefact et ne redémarre pas le service. Exécutez `idleleo update %s` pour activer.",
+        "fa": "پیش‌بررسی هیچ فایلی را جایگزین نمی‌کند و سرویس را دوباره راه‌اندازی نمی‌کند. برای فعال‌سازی `idleleo update %s` را اجرا کنید.",
+        "ru": "Предпроверка не заменяет артефакт и не перезапускает службу. Для активации выполните `idleleo update %s`.",
+        "ko": "사전 검사는 아티팩트를 교체하거나 서비스를 재시작하지 않습니다. 활성화하려면 `idleleo update %s`를 실행하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a0e6ffbf93d25349d284c14cf589aa25bdd209072f5a403488b5ad7d20d75f2b"
+    },
+    "menu.component.preflight.clientConnects": {
+      "source": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+      "context": "Go menu component preflight client-connects limitation; command remains copyable.",
+      "translations": {
+        "en": "Requires an activated service and a real client. After activation, run `idleleo doctor --deep` to check.",
+        "zh": "需要已激活的服务和真实客户端。激活后运行 `idleleo doctor --deep` 检查。",
+        "fr": "Nécessite un service activé et un client réel. Après activation, exécutez `idleleo doctor --deep` pour vérifier.",
+        "fa": "به سرویس فعال و کلاینت واقعی نیاز دارد. پس از فعال‌سازی برای بررسی `idleleo doctor --deep` را اجرا کنید.",
+        "ru": "Требуется активная служба и реальный клиент. После активации выполните `idleleo doctor --deep` для проверки.",
+        "ko": "활성화된 서비스와 실제 클라이언트가 필요합니다. 활성화 후 `idleleo doctor --deep`로 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fe21658abf14f7355cf38a668469040924d3b6bb9c46793946b95d887e2668bc"
     }
   },
   "translationAcceptance": {

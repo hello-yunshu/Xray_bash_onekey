@@ -405,6 +405,8 @@
     "menu.component.incompatible",
     "menu.component.manifestMissing",
     "menu.component.nothingChanged",
+    "menu.component.preflight.clientConnects",
+    "menu.component.preflight.serviceStarts",
     "menu.component.preflightFailed",
     "menu.component.preflightOk",
     "menu.component.rolledBack",

@@ -18,6 +18,18 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
 
+func menuComponentPreflightDetail(lang, component, detail string) string {
+	clean := strings.TrimSpace(detail)
+	switch clean {
+	case "preflight never replaces the artifact or restarts a service; run `idleleo update " + component + "` to activate":
+		return fmt.Sprintf(i18n.T(lang, "menu.component.preflight.serviceStarts"), sanitizeMenuText(component))
+	case "requires an activated service and a real client; check after activation with `idleleo doctor --deep`":
+		return i18n.T(lang, "menu.component.preflight.clientConnects")
+	default:
+		return menuFirstLine(clean)
+	}
+}
+
 // menuConfigureComponentChannel collects the signed feed address in the
 // product flow, then writes it only after an explicit default-No confirmation.
 // The CLI/core remains the sole owner of validation and persistence.
@@ -150,8 +162,9 @@ func menuComponentUpdateTask(ctx context.Context, scanner *bufio.Scanner, opts O
 		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.component.incompatible"), Tone: menuToneWarning, Card: true, Wrap: true})
 	}
 	for _, level := range pre.Levels {
+		detail := menuComponentPreflightDetail(cfg.lang, component, level.Detail)
 		rows = append(rows, menuRow{
-			Text: fmt.Sprintf("%s  %s  %s", sanitizeMenuText(level.Name), strings.ToUpper(sanitizeMenuText(level.Status)), menuFirstLine(level.Detail)),
+			Text: fmt.Sprintf("%s  %s  %s", sanitizeMenuText(level.Name), strings.ToUpper(sanitizeMenuText(level.Status)), detail),
 			Tone: menuToneMuted, Wrap: true, Card: true,
 		})
 	}
