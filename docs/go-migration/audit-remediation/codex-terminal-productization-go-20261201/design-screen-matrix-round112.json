@@ -71,7 +71,7 @@
         80,
         24
       ],
-      "source": "r112b real 30-user fixture; object actions visible before selection",
+      "source": "r112b real 31-user isolated fixture (/tmp/r111-root); object actions visible before selection; read-only capture, not the three-object add/remove session",
       "transaction": "real add/add then remove/remove; final primary-only and exact config SHA restored",
       "candidateSha256": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474"
     },
@@ -184,7 +184,7 @@
     "First menu port wait looked only for the success title after an actual failure/rollback; the captured failure is preserved separately. A later retry succeeded with a real client probe. The two attempts are not merged.",
     "SIGQUIT was sent to diagnose a stalled collector and terminated the disposable container; this was a harness error. Container restarted, config verified at original SHA; no r34/r55 impact.",
     "docker cp could not read a root-only ws fixture and truncated the container config; restored via stdin and corrected metadata hash. No frame from that broken state is counted.",
-    "The non-loopback ws fixture exposed an existing product limitation: port edit regeneration rejects 0.0.0.0 unless explicit listen/allow-non-loopback is supplied. Partial evidence was captured with supported loopback ws instead; the limitation remains open.",
+    "The non-loopback ws fixture exposed an existing product limitation: port edit regeneration rejected 0.0.0.0 unless explicit listen/allow-non-loopback was supplied. It was fixed by ba7ebcae8 and verified by regression tests plus a real non-loopback ws menu port-only change; this historical incident is superseded by newOpenIssue.",
     "Session.shot wrote add-user outside raw and remove preview used a session transcript; actual frames were recovered/recaptured without repeating successful transactions."
   ],
   "newOpenIssue": {

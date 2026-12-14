@@ -1,6 +1,26 @@
-# 当前视觉与设计对照（2026-12-14，Round107）
+# 当前视觉与设计对照（2026-12-14，Round113）
 
-## Round107 18 屏结构复核与前后变化
+## Round113 聚焦真实画面与交互修正
+
+新增 `evidence/round113-20261214/rendered/`：真实三用户列表、维护页、证书/运行分组、语言选择、端口预览/敏感链接/返回/取消、31 用户翻页和重复邮箱失败主/详情。13 个有效/历史尝试帧均有明确候选与来源记录；结构检查 13/13 通过，但 `users-selected-page1` 是误在单用户 root 的 harness 尝试，不计作翻页通过。
+
+本轮不是 18 屏统一终审。三用户页比 Round112 的 31 用户页更接近 SCREEN_SPEC 的对象列表示例，但仍保留“先输入编号”的提示和常显弱化动作；端口链接页改为独立停留页，失败页增加稳定原因与诊断/详情动作。独立代码复审发现的动作错绑已修复并有逐键测试，不能仅凭 PNG 判断按键行为。
+
+**结论：局部信息层级和操作闭环改善，owner 视觉接受、最终单 SHA 18 屏、六语全状态/尺寸与原生终端验证仍 OPEN，整体 NO_GO。**
+
+---
+
+## 历史：Round112 18 屏真实重拍与独立复核
+
+当前主矩阵为 [Round112 屏幕矩阵](design-screen-matrix-round112.json)，真实帧位于 `evidence/round112-20261214/sanitized/`，重建图位于 `rendered/`。18/18 均有 PTY、无超宽、无裸词条且有提示符；这些不是 HTML 设计样例或物理终端照片。其余 15 屏绑定 r111f，users/maintenance 绑定 r112b，port-preview 绑定 r112c，不能表述为同一最终 SHA 的统一重拍。
+
+独立初审对照 SCREEN_SPEC 阅读全部真实文本并抽查 PNG，结论 **15 PASS / 3 PARTIAL / 0 FAIL**。三项差距及修正：users 的 S/C/U/R 改为常显但未选对象时弱化并要求先选编号；port-preview 以“安全层 + 传输”替代单独 `raw`，且 none/ws 不显示无意义的 `None`；maintenance 首项明确“状态 / 检查 / 确认后应用”。独立限定复查确认三项屏显 CLOSED，但未复核对应按键执行或更新执行，也未批准其他屏幕、六语、整体 Goal 或 owner acceptance。
+
+**结论：18/18 采集与局部视觉问题关闭不等于设计终审通过；最终单 SHA 重拍、六语全状态/尺寸、真实客户端与原生终端验证、owner 目视接受仍 OPEN。整体 NO_GO / OPEN。**
+
+---
+
+## 历史：Round107 18 屏结构复核与前后变化
 
 当前真实产品证据为 [Round107 屏幕矩阵](design-screen-matrix-round107.json) 和 [截图目录](evidence/round107-20261214/rendered/)。这些 PNG 均由脱敏后的真实 PTY 字节经终端网格重建，不是 HTML 设计样例，也不是物理终端照片。17 屏来自 r107b，`result-error` 来自 r107c；逐屏 SHA 与候选绑定在 `capture-records.json`。
 

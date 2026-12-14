@@ -1,5 +1,5 @@
 {
-  "candidate": "r111f",
+  "candidate": "mixed r111f + r112b/r112c; see capture-records per screen",
   "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
   "total": 18,
   "passed": 18,
@@ -69,23 +69,23 @@
       "columns": 80,
       "rows": 24,
       "physicalLines": 19,
-      "maxWidth": 42,
+      "maxWidth": 56,
       "overwidth": [],
       "promptLikeCount": 1,
       "catalogKeyLeak": false,
-      "rawSha256": "f835f6a42c66b94db8e0135fb6bb97053210001a52e7eaaddcb9b062cc6fa700",
+      "rawSha256": "dbc6c0a867db56ea6032c70e802d5e3760356da43d07241737446a13e69b32b3",
       "pass": true
     },
     {
       "id": "users",
       "columns": 80,
       "rows": 24,
-      "physicalLines": 13,
+      "physicalLines": 24,
       "maxWidth": 50,
       "overwidth": [],
       "promptLikeCount": 1,
       "catalogKeyLeak": false,
-      "rawSha256": "6857aeae87293f5a918fc420f0e4598ffa43dbed10e5dbc3f4dfa2d2eeea5114",
+      "rawSha256": "50c908d6083c7ccbe0b65829630f9f522827181f2cf844871382464e1cda17b3",
       "pass": true
     },
     {
@@ -121,7 +121,7 @@
       "overwidth": [],
       "promptLikeCount": 1,
       "catalogKeyLeak": false,
-      "rawSha256": "3b053775a96c62efdbd76c261215fcc818628ffa9bc72b393bcd024776e0bdf4",
+      "rawSha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855",
       "pass": true
     },
     {
@@ -181,7 +181,7 @@
       "overwidth": [],
       "promptLikeCount": 1,
       "catalogKeyLeak": false,
-      "rawSha256": "dffd19a7d99b09f111ade15d9a8404ffc98b3f09150720631a71ca80d6ebdca2",
+      "rawSha256": "920822395b93cea10236143f28db9580f854b488b6eb555fa58a5c99f4623312",
       "pass": true
     },
     {
@@ -220,5 +220,6 @@
       "rawSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
       "pass": true
     }
-  ]
+  ],
+  "hashSemantics": "rawSha256/rawBytes refer to committed sanitized PTY; sourceRawSha256/sourceRawBytes preserve original capture identity in capture-records.json."
 }

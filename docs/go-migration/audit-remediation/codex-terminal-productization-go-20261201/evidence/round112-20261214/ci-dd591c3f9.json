@@ -1,0 +1,106 @@
+{
+  "commit": "dd591c3f9",
+  "fullCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541704,
+      "event": "pull_request",
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:45:59Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541704",
+      "workflowName": "Go CLI catalog",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541551,
+      "event": "pull_request",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:47:52Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541551",
+      "workflowName": "Go parity stage gate",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541523,
+      "event": "pull_request",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:44:58Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541523",
+      "workflowName": "Go preview qualification (NOT FOR RELEASE)",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541543,
+      "event": "pull_request",
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:47:31Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541543",
+      "workflowName": "Go production parity release qualification",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541563,
+      "event": "pull_request",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:46:55Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541563",
+      "workflowName": "Go real-root change acceptance (container)",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:11Z",
+      "databaseId": 49278510610,
+      "event": "push",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:45:37Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278510610",
+      "workflowName": "Privacy Guard",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541755,
+      "event": "pull_request",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:45:57Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541755",
+      "workflowName": "Privacy Guard",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-14T11:44:22Z",
+      "databaseId": 49278541571,
+      "event": "pull_request",
+      "name": "Test Install",
+      "status": "completed",
+      "updatedAt": "2026-12-14T11:47:31Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49278541571",
+      "workflowName": "Test Install",
+      "commit": "dd591c3f940cf5523b7f1602e70401db2de4238d"
+    }
+  ],
+  "total": 8,
+  "workflowCount": 7,
+  "allCompletedSuccess": true,
+  "note": "All visible runs for dd591c3f9 in the branch query; Privacy Guard has separate pull_request and push executions. CI proves checks only, not visual acceptance or Goal completion."
+}

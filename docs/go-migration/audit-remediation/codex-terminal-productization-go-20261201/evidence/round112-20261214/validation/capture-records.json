@@ -1,4 +1,5 @@
 {
+  "schemaNote": "For each screen, sourceRawSha256/sourceRawBytes identify the original remote PTY capture; rawSha256/rawBytes and sanitizedSha256/sanitizedBytes describe the committed sanitized file. layout-validation hashes cover the committed sanitized bytes.",
   "home-healthy": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
     "source": "idleleo-r34-visual",
@@ -14,7 +15,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:28.688844+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "77ee1ed6c5c6ad4c8236171dcd1b25c77bf2c9bc987f99d75676a08b3dad6438",
+    "sanitizedBytes": 582,
+    "sourceRawSha256": "77ee1ed6c5c6ad4c8236171dcd1b25c77bf2c9bc987f99d75676a08b3dad6438",
+    "sourceRawBytes": 582
   },
   "language": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -31,7 +36,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:30.798742+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+    "sanitizedBytes": 264,
+    "sourceRawSha256": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+    "sourceRawBytes": 264
   },
   "home-narrow": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -48,7 +57,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:33.575560+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+    "sanitizedBytes": 477,
+    "sourceRawSha256": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+    "sourceRawBytes": 477
   },
   "home-en": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -65,7 +78,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:35.018415+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "b32dffa3b3b6e1cc4a29f18fdfa8dcc49ecbe22cb099ee05d628da1c6e249605",
+    "sanitizedBytes": 582,
+    "sourceRawSha256": "b32dffa3b3b6e1cc4a29f18fdfa8dcc49ecbe22cb099ee05d628da1c6e249605",
+    "sourceRawBytes": 582
   },
   "home-ascii": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -82,7 +99,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:37.162467+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+    "sanitizedBytes": 339,
+    "sourceRawSha256": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+    "sourceRawBytes": 339
   },
   "maintenance": {
     "candidateSha256": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474",
@@ -92,16 +113,20 @@
       80,
       24
     ],
-    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/maintenance.pty.log",
+    "rawRemote": "<sanitized-host-path>/r112b-screens/maintenance.pty.log",
     "sessionRemote": "<sanitized-host-path>/r112-18screen/session/maintenance.session.pty.log",
     "rawSha256": "920822395b93cea10236143f28db9580f854b488b6eb555fa58a5c99f4623312",
-    "rawBytes": 356,
+    "rawBytes": 392,
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:39.939162+00:00",
     "captureStatus": "CAPTURED",
     "reason": "",
     "candidate": "r112b",
-    "refinement": "Round112 independent visual review fix"
+    "refinement": "Round112 independent visual review fix",
+    "sanitizedSha256": "920822395b93cea10236143f28db9580f854b488b6eb555fa58a5c99f4623312",
+    "sanitizedBytes": 392,
+    "sourceRawSha256": "920822395b93cea10236143f28db9580f854b488b6eb555fa58a5c99f4623312",
+    "sourceRawBytes": 392
   },
   "home-new": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -118,7 +143,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:41.518169+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+    "sanitizedBytes": 375,
+    "sourceRawSha256": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+    "sourceRawBytes": 375
   },
   "home-legacy": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -135,7 +164,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:04:42.939008+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+    "sanitizedBytes": 379,
+    "sourceRawSha256": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+    "sourceRawBytes": 379
   },
   "home-relay": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -147,12 +180,16 @@
     ],
     "rawRemote": "<sanitized-host-path>/r112-18screen/raw/home-relay.pty.log",
     "sessionRemote": "<sanitized-host-path>/r112-18screen/session/home-relay.session.pty.log",
-    "rawSha256": "f835f6a42c66b94db8e0135fb6bb97053210001a52e7eaaddcb9b062cc6fa700",
-    "rawBytes": 605,
+    "rawSha256": "dbc6c0a867db56ea6032c70e802d5e3760356da43d07241737446a13e69b32b3",
+    "rawBytes": 619,
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:06:31.512096+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "public sanitization replaces the documented relay backend address; rawSha256 refers to original PTY, sanitizedSha256 to committed bytes",
+    "sanitizedSha256": "dbc6c0a867db56ea6032c70e802d5e3760356da43d07241737446a13e69b32b3",
+    "sanitizedBytes": 619,
+    "sourceRawSha256": "f835f6a42c66b94db8e0135fb6bb97053210001a52e7eaaddcb9b062cc6fa700",
+    "sourceRawBytes": 605
   },
   "home-fault": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -169,26 +206,34 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:06:51.481509+00:00",
     "captureStatus": "CAPTURED",
-    "reason": ""
+    "reason": "",
+    "sanitizedSha256": "13afc03f13b86e56082c4408e40f5f55e817bf595faaac230d5de1762347e058",
+    "sanitizedBytes": 647,
+    "sourceRawSha256": "13afc03f13b86e56082c4408e40f5f55e817bf595faaac230d5de1762347e058",
+    "sourceRawBytes": 647
   },
   "users": {
     "candidateSha256": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474",
-    "source": "idleleo-r34-visual",
-    "realTransaction": "real users page after adding r81u02/r81u03",
+    "source": "idleleo-r34-visual isolated root /tmp/r111-root (31 synthetic users)",
+    "realTransaction": "read-only display of a pre-existing isolated 31-user fixture; no user mutation in this capture",
     "size": [
       80,
       24
     ],
-    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/users.pty.log",
+    "rawRemote": "<sanitized-host-path>/r112b-screens/users.pty.log",
     "sessionRemote": "<sanitized-host-path>/r112-18screen/session/users.session.pty.log",
     "rawSha256": "50c908d6083c7ccbe0b65829630f9f522827181f2cf844871382464e1cda17b3",
-    "rawBytes": 374,
+    "rawBytes": 625,
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:07:59.360530+00:00",
     "captureStatus": "PASS",
-    "reason": "multi-user object page; layout acceptance not asserted",
+    "reason": "Round112 action-visibility refinement; not the separate three-object r112u02/r112u03 session",
     "candidate": "r112b",
-    "refinement": "Round112 independent visual review fix"
+    "refinement": "Round112 independent visual review fix",
+    "sanitizedSha256": "50c908d6083c7ccbe0b65829630f9f522827181f2cf844871382464e1cda17b3",
+    "sanitizedBytes": 625,
+    "sourceRawSha256": "3a5166a83ab8d5f25bd78d944df8ec9cf40e7334470af8dcfb849678fdd2fab8",
+    "sourceRawBytes": 625
   },
   "result-cancel": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -205,7 +250,11 @@
     "promptCountFinalFrame": 1,
     "capturedAt": "2026-12-14T10:08:14.650688+00:00",
     "captureStatus": "PASS",
-    "reason": "cancelled before staging a user mutation"
+    "reason": "cancelled before staging a user mutation",
+    "sanitizedSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+    "sanitizedBytes": 147,
+    "sourceRawSha256": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6",
+    "sourceRawBytes": 147
   },
   "port-preview": {
     "candidateSha256": "23ece8166af5836929cadacda040aea4c5b53643c02dd138b734fd455eaa28dc",
@@ -216,11 +265,16 @@
       24
     ],
     "rawSha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855",
-    "rawBytes": 589,
+    "rawBytes": 605,
     "captureStatus": "PASS",
     "reason": "real PTY; not owner visual acceptance",
     "candidate": "r112c",
-    "refinement": "Round112 independent visual review fix"
+    "refinement": "Round112 independent visual review fix",
+    "sanitizedSha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855",
+    "sanitizedBytes": 605,
+    "rawRemote": "<sanitized-host-path>/r112c-screens/port-preview.pty.log",
+    "sourceRawSha256": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855",
+    "sourceRawBytes": 605
   },
   "result-ok": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -233,7 +287,12 @@
     "rawSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
     "rawBytes": 423,
     "captureStatus": "PASS",
-    "reason": "real PTY; not owner visual acceptance"
+    "reason": "real PTY; not owner visual acceptance",
+    "sanitizedSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
+    "sanitizedBytes": 423,
+    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/result-ok.pty.log",
+    "sourceRawSha256": "cc657293adb0941b274ea7228105c77f11d407d7e90d650f39bf06b00e1dd066",
+    "sourceRawBytes": 423
   },
   "result-error": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -246,7 +305,12 @@
     "rawSha256": "9689332f9673176807da90f3d766659ad191467743d127b8287380c54db5583f",
     "rawBytes": 426,
     "captureStatus": "PASS",
-    "reason": "real expected failure/rollback frame; not owner visual acceptance"
+    "reason": "real expected failure/rollback frame; not owner visual acceptance",
+    "sanitizedSha256": "9689332f9673176807da90f3d766659ad191467743d127b8287380c54db5583f",
+    "sanitizedBytes": 426,
+    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/result-error.pty.log",
+    "sourceRawSha256": "9689332f9673176807da90f3d766659ad191467743d127b8287380c54db5583f",
+    "sourceRawBytes": 426
   },
   "result-partial": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -259,7 +323,12 @@
     "rawSha256": "740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68",
     "rawBytes": 478,
     "captureStatus": "PARTIAL",
-    "reason": "real partial result; no client connectivity claim"
+    "reason": "real partial result; no client connectivity claim",
+    "sanitizedSha256": "740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68",
+    "sanitizedBytes": 478,
+    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/result-partial.pty.log",
+    "sourceRawSha256": "740856144dd7f13f042674aac7f81c72e4db990e5ac2a73fd134e7f6410fab68",
+    "sourceRawBytes": 478
   },
   "add-user": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -272,7 +341,12 @@
     "rawSha256": "6b6ec82e4cc62c9f11200e06af8d7ba5436b3f97cfdafa8049aebd7f6c3ea2f0",
     "rawBytes": 265,
     "captureStatus": "PASS",
-    "reason": "real PTY; not owner visual acceptance"
+    "reason": "real PTY; not owner visual acceptance",
+    "sanitizedSha256": "6b6ec82e4cc62c9f11200e06af8d7ba5436b3f97cfdafa8049aebd7f6c3ea2f0",
+    "sanitizedBytes": 265,
+    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/add-user.pty.log",
+    "sourceRawSha256": "6b6ec82e4cc62c9f11200e06af8d7ba5436b3f97cfdafa8049aebd7f6c3ea2f0",
+    "sourceRawBytes": 265
   },
   "remove-preview": {
     "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
@@ -285,6 +359,11 @@
     "rawSha256": "47195aa4ef89e60f1caf8fd39460c99e2e5b7151befcf0a9aeb9db1a440a894c",
     "rawBytes": 523,
     "captureStatus": "PASS",
-    "reason": "real PTY; not owner visual acceptance"
+    "reason": "real PTY; not owner visual acceptance",
+    "sanitizedSha256": "47195aa4ef89e60f1caf8fd39460c99e2e5b7151befcf0a9aeb9db1a440a894c",
+    "sanitizedBytes": 523,
+    "rawRemote": "<sanitized-host-path>/r112-18screen/raw/remove-preview.pty.log",
+    "sourceRawSha256": "47195aa4ef89e60f1caf8fd39460c99e2e5b7151befcf0a9aeb9db1a440a894c",
+    "sourceRawBytes": 523
   }
 }

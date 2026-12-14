@@ -1,3 +1,25 @@
+# Round113 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立 18 屏视觉/差距 Agent | 只读对照 SCREEN_SPEC、18 份真实文本与相关实现 | 提出预览链接一闪而过、选中后 N/P 被拉回、用户失败原因/后续不足、证书 `L` 冲突、Reality 重试优先级。前两项和 IA/优先级经证实；未做动态复现，不批准 Goal。 |
+| 独立六语/任务 Agent | 只读路由、catalog、维护失败与 doctor/备份/更新错误流 | 证实维护失败固定为“备份无法创建”和 7 条中文韩文污染；其余动态 doctor、备份警告、更新原因列为后续 OPEN，未在本轮全部修复。其本地扫描受历史空格副本影响，以干净 CI 为准。 |
+| 三用户夹具 Agent | 仅在 r34 容器 `/tmp/r113-three-root` 用真实 Go 用户事务添加两个合成用户 | 两次 COMMITTED，最终 3 用户及 metadata SHA 一致；r34 真实配置和 Xray PID 未变。未驱动交互、未删用户，root 保留供主 Agent 截图。 |
+| 独立代码复审 Agent | 只读审查 Round113 产品 diff 与测试 | 首轮 2 MAJOR + 2 MINOR：`1` 显示 retry 却执行 doctor、多行根因丢失、泄漏断言恒假、链接页语言未回传。四项最终均经限定复核 CLOSED（第四项语言重建在 `628c33aaf` 后确认）；未批准整体 Goal。 |
+| 主 Agent | 共享 menu/menu_port/IA/catalog、测试、r113a–f 构建、真实 PTY、证据更正、门禁、提交与推送 | 提交 `3a26dd6aa`、`26f79e1c0`、`628c33aaf`；r113f 全量 test/vet/race/catalog/build 通过。真实写入限于隔离 root，未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
+# Round112 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立 18 屏视觉 Agent | 只读对照 SCREEN_SPEC、18 份真实 render 文本并抽查 PNG | 初审 15 PASS / 3 PARTIAL / 0 FAIL。三项为 users 动作可发现性、port-preview 对象/传输命名、maintenance 更新组文案；未修改文件，未批准整体设计或 Goal。 |
+| 独立限定复查 Agent | 只读复查三项修正后的 users/maintenance/port-preview 屏显 | 三项均 CLOSED，仅限所要求的屏显范围；未复核按键执行、更新执行、其他页面、六语或真实业务，不构成 owner acceptance。 |
+| 主 Agent | 共享 `menu.go`/`menu_port.go`/`menu_maintenance.go`、xraycfg 最小修复、catalog、测试、r112a–c 构建、真实 PTY/事务、恢复、脱敏、门禁、提交与账本 | 产品提交 `ba7ebcae8`，证据提交 `dd591c3f9`；r112c 全量 test/vet、CLI/deploy/xraycfg race、1,380 catalog 与构建通过，产品和证据 SHA 的可见 CI 均成功。真实用户写入限于隔离 root，端口写入限于一次性容器；r34/r55 未做持久业务变更。未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
 # Round111 子 Agent 与主 Agent 记录（2026-12-14）
 
 | 参与者 | 实际范围 | 结果与边界 |

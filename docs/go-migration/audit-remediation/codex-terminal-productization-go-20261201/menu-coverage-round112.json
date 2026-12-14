@@ -44,5 +44,17 @@
     "r55": "metadata restored and temporary relay fragment absent",
     "writes": "user mutations only under /tmp/r112-user-root; port mutations only in disposable r112-port-pty; r34 home-fault only temporary service stop/start",
     "gateNote": "Full gates passed with isolated 3 GiB tmpfs /tmp because host free space repeatedly crossed doctor thresholds; thresholds and tests unchanged."
+  },
+  "ci": {
+    "productCommit": "ba7ebcae8487e280340baa66f71170e2bb444b8f",
+    "productRuns": 8,
+    "productAllSuccess": true,
+    "snapshot": "evidence/round112-20261214/ci-ba7ebcae8.json",
+    "evidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
+    "evidenceRuns": 8,
+    "evidenceWorkflowCount": 7,
+    "evidenceCIAllSuccess": true,
+    "evidenceSnapshot": "evidence/round112-20261214/ci-dd591c3f9.json",
+    "evidenceCINote": "All visible dd591c3f9 runs succeeded: seven pull_request workflows plus the push Privacy Guard execution. CI does not establish visual acceptance or Goal completion."
   }
 }

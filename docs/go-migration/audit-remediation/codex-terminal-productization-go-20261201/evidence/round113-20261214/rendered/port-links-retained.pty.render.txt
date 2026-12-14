@@ -1,0 +1,24 @@
+  连接信息（敏感）
+
+  连接信息（敏感）
+  连接凭据现已显示在本终端中。请勿分享此屏幕。
+  用户：user-00001
+  变更前：vless://<REDACTED_URI>
+  ption=none&flow=xtls-rprx-vision&security=reality&sni=<REDACTED_SNI>&fp=c
+  hrome&pbk=<REDACTED_KEY>&sid=<REDACTED_KEY>&type=raw#
+  idleleo-reality
+  变更后：vless://<REDACTED_URI>
+  yption=none&flow=xtls-rprx-vision&security=reality&sni=<REDACTED_SNI>&fp=
+  chrome&pbk=<REDACTED_KEY>&sid=<REDACTED_KEY>&type=raw
+  #idleleo-reality
+
+  0  返回节点管理   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+[2J[H[1;36m  连接信息（敏感）[0m
+
+[33m  连接信息（敏感）[0m
+[33m  连接凭据现已显示在本终端中。请勿分享此屏幕。[0m
+[2m  用户：user-00001[0m
+[0m  变更前：vless://<REDACTED_URI>[0m
+[0m  ption=none&flow=xtls-rprx-vision&security=reality&sni=<REDACTED_SNI>&fp=c[0m
+[0m  hrome&pbk=<REDACTED_KEY>&sid=<REDACTED_KEY>&type=raw#[0m
+[0m  idleleo-reality[0m
+[0m  变更后：vless://<REDACTED_URI>[0m
+[0m  yption=none&flow=xtls-rprx-vision&security=reality&sni=<REDACTED_SNI>&fp=[0m
+[0m  chrome&pbk=<REDACTED_KEY>&sid=<REDACTED_KEY>&type=raw[0m
+[0m  #idleleo-reality[0m
+
+[2m  0  返回节点管理   ·   ?  帮助   ·   L  切换语言[0m
+[1m  选择操作 › [0m

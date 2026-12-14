@@ -1,0 +1,85 @@
+{
+  "round": 113,
+  "date": "2026-12-14",
+  "productCommits": [
+    "3a26dd6aab1a8961a73feecf1078c86d94a673b8",
+    "26f79e1c0766a571efb357fc2610b8b47306c474",
+    "628c33aaf5c7a0627ae8a6e2e30c144428c71e79"
+  ],
+  "finalProductCommit": "628c33aaf5c7a0627ae8a6e2e30c144428c71e79",
+  "candidate": "r113f",
+  "candidateSha256": "00e21397575e0c09cbd71e2bb419de82870700a67a7c1bf6fc692e2581328b45",
+  "realFailureCaptureCandidate": "r113d 1d59d678ce38301541fdee67b5e538d85cbbe735fd80075e7ce8cb10476a1ee1",
+  "catalogMessages": 1384,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "evidence": "evidence/round113-20261214/",
+  "report": "report-round113-20261214.md",
+  "scope": "Focused interaction, failure-feedback, i18n contamination and evidence-provenance fixes; not a uniform final-SHA 18-screen recapture.",
+  "closedWithEvidence": [
+    {
+      "id": "port-preview-links-dwell",
+      "commit": "3a26dd6aa",
+      "proof": "Unit S->0->1 regression plus real r113b PTY: links remained until 0, returned to preview, then 0 cancelled without write."
+    },
+    {
+      "id": "users-page-requested-page-and-hidden-selection",
+      "commit": "3a26dd6aa",
+      "proof": "Pagination regression plus real r113c PTY on 31-user isolated root: N reached page 2/4 and cleared off-screen selection."
+    },
+    {
+      "id": "user-mutation-failure-reason-and-diagnostics",
+      "commit": "3a26dd6aa + 26f79e1c0",
+      "proof": "Synthetic redaction/state tests and real r113d duplicate-email rejection: localized specific reason, exit code 2 in Details, D/2 actions, config SHA unchanged. Precheck rejection only, not rollback proof."
+    },
+    {
+      "id": "ia-l-language-conflict",
+      "commit": "3a26dd6aa",
+      "proof": "4/T all tasks and 5/T logs/traffic; 4/L opened language page in real PTY; old numeric routes retained."
+    },
+    {
+      "id": "reality-failure-diagnostics-first",
+      "commit": "3a26dd6aa",
+      "proof": "Six-language page tests assert D precedes secondary 1 retry for verified rollback reality-handshake; no new real fault injection in Round113."
+    },
+    {
+      "id": "maintenance-failure-title",
+      "commit": "3a26dd6aa",
+      "proof": "Failure-page unit test uses actual task title and generic maintenance failure instead of backup-created failure; not a real maintenance fault-injection matrix."
+    },
+    {
+      "id": "zh-doctor-korean-contamination",
+      "commit": "3a26dd6aa",
+      "proof": "Seven catalog strings corrected and regression rejects Hangul/Kana in zh catalog. Does not prove full semantic i18n coverage."
+    },
+    {
+      "id": "round112-users-provenance-and-hashes",
+      "commit": "Round112 evidence correction",
+      "proof": "users frame identified as 31-user read-only fixture; three-user r113b frame added; sourceRaw and sanitized hashes separated; 18/18 layout records recomputed from committed bytes."
+    }
+  ],
+  "realEnvironment": {
+    "threeUserRoot": "/tmp/r113-three-root",
+    "threeUserConfigSha256": "e35f5725d1d6783b90daca0fa56c84c954720bfa6f58c8a45f389599b219369e",
+    "r34ConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "r34Xray": "active; MainPID 49355 unchanged",
+    "portMutation": "none; preview cancelled before confirmation",
+    "writes": "Only isolated /tmp/r113-three-root duplicate-add precheck and earlier real user creation; r34 real users/config untouched"
+  },
+  "gates": {
+    "r113a": "full pass before follow-up failure-reason iteration",
+    "r113d": "full gates passed before independent-review action/language follow-up",
+    "r113f": "gofmt, go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1384 and build pass",
+    "log": "evidence/round113-20261214/gates/r113f-full-gates.log"
+  },
+  "independentReview": "Two MAJOR and two MINOR findings were raised; all four CLOSED in scoped rechecks after fixes. This is not overall design, i18n or Goal approval.",
+  "notProven": [
+    "owner visual acceptance and broader independent acceptance beyond the scoped diff",
+    "same final SHA recapture of all 18 design screens",
+    "six languages across all screens/results/sizes at final SHA",
+    "real transaction rollback/recovery for user mutations",
+    "all dynamic doctor, backup warning and update errors localized",
+    "real Nginx/TLS partial topology, clients/import/QR/data plane, multi-inbound sharing",
+    "secondary, all topologies, migration, restore matrix, session timing, native RTL/Windows/mobile",
+    "online Actions translation, D2/OPS, formal release qualification or production deployment"
+  ]
+}
