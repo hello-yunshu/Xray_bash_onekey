@@ -2229,6 +2229,7 @@ func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bo
 // writes unless an explicit action and confirmation both succeed.
 func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, inboundIndex int) {
 	selected := -1
+	userPage, userPageCount := 0, 1
 	for ctx.Err() == nil {
 		cfg = menuSessionConfig(cfg)
 		caps := detectMenuTerminalCaps(opts.In, opts.Out)
@@ -2287,7 +2288,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if selected < 0 && len(users) > 0 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.chooseObject"), Tone: menuToneWarning, Wrap: true, Card: true})
 			}
-			rows := make([]menuRow, 0, len(users))
+			allRows := make([]menuRow, 0, len(users))
 			for i, user := range users {
 				label := strings.TrimSpace(user.DisplayName)
 				if label == "" {
@@ -2299,13 +2300,12 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				if i == selected {
 					label = "▸ " + label
 				}
-				rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
+				allRows = append(allRows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
 			}
-			if len(rows) == 0 {
-				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
+			if len(allRows) == 0 {
+				allRows = append(allRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 			}
-			page.Sections = append(page.Sections, menuSection{Rows: rows})
-			page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: actions})
+			page, userPage, userPageCount = menuUsersPaginatedPage(cfg, caps, page, allRows, actions, selected, userPage)
 		}
 		renderTerminalMenuPage(opts.Out, caps, page)
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
@@ -2317,6 +2317,13 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		switch choice {
 		case "0", "q", "b", "back":
 			return
+		case "n", "p", "next", "prev":
+			if userPageCount > 1 {
+				if next, handled := menuResultPageIndex(choice, userPage, userPageCount); handled {
+					userPage = next
+				}
+			}
+			continue
 		case "?", "l":
 			// The footer above advertises "? Help" and "L Language"; answering
 			// them here keeps the page's promise and stays on the same task.
@@ -2404,6 +2411,56 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 	}
+}
+
+// menuUsersPaginatedPage keeps global object numbers while sizing the visible
+// user rows from the real renderer. Actions remain fixed on every page. The
+// selected object's global index determines its page; N/P never change it.
+func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, allRows, actions []menuRow, selected, requestedPage int) (menuPage, int, int) {
+	baseSummary := append([]menuRow{}, base.Summary...)
+	baseFooter := append([]menuRow{}, base.Footer...)
+	build := func(start, end, index, count int) menuPage {
+		p := base
+		p.Summary = append([]menuRow{}, baseSummary...)
+		p.Footer = append([]menuRow{}, baseFooter...)
+		if count > 1 {
+			p.Summary = append(p.Summary, menuRow{
+				Text: i18n.T(cfg.lang, "menu.result.pageStatus", index+1, count),
+				Tone: menuToneMuted, Card: true, Wrap: true,
+			})
+			p.Footer = append(p.Footer,
+				menuRow{Text: "N  " + i18n.T(cfg.lang, "menu.result.nextPage"), Tone: menuToneAction},
+				menuRow{Text: "P  " + i18n.T(cfg.lang, "menu.result.previousPage"), Tone: menuToneAction},
+			)
+		}
+		p.Sections = []menuSection{
+			{Rows: append([]menuRow{}, allRows[start:end]...)},
+			{SeparatorBefore: true, Rows: actions},
+		}
+		return p
+	}
+	pageSize := len(allRows)
+	pageCount := 1
+	if len(pageRowsForCaps(build(0, len(allRows), 0, 1), caps, false)) > caps.Rows {
+		low, high := 1, len(allRows)
+		for low < high {
+			mid := (low + high + 1) / 2
+			if len(pageRowsForCaps(build(0, mid, 0, 2), caps, false)) <= caps.Rows {
+				low = mid
+			} else {
+				high = mid - 1
+			}
+		}
+		pageSize = max(1, low)
+		pageCount = (len(allRows) + pageSize - 1) / pageSize
+	}
+	pageIndex := min(max(0, requestedPage), pageCount-1)
+	if selected >= 0 && len(allRows) > pageSize {
+		pageIndex = selected / pageSize
+	}
+	start := pageIndex * pageSize
+	end := min(len(allRows), start+pageSize)
+	return build(start, end, pageIndex, pageCount), pageIndex, pageCount
 }
 
 // menuUsersShare renders one user's connection details only after an explicit

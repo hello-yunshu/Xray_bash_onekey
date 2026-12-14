@@ -1327,6 +1327,89 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 	}
 }
 
+func TestMenuUsersPaginationKeepsLargeRosterAndSelectedTarget(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, cols := range []int{40, 80} {
+			t.Setenv("COLUMNS", strconv.Itoa(cols))
+			t.Setenv("LINES", "24")
+			cfg := config{lang: lang}
+			users := make([]menuDailyUser, 30)
+			rows := make([]menuRow, 30)
+			for i := range users {
+				users[i] = menuDailyUser{Index: i, DisplayName: fmt.Sprintf("user%02d", i+1), Primary: i == 0}
+				label := users[i].DisplayName
+				if i == 0 {
+					label += " · " + i18n.T(lang, "menu.users.primary")
+				}
+				rows[i] = menuRow{Text: fmt.Sprintf("%d  %s", i+1, label), Card: true}
+			}
+			actions := []menuRow{
+				{Text: "A  " + i18n.T(lang, "menu.users.compact.add"), Tone: menuToneAction},
+				{Text: "S  " + i18n.T(lang, "menu.users.compact.share"), Tone: menuToneAction},
+				{Text: "C  " + i18n.T(lang, "menu.users.compact.qr"), Tone: menuToneAction},
+				{Text: "U  " + i18n.T(lang, "menu.users.compact.uuid"), Tone: menuToneAction},
+				{Text: "R  " + i18n.T(lang, "menu.users.compact.remove"), Tone: menuToneAction},
+			}
+			caps := menuTerminalCaps{Columns: cols, Rows: 23}
+			base := menuPage{
+				Breadcrumb: i18n.T(lang, "menu.category.2"),
+				Summary: []menuRow{
+					{Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummaryCompact"), "Reality", len(users)), Wrap: true, Card: true},
+					{Text: i18n.T(lang, "menu.users.chooseObject"), Wrap: true, Card: true},
+				},
+				Footer: menuShortcutRows(lang, caps, "0", "menu.back"),
+			}
+			_, _, pageCount := menuUsersPaginatedPage(cfg, caps, base, rows, actions, -1, 0)
+			if pageCount < 2 {
+				t.Fatalf("%s/%d: 30 users did not paginate at 24 rows", lang, cols)
+			}
+			for pageIndex := 0; pageIndex < pageCount; pageIndex++ {
+				page, gotIndex, count := menuUsersPaginatedPage(cfg, caps, base, rows, actions, -1, pageIndex)
+				if gotIndex != pageIndex || count != pageCount {
+					t.Fatalf("%s/%d page identity=%d/%d want %d/%d", lang, cols, gotIndex, count, pageIndex, pageCount)
+				}
+				if got := len(pageRowsForCaps(page, caps, false)); got > caps.Rows {
+					t.Errorf("%s/%d page %d has %d rows > %d", lang, cols, pageIndex+1, got, caps.Rows)
+				}
+				if len(page.Sections) != 2 || len(page.Sections[1].Rows) != len(actions) {
+					t.Errorf("%s/%d page %d lost fixed actions", lang, cols, pageIndex+1)
+				}
+			}
+			last, lastIndex, _ := menuUsersPaginatedPage(cfg, caps, base, rows, actions, 29, 0)
+			if lastIndex != pageCount-1 || !strings.Contains(last.Sections[0].Rows[len(last.Sections[0].Rows)-1].Text, "30  user30") {
+				t.Fatalf("%s/%d selected user30 not on last page %d", lang, cols, lastIndex)
+			}
+		}
+	}
+}
+
+func TestMenuUsersPageSelectsGlobal30ForRemoveThenCancels(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	t.Setenv("LINES", "24")
+	oldLang := menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuSessionLang = oldLang })
+	users := make([]menuDailyUser, 30)
+	for i := range users {
+		users[i] = menuDailyUser{Index: i, DisplayName: fmt.Sprintf("user%02d", i+1), Primary: i == 0}
+	}
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+		Index: 0, Tag: "Reality", Port: "8443", Network: "raw", Security: "reality",
+		Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: users},
+	}}}}
+	input := strings.NewReader("30\nr\n0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	menuUsersPage(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data, 0)
+	text := stripTestANSI(out.String())
+	if !strings.Contains(text, "user30") {
+		t.Fatalf("remove confirmation did not target global user30:\n%s", text)
+	}
+	if !strings.Contains(text, i18n.T("en", "menu.cancelled")) {
+		t.Fatalf("remove preview was not cancelled:\n%s", text)
+	}
+}
+
 func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		cfg := config{lang: lang}
