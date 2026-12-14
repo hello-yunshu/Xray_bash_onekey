@@ -8,7 +8,7 @@ r117a 全量 test/vet/race/catalog 与构建通过，SHA-256 `c9e79ce9…08442`�
 
 # 历史状态指针（Round116 客户端链补充）
 
-在 `r114-port-pty` 一次性 Reality 容器中，真实主用户分享 URI 经现有 `clientprobe.ParseShareURI/Probe` 启动 Xray 客户端，请求公共 HTTP origin 得到 **200 / 64 字节**，服务端访问日志确认经 `VLESS-Reality-in -> direct`。菜单普通用户 QR 经 zbar 解码，与同一 root 新导出的 CLI URI 完全一致；公开 QR 模块已移除且不可解码。**回环 origin 仍超时，不能称全拓扑数据面通过；手机扫码 App、多用户/多 inbound 与 Nginx/TLS 未实测。** 详见 [客户端链记录](evidence/round116-20261215/client-chain.json)。
+在 `r114-port-pty` 一次性 Reality 容器中，真实主用户分享 URI 经现有 `clientprobe.ParseShareURI/Probe` 启动 Xray 客户端，请求公共 HTTP origin 得到 **200 / 64 字节**，服务端访问日志确认经 `VLESS-Reality-in -> direct`。现有 `idleleo-r55-nginx` 的 **Nginx TLS 8443 → Xray WS 10000** 分享 URI 也在固定受管叶子证书后得到公共 HTTP 200/64 字节；该证书是已过期的自签 `node.local`，不证明公共 CA/有效期/ACME。菜单普通用户 QR 经 zbar 解码，与同一 root 新导出的 CLI URI 完全一致；公开 QR 模块已移除且不可解码。**回环 origin 仍超时，不能称全拓扑数据面通过；手机扫码 App、多用户/多 inbound、Nginx 端口变更/回滚与公共受信证书未实测。** 详见 [Reality 客户端链](evidence/round116-20261215/client-chain.json) 与 [TLS/WS 补充](evidence/round116-20261215/tls-ws-chain.json)。
 
 产品候选仍为 `8701de07b/r115f`；`8701de07b` 与证据提交 `a5d684cb7` 均为 8/8 可见 CI 成功。整体继续 **NO_GO / OPEN**。
 
