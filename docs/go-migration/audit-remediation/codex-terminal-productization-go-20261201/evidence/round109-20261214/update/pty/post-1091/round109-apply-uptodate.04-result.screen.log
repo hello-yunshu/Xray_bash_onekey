@@ -1,0 +1,10 @@
+ › [0m3
+[2J[H[1;36m  Apply a release update[0m
+
+[0m  The installed Go manager matches the verified release.[0m
+[2m  Current version: 109.1.0-abcde · latest version: 109.1.0-abcde[0m
+[32m  Release signature and asset digest verified. Nothing was installed.[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action

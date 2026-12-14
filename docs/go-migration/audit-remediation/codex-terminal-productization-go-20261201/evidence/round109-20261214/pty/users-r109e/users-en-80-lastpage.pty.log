@@ -1,0 +1,85 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  Xray Unknown · Nginx N/A[0m
+[0m  Reality + raw · Public port 8443[0m
+[0m  Users 30 · Cert N/A[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m2
+[2J[H[1;36m  Users[0m
+
+[2m  Node: Reality · 8443 · Users: 30[0m
+[33m  Enter a user number to see actions for that user. A adds a new user.[0m
+[2m  Page 1/3 · N next · P back[0m
+
+[0m  1  user-00001 · Primary[0m
+[0m  2  user02[0m
+[0m  3  user03[0m
+[0m  4  user04[0m
+[0m  5  user05[0m
+[0m  6  user06[0m
+[0m  7  user07[0m
+[0m  8  user08[0m
+[0m  9  user09[0m
+[0m  10  user10[0m
+[0m  11  user11[0m
+
+  [36mA[0m  Add
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[0m  N  Next page (N)[0m
+[0m  P  Previous page (P)[0m
+[1m  Choose an action › [0mn
+[2J[H[1;36m  Users[0m
+
+[2m  Node: Reality · 8443 · Users: 30[0m
+[33m  Enter a user number to see actions for that user. A adds a new user.[0m
+[2m  Page 2/3 · N next · P back[0m
+
+[0m  12  user12[0m
+[0m  13  user13[0m
+[0m  14  user14[0m
+[0m  15  user15[0m
+[0m  16  user16[0m
+[0m  17  user17[0m
+[0m  18  user18[0m
+[0m  19  user19[0m
+[0m  20  user20[0m
+[0m  21  user21[0m
+[0m  22  user22[0m
+
+  [36mA[0m  Add
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[0m  N  Next page (N)[0m
+[0m  P  Previous page (P)[0m
+[1m  Choose an action › [0mn
+[2J[H[1;36m  Users[0m
+
+[2m  Node: Reality · 8443 · Users: 30[0m
+[33m  Enter a user number to see actions for that user. A adds a new user.[0m
+[2m  Page 3/3 · N next · P back[0m
+
+[0m  23  user23[0m
+[0m  24  user24[0m
+[0m  25  user25[0m
+[0m  26  user26[0m
+[0m  27  user27[0m
+[0m  28  user28[0m
+[0m  29  user29[0m
+[0m  30  user30[0m
+
+  [36mA[0m  Add
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[0m  N  Next page (N)[0m
+[0m  P  Previous page (P)[0m
+[1m  Choose an action › [0m

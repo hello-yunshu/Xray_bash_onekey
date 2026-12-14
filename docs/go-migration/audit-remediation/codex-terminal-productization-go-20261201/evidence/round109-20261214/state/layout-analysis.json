@@ -1,0 +1,122 @@
+[
+  {
+    "name": "result-error-en-40",
+    "lines": 18,
+    "maxWidth": 38,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Nodes and sharing / Port\n\n  × Change did not complete\n  Reason: the client probe failed\n  ✓ Previous configuration and service\n  verified as restored\n  Public entry port: 8443\n  Check the requested port DNS,\n  firewall and listener, then run\n  diagnostics. Changing ports alone\n  cannot repair an unreachable path.\n\n  1  Choose another port\n  2  View diagnostic details\n\n  0  Return to node management\n\n  Choose an action ›\n"
+  },
+  {
+    "name": "result-error-en-80",
+    "lines": 15,
+    "maxWidth": 76,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Nodes and sharing / Change public entry port\n\n  × Change did not complete\n  Reason: the client probe failed\n  ✓ Previous configuration and service verified as restored\n  Public entry port: 8443\n  Check the requested port DNS, firewall and listener, then run diagnostics.\n  Changing ports alone cannot repair an unreachable path.\n\n  1  Choose another port\n  2  View diagnostic details\n\n  0  Return to node management\n\n  Choose an action ›\n"
+  },
+  {
+    "name": "result-error-fa-40",
+    "lines": 18,
+    "maxWidth": 38,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  گره‌ها و اشتراک / درگاه\n\n  × تغییر کامل نشد\n  دلیل: بررسی کلاینت ناموفق بود\n  ✓ پیکربندی و سرویس پیشین بازگردانده\n  و تأیید شد\n  درگاه ورودی عمومی: 8443\n  DNS، دیوار آتش و شنونده درگاه\n  درخواستی را بررسی کنید، سپس تشخیص را\n  اجرا کنید. تغییر درگاه به‌تنهایی مسیر\n  غیرقابل‌دسترس را ترمیم نمی‌کند.\n\n  1  درگاه دیگری انتخاب کنید\n  2  نمایش جزئیات تشخیصی\n\n  بازگشت به مدیریت گره  0\n\n  یک گزینه انتخاب کنید ›\n"
+  },
+  {
+    "name": "result-error-fa-80",
+    "lines": 15,
+    "maxWidth": 73,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  گره‌ها و اشتراک / تغییر درگاه ورودی عمومی\n\n  × تغییر کامل نشد\n  دلیل: بررسی کلاینت ناموفق بود\n  ✓ پیکربندی و سرویس پیشین بازگردانده و تأیید شد\n  درگاه ورودی عمومی: 8443\n  DNS، دیوار آتش و شنونده درگاه درخواستی را بررسی کنید، سپس تشخیص را اجرا\n  کنید. تغییر درگاه به‌تنهایی مسیر غیرقابل‌دسترس را ترمیم نمی‌کند.\n\n  1  درگاه دیگری انتخاب کنید\n  2  نمایش جزئیات تشخیصی\n\n  بازگشت به مدیریت گره  0\n\n  یک گزینه انتخاب کنید ›\n"
+  },
+  {
+    "name": "result-error-fr-40",
+    "lines": 19,
+    "maxWidth": 37,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Nœuds et partage / Port\n\n  × Le changement n'a pas abouti\n  Raison : la sonde client a échoué\n  ✓ Configuration et service\n  précédents vérifiés comme restaurés\n  Port d’entrée public : 8443\n  Vérifiez le DNS, le pare-feu et\n  l’écoute du port demandé, puis\n  lancez les diagnostics. Changer de\n  port ne répare pas un chemin\n  inaccessible.\n\n  1  Choisir un autre port\n  2  Voir les détails de diagnostic\n\n  0  Retour à la gestion du nœud\n\n  Choisissez une action ›\n"
+  },
+  {
+    "name": "result-error-fr-80",
+    "lines": 15,
+    "maxWidth": 75,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Nœuds et partage / Modifier le port d’entrée public\n\n  × Le changement n'a pas abouti\n  Raison : la sonde client a échoué\n  ✓ Configuration et service précédents vérifiés comme restaurés\n  Port d’entrée public : 8443\n  Vérifiez le DNS, le pare-feu et l’écoute du port demandé, puis lancez les\n  diagnostics. Changer de port ne répare pas un chemin inaccessible.\n\n  1  Choisir un autre port\n  2  Voir les détails de diagnostic\n\n  0  Retour à la gestion du nœud\n\n  Choisissez une action ›\n"
+  },
+  {
+    "name": "result-error-ko-40",
+    "lines": 18,
+    "maxWidth": 37,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  노드 및 공유 / 포트\n\n  × 변경이 완료되지 않았습니다\n  원인: 클라이언트 검증 실패\n  ✓ 이전 구성과 서비스 복구가\n  검증되었습니다\n  공개 진입 포트: 8443\n  요청 포트의 DNS, 방화벽과 리스너를\n  확인한 후 진단을 실행하세요. 포트만\n  변경해서는 연결 경로를 복구할 수\n  없습니다.\n\n  1  다른 포트 선택\n  2  진단 상세 보기\n\n  0  노드 관리로 돌아가기\n\n  작업을 선택하세요 ›\n"
+  },
+  {
+    "name": "result-error-ko-80",
+    "lines": 15,
+    "maxWidth": 72,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  노드 및 공유 / 공개 진입 포트 변경\n\n  × 변경이 완료되지 않았습니다\n  원인: 클라이언트 검증 실패\n  ✓ 이전 구성과 서비스 복구가 검증되었습니다\n  공개 진입 포트: 8443\n  요청 포트의 DNS, 방화벽과 리스너를 확인한 후 진단을 실행하세요. 포트만\n  변경해서는 연결 경로를 복구할 수 없습니다.\n\n  1  다른 포트 선택\n  2  진단 상세 보기\n\n  0  노드 관리로 돌아가기\n\n  작업을 선택하세요 ›\n"
+  },
+  {
+    "name": "result-error-ru-40",
+    "lines": 19,
+    "maxWidth": 38,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Узлы и ссылки / Порт\n\n  × Изменение не выполнено\n  Причина: проверка клиента не удалась\n  ✓ Прежняя конфигурация и служба\n  проверены как восстановленные\n  Публичный входной порт: 8443\n  Проверьте DNS, firewall и\n  прослушивание запрошенного порта,\n  затем запустите диагностику. Смена\n  порта сама по себе не устранит\n  недоступность.\n\n  1  Выбрать другой порт\n  2  Посмотреть диагностику\n\n  0  Вернуться к управлению узлом\n\n  Выберите действие ›\n"
+  },
+  {
+    "name": "result-error-ru-80",
+    "lines": 15,
+    "maxWidth": 77,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  Узлы и ссылки / Изменить публичный входной порт\n\n  × Изменение не выполнено\n  Причина: проверка клиента не удалась\n  ✓ Прежняя конфигурация и служба проверены как восстановленные\n  Публичный входной порт: 8443\n  Проверьте DNS, firewall и прослушивание запрошенного порта, затем запустите\n  диагностику. Смена порта сама по себе не устранит недоступность.\n\n  1  Выбрать другой порт\n  2  Посмотреть диагностику\n\n  0  Вернуться к управлению узлом\n\n  Выберите действие ›\n"
+  },
+  {
+    "name": "result-error-zh-40",
+    "lines": 16,
+    "maxWidth": 37,
+    "columns": 40,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  节点与分享 / 端口\n\n  × 修改未完成\n  原因：客户端探测失败\n  ✓ 已验证原配置和服务已恢复\n  对外入口端口：8443\n  检查请求端口的\n  DNS、防火墙和监听状态，再运行诊断；\n  仅换端口不能修复不可达链路。\n\n  1  重新选择端口\n  2  查看详细诊断\n\n  0  返回节点管理\n\n  选择操作 ›\n"
+  },
+  {
+    "name": "result-error-zh-80",
+    "lines": 15,
+    "maxWidth": 65,
+    "columns": 80,
+    "overwidth": [],
+    "catalogKey": false,
+    "hasPager": false,
+    "text": "  节点与分享 / 修改对外入口端口\n\n  × 修改未完成\n  原因：客户端探测失败\n  ✓ 已验证原配置和服务已恢复\n  对外入口端口：8443\n  检查请求端口的\n  DNS、防火墙和监听状态，再运行诊断；仅换端口不能修复不可达链路。\n\n  1  重新选择端口\n  2  查看详细诊断\n\n  0  返回节点管理\n\n  选择操作 ›\n"
+  }
+]

@@ -1,17 +1,25 @@
 {
   "schemaVersion": 2,
-  "currentRound": 107,
+  "currentRound": 109,
   "date": "2026-12-14",
-  "productHead": "cc1dfcee8",
-  "candidateSha256": "970cbabe3727a2a94a8dfcfc29110b88483fee41ede43cbc5ca6fabf0dd5b211",
+  "productHead": "69e2f86eb",
+  "candidateSha256": "448bb7149d55f6e7f37b7ec6f18d2a9a0742bf7c892c60924d5b8f3048b5ee09",
+  "candidateBinding": "r109f is final full-gates build only; PTY evidence is separately bound to r109a/c/d/e and no retroactive hash assignment is made.",
   "catalogMessages": 1377,
-  "currentCoverage": "menu-coverage-round107.json",
+  "currentCoverage": "menu-coverage-round109.json",
   "currentScreenMatrix": "design-screen-matrix-round107.json",
-  "currentReport": "report-round107-20261214.md",
-  "currentEvidenceIndex": "evidence/round107-20261214/",
+  "currentReport": "report-round109-20261214.md",
+  "currentEvidenceIndex": "evidence/round109-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round107 captured 18/18 screens on verified r107b and made structural hierarchy fixes; visual/owner acceptance and broad Goal requirements remain open. Round105 r104c binding is invalid because PTY actually executed r81e.",
+  "note": "Round109 adds six-language error/cancel evidence, controlled update E2E, direct diagnostics, local port retry/stable cancel and large-roster pagination. Final SHA CI must be read separately. Visual/owner acceptance and broad Goal requirements remain open. First r109 port driver accidentally executed r107a and is excluded from PASS evidence.",
   "history": [
+    {
+      "round": 109,
+      "coverage": "menu-coverage-round109.json",
+      "report": "report-round109-20261214.md",
+      "evidence": "evidence/round109-20261214/",
+      "productCommit": "69e2f86eb"
+    },
     {
       "round": 107,
       "coverage": "design-screen-matrix-round107.json",

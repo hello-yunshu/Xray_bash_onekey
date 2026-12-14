@@ -1,0 +1,13 @@
+ › [0m2
+[2J[H[1;36m  Menu › Maintenance and updates › Components & GeoData[0m
+
+  [36m1[0m  Configure signed component source…
+  [36m2[0m  Update the managed Xray component…
+  [36m3[0m  Update the managed Nginx component…
+  [36m4[0m  Update GeoData files…
+  [36m5[0m  View maintenance schedule status
+  [36m6[0m  Enable automatic GeoData refresh
+  [36m7[0m  Disable automatic GeoData refresh
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action

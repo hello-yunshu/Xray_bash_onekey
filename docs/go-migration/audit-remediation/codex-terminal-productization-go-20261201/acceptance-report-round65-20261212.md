@@ -1,8 +1,10 @@
-# 终端产品化阶段中文验收报告（截至 Round108a 证据补充）
+# 终端产品化阶段中文验收报告（截至 Round109）
 
 日期：2026-12-14。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 r108a（产品提交 `cc1dfcee8`，1,377 catalog；18 屏主矩阵为 17 帧 r107b + r107c 错误页，六语端口预览为 r108a），下方 Round80 及更早内容作为历史验收记录保留。Round81–107 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN` 与屏幕矩阵；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round109（最终产品提交 `69e2f86eb`，1,377 catalog），下方 Round80 及更早内容作为历史验收记录保留。Round81–109 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN` 与屏幕矩阵；本文件不是统一最终签收。
+
+**Round109 增量**：修复已回滚 Reality 故障页“建议诊断但无直接诊断动作”、端口非法值退出任务和首步取消被覆盖、大用户名单挤出对象动作。完成六语故障 12 组 40/80 + 6 组 120×40、取消 12 组、zh/fr 诊断导航、30 用户隔离 root 目标绑定和受控更新 15/15。全量 Go 门禁、race、catalog、r109f 构建通过。旧 r107a 误绑定已排除；各帧按 r109a/c/d/e 分别记录。最终 SHA CI 以 Round109 快照为准，外部 apt 403 与重跑不掩饰。整体仍 **NO_GO / OPEN**；详见 [Round109 报告](report-round109-20261214.md)。
 
 **Round107 增量**：完成 18/18 契约屏真实 PTY 采集和 PNG/VT，修正首页、窄屏页脚、relay、用户、删除预览、维护和错误结果层级。真实用户增删、Reality 新端口客户端成功/恢复、REJECT 回滚及 none/ws partial 通过。查明 Round105 实际执行旧 r81e，r104c 绑定作废并保留更正记录。独立视觉仍有 NOT_VIEWED，错误页 r107c 尚待复审，owner 未签收，其他 Goal 项未关闭；整体 **NO_GO / OPEN**。详见 [Round107 报告](report-round107-20261214.md)。
 

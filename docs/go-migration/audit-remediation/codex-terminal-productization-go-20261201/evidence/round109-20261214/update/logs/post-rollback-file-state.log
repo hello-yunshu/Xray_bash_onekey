@@ -1,0 +1,9 @@
+b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0  /opt/idleleo/bin/idleleo
+b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0  /opt/idleleo/bin/idleleo.previous
+idleleo 109.1.0-abcde (Go)
+{
+  "schemaVersion": 1,
+  "version": "109.1.0-abcde",
+  "sha256": "b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0",
+  "appliedAt": "2026-12-14T00:41:10Z"
+}
