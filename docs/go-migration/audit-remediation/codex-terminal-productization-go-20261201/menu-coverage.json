@@ -9,7 +9,7 @@
   "currentCoverage": "menu-coverage-round114.json",
   "currentReport": "report-round114-20261214.md",
   "currentEvidenceIndex": "evidence/round114-20261214/",
-  "currentCI": "pending final 65235b127 and evidence CI",
+  "currentCI": "evidence/round114-20261214/ci-a75eef7ec.json",
   "previousCI": "evidence/round112-20261214/ci-dd591c3f9.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
@@ -45,7 +45,7 @@
       "report": "report-round109-20261214.md"
     }
   ],
-  "evidenceHead": "a8393bf27",
+  "evidenceHead": "a75eef7ec",
   "productCIAllSuccess": true,
   "previousProductCIAllSuccess": true,
   "evidenceCIAllSuccess": true

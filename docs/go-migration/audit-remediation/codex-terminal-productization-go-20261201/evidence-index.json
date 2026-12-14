@@ -3,12 +3,12 @@
   "currentRound": 114,
   "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "65235b127",
+  "productAndEvidenceHead": "a75eef7ec",
   "productCommit": "65235b127b686502d382df1da906f3c56341f60c",
   "candidate": "r114b",
   "candidateSha256": "c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa",
-  "currentEvidenceCI": "pending final evidence CI",
-  "currentEvidenceCIAllSuccess": false,
+  "currentEvidenceCI": "evidence/round114-20261214/ci-a75eef7ec.json",
+  "currentEvidenceCIAllSuccess": true,
   "headNote": "Round114: 18 real contract screens with correct 40-column renders; 17 r113h + users r114b. Independent initial 15 PASS/3 PARTIAL/0 FAIL, two visual issues closed in limited recheck. Six-language five task families 180/180 after five r114b replacements; not six languages x all 18 screens or owner/Goal acceptance.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
   "previousRound112CI": "evidence/round112-20261214/ci-dd591c3f9.json",
@@ -607,5 +607,5 @@
   "productCI": "evidence/round111-20261214/ci-eef73adba.json",
   "finalEvidenceCIAllSuccess": true,
   "evidenceHead": null,
-  "evidenceCommit": "a8393bf2706ee59f34498590080c57513f522375"
+  "evidenceCommit": "a75eef7ec9885ac01f02c70a3f32db4a2df5822d"
 }

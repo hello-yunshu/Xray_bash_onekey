@@ -39,5 +39,14 @@
     "real Nginx/TLS partial, client import/QR/data plane, multi-inbound sharing",
     "secondary, all topologies, migration, restore matrix, old-session timing, native RTL/Windows/mobile",
     "online Actions translation, full dynamic message coverage, D2/OPS and formal release approval"
-  ]
+  ],
+  "ci": {
+    "productCommit": "65235b127",
+    "productAllSuccess": true,
+    "evidenceCommit": "a75eef7ec9885ac01f02c70a3f32db4a2df5822d",
+    "evidenceRuns": 8,
+    "evidenceAllSuccess": true,
+    "snapshot": "evidence/round114-20261214/ci-a75eef7ec.json",
+    "note": "2918e2f59 parity/Privacy failed due 180 host paths in matrix JSON; sanitized in a75eef7ec and all checks passed. Failure history retained in GitHub."
+  }
 }
