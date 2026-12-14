@@ -1,18 +1,25 @@
 {
   "schemaVersion": 2,
-  "currentRound": 109,
+  "currentRound": 110,
   "date": "2026-12-14",
-  "productHead": "8a5b4db59",
-  "candidateSha256": "916803ed6ef84f71e37c742ef40b7ee1ecdedfad46f74587a49d9ee9e85fe798",
-  "candidateBinding": "r109g is final full-gates build including generic result pagination; PTY evidence is separately bound to r109a/c/d/e and no retroactive hash assignment is made.",
+  "productHead": "d26dd4132",
+  "candidateSha256": "7afb673752a06a61a4d6cb8123b2fcb41a0ba68a319d3bf483ead20d8a490f5a",
+  "candidateBinding": "r110b full-gates and final valid home/share PTY; earlier r110a captures using old r109_pty are excluded.",
   "catalogMessages": 1377,
-  "currentCoverage": "menu-coverage-round109.json",
+  "currentCoverage": "menu-coverage-round110.json",
   "currentScreenMatrix": "design-screen-matrix-round107.json",
-  "currentReport": "report-round109-20261214.md",
-  "currentEvidenceIndex": "evidence/round109-20261214/",
+  "currentReport": "report-round110-20261214.md",
+  "currentEvidenceIndex": "evidence/round110-20261214/",
   "overall": "GOAL_NO_GO_OPEN",
   "note": "Round109 adds six-language error/cancel evidence, controlled update E2E, direct diagnostics, local port retry/stable cancel and large-roster pagination. Final SHA CI must be read separately. Visual/owner acceptance and broad Goal requirements remain open. First r109 port driver accidentally executed r107a and is excluded from PASS evidence.",
   "history": [
+    {
+      "round": 110,
+      "coverage": "menu-coverage-round110.json",
+      "report": "report-round110-20261214.md",
+      "evidence": "evidence/round110-20261214/",
+      "productCommit": "d26dd4132"
+    },
     {
       "round": 109,
       "coverage": "menu-coverage-round109.json",

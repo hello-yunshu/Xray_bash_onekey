@@ -1,0 +1,61 @@
+{
+  "candidateSha256": "7afb673752a06a61a4d6cb8123b2fcb41a0ba68a319d3bf483ead20d8a490f5a",
+  "cases": [
+    {
+      "name": "home-zh-80",
+      "lang": "zh",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-zh-120",
+      "lang": "zh",
+      "columns": 120,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-zh-40",
+      "lang": "zh",
+      "columns": 40,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-en-80",
+      "lang": "en",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-fr-80",
+      "lang": "fr",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-fa-80",
+      "lang": "fa",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-ru-80",
+      "lang": "ru",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    },
+    {
+      "name": "home-ko-80",
+      "lang": "ko",
+      "columns": 80,
+      "rows": 24,
+      "status": "PASS"
+    }
+  ]
+}

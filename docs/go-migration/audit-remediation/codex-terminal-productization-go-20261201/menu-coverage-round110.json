@@ -1,0 +1,26 @@
+{
+  "round": 110,
+  "date": "2026-12-14",
+  "productCommit": "d26dd41326fe759ea9f7abcbbe9fc71f267f1ea7",
+  "candidate": "r110b",
+  "candidateSha256": "7afb673752a06a61a4d6cb8123b2fcb41a0ba68a319d3bf483ead20d8a490f5a",
+  "catalogMessages": 1377,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "evidence": "evidence/round110-20261214/",
+  "report": "report-round110-20261214.md",
+  "newlyVerified": {
+    "home": "8 real PTY sessions: zh 80/120/40 and en/fr/fa/ru/ko 80; actual aligned columns verified from text; no overwidth or catalog keys",
+    "shareHost": "real en PTY: explicit first host, selected-user context, second S shows session default and empty input reuses it; no SNI inference or disk persistence",
+    "gates": "full go test, vet, cli+deploy race, catalog and build PASS in isolated network container",
+    "recovery": "r34 config SHA unchanged; no user/port mutation"
+  },
+  "invalidatedEvidence": "Initial r110a captures used r109_pty and actually executed old r109a despite binary preflight. Those frames are excluded. First r110b harness also reused that module until corrected to r110_pty.",
+  "notProven": [
+    "all six languages at 40/80/120 x 24/40 for every home variant and task result",
+    "owner visual acceptance or final 18-screen recapture at d26dd4132",
+    "TLS public-host derivation and multi-inbound/multi-user share matrix",
+    "real client import, QR scan and mobile SSH",
+    "generic long-result real PTY and all-caller visual acceptance",
+    "secondary, all topologies, live session disconnect, native RTL/Windows, online Actions, D2/OPS and prior open requirements"
+  ]
+}

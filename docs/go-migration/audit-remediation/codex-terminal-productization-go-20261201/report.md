@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-14，Round109）
+# 最新状态指针（2026-12-14，Round110）
+
+产品提交 `d26dd4132`。首页 80/120 列恢复双列事实编组，40 列保持紧凑；分享主机输入显示用户/节点，并支持本会话已确认地址的空值复用，不把 Reality SNI 当拨号地址。r110b 全量 Go test/vet、CLI+deploy race、1,377 catalog 与构建通过；8 组首页和真实分享会话 PTY 已归档。
+
+本轮再次排除了旧 PTY 模块导致的候选误绑定，旧帧标为无效；r34 配置 SHA 未变。整体仍 **NO_GO / OPEN**：六语全尺寸/全状态、18 屏终审与 owner 接受、TLS 主机推导、多对象分享、secondary/topology/session/native/online/OPS 等未关闭。详见 [Round110 报告](report-round110-20261214.md)。
+
+---
+
+# 历史状态指针（Round109）
 
 最终产品提交 `69e2f86eb`。本轮增加已验证回滚后的直接诊断动作、端口非法值局部重试与可停留取消页、大用户名单真实高度分页；全量 Go test/vet、CLI+deploy race、1,377 catalog 和 `r109f` 构建通过。
 
