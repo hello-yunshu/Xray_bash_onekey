@@ -1477,19 +1477,22 @@ func TestPublicPortInputRetriesInvalidValueWithoutDispatch(t *testing.T) {
 		dispatchCalls++
 		return 0, []byte(`{"dryRun":true,"changed":["public-port"],"transport":"raw"}`), nil
 	}
-	input := strings.NewReader("abc\n70000\n18445\n1\n")
+	input := strings.NewReader("abc\n70000\n18445\n0\n0\n")
 	var out, errOut bytes.Buffer
 	opts := Options{In: input, Out: &out, Err: &errOut}
 	data := menuDailyData{
 		PublicPort: menuDataValue[string]{State: menuDataKnown, Value: "8443"},
 		Inbounds:   menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Network: "raw", Security: "reality"}}},
 	}
-	result, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
-	if !ok || result.newPort != "18445" {
-		t.Fatalf("valid value after local errors did not reach preview: ok=%v result=%+v", ok, result)
+	_, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
+	if ok {
+		t.Fatal("cancelled preview unexpectedly returned a confirmed result")
 	}
 	if dispatchCalls != 1 {
-		t.Fatalf("dispatch calls=%d, want one dry-run after valid input", dispatchCalls)
+		t.Fatalf("dispatch calls=%d, want one dry-run after valid input and no apply", dispatchCalls)
+	}
+	if count := strings.Count(out.String(), i18n.T("en", "menu.publicPort.prompt")); count != 3 {
+		t.Fatalf("prompt count=%d, want initial plus one redraw after each of two invalid values:\n%s", count, out.String())
 	}
 	text := menuComparableText(out.String())
 	for _, want := range []string{

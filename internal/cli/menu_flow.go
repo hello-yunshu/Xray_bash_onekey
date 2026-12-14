@@ -215,12 +215,12 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			}
 			// EOF is a cancel: nothing is written and the caller must not
 			// fall through into a dispatch.
-			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, page)
+			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, build, page)
 			return "", false
 		}
 		value := stripTerminalControls(strings.TrimSpace(line))
 		if value == "0" {
-			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, page)
+			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, build, page)
 			return "", false
 		}
 		// The footer advertises "? Help" and "L Language", so both keys are
@@ -240,7 +240,7 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		if page.Validate != nil {
 			if message := page.Validate(value); message != "" {
 				if page.InlineValidation {
-					writeMenuInputValidation(opts, cfg, caps, page.Prompt, message)
+					writeMenuInputValidation(opts, caps, message)
 				} else {
 					fmt.Fprintln(opts.Err, message)
 				}
@@ -294,10 +294,10 @@ func menuReadDefaultValuePage(
 	return value, true
 }
 
-func writeMenuInputValidation(opts Options, cfg config, caps menuTerminalCaps, prompt, message string) {
-	// Repaint the complete input page would erase the operator's just-entered
-	// value in a real terminal scrollback. Instead write one bounded, wrapped
-	// warning below the prompt and redraw only the prompt for the next value.
+func writeMenuInputValidation(opts Options, caps menuTerminalCaps, message string) {
+	// The loop top redraws the current localized prompt after continue. Only
+	// write the bounded warning here; painting another prompt would stack two
+	// prompts after every invalid value.
 	text := "  ! " + message
 	for _, line := range wrapMenuDescription(text, max(1, caps.Columns-2)) {
 		if caps.Color {
@@ -305,16 +305,16 @@ func writeMenuInputValidation(opts Options, cfg config, caps menuTerminalCaps, p
 		}
 		_, _ = io.WriteString(opts.Out, line+"\n")
 	}
-	writeMenuPrompt(opts.Out, caps, prompt)
 }
 
-func menuRenderInputCancelledOrPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, input menuInputPage) {
+func menuRenderInputCancelledOrPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, build func(config) menuInputPage, input menuInputPage) {
 	if input.CancelReturnKey == "" {
 		menuRenderInputCancelled(opts, cfg, input)
 		return
 	}
 	menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
-		return menuPage{Title: input.Title, Breadcrumb: input.Breadcrumb}
+		current := build(c)
+		return menuPage{Title: current.Title, Breadcrumb: current.Breadcrumb}
 	}, input.CancelReturnKey)
 }
 
