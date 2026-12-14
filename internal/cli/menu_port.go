@@ -16,6 +16,8 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
+var menuPortAttemptDispatch = menuDispatchJSONErr
+
 // menuPortResult is what one public-port attempt actually produced. It keeps
 // the state, whether the core's real client probe passed, the bounded detail
 // the core reported, and whether re-selecting a port is a legitimate next step.
@@ -137,15 +139,48 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 		return menuPortResult{}, false
 	}
-	portRaw, ok := menuRead(ctx, scanner, opts, cfg, "menu.publicPort.prompt")
+	inboundIndex, _ := menuPortInbound(data)
+	node := ""
+	if data.Inbounds.State == menuDataKnown {
+		for _, inbound := range data.Inbounds.Value {
+			if inbound.Index == inboundIndex {
+				node = strings.TrimSpace(inbound.Security + " + " + inbound.Network)
+				break
+			}
+		}
+	}
+	breadcrumbKey := "menu.action.publicPort"
+	if detectMenuTerminalCaps(opts.In, opts.Out).Columns <= 60 {
+		breadcrumbKey = "menu.port.breadcrumb"
+	}
+	portRaw, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		summary := []menuRow{
+			{Text: fmt.Sprintf(i18n.T(c.lang, "menu.publicPort.current"), data.PublicPort.Value), Tone: menuToneMuted, Card: true},
+		}
+		if node != "" {
+			summary = append(summary, menuRow{Text: fmt.Sprintf(i18n.T(c.lang, "menu.publicPort.node"), node), Tone: menuToneMuted, Card: true})
+		}
+		return menuInputPage{
+			Title:            i18n.T(c.lang, "menu.category.1"),
+			Breadcrumb:       i18n.T(c.lang, breadcrumbKey),
+			Summary:          summary,
+			Prompt:           i18n.T(c.lang, "menu.publicPort.prompt"),
+			CancelReturnKey:  "menu.result.return.nodes",
+			InlineValidation: true,
+			Help:             []menuRow{menuHelpNote(c.lang, "menu.publicPort.precheck")},
+			Validate: func(value string) string {
+				port, err := strconv.Atoi(strings.TrimSpace(value))
+				if err != nil || port < 1 || port > 65535 {
+					return fmt.Sprintf(i18n.T(c.lang, "cli.xray.edit.portRange"), "--port")
+				}
+				return ""
+			},
+		}
+	})
 	if !ok {
 		return menuPortResult{}, false
 	}
-	port, err := strconv.Atoi(portRaw)
-	if err != nil || port < 1 || port > 65535 {
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		return menuPortResult{oldPort: data.PublicPort.Value, state: "NO_CHANGE", retryable: false}, true
-	}
+	port, _ := strconv.Atoi(portRaw)
 	if strconv.Itoa(port) == data.PublicPort.Value {
 		return menuPortResult{oldPort: data.PublicPort.Value, newPort: data.PublicPort.Value, state: "NO_CHANGE"}, true
 	}
@@ -165,7 +200,7 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		editFailure = err
 		errors.As(err, &reserved)
 	}
-	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, editCfg, "xray", args)
+	code, raw, errRaw := menuPortAttemptDispatch(ctx, opts, editCfg, "xray", args)
 	if code != 0 {
 		// A rejected preview is still a result: keep the old port, name the
 		// failing validation point when the core reported one, and leave the

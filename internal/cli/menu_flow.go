@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -27,6 +28,12 @@ type menuInputPage struct {
 	// default. The caller resolves empty input; required fields keep the
 	// historical rejection of empty input.
 	AllowEmpty bool
+	// CancelReturnKey, when set, replaces the transient cancel notice with a
+	// complete read-only result page and owns its single explicit 0 return.
+	CancelReturnKey string
+	// InlineValidation keeps Validate failures in the visible TTY transcript.
+	// Other input pages retain their historical stderr-only behavior.
+	InlineValidation bool
 }
 
 // menuNavKeys answers the two keys every page that shows "? Help" and
@@ -208,12 +215,12 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			}
 			// EOF is a cancel: nothing is written and the caller must not
 			// fall through into a dispatch.
-			menuRenderInputCancelled(opts, cfg, page)
+			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, page)
 			return "", false
 		}
 		value := stripTerminalControls(strings.TrimSpace(line))
 		if value == "0" {
-			menuRenderInputCancelled(opts, cfg, page)
+			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, page)
 			return "", false
 		}
 		// The footer advertises "? Help" and "L Language", so both keys are
@@ -232,7 +239,11 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		}
 		if page.Validate != nil {
 			if message := page.Validate(value); message != "" {
-				fmt.Fprintln(opts.Err, message)
+				if page.InlineValidation {
+					writeMenuInputValidation(opts, cfg, caps, page.Prompt, message)
+				} else {
+					fmt.Fprintln(opts.Err, message)
+				}
 				continue
 			}
 		}
@@ -281,6 +292,30 @@ func menuReadDefaultValuePage(
 		value = defaultValue
 	}
 	return value, true
+}
+
+func writeMenuInputValidation(opts Options, cfg config, caps menuTerminalCaps, prompt, message string) {
+	// Repaint the complete input page would erase the operator's just-entered
+	// value in a real terminal scrollback. Instead write one bounded, wrapped
+	// warning below the prompt and redraw only the prompt for the next value.
+	text := "  ! " + message
+	for _, line := range wrapMenuDescription(text, max(1, caps.Columns-2)) {
+		if caps.Color {
+			line = styleMenuRow(menuToneWarning, line)
+		}
+		_, _ = io.WriteString(opts.Out, line+"\n")
+	}
+	writeMenuPrompt(opts.Out, caps, prompt)
+}
+
+func menuRenderInputCancelledOrPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, input menuInputPage) {
+	if input.CancelReturnKey == "" {
+		menuRenderInputCancelled(opts, cfg, input)
+		return
+	}
+	menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
+		return menuPage{Title: input.Title, Breadcrumb: input.Breadcrumb}
+	}, input.CancelReturnKey)
 }
 
 func menuRenderInputCancelled(opts Options, cfg config, input menuInputPage) {

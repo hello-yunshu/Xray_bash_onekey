@@ -1386,6 +1386,59 @@ func TestPublicPortVerifiedRealityFailureDRunsDiagnosticTask(t *testing.T) {
 	}
 }
 
+func TestPublicPortInputRetriesInvalidValueWithoutDispatch(t *testing.T) {
+	original := menuPortAttemptDispatch
+	t.Cleanup(func() { menuPortAttemptDispatch = original })
+	dispatchCalls := 0
+	menuPortAttemptDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		dispatchCalls++
+		return 0, []byte(`{"dryRun":true,"changed":["public-port"],"transport":"raw"}`), nil
+	}
+	input := strings.NewReader("abc\n70000\n18445\n1\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	data := menuDailyData{
+		PublicPort: menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		Inbounds:   menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Network: "raw", Security: "reality"}}},
+	}
+	result, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
+	if !ok || result.newPort != "18445" {
+		t.Fatalf("valid value after local errors did not reach preview: ok=%v result=%+v", ok, result)
+	}
+	if dispatchCalls != 1 {
+		t.Fatalf("dispatch calls=%d, want one dry-run after valid input", dispatchCalls)
+	}
+	text := menuComparableText(out.String())
+	for _, want := range []string{
+		"8443",
+		"reality + raw",
+		"must be an integer between 1 and 65535",
+		i18n.T("en", "menu.publicPort.confirmPrompt"),
+	} {
+		if !strings.Contains(text, menuComparableText(want)) {
+			t.Errorf("port input flow missing %q:\n%s", want, out.String())
+		}
+	}
+}
+
+func TestPublicPortInputCancellationStaysUntilExplicitBack(t *testing.T) {
+	input := strings.NewReader("0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
+	data := menuDailyData{PublicPort: menuDataValue[string]{State: menuDataKnown, Value: "8443"}}
+	_, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
+	if ok {
+		t.Fatal("0 at port input unexpectedly continued")
+	}
+	text := menuComparableText(out.String())
+	if count := strings.Count(text, menuComparableText(i18n.T("en", "menu.cancelled"))); count != 1 {
+		t.Fatalf("cancel notice count=%d, want one: %s", count, out.String())
+	}
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.return.nodes"))) {
+		t.Fatalf("cancel frame did not offer explicit return: %s", out.String())
+	}
+}
+
 func TestPublicPortPreviewShowsPortsAndHidesLinksUntilAsked(t *testing.T) {
 	for _, language := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		page := menuPublicPortPreviewPage(config{lang: language}, "8443", "9443", "xhttp", false)
