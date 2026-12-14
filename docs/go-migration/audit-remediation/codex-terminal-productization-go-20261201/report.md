@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-15，Round116 客户端链补充）
+# 最新状态指针（2026-12-15，Round117）
+
+未选用户对象时按 S/C/U/R，现在会在重绘后的用户页持续显示本地化“先选择用户编号”，有效选择或翻页后清除；六语 × 四动作 24 组测试通过，无分享/UUID/删除误进入。新增六语 × 成功/部分/回滚 18 组真实分页模型 40×24 测试，全部通过。中文 80×24 真实 PTY 已取证，未发送删除确认，三用户配置 SHA 不变。
+
+r117a 全量 test/vet/race/catalog 与构建通过，SHA-256 `c9e79ce9…08442`，产品提交 `0e8f444ab`。这不等于全部结果真实 PTY、18 屏终审或 owner 接受；整体仍 **NO_GO / OPEN**。详见 [覆盖账本](menu-coverage-round117.json)。
+
+---
+
+# 历史状态指针（Round116 客户端链补充）
 
 在 `r114-port-pty` 一次性 Reality 容器中，真实主用户分享 URI 经现有 `clientprobe.ParseShareURI/Probe` 启动 Xray 客户端，请求公共 HTTP origin 得到 **200 / 64 字节**，服务端访问日志确认经 `VLESS-Reality-in -> direct`。菜单普通用户 QR 经 zbar 解码，与同一 root 新导出的 CLI URI 完全一致；公开 QR 模块已移除且不可解码。**回环 origin 仍超时，不能称全拓扑数据面通过；手机扫码 App、多用户/多 inbound 与 Nginx/TLS 未实测。** 详见 [客户端链记录](evidence/round116-20261215/client-chain.json)。
 
