@@ -595,7 +595,7 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			build := func(summary []menuRow, index, count int) menuPage {
 				p := base
 				p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
-				p.Footer = menuResultPagerFooter(cfg.lang, "menu.port.result.return", index, count, caps)
+				p.Footer = menuResultPagerNavFooter(cfg.lang, "menu.port.result.return", index, count, caps)
 				p.Prompt = i18n.T(cfg.lang, "menu.prompt")
 				if count > 1 {
 					p.OverflowNotice = ""

@@ -91,6 +91,29 @@ func TestMenuStatusTaskUsesTypedJSONAndReturns(t *testing.T) {
 	}
 }
 
+func TestMenuStatusTaskLanguageSwitchRebuildsRows(t *testing.T) {
+	oldDispatch, oldLang := menuStatusDispatch, menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuStatusDispatch = oldDispatch; menuSessionLang = oldLang })
+	raw, _ := json.Marshal(testMenuStatusReport())
+	menuStatusDispatch = func(_ context.Context, _ Options, _ config, _ string, _ []string) (int, []byte, []byte) {
+		return 0, raw, nil
+	}
+	reader := strings.NewReader("L\n2\n0\n")
+	var out, errOut bytes.Buffer
+	menuStatusTask(context.Background(), bufio.NewScanner(reader), Options{In: reader, Out: &out, Err: &errOut, TTY: true}, config{lang: "zh"})
+	if strings.Contains(errOut.String(), i18n.T("zh", "menu.invalid")) {
+		t.Fatalf("language key was not handled: %q", errOut.String())
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.status.configMismatch"))) {
+		t.Fatalf("status rows did not rebuild in English: %q", out.String())
+	}
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.return"))) {
+		t.Fatalf("English result footer missing: %q", out.String())
+	}
+}
+
 func TestMenuStatusCompactAndNotInstalledStates(t *testing.T) {
 	report := testMenuStatusReport()
 	page := menuPage{

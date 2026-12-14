@@ -2711,6 +2711,64 @@ func TestMenuASCIIUsesEphemeralEnglishAndPlainOutput(t *testing.T) {
 	}
 }
 
+func TestReadonlyResultFooterAdvertisesOnlyWorkingNavKeysAt40Columns(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		caps := menuTerminalCaps{Columns: 40, Rows: 23}
+		rows := menuResultPagerNavFooter(lang, "menu.result.return", 0, 2, caps)
+		page := menuPage{Footer: rows}
+		rendered := pageRowsForCaps(page, caps, false)
+		if len(rendered) > 2 {
+			t.Fatalf("%s nav footer wrapped into %d rows: %+v", lang, len(rendered), rows)
+		}
+		text := menuComparableText(strings.Join(func() []string {
+			var values []string
+			for _, row := range rows {
+				values = append(values, row.Text)
+			}
+			return values
+		}(), "\n"))
+		for _, key := range []string{"0", "?", "L", "N", "P"} {
+			if !strings.Contains(text, key) {
+				t.Errorf("%s footer omitted %s: %+v", lang, key, rows)
+			}
+		}
+	}
+}
+
+func TestReadonlyResultLanguageAndHelpKeysRemainFunctional(t *testing.T) {
+	oldLang := menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuSessionLang = oldLang })
+	for _, tc := range []struct {
+		name  string
+		input string
+		want  string
+	}{
+		{name: "language", input: "L\n2\n0\n", want: "en"},
+		{name: "help", input: "?\n0\n0\n", want: "zh"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			menuSessionLang = ""
+			input := strings.NewReader(tc.input)
+			var out, errOut bytes.Buffer
+			opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
+			paint := func(cfg config) menuPage {
+				return menuPage{Breadcrumb: i18n.T(cfg.lang, "menu.category.5"), Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.doctor.title"), Wrap: true}}}
+			}
+			cfg, action := menuReadonlyPaginatedResultLoop(context.Background(), bufio.NewScanner(input), opts, config{lang: "zh"}, paint, nil)
+			if action != "" || cfg.lang != tc.want {
+				t.Fatalf("cfg.lang=%q action=%q, want %q/return", cfg.lang, action, tc.want)
+			}
+			if strings.Contains(errOut.String(), i18n.T("zh", "menu.invalid")) {
+				t.Fatalf("?/L produced invalid-input error: %q", errOut.String())
+			}
+			if tc.name == "help" && !strings.Contains(out.String(), i18n.T("zh", "menu.help")) {
+				t.Fatalf("help key did not open help: %q", out.String())
+			}
+		})
+	}
+}
+
 func TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage(t *testing.T) {
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[

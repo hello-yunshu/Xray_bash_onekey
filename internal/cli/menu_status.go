@@ -47,12 +47,15 @@ func menuStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		if len(detailRows) > 0 {
 			options = append(options, menuResultOption{Key: "2", LabelKey: "menu.status.details"})
 		}
-		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
-			Title:          i18n.T(cfg.lang, "menu.action.status"),
-			Breadcrumb:     i18n.T(cfg.lang, "menu.ia.diagnostics"),
-			Summary:        menuStatusSummaryRows(cfg.lang, report),
-			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-		}, options, "menu.back")
+		var action string
+		cfg, action = menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuPage{
+				Title:          i18n.T(c.lang, "menu.action.status"),
+				Breadcrumb:     i18n.T(c.lang, "menu.ia.diagnostics"),
+				Summary:        menuStatusSummaryRows(c.lang, report),
+				OverflowNotice: i18n.T(c.lang, "menu.overflow"),
+			}
+		}, options)
 		switch action {
 		case "R":
 			_, raw, errRaw = menuStatusDispatch(ctx, opts, cfg, "status", []string{"--json"})

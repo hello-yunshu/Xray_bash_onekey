@@ -148,9 +148,7 @@ func menuReadonlyPaginatedResultLoop(ctx context.Context, scanner *bufio.Scanner
 		build := func(summary []menuRow, index, count int) menuPage {
 			p := base
 			p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
-			if count > 1 {
-				p.Footer = menuResultPagerFooter(cfg.lang, "menu.result.return", index, count, caps)
-			}
+			p.Footer = menuResultPagerNavFooter(cfg.lang, "menu.result.return", index, count, caps)
 			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
 			if count > 1 {
 				p.OverflowNotice = ""
@@ -384,9 +382,6 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, pageCount))
 			renderedPage = pageIndex
 		} else {
-			// build() owns the declarative prompt and cursor. Writing the same
-			// prompt again after N/P or another repaint creates a duplicate
-			// prompt line while waiting for input.
 			writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		}
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
@@ -424,6 +419,29 @@ func menuResultPagerFooter(lang, backKey string, page, count int, caps menuTermi
 			menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction},
 			menuRow{Text: "P  " + i18n.T(lang, "menu.result.previousPage"), Tone: menuToneAction},
 		)
+	}
+	return footer
+}
+
+// menuResultPagerNavFooter is for loops that answer both ? and L in addition
+// to 0/N/P. Loops without those handlers must use menuResultPagerFooter so
+// their visible footer never promises dead keys.
+func menuResultPagerNavFooter(lang, backKey string, page, count int, caps menuTerminalCaps) []menuRow {
+	if caps.Columns > 60 {
+		footer := menuShortcutRows(lang, caps, "0", backKey)
+		if count > 1 {
+			footer = append(footer,
+				menuRow{Text: "N  " + i18n.T(lang, "menu.result.nextPage"), Tone: menuToneAction},
+				menuRow{Text: "P  " + i18n.T(lang, "menu.result.previousPage"), Tone: menuToneAction},
+			)
+		}
+		return footer
+	}
+	// At 40 columns localized long return/page labels would consume three or
+	// four rows. The keys themselves remain stable and Help explains them.
+	footer := []menuRow{{Text: "0  ·  ?  ·  L", Tone: menuToneShortcut}}
+	if count > 1 {
+		footer = append(footer, menuRow{Text: "N  ·  P", Tone: menuToneAction})
 	}
 	return footer
 }
