@@ -1,3 +1,24 @@
+# Round115 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round115 只读设计审计 Agent | 对照 SCREEN_SPEC、screens.json 与 Round114 全部 18 份 render 文本，必要时查看 `menu*.go` | 判定首页/安装/旧版/故障/relay/端口预览与结果主结构基本成立；指出 ASCII 切语后非英文、用户结果裸事务状态、对象动作歧义、结果 shell 不统一、内部 inbound tag、中文孤短行、维护父项过长和结果 40×24 证据缺口。ASCII 与内部 tag 结论来自静态路径，非动态复现；不构成 owner 验收或 Goal 批准。 |
+| Round115 只读六语审计 Agent | 追踪 doctor、备份/恢复、组件预检、端口原因和探测详情的动态英文来源 | 证实 doctor 无入站漏登记、3 条原因未映射、恢复预览重复英文、沙箱恢复/回滚警告直出、组件预检说明直出等路径。主 Agent 本轮只修复前五项确定消息；组件和端口整句映射留待后续。审查者未运行 Go 测试或真实 PTY，静态结论未全部视为动态通过。 |
+| 主 Agent | Nginx `/proc` 线程 children 竞态的 RED/GREEN 修复、r115a–f 门禁、六语映射、ASCII/用户结果/节点名/维护父项修复、真实 doctor PTY、证据与 CI | `3c05547d9`、`440bbeb1b`、`8701de07b`；最终候选与 CI 以 Round115 报告为准。未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
+# Round114 子 Agent 与主 Agent 记录（2026-12-14）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立 18 屏视觉初审 Agent | 只读对照 SCREEN_SPEC、18 份真实 render 文本并抽查 PNG | 初审 **15 PASS / 3 PARTIAL / 0 FAIL**。三项为 users 对象指向、home-narrow/home-ascii 的 40 列证据尺寸；未批准整体设计或 Goal。 |
+| 独立限定复查 Agent | 复查 40 列渲染尺寸和 users 选择提示两项修正 | 两项均 **CLOSED**，仅限指定证据/屏显范围；未复核全部按键、六语、业务或 owner acceptance。 |
+| 独立六语矩阵 Agent | 五类页面 × 六语 × 40/80/120 列 × 24/40 行的真实 PTY 采集与结构验证 | 采集 180/180；首轮 175 PASS / 5 FAIL，r114b 重拍 5 个 users 40×40 失败帧后 180/180（含明确 supersession）。未覆盖其他 13 屏或全结果状态。 |
+| 主 Agent | 共享菜单/catalog、r114a/b 修复、18 屏与六语证据整合、脱敏、哈希、账本与 CI | 产品提交 `65235b127`；17 屏 r113h + users r114b。`a75eef7ec` 8/8 CI；`d45025996` parity 的 Nginx 代际测试失败，后续 Round115 定位并修复线程 children 枚举竞态。 |
+
+---
+
 # Round113 子 Agent 与主 Agent 记录（2026-12-14）
 
 | 参与者 | 实际范围 | 结果与边界 |

@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-14，Round114）
+# 最新状态指针（2026-12-14，Round115）
+
+Round115 修复 Nginx worker 代际检测只查主线程 children 的竞态（确定性 RED/GREEN、deploy/race 与全量门禁通过）；修复 ASCII 切语后任务页变 `?` 及可能持久化语言的问题；用户结果裸 `COMMITTED` 移入执行详情，add/remove 显示 `Reality · 8443`，维护父项收敛为“更新”且子页保留状态/检查/应用。新增 5 条六语稳定消息，catalog **1,400**。
+
+10 个真实 PTY 画面通过结构校验，4 项限定独立视觉复查 CLOSED；真实 doctor 六语无入站消息验证。最终 r115f SHA-256 `6b9c5d3a…f47`，`8701de07b` **8/8 可见 CI 成功**。整体仍 **NO_GO / OPEN**：六语全 18 屏/全状态、结果 40×24、统一结果导航、真实客户端与 Nginx/TLS 数据面、secondary/session/原生终端/在线 Actions/OPS 等未关闭，owner 未签收。详见 [Round115 报告](report-round115-20261214.md)。
+
+---
+
+# 历史状态指针（Round114）
 
 Round114 已完成 18 个契约屏真实采集与正确 40 列渲染：17 屏为 r113h，users 为 r114b；结构/PNG 尺寸 18/18。独立初审 15 PASS / 3 PARTIAL / 0 FAIL，40 列证据与 users 对象指向经限定复查 CLOSED。六语五类页面 180/180（175 原始通过 + 5 个 40×40 用户页由 r114b 替代重拍），r114b 全量门禁与 1,395 catalog 通过。真实 Reality 成功/失败回滚、none/ws partial、三用户和隔离恢复均有证据。
 

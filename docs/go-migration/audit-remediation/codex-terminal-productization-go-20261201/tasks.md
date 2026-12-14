@@ -1,4 +1,18 @@
-# 当前状态（2026-12-14，Round114）
+# 当前状态（2026-12-14，Round115）
+
+最终产品提交 `8701de07b`，r115f 全量 Go test/vet、CLI/deploy/xraycfg race、1,400 catalog 与构建通过；8/8 可见 CI 成功。Nginx 线程 children 枚举、ASCII 会话语言、用户结果详情、友好节点名和维护父项已修复；10 个真实 PTY 画面通过结构校验，4 项限定视觉复查 CLOSED。
+
+未完成：users 未选对象反馈、统一结果 shell、中文孤短行和导航/密度、六语 × 18 屏/全结果状态/结果 40×24、组件与端口等动态消息全量六语、真实客户端/Nginx TLS/多 inbound、secondary/全拓扑/恢复/旧会话、原生 RTL/Windows/手机、在线 Actions、D2/OPS 和 owner 视觉接受。整体 **NO_GO / OPEN**。详见 [Round115 报告](report-round115-20261214.md)。
+
+---
+
+# 历史状态（Round114）
+
+产品提交 `65235b127`，18 个契约屏真实采集（17 r113h + users r114b），六语五类页面矩阵 180/180（含 5 个明确替代重拍），catalog 1,395。`a75eef7ec` 8/8 CI；`d45025996` parity 的 Nginx worker 测试失败由 Round115 修复。owner 接受与 Goal 仍未通过。详见 [Round114 报告](report-round114-20261214.md)。
+
+---
+
+# 历史状态（Round113）
 
 最终产品提交 `caea579b3`，r113h 全量 Go 门禁、race、1,394 catalog 与构建通过。真实 PTY 关闭端口链接停留、用户 N/P 清选、重复邮箱具体原因与诊断入口、4/5 的 `L` 键冲突；独立复审的端口 `1` 动作错绑和多行根因丢失已修复。维护失败不再误称备份创建失败，中文目录 7 条韩文污染已清理。Round112 users 来源与哈希错误已更正，并补拍真实三用户页面。
 

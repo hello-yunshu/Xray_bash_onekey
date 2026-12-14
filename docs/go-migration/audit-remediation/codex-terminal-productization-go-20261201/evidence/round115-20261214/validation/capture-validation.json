@@ -1,0 +1,206 @@
+{
+  "round": 115,
+  "productCommit": "8701de07b",
+  "candidate": "r115f",
+  "candidateSha256": "6b9c5d3af14051e7c6d95e126cab33f88e8b2791aa9bead0e2d653d8139f6f47",
+  "source": "real PTY driven by docker exec -it into idleleo-r34-visual; terminal grid reconstructed from sanitized CRLF transcripts",
+  "notDesignMockups": true,
+  "mutationConfirmationsSent": 0,
+  "records": [
+    {
+      "id": "ascii-before-language-40x24",
+      "columns": 40,
+      "rows": 24,
+      "pass": true,
+      "physicalLines": 24,
+      "maxDisplayWidth": 34,
+      "overwidth": [],
+      "pngSize": [
+        384,
+        504
+      ]
+    },
+    {
+      "id": "ascii-language-chinese-selected-40x24",
+      "columns": 40,
+      "rows": 24,
+      "pass": true,
+      "physicalLines": 24,
+      "maxDisplayWidth": 36,
+      "overwidth": [],
+      "pngSize": [
+        384,
+        504
+      ]
+    },
+    {
+      "id": "ascii-users-after-chinese-40x24",
+      "columns": 40,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "Users",
+        "Reality - 8443",
+        "User number (0 back)"
+      ],
+      "forbid": [
+        "???",
+        "用户管理",
+        "添加用户"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 36,
+      "overwidth": [],
+      "pngSize": [
+        384,
+        504
+      ]
+    },
+    {
+      "id": "users-zh-r115f-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "physicalLines": 24,
+      "maxDisplayWidth": 50,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "add-user-friendly-node-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "Reality · 8443",
+        "输入用户名称"
+      ],
+      "forbid": [
+        "VLESS-Reality-in"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 42,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "add-user-cancel-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "已取消",
+        "未执行更改"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 22,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "primary-remove-protected-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "主用户不可删除"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 51,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "remove-preview-friendly-node-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "user-00002",
+        "Reality · 8443",
+        "确认移除",
+        "取消（默认）"
+      ],
+      "forbid": [
+        "VLESS-Reality-in",
+        "vless://"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 58,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "maintenance-short-update-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "1 更新",
+        "2 组件与 GeoData"
+      ],
+      "forbid": [
+        "更新：状态 / 检查 / 确认后应用"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 48,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    },
+    {
+      "id": "updates-nested-actions-zh-80x24",
+      "columns": 80,
+      "rows": 24,
+      "pass": true,
+      "require": [
+        "查看更新状态",
+        "检查更新",
+        "应用发行版本更新"
+      ],
+      "physicalLines": 24,
+      "maxDisplayWidth": 47,
+      "overwidth": [],
+      "pngSize": [
+        744,
+        504
+      ]
+    }
+  ],
+  "invalidAttempts": [
+    "ascii-attempt1-timeout: harness waited for Chinese after selection; target screen was reached but not used as final evidence.",
+    "users-attempt2: harness waited for English Users in a Chinese session and then selected primary; no mutation confirmation was sent.",
+    "Filename users-zh-r115d was renamed to r115f after export because the harness name was stale; preflight and binary SHA were r115f throughout."
+  ],
+  "postCaptureState": {
+    "threeUserConfigSha256": "e35f5725d1d6783b90daca0fa56c84c954720bfa6f58c8a45f389599b219369e",
+    "r34MainConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "containerXray": "active",
+    "mutationConfirmationsSent": 0
+  },
+  "limits": [
+    "TERM=dumb ASCII transcripts are append-only; old scrollback remains above the new page and is not evidence of broken modern-screen clearing.",
+    "No physical terminal, native RTL, Windows ConPTY or mobile SSH was tested in Round115.",
+    "Scoped visual CLOSED verdicts do not equal owner acceptance or full Goal qualification."
+  ],
+  "structuralPassed": 10,
+  "structuralTotal": 10,
+  "failures": []
+}

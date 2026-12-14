@@ -1,0 +1,24 @@
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit  ?  Help  L  Language
+  Choose an action > L
+  Change language
+
+  Used for this session only; system
+  settings were not changed.
+
+  1  Chinese
+  2  English   * Current
+  3  French
+  4  Persian
+  5  Russian
+  6  Korean
+
+  0  Cancel
+  Choose an action > 1
+Used for this session only; system
+settings were not changed.
+
+  0  Back
+  Choose an action >

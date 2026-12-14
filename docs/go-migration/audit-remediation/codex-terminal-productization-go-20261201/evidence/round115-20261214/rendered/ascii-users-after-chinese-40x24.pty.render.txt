@@ -1,0 +1,24 @@
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit  ?  Help  L  Language
+  Choose an action > 2
+  Users
+
+  Reality - 8443 - 3 users
+  Enter a user number to see actions
+  for that user. A adds a new user.
+
+  1 user-00001 - Primary
+  2 user-00002
+  3 user-00003
+
+  A  Add
+  S  Share
+  C  QR code
+  U  UUID
+  R  Remove
+
+  0  Back  ?  Help  L  Language
+  User number (0 back) >
