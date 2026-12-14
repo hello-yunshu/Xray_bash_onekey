@@ -1,0 +1,20 @@
+{
+  "round": 116,
+  "date": "2026-12-15",
+  "productCommit": "8701de07b",
+  "candidate": "r115f",
+  "candidateSha256": "6b9c5d3af14051e7c6d95e126cab33f88e8b2791aa9bead0e2d653d8139f6f47",
+  "scope": "representative exported VLESS+Reality URI, real Xray client public data plane, and menu QR payload identity",
+  "clientChain": "evidence/round116-20261215/client-chain.json",
+  "publicRealityDataPlane": "PASS HTTP/1.1 200, 64 bytes via speed.cloudflare.com over real Xray client; server access log confirms VLESS-Reality-in -> direct",
+  "loopbackOrigin": "NOT_VERIFIED_TIMEOUT; accepted and routed but no complete HTTP response; no security rule weakened",
+  "qr": "PASS zbar decode equals fresh CLI share URI; SHA-256 06679f1f1ac2408487547a034547d1ebdb10920d25b050bbd7d4e96a814f6382; public QR modules redacted and zbar cannot decode",
+  "notProven": [
+    "physical phone camera scan and third-party mobile app import",
+    "all users, multi-inbound and multi-topology sharing",
+    "loopback/public origins under every routing/finalrule configuration",
+    "Nginx/TLS certificate chain and full client matrix",
+    "six-language all-screen visual acceptance and owner approval"
+  ],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

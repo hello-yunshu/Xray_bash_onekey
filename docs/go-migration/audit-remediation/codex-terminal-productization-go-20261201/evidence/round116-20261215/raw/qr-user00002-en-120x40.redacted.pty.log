@@ -1,0 +1,98 @@
+[2J[H  Idleleo · Xray Manager 0.2.0-phase04
+
+  Xray: Unknown                                               Nginx: Not applicable
+  Protocol: Reality + raw                                     Public port 8443
+  Users 3                                                     Cert N/A
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 2
+[2J[H  Users
+
+  Credentials and connection links are hidden in this list.
+  Node: Reality · 8443 · Users: 3
+  Enter a user number to see actions for that user. A adds a new user.
+
+  1 user-00001 · Primary
+  2 user-00002
+  3 user-00003
+
+  A  Add
+  S  Show selected user's connection info
+  C  Show QR code for selected user
+  U  Change selected user's credentials (UUID)
+  R  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  User number (0 back) › 2
+[2J[H  Users
+
+  Credentials and connection links are hidden in this list.
+  Node: Reality · 8443 · Users: 3
+
+  1 user-00001 · Primary
+  2 ▸ user-00002
+  3 user-00003
+
+  A  Add
+  S  Show selected user's connection info
+  C  Show QR code for selected user
+  U  Change selected user's credentials (UUID)
+  R  Remove a user…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › c
+[2J[H  Users / Show selected user's connection info
+
+  Target: user-00002 · Reality · 8443
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the address clients dial (host or IP). Enter 0 to cancel. ›
+127.0.0.1
+[2J[H  Show QR code for selected user / Users
+
+  User user-00002 · reality/raw · 127.0.0.1:8443
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+                                                               
+  This link contains the selected user's credentials. Send it only to that user; do not post it publicly.
+
+  0  Return to Users
+
+  Choose an action ›

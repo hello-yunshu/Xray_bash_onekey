@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-14，Round115）
+# 最新状态指针（2026-12-15，Round116 客户端链补充）
+
+在 `r114-port-pty` 一次性 Reality 容器中，真实主用户分享 URI 经现有 `clientprobe.ParseShareURI/Probe` 启动 Xray 客户端，请求公共 HTTP origin 得到 **200 / 64 字节**，服务端访问日志确认经 `VLESS-Reality-in -> direct`。菜单普通用户 QR 经 zbar 解码，与同一 root 新导出的 CLI URI 完全一致；公开 QR 模块已移除且不可解码。**回环 origin 仍超时，不能称全拓扑数据面通过；手机扫码 App、多用户/多 inbound 与 Nginx/TLS 未实测。** 详见 [客户端链记录](evidence/round116-20261215/client-chain.json)。
+
+产品候选仍为 `8701de07b/r115f`；`8701de07b` 与证据提交 `a5d684cb7` 均为 8/8 可见 CI 成功。整体继续 **NO_GO / OPEN**。
+
+---
+
+# 历史状态指针（Round115）
 
 Round115 修复 Nginx worker 代际检测只查主线程 children 的竞态（确定性 RED/GREEN、deploy/race 与全量门禁通过）；修复 ASCII 切语后任务页变 `?` 及可能持久化语言的问题；用户结果裸 `COMMITTED` 移入执行详情，add/remove 显示 `Reality · 8443`，维护父项收敛为“更新”且子页保留状态/检查/应用。新增 5 条六语稳定消息，catalog **1,400**。
 
