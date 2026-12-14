@@ -1327,6 +1327,36 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 	}
 }
 
+func TestMenuShowResultPaginatesLongReportAndPreservesAction(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	t.Setenv("LINES", "24")
+	longDetail := strings.Repeat("A long diagnostic sentence stays intact and wraps by words. ", 18)
+	page := menuPage{
+		Title: "Runtime diagnostics",
+		Summary: []menuRow{
+			{Text: "Diagnostics need attention", Tone: menuToneWarning, Card: true, Wrap: true},
+			{Text: longDetail, Tone: menuToneMuted, Card: true, Wrap: true},
+		},
+	}
+	input := strings.NewReader("n\np\nR\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	action := menuShowResult(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, page, []menuResultOption{{Key: "R", LabelKey: "menu.doctor.recheck"}}, "menu.back")
+	if action != "R" {
+		t.Fatalf("action=%q, want R after N/P", action)
+	}
+	text := stripTestANSI(out.String())
+	if !strings.Contains(text, "1/2") || !strings.Contains(text, "2/2") {
+		t.Fatalf("long result did not expose both page statuses:\n%s", text)
+	}
+	if strings.Count(text, "Diagnostics need attention") < 2 {
+		t.Fatalf("headline was not retained on continuation pages:\n%s", text)
+	}
+	if !strings.Contains(text, i18n.T("en", "menu.doctor.recheck")) {
+		t.Fatalf("fixed action disappeared from paged result:\n%s", text)
+	}
+}
+
 func TestMenuUsersPaginationKeepsLargeRosterAndSelectedTarget(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		for _, cols := range []int{40, 80} {

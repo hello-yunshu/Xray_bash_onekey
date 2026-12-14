@@ -348,10 +348,27 @@ type menuResultOption struct {
 func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, options []menuResultOption, backKey string) string {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	page.Footer = []menuRow{{Text: "0  " + i18n.T(cfg.lang, backKey), Tone: menuToneShortcut}}
 	page = menuResultPage(cfg, page, options)
-	renderTerminalMenuPage(opts.Out, caps, page)
+	base := page
+	pageIndex := 0
+	build := func(summary []menuRow, index, count int) menuPage {
+		p := base
+		p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
+		p.Footer = menuResultPagerFooter(cfg.lang, backKey, index, count, caps)
+		p.Prompt = i18n.T(cfg.lang, "menu.prompt")
+		if count > 1 {
+			p.OverflowNotice = ""
+		}
+		return p
+	}
+	pages := menuPaginateResultRowsWithOptions(base.Summary, caps, build, true)
+	pageCount := len(pages)
+	renderedPage := -1
 	for ctx.Err() == nil {
+		if renderedPage != pageIndex {
+			renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, pageCount))
+			renderedPage = pageIndex
+		}
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
@@ -360,6 +377,10 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		choice := strings.TrimSpace(line)
 		if choice == "" || choice == "0" {
 			return ""
+		}
+		if next, handled := menuResultPageIndex(choice, pageIndex, pageCount); handled && pageCount > 1 {
+			pageIndex = next
+			continue
 		}
 		for _, option := range options {
 			if strings.EqualFold(choice, option.Key) {
