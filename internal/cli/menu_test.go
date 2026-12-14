@@ -1510,6 +1510,29 @@ func TestMenuUsersPageSelectsGlobal30ForRemoveThenCancels(t *testing.T) {
 	}
 }
 
+func TestUsersCompactActionsFit40ColumnsAt40Rows(t *testing.T) {
+	t.Setenv("COLUMNS", "40")
+	t.Setenv("LINES", "40")
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		users := make([]menuDailyUser, 30)
+		for i := range users {
+			users[i] = menuDailyUser{Index: i, DisplayName: fmt.Sprintf("user%02d", i+1), Primary: i == 0}
+		}
+		data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+			Index: 0, Tag: "Reality", Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: users},
+		}}}}
+		input := strings.NewReader("0\n")
+		var out bytes.Buffer
+		menuUsersPage(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: lang}, data, 0)
+		text := stripTestANSI(out.String())
+		for _, line := range strings.Split(strings.ReplaceAll(text, "\r", ""), "\n") {
+			if got := displayColumns(line); got > 40 {
+				t.Errorf("%s 40x40 users line width %d: %q", lang, got, line)
+			}
+		}
+	}
+}
+
 func TestUsersPromptAsksForObjectBeforeActions(t *testing.T) {
 	users := []menuDailyUser{{Index: 0, DisplayName: "alice", Primary: true}, {Index: 1, DisplayName: "bob"}}
 	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
@@ -1519,7 +1542,7 @@ func TestUsersPromptAsksForObjectBeforeActions(t *testing.T) {
 	var out bytes.Buffer
 	menuUsersPage(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, data, 0)
 	text := stripTestANSI(out.String())
-	if !strings.Contains(text, i18n.T("en", "menu.users.prompt")) {
+	if !strings.Contains(text, i18n.T("en", "menu.users.promptShort")) {
 		t.Fatalf("unselected users page did not ask for an object number at the prompt: %q", text)
 	}
 }

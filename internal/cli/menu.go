@@ -2303,7 +2303,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				selected = -1
 			}
 			actionKeys := []string{"menu.users.compact.add", "menu.users.action.share", "menu.users.action.qr", "menu.users.action.uuid", "menu.action.removeUser"}
-			if caps.Rows < 32 {
+			if caps.Columns <= 60 || caps.Rows < 32 {
 				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
 			actions = []menuRow{{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction}}
@@ -2375,7 +2375,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		if known && selected < 0 && len(users) > 0 {
 			// S/C/U/R are deliberately visible but inert until an explicit object
 			// number. Make the immediate next step visible at the prompt too.
-			promptKey = "menu.users.prompt"
+			promptKey = "menu.users.promptShort"
 		}
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, promptKey))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)

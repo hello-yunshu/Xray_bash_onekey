@@ -19517,6 +19517,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "30f5436b1a21a0f3efc619c51f0f94e620471c619d3f00779bafa8322b1e447f"
+    },
+    "menu.users.promptShort": {
+      "source": "User number (0 back)",
+      "context": "Go CLI user workspace: short prompt for explicit object selection on narrow terminals",
+      "translations": {
+        "en": "User number (0 back)",
+        "zh": "用户编号（0 返回）",
+        "fr": "Numéro d’utilisateur (0 retour)",
+        "fa": "شماره کاربر (۰ بازگشت)",
+        "ru": "Номер пользователя (0 назад)",
+        "ko": "사용자 번호(0 뒤로)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8f35d264e3e90afd81b74e89baf1b01abbe9f6cae1ebe4981c7c5cf342fad687"
     }
   },
   "translationAcceptance": {
