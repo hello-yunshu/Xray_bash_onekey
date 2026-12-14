@@ -1,4 +1,22 @@
-# 最新状态指针（2026-12-15，Round118）
+# 最新状态指针（2026-12-15，Round120）
+
+本轮继续收敛“结果页显示的键必须有效、切语后整页必须一致”：端口失败页 `D/d` 均可执行；端口 typed report 与证书续期结果在详情页切语返回后按新语言重建；日志跟随停止页支持 `?/L`，并保持单一异步输入 reader。OPS 告警和 drift 复用已有状态译文；备份锁、Bash 安装归属与 doctor 固定风险说明在去掉真实 `operation_failed` 外壳后精确映射，未知复合诊断不猜测翻译。
+
+新增 5 条六语词条，catalog **1,407**。独立复审发现“非 JSON stderr 详情丢失”和两处包装不命中，均已修复并获限定 **CLOSED**。r120c 全量 test/vet/CLI+deploy+xraycfg race/catalog/build 通过，SHA-256 `c2bf1df2…60e50c`，产品提交 `00931593c`。真实 OPS 中文→English 80 列及英文 40 列 PTY 均完成，连续返回 **rc=0**；另在复制沙箱的缺失日志路径验证“跟随失败停止页 → L → English → 返回”并 **rc=0**。原三用户 root 元数据 SHA 不变；图片由脱敏 PTY 重建，不是设计样例。
+
+本轮没有证明证书续期/端口详情的全部真实 PTY 路径，也没有关闭六语全 18 屏、最终单 SHA 重拍、owner 视觉、签名更新、全拓扑、公共 ACME、原生终端、在线 Actions 或 OPS。`efeec0661` 已有 8/8 CI；`00931593c` 已取得 **8/8 可见 CI 成功**，快照见 `evidence/round120-20261215/ci-00931593c.json`。整体仍 **NO_GO / OPEN**。详见 [Round120 覆盖账本](menu-coverage-round120.json)。
+
+---
+
+# 历史状态指针（Round119）
+
+只读分页结果与端口结果改用统一导航页脚：宽屏保留 `0/?/L`，≤60 列使用紧凑 `0 · ? · L`，多页另列 `N/P`；运行状态页接入可重建的只读循环，切语会更新正文。新增六语页脚、语言/帮助键和状态重建测试，r119b 全量门禁通过，SHA-256 `958c1202…7c7c`，产品提交 `efeec0661`，**8/8 CI 成功**。
+
+真实 PTY 已保存英文状态页，但采集器少算父菜单层级，目标画面后的干净退出记为 `NOT_PROVEN_COLLECTOR_TIMEOUT_AFTER_TARGET_CAPTURE`，未发送业务写入。该轮不等于所有结果循环、真实端口六语或 owner 验收完成；详见 [Round119 覆盖账本](menu-coverage-round119.json)。
+
+---
+
+# 历史状态指针（Round118）
 
 组件预检中两条稳定的英文说明已完成六语映射：服务未启动/未替换与激活后真实客户端检查；`idleleo update xray`、`idleleo doctor --deep` 保留，未知未来诊断不做猜测翻译。catalog **1,402**，r118a 全量 test/vet/race/catalog/build 通过，SHA-256 `d0f0e77a…ac0b`，产品提交 `244ec6cd8`。
 

@@ -1,4 +1,12 @@
-# 当前状态（2026-12-14，Round115）
+# 当前状态（2026-12-15，Round120）
+
+产品提交 `00931593c`，r120c 全量 Go test/vet、CLI/deploy/xraycfg race、1,407 catalog 与构建通过，SHA-256 `c2bf1df2…60e50c`。端口 D/d、端口/证书详情切语返回、日志停止页 `?/L`、OPS 稳定告警与六语原因映射已修复；独立复审三项问题 CLOSED。真实 OPS 80/40 列 PTY 干净退出，临时 root 元数据 SHA 不变。Round119 `efeec0661` 有 8/8 CI；`00931593c` 8/8 可见 CI 成功。
+
+未完成：所有结果循环统一导航与新路径实拍、六语 × 18 屏/全状态、最终单 SHA 重拍、中文折行与 owner 视觉、剩余动态消息、真实签名更新、全拓扑/迁移/恢复/旧会话、公共 ACME/Nginx 变更回滚、原生 RTL/Windows/手机、在线 Actions、D2/OPS。整体 **NO_GO / OPEN**。详见 [Round120 报告](report.md) 与 [覆盖账本](menu-coverage-round120.json)。
+
+---
+
+# 历史状态（Round115）
 
 最终产品提交 `8701de07b`，r115f 全量 Go test/vet、CLI/deploy/xraycfg race、1,400 catalog 与构建通过；8/8 可见 CI 成功。Nginx 线程 children 枚举、ASCII 会话语言、用户结果详情、友好节点名和维护父项已修复；10 个真实 PTY 画面通过结构校验，4 项限定视觉复查 CLOSED。
 

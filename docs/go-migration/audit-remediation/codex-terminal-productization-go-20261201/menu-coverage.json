@@ -1,18 +1,34 @@
 {
-  "currentRound": 118,
+  "currentRound": 120,
   "date": "2026-12-15",
-  "productHead": "244ec6cd8",
-  "previousProductHead": "0e8f444ab",
-  "candidate": "r118a",
-  "candidateSha256": "d0f0e77a91c6e7001a687b35e6c1bb76611a19f1ac97586fabce25997dbbac0b",
-  "catalogMessages": 1402,
-  "currentCoverage": "menu-coverage-round118.json",
-  "currentReport": "report-round115-20261214.md",
-  "currentEvidenceIndex": "evidence/round118-20261215/",
-  "currentCI": "evidence/round115-20261214/ci-a5d684cb7.json",
+  "productHead": "00931593c",
+  "previousProductHead": "efeec0661",
+  "candidate": "r120c",
+  "candidateSha256": "c2bf1df2c369eda2faf767367d7a77a707e1e51812883edd30ded9e12260e50c",
+  "catalogMessages": 1407,
+  "currentCoverage": "menu-coverage-round120.json",
+  "currentReport": "report.md",
+  "currentEvidenceIndex": "evidence/round120-20261215/",
+  "currentCI": "evidence/round120-20261215/ci-00931593c.json",
   "previousCI": "evidence/round112-20261214/ci-dd591c3f9.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 119,
+      "productHead": "efeec0661",
+      "coverage": "menu-coverage-round119.json",
+      "report": "report.md",
+      "ci": "evidence/round119-20261215/ci-efeec0661.json",
+      "note": "8/8 CI success; result navigation consistency; PTY target captured but collector exit timed out."
+    },
+    {
+      "round": 118,
+      "productHead": "244ec6cd8",
+      "coverage": "menu-coverage-round118.json",
+      "report": "report.md",
+      "evidenceHeadCI": "3dcb6a35c",
+      "note": "component preflight localization; evidence head 8/8 CI."
+    },
     {
       "round": 117,
       "productHead": "0e8f444ab",
@@ -69,7 +85,7 @@
       "report": "report-round109-20261214.md"
     }
   ],
-  "evidenceHead": "8701de07b",
+  "evidenceHead": "00931593c",
   "productCIAllSuccess": true,
   "previousProductCIAllSuccess": true,
   "evidenceCIAllSuccess": true

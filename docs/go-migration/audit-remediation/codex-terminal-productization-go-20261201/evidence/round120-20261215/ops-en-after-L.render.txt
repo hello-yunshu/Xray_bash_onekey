@@ -1,0 +1,24 @@
+  View operations summary / Diagnostics and speed
+
+  xray · role: node · TLS: Reality · transport: raw
+  Xray: sandbox not queried · Nginx: sandbox not queried · autostart: sandbox
+  not queried
+  Managed certificate: not present
+  Config drift: 0 · warnings: 2
+  recent failed changes: 0 · scheduled alerts: 0
+  Detail: Custom DNS configuration is present; managed edits preserve it
+  Detail: Custom routing configuration is present; managed edits preserve it
+
+  N  Next page
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+

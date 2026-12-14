@@ -1,0 +1,29 @@
+{
+  "round": 119,
+  "date": "2026-12-15",
+  "productCommit": "efeec0661",
+  "candidate": "r119b",
+  "candidateSha256": "958c1202df211abd2673c12f965eed88ff4ddd659a35df99bf7b289bf05a7c7c",
+  "catalogMessages": 1402,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closed": [
+    "Readonly paginated result and public-port loops now advertise ?/L only where those keys are handled",
+    "At <=60 columns the navigation footer uses compact 0/?/L and N/P rows instead of wrapping long localized labels",
+    "Runtime status now uses the rebuilding readonly result loop; language choice updates all rows and the caller config, and R/D/2 actions remain available",
+    "Six-language 40-column footer, language/help key, status language rebuild and 18 port-result pagination tests pass; full internal/cli package and r119b all-gates pass"
+  ],
+  "realPTY": {
+    "evidence": "evidence/round119-20261215/raw/status-en-after-L.pty.log",
+    "render": "status-en-after-L.png",
+    "flow": "5 -> D -> 1 runtime status; L -> English; return from language pause with 0",
+    "observed": "English status rows and 0 Return to Users / ? Help / L Change language",
+    "cleanExit": "NOT_PROVEN_COLLECTOR_TIMEOUT_AFTER_TARGET_CAPTURE",
+    "note": "Collector underestimated the additional parent-menu levels after the target frame; no business mutation was sent. Earlier failed path assumptions and r119a intermediate build are not final evidence."
+  },
+  "notProven": [
+    "all static result loops support or consistently omit ?/L across every task",
+    "real port-result PTY in all six languages and 40x24 states",
+    "six-language all-screen matrix, Chinese orphan wrapping, owner visual acceptance",
+    "component signed-update E2E, remaining dynamic port messages, public ACME/Nginx mutation and full D2/OPS"
+  ]
+}

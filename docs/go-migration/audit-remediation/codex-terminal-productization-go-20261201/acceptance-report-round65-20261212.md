@@ -1,21 +1,21 @@
-# 终端产品化阶段中文验收报告（截至 Round118）
+# 终端产品化阶段中文验收报告（截至 Round120）
 
 日期：2026-12-15。授权开发分支：`work/go-hardening-parity-20261119`。
 
-文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round118（产品提交 `244ec6cd8`，r118a，1,402 catalog），下方 Round109 及更早内容作为历史验收记录保留。Round110–118 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN`、`evidence/roundNNN-*` 与屏幕矩阵；本文件不是统一最终签收。
+文件名保留 `round65` 是为了维持既有链接；顶部状态已更新至 Round120（产品提交 `00931593c`，r120c，1,407 catalog），下方 Round109 及更早内容作为历史验收记录保留。Round110–120 的逐轮证据见对应 `report-roundNN`、`menu-coverage-roundNN`、`evidence/roundNNN-*` 与屏幕矩阵；本文件不是统一最终签收。
 
-## Round110–118 总体验收对照
+## Round110–120 总体验收对照
 
 **总体：`NO_GO / OPEN`，`RELEASE_AUTHORIZED=NO`，owner 视觉接受未授予。**
 
 | GOAL 要求 | 当前可核实证据 | 仍未证明 |
 |---|---|---|
 | 18 屏统一设计语言与真实截图 | Round114 完成 18/18 真实 PTY、VT/PNG 和尺寸校验；独立初审 15 PASS / 3 PARTIAL / 0 FAIL，两项限定 CLOSED；Round115 又修 ASCII、节点名、用户结果与维护父项，10 张新真实画面 10/10 结构通过、4 项限定复核 CLOSED | 18 屏不是同一最终 SHA；最新共享布局后未统一重拍；结果 shell、页界、密度、中文折行和全部视觉仍需独立终审与 owner 接受 |
-| 常用任务与对象/结果交互 | 未选 S/C/U/R 现在六语明确提示；用户机器状态移入详情；添加/删除显示友好节点；维护状态/检查/应用保留在子页；端口成功/部分/回滚六语 40×24 分页模型 18/18 | 全部任务真实 PTY、统一 `?/L`/返回契约、真实签名组件更新、证书/备份/网络全部失败与恢复路径 |
-| 六语与 Actions | catalog 1,402；doctor 无入站六语真实 `--deep`；恢复警告和组件预检稳定说明补齐；Round114 五类页面 180/180（含 5 个替代重拍） | 六语 × 全部 18 屏、全结果状态和动态消息；在线 Actions 真实验证、原生 RTL 与字形/bidi |
+| 常用任务与对象/结果交互 | 未选 S/C/U/R 六语提示；端口 D/d、只读结果与状态页导航一致；端口/证书详情切语返回重建；日志停止页 `?/L` 已真实 PTY 验证；OPS 40/80 列真实 PTY 干净退出；端口六语分页模型 18/18 | 全部任务真实 PTY、所有结果循环统一 `?/L`/返回契约、证书/端口详情新路径实拍、真实签名组件更新、全部失败与恢复路径 |
+| 六语与 Actions | catalog 1,407；doctor/恢复/组件预检及 OPS、备份锁、Bash 归属等稳定消息补齐；Round114 五类页面 180/180（含 5 个替代重拍） | 六语 × 全部 18 屏、全结果状态和剩余动态消息；在线 Actions 真实验证、原生 RTL 与字形/bidi |
 | Go 核心、安全与事务 | 所有菜单仍调用既有 CLI/core；本轮未重写业务管理逻辑，未放宽 Guard/finalrule/回滚；多次采集前后配置 SHA 不变 | 全拓扑、迁移、恢复、旧会话、故障注入与事务中断矩阵仍未完整关闭 |
 | 真实 Xray/Nginx/客户端 | Reality 分享 URI → 真实 Xray 客户端公共 HTTP 200/64 字节；Nginx TLS 8443 → WS 10000 分享 URI 在固定受管叶子证书下同样 200/64；QR zbar 载荷与 CLI URI 哈希一致；服务端访问日志相互印证 | 回环 origin 超时；公共受信证书/ACME/有效期、Nginx 端口变更回滚、多用户/多 inbound、手机扫码 App、全拓扑与完整数据面矩阵 |
-| 构建、门禁与 CI | r115f/r117a/r118a 全量 test/vet/race/catalog/build 通过；`8701de07b`、`a5d684cb7`、`597d882e9`、`6fa975afe`、`ba9456b0e` 均有 8/8 可见 CI 成功记录 | `244ec6cd8` 与最新证据 HEAD 的最终 CI 必须以各自快照为准；旧 SHA 绿灯不能替代新 HEAD；正式 OPS 34 类与重签未完成 |
+| 构建、门禁与 CI | r118a/r119b/r120c 全量 test/vet/race/catalog/build 通过；`efeec0661` 8/8 CI；`3dcb6a35c`、`8701de07b`、`a5d684cb7`、`597d882e9`、`6fa975afe`、`ba9456b0e` 也有 8/8 记录 | `00931593c` 已 8/8 CI 成功；正式 OPS 34 类与重签未完成 |
 | 交付物与子 Agent | `report.md`、`tasks.md`、`menu-coverage*.json`、`evidence-index.json`、`visual-review.md`、`agent-handoffs.md`、脱敏 raw/rendered、失败尝试和 SHA256SUMS 持续更新 | 最终 owner 验收、完整 D2/OPS 签字、发布授权；未合并 main、未打 tag、未发布、未操作生产 VPS |
 
 代表真实图片：[ASCII 用户页](evidence/round115-20261214/rendered/ascii-users-after-chinese-40x24.pty.png)、[中文删除预览](evidence/round115-20261214/rendered/remove-preview-friendly-node-zh-80x24.pty.png)、[维护父项](evidence/round115-20261214/rendered/maintenance-short-update-zh-80x24.pty.png)、[未选对象提示](evidence/round117-20261215/users-unselected-r-zh-80x24.png)。这些均由真实 PTY 重建，不是设计样例或物理终端照片。QR 公开图已去除可解码模块。

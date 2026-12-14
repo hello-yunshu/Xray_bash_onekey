@@ -1,3 +1,34 @@
+# Round120 子 Agent 与主 Agent 记录（2026-12-15）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立结果导航 QA Agent | 只读审计所有结果/分页/详情循环的可见快捷键、语言重建、N/P、EOF | 报告 5 项：日志停止页 `?/L` 死键、端口详情语言不重建、证书详情返回旧语言、医生 N/P 疑似冲突、端口大写 D 只接受精确大写。主 Agent 修复前三项与大小写；医生项经真实 18 检查 × 六语 × 40/80/120 列 × 24/40 行页面模型证明每个语义页只需一个物理页，未改通用分发。审查者本机无 Go，结论为静态路径审计。 |
+| 独立六语 QA Agent | 只读盘点 doctor、备份、端口、OPS、组件预检的稳定英文来源 | 报告 5 项：doctor 重启风险、备份锁、Bash ownership、OPS 裸 token、预检成功句。主 Agent 均精确映射；未知动态输出不翻译。审查者未运行 Go/PTY。 |
+| 独立 Round120 diff 复审 Agent | 只读审查 14 个产品/测试文件及调用链 | 初轮指出 3 项：非 JSON stderr 详情丢失、备份锁与 ownership 的真实 `operation_failed` 包装不命中。主 Agent 补六语包装与 plain-stderr 回归后，同一 Agent 对三项均判 **CLOSED**，新引入问题 NONE；未独立复跑 Go，不批准整体 Goal。 |
+| 主 Agent | 共享 `menu.go`/flow 调用、端口/证书/日志/OPS、catalog、测试、r120a–c 构建、真实 PTY、证据与 CI | 产品提交 `00931593c`；r120c 全量门禁通过。真实 OPS 80/40 列 PTY rc=0；临时 root 元数据 SHA 不变。未执行续期/备份/端口写入，未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
+# Round114–115 子 Agent 记录补遗
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round114 独立 18 屏初审 Agent | 对照 SCREEN_SPEC、screens.json、18 份真实 render 与抽查 PNG | 15 PASS / 3 PARTIAL / 0 FAIL；未批准整体设计或 Goal。 |
+| Round114 限定复查 Agent | 40 列渲染尺寸与 users 对象指向两项 | 两项 **CLOSED**，仅限指定证据，不代表其他屏幕/六语/业务验收。 |
+| Round114 六语矩阵 Agent | 五类页面 × 六语 × 尺寸的真实 PTY 与结构验证 | 180/180（175 原始通过 + 5 个 40×40 users 替代重拍）；不是全 18 屏或全结果状态。 |
+| Round115 四项限定视觉复核 | ASCII、用户结果、节点友好名、维护父项等指定修正 | 四项 **CLOSED**，仅限复核范围；owner 未签收。 |
+
+---
+
+# Round116–119 主 Agent 与证据记录
+
+- **Round116**：主 Agent 复用现有 `clientprobe` 和真实分享 URI 完成 Reality 公共 HTTP 200/64 字节、Nginx TLS/WS 200/64 字节及 QR zbar 一致性；回环 origin 超时和自签过期证书边界保留。未将客户端探测等同于全拓扑或手机 App 验收。
+- **Round117**：主 Agent 修复未选用户 S/C/U/R 的持续提示，补六语 × 四动作和 18 组 40×24 结果分页模型，真实中文 PTY 未发送删除写入。
+- **Round118**：主 Agent 精确映射两条组件预检稳定说明，catalog 1,402；未知诊断仍保留首行。没有真实签名 manifest 更新 E2E。
+- **Round119**：主 Agent 统一只读/端口结果导航页脚并重建运行状态语言；r119b 全量门禁通过，`efeec0661` 8/8 CI。真实状态页目标已保存，但采集器退出超时，`cleanExit` 未证明，未记作干净退出。
+
+---
+
 # Round115 子 Agent 与主 Agent 记录（2026-12-14）
 
 | 参与者 | 实际范围 | 结果与边界 |
