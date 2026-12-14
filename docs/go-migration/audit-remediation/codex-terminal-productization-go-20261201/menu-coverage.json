@@ -1,18 +1,26 @@
 {
-  "currentRound": 120,
+  "currentRound": 121,
   "date": "2026-12-15",
-  "productHead": "00931593c",
-  "previousProductHead": "efeec0661",
-  "candidate": "r120c",
-  "candidateSha256": "c2bf1df2c369eda2faf767367d7a77a707e1e51812883edd30ded9e12260e50c",
-  "catalogMessages": 1407,
-  "currentCoverage": "menu-coverage-round120.json",
+  "productHead": "340d91953",
+  "previousProductHead": "00931593c",
+  "candidate": "r121b",
+  "candidateSha256": "7169732bfbac8ee1c206b68612250bf3584594b02c94b1d2de1a92b3ffe5212d",
+  "catalogMessages": 1411,
+  "currentCoverage": "menu-coverage-round121.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round120-20261215/",
-  "currentCI": "evidence/round120-20261215/ci-00931593c.json",
+  "currentEvidenceIndex": "evidence/round121-20261215/",
+  "currentCI": "evidence/round121-20261215/ci-340d91953.json",
   "previousCI": "evidence/round112-20261214/ci-dd591c3f9.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 120,
+      "productHead": "00931593c",
+      "coverage": "menu-coverage-round120.json",
+      "report": "report.md",
+      "ci": "evidence/round120-20261215/ci-00931593c.json",
+      "note": "8/8 CI; result language and stable diagnostics."
+    },
     {
       "round": 119,
       "productHead": "efeec0661",
@@ -86,7 +94,7 @@
     }
   ],
   "evidenceHead": "00931593c",
-  "productCIAllSuccess": true,
+  "productCIAllSuccess": false,
   "previousProductCIAllSuccess": true,
   "evidenceCIAllSuccess": true
 }

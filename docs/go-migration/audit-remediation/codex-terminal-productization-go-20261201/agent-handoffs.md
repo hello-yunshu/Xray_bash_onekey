@@ -1,3 +1,13 @@
+# Round121 子 Agent 与主 Agent 记录（2026-12-15）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立 18 屏设计 QA Agent | 只读完整阅读 GOAL/SCREEN_SPEC/screens.json 与 Round121 全部 18 份 render 文本，抽查历史图和源码 | 初审 **14 PASS / 4 PARTIAL / 0 FAIL**；四项为 None TLS、`[x]`、中文孤行、维护编号间距。仅文本审阅，未评价 ANSI/字形，不批准 owner/Goal。 |
+| 同一 Agent 限定复查 | 只复查 r121b 重拍的 home-fault/home-relay/result-error/maintenance | 四项均 **CLOSED**；不代表其他 14 屏、六语、图片或整体验收。 |
+| 主 Agent | 共享菜单/折行/协议显示、测试、r121a/b 构建、真实 PTY 与用户/端口事务、脱敏、渲染、矩阵与 CI | 产品提交 `37861c9f1`、`340d91953`；18/18 真实采集，配置与故障规则恢复。旧 COMMITTED 等待条件和 none/ws 恢复断言两次 harness 问题均如实记录，未伪装成产品失败或通过。 |
+
+---
+
 # Round120 子 Agent 与主 Agent 记录（2026-12-15）
 
 | 参与者 | 实际范围 | 结果与边界 |

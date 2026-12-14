@@ -1,4 +1,12 @@
-# 当前状态（2026-12-15，Round120）
+# 当前状态（2026-12-15，Round121）
+
+18/18 契约屏已有真实 PTY、VT 文本和 PNG：14 屏 r121a/`37861c9f1` + 4 屏 r121b/`340d91953`。独立文本初审 14 PASS / 4 PARTIAL / 0 FAIL，四项限定复查 CLOSED；不是六语、图片/字形或 owner 签收。真实用户增删/取消、Reality 成功/拒绝回滚和 none/ws partial 已在一次性容器完成并恢复配置。r121a/b 全量门禁通过，catalog 1,411；`37861c9f1` 8/8 CI，`340d91953` CI 以本轮快照为准。
+
+未完成：同一最终 SHA 的 18 屏重拍、六语 × 全状态/尺寸、ANSI/字形独立终审、owner 视觉、剩余动态消息与新路径全 PTY、签名更新、公共 ACME/Nginx 变更、全拓扑/客户端、secondary/迁移/旧会话、原生 RTL/Windows/手机、在线 Actions、D2/OPS。整体 **NO_GO / OPEN**。详见 [屏幕矩阵](design-screen-matrix-round121.json) 与 [Round121 覆盖账本](menu-coverage-round121.json)。
+
+---
+
+# 历史状态（Round120）
 
 产品提交 `00931593c`，r120c 全量 Go test/vet、CLI/deploy/xraycfg race、1,407 catalog 与构建通过，SHA-256 `c2bf1df2…60e50c`。端口 D/d、端口/证书详情切语返回、日志停止页 `?/L`、OPS 稳定告警与六语原因映射已修复；独立复审三项问题 CLOSED。真实 OPS 80/40 列 PTY 干净退出，临时 root 元数据 SHA 不变。Round119 `efeec0661` 有 8/8 CI；`00931593c` 8/8 可见 CI 成功。
 

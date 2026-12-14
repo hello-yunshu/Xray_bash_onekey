@@ -1,4 +1,14 @@
-# 最新状态指针（2026-12-15，Round120）
+# 最新状态指针（2026-12-15，Round121）
+
+本轮首次在**同一产品主线的紧邻候选**上完成 18/18 契约屏真实 PTY 采集、VT 文本与 PNG：14 屏为 r121a/`37861c9f1`，home-fault、home-relay、maintenance、result-error 经独立文本初审后由 r121b/`340d91953` 重拍。独立审查初始 **14 PASS / 4 PARTIAL / 0 FAIL**；四项分别为 `None + ws`、歧义 `[x]`、中文错误建议孤行、维护编号间距，限定复查均 **CLOSED**。这不是六语、颜色/字形、物理终端或 owner 验收。
+
+真实业务采集限于一次性容器：完成用户添加/删除/取消、Reality 端口成功与拒绝回滚、none/ws partial；配置恢复到原 SHA，iptables 故障规则删除。另修复选中对象文字化、状态页返回诊断组、40 列返回/帮助/语言短标签、未知服务诊断建议、日志原始 `lstat` 移入详情、数字编号折行间距。catalog **1,411**，r121a/r121b 全量 test/vet/race/catalog/build 通过；`37861c9f1` **8/8 CI**，`340d91953` 的 CI 以最终快照为准。
+
+整体仍 **NO_GO / OPEN**：18 屏尚未全部绑定同一最终 SHA，六语全状态、ANSI/字形独立终审、owner 接受、公共 ACME/Nginx 变更、全拓扑/客户端、secondary/迁移/旧会话、原生终端、在线 Actions 与 OPS 未关闭。详见 [屏幕矩阵](design-screen-matrix-round121.json) 与 [Round121 覆盖账本](menu-coverage-round121.json)。
+
+---
+
+# 历史状态指针（Round120）
 
 本轮继续收敛“结果页显示的键必须有效、切语后整页必须一致”：端口失败页 `D/d` 均可执行；端口 typed report 与证书续期结果在详情页切语返回后按新语言重建；日志跟随停止页支持 `?/L`，并保持单一异步输入 reader。OPS 告警和 drift 复用已有状态译文；备份锁、Bash 安装归属与 doctor 固定风险说明在去掉真实 `operation_failed` 外壳后精确映射，未知复合诊断不猜测翻译。
 
