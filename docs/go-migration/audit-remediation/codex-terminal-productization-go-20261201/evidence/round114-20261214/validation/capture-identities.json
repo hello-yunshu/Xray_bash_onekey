@@ -136,11 +136,12 @@
     "sanitizedBytes": 478
   },
   "users.pty": {
-    "candidate": "r113h",
-    "candidateSha256": "1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
+    "candidate": "r114b",
+    "candidateSha256": "c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa",
     "rawSha256": "c25e8f995ba23e7ecba94f19d1c65d4dc11c2f22e9f215de2acf2b828e646dd0",
-    "sanitizedSha256": "3445e75d7afae46f573cc6088ae57ff8036f0f2612dbc219d113aa2b29c50dcc",
+    "sanitizedSha256": "276d18e5c2c92fd31977c7e653e7fa34cf6c19c5b923916ab2df8ec800f6c8a9",
     "rawBytes": 459,
-    "sanitizedBytes": 459
+    "sanitizedBytes": 473,
+    "supersedes": "r113h users frame; explicit short object prompt"
   }
 }

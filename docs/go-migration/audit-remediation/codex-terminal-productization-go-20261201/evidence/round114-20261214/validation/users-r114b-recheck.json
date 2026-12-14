@@ -1,0 +1,78 @@
+{
+  "candidate": "r114b",
+  "candidateSha256": "c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa",
+  "total": 7,
+  "passed": 7,
+  "records": [
+    {
+      "name": "users-en-40x40.pty",
+      "lang": "en",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "22d277dde21079d493b9be04921f9a596011419467fec032d22e72eb97f0f208",
+      "pass": true
+    },
+    {
+      "name": "users-fa-40x40.pty",
+      "lang": "fa",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "b150044641cfa2869f050cd8da0abb317ca623f87e240d6132e0df0522f8762b",
+      "pass": true
+    },
+    {
+      "name": "users-fr-40x40.pty",
+      "lang": "fr",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "74f23145119ffab634ab8e256f17c74c7a59c0e329d775a5b9484f4d3f2d4439",
+      "pass": true
+    },
+    {
+      "name": "users-ko-40x40.pty",
+      "lang": "ko",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "ad9f21be687c72c6a3c1d5c280052888eb13d3f23110a71e8c953cdf549104b1",
+      "pass": true
+    },
+    {
+      "name": "users-ru-40x40.pty",
+      "lang": "ru",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "6e08a68677cf62442459399128921e8d03348ca19ce6e4b1ff0a1a7bca7956ae",
+      "pass": true
+    },
+    {
+      "name": "users-zh-40x40.pty",
+      "lang": "zh",
+      "columns": 40,
+      "rows": 40,
+      "physicalLines": 40,
+      "overwidth": [],
+      "sha256": "0d6433b937c8969807357592e794696f3c20b97e04674d2b5965fe672b7640ff",
+      "pass": true
+    },
+    {
+      "name": "users-zh-80x24.pty",
+      "lang": "zh",
+      "columns": 80,
+      "rows": 24,
+      "physicalLines": 17,
+      "overwidth": [],
+      "sha256": "d812e35f0e48611811e6ed8449921b32c03433808bb49479ba45f1296da51e6a",
+      "pass": true
+    }
+  ]
+}

@@ -2,32 +2,177 @@
   "round": 114,
   "date": "2026-12-14",
   "productCommit": "caea579b368ef19123f7a8b139bc2da0f16dcced",
-  "candidate": "r113h",
+  "candidate": "mixed: 17 screens r113h + users r114b",
   "candidateSha256": "1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
   "capturePresence": "18/18",
   "structuralValidation": "18/18 no overwidth, no catalog key leak, prompt present, physical lines <= terminal rows",
   "ownerAcceptance": "NOT_GRANTED",
-  "overall": "SAME_SHA_18_18_CAPTURED_PENDING_INDEPENDENT_REVIEW",
+  "overall": "18_18_CAPTURED; TWO INITIAL VISUAL PARTIALS CLOSED; OWNER_PENDING",
   "evidence": "evidence/round114-20261214/",
   "screens": [
-    {"id":"home-healthy","size":[80,24],"source":"r34 real read-only home","transaction":"none"},
-    {"id":"home-narrow","size":[40,24],"source":"r34 real read-only home","transaction":"none"},
-    {"id":"home-new","size":[80,24],"source":"r34 isolated empty root","transaction":"synthetic state only"},
-    {"id":"home-legacy","size":[80,24],"source":"r34 isolated legacy fixture","transaction":"synthetic state only"},
-    {"id":"home-fault","size":[80,24],"source":"r34 temporary real Xray stop/start","transaction":"restored active; config SHA unchanged"},
-    {"id":"home-relay","size":[80,24],"source":"r34 temporary relay metadata and unreferenced fragment","transaction":"metadata byte-restored; fragment and newly created empty parent removed"},
-    {"id":"users","size":[80,24],"source":"r34 /tmp/r113-three-root","transaction":"three real users created earlier by Go transactions; read-only capture"},
-    {"id":"add-user","size":[80,24],"source":"r113-three-root add-name page","transaction":"cancelled before name submission"},
-    {"id":"remove-preview","size":[80,24],"source":"r113u03 removal confirmation","transaction":"captured before confirmation; then cancelled; config SHA unchanged"},
-    {"id":"port-preview","size":[80,24],"source":"disposable r114-port-pty Reality container","transaction":"real 8443->18445 preview then confirmed"},
-    {"id":"result-ok","size":[80,24],"source":"r114-port-pty","transaction":"COMMITTED; config/service and real VLESS+Reality new-port probe passed"},
-    {"id":"result-error","size":[80,24],"source":"r114-port-pty NO_COLOR","transaction":"temporary iptables REJECT 18445; real probe failure and verified rollback; rule removed"},
-    {"id":"result-partial","size":[80,24],"source":"disposable r114-partial-pty loopback none/ws","transaction":"real 18087->18088 committed; config/service verified; client unverified"},
-    {"id":"result-cancel","size":[80,24],"source":"r113-three-root add-name cancellation","transaction":"no confirmation and no write"},
-    {"id":"maintenance","size":[80,24],"source":"r34 real read-only maintenance page","transaction":"none"},
-    {"id":"language","size":[80,24],"source":"r34 language page","transaction":"no language selected"},
-    {"id":"home-en","size":[80,24],"source":"r34 real English home","transaction":"none"},
-    {"id":"home-ascii","size":[40,24],"source":"r34 ASCII/NO_COLOR home","transaction":"none"}
+    {
+      "id": "home-healthy",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 real read-only home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-narrow",
+      "size": [
+        40,
+        24
+      ],
+      "source": "r34 real read-only home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-new",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 isolated empty root",
+      "transaction": "synthetic state only"
+    },
+    {
+      "id": "home-legacy",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 isolated legacy fixture",
+      "transaction": "synthetic state only"
+    },
+    {
+      "id": "home-fault",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 temporary real Xray stop/start",
+      "transaction": "restored active; config SHA unchanged"
+    },
+    {
+      "id": "home-relay",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 temporary relay metadata and unreferenced fragment",
+      "transaction": "metadata byte-restored; fragment and newly created empty parent removed"
+    },
+    {
+      "id": "users",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 /tmp/r113-three-root; r114b recapture with short object prompt and compact narrow actions",
+      "transaction": "three real users created earlier by Go transactions; read-only capture",
+      "candidateSha256": "c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa"
+    },
+    {
+      "id": "add-user",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r113-three-root add-name page",
+      "transaction": "cancelled before name submission"
+    },
+    {
+      "id": "remove-preview",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r113u03 removal confirmation",
+      "transaction": "captured before confirmation; then cancelled; config SHA unchanged"
+    },
+    {
+      "id": "port-preview",
+      "size": [
+        80,
+        24
+      ],
+      "source": "disposable r114-port-pty Reality container",
+      "transaction": "real 8443->18445 preview then confirmed"
+    },
+    {
+      "id": "result-ok",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r114-port-pty",
+      "transaction": "COMMITTED; config/service and real VLESS+Reality new-port probe passed"
+    },
+    {
+      "id": "result-error",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r114-port-pty NO_COLOR",
+      "transaction": "temporary iptables REJECT 18445; real probe failure and verified rollback; rule removed"
+    },
+    {
+      "id": "result-partial",
+      "size": [
+        80,
+        24
+      ],
+      "source": "disposable r114-partial-pty loopback none/ws",
+      "transaction": "real 18087->18088 committed; config/service verified; client unverified"
+    },
+    {
+      "id": "result-cancel",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r113-three-root add-name cancellation",
+      "transaction": "no confirmation and no write"
+    },
+    {
+      "id": "maintenance",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 real read-only maintenance page",
+      "transaction": "none"
+    },
+    {
+      "id": "language",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 language page",
+      "transaction": "no language selected"
+    },
+    {
+      "id": "home-en",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 real English home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-ascii",
+      "size": [
+        40,
+        24
+      ],
+      "source": "r34 ASCII/NO_COLOR home",
+      "transaction": "none"
+    }
   ],
   "stateAfterCapture": {
     "r34ConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
@@ -44,5 +189,6 @@
     "six languages for all 18 screens at all sizes",
     "real Nginx/TLS partial topology, client import/QR/data plane and multi-inbound sharing",
     "secondary, all topologies, migration, restore matrix, session timing, native RTL/Windows/mobile, online Actions, D2/OPS"
-  ]
+  ],
+  "usersCandidateSha256": "c43778c75494411f02afdbcbea42498c83dee75ce54e9fd16655797dba918cfa"
 }
