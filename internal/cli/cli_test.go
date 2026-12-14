@@ -96,6 +96,16 @@ func TestDoctorDisplayMappingsResolveInAllLanguages(t *testing.T) {
 			}
 		}
 	}
+	for source, key := range doctorCauseKeys {
+		if got := i18n.T("en", key); got != source {
+			t.Errorf("English catalog %s = %q, want stable cause %q", key, got, source)
+		}
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			if got := i18n.T(lang, key); got == "" || got == key {
+				t.Errorf("%s doctor cause key %s is missing", lang, key)
+			}
+		}
+	}
 	for source, key := range doctorSuggestionKeys {
 		if got := i18n.T("en", key); got != source {
 			t.Errorf("English catalog %s = %q, want %q", key, got, source)

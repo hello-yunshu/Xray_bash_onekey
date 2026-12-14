@@ -133,6 +133,7 @@ var doctorCheckMessageKeys = map[doctorMessageIdentity]string{
 	{"connectivity", "runtime config missing, connectivity not probed"}:                "cli.doctor.check.connectivityMissing",
 	{"connectivity", "runtime config unreadable, connectivity not probed"}:             "cli.doctor.check.connectivityUnreadable",
 	{"connectivity", "runtime config is not valid JSON, connectivity not probed"}:      "cli.doctor.check.connectivityInvalidJSON",
+	{"connectivity", "no inbound to probe"}:                                            "cli.doctor.check.connectivityNoInbound",
 	{"services", "sandbox root: host units are not queried"}:                           "cli.doctor.check.servicesSandbox",
 	{"services", "unit state is unavailable"}:                                          "cli.doctor.check.servicesUnavailable",
 	{"backup", "the newest backup is older than 30 days"}:                              "cli.doctor.check.backupOld",
@@ -174,6 +175,9 @@ var doctorCauseKeys = map[string]string{
 	"the listener, the backend or the stream config is not usable":                         "cli.doctor.cause.relayProbeUnusable",
 	"the probe origin, temporary client configuration or executable could not be prepared": "cli.doctor.cause.clientProbeNotStarted",
 	"the probe origin or relay listener connection could not be prepared":                  "cli.doctor.cause.relayProbeNotStarted",
+	"the process is not listening or a firewall drops the probe":                           "cli.doctor.cause.connectivityUnreachable",
+	"the listener is not the expected TLS inbound":                                         "cli.doctor.cause.connectivityTLSMismatch",
+	"doctor has no Xray client and must not fake a user-level success":                     "cli.doctor.cause.connectivityRealityNeedsClient",
 }
 
 func localizedDoctorCause(lang, cause string) string {

@@ -1119,8 +1119,13 @@ func TestMenuBackupRestorePreviewsAndDefaultNoLeavesFilesUntouched(t *testing.T)
 	if _, err := os.Stat(filepath.Join(root, "etc/idleleo/backup")); !os.IsNotExist(err) {
 		t.Fatalf("cancelled restore created a pre-restore backup: %v", err)
 	}
-	if !strings.Contains(out.String(), "dry-run:") || !strings.Contains(out.String(), "Default is cancel") || !strings.Contains(out.String(), "Cancelled") {
-		t.Fatalf("restore preview/cancel feedback missing: %q", out.String())
+	for _, want := range []string{"Dry run:", "entries checked", "Default is cancel", "Cancelled"} {
+		if !strings.Contains(out.String(), want) {
+			t.Fatalf("restore preview/cancel feedback missing %q: %q", want, out.String())
+		}
+	}
+	if strings.Contains(out.String(), "dry-run: files=") {
+		t.Fatalf("menu exposed the raw duplicate dry-run summary: %q", out.String())
 	}
 }
 
@@ -2102,10 +2107,12 @@ func TestUserMutationFailureUsesSpecificLineAfterLocalizedSummary(t *testing.T) 
 func TestMenuMaintenanceStableWarningsAreLocalizedWithoutHidingDetail(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		for input, key := range map[string]string{
-			"update lock is held by another process":           "menu.backup.warning.updateLocked",
-			"recovered before any file was replaced":           "menu.backup.warning.recoveredBeforeReplace",
-			"unknown restore journal state: RECOVERY_REQUIRED": "menu.backup.warning.unknownState",
-			"service apply failed: permission denied":          "menu.backup.warning.serviceApplyFailed",
+			"update lock is held by another process":                          "menu.backup.warning.updateLocked",
+			"recovered before any file was replaced":                          "menu.backup.warning.recoveredBeforeReplace",
+			"unknown restore journal state: RECOVERY_REQUIRED":                "menu.backup.warning.unknownState",
+			"service apply failed: permission denied":                         "menu.backup.warning.serviceApplyFailed",
+			"service restart and unit rebuild are skipped for a sandbox root": "menu.backup.warning.sandboxServicesSkipped",
+			"recovery rollback failed: permission denied":                     "menu.backup.warning.recoveryRollbackFailed",
 		} {
 			got := menuMaintenanceWarningText(lang, input)
 			if got == input && lang != "en" {
@@ -2114,7 +2121,7 @@ func TestMenuMaintenanceStableWarningsAreLocalizedWithoutHidingDetail(t *testing
 			if key == "menu.backup.warning.unknownState" && !strings.Contains(got, "RECOVERY_REQUIRED") {
 				t.Errorf("%s lost state enum: %q", lang, got)
 			}
-			if key == "menu.backup.warning.serviceApplyFailed" && !strings.Contains(got, "permission denied") {
+			if (key == "menu.backup.warning.serviceApplyFailed" || key == "menu.backup.warning.recoveryRollbackFailed") && !strings.Contains(got, "permission denied") {
 				t.Errorf("%s lost bounded technical cause: %q", lang, got)
 			}
 		}

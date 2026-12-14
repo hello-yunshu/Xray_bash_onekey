@@ -648,7 +648,11 @@ const clockTicksPerSecond = 100
 // processStartTime returns the kernel start ticks of pid and the wall-clock
 // time derived from the boot time recorded in /proc/stat.
 func processStartTime(pid int) (uint64, time.Time, error) {
-	raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
+	return processStartTimeAt("/proc", pid)
+}
+
+func processStartTimeAt(procRoot string, pid int) (uint64, time.Time, error) {
+	raw, err := os.ReadFile(filepath.Join(procRoot, strconv.Itoa(pid), "stat"))
 	if err != nil {
 		return 0, time.Time{}, fmt.Errorf("cannot read /proc/%d/stat: %w", pid, err)
 	}
@@ -667,7 +671,7 @@ func processStartTime(pid int) (uint64, time.Time, error) {
 	if err != nil {
 		return 0, time.Time{}, fmt.Errorf("/proc/%d/stat starttime: %w", pid, err)
 	}
-	boot, err := bootTime()
+	boot, err := bootTimeAt(procRoot)
 	if err != nil {
 		return ticks, time.Time{}, err
 	}
@@ -675,9 +679,13 @@ func processStartTime(pid int) (uint64, time.Time, error) {
 }
 
 func bootTime() (time.Time, error) {
-	raw, err := os.ReadFile("/proc/stat")
+	return bootTimeAt("/proc")
+}
+
+func bootTimeAt(procRoot string) (time.Time, error) {
+	raw, err := os.ReadFile(filepath.Join(procRoot, "stat"))
 	if err != nil {
-		return time.Time{}, fmt.Errorf("cannot read /proc/stat: %w", err)
+		return time.Time{}, fmt.Errorf("cannot read %s: %w", filepath.Join(procRoot, "stat"), err)
 	}
 	for _, line := range strings.Split(string(raw), "\n") {
 		if !strings.HasPrefix(line, "btime ") {
@@ -722,24 +730,44 @@ type nginxWorkerIdentity struct {
 // that the master consumed an asynchronous reload; the reload command's zero
 // exit status alone only proves that a signal was sent.
 func nginxWorkerIdentities(masterPID int) (map[nginxWorkerIdentity]struct{}, error) {
-	path := fmt.Sprintf("/proc/%d/task/%d/children", masterPID, masterPID)
-	raw, err := os.ReadFile(path)
+	return nginxWorkerIdentitiesAt("/proc", masterPID)
+}
+
+func nginxWorkerIdentitiesAt(procRoot string, masterPID int) (map[nginxWorkerIdentity]struct{}, error) {
+	taskRoot := filepath.Join(procRoot, strconv.Itoa(masterPID), "task")
+	tasks, err := os.ReadDir(taskRoot)
 	if err != nil {
-		return nil, fmt.Errorf("read %s: %w", path, err)
+		return nil, fmt.Errorf("read %s: %w", taskRoot, err)
 	}
 	workers := make(map[nginxWorkerIdentity]struct{})
-	for _, field := range strings.Fields(string(raw)) {
-		pid, err := strconv.Atoi(field)
-		if err != nil || pid <= 0 {
-			return nil, fmt.Errorf("invalid child pid %q in %s", field, path)
-		}
-		ticks, _, err := processStartTime(pid)
-		if err != nil {
-			// A worker can exit while the child list is being read. Ignore that
-			// race; the next poll will observe the stable generation.
+	for _, task := range tasks {
+		if _, err := strconv.Atoi(task.Name()); err != nil {
 			continue
 		}
-		workers[nginxWorkerIdentity{PID: pid, StartTicks: ticks}] = struct{}{}
+		path := filepath.Join(taskRoot, task.Name(), "children")
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			if os.IsNotExist(err) {
+				// A thread can exit between ReadDir and ReadFile. Its direct
+				// children stay in the same process and are reported by the
+				// surviving process/thread accounting or a later poll.
+				continue
+			}
+			return nil, fmt.Errorf("read %s: %w", path, err)
+		}
+		for _, field := range strings.Fields(string(raw)) {
+			pid, err := strconv.Atoi(field)
+			if err != nil || pid <= 0 {
+				return nil, fmt.Errorf("invalid child pid %q in %s", field, path)
+			}
+			ticks, _, err := processStartTimeAt(procRoot, pid)
+			if err != nil {
+				// A worker can exit while the child list is being read. Ignore that
+				// race; the next poll will observe the stable generation.
+				continue
+			}
+			workers[nginxWorkerIdentity{PID: pid, StartTicks: ticks}] = struct{}{}
+		}
 	}
 	if len(workers) == 0 {
 		return nil, fmt.Errorf("managed Nginx master %d has no readable worker processes", masterPID)

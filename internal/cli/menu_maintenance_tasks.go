@@ -116,7 +116,6 @@ func menuBackupRestoreTask(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		{Text: i18n.T(cfg.lang, "menu.restore.preview"), Tone: menuToneNormal, Wrap: true, Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.maintenance.archive.selected"), sanitizeMenuText(archive)), Tone: menuToneMuted, Wrap: true, Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.maintenance.restore.dryRunSummary"), preview.Files, sanitizeMenuText(preview.Archive)), Tone: menuToneMuted, Wrap: true, Card: true},
-		{Text: fmt.Sprintf("dry-run: files=%d archive=%s", preview.Files, sanitizeMenuText(preview.Archive)), Tone: menuToneMuted, Wrap: true, Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.maintenance.restore.previewCounts"), len(preview.Changes), menuMaintenanceChangedCount(preview.Changes)), Tone: menuToneNormal, Wrap: true, Card: true},
 	}
 	if len(preview.Changes) > 0 {
@@ -1089,6 +1088,11 @@ func menuMaintenanceWarningText(lang, warning string) string {
 		return i18n.T(lang, "menu.backup.warning.updateLocked")
 	case "recovered before any file was replaced":
 		return i18n.T(lang, "menu.backup.warning.recoveredBeforeReplace")
+	case "service restart and unit rebuild are skipped for a sandbox root":
+		return i18n.T(lang, "menu.backup.warning.sandboxServicesSkipped")
+	}
+	if detail, ok := strings.CutPrefix(clean, "recovery rollback failed: "); ok {
+		return fmt.Sprintf(i18n.T(lang, "menu.backup.warning.recoveryRollbackFailed"), menuBoundedTechnicalDetail(detail, 320))
 	}
 	if detail, ok := strings.CutPrefix(clean, "service apply failed: "); ok {
 		return fmt.Sprintf(i18n.T(lang, "menu.backup.warning.serviceApplyFailed"), menuBoundedTechnicalDetail(detail, 320))

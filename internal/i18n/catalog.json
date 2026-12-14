@@ -19531,6 +19531,76 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8f35d264e3e90afd81b74e89baf1b01abbe9f6cae1ebe4981c7c5cf342fad687"
+    },
+    "cli.doctor.cause.connectivityUnreachable": {
+      "source": "the process is not listening or a firewall drops the probe",
+      "context": "Human-readable doctor connectivity cause; underlying network error remains in technical detail.",
+      "translations": {
+        "en": "the process is not listening or a firewall drops the probe",
+        "zh": "进程未在监听，或防火墙丢弃了探测",
+        "fr": "le processus n’écoute pas ou un pare-feu rejette la sonde",
+        "fa": "فرایند در حال گوش دادن نیست یا دیوار آتش بسته‌های بررسی را حذف می‌کند",
+        "ru": "процесс не прослушивает порт или файрвол отбрасывает пробный запрос",
+        "ko": "프로세스가 수신 대기 중이 아니거나 방화벽이 프로브를 삭제합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "269c0d2c5f877cd83c4fc8ed3e2497a596ad6e8bb04d4e9e40234e3742a65451"
+    },
+    "cli.doctor.cause.connectivityTLSMismatch": {
+      "source": "the listener is not the expected TLS inbound",
+      "context": "Human-readable doctor connectivity cause; TLS handshake error remains in technical detail.",
+      "translations": {
+        "en": "the listener is not the expected TLS inbound",
+        "zh": "该监听器不是预期的 TLS 入站",
+        "fr": "le programme d’écoute n’est pas l’entrée TLS attendue",
+        "fa": "شنونده، ورودی TLS مورد انتظار نیست",
+        "ru": "прослушиватель не является ожидаемым TLS-входом",
+        "ko": "리스너가 예상된 TLS 인바운드가 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e057e30c121252be8ee3b9a4a1ade50f08464e86ad166fb68aa272d2f8ecf404"
+    },
+    "cli.doctor.cause.connectivityRealityNeedsClient": {
+      "source": "doctor has no Xray client and must not fake a user-level success",
+      "context": "Human-readable doctor Reality limitation; use the real client probe for user-level proof.",
+      "translations": {
+        "en": "doctor has no Xray client and must not fake a user-level success",
+        "zh": "doctor 没有 Xray 客户端，不能伪造用户级成功；请使用真实客户端探测",
+        "fr": "doctor ne dispose pas d’un client Xray et ne doit pas simuler une réussite au niveau utilisateur",
+        "fa": "doctor کلاینت Xray ندارد و نباید موفقیت در سطح کاربر را جعل کند",
+        "ru": "у doctor нет клиента Xray, поэтому он не может имитировать успех на пользовательском уровне",
+        "ko": "doctor에는 Xray 클라이언트가 없으므로 사용자 수준 성공을 가장할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4be5ce659481cbd3220832224e0224e0f812a0ec93c6cde67061e42361cccbaf"
+    },
+    "menu.backup.warning.sandboxServicesSkipped": {
+      "source": "Service restart and unit rebuild were skipped for the sandbox root.",
+      "context": "Go menu restore warning for a disposable non-system root; no host service was restarted.",
+      "translations": {
+        "en": "Service restart and unit rebuild were skipped for the sandbox root.",
+        "zh": "沙箱根目录已跳过服务重启和 unit 重建。",
+        "fr": "Le redémarrage du service et la reconstruction de l’unité ont été ignorés pour la racine de bac à sable.",
+        "fa": "برای ریشه sandbox، راه‌اندازی مجدد سرویس و بازسازی unit نادیده گرفته شد.",
+        "ru": "Для корня песочницы перезапуск службы и пересборка unit пропущены.",
+        "ko": "샌드박스 루트에서는 서비스 재시작 및 unit 재구성을 건너뛰었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4c86e61a7269779b7e1adb746a17eca1f9d8e340050c828df6705767529f0087"
+    },
+    "menu.backup.warning.recoveryRollbackFailed": {
+      "source": "Recovery rollback failed: %s",
+      "context": "Go menu restore recovery warning; bounded underlying diagnostic is the argument and may remain untranslated.",
+      "translations": {
+        "en": "Recovery rollback failed: %s",
+        "zh": "恢复过程中的回滚失败：%s",
+        "fr": "L’annulation de la récupération a échoué : %s",
+        "fa": "بازگردانی پس از بازیابی ناموفق بود: %s",
+        "ru": "Откат после восстановления не удался: %s",
+        "ko": "복구 롤백에 실패했습니다: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9d00ef270931c478140f6b1e87af0d49366d604fc3e0f2bcaea7029b6a4835be"
     }
   },
   "translationAcceptance": {

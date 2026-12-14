@@ -2,9 +2,11 @@ package deploy
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -169,6 +171,34 @@ func TestProcessStartTimeComesFromProcStat(t *testing.T) {
 	}
 	if started.IsZero() || started.After(time.Now().Add(time.Minute)) {
 		t.Fatalf("implausible process start time %v", started)
+	}
+}
+
+func TestNginxWorkerIdentitiesIncludeChildrenOfEveryThread(t *testing.T) {
+	procRoot := t.TempDir()
+	const masterPID = 4242
+	writeGuardTestFile(t, filepath.Join(procRoot, "stat"), []byte("btime 1700000000\n"))
+	writeGuardTestFile(t, filepath.Join(procRoot, strconv.Itoa(masterPID), "task", strconv.Itoa(masterPID), "children"), []byte(""))
+	writeGuardTestFile(t, filepath.Join(procRoot, strconv.Itoa(masterPID), "task", "4343", "children"), []byte("4344 4345\n"))
+	for pid, ticks := range map[int]string{4344: "101", 4345: "102"} {
+		stat := fmt.Sprintf("%d (worker) S 4242 1 1 0 -1 0 0 0 0 0 0 0 0 0 20 0 1 0 %s 0 0 0", pid, ticks)
+		writeGuardTestFile(t, filepath.Join(procRoot, strconv.Itoa(pid), "stat"), []byte(stat))
+		if got, _, err := processStartTimeAt(procRoot, pid); err != nil || got == 0 {
+			t.Fatalf("invalid test stat for %d: ticks=%d err=%v", pid, got, err)
+		}
+	}
+
+	workers, err := nginxWorkerIdentitiesAt(procRoot, masterPID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(workers) != 2 {
+		t.Fatalf("both workers created by a non-main thread must be visible: %+v", workers)
+	}
+	for _, want := range []nginxWorkerIdentity{{PID: 4344, StartTicks: 101}, {PID: 4345, StartTicks: 102}} {
+		if _, ok := workers[want]; !ok {
+			t.Fatalf("missing worker %+v in %+v", want, workers)
+		}
 	}
 }
 
