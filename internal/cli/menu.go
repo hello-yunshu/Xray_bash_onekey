@@ -2371,7 +2371,13 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			lastSelected = selected
 		}
 		renderTerminalMenuPage(opts.Out, caps, page)
-		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		promptKey := "menu.prompt"
+		if known && selected < 0 && len(users) > 0 {
+			// S/C/U/R are deliberately visible but inert until an explicit object
+			// number. Make the immediate next step visible at the prompt too.
+			promptKey = "menu.users.prompt"
+		}
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, promptKey))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
 			return

@@ -1510,6 +1510,20 @@ func TestMenuUsersPageSelectsGlobal30ForRemoveThenCancels(t *testing.T) {
 	}
 }
 
+func TestUsersPromptAsksForObjectBeforeActions(t *testing.T) {
+	users := []menuDailyUser{{Index: 0, DisplayName: "alice", Primary: true}, {Index: 1, DisplayName: "bob"}}
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+		Index: 0, Tag: "Reality", Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: users},
+	}}}}
+	input := strings.NewReader("0\n")
+	var out bytes.Buffer
+	menuUsersPage(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, data, 0)
+	text := stripTestANSI(out.String())
+	if !strings.Contains(text, i18n.T("en", "menu.users.prompt")) {
+		t.Fatalf("unselected users page did not ask for an object number at the prompt: %q", text)
+	}
+}
+
 func TestMenuUsersPageClearsHiddenSelectionWhenPaging(t *testing.T) {
 	t.Setenv("COLUMNS", "80")
 	t.Setenv("LINES", "24")
