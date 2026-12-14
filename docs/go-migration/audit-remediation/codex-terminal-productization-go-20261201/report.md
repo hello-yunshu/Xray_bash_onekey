@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-14，Round111）
+# 最新状态指针（2026-12-14，Round112）
+
+产品修复提交 `ba7ebcae8`，r112c SHA-256 `23ece816…aa28dc`。18 个契约屏均取得真实 PTY 证据：Reality 成功/失败回滚、none/ws partial、用户增删和取消均在隔离 root/容器执行，并逐屏记录来源。独立视觉初审 **15 PASS / 3 PARTIAL / 0 FAIL**；用户动作常显、端口安全层命名和维护组文案三项已修正重拍，限定复查均 **CLOSED**，但不是 owner 接受。
+
+另修复非 loopback ws 端口编辑丢失既有监听授权的问题：端口-only 改动保留原绑定，显式新暴露仍需确认；RED/GREEN、真实菜单和全量门禁通过。r112c 全量 test/vet、CLI+deploy+xraycfg race、1,380 catalog 通过。整体仍 **NO_GO / OPEN**：最终单 SHA 18 屏、六语全状态、真实客户端、Nginx/TLS 全拓扑、secondary/session/RTL/Windows/在线翻译/OPS 未关闭。详见 [Round112 报告](report-round112-20261214.md)。
+
+---
+
+# 历史状态指针（Round111）
 
 产品提交 `eef73adba`，最终候选 r111f SHA-256 `d48efeff…0d8a51`。本轮完成六语 × 六尺寸的首页 36 帧与五类任务 180 帧结构矩阵，并在最终候选重拍用户/删除 72 帧、长名称 18 帧和混合长度 25 个有效画面。新增用户提交后可直接分享；备份创建后可直接校验同一归档；分享主机拒绝 URL/端口/非法 DNS 标签；长用户名完整折行且逐页测量；通用结果页双提示已修复。
 

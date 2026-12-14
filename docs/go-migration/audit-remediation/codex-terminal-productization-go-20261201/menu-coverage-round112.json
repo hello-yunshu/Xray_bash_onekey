@@ -1,0 +1,48 @@
+{
+  "round": 112,
+  "date": "2026-12-14",
+  "productCommit": "ba7ebcae8487e280340baa66f71170e2bb444b8f",
+  "candidateBinding": {
+    "other15Screens": "r111f d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
+    "usersAndMaintenance": "r112b 52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474",
+    "portPreview": "r112c 23ece8166af5836929cadacda040aea4c5b53643c02dd138b734fd455eaa28dc"
+  },
+  "catalogMessages": 1380,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "evidence": "evidence/round112-20261214/",
+  "report": "report-round112-20261214.md",
+  "screenMatrix": "design-screen-matrix-round112.json",
+  "screensCaptured": "18/18",
+  "structuralValidation": "18/18 no overwidth, no catalog key leak, prompt present",
+  "independentVisualInitial": {
+    "pass": 15,
+    "partial": 3,
+    "fail": 0,
+    "items": [
+      "users action discoverability",
+      "port-preview transport/node wording",
+      "maintenance update-group wording"
+    ]
+  },
+  "visualRefinements": "Independent limited recheck: all three items CLOSED for screen presentation; key handling/update execution not re-reviewed; owner acceptance NOT_GRANTED",
+  "newlyClosed": {
+    "nonLoopbackPortEdit": "Existing non-loopback listen authorization is preserved for port-only edits; explicit new listener exposure still requires confirmation. RED/GREEN tests, full relevant packages and real non-loopback ws menu change passed.",
+    "realScreenEvidence": "All 18 contract screens have real PTY frames with per-screen transaction provenance; design samples are not represented as screenshots.",
+    "realResultStates": "Reality success with real client probe, expected REJECT failure/rollback, none/ws partial, and cancellation captured in isolated containers/roots."
+  },
+  "notProven": [
+    "owner visual acceptance or broader independent review beyond the three corrected items",
+    "all six languages for all 18 screens and all result states at final SHA",
+    "final single-SHA 18-screen recapture after ba7ebcae8",
+    "real Nginx/TLS partial topology and public ACME/DNS",
+    "real client import/QR/data plane, multi-inbound and multi-user sharing",
+    "secondary, all topologies, migration, backup restore matrix, old-session disconnect timing",
+    "native RTL/Windows/mobile SSH, online Actions translation, D2/OPS and pre-existing Goal items"
+  ],
+  "environment": {
+    "r34": "config SHA unchanged 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d; Xray active",
+    "r55": "metadata restored and temporary relay fragment absent",
+    "writes": "user mutations only under /tmp/r112-user-root; port mutations only in disposable r112-port-pty; r34 home-fault only temporary service stop/start",
+    "gateNote": "Full gates passed with isolated 3 GiB tmpfs /tmp because host free space repeatedly crossed doctor thresholds; thresholds and tests unchanged."
+  }
+}

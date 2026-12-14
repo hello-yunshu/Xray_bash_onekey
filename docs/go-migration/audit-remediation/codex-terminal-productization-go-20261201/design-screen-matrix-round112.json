@@ -1,0 +1,221 @@
+{
+  "round": 112,
+  "date": "2026-12-14",
+  "productCommitBase": "90f20fc0a; visual/listener fixes ba7ebcae8",
+  "candidate": "r111f + r112b users/maintenance + r112c port-preview",
+  "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
+  "capturePresence": "18/18",
+  "structuralValidation": "18/18 no overwidth, no catalog key leak, prompt present",
+  "visualConformance": "LIMITED_RECHECK_THREE_PARTIAL_CLOSED;_OWNER_PENDING",
+  "ownerAcceptance": "NOT_GRANTED",
+  "overall": "CAPTURE_18_18_BUT_NOT_DESIGN_ACCEPTED",
+  "evidence": "evidence/round112-20261214/",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 real read-only home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-narrow",
+      "size": [
+        40,
+        24
+      ],
+      "source": "r34 real read-only home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-new",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 isolated empty root",
+      "transaction": "synthetic state only"
+    },
+    {
+      "id": "home-legacy",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 isolated legacy root",
+      "transaction": "synthetic state only"
+    },
+    {
+      "id": "home-fault",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 temporary real Xray stop/start",
+      "transaction": "service stopped and restored; config SHA unchanged"
+    },
+    {
+      "id": "home-relay",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 temporary metadata role=relay and unreferenced fragment",
+      "transaction": "metadata byte-restored; fragment and temporary directory removed"
+    },
+    {
+      "id": "users",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112b real 30-user fixture; object actions visible before selection",
+      "transaction": "real add/add then remove/remove; final primary-only and exact config SHA restored",
+      "candidateSha256": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474"
+    },
+    {
+      "id": "add-user",
+      "size": [
+        80,
+        24
+      ],
+      "source": "isolated user root add-name page",
+      "transaction": "cancelled before name submission"
+    },
+    {
+      "id": "remove-preview",
+      "size": [
+        80,
+        24
+      ],
+      "source": "isolated r112u03 confirmation page",
+      "transaction": "captured before explicit remove confirmation; account later removed by real transaction"
+    },
+    {
+      "id": "port-preview",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112c real preview; transport label includes Reality + raw; cancelled before write",
+      "transaction": "real 8443->18445 preview then confirmed successful transaction",
+      "candidateSha256": "23ece8166af5836929cadacda040aea4c5b53643c02dd138b734fd455eaa28dc"
+    },
+    {
+      "id": "result-ok",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112-port-pty real menu result",
+      "transaction": "COMMITTED; config/service checks and real VLESS+Reality new-port probe passed"
+    },
+    {
+      "id": "result-error",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112-port-pty NO_COLOR result",
+      "transaction": "temporary container-only iptables REJECT 18445; real probe failure and verified rollback; rule removed"
+    },
+    {
+      "id": "result-partial",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112-port-pty isolated loopback none/ws",
+      "transaction": "real 18087->18088 committed; config/service verified, client unverified"
+    },
+    {
+      "id": "result-cancel",
+      "size": [
+        80,
+        24
+      ],
+      "source": "isolated user root",
+      "transaction": "add-name cancellation; no confirmation sent"
+    },
+    {
+      "id": "maintenance",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r112b real read-only maintenance page with explicit updates-group description",
+      "transaction": "none",
+      "candidateSha256": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474"
+    },
+    {
+      "id": "language",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 language page",
+      "transaction": "no language selection"
+    },
+    {
+      "id": "home-en",
+      "size": [
+        80,
+        24
+      ],
+      "source": "r34 real English home",
+      "transaction": "none"
+    },
+    {
+      "id": "home-ascii",
+      "size": [
+        40,
+        24
+      ],
+      "source": "r34 ASCII/NO_COLOR home",
+      "transaction": "none"
+    }
+  ],
+  "harnessIncidents": [
+    "r112 relay initially failed because temporary nginx parent directory did not exist; finally restored metadata and removed fragment, then directory-aware retry succeeded.",
+    "r112-port-pty /tmp was noexec; candidate moved to /usr/local/bin and PTY path rebound.",
+    "Missing /var/log/xray caused first Xray start failure; creating the expected log directory fixed the disposable container.",
+    "First menu port wait looked only for the success title after an actual failure/rollback; the captured failure is preserved separately. A later retry succeeded with a real client probe. The two attempts are not merged.",
+    "SIGQUIT was sent to diagnose a stalled collector and terminated the disposable container; this was a harness error. Container restarted, config verified at original SHA; no r34/r55 impact.",
+    "docker cp could not read a root-only ws fixture and truncated the container config; restored via stdin and corrected metadata hash. No frame from that broken state is counted.",
+    "The non-loopback ws fixture exposed an existing product limitation: port edit regeneration rejects 0.0.0.0 unless explicit listen/allow-non-loopback is supplied. Partial evidence was captured with supported loopback ws instead; the limitation remains open.",
+    "Session.shot wrote add-user outside raw and remove preview used a session transcript; actual frames were recovered/recaptured without repeating successful transactions."
+  ],
+  "newOpenIssue": {
+    "id": "r112-nonloopback-port-edit",
+    "evidence": "Non-loopback none/ws 18087->18088 preview failed: non-loopback listen 0.0.0.0 requires explicit confirmation. editBase does not retain Listen for ModeNone; EditRuntime only sets spec.Listen from req.Listen.",
+    "impact": "A supported non-loopback plain ws deployment may be unable to change public port through the menu unless the operator supplies a low-level listen/allow flag, which the ordinary menu does not expose.",
+    "status": "CLOSED_BY_REGRESSION_TEST_AND_REAL_NONLOOPBACK_WS_MENU_CHANGE",
+    "scope": "Needs regression test with real current code and careful preservation of the explicit non-loopback security decision; do not simply set AllowNonLoopback=true.",
+    "fixCommit": "ba7ebcae8487e280340baa66f71170e2bb444b8f",
+    "verification": "New RED test failed before fix; explicit listener change still requires confirmation; full xraycfg/deploy/cli tests and r112c full gates pass; real non-loopback ws menu 18087->18088 succeeded with no low-level listen flag."
+  },
+  "notProven": [
+    "owner visual acceptance",
+    "all six languages for all 18 screens",
+    "final post-review product SHA recapture if review causes code changes",
+    "real Nginx/TLS front for the partial topology",
+    "real client import/QR and mobile SSH",
+    "all other Goal requirements"
+  ],
+  "finalRefinementCommit": "ba7ebcae8487e280340baa66f71170e2bb444b8f",
+  "refinementCandidateSha256": {
+    "r112b": "52730b822fbd8cee71b3a761d348744bfebe5c3cecc8d424adf7f0107bc58474",
+    "r112c": "23ece8166af5836929cadacda040aea4c5b53643c02dd138b734fd455eaa28dc"
+  },
+  "independentReview": {
+    "firstPass": "15 PASS / 3 PARTIAL / 0 FAIL",
+    "partial": [
+      "users action visibility",
+      "port-preview object naming",
+      "maintenance update group wording"
+    ],
+    "afterFix": "All three scoped items CLOSED by independent text recheck; no owner acceptance or full-Goal approval."
+  }
+}

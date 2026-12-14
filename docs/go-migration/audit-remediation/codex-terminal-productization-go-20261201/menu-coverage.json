@@ -1,16 +1,22 @@
 {
-  "currentRound": 111,
+  "currentRound": 112,
   "date": "2026-12-14",
-  "productHead": "eef73adba5a1b407d09a7244b0dbb81b8c0b9570",
-  "candidate": "r111f",
-  "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
-  "catalogMessages": 1379,
-  "currentCoverage": "menu-coverage-round111.json",
-  "currentReport": "report-round111-20261214.md",
-  "currentEvidenceIndex": "evidence/round111-20261214/",
-  "currentCI": "evidence/round111-20261214/ci-553e72be4.json",
+  "productHead": "ba7ebcae8487e280340baa66f71170e2bb444b8f",
+  "candidate": "r111f+r112b/r112c refinements",
+  "candidateSha256": "23ece8166af5836929cadacda040aea4c5b53643c02dd138b734fd455eaa28dc",
+  "catalogMessages": 1380,
+  "currentCoverage": "menu-coverage-round112.json",
+  "currentReport": "report-round112-20261214.md",
+  "currentEvidenceIndex": "evidence/round112-20261214/",
+  "currentCI": "pending ba7ebcae8 final snapshot",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 111,
+      "productHead": "eef73adba",
+      "coverage": "menu-coverage-round111.json",
+      "report": "report-round111-20261214.md"
+    },
     {
       "round": 110,
       "productHead": "d26dd41326fe759ea9f7abcbbe9fc71f267f1ea7",
