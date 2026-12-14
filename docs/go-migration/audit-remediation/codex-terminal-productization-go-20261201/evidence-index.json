@@ -3,11 +3,11 @@
   "currentRound": 113,
   "date": "2026-12-14",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "88f322d9b",
+  "productAndEvidenceHead": "a8393bf27",
   "productCommit": "caea579b368ef19123f7a8b139bc2da0f16dcced",
   "candidate": "r113h",
   "candidateSha256": "1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
-  "currentEvidenceCI": "evidence/round113-20261214/ci-88f322d9b.json",
+  "currentEvidenceCI": "evidence/round113-20261214/ci-a8393bf27.json",
   "currentEvidenceCIAllSuccess": true,
   "headNote": "Round113 closes scoped link dwell, user paging/selection, failure detail/action, IA L conflict, reality action priority, maintenance title and zh contamination issues. Independent scoped review closed 2 MAJOR and 2 MINOR. Real three-user, paging, link and duplicate-email PTY evidence; Round112 provenance/hash corrections. Not final 18-screen, six-language, owner or Goal acceptance.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
@@ -599,5 +599,5 @@
   "productCI": "evidence/round111-20261214/ci-eef73adba.json",
   "finalEvidenceCIAllSuccess": true,
   "evidenceHead": null,
-  "evidenceCommit": "88f322d9bf0a0c00b36e55b7ec2ca829df4dd287"
+  "evidenceCommit": "a8393bf2706ee59f34498590080c57513f522375"
 }
