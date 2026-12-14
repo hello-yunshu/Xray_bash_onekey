@@ -165,19 +165,16 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		// not own this loop's config, so the choice is taken from the session
 		// record. Without it the operator is told the change applies to this
 		// session and then sees the old language on the very next frame.
-		if menuSessionLang != "" {
+		caps := detectMenuTerminalCaps(opts.In, opts.Out)
+		if menuSessionLang != "" && !caps.ASCII {
 			cfg.lang = menuSessionLang
-		} else if !cfg.langExplicit {
+		} else if !cfg.langExplicit && !caps.ASCII {
 			if paths, err := host.NewPaths(cfg.root); err == nil {
 				cfg.lang = readLanguagePreference(paths)
 			}
 		}
-		data := readMenuDailyData(ctx, cfg.root, cfg.lang)
-		caps := detectMenuTerminalCaps(opts.In, opts.Out)
-		displayCfg := cfg
-		if caps.ASCII {
-			displayCfg.lang = "en"
-		}
+		displayCfg := menuSessionConfig(cfg)
+		data := readMenuDailyData(ctx, cfg.root, displayCfg.lang)
 		if page == "" {
 			renderHomeData(opts, displayCfg, data)
 		} else {
@@ -3016,7 +3013,6 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 	}
 	rows := []menuRow{
 		{Text: i18n.T(lang, stateKey), Tone: tone, Wrap: true, Card: true},
-		{Text: i18n.T(lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true},
 		{Text: fmt.Sprintf(i18n.T(lang, "menu.label.pair"), i18n.T(lang, "menu.confirm.target"), sanitizeMenuText(userLabel)), Card: true},
 	}
 	isRemove := actionKey == "menu.action.removeUser"
@@ -3053,10 +3049,15 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 // menuShowUserMutationResult keeps the result frame on screen until the
 // operator returns and honours ?/L like the rest of the navigation-level pages.
 func menuUserMutationResultOptions(actionKey, state, userLabel string) []menuResultOption {
+	options := make([]menuResultOption, 0, 2)
 	if actionKey == "menu.action.addUser" && strings.EqualFold(state, "COMMITTED") && strings.TrimSpace(userLabel) != "" {
-		return []menuResultOption{{Key: "1", LabelKey: "menu.users.compact.share"}}
+		options = append(options, menuResultOption{Key: "1", LabelKey: "menu.users.compact.share"})
 	}
-	return nil
+	return append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+}
+
+func menuUserMutationStateRow(cfg config, state string) menuRow {
+	return menuRow{Text: i18n.T(cfg.lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true, Wrap: true}
 }
 
 func menuUserMutationFailureOptions(_ string, failure menuUserMutationFailure, _ string) []menuResultOption {
@@ -3081,7 +3082,10 @@ func menuUserMutationFailureResultPage(cfg config, actionKey string, failure men
 }
 
 func menuUserMutationFailureDetailRows(cfg config, failure menuUserMutationFailure) []menuRow {
-	rows := []menuRow{{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.exitCode"), failure.exitCode), Tone: menuToneMuted, Card: true}}
+	rows := []menuRow{
+		menuUserMutationStateRow(cfg, failure.state),
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.exitCode"), failure.exitCode), Tone: menuToneMuted, Card: true},
+	}
 	for _, line := range strings.Split(failure.detailText(), "\n") {
 		if strings.TrimSpace(line) != "" {
 			rows = append(rows, menuRow{Text: line, Tone: menuToneMuted, Wrap: true, Card: true})
@@ -3115,11 +3119,20 @@ func menuShowUserMutationFailure(ctx context.Context, scanner *bufio.Scanner, op
 }
 
 func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) string {
-	options := menuUserMutationResultOptions(actionKey, state, userLabel)
-	_, action := menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
-		return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
-	}, options)
-	return action
+	for ctx.Err() == nil {
+		options := menuUserMutationResultOptions(actionKey, state, userLabel)
+		_, action := menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
+			return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
+		}, options)
+		if action == "2" {
+			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return", func(c config) []menuRow {
+				return []menuRow{menuUserMutationStateRow(c, state)}
+			})
+			continue
+		}
+		return action
+	}
+	return ""
 }
 
 func menuUserMutationResultFrame(cfg config, opts Options, actionKey, state, userLabel string) menuPage {
@@ -3393,19 +3406,9 @@ func menuReadMappedOption(ctx context.Context, scanner *bufio.Scanner, opts Opti
 }
 
 func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, mode string, inboundIndex int, selectedUser string) (string, []string, bool) {
-	inboundSummary := ""
-	for _, inbound := range data.Inbounds.Value {
-		if inbound.Index == inboundIndex {
-			inboundLabel := strings.TrimSpace(inbound.Tag)
-			if inboundLabel == "" {
-				inboundLabel = i18n.T(cfg.lang, "menu.unknown")
-			}
-			inboundSummary = inboundLabel
-			if inbound.Port != "" {
-				inboundSummary += " · " + inbound.Port
-			}
-			break
-		}
+	inboundSummary := menuInboundNodeLabel(data, inboundIndex)
+	if inboundSummary == "" {
+		inboundSummary = i18n.T(cfg.lang, "menu.unknown")
 	}
 	identFlag := "--email"
 	ident, ok := selectedUser, selectedUser != ""
@@ -3721,6 +3724,13 @@ var menuSessionLang string
 // made three frames down never reached the caller: the frame changed language
 // while the caller's next message and repaint stayed in the old one.
 func menuSessionConfig(cfg config) config {
+	if os.Getenv("IDLELEO_ASCII") == "1" {
+		// ASCII is an explicit terminal capability fallback, not a request to
+		// transliterate another language into question marks. Keep all nested
+		// task pages and feedback in English even after a language selection.
+		cfg.lang = "en"
+		return cfg
+	}
 	if menuSessionLang != "" {
 		cfg.lang = menuSessionLang
 	}
@@ -3733,10 +3743,10 @@ func menuSessionConfig(cfg config) config {
 // promises.
 func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) string {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	displayLang := cfg.lang
 	if caps.ASCII {
-		displayLang = "en"
+		cfg.lang = "en"
 	}
+	displayLang := cfg.lang
 	languages := []string{"zh", "en", "fr", "fa", "ru", "ko"}
 	asciiNames := []string{"Chinese", "English", "French", "Persian", "Russian", "Korean"}
 	rows := make([]menuRow, 0, len(languages))
@@ -3778,6 +3788,9 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		return cfg.lang
 	}
 	lang := []string{"zh", "en", "fr", "fa", "ru", "ko"}[choice-1]
+	if caps.ASCII {
+		lang = "en"
+	}
 	if !i18n.Complete(lang) {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.catalog.missing"))
 		menuPauseAfterOutput(ctx, scanner, opts, cfg)

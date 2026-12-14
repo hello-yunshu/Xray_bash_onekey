@@ -275,10 +275,13 @@ func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
 		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
 	}
-	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+	for _, key := range []string{"menu.group.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
 		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
 			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
 		}
+	}
+	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.updatesGroup"))) {
+		t.Fatalf("maintenance parent still crams update actions into one row: %q", out.String())
 	}
 }
 
@@ -2539,8 +2542,8 @@ func TestMenuUsersLongNamesWrapAndRemainMeasured(t *testing.T) {
 
 func TestAddUserCommittedResultOffersDirectShareOnlyWhenUsable(t *testing.T) {
 	options := menuUserMutationResultOptions("menu.action.addUser", "COMMITTED", "new-user@example.test")
-	if len(options) != 1 || options[0].Key != "1" {
-		t.Fatalf("committed add options=%+v, want 1 share action", options)
+	if len(options) != 2 || options[0].Key != "1" || options[1].Key != "2" {
+		t.Fatalf("committed add options=%+v, want share and details", options)
 	}
 	for _, tc := range []struct{ action, state, user string }{
 		{"menu.action.addUser", "ROLLED_BACK", "new-user@example.test"},
@@ -2548,8 +2551,9 @@ func TestAddUserCommittedResultOffersDirectShareOnlyWhenUsable(t *testing.T) {
 		{"menu.action.removeUser", "COMMITTED", "old-user@example.test"},
 		{"menu.action.userUUID", "COMMITTED", "user@example.test"},
 	} {
-		if got := menuUserMutationResultOptions(tc.action, tc.state, tc.user); len(got) != 0 {
-			t.Errorf("%s/%s/%q options=%+v, want none", tc.action, tc.state, tc.user, got)
+		got := menuUserMutationResultOptions(tc.action, tc.state, tc.user)
+		if len(got) != 1 || got[0].Key != "2" {
+			t.Errorf("%s/%s/%q options=%+v, want details only", tc.action, tc.state, tc.user, got)
 		}
 	}
 }
@@ -2649,8 +2653,11 @@ func TestMenuUserAddRendersTransactionWithoutCredentials(t *testing.T) {
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	if !strings.Contains(out.String(), "new-user") || !strings.Contains(out.String(), "COMMITTED") {
+	if !strings.Contains(out.String(), "new-user") || !strings.Contains(out.String(), i18n.T("en", "menu.result.state.committed")) {
 		t.Fatalf("safe transaction summary missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("en", "menu.userChange.transaction", "COMMITTED")) {
+		t.Fatalf("primary user result exposed raw transaction state: %q", out.String())
 	}
 	if strings.Contains(out.String(), i18n.T("en", "menu.prompt.uuidOptional")) || strings.Contains(out.String(), "Validator") {
 		t.Fatalf("ordinary add flow exposed advanced UUID or validator input: %q", out.String())
@@ -2680,6 +2687,41 @@ func TestMenuASCIIUsesEphemeralEnglishAndPlainOutput(t *testing.T) {
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("temporary ASCII language changed persistent state")
+	}
+}
+
+func TestMenuASCIILanguageSwitchKeepsEveryTaskPageEnglish(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[]},
+		"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	before := snapshot(t, root)
+	oldLang := menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuSessionLang = oldLang })
+	t.Setenv("IDLELEO_ASCII", "1")
+	t.Setenv("NO_COLOR", "1")
+	t.Setenv("TERM", "dumb")
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "zh"}, Options{
+		In: strings.NewReader("L\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())
+	}
+	if menuSessionLang != "en" {
+		t.Fatalf("ASCII language switch recorded %q, want en", menuSessionLang)
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.compact.add")) || !strings.Contains(out.String(), "Users") {
+		t.Fatalf("task page did not render English navigation: %q", out.String())
+	}
+	for _, fragment := range []string{"用户管理", "添加用户", "请选择", "???", "????"} {
+		if strings.Contains(out.String(), fragment) {
+			t.Fatalf("ASCII task flow contains non-English or replacement fragment %q: %q", fragment, out.String())
+		}
+	}
+	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
+		t.Fatal("ASCII language switch changed files")
 	}
 }
 
@@ -3233,6 +3275,26 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 	page := menuUserMutationResultPage(config{lang: "en"}, "menu.action.addUser", "COMMITTED", "user@example.test")
 	if len(page.Summary) == 0 || page.Summary[0].Tone != menuToneWarning {
 		t.Fatalf("committed result title tone = %+v, want warning", page.Summary)
+	}
+	for _, row := range page.Summary {
+		if strings.Contains(row.Text, "Transaction state:") {
+			t.Fatalf("raw transaction state must stay in details: %+v", page.Summary)
+		}
+	}
+	detail := menuUserMutationStateRow(config{lang: "en"}, "COMMITTED")
+	if !strings.Contains(detail.Text, "COMMITTED") {
+		t.Fatalf("execution detail must retain the machine state: %+v", detail)
+	}
+}
+
+func TestUserChangeNodeLabelUsesFriendlyTransportInsteadOfInternalTag(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"VLESS-Reality-in","port":8443,"protocol":"vless","settings":{"clients":[]},
+		"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	data := readMenuDailyData(context.Background(), root, "en")
+	if got := menuInboundNodeLabel(data, 0); got != "Reality · 8443" {
+		t.Fatalf("node label=%q, want Reality · 8443", got)
 	}
 }
 

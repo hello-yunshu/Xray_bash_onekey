@@ -685,7 +685,7 @@ func bootTime() (time.Time, error) {
 func bootTimeAt(procRoot string) (time.Time, error) {
 	raw, err := os.ReadFile(filepath.Join(procRoot, "stat"))
 	if err != nil {
-		return time.Time{}, fmt.Errorf("cannot read %s: %w", filepath.Join(procRoot, "stat"), err)
+		return time.Time{}, fmt.Errorf("cannot read /proc/stat: %w", err)
 	}
 	for _, line := range strings.Split(string(raw), "\n") {
 		if !strings.HasPrefix(line, "btime ") {
