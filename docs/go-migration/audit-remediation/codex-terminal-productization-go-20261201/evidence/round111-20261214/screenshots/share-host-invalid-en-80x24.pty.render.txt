@@ -1,0 +1,24 @@
+  Users / Show selected user's connection info
+
+  Target: r111direct · Reality · 8443
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the address clients dial (host or IP). Enter 0 to cancel. ›
+https://bad.example.test
+Enter a host name or IP address only, without URL, path, spaces or port.
+  Enter the address clients dial (host or IP). Enter 0 to cancel. ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

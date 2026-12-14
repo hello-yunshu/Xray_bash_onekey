@@ -1,0 +1,24 @@
+  Show selected user's connection info / Users
+
+  User r111direct · reality/raw · 203.0.113.10:8443
+  vless://<REDACTED_URI>
+  This link contains the selected user's credentials. Send it only to that
+  user; do not post it publicly.
+
+  0  Return to Users
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
