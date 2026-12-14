@@ -226,10 +226,7 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if len(preview.Changed) == 0 {
 		return menuPortResult{oldPort: data.PublicPort.Value, newPort: data.PublicPort.Value, state: "NO_CHANGE"}, true
 	}
-	transport := strings.TrimSpace(preview.Transport)
-	if transport == "" {
-		transport = i18n.T(cfg.lang, "menu.unknown")
-	}
+	transport := menuPortTransportLabel(cfg, data, preview.Transport)
 	inboundIndex, users := menuPortInbound(data)
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	page := menuPublicPortPreviewPageWidth(cfg, data.PublicPort.Value, strconv.Itoa(port), transport, direct, caps.Columns)
@@ -296,6 +293,24 @@ func menuPortTransactionOutcome(code int, raw []byte, failure error) string {
 // menuPublicPortPreviewPage is the change preview: the node, the port in effect,
 // the requested port, what it does to clients, and the actions. Credential links
 // stay behind an explicit key so a screenshot or a scrollback never leaks them.
+func menuPortTransportLabel(cfg config, data menuDailyData, transport string) string {
+	transport = strings.TrimSpace(transport)
+	if transport == "" {
+		transport = i18n.T(cfg.lang, "menu.unknown")
+	}
+	security := ""
+	if data.TLS.State == menuDataKnown {
+		candidate := strings.TrimSpace(data.TLS.Value)
+		if !strings.EqualFold(candidate, "none") && !strings.EqualFold(candidate, "unknown") {
+			security = candidate
+		}
+	}
+	if security == "" || strings.Contains(strings.ToLower(transport), strings.ToLower(security)) {
+		return transport
+	}
+	return security + " + " + transport
+}
+
 func menuPublicPortPreviewPage(cfg config, oldPort, newPort, transport string, direct bool) menuPage {
 	return menuPublicPortPreviewPageWidth(cfg, oldPort, newPort, transport, direct, 80)
 }
@@ -322,8 +337,9 @@ func menuPublicPortPreviewPageWidth(cfg config, oldPort, newPort, transport stri
 		linksKey = ""
 		showLinksKey = "menu.publicPort.compact.showLinks"
 	}
+	transportLabel := stripTerminalControls(transport)
 	summary := []menuRow{
-		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.node"), stripTerminalControls(transport)), Card: true},
+		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.transport"), transportLabel), Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.current"), oldPort), Tone: menuToneMuted, Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.new"), newPort), Tone: menuToneAction, Card: true},
 		{Text: i18n.T(cfg.lang, clientKey), Tone: menuToneWarning, Card: true, Wrap: true},

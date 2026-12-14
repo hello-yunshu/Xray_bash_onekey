@@ -250,6 +250,18 @@ func TestMenuComponentChannelConfigurationUsesCoreAndDoesNotEchoFullURL(t *testi
 	}
 }
 
+func TestMenuPortTransportLabelIncludesRealityWithoutNoneNoise(t *testing.T) {
+	data := emptyMenuDailyData()
+	data.TLS = menuDataValue[string]{State: menuDataKnown, Value: "Reality"}
+	if got := menuPortTransportLabel(config{lang: "en"}, data, "raw"); got != "Reality + raw" {
+		t.Fatalf("Reality label=%q", got)
+	}
+	data.TLS = menuDataValue[string]{State: menuDataKnown, Value: "None"}
+	if got := menuPortTransportLabel(config{lang: "en"}, data, "ws"); got != "ws" {
+		t.Fatalf("none/ws label=%q, want ws without None", got)
+	}
+}
+
 func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.T) {
 	root := menuInstalledTestRoot(t)
 	var out, errOut bytes.Buffer
@@ -263,7 +275,7 @@ func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
 		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
 	}
-	for _, key := range []string{"menu.maintenance.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
 		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
 			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
 		}
@@ -2796,9 +2808,9 @@ func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 	if idx := strings.LastIndex(lastFrame, "\x1b[2J\x1b[H"); idx >= 0 {
 		lastFrame = lastFrame[idx:]
 	}
-	for _, hidden := range []string{"S  " + i18n.T("en", "menu.users.compact.share"), "C  " + i18n.T("en", "menu.users.compact.qr"), "U  " + i18n.T("en", "menu.users.compact.uuid"), "R  " + i18n.T("en", "menu.users.compact.remove")} {
-		if strings.Contains(lastFrame, hidden) {
-			t.Fatalf("unselected object action remained visible %q: %q", hidden, lastFrame)
+	for _, visible := range []string{"S  " + i18n.T("en", "menu.users.compact.share"), "C  " + i18n.T("en", "menu.users.compact.qr"), "U  " + i18n.T("en", "menu.users.compact.uuid"), "R  " + i18n.T("en", "menu.users.compact.remove")} {
+		if !strings.Contains(lastFrame, visible) {
+			t.Fatalf("object action should remain discoverable before selection %q: %q", visible, lastFrame)
 		}
 	}
 	if !strings.Contains(lastFrame, "A  "+i18n.T("en", "menu.users.compact.add")) {

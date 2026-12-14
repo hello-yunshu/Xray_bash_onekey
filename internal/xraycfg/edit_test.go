@@ -16,6 +16,46 @@ func editBase(t *testing.T) []byte {
 	return g.Config
 }
 
+func TestEditPortPreservesExistingNonLoopbackListenAuthorization(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{
+		Mode: ModeNone, Transport: TransportWS, Listen: "0.0.0.0", Port: 18087,
+		AllowNonLoopback: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	edited, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeNone}, EditRequest{Port: 18088})
+	if err != nil {
+		t.Fatalf("port-only edit must preserve an already authorized wildcard listener: %v", err)
+	}
+	in := editInbounds(t, edited.Config)[0]
+	if got := asString(in["listen"]); got != "0.0.0.0" {
+		t.Fatalf("listen=%q, want preserved 0.0.0.0", got)
+	}
+	if got := asInt(in["port"]); got != 18088 {
+		t.Fatalf("port=%d, want 18088", got)
+	}
+}
+
+func TestEditExplicitNonLoopbackListenStillNeedsConfirmation(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{Mode: ModeNone, Transport: TransportWS, Port: 18087})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeNone}, EditRequest{Listen: "0.0.0.0"}); err == nil {
+		t.Fatal("changing a loopback listener to non-loopback without confirmation must fail")
+	}
+	edited, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeNone}, EditRequest{Listen: "0.0.0.0", AllowNonLoopback: true})
+	if err != nil {
+		t.Fatalf("explicitly authorized listener edit failed: %v", err)
+	}
+	if got := asString(editInbounds(t, edited.Config)[0]["listen"]); got != "0.0.0.0" {
+		t.Fatalf("listen=%q, want 0.0.0.0", got)
+	}
+}
+
 func editInbounds(t *testing.T, raw []byte) []map[string]any {
 	t.Helper()
 	root, err := parseRuntime(raw)

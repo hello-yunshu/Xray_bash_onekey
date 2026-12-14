@@ -2305,22 +2305,28 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				actionKeys = []string{"menu.users.compact.add", "menu.users.compact.share", "menu.users.compact.qr", "menu.users.compact.uuid", "menu.users.compact.remove"}
 			}
 			actions = []menuRow{{Text: "A  " + i18n.T(cfg.lang, actionKeys[0]), Tone: menuToneAction}}
+			actionTone := menuToneMuted
+			removeTone := menuToneMuted
+			removeLabel := i18n.T(cfg.lang, actionKeys[4])
 			if selected >= 0 {
-				removeTone := menuToneAction
-				removeLabel := i18n.T(cfg.lang, actionKeys[4])
+				actionTone = menuToneAction
+				removeTone = menuToneAction
 				if users[selected].Primary {
 					// The core deliberately preserves the first/primary identity. Make
 					// that constraint visible before a confirmation can collect input.
 					removeTone = menuToneMuted
 					removeLabel += " · " + i18n.T(cfg.lang, "menu.users.primaryProtectedShort")
 				}
-				actions = append(actions,
-					menuRow{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: menuToneAction},
-					menuRow{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: menuToneAction},
-					menuRow{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: menuToneAction},
-					menuRow{Text: "R  " + removeLabel, Tone: removeTone},
-				)
 			}
+			// Keep the object-action vocabulary visible before selection. Muted
+			// rows are not executable implicit defaults: S/C/U/R still require
+			// an explicit user number, while A remains directly available.
+			actions = append(actions,
+				menuRow{Text: "S  " + i18n.T(cfg.lang, actionKeys[1]), Tone: actionTone},
+				menuRow{Text: "C  " + i18n.T(cfg.lang, actionKeys[2]), Tone: actionTone},
+				menuRow{Text: "U  " + i18n.T(cfg.lang, actionKeys[3]), Tone: actionTone},
+				menuRow{Text: "R  " + removeLabel, Tone: removeTone},
+			)
 			if caps.Rows >= 32 {
 				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.hiddenCredentials"), Tone: menuToneMuted, Wrap: true, Card: true})
 			}

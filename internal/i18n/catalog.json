@@ -8542,6 +8542,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "5be942eb83955635fea67995092a431772b2fc1223b940fb936456244bc4d3c6"
     },
+    "menu.publicPort.transport": {
+      "source": "Transport: %s",
+      "context": "Go CLI menu: public port preview transport label; distinct from the node name",
+      "translations": {
+        "en": "Transport: %s",
+        "zh": "传输方式：%s",
+        "fr": "Transport : %s",
+        "fa": "روش انتقال: %s",
+        "ru": "Транспорт: %s",
+        "ko": "전송 방식: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5985ae81800ffcdf901d8d5e4bba3423416bc6b3c49a5271ed2cedcb8ccfa0d8"
+    },
     "menu.publicPort.current": {
       "source": "Current port: %s",
       "context": "Go CLI menu: public port preview field with the port in effect now",

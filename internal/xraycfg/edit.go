@@ -202,6 +202,13 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 			preservedPorts[port] = true
 		}
 	}
+	if req.Listen == "" && req.AllowNonLoopback == false && spec.Listen != "" && !isLoopback(spec.Listen) {
+		// The operator is changing another field (commonly the port), not
+		// exposing a previously loopback-only service. Preserve the binding
+		// authorization that the existing managed config already carries.
+		// An explicit --listen edit still requires its own confirmation.
+		spec.AllowNonLoopback = true
+	}
 	changed, err := applyEditRequest(&spec, base, req)
 	if err != nil {
 		return Generated{}, EditResult{}, err
