@@ -2867,10 +2867,11 @@ func menuUserMutationFailureState(raw []byte) string {
 }
 
 type menuUserMutationFailure struct {
-	state    string
-	exitCode int
-	reason   string
-	stderr   string
+	state        string
+	exitCode     int
+	reason       string
+	stderr       string
+	stableReason bool
 }
 
 func menuUserMutationFailureFromOutput(lang string, exitCode int, raw, errRaw []byte) menuUserMutationFailure {
@@ -2897,46 +2898,62 @@ func menuUserMutationFailureFromOutput(lang string, exitCode int, raw, errRaw []
 		reason = result.Reason
 	}
 	stderrText := strings.TrimSpace(string(errRaw))
-	if reason == "" {
-		var lines []string
-		for _, line := range strings.Split(stderrText, "\n") {
-			if clean := strings.TrimSpace(stripTerminalControls(line)); clean != "" {
-				lines = append(lines, clean)
+	stderrLines := menuTechnicalLines(stderrText)
+	if reason == "" && len(stderrLines) > 0 {
+		// Unmapped UsageErrors print a localized summary followed by the
+		// actual core validation line. Service output may begin with a
+		// version banner, so prefer a concrete failure marker and otherwise
+		// use the last line rather than discarding everything after line one.
+		reason = stderrLines[len(stderrLines)-1]
+		for _, line := range stderrLines {
+			lower := strings.ToLower(line)
+			if strings.Contains(lower, "failed to start") || strings.Contains(lower, "validation") ||
+				strings.Contains(lower, "permission denied") || strings.Contains(lower, "already exists") ||
+				strings.Contains(lower, "invalid") || strings.Contains(lower, "refused") {
+				reason = line
+				break
 			}
 		}
-		if len(lines) > 1 {
-			// Unmapped UsageErrors print a localized summary followed by the
-			// actual core validation line. The last non-empty line is that
-			// diagnostic, independent of the operator's language.
-			reason = lines[len(lines)-1]
-		} else if len(lines) == 1 {
-			reason = lines[0]
-		}
 	}
-	reason = menuUserMutationStableReason(lang, reason)
+	reason, stableReason := menuUserMutationStableReason(lang, reason)
 	return menuUserMutationFailure{
 		state: state, exitCode: exitCode,
-		reason: menuBoundedTechnicalDetail(reason),
-		stderr: menuBoundedTechnicalDetail(stderrText),
+		reason:       menuBoundedTechnicalDetail(reason, 320),
+		stderr:       menuBoundedTechnicalDetail(stderrText, 4096),
+		stableReason: stableReason,
 	}
 }
 
 var menuUserAlreadyExistsAt = regexp.MustCompile(`^(email|uuid) already exists at index [0-9]+$`)
 
-func menuUserMutationStableReason(lang, reason string) string {
+func menuUserMutationStableReason(lang, reason string) (string, bool) {
 	if menuUserAlreadyExistsAt.MatchString(strings.TrimSpace(reason)) {
 		if strings.HasPrefix(reason, "email ") {
-			return i18n.T(lang, "menu.userChange.error.emailExists")
+			return i18n.T(lang, "menu.userChange.error.emailExists"), true
 		}
-		return i18n.T(lang, "menu.userChange.error.uuidExists")
+		return i18n.T(lang, "menu.userChange.error.uuidExists"), true
 	}
-	return reason
+	return reason, false
 }
 
 var menuAbsoluteTechnicalPath = regexp.MustCompile(`(?:/Users|/home|/tmp|/private|/root|/etc/idleleo|/var/lib/idleleo|/opt)(?:/[^\s"'` + "`" + `]+)*`)
 
-func menuBoundedTechnicalDetail(value string) string {
-	value = menuFirstLine(host.RedactDiagnostic(value))
+func menuTechnicalLines(value string) []string {
+	lines := []string{}
+	for _, line := range strings.Split(value, "\n") {
+		if clean := strings.TrimSpace(stripTerminalControls(line)); clean != "" {
+			lines = append(lines, clean)
+		}
+	}
+	return lines
+}
+
+func menuBoundedTechnicalDetail(value string, maxRunes int) string {
+	lines := menuTechnicalLines(host.RedactDiagnostic(value))
+	if len(lines) > 12 {
+		lines = append(lines[:12], "...")
+	}
+	value = strings.Join(lines, "\n")
 	if value == "" {
 		return ""
 	}
@@ -2945,8 +2962,8 @@ func menuBoundedTechnicalDetail(value string) string {
 	// view, not on the primary result or in publicly shared transcripts.
 	value = menuAbsoluteTechnicalPath.ReplaceAllString(value, "<redacted-path>")
 	runes := []rune(value)
-	if len(runes) > 320 {
-		value = string(runes[:320]) + "..."
+	if len(runes) > maxRunes {
+		value = string(runes[:maxRunes]) + "..."
 	}
 	return value
 }
@@ -3046,7 +3063,9 @@ func menuUserMutationFailureOptions(_ string, failure menuUserMutationFailure, _
 
 func menuUserMutationFailureResultPage(cfg config, actionKey string, failure menuUserMutationFailure, userLabel string) menuPage {
 	page := menuUserMutationResultPage(cfg, actionKey, failure.state, userLabel)
-	if failure.reason != "" {
+	if failure.reason != "" && failure.stableReason {
+		// Only a recognized, localized reason belongs on the primary page.
+		// Unknown validator/service text stays behind Execution Details.
 		page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), failure.reason), Tone: menuToneError, Wrap: true, Card: true})
 	}
 	if failure.state == "FAILED" || failure.state == "RECOVERY_REQUIRED" || failure.state == "ROLLED_BACK" {

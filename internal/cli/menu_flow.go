@@ -348,6 +348,9 @@ func menuRenderInputCancelled(opts Options, cfg config, input menuInputPage) {
 type menuResultOption struct {
 	Key      string
 	LabelKey string
+	// Action optionally names the loop action returned when this key is
+	// pressed. It is internal behavior, not rendered text.
+	Action string
 	// Hidden accepts the key without adding a duplicate action row. Index
 	// lists render the numbered objects themselves and need only N/P/?/0.
 	Hidden bool

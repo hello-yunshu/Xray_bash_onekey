@@ -1588,6 +1588,60 @@ func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
 	}
 }
 
+func TestPublicPortPreviewRebuildsLanguageAfterLinksPage(t *testing.T) {
+	oldShareURI := menuPortShareURI
+	oldLang := menuSessionLang
+	t.Cleanup(func() { menuPortShareURI = oldShareURI; menuSessionLang = oldLang })
+	menuPortShareURI = func(_ context.Context, _ Options, _ config, _ int, port, _, _ string) (string, error) {
+		return "vless://user@share.example.test:" + port, nil
+	}
+	input := strings.NewReader("s\nl\n2\n0\n0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
+	page := menuPublicPortPreviewPage(config{lang: "zh"}, "8443", "18445", "Reality + raw", true)
+	result := menuPortResult{oldPort: "8443", newPort: "18445", inbound: 0, users: []string{"alice"}, host: "share.example.test"}
+	rebuilds := 0
+	confirmed := menuPublicPortConfirm(t.Context(), bufio.NewScanner(input), opts, config{lang: "zh"}, page, result, func(c config) menuPage {
+		rebuilds++
+		if c.lang != "en" && rebuilds > 1 {
+			t.Errorf("preview rebuild language=%q after switching to English", c.lang)
+		}
+		return menuPublicPortPreviewPageWidth(c, "8443", "18445", "Reality + raw", true, 80)
+	})
+	if confirmed {
+		t.Fatal("final 0 unexpectedly confirmed the preview")
+	}
+	if rebuilds < 2 {
+		t.Fatalf("preview was not rebuilt after returning from links: %d", rebuilds)
+	}
+	text := stripTestANSI(out.String())
+	if !strings.Contains(text, i18n.T("en", "menu.publicPort.confirmAction")) || !strings.Contains(text, i18n.T("en", "menu.cancel.default")) {
+		t.Fatalf("returned preview was not repainted in English: %q", text)
+	}
+}
+
+func TestPublicPortResultKeysFollowDisplayedActions(t *testing.T) {
+	failure := menuPortResult{oldPort: "8443", newPort: "18445", state: "ROLLED_BACK", failurePoint: "reality-handshake", rollbackOK: true, detail: []menuRow{{Text: "bounded detail"}}}
+	for _, tc := range []struct{ key, want string }{
+		{key: "1", want: "retry"},
+		{key: "D", want: "doctor"},
+		{key: "2", want: "details"},
+	} {
+		input := strings.NewReader(tc.key + "\n")
+		var out bytes.Buffer
+		got := menuShowPublicPortResult(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, failure)
+		if got != tc.want {
+			t.Errorf("Reality failure key %s returned %q, want %q", tc.key, got, tc.want)
+		}
+	}
+	success := menuPortResult{oldPort: "8443", newPort: "18445", state: "COMMITTED", committed: true, clientOK: true}
+	input := strings.NewReader("1\n")
+	var out bytes.Buffer
+	if got := menuShowPublicPortResult(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, success); got != "links" {
+		t.Fatalf("success key 1 returned %q, want links", got)
+	}
+}
+
 func TestPublicPortVerifiedRealityFailureDRunsDiagnosticTask(t *testing.T) {
 	original := menuDoctorLoadReport
 	t.Cleanup(func() { menuDoctorLoadReport = original })
@@ -1978,9 +2032,20 @@ func TestUserMutationFailureKeepsReasonBehindExecutionDetails(t *testing.T) {
 		t.Fatalf("failure options=%+v, want D diagnostics and 2 details", options)
 	}
 	page := menuUserMutationFailureResultPage(config{lang: "en"}, "menu.action.addUser", failure, "new-user@example.test")
-	visible := menuComparableText(menuTestPageText(page))
+	visible := menuTestPageText(page)
 	if strings.Contains(visible, "validator rejected config") || strings.Contains(visible, "/private/root") {
 		t.Fatalf("raw failure detail leaked onto primary result: %q", visible)
+	}
+}
+
+func TestUserMutationFailureRetainsServiceRootCauseAfterVersionBanner(t *testing.T) {
+	stderr := []byte("Xray 26.11.9 (Go 1.27)\n\nFailed to start Xray: service validation failed\n")
+	failure := menuUserMutationFailureFromOutput("en", 9, nil, stderr)
+	if !strings.Contains(failure.reason, "Failed to start Xray") {
+		t.Fatalf("service root cause lost behind banner: %+v", failure)
+	}
+	if !strings.Contains(failure.detailText(), "Xray 26.11.9") || !strings.Contains(failure.detailText(), "Failed to start Xray") {
+		t.Fatalf("bounded stderr details lost output lines: %q", failure.detailText())
 	}
 }
 

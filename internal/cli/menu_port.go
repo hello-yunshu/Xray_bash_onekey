@@ -89,7 +89,7 @@ func menuPublicPortTaskLoop(
 			// here sent the operator to a screen they never came from.
 			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(config) []menuRow { return result.detail })
 		case "links":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
+			cfg = menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
 		case "doctor":
 			menuDoctorTask(ctx, scanner, opts, cfg)
 		default:
@@ -237,9 +237,13 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		transport: transport,
 		inbound:   inboundIndex,
 		users:     users,
+	}, func(c config) menuPage {
+		localizedTransport := menuPortTransportLabel(c, data, preview.Transport)
+		return menuPublicPortPreviewPageWidth(c, data.PublicPort.Value, strconv.Itoa(port), localizedTransport, direct, caps.Columns)
 	}) {
 		menuRenderTaskCancelled(ctx, scanner, opts, cfg, func(c config) menuPage {
-			return menuPublicPortPreviewPageWidth(c, data.PublicPort.Value, strconv.Itoa(port), transport, direct, caps.Columns)
+			localizedTransport := menuPortTransportLabel(c, data, preview.Transport)
+			return menuPublicPortPreviewPageWidth(c, data.PublicPort.Value, strconv.Itoa(port), localizedTransport, direct, caps.Columns)
 		}, "menu.result.return.nodes")
 		return menuPortResult{}, false
 	}
@@ -368,9 +372,13 @@ func menuPublicPortPreviewPageWidth(cfg config, oldPort, newPort, transport stri
 
 // menuPublicPortConfirm reads the preview actions. S shows the credential links
 // and returns to the same page; 1 applies; 0/EOF cancels without writing.
-func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, result menuPortResult) bool {
+func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, page menuPage, result menuPortResult, rebuild ...func(config) menuPage) bool {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		if len(rebuild) > 0 && rebuild[0] != nil {
+			page = rebuild[0](cfg)
+		}
 		renderTerminalMenuPage(opts.Out, caps, page)
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.publicPort.confirmPrompt"))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
@@ -383,7 +391,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		case "0", "":
 			return false
 		case "s":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
+			cfg = menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
 		default:
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		}
@@ -394,7 +402,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 // menuPublicPortLinksPage renders the old and new connection links for every
 // user on the node. It is the only place the menu prints a credential URI, and
 // it is reached only by an explicit key press inside the user's own terminal.
-func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult) {
+func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult) config {
 	rows, failedLinks := menuPublicPortLinksRows(ctx, opts, cfg, *result)
 	if failedLinks && result.host == "" {
 		// The install has no public address recorded, so a dialable URI needs one
@@ -414,7 +422,15 @@ func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts O
 	// explicitly returns. Printing them below the confirmation page and
 	// immediately repainting the preview made long URIs impossible to read or
 	// copy. The preview loop owns the next confirmation after this returns.
-	menuDetailPageBack(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", "menu.result.return.nodes", func(config) []menuRow { return rows })
+	renderedLang := cfg.lang
+	return menuDetailPageRows(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", "menu.result.return.nodes", func(c config) []menuRow {
+		if c.lang != renderedLang {
+			translated, _ := menuPublicPortLinksRows(ctx, opts, c, *result)
+			renderedLang = c.lang
+			rows = translated
+		}
+		return rows
+	})
 }
 
 // menuPublicPortLinksRows asks the core to render the share link for each user
@@ -623,6 +639,9 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			if choice != option.Key {
 				continue
 			}
+			if option.Action != "" {
+				return option.Action
+			}
 			switch option.Key {
 			case "1":
 				return primary
@@ -783,8 +802,8 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.next"), Tone: menuToneWarning, Card: true, Wrap: true},
 			)
 			options = append(options,
-				menuResultOption{Key: "1", LabelKey: "menu.port.result.showLinks"},
-				menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+				menuResultOption{Key: "1", LabelKey: "menu.port.result.showLinks", Action: "links"},
+				menuResultOption{Key: "2", LabelKey: "menu.result.details", Action: "details"})
 			action = "links"
 		} else {
 			rows = append(rows,
@@ -793,8 +812,8 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 				menuRow{Text: i18n.T(cfg.lang, map[bool]string{false: "menu.port.result.partialNext", true: "menu.port.result.partialNext.compact"}[compact]), Tone: menuToneMuted, Card: true, Wrap: true},
 			)
 			options = append(options,
-				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
-				menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"},
+				menuResultOption{Key: "2", LabelKey: "menu.result.details", Action: "details"})
 			action = "doctor"
 		}
 	case strings.Contains(upper, "ROLLED_BACK"), strings.Contains(upper, "RECOVERY"), strings.Contains(upper, "FAILED"):
@@ -834,25 +853,25 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		if menuPublicPortRecoveryUnverified(result) {
-			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
 			action = "doctor"
 		} else if menuPortOwnershipHandoffRequired(result) {
-			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
 			action = "doctor"
 		} else if result.failurePoint == "reality-handshake" && result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
 			// An unreachable requested port is not evidence that another port
 			// will work. Lead with diagnostics, but retain port retry as a
 			// secondary action after the operator has checked the path.
 			options = append(options,
-				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
-				menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"},
+				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"},
+				menuResultOption{Key: "1", LabelKey: "menu.port.result.retry", Action: "retry"},
 			)
 			action = "doctor"
 		} else {
-			options = append(options, menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"})
+			options = append(options, menuResultOption{Key: "1", LabelKey: "menu.port.result.retry", Action: "retry"})
 			action = "retry"
 		}
-		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics", Action: "details"})
 	case strings.Contains(upper, "NO_CHANGE"):
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
 		action = "done"
@@ -861,7 +880,7 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 			menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.unknownTitle"), Tone: menuToneWarning, Card: true, Wrap: true},
 			menuRow{Text: i18n.T(cfg.lang, "menu.port.result.unknownBody"), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
-		options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+		options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
 		action = "doctor"
 	default:
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
