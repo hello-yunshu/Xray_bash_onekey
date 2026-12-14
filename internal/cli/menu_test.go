@@ -1963,7 +1963,7 @@ func menuTestPageText(page menuPage) string {
 func TestUserMutationFailureKeepsReasonBehindExecutionDetails(t *testing.T) {
 	raw := []byte(`{"entry":{"state":"ROLLED_BACK","reason":"validator rejected config"}}`)
 	errRaw := []byte(`permission denied while opening /private/root/etc/idleleo/conf/xray/config.json`)
-	failure := menuUserMutationFailureFromOutput(7, raw, errRaw)
+	failure := menuUserMutationFailureFromOutput("en", 7, raw, errRaw)
 	if failure.state != "ROLLED_BACK" || failure.exitCode != 7 {
 		t.Fatalf("failure=%+v, want rolled back and exit 7", failure)
 	}
@@ -1981,6 +1981,19 @@ func TestUserMutationFailureKeepsReasonBehindExecutionDetails(t *testing.T) {
 	visible := menuComparableText(menuTestPageText(page))
 	if strings.Contains(visible, "validator rejected config") || strings.Contains(visible, "/private/root") {
 		t.Fatalf("raw failure detail leaked onto primary result: %q", visible)
+	}
+}
+
+func TestUserMutationFailureUsesSpecificLineAfterLocalizedSummary(t *testing.T) {
+	stderr := []byte("操作被拒绝。请查看下方原始诊断；不能据此认定变更已完成。\nemail already exists at index 1\n")
+	failure := menuUserMutationFailureFromOutput("zh", 2, nil, stderr)
+	want := i18n.T("zh", "menu.userChange.error.emailExists")
+	if failure.reason != want {
+		t.Fatalf("reason=%q, want %q", failure.reason, want)
+	}
+	page := menuUserMutationFailureResultPage(config{lang: "zh"}, "menu.action.addUser", failure, "r113u02")
+	if text := menuComparableText(menuTestPageText(page)); !strings.Contains(text, menuComparableText(want)) {
+		t.Fatalf("primary failure page omitted localized duplicate-email reason: %q", text)
 	}
 }
 

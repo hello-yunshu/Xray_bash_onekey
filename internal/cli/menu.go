@@ -2824,7 +2824,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 	privateOpts.Err = &errRaw
 	code := dispatch(ctx, privateOpts, jsonCfg, cmd, args)
 	if code != 0 {
-		failure := menuUserMutationFailureFromOutput(code, raw.Bytes(), errRaw.Bytes())
+		failure := menuUserMutationFailureFromOutput(cfg.lang, code, raw.Bytes(), errRaw.Bytes())
 		actionKey := menuUserActionKey(args)
 		result := menuShowUserMutationFailure(ctx, scanner, opts, cfg, actionKey, failure, userLabel)
 		if result == "doctor" {
@@ -2863,7 +2863,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 }
 
 func menuUserMutationFailureState(raw []byte) string {
-	return menuUserMutationFailureFromOutput(1, raw, nil).state
+	return menuUserMutationFailureFromOutput("en", 1, raw, nil).state
 }
 
 type menuUserMutationFailure struct {
@@ -2873,7 +2873,7 @@ type menuUserMutationFailure struct {
 	stderr   string
 }
 
-func menuUserMutationFailureFromOutput(exitCode int, raw, errRaw []byte) menuUserMutationFailure {
+func menuUserMutationFailureFromOutput(lang string, exitCode int, raw, errRaw []byte) menuUserMutationFailure {
 	var result struct {
 		State  string `json:"state"`
 		Reason string `json:"reason"`
@@ -2896,11 +2896,41 @@ func menuUserMutationFailureFromOutput(exitCode int, raw, errRaw []byte) menuUse
 	if reason == "" {
 		reason = result.Reason
 	}
+	stderrText := strings.TrimSpace(string(errRaw))
+	if reason == "" {
+		var lines []string
+		for _, line := range strings.Split(stderrText, "\n") {
+			if clean := strings.TrimSpace(stripTerminalControls(line)); clean != "" {
+				lines = append(lines, clean)
+			}
+		}
+		if len(lines) > 1 {
+			// Unmapped UsageErrors print a localized summary followed by the
+			// actual core validation line. The last non-empty line is that
+			// diagnostic, independent of the operator's language.
+			reason = lines[len(lines)-1]
+		} else if len(lines) == 1 {
+			reason = lines[0]
+		}
+	}
+	reason = menuUserMutationStableReason(lang, reason)
 	return menuUserMutationFailure{
 		state: state, exitCode: exitCode,
 		reason: menuBoundedTechnicalDetail(reason),
-		stderr: menuBoundedTechnicalDetail(string(errRaw)),
+		stderr: menuBoundedTechnicalDetail(stderrText),
 	}
+}
+
+var menuUserAlreadyExistsAt = regexp.MustCompile(`^(email|uuid) already exists at index [0-9]+$`)
+
+func menuUserMutationStableReason(lang, reason string) string {
+	if menuUserAlreadyExistsAt.MatchString(strings.TrimSpace(reason)) {
+		if strings.HasPrefix(reason, "email ") {
+			return i18n.T(lang, "menu.userChange.error.emailExists")
+		}
+		return i18n.T(lang, "menu.userChange.error.uuidExists")
+	}
+	return reason
 }
 
 var menuAbsoluteTechnicalPath = regexp.MustCompile(`(?:/Users|/home|/tmp|/private|/root|/etc/idleleo|/var/lib/idleleo|/opt)(?:/[^\s"'` + "`" + `]+)*`)
@@ -3016,6 +3046,9 @@ func menuUserMutationFailureOptions(_ string, failure menuUserMutationFailure, _
 
 func menuUserMutationFailureResultPage(cfg config, actionKey string, failure menuUserMutationFailure, userLabel string) menuPage {
 	page := menuUserMutationResultPage(cfg, actionKey, failure.state, userLabel)
+	if failure.reason != "" {
+		page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), failure.reason), Tone: menuToneError, Wrap: true, Card: true})
+	}
 	if failure.state == "FAILED" || failure.state == "RECOVERY_REQUIRED" || failure.state == "ROLLED_BACK" {
 		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.userChange.failedNext"), Tone: menuToneMuted, Wrap: true, Card: true})
 	}

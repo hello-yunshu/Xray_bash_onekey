@@ -3866,6 +3866,34 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "4396fe61d7ed24a9cd866ba66cecd250e3a3c9dd23e84cc08fc57367cbd7ac52"
     },
+    "menu.userChange.error.emailExists": {
+      "source": "A user with this email already exists. Return to the user list and choose the existing account.",
+      "context": "Go menu user mutation failure: duplicate email precheck",
+      "translations": {
+        "en": "A user with this email already exists. Return to the user list and choose the existing account.",
+        "zh": "该用户名称或邮箱已存在。请返回用户列表并选择现有账户。",
+        "fr": "Un utilisateur avec cet e-mail existe déjà. Revenez à la liste et choisissez le compte existant.",
+        "fa": "کاربری با این ایمیل از قبل وجود دارد. به فهرست کاربران بازگردید و حساب موجود را انتخاب کنید.",
+        "ru": "Пользователь с таким адресом уже существует. Вернитесь к списку и выберите существующую учётную запись.",
+        "ko": "이 이메일을 사용하는 사용자가 이미 있습니다. 사용자 목록으로 돌아가 기존 계정을 선택하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9433389044d449e22719a53e55ea8113cd7218b1b4063989fc0a609ebf4db5fa"
+    },
+    "menu.userChange.error.uuidExists": {
+      "source": "This UUID is already assigned to another user. Return to the user list or generate a new UUID.",
+      "context": "Go menu user mutation failure: duplicate UUID precheck",
+      "translations": {
+        "en": "This UUID is already assigned to another user. Return to the user list or generate a new UUID.",
+        "zh": "该 UUID 已分配给其他用户。请返回用户列表或生成新的 UUID。",
+        "fr": "Cet UUID est déjà attribué à un autre utilisateur. Revenez à la liste ou générez un nouvel UUID.",
+        "fa": "این UUID از قبل به کاربر دیگری اختصاص یافته است. به فهرست کاربران بازگردید یا UUID جدید بسازید.",
+        "ru": "Этот UUID уже назначен другому пользователю. Вернитесь к списку или создайте новый UUID.",
+        "ko": "이 UUID는 다른 사용자에게 이미 할당되어 있습니다. 사용자 목록으로 돌아가거나 새 UUID를 생성하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f1aad5685ac6b42bdf5afac8eacd5eec48797b88104b587e2d5d6542c9cf8036"
+    },
     "menu.userChange.user": {
       "source": "User",
       "context": "Go CLI menu: object label for the account being removed",

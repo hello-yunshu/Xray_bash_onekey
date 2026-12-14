@@ -1323,6 +1323,8 @@
     "menu.upstream.ws",
     "menu.upstream.xhttp",
     "menu.userChange.confirmRemove",
+    "menu.userChange.error.emailExists",
+    "menu.userChange.error.uuidExists",
     "menu.userChange.failedNext",
     "menu.userChange.inbound",
     "menu.userChange.removeApply",
