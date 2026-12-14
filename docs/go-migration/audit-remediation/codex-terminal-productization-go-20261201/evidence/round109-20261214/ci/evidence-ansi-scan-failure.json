@@ -1,0 +1,16 @@
+{
+  "headSha": "480159c2e8e57313468dcc3520bbbc277818bab2",
+  "runId": 49191321706,
+  "workflow": "Test Install / release-gate / security-regression",
+  "observed": "100 color/security regression checks passed, 1 failed; overall Test Install failure because release-gate requires every job success.",
+  "failedAssertion": "no production output path carries a literal ANSI escape (found 12)",
+  "classifiedFiles": [
+    "evidence/round109-20261214/harness/r109_cancel_matrix.py",
+    "evidence/round109-20261214/harness/r109_port_driver.py",
+    "evidence/round109-20261214/harness/r109c_port_driver.py"
+  ],
+  "rootCause": "Evidence Python contained ANSI regex and clear-screen byte literals. The scanner classifies these as production-output-risk and explicitly does not exempt evidence scripts.",
+  "resolution": "Omit those three executable harness copies from the public evidence package; preserve original hashes in export-records.json and controlled environment. Do not alter scanner rules or claim exemption.",
+  "notProductRegression": true,
+  "scope": "Documentation/evidence packaging at this SHA; product code was unchanged from 69e2f86eb."
+}

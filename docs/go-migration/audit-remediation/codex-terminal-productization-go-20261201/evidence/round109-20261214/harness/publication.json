@@ -1,0 +1,16 @@
+{
+  "note": "Harness scripts are supporting provenance, not product code. Three scripts containing literal ANSI regex/clear-screen byte constants were deliberately omitted from the public Git evidence package because the repository security scanner classifies evidence Python with those literals as production-output-risk and explicitly does not exempt evidence scripts. Their original SHA-256 values remain in export-records.json and the controlled execution environment; no scanner rule was changed and no product file was exempted.",
+  "omittedFiles": [
+    "r109_cancel_matrix.py",
+    "r109_port_driver.py",
+    "r109c_port_driver.py"
+  ],
+  "retainedEvidence": [
+    "sanitized PTY transcripts",
+    "result gates and layout analysis",
+    "candidate binary SHA-256 values",
+    "final container state",
+    "export records with original/public hashes",
+    "CI failure and rerun records"
+  ]
+}
