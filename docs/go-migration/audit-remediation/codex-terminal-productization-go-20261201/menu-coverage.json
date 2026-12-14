@@ -1,18 +1,24 @@
 {
-  "currentRound": 117,
+  "currentRound": 118,
   "date": "2026-12-15",
-  "productHead": "0e8f444ab",
-  "previousProductHead": "8701de07b",
-  "candidate": "r117a",
-  "candidateSha256": "c9e79ce9e0a83327612503b9a9edf53819881317d3a85ed37b32e18513a08442",
-  "catalogMessages": 1400,
-  "currentCoverage": "menu-coverage-round117.json",
+  "productHead": "244ec6cd8",
+  "previousProductHead": "0e8f444ab",
+  "candidate": "r118a",
+  "candidateSha256": "d0f0e77a91c6e7001a687b35e6c1bb76611a19f1ac97586fabce25997dbbac0b",
+  "catalogMessages": 1402,
+  "currentCoverage": "menu-coverage-round118.json",
   "currentReport": "report-round115-20261214.md",
-  "currentEvidenceIndex": "evidence/round117-20261215/",
+  "currentEvidenceIndex": "evidence/round118-20261215/",
   "currentCI": "evidence/round115-20261214/ci-a5d684cb7.json",
   "previousCI": "evidence/round112-20261214/ci-dd591c3f9.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 117,
+      "productHead": "0e8f444ab",
+      "coverage": "menu-coverage-round117.json",
+      "report": "report.md"
+    },
     {
       "round": 116,
       "productHead": "8701de07b",

@@ -1,0 +1,23 @@
+{
+  "round": 118,
+  "date": "2026-12-15",
+  "productCommit": "244ec6cd8",
+  "candidate": "r118a",
+  "candidateSha256": "d0f0e77a91c6e7001a687b35e6c1bb76611a19f1ac97586fabce25997dbbac0b",
+  "catalogMessages": 1402,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closed": [
+    "Two stable component preflight explanations now localize in zh/en/fr/fa/ru/ko",
+    "The component name and idleleo update xray command remain copyable; idleleo doctor --deep remains unchanged",
+    "Unknown future diagnostics still use the original bounded first line rather than guessed translation",
+    "r118a full go test ./..., go vet, CLI/deploy/xraycfg race, catalog 1402 and build passed"
+  ],
+  "evidence": "evidence/round118-20261215/gates/r118a-full-gates.log",
+  "notProven": [
+    "full component preflight PTY through a real signed manifest",
+    "all dynamic component status levels and port failure/probe messages",
+    "six-language all-screen matrix and owner visual acceptance",
+    "real public trusted ACME certificate, Nginx port mutation/rollback, multi-inbound and loopback origin",
+    "secondary/all topologies/migration/restore/session/native terminal/online Actions/OPS"
+  ]
+}
