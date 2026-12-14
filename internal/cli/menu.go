@@ -1648,7 +1648,7 @@ func menuCategoryRows(lang string, disabled map[string]bool) []menuRow {
 		label := id + "  " + i18n.T(lang, "menu.category."+id)
 		tone := menuToneAction
 		if disabled[id] {
-			label += " (" + i18n.T(lang, "menu.notApplicable") + ") [x]"
+			label += " (" + i18n.T(lang, "menu.notApplicable") + ")"
 			tone = menuToneMuted
 		}
 		rows = append(rows, menuRow{Text: label, ASCIIText: label, Tone: tone})
@@ -1661,7 +1661,7 @@ func menuCategoryRows(lang string, disabled map[string]bool) []menuRow {
 // neither fact has been read, so an unknown state is not invented.
 func menuProtocolText(data menuDailyData) string {
 	tls, transport := "", ""
-	if data.TLS.State == menuDataKnown {
+	if data.TLS.State == menuDataKnown && !strings.EqualFold(strings.TrimSpace(data.TLS.Value), "none") {
 		tls = data.TLS.Value
 	}
 	if data.Transport.State == menuDataKnown {
@@ -1993,7 +1993,7 @@ func renderCategoryData(opts Options, cfg config, id string, data menuDailyData)
 			rows = append(rows, menuRow{Text: line, Tone: menuToneWarning})
 		} else if !menuActionApplicable(data, action) {
 			if state == menuDataNotApplicable || state == menuDataNotInstalled {
-				line += "  [x]"
+				line += "  N/A"
 				anyUnavailable = true
 			} else {
 				line += "  [!]"
@@ -2006,7 +2006,7 @@ func renderCategoryData(opts Options, cfg config, id string, data menuDailyData)
 	}
 	var footer []menuRow
 	if anyUnavailable {
-		footer = append([]menuRow{{Text: "[x] " + i18n.T(cfg.lang, "menu.notApplicable"), Tone: menuToneMuted, Wrap: true}}, footer...)
+		footer = append([]menuRow{{Text: "N/A  " + i18n.T(cfg.lang, "menu.notApplicable"), Tone: menuToneMuted, Wrap: true}}, footer...)
 	}
 	if needsSelection {
 		footer = append([]menuRow{{Text: "[?] " + i18n.T(cfg.lang, "menu.inbound.select"), Tone: menuToneMuted, Wrap: true}}, footer...)

@@ -18917,18 +18917,18 @@
       "sourceHash": "c6c5676420c1bf48fa6551a91a480db791bc9dc23e5af6046221f2899fd5da45"
     },
     "menu.port.result.next.realityHandshake": {
-      "source": "Check the requested port DNS, firewall and listener, then run diagnostics. Changing ports alone cannot repair an unreachable path.",
+      "source": "Check DNS, firewall and listener state; then run diagnostics. Changing ports alone cannot repair an unreachable path.",
       "context": "Go menu public-port result: stable failure stage and cause-specific next action; raw failurePoint and probe errors stay in details",
       "translations": {
-        "zh": "检查请求端口的 DNS、防火墙和监听状态，再运行诊断；仅换端口不能修复不可达链路。",
-        "en": "Check the requested port DNS, firewall and listener, then run diagnostics. Changing ports alone cannot repair an unreachable path.",
-        "fr": "Vérifiez le DNS, le pare-feu et l’écoute du port demandé, puis lancez les diagnostics. Changer de port ne répare pas un chemin inaccessible.",
-        "fa": "DNS، دیوار آتش و شنونده درگاه درخواستی را بررسی کنید، سپس تشخیص را اجرا کنید. تغییر درگاه به‌تنهایی مسیر غیرقابل‌دسترس را ترمیم نمی‌کند.",
-        "ru": "Проверьте DNS, firewall и прослушивание запрошенного порта, затем запустите диагностику. Смена порта сама по себе не устранит недоступность.",
-        "ko": "요청 포트의 DNS, 방화벽과 리스너를 확인한 후 진단을 실행하세요. 포트만 변경해서는 연결 경로를 복구할 수 없습니다."
+        "zh": "检查 DNS、防火墙和监听状态；再运行诊断。仅换端口不能修复不可达链路。",
+        "en": "Check DNS, firewall and listener state; then run diagnostics. Changing ports alone cannot repair an unreachable path.",
+        "fr": "Vérifiez DNS, pare-feu et écoute ; puis lancez les diagnostics. Changer de port ne répare pas un chemin inaccessible.",
+        "fa": "DNS، دیوار آتش و وضعیت شنونده را بررسی کنید؛ سپس عیب‌یابی را اجرا کنید. تغییر درگاه به‌تنهایی مسیر غیرقابل‌دسترس را ترمیم نمی‌کند.",
+        "ru": "Проверьте DNS, firewall и состояние прослушивания; затем запустите диагностику. Смена порта сама по себе не устранит недоступность.",
+        "ko": "DNS, 방화벽과 리스너 상태를 확인한 후 진단을 실행하세요. 포트만 변경해서는 연결 경로를 복구할 수 없습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "7c64bb05ce67a5c4311cfb964b7693c3987fdea011fe0a45959872e13543ac58"
+      "sourceHash": "e12850461e542264791d1daa1607f99064efd5ceb49fb7bae2e5291b9182c019"
     },
     "menu.port.result.next.serviceValidation": {
       "source": "Check the affected Xray/Nginx service and its configuration diagnostics first. Do not keep changing the port until the service validates and runs.",

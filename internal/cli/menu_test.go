@@ -3019,7 +3019,7 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
 	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayLocalNA")) {
 		t.Errorf("relay home lacks the one explicit local-user applicability note: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+") [x]") {
+	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+")") || strings.Contains(out.String(), "[x]") {
 		t.Errorf("relay home must retain the visibly disabled Users category: %q", out.String())
 	}
 	if !strings.Contains(out.String(), Version) {
@@ -3293,6 +3293,31 @@ func TestUsersSelectedObjectIsNamedInSummary(t *testing.T) {
 	}
 	if !strings.Contains(lastFrame, i18n.T("en", "menu.users.selected", "bob")) {
 		t.Fatalf("selected user bob is not named in the summary: %q", lastFrame)
+	}
+}
+
+func TestMenuProtocolOmitsLiteralNoneTLS(t *testing.T) {
+	data := menuDailyData{
+		TLS:       menuDataValue[string]{State: menuDataKnown, Value: "None"},
+		Transport: menuDataValue[string]{State: menuDataKnown, Value: "ws"},
+	}
+	if got := menuProtocolText(data); got != "ws" {
+		t.Fatalf("protocol=%q, want only ws without internal None", got)
+	}
+}
+
+func TestWrappedNumericActionKeepsTwoColumnGutter(t *testing.T) {
+	lines := wrapMenuDescription("  1  "+strings.Repeat("Update components and backups ", 4), 40)
+	if len(lines) < 2 {
+		t.Fatalf("expected a wrapped action: %q", lines)
+	}
+	if !strings.HasPrefix(lines[0], "  1  ") {
+		t.Fatalf("numeric gutter collapsed: %q", lines[0])
+	}
+	for _, line := range lines {
+		if width := displayColumns(line); width > 40 {
+			t.Fatalf("wrapped line width %d: %q", width, line)
+		}
 	}
 }
 

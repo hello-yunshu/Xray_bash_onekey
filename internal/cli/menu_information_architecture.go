@@ -231,7 +231,7 @@ func renderMenuIACategory(opts Options, cfg config, id string, data menuDailyDat
 				tone = menuToneMuted
 				marker := "[!]"
 				if state == menuDataNotApplicable || state == menuDataNotInstalled {
-					marker = "[x]"
+					marker = "N/A"
 				}
 				line += "  " + marker
 			} else if state == menuDataAmbiguous {

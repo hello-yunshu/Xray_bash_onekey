@@ -440,10 +440,19 @@ func wrapMenuDescription(text string, width int) []string {
 			continue
 		}
 		indentWidth := displayColumns(indent)
-		available := width - indentWidth
+		// Preserve the two-column gutter after a numeric action key. Fields
+		// normalization below would otherwise turn "1  Update" into "1 Update"
+		// while leaving the other unwrapped navigation rows at two spaces.
+		prefix := ""
+		if len(body) > 3 && body[0] >= '1' && body[0] <= '9' && strings.HasPrefix(body[1:], "  ") {
+			prefix = body[:3]
+			body = body[3:]
+		}
+		available := width - indentWidth - displayColumns(prefix)
 		if available < 1 {
 			available = 1
 		}
+		continuationIndent := indent + strings.Repeat(" ", displayColumns(prefix))
 		words := strings.Fields(body)
 		// French and several RTL locales put a space before closing punctuation.
 		// Keep such tokens with the preceding word so a narrow terminal cannot
@@ -458,13 +467,14 @@ func wrapMenuDescription(text string, width int) []string {
 			joined = append(joined, word)
 		}
 		words = joined
-		line := indent
+		line := indent + prefix
 		used := 0
 		for _, word := range words {
 			wordWidth := displayColumns(word)
 			if used > 0 && used+1+wordWidth > available {
 				result = append(result, line)
-				line, used = indent, 0
+				line = continuationIndent
+				used = 0
 			}
 			if used > 0 {
 				line += " "
@@ -478,7 +488,8 @@ func wrapMenuDescription(text string, width int) []string {
 			chunks := splitDisplayWord(word, available)
 			for _, chunk := range chunks[:len(chunks)-1] {
 				result = append(result, line+chunk)
-				line, used = indent, 0
+				line = continuationIndent
+				used = 0
 			}
 			line += chunks[len(chunks)-1]
 			used += displayColumns(chunks[len(chunks)-1])
