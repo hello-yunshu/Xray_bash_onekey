@@ -19699,6 +19699,62 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "f9625d4d61ffed44445e7a08cc83b4b0faba1aa8d86b86ade7db21f1cbccf158"
+    },
+    "menu.result.return.diagnostics": {
+      "source": "Return to diagnostics and speed",
+      "context": "Go menu status/result footer: return to the diagnostics and speed task group.",
+      "translations": {
+        "en": "Return to diagnostics and speed",
+        "zh": "返回诊断与测速",
+        "fr": "Retour au diagnostic et à la vitesse",
+        "fa": "بازگشت به عیب‌یابی و سرعت",
+        "ru": "Назад к диагностике и скорости",
+        "ko": "진단 및 속도로 돌아가기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3168f029c80083f1b130a20e6a85bbed0044d153241bbfdfab2cfa7e2e3101f4"
+    },
+    "menu.nav.help.short": {
+      "source": "Help",
+      "context": "Go menu narrow result footer: short help label alongside 0 Back and L Language.",
+      "translations": {
+        "en": "Help",
+        "zh": "帮助",
+        "fr": "Aide",
+        "fa": "راهنما",
+        "ru": "Справка",
+        "ko": "도움말"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9f0d46ec5fa4de7f704cbb01246fb0a0d3b767081b1346b044b97ff02b717307"
+    },
+    "menu.home.unknownAdvice": {
+      "source": "Service state was not detected. Recheck status or run diagnostics.",
+      "context": "Go menu home advice when Xray service state is unknown or unreadable; does not claim stopped or failed.",
+      "translations": {
+        "en": "Service state was not detected. Recheck status or run diagnostics.",
+        "zh": "未检测到服务状态。请重新检查状态或运行诊断。",
+        "fr": "État du service non détecté. Revérifiez l’état ou lancez un diagnostic.",
+        "fa": "وضعیت سرویس شناسایی نشد. وضعیت را دوباره بررسی کنید یا عیب‌یابی را اجرا کنید.",
+        "ru": "Состояние службы не определено. Проверьте статус ещё раз или запустите диагностику.",
+        "ko": "서비스 상태를 감지하지 못했습니다. 상태를 다시 확인하거나 진단을 실행하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e84133e81646492924476ba72b1a7892c31ee7a0f80a0fa5c079cfb55dadb723"
+    },
+    "menu.nav.back.short": {
+      "source": "Back",
+      "context": "Go menu narrow result footer: concise return label; wide screens retain the explicit destination such as Users or Diagnostics.",
+      "translations": {
+        "en": "Back",
+        "zh": "返回",
+        "fr": "Retour",
+        "fa": "بازگشت",
+        "ru": "Назад",
+        "ko": "뒤로"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f94caf4a3d881c0bd5a2049aaf5c697d4731c6ab8442f05306273c7ece42f8be"
     }
   },
   "translationAcceptance": {

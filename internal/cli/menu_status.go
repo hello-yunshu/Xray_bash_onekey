@@ -55,7 +55,7 @@ func menuStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 				Summary:        menuStatusSummaryRows(c.lang, report),
 				OverflowNotice: i18n.T(c.lang, "menu.overflow"),
 			}
-		}, options)
+		}, options, "menu.result.return.diagnostics")
 		switch action {
 		case "R":
 			_, raw, errRaw = menuStatusDispatch(ctx, opts, cfg, "status", []string{"--json"})

@@ -109,8 +109,11 @@ func TestMenuStatusTaskLanguageSwitchRebuildsRows(t *testing.T) {
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.status.configMismatch"))) {
 		t.Fatalf("status rows did not rebuild in English: %q", out.String())
 	}
-	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.return"))) {
-		t.Fatalf("English result footer missing: %q", out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.return.diagnostics"))) {
+		t.Fatalf("diagnostics return footer missing: %q", out.String())
+	}
+	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.result.return"))) {
+		t.Fatalf("status page incorrectly promises return to users: %q", out.String())
 	}
 }
 

@@ -1739,6 +1739,12 @@ func menuHomeAdvice(lang string, data menuDailyData) ([]menuRow, bool) {
 			{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
 		}, true
 	}
+	if data.XrayService.State != menuDataKnown {
+		return []menuRow{
+			{Text: i18n.T(lang, "menu.home.unknownAdvice"), Tone: menuToneWarning, Wrap: true},
+			{Text: "D  " + i18n.T(lang, "menu.home.runDiagnostics"), Tone: menuToneAction},
+		}, true
+	}
 	if data.PendingTxn.State == menuDataKnown {
 		return []menuRow{
 			{Text: i18n.T(lang, "menu.home.txnAdvice"), Tone: menuToneWarning, Wrap: true},
@@ -2355,7 +2361,12 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			} else {
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			}
-			if selected < 0 && len(users) > 0 {
+			if selected >= 0 && selected < len(users) {
+				page.Summary = append(page.Summary, menuRow{
+					Text: i18n.T(cfg.lang, "menu.users.selected", sanitizeMenuText(users[selected].DisplayName)),
+					Tone: menuToneNormal, Wrap: true, Card: true,
+				})
+			} else if len(users) > 0 {
 				selectionKey := "menu.users.chooseObject"
 				if selectionNotice {
 					selectionKey = "menu.users.selectFirst"
@@ -3126,7 +3137,7 @@ func menuShowUserMutationFailure(ctx context.Context, scanner *bufio.Scanner, op
 			caps := detectMenuTerminalCaps(opts.In, opts.Out)
 			page.Footer = menuShortcutRows(c.lang, caps, "0", "menu.result.return")
 			return page
-		}, options)
+		}, options, "menu.result.return")
 		switch action {
 		case "2":
 			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return", func(c config) []menuRow {
@@ -3147,7 +3158,7 @@ func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opt
 		options := menuUserMutationResultOptions(actionKey, state, userLabel)
 		_, action := menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
 			return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
-		}, options)
+		}, options, "menu.result.return")
 		if action == "2" {
 			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return", func(c config) []menuRow {
 				return []menuRow{menuUserMutationStateRow(c, state)}

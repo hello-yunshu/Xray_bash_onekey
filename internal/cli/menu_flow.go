@@ -132,13 +132,13 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 }
 
 func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
-	cfg, _ = menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, paint, nil)
+	cfg, _ = menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, paint, nil, "menu.result.return")
 	return cfg
 }
 
 // menuReadonlyPaginatedResultLoop is the retained-result loop with optional
 // follow-up actions. It returns the chosen option key; 0/EOF return "".
-func menuReadonlyPaginatedResultLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage, options []menuResultOption) (config, string) {
+func menuReadonlyPaginatedResultLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage, options []menuResultOption, backKey string) (config, string) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	pageIndex := 0
@@ -148,7 +148,7 @@ func menuReadonlyPaginatedResultLoop(ctx context.Context, scanner *bufio.Scanner
 		build := func(summary []menuRow, index, count int) menuPage {
 			p := base
 			p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
-			p.Footer = menuResultPagerNavFooter(cfg.lang, "menu.result.return", index, count, caps)
+			p.Footer = menuResultPagerNavFooter(cfg.lang, backKey, index, count, caps)
 			p.Prompt = i18n.T(cfg.lang, "menu.prompt")
 			if count > 1 {
 				p.OverflowNotice = ""
@@ -437,9 +437,20 @@ func menuResultPagerNavFooter(lang, backKey string, page, count int, caps menuTe
 		}
 		return footer
 	}
-	// At 40 columns localized long return/page labels would consume three or
-	// four rows. The keys themselves remain stable and Help explains them.
-	footer := []menuRow{{Text: "0  ·  ?  ·  L", Tone: menuToneShortcut}}
+	// At narrow widths keep short words rather than bare keys. Use the same
+	// concise Language label as ordinary navigation; N/P remain separate so
+	// their meaning is not mistaken for selection input.
+	shortcut := func(key, message string) string {
+		label := i18n.T(lang, message)
+		if lang == "fa" && !caps.ASCII {
+			return label + "  " + key
+		}
+		return key + "  " + label
+	}
+	footer := []menuRow{{
+		Text: shortcut("0", "menu.nav.back.short") + "  ·  " + shortcut("?", "menu.nav.help.short"),
+		Tone: menuToneShortcut,
+	}, {Text: shortcut("L", "menu.language.short"), Tone: menuToneShortcut}}
 	if count > 1 {
 		footer = append(footer, menuRow{Text: "N  ·  P", Tone: menuToneAction})
 	}

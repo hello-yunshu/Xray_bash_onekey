@@ -2766,8 +2766,13 @@ func TestReadonlyResultFooterAdvertisesOnlyWorkingNavKeysAt40Columns(t *testing.
 		rows := menuResultPagerNavFooter(lang, "menu.result.return", 0, 2, caps)
 		page := menuPage{Footer: rows}
 		rendered := pageRowsForCaps(page, caps, false)
-		if len(rendered) > 2 {
-			t.Fatalf("%s nav footer wrapped into %d rows: %+v", lang, len(rendered), rows)
+		if len(rows) != 3 || len(rendered) > 3 {
+			t.Fatalf("%s nav footer rows=%d rendered=%d, want two navigation rows plus one N/P row: %+v", lang, len(rows), len(rendered), rows)
+		}
+		for i := 0; i < 2; i++ {
+			if displayColumns(rows[i].Text) > 38 {
+				t.Fatalf("%s navigation row %d wrapped or exceeds 40 columns: %q", lang, i, rows[i].Text)
+			}
 		}
 		text := menuComparableText(strings.Join(func() []string {
 			var values []string
@@ -2779,6 +2784,16 @@ func TestReadonlyResultFooterAdvertisesOnlyWorkingNavKeysAt40Columns(t *testing.
 		for _, key := range []string{"0", "?", "L", "N", "P"} {
 			if !strings.Contains(text, key) {
 				t.Errorf("%s footer omitted %s: %+v", lang, key, rows)
+			}
+		}
+		for _, label := range []string{i18n.T(lang, "menu.nav.back.short"), i18n.T(lang, "menu.nav.help.short"), i18n.T(lang, "menu.language.short")} {
+			if !strings.Contains(text, label) {
+				t.Errorf("%s footer omitted short label %q: %+v", lang, label, rows)
+			}
+		}
+		for _, row := range rendered {
+			if displayColumns(row.Text) > 40 {
+				t.Errorf("%s footer row width %d: %q", lang, displayColumns(row.Text), row.Text)
 			}
 		}
 	}
@@ -2804,7 +2819,7 @@ func TestReadonlyResultLanguageAndHelpKeysRemainFunctional(t *testing.T) {
 			paint := func(cfg config) menuPage {
 				return menuPage{Breadcrumb: i18n.T(cfg.lang, "menu.category.5"), Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.doctor.title"), Wrap: true}}}
 			}
-			cfg, action := menuReadonlyPaginatedResultLoop(context.Background(), bufio.NewScanner(input), opts, config{lang: "zh"}, paint, nil)
+			cfg, action := menuReadonlyPaginatedResultLoop(context.Background(), bufio.NewScanner(input), opts, config{lang: "zh"}, paint, nil, "menu.result.return")
 			if action != "" || cfg.lang != tc.want {
 				t.Fatalf("cfg.lang=%q action=%q, want %q/return", cfg.lang, action, tc.want)
 			}
@@ -3260,6 +3275,39 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 	}
 }
 
+func TestUsersSelectedObjectIsNamedInSummary(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+			{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+		]},"streamSettings":{"network":"xhttp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	var out bytes.Buffer
+	reader := strings.NewReader("2\n2\n0\n0\n")
+	opts := Options{In: reader, Out: &out, Err: &out, TTY: true}
+	data := readMenuDailyData(context.Background(), root, "en")
+	menuUsersPage(context.Background(), bufio.NewScanner(reader), opts, config{lang: "en", root: root}, data, 0)
+	lastFrame := out.String()
+	if idx := strings.LastIndex(lastFrame, "\x1b[2J\x1b[H"); idx >= 0 {
+		lastFrame = lastFrame[idx:]
+	}
+	if !strings.Contains(lastFrame, i18n.T("en", "menu.users.selected", "bob")) {
+		t.Fatalf("selected user bob is not named in the summary: %q", lastFrame)
+	}
+}
+
+func TestMenuHomeUnknownServiceStateOffersDiagnostics(t *testing.T) {
+	data := menuDailyData{Installation: menuDataValue[bool]{State: menuDataKnown, Value: true}}
+	rows, ok := menuHomeAdvice("en", data)
+	if !ok || len(rows) != 2 || !strings.Contains(rows[0].Text, i18n.T("en", "menu.home.unknownAdvice")) || rows[1].Text != "D  "+i18n.T("en", "menu.home.runDiagnostics") {
+		t.Fatalf("unknown service advice=%+v ok=%v", rows, ok)
+	}
+	data.XrayService = menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	if _, ok := menuHomeAdvice("en", data); ok {
+		t.Fatal("healthy known service unexpectedly produced unknown-state advice")
+	}
+}
+
 func TestUsersPagePromptsForSelectionBeforeObjectActions(t *testing.T) {
 	root := menuDailyNodeFixture(t, `{
 		"inbounds": [
@@ -3423,8 +3471,12 @@ func TestHomeFaultAdviceOnlyForKnownStoppedService(t *testing.T) {
 		t.Fatal("an active Xray service must not produce fault advice")
 	}
 	base.XrayService = menuDataValue[string]{State: menuDataUnknown}
-	if _, ok := menuHomeAdvice("en", base); ok {
-		t.Fatal("an unknown service state must not be rendered as a fault")
+	rows, ok := menuHomeAdvice("en", base)
+	if !ok || len(rows) != 2 {
+		t.Fatalf("unknown service should offer bounded diagnostics, got %+v ok=%v", rows, ok)
+	}
+	if strings.Contains(rows[0].Text, i18n.T("en", "menu.home.faultAdvice")) || !strings.Contains(rows[0].Text, i18n.T("en", "menu.home.unknownAdvice")) {
+		t.Fatalf("unknown service was rendered as a fault instead of unknown: %+v", rows)
 	}
 }
 

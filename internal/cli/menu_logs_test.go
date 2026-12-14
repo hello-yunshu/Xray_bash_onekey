@@ -288,6 +288,9 @@ func TestMenuLogsFollowFailureIsNotSuccess(t *testing.T) {
 	if !strings.Contains(normalized, i18n.T("en", "menu.logs.followFailed")) || strings.Contains(normalized, i18n.T("en", "menu.logs.followStopped")) {
 		t.Fatalf("early read failure was hidden as ordinary stop: %q", out.String())
 	}
+	if strings.Contains(normalized, "permission denied") {
+		t.Fatalf("raw log path diagnostic must stay behind Details, not the main result: %q", out.String())
+	}
 }
 
 func menuPageContainsText(page menuPage, want string) bool {

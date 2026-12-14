@@ -493,8 +493,8 @@ func menuLogsFollow(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		cfg = menuSessionConfig(cfg)
 		if !rendered {
 			rows := []menuRow{{Text: i18n.T(cfg.lang, messageKey), Tone: tone, Wrap: true, Card: true}}
-			if detail := menuFirstLine(host.RedactDiagnostic(showErrString(showErr))); detail != "" && messageKey == "menu.logs.followFailed" {
-				rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+			if messageKey == "menu.logs.followFailed" {
+				rows = append(rows, menuRow{Text: "2  " + i18n.T(cfg.lang, "menu.result.details"), Tone: menuToneAction})
 			}
 			renderTerminalMenuPage(opts.Out, caps, menuPage{
 				Title:          i18n.T(cfg.lang, titleKey),
@@ -522,6 +522,17 @@ func menuLogsFollow(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			return
 		}
 		choice := strings.TrimSpace(input.line)
+		if choice == "2" && messageKey == "menu.logs.followFailed" {
+			cfg = menuDetailPageRows(ctx, scanner, opts, cfg, "menu.result.details", "menu.back", func(c config) []menuRow {
+				detail := menuFirstLine(host.RedactDiagnostic(showErrString(showErr)))
+				if detail == "" {
+					detail = i18n.T(c.lang, "menu.unavailable")
+				}
+				return []menuRow{{Text: i18n.T(c.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true}}
+			})
+			rendered = false
+			continue
+		}
 		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, nil); handled {
 			cfg = next
 			rendered = false
