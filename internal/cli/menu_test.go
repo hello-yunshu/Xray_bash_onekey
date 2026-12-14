@@ -24,6 +24,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/release"
@@ -1323,6 +1324,65 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 		// result.detail intentionally retains the existing technical backup/probe
 		// evidence for the on-demand Details page; this test makes no claim that
 		// those advanced fields are redacted.
+	}
+}
+
+func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		cfg := config{lang: lang}
+		raw := []byte(`{"failurePoint":"reality-handshake","realityProbe":"failed: timeout","realityRollbackProbe":"ok: old client responds"}`)
+		result := menuNewPortResult(cfg, "8443", "18445", "ROLLED_BACK", raw, nil)
+		page, options, action := menuPublicPortResultPageWidth(context.Background(), cfg, result, 40)
+		if action != "retry" {
+			t.Fatalf("%s: successful rollback must retain the retry action, got %q", lang, action)
+		}
+		keys := map[string]bool{}
+		for _, option := range options {
+			keys[option.Key] = true
+		}
+		for _, key := range []string{"1", "D", "2"} {
+			if !keys[key] {
+				t.Errorf("%s: missing result action %s: %+v", lang, key, options)
+			}
+		}
+		rendered := menuResultPage(cfg, page, options)
+		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, rendered)
+		if info.NeedsScroll {
+			t.Errorf("%s: verified failure result with direct diagnostics needs scrolling: %+v", lang, info)
+		}
+		var out bytes.Buffer
+		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, rendered)
+		text := menuComparableText(out.String())
+		for _, want := range []string{
+			i18n.T(lang, "menu.port.result.next.realityHandshake"),
+			i18n.T(lang, "menu.port.result.runDiagnostics"),
+			i18n.T(lang, "menu.port.result.diagnostics"),
+		} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Errorf("%s: result omits %q:\n%s", lang, want, out.String())
+			}
+		}
+	}
+}
+
+func TestPublicPortVerifiedRealityFailureDRunsDiagnosticTask(t *testing.T) {
+	original := menuDoctorLoadReport
+	t.Cleanup(func() { menuDoctorLoadReport = original })
+	doctorCalls := 0
+	menuDoctorLoadReport = func(context.Context, Options, config) (doctor.Report, error) {
+		doctorCalls++
+		return doctor.Report{SchemaVersion: 1, Checks: []doctor.Check{{ID: "services", Status: doctor.StatusOK, Message: "active"}}}, nil
+	}
+	result := menuPortResult{oldPort: "8443", newPort: "18445", state: "ROLLED_BACK", failurePoint: "reality-handshake", rollbackOK: true}
+	input := strings.NewReader("D\n0\n")
+	scanner := bufio.NewScanner(input)
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	menuPublicPortTaskLoop(t.Context(), scanner, opts, config{lang: "en"}, menuDailyData{}, func(context.Context, *bufio.Scanner, Options, config, menuDailyData) (menuPortResult, bool) {
+		return result, true
+	})
+	if doctorCalls != 1 {
+		t.Fatalf("D opened doctor %d times, want exactly once", doctorCalls)
 	}
 }
 

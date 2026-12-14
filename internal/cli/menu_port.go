@@ -802,6 +802,12 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 			action = "doctor"
 		} else {
 			options = append(options, menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"})
+			// The verified Reality-handshake failure guidance tells the operator
+			// to run diagnostics before changing the port again. "2" only opens
+			// execution details, so provide the actual diagnostic task here.
+			if result.failurePoint == "reality-handshake" && result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
+				options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
+			}
 			action = "retry"
 		}
 		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})
