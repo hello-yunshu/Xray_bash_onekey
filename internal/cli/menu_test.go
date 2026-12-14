@@ -2703,7 +2703,7 @@ func TestMenuASCIILanguageSwitchKeepsEveryTaskPageEnglish(t *testing.T) {
 	t.Setenv("NO_COLOR", "1")
 	t.Setenv("TERM", "dumb")
 	var out, errOut bytes.Buffer
-	code := Run(context.Background(), []string{"--root", root, "--lang", "zh"}, Options{
+	code := Run(context.Background(), []string{"--root", root}, Options{
 		In: strings.NewReader("L\n1\n2\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 || errOut.Len() != 0 {

@@ -3766,7 +3766,7 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		rows = append(rows, menuRow{Text: label})
 	}
 	persistenceKey := "menu.language.persistence"
-	if cfg.langExplicit {
+	if cfg.langExplicit || caps.ASCII {
 		persistenceKey = "menu.language.temporary"
 	}
 	page := menuPage{
@@ -3797,7 +3797,7 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 		return cfg.lang
 	}
 	menuSessionLang = lang
-	if cfg.langExplicit {
+	if cfg.langExplicit || caps.ASCII {
 		writeWrapped(opts.Out, i18n.T(lang, "menu.language.temporary"), terminalColumns(opts))
 		menuPauseAfterOutput(ctx, scanner, opts, configWithLanguage(cfg, lang))
 		return lang
