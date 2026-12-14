@@ -12966,6 +12966,62 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "86ca017bd72b1aa77fd600b02fd6f1ae3d82f10d14d22d2a35af4f6b614bce5f"
     },
+    "menu.backup.warning.updateLocked": {
+      "source": "Update lock is held by another process.",
+      "context": "Go menu backup recovery stable warning; original journal remains technical detail",
+      "translations": {
+        "en": "Update lock is held by another process.",
+        "zh": "另一个进程持有更新锁。",
+        "fr": "Le verrou de mise à jour est détenu par un autre processus.",
+        "fa": "قفل به‌روزرسانی توسط فرایند دیگری نگه داشته شده است.",
+        "ru": "Блокировка обновления удерживается другим процессом.",
+        "ko": "다른 프로세스가 업데이트 잠금을 보유하고 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1ecbacb912fbfbbc4f5900ac3a77fca7fe89dfaba05131e65e35c599825ff9f6"
+    },
+    "menu.backup.warning.recoveredBeforeReplace": {
+      "source": "Recovered before any file was replaced.",
+      "context": "Go menu backup recovery stable warning",
+      "translations": {
+        "en": "Recovered before any file was replaced.",
+        "zh": "已在替换任何文件之前恢复。",
+        "fr": "Récupéré avant tout remplacement de fichier.",
+        "fa": "پیش از جایگزینی هر فایل بازیابی شد.",
+        "ru": "Восстановлено до замены каких-либо файлов.",
+        "ko": "파일이 교체되기 전에 복구되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "69a72aa92b29a1758c9cd7fc17cd8ca922ba05da6c579263dc00143c8f02859e"
+    },
+    "menu.backup.warning.serviceApplyFailed": {
+      "source": "Service validation/reload failed after recovery: %s",
+      "context": "Go menu backup recovery warning; bounded technical detail is the argument",
+      "translations": {
+        "en": "Service validation/reload failed after recovery: %s",
+        "zh": "恢复后服务校验或重载失败：%s",
+        "fr": "Validation/rechargement du service échoué après récupération : %s",
+        "fa": "اعتبارسنجی یا بارگیری مجدد سرویس پس از بازیابی ناموفق بود: %s",
+        "ru": "После восстановления не удалось проверить или перезагрузить службу: %s",
+        "ko": "복구 후 서비스 검증/다시 로드 실패: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bd4d69794337b9ff2cfe9b4af51d90f6e7ac2124db245828a46f5e3e3e899269"
+    },
+    "menu.backup.warning.unknownState": {
+      "source": "Unknown restore journal state: %s",
+      "context": "Go menu backup recovery warning; state enum preserved",
+      "translations": {
+        "en": "Unknown restore journal state: %s",
+        "zh": "未知的恢复日志状态：%s",
+        "fr": "État inconnu du journal de restauration : %s",
+        "fa": "وضعیت ناشناخته گزارش بازیابی: %s",
+        "ru": "Неизвестное состояние журнала восстановления: %s",
+        "ko": "알 수 없는 복구 저널 상태: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "961d0e9d18889ea8c49d3587ad5db1ef22bfc010a8c621e48fa93b65df9dcb37"
+    },
     "menu.maintenance.restore.dryRunSummary": {
       "source": "Dry run: %d files from %s",
       "context": "恢复预览摘要",
@@ -15612,6 +15668,62 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "e64ea0da1ef80e683a609ca8412084b5e49f788b1a3ffd9466af271fa9fbdc24"
     },
+    "cli.doctor.check.connectivity.inboundUnreachable": {
+      "source": "inbound %s is not reachable",
+      "context": "Go CLI doctor dynamic connectivity message; inbound tag preserved",
+      "translations": {
+        "en": "inbound %s is not reachable",
+        "zh": "入站 %s 不可达",
+        "fr": "l’entrée %s est injoignable",
+        "fa": "ورودی %s در دسترس نیست",
+        "ru": "входящее соединение %s недоступно",
+        "ko": "인바운드 %s에 연결할 수 없습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ab634d78bcc501901b9ddd2aa66650d27ce41a11919ff9184893f8787460dd5d"
+    },
+    "cli.doctor.check.connectivity.inboundTLSFailed": {
+      "source": "inbound %s accepted TCP but not TLS",
+      "context": "Go CLI doctor dynamic connectivity message; inbound tag preserved",
+      "translations": {
+        "en": "inbound %s accepted TCP but not TLS",
+        "zh": "入站 %s 接受 TCP，但未通过 TLS",
+        "fr": "l’entrée %s a accepté TCP mais pas TLS",
+        "fa": "ورودی %s TCP را پذیرفت اما TLS را نه",
+        "ru": "входящее соединение %s приняло TCP, но не TLS",
+        "ko": "인바운드 %s이(가) TCP는 수락했지만 TLS는 아닙니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1e8232020e5b4cbf6e85514853c515f42c6ac32072bcacc22e1400ae55316d4d"
+    },
+    "cli.doctor.check.connectivity.realityNeedsClient": {
+      "source": "inbound %s is TCP-reachable; Reality handshake needs a client",
+      "context": "Go CLI doctor dynamic connectivity message; no fake client success",
+      "translations": {
+        "en": "inbound %s is TCP-reachable; Reality handshake needs a client",
+        "zh": "入站 %s 的 TCP 可达；Reality 握手需要真实客户端",
+        "fr": "l’entrée %s est joignable en TCP ; la poignée de main Reality nécessite un client",
+        "fa": "ورودی %s از طریق TCP در دسترس است؛ دست‌دهی Reality به کلاینت نیاز دارد",
+        "ru": "входящее соединение %s доступно по TCP; для Reality-рукопожатия нужен клиент",
+        "ko": "인바운드 %s의 TCP 연결이 가능하며 Reality 핸드셰이크에는 클라이언트가 필요합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "37e030976f3334e9cd05b3a97375057d8298a9303014d25032ac01b3adce5666"
+    },
+    "cli.doctor.check.connectivity.probed": {
+      "source": "%d inbound(s) probed",
+      "context": "Go CLI doctor dynamic connectivity count",
+      "translations": {
+        "en": "%d inbound(s) probed",
+        "zh": "已探测 %d 个入站",
+        "fr": "%d entrée(s) testée(s)",
+        "fa": "%d ورودی آزمایش شد",
+        "ru": "проверено входящих соединений: %d",
+        "ko": "인바운드 %d개 검사됨"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b006e7156be245b2b6222ac07f017a75eb03844cbd488c63d9da953485c2cc8e"
+    },
     "cli.doctor.check.servicesSandbox": {
       "source": "sandbox root: host units are not queried",
       "context": "Go CLI doctor human message; check services; original stable English retained in JSON",
@@ -16003,6 +16115,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "03c48e9271d1226e30d773be34677c44aa93a4ce5bf9260521a396f550089d40"
+    },
+    "cli.doctor.check.relayconfig.forwards": {
+      "source": "relay forwards to %s",
+      "context": "Go CLI doctor relay backend summary",
+      "translations": {
+        "en": "relay forwards to %s",
+        "zh": "中转转发到 %s",
+        "fr": "le relais transfère vers %s",
+        "fa": "رله به %s هدایت می‌کند",
+        "ru": "ретранслятор направляет трафик на %s",
+        "ko": "릴레이가 %s(으)로 전달합니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ed7efc1b285430812e0f4e6a5476cf6abcd5e21b2d081ce0ed2d3489a61cb23c"
     },
     "cli.doctor.check.relayprobe.noURL": {
       "source": "no probe URL supplied; the relay was not exercised",

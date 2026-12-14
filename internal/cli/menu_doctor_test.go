@@ -561,6 +561,26 @@ func TestMenuDoctorExpandedMessageCoverageAndServiceFormat(t *testing.T) {
 	}
 }
 
+func TestLocalizedDoctorDynamicConnectivityMessages(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, tc := range []struct{ id, message, key, arg string }{
+			{"connectivity", "inbound front is not reachable", "cli.doctor.check.connectivity.inboundUnreachable", "front"},
+			{"connectivity", "inbound front accepted TCP but not TLS", "cli.doctor.check.connectivity.inboundTLSFailed", "front"},
+			{"connectivity", "inbound front is TCP-reachable; Reality handshake needs a client", "cli.doctor.check.connectivity.realityNeedsClient", "front"},
+			{"relay-config", "relay forwards to 127.0.0.1:18443", "cli.doctor.check.relayconfig.forwards", "127.0.0.1:18443"},
+		} {
+			got := localizedDoctorCheckMessage(lang, tc.id, tc.message)
+			want := i18n.T(lang, tc.key, tc.arg)
+			if got != want {
+				t.Errorf("%s %s: got %q want %q", lang, tc.key, got, want)
+			}
+		}
+		if got := localizedDoctorCheckMessage(lang, "connectivity", "3 inbound(s) probed"); got != i18n.T(lang, "cli.doctor.check.connectivity.probed", 3) {
+			t.Errorf("%s probed count: %q", lang, got)
+		}
+	}
+}
+
 func TestMenuDoctorCatalogAndAreaCoverage(t *testing.T) {
 	ids := []string{"root", "layout", "metadata", "runtime-config", "validator", "permissions",
 		"service-access", "certificate", "nginx", "connectivity", "services", "backup", "disk",

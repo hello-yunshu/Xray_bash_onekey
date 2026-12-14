@@ -168,11 +168,7 @@ func menuBackupRestoreTask(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		// and operator scripts; all surrounding result text is localized.
 		{Text: fmt.Sprintf("restored=%d preBackup=%s", len(result.Restored), sanitizeMenuText(result.PreBackup)), Tone: menuToneMuted, Wrap: true, Card: true},
 	}
-	for _, warning := range result.Warnings {
-		if strings.TrimSpace(warning) != "" {
-			resultRows = append(resultRows, menuRow{Text: sanitizeMenuText(warning), Tone: menuToneWarning, Wrap: true, Card: true})
-		}
-	}
+	resultRows = append(resultRows, menuMaintenanceWarningRows(cfg.lang, result.Warnings)...)
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.backupRestore"), Summary: resultRows}, nil, "menu.back")
 	return true
 }
@@ -279,11 +275,7 @@ func menuMaintenanceBackupRecover(ctx context.Context, scanner *bufio.Scanner, o
 		{Text: i18n.T(cfg.lang, statusKey), Tone: tone, Wrap: true, Card: true},
 		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.maintenance.recover.action"), sanitizeMenuText(result.Action), sanitizeMenuText(result.State)), Tone: menuToneMuted, Wrap: true, Card: true},
 	}
-	for _, warning := range result.Warnings {
-		if strings.TrimSpace(warning) != "" {
-			resultRows = append(resultRows, menuRow{Text: sanitizeMenuText(warning), Tone: menuToneWarning, Wrap: true, Card: true})
-		}
-	}
+	resultRows = append(resultRows, menuMaintenanceWarningRows(cfg.lang, result.Warnings)...)
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.maintenance.recover.title"), Summary: resultRows}, nil, "menu.back")
 }
 
@@ -1088,6 +1080,33 @@ func menuMaintenanceCancelled(ctx context.Context, scanner *bufio.Scanner, opts 
 	_ = ctx
 	_ = scanner
 	_ = titleKey
+}
+
+func menuMaintenanceWarningText(lang, warning string) string {
+	clean := strings.TrimSpace(warning)
+	switch clean {
+	case "update lock is held by another process":
+		return i18n.T(lang, "menu.backup.warning.updateLocked")
+	case "recovered before any file was replaced":
+		return i18n.T(lang, "menu.backup.warning.recoveredBeforeReplace")
+	}
+	if detail, ok := strings.CutPrefix(clean, "service apply failed: "); ok {
+		return fmt.Sprintf(i18n.T(lang, "menu.backup.warning.serviceApplyFailed"), menuBoundedTechnicalDetail(detail, 320))
+	}
+	if state, ok := strings.CutPrefix(clean, "unknown restore journal state: "); ok {
+		return fmt.Sprintf(i18n.T(lang, "menu.backup.warning.unknownState"), sanitizeMenuText(state))
+	}
+	return sanitizeMenuText(clean)
+}
+
+func menuMaintenanceWarningRows(lang string, warnings []string) []menuRow {
+	rows := []menuRow{}
+	for _, warning := range warnings {
+		if strings.TrimSpace(warning) != "" {
+			rows = append(rows, menuRow{Text: menuMaintenanceWarningText(lang, warning), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
+	}
+	return rows
 }
 
 func menuMaintenanceFailurePage(cfg config, titleKey string, raw, errRaw []byte) menuPage {

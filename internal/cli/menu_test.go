@@ -2062,6 +2062,28 @@ func TestUserMutationFailureUsesSpecificLineAfterLocalizedSummary(t *testing.T) 
 	}
 }
 
+func TestMenuMaintenanceStableWarningsAreLocalizedWithoutHidingDetail(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for input, key := range map[string]string{
+			"update lock is held by another process":           "menu.backup.warning.updateLocked",
+			"recovered before any file was replaced":           "menu.backup.warning.recoveredBeforeReplace",
+			"unknown restore journal state: RECOVERY_REQUIRED": "menu.backup.warning.unknownState",
+			"service apply failed: permission denied":          "menu.backup.warning.serviceApplyFailed",
+		} {
+			got := menuMaintenanceWarningText(lang, input)
+			if got == input && lang != "en" {
+				t.Errorf("%s warning was not localized: %q", lang, input)
+			}
+			if key == "menu.backup.warning.unknownState" && !strings.Contains(got, "RECOVERY_REQUIRED") {
+				t.Errorf("%s lost state enum: %q", lang, got)
+			}
+			if key == "menu.backup.warning.serviceApplyFailed" && !strings.Contains(got, "permission denied") {
+				t.Errorf("%s lost bounded technical cause: %q", lang, got)
+			}
+		}
+	}
+}
+
 func TestMenuMaintenanceFailureTitleMatchesActualTask(t *testing.T) {
 	page := menuMaintenanceFailurePage(config{lang: "en"}, "menu.action.certIssue", []byte(`{"error":"acme failed"}`), nil)
 	text := menuComparableText(menuTestPageText(page))

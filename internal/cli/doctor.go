@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"strconv"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
@@ -206,6 +207,31 @@ func localizedDoctorCheckMessage(lang, id, message string) string {
 			if message == unit+" unit is not active" {
 				return i18n.T(lang, "cli.doctor.check.serviceUnitInactive", unit)
 			}
+		}
+	}
+	if id == "connectivity" {
+		for _, rule := range []struct{ suffix, key string }{
+			{" is not reachable", "cli.doctor.check.connectivity.inboundUnreachable"},
+			{" accepted TCP but not TLS", "cli.doctor.check.connectivity.inboundTLSFailed"},
+			{" is TCP-reachable; Reality handshake needs a client", "cli.doctor.check.connectivity.realityNeedsClient"},
+		} {
+			if strings.HasSuffix(message, rule.suffix) {
+				tag := strings.TrimSuffix(strings.TrimPrefix(message, "inbound "), rule.suffix)
+				if tag != "" {
+					return i18n.T(lang, rule.key, tag)
+				}
+			}
+		}
+		if strings.HasSuffix(message, " inbound(s) probed") {
+			count := strings.TrimSuffix(message, " inbound(s) probed")
+			if n, err := strconv.Atoi(count); err == nil {
+				return i18n.T(lang, "cli.doctor.check.connectivity.probed", n)
+			}
+		}
+	}
+	if id == "relay-config" {
+		if backend, ok := strings.CutPrefix(message, "relay forwards to "); ok && backend != "" {
+			return i18n.T(lang, "cli.doctor.check.relayconfig.forwards", backend)
 		}
 	}
 	// Successful probe messages carry the loopback listener/backend as a
