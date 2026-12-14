@@ -182,7 +182,20 @@ func menuMaintenanceBackupVerify(ctx context.Context, scanner *bufio.Scanner, op
 	if !ok || ctx.Err() != nil {
 		return
 	}
-	code, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "backup", []string{"verify", "--archive", archive, "--json"})
+	menuMaintenanceVerifyArchive(ctx, scanner, opts, cfg, archive)
+}
+
+var menuBackupVerifyDispatch = menuDispatchJSONErr
+
+// menuMaintenanceVerifyArchive verifies a known archive without asking the
+// operator to select it again. The create-result action passes the exact path
+// from its typed report; ordinary verification still uses the archive chooser.
+func menuMaintenanceVerifyArchive(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, archive string) {
+	archive = strings.TrimSpace(archive)
+	if archive == "" || ctx.Err() != nil {
+		return
+	}
+	code, raw, errRaw := menuBackupVerifyDispatch(ctx, opts, cfg, "backup", []string{"verify", "--archive", archive, "--json"})
 	if code != 0 {
 		menuMaintenanceCommandFailure(ctx, scanner, opts, cfg, "menu.action.backupVerify", raw, errRaw)
 		return

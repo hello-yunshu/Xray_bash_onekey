@@ -132,12 +132,19 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 }
 
 func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage) config {
+	cfg, _ = menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, paint, nil)
+	return cfg
+}
+
+// menuReadonlyPaginatedResultLoop is the retained-result loop with optional
+// follow-up actions. It returns the chosen option key; 0/EOF return "".
+func menuReadonlyPaginatedResultLoop(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, paint func(config) menuPage, options []menuResultOption) (config, string) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	pageIndex := 0
 	for ctx.Err() == nil {
 		cfg = menuSessionConfig(cfg)
-		base := paint(cfg)
+		base := menuResultPage(cfg, paint(cfg), options)
 		build := func(summary []menuRow, index, count int) menuPage {
 			p := base
 			p.Summary = menuResultWithPageStatus(cfg.lang, summary, index, count)
@@ -155,15 +162,20 @@ func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, 
 		renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, len(pages)))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
-			return cfg
+			return cfg, ""
 		}
 		choice := strings.TrimSpace(line)
 		if choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back") {
-			return cfg
+			return cfg, ""
 		}
 		if nextPage, handled := menuResultPageIndex(choice, pageIndex, len(pages)); handled {
 			pageIndex = nextPage
 			continue
+		}
+		for _, option := range options {
+			if strings.EqualFold(choice, option.Key) {
+				return cfg, option.Key
+			}
 		}
 		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, nil); handled {
 			cfg = next
@@ -172,7 +184,7 @@ func menuReadonlyPaginatedPageLoop(ctx context.Context, scanner *bufio.Scanner, 
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		}
 	}
-	return cfg
+	return cfg, ""
 }
 
 // menuReadInputPage renders the page and then reads one required value. Cancel
@@ -368,8 +380,12 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		if renderedPage != pageIndex {
 			renderTerminalMenuPage(opts.Out, caps, build(pages[pageIndex], pageIndex, pageCount))
 			renderedPage = pageIndex
+		} else {
+			// build() owns the declarative prompt and cursor. Writing the same
+			// prompt again after N/P or another repaint creates a duplicate
+			// prompt line while waiting for input.
+			writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		}
-		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
 		if !ok {
 			return ""

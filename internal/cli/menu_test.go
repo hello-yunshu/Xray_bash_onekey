@@ -1404,11 +1404,59 @@ func TestMenuUsersPaginationKeepsLargeRosterAndSelectedTarget(t *testing.T) {
 				if len(page.Sections) != 2 || len(page.Sections[1].Rows) != len(actions) {
 					t.Errorf("%s/%d page %d lost fixed actions", lang, cols, pageIndex+1)
 				}
+				if count > 1 {
+					if len(page.Footer) != len(base.Footer) {
+						t.Errorf("%s/%d page %d repeats N/P help outside the compact page status", lang, cols, pageIndex+1)
+					}
+					status := menuComparableText(i18n.T(lang, "menu.result.pageStatus", pageIndex+1, count))
+					foundStatus := false
+					for _, row := range page.Summary {
+						if menuComparableText(row.Text) == status {
+							foundStatus = true
+							break
+						}
+					}
+					if !foundStatus {
+						t.Errorf("%s/%d page %d lost compact page status", lang, cols, pageIndex+1)
+					}
+				}
 			}
 			last, lastIndex, _ := menuUsersPaginatedPage(cfg, caps, base, rows, actions, 29, 0)
 			if lastIndex != pageCount-1 || !strings.Contains(last.Sections[0].Rows[len(last.Sections[0].Rows)-1].Text, "30  user30") {
 				t.Fatalf("%s/%d selected user30 not on last page %d", lang, cols, lastIndex)
 			}
+		}
+	}
+}
+
+func TestMenuUsersPaginationMeasuresLongNamesOnLaterPages(t *testing.T) {
+	caps := menuTerminalCaps{Columns: 40, Rows: 23}
+	cfg := config{lang: "en"}
+	base := menuPage{
+		Breadcrumb: "Users",
+		Summary:    []menuRow{{Text: "Reality · 8443 · 30 users", Wrap: true, Card: true}},
+		Footer:     menuShortcutRows("en", caps, "0", "menu.back"),
+	}
+	actions := []menuRow{{Text: "A  Add", Tone: menuToneAction}}
+	rows := make([]menuRow, 30)
+	for i := range rows {
+		name := fmt.Sprintf("user%02d", i+1)
+		if i >= 12 {
+			name += "-" + strings.Repeat("abcdefgh", 10)
+		}
+		rows[i] = menuRow{Text: fmt.Sprintf("%d  %s", i+1, name), Card: true, Wrap: true}
+	}
+	_, _, count := menuUsersPaginatedPage(cfg, caps, base, rows, actions, -1, 0)
+	if count < 2 {
+		t.Fatalf("fixture did not paginate: count=%d", count)
+	}
+	for requested := 0; requested < count; requested++ {
+		page, index, actualCount := menuUsersPaginatedPage(cfg, caps, base, rows, actions, -1, requested)
+		if index != requested || actualCount != count {
+			t.Fatalf("requested page %d got %d/%d", requested, index, actualCount)
+		}
+		if got := len(pageRowsForCaps(page, caps, false)); got > caps.Rows {
+			t.Fatalf("page %d/%d has %d rows > %d", index+1, count, got, caps.Rows)
 		}
 	}
 }
@@ -2132,6 +2180,97 @@ func TestMenuShareHostBlankInputRetries(t *testing.T) {
 	}
 }
 
+func TestMenuValidShareHostRejectsURLsPortsAndInjection(t *testing.T) {
+	valid := []string{"node.example.test", "203.0.113.10", "2001:db8::10", "[2001:db8::10]"}
+	for _, host := range valid {
+		if !menuValidShareHost(host) {
+			t.Errorf("valid share host %q rejected", host)
+		}
+	}
+	invalid := []string{
+		"", "https://node.example.test", "node.example.test/path", "node.example.test?x=1",
+		"node.example.test:443", "bad host.example", "user@example.test", "node\n.example",
+		"[2001:db8::10", "2001:db8::10]", "-bad.example.test", "example..test",
+		strings.Repeat("a", 64) + ".example.test",
+	}
+	for _, host := range invalid {
+		if menuValidShareHost(host) {
+			t.Errorf("invalid share host %q accepted", host)
+		}
+	}
+}
+
+func TestMenuShareHostInvalidURLRetriesBeforeDispatch(t *testing.T) {
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("https://node.example.test\nedge.example.test\n")
+	host, ok := menuShareHost(context.Background(), bufio.NewScanner(input), Options{
+		In: strings.NewReader(""), Out: &out, Err: &errOut,
+	}, config{lang: "en"})
+	if !ok || host != "edge.example.test" {
+		t.Fatalf("share host=%q ok=%t, want corrected host", host, ok)
+	}
+	if !strings.Contains(errOut.String(), i18n.T("en", "menu.share.hostInvalid")) {
+		t.Fatalf("invalid URL did not show localized host error: %q", errOut.String())
+	}
+}
+
+func TestMenuUsersLongNamesWrapAndRemainMeasured(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			caps := menuTerminalCaps{Columns: 40, Rows: 23}
+			base := menuPage{
+				Breadcrumb: i18n.T(lang, "menu.category.2"),
+				Summary: []menuRow{{
+					Text: fmt.Sprintf(i18n.T(lang, "menu.users.nodeSummaryCompact"), "Reality", 1),
+					Wrap: true, Card: true,
+				}},
+				Footer: menuShortcutRows(lang, caps, "0", "menu.back"),
+			}
+			longName := "user-" + strings.Repeat("abcdefgh", 10)
+			rows := []menuRow{{Text: "1  " + longName, Card: true, Wrap: true}}
+			actions := []menuRow{{Text: "A  " + i18n.T(lang, "menu.users.compact.add"), Tone: menuToneAction}}
+			page, _, count := menuUsersPaginatedPage(config{lang: lang}, caps, base, rows, actions, -1, 0)
+			if count != 1 {
+				t.Fatalf("one long user created %d pages", count)
+			}
+			if got := len(pageRowsForCaps(page, caps, false)); got > caps.Rows {
+				t.Fatalf("long user page has %d rows > %d", got, caps.Rows)
+			}
+			var out bytes.Buffer
+			info := renderTerminalMenuPage(&out, caps, page)
+			if info.NeedsScroll {
+				t.Fatalf("long user unexpectedly requires scrolling")
+			}
+			text := stripTestANSI(out.String())
+			for _, line := range strings.Split(strings.ReplaceAll(text, "\r", ""), "\n") {
+				if got := displayColumns(line); got > caps.Columns {
+					t.Fatalf("long user produced width %d > %d: %q", got, caps.Columns, line)
+				}
+			}
+			if compact := menuComparableText(text); !strings.Contains(compact, menuComparableText("abcdefgh")) {
+				t.Fatalf("wrapped long user content disappeared: %q", text)
+			}
+		})
+	}
+}
+
+func TestAddUserCommittedResultOffersDirectShareOnlyWhenUsable(t *testing.T) {
+	options := menuUserMutationResultOptions("menu.action.addUser", "COMMITTED", "new-user@example.test")
+	if len(options) != 1 || options[0].Key != "1" {
+		t.Fatalf("committed add options=%+v, want 1 share action", options)
+	}
+	for _, tc := range []struct{ action, state, user string }{
+		{"menu.action.addUser", "ROLLED_BACK", "new-user@example.test"},
+		{"menu.action.addUser", "COMMITTED", ""},
+		{"menu.action.removeUser", "COMMITTED", "old-user@example.test"},
+		{"menu.action.userUUID", "COMMITTED", "user@example.test"},
+	} {
+		if got := menuUserMutationResultOptions(tc.action, tc.state, tc.user); len(got) != 0 {
+			t.Errorf("%s/%s/%q options=%+v, want none", tc.action, tc.state, tc.user, got)
+		}
+	}
+}
+
 func TestMenuUUIDChangeCancelAndEOFNeverDispatch(t *testing.T) {
 	for _, input := range []string{"2\n1\nu\n0\n0\n", "2\n1\nu\n"} {
 		t.Run(fmt.Sprintf("input_%d_bytes", len(input)), func(t *testing.T) {
@@ -2800,7 +2939,7 @@ func TestUserMutationResultSeparatesCommitFromClientVerification(t *testing.T) {
 		i18n.T("en", "menu.result.state.committed"),
 		i18n.T("en", "menu.result.verify.config"),
 		i18n.T("en", "menu.result.verify.client"),
-		i18n.T("en", "menu.result.nextStep"),
+		i18n.T("en", "menu.result.nextStep.add"),
 	} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("committed result omitted %q: %q", want, out.String())
@@ -2859,7 +2998,10 @@ func TestUserMutationResultTitlesAndRowsFit40Columns(t *testing.T) {
 				}
 				comparable := menuComparableText(out.String())
 				nextKey := "menu.result.nextStep"
-				if action == "menu.action.removeUser" {
+				switch action {
+				case "menu.action.addUser":
+					nextKey = "menu.result.nextStep.add"
+				case "menu.action.removeUser":
 					nextKey = "menu.result.nextStep.remove"
 				}
 				for _, key := range []string{"menu.result.state.committed", nextKey} {

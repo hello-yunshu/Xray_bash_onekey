@@ -2914,6 +2914,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "d0cf2301d71e46016008525d094a02437709cd6b0fb4a736f2a5340abfb3e4b8"
     },
+    "menu.result.nextStep.add": {
+      "source": "Next: press 1 to view connection information, or 0 to return to Users.",
+      "context": "Go CLI menu: committed add-user result next step with a direct share action.",
+      "translations": {
+        "en": "Next: press 1 to view connection information, or 0 to return to Users.",
+        "zh": "下一步：按 1 查看连接信息，或按 0 返回用户管理。",
+        "fr": "Ensuite : appuyez sur 1 pour voir les informations de connexion, ou sur 0 pour revenir aux utilisateurs.",
+        "fa": "گام بعد: برای دیدن اطلاعات اتصال ۱ را بزنید یا برای بازگشت به کاربران ۰ را.",
+        "ru": "Далее: нажмите 1, чтобы посмотреть данные подключения, или 0, чтобы вернуться к пользователям.",
+        "ko": "다음: 1을 눌러 연결 정보를 보거나 0을 눌러 사용자 관리로 돌아가세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e9da54a1850c97d435cde3f03c5e7e36f53d766ee86d1296552f93bfd840bf1"
+    },
     "menu.result.noChange": {
       "source": "No changes: the requested value is already in effect.",
       "context": "Go CLI menu: menu.result.noChange",
@@ -3221,6 +3235,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e9a539050209dd43f9b5558c8dd6b500cbbfe079428bda60123c202bf9384cc0"
+    },
+    "menu.share.hostInvalid": {
+      "source": "Enter a host name or IP address only, without URL, path, spaces or port.",
+      "context": "Go terminal menu: share host syntax validation; rejects URLs, paths, whitespace and host:port.",
+      "translations": {
+        "en": "Enter a host name or IP address only, without URL, path, spaces or port.",
+        "zh": "请只输入主机名或 IP 地址，不要包含 URL、路径、空格或端口。",
+        "fr": "Saisissez uniquement un nom d’hôte ou une adresse IP, sans URL, chemin, espace ni port.",
+        "fa": "فقط نام میزبان یا نشانی IP وارد کنید؛ بدون URL، مسیر، فاصله یا درگاه.",
+        "ru": "Введите только имя хоста или IP-адрес, без URL, пути, пробелов и порта.",
+        "ko": "URL, 경로, 공백 또는 포트 없이 호스트 이름이나 IP 주소만 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7a5af5c224870d5e9e62d4e06bd70b04583f6236a1cab1c192b35272e04bb6fd"
     },
     "menu.state": {
       "source": "Status",

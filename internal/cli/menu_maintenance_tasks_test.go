@@ -16,6 +16,47 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
+func TestMenuShowResultHasSingleInitialPrompt(t *testing.T) {
+	input := strings.NewReader("0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	menuShowResult(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"}, menuPage{
+		Title:   "Verify backup",
+		Summary: []menuRow{{Text: "Backup verification passed.", Card: true}},
+	}, nil, "menu.back")
+	raw := stripTestANSI(out.String())
+	if got := strings.Count(raw, i18n.T("en", "menu.prompt")); got != 1 {
+		t.Fatalf("initial result contains %d prompts, want 1: %q", got, raw)
+	}
+}
+
+func TestMenuBackupCreateCanVerifySameArchiveWithoutReselecting(t *testing.T) {
+	oldCreate, oldVerify := menuBackupCreateDispatch, menuBackupVerifyDispatch
+	t.Cleanup(func() {
+		menuBackupCreateDispatch, menuBackupVerifyDispatch = oldCreate, oldVerify
+	})
+	const archive = "/tmp/backup/r111-create-result.tar.gz"
+	var verifyArgs []string
+	menuBackupCreateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		return 0, []byte(`{"archive":"` + archive + `","archiveSha256":"abc123","bytes":2048,"files":8}`), nil
+	}
+	menuBackupVerifyDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		verifyArgs = append([]string{}, args...)
+		return 0, []byte(`{"schemaVersion":1,"entries":[{"path":"etc/idleleo/v1/metadata.json"}],"includeGeo":false,"createdAt":"2026-12-14T00:00:00Z"}`), nil
+	}
+	input := strings.NewReader("1\n1\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut}
+	menuBackupCreate(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"})
+	if got := strings.Join(verifyArgs, " "); !strings.Contains(got, "verify --archive "+archive+" --json") {
+		t.Fatalf("verify args=%q, want exact created archive", got)
+	}
+	text := stripTestANSI(out.String())
+	if !strings.Contains(text, i18n.T("en", "menu.maintenance.verify.ok")) {
+		t.Fatalf("verification result not shown: %q", text)
+	}
+}
+
 func TestMenuMaintenanceArchiveSelectionUsesManagedDirectory(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "etc/idleleo/backup")

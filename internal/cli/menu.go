@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"strconv"
 	"strings"
@@ -19,6 +20,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/compat"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge"
@@ -353,7 +355,13 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		if selected.mode == "add-user" || selected.mode == "remove-user" {
 			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, displayCfg, data, selected.mode, *inboundIndex, shareUser); ok && ctx.Err() == nil {
 				fmt.Fprintln(opts.Out)
-				dispatchMenuUserMutation(ctx, scanner, opts, displayCfg, cmd, rest, flagValue(rest, "--email"))
+				dispatchMenuUserMutation(ctx, scanner, opts, displayCfg, cmd, rest, flagValue(rest, "--email"), func(ctx context.Context, resultCfg config, newUser string) {
+					hostValue, hostOK := menuShareHostForUser(ctx, scanner, opts, resultCfg, newUser, menuInboundNodeLabel(data, *inboundIndex), shareHost)
+					if hostOK {
+						shareHost = hostValue
+						menuUsersShareWithHost(ctx, scanner, opts, resultCfg, newUser, *inboundIndex, hostValue, false)
+					}
+				})
 				fmt.Fprintln(opts.Out)
 			} else {
 				menuPauseAfterOutput(ctx, scanner, opts, displayCfg)
@@ -1217,6 +1225,8 @@ func dispatchMenuCommand(ctx context.Context, opts Options, cfg config, cmd stri
 	}
 }
 
+var menuBackupCreateDispatch = menuDispatchJSONErr
+
 // menuBackupCreate keeps the CLI backup implementation as the single business
 // core while presenting its typed JSON report as a product result page.
 func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
@@ -1246,9 +1256,9 @@ func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		args = append(args, "--container")
 	}
 	var out, errOut bytes.Buffer
-	commandOpts := opts
-	commandOpts.Out, commandOpts.Err = &out, &errOut
-	code := dispatch(ctx, commandOpts, cfg, "backup", args)
+	code, outRaw, errRaw := menuBackupCreateDispatch(ctx, opts, cfg, "backup", args)
+	out.Write(outRaw)
+	errOut.Write(errRaw)
 	if code != 0 {
 		message := strings.TrimSpace(errOut.String())
 		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.backup.result.failed"), Tone: menuToneError, Card: true}}
@@ -1273,13 +1283,19 @@ func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 		return
 	}
-	menuRenderUpdateResult(opts, cfg, "menu.action.backupCreate", []menuRow{
-		{Text: i18n.T(cfg.lang, "menu.backup.result.created"), Tone: menuToneHealthy, Wrap: true, Card: true},
-		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.files"), report.Files, report.Bytes), Tone: menuToneMuted, Wrap: true, Card: true},
-		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.archive"), sanitizeMenuText(report.Archive)), Tone: menuToneMuted, Wrap: true, Card: true},
-		{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.sha256"), report.ArchiveSHA256), Tone: menuToneMuted, Wrap: true, Card: true},
-	})
-	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+	page := menuPage{
+		Title: i18n.T(cfg.lang, "menu.action.backupCreate"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.backup.result.created"), Tone: menuToneHealthy, Wrap: true, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.files"), report.Files, report.Bytes), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.archive"), sanitizeMenuText(report.Archive)), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.backup.result.sha256"), report.ArchiveSHA256), Tone: menuToneMuted, Wrap: true, Card: true},
+		},
+	}
+	action := menuShowResult(ctx, scanner, opts, cfg, page, []menuResultOption{{Key: "1", LabelKey: "menu.action.backupVerify"}}, "menu.back")
+	if action == "1" {
+		menuMaintenanceVerifyArchive(ctx, scanner, opts, cfg, report.Archive)
+	}
 }
 
 func menuBackupRestore(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {
@@ -2332,7 +2348,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				if i == selected {
 					label = "▸ " + label
 				}
-				allRows = append(allRows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
+				allRows = append(allRows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true, Wrap: true})
 			}
 			if len(allRows) == 0 {
 				allRows = append(allRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
@@ -2406,7 +2422,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				}
 				if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "remove-user", inboundIndex, user); ok && ctx.Err() == nil {
 					fmt.Fprintln(opts.Out)
-					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user, nil)
 					fmt.Fprintln(opts.Out)
 				} else {
 					menuPauseAfterOutput(ctx, scanner, opts, cfg)
@@ -2416,7 +2432,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			case "u":
 				if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "uuid-user", inboundIndex, user); ok && ctx.Err() == nil {
 					fmt.Fprintln(opts.Out)
-					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user)
+					dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, user, nil)
 					fmt.Fprintln(opts.Out)
 				} else {
 					menuPauseAfterOutput(ctx, scanner, opts, cfg)
@@ -2432,7 +2448,13 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			}
 			if cmd, rest, ok := menuUserChange(ctx, scanner, opts, cfg, data, "add-user", inboundIndex, ""); ok && ctx.Err() == nil {
 				fmt.Fprintln(opts.Out)
-				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, flagValue(rest, "--email"))
+				dispatchMenuUserMutation(ctx, scanner, opts, cfg, cmd, rest, flagValue(rest, "--email"), func(ctx context.Context, resultCfg config, newUser string) {
+					hostValue, hostOK := menuShareHostForUser(ctx, scanner, opts, resultCfg, newUser, menuInboundNodeLabel(data, inboundIndex), shareHost)
+					if hostOK {
+						shareHost = hostValue
+						menuUsersShareWithHost(ctx, scanner, opts, resultCfg, newUser, inboundIndex, hostValue, false)
+					}
+				})
 				fmt.Fprintln(opts.Out)
 			} else {
 				menuPauseAfterOutput(ctx, scanner, opts, cfg)
@@ -2450,8 +2472,10 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 }
 
 // menuUsersPaginatedPage keeps global object numbers while sizing the visible
-// user rows from the real renderer. Actions remain fixed on every page. The
-// selected object's global index determines its page; N/P never change it.
+// user rows from the real renderer. Actions remain fixed on every page. Pages
+// may contain different numbers of users because long names wrap; page boundaries
+// are therefore recomputed from each page's own content. Selection uses the
+// resulting boundaries, and N/P never change the selected object.
 func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, allRows, actions []menuRow, selected, requestedPage int) (menuPage, int, int) {
 	baseSummary := append([]menuRow{}, base.Summary...)
 	baseFooter := append([]menuRow{}, base.Footer...)
@@ -2460,14 +2484,12 @@ func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, al
 		p.Summary = append([]menuRow{}, baseSummary...)
 		p.Footer = append([]menuRow{}, baseFooter...)
 		if count > 1 {
+			// The compact status already explains N/P. Repeating both long
+			// labels in the footer spends two rows that could hold users.
 			p.Summary = append(p.Summary, menuRow{
 				Text: i18n.T(cfg.lang, "menu.result.pageStatus", index+1, count),
 				Tone: menuToneMuted, Card: true, Wrap: true,
 			})
-			p.Footer = append(p.Footer,
-				menuRow{Text: "N  " + i18n.T(cfg.lang, "menu.result.nextPage"), Tone: menuToneAction},
-				menuRow{Text: "P  " + i18n.T(cfg.lang, "menu.result.previousPage"), Tone: menuToneAction},
-			)
 		}
 		p.Sections = []menuSection{
 			{Rows: append([]menuRow{}, allRows[start:end]...)},
@@ -2475,27 +2497,50 @@ func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, al
 		}
 		return p
 	}
-	pageSize := len(allRows)
-	pageCount := 1
-	if len(pageRowsForCaps(build(0, len(allRows), 0, 1), caps, false)) > caps.Rows {
-		low, high := 1, len(allRows)
-		for low < high {
-			mid := (low + high + 1) / 2
-			if len(pageRowsForCaps(build(0, mid, 0, 2), caps, false)) <= caps.Rows {
-				low = mid
-			} else {
-				high = mid - 1
+	fits := func(start, end, count int) bool {
+		return len(pageRowsForCaps(build(start, end, 0, count), caps, false)) <= caps.Rows
+	}
+	// Count is initially two so the page-status row is included while packing.
+	// A single user that cannot fit even alone is intentionally allowed to
+	// overflow rather than being silently dropped; it remains fully wrapped.
+	pageEnds := []int{}
+	for start := 0; start < len(allRows); {
+		end := start + 1
+		low, high := end, len(allRows)
+		if high > low {
+			for low < high {
+				mid := (low + high + 1) / 2
+				if fits(start, mid, 2) {
+					low = mid
+				} else {
+					high = mid - 1
+				}
 			}
+			end = low
 		}
-		pageSize = max(1, low)
-		pageCount = (len(allRows) + pageSize - 1) / pageSize
+		pageEnds = append(pageEnds, end)
+		start = end
+	}
+	if len(pageEnds) == 0 {
+		pageEnds = append(pageEnds, 0)
+	}
+	pageCount := len(pageEnds)
+	starts := make([]int, pageCount)
+	for i := range pageEnds {
+		if i > 0 {
+			starts[i] = pageEnds[i-1]
+		}
 	}
 	pageIndex := min(max(0, requestedPage), pageCount-1)
-	if selected >= 0 && len(allRows) > pageSize {
-		pageIndex = selected / pageSize
+	if selected >= 0 {
+		for i, end := range pageEnds {
+			if selected < end {
+				pageIndex = i
+				break
+			}
+		}
 	}
-	start := pageIndex * pageSize
-	end := min(len(allRows), start+pageSize)
+	start, end := starts[pageIndex], pageEnds[pageIndex]
 	return build(start, end, pageIndex, pageCount), pageIndex, pageCount
 }
 
@@ -2556,8 +2601,16 @@ func menuShareHostForUser(ctx context.Context, scanner *bufio.Scanner, opts Opti
 			AllowEmpty:      previous != "",
 			CancelReturnKey: "menu.back",
 			Validate: func(raw string) string {
-				if strings.TrimSpace(raw) == "" && previous == "" {
-					return i18n.T(c.lang, "menu.invalid")
+				address := strings.TrimSpace(raw)
+				if address == "" {
+					if previous != "" {
+						address = previous
+					} else {
+						return i18n.T(c.lang, "menu.invalid")
+					}
+				}
+				if !menuValidShareHost(address) {
+					return i18n.T(c.lang, "menu.share.hostInvalid")
 				}
 				return ""
 			},
@@ -2570,7 +2623,41 @@ func menuShareHostForUser(ctx context.Context, scanner *bufio.Scanner, opts Opti
 	if value == "" {
 		value = previous
 	}
-	return value, true
+	return strings.Trim(value, "[]"), true
+}
+
+// menuValidShareHost accepts only the address portion of a client destination.
+// Ports, URLs and paths belong to other fields or the generated URI; accepting
+// them here would produce an invalid VLESS authority. This is syntax validation
+// only: it deliberately does not perform DNS resolution or claim reachability.
+func menuValidShareHost(value string) bool {
+	value = strings.TrimSpace(value)
+	if value == "" || strings.ContainsAny(value, "/\\@ \t\r\n") {
+		return false
+	}
+	if strings.Count(value, ":") == 1 {
+		// A host:port pair is not a dial host. Bare IPv6 has multiple colons;
+		// brackets are normalized before the existing URI formatter adds them.
+		return false
+	}
+	host := value
+	if strings.HasPrefix(host, "[") || strings.HasSuffix(host, "]") {
+		if len(host) < 3 || !strings.HasPrefix(host, "[") || !strings.HasSuffix(host, "]") {
+			return false
+		}
+		host = host[1 : len(host)-1]
+	}
+	if !compat.RelayIsValidHost(host) {
+		return false
+	}
+	if net.ParseIP(host) == nil {
+		for _, label := range strings.Split(host, ".") {
+			if len(label) > 63 {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 // menuRenderUsers is the non-interactive variant used by tests and by
@@ -2709,7 +2796,7 @@ func menuUserActionKey(args []string) string {
 	return "menu.action.addUser"
 }
 
-func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, cmd string, args []string, userLabel string) {
+func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, cmd string, args []string, userLabel string, afterAdd func(context.Context, config, string)) {
 	var raw bytes.Buffer
 	jsonCfg := cfg
 	jsonCfg.json = true
@@ -2740,7 +2827,7 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 			NoChanges bool `json:"noChanges"`
 		}
 		if json.Unmarshal(raw.Bytes(), &noChange) == nil && noChange.NoChanges {
-			menuShowUserMutationResult(ctx, scanner, opts, cfg, menuUserActionKey(args), "NO_CHANGE", userLabel)
+			_ = menuShowUserMutationResult(ctx, scanner, opts, cfg, menuUserActionKey(args), "NO_CHANGE", userLabel)
 			return
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2750,7 +2837,11 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 		userLabel = report.User.Email
 	}
 	actionKey := menuUserActionKey(args)
-	menuShowUserMutationResult(ctx, scanner, opts, cfg, actionKey, report.Entry.State, userLabel)
+	action := menuShowUserMutationResult(ctx, scanner, opts, cfg, actionKey, report.Entry.State, userLabel)
+	cfg = menuSessionConfig(cfg)
+	if action == "1" && actionKey == "menu.action.addUser" && strings.EqualFold(report.Entry.State, "COMMITTED") && afterAdd != nil {
+		afterAdd(ctx, cfg, userLabel)
+	}
 }
 
 func menuUserMutationFailureState(raw []byte) string {
@@ -2828,6 +2919,8 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 	nextKey := "menu.result.nextStep"
 	if isRemove {
 		nextKey = "menu.result.nextStep.remove"
+	} else if actionKey == "menu.action.addUser" && upper == "COMMITTED" {
+		nextKey = "menu.result.nextStep.add"
 	}
 	rows = append(rows, menuRow{Text: i18n.T(lang, nextKey), Tone: menuToneMuted, Wrap: true, Card: true})
 	return menuPage{
@@ -2840,10 +2933,19 @@ func menuUserMutationResultPage(cfg config, actionKey, state, userLabel string) 
 
 // menuShowUserMutationResult keeps the result frame on screen until the
 // operator returns and honours ?/L like the rest of the navigation-level pages.
-func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) {
-	menuReadonlyPaginatedPage(ctx, scanner, opts, cfg, func(c config) menuPage {
+func menuUserMutationResultOptions(actionKey, state, userLabel string) []menuResultOption {
+	if actionKey == "menu.action.addUser" && strings.EqualFold(state, "COMMITTED") && strings.TrimSpace(userLabel) != "" {
+		return []menuResultOption{{Key: "1", LabelKey: "menu.users.compact.share"}}
+	}
+	return nil
+}
+
+func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) string {
+	options := menuUserMutationResultOptions(actionKey, state, userLabel)
+	_, action := menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
 		return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
-	})
+	}, options)
+	return action
 }
 
 func menuUserMutationResultFrame(cfg config, opts Options, actionKey, state, userLabel string) menuPage {
