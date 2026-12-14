@@ -572,5 +572,9 @@
   "candidateSha256Round98": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
   "candidateSha256Round99": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99",
   "candidateSha256Round111f": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
-  "currentCI": "evidence/round111-20261214/ci-eef73adba.json"
+  "currentCI": "evidence/round111-20261214/ci-eef73adba.json",
+  "evidenceHeadBeforeFinalCI": "553e72be4",
+  "currentEvidenceCI": "evidence/round111-20261214/ci-553e72be4.json",
+  "productCI": "evidence/round111-20261214/ci-eef73adba.json",
+  "finalEvidenceCIAllSuccess": true
 }

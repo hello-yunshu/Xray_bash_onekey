@@ -13,7 +13,11 @@
     "runs": 8,
     "allCompletedSuccess": true,
     "snapshot": "evidence/round111-20261214/ci-eef73adba.json",
-    "note": "CI success does not prove visual acceptance, every six-language state, real client behavior or the full Goal."
+    "note": "CI success does not prove visual acceptance, every six-language state, real client behavior or the full Goal.",
+    "evidenceHead": "553e72be4",
+    "evidenceRuns": 8,
+    "evidenceAllSuccess": true,
+    "finalSnapshot": "evidence/round111-20261214/ci-553e72be4.json"
   },
   "newlyVerified": {
     "homeMatrixR110b": "6 languages x 40/80/120 columns x 24/40 rows = 36 real PTY frames; 36/36 layout checks.",
@@ -28,12 +32,36 @@
     "recovery": "r34 fork exhaustion cleared by killing only exact temporary PTY candidate paths; Xray stayed active, port 8443 stayed listening, and main config SHA-256 remained 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d."
   },
   "reviewFindings": [
-    {"id": "r111-review-1", "status": "CLOSED_BY_TEST", "item": "Committed add-user result lacked direct share action."},
-    {"id": "r111-review-2", "status": "CLOSED_BY_REAL_PTY", "item": "Backup create result lacked direct verification of the created archive."},
-    {"id": "r111-review-3", "status": "CLOSED_BY_TEST", "item": "Share host accepted URL/path/port and overlong DNS label."},
-    {"id": "r111-review-4", "status": "NOT_A_PROVEN_DEFECT_FOR_STANDALONE_RELAY", "item": "Reviewer assumed multiple relay backends; managed standalone relay has one proxy_pass, while multi-backend balance is a different topology. No unsupported home change."},
-    {"id": "r111-review-5", "status": "CLOSED_BY_TEST_AND_PTY", "item": "Long user rows were unwrapped; later pages could exceed terminal height under uniform page sizing."},
-    {"id": "r111-review-6", "status": "CLOSED_BY_REAL_PTY", "item": "Generic result page displayed two initial prompts."}
+    {
+      "id": "r111-review-1",
+      "status": "CLOSED_BY_TEST",
+      "item": "Committed add-user result lacked direct share action."
+    },
+    {
+      "id": "r111-review-2",
+      "status": "CLOSED_BY_REAL_PTY",
+      "item": "Backup create result lacked direct verification of the created archive."
+    },
+    {
+      "id": "r111-review-3",
+      "status": "CLOSED_BY_TEST",
+      "item": "Share host accepted URL/path/port and overlong DNS label."
+    },
+    {
+      "id": "r111-review-4",
+      "status": "NOT_A_PROVEN_DEFECT_FOR_STANDALONE_RELAY",
+      "item": "Reviewer assumed multiple relay backends; managed standalone relay has one proxy_pass, while multi-backend balance is a different topology. No unsupported home change."
+    },
+    {
+      "id": "r111-review-5",
+      "status": "CLOSED_BY_TEST_AND_PTY",
+      "item": "Long user rows were unwrapped; later pages could exceed terminal height under uniform page sizing."
+    },
+    {
+      "id": "r111-review-6",
+      "status": "CLOSED_BY_REAL_PTY",
+      "item": "Generic result page displayed two initial prompts."
+    }
   ],
   "invalidatedEvidence": [
     "First r110b task batch had 150 failures caused by r34 fork/resource exhaustion; excluded from passing evidence.",

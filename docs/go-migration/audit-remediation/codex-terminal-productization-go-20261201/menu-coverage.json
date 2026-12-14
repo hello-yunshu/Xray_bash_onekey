@@ -8,7 +8,7 @@
   "currentCoverage": "menu-coverage-round111.json",
   "currentReport": "report-round111-20261214.md",
   "currentEvidenceIndex": "evidence/round111-20261214/",
-  "currentCI": "evidence/round111-20261214/ci-eef73adba.json",
+  "currentCI": "evidence/round111-20261214/ci-553e72be4.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
     {
@@ -24,5 +24,6 @@
       "currentCoverage": "menu-coverage-round109.json",
       "report": "report-round109-20261214.md"
     }
-  ]
+  ],
+  "evidenceHead": "553e72be4"
 }
