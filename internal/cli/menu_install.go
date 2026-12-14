@@ -258,7 +258,7 @@ func menuInstallShowResult(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		if !ok {
 			return
 		}
-		choice := strings.TrimSpace(line)
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
 		switch {
 		case choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back"):
 			return
@@ -504,7 +504,7 @@ func menuInstallReadPort(ctx context.Context, scanner *bufio.Scanner, opts Optio
 	raw, ok := menuReadDefaultValuePage(ctx, scanner, opts, cfg,
 		"menu.install.title.proxy", i18n.T(cfg.lang, "menu.install.port.breadcrumb"),
 		"menu.install.portPrompt", "443", func(value string) string {
-			port, err := strconv.Atoi(strings.TrimSpace(value))
+			port, err := menuAtoi(strings.TrimSpace(value))
 			if err != nil || port < 1 || port > 65535 {
 				return i18n.T(cfg.lang, "menu.install.invalidPort")
 			}
@@ -513,7 +513,7 @@ func menuInstallReadPort(ctx context.Context, scanner *bufio.Scanner, opts Optio
 	if !ok {
 		return 0, false
 	}
-	port, err := strconv.Atoi(strings.TrimSpace(raw))
+	port, err := menuAtoi(strings.TrimSpace(raw))
 	if err != nil || port < 1 || port > 65535 {
 		return 0, false
 	}
@@ -532,7 +532,7 @@ func menuInstallReadDomain(ctx context.Context, scanner *bufio.Scanner, opts Opt
 }
 
 func menuInstallReadOptionalBackend(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, breadcrumbKey string) (string, bool) {
-	return menuReadDefaultValuePage(ctx, scanner, opts, cfg,
+	value, ok := menuReadDefaultValuePage(ctx, scanner, opts, cfg,
 		"menu.install.title.proxy", i18n.T(cfg.lang, breadcrumbKey),
 		"menu.install.balance.backendPrompt", "", func(value string) string {
 			value = strings.TrimSpace(value)
@@ -543,12 +543,21 @@ func menuInstallReadOptionalBackend(ctx context.Context, scanner *bufio.Scanner,
 			if err != nil || strings.TrimSpace(host) == "" {
 				return i18n.T(cfg.lang, "menu.install.balance.backendInvalid")
 			}
-			port, err := strconv.Atoi(portText)
+			port, err := menuAtoi(portText)
 			if err != nil || port < 1 || port > 65535 {
 				return i18n.T(cfg.lang, "menu.install.balance.backendInvalid")
 			}
 			return ""
 		})
+	if !ok || strings.TrimSpace(value) == "" {
+		return value, ok
+	}
+	if host, portText, err := net.SplitHostPort(strings.TrimSpace(value)); err == nil {
+		if port, err := menuAtoi(portText); err == nil {
+			value = net.JoinHostPort(host, strconv.Itoa(port))
+		}
+	}
+	return value, true
 }
 
 // menuInstallReadServerName collects the Reality camouflage SNI. It defaults to
@@ -719,9 +728,11 @@ func menuInstallReadUpstream(ctx context.Context, scanner *bufio.Scanner, opts O
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidTarget"))
 			continue
 		}
-		if n, convErr := strconv.Atoi(port); convErr != nil || n < 1 || n > 65535 {
+		if n, convErr := menuAtoi(port); convErr != nil || n < 1 || n > 65535 {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.install.invalidTarget"))
 			continue
+		} else {
+			raw = net.JoinHostPort(host, strconv.Itoa(n))
 		}
 		return raw, true
 	}

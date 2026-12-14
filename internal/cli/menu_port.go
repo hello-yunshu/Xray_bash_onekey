@@ -174,9 +174,10 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 			Prompt:           i18n.T(c.lang, "menu.publicPort.prompt"),
 			CancelReturnKey:  "menu.result.return.nodes",
 			InlineValidation: true,
+			Numeric:          true,
 			Help:             []menuRow{menuHelpNote(c.lang, "menu.publicPort.precheck")},
 			Validate: func(value string) string {
-				port, err := strconv.Atoi(strings.TrimSpace(value))
+				port, err := menuAtoi(strings.TrimSpace(value))
 				if err != nil || port < 1 || port > 65535 {
 					return fmt.Sprintf(i18n.T(c.lang, "cli.xray.edit.portRange"), "--port")
 				}
@@ -187,15 +188,22 @@ func menuPublicPortAttempt(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	if !ok {
 		return menuPortResult{}, false
 	}
-	port, _ := strconv.Atoi(portRaw)
+	port, _ := menuAtoi(portRaw)
 	if strconv.Itoa(port) == data.PublicPort.Value {
 		return menuPortResult{oldPort: data.PublicPort.Value, newPort: data.PublicPort.Value, state: "NO_CHANGE"}, true
+	}
+	direct, topologyKnown := menuPublicPortDirectTopology(data.NginxService.State)
+	if !topologyKnown {
+		return menuPortResult{
+			oldPort: data.PublicPort.Value,
+			newPort: strconv.Itoa(port),
+			state:   "TOPOLOGY_UNKNOWN",
+		}, true
 	}
 	// A direct topology has no Nginx front: the client-facing port is the Xray
 	// listener itself, so a public-port-only edit is a metadata no-op and would
 	// leave clients pointing at a dead port. In that topology move the inbound
 	// port together with the public port; keep them separate behind Nginx.
-	direct := data.NginxService.State != menuDataKnown
 	args := menuEditPortArgs(port, direct, "--dry-run", "--json")
 	if cfg.root != "/" || host.InContainer() {
 		args = append(args, "--container")
@@ -301,6 +309,20 @@ func menuPortTransactionOutcome(code int, raw []byte, failure error) string {
 	return "RECOVERY_REQUIRED"
 }
 
+// menuPublicPortDirectTopology distinguishes a verified direct listener from a
+// known Nginx front. Missing, unreadable, failed-to-inspect or ambiguous state
+// is not evidence that no Nginx front exists; callers must refuse the change.
+func menuPublicPortDirectTopology(state menuDataState) (direct, known bool) {
+	switch state {
+	case menuDataKnown:
+		return false, true
+	case menuDataNotApplicable:
+		return true, true
+	default:
+		return false, false
+	}
+}
+
 // menuPublicPortPreviewPage is the change preview: the node, the port in effect,
 // the requested port, what it does to clients, and the actions. Credential links
 // stay behind an explicit key so a screenshot or a scrollback never leaks them.
@@ -391,7 +413,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		if !ok {
 			return false
 		}
-		switch strings.ToLower(strings.TrimSpace(line)) {
+		switch strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line))) {
 		case "1":
 			return true
 		case "0", "":
@@ -640,8 +662,8 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 		if !ok {
 			return "done"
 		}
-		choice := strings.TrimSpace(line)
-		if choice == "" || choice == "0" {
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
+		if choice == "0" {
 			return "done"
 		}
 		if nextPage, handled := menuResultPageIndex(choice, pageIndex, pageCount); handled {
@@ -821,6 +843,10 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 	options := make([]menuResultOption, 0, 3)
 	action := "done"
 	switch {
+	case strings.Contains(upper, "TOPOLOGY_UNKNOWN"):
+		rows = append(rows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.port.result.topologyUnknown"), Tone: menuToneWarning, Wrap: true, Card: true})
+		options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
+		action = "doctor"
 	case result.committed:
 		titleKey := "menu.port.result.partialTitle"
 		titleTone := menuToneWarning

@@ -2,7 +2,6 @@ package cli
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -268,7 +267,7 @@ func menuIALegacyChoice(page, choice string) (menuChoice, bool) {
 	if !ok {
 		return menuChoice{}, false
 	}
-	n, err := strconv.Atoi(strings.TrimSpace(choice))
+	n, err := menuAtoi(choice)
 	if err != nil || n < 1 || n > len(order) {
 		return menuChoice{}, false
 	}

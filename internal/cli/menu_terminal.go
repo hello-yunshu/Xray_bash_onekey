@@ -127,12 +127,66 @@ func detectMenuTerminalCaps(in io.Reader, out io.Writer) (caps menuTerminalCaps)
 	return caps
 }
 
+// menuASCIIDecimalDigits converts Unicode decimal digits used by localized
+// prompts (for example Persian ۰۱۲۳ and Arabic ٠١٢٣) to the ASCII digits the
+// menu's numeric state machine understands. Non-numeric input is returned
+// unchanged so ordinary text fields and invalid tokens keep their own
+// validation and error behavior.
+func menuASCIIDecimalDigits(value string) string {
+	var normalized strings.Builder
+	normalized.Grow(len(value))
+	for _, r := range value {
+		if r >= '0' && r <= '9' {
+			normalized.WriteRune(r)
+			continue
+		}
+		digit, ok := menuUnicodeDecimalDigit(r)
+		if !ok {
+			return value
+		}
+		normalized.WriteByte('0' + digit)
+	}
+	return normalized.String()
+}
+
+func menuUnicodeDecimalDigit(r rune) (byte, bool) {
+	for _, entry := range unicode.Nd.R16 {
+		if r < rune(entry.Lo) || r > rune(entry.Hi) || entry.Stride == 0 {
+			continue
+		}
+		delta := r - rune(entry.Lo)
+		if delta%rune(entry.Stride) == 0 {
+			if offset := delta / rune(entry.Stride); offset <= 9 {
+				return byte(offset), true
+			}
+		}
+	}
+	for _, entry := range unicode.Nd.R32 {
+		if r < rune(entry.Lo) || r > rune(entry.Hi) || entry.Stride == 0 {
+			continue
+		}
+		delta := r - rune(entry.Lo)
+		if delta%rune(entry.Stride) == 0 {
+			if offset := delta / rune(entry.Stride); offset <= 9 {
+				return byte(offset), true
+			}
+		}
+	}
+	return 0, false
+}
+
+// menuAtoi parses only a complete numeric token. Range checks remain with the
+// caller and are deliberately unchanged.
+func menuAtoi(value string) (int, error) {
+	return strconv.Atoi(menuASCIIDecimalDigits(strings.TrimSpace(value)))
+}
+
 func envDimension(key string, fallback int) int {
 	value := strings.TrimSpace(os.Getenv(key))
 	if value == "" {
 		return fallback
 	}
-	n, err := strconv.Atoi(value)
+	n, err := menuAtoi(value)
 	if err != nil || n < 20 || n > 1000 {
 		return fallback
 	}

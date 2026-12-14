@@ -196,7 +196,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			fmt.Fprintln(opts.Out)
 			return 130
 		}
-		choice := strings.TrimSpace(line)
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
 		switch strings.ToLower(choice) {
 		case "0", "q", "quit", "exit":
 			if page != "" {
@@ -304,7 +304,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		choices := menuActions[page]
-		index, err := strconv.Atoi(choice)
+		index, err := menuAtoi(choice)
 		if err != nil || index < 1 || index > len(choices) {
 			fmt.Fprintln(opts.Err, i18n.T(displayCfg.lang, "menu.invalid"))
 			continue
@@ -2218,11 +2218,12 @@ func menuSelectInbound(ctx context.Context, scanner *bufio.Scanner, opts Options
 			return 0, false
 		}
 		choice := strings.TrimSpace(line)
+		choice = menuASCIIDecimalDigits(choice)
 		if choice == "0" {
 			menuRenderCancelled(opts, cfg)
 			return 0, false
 		}
-		selected, err := strconv.Atoi(choice)
+		selected, err := menuAtoi(choice)
 		if err == nil && selected >= 1 && selected <= len(candidates) {
 			return candidates[selected-1].Index, true
 		}
@@ -2411,7 +2412,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		if !ok {
 			return
 		}
-		choice := strings.ToLower(strings.TrimSpace(line))
+		choice := strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line)))
 		switch choice {
 		case "0", "q", "b", "back":
 			return
@@ -2519,7 +2520,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			selected = -1
 			continue
 		}
-		if n, err := strconv.Atoi(choice); err == nil && known && n >= 1 && n <= len(users) {
+		if n, err := menuAtoi(choice); err == nil && known && n >= 1 && n <= len(users) {
 			selected = n - 1
 			selectionNotice = false
 			continue
@@ -2828,11 +2829,12 @@ func menuSelectUser(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 			return "", false
 		}
 		choice := strings.TrimSpace(line)
+		choice = menuASCIIDecimalDigits(choice)
 		if choice == "0" {
 			menuRenderCancelled(opts, cfg)
 			return "", false
 		}
-		index, err := strconv.Atoi(choice)
+		index, err := menuAtoi(choice)
 		if err == nil && index >= 1 && index <= len(users) {
 			return strings.TrimSpace(users[index-1].DisplayName), true
 		}
@@ -3426,7 +3428,7 @@ func menuReadMappedOption(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		if !ok {
 			return "", false
 		}
-		choice := strings.TrimSpace(line)
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
 		if choice == "0" {
 			menuRenderCancelled(opts, cfg)
 			return "", false
@@ -3465,13 +3467,15 @@ func menuUserChange(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 				// the action, which is the order every other page uses. Using
 				// the sibling action as the parent read "List users / Add a
 				// user" -- a path the operator never took.
-				Title:      i18n.T(c.lang, "menu.category.2"),
-				Breadcrumb: i18n.T(c.lang, "menu.action.addUser"),
-				Summary:    summary,
-				Prompt:     i18n.T(c.lang, "menu.addUser.prompt"),
+				Title:            i18n.T(c.lang, "menu.category.2"),
+				Breadcrumb:       i18n.T(c.lang, "menu.action.addUser"),
+				Summary:          summary,
+				Prompt:           i18n.T(c.lang, "menu.addUser.prompt"),
+				AllowLiteralZero: true,
 				Help: []menuRow{
 					menuHelpNote(c.lang, "menu.addUser.invalid"),
 					menuHelpNote(c.lang, "menu.addUser.uuidAuto"),
+					menuHelpNote(c.lang, "menu.input.literalZero"),
 				},
 				Validate: func(value string) string {
 					if strings.ContainsAny(value, " \t/\\") {
@@ -3603,19 +3607,24 @@ func menuUserConfirmChoice(ctx context.Context, scanner *bufio.Scanner, opts Opt
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, page)
-	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
-	line, ok := menuReadLine(ctx, scanner, opts, caps)
-	if !ok {
-		return "cancel", false
+	for {
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "cancel", false
+		}
+		choice := strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line)))
+		if choice == "1" {
+			return "confirm", true
+		}
+		if allowAdvanced && choice == "a" {
+			return "advanced", false
+		}
+		if choice == "" || choice == "0" || choice == "q" || choice == "b" || choice == "back" {
+			return "cancel", false
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 	}
-	choice := strings.ToLower(strings.TrimSpace(line))
-	if choice == "1" {
-		return "confirm", true
-	}
-	if allowAdvanced && choice == "a" {
-		return "advanced", false
-	}
-	return "cancel", false
 }
 
 func menuUserChangeConfirmPage(lang, mode, ident, inboundSummary string, realRoot bool, compact ...bool) menuPage {
@@ -3696,7 +3705,7 @@ func readDefault(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 		return "", false
 	}
 	value := strings.TrimSpace(line)
-	if value == "0" {
+	if menuASCIIDecimalDigits(value) == "0" {
 		return "", false
 	}
 	if value == "" {
@@ -3741,12 +3750,21 @@ func menuConfirmPage(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, page)
-	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
-	line, ok := menuReadLine(ctx, scanner, opts, caps)
-	if !ok {
-		return false
+	for {
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.confirm.heading"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return false
+		}
+		choice := strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line)))
+		if choice == "1" {
+			return true
+		}
+		if choice == "" || choice == "0" || choice == "q" || choice == "b" || choice == "back" {
+			return false
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 	}
-	return strings.TrimSpace(line) == "1"
 }
 
 // menuSessionLang records the language chosen in this process. Task pages do not
@@ -3818,7 +3836,7 @@ func chooseMenuLanguage(ctx context.Context, scanner *bufio.Scanner, opts Option
 	if !ok {
 		return cfg.lang
 	}
-	choice, _ := strconv.Atoi(strings.TrimSpace(line))
+	choice, _ := menuAtoi(line)
 	if choice < 1 || choice > 6 {
 		return cfg.lang
 	}
@@ -3872,7 +3890,7 @@ func nativeLanguageName(lang string) string {
 
 func terminalColumns(opts Options) int {
 	if value := os.Getenv("COLUMNS"); value != "" {
-		if columns, err := strconv.Atoi(value); err == nil && columns >= 20 && columns <= 1000 {
+		if columns, err := menuAtoi(value); err == nil && columns >= 20 && columns <= 1000 {
 			return columns
 		}
 	}

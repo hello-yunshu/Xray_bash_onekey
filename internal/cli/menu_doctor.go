@@ -184,10 +184,12 @@ func menuDoctorProbeTask(ctx context.Context, scanner *bufio.Scanner, opts Optio
 			Summary: []menuRow{
 				{Text: i18n.T(c.lang, "menu.doctor.probe.markerHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
 			},
-			Prompt:     i18n.T(c.lang, "menu.doctor.probe.markerPrompt"),
-			AllowEmpty: true,
+			Prompt:           i18n.T(c.lang, "menu.doctor.probe.markerPrompt"),
+			AllowEmpty:       true,
+			AllowLiteralZero: true,
 			Help: []menuRow{
 				{Text: i18n.T(c.lang, "menu.doctor.probe.markerHelp"), Tone: menuToneMuted, Wrap: true, Card: true},
+				menuHelpNote(c.lang, "menu.input.literalZero"),
 			},
 		}
 	})

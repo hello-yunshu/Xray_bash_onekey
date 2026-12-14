@@ -257,6 +257,24 @@ func TestMenuActionsUseLightKeyAccentWithoutRowCards(t *testing.T) {
 	}
 }
 
+func TestMenuASCIIDecimalDigitsOnlyNormalizesCompleteNumbers(t *testing.T) {
+	for _, tc := range []struct{ input, want string }{
+		{"0", "0"}, {"۰", "0"}, {"۰۱۲۳", "0123"}, {"٠١٢٣", "0123"},
+		{"18445", "18445"}, {"１２", "12"}, {"0 extra", "0 extra"},
+		{"user۰", "user۰"}, {"", ""},
+	} {
+		if got := menuASCIIDecimalDigits(tc.input); got != tc.want {
+			t.Errorf("menuASCIIDecimalDigits(%q)=%q, want %q", tc.input, got, tc.want)
+		}
+	}
+	if n, err := menuAtoi("۱۸۴۴۵"); err != nil || n != 18445 {
+		t.Fatalf("menuAtoi Persian digits = %d, %v; want 18445", n, err)
+	}
+	if _, err := menuAtoi("12junk"); err == nil {
+		t.Fatal("menuAtoi accepted a trailing non-numeric suffix")
+	}
+}
+
 func TestMenuSummaryPairCompactsOnlyWhenItFits(t *testing.T) {
 	left, right := menuRow{Text: "Xray: active"}, menuRow{Text: "Nginx: not applicable"}
 	if got := menuSummaryPair(left, right, 80); len(got) != 1 || !strings.Contains(got[0].Text, "Xray: active  ·  Nginx: not applicable") {

@@ -34,6 +34,24 @@ func TestMenuInstallPortInputHasTitleDefaultAndLocalRetry(t *testing.T) {
 	}
 }
 
+func TestMenuInstallCompositeTargetsNormalizePersianPorts(t *testing.T) {
+	input := strings.NewReader("10.0.0.12:۱۰۴۴۴\n")
+	var out bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &out}
+	got, ok := menuInstallReadUpstream(t.Context(), bufio.NewScanner(input), opts, config{lang: "fa"})
+	if !ok || got != "10.0.0.12:10444" {
+		t.Fatalf("upstream=%q ok=%v, want ASCII port", got, ok)
+	}
+
+	input = strings.NewReader("10.0.0.13:۱۰۴۴۵\n")
+	out.Reset()
+	opts = Options{In: input, Out: &out, Err: &out}
+	got, ok = menuInstallReadOptionalBackend(t.Context(), bufio.NewScanner(input), opts, config{lang: "fa"}, "menu.install.balance.task")
+	if !ok || got != "10.0.0.13:10445" {
+		t.Fatalf("backend=%q ok=%v, want ASCII port", got, ok)
+	}
+}
+
 func TestMenuInstallRealityBalancePrimaryUsesCoreIdentityDefaults(t *testing.T) {
 	oldDispatch, oldResolve := menuInstallDispatch, menuInstallArtifactResolver
 	defer func() {

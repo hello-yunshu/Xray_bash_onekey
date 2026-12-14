@@ -34,6 +34,13 @@ type menuInputPage struct {
 	// InlineValidation keeps Validate failures in the visible TTY transcript.
 	// Other input pages retain their historical stderr-only behavior.
 	InlineValidation bool
+	// Numeric normalizes Unicode decimal digits before cancellation and
+	// validation. It must not be set for names, paths, UUIDs or other text.
+	Numeric bool
+	// AllowLiteralZero lets a free-text field accept the escaped token \0 as
+	// the literal value "0" without changing the universal 0=cancel convention.
+	// The field's help must document this escape.
+	AllowLiteralZero bool
 }
 
 // menuNavKeys answers the two keys every page that shows "? Help" and
@@ -111,7 +118,7 @@ func menuReadonlyPageLoop(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		if !ok {
 			return cfg
 		}
-		choice := strings.TrimSpace(line)
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
 		if choice == "0" || strings.EqualFold(choice, "q") || strings.EqualFold(choice, "b") || strings.EqualFold(choice, "back") {
 			return cfg
 		}
@@ -229,7 +236,13 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			return "", false
 		}
 		value := stripTerminalControls(strings.TrimSpace(line))
-		if value == "0" {
+		literalZero := page.AllowLiteralZero && value == `\0`
+		if literalZero {
+			value = "0"
+		} else if page.Numeric {
+			value = menuASCIIDecimalDigits(value)
+		}
+		if !literalZero && menuASCIIDecimalDigits(value) == "0" {
 			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, build, page)
 			return "", false
 		}
@@ -388,8 +401,10 @@ func menuShowResult(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		if !ok {
 			return ""
 		}
-		choice := strings.TrimSpace(line)
-		if choice == "" || choice == "0" {
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
+		// Do not reserve B here: result pages may bind B to a contextual task,
+		// such as Create backup. The advertised 0 key is the stable return.
+		if choice == "0" {
 			return ""
 		}
 		if next, handled := menuResultPageIndex(choice, pageIndex, pageCount); handled && pageCount > 1 {

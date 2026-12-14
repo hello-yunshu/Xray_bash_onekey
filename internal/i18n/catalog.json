@@ -2116,6 +2116,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "b0b1b5e1c0d3b041a2696836cd6e8e21b9601de55209739a2166e200e5168472"
     },
+    "menu.input.literalZero": {
+      "source": "For the literal value 0, enter \\0; plain 0 cancels.",
+      "context": "Go menu free-text input help: escaped zero is a literal value while plain 0 remains cancel.",
+      "translations": {
+        "en": "For the literal value 0, enter \\0; plain 0 cancels.",
+        "zh": "若要输入字面值 0，请输入 \\0；直接输入 0 会取消。",
+        "fr": "Pour saisir la valeur littérale 0, tapez \\0 ; un 0 seul annule.",
+        "fa": "برای مقدار تحت‌اللفظی 0، \\0 را وارد کنید؛ 0 ساده لغو می‌کند.",
+        "ru": "Чтобы ввести буквальное значение 0, введите \\0; обычный 0 отменяет.",
+        "ko": "리터럴 값 0을 입력하려면 \\0을 입력하세요. 일반 0은 취소입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "35cc5bd63c051f44726eaeb925db664b1cc43dffb1950046c844c78a1e9bd580"
+    },
     "menu.inputTooLong": {
       "source": "Input was too long or could not be read; the menu has stopped safely.",
       "context": "Go CLI message and menu: menu.inputTooLong",
@@ -2535,6 +2549,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "7c6b5f6ff7c05e6c5b3653824dba97eb7c97d321eab9b80d96523586ec6a543d"
+    },
+    "menu.port.result.topologyUnknown": {
+      "source": "Nginx topology was not confirmed; no port change was attempted.",
+      "context": "Go public-port result: unknown or ambiguous Nginx state blocks the change before dry-run and does not claim a rollback or transaction failure.",
+      "translations": {
+        "en": "Nginx topology was not confirmed; no port change was attempted.",
+        "zh": "未确认 Nginx 拓扑；未尝试变更端口。",
+        "fr": "Topologie Nginx non confirmée ; aucune modification de port n’a été tentée.",
+        "fa": "توپولوژی Nginx تأیید نشد؛ هیچ تغییری در درگاه تلاش نشد.",
+        "ru": "Топология Nginx не подтверждена; изменение порта не выполнялось.",
+        "ko": "Nginx 토폴로지가 확인되지 않아 포트 변경을 시도하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b96228ae2a5ee60f65838f5a0d9f02a62234ced9ffc64d5359faf8c3213b55b3"
     },
     "menu.port.transaction": {
       "source": "The shared transaction validates the candidate config and rolls back on failure.",

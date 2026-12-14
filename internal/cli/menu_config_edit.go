@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"strconv"
 	"strings"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
@@ -69,7 +68,7 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		if !ok {
 			return
 		}
-		choice := strings.TrimSpace(line)
+		choice := menuASCIIDecimalDigits(strings.TrimSpace(line))
 		if choice == "0" || choice == "b" || choice == "back" {
 			return
 		}
@@ -87,7 +86,7 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 			cfg = next
 			continue
 		}
-		index, err := strconv.Atoi(choice)
+		index, err := menuAtoi(choice)
 		if err != nil || index < 1 || index > len(fields) {
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 			continue

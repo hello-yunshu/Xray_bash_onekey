@@ -732,6 +732,12 @@ func menuNetworkBalance(ctx context.Context, scanner *bufio.Scanner, opts Option
 			menuNetworkPauseCancelled(ctx, scanner, opts, cfg)
 			return
 		}
+		portNumber, _ := menuAtoi(portRaw)
+		portRaw = strconv.Itoa(portNumber)
+		if weightRaw != "" {
+			weightNumber, _ := menuAtoi(weightRaw)
+			weightRaw = strconv.Itoa(weightNumber)
+		}
 		message := i18n.T(cfg.lang, "menu.network.balance.addConfirm", host, portRaw, weightRaw, upstream)
 		message += "\n" + i18n.T(cfg.lang, "menu.network.balance.impact")
 		if !menuConfirmText(ctx, scanner, opts, cfg, message) {
@@ -963,7 +969,7 @@ func menuNetworkBackendChoice(ctx context.Context, scanner *bufio.Scanner, opts 
 	if !ok {
 		return "", 0, false
 	}
-	index, _ := strconv.Atoi(raw)
+	index, _ := menuAtoi(raw)
 	backend := backends[index]
 	return backend.Host, backend.Port, true
 }
@@ -1008,7 +1014,7 @@ func menuNetworkPortList(ctx context.Context, scanner *bufio.Scanner, opts Optio
 
 func menuNetworkValidatePort(cfg config) func(string) string {
 	return func(value string) string {
-		port, err := strconv.Atoi(value)
+		port, err := menuAtoi(value)
 		if err != nil || port < 1 || port > 65535 {
 			return i18n.T(cfg.lang, "menu.network.balance.portInvalid")
 		}
@@ -1021,7 +1027,7 @@ func menuNetworkValidateWeight(cfg config) func(string) string {
 		if value == "" {
 			return ""
 		}
-		weight, err := strconv.Atoi(value)
+		weight, err := menuAtoi(value)
 		if err != nil || weight < 1 || weight > 100 {
 			return i18n.T(cfg.lang, "menu.network.balance.weightInvalid")
 		}

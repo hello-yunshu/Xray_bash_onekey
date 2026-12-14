@@ -772,7 +772,7 @@ func menuMaintenanceChooseArchive(ctx context.Context, scanner *bufio.Scanner, o
 			return "", false
 		}
 		rawChoice := strings.TrimSpace(line)
-		choice := strings.ToLower(rawChoice)
+		choice := strings.ToLower(menuASCIIDecimalDigits(rawChoice))
 		switch choice {
 		case "0":
 			menuRenderCancelled(opts, cfg)
@@ -790,7 +790,7 @@ func menuMaintenanceChooseArchive(ctx context.Context, scanner *bufio.Scanner, o
 				continue
 			}
 		}
-		index, err := strconv.Atoi(choice)
+		index, err := menuAtoi(choice)
 		if err == nil && index >= 1 && index <= end-start {
 			item := listing.Archives[start+index-1]
 			// Do not follow a replacement symlink between listing and use. The

@@ -1790,8 +1790,9 @@ func TestPublicPortInputRetriesInvalidValueWithoutDispatch(t *testing.T) {
 	var out, errOut bytes.Buffer
 	opts := Options{In: input, Out: &out, Err: &errOut}
 	data := menuDailyData{
-		PublicPort: menuDataValue[string]{State: menuDataKnown, Value: "8443"},
-		Inbounds:   menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Network: "raw", Security: "reality"}}},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable, ReasonCode: "nginx-not-managed"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Network: "raw", Security: "reality"}}},
 	}
 	_, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
 	if ok {
@@ -1812,6 +1813,62 @@ func TestPublicPortInputRetriesInvalidValueWithoutDispatch(t *testing.T) {
 	} {
 		if !strings.Contains(text, menuComparableText(want)) {
 			t.Errorf("port input flow missing %q:\n%s", want, out.String())
+		}
+	}
+}
+
+func TestPublicPortUnknownTopologyBlocksBeforeDispatch(t *testing.T) {
+	original := menuPortAttemptDispatch
+	t.Cleanup(func() { menuPortAttemptDispatch = original })
+	calls := 0
+	menuPortAttemptDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		calls++
+		return 0, []byte(`{"dryRun":true,"changed":["public-port"]}`), nil
+	}
+	for _, state := range []menuDataState{menuDataUnknown, menuDataError, menuDataAmbiguous, ""} {
+		t.Run(string(state), func(t *testing.T) {
+			input := strings.NewReader("18445\n")
+			var out bytes.Buffer
+			opts := Options{In: input, Out: &out, Err: &out}
+			data := menuDailyData{
+				PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+				NginxService: menuDataValue[string]{State: state},
+			}
+			result, ok := menuPublicPortAttempt(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data)
+			if !ok || result.state != "TOPOLOGY_UNKNOWN" {
+				t.Fatalf("result=%+v ok=%v, want retained topology block", result, ok)
+			}
+			page, options, action := menuPublicPortResultPage(t.Context(), config{lang: "en"}, result)
+			text := menuRowsText(page.Summary)
+			if !strings.Contains(text, i18n.T("en", "menu.port.result.topologyUnknown")) || action != "doctor" {
+				t.Fatalf("topology result text=%q action=%q", text, action)
+			}
+			if len(options) == 0 || options[0].Action != "doctor" {
+				t.Fatalf("topology block lacks diagnostic action: %+v", options)
+			}
+		})
+	}
+	if calls != 0 {
+		t.Fatalf("dispatch calls=%d, want zero for unknown/error/ambiguous topology", calls)
+	}
+}
+
+func TestPublicPortDirectTopologyStateMapping(t *testing.T) {
+	for _, tc := range []struct {
+		state      menuDataState
+		direct     bool
+		topologyOK bool
+	}{
+		{menuDataKnown, false, true},
+		{menuDataNotApplicable, true, true},
+		{menuDataUnknown, false, false},
+		{menuDataError, false, false},
+		{menuDataAmbiguous, false, false},
+		{menuDataNotInstalled, false, false},
+	} {
+		direct, ok := menuPublicPortDirectTopology(tc.state)
+		if direct != tc.direct || ok != tc.topologyOK {
+			t.Errorf("state=%q => direct=%v known=%v, want %v/%v", tc.state, direct, ok, tc.direct, tc.topologyOK)
 		}
 	}
 }
@@ -3272,6 +3329,58 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("users page omitted %q: %q", want, out.String())
 		}
+	}
+}
+
+func TestUsersPagePersianZeroReturns(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"first","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"alice"},
+			{"id":"22222222-2222-4222-8222-222222222222","email":"bob"}
+		]},"streamSettings":{"network":"xhttp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	input := strings.NewReader("۰\n")
+	var out bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &out, TTY: true}
+	data := readMenuDailyData(context.Background(), root, "fa")
+	menuUsersPage(context.Background(), bufio.NewScanner(input), opts, config{lang: "fa", root: root}, data, 0)
+	if !strings.Contains(out.String(), i18n.T("fa", "menu.users.promptShort")) {
+		t.Fatalf("Persian user prompt missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), i18n.T("fa", "menu.invalid")) {
+		t.Fatalf("Persian zero was rejected as invalid: %q", out.String())
+	}
+}
+
+func TestAddUserEscapedZeroIsLiteralAndPlainZeroStillCancels(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		input      string
+		wantOK     bool
+		wantCancel bool
+	}{
+		{name: "escaped literal zero", input: `\0` + "\n1\n", wantOK: true},
+		{name: "plain zero cancels", input: "0\n", wantCancel: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			input := strings.NewReader(tc.input)
+			var out bytes.Buffer
+			opts := Options{In: input, Out: &out, Err: &out, TTY: true}
+			data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{Index: 0, Security: "reality", Network: "raw"}}}}
+			_, args, ok := menuUserChange(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"}, data, "add-user", 0, "")
+			if ok != tc.wantOK {
+				t.Fatalf("ok=%v, want %v; output=%q", ok, tc.wantOK, out.String())
+			}
+			if tc.wantOK {
+				joined := strings.Join(args, " ")
+				if !strings.Contains(joined, "--email 0") || strings.Contains(joined, `\0`) {
+					t.Fatalf("args=%q do not bind literal email 0", args)
+				}
+			}
+			if tc.wantCancel && !strings.Contains(menuComparableText(out.String()), menuComparableText(i18n.T("en", "menu.cancelled"))) {
+				t.Fatalf("plain 0 did not show cancellation: %q", out.String())
+			}
+		})
 	}
 }
 

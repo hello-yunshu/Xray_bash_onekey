@@ -30,6 +30,50 @@ func TestMenuShowResultHasSingleInitialPrompt(t *testing.T) {
 	}
 }
 
+func TestMenuShowResultBlankAndInvalidInputRetainResultUntilZero(t *testing.T) {
+	input := strings.NewReader("\nx\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &out, TTY: true}
+	action := menuShowResult(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"}, menuPage{
+		Title:   "Port change complete",
+		Summary: []menuRow{{Text: "443 → 8443", Card: true}},
+	}, []menuResultOption{{Key: "2", LabelKey: "menu.result.details"}}, "menu.back")
+	if action != "" {
+		t.Fatalf("0 returned action %q, want no follow-up option", action)
+	}
+	if count := strings.Count(stripTestANSI(out.String()), "Port change complete"); count < 1 {
+		t.Fatalf("result frame missing: %q", out.String())
+	}
+	if !strings.Contains(out.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("invalid result key was not reported locally: %q", out.String())
+	}
+}
+
+func TestMenuConfirmRetriesInvalidInputAndKeepsDefaultNo(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		input string
+		want  bool
+	}{
+		{name: "invalid then explicit zero", input: "x\n0\n", want: false},
+		{name: "invalid then one", input: "x\n1\n", want: true},
+		{name: "blank is default no", input: "\n", want: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			input := strings.NewReader(tc.input)
+			var out bytes.Buffer
+			opts := Options{In: input, Out: &out, Err: &out, TTY: true}
+			page := menuPage{Summary: []menuRow{{Text: "Dangerous change", Card: true}}}
+			if got := menuConfirmPage(context.Background(), bufio.NewScanner(input), opts, config{lang: "en"}, page); got != tc.want {
+				t.Fatalf("confirmed=%v, want %v; output=%q", got, tc.want, out.String())
+			}
+			if strings.Count(stripTestANSI(out.String()), "Dangerous change") != 1 {
+				t.Fatalf("invalid confirmation repainted the whole page instead of retrying locally: %q", out.String())
+			}
+		})
+	}
+}
+
 func TestMenuBackupCreateCanVerifySameArchiveWithoutReselecting(t *testing.T) {
 	oldCreate, oldVerify := menuBackupCreateDispatch, menuBackupVerifyDispatch
 	t.Cleanup(func() {

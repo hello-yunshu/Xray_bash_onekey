@@ -44,7 +44,7 @@ func menuRelayEditTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 				if err != nil || strings.TrimSpace(host) == "" {
 					return i18n.T(c.lang, "menu.relay.edit.targetInvalid")
 				}
-				n, err := strconv.Atoi(port)
+				n, err := menuAtoi(port)
 				if err != nil || n < 1 || n > 65535 {
 					return i18n.T(c.lang, "menu.relay.edit.targetInvalid")
 				}
@@ -70,7 +70,7 @@ func menuRelayEditTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 				if value == "" {
 					return ""
 				}
-				n, err := strconv.Atoi(value)
+				n, err := menuAtoi(value)
 				if err != nil || n < 1 || n > 65535 {
 					return i18n.T(c.lang, "menu.relay.edit.listenInvalid")
 				}
@@ -88,6 +88,9 @@ func menuRelayEditTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 	listen := strings.TrimSpace(listenInput)
 	if listen == "" {
 		listen = currentPort
+	}
+	if n, err := menuAtoi(listen); err == nil {
+		listen = strconv.Itoa(n)
 	}
 	if target == "" || listen == "" {
 		menuShowResult(ctx, scanner, opts, cfg, menuPage{

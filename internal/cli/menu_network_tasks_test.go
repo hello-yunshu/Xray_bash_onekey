@@ -268,6 +268,18 @@ func TestMenuNetworkBalanceAddAndRemove(t *testing.T) {
 			t.Fatalf("add args=%#v", values)
 		}
 	})
+	t.Run("Persian digits normalized before core argv", func(t *testing.T) {
+		root := seedBalanceCLI(t, "Reality", "primary")
+		h := newMenuNetworkHarness(t, root, "1\n10.0.0.3\n۸۴۴۳\n۵۰\n1\n")
+		h.run(t, "balance-add", "xray balance add")
+		if len(h.calls) != 1 {
+			t.Fatalf("calls=%d, want one confirmed dispatch; stderr=%s", len(h.calls), h.err.String())
+		}
+		values := networkArgsMap(h.calls[0].args[2:])
+		if values["--port"] != "8443" || values["--weight"] != "50" {
+			t.Fatalf("localized digits reached core unchanged: %#v", values)
+		}
+	})
 	t.Run("remove selected backend", func(t *testing.T) {
 		root := seedBalanceCLI(t, "Reality", "primary")
 		// readBalanceBackends sorts by host, so 10.0.0.2 is option 1 and
