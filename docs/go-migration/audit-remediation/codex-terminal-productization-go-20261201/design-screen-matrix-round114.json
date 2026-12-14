@@ -1,0 +1,48 @@
+{
+  "round": 114,
+  "date": "2026-12-14",
+  "productCommit": "caea579b368ef19123f7a8b139bc2da0f16dcced",
+  "candidate": "r113h",
+  "candidateSha256": "1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
+  "capturePresence": "18/18",
+  "structuralValidation": "18/18 no overwidth, no catalog key leak, prompt present, physical lines <= terminal rows",
+  "ownerAcceptance": "NOT_GRANTED",
+  "overall": "SAME_SHA_18_18_CAPTURED_PENDING_INDEPENDENT_REVIEW",
+  "evidence": "evidence/round114-20261214/",
+  "screens": [
+    {"id":"home-healthy","size":[80,24],"source":"r34 real read-only home","transaction":"none"},
+    {"id":"home-narrow","size":[40,24],"source":"r34 real read-only home","transaction":"none"},
+    {"id":"home-new","size":[80,24],"source":"r34 isolated empty root","transaction":"synthetic state only"},
+    {"id":"home-legacy","size":[80,24],"source":"r34 isolated legacy fixture","transaction":"synthetic state only"},
+    {"id":"home-fault","size":[80,24],"source":"r34 temporary real Xray stop/start","transaction":"restored active; config SHA unchanged"},
+    {"id":"home-relay","size":[80,24],"source":"r34 temporary relay metadata and unreferenced fragment","transaction":"metadata byte-restored; fragment and newly created empty parent removed"},
+    {"id":"users","size":[80,24],"source":"r34 /tmp/r113-three-root","transaction":"three real users created earlier by Go transactions; read-only capture"},
+    {"id":"add-user","size":[80,24],"source":"r113-three-root add-name page","transaction":"cancelled before name submission"},
+    {"id":"remove-preview","size":[80,24],"source":"r113u03 removal confirmation","transaction":"captured before confirmation; then cancelled; config SHA unchanged"},
+    {"id":"port-preview","size":[80,24],"source":"disposable r114-port-pty Reality container","transaction":"real 8443->18445 preview then confirmed"},
+    {"id":"result-ok","size":[80,24],"source":"r114-port-pty","transaction":"COMMITTED; config/service and real VLESS+Reality new-port probe passed"},
+    {"id":"result-error","size":[80,24],"source":"r114-port-pty NO_COLOR","transaction":"temporary iptables REJECT 18445; real probe failure and verified rollback; rule removed"},
+    {"id":"result-partial","size":[80,24],"source":"disposable r114-partial-pty loopback none/ws","transaction":"real 18087->18088 committed; config/service verified; client unverified"},
+    {"id":"result-cancel","size":[80,24],"source":"r113-three-root add-name cancellation","transaction":"no confirmation and no write"},
+    {"id":"maintenance","size":[80,24],"source":"r34 real read-only maintenance page","transaction":"none"},
+    {"id":"language","size":[80,24],"source":"r34 language page","transaction":"no language selected"},
+    {"id":"home-en","size":[80,24],"source":"r34 real English home","transaction":"none"},
+    {"id":"home-ascii","size":[40,24],"source":"r34 ASCII/NO_COLOR home","transaction":"none"}
+  ],
+  "stateAfterCapture": {
+    "r34ConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "r34Xray": "active",
+    "r114PortConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "r114PortListener": "*:8443",
+    "r114RejectRule": "absent",
+    "r114PartialConfigSha256": "eeef8020aacc72f50ffea270c4ca79414a20f857b436739931de35533faa5e5d",
+    "r114PartialListener": "127.0.0.1:18088",
+    "threeUserRootConfigSha256": "e35f5725d1d6783b90daca0fa56c84c954720bfa6f58c8a45f389599b219369e"
+  },
+  "notProven": [
+    "independent visual acceptance and owner acceptance",
+    "six languages for all 18 screens at all sizes",
+    "real Nginx/TLS partial topology, client import/QR/data plane and multi-inbound sharing",
+    "secondary, all topologies, migration, restore matrix, session timing, native RTL/Windows/mobile, online Actions, D2/OPS"
+  ]
+}
