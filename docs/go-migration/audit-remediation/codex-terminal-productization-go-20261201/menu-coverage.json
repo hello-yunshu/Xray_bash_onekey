@@ -1,154 +1,28 @@
 {
-  "schemaVersion": 2,
-  "currentRound": 110,
+  "currentRound": 111,
   "date": "2026-12-14",
-  "productHead": "d26dd4132",
-  "candidateSha256": "7afb673752a06a61a4d6cb8123b2fcb41a0ba68a319d3bf483ead20d8a490f5a",
-  "candidateBinding": "r110b full-gates and final valid home/share PTY; earlier r110a captures using old r109_pty are excluded.",
-  "catalogMessages": 1377,
-  "currentCoverage": "menu-coverage-round110.json",
-  "currentScreenMatrix": "design-screen-matrix-round107.json",
-  "currentReport": "report-round110-20261214.md",
-  "currentEvidenceIndex": "evidence/round110-20261214/",
+  "productHead": "eef73adba5a1b407d09a7244b0dbb81b8c0b9570",
+  "candidate": "r111f",
+  "candidateSha256": "d48efeff491c19ba4e8d70e993d1979a1de4592bbbc63db74610f66d290d8a51",
+  "catalogMessages": 1379,
+  "currentCoverage": "menu-coverage-round111.json",
+  "currentReport": "report-round111-20261214.md",
+  "currentEvidenceIndex": "evidence/round111-20261214/",
+  "currentCI": "evidence/round111-20261214/ci-eef73adba.json",
   "overall": "GOAL_NO_GO_OPEN",
-  "note": "Round109 adds six-language error/cancel evidence, controlled update E2E, direct diagnostics, local port retry/stable cancel and large-roster pagination. Final SHA CI must be read separately. Visual/owner acceptance and broad Goal requirements remain open. First r109 port driver accidentally executed r107a and is excluded from PASS evidence.",
   "history": [
     {
       "round": 110,
-      "coverage": "menu-coverage-round110.json",
+      "productHead": "d26dd41326fe759ea9f7abcbbe9fc71f267f1ea7",
+      "currentCoverage": "menu-coverage-round110.json",
       "report": "report-round110-20261214.md",
-      "evidence": "evidence/round110-20261214/",
-      "productCommit": "d26dd4132"
+      "note": "Wide home fact columns and share-host session memory; not full visual or Goal acceptance."
     },
     {
       "round": 109,
-      "coverage": "menu-coverage-round109.json",
-      "report": "report-round109-20261214.md",
-      "evidence": "evidence/round109-20261214/",
-      "productCommit": "69e2f86eb"
-    },
-    {
-      "round": 107,
-      "coverage": "design-screen-matrix-round107.json",
-      "capturedScreens": 18,
-      "totalScreens": 18
-    },
-    {
-      "round": 106,
-      "report": "report-round106-20261214.md",
-      "evidence": "evidence/round106-20261214/"
-    },
-    {
-      "round": 105,
-      "superseded": true,
-      "supersessionReason": "PTY executed old r81e; r104c hash did not identify process",
-      "coverage": "design-screen-matrix-round105.json",
-      "capturedScreens": 14,
-      "totalScreens": 18
-    },
-    {
-      "round": 104,
-      "coverage": "menu-coverage-round104.json",
-      "candidate": "r104c",
-      "candidateSha256": "ca8aaa429a87fd10fe23df94eb8eb0f6a2de7782955d041e493896370248d7fe",
-      "catalogMessages": 1364
-    },
-    {
-      "round": 103,
-      "coverage": "menu-coverage-round103.json",
-      "candidate": "r103h",
-      "candidateSha256": "87077a024e851b8cfd45133b7e22f1e13f5d6e787df37fba9855ca554aaca71d",
-      "catalogMessages": 1354
-    },
-    {
-      "round": 102,
-      "evidence": "evidence/round102-20261214/",
-      "report": "report-round102-20261214.md",
-      "coverage": "menu-coverage-round102.json",
-      "productCommit": "342cb7767",
-      "note": "Three real 40-column ASCII/NO_COLOR/dumb home PTY cases; physical terminal/Windows/mobile/RTL remain open."
-    },
-    {
-      "round": 100,
-      "coverage": "menu-coverage-round100.json"
-    },
-    {
-      "round": 99,
-      "coverage": "menu-coverage-round99.json"
-    },
-    {
-      "round": 98,
-      "coverage": "menu-coverage-round98.json"
-    },
-    {
-      "round": 97,
-      "coverage": "menu-coverage-round97.json"
-    },
-    {
-      "round": 96,
-      "coverage": "menu-coverage-round96.json"
-    },
-    {
-      "round": 96,
-      "coverage": "menu-coverage-round96.json"
-    },
-    {
-      "round": 95,
-      "coverage": "menu-coverage-round95.json"
-    },
-    {
-      "round": 95,
-      "coverage": "menu-coverage-round95.json"
-    },
-    {
-      "round": 94,
-      "coverage": "menu-coverage-round94.json"
-    },
-    {
-      "round": 94,
-      "coverage": "menu-coverage-round94.json"
-    },
-    {
-      "round": 92,
-      "coverage": "menu-coverage-round92.json"
-    },
-    {
-      "round": 91,
-      "coverage": "menu-coverage-round91.json"
-    },
-    {
-      "round": 90,
-      "coverage": "menu-coverage-round90.json"
-    },
-    {
-      "round": 89,
-      "coverage": "menu-coverage-round89.json"
-    },
-    {
-      "round": 88,
-      "coverage": "menu-coverage-round88.json"
-    },
-    {
-      "round": 87,
-      "coverage": "menu-coverage-round87.json"
-    },
-    {
-      "round": 86,
-      "coverage": "menu-coverage-round86.json"
-    },
-    {
-      "round": 85,
-      "coverage": "menu-coverage-round85.json"
-    },
-    {
-      "round": 28,
-      "coverage": "menu-coverage-round28.json",
-      "matrix": "design-screen-matrix-round28.json"
-    },
-    {
-      "round": 16,
-      "candidateSha256": "d0aa6bfd86c76c155644b7c43e6dffe7891abc78325c02e3c7a57b5d80ad58a7",
-      "note": "Historical full route list previously stored at this path; preserved in Git history."
+      "productHead": "69e2f86eb",
+      "currentCoverage": "menu-coverage-round109.json",
+      "report": "report-round109-20261214.md"
     }
   ]
 }

@@ -1,4 +1,12 @@
-# 最新状态指针（2026-12-14，Round110）
+# 最新状态指针（2026-12-14，Round111）
+
+产品提交 `eef73adba`，最终候选 r111f SHA-256 `d48efeff…0d8a51`。本轮完成六语 × 六尺寸的首页 36 帧与五类任务 180 帧结构矩阵，并在最终候选重拍用户/删除 72 帧、长名称 18 帧和混合长度 25 个有效画面。新增用户提交后可直接分享；备份创建后可直接校验同一归档；分享主机拒绝 URL/端口/非法 DNS 标签；长用户名完整折行且逐页测量；通用结果页双提示已修复。
+
+r111f 全量 Go test/vet、CLI+deploy race、1,379 catalog 与构建通过；`eef73adba` 远端 8/8 CI 成功。真实隔离 root 完成新增→分享和备份创建→校验，r34 主配置与 Xray 未变。整体仍 **NO_GO / OPEN**：最终 18 屏重拍与 owner 接受、六语全状态、真实客户端/拓扑、secondary/session/RTL/Windows/在线翻译/OPS 等未关闭。详见 [Round111 报告](report-round111-20261214.md)。
+
+---
+
+# 历史状态指针（Round110）
 
 产品提交 `d26dd4132`。首页 80/120 列恢复双列事实编组，40 列保持紧凑；分享主机输入显示用户/节点，并支持本会话已确认地址的空值复用，不把 Reality SNI 当拨号地址。r110b 全量 Go test/vet、CLI+deploy race、1,377 catalog 与构建通过；8 组首页和真实分享会话 PTY 已归档。
 
@@ -281,7 +289,7 @@ Round67 修正证据字体与 add-user 绑定，13 份清单 2,347 项 SHA-256 �
 
 Round65 修复长本地化标题在 40 列溢出，add/remove/UUID × 六语 18 个页面通过逐行宽度/滚动/文案测试，全仓 test/vet/race 通过。
 
-[Round64 备份恢复](report-round64-20261212.md)在 none/ws 一次性容器真实完成“创建→验证→新增 `r64restore` 标记用户→dry-run→确认恢复”。恢复 `restored=2`，生成独立 pre-restore 归档；标记用户消失，只剩 `me@hey.run`，Xray active，配置 SHA-256 精确恢复 `6badccfd…84fb`。这只关闭该拓扑的一次成功往返，不覆盖失败/回滚、GeoData、Nginx/TLS、Reality、跨版本或 Bash/Go 对照。
+[Round64 备份恢复](report-round64-20261212.md)在 none/ws 一次性容器真实完成“创建→验证→新增 `r64restore` 标记用户→dry-run→确认恢复”。恢复 `restored=2`，生成独立 pre-restore 归档；标记用户消失，只剩 `user-00001`，Xray active，配置 SHA-256 精确恢复 `6badccfd…84fb`。这只关闭该拓扑的一次成功往返，不覆盖失败/回滚、GeoData、Nginx/TLS、Reality、跨版本或 Bash/Go 对照。
 
 `b15852c27` 的七条主 workflow 与 Privacy 全部 success；`35221fde1` 的 8 项可见 CI 也全部 success。这些是历史提交结论，不能覆盖 `af9b82d87` 的 Test Install 失败。
 
