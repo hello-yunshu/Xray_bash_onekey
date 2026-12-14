@@ -191,7 +191,7 @@ func TestMainMenuLogsRouteOpensTaskAndReturns(t *testing.T) {
 	writeMenuLogFixture(t, root, "access", "main-menu-log-marker\n")
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("5\nl\n2\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("5\nt\n2\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu rc=%d stderr=%q out=%q", code, errOut.String(), out.String())

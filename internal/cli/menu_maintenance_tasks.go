@@ -1090,15 +1090,19 @@ func menuMaintenanceCancelled(ctx context.Context, scanner *bufio.Scanner, opts 
 	_ = titleKey
 }
 
-func menuMaintenanceCommandFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, raw, errRaw []byte) {
+func menuMaintenanceFailurePage(cfg config, titleKey string, raw, errRaw []byte) menuPage {
 	detail := menuFailureDetail(raw, errRaw)
 	if detail == "" {
 		detail = i18n.T(cfg.lang, "menu.unknown")
 	}
-	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, titleKey), Summary: []menuRow{
-		{Text: i18n.T(cfg.lang, "menu.backup.result.failed"), Tone: menuToneError, Wrap: true, Card: true},
+	return menuPage{Title: i18n.T(cfg.lang, titleKey), Summary: []menuRow{
+		{Text: i18n.T(cfg.lang, "menu.maintenance.result.failed"), Tone: menuToneError, Wrap: true, Card: true},
 		{Text: sanitizeMenuText(menuFirstLine(detail)), Tone: menuToneMuted, Wrap: true, Card: true},
-	}}, nil, "menu.back")
+	}}
+}
+
+func menuMaintenanceCommandFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey string, raw, errRaw []byte) {
+	menuShowResult(ctx, scanner, opts, cfg, menuMaintenanceFailurePage(cfg, titleKey, raw, errRaw), nil, "menu.back")
 }
 
 func menuMaintenanceReportFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, titleKey, messageKey string) {

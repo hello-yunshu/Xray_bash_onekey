@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"unicode"
 )
 
 func TestCatalogHasEveryCanonicalMessageInAllLanguages(t *testing.T) {
@@ -15,6 +16,18 @@ func TestCatalogHasEveryCanonicalMessageInAllLanguages(t *testing.T) {
 			message, ok := builtIn[language][key]
 			if !ok || strings.TrimSpace(message) == "" {
 				t.Errorf("%s is missing %s", language, key)
+			}
+		}
+	}
+}
+
+func TestChineseCatalogHasNoAccidentalKoreanOrJapaneseText(t *testing.T) {
+	for _, key := range MessageKeys() {
+		value := builtIn["zh"][key]
+		for _, r := range value {
+			if unicode.Is(unicode.Hangul, r) || unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r) {
+				t.Errorf("zh/%s contains unexpected Korean/Japanese rune %q: %q", key, r, value)
+				break
 			}
 		}
 	}

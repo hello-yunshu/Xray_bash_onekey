@@ -11,6 +11,7 @@ import (
 	"io"
 	"net"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -2276,6 +2277,7 @@ func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bo
 // writes unless an explicit action and confirmation both succeed.
 func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, inboundIndex int) {
 	selected := -1
+	lastSelected := -1
 	shareHost := ""
 	userPage, userPageCount := 0, 1
 	for ctx.Err() == nil {
@@ -2359,7 +2361,14 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if len(allRows) == 0 {
 				allRows = append(allRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), 0), Tone: menuToneMuted, Card: true})
 			}
-			page, userPage, userPageCount = menuUsersPaginatedPage(cfg, caps, page, allRows, actions, selected, userPage)
+			requestedPage := userPage
+			if selected >= 0 && selected != lastSelected {
+				// Only a new object selection reveals that object's page. N/P is
+				// an explicit browsing request and survives the next repaint.
+				requestedPage = -1
+			}
+			page, userPage, userPageCount = menuUsersPaginatedPage(cfg, caps, page, allRows, actions, selected, requestedPage)
+			lastSelected = selected
 		}
 		renderTerminalMenuPage(opts.Out, caps, page)
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
@@ -2375,6 +2384,10 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if userPageCount > 1 {
 				if next, handled := menuResultPageIndex(choice, userPage, userPageCount); handled {
 					userPage = next
+					// Do not leave S/C/U/R bound to an object that is no longer
+					// visible on this page. A fresh number selects the new target.
+					selected = -1
+					lastSelected = -1
 				}
 			}
 			continue
@@ -2538,7 +2551,7 @@ func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, al
 		}
 	}
 	pageIndex := min(max(0, requestedPage), pageCount-1)
-	if selected >= 0 {
+	if selected >= 0 && requestedPage < 0 {
 		for i, end := range pageEnds {
 			if selected < end {
 				pageIndex = i
@@ -2803,21 +2816,20 @@ func menuUserActionKey(args []string) string {
 }
 
 func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, cmd string, args []string, userLabel string, afterAdd func(context.Context, config, string)) {
-	var raw bytes.Buffer
+	var raw, errRaw bytes.Buffer
 	jsonCfg := cfg
 	jsonCfg.json = true
 	privateOpts := opts
 	privateOpts.Out = &raw
-	privateOpts.Err = io.Discard
+	privateOpts.Err = &errRaw
 	code := dispatch(ctx, privateOpts, jsonCfg, cmd, args)
 	if code != 0 {
-		state := menuUserMutationFailureState(raw.Bytes())
+		failure := menuUserMutationFailureFromOutput(code, raw.Bytes(), errRaw.Bytes())
 		actionKey := menuUserActionKey(args)
-		menuRenderUserMutationResult(opts, cfg, actionKey, state, userLabel)
-		fmt.Fprintf(opts.Err, i18n.T(cfg.lang, "menu.command.failed"), code)
-		menuReadonlyPageAfterPaint(ctx, scanner, opts, cfg, func(c config) menuPage {
-			return menuUserMutationResultFrame(c, opts, actionKey, state, userLabel)
-		})
+		result := menuShowUserMutationFailure(ctx, scanner, opts, cfg, actionKey, failure, userLabel)
+		if result == "doctor" {
+			menuDoctorTask(ctx, scanner, opts, cfg)
+		}
 		return
 	}
 	var report struct {
@@ -2851,25 +2863,73 @@ func dispatchMenuUserMutation(ctx context.Context, scanner *bufio.Scanner, opts 
 }
 
 func menuUserMutationFailureState(raw []byte) string {
+	return menuUserMutationFailureFromOutput(1, raw, nil).state
+}
+
+type menuUserMutationFailure struct {
+	state    string
+	exitCode int
+	reason   string
+	stderr   string
+}
+
+func menuUserMutationFailureFromOutput(exitCode int, raw, errRaw []byte) menuUserMutationFailure {
 	var result struct {
-		State string `json:"state"`
-		Entry struct {
-			State string `json:"state"`
+		State  string `json:"state"`
+		Reason string `json:"reason"`
+		Entry  struct {
+			State  string `json:"state"`
+			Reason string `json:"reason"`
 		} `json:"entry"`
 	}
-	if json.Unmarshal(raw, &result) != nil {
-		return "FAILED"
-	}
+	_ = json.Unmarshal(raw, &result)
 	state := result.Entry.State
 	if state == "" {
 		state = result.State
 	}
 	switch state {
 	case "ROLLED_BACK", "RECOVERY_REQUIRED":
-		return state
 	default:
-		return "FAILED"
+		state = "FAILED"
 	}
+	reason := result.Entry.Reason
+	if reason == "" {
+		reason = result.Reason
+	}
+	return menuUserMutationFailure{
+		state: state, exitCode: exitCode,
+		reason: menuBoundedTechnicalDetail(reason),
+		stderr: menuBoundedTechnicalDetail(string(errRaw)),
+	}
+}
+
+var menuAbsoluteTechnicalPath = regexp.MustCompile(`(?:/Users|/home|/tmp|/private|/root|/etc/idleleo|/var/lib/idleleo|/opt)(?:/[^\s"'` + "`" + `]+)*`)
+
+func menuBoundedTechnicalDetail(value string) string {
+	value = menuFirstLine(host.RedactDiagnostic(value))
+	if value == "" {
+		return ""
+	}
+	// Transaction reasons are authored by the core, but validator and service
+	// stderr can still contain local paths. Keep them in the explicit Details
+	// view, not on the primary result or in publicly shared transcripts.
+	value = menuAbsoluteTechnicalPath.ReplaceAllString(value, "<redacted-path>")
+	runes := []rune(value)
+	if len(runes) > 320 {
+		value = string(runes[:320]) + "..."
+	}
+	return value
+}
+
+func (f menuUserMutationFailure) detailText() string {
+	parts := []string{}
+	if f.reason != "" {
+		parts = append(parts, f.reason)
+	}
+	if f.stderr != "" && f.stderr != f.reason {
+		parts = append(parts, f.stderr)
+	}
+	return strings.Join(parts, "\n")
 }
 
 // menuUserMutationResultPage is the single source of the result frame, so the
@@ -2944,6 +3004,56 @@ func menuUserMutationResultOptions(actionKey, state, userLabel string) []menuRes
 		return []menuResultOption{{Key: "1", LabelKey: "menu.users.compact.share"}}
 	}
 	return nil
+}
+
+func menuUserMutationFailureOptions(_ string, failure menuUserMutationFailure, _ string) []menuResultOption {
+	options := []menuResultOption{{Key: "D", LabelKey: "menu.port.result.runDiagnostics"}}
+	if failure.detailText() != "" {
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details"})
+	}
+	return options
+}
+
+func menuUserMutationFailureResultPage(cfg config, actionKey string, failure menuUserMutationFailure, userLabel string) menuPage {
+	page := menuUserMutationResultPage(cfg, actionKey, failure.state, userLabel)
+	if failure.state == "FAILED" || failure.state == "RECOVERY_REQUIRED" || failure.state == "ROLLED_BACK" {
+		page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.userChange.failedNext"), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	return page
+}
+
+func menuUserMutationFailureDetailRows(cfg config, failure menuUserMutationFailure) []menuRow {
+	rows := []menuRow{{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.install.result.exitCode"), failure.exitCode), Tone: menuToneMuted, Card: true}}
+	for _, line := range strings.Split(failure.detailText(), "\n") {
+		if strings.TrimSpace(line) != "" {
+			rows = append(rows, menuRow{Text: line, Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+	}
+	return rows
+}
+
+func menuShowUserMutationFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey string, failure menuUserMutationFailure, userLabel string) string {
+	for ctx.Err() == nil {
+		options := menuUserMutationFailureOptions(actionKey, failure, userLabel)
+		_, action := menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
+			page := menuUserMutationFailureResultPage(c, actionKey, failure, userLabel)
+			caps := detectMenuTerminalCaps(opts.In, opts.Out)
+			page.Footer = menuShortcutRows(c.lang, caps, "0", "menu.result.return")
+			return page
+		}, options)
+		switch action {
+		case "2":
+			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return", func(c config) []menuRow {
+				return menuUserMutationFailureDetailRows(c, failure)
+			})
+			continue
+		case "D":
+			return "doctor"
+		default:
+			return ""
+		}
+	}
+	return ""
 }
 
 func menuShowUserMutationResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, actionKey, state, userLabel string) string {

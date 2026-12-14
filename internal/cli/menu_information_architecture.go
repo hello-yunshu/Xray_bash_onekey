@@ -76,7 +76,7 @@ var menuIADefinitions = map[string]menuIADefinition{
 		Groups: []menuIAGroup{
 			{Key: "C", LabelKey: "menu.ia.certTasks", SummaryKey: "menu.ia.certSummary", Target: "4-cert"},
 			{Key: "A", LabelKey: "menu.ia.automation", SummaryKey: "menu.ia.automationSummary", Target: "4-automation"},
-			{Key: "L", LabelKey: "menu.ia.allTasks", Target: "4-all"},
+			{Key: "T", LabelKey: "menu.ia.allTasks", Target: "4-all"},
 		},
 	},
 	"4-cert": {
@@ -92,7 +92,7 @@ var menuIADefinitions = map[string]menuIADefinition{
 		TitleKey: "menu.category.5",
 		Groups: []menuIAGroup{
 			{Key: "S", LabelKey: "menu.ia.services", SummaryKey: "menu.ia.servicesSummary", Target: "5-services"},
-			{Key: "L", LabelKey: "menu.ia.logsTraffic", SummaryKey: "menu.ia.logsTrafficSummary", Target: "5-logs"},
+			{Key: "T", LabelKey: "menu.ia.logsTraffic", SummaryKey: "menu.ia.logsTrafficSummary", Target: "5-logs"},
 			{Key: "D", LabelKey: "menu.ia.diagnostics", SummaryKey: "menu.ia.diagnosticsSummary", Target: "5-diagnostics"},
 			{Key: "A", LabelKey: "menu.ia.allTasks", Target: "5-all"},
 		},

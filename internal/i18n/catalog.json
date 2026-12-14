@@ -3852,6 +3852,20 @@
       "reviewStatus": "reviewed",
       "sourceHash": "f1d54256da2ecf4ce840408177cf2adb58436499bdb5ea5c5d14f1fece3ba23d"
     },
+    "menu.userChange.failedNext": {
+      "source": "Check the service and configuration first. Execution details contain the bounded failure reason.",
+      "context": "Go menu user mutation failure: next step before returning to user management",
+      "translations": {
+        "en": "Check the service and configuration first. Execution details contain the bounded failure reason.",
+        "zh": "请先检查服务与配置；执行详情中提供经过限定的失败原因。",
+        "fr": "Vérifiez d’abord le service et la configuration. Les détails d’exécution contiennent la raison de l’échec, dans une forme bornée.",
+        "fa": "نخست سرویس و پیکربندی را بررسی کنید. جزئیات اجرا دلیل محدودشده شکست را شامل می‌شود.",
+        "ru": "Сначала проверьте службу и конфигурацию. В деталях выполнения указана ограниченная причина сбоя.",
+        "ko": "먼저 서비스와 구성을 확인하세요. 실행 세부 정보에 제한된 실패 원인이 표시됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4396fe61d7ed24a9cd866ba66cecd250e3a3c9dd23e84cc08fc57367cbd7ac52"
+    },
     "menu.userChange.user": {
       "source": "User",
       "context": "Go CLI menu: object label for the account being removed",
@@ -12896,6 +12910,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "db57e37309515fb6605814db9fca3c6b5dce2d6cc5feb5d4c6af1b9572fed512"
     },
+    "menu.maintenance.result.failed": {
+      "source": "The requested maintenance task did not complete.",
+      "context": "Go menu maintenance task failure heading; title identifies the actual task",
+      "translations": {
+        "en": "The requested maintenance task did not complete.",
+        "zh": "请求的维护任务未完成。",
+        "fr": "La tâche de maintenance demandée n’a pas abouti.",
+        "fa": "وظیفه نگهداری درخواست‌شده کامل نشد.",
+        "ru": "Запрошенная задача обслуживания не выполнена.",
+        "ko": "요청한 유지 관리 작업이 완료되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e280a746bf920cb3fb4cc241320d6325c947f63a737342797d5da5bd6d872b15"
+    },
     "menu.maintenance.restore.done": {
       "source": "Restore completed.",
       "context": "恢复成功标题",
@@ -15309,7 +15337,7 @@
       "context": "Go CLI doctor human message; check root; original stable English retained in JSON",
       "translations": {
         "en": "root cannot be resolved",
-        "zh": "无法분석受管根目录",
+        "zh": "无法解析受管根目录",
         "fr": "Impossible de résoudre la racine gérée",
         "fa": "ریشه مدیریت‌شده قابل تشخیص نیست",
         "ru": "Не удалось определить управляемый корень",
@@ -15365,7 +15393,7 @@
       "context": "Go CLI doctor human message; check runtime-config; original stable English retained in JSON",
       "translations": {
         "en": "runtime config parses; validator not installed",
-        "zh": "运行配置可분석；未安装校验器",
+        "zh": "运行配置可解析；未安装校验器",
         "fr": "Configuration d’exécution analysable ; validateur absent",
         "fa": "پیکربندی زمان اجرا قابل تجزیه است؛ اعتبارسنج نصب نیست",
         "ru": "Рабочая конфигурация читается; валидатор не установлен",
@@ -15463,7 +15491,7 @@
       "context": "Go CLI doctor human message; check certificate; original stable English retained in JSON",
       "translations": {
         "en": "managed certificate cannot be parsed",
-        "zh": "无法분석受管证书",
+        "zh": "无法解析受管证书",
         "fr": "Impossible d’analyser le certificat géré",
         "fa": "گواهی مدیریت‌شده قابل تجزیه نیست",
         "ru": "Не удалось разобрать управляемый сертификат",
@@ -15505,7 +15533,7 @@
       "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
       "translations": {
         "en": "runtime config missing, connectivity not probed",
-        "zh": "运行配置缺失，未탐지连通性",
+        "zh": "运行配置缺失，未探测连通性",
         "fr": "Configuration d’exécution absente ; connectivité non testée",
         "fa": "پیکربندی زمان اجرا موجود نیست؛ اتصال آزمایش نشد",
         "ru": "Рабочая конфигурация отсутствует; связность не проверялась",
@@ -15519,7 +15547,7 @@
       "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
       "translations": {
         "en": "runtime config unreadable, connectivity not probed",
-        "zh": "运行配置不可读，未탐지连通性",
+        "zh": "运行配置不可读，未探测连通性",
         "fr": "Configuration d’exécution illisible ; connectivité non testée",
         "fa": "پیکربندی زمان اجرا خوانده نشد؛ اتصال آزمایش نشد",
         "ru": "Рабочая конфигурация не читается; связность не проверялась",
@@ -15533,7 +15561,7 @@
       "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
       "translations": {
         "en": "runtime config is not valid JSON, connectivity not probed",
-        "zh": "运行配置不是有效 JSON，未탐지连通性",
+        "zh": "运行配置不是有效 JSON，未探测连通性",
         "fr": "Configuration d’exécution JSON invalide ; connectivité non testée",
         "fa": "پیکربندی زمان اجرا JSON معتبر ندارد؛ اتصال آزمایش نشد",
         "ru": "Рабочая конфигурация не является допустимым JSON; связность не проверялась",
@@ -15547,7 +15575,7 @@
       "context": "Go CLI doctor human message; check connectivity; original stable English retained in JSON",
       "translations": {
         "en": "no inbound to probe",
-        "zh": "没有可탐지的入站",
+        "zh": "没有可探测的入站",
         "fr": "Aucune entrée à tester",
         "fa": "ورودی برای آزمایش وجود ندارد",
         "ru": "Нет входящего соединения для проверки",

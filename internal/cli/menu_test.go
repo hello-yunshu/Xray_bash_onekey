@@ -1324,8 +1324,11 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 		if strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.failedNext"))) {
 			t.Errorf("%s still gives blanket choose-another-port advice: %q", lang, out.String())
 		}
-		if action != "retry" {
-			t.Errorf("%s action=%q, want existing retry/edit flow", lang, action)
+		if action != "doctor" {
+			t.Errorf("%s action=%q, want diagnostics before another port attempt", lang, action)
+		}
+		if len(options) < 2 || options[0].Key != "D" || options[1].Key != "1" {
+			t.Errorf("%s options=%+v, want D then secondary port retry", lang, options)
 		}
 		for _, leaked := range []string{"203.0.113.10", "/private/host/backup", "dial tcp"} {
 			// Main page must not print raw probe/backup details; Details owns them.
@@ -1433,9 +1436,16 @@ func TestMenuUsersPaginationKeepsLargeRosterAndSelectedTarget(t *testing.T) {
 					}
 				}
 			}
-			last, lastIndex, _ := menuUsersPaginatedPage(cfg, caps, base, rows, actions, 29, 0)
+			last, lastIndex, _ := menuUsersPaginatedPage(cfg, caps, base, rows, actions, 29, -1)
 			if lastIndex != pageCount-1 || !strings.Contains(last.Sections[0].Rows[len(last.Sections[0].Rows)-1].Text, "30  user30") {
 				t.Fatalf("%s/%d selected user30 not on last page %d", lang, cols, lastIndex)
+			}
+			// N/P is an explicit page request. A selected object on an earlier
+			// page must not drag the operator back on every repaint.
+			requested := pageCount - 1
+			_, manualIndex, _ := menuUsersPaginatedPage(cfg, caps, base, rows, actions, 0, requested)
+			if manualIndex != requested {
+				t.Fatalf("%s/%d selected user1 overrode requested page %d, got %d", lang, cols, requested, manualIndex)
 			}
 		}
 	}
@@ -1500,14 +1510,51 @@ func TestMenuUsersPageSelectsGlobal30ForRemoveThenCancels(t *testing.T) {
 	}
 }
 
+func TestMenuUsersPageClearsHiddenSelectionWhenPaging(t *testing.T) {
+	t.Setenv("COLUMNS", "80")
+	t.Setenv("LINES", "24")
+	oldLang := menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuSessionLang = oldLang })
+	users := make([]menuDailyUser, 30)
+	for i := range users {
+		users[i] = menuDailyUser{Index: i, DisplayName: fmt.Sprintf("user%02d", i+1), Primary: i == 0}
+	}
+	data := menuDailyData{Inbounds: menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{
+		Index: 0, Tag: "Reality", Port: "8443", Network: "raw", Security: "reality",
+		Users: menuDataValue[[]menuDailyUser]{State: menuDataKnown, Value: users},
+	}}}}
+	input := strings.NewReader("2\nn\ns\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
+	menuUsersPage(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, data, 0)
+	rawText := stripTestANSI(out.String())
+	pageStatus := i18n.T("en", "menu.result.pageStatus", 2, 4)
+	statusAt := strings.LastIndex(rawText, pageStatus)
+	if statusAt < 0 {
+		t.Fatalf("N did not render page 2/4: %q", rawText)
+	}
+	pageStart := strings.LastIndex(rawText[:statusAt], i18n.T("en", "menu.category.2"))
+	if pageStart < 0 {
+		pageStart = 0
+	}
+	paged := rawText[pageStart:]
+	if !strings.Contains(paged, "2/") || !strings.Contains(paged, i18n.T("en", "menu.users.chooseObject")) {
+		t.Fatalf("N did not move to the next page and clear object selection:\n%s", paged)
+	}
+	if strings.Contains(paged, "▸") {
+		t.Fatalf("hidden selected-object marker remained after paging:\n%s", paged)
+	}
+}
+
 func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		cfg := config{lang: lang}
 		raw := []byte(`{"failurePoint":"reality-handshake","realityProbe":"failed: timeout","realityRollbackProbe":"ok: old client responds"}`)
 		result := menuNewPortResult(cfg, "8443", "18445", "ROLLED_BACK", raw, nil)
 		page, options, action := menuPublicPortResultPageWidth(context.Background(), cfg, result, 40)
-		if action != "retry" {
-			t.Fatalf("%s: successful rollback must retain the retry action, got %q", lang, action)
+		if action != "doctor" {
+			t.Fatalf("%s: unreachable Reality path should lead with diagnostics, got %q", lang, action)
 		}
 		keys := map[string]bool{}
 		for _, option := range options {
@@ -1517,6 +1564,9 @@ func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
 			if !keys[key] {
 				t.Errorf("%s: missing result action %s: %+v", lang, key, options)
 			}
+		}
+		if len(options) == 0 || options[0].Key != "D" {
+			t.Errorf("%s: diagnostics must precede another port retry: %+v", lang, options)
 		}
 		rendered := menuResultPage(cfg, page, options)
 		info := renderTerminalMenuPage(io.Discard, menuTerminalCaps{Columns: 40, Rows: 24}, rendered)
@@ -1675,6 +1725,30 @@ func TestPublicPortPreviewCancelDoesNotConfirm(t *testing.T) {
 		t.Fatalf("preview did not render its confirm prompt: %q", out.String())
 	}
 }
+func TestPublicPortPreviewLinksWaitForReturnBeforeConfirmation(t *testing.T) {
+	oldShareURI := menuPortShareURI
+	t.Cleanup(func() { menuPortShareURI = oldShareURI })
+	menuPortShareURI = func(_ context.Context, _ Options, _ config, _ int, port, _, _ string) (string, error) {
+		return "vless://user@share.example.test:" + port, nil
+	}
+	var out, errOut bytes.Buffer
+	input := strings.NewReader("s\n0\n1\n")
+	opts := Options{In: input, Out: &out, Err: &errOut, TTY: true}
+	page := menuPublicPortPreviewPage(config{lang: "en"}, "8443", "18445", "Reality + raw", true)
+	confirmed := menuPublicPortConfirm(t.Context(), bufio.NewScanner(input), opts, config{lang: "en"}, page, menuPortResult{
+		oldPort: "8443", newPort: "18445", inbound: 0, users: []string{"alice"}, host: "share.example.test",
+	})
+	if !confirmed {
+		t.Fatal("S, 0, 1 did not return from the retained links page and confirm the preview")
+	}
+	if strings.Count(out.String(), i18n.T("en", "menu.publicPort.linksHeading")) == 0 {
+		t.Fatalf("links heading was not rendered: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "vless://user@share.example.test:8443") {
+		t.Fatalf("links page did not retain/copy the requested URI: %q", out.String())
+	}
+}
+
 func TestPublicPortResultPageOwnsSinglePrompt(t *testing.T) {
 	result := menuPortResult{oldPort: "8443", newPort: "18445", state: "COMMITTED", committed: true, clientOK: true}
 	page, options, _ := menuPublicPortResultPageWidth(context.Background(), config{lang: "en"}, result, 80)
@@ -1868,6 +1942,59 @@ func TestUserMutationFailurePreservesRollbackStateFromCore(t *testing.T) {
 	}
 	if got := menuUserMutationFailureState([]byte(`{"entry":{"state":"FAILED"}}`)); got != "FAILED" {
 		t.Fatalf("unexpected state was not bounded to FAILED: %q", got)
+	}
+}
+
+func menuTestPageText(page menuPage) string {
+	var text strings.Builder
+	for _, row := range page.Summary {
+		text.WriteString(row.Text)
+		text.WriteByte('\n')
+	}
+	for _, section := range page.Sections {
+		for _, row := range section.Rows {
+			text.WriteString(row.Text)
+			text.WriteByte('\n')
+		}
+	}
+	return text.String()
+}
+
+func TestUserMutationFailureKeepsReasonBehindExecutionDetails(t *testing.T) {
+	raw := []byte(`{"entry":{"state":"ROLLED_BACK","reason":"validator rejected config"}}`)
+	errRaw := []byte(`permission denied while opening /private/root/etc/idleleo/conf/xray/config.json`)
+	failure := menuUserMutationFailureFromOutput(7, raw, errRaw)
+	if failure.state != "ROLLED_BACK" || failure.exitCode != 7 {
+		t.Fatalf("failure=%+v, want rolled back and exit 7", failure)
+	}
+	if !strings.Contains(failure.detailText(), "validator rejected config") {
+		t.Fatalf("transaction reason was lost: %+v", failure)
+	}
+	if strings.Contains(failure.detailText(), "/private/root") {
+		t.Fatalf("technical path was not redacted from detail: %q", failure.detailText())
+	}
+	options := menuUserMutationFailureOptions("menu.action.addUser", failure, "new-user@example.test")
+	if len(options) != 2 || options[0].Key != "D" || options[1].Key != "2" {
+		t.Fatalf("failure options=%+v, want D diagnostics and 2 details", options)
+	}
+	page := menuUserMutationFailureResultPage(config{lang: "en"}, "menu.action.addUser", failure, "new-user@example.test")
+	visible := menuComparableText(menuTestPageText(page))
+	if strings.Contains(visible, "validator rejected config") || strings.Contains(visible, "/private/root") {
+		t.Fatalf("raw failure detail leaked onto primary result: %q", visible)
+	}
+}
+
+func TestMenuMaintenanceFailureTitleMatchesActualTask(t *testing.T) {
+	page := menuMaintenanceFailurePage(config{lang: "en"}, "menu.action.certIssue", []byte(`{"error":"acme failed"}`), nil)
+	text := menuComparableText(menuTestPageText(page))
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.result.failed"))) {
+		t.Fatalf("generic failure heading missing: %q", text)
+	}
+	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.backup.result.failed"))) {
+		t.Fatalf("certificate failure was mislabeled as backup creation: %q", text)
+	}
+	if page.Title != i18n.T("en", "menu.action.certIssue") {
+		t.Fatalf("failure title=%q", page.Title)
 	}
 }
 

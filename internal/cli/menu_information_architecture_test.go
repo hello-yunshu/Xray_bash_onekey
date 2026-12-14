@@ -61,8 +61,20 @@ func TestMenuIALegacyNumericShortcutStillSelectsOriginalAction(t *testing.T) {
 }
 
 func TestMenuIAAllTasksLetterAndLanguageKeyDoNotConflict(t *testing.T) {
-	if target, ok := menuIAHandleChoice("4", "l"); !ok || target != "4-all" {
-		t.Fatalf("4/L should open all tasks, got %q %v", target, ok)
+	for page, want := range map[string]string{"4": "4-all", "5": "5-logs"} {
+		if target, ok := menuIAHandleChoice(page, "t"); !ok || target != want {
+			t.Fatalf("%s/T should open %s, got %q %v", page, want, target, ok)
+		}
+		if _, ok := menuIAHandleChoice(page, "l"); ok {
+			t.Fatalf("%s/L must remain the global language key, not a group shortcut", page)
+		}
+	}
+	for page, definition := range menuIADefinitions {
+		for _, group := range definition.Groups {
+			if strings.EqualFold(group.Key, "L") {
+				t.Errorf("%s group %s shadows the global L language key", page, group.Key)
+			}
+		}
 	}
 	if _, ok := menuIAHandleChoice("4-cert", "l"); ok {
 		t.Fatal("task page L must remain the global language key")
@@ -76,13 +88,13 @@ func TestMenuIAMainLoopAllTasksAndLegacyNumber(t *testing.T) {
 	root := menuInstalledTestRoot(t)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("4\nl\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("4\nt\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
-		t.Fatalf("4/L menu rc=%d stderr=%q", code, errOut.String())
+		t.Fatalf("4/T menu rc=%d stderr=%q", code, errOut.String())
 	}
 	if !strings.Contains(out.String(), i18n.T("en", "menu.ia.allTasks")) || strings.Contains(out.String(), i18n.T("en", "menu.language.current")) {
-		t.Fatalf("4/L did not open all-tasks page: %q", out.String())
+		t.Fatalf("4/T did not open all-tasks page: %q", out.String())
 	}
 
 	out.Reset()

@@ -17,6 +17,7 @@ import (
 )
 
 var menuPortAttemptDispatch = menuDispatchJSONErr
+var menuPortShareURI = menuShareURI
 
 // menuPortResult is what one public-port attempt actually produced. It keeps
 // the state, whether the core's real client probe passed, the bounded detail
@@ -88,7 +89,7 @@ func menuPublicPortTaskLoop(
 			// here sent the operator to a screen they never came from.
 			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(config) []menuRow { return result.detail })
 		case "links":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, true)
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
 		case "doctor":
 			menuDoctorTask(ctx, scanner, opts, cfg)
 		default:
@@ -382,7 +383,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 		case "0", "":
 			return false
 		case "s":
-			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result, false)
+			menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
 		default:
 			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 		}
@@ -393,7 +394,7 @@ func menuPublicPortConfirm(ctx context.Context, scanner *bufio.Scanner, opts Opt
 // menuPublicPortLinksPage renders the old and new connection links for every
 // user on the node. It is the only place the menu prints a credential URI, and
 // it is reached only by an explicit key press inside the user's own terminal.
-func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult, standalone bool) {
+func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, result *menuPortResult) {
 	rows, failedLinks := menuPublicPortLinksRows(ctx, opts, cfg, *result)
 	if failedLinks && result.host == "" {
 		// The install has no public address recorded, so a dialable URI needs one
@@ -409,24 +410,11 @@ func menuPublicPortLinksPage(ctx context.Context, scanner *bufio.Scanner, opts O
 			}
 		}
 	}
-	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.category.1"),
-		Breadcrumb:     i18n.T(cfg.lang, "menu.action.publicPort"),
-		Summary:        rows,
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.port.result.return"), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	}
-	if !standalone {
-		// Inside the preview the block is printed under the page so the user can
-		// still confirm; the raw URIs are never stored anywhere.
-		capsx := detectMenuTerminalCaps(opts.In, opts.Out)
-		capsx.Rows = max(1, capsx.Rows-1)
-		renderTerminalMenuPage(opts.Out, capsx, page)
-		fmt.Fprintln(opts.Out)
-		return
-	}
-	menuDetailPage(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", func(config) []menuRow { return rows })
+	// Both preview and result links stay on their own page until the operator
+	// explicitly returns. Printing them below the confirmation page and
+	// immediately repainting the preview made long URIs impossible to read or
+	// copy. The preview loop owns the next confirmation after this returns.
+	menuDetailPageBack(ctx, scanner, opts, cfg, "menu.publicPort.linksHeading", "menu.result.return.nodes", func(config) []menuRow { return rows })
 }
 
 // menuPublicPortLinksRows asks the core to render the share link for each user
@@ -452,7 +440,7 @@ func menuPublicPortLinksRows(ctx context.Context, opts Options, cfg config, resu
 			{"menu.publicPort.linkOld", result.oldPort},
 			{"menu.publicPort.linkNew", result.newPort},
 		} {
-			uri, err := menuShareURI(ctx, opts, cfg, result.inbound, pair.port, user, result.host)
+			uri, err := menuPortShareURI(ctx, opts, cfg, result.inbound, pair.port, user, result.host)
 			if err != nil {
 				failed = true
 				rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.publicPort.linksFailed"), sanitizeMenuText(err.Error())), Tone: menuToneWarning, Card: true, Wrap: true})
@@ -851,14 +839,17 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		} else if menuPortOwnershipHandoffRequired(result) {
 			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
 			action = "doctor"
+		} else if result.failurePoint == "reality-handshake" && result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
+			// An unreachable requested port is not evidence that another port
+			// will work. Lead with diagnostics, but retain port retry as a
+			// secondary action after the operator has checked the path.
+			options = append(options,
+				menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+				menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"},
+			)
+			action = "doctor"
 		} else {
 			options = append(options, menuResultOption{Key: "1", LabelKey: "menu.port.result.retry"})
-			// The verified Reality-handshake failure guidance tells the operator
-			// to run diagnostics before changing the port again. "2" only opens
-			// execution details, so provide the actual diagnostic task here.
-			if result.failurePoint == "reality-handshake" && result.rollbackOK && strings.Contains(upper, "ROLLED_BACK") {
-				options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"})
-			}
 			action = "retry"
 		}
 		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics"})

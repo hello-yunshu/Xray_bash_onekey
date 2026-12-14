@@ -74,7 +74,7 @@ func TestMainMenuStatsIDOpensStructuredPage(t *testing.T) {
 	root := menuInstalledTestRoot(t)
 	var out, errOut bytes.Buffer
 	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
-		In: strings.NewReader("5\nl\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
+		In: strings.NewReader("5\nt\n1\n0\n0\n0\n"), Out: &out, Err: &errOut, TTY: true,
 	})
 	if code != 0 {
 		t.Fatalf("menu rc=%d stderr=%q", code, errOut.String())
