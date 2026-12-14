@@ -84,5 +84,13 @@
     "secondary, all topologies, migration, restore matrix, session timing, native RTL/Windows/mobile",
     "online Actions translation, D2/OPS, formal release qualification or production deployment"
   ],
-  "realDoctorSmoke": "r113h zh doctor on r34: localized check messages/suggestions and backup count; machine-style summary/evidence-level and asset enums not claimed fully localized"
+  "realDoctorSmoke": "r113h zh doctor on r34: localized check messages/suggestions and backup count; machine-style summary/evidence-level and asset enums not claimed fully localized",
+  "ci": {
+    "finalEvidenceCommit": "88f322d9bf0a0c00b36e55b7ec2ca829df4dd287",
+    "runs": 8,
+    "workflowCount": 7,
+    "allSuccess": true,
+    "snapshot": "evidence/round113-20261214/ci-88f322d9b.json",
+    "note": "All visible runs succeeded; bc84708f0 had a packages.microsoft.com 403 during apt prerequisites and caea579b3 was partially cancelled by later pushes; neither is relabeled as green."
+  }
 }
