@@ -39,6 +39,10 @@ type menuPortResult struct {
 	rollback     string
 	failurePoint string
 	detail       []menuRow
+	// parsedReport and stderrDetail retain the bounded source data needed to
+	// rebuild localized detail labels after L without re-running the command.
+	parsedReport *menuConfigEditReport
+	stderrDetail string
 	retryable    bool
 	committed    bool
 	clientOK     bool
@@ -87,7 +91,9 @@ func menuPublicPortTaskLoop(
 		case "details":
 			// The port flow belongs to the node page; offering "Return to Users"
 			// here sent the operator to a screen they never came from.
-			menuDetailPageBack(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(config) []menuRow { return result.detail })
+			cfg = menuDetailPageRows(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return.nodes", func(c config) []menuRow {
+				return menuPortResultDetailRows(c.lang, &result)
+			})
 		case "links":
 			cfg = menuPublicPortLinksPage(ctx, scanner, opts, cfg, &result)
 		case "doctor":
@@ -513,43 +519,61 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 	result.committed = upper == "COMMITTED"
 	var report menuConfigEditReport
 	if json.Unmarshal(raw, &report) == nil {
+		result.parsedReport = &report
 		result.probe = strings.TrimSpace(report.RealityProbe)
 		result.rollback = strings.TrimSpace(report.RealityRollbackProbe)
 		result.failurePoint = strings.TrimSpace(report.FailurePoint)
 		if report.Transport != "" {
 			result.transport = report.Transport
 		}
-		if len(report.Changed) > 0 {
-			result.detail = append(result.detail, menuRow{Text: i18n.T(cfg.lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true})
-		}
-		if report.NewSHA256 != "" {
-			result.detail = append(result.detail, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
-		}
-		if report.BackupDir != "" {
-			result.detail = append(result.detail, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
-		}
-		if report.FailurePoint != "" {
-			result.detail = append(result.detail, menuRow{Text: "failurePoint: " + sanitizeMenuText(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true})
-			if stageKey := menuPublicPortFailureStageKey(report.FailurePoint); stageKey != "" {
-				result.detail = append(result.detail, menuRow{Text: i18n.T(cfg.lang, stageKey), Tone: menuToneMuted, Card: true, Wrap: true})
-			}
-		}
-		if report.RealityProbe != "" {
-			result.detail = append(result.detail, menuRow{Text: "realityProbe: " + sanitizeMenuText(report.RealityProbe), Tone: menuToneMuted, Card: true, Wrap: true})
-		}
-		if report.RealityRollbackProbe != "" {
-			result.detail = append(result.detail, menuRow{Text: "realityRollbackProbe: " + sanitizeMenuText(report.RealityRollbackProbe), Tone: menuToneMuted, Card: true, Wrap: true})
-		}
-		if len(report.Warnings) > 0 {
-			result.detail = append(result.detail, menuRow{Text: "warning: " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
-		}
 	}
-	if detail := menuFirstLine(string(errRaw)); detail != "" {
-		result.detail = append(result.detail, menuRow{Text: "stderr: " + detail, Tone: menuToneMuted, Card: true, Wrap: true})
-	}
+	result.stderrDetail = menuFirstLine(string(errRaw))
+	result.detail = menuPortResultDetailRows(cfg.lang, &result)
 	result.clientOK = probePassed(result.probe)
 	result.rollbackOK = probePassed(result.rollback)
 	return result
+}
+
+func menuPortResultDetailRows(lang string, result *menuPortResult) []menuRow {
+	if result.parsedReport == nil {
+		// A preview/exec failure can be plain stderr with no JSON report. Keep
+		// that detail available instead of filtering the "2" action away.
+		rows := append([]menuRow{}, result.detail...)
+		if len(result.detail) == 0 && result.stderrDetail != "" {
+			rows = append(rows, menuRow{Text: "stderr: " + result.stderrDetail, Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+		return rows
+	}
+	report := result.parsedReport
+	rows := make([]menuRow, 0, 8)
+	if len(report.Changed) > 0 {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if report.NewSHA256 != "" {
+		rows = append(rows, menuRow{Text: "sha256: " + report.NewSHA256, Tone: menuToneMuted, Card: true})
+	}
+	if report.BackupDir != "" {
+		rows = append(rows, menuRow{Text: "backup: " + sanitizeMenuText(report.BackupDir), Tone: menuToneMuted, Card: true})
+	}
+	if report.FailurePoint != "" {
+		rows = append(rows, menuRow{Text: "failurePoint: " + sanitizeMenuText(report.FailurePoint), Tone: menuToneMuted, Card: true, Wrap: true})
+		if stageKey := menuPublicPortFailureStageKey(report.FailurePoint); stageKey != "" {
+			rows = append(rows, menuRow{Text: i18n.T(lang, stageKey), Tone: menuToneMuted, Card: true, Wrap: true})
+		}
+	}
+	if report.RealityProbe != "" {
+		rows = append(rows, menuRow{Text: "realityProbe: " + sanitizeMenuText(report.RealityProbe), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if report.RealityRollbackProbe != "" {
+		rows = append(rows, menuRow{Text: "realityRollbackProbe: " + sanitizeMenuText(report.RealityRollbackProbe), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if len(report.Warnings) > 0 {
+		rows = append(rows, menuRow{Text: "warning: " + menuSanitizeJoined(report.Warnings), Tone: menuToneWarning, Card: true, Wrap: true})
+	}
+	if result.stderrDetail != "" {
+		rows = append(rows, menuRow{Text: "stderr: " + result.stderrDetail, Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	return rows
 }
 
 // probePassed reads the core's probe verdict. Only an explicit "ok:" counts:
@@ -636,7 +660,7 @@ func menuShowPublicPortResult(ctx context.Context, scanner *bufio.Scanner, opts 
 			continue
 		}
 		for _, option := range options {
-			if choice != option.Key {
+			if !strings.EqualFold(choice, option.Key) {
 				continue
 			}
 			if option.Action != "" {
@@ -748,6 +772,26 @@ func menuPortOwnershipHandoffRequired(result menuPortResult) bool {
 	return strings.Contains(strings.ToLower(result.state), "managed by the bash installer")
 }
 
+// menuPortFailureReason translates only the stable ownership refusal. The
+// legacy config filename is not useful to the operator on the main result and
+// is intentionally omitted; unknown compound diagnostics remain visible.
+func menuPortFailureReason(lang, detail string) string {
+	clean := strings.TrimSpace(detail)
+	for _, prefixLang := range []string{lang, "en"} {
+		prefix := strings.TrimSpace(i18n.T(prefixLang, "operation_failed", ""))
+		if prefix != "" && strings.HasPrefix(clean, prefix) {
+			clean = strings.TrimSpace(strings.TrimPrefix(clean, prefix))
+			break
+		}
+	}
+	const prefix = "this root is managed by the Bash installer ("
+	const suffix = "); refusing to edit only the Go copy"
+	if strings.HasPrefix(clean, prefix) && strings.HasSuffix(clean, suffix) {
+		return i18n.T(lang, "menu.port.result.legacyOwnership")
+	}
+	return sanitizeMenuText(detail)
+}
+
 func menuPublicPortRecoveryUnverified(result menuPortResult) bool {
 	state := strings.ToUpper(result.state)
 	return strings.Contains(state, "RECOVERY") || (!result.rollbackOK && strings.Contains(state, "ROLLED_BACK"))
@@ -831,7 +875,7 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		// and the next action remain visible; unknown stages keep their bounded
 		// generic reason below.
 		if detail != "" && !(stageKey != "" && detail == result.failurePoint) && !strings.EqualFold(detail, "FAILED") && detail != "RECOVERY_REQUIRED" && detail != "ROLLED_BACK" {
-			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
+			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), menuPortFailureReason(cfg.lang, detail)), Tone: menuToneError, Card: true, Wrap: true})
 		} else if strings.Contains(upper, "ROLLED_BACK") && result.probe != "" {
 			rows = append(rows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.port.result.reason"), probeReason(cfg, result.probe)), Tone: menuToneError, Card: true, Wrap: true})
 		}

@@ -425,7 +425,11 @@ func menuDoctorCheckDetailPage(cfg config, check doctor.Check, evidence string) 
 	if check.Detail != "" {
 		// Keep the complete bounded command output. Xray often puts the actual
 		// rejection on a later line; first-line-only rendering hid that error.
-		detail := sanitizeMenuText(strings.TrimSpace(check.Detail))
+		detail := strings.TrimSpace(check.Detail)
+		if detail == "a restart would take xray down" {
+			detail = i18n.T(cfg.lang, "menu.doctor.detail.serviceRestartRisk")
+		}
+		detail = sanitizeMenuText(detail)
 		if detail != "" {
 			rows = append(rows, menuRow{
 				Text: i18n.T(cfg.lang, "menu.doctor.detail", detail),

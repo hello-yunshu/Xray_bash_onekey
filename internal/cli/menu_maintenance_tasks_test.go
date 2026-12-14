@@ -57,6 +57,40 @@ func TestMenuBackupCreateCanVerifySameArchiveWithoutReselecting(t *testing.T) {
 	}
 }
 
+func TestMenuBackupCreateLocalizesOnlyStableLockReason(t *testing.T) {
+	oldCreate := menuBackupCreateDispatch
+	t.Cleanup(func() { menuBackupCreateDispatch = oldCreate })
+	const lockReason = "another update holds the lock; retry after it finishes"
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		wrappedReason := strings.TrimSpace(i18n.T(lang, "operation_failed", lockReason))
+		menuBackupCreateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+			return 1, nil, []byte(wrappedReason)
+		}
+		reader := strings.NewReader("1\n0\n")
+		var out bytes.Buffer
+		opts := Options{In: reader, Out: &out, Err: &out, TTY: true}
+		menuBackupCreate(context.Background(), bufio.NewScanner(reader), opts, config{lang: lang})
+		text := menuComparableText(out.String())
+		if !strings.Contains(text, menuComparableText(i18n.T(lang, "menu.backup.error.updateLockedRetry"))) {
+			t.Errorf("%s: localized lock reason missing: %q", lang, out.String())
+		}
+		if lang != "en" && strings.Contains(text, lockReason) {
+			t.Errorf("%s: raw stable lock reason replaced the localized sentence: %q", lang, out.String())
+		}
+	}
+
+	menuBackupCreateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		return 1, nil, []byte(lockReason + "\nadditional bounded stderr")
+	}
+	reader := strings.NewReader("1\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: reader, Out: &out, Err: &out, TTY: true}
+	menuBackupCreate(context.Background(), bufio.NewScanner(reader), opts, config{lang: "zh"})
+	if !strings.Contains(out.String(), "additional bounded stderr") {
+		t.Fatalf("mixed diagnostic must not be hidden by exact-match translation: %q", out.String())
+	}
+}
+
 func TestMenuMaintenanceArchiveSelectionUsesManagedDirectory(t *testing.T) {
 	root := t.TempDir()
 	dir := filepath.Join(root, "etc/idleleo/backup")

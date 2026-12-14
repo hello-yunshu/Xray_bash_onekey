@@ -1260,6 +1260,19 @@ func menuBackupCreate(ctx context.Context, scanner *bufio.Scanner, opts Options,
 	if code != 0 {
 		message := strings.TrimSpace(errOut.String())
 		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.backup.result.failed"), Tone: menuToneError, Card: true}}
+		lockReason := "another update holds the lock; retry after it finishes"
+		for _, prefixLang := range []string{cfg.lang, "en"} {
+			prefix := strings.TrimSpace(i18n.T(prefixLang, "operation_failed", ""))
+			if prefix != "" && strings.HasPrefix(message, prefix) {
+				if strings.TrimSpace(strings.TrimPrefix(message, prefix)) == lockReason {
+					message = i18n.T(cfg.lang, "menu.backup.error.updateLockedRetry")
+				}
+				break
+			}
+		}
+		if message == lockReason {
+			message = i18n.T(cfg.lang, "menu.backup.error.updateLockedRetry")
+		}
 		if message != "" {
 			rows = append(rows, menuRow{Text: sanitizeMenuText(message), Tone: menuToneMuted, Wrap: true, Card: true})
 		}
@@ -1936,6 +1949,9 @@ func renderUninstalledRecommendation(opts Options, cfg config) {
 }
 
 func localizedServiceState(lang, state string) string {
+	if strings.EqualFold(state, "sandbox-not-queried") {
+		return i18n.T(lang, "menu.service.sandboxNotQueried")
+	}
 	key := "state." + strings.ToLower(state)
 	text := i18n.T(lang, key)
 	if text == key {

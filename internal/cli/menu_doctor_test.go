@@ -18,6 +18,52 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
+func TestMenuDoctorServiceAccessRestartRiskIsLocalizedOnlyAsStableDetail(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		check := doctor.Check{ID: "service-access", Status: doctor.StatusFail, Detail: "a restart would take xray down"}
+		page := menuDoctorCheckDetailPage(config{lang: lang}, check, doctor.EvidenceFileAndService)
+		text := menuPageAllText(page)
+		want := i18n.T(lang, "menu.doctor.detail.serviceRestartRisk")
+		if !strings.Contains(text, want) {
+			t.Errorf("%s: missing localized restart risk %q: %q", lang, want, text)
+		}
+		unknown := doctor.Check{ID: "service-access", Status: doctor.StatusFail, Detail: "specific validator stderr"}
+		if got := menuPageAllText(menuDoctorCheckDetailPage(config{lang: lang}, unknown, "")); !strings.Contains(got, "specific validator stderr") {
+			t.Errorf("%s: unknown raw detail was hidden: %q", lang, got)
+		}
+	}
+}
+
+func TestMenuDoctorCheckIndexSemanticPagesDoNotRequireSecondPager(t *testing.T) {
+	ids := []string{"root", "layout", "metadata", "runtime-config", "validator", "permissions", "service-access", "certificate", "nginx", "connectivity", "services", "backup", "disk", "lock", "geodata", "client-probe", "relay-config", "relay-probe"}
+	checks := make([]doctor.Check, 0, len(ids))
+	for _, id := range ids {
+		checks = append(checks, doctor.Check{ID: id, Status: doctor.StatusWarn})
+	}
+	report := doctor.Report{Checks: checks}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, terminal := range []menuTerminalCaps{{Columns: 40, Rows: 23}, {Columns: 80, Rows: 23}, {Columns: 120, Rows: 39}} {
+			ordered := menuDoctorOrderedChecks(report)
+			_, _, totalPages := menuDoctorChecksPage(config{lang: lang}, report, ordered, 0, terminal)
+			for pageIndex := 0; pageIndex < totalPages; pageIndex++ {
+				page, options, _ := menuDoctorChecksPage(config{lang: lang}, report, ordered, pageIndex, terminal)
+				base := menuResultPage(config{lang: lang}, page, options)
+				build := func(summary []menuRow, index, count int) menuPage {
+					p := base
+					p.Summary = menuResultWithPageStatus(lang, summary, index, count)
+					p.Footer = menuResultPagerFooter(lang, "menu.back", index, count, terminal)
+					p.Prompt = i18n.T(lang, "menu.prompt")
+					return p
+				}
+				pages := menuPaginateResultRowsWithOptions(base.Summary, terminal, build, true)
+				if len(pages) != 1 {
+					t.Fatalf("%s %dx%d semantic page %d/%d needs %d physical pages; N/P ownership is ambiguous", lang, terminal.Columns, terminal.Rows+1, pageIndex+1, totalPages, len(pages))
+				}
+			}
+		}
+	}
+}
+
 func TestMenuDoctorOverallNeverTurnsUnknownOrSkippedIntoHealthy(t *testing.T) {
 	for _, tc := range []struct {
 		name   string

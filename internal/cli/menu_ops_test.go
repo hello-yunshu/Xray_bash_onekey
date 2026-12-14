@@ -62,6 +62,74 @@ func TestMenuOpsPagesPreserveStateAndDetails(t *testing.T) {
 	}
 }
 
+func TestMenuOpsStableStatusTokensUseExistingLocalization(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		report := testOpsReport()
+		report.Status.Warnings = []string{"metadata-has-no-runtime-sha", "custom-dns-present"}
+		report.Status.Drift = []string{"runtime-config-sha-mismatch", "custom-routing-present"}
+		summary := menuPageAllText(menuOpsPages(lang, 0, mustMarshalOpsReport(t, report), nil)[0])
+		for _, key := range []string{
+			"menu.status.warning.metadataNoSHA",
+			"menu.status.warning.customDNS",
+		} {
+			if !strings.Contains(summary, i18n.T(lang, key)) {
+				t.Errorf("%s: summary missing localized %s: %q", lang, key, summary)
+			}
+		}
+		details := menuRowsText(menuOpsWarningRows(lang, report))
+		for _, want := range []string{
+			i18n.T(lang, "menu.status.configMismatch"),
+			i18n.T(lang, "menu.status.warning.customRouting"),
+		} {
+			if !strings.Contains(details, want) {
+				t.Errorf("%s: drift detail missing %q: %q", lang, want, details)
+			}
+		}
+		if lang != "en" && strings.Contains(details, "runtime-config-sha-mismatch") {
+			t.Errorf("%s: raw drift token was shown instead of its meaning: %q", lang, details)
+		}
+	}
+}
+
+func mustMarshalOpsReport(t *testing.T, report ops.Report) []byte {
+	t.Helper()
+	raw, err := json.Marshal(report)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return raw
+}
+
+func TestMenuOpsSummaryCountsAndSandboxStateStayReadable(t *testing.T) {
+	report := testOpsReport()
+	report.Status.Service = runtime.ServiceState{Xray: "sandbox-not-queried", Nginx: "sandbox-not-queried", Enabled: "sandbox-not-queried"}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		rows := menuOpsSummaryRows(lang, report)
+		joined := menuRowsText(rows)
+		for _, count := range []string{"2", "3", "1", "0"} {
+			if !strings.Contains(joined, count) {
+				t.Errorf("%s: count %s missing from %q", lang, count, joined)
+			}
+		}
+		if !strings.Contains(joined, i18n.T(lang, "menu.service.sandboxNotQueried")) {
+			t.Errorf("%s: localized sandbox service state missing: %q", lang, joined)
+		}
+		raw := mustMarshalOpsReport(t, report)
+		pages := menuOpsPages(lang, 0, raw, nil)
+		for _, columns := range []int{40, 80} {
+			caps := menuTerminalCaps{Columns: columns, Rows: 23}
+			for _, sourcePage := range pages[:2] {
+				page := menuOpsPageForTerminal(sourcePage, lang, caps)
+				for _, row := range pageRowsForCaps(page, caps, false) {
+					if width := displayColumns(row.Text); width > columns {
+						t.Errorf("%s %d columns: row width %d: %q", lang, columns, width, row.Text)
+					}
+				}
+			}
+		}
+	}
+}
+
 func TestMenuOpsFailureAndInvalidReport(t *testing.T) {
 	failed := menuPageAllText(menuOpsPages("en", 1, nil, []byte("systemctl denied"))[0])
 	if !strings.Contains(failed, i18n.T("en", "menu.ops.unavailable")) || !strings.Contains(failed, "systemctl denied") {

@@ -25,6 +25,8 @@ func menuComponentPreflightDetail(lang, component, detail string) string {
 		return fmt.Sprintf(i18n.T(lang, "menu.component.preflight.serviceStarts"), sanitizeMenuText(component))
 	case "requires an activated service and a real client; check after activation with `idleleo doctor --deep`":
 		return i18n.T(lang, "menu.component.preflight.clientConnects")
+	case "candidate loaded the installed config":
+		return i18n.T(lang, "menu.component.preflight.configLoaded")
 	default:
 		return menuFirstLine(clean)
 	}
@@ -373,6 +375,8 @@ func menuGeoDataChanges(before, after []menuGeoDataFile) []menuGeoDataFile {
 	return changed
 }
 
+var menuCertRenewDispatch = menuDispatchJSONErr
+
 // menuCertRenewTask runs the configured renewal job from the menu and proves
 // the outcome from the installed certificate itself: a fingerprint change is a
 // renewal, an unchanged fingerprint is not, and a dry run is never reported as
@@ -418,7 +422,7 @@ func menuCertRenewTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 		menuRenderCancelled(opts, cfg)
 		return
 	}
-	_, raw, errRaw := menuDispatchJSONErr(ctx, opts, cfg, "schedule", []string{"run", "--jobs", "cert-renew", "--json"})
+	_, raw, errRaw := menuCertRenewDispatch(ctx, opts, cfg, "schedule", []string{"run", "--jobs", "cert-renew", "--json"})
 	var report struct {
 		Results []struct {
 			Job    string `json:"job"`
@@ -435,49 +439,53 @@ func menuCertRenewTask(ctx context.Context, scanner *bufio.Scanner, opts Options
 			afterInspection = ins
 		}
 	}
-	resultRows := []menuRow{}
 	if parseErr != nil || len(report.Results) == 0 {
 		detail := menuFailureDetail(raw, errRaw)
 		if detail == "" {
 			detail = i18n.T(cfg.lang, "menu.unknown")
 		}
-		resultRows = append(resultRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certRenew.result.failed"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true})
+		resultRows := []menuRow{{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certRenew.result.failed"), sanitizeMenuText(detail)), Tone: menuToneError, Card: true, Wrap: true}}
 		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.certRenew.title"), Summary: resultRows}, nil, "menu.back")
 		return
 	}
 	result := report.Results[0]
 	renewed := before != "" && after != "" && before != after
-	switch {
-	case strings.EqualFold(result.Result, "failed"):
-		resultRows = append(resultRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certRenew.result.failed"), sanitizeMenuText(menuFirstLine(result.Detail))), Tone: menuToneError, Card: true, Wrap: true})
-	case renewed:
-		resultRows = append(resultRows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.certRenew.result.ok"), Tone: menuToneSuccess, Card: true, Wrap: true},
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.certRenew.result.changed", before[:12], after[:12]), Tone: menuToneSuccess, Card: true, Wrap: true},
-		)
-		if afterInspection.NotAfter != "" {
-			resultRows = append(resultRows, menuLocalizedCountRow(cfg.lang, "menu.certRenew.result.validity", sanitizeMenuText(afterInspection.NotAfter), afterInspection.RemainingDays))
+	buildResultRows := func(c config) []menuRow {
+		resultRows := []menuRow{}
+		switch {
+		case strings.EqualFold(result.Result, "failed"):
+			resultRows = append(resultRows, menuRow{Text: fmt.Sprintf(i18n.T(c.lang, "menu.certRenew.result.failed"), sanitizeMenuText(menuFirstLine(result.Detail))), Tone: menuToneError, Card: true, Wrap: true})
+		case renewed:
+			resultRows = append(resultRows,
+				menuRow{Text: i18n.T(c.lang, "menu.certRenew.result.ok"), Tone: menuToneSuccess, Card: true, Wrap: true},
+				menuRow{Text: "✓ " + i18n.T(c.lang, "menu.certRenew.result.changed", before[:12], after[:12]), Tone: menuToneSuccess, Card: true, Wrap: true},
+			)
+			if afterInspection.NotAfter != "" {
+				resultRows = append(resultRows, menuLocalizedCountRow(c.lang, "menu.certRenew.result.validity", sanitizeMenuText(afterInspection.NotAfter), afterInspection.RemainingDays))
+			}
+			resultRows = append(resultRows, menuServiceReadinessRow(ctx, c))
+			resultRows = append(resultRows, menuRow{Text: "! " + i18n.T(c.lang, "menu.certRenew.result.tlsUnverified"), Tone: menuToneWarning, Card: true, Wrap: true})
+		case strings.EqualFold(result.Result, "skipped"):
+			resultRows = append(resultRows, menuRow{Text: fmt.Sprintf(i18n.T(c.lang, "menu.certRenew.result.skipped"), sanitizeMenuText(menuFirstLine(result.Detail))), Tone: menuToneWarning, Card: true, Wrap: true})
+		default:
+			resultRows = append(resultRows,
+				menuRow{Text: i18n.T(c.lang, "menu.certRenew.result.notDue"), Tone: menuToneMuted, Card: true, Wrap: true},
+				menuRow{Text: i18n.T(c.lang, "menu.certRenew.result.dryRunNotRenewal"), Tone: menuToneMuted, Card: true, Wrap: true},
+			)
+			if detail := menuFirstLine(result.Detail); detail != "" {
+				resultRows = append(resultRows, menuRow{Text: detail, Tone: menuToneMuted, Card: true, Wrap: true})
+			}
 		}
-		resultRows = append(resultRows, menuServiceReadinessRow(ctx, cfg))
-		resultRows = append(resultRows, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.certRenew.result.tlsUnverified"), Tone: menuToneWarning, Card: true, Wrap: true})
-	case strings.EqualFold(result.Result, "skipped"):
-		resultRows = append(resultRows, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.certRenew.result.skipped"), sanitizeMenuText(menuFirstLine(result.Detail))), Tone: menuToneWarning, Card: true, Wrap: true})
-	default:
-		resultRows = append(resultRows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.certRenew.result.notDue"), Tone: menuToneMuted, Card: true, Wrap: true},
-			menuRow{Text: i18n.T(cfg.lang, "menu.certRenew.result.dryRunNotRenewal"), Tone: menuToneMuted, Card: true, Wrap: true},
-		)
-		if detail := menuFirstLine(result.Detail); detail != "" {
-			resultRows = append(resultRows, menuRow{Text: detail, Tone: menuToneMuted, Card: true, Wrap: true})
-		}
+		return resultRows
 	}
 	options := []menuResultOption{{Key: "2", LabelKey: "menu.result.details"}}
 	for {
-		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.certRenew.title"), Summary: resultRows}, options, "menu.back")
+		cfg = menuSessionConfig(cfg)
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.certRenew.title"), Summary: buildResultRows(cfg)}, options, "menu.back")
 		if action != "2" {
 			return
 		}
-		menuDetailPage(ctx, scanner, opts, cfg, "menu.result.details", func(c config) []menuRow {
+		cfg = menuDetailPageRows(ctx, scanner, opts, cfg, "menu.result.details", "menu.result.return", func(c config) []menuRow {
 			return []menuRow{
 				menuLocalizedCountRow(c.lang, "menu.certRenew.result.jobState", sanitizeMenuText(result.Result)),
 				{Text: menuFirstLine(result.Detail), Tone: menuToneMuted, Card: true, Wrap: true},

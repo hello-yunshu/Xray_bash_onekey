@@ -488,29 +488,46 @@ func menuLogsFollow(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		messageKey = "menu.logs.followFailed"
 		tone = menuToneError
 	}
-	rows := []menuRow{{Text: i18n.T(cfg.lang, messageKey), Tone: tone, Wrap: true, Card: true}}
-	if detail := menuFirstLine(host.RedactDiagnostic(showErrString(showErr))); detail != "" && messageKey == "menu.logs.followFailed" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
-	}
-	renderTerminalMenuPage(opts.Out, caps, menuPage{
-		Title:          i18n.T(cfg.lang, titleKey),
-		Breadcrumb:     i18n.T(cfg.lang, "menu.ia.logsTraffic"),
-		Summary:        rows,
-		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
-	})
-	writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+	rendered := false
 	for ctx.Err() == nil {
+		cfg = menuSessionConfig(cfg)
+		if !rendered {
+			rows := []menuRow{{Text: i18n.T(cfg.lang, messageKey), Tone: tone, Wrap: true, Card: true}}
+			if detail := menuFirstLine(host.RedactDiagnostic(showErrString(showErr))); detail != "" && messageKey == "menu.logs.followFailed" {
+				rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+			}
+			renderTerminalMenuPage(opts.Out, caps, menuPage{
+				Title:          i18n.T(cfg.lang, titleKey),
+				Breadcrumb:     i18n.T(cfg.lang, "menu.ia.logsTraffic"),
+				Summary:        rows,
+				Footer:         menuResultPagerNavFooter(cfg.lang, "menu.back", 0, 1, caps),
+				OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+				Prompt:         i18n.T(cfg.lang, "menu.prompt"),
+			})
+			rendered = true
+		} else {
+			writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		}
 		if !readPending {
 			readInput()
 		}
-		input := <-inputCh
+		var input menuLogInput
+		select {
+		case input = <-inputCh:
+		case <-ctx.Done():
+			return
+		}
 		readPending = false
 		if !input.ok || strings.TrimSpace(input.line) == "0" {
 			return
 		}
+		choice := strings.TrimSpace(input.line)
+		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, choice, nil); handled {
+			cfg = next
+			rendered = false
+			continue
+		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
-		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 	}
 }
 

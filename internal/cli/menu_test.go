@@ -506,6 +506,12 @@ func TestMenuComponentPreflightStableDetailsAreLocalized(t *testing.T) {
 		if got != want || !strings.Contains(got, "idleleo doctor --deep") {
 			t.Errorf("%s client detail=%q, want %q with command", lang, got, want)
 		}
+		configSource := "candidate loaded the installed config"
+		got = menuComponentPreflightDetail(lang, "xray", configSource)
+		want = i18n.T(lang, "menu.component.preflight.configLoaded")
+		if got != want || got == configSource && lang != "en" {
+			t.Errorf("%s config-loaded detail=%q, want %q", lang, got, want)
+		}
 		unknown := "future stable diagnostic"
 		if got := menuComponentPreflightDetail(lang, "xray", unknown); got != unknown {
 			t.Errorf("%s unknown detail was rewritten: %q", lang, got)
@@ -1259,9 +1265,10 @@ func TestPublicPortResultsDoNotLeakFormatTokensAndSeparateCommitFromConnectivity
 
 func TestPublicPortOwnershipFailureDoesNotSuggestChangingThePort(t *testing.T) {
 	for _, language := range []string{"en", "zh", "fr", "fa", "ru", "ko"} {
+		coreReason := "this root is managed by the Bash installer (install_config.json); refusing to edit only the Go copy"
 		result := menuPortResult{
 			oldPort: "443", newPort: "8443",
-			state: "FAILED · this root is managed by the Bash installer (install_config.json); refusing to edit only the Go copy",
+			state: "FAILED · " + strings.TrimSpace(i18n.T(language, "operation_failed", coreReason)),
 		}
 		page, options, action := menuPublicPortResultPage(context.Background(), config{lang: language}, result)
 		var out bytes.Buffer
@@ -1272,6 +1279,9 @@ func TestPublicPortOwnershipFailureDoesNotSuggestChangingThePort(t *testing.T) {
 		}
 		if !strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.ownershipNext"))) {
 			t.Errorf("%s: ownership guidance missing: %q", language, got)
+		}
+		if !strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.legacyOwnership"))) {
+			t.Errorf("%s: ownership reason was not localized: %q", language, got)
 		}
 		if strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.failedNext"))) || strings.Contains(got, menuComparableText(i18n.T(language, "menu.port.result.retry"))) {
 			t.Errorf("%s: ownership conflict still suggests a retry or different port: %q", language, got)
@@ -1691,6 +1701,7 @@ func TestPublicPortResultKeysFollowDisplayedActions(t *testing.T) {
 	for _, tc := range []struct{ key, want string }{
 		{key: "1", want: "retry"},
 		{key: "D", want: "doctor"},
+		{key: "d", want: "doctor"},
 		{key: "2", want: "details"},
 	} {
 		input := strings.NewReader(tc.key + "\n")
@@ -1705,6 +1716,44 @@ func TestPublicPortResultKeysFollowDisplayedActions(t *testing.T) {
 	var out bytes.Buffer
 	if got := menuShowPublicPortResult(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, success); got != "links" {
 		t.Fatalf("success key 1 returned %q, want links", got)
+	}
+}
+
+func TestPublicPortPlainStderrFailureKeepsDetailsAction(t *testing.T) {
+	result := menuNewPortResult(config{lang: "zh"}, "8443", "18445", "FAILED", nil, []byte("validator permission denied"))
+	rows := menuPortResultDetailRows("zh", &result)
+	if len(rows) != 1 || !strings.Contains(rows[0].Text, "validator permission denied") {
+		t.Fatalf("plain stderr detail lost: %+v", rows)
+	}
+	page, options, _ := menuPublicPortResultPage(context.Background(), config{lang: "zh"}, result)
+	found := false
+	for _, option := range options {
+		if option.Key == "2" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("details action removed despite stderr evidence: page=%+v options=%+v", page.Summary, options)
+	}
+}
+
+func TestPublicPortResultDetailBuilderRebuildsLocalizedStage(t *testing.T) {
+	result := menuNewPortResult(config{lang: "zh"}, "8443", "18445", "ROLLED_BACK", []byte(`{"changed":["publicPort"],"failurePoint":"reality-handshake","realityRollbackProbe":"ok: old link"}`), nil)
+	if result.parsedReport == nil {
+		t.Fatal("typed report was not retained")
+	}
+	zh := menuRowsText(menuPortResultDetailRows("zh", &result))
+	en := menuRowsText(menuPortResultDetailRows("en", &result))
+	if !strings.Contains(zh, i18n.T("zh", "menu.port.result.stage.realityHandshake")) || !strings.Contains(en, i18n.T("en", "menu.port.result.stage.realityHandshake")) {
+		t.Fatalf("stage detail missing: zh=%q en=%q", zh, en)
+	}
+	if zh == en {
+		t.Fatal("localized detail did not change with language")
+	}
+	for _, machine := range []string{"failurePoint: reality-handshake", "realityRollbackProbe: ok: old link"} {
+		if !strings.Contains(zh, machine) || !strings.Contains(en, machine) {
+			t.Fatalf("machine detail %q changed/disappeared: zh=%q en=%q", machine, zh, en)
+		}
 	}
 }
 

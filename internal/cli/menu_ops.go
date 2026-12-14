@@ -37,11 +37,7 @@ func menuOpsTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 		if index < 0 {
 			index = 0
 		}
-		page := pages[index]
-		page.Title = i18n.T(cfg.lang, "menu.action.ops")
-		page.Breadcrumb = i18n.T(cfg.lang, "menu.ia.diagnostics")
-		page.Footer = menuShortcutRows(cfg.lang, caps, "0", "menu.back")
-		page.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
+		page := menuOpsPageForTerminal(pages[index], cfg.lang, caps)
 		renderTerminalMenuPage(opts.Out, caps, page)
 		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
@@ -66,6 +62,29 @@ func menuOpsTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg 
 	}
 }
 
+func menuOpsPageForTerminal(page menuPage, lang string, caps menuTerminalCaps) menuPage {
+	if caps.Columns <= 60 {
+		page.Sections = append([]menuSection{}, page.Sections...)
+		for sectionIndex := range page.Sections {
+			page.Sections[sectionIndex].Rows = append([]menuRow{}, page.Sections[sectionIndex].Rows...)
+			for rowIndex := range page.Sections[sectionIndex].Rows {
+				text := page.Sections[sectionIndex].Rows[rowIndex].Text
+				if strings.HasPrefix(text, "N  ") {
+					page.Sections[sectionIndex].Rows[rowIndex].Text = "N  " + i18n.T(lang, "menu.logs.next")
+				}
+				if strings.HasPrefix(text, "P  ") {
+					page.Sections[sectionIndex].Rows[rowIndex].Text = "P  " + i18n.T(lang, "menu.logs.previous")
+				}
+			}
+		}
+	}
+	page.Title = i18n.T(lang, "menu.action.ops")
+	page.Breadcrumb = i18n.T(lang, "menu.ia.diagnostics")
+	page.Footer = menuResultPagerNavFooter(lang, "menu.back", 0, 1, caps)
+	page.OverflowNotice = i18n.T(lang, "menu.overflow")
+	return page
+}
+
 func menuOpsPages(lang string, code int, raw, errRaw []byte) []menuPage {
 	if code != 0 {
 		rows := []menuRow{{Text: i18n.T(lang, "menu.ops.unavailable"), Tone: menuToneError, Wrap: true, Card: true}}
@@ -84,7 +103,7 @@ func menuOpsPages(lang string, code int, raw, errRaw []byte) []menuPage {
 	changes := menuOpsChangeRows(lang, report)
 	pages := []menuPage{{Summary: summary}}
 	if len(warnings) > 0 {
-		pages = append(pages, menuPage{Summary: []menuRow{{Text: i18n.T(lang, "menu.ops.warningsTitle"), Tone: menuToneTitle, Card: true}}, Sections: []menuSection{{Rows: warnings}}})
+		pages = append(pages, menuPage{Summary: []menuRow{{Text: i18n.T(lang, "menu.ops.warningsTitle"), Tone: menuToneTitle, Card: true, Wrap: true}}, Sections: []menuSection{{Rows: warnings}}})
 	}
 	if len(ports) > 0 {
 		pages = append(pages, menuPage{Summary: []menuRow{{Text: i18n.T(lang, "menu.ops.portsTitle"), Tone: menuToneTitle, Card: true}}, Sections: []menuSection{{Rows: ports}}})
@@ -129,7 +148,19 @@ func menuOpsSummaryRows(lang string, report ops.Report) []menuRow {
 	if report.RestartCount >= 0 {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.restartCount", report.RestartCount), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
-	rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.counts", len(status.Drift), len(status.Warnings), len(report.Failures), len(status.Alerts)), Tone: menuToneMuted, Wrap: true, Card: true})
+	countText := i18n.T(lang, "menu.ops.counts", len(status.Drift), len(status.Warnings), len(report.Failures), len(status.Alerts))
+	countParts := strings.Split(countText, " · ")
+	if len(countParts) == 4 {
+		// Two related facts per row avoid orphaning the final count on an
+		// 80-column English/framing wrap. Keep all four values and their existing
+		// localized template; only change the visual grouping.
+		rows = append(rows,
+			menuRow{Text: countParts[0] + " · " + countParts[1], Tone: menuToneMuted, Wrap: true, Card: true},
+			menuRow{Text: countParts[2] + " · " + countParts[3], Tone: menuToneMuted, Wrap: true, Card: true},
+		)
+	} else {
+		rows = append(rows, menuRow{Text: countText, Tone: menuToneMuted, Wrap: true, Card: true})
+	}
 	if status.AlertsUnreadable {
 		detail := menuFirstLine(host.RedactDiagnostic(status.AlertsError))
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.alertsUnreadable", detail), Tone: menuToneWarning, Wrap: true, Card: true})
@@ -139,14 +170,14 @@ func menuOpsSummaryRows(lang string, report ops.Report) []menuRow {
 		if shown >= 2 {
 			break
 		}
-		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.doctor.detail", menuFirstLine(host.RedactDiagnostic(warning))), Tone: menuToneWarning, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.doctor.detail", menuStatusWarningText(lang, warning)), Tone: menuToneWarning, Wrap: true, Card: true})
 		shown++
 	}
 	for _, drift := range status.Drift {
 		if shown >= 2 {
 			break
 		}
-		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.drift", menuFirstLine(host.RedactDiagnostic(drift))), Tone: menuToneWarning, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.drift", menuStatusWarningText(lang, drift)), Tone: menuToneWarning, Wrap: true, Card: true})
 		shown++
 	}
 	if len(status.Warnings)+len(status.Drift) > shown {
@@ -158,10 +189,10 @@ func menuOpsSummaryRows(lang string, report ops.Report) []menuRow {
 func menuOpsWarningRows(lang string, report ops.Report) []menuRow {
 	rows := []menuRow{}
 	for _, warning := range report.Status.Warnings {
-		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.warningLine", menuFirstLine(host.RedactDiagnostic(warning))), Tone: menuToneWarning, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.warningLine", menuStatusWarningText(lang, warning)), Tone: menuToneWarning, Wrap: true, Card: true})
 	}
 	for _, drift := range report.Status.Drift {
-		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.drift", menuFirstLine(host.RedactDiagnostic(drift))), Tone: menuToneWarning, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.ops.drift", menuStatusWarningText(lang, drift)), Tone: menuToneWarning, Wrap: true, Card: true})
 	}
 	return rows
 }

@@ -235,6 +235,35 @@ func TestMenuLogsFollowStopsOnZeroWithoutSecondReader(t *testing.T) {
 	}
 }
 
+func TestMenuLogsStoppedResultLanguageKeyRebuildsWithoutSecondReader(t *testing.T) {
+	oldShow, oldLang := menuLogsShow, menuSessionLang
+	t.Cleanup(func() { menuLogsShow, menuSessionLang = oldShow, oldLang })
+	menuSessionLang = ""
+	menuLogsShow = func(ctx context.Context, _ string, _ string, _ int, follow bool, out io.Writer) error {
+		<-ctx.Done()
+		return nil
+	}
+	reader := strings.NewReader("0\nl\n2\n0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: reader, Out: &out, Err: &errOut, TTY: true}
+	done := make(chan struct{})
+	go func() {
+		menuLogsFollow(context.Background(), bufio.NewScanner(reader), opts, config{lang: "zh", langExplicit: true, root: t.TempDir()}, "access", "menu.action.logsFollow")
+		close(done)
+	}()
+	select {
+	case <-done:
+	case <-time.After(3 * time.Second):
+		t.Fatal("stopped log result did not process L and return")
+	}
+	if strings.Contains(errOut.String(), i18n.T("zh", "menu.invalid")) || strings.Contains(errOut.String(), i18n.T("en", "menu.invalid")) {
+		t.Fatalf("L was not handled by stopped result: %q", errOut.String())
+	}
+	if !strings.Contains(out.String(), "English") || !strings.Contains(out.String(), i18n.T("en", "menu.logs.followStopped")) {
+		t.Fatalf("language page or rebuilt English stop result missing: %q", out.String())
+	}
+}
+
 func TestMenuLogLineWriterBoundsUnterminatedRecord(t *testing.T) {
 	var out bytes.Buffer
 	writer := &menuLogLineWriter{out: &out}

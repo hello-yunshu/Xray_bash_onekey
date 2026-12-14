@@ -19629,6 +19629,76 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "fe21658abf14f7355cf38a668469040924d3b6bb9c46793946b95d887e2668bc"
+    },
+    "menu.component.preflight.configLoaded": {
+      "source": "candidate loaded the installed config",
+      "context": "Go menu component preflight success detail; exact stable core sentence mapped without translating validator output.",
+      "translations": {
+        "en": "candidate loaded the installed config",
+        "zh": "候选组件已加载当前已安装的配置",
+        "fr": "le composant candidat a chargé la configuration installée",
+        "fa": "مؤلفه کاندید پیکربندی نصب‌شده را بارگذاری کرد",
+        "ru": "кандидат компонента загрузил установленную конфигурацию",
+        "ko": "후보 구성 요소가 설치된 구성을 로드했습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "060c2c8ddbccd802a24dc40391d78d6fc6b20c08d217617d1750f1c9c1790f73"
+    },
+    "menu.backup.error.updateLockedRetry": {
+      "source": "another update holds the lock; retry after it finishes",
+      "context": "Go menu backup create failure for the exact stable update-lock error; unknown mixed diagnostics remain untouched.",
+      "translations": {
+        "en": "another update holds the lock; retry after it finishes",
+        "zh": "另一个更新正在持有锁；请在它结束后重试",
+        "fr": "une autre mise à jour verrouille l’opération ; réessayez après sa fin",
+        "fa": "به‌روزرسانی دیگری قفل را در اختیار دارد؛ پس از پایان آن دوباره تلاش کنید",
+        "ru": "другое обновление удерживает блокировку; повторите попытку после его завершения",
+        "ko": "다른 업데이트가 잠금을 보유하고 있습니다. 완료된 후 다시 시도하세요"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b9646ebbdc801084b7f0522a49c47242c8a0fd568fd5ec79c12e8aa3e1d27b89"
+    },
+    "menu.port.result.legacyOwnership": {
+      "source": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+      "context": "Go menu public-port refusal for a Bash-managed root; exact stable ownership reason, with the legacy config path omitted.",
+      "translations": {
+        "en": "this root is managed by the Bash installer; refusing to edit only the Go copy",
+        "zh": "此根目录仍由 Bash 安装器管理；已拒绝仅修改 Go 侧副本",
+        "fr": "cette racine est encore gérée par l’installeur Bash ; modification de la seule copie Go refusée",
+        "fa": "این ریشه هنوز توسط نصب‌کننده Bash مدیریت می‌شود؛ ویرایش فقط نسخه Go رد شد",
+        "ru": "этот корень по-прежнему управляется установщиком Bash; изменение только копии Go отклонено",
+        "ko": "이 루트는 여전히 Bash 설치 프로그램이 관리합니다. Go 복사본만 수정하는 작업이 거부되었습니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d0158a1c45c9c6caf81971d8375ddb688884689dd6d3c563b4a6c748c14eba44"
+    },
+    "menu.doctor.detail.serviceRestartRisk": {
+      "source": "a restart would take xray down",
+      "context": "Go menu doctor service-access detail for the exact stable restart-risk sentence; unknown command output remains untouched.",
+      "translations": {
+        "en": "a restart would take xray down",
+        "zh": "服务账户无法读取运行时配置，重启会导致 Xray 中断",
+        "fr": "le compte de service ne peut pas lire la configuration runtime ; un redémarrage rendrait Xray indisponible",
+        "fa": "حساب سرویس نمی‌تواند پیکربندی زمان اجرا را بخواند؛ راه‌اندازی دوباره Xray را از دسترس خارج می‌کند",
+        "ru": "учётная запись службы не может прочитать runtime-конфигурацию; перезапуск приведёт к остановке Xray",
+        "ko": "서비스 계정이 런타임 구성을 읽을 수 없어 재시작하면 Xray가 중단됩니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e80757175e1caea52cd98dc7b45893573d42b3f750fb3feeaf198bdd802cddd"
+    },
+    "menu.service.sandboxNotQueried": {
+      "source": "sandbox not queried",
+      "context": "Compact Go menu service state for an isolated root where host systemd units are deliberately not queried; this is not a stopped or failed service.",
+      "translations": {
+        "en": "sandbox not queried",
+        "zh": "沙箱未查询",
+        "fr": "non interrogé (sandbox)",
+        "fa": "در sandbox پرس‌وجو نشد",
+        "ru": "sandbox: не запрошено",
+        "ko": "샌드박스 미조회"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f9625d4d61ffed44445e7a08cc83b4b0faba1aa8d86b86ade7db21f1cbccf158"
     }
   },
   "translationAcceptance": {

@@ -176,6 +176,34 @@ func TestMenuCertRenewPageSeparatesDueFromRenewal(t *testing.T) {
 	}
 }
 
+func TestMenuCertRenewResultRebuildsLanguageAfterDetails(t *testing.T) {
+	oldDispatch := menuCertRenewDispatch
+	oldLang := menuSessionLang
+	t.Cleanup(func() { menuCertRenewDispatch = oldDispatch; menuSessionLang = oldLang })
+	menuSessionLang = ""
+	menuCertRenewDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		return 0, []byte(`{"results":[{"job":"cert-renew","result":"skipped","detail":"not due"}]}`), nil
+	}
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	reader := strings.NewReader("1\n2\nl\n2\n0\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: reader, Out: &out, Err: &out, TTY: true}
+	menuCertRenewTask(context.Background(), bufio.NewScanner(reader), opts, config{root: root, lang: "zh"}, menuDailyData{})
+	titleIndex := strings.LastIndex(out.String(), i18n.T("en", "menu.certRenew.title"))
+	if titleIndex < 0 {
+		t.Fatalf("no English result after details: %q", out.String())
+	}
+	returned := out.String()[titleIndex:]
+	comparable := menuComparableText(returned)
+	if !strings.Contains(comparable, menuComparableText(i18n.T("en", "menu.certRenew.result.skipped", "not due"))) {
+		t.Fatalf("result after returning from details did not rebuild in English: %q", returned)
+	}
+	if strings.Contains(comparable, menuComparableText(i18n.T("zh", "menu.certRenew.result.skipped", "not due"))) {
+		t.Fatalf("Chinese result row survived the English rebuild: %q", returned)
+	}
+}
+
 // TestMenuMigrationRecoveryPrefersInstalledEntry keeps the ladder honest about
 // the independent recovery binary: without it activation can only fail, so the
 // lookup must find the installed copy inside a sandbox root.
