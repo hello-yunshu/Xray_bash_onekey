@@ -1584,8 +1584,8 @@ func TestMenuUsersPageClearsHiddenSelectionWhenPaging(t *testing.T) {
 		pageStart = 0
 	}
 	paged := rawText[pageStart:]
-	if !strings.Contains(paged, "2/") || !strings.Contains(paged, i18n.T("en", "menu.users.chooseObject")) {
-		t.Fatalf("N did not move to the next page and clear object selection:\n%s", paged)
+	if !strings.Contains(paged, "2/") || !strings.Contains(paged, i18n.T("en", "menu.users.selectFirst")) {
+		t.Fatalf("N did not move to the next page and explain the cleared object selection:\n%s", paged)
 	}
 	if strings.Contains(paged, "▸") {
 		t.Fatalf("hidden selected-object marker remained after paging:\n%s", paged)
@@ -2687,6 +2687,49 @@ func TestMenuASCIIUsesEphemeralEnglishAndPlainOutput(t *testing.T) {
 	}
 	if after := snapshot(t, root); !reflect.DeepEqual(before, after) {
 		t.Fatal("temporary ASCII language changed persistent state")
+	}
+}
+
+func TestUsersUnselectedObjectActionExplainsSelectionInEveryLanguage(t *testing.T) {
+	root := menuDailyNodeFixture(t, `{
+		"inbounds": [{"tag":"front","port":443,"protocol":"vless","settings":{"clients":[
+			{"id":"11111111-1111-4111-8111-111111111111","email":"primary"},
+			{"id":"22222222-2222-4222-8222-222222222222","email":"second"}
+		]},"streamSettings":{"network":"tcp","security":"reality"}}],
+		"outbounds":[{"protocol":"freedom","tag":"direct"}]}`)
+	data := readMenuDailyData(context.Background(), root, "en")
+	oldLang := menuSessionLang
+	menuSessionLang = ""
+	t.Cleanup(func() { menuSessionLang = oldLang })
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, action := range []string{"s", "c", "u", "r"} {
+			t.Run(lang+"/"+action, func(t *testing.T) {
+				var out, errOut bytes.Buffer
+				opts := Options{In: strings.NewReader(action + "\n2\n0\n"), Out: &out, Err: &errOut, TTY: true}
+				menuUsersPage(context.Background(), bufio.NewScanner(opts.In), opts, config{lang: lang, root: root}, data, 0)
+				if errOut.Len() != 0 {
+					t.Fatalf("unexpected invalid/dispatch error: %q", errOut.String())
+				}
+				text := menuComparableText(out.String())
+				notice := i18n.T(lang, "menu.users.selectFirst")
+				if !strings.Contains(text, menuComparableText(notice)) {
+					t.Fatalf("unselected %s did not show %q: %q", action, notice, text)
+				}
+				category := i18n.T(lang, "menu.category.2")
+				last := text
+				if idx := strings.LastIndex(text, menuComparableText(category)); idx >= 0 {
+					last = text[idx:]
+				}
+				if strings.Contains(last, menuComparableText(notice)) {
+					t.Fatalf("selection notice survived choosing an object: %q", last)
+				}
+				for _, unexpected := range []string{"menu.share.hostPrompt", "menu.addUser.uuidPrompt", "menu.confirm.remove"} {
+					if keyText := i18n.T(lang, unexpected); keyText != unexpected && strings.Contains(text, keyText) {
+						t.Fatalf("unselected action %s entered %s: %q", action, unexpected, text)
+					}
+				}
+			})
+		}
 	}
 }
 

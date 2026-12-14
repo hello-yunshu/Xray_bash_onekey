@@ -2275,6 +2275,7 @@ func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bo
 func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, inboundIndex int) {
 	selected := -1
 	lastSelected := -1
+	selectionNotice := false
 	shareHost := ""
 	userPage, userPageCount := 0, 1
 	for ctx.Err() == nil {
@@ -2339,7 +2340,11 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				page.Summary = append(page.Summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.summary.users"), len(users)), Tone: menuToneMuted, Card: true})
 			}
 			if selected < 0 && len(users) > 0 {
-				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, "menu.users.chooseObject"), Tone: menuToneWarning, Wrap: true, Card: true})
+				selectionKey := "menu.users.chooseObject"
+				if selectionNotice {
+					selectionKey = "menu.users.selectFirst"
+				}
+				page.Summary = append(page.Summary, menuRow{Text: i18n.T(cfg.lang, selectionKey), Tone: menuToneWarning, Wrap: true, Card: true})
 			}
 			allRows := make([]menuRow, 0, len(users))
 			for i, user := range users {
@@ -2387,6 +2392,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			if userPageCount > 1 {
 				if next, handled := menuResultPageIndex(choice, userPage, userPageCount); handled {
 					userPage = next
+					selectionNotice = false
 					// Do not leave S/C/U/R bound to an object that is no longer
 					// visible on this page. A fresh number selects the new target.
 					selected = -1
@@ -2418,8 +2424,9 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				continue
 			}
 			if selected < 0 {
-				// Re-render the workspace so the selection prompt and the reduced
-				// action bar stay visible instead of printing a transient error.
+				// Keep the explanation in the repainted page rather than printing
+				// a transient error that the next screen clear would erase.
+				selectionNotice = true
 				continue
 			}
 			user := users[selected].DisplayName
@@ -2487,6 +2494,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		}
 		if n, err := strconv.Atoi(choice); err == nil && known && n >= 1 && n <= len(users) {
 			selected = n - 1
+			selectionNotice = false
 			continue
 		}
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))

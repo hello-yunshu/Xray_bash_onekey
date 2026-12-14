@@ -512,6 +512,64 @@ func TestPublicPortPartialCompact40x24KeepsStateAndFits(t *testing.T) {
 	}
 }
 
+func TestPublicPortResultStatesPaginateWithin40x24InSixLanguages(t *testing.T) {
+	cases := []struct {
+		name   string
+		result menuPortResult
+	}{
+		{name: "ok", result: menuPortResult{oldPort: "8443", newPort: "18445", state: "COMMITTED", committed: true, clientOK: true}},
+		{name: "partial", result: menuPortResult{oldPort: "18087", newPort: "18088", state: "COMMITTED", committed: true}},
+		{name: "rolled-back", result: menuPortResult{
+			oldPort: "8443", newPort: "18445", state: "ROLLED_BACK", failurePoint: "reality-handshake",
+			probe: "failed: timeout", rollback: "ok: old client responds", rollbackOK: true,
+		}},
+	}
+	for _, tc := range cases {
+		for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+			t.Run(tc.name+"/"+lang, func(t *testing.T) {
+				cfg := config{lang: lang}
+				page, options, _ := menuPublicPortResultPageWidth(context.Background(), cfg, tc.result, 40)
+				page = menuResultPage(cfg, page, options)
+				caps := menuTerminalCaps{Columns: 40, Rows: 23}
+				build := func(summary []menuRow, index, count int) menuPage {
+					p := page
+					p.Summary = menuResultWithPageStatus(lang, summary, index, count)
+					p.Footer = menuResultPagerFooter(lang, "menu.port.result.return", index, count, caps)
+					p.Prompt = i18n.T(lang, "menu.prompt")
+					if count > 1 {
+						p.OverflowNotice = ""
+					}
+					return p
+				}
+				pages := menuPaginateResultRowsWithOptions(page.Summary, caps, build, true)
+				if len(pages) == 0 {
+					t.Fatal("no result pages")
+				}
+				for i, rows := range pages {
+					p := build(rows, i, len(pages))
+					rendered := pageRowsForCaps(p, caps, false)
+					if len(rendered) > caps.Rows {
+						t.Fatalf("page %d/%d has %d rows > %d", i+1, len(pages), len(rendered), caps.Rows)
+					}
+					for _, row := range rendered {
+						if width := displayColumns(row.Text); width > caps.Columns {
+							t.Fatalf("page %d has %d-column row: %q", i+1, width, row.Text)
+						}
+					}
+				}
+				if len(options) == 0 {
+					t.Fatal("follow-up actions disappeared")
+				}
+				for _, option := range options {
+					if option.Key == "" || i18n.T(lang, option.LabelKey) == option.LabelKey {
+						t.Fatalf("unresolved option: %+v", option)
+					}
+				}
+			})
+		}
+	}
+}
+
 func TestPublicPortVerifiedRollbackDoesNotClaimNothingWasCommitted(t *testing.T) {
 	for _, lang := range []string{"en", "zh"} {
 		result := menuPortResult{
