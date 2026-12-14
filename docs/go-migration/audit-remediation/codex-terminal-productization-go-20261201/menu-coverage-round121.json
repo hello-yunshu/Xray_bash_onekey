@@ -23,5 +23,23 @@
     "real PTY for all new language/return paths and home unknown advice; certificate/port details not all recaptured",
     "signed component update, remaining dynamic messages, public ACME/trusted certificate, Nginx mutation/rollback and full topology/client matrix",
     "secondary, migration/restore, immediate session disconnect, online Actions, D2-07/D2-13 and formal OPS"
-  ]
+  ],
+  "homeLocales": {
+    "cases": 36,
+    "pass": 36,
+    "scope": "six languages x 40/80/120 columns x 24/40 rows; real PTY prompt/no-catalog plus conservative layout checks; independent text review NONE",
+    "notProven": [
+      "native RTL shaping/bidi",
+      "ANSI/color/glyph visual acceptance",
+      "other screens and result states"
+    ],
+    "evidence": "evidence/round121-20261215/home-locales/validation.json"
+  },
+  "ci340d91953": {
+    "success": 7,
+    "cancelled": 1,
+    "all8Success": false,
+    "testInstallRun": 49400574232,
+    "rerun": "NOT_AUTHORIZED_RESOURCE_NOT_ACCESSIBLE_BY_INTEGRATION"
+  }
 }
