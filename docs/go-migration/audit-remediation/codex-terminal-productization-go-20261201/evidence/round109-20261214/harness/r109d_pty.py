@@ -190,7 +190,7 @@ def scenario_port_preview(container: str, out: Path) -> None:
         # dialable-looking without pointing at anything real.
         m.send("s")
         m.until(b"Public address for these links", timeout=60)
-        m.send("203.0.113.10")
+        m.send("<TEST_IP>")
         m.until(preview_prompt, timeout=60)
         m.save("port-preview-links-en-80x24")
         m.send("0")
@@ -341,7 +341,7 @@ def scenario_port_links(container: str, out: Path) -> None:
         m.until(preview_prompt, timeout=120)
         m.send("s")
         m.until(b"Public address for these links", timeout=60)
-        m.send("203.0.113.10")
+        m.send("<TEST_IP>")
         # The link page owns the screen until "0" is pressed; snapshot it there,
         # not after the preview is drawn again on top of it.
         m.until(b"Return to node management", timeout=90)
