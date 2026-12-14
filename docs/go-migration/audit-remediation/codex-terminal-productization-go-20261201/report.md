@@ -1,8 +1,8 @@
 # 最新状态指针（2026-12-14，Round113）
 
-最终产品提交 `628c33aaf`，r113f SHA-256 `00e21397…8b45`。本轮修复端口链接页一闪而过、用户分页与屏外选择、用户失败原因/诊断入口、`L` 键 IA 冲突、Reality 失败动作顺序、维护失败误标和 7 条中文韩文污染；独立复审发现的“1 显示重试却执行诊断”与多行根因丢失也已修复并有逐键/多行测试。真实 PTY 验证了三用户列表、31 用户翻页清选、链接停留/返回/取消和重复邮箱失败，隔离配置未变，r34 配置与 Xray PID 未变。
+最终产品提交 `caea579b3`，r113h SHA-256 `1f16f556…b0a1`。本轮修复端口链接页一闪而过、用户分页与屏外选择、用户失败原因/诊断入口、`L` 键 IA 冲突、Reality 失败动作顺序、维护失败误标和 7 条中文韩文污染；独立复审发现的“1 显示重试却执行诊断”与多行根因丢失也已修复并有逐键/多行测试。真实 PTY 验证了三用户列表、31 用户翻页清选、链接停留/返回/取消和重复邮箱失败，隔离配置未变，r34 配置与 Xray PID 未变。
 
-r113f 全量 test/vet、CLI+deploy+xraycfg race、1,384 catalog 与构建通过。另更正 Round112 users 实际为 31 用户只读夹具及旧哈希不一致。整体仍 **NO_GO / OPEN**：最终单 SHA 18 屏、六语全状态/尺寸、真实客户端/全拓扑、secondary/session/RTL/Windows/在线翻译/OPS、owner 接受等未关闭。详见 [Round113 报告](report-round113-20261214.md)。
+r113h 全量 test/vet、CLI+deploy+xraycfg race、1,394 catalog 与构建通过；真实中文 doctor 动态备份计数已验证。另更正 Round112 users 实际为 31 用户只读夹具及旧哈希不一致。整体仍 **NO_GO / OPEN**：最终单 SHA 18 屏、六语全状态/尺寸、真实客户端/全拓扑、secondary/session/RTL/Windows/在线翻译/OPS、owner 接受等未关闭。详见 [Round113 报告](report-round113-20261214.md)。
 
 ---
 

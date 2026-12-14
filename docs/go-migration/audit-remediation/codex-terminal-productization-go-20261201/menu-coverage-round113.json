@@ -4,13 +4,14 @@
   "productCommits": [
     "3a26dd6aab1a8961a73feecf1078c86d94a673b8",
     "26f79e1c0766a571efb357fc2610b8b47306c474",
-    "628c33aaf5c7a0627ae8a6e2e30c144428c71e79"
+    "628c33aaf5c7a0627ae8a6e2e30c144428c71e79",
+    "caea579b368ef19123f7a8b139bc2da0f16dcced"
   ],
-  "finalProductCommit": "628c33aaf5c7a0627ae8a6e2e30c144428c71e79",
-  "candidate": "r113f",
-  "candidateSha256": "00e21397575e0c09cbd71e2bb419de82870700a67a7c1bf6fc692e2581328b45",
+  "finalProductCommit": "caea579b368ef19123f7a8b139bc2da0f16dcced",
+  "candidate": "r113h",
+  "candidateSha256": "1f16f55684515dedf478e406e45daa1c5164746ae6040279f46f8d25211fb0a1",
   "realFailureCaptureCandidate": "r113d 1d59d678ce38301541fdee67b5e538d85cbbe735fd80075e7ce8cb10476a1ee1",
-  "catalogMessages": 1384,
+  "catalogMessages": 1394,
   "overallGoal": "GOAL_NO_GO_OPEN",
   "evidence": "evidence/round113-20261214/",
   "report": "report-round113-20261214.md",
@@ -69,7 +70,8 @@
     "r113a": "full pass before follow-up failure-reason iteration",
     "r113d": "full gates passed before independent-review action/language follow-up",
     "r113f": "gofmt, go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1384 and build pass",
-    "log": "evidence/round113-20261214/gates/r113f-full-gates.log"
+    "log": "evidence/round113-20261214/gates/r113h-full-gates.log",
+    "r113h": "gofmt, go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1394 and build pass"
   },
   "independentReview": "Two MAJOR and two MINOR findings were raised; all four CLOSED in scoped rechecks after fixes. This is not overall design, i18n or Goal approval.",
   "notProven": [
@@ -81,5 +83,6 @@
     "real Nginx/TLS partial topology, clients/import/QR/data plane, multi-inbound sharing",
     "secondary, all topologies, migration, restore matrix, session timing, native RTL/Windows/mobile",
     "online Actions translation, D2/OPS, formal release qualification or production deployment"
-  ]
+  ],
+  "realDoctorSmoke": "r113h zh doctor on r34: localized check messages/suggestions and backup count; machine-style summary/evidence-level and asset enums not claimed fully localized"
 }
