@@ -55,7 +55,10 @@ type menuRow struct {
 	// Use for copyable URIs where inserted newlines or indentation would alter
 	// the value; unlike Wrap, it never splits the rendered bytes.
 	MeasureTerminalWrap bool
-	Card                bool
+	// Aligned marks a pre-measured multi-column fact row whose significant
+	// spaces must survive rendering. It is used only after width validation.
+	Aligned bool
+	Card    bool
 }
 
 // menuSection groups related rows. BlankBefore adds one visual gap before the
@@ -330,7 +333,7 @@ func pageRowsForCaps(page menuPage, caps menuTerminalCaps, includeOverflow bool)
 		if text != "" && text[0] != ' ' && text[0] != '\t' {
 			text = gutter + text
 		}
-		if row.Wrap {
+		if row.Wrap && !row.Aligned {
 			wrapWidth := max(1, width-displayColumns(gutter))
 			for _, part := range wrapMenuDescription(text, wrapWidth) {
 				rows = append(rows, renderedMenuRow{menuRow: menuRow{Text: part, Tone: row.Tone, AccentMarker: row.AccentMarker, Card: row.Card}})

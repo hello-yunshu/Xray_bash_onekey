@@ -2448,6 +2448,54 @@ func TestInstalledHomeUsesCompactApplicableServicePanel(t *testing.T) {
 	t.Fatalf("two healthy service facts were not paired: %q", out.String())
 }
 
+func TestInstalledHomeWideFactsUseAlignedColumns(t *testing.T) {
+	data := menuDailyData{
+		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},
+		XrayService:  menuDataValue[string]{State: menuDataKnown, Value: "active"},
+		NginxService: menuDataValue[string]{State: menuDataNotApplicable},
+		Transport:    menuDataValue[string]{State: menuDataKnown, Value: "raw"},
+		TLS:          menuDataValue[string]{State: menuDataKnown, Value: "Reality"},
+		PublicPort:   menuDataValue[string]{State: menuDataKnown, Value: "8443"},
+		Inbounds:     menuDataValue[[]menuDailyInbound]{State: menuDataKnown, Value: []menuDailyInbound{{UserCount: menuDataValue[int]{State: menuDataKnown, Value: 3}}}},
+		Certificate:  menuDataValue[menuCertificateInfo]{State: menuDataKnown, Value: menuCertificateInfo{RemainingDays: 67}},
+	}
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		page := menuHomeInstalledPage(config{lang: lang}, menuTerminalCaps{Columns: 80, Rows: 24}, data)
+		aligned := 0
+		for _, row := range page.Summary {
+			if row.Aligned {
+				aligned++
+				if row.Wrap {
+					t.Fatalf("%s aligned row also marked Wrap", lang)
+				}
+				if got := displayColumns(row.Text); got > 80 {
+					t.Fatalf("%s aligned row width %d > 80", lang, got)
+				}
+			}
+		}
+		if aligned < 2 {
+			t.Errorf("%s wide home aligned fact rows=%d, want service/connection/user-cert where localized values fit", lang, aligned)
+		}
+	}
+}
+
+func TestHomeFactPairUsesColumnsForRealShortStatus(t *testing.T) {
+	a := menuRow{Text: "● Xray active · Nginx N/A"}
+	b := menuRow{Text: "Reality + raw · Public port 8443"}
+	if got := menuHomeFactPair(a, b, 80, true); len(got) != 1 || !got[0].Aligned || strings.Contains(got[0].Text, "·  ") {
+		t.Fatalf("service pair did not use aligned columns: %+v", got)
+	}
+	users := menuRow{Text: "Users 1"}
+	cert := menuRow{Text: "Cert N/A"}
+	if got := menuHomeFactPair(users, cert, 80, true); len(got) != 1 || !got[0].Aligned {
+		t.Fatalf("user/cert pair did not use aligned columns: %+v", got)
+	}
+	longA := menuRow{Text: strings.Repeat("long service state ", 4)}
+	if got := menuHomeFactPair(longA, cert, 80, true); len(got) != 2 || got[0].Aligned {
+		t.Fatalf("long left fact must fall back to separate rows: %+v", got)
+	}
+}
+
 func TestInstalledHomeNarrowSummaryUsesThreeCompactFacts(t *testing.T) {
 	data := menuDailyData{
 		Installation: menuDataValue[bool]{State: menuDataKnown, Value: true},

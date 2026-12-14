@@ -151,6 +151,7 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 	scanner := bufio.NewScanner(opts.In)
 	scanner.Buffer(make([]byte, 1024), 16*1024)
 	page := ""
+	shareHost := ""
 	menuSessionLang = ""
 	for {
 		if err := ctx.Err(); err != nil {
@@ -498,7 +499,11 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if selected.mode == "share" && inboundIndex != nil {
-			menuUsersShare(ctx, scanner, opts, displayCfg, shareUser, *inboundIndex, false)
+			hostValue, ok := menuShareHostForUser(ctx, scanner, opts, displayCfg, shareUser, menuInboundNodeLabel(data, *inboundIndex), shareHost)
+			if ok {
+				shareHost = hostValue
+				menuUsersShareWithHost(ctx, scanner, opts, displayCfg, shareUser, *inboundIndex, hostValue, false)
+			}
 			continue
 		}
 		cmd, commandArgs, _ := strings.Cut(selected.cmd, " ")
@@ -1358,6 +1363,7 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 		statusCard = append(statusCard, status)
 	}
 	var serviceRows, summaryRows []menuRow
+	wideFacts := caps.Columns > 60
 	if data.Installation.State == menuDataKnown && data.Installation.Value {
 		// Show only services relevant to this node role. Pair both states in one
 		// row when they fit; if a translation cannot fit, retain separate rows so
@@ -1385,7 +1391,7 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 					left.Text = i18n.T(cfg.lang, "menu.home.compact.serviceNA", i18n.T(cfg.lang, "menu.xray"))
 				}
 			}
-			paired := menuSummaryPair(left, right, caps.Columns)
+			paired := menuHomeFactPair(left, right, caps.Columns, wideFacts)
 			if len(paired) == 1 {
 				if servicesHealthy {
 					paired[0].Tone = menuToneNormal
@@ -1409,7 +1415,7 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 				serviceRows[i].AccentMarker = true
 			}
 		}
-		summaryRows = append(summaryRows, menuHomeConnectionFacts(cfg.lang, caps.Columns, data)...)
+		summaryRows = append(summaryRows, menuHomeConnectionFacts(cfg.lang, caps.Columns, wideFacts, data)...)
 	}
 	// Keep health rows and connection facts in one aligned panel without
 	// applying a service's health color to an unrelated port or protocol.
@@ -1417,7 +1423,12 @@ func menuHomeInstalledPage(cfg config, caps menuTerminalCaps, data menuDailyData
 	page.Summary = append(page.Summary, summaryRows...)
 	for i := range page.Summary {
 		page.Summary[i].Card = true
-		page.Summary[i].Wrap = true
+		// Aligned wide facts already passed per-column width checks. Preserve
+		// their significant gutter; wrapping them with strings.Fields would
+		// collapse the columns back into a dot-joined sentence.
+		if !page.Summary[i].Aligned {
+			page.Summary[i].Wrap = true
+		}
 	}
 	if advice, ok := menuHomeAdvice(cfg.lang, data); ok {
 		page.Sections = append(page.Sections, menuSection{SeparatorBefore: true, Rows: advice})
@@ -1539,7 +1550,7 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
 // Short labels keep the design's compact summary; menuSummaryPair still falls
 // back to separate rows when a locale cannot fit both facts at the current
 // width. Unknown or unreadable values are never replaced with healthy facts.
-func menuHomeConnectionFacts(lang string, columns int, data menuDailyData) []menuRow {
+func menuHomeConnectionFacts(lang string, columns int, wideFacts bool, data menuDailyData) []menuRow {
 	var rows []menuRow
 	protocol := menuProtocolText(data)
 	if protocol != "" && columns > 80 {
@@ -1548,7 +1559,7 @@ func menuHomeConnectionFacts(lang string, columns int, data menuDailyData) []men
 	if protocol != "" {
 		if data.PublicPort.State == menuDataKnown {
 			port := fmt.Sprintf(i18n.T(lang, "menu.home.compact.port"), data.PublicPort.Value)
-			rows = append(rows, menuSummaryPair(menuRow{Text: protocol}, menuRow{Text: port}, columns)...)
+			rows = append(rows, menuHomeFactPair(menuRow{Text: protocol}, menuRow{Text: port}, columns, wideFacts)...)
 		} else {
 			rows = append(rows, menuRow{Text: protocol})
 		}
@@ -1564,7 +1575,7 @@ func menuHomeConnectionFacts(lang string, columns int, data menuDailyData) []men
 	certRow, hasCert := menuCertificateRow(lang, data, true)
 	switch {
 	case hasUsers && hasCert:
-		rows = append(rows, menuSummaryPair(usersRow, certRow, columns)...)
+		rows = append(rows, menuHomeFactPair(usersRow, certRow, columns, wideFacts)...)
 	case hasUsers:
 		rows = append(rows, usersRow)
 	case hasCert:
@@ -1759,6 +1770,26 @@ func menuRenderInstallGuidance(opts Options, cfg config, role string) {
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+// menuHomeFactPair aligns two independent facts in fixed columns on wide home
+// screens. The gutter is explicit whitespace, not a decorative rule. If either
+// localized value cannot fit its column, the caller gets two separate rows so
+// text is never truncated or squeezed into an unreadable third line.
+func menuHomeFactPair(a, b menuRow, width int, wide bool) []menuRow {
+	if wide {
+		// pageRowsForCaps adds a two-column gutter only when the source does
+		// not already start with whitespace. Reserve that gutter once, then
+		// split the remaining content width into two columns with a 2-col gap.
+		contentWidth := max(1, width-2)
+		leftWidth := (contentWidth - 2) / 2
+		rightWidth := contentWidth - 2 - leftWidth
+		if displayColumns(a.Text) <= leftWidth && displayColumns(b.Text) <= rightWidth {
+			padding := max(2, leftWidth-displayColumns(a.Text)+2)
+			return []menuRow{{Text: a.Text + strings.Repeat(" ", padding) + b.Text, Card: true, Aligned: true}}
+		}
+	}
+	return menuSummaryPair(a, b, width)
 }
 
 func menuSummaryPair(a, b menuRow, width int) []menuRow {
@@ -2229,6 +2260,7 @@ func menuInboundUsers(data menuDailyData, inboundIndex int) ([]menuDailyUser, bo
 // writes unless an explicit action and confirmation both succeed.
 func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, data menuDailyData, inboundIndex int) {
 	selected := -1
+	shareHost := ""
 	userPage, userPageCount := 0, 1
 	for ctx.Err() == nil {
 		cfg = menuSessionConfig(cfg)
@@ -2355,7 +2387,11 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 			user := users[selected].DisplayName
 			switch choice {
 			case "s", "c":
-				menuUsersShare(ctx, scanner, opts, cfg, user, inboundIndex, choice == "c")
+				hostValue, ok := menuShareHostForUser(ctx, scanner, opts, cfg, user, menuInboundNodeLabel(data, inboundIndex), shareHost)
+				if ok {
+					shareHost = hostValue
+					menuUsersShareWithHost(ctx, scanner, opts, cfg, user, inboundIndex, hostValue, choice == "c")
+				}
 			case "r":
 				if users[selected].Primary {
 					menuShowResult(ctx, scanner, opts, cfg, menuPage{
@@ -2466,6 +2502,14 @@ func menuUsersPaginatedPage(cfg config, caps menuTerminalCaps, base menuPage, al
 // menuUsersShare renders one user's connection details only after an explicit
 // request; credentials are never listed by default.
 func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user string, inboundIndex int, qr bool) {
+	hostValue, ok := menuShareHostForUser(ctx, scanner, opts, cfg, user, "", "")
+	if !ok {
+		return
+	}
+	menuUsersShareWithHost(ctx, scanner, opts, cfg, user, inboundIndex, hostValue, qr)
+}
+
+func menuUsersShareWithHost(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user string, inboundIndex int, hostValue string, qr bool) {
 	paths, err := host.NewPaths(cfg.root)
 	if err != nil {
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
@@ -2476,10 +2520,6 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.unavailable"))
 		return
 	}
-	hostValue, ok := menuShareHost(ctx, scanner, opts, cfg)
-	if !ok {
-		return
-	}
 	menuUsersShareJSON(ctx, scanner, opts, cfg, user, inboundIndex, hostValue, path, qr)
 }
 
@@ -2487,24 +2527,50 @@ func menuUsersShare(ctx context.Context, scanner *bufio.Scanner, opts Options, c
 // the SNI as the dial host, so the value is a task input rather than a hidden
 // default; 0/EOF cancels without dispatching anything.
 func menuShareHost(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) (string, bool) {
-	caps := detectMenuTerminalCaps(opts.In, opts.Out)
-	for {
-		writeWrapped(opts.Out, i18n.T(cfg.lang, "menu.share.hostPrompt"), terminalColumns(opts))
-		writeMenuPrompt(opts.Out, caps, "")
-		line, ok := menuReadLine(ctx, scanner, opts, caps)
-		if !ok {
-			return "", false
+	return menuShareHostForUser(ctx, scanner, opts, cfg, "", "", "")
+}
+
+// menuShareHostForUser asks only for the address the client dials. Reality
+// serverNames remain camouflage SNI and are never used as a default. A host
+// already confirmed in this users-page session is an explicit convenience
+// default only; it is not persisted or inferred from the runtime config.
+func menuShareHostForUser(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, user, node, previous string) (string, bool) {
+	previous = strings.TrimSpace(stripTerminalControls(previous))
+	summary := []menuRow{}
+	if strings.TrimSpace(user) != "" {
+		target := menuLabel(cfg.lang, "menu.confirm.target", sanitizeMenuText(user))
+		if strings.TrimSpace(node) != "" {
+			target += " · " + sanitizeMenuText(node)
 		}
-		value := stripTerminalControls(strings.TrimSpace(line))
-		if value == "0" {
-			menuRenderCancelled(opts, cfg)
-			return "", false
-		}
-		if value != "" {
-			return value, true
-		}
-		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		summary = append(summary, menuRow{Text: target, Tone: menuToneMuted, Card: true, Wrap: true})
 	}
+	if previous != "" {
+		summary = append(summary, menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.input.defaultValue"), previous), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	value, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title:           i18n.T(c.lang, "menu.category.2"),
+			Breadcrumb:      i18n.T(c.lang, "menu.users.action.share"),
+			Summary:         summary,
+			Prompt:          i18n.T(c.lang, "menu.share.hostPrompt"),
+			AllowEmpty:      previous != "",
+			CancelReturnKey: "menu.back",
+			Validate: func(raw string) string {
+				if strings.TrimSpace(raw) == "" && previous == "" {
+					return i18n.T(c.lang, "menu.invalid")
+				}
+				return ""
+			},
+		}
+	})
+	if !ok {
+		return "", false
+	}
+	value = strings.TrimSpace(value)
+	if value == "" {
+		value = previous
+	}
+	return value, true
 }
 
 // menuRenderUsers is the non-interactive variant used by tests and by

@@ -63,6 +63,37 @@ func TestMenuUsersShareJSONDispatchAndReturn(t *testing.T) {
 	}
 }
 
+func TestMenuShareHostSessionDefaultIsExplicitAndScoped(t *testing.T) {
+	var out, errOut bytes.Buffer
+	in := strings.NewReader("\nnode.example.net\n")
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	host, ok := menuShareHostForUser(context.Background(), bufio.NewScanner(in), opts, config{lang: "en"}, "alice", "Reality · 8443", "")
+	if !ok || host != "node.example.net" {
+		t.Fatalf("first host=%q ok=%v", host, ok)
+	}
+	if !strings.Contains(out.String(), "alice") || !strings.Contains(out.String(), "Reality · 8443") {
+		t.Fatalf("host input lost selected user/node context: %q", out.String())
+	}
+
+	out.Reset()
+	in2 := strings.NewReader("\n")
+	opts2 := Options{In: in2, Out: &out, Err: &errOut, TTY: true}
+	host, ok = menuShareHostForUser(context.Background(), bufio.NewScanner(in2), opts2, config{lang: "en"}, "bob", "Reality · 8443", host)
+	if !ok || host != "node.example.net" {
+		t.Fatalf("empty input did not reuse confirmed session host: %q %v", host, ok)
+	}
+	if !strings.Contains(out.String(), "Default: node.example.net") {
+		t.Fatalf("session default was not visible before submission: %q", out.String())
+	}
+
+	out.Reset()
+	in3 := strings.NewReader("\n0\n")
+	opts3 := Options{In: in3, Out: &out, Err: &errOut, TTY: true}
+	if host, ok = menuShareHostForUser(context.Background(), bufio.NewScanner(in3), opts3, config{lang: "en"}, "carol", "", ""); ok || host != "" {
+		t.Fatalf("empty first host or cancel returned %q %v", host, ok)
+	}
+}
+
 func TestMenuShareHostCancelReturnsWithoutHost(t *testing.T) {
 	in := strings.NewReader("0\n")
 	var out, errOut bytes.Buffer
