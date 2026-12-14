@@ -23,6 +23,7 @@
     "cli.doctor.cause.clientProbeUnusable",
     "cli.doctor.cause.relayProbeNotStarted",
     "cli.doctor.cause.relayProbeUnusable",
+    "cli.doctor.check.backup.countNewest",
     "cli.doctor.check.backupNone",
     "cli.doctor.check.backupOld",
     "cli.doctor.check.certificateDue",

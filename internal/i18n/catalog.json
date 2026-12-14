@@ -19503,6 +19503,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "249729edc73a1dfd3612f3d6e95ca64e7e4fed263e6fed162324a2721dccfb76"
+    },
+    "cli.doctor.check.backup.countNewest": {
+      "source": "%d backup entr(ies) found; newest %s",
+      "context": "Go CLI doctor dynamic backup count and newest timestamp",
+      "translations": {
+        "en": "%d backup entr(ies) found; newest %s",
+        "zh": "找到 %d 个备份条目；最新时间 %s",
+        "fr": "%d entrée(s) de sauvegarde trouvée(s) ; la plus récente : %s",
+        "fa": "%d مورد پشتیبان یافت شد؛ جدیدترین: %s",
+        "ru": "найдено записей резервных копий: %d; последняя: %s",
+        "ko": "백업 항목 %d개를 찾았으며 최신 시각은 %s입니다"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "30f5436b1a21a0f3efc619c51f0f94e620471c619d3f00779bafa8322b1e447f"
     }
   },
   "translationAcceptance": {

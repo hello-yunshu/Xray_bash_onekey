@@ -229,6 +229,13 @@ func localizedDoctorCheckMessage(lang, id, message string) string {
 			}
 		}
 	}
+	if id == "backup" {
+		if countText, rest, ok := strings.Cut(message, " backup entr(ies) found; newest "); ok {
+			if count, err := strconv.Atoi(strings.TrimSpace(countText)); err == nil && count >= 0 && rest != "" {
+				return i18n.T(lang, "cli.doctor.check.backup.countNewest", count, rest)
+			}
+		}
+	}
 	if id == "relay-config" {
 		if backend, ok := strings.CutPrefix(message, "relay forwards to "); ok && backend != "" {
 			return i18n.T(lang, "cli.doctor.check.relayconfig.forwards", backend)

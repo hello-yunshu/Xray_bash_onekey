@@ -578,6 +578,9 @@ func TestLocalizedDoctorDynamicConnectivityMessages(t *testing.T) {
 		if got := localizedDoctorCheckMessage(lang, "connectivity", "3 inbound(s) probed"); got != i18n.T(lang, "cli.doctor.check.connectivity.probed", 3) {
 			t.Errorf("%s probed count: %q", lang, got)
 		}
+		if got := localizedDoctorCheckMessage(lang, "backup", "61 backup entr(ies) found; newest 2026-12-14T00:59:24Z"); got != i18n.T(lang, "cli.doctor.check.backup.countNewest", 61, "2026-12-14T00:59:24Z") {
+			t.Errorf("%s backup count: %q", lang, got)
+		}
 	}
 }
 
