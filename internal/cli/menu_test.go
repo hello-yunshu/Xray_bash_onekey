@@ -1807,8 +1807,8 @@ func TestPublicPortResultKeysFollowDisplayedActions(t *testing.T) {
 func TestPublicPortPlainStderrFailureKeepsDetailsAction(t *testing.T) {
 	result := menuNewPortResult(config{lang: "zh"}, "8443", "18445", "FAILED", nil, []byte("validator permission denied"))
 	rows := menuPortResultDetailRows("zh", &result)
-	if len(rows) != 1 || !strings.Contains(rows[0].Text, "validator permission denied") {
-		t.Fatalf("plain stderr detail lost: %+v", rows)
+	if len(rows) < 2 || !strings.Contains(rows[len(rows)-1].Text, "validator permission denied") {
+		t.Fatalf("port summary or plain stderr detail lost: %+v", rows)
 	}
 	page, options, _ := menuPublicPortResultPage(context.Background(), config{lang: "zh"}, result)
 	found := false
@@ -3503,6 +3503,9 @@ func TestUsersSelectedObjectIsNamedInSummary(t *testing.T) {
 	}
 	if !strings.Contains(lastFrame, i18n.T("en", "menu.users.selected", "bob")) {
 		t.Fatalf("selected user bob is not named in the summary: %q", lastFrame)
+	}
+	if !strings.Contains(menuComparableText(lastFrame), menuComparableText("Then choose S/C/U/R for this user")) {
+		t.Fatalf("selected user summary does not explain the next object action: %q", lastFrame)
 	}
 }
 

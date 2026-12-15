@@ -4133,32 +4133,32 @@
       "sourceHash": "35a38c356eecc2411c37eb02ee1875471d0f297b043eb09670c32ce5503ce5ac"
     },
     "menu.users.chooseObject": {
-      "source": "Enter a user number to see actions for that user. A adds a new user.",
+      "source": "Select a user number first; then S/C/U/R act on that user. A adds a user.",
       "context": "Go CLI user workspace: compact selection prompt before object actions are revealed",
       "translations": {
-        "en": "Enter a user number to see actions for that user. A adds a new user.",
-        "zh": "输入用户编号查看该用户可执行的操作；A 添加用户。",
-        "fr": "Saisissez un numéro d’utilisateur pour voir ses actions. A ajoute un utilisateur.",
-        "fa": "برای دیدن اقدام‌های آن کاربر شماره او را وارد کنید؛ A کاربر جدید می‌افزاید.",
-        "ru": "Введите номер пользователя, чтобы увидеть действия. A — добавить пользователя.",
-        "ko": "사용자 번호를 입력하면 해당 사용자 작업이 표시됩니다. A는 사용자 추가입니다."
+        "en": "Select a user number first; then S/C/U/R act on that user. A adds a user.",
+        "zh": "先选择用户编号，再用 S/C/U/R 操作该用户；A 添加用户。",
+        "fr": "Sélectionnez d’abord un numéro d’utilisateur, puis S/C/U/R agissent sur cet utilisateur. A ajoute un utilisateur.",
+        "fa": "ابتدا شماره کاربر را انتخاب کنید؛ سپس S/C/U/R روی همان کاربر عمل می‌کنند. A کاربر جدید می‌افزاید.",
+        "ru": "Сначала выберите номер пользователя, затем S/C/U/R выполнят действие для этого пользователя. A — добавить пользователя.",
+        "ko": "먼저 사용자 번호를 선택한 다음 S/C/U/R로 해당 사용자에게 작업을 적용하세요. A는 사용자 추가입니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "2f63cdebbe2ed4144cecd68af63c2e56b299a50d0d542a329b7569fb71628bab"
+      "sourceHash": "53696480794c1c40a57bfcc934542f2263a2bffff84914a25b846b8cdb4ba7d2"
     },
     "menu.users.selected": {
-      "source": "Selected: %s",
+      "source": "Selected: %s. Then choose S/C/U/R for this user.",
       "context": "Go CLI menu: selected user indicator",
       "translations": {
-        "en": "Selected: %s",
-        "zh": "已选：%s",
-        "fr": "Sélectionné : %s",
-        "fa": "انتخاب‌شده: %s",
-        "ru": "Выбрано: %s",
-        "ko": "선택됨: %s"
+        "en": "Selected: %s. Then choose S/C/U/R for this user.",
+        "zh": "已选：%s。然后用 S/C/U/R 操作该用户。",
+        "fr": "Sélectionné : %s. Choisissez ensuite S/C/U/R pour cet utilisateur.",
+        "fa": "انتخاب‌شده: %s. سپس S/C/U/R را برای این کاربر انتخاب کنید.",
+        "ru": "Выбрано: %s. Затем выберите S/C/U/R для этого пользователя.",
+        "ko": "선택됨: %s. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "90140a9b11d109e6c6fe060c904a0886c8eeb1562917918c5c58acb06d814123"
+      "sourceHash": "ece7f519794d39b372af126d2b91099a1e9b9b7d97884ab02c765880e6fffe82"
     },
     "menu.xray": {
       "source": "Xray",
@@ -8991,18 +8991,18 @@
       "sourceHash": "7bf21939653a21957d6155aa3fa1555d660f02ad09172bb8537eb91534458628"
     },
     "menu.port.result.okTitle": {
-      "source": "Public port changed successfully",
+      "source": "Port, service and client checks passed",
       "context": "Go CLI menu: port result page title when every check really passed",
       "translations": {
-        "en": "Public port changed successfully",
-        "zh": "端口修改成功",
-        "fr": "Port public modifié avec succès",
-        "fa": "درگاه عمومی با موفقیت تغییر کرد",
-        "ru": "Публичный порт успешно изменён",
-        "ko": "공개 포트가 변경되었습니다"
+        "en": "Port, service and client checks passed",
+        "zh": "端口、服务和客户端检查均通过",
+        "fr": "Vérifications du port, du service et du client réussies",
+        "fa": "بررسی‌های درگاه، سرویس و کلاینت موفق بود",
+        "ru": "Проверки порта, службы и клиента пройдены",
+        "ko": "포트, 서비스 및 클라이언트 검사를 통과했습니다"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "a211435a28b599061e3037b276de474d0a6d88e246b5e92e7be6a10cf0e61aca"
+      "sourceHash": "d4790deec6efbca8a1a54498236d676fd29190f06b612d9a52f29f7c5d468d00"
     },
     "menu.port.result.arrow": {
       "source": "%s → %s",
@@ -21001,6 +21001,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "2c5c83dcdca7fecd2f3d6aeebfbc10b2bfe2d112a3f1529252da68fd730918de"
+    },
+    "menu.port.result.okClientTitle": {
+      "context": "Go CLI menu: port result outcome separated from independent service verification",
+      "source": "Port changed; client request verified",
+      "translations": {
+        "en": "Port changed; client request verified",
+        "zh": "端口已变更；客户端请求已验证",
+        "fr": "Port modifié ; requête client vérifiée",
+        "fa": "درگاه تغییر کرد؛ درخواست کلاینت تأیید شد",
+        "ru": "Порт изменён; запрос клиента проверен",
+        "ko": "포트가 변경되었으며 클라이언트 요청이 확인되었습니다"
+      },
+      "sourceHash": "1a7ece0e75e5785955569bb268766cfce0de5c4d28b2f1eaad13653d7359b545",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

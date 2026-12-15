@@ -557,17 +557,21 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 }
 
 func menuPortResultDetailRows(lang string, result *menuPortResult) []menuRow {
+	rows := []menuRow{
+		{Text: fmt.Sprintf(i18n.T(lang, "menu.port.result.arrow"), result.oldPort, result.newPort), Tone: menuToneMuted, Card: true},
+	}
 	if result.parsedReport == nil {
 		// A preview/exec failure can be plain stderr with no JSON report. Keep
 		// that detail available instead of filtering the "2" action away.
-		rows := append([]menuRow{}, result.detail...)
+		for _, row := range result.detail {
+			rows = append(rows, row)
+		}
 		if len(result.detail) == 0 && result.stderrDetail != "" {
 			rows = append(rows, menuRow{Text: "stderr: " + result.stderrDetail, Tone: menuToneMuted, Card: true, Wrap: true})
 		}
 		return rows
 	}
 	report := result.parsedReport
-	rows := make([]menuRow, 0, 8)
 	if len(report.Changed) > 0 {
 		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.edit.changed", strings.Join(menuSanitizeList(report.Changed), ", ")), Tone: menuToneMuted, Card: true, Wrap: true})
 	}
@@ -850,8 +854,14 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 	case result.committed:
 		titleKey := "menu.port.result.partialTitle"
 		titleTone := menuToneWarning
+		_, serviceRow, serviceKnown := menuServiceReadiness(ctx, cfg)
 		if result.clientOK {
-			titleKey, titleTone = "menu.port.result.okTitle", menuToneSuccess
+			titleKey, titleTone = "menu.port.result.okClientTitle", menuToneSuccess
+			if serviceKnown {
+				// "All checks passed" requires independent service evidence too.
+				// A client probe alone proves the data path, not this service card.
+				titleKey = "menu.port.result.okTitle"
+			}
 		}
 		if compact && titleKey == "menu.port.result.partialTitle" {
 			titleKey = "menu.port.result.partialTitle.compact"
@@ -864,8 +874,9 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		// validation, readiness and the independent client probe; full commit
 		// and probe evidence remains available under Details.
 		rows = append(rows,
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.validated"), Tone: menuToneSuccess, Card: true})
-		rows = append(rows, menuServiceReadinessRow(ctx, cfg))
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.validated"), Tone: menuToneSuccess, Card: true},
+			serviceRow,
+		)
 		if result.clientOK {
 			rows = append(rows,
 				menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.clientOK"), Tone: menuToneSuccess, Card: true, Wrap: true},
@@ -948,6 +959,7 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.port.result.diagnostics", Action: "details"})
 	case strings.Contains(upper, "NO_CHANGE"):
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+		options = append(options, menuResultOption{Key: "2", LabelKey: "menu.result.details", Action: "details"})
 		action = "done"
 	case menuPublicPortOutcomeUnknown(result):
 		rows = append(rows,
@@ -960,16 +972,9 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneWarning, Card: true, Wrap: true})
 		action = "done"
 	}
-	if len(result.detail) == 0 {
-		// Keep "2" only when there is something to show behind it.
-		filtered := options[:0]
-		for _, option := range options {
-			if option.Key != "2" {
-				filtered = append(filtered, option)
-			}
-		}
-		options = filtered
-	}
+	// "2" always opens the bounded execution summary, including the old/new
+	// ports and transaction state, even when the core returned no stderr or
+	// JSON detail. Never offer an empty Details page.
 	breadcrumbKey := "menu.action.publicPort"
 	if columns > 0 && columns <= 60 {
 		breadcrumbKey = "menu.port.breadcrumb"

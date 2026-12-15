@@ -432,18 +432,52 @@ func menuConfigEditClientRow(lang, verdict string) menuRow {
 // is actually running". It re-reads the existing status snapshot instead of
 // assuming that a committed transaction implies a healthy unit.
 func menuServiceReadinessRow(ctx context.Context, cfg config) menuRow {
+	_, row, _ := menuServiceReadiness(ctx, cfg)
+	return row
+}
+
+// menuServiceReadiness also reports whether the fresh snapshot proves a
+// relevant managed service active. A successful client probe is stronger
+// end-to-end evidence, but it must not turn an unqueried sandbox unit into a
+// confirmed service check.
+func menuServiceReadiness(ctx context.Context, cfg config) (menuDailyData, menuRow, bool) {
 	fresh := readMenuDailyData(ctx, cfg.root, cfg.lang)
+	return menuServiceReadinessFromData(cfg, fresh)
+}
+
+func menuServiceReadinessFromData(cfg config, fresh menuDailyData) (menuDailyData, menuRow, bool) {
 	active := func(value menuDataValue[string]) bool {
 		return value.State == menuDataKnown && strings.EqualFold(strings.TrimSpace(value.Value), "active")
 	}
-	switch {
-	case active(fresh.XrayService):
-		return menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.service.ok", "Xray"), Tone: menuToneSuccess, Card: true, Wrap: true}
-	case active(fresh.NginxService):
-		return menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.service.ok", "Nginx"), Tone: menuToneSuccess, Card: true, Wrap: true}
-	default:
-		return menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.service.unknown"), Tone: menuToneWarning, Card: true, Wrap: true}
+	xrayRequired := fresh.XrayService.State != menuDataNotApplicable
+	nginxRequired := fresh.NginxService.State != menuDataNotApplicable
+	verified := (xrayRequired || nginxRequired) &&
+		(!xrayRequired || active(fresh.XrayService)) &&
+		(!nginxRequired || active(fresh.NginxService))
+	if verified {
+		name := "Xray"
+		if xrayRequired && nginxRequired {
+			name = "Xray + Nginx"
+		} else if !xrayRequired && nginxRequired {
+			name = "Nginx"
+		}
+		return fresh, menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.service.ok", name), Tone: menuToneSuccess, Card: true, Wrap: true}, true
 	}
+	// Keep the actual failed/unknown unit visible rather than replacing it with
+	// a generic warning or letting another active service imply overall health.
+	for _, service := range []struct {
+		name  string
+		value menuDataValue[string]
+	}{{"Xray", fresh.XrayService}, {"Nginx", fresh.NginxService}} {
+		if service.value.State != menuDataNotApplicable && !active(service.value) {
+			row := menuServiceRow(cfg.lang, "menu."+strings.ToLower(service.name), service.value)
+			row.Text = "! " + row.Text
+			row.Tone = menuToneWarning
+			row.Card, row.Wrap = true, true
+			return fresh, row, false
+		}
+	}
+	return fresh, menuRow{Text: "! " + i18n.T(cfg.lang, "menu.result.verify.service.unknown"), Tone: menuToneWarning, Card: true, Wrap: true}, false
 }
 
 func hasWarning(values []string) bool {

@@ -636,6 +636,78 @@ func TestPublicPortResultStatesPaginateWithin40x24InSixLanguages(t *testing.T) {
 	}
 }
 
+func TestPublicPortClientSuccessDoesNotHideUnconfirmedService(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		cfg := config{lang: lang, root: t.TempDir()}
+		result := menuPortResult{oldPort: "8443", newPort: "18443", state: "COMMITTED", committed: true, clientOK: true}
+		page, _, _ := menuPublicPortResultPage(context.Background(), cfg, result)
+		text := menuRowsText(page.Summary)
+		if strings.Contains(text, i18n.T(lang, "menu.port.result.okTitle")) {
+			t.Fatalf("%s: headline claims complete success while service is unconfirmed: %q", lang, text)
+		}
+		if !strings.Contains(text, i18n.T(lang, "menu.port.result.okClientTitle")) {
+			t.Fatalf("%s: verified client outcome title missing: %q", lang, text)
+		}
+		if !strings.Contains(text, i18n.T(lang, "menu.result.verify.service.unknown")) {
+			t.Fatalf("%s: unconfirmed service evidence was hidden: %q", lang, text)
+		}
+	}
+}
+
+func TestPortServiceVerificationMatchesRelevantTopology(t *testing.T) {
+	active := menuDataValue[string]{State: menuDataKnown, Value: "active"}
+	inactive := menuDataValue[string]{State: menuDataKnown, Value: "inactive"}
+	notApplicable := menuDataValue[string]{State: menuDataNotApplicable}
+	for _, tc := range []struct {
+		name string
+		data menuDailyData
+		want bool
+	}{
+		{name: "direct xray active and nginx N/A", data: menuDailyData{XrayService: active, NginxService: notApplicable}, want: true},
+		{name: "direct xray inactive cannot be hidden by active nginx", data: menuDailyData{XrayService: inactive, NginxService: active}, want: false},
+		{name: "managed nginx both active", data: menuDailyData{XrayService: active, NginxService: active}, want: true},
+		{name: "managed nginx inactive", data: menuDailyData{XrayService: active, NginxService: inactive}, want: false},
+		{name: "nginx unknown prevents all-service success", data: menuDailyData{XrayService: active, NginxService: menuDataValue[string]{State: menuDataUnknown}}, want: false},
+		{name: "sandbox unknown", data: menuDailyData{}, want: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, _, got := menuServiceReadinessFromData(config{lang: "en"}, tc.data)
+			if got != tc.want {
+				t.Fatalf("service verified=%v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestPublicPortResultAlwaysKeepsExecutionDetailsAndExplicitReturn(t *testing.T) {
+	cfg := config{lang: "en", root: t.TempDir()}
+	for _, result := range []menuPortResult{
+		{oldPort: "8443", newPort: "18443", state: "COMMITTED", committed: true, clientOK: true},
+		{oldPort: "8443", newPort: "18443", state: "COMMITTED", committed: true},
+		{oldPort: "8443", newPort: "18443", state: "ROLLED_BACK", rollbackOK: true, failurePoint: "preflight"},
+	} {
+		_, options, _ := menuPublicPortResultPage(context.Background(), cfg, result)
+		foundDetails := false
+		for _, option := range options {
+			if option.Key == "2" && option.Action == "details" {
+				foundDetails = true
+			}
+		}
+		if !foundDetails {
+			t.Fatalf("result %s/%+v lost executable Details action: %+v", result.state, result, options)
+		}
+		input := strings.NewReader("0\n")
+		var out, errOut bytes.Buffer
+		menuShowPublicPortResult(context.Background(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut, TTY: true}, cfg, result)
+		text := menuComparableText(out.String())
+		for _, want := range []string{"0  " + i18n.T("en", "menu.port.result.return"), i18n.T("en", "menu.prompt")} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Fatalf("result %s missing %q:\n%s", result.state, want, out.String())
+			}
+		}
+	}
+}
+
 func TestPublicPortVerifiedRollbackDoesNotClaimNothingWasCommitted(t *testing.T) {
 	for _, lang := range []string{"en", "zh"} {
 		result := menuPortResult{
