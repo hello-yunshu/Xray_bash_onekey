@@ -972,11 +972,7 @@ func menuUpdateStatus(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		return
 	}
 	if !report.Configured {
-		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.update.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true},
-			{Text: "C  " + i18n.T(cfg.lang, "menu.action.updateChannelConfigure"), Tone: menuToneAction},
-			{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut},
-		})
+		menuRenderUpdateResultPage(opts, cfg, menuUpdateStatusMissingChannelPage(cfg.lang))
 		if menuWaitForUpdateStatusAction(ctx, scanner, opts, cfg) == "configure" {
 			menuConfigureReleaseChannel(ctx, scanner, opts, cfg)
 		}
@@ -1135,17 +1131,35 @@ func menuUpdateApply(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
 }
 
-func menuRenderUpdateResult(opts Options, cfg config, titleKey string, rows []menuRow) {
+func menuUpdateStatusMissingChannelPage(lang string) menuPage {
+	return menuPage{
+		Title: i18n.T(lang, "menu.action.updateStatus"),
+		Summary: []menuRow{
+			{Text: i18n.T(lang, "menu.update.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: "C  " + i18n.T(lang, "menu.action.updateChannelConfigure"), Tone: menuToneAction},
+		},
+		Footer: []menuRow{{Text: "0  " + i18n.T(lang, "menu.back"), Tone: menuToneShortcut}},
+	}
+}
+
+func menuRenderUpdateResultPage(opts Options, cfg config, page menuPage) {
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
-	page := menuPage{
-		Title:          i18n.T(cfg.lang, titleKey),
-		Summary:        rows,
-		Footer:         []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
-		Prompt:         i18n.T(cfg.lang, "menu.prompt"),
-		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	if page.Prompt == "" {
+		page.Prompt = i18n.T(cfg.lang, "menu.prompt")
+	}
+	if page.OverflowNotice == "" {
+		page.OverflowNotice = i18n.T(cfg.lang, "menu.overflow")
 	}
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func menuRenderUpdateResult(opts Options, cfg config, titleKey string, rows []menuRow) {
+	menuRenderUpdateResultPage(opts, cfg, menuPage{
+		Title:   i18n.T(cfg.lang, titleKey),
+		Summary: rows,
+		Footer:  []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut}},
+	})
 }
 
 func menuUninstall(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) ([]string, bool) {

@@ -313,6 +313,26 @@ func TestMenuUpdateStatusCanConfigureMissingChannelWithoutCLI(t *testing.T) {
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.channel.saved"))) {
 		t.Fatalf("saved result not shown after C shortcut: %q", out.String())
 	}
+	if got := strings.Count(out.String(), "C  "+i18n.T("en", "menu.action.updateChannelConfigure")); got != 1 {
+		t.Fatalf("missing-channel status lost its C shortcut: %q", out.String())
+	}
+}
+
+func TestMenuUpdateStatusMissingChannelHasOneBackFooter(t *testing.T) {
+	page := menuUpdateStatusMissingChannelPage("en")
+	if len(page.Footer) != 1 || !strings.Contains(page.Footer[0].Text, i18n.T("en", "menu.back")) {
+		t.Fatalf("missing-channel footer=%#v, want one Back row", page.Footer)
+	}
+	for _, row := range page.Summary {
+		if strings.Contains(row.Text, i18n.T("en", "menu.back")) {
+			t.Fatalf("status body duplicated shared Back footer: %#v", row)
+		}
+	}
+	var out bytes.Buffer
+	menuRenderUpdateResultPage(Options{In: strings.NewReader(""), Out: &out, TTY: true}, config{lang: "en"}, page)
+	if got := strings.Count(stripTerminalControls(out.String()), "0  "+i18n.T("en", "menu.back")); got != 1 {
+		t.Fatalf("rendered missing-channel page has %d Back rows, want 1:\n%s", got, out.String())
+	}
 }
 
 func TestMenuPortTransportLabelIncludesRealityWithoutNoneNoise(t *testing.T) {
