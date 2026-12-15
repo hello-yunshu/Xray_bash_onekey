@@ -60,10 +60,26 @@
     "rawStreams": 30,
     "vtText": 30,
     "png": 30,
-    "languages": ["en", "zh"],
+    "languages": [
+      "en",
+      "zh"
+    ],
     "narrowFrames": "Chinese 40x24 update-status and hidden-input path",
     "boundary": "not a six-language full-task matrix; no Persian real-transaction frame this round; translations themselves passed all six-language catalog/format checks",
-    "evidence": "evidence/round124-20261215/pty/capture-records.json"
+    "evidence": "evidence/round124-20261215/pty/capture-records.json",
+    "sixLanguageConfirmation": {
+      "flows": 24,
+      "frames": 48,
+      "languages": 6,
+      "widths": [
+        40,
+        80
+      ],
+      "scope": "logs-clean confirmation and default-No cancel only",
+      "evidence": "evidence/round124-20261215/pty-locales/capture-records.json",
+      "review": "evidence/round124-20261215/pty-locales/review.json",
+      "notProven": "full six-language task/result matrix, native RTL/physical terminal, owner visual acceptance"
+    }
   },
   "gates": {
     "localRemote": "r124c go test ./..., go vet ./..., cli/deploy/xraycfg -race, translate_go.py --check and build passed in isolated network namespace",

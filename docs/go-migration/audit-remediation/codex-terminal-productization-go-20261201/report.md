@@ -13,7 +13,7 @@ r124c 全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalo
 
 证据：[30 帧真实 PTY 清单](evidence/round124-20261215/pty/capture-records.json)（每帧含脱敏原始字节、VT 文本和 PNG）、[中文 40 列状态页](evidence/round124-20261215/pty/png/status-zh--23-update-status-missing-zh-40x24.png)、[日志清理结果](evidence/round124-20261215/pty/png/logs-services--35-logs-clean-result-en.png)、[reload 失败如实展示](evidence/round124-20261215/pty/png/logs-services--47-reload-result-en.png)、[TLS 摘要](evidence/round124-20261215/tls-nginx-newport/summary.json)、[CI 快照](evidence/round124-20261215/ci-d34cb5ab2.json) 与 [覆盖账本](menu-coverage-round124.json)。
 
-本轮只采集英文任务路径和中文 40 列窄屏，**不是六语真实事务矩阵**；六语完整性与格式由目录门禁验证。陈旧更新锁、日志轮转、gRPC service name、Reality shortId/私钥流程仍未关闭；owner 视觉签收、全 18 屏/全状态六语、公共受信 ACME、Windows/mobile、原生 RTL、完整拓扑与 OPS/D2 等 Goal 阻断继续存在。整体仍 **NO_GO / OPEN**，Goal 保持 active。
+真实变更结果帧以英文和中文 40 列窄屏为主；另完成 **六语 × 40/80 列的日志清理确认/默认取消矩阵（24 组流程、48 帧）**，但这不是六语全任务/全结果矩阵，波斯语 PNG 也不替代原生 RTL 终端验收。陈旧更新锁、日志轮转、gRPC service name、Reality shortId/私钥流程仍未关闭；owner 视觉签收、全 18 屏/全状态六语、公共受信 ACME、Windows/mobile、原生 RTL、完整拓扑与 OPS/D2 等 Goal 阻断继续存在。整体仍 **NO_GO / OPEN**，Goal 保持 active。
 
 ---
 
