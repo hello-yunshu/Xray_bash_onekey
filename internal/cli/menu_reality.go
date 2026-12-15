@@ -22,6 +22,7 @@ func menuRealityShortIDsTask(ctx context.Context, scanner *bufio.Scanner, opts O
 		{Key: "1", LabelKey: "menu.reality.shortIds.list"},
 		{Key: "2", LabelKey: "menu.reality.shortIds.autoAdd"},
 		{Key: "3", LabelKey: "menu.reality.shortIds.remove"},
+		{Key: "4", LabelKey: "menu.reality.rotate.entry"},
 	}, "menu.cancel")
 	switch choice {
 	case "1":
@@ -30,6 +31,8 @@ func menuRealityShortIDsTask(ctx context.Context, scanner *bufio.Scanner, opts O
 		return menuRealityShortIDsAutoAdd(ctx, scanner, opts, cfg)
 	case "3":
 		return menuRealityShortIDsRemove(ctx, scanner, opts, cfg)
+	case "4":
+		return menuRealityPrivateKeyRotate(ctx, scanner, opts, cfg)
 	default:
 		return false
 	}
@@ -190,6 +193,70 @@ func menuRealityShortIDsRemove(ctx context.Context, scanner *bufio.Scanner, opts
 		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", menuRealityDetail(report.failureDetail)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.reality.shortIds.title"), Summary: resultRows}, nil, "menu.back")
+	return true
+}
+
+func menuRealityPrivateKeyRotate(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) bool {
+	dryArgs := menuRealityEditArgs(cfg, "--rotate-reality-private-key", "--dry-run")
+	code, raw, errRaw := menuRealityDispatch(ctx, opts, cfg, "xray", dryArgs)
+	var preview menuConfigEditReport
+	if code != 0 || json.Unmarshal(raw, &preview) != nil {
+		menuRealityShortIDsFailure(ctx, scanner, opts, cfg, "menu.reality.rotate.previewFailed", errRaw)
+		return true
+	}
+	if preview.NoChanges || len(preview.Changed) == 0 {
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.reality.rotate.title"), Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.reality.rotate.noChange"), Tone: menuToneMuted, Wrap: true, Card: true}}}, nil, "menu.back")
+		return true
+	}
+	summary := []menuRow{
+		{Text: i18n.T(cfg.lang, "cli.xray.edit.rotateImpact"), Tone: menuToneError, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.reality.rotate.oldLinkHidden"), Tone: menuToneWarning, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.reality.rotate.typePrompt", rotateConfirmPhrase), Tone: menuToneWarning, Wrap: true, Card: true},
+	}
+	phrase, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title: i18n.T(c.lang, "menu.reality.rotate.title"), Breadcrumb: i18n.T(c.lang, "menu.action.editConfig"),
+			Summary: summary, Prompt: i18n.T(c.lang, "menu.reality.rotate.typeShort"), InlineValidation: true,
+			Validate: func(value string) string {
+				if value != rotateConfirmPhrase {
+					return i18n.T(c.lang, "menu.reality.rotate.mismatch")
+				}
+				return ""
+			},
+		}
+	})
+	if !ok || phrase != rotateConfirmPhrase || ctx.Err() != nil {
+		return false
+	}
+	applyArgs := menuRealityEditArgs(cfg, "--rotate-reality-private-key", "--confirm-reality-rotation", rotateConfirmPhrase, "--yes")
+	code, raw, errRaw = menuRealityDispatch(ctx, opts, cfg, "xray", applyArgs)
+	var report menuConfigEditReport
+	if json.Unmarshal(raw, &report) != nil {
+		report = menuConfigEditReport{}
+	}
+	if code != 0 {
+		report.failureDetail = menuRealityDetail(string(errRaw))
+	}
+	rows := []menuRow{}
+	if code == 0 {
+		doneKey := "menu.reality.rotate.done"
+		if strings.HasPrefix(report.RealityProbe, "ok:") {
+			doneKey = "menu.reality.rotate.doneWithProbe"
+		}
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, doneKey), Tone: menuToneSuccess, Wrap: true, Card: true})
+	} else {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.rotate.failed"), Tone: menuToneError, Wrap: true, Card: true})
+	}
+	if report.RealityProbe != "" {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.probe", menuRealityDetail(report.RealityProbe)), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	if report.RealityRollbackProbe != "" {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.rollbackProbe", menuRealityDetail(report.RealityRollbackProbe)), Tone: menuToneWarning, Wrap: true, Card: true})
+	}
+	if report.failureDetail != "" {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", menuRealityDetail(report.failureDetail)), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.reality.rotate.title"), Summary: rows}, nil, "menu.back")
 	return true
 }
 

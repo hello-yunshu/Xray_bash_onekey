@@ -173,6 +173,106 @@ func TestMenuRealityShortIDsRemoveSelectedID(t *testing.T) {
 	})
 }
 
+func TestMenuRealityPrivateKeyRotationRequiresExactPhrase(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	var calls [][]string
+	const secretURI = "vless://11111111-2222-3333-4444-555555555555@example.invalid/?sid=abcd1234"
+	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		report := menuConfigEditReport{Changed: []string{"reality-private-key"}, PrivateKeyRotated: true, OldShareURI: secretURI}
+		if containsArg(args, "--dry-run") {
+			report.Disconnect = true
+		} else {
+			report.RealityProbe = "ok: vless+reality handshake+request through 127.0.0.1:8443"
+		}
+		raw, _ := json.Marshal(report)
+		return 0, raw, nil
+	}
+
+	t.Run("wrong phrase then exact phrase applies once", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("4\nwrong-phrase\nrotate-reality-key\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 2 {
+			t.Fatalf("calls=%#v want dry-run and apply", calls)
+		}
+		if !containsArg(calls[0], "--rotate-reality-private-key") || !containsArg(calls[0], "--dry-run") {
+			t.Fatalf("preview args=%q", calls[0])
+		}
+		if !containsArg(calls[1], "--rotate-reality-private-key") || !containsArg(calls[1], "--yes") || !containsArg(calls[1], "--confirm-reality-rotation") || !containsArg(calls[1], rotateConfirmPhrase) {
+			t.Fatalf("apply args=%q", calls[1])
+		}
+		if containsArg(calls[1], "--dry-run") {
+			t.Fatalf("apply retained dry-run: %q", calls[1])
+		}
+		text := menuComparableText(menuLogDisplayText(out.String()))
+		if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.reality.rotate.mismatch"))) {
+			t.Fatalf("missing phrase mismatch: %s", out.String())
+		}
+		for _, forbidden := range []string{"vless://", "11111111-2222-3333-4444-555555555555", "sid=abcd1234"} {
+			if strings.Contains(out.String(), forbidden) {
+				t.Fatalf("rotation page leaked %q: %s", forbidden, out.String())
+			}
+		}
+	})
+
+	for _, tc := range []struct {
+		name      string
+		input     string
+		wantCalls int
+	}{
+		{name: "zero cancels", input: "4\n0\n", wantCalls: 1},
+		{name: "EOF cancels", input: "4\n", wantCalls: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls = nil
+			in := strings.NewReader(tc.input)
+			var out bytes.Buffer
+			menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			if len(calls) != tc.wantCalls {
+				t.Fatalf("%s calls=%#v want %d", tc.name, calls, tc.wantCalls)
+			}
+			for _, args := range calls {
+				if containsArg(args, "--yes") {
+					t.Fatalf("%s reached apply: %#v", tc.name, calls)
+				}
+			}
+		})
+	}
+}
+
+func TestMenuRealityRotationFailureShowsRollbackWithoutOldURI(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	const secretURI = "vless://11111111-2222-3333-4444-555555555555@example.invalid/?sid=abcd1234"
+	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		report := menuConfigEditReport{Changed: []string{"reality-private-key"}, OldShareURI: secretURI}
+		if !containsArg(args, "--dry-run") {
+			report.RealityProbe = "failed: new link rejected"
+			report.RealityRollbackProbe = "ok: old link still completes a vless+reality handshake+request"
+			raw, _ := json.Marshal(report)
+			return 1, raw, []byte("reality handshake failed; rolled back\n")
+		}
+		raw, _ := json.Marshal(report)
+		return 0, raw, nil
+	}
+	in := strings.NewReader("4\nrotate-reality-key\n0\n")
+	var out bytes.Buffer
+	menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+	text := menuComparableText(menuLogDisplayText(out.String()))
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.reality.rotate.failed"))) {
+		t.Fatalf("failure result missing: %s", out.String())
+	}
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.reality.shortIds.rollbackProbe", menuRealityDetail("ok: old link still completes a vless+reality handshake+request")))) {
+		t.Fatalf("rollback probe missing: %s", out.String())
+	}
+	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.reality.rotate.done"))) || strings.Contains(out.String(), "vless://") || strings.Contains(out.String(), secretURI) {
+		t.Fatalf("failure was presented as success or leaked old URI: %s", out.String())
+	}
+}
+
 func TestMenuRealityRemoveSuccessCopyDistinguishesProbe(t *testing.T) {
 	original := menuRealityDispatch
 	t.Cleanup(func() { menuRealityDispatch = original })
@@ -382,6 +482,34 @@ func TestMenuRealityRemoveConfirmationFitsNarrowTerminals(t *testing.T) {
 				for _, row := range rows {
 					if got := displayColumns(row.Text); got > width {
 						t.Fatalf("unwrapped prompt row width %d > %d: %q", got, width, row.Text)
+					}
+				}
+			})
+		}
+	}
+}
+
+func TestMenuRealityRotationConfirmationFitsNarrowTerminals(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, width := range []int{40, 80, 120} {
+			t.Run(lang+"/"+strconv.Itoa(width), func(t *testing.T) {
+				page := menuPage{
+					Title: i18n.T(lang, "menu.reality.rotate.title"), Breadcrumb: i18n.T(lang, "menu.action.editConfig"),
+					Summary: []menuRow{
+						{Text: i18n.T(lang, "cli.xray.edit.rotateImpact"), Tone: menuToneError, Wrap: true, Card: true},
+						{Text: i18n.T(lang, "menu.reality.rotate.oldLinkHidden"), Tone: menuToneWarning, Wrap: true, Card: true},
+						{Text: i18n.T(lang, "menu.reality.rotate.typePrompt", rotateConfirmPhrase), Tone: menuToneWarning, Wrap: true, Card: true},
+					},
+					Footer: menuShortcutRows(lang, menuTerminalCaps{Columns: width}, "0", "menu.cancel"),
+					Prompt: i18n.T(lang, "menu.reality.rotate.typeShort"),
+				}
+				rows := pageRows(page, width, false)
+				if len(rows) > 23 {
+					t.Fatalf("rotation confirmation uses %d rows, want <=23", len(rows))
+				}
+				for _, row := range rows {
+					if got := displayColumns(row.Text); got > width {
+						t.Fatalf("unwrapped row width %d > %d: %q", got, width, row.Text)
 					}
 				}
 			})

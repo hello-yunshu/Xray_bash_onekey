@@ -20429,18 +20429,18 @@
       "sourceHash": "056e33fb1b1c85cb687de33efe49c7c25a81397e933527727c4a4a993147c329"
     },
     "menu.reality.shortIds.choose": {
-      "source": "View accepted short IDs, generate an additional ID, or remove one selected ID. Private-key rotation remains a separate high-risk CLI operation.",
-      "context": "Go Reality shortId task scope includes selected removal but not private-key rotation",
+      "source": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+      "context": "Go Reality credential management menu scope including private-key rotation",
       "translations": {
-        "en": "View accepted short IDs, generate an additional ID, or remove one selected ID. Private-key rotation remains a separate high-risk CLI operation.",
-        "zh": "查看已接受的 short ID、额外生成一个 ID，或移除选中的 ID。私钥轮换仍是另一项高风险 CLI 操作。",
-        "fr": "Affichez les short IDs acceptés, générez un ID supplémentaire ou supprimez un ID sélectionné. La rotation de la clé privée reste une opération CLI distincte à haut risque.",
-        "fa": "short IDهای پذیرفته‌شده را ببینید، یک ID اضافی تولید کنید یا ID انتخاب‌شده را حذف کنید. چرخش کلید خصوصی همچنان یک عملیات پرخطر و جداگانهٔ CLI است.",
-        "ru": "Просматривайте принятые short ID, создавайте дополнительный ID или удаляйте выбранный ID. Ротация закрытого ключа остаётся отдельной высокорисковой операцией CLI.",
-        "ko": "허용된 short ID를 보거나 추가 ID를 생성하고 선택한 ID를 제거할 수 있습니다. 개인 키 교체는 별도의 고위험 CLI 작업으로 남아 있습니다."
+        "en": "View or add accepted short IDs, remove one selected ID, or rotate the Reality private key. Key rotation invalidates every existing client link.",
+        "zh": "查看或添加已接受的 short ID、移除选中 ID，或轮换 Reality 私钥。私钥轮换会使所有现有客户端链接失效。",
+        "fr": "Affichez ou ajoutez des short IDs acceptés, supprimez un ID sélectionné ou faites pivoter la clé privée Reality. La rotation invalide tous les liens clients existants.",
+        "fa": "short IDهای پذیرفته‌شده را ببینید یا اضافه کنید، ID انتخاب‌شده را حذف کنید یا کلید خصوصی Reality را بچرخانید. چرخش کلید همه پیوندهای کلاینت موجود را باطل می‌کند.",
+        "ru": "Просматривайте и добавляйте принятые short ID, удаляйте выбранный ID или меняйте закрытый ключ Reality. Смена ключа делает недействительными все существующие клиентские ссылки.",
+        "ko": "허용된 short ID를 보거나 추가하고 선택한 ID를 제거하거나 Reality 개인 키를 교체합니다. 키 교체 시 기존 클라이언트 링크가 모두 무효화됩니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "d377c2dd621b09159a2ba5b2499ac9534dc2ec2188d8cab8705853c411ff59ee"
+      "sourceHash": "41344bfa69afcfe99d4b3465bd3a72f3b1c637ca5aa459b4826ef99891955b98"
     },
     "menu.reality.shortIds.list": {
       "source": "View accepted short IDs",
@@ -20847,6 +20847,160 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "9e74f69d110f17d304ed3a943ba87d3f79b410bbf196d24b22e59fa472f6d326"
+    },
+    "menu.reality.rotate.entry": {
+      "source": "Rotate Reality private key…",
+      "context": "Go Reality private-key rotation menu entry",
+      "translations": {
+        "en": "Rotate Reality private key…",
+        "zh": "轮换 Reality 私钥…",
+        "fr": "Faire pivoter la clé privée Reality…",
+        "fa": "چرخاندن کلید خصوصی Reality…",
+        "ru": "Сменить закрытый ключ Reality…",
+        "ko": "Reality 개인 키 교체…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "54f08ba94a771117a4c70f0e7f3c27e05f148bced06a579267294bd6e687187b"
+    },
+    "menu.reality.rotate.title": {
+      "source": "Rotate Reality private key",
+      "context": "Go Reality private-key rotation page title",
+      "translations": {
+        "en": "Rotate Reality private key",
+        "zh": "轮换 Reality 私钥",
+        "fr": "Faire pivoter la clé privée Reality",
+        "fa": "چرخاندن کلید خصوصی Reality",
+        "ru": "Смена закрытого ключа Reality",
+        "ko": "Reality 개인 키 교체"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "349a3ab94b56aa7007dcd56f8369268354c3aae7a413ba7ac599a4210aae8455"
+    },
+    "menu.reality.rotate.oldLinkHidden": {
+      "source": "The old link is not displayed and cannot be kept alive. After rotation, distribute the new link through Share and update every client.",
+      "context": "Go Reality rotation old-link warning without exposing URI",
+      "translations": {
+        "en": "The old link is not displayed and cannot be kept alive. After rotation, distribute the new link through Share and update every client.",
+        "zh": "不显示旧链接，也无法让它继续使用。轮换后请通过“分享”分发新链接，并更新所有客户端。",
+        "fr": "L’ancien lien n’est pas affiché et ne peut pas rester actif. Après la rotation, distribuez le nouveau lien via Partage et mettez à jour chaque client.",
+        "fa": "پیوند قدیمی نمایش داده نمی‌شود و قابل حفظ نیست. پس از چرخش، پیوند جدید را از طریق اشتراک توزیع و همه کلاینت‌ها را به‌روزرسانی کنید.",
+        "ru": "Старая ссылка не отображается и не может остаться рабочей. После смены распространите новую ссылку через «Поделиться» и обновите всех клиентов.",
+        "ko": "기존 링크는 표시되지 않으며 계속 사용할 수 없습니다. 교체 후 공유를 통해 새 링크를 배포하고 모든 클라이언트를 업데이트하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8601855402c3dd8560d34920d6aec83812e8bfc8c5e41f851538789ee9a54c12"
+    },
+    "menu.reality.rotate.typePrompt": {
+      "source": "Type %s exactly to rotate the private key, or 0 to cancel:",
+      "context": "Go Reality private-key rotation exact phrase instruction",
+      "translations": {
+        "en": "Type %s exactly to rotate the private key, or 0 to cancel:",
+        "zh": "精确输入 %s 以轮换私钥，或输入 0 取消：",
+        "fr": "Saisissez exactement %s pour faire pivoter la clé, ou 0 pour annuler :",
+        "fa": "برای چرخش کلید، %s را دقیقاً وارد کنید یا 0 را برای انصراف بزنید:",
+        "ru": "Введите %s точно для смены ключа или 0 для отмены:",
+        "ko": "개인 키를 교체하려면 %s을(를) 정확히 입력하고, 취소하려면 0을 입력하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "05a0f030aec52f556dc1123b6735dd6021c76c6f8326ca9498521ceec1353ab8"
+    },
+    "menu.reality.rotate.typeShort": {
+      "source": "Confirmation phrase:",
+      "context": "Go Reality rotation compact input prompt",
+      "translations": {
+        "en": "Confirmation phrase:",
+        "zh": "确认短语：",
+        "fr": "Phrase de confirmation :",
+        "fa": "عبارت تأیید:",
+        "ru": "Фраза подтверждения:",
+        "ko": "확인 문구:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d9f082c948ed690a4bf7f915d9b3aed41c042b9aef85945348c59d0b1ab37e21"
+    },
+    "menu.reality.rotate.mismatch": {
+      "source": "The phrase does not match. Nothing was rotated; enter the exact phrase or 0 to cancel.",
+      "context": "Go Reality rotation phrase mismatch",
+      "translations": {
+        "en": "The phrase does not match. Nothing was rotated; enter the exact phrase or 0 to cancel.",
+        "zh": "短语不匹配，未轮换任何内容；请输入完全一致的短语，或输入 0 取消。",
+        "fr": "La phrase ne correspond pas. Rien n’a été pivoté ; saisissez la phrase exacte ou 0 pour annuler.",
+        "fa": "عبارت مطابقت ندارد. چیزی چرخانده نشد؛ عبارت دقیق را وارد کنید یا 0 را برای انصراف بزنید.",
+        "ru": "Фраза не совпадает. Ключ не изменён; введите точную фразу или 0 для отмены.",
+        "ko": "문구가 일치하지 않습니다. 교체되지 않았으므로 정확한 문구를 입력하거나 0을 입력해 취소하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cc76248ecc64ab77807abbcad4c630cfd9979f1ded88b5460877c023e10a5f92"
+    },
+    "menu.reality.rotate.previewFailed": {
+      "source": "Private-key rotation was not previewed. No phrase confirmation or apply was started; review the reason below.",
+      "context": "Go Reality rotation dry-run failure",
+      "translations": {
+        "en": "Private-key rotation was not previewed. No phrase confirmation or apply was started; review the reason below.",
+        "zh": "无法预览私钥轮换，因此未开始短语确认或应用。请查看以下原因。",
+        "fr": "Impossible de prévisualiser la rotation. Aucune confirmation par phrase ni application n’a commencé ; examinez la raison ci-dessous.",
+        "fa": "پیش‌نمایش چرخش کلید ممکن نشد. هیچ تأیید عبارت یا اعمالی آغاز نشد؛ دلیل زیر را بررسی کنید.",
+        "ru": "Не удалось подготовить просмотр смены ключа. Подтверждение фразой и применение не запускались; проверьте причину ниже.",
+        "ko": "개인 키 교체를 미리 볼 수 없습니다. 문구 확인이나 적용이 시작되지 않았으므로 아래 원인을 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a6af851f912d9cb12d4093078e73f25bed34de81e0dd8e52695019348cfd9d9d"
+    },
+    "menu.reality.rotate.noChange": {
+      "source": "The core reported no private-key change. No rotation or client disruption is claimed.",
+      "context": "Go Reality rotation no-change result",
+      "translations": {
+        "en": "The core reported no private-key change. No rotation or client disruption is claimed.",
+        "zh": "core 报告私钥没有变化；不会声称已轮换或影响客户端。",
+        "fr": "Le noyau n’a signalé aucun changement de clé privée. Aucune rotation ni interruption client n’est déclarée.",
+        "fa": "هسته هیچ تغییر کلید خصوصی گزارش نکرد. چرخش یا قطعی کلاینت اعلام نمی‌شود.",
+        "ru": "Ядро сообщило об отсутствии изменений закрытого ключа. Смена или разрыв клиентов не заявляются.",
+        "ko": "핵심이 개인 키 변경 없음을 보고했습니다. 교체나 클라이언트 중단을 선언하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "59a3f8b4cac8ec1a4b0bea998d392acd789440322a85bc467bbc86d88728d720"
+    },
+    "menu.reality.rotate.done": {
+      "source": "The Reality private key was rotated by the edit transaction. Every client needs the new Share link; this result alone does not prove a successful connection.",
+      "context": "Go Reality rotation committed without probe success claim",
+      "translations": {
+        "en": "The Reality private key was rotated by the edit transaction. Every client needs the new Share link; this result alone does not prove a successful connection.",
+        "zh": "编辑事务已轮换 Reality 私钥。所有客户端都需要新的“分享”链接；仅凭此结果不能证明连接成功。",
+        "fr": "La clé privée Reality a été pivotée par la transaction. Chaque client a besoin du nouveau lien Partage ; ce résultat ne prouve pas à lui seul une connexion réussie.",
+        "fa": "کلید خصوصی Reality توسط تراکنش ویرایش چرخانده شد. همه کلاینت‌ها به پیوند اشتراک جدید نیاز دارند؛ این نتیجه به‌تنهایی اتصال موفق را اثبات نمی‌کند.",
+        "ru": "Закрытый ключ Reality изменён транзакцией. Всем клиентам нужна новая ссылка «Поделиться»; этот результат сам по себе не доказывает успешное подключение.",
+        "ko": "편집 트랜잭션이 Reality 개인 키를 교체했습니다. 모든 클라이언트에 새 공유 링크가 필요하며 이 결과만으로 연결 성공이 증명되지는 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2b1068fd1bc415be59972ce1d51e4b9c4a44cc87ea024e46e78aa338d21c638e"
+    },
+    "menu.reality.rotate.doneWithProbe": {
+      "source": "The Reality private key was rotated and the core probe with the new link succeeded. Distribute the new Share link to every client; the old link cannot be restored for normal use.",
+      "context": "Go Reality rotation committed with successful new-link probe",
+      "translations": {
+        "en": "The Reality private key was rotated and the core probe with the new link succeeded. Distribute the new Share link to every client; the old link cannot be restored for normal use.",
+        "zh": "Reality 私钥已轮换，core 使用新链接的探测成功。请向所有客户端分发新的“分享”链接；旧链接无法恢复正常使用。",
+        "fr": "La clé privée Reality a été pivotée et la sonde du noyau avec le nouveau lien a réussi. Distribuez le nouveau lien Partage à chaque client ; l’ancien lien ne peut pas être rétabli pour un usage normal.",
+        "fa": "کلید خصوصی Reality چرخانده شد و بررسی هسته با پیوند جدید موفق بود. پیوند اشتراک جدید را به همه کلاینت‌ها بدهید؛ پیوند قدیمی برای استفاده عادی قابل بازگردانی نیست.",
+        "ru": "Закрытый ключ Reality изменён, проверка ядра с новой ссылкой прошла успешно. Раздайте новую ссылку «Поделиться» всем клиентам; старую ссылку нельзя восстановить для обычной работы.",
+        "ko": "Reality 개인 키가 교체되고 새 링크에 대한 핵심 프로브가 성공했습니다. 모든 클라이언트에 새 공유 링크를 배포하세요. 기존 링크를 정상 사용으로 되돌릴 수는 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "da33fedc7a7c01de3315dea17c982ba32a8687e8b46545e5b20d976db479c668"
+    },
+    "menu.reality.rotate.failed": {
+      "source": "Private-key rotation did not complete successfully. Do not distribute a presumed new link yet; inspect the diagnostic and rollback probe below.",
+      "context": "Go Reality rotation failure and rollback result",
+      "translations": {
+        "en": "Private-key rotation did not complete successfully. Do not distribute a presumed new link yet; inspect the diagnostic and rollback probe below.",
+        "zh": "私钥轮换未成功完成。暂时不要分发假定的新链接；请查看以下诊断和回滚探测。",
+        "fr": "La rotation de la clé privée n’a pas abouti. Ne distribuez pas encore un nouveau lien supposé ; examinez le diagnostic et la sonde de retour arrière ci-dessous.",
+        "fa": "چرخش کلید خصوصی با موفقیت کامل نشد. فعلاً پیوند جدید فرضی را توزیع نکنید؛ تشخیص و بررسی بازگشت را در زیر ببینید.",
+        "ru": "Смена закрытого ключа не завершена успешно. Пока не распространяйте предполагаемую новую ссылку; проверьте диагностику и проверку отката ниже.",
+        "ko": "개인 키 교체가 성공적으로 완료되지 않았습니다. 추정되는 새 링크를 아직 배포하지 말고 아래 진단과 롤백 프로브를 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2c5c83dcdca7fecd2f3d6aeebfbc10b2bfe2d112a3f1529252da68fd730918de"
     }
   },
   "translationAcceptance": {
