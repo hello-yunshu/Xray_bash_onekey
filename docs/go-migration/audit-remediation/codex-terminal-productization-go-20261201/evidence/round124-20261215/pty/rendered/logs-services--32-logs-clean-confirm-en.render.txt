@@ -1,0 +1,24 @@
+  Clean or truncate logs… / Logs and traffic
+
+  Cleaning truncates Xray and Nginx *.log files. Current diagnostic records
+  will be lost; this does not delete rotated archives.
+  The running services keep their log file handles. No restart or
+  configuration change is performed.
+  Default is cancel. Choose 1 to continue.
+
+  1  Truncate current log files
+  0  Cancel
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

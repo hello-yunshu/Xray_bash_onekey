@@ -1,3 +1,22 @@
+# Round124 增量：更新源、日志清理与服务任务进入菜单
+
+本轮关闭三项经独立审计确认的 CLI-only/流程断端，并修复复审发现的两个路由/安全问题。产品提交为 `bc586ede8` 与 `d34cb5ab2`，最终候选 **r124c** / `7df9293d…b13f`，catalog **1,435**。
+
+- **更新源闭环**：更新菜单新增 `4 Configure update source`；未配置状态页另有 `C` 快捷入口。复用 `release.ValidateManifestURL` 与 `update configure`，确认页默认否，只保存来源而不下载/替换。真实 PTY 验证取消不写、确认后在一次性 `--root` 写入；完整 URL/token 在原始终端字节中出现 **0 次**。敏感输入在真实 TTY 关闭 ECHO，非 TTY 测试输入保持原行为，无法安全关闭回显时失败关闭；组件更新源同样受保护。
+- **日志清理闭环**：`5 → T → 4` 接入 `xray logs clean --yes --json`，说明当前诊断丢失、不删轮转归档、保留句柄且不重启。真实确认后截断 2 个 Xray 日志、报告释放 5,751 字节、失败 0；两个 inode 不变、大小为 0，Xray 保持 active。partial/failed 与底层原因均有类型化结果，不再吞掉错误。
+- **服务闭环**：`5 → S` 增加 `5 Reload service configuration` 与 `6 View recent service logs`，复用 `service reload/status` 和 `service logs --lines 100 --json`。journal 输出经过既有终端控制符/凭据脱敏和 UTF-8 安全截断，支持分页。真实 journal 返回 100 行并显示 8 页；隔离单元不支持 reload，systemctl 退出 3，菜单明确显示失败与 active 状态，**没有宣称 reload 成功**。
+- **编号与界面修正**：新路由追加到旧序列之后，`5/7` 仍是服务状态，`5-all` 与分类页共用冻结的 1..13 旧编号；补主循环路由回归。截图审查发现未配置更新源页重复显示 Back，已删除正文重复行、增加单页渲染断言，并用 r124c 重拍全部 30 帧。
+
+r124c 全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与构建在隔离网络命名空间通过。`d34cb5ab2` 的 **8 条可见运行全部 success**（7 个工作流 + 额外 Privacy Guard）。`bc586ede8` 的 `ws_grpc_xhttp` Test Install 曾因 Ubuntu 26.04 访问 `packages.microsoft.com` 得到 **403** 而失败，`release-gate` 继承该矩阵结果；失败日志与原因保留，后续提交全绿，不把历史失败改写成通过。Windows 新增 ECHO 控制文件通过目标平台编译，但完整 Windows 构建仍被既有 `host/lock.go`、`acme` 的 Unix 系统调用阻断，不能宣称 Windows 全量通过。
+
+**TLS 新端口数据面有新证据**：在一次性 TLS/WS Nginx 克隆中，真实 Xray 26.11.9 客户端经 Nginx/TLS/WS 请求 `example.com`，8443、新端口 **18446**、故障回滚后的 8443 均为 **HTTP 200 / 589 字节**，固定同一叶证书。注入 nginx reload 失败后，旧配置恢复且旧链路复测通过；Xray 配置 SHA 不变，临时容器和凭据已删除，r55/r34 未停未改。首次无效 PATH 注入曾使 18447 正常提交，已立即恢复并单独披露。**证书已于 2026-12-14 过期，系统 CA 不信任；这只证明固定叶证书与数据面，不证明公开可信 TLS，也不等于本轮已通过真实菜单驱动该端口变更。**
+
+证据：[30 帧真实 PTY 清单](evidence/round124-20261215/pty/capture-records.json)（每帧含脱敏原始字节、VT 文本和 PNG）、[中文 40 列状态页](evidence/round124-20261215/pty/png/status-zh--23-update-status-missing-zh-40x24.png)、[日志清理结果](evidence/round124-20261215/pty/png/logs-services--35-logs-clean-result-en.png)、[reload 失败如实展示](evidence/round124-20261215/pty/png/logs-services--47-reload-result-en.png)、[TLS 摘要](evidence/round124-20261215/tls-nginx-newport/summary.json)、[CI 快照](evidence/round124-20261215/ci-d34cb5ab2.json) 与 [覆盖账本](menu-coverage-round124.json)。
+
+本轮只采集英文任务路径和中文 40 列窄屏，**不是六语真实事务矩阵**；六语完整性与格式由目录门禁验证。陈旧更新锁、日志轮转、gRPC service name、Reality shortId/私钥流程仍未关闭；owner 视觉签收、全 18 屏/全状态六语、公共受信 ACME、Windows/mobile、原生 RTL、完整拓扑与 OPS/D2 等 Goal 阻断继续存在。整体仍 **NO_GO / OPEN**，Goal 保持 active。
+
+---
+
 # Round123 增量：隔离 Nginx/TLS 端口变更与恢复
 
 在不停止、不修改 `idleleo-r55-nginx` 的前提下，用同镜像和受管配置副本启动一次性 TLS/WS 容器，运行 r122a 真实菜单完成 `8443→18446` 预览/确认：Nginx 实际监听 18446，metadata 端口更新，Xray/Nginx active，但核心未返回客户端探测结论，因此只记为 **COMMITTED / 客户端未验证**。随后经真实菜单恢复 `18446→8443`，Nginx 与 metadata 端口回到 8443，Xray 配置 SHA 保持 `38211bee…a95b`。临时容器已删除，r55 持续运行。

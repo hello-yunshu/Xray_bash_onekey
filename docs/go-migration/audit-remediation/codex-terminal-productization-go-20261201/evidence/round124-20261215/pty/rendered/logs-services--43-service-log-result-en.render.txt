@@ -1,0 +1,24 @@
+  View recent service logs / View service status
+
+  Choose a service. Recent journal records are read-only and bounded to 100
+  lines.
+
+  1  Xray
+  2  Nginx
+
+  0  Cancel
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

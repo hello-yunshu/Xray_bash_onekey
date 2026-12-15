@@ -1,0 +1,72 @@
+{
+  "result": "PASS_REAL_CLIENT_18446_AND_ROLLBACK_8443",
+  "topology": "disposable privileged systemd clone of r55; Nginx TLS WS public listener -> Xray 127.0.0.1:10000 VLESS WS none; no published Docker ports",
+  "candidate": "<sanitized-host-path>/idleleo-r122a sha256 bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "ports": {
+    "baseline": "8443",
+    "changed": "18446",
+    "faultAttempt": "18448",
+    "rollback": "8443",
+    "internalXray": "127.0.0.1:10000",
+    "accidentalUninjectedCommit": "18447; immediately restored to 8443 before valid fault test"
+  },
+  "realXrayProbe": {
+    "implementation": "existing internal/clientprobe ParseShareURI+Probe from r110-dev; one-time JSON wrapper; real Xray 26.11.9 client",
+    "origin": "http://example.com/",
+    "baseline8443": {
+      "status": "HTTP/1.1 200 OK",
+      "bodyBytes": 589
+    },
+    "changed18446": {
+      "status": "HTTP/1.1 200 OK",
+      "bodyBytes": 589
+    },
+    "afterRollback8443": {
+      "status": "HTTP/1.1 200 OK",
+      "bodyBytes": 589
+    },
+    "marker": "Example Domain"
+  },
+  "certificate": {
+    "derSha256": "a182471ba2bd0b896a8aa2d13a5b5dd8badebc1900204d1764bec979a44b808e",
+    "observedAt8443And18446": true,
+    "sni": "node.example.invalid",
+    "systemCA": "NOT_TRUSTED: leaf expired 2026-12-14T01:39:39Z; observed curl verification code 60/10 and HTTP 000; pin proves same leaf, not public trust"
+  },
+  "configuration": {
+    "xraySha256BeforeAfter": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b",
+    "nginx00Sha256At8443": "22bdf63d59118a11853df3a50d2010a93e7ff29be7fcec6b112f71d5419a28bb",
+    "certFileSha256": "10273c4bec58f4fbb16e7fb10dfcf0821f2355aa794b98c15a0d89f450120c5f",
+    "changedFields": [
+      "public-port"
+    ],
+    "metadataInstallPortAfterRollback": 8443
+  },
+  "rollback": {
+    "method": "one-shot injected /usr/bin/systemctl reload nginx exit 1 in disposable clone; binary restored immediately",
+    "cliExit": 1,
+    "message": "previous configuration restored",
+    "reloadCalls": [
+      "fail new config",
+      "success restored config"
+    ],
+    "services": "xray active; nginx active",
+    "oldDataPlaneVerified": true
+  },
+  "cleanup": {
+    "container": "r124-tls-verify",
+    "removed": true,
+    "removedAt": "2026-12-15T05:19:29Z",
+    "credentialShareFilesRemoved": true,
+    "privateKeysWrittenToEvidence": false,
+    "hostIptablesMatchingLines": 0,
+    "r55AndR34": "left running; read-only inspection only"
+  },
+  "originalR55": "unchanged: same MainPIDs xray3915 nginx208, startedAt and all recorded hashes; active/active",
+  "originalR34": "untouched and running",
+  "notes": [
+    "Initial loopback HTTP origin was blackholed by current Xray final routing; Nginx returned 101. No server route was changed; probe origin switched to http://example.com/, matching prior r55 methodology.",
+    "First fault wrapper via PATH was ineffective because host.Run uses fixed PATH; 18447 committed normally. It is disclosed separately and restored before the valid 18448 fault/rollback.",
+    "No repository source files, production VPS, host iptables, r55, or r34 were modified."
+  ]
+}

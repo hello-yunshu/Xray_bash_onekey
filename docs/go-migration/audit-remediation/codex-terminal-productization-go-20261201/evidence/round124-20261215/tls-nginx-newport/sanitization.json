@@ -1,0 +1,33 @@
+{
+  "verifiedBeforeSanitization": true,
+  "originalManifestSHA256": "1966fd0eeedb1716a8085909ba2374a2abed6096dea455a63a7378c5be4ea08c",
+  "originalManifestPreservedAs": "SHA256SUMS.original",
+  "sanitizedFiles": [
+    "certificate-r55.txt",
+    "container-ip.txt",
+    "driver-sha256.txt",
+    "edit-18446.json",
+    "edit-18447-uninjected-commit.json",
+    "edit-8443-pre-fault.json",
+    "edit-fault-rollback.json",
+    "probe-18446.json",
+    "probe-8443.json",
+    "probe-after-fault-rollback.json",
+    "summary.json"
+  ],
+  "replacements": [
+    "host workspace paths",
+    "test SNI",
+    "container IP",
+    "redacted share URI placeholders"
+  ],
+  "preserved": [
+    "ports",
+    "certificate DER hash",
+    "configuration hashes",
+    "probe status/body/marker",
+    "timestamps",
+    "rollback and cleanup facts"
+  ],
+  "note": "Sanitization changes evidence bytes; SHA256SUMS is regenerated for the public copy. Original remote evidence and its manifest remain separately traceable."
+}
