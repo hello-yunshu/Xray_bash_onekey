@@ -7,6 +7,13 @@
   "candidateSha256": "45645e1edb19217ca89351633e5dab065ca42ca4946d9644d85aec66d895ffcb",
   "overallGoal": "GOAL_NO_GO_OPEN",
   "catalogMessages": 1500,
+  "independentReview": {
+    "initial": "no MAJOR; two MINOR: shared input TrimSpace accepted padded phrase; unused PrivateKeyRotated/OldShareURI report fields conflicted with no-credential comment",
+    "fix": "added opt-in PreserveOuterSpace for the phrase page (trimmed 0 and ?/L still work), rejected space-padded phrase with regression, removed unused fields and changed tests to inject raw oldShareUri JSON",
+    "status": "BOTH_MINOR_CLOSED by limited static re-review; focused and full cli/i18n tests plus r132b full gate passed after fix; reviewer did not run tests",
+    "fixCommit": "1e59f09a4",
+    "r132bSha256": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122"
+  },
   "privateKeyRotation": {
     "status": "MENU_IMPLEMENTED_AND_REAL_SUCCESS_PTY_VERIFIED",
     "flow": "Reality edit -> Manage short IDs -> 4 Rotate private key -> real dry-run -> exact phrase rotate-reality-key -> apply with --confirm-reality-rotation and --yes",

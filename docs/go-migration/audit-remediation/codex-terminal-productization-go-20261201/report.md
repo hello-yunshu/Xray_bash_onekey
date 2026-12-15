@@ -4,7 +4,7 @@
 
 真实一次性 Reality 节点完成 dry-run、错误短语拒绝、正确短语 apply：私钥确实改变，Xray active，新链接 core 探测返回 `ok`。随后停止 Xray、恢复测试前保存的原 config/metadata 与权限并重启，配置回到 SHA `49cb9b46…d64d`；使用 dry-run 时保存的**原始旧 URI** 经真实 Xray 客户端请求得到 **HTTP 200 / 64 bytes**。这是一次性节点的显式备份恢复验证，**不是**产品能撤销已提交私钥轮换或让旧链接在正常轮换后继续工作的证据；故障注入后的 core 自动回滚与 old-link rollback probe 仍未真实执行。
 
-产品提交 **`27594e84a`**。r132a 的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 与构建已完成；构建首次遇到 ENOSPC，清理已被替代的 r131a 候选后重试成功，SHA-256 `45645e1e…ffcb`，与 PTY 二进制一致，日志保留重试。详见 [Round132 账本](menu-coverage-round132.json)、[3 帧 PTY](evidence/round132-20261216/pty-rotate/capture-records.json) 和 [旧链接恢复探测](evidence/round132-20261216/core/restored-old-link-probe.json)。整体仍 **NO_GO / OPEN**：timer、gRPC+Nginx、最终 SHA 的 18 屏与六语全状态、owner、公共 ACME、Windows/mobile、RTL、secondary/OPS/D2 等未关闭。
+产品提交 **`27594e84a`**。独立审查未发现 MAJOR，但指出两项 MINOR：公共输入层的 `TrimSpace` 会接受带首尾空格的“精确短语”，以及两个未使用的报告字段与“不携带凭据”注释不一致。后续修复为短语页启用 `PreserveOuterSpace`，带空格变体现在会被拒绝；`0` 与 `?/L` 的导航仍可用，未使用字段已删除，并补原始 JSON URI 泄漏与空格拒绝测试；限定复核两项均 **CLOSED（静态）**，修复提交 `1e59f09a4`，r132b 全量门禁通过，SHA-256 `1618e8ec…6f122`。r132a 的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 与构建已完成；构建首次遇到 ENOSPC，清理已被替代的 r131a 候选后重试成功，SHA-256 `45645e1e…ffcb`，与 PTY 二进制一致，日志保留重试。详见 [Round132 账本](menu-coverage-round132.json)、[3 帧 PTY](evidence/round132-20261216/pty-rotate/capture-records.json) 和 [旧链接恢复探测](evidence/round132-20261216/core/restored-old-link-probe.json)。整体仍 **NO_GO / OPEN**：timer、gRPC+Nginx、最终 SHA 的 18 屏与六语全状态、owner、公共 ACME、Windows/mobile、RTL、secondary/OPS/D2 等未关闭。
 
 ---
 
