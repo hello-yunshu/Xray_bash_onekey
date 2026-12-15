@@ -16984,6 +16984,216 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "636f6f4380e9098008285ae9a2c9ee673e6e68cbb8d131093a1dc6ffe2957f9d"
     },
+    "menu.action.logsRotate": {
+      "source": "Configure log rotation…",
+      "context": "Go logs menu: enable or disable managed log rotation",
+      "translations": {
+        "en": "Configure log rotation…",
+        "zh": "配置日志轮转…",
+        "fr": "Configurer la rotation des journaux…",
+        "fa": "پیکربندی چرخش گزارش‌ها…",
+        "ru": "Настроить ротацию журналов…",
+        "ko": "로그 로테이션 구성…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "348150c6dfc3a7d280da537e526a8352aabc48541b8a50df784aa4cdbd6dcd69"
+    },
+    "menu.logs.rotate.choose": {
+      "source": "Install or remove the managed weekly log rotation configuration. Existing rotated archives are never deleted by this action.",
+      "context": "Go log rotation action chooser",
+      "translations": {
+        "en": "Install or remove the managed weekly log rotation configuration. Existing rotated archives are never deleted by this action.",
+        "zh": "安装或移除受管的每周日志轮转配置；此操作不会删除已有轮转归档。",
+        "fr": "Installez ou supprimez la configuration hebdomadaire gérée. Cette action ne supprime jamais les archives déjà pivotées.",
+        "fa": "پیکربندی هفتگی مدیریت‌شدهٔ چرخش گزارش‌ها را نصب یا حذف کنید. این کار هرگز بایگانی‌های چرخیدهٔ موجود را حذف نمی‌کند.",
+        "ru": "Установите или удалите управляемую еженедельную ротацию. Существующие архивы этим действием не удаляются.",
+        "ko": "관리되는 주간 로그 로테이션 구성을 설치하거나 제거합니다. 이 작업은 기존 로테이션 보관 파일을 삭제하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "987171b98313bf995cc84f3b806528d2d28d643a3a1bdc6529b4b70fbdd3da35"
+    },
+    "menu.logs.rotate.enable": {
+      "source": "Enable log rotation",
+      "context": "Go log rotation enable action",
+      "translations": {
+        "en": "Enable log rotation",
+        "zh": "启用日志轮转",
+        "fr": "Activer la rotation des journaux",
+        "fa": "فعال‌سازی چرخش گزارش‌ها",
+        "ru": "Включить ротацию журналов",
+        "ko": "로그 로테이션 사용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cfd4793d537e2457e7f2a8e648c7cbb81aed6a5cd8926c3d5124a0764bb9fbad"
+    },
+    "menu.logs.rotate.disable": {
+      "source": "Disable log rotation",
+      "context": "Go log rotation disable action",
+      "translations": {
+        "en": "Disable log rotation",
+        "zh": "禁用日志轮转",
+        "fr": "Désactiver la rotation des journaux",
+        "fa": "غیرفعال‌سازی چرخش گزارش‌ها",
+        "ru": "Отключить ротацию журналов",
+        "ko": "로그 로테이션 사용 안 함"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f83db28423cdb49e60f9e8ae84afa9714a81fd739f7f561e844d92fa544107d1"
+    },
+    "menu.logs.rotate.enable.impact": {
+      "source": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+      "context": "Go log rotation enable confirmation impact and timer boundary",
+      "translations": {
+        "en": "This writes the validated weekly logrotate configuration and Nginx reopen hook, installs the service drop-in, and enables logrotate.timer when systemd is managed. It does not rotate logs immediately or delete archives.",
+        "zh": "将写入经过校验的每周 logrotate 配置和 Nginx 重新打开日志钩子，安装服务 drop-in，并在受管 systemd 环境启用 logrotate.timer。不会立即轮转日志，也不会删除归档。",
+        "fr": "Cette action écrit la configuration hebdomadaire logrotate validée et le crochet de réouverture Nginx, installe le drop-in de service et active logrotate.timer si systemd est géré. Elle ne pivote pas immédiatement les journaux et ne supprime pas les archives.",
+        "fa": "این کار پیکربندی هفتگی اعتبارسنجی‌شدهٔ logrotate و قلاب بازگشایی Nginx را می‌نویسد، drop-in سرویس را نصب می‌کند و در محیط systemd مدیریت‌شده logrotate.timer را فعال می‌کند. گزارش‌ها فوراً چرخیده نمی‌شوند و بایگانی‌ها حذف نمی‌شوند.",
+        "ru": "Будут записаны проверенная еженедельная конфигурация logrotate и хук повторного открытия Nginx, установлен drop-in службы и включён logrotate.timer для управляемого systemd. Немедленной ротации или удаления архивов не выполняется.",
+        "ko": "검증된 주간 logrotate 구성과 Nginx 다시 열기 훅을 작성하고 서비스 drop-in을 설치하며 systemd가 관리되는 환경에서 logrotate.timer를 활성화합니다. 즉시 로테이션하거나 보관 파일을 삭제하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "76e719ee7995da2b0565c36648c39b8a40b83d1db61600518dd7a97a1f95d07c"
+    },
+    "menu.logs.rotate.disable.impact": {
+      "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk and logrotate.timer remains enabled; other logrotate files are untouched.",
+      "context": "Go log rotation disable confirmation preserves archives and timer",
+      "translations": {
+        "en": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk and logrotate.timer remains enabled; other logrotate files are untouched.",
+        "zh": "仅移除受管 logrotate 配置和服务 drop-in。轮转归档保留在磁盘，logrotate.timer 保持启用；其他 logrotate 文件不受影响。",
+        "fr": "Seuls la configuration logrotate gérée et le drop-in de service sont supprimés. Les archives restent sur le disque et logrotate.timer reste activé ; les autres fichiers logrotate ne sont pas modifiés.",
+        "fa": "فقط پیکربندی مدیریت‌شدهٔ logrotate و drop-in سرویس حذف می‌شوند. بایگانی‌ها روی دیسک می‌مانند و logrotate.timer فعال می‌ماند؛ سایر فایل‌های logrotate دست‌نخورده‌اند.",
+        "ru": "Удаляются только управляемая конфигурация logrotate и drop-in службы. Архивы остаются на диске, logrotate.timer остаётся включённым; другие файлы logrotate не затрагиваются.",
+        "ko": "관리되는 logrotate 구성과 서비스 drop-in만 제거합니다. 로테이션 보관 파일은 디스크에 남고 logrotate.timer는 계속 활성화되며 다른 logrotate 파일은 변경되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "33df209e6211f9349688b31970bb4d7f2babc297d70054ae09e1e0bf9edfc56d"
+    },
+    "menu.logs.rotate.failed": {
+      "source": "Log rotation settings were not changed successfully. No success is claimed from a failed or invalid report; review the reason below and the current service state.",
+      "context": "Go log rotation failure does not claim rollback or no writes",
+      "translations": {
+        "en": "Log rotation settings were not changed successfully. No success is claimed from a failed or invalid report; review the reason below and the current service state.",
+        "zh": "日志轮转设置未成功完成；不会根据失败或无效报告宣称成功。请查看以下原因和当前服务状态。",
+        "fr": "Les paramètres de rotation n’ont pas été modifiés avec succès. Aucun succès n’est déclaré à partir d’un rapport d’échec ou invalide ; vérifiez la raison ci-dessous et l’état du service.",
+        "fa": "تنظیمات چرخش گزارش با موفقیت تغییر نکرد. از گزارش ناموفق یا نامعتبر موفقیت اعلام نمی‌شود؛ دلیل زیر و وضعیت فعلی سرویس را بررسی کنید.",
+        "ru": "Параметры ротации журналов не были успешно изменены. Успех не заявляется по ошибке или недействительному отчёту; проверьте причину ниже и текущее состояние службы.",
+        "ko": "로그 로테이션 설정이 성공적으로 변경되지 않았습니다. 실패하거나 잘못된 보고서로 성공을 선언하지 않으므로 아래 원인과 현재 서비스 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "429634c0e7911ba79ce791a1bf29693cca1a04592a20d512726f721cd266ce10"
+    },
+    "menu.logs.rotate.installHint": {
+      "source": "Install logrotate with your operating system package manager, then return and retry. The Go manager does not install OS packages automatically.",
+      "context": "Go log rotation missing binary next step",
+      "translations": {
+        "en": "Install logrotate with your operating system package manager, then return and retry. The Go manager does not install OS packages automatically.",
+        "zh": "请使用操作系统的软件包管理器安装 logrotate，然后返回重试。Go 管理器不会自动安装系统软件包。",
+        "fr": "Installez logrotate avec le gestionnaire de paquets du système, puis revenez réessayer. Le gestionnaire Go n’installe pas automatiquement les paquets du système.",
+        "fa": "logrotate را با مدیر بسته‌های سیستم‌عامل نصب کنید، سپس بازگردید و دوباره تلاش کنید. مدیر Go بسته‌های سیستم را به‌طور خودکار نصب نمی‌کند.",
+        "ru": "Установите logrotate через менеджер пакетов операционной системы, затем вернитесь и повторите. Go-менеджер не устанавливает системные пакеты автоматически.",
+        "ko": "운영 체제 패키지 관리자로 logrotate를 설치한 후 돌아와서 다시 시도하세요. Go 관리자는 시스템 패키지를 자동으로 설치하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ffd85ccafbc0b18e8adf3c1f32a38b0ca1b2cc44a552d4465da95fb609b540e8"
+    },
+    "menu.logs.rotate.unverified": {
+      "source": "The rotation configuration was not verified as enabled. Review warnings and service state before relying on it.",
+      "context": "Go log rotation enabled report false",
+      "translations": {
+        "en": "The rotation configuration was not verified as enabled. Review warnings and service state before relying on it.",
+        "zh": "尚未核实轮转配置已启用。依赖它之前请查看警告和服务状态。",
+        "fr": "La configuration de rotation n’a pas été vérifiée comme activée. Examinez les avertissements et l’état du service avant de vous y fier.",
+        "fa": "فعال‌بودن پیکربندی چرخش تأیید نشده است. پیش از اتکا به آن، هشدارها و وضعیت سرویس را بررسی کنید.",
+        "ru": "Включение конфигурации ротации не подтверждено. Проверьте предупреждения и состояние службы, прежде чем полагаться на неё.",
+        "ko": "로테이션 구성이 활성화되었는지 확인되지 않았습니다. 신뢰하기 전에 경고와 서비스 상태를 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "78e9c74ca1a5aa20617d23a10d9011b05c53bdb1b5c65e436f73e9c2c123e41a"
+    },
+    "menu.logs.rotate.enabled": {
+      "source": "Managed log rotation configuration was written and validated.",
+      "context": "Go log rotation enabled configuration verified",
+      "translations": {
+        "en": "Managed log rotation configuration was written and validated.",
+        "zh": "受管日志轮转配置已写入并通过校验。",
+        "fr": "La configuration de rotation gérée a été écrite et validée.",
+        "fa": "پیکربندی مدیریت‌شدهٔ چرخش گزارش نوشته و اعتبارسنجی شد.",
+        "ru": "Управляемая конфигурация ротации записана и проверена.",
+        "ko": "관리되는 로그 로테이션 구성이 작성되고 검증되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "05380433b7c1e21656714d8bbdf5d864ed3258bde227d0bd1e590ddd66fa9e00"
+    },
+    "menu.logs.rotate.timerActive": {
+      "source": "logrotate.timer was enabled by the core operation.",
+      "context": "Go log rotation timer active report",
+      "translations": {
+        "en": "logrotate.timer was enabled by the core operation.",
+        "zh": "核心操作已启用 logrotate.timer。",
+        "fr": "logrotate.timer a été activé par l’opération principale.",
+        "fa": "logrotate.timer توسط عملیات اصلی فعال شد.",
+        "ru": "logrotate.timer был включён основной операцией.",
+        "ko": "핵심 작업에서 logrotate.timer를 활성화했습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "932a68d9b2caff778eaf982d35c38b178859edb9f46c5572b7ed9ecf5a809171"
+    },
+    "menu.logs.rotate.timerUntouched": {
+      "source": "This root is not systemd-managed or the timer was not activated; no timer success is claimed.",
+      "context": "Go log rotation sandbox or inactive timer boundary",
+      "translations": {
+        "en": "This root is not systemd-managed or the timer was not activated; no timer success is claimed.",
+        "zh": "该根目录不受 systemd 管理，或 timer 未激活；不会宣称 timer 已成功启用。",
+        "fr": "Cette racine n’est pas gérée par systemd ou le minuteur n’a pas été activé ; aucun succès du minuteur n’est déclaré.",
+        "fa": "این ریشه با systemd مدیریت نمی‌شود یا timer فعال نشده است؛ موفقیت timer اعلام نمی‌شود.",
+        "ru": "Этот корень не управляется systemd или таймер не активирован; успех таймера не заявляется.",
+        "ko": "이 루트는 systemd로 관리되지 않거나 타이머가 활성화되지 않았으므로 타이머 성공을 선언하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cff832cb68637cba865ab7348a31e93d5d54e7af93de05a411ead524af0493a7"
+    },
+    "menu.logs.rotate.disabled": {
+      "source": "Managed rotation removal completed; only the owned configuration and drop-in were eligible for removal.",
+      "context": "Go log rotation disable completed without claiming archive deletion",
+      "translations": {
+        "en": "Managed rotation removal completed; only the owned configuration and drop-in were eligible for removal.",
+        "zh": "受管轮转移除流程已完成；仅可能移除归属本程序的配置和 drop-in。",
+        "fr": "La suppression de la rotation gérée est terminée ; seuls la configuration appartenant au programme et le drop-in pouvaient être supprimés.",
+        "fa": "حذف چرخش مدیریت‌شده کامل شد؛ فقط پیکربندی متعلق به برنامه و drop-in مشمول حذف بودند.",
+        "ru": "Удаление управляемой ротации завершено; удалению подлежали только принадлежащие программе конфигурация и drop-in.",
+        "ko": "관리되는 로테이션 제거가 완료되었으며 프로그램 소유 구성과 drop-in만 제거 대상이었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "27c4b88bbcfd0bb6cbd2e52965445aa06e5309df08af3fc75dc7927183e82438"
+    },
+    "menu.logs.rotate.removedCount": {
+      "source": "Removed %d managed file(s). Other logrotate files and archives were left untouched.",
+      "context": "Go log rotation disable removed file count",
+      "translations": {
+        "en": "Removed %d managed file(s). Other logrotate files and archives were left untouched.",
+        "zh": "已移除 %d 个受管文件；其他 logrotate 文件和归档未改动。",
+        "fr": "%d fichier(s) géré(s) supprimé(s). Les autres fichiers logrotate et archives sont restés intacts.",
+        "fa": "%d فایل مدیریت‌شده حذف شد. سایر فایل‌های logrotate و بایگانی‌ها دست‌نخورده ماندند.",
+        "ru": "Удалено управляемых файлов: %d. Другие файлы logrotate и архивы не изменены.",
+        "ko": "관리 파일 %d개를 제거했습니다. 다른 logrotate 파일과 보관 파일은 변경하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "08fbccc091c384f4223419bd6843a03fef6860b55101e98c6b8bef021e81a09e"
+    },
+    "menu.logs.rotate.timerKept": {
+      "source": "The existing logrotate.timer setting was not changed.",
+      "context": "Go log rotation disable leaves timer enabled",
+      "translations": {
+        "en": "The existing logrotate.timer setting was not changed.",
+        "zh": "现有 logrotate.timer 设置未更改。",
+        "fr": "Le réglage existant de logrotate.timer n’a pas été modifié.",
+        "fa": "تنظیمات موجود logrotate.timer تغییر نکرد.",
+        "ru": "Существующая настройка logrotate.timer не изменена.",
+        "ko": "기존 logrotate.timer 설정은 변경되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "75b7e18e9c5b6f80b150928d39da1bf61180872cd2e5c55e08af49187e6ef486"
+    },
     "menu.logs.clean.impact": {
       "source": "Cleaning truncates Xray and Nginx *.log files. Current diagnostic records will be lost; this does not delete rotated archives.",
       "context": "Go logs cleanup confirmation: impact",

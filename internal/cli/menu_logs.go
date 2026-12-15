@@ -55,7 +55,87 @@ type menuLogInput struct {
 	ok   bool
 }
 
-var menuLogsCleanDispatch = menuDispatchJSONErr
+var (
+	menuLogsCleanDispatch  = menuDispatchJSONErr
+	menuLogsRotateDispatch = menuDispatchJSONErr
+)
+
+func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	choice := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+		Title:      i18n.T(cfg.lang, "menu.action.logsRotate"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.ia.logsTraffic"),
+		Summary:    []menuRow{{Text: i18n.T(cfg.lang, "menu.logs.rotate.choose"), Tone: menuToneMuted, Wrap: true, Card: true}},
+	}, []menuResultOption{
+		{Key: "1", LabelKey: "menu.logs.rotate.enable"},
+		{Key: "2", LabelKey: "menu.logs.rotate.disable"},
+	}, "menu.cancel")
+	mode := ""
+	switch choice {
+	case "1":
+		mode = "enable"
+	case "2":
+		mode = "disable"
+	default:
+		return
+	}
+	confirmed := menuConfirmPage(ctx, scanner, opts, cfg, menuPage{
+		Title:      i18n.T(cfg.lang, "menu.action.logsRotate"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.ia.logsTraffic"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.logs.rotate."+mode+".impact"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	})
+	if !confirmed || ctx.Err() != nil {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	args := []string{"logs", "rotate", mode, "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuLogsRotateDispatch(ctx, opts, cfg, "xray", args)
+	var report deploy.RotationReport
+	if code != 0 || json.Unmarshal(raw, &report) != nil {
+		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.logs.rotate.failed"), Tone: menuToneError, Wrap: true, Card: true}}
+		if detail := menuFirstLine(menuLogDisplayText(string(errRaw))); detail != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+			if strings.Contains(strings.ToLower(detail), "logrotate is not installed") {
+				rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.installHint"), Tone: menuToneWarning, Wrap: true, Card: true})
+			}
+		}
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.logsRotate"), Summary: rows}, nil, "menu.back")
+		return
+	}
+	rows := []menuRow{}
+	if mode == "enable" {
+		if !report.Enabled {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.unverified"), Tone: menuToneWarning, Wrap: true, Card: true})
+		} else {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.enabled"), Tone: menuToneSuccess, Wrap: true, Card: true})
+		}
+		if report.TimerActive {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerActive"), Tone: menuToneMuted, Wrap: true, Card: true})
+		} else {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerUntouched"), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
+	} else {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.disabled"), Tone: menuToneSuccess, Wrap: true, Card: true})
+		rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.logs.rotate.removedCount", len(report.Removed)))
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerKept"), Tone: menuToneMuted, Wrap: true, Card: true})
+	}
+	for _, warning := range report.Warnings {
+		if detail := menuFirstLine(menuLogDisplayText(warning)); detail != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
+	}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.logsRotate"), Summary: rows}, nil, "menu.back")
+}
 
 func menuLogsCleanTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
 	page := menuPage{

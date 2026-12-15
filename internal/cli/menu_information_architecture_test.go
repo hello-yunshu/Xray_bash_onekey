@@ -73,8 +73,14 @@ func TestMenuIAAllTasksPreservesLegacyNumericOrder(t *testing.T) {
 		}
 	}
 	last := menuActions["5-all"][len(menuLegacyRouteOrder["5"]):]
-	if len(last) != 3 || menuRouteID(last[0]) != "logs-clean" || menuRouteID(last[1]) != "service-reload" || menuRouteID(last[2]) != "service-logs" {
-		t.Fatalf("new routes must be appended after legacy positions: %#v", last)
+	wantAppended := []string{"logs-clean", "service-reload", "service-logs", "logs-rotate"}
+	if len(last) != len(wantAppended) {
+		t.Fatalf("appended routes=%d, want %d: %#v", len(last), len(wantAppended), last)
+	}
+	for i, want := range wantAppended {
+		if got := menuRouteID(last[i]); got != want {
+			t.Errorf("appended route %d = %s, want %s", i, got, want)
+		}
 	}
 }
 

@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -14,6 +15,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
@@ -107,6 +109,77 @@ func TestMenuLogsCleanFailureAndPartialRemainVisible(t *testing.T) {
 				t.Fatalf("result missing %s/detail %q:\n%s", tc.wantKey, tc.detail, out.String())
 			}
 		})
+	}
+}
+
+func TestMenuLogsRotateRequiresConfirmationAndUsesCore(t *testing.T) {
+	original := menuLogsRotateDispatch
+	t.Cleanup(func() { menuLogsRotateDispatch = original })
+	var calls [][]string
+	menuLogsRotateDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		raw, _ := json.Marshal(deploy.RotationReport{Enabled: args[1] == "enable", TimerActive: false, Removed: []string{}})
+		return 0, raw, nil
+	}
+	for _, tc := range []struct {
+		name  string
+		input string
+		want  string
+		calls int
+	}{
+		{name: "default no", input: "1\n0\n", calls: 0},
+		{name: "enable", input: "1\n1\n1\n0\n", want: "enable", calls: 1},
+		{name: "disable", input: "2\n1\n1\n0\n", want: "disable", calls: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls = nil
+			in := strings.NewReader(tc.input)
+			var out bytes.Buffer
+			menuLogsRotateTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			if len(calls) != tc.calls {
+				t.Fatalf("dispatch calls=%d want %d output=%s", len(calls), tc.calls, out.String())
+			}
+			if tc.want != "" && (len(calls[0]) < 4 || calls[0][0] != "logs" || calls[0][1] != "rotate" || calls[0][2] != tc.want) {
+				t.Fatalf("args=%q want mode %s", calls[0], tc.want)
+			}
+			if tc.want == "enable" && !strings.Contains(menuComparableText(menuLogDisplayText(out.String())), menuComparableText(i18n.T("en", "menu.logs.rotate.timerUntouched"))) {
+				t.Fatalf("sandbox/inactive timer boundary missing: %s", out.String())
+			}
+		})
+	}
+}
+
+func TestMenuLogsRotateFailureShowsInstallHint(t *testing.T) {
+	original := menuLogsRotateDispatch
+	t.Cleanup(func() { menuLogsRotateDispatch = original })
+	menuLogsRotateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		return 1, nil, []byte("logrotate is not installed; install it first\n")
+	}
+	in := strings.NewReader("1\n1\n0\n")
+	var out bytes.Buffer
+	menuLogsRotateTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+	text := menuComparableText(menuLogDisplayText(out.String()))
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.logs.rotate.failed"))) ||
+		!strings.Contains(text, menuComparableText(i18n.T("en", "menu.logs.rotate.installHint"))) {
+		t.Fatalf("failure/install guidance missing:\n%s", out.String())
+	}
+}
+
+func TestMainMenuLogsRotateUsesTypedTask(t *testing.T) {
+	original := menuLogsRotateDispatch
+	t.Cleanup(func() { menuLogsRotateDispatch = original })
+	called := false
+	menuLogsRotateDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		called = true
+		raw, _ := json.Marshal(deploy.RotationReport{Enabled: true, Warnings: []string{"sandbox root: systemd timer not touched"}})
+		return 0, raw, nil
+	}
+	root := menuInstalledTestRoot(t)
+	in := strings.NewReader("5\nT\n6\n1\n1\n0\n0\n0\n")
+	var out, errOut bytes.Buffer
+	code := menu(t.Context(), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{root: root, lang: "en"})
+	if code != 0 || !called {
+		t.Fatalf("main loop did not route logs rotate: rc=%d called=%v stderr=%s", code, called, errOut.String())
 	}
 }
 

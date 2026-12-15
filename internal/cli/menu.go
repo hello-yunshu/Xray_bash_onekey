@@ -102,6 +102,7 @@ var menuActions = map[string][]menuChoice{
 		{ID: "logs-clean", key: "menu.action.logsClean", cmd: "xray logs clean", mode: "logs-clean"},
 		{ID: "service-reload", key: "menu.action.serviceReload", cmd: "service reload", mode: "service-reload"},
 		{ID: "service-logs", key: "menu.action.serviceLogs", cmd: "service logs", mode: "service-logs"},
+		{ID: "logs-rotate", key: "menu.action.logsRotate", cmd: "xray logs rotate", mode: "logs-rotate"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
@@ -419,6 +420,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "logs-clean" {
 			menuLogsCleanTask(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "logs-rotate" {
+			menuLogsRotateTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "logs" || selected.mode == "logs-follow" {
@@ -2161,7 +2166,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		"schedule-install", "schedule-remove", "geodata-schedule-install", "geodata-schedule-remove",
 		"cert-schedule-install", "cert-schedule-remove", "backup-recover":
 		return menuInstalledManagerState(data)
-	case "logs-follow", "logs-clean":
+	case "logs-follow", "logs-clean", "logs-rotate":
 		return menuInstalledManagerState(data)
 	case "local-xray-config", "guard-status":
 		if action.cmd == "show" || action.cmd == "config inspect" {

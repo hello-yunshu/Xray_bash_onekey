@@ -102,7 +102,7 @@ var menuIADefinitions = map[string]menuIADefinition{
 	},
 	"5-logs": {
 		Parent: "5", TitleKey: "menu.ia.logsTraffic",
-		Sections: []menuIASection{{TitleKey: "menu.ia.logsTrafficActions", Actions: []string{"stats", "logs", "logs-follow", "logs-clean", "traffic-sample"}}},
+		Sections: []menuIASection{{TitleKey: "menu.ia.logsTrafficActions", Actions: []string{"stats", "logs", "logs-follow", "logs-clean", "traffic-sample", "logs-rotate"}}},
 	},
 	"5-diagnostics": {
 		Parent: "5", TitleKey: "menu.ia.diagnostics",
