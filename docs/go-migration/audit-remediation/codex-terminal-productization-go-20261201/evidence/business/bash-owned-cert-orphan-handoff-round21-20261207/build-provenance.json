@@ -1,0 +1,18 @@
+{
+  "testedBranchHead": "16e7dc39dbb7735b1cf30a08c888e94446d5dba5",
+  "candidateBuildSourceCommit": "16e7dc39dbb7735b1cf30a08c888e94446d5dba5",
+  "candidateSha256": "7a402d632b7ad035d6b455ed5a836765551f34cece7e58c538ee69b8c43b6e20",
+  "matchingRecoveryBuildSourceCommit": "16e7dc39dbb7735b1cf30a08c888e94446d5dba5",
+  "matchingRecoverySha256": "b0f8bc49818ba999a64a353ae1b2da9d41fa90e34218a947e0bff98aff19de94",
+  "goImage": "golang:1.27.4",
+  "goImageDigest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+  "recoveryBuildCommand": "go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo-recover ./cmd/idleleo-recover",
+  "recoveryBuildExit": 0,
+  "xrayVersion": "26.11.9",
+  "xraySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "targetDockerImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "pebbleImageId": "sha256:0c81f05db371f436c97fb894bd6d2ab8fc9c8e2ce40f8bef8a8e15941bcd75ef",
+  "testContainerRunnerExit": 0,
+  "candidateManifestPinned": false,
+  "note": "The bridge prepare JSON records candidatePinned=false; this is a local runtime qualification of the hashed candidate, not trusted release-manifest verification."
+}

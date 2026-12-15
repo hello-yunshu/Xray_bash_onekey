@@ -1,0 +1,114 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;58;93m  Xray: Unknown                                      [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 8443  [0m
+[48;5;238;97m  Users: 3 · Certificate: not applicable             [0m
+
+[2m───────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m6
+[2J[H[1;36mMaintenance and updates[0m
+
+[48;5;58;93m  Manager update source is not configured. Checking and applying are separate  [0m
+[48;5;58;93m  actions.                                                                     [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m2
+[2J[H[1;36mMenu › Maintenance and updates › Components & GeoData[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Configure signed component source…
+[36m2[0m  Update the managed Xray component…
+[36m3[0m  Update the managed Nginx component…
+[36m4[0m  Update GeoData files…
+[36m5[0m  View maintenance schedule status
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mSigned component source / Component update[0m
+
+[48;5;238;97m  Enter the HTTPS address provided by your administrator for signed Xray and  [0m
+[48;5;238;97m  Nginx update manifests.                                                     [0m
+[48;5;58;93m  Only manifests verified with the trusted signing key can authorize a        [0m
+[48;5;58;93m  component update.                                                           [0m
+
+[48;5;235;37m  0  Cancel   ·   ?  Help   ·   L  Change language  [0m
+
+[48;5;236;1;97m  Signed manifest HTTPS address (0 to cancel)  [0m
+https://updates.example.invalid/en.json
+[2J[H[1;36mSigned component source / Component update[0m
+
+[48;5;238;97m  Use the signed update source at updates.example.invalid?                     [0m
+[48;5;238;37m  This saves the source address only. It does not download or replace Xray or  [0m
+[48;5;238;37m  Nginx.                                                                       [0m
+[48;5;58;93m  Default is cancel. Choose 1 to continue.                                     [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Continue
+[2m0  Cancel[0m
+[48;5;236;1;97m  Confirm action › [0m1
+[2J[H[1;36mSigned component source[0m
+
+[48;5;22;92m  Signed component source saved.                                             [0m
+[48;5;238;37m  You can now choose Check or Update; applying a candidate still requires a  [0m
+[48;5;238;37m  separate confirmation.                                                     [0m
+
+[48;5;235;37m  0  Back  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates › Components & GeoData[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  Configure signed component source…
+[36m2[0m  Update the managed Xray component…
+[36m3[0m  Update the managed Nginx component…
+[36m4[0m  Update GeoData files…
+[36m5[0m  View maintenance schedule status
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMaintenance and updates[0m
+
+[48;5;58;93m  Manager update source is not configured. Checking and applying are separate  [0m
+[48;5;58;93m  actions.                                                                     [0m
+
+[2m──────────────────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;58;93m  Xray: Unknown                                      [0m
+[48;5;238;97m  Protocol: Reality + raw · Public entry port: 8443  [0m
+[48;5;238;97m  Users: 3 · Certificate: not applicable             [0m
+
+[2m───────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0

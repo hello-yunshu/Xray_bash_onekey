@@ -1,0 +1,4 @@
+사용법: idleleo stats [--json] [--timeout 기간] [--path 상대_경로] [--pattern 패턴]
+       idleleo stats --watch [--interval 기간] [--samples 2..120] [--json]
+읽기 전용: reset=false로 Xray 통계 API를 조회합니다. 실제 호스트에서는 root가 필요하며 --path는 --root 아래로 제한됩니다.
+예: idleleo stats --watch --interval 5s --samples 3

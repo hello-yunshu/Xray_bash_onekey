@@ -1,0 +1,1 @@
+The initial offline verifier expected one space between a menu key and its label. The actual 40-column PTY screen uses two spaces for visual alignment (`1  节点与分享`), as intended. The check was corrected to normalize repeated whitespace before matching; this was a verifier false negative, not a product or screen failure.

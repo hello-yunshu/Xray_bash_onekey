@@ -72,9 +72,11 @@
     "candidate": "r133c",
     "kind": "typed result state injected into the real menuShowPublicPortResult interactive loop; no core transaction, rollback or probe was executed by the fixture",
     "boundary": "Frames prove rendering, visible return/footer and scripted navigation for the typed states, not real transaction outcomes.",
-    "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+    "candidateSha256": "mixed: 107 r133d + en-80x24-ok r133e",
     "validation": "evidence/round133-20261216/locale-matrix/result-validation.json",
-    "bindingNote": "107 frames rendered by r133d and unchanged in r133e except shared D option only when service unknown; en-80x24-ok recaptured with r133e. Harness RUN/PASS lines trimmed from public raw copies; product screen bytes retained."
+    "bindingNote": "107 frames rendered by r133d and unchanged in r133e except shared D option only when service unknown; en-80x24-ok recaptured with r133e. Harness RUN/PASS lines trimmed from public raw copies; product screen bytes retained.",
+    "predominantCandidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+    "finalReviewFrame": "en-80x24-result-ok captured with r133e / 7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2"
   },
   "eighteenScreens": {
     "initialCandidate": "r133a/r133final at dcc8dee2d",
@@ -92,7 +94,8 @@
       "Parent maintenance remains a navigation group into separate status/check/apply pages; not re-flattened solely for the sample.",
       "Port preview retains safety/topology detail and S link action; visual density remains a documented partial difference.",
       "No owner visual acceptance."
-    ]
+    ],
+    "binding": "15 r133d + home-relay/maintenance/result-ok r133e; per-screen SHA in design-screen-matrix-round133.json"
   },
   "gates": {
     "r133c": "go test ./..., go vet ./..., CLI/deploy/xraycfg race, translate_go --check and go build passed",

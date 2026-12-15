@@ -8,9 +8,9 @@
 
 证据方面：
 
-- **18/18 契约屏**绑定 r133d，含脱敏原始 PTY、VT 文本和重建 PNG；另有 120×40 首页。故障屏为一次性容器内真实停止/启动 Xray，恢复后 active，配置 SHA 保持 `49cb9b46…d64d`。new/legacy/relay/users/remove/result 等受控来源逐屏标注，不代表 18 次真实写入。详见 [Round133 屏幕矩阵](design-screen-matrix-round133.json)。
+- **18/18 契约屏**均有本轮最终公开帧：15 屏绑定 r133d，relay、maintenance、result-ok 在定向复核后用 r133e 重拍；每屏保留各自 SHA。另有 120×40 首页。故障屏为一次性容器内真实停止/启动 Xray，恢复后 active，配置 SHA 保持 `49cb9b46…d64d`。new/legacy/relay/users/remove/result 等受控来源逐屏标注，不代表 18 次真实写入。详见 [Round133 屏幕矩阵](design-screen-matrix-round133.json)。
 - **252 个导航/取消 PTY 帧**：6 语 × 40/80/120 列 × 24/40 行 × 首页/语言/用户列表/选中/移除预览/添加用户/取消，每语言 42 帧；结构、提示符和隐私扫描无问题。导航页在 r133b→r133d 间未改变，清单明确记录 r133b 绑定，不伪装成每帧都由 r133d 重跑。见 [六语导航截图索引](evidence/round133-20261216/locale-matrix/index.html)。
-- **108 个结果 PTY 帧**：6 语 × 6 尺寸 × ok/error/partial，全部由 **r133d** 经真实 `menuShowPublicPortResult` 交互循环渲染并确认 `0` 返回；它们是 typed state 显示夹具，**没有执行对应事务、回滚或客户端探测**，不能作为真实业务结果。
+- **108 个结果 PTY 帧**：6 语 × 6 尺寸 × ok/error/partial；107 帧由 r133d、英文 80×24 ok 由 r133e 经真实 `menuShowPublicPortResult` 交互循环渲染并确认 `0` 返回。它们是 typed state 显示夹具，**没有执行对应事务、回滚或客户端探测**，不能作为真实业务结果；公开副本仅裁去 Go test harness 的 RUN/PASS 标记，产品画面保留。
 - **144 个布局模型组合**：6 语 × 3 列宽 × 2 高度 × 首页/ok/error/partial，无超宽、超高或裸键。这是 Go 页面模型，不是 PTY 截图。
 - **真实数据面**：r133d 在一次性 Reality 节点执行只读 `--json doctor --client-probe`，返回 `REAL_CLIENT_PASS`、HTTP 200 / 64 bytes、services ok，配置 SHA 未变；doctor rc=0 仅指本次请求/相关检查，不代表所有拓扑或所有 doctor 项。见 [客户端摘要](evidence/round133-20261216/core/r133d-real-client-probe.json)。
 

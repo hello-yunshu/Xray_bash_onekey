@@ -1,0 +1,1 @@
+run_result_ok.sh exit_code=0 (recorded by the completed remote command)

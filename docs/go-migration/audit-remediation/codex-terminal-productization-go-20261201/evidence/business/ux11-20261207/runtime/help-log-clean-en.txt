@@ -1,0 +1,3 @@
+Usage: idleleo xray logs clean [--yes] [--json] [--container]
+Without --yes, this command explains its scope and changes nothing. With --yes, it truncates *.log files under the Xray and Nginx log directories.
+Writes to a container root require --container. --json returns the structured result.

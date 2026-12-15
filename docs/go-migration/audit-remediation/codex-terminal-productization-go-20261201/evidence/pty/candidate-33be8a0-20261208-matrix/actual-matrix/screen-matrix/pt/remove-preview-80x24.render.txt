@@ -1,0 +1,24 @@
+Install relay node / Environment check
+
+✓ Managed root is writable
+✓ Service manager available
+✓ Container root writes are acknowledged
+✓ Public port is free
+Upstream host:port []:
+›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

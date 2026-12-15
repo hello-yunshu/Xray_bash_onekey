@@ -1,0 +1,3 @@
+0
+active
+6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb  /etc/idleleo/conf/xray/config.json

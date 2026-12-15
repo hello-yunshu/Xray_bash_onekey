@@ -22,7 +22,7 @@
 
 ## 最终真实图像与边界
 
-[18 屏 before/after](evidence/round133-20261216/before-after-18.html) 对照 Round122 与本轮 r133d；[六语导航/取消索引](evidence/round133-20261216/locale-matrix/index.html) 包含 252 帧，另有 108 个结果帧。所有 PNG 都由真实 PTY 字节经 VT100 模拟器重建，不是设计样例或物理终端照片。中文方框曾是证据渲染器首选字体缺字，已用 CJK 回退重新生成；波斯语采用可用字体渲染，但这不证明原生 RTL shaping、阅读顺序或真实终端表现。
+[18 屏 before/after](evidence/round133-20261216/before-after-18.html) 对照 Round122 与本轮公开帧（15 屏 r133d、3 屏 r133e，逐屏记录 SHA）；[六语导航/取消索引](evidence/round133-20261216/locale-matrix/index.html) 包含 252 帧，另有 108 个结果帧（107 r133d + 1 r133e）。所有 PNG 都由真实 PTY 字节经 VT100 模拟器重建，不是设计样例或物理终端照片。中文方框曾是证据渲染器首选字体缺字，已用 CJK 回退重新生成；波斯语采用可用字体渲染，但这不证明原生 RTL shaping、阅读顺序或真实终端表现。
 
 结果 ok/error/partial 是 typed state 显示夹具；new/legacy/relay/users/remove 是受控状态或取消流程。owner 视觉接受仍为 **NOT_GRANTED**。最终结论：指定差距已收敛并有回归/截图证据，但 18 屏完全符合、六语全任务、ANSI/原生字形和 owner 签收仍不能宣称完成。整体 **NO_GO / OPEN**。
 

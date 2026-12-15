@@ -1,0 +1,9 @@
+PASS candidate binary matches 33be8a0
+PASS real Xray install and service are active
+PASS real Reality/raw listener is on 443
+PASS disposable container was removed
+PASS 40x24 screen has live state, seven menu entries and prompt
+PASS actual 40x24 screenshot exists
+PASS redaction scan clean (20 text files)
+PASS evidence SHA256SUMS verifies
+home-narrow evidence checks: 8/8

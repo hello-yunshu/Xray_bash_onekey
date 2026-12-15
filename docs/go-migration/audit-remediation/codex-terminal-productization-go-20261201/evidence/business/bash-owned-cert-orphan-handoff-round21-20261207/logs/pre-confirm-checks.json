@@ -1,0 +1,14 @@
+{
+  "certSha256": "1df4e6713bcd965ad638250ce223856ff0f4c5db194385ca1508e53d8b249d15",
+  "keySha256": "fbff064d6f53082d9ce6d285dd080536728e4f162f5718c4b5b94601dcc1cab3",
+  "markerSha256": "8b360137fece94f9981972de76875fb23f228aa9c7d474ed4819b2024d76d6bd",
+  "markerListsExactPair": true,
+  "xrayReference": false,
+  "nginxReference": false,
+  "xrayActive": true,
+  "nginxActive": true,
+  "directTLSHTTP": 200,
+  "xrayClientHTTP": 200,
+  "ephemeralBackup": "/tmp/round21-orphan-backup.tar (container-local; not copied to evidence)",
+  "backupCommandExit": 0
+}

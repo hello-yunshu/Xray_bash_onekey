@@ -1,0 +1,18 @@
+{
+  "readbackTiming": "after the six PTY runs; separate read-only Docker inspection",
+  "containerId": "cc059131fef629accaf7d9387f265df5170f234561d35a4558700eee8c8f5bcb",
+  "containerImageDigest": "sha256:70003ed0a18a734ac6732b7fc8a2fa14aa8aabeddf317fd198f9a692338a5c05",
+  "candidateBinarySha256": "dacf58d513be9efa66b2215ce3acf202d8a0b1854b92868a4d95bdadacfd3780",
+  "sandboxMarker": "I_ACCEPT_DISPOSABLE_SANDBOX",
+  "roots": [
+    {"lang":"zh","containerRoot":"/tmp/ux33-langs/zh","markerVerified":true,"channelMode":"0640","channelSha256":"fbe3d578cc818ae3279153d3d611e9d414359527ebf602bbf7020f2a74082990"},
+    {"lang":"en","containerRoot":"/tmp/ux33-langs/en","markerVerified":true,"channelMode":"0640","channelSha256":"2eb7fcddd38aab5a0d50016cb972c2e7974dfd8b31d8a6555e3952c76e45a3c1"},
+    {"lang":"fr","containerRoot":"/tmp/ux33-langs/fr","markerVerified":true,"channelMode":"0640","channelSha256":"0a4d436b92c0b107eb69f0e9ed940ba53f051bf4d431af53e5f7bfef0df18812"},
+    {"lang":"fa","containerRoot":"/tmp/ux33-langs/fa","markerVerified":true,"channelMode":"0640","channelSha256":"ad2e42119dfc1d697ddfebbb1ab0a41ebead0dca8ccacaa514ce00f019210ae6"},
+    {"lang":"ru","containerRoot":"/tmp/ux33-langs/ru","markerVerified":true,"channelMode":"0640","channelSha256":"b843cf607c1c5be79e6f19ac8646ef2da92a03c946b51784d03e2c077944498c"},
+    {"lang":"ko","containerRoot":"/tmp/ux33-langs/ko","markerVerified":true,"channelMode":"0640","channelSha256":"5a43a3229082f24d33520a5eb67b1a6f398f489e5128d6e0992c0ec1743fe6f7"}
+  ],
+  "updateEndpoint": "https://updates.example.invalid/<lang>.json",
+  "endpointFetched": false,
+  "productServicesOrConfigurationModified": false
+}

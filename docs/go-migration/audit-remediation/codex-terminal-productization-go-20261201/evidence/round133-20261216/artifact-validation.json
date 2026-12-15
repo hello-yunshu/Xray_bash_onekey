@@ -333,5 +333,7 @@
       "ownerVisualAcceptance": "NOT_GRANTED"
     }
   ],
-  "boundary": "18 artifacts do not mean 18 real transactions or final owner design acceptance. Result ok/error/partial are typed display fixtures; relay/user states are controlled fixtures; only selected read-only/navigation/cancel flows are real PTY."
+  "boundary": "18 artifacts do not mean 18 real transactions or final owner design acceptance. Result ok/error/partial are typed display fixtures; relay/user states are controlled fixtures; only selected read-only/navigation/cancel flows are real PTY.",
+  "supersededBy": "design-screen-matrix-round133.json and final-18screen-raw/final-vt",
+  "status": "INITIAL_CAPTURE_ONLY; initial dcc8dee2d/r133a artifacts retained for process history, not final candidate binding or final review status"
 }

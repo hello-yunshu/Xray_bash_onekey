@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "lang": "zh",
+      "missing": [],
+      "firstLine": "运行诊断",
+      "lines": 24
+    },
+    {
+      "lang": "en",
+      "missing": [],
+      "firstLine": "Health diagnostics",
+      "lines": 24
+    },
+    {
+      "lang": "fr",
+      "missing": [],
+      "firstLine": "Diagnostics de santé",
+      "lines": 24
+    },
+    {
+      "lang": "fa",
+      "missing": [],
+      "firstLine": "عیبیابی سلامت",
+      "lines": 24
+    },
+    {
+      "lang": "ru",
+      "missing": [],
+      "firstLine": "Диагностика состояния",
+      "lines": 24
+    },
+    {
+      "lang": "ko",
+      "missing": [],
+      "firstLine": "상태 진단",
+      "lines": 24
+    }
+  ],
+  "pass": true
+}

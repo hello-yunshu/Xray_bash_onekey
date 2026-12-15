@@ -1,0 +1,24 @@
+Install proxy node
+
+  Install the proxy node now?
+
+  0  Default is cancel. Choose 1 to continue.
+
+  Confirm action
+  Confirm action › 1
+Resolving the verified Xray runtime…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

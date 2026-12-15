@@ -1,0 +1,13 @@
+PASS candidate hash is the 33be8a0 candidate
+PASS Xray install completed and service was active
+PASS service remained active after transaction
+PASS listener moved from 443 to 8443
+PASS Go config reports new port 8443
+PASS live client fetched content before and after
+PASS disposable Docker container was removed
+PASS preview has old/new ports and default cancel
+PASS success page states commit, validation, service and client result
+PASS both real 80x24 screenshots exist
+PASS redaction scan clean (39 text files)
+PASS evidence SHA256SUMS verifies
+result-ok evidence checks: 12/12

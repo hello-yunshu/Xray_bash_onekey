@@ -1,0 +1,4 @@
+Usage: idleleo update [SUBCOMMAND] [options]
+Read-only: status, check, component status and preflight. Configure/apply and component replacement write files.
+Configure uses --manifest-url; Go manager install location uses --install-path. Component apply uses --manifest; preflight uses --component and --manifest.
+Writes require root; writes through a container root also require --container. Signed artifacts are verified before activation and failed health checks trigger rollback.

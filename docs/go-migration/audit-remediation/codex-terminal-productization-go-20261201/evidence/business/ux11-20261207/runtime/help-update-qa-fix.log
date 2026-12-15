@@ -1,0 +1,11 @@
+candidate base: 16e7dc39dbb7735b1cf30a08c888e94446d5dba5 + uncommitted UX11 delta
+go version go1.27.4 linux/amd64
+binary-sha256=06e3342d4b3b10231a436391b9d337382d6e5858e8f4cafcd02893a401b4c2b1
+commands: idleleo --lang {zh,en,fr,fa,ru,ko} update --help
+zh: 用法：idleleo update [子命令] [选项]
+en: Usage: idleleo update [SUBCOMMAND] [options]
+fr: Usage : idleleo update [SOUS-COMMANDE] [options]
+fa: روش استفاده: idleleo update [زیر‌فرمان] [گزینه‌ها]
+ru: Использование: idleleo update [ПОДКОМАНДА] [параметры]
+ko: 사용법: idleleo update [하위_명령] [옵션]
+transcript hashes: help-update-qa-fix.sha256

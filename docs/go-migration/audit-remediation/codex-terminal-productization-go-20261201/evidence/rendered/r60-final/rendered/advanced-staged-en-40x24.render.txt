@@ -1,0 +1,24 @@
+  Users / Advanced: choose UUID
+
+  A custom UUID is staged. Leave blank
+  to clear it; 0 returns without
+  changing it.
+  Leave blank for automatic
+  generation, or enter the UUID to
+  assign.
+
+  0  Cancel   ·   ?  Help
+  L  Change language
+
+  New UUID (leave blank to generate one;
+ 0 cancels)
+
+
+
+
+
+
+
+
+
+

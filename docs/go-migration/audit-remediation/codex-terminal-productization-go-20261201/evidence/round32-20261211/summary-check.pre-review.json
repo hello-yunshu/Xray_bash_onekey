@@ -1,0 +1,37 @@
+{
+  "candidateSha256": "911a34cd758f58ce7fa2e31e95b93267846f2cb3c9c6f414e621905cba830ba7",
+  "scope": "final-b summary 40x24; real empty root; backup warning present",
+  "results": [
+    {
+      "lang": "zh",
+      "missing": [],
+      "firstLine": "运行诊断"
+    },
+    {
+      "lang": "en",
+      "missing": [],
+      "firstLine": "Health diagnostics"
+    },
+    {
+      "lang": "fr",
+      "missing": [],
+      "firstLine": "Diagnostics de santé"
+    },
+    {
+      "lang": "fa",
+      "missing": [],
+      "firstLine": "عیبیابی سلامت"
+    },
+    {
+      "lang": "ru",
+      "missing": [],
+      "firstLine": "Диагностика состояния"
+    },
+    {
+      "lang": "ko",
+      "missing": [],
+      "firstLine": "상태 진단"
+    }
+  ],
+  "pass": true
+}

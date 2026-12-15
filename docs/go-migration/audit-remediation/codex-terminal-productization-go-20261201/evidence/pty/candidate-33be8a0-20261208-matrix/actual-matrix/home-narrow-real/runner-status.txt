@@ -1,0 +1,1 @@
+run_home_narrow.sh exit_code=0 (recorded by the completed remote command)

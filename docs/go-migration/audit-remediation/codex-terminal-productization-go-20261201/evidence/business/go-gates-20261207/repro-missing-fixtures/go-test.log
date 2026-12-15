@@ -1,0 +1,113 @@
+?   	github.com/hello-yunshu/Xray_bash_onekey/artifacts/intake-20261121/xray-audit-20261121	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.033s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.031s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	0.278s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.065s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	10.004s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	0.008s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.005s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.169s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.206s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	12.516s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.042s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.211s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.009s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.056s
+--- FAIL: TestAuditRealityDirectConvertible (0.00s)
+    bridge_test.go:189: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditTightensGroupReadableKeyWhenXrayRunsAsRoot (0.00s)
+    bridge_test.go:206: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditXTLSBlocked (0.00s)
+    bridge_test.go:296: open ../../tests/fixtures/legacy/xtls-only/install_config.json: no such file or directory
+--- FAIL: TestAuditMissingMetadataBlocked (0.00s)
+    bridge_test.go:310: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditCorruptMetadataBlocked (0.00s)
+    bridge_test.go:321: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditPortConflictBlocked (0.00s)
+    bridge_test.go:330: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditNginxFrontedPublicPortIsNotAConflict (0.00s)
+    bridge_test.go:340: open ../../tests/fixtures/legacy/reality-nginx/install_config.json: no such file or directory
+--- FAIL: TestAuditRealityKeyMissingBlocked (0.00s)
+    bridge_test.go:353: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestAuditAlreadyMigratedBlocked (0.00s)
+    bridge_test.go:363: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareLeavesRuntimeEntryCronUntouched (0.00s)
+    bridge_test.go:385: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestActivateSwitchesEntryAndCronOnly (0.00s)
+    bridge_test.go:436: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestActivateRefusesWithoutRecoveryEntry (0.00s)
+    bridge_test.go:501: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestValidateRejectsDrift (0.00s)
+    bridge_test.go:522: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareRefusesUnfinishedJournal (0.00s)
+    bridge_test.go:542: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareDoesNotOverwriteRecoveryEvidence (0.00s)
+    --- FAIL: TestPrepareDoesNotOverwriteRecoveryEvidence/ACTIVATING (0.00s)
+        bridge_test.go:557: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+    --- FAIL: TestPrepareDoesNotOverwriteRecoveryEvidence/ROLLBACK_REQUIRED (0.00s)
+        bridge_test.go:557: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+    --- FAIL: TestPrepareDoesNotOverwriteRecoveryEvidence/RECOVERY_REQUIRED (0.00s)
+        bridge_test.go:557: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+    --- FAIL: TestPrepareDoesNotOverwriteRecoveryEvidence/COMMITTED (0.00s)
+        bridge_test.go:557: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestActivateRefusesChangedEntry (0.00s)
+    bridge_test.go:618: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverPreservesThirdPartyEntry (0.00s)
+    bridge_test.go:649: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverPreparedDiscards (0.00s)
+    bridge_test.go:693: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverActivatingRestoresEntryAndCron (0.00s)
+    bridge_test.go:712: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverCommittedRefuses (0.00s)
+    bridge_test.go:762: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverCorruptJournal (0.00s)
+    bridge_test.go:787: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverIdempotentRolledBack (0.00s)
+    bridge_test.go:803: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestStatusReadsJournal (0.00s)
+    bridge_test.go:831: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareRejectsTextCandidateWithExecBit (0.00s)
+    bridge_test.go:859: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareRejectsWrongArchitectureCandidate (0.00s)
+    bridge_test.go:879: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareAcceptsTrustedManifest (0.00s)
+    bridge_test.go:912: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareRejectsManifestDigestMismatch (0.00s)
+    bridge_test.go:931: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestPrepareRejectsManifestVersionMismatch (0.00s)
+    bridge_test.go:951: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverAfterMetadataCrashLeavesNoHalfMigration (0.00s)
+    bridge_test.go:971: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestRecoverAfterMetadataCrashRestoresPreviousMetadata (0.00s)
+    bridge_test.go:1031: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestImportMetadataWritesLegacyProvenanceWithoutTouchingSource (0.00s)
+    metadata_test.go:24: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestExportRecordsRuntimeDigestAndRefusesManagedTarget (0.00s)
+    metadata_test.go:67: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestDeactivateReleasesImportedMetadataWithoutJournal (0.00s)
+    metadata_test.go:111: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+--- FAIL: TestDeactivateRequiresMatchingExportAndRestoresLegacyEntry (0.00s)
+    metadata_test.go:167: open ../../tests/fixtures/legacy/reality-direct/install_config.json: no such file or directory
+FAIL
+FAIL	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	0.031s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.021s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.274s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.012s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.025s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.015s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.507s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.124s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.226s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.016s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.020s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.019s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.094s
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/e2e-diff/drivers	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/go-parity/acme	[no test files]
+FAIL

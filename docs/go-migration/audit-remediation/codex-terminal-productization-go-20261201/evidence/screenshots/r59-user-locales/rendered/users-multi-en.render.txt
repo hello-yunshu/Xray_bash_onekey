@@ -1,0 +1,24 @@
+  Users
+
+  Node: Ws · 18128 · Users: 2
+  Select a user number first.
+
+  1  me@hey.run · Primary
+  2  r59en
+
+  A  Add
+  S  Share
+  C  QR code
+  U  UUID
+  R  Remove
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+

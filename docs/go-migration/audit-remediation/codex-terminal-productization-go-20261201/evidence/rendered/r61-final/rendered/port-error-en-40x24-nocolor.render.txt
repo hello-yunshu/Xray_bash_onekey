@@ -1,0 +1,24 @@
+  Connection links are hidden; press S
+  to show them in this terminal.
+
+  S  Show old/new connection links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm › 1
+  Nodes and sharing / Port
+
+  × Change did not complete
+  Reason: the client probe failed
+  ✓ Previous configuration and service
+  verified as restored
+  Public entry port: 18445
+  Choose a different public port and
+  retry.
+
+  1  Choose another port
+  2  View diagnostic details
+
+  0  Return to node management
+  ?  Help
+  L  Change language
+  Choose an action ›

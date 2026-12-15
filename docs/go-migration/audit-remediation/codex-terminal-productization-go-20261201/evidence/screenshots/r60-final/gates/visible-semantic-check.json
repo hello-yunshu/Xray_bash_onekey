@@ -1,0 +1,126 @@
+{
+  "screens": 24,
+  "failed": [],
+  "checks": [
+    {
+      "screen": "advanced-staged-zh-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-zh-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-zh-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-zh-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-en-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-en-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-en-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-en-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-fr-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-fr-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-fr-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-fr-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-fa-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-fa-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-fa-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-fa-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-ru-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-ru-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-ru-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-ru-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-ko-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-ko-80x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "advanced-staged-ko-40x24",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "screen": "remove-result-ko-40x24",
+      "status": "PASS",
+      "missing": []
+    }
+  ]
+}

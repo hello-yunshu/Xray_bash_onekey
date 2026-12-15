@@ -1,0 +1,4 @@
+사용법: idleleo update [하위_명령] [옵션]
+읽기 전용: status, check, component status, preflight입니다. configure/apply와 구성 요소 교체는 파일을 씁니다.
+configure는 --manifest-url을 사용하고 --install-path는 Go 관리자 설치 경로를 지정합니다. 구성 요소 적용은 --manifest를, 사전 검사는 --component와 --manifest를 사용합니다.
+쓰기에는 root가 필요하며 컨테이너 루트에 쓸 때는 --container도 필요합니다. 서명된 아티팩트는 활성화 전에 검증하고 상태 확인 실패 시 롤백합니다.

@@ -1,0 +1,55 @@
+...........EEE.............Go catalog error: simulated provider failure
+....Go catalog error: simulated provider failure
+............Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+.
+======================================================================
+ERROR: test_provider_secret_in_read_only_job_is_rejected (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_provider_secret_in_read_only_job_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/i18n/tests/test_go_i18n_workflow.py", line 28, in test_provider_secret_in_read_only_job_is_rejected
+    workflow = self.workflow().replace(
+               ~~~~~~~~~~~~~^^
+  File "/src/i18n/tests/test_go_i18n_workflow.py", line 14, in workflow
+    with open(path, encoding="utf-8") as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/src/.github/workflows/go-i18n.yml'
+
+======================================================================
+ERROR: test_repository_workflow_has_protected_secret_boundary (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_repository_workflow_has_protected_secret_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/i18n/tests/test_go_i18n_workflow.py", line 18, in test_repository_workflow_has_protected_secret_boundary
+    self.assertEqual(validate(), [])
+                     ~~~~~~~~^^
+  File "/src/i18n/tests/../tools/check_go_i18n_workflow.py", line 14, in validate
+    workflow_text = workflow_text if workflow_text is not None else WORKFLOW.read_text(encoding="utf-8")
+                                                                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/src/.github/workflows/go-i18n.yml'
+
+======================================================================
+ERROR: test_unprotected_dispatch_ref_is_rejected (test_go_i18n_workflow.GoI18nWorkflowSafetyTest.test_unprotected_dispatch_ref_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/src/i18n/tests/test_go_i18n_workflow.py", line 21, in test_unprotected_dispatch_ref_is_rejected
+    workflow = self.workflow().replace(
+               ~~~~~~~~~~~~~^^
+  File "/src/i18n/tests/test_go_i18n_workflow.py", line 14, in workflow
+    with open(path, encoding="utf-8") as stream:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/src/.github/workflows/go-i18n.yml'
+
+----------------------------------------------------------------------
+Ran 44 tests in 21.024s
+
+FAILED (errors=3)

@@ -1,0 +1,129 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : None + ws · Port d’entrée public : 18128[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m2
+[2J[H[1;36m  Menu › Utilisateurs[0m
+
+  [36m1[0m  Lister les utilisateurs
+  [36m2[0m  Ajouter un utilisateur…
+  [36m3[0m  Supprimer un utilisateur…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m2
+[2J[H[1;36m  Utilisateurs / Ajouter un utilisateur…[0m
+
+[2m  Nœud : VLESS-ws-in · 18128[0m
+[0m  Nom de l’utilisateur[0m
+[2m  UUID généré automatiquement ; options UUID avancées sur la page de[0m
+[2m  confirmation[0m
+
+[2m  0  Annuler   ·   ?  Aide   ·   L  Changer de langue[0m
+
+[1m  Saisissez le nom de l’utilisateur[0m
+r61fr80x24color
+[2J[H[1;36m  Ajouter un utilisateur…[0m
+
+[1m  Cible : r61fr80x24color[0m
+[2m  Entrée : VLESS-ws-in · 18128[0m
+[33m  Une modification sur la racine réelle écrit la configuration système et[0m
+[33m  redémarre un service. Confirmez la cible et l’impact avant de continuer.[0m
+[0m  La transaction Go ajoutera l’utilisateur et vérifiera la configuration[0m
+[0m  candidate.[0m
+[33m  Annulation par défaut. Choisissez 1 pour continuer.[0m
+
+  [36m1[0m  Continuer
+[2m  0  Annuler[0m
+  [36mA[0m  Avancé : choisir l’UUID
+[1m  Confirmer l’action › [0m1
+
+[2J[H[1;36m  Ajouter un utilisateur…[0m
+
+[33m  Validé ; vérification incomplète[0m
+[2m  État de la transaction : COMMITTED[0m
+[0m  Cible : r61fr80x24color[0m
+[32m  ✓ Configuration validée.[0m
+[33m  ! La connexion client n'a pas été vérifiée.[0m
+[2m  Ensuite : revenez et vérifiez la modification depuis la tâche cible.[0m
+
+[2m  0  Retour aux utilisateurs   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0
+
+[2J[H[1;36m  Menu › Utilisateurs[0m
+
+  [36m1[0m  Lister les utilisateurs
+  [36m2[0m  Ajouter un utilisateur…
+  [36m3[0m  Supprimer un utilisateur…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Utilisateurs[0m
+
+[2m  Nœud : Ws · 18128 · Utilisateurs : 2[0m
+[33m  Sélectionnez d'abord un numéro d'utilisateur.[0m
+
+[0m  1  me@hey.run · Principal[0m
+[0m  2  r61fr80x24color[0m
+
+  [36mA[0m  Ajouter
+[2m  S  Partager[0m
+[2m  C  QR-code[0m
+[2m  U  UUID[0m
+[2m  R  Retirer[0m
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m2
+r
+[2J[H[1;36m  Utilisateurs[0m
+
+[2m  Nœud : Ws · 18128 · Utilisateurs : 2[0m
+
+[0m  1  me@hey.run · Principal[0m
+[0m  2  ▸ r61fr80x24color[0m
+
+  [36mA[0m  Ajouter
+  [36mS[0m  Partager
+  [36mC[0m  QR-code
+  [36mU[0m  UUID
+  [36mR[0m  Retirer
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m[2J[H[1;36m  Supprimer un utilisateur…[0m
+
+[1m  Cible : r61fr80x24color[0m
+[2m  Entrée : VLESS-ws-in · 18128[0m
+[2m  Les autres utilisateurs et les short IDs partagés restent inchangés. Les[0m
+[2m  sessions existantes peuvent être interrompues ; la suppression écrit la[0m
+[2m  configuration et redémarre Xray, et les nouvelles connexions de cet[0m
+[2m  utilisateur échoueront.[0m
+[33m  Annulation par défaut. Choisissez 1 pour continuer.[0m
+
+  [36m1[0m  Continuer
+[2m  0  Annuler[0m
+[1m  Confirmer l’action › [0m1
+
+[2J[H[1;36m  Supprimer un utilisateur…[0m
+
+[33m  Validé ; vérification incomplète[0m
+[2m  État de la transaction : COMMITTED[0m
+[0m  Cible : r61fr80x24color[0m
+[32m  ✓ Configuration validée.[0m
+[33m  ! Le moment de déconnexion des sessions existantes n’a pas été vérifié ; les[0m
+[33m  nouvelles connexions de cet utilisateur doivent être refusées.[0m
+[2m  Ensuite : revenez à la liste des utilisateurs pour confirmer la disparition[0m
+[2m  de l’entrée ; vérifiez séparément l’impact sur les clients actifs.[0m
+
+[2m  0  Retour aux utilisateurs   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m

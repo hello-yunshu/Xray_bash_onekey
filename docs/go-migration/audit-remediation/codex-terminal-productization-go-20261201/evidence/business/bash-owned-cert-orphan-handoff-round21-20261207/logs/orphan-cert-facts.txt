@@ -1,0 +1,5 @@
+subject=
+issuer=CN = Pebble Intermediate CA 6ff712
+serial=1735E8F38EA29449
+notBefore=Dec  7 14:10:37 2026 GMT
+notAfter=Mar  7 14:10:36 2027 GMT

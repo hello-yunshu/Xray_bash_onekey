@@ -1,0 +1,2 @@
+exit_code=7
+reason=share URI stdout redirected to host path, not disposable container
