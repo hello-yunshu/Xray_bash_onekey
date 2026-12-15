@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Python fallback launcher for the root apply executor.
+
+When the release gate is opened, route mutation remains in this Python
+executor: the native Zig apply performs every fail-closed gate and then
+returns `native_executor_unavailable`, so this entrypoint is also the rollback
+path for host writes.
+"""
+import argparse
+import json
+import pwd
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from rill_xray_agent.release_capabilities import ReleaseCapabilities
+from rill_xray_agent.route_executor import RouteExecutor
+
+
+def _runtime_producer_uids():
+    uids = {0}
+    try:
+        uids.add(pwd.getpwnam('rill-xray-agent').pw_uid)
+    except KeyError:
+        pass
+    return sorted(uids)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument('--state-root', type=Path, default=Path('/var/lib/rill-xray-agent-runtime'))
+    p.add_argument('--transaction-root', type=Path,
+                   default=Path('/var/lib/rill-xray-agent-root/transactions'))
+    p.add_argument('--spool-dir', type=Path, default=Path('/var/spool/rill-xray-agent-apply'))
+    p.add_argument('--release-capabilities', type=Path, default=None)
+    p.add_argument('--managed-config', type=Path, default=None)
+    a = p.parse_args()
+
+    release = None
+    if a.release_capabilities is not None:
+        release = ReleaseCapabilities(a.release_capabilities)
+    executor = RouteExecutor(
+        state_root=a.state_root,
+        txn_root=a.transaction_root,
+        spool_dir=a.spool_dir,
+        release_capabilities=release,
+        managed_config_path=a.managed_config,
+        allowed_producer_uids=_runtime_producer_uids(),
+    )
+    executor.txn.restart_fn = executor.restart_xray
+    result = executor.apply()
+    sys.stdout.write(json.dumps(result, sort_keys=True, ensure_ascii=False) + '\n')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

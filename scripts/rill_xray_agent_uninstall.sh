@@ -116,6 +116,15 @@ rxa_uninstall_remove_rill() {
     for unit in "${RILL_XRAY_AGENT_UNITS[@]}"; do
         rm -f "$(root "/etc/systemd/system/$unit")" || rc=1
     done
+    # Only the drop-in files this project owns are removed; operator-authored
+    # overrides in the same .service.d directories are preserved. An empty
+    # directory left behind by our own file is removed as well.
+    for unit in rill-xray-agent-runtime.service rill-xray-agent-agent.service \
+                rill-xray-agent-auto-evaluate.service; do
+        rm -f "$(root "/etc/systemd/system/$unit.d/10-implementation.conf")" || rc=1
+        rmdir "$(root "/etc/systemd/system/$unit.d")" 2>/dev/null || true
+    done
+    rm -f "$(root /etc/rill-xray-agent/implementation.json)" || rc=1
     rm -rf "$(root /opt/rill-xray-agent)" "$(root /run/rill-xray-agent)" \
            "$(root /var/spool/rill-xray-agent-apply)" || rc=1
     if [[ ${1:-0} == 1 ]]; then
@@ -148,6 +157,15 @@ rxa_uninstall_verify_host() {
     for binary in /opt/rill-xray-agent/bin/rill-xray-agent /opt/rill-xray-agent/bin/rill-xray-agent-observe; do
         if [[ -e "$(root "$binary")" ]]; then
             echo "Rill 程序文件仍然存在: $binary" >&2
+            failed=1
+        fi
+    done
+    for owned in /etc/systemd/system/rill-xray-agent-runtime.service.d/10-implementation.conf \
+                 /etc/systemd/system/rill-xray-agent-agent.service.d/10-implementation.conf \
+                 /etc/systemd/system/rill-xray-agent-auto-evaluate.service.d/10-implementation.conf \
+                 /etc/rill-xray-agent/implementation.json; do
+        if [[ -e "$(root "$owned")" ]]; then
+            echo "Rill 自有配置文件仍然存在: $owned" >&2
             failed=1
         fi
     done
