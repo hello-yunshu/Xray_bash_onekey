@@ -125,126 +125,134 @@
     {
       "file": "remove-preview-en-40x24.pty.log",
       "bytes": 664,
-      "sha256": "8013fd5a8ddd9da5ee6f90cdde4e32d1847af6240e60642db3c82238581c6372"
+      "sha256": "5be51752babf62afca258b41426bdc1bae4dfacccaae7290e5ddfc5ab2903ff5"
     },
     {
       "file": "remove-preview-en-80x24.pty.log",
       "bytes": 608,
-      "sha256": "9dbbac05da2be00bfee588e99f8c7206943da2bb16490156873bb816003425e6"
+      "sha256": "744cb5f8d2a72ea3d4fef794ef830777bc4782dfbd4b02e2ef7960368e30e48a"
     },
     {
       "file": "remove-preview-fa-40x24.pty.log",
       "bytes": 892,
-      "sha256": "a877756909fbedc98233adbb8930e436512aabe44983670893ad8902094b70ac"
+      "sha256": "9e1b5653ad968362df6824e69802481c7fd7ffb1cbf6803a56800bd86e0902f5"
     },
     {
       "file": "remove-preview-fa-80x24.pty.log",
       "bytes": 847,
-      "sha256": "7d3aa296193df7c076ed20005783a33c5665e52598a9e3407820bf698a7bf309"
+      "sha256": "2831899bc9452f1ae53894cc56d65774392a526056b2c0f1af71e00ecc2e4b40"
     },
     {
       "file": "remove-preview-fr-40x24.pty.log",
       "bytes": 818,
-      "sha256": "4a8c44d7d7c606b0e9ddc7455821ac1429c30f6884cf699ad23f417b7c53d94c"
+      "sha256": "3cdaba4ddb193b2143e7d0a9d793eee9b3048d8dbd99f0bdf7318f2141204789"
     },
     {
       "file": "remove-preview-fr-80x24.pty.log",
       "bytes": 737,
-      "sha256": "c09b500fe3e6b858fc770629191b478a5d7bb24c714e34b787af17ddf97b5666"
+      "sha256": "65fd8f23d8c7f95d0c0a47c9fdd768e8e41ab8c72ac45a235795f2c52b43c887"
     },
     {
       "file": "remove-preview-ko-40x24.pty.log",
       "bytes": 712,
-      "sha256": "281e1a937f0f821ecaab6b5fa7a938525bab6838dd5454bde909850c62d87b53"
+      "sha256": "924edd7be9a49c8b1a44dded3a723bc08f42557f17a1f0d7fef113440d68bb81"
     },
     {
       "file": "remove-preview-ko-80x24.pty.log",
       "bytes": 667,
-      "sha256": "1183b32b2659c9d4f63dbf6bd1c87d0fe88cdfd0afa4d4baffe860cbff26b54a"
+      "sha256": "1a1e13b92f755d6524a82e5861321495dcfa928fdb1ad8c09ae25baa4b0d82dd"
     },
     {
       "file": "remove-preview-ru-40x24.pty.log",
       "bytes": 1193,
-      "sha256": "c2d3fd4e8bfa2f55cb8b790abd7a33fe1681a6c438c88f9c5525bedcaa16a1f0"
+      "sha256": "784f8c0313dbe5bd9699751a679e31b8a8b286883225a2db8ffd8c8480bc21e2"
     },
     {
       "file": "remove-preview-ru-80x24.pty.log",
       "bytes": 1126,
-      "sha256": "7755875e1035633ed51340265b9b979876f6136baf23f0a5c89935230b0d2c08"
+      "sha256": "f66aa3c000e6d9a1b8b682c4ce3f77e2d646cbe64d710bc90fc9b4cdbd2a19a4"
     },
     {
       "file": "remove-preview-zh-40x24.pty.log",
       "bytes": 542,
-      "sha256": "fda1bc4cf5e59791a04980cb1e53c00f26e075edf14e1247058ec4ee29b45cf5"
+      "sha256": "59d9711ecc9ea3d51a42bb57947e56d37e5f462d9ccfe107666da18c88fd1afe"
     },
     {
       "file": "remove-preview-zh-80x24.pty.log",
       "bytes": 517,
-      "sha256": "efac615ba202ec54fe0a73636604f67a63df1423b7daf25ad9fe99611cef99b3"
+      "sha256": "27ce985e59dcfccf45d7c34c20cefdd80a6e271f9ac94ad0c0d2f0a9cf2afa2f"
     },
     {
       "file": "users-en-40x24.pty.log",
       "bytes": 595,
-      "sha256": "5446b91c417cd3596bba6a4c1526f875758677db03fbab8d685dbf8f10a64a2f"
+      "sha256": "bdc94dae3fb06461237c8bd72f696107ea48ab113b9820e21e93fa517de85f72"
     },
     {
       "file": "users-en-80x24.pty.log",
       "bytes": 634,
-      "sha256": "33df7b41aab84d7eddae8a9fe439df35d9c5ccc521a8cecdb4153315ad850213"
+      "sha256": "37d7eadf48f1c926451f12597b9e8cbd283bc421363ba23bace2ca8e82325ddf"
     },
     {
       "file": "users-fa-40x24.pty.log",
       "bytes": 742,
-      "sha256": "d4de8795e0f6fdf7f4baf8c5cf1228cbefa41b52581fafe10275f7bad6e2d5b3"
+      "sha256": "505e3fdae6f8224493711dd9235a80043f4fa79bb1c33753cced818afc87e469"
     },
     {
       "file": "users-fa-80x24.pty.log",
       "bytes": 791,
-      "sha256": "42c8ccedc672911c31a054f763bdf8245a510884d0ddbe74ec5c8465858f9e22"
+      "sha256": "025a69c37127544314f014d12a97970d9121dd6c6f5916fc72d4eea7fb523006"
     },
     {
       "file": "users-fr-40x24.pty.log",
       "bytes": 632,
-      "sha256": "ca1e27e7f44e36cc153067c8cf14d8c21781d539ad4cd878286269a7fd96d0cb"
+      "sha256": "365f022c9f45c2353d81fe2cb37a3affcfbc9f4803187ab899933bab6f5db78c"
     },
     {
       "file": "users-fr-80x24.pty.log",
       "bytes": 685,
-      "sha256": "1374c6e99f25f3e4d26b446fbe0fe2190319f018624171fe7785ed7a3c5814ff"
+      "sha256": "5847b4e7c10d0e6485caef5d217f3baf317ee5d59965bf6ffce23daa33bc39ca"
     },
     {
       "file": "users-ko-40x24.pty.log",
       "bytes": 662,
-      "sha256": "3df1bffe3aafa1a3771a36de9532a531bc08e45de12826ddd644450e0d008b3e"
+      "sha256": "a90d32cf86ac5d706f59130dfee313d832ab28a847b84a7e728a8609fa01e99e"
     },
     {
       "file": "users-ko-80x24.pty.log",
       "bytes": 716,
-      "sha256": "26fa18829bedec0eb5ce8bd6f310058f8e1957983ad7c4019ab3935735f5bd48"
+      "sha256": "46afb7abe3b697c7ca658c482110b2e0e0c62b029397225bad5db2319c033cf0"
     },
     {
       "file": "users-ru-40x24.pty.log",
       "bytes": 781,
-      "sha256": "f941122db35f899f7939eb8db9d35b07bf5cf18f99264769ecf3daccb2b1c953"
+      "sha256": "8013542fa93cd3693949d4096129a410d90dc2a5e1c9b274ba43817a568a2ea0"
     },
     {
       "file": "users-ru-80x24.pty.log",
       "bytes": 845,
-      "sha256": "f36c47654c64c20f259496e3074dbbb3ab2b628e44a008013d22ce61d998ce83"
+      "sha256": "29a8bb83b748b3c3dd5d0ac15f47ff153151dab6da13ea12f61490360308f4d6"
     },
     {
       "file": "users-zh-40x24.pty.log",
       "bytes": 639,
-      "sha256": "23495cd12e6a6cafdd4acd245167495017e4bfe9d2d551f258202e23e30a149a"
+      "sha256": "3a9ae186e098f3480d4876293010088aea5cebbac241fd38afe857a44b671184"
     },
     {
       "file": "users-zh-80x24.pty.log",
       "bytes": 680,
-      "sha256": "33f5ad9ba972762df7dfafc1d1937590482e6a9219d6cad6b583c23b6c2b18e4"
+      "sha256": "7322cd3576c9aa0ccec91ebd350b9f309aba7eb0f7dfd20cc9fe3b094eecf0f0"
     }
   ],
   "notes": [
     "conservative width, not terminal-shaped bidi verification",
     "no catalog key checks are semantic translation acceptance"
+  ],
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "independentTextReview": "NONE high-confidence issues; Persian zero key behavior separately verified in persian-zero/result.json",
+  "notProven": [
+    "native RTL shaping/bidi",
+    "ANSI/color/glyph visual acceptance",
+    "all 18 screens and result states",
+    "120-column and 40-row coverage"
   ]
 }

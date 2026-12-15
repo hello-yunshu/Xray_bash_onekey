@@ -598,5 +598,5 @@
     }
   ],
   "rawSanitized": "raw",
-  "sanitization": "email/UUID/URI/key plus userNN and sandbox root replaced; control bytes retained"
+  "sanitization": "email/UUID/URI/key plus stable one-to-one userNN -> user-000NN aliases and sandbox root replacement; control bytes retained"
 }
