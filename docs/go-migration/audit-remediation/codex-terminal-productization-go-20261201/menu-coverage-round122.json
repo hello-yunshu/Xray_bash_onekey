@@ -45,5 +45,22 @@
     "full client import/scan/data-plane matrix, multi-inbound/multi-user sharing and loopback origin",
     "secondary, migration/restore, immediate old-session disconnect, Windows/mobile, online Actions translation",
     "D2-07/D2-13, signed component preflight/update, Fail2ban/iptables/Bill/Rill/TCP/BBR and full OPS categories"
-  ]
+  ],
+  "cancelLocalesPartial": {
+    "attempted": 12,
+    "captured": 9,
+    "notCompleted": [
+      "ru-80x24",
+      "ko-40x24",
+      "ko-80x24"
+    ],
+    "writeConfirmed": false,
+    "evidence": "evidence/round122-20261215/cancel-locales-partial/collection.json",
+    "note": "supplemental zero-write cancellation only; not a six-language success/partial matrix and not counted as 12/12"
+  },
+  "finalCI": {
+    "head": "3c7f17ea3",
+    "all8VisibleRunsSuccess": true,
+    "evidence": "evidence/round122-20261215/ci/runs-3c7f17ea3.json"
+  }
 }

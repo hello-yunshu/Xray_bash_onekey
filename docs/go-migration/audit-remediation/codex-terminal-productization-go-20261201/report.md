@@ -6,7 +6,7 @@
 
 另完成 **48/48** 六语任务帧（users/add-user/remove-preview/port-preview × 六语 × 40/80 列），均停在输入或预览，`writeConfirmed=false`；独立文本审查 NONE。波斯语 `۰` 返回另有真实 PTY 输入记录。真实事务在一次性容器完成：Reality `8443→18445` 成功且产品客户端探测通过，随后恢复 8443 与配置 SHA；REJECT 失败回滚并删除规则；none/ws `18088→18087` 为已提交但客户端未验证的 partial，最终停在 18087。故障/relay 屏使用临时服务停止或 `/tmp` 元数据夹具并恢复。
 
-r122a 全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与构建通过，SHA-256 `bc7c3141…b405d`；`8b3505c42` 的 **8/8 可见运行成功**（七个主工作流及一次额外 Privacy Guard）。整体仍 **NO_GO / OPEN**：owner 视觉、六语 × 全 18 屏/全结果/全尺寸、原生 RTL、Windows/手机、公共 ACME、Nginx/TLS 变更回滚、全拓扑与客户端矩阵、secondary/迁移/旧会话、在线 Actions、D2 与 OPS 未关闭。详见 [Round122 屏幕矩阵](design-screen-matrix-round122.json)、[覆盖账本](menu-coverage-round122.json) 与 [证据目录](evidence/round122-20261215/)。
+r122a 全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与构建通过，SHA-256 `bc7c3141…b405d`；产品提交 `8b3505c42` 与最终证据 HEAD `3c7f17ea3` 均取得 **8/8 可见运行成功**（七个主工作流及一次额外 Privacy Guard）。补充取消矩阵仅 **9/12**，ru-80 与 ko 两档未完成，已明确标为 PARTIAL。整体仍 **NO_GO / OPEN**：owner 视觉、六语 × 全 18 屏/全结果/全尺寸、原生 RTL、Windows/手机、公共 ACME、Nginx/TLS 变更回滚、全拓扑与客户端矩阵、secondary/迁移/旧会话、在线 Actions、D2 与 OPS 未关闭。详见 [Round122 屏幕矩阵](design-screen-matrix-round122.json)、[覆盖账本](menu-coverage-round122.json) 与 [证据目录](evidence/round122-20261215/)。
 
 ---
 

@@ -1,5 +1,17 @@
 ddd62bdc2a559968b0b4c3e6fd363a2624c0342209a4dc0d3ea8d0758ece6908  artifact-validation.json
 6465fceedf591462086ae82bd41b0297f197011369fa95d904f08b7ce2a46717  before-after-18.html
+79306293438e994265fb498ea264e865d33b134ce8695fa020902854df32a7f7  cancel-locales-partial/collection.json
+50ebf4da2ec4d8bf80d3fe73116b4caa89f40d811ccecd1f628a077f3ee69fc7  cancel-locales-partial/driver.log
+0018c999a6c70b85fbef65a7a5c1d85eedde074fa987d6143324b4eea8ec0e0a  cancel-locales-partial/raw/result-cancel-en-40.pty.log
+0018c999a6c70b85fbef65a7a5c1d85eedde074fa987d6143324b4eea8ec0e0a  cancel-locales-partial/raw/result-cancel-en-80.pty.log
+c5c34205917b0abc3c1ef2ff5bb2dc3ed20f45ec8b3eee0b9efc28da647988e9  cancel-locales-partial/raw/result-cancel-fa-40.pty.log
+c5c34205917b0abc3c1ef2ff5bb2dc3ed20f45ec8b3eee0b9efc28da647988e9  cancel-locales-partial/raw/result-cancel-fa-80.pty.log
+f5a493124cf5d3dc6474a512876bede4b2f1599c376570f3551ab378af77eaed  cancel-locales-partial/raw/result-cancel-fr-40.pty.log
+f21ec32d062b9c6c250dc80b2708ab4d03ce8028f6478935b5e5ce4958a06cad  cancel-locales-partial/raw/result-cancel-fr-80.pty.log
+dbd8c31eea602e0d3f9be814c641b5cccabd5b9900250b6dde10cb73ae38aad6  cancel-locales-partial/raw/result-cancel-ru-40.pty.log
+ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6  cancel-locales-partial/raw/result-cancel-zh-40.pty.log
+ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6  cancel-locales-partial/raw/result-cancel-zh-80.pty.log
+0bdbef02aeec81b8b246d43787c8b48ad848b53698d4f0c926bee57135f004ab  ci/runs-3c7f17ea3.json
 460ada3c71f80a8244d29fe0a8f946ca88ee343bf719b9e7ea493de686da07be  ci/runs-8b3505c42.json
 c4c96eb05f1c0f8d27eafdd4ffd8943c8a39e050545ef7119c9e741c6805d993  persian-zero/after-persian-zero.pty.log
 d9166faa905d142573c4de26adb8847b881d84307a9e677d062a96caf6c7fb88  persian-zero/result.json

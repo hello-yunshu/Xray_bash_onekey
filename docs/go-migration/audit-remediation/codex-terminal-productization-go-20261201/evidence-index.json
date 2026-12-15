@@ -7,7 +7,7 @@
   "productCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
   "candidate": "r122a",
   "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
-  "currentEvidenceCI": "evidence/round122-20261215/ci/runs-8b3505c42.json",
+  "currentEvidenceCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "currentEvidenceCIAllSuccess": true,
   "headNote": "Round122: all 18 contract screens recaptured on one r122a SHA; 17 PASS + 1 PARTIAL from colliding sanitized aliases, recheck CLOSED for identifiability. 48/48 six-language task frames; numeric/confirmation/result/topology fixes. Full gates and 8/8 CI success. Overall NO_GO_OPEN.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
@@ -77,7 +77,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round122 independent input-safety review found localized digits reaching core unchanged; fixed and tested. Independent 18-screen text review 17 PASS/1 PARTIAL; alias collision recheck CLOSED. No overall Goal/owner approval.",
-  "ciForCurrentHead": "8b3505c42: 8/8 visible runs success across seven workflows plus one duplicate Privacy Guard; see evidence/round122-20261215/ci/runs-8b3505c42.json. r122a full local/container gates passed. CI does not establish owner visual acceptance or Goal completion.",
+  "ciForCurrentHead": "Product 8b3505c42 and evidence HEAD 3c7f17ea3: 8/8 visible runs success across seven workflows plus duplicate Privacy Guard; see evidence/round122-20261215/ci/runs-3c7f17ea3.json. r122a full gates passed. CI does not establish owner visual acceptance or Goal completion.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -669,5 +669,6 @@
   "productCI": "evidence/round121-20261215/ci-340d91953.json",
   "finalEvidenceCIAllSuccess": true,
   "evidenceHead": null,
-  "evidenceCommit": "a75eef7ec9885ac01f02c70a3f32db4a2df5822d"
+  "evidenceCommit": "3c7f17ea3aabb7c2a9f4213dbee1417d0d2cdaf6",
+  "currentEvidenceHead": "3c7f17ea3"
 }
