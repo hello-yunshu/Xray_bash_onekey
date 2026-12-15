@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
@@ -19,14 +20,19 @@ func menuServiceTask(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 		menuServiceStatusPage(ctx, scanner, opts, cfg)
 		return
 	}
+	if mode == "service-logs" {
+		menuServiceLogsTask(ctx, scanner, opts, cfg)
+		return
+	}
 	action := strings.TrimPrefix(mode, "service-")
-	if action != "start" && action != "stop" && action != "restart" {
+	if action != "start" && action != "stop" && action != "restart" && action != "reload" {
 		return
 	}
 	titleKey := map[string]string{
 		"start":   "menu.action.serviceStart",
 		"stop":    "menu.action.serviceStop",
 		"restart": "menu.action.serviceRestart",
+		"reload":  "menu.action.serviceReload",
 	}[action]
 	breadcrumb := i18n.T(cfg.lang, "menu.action.services")
 
@@ -55,7 +61,7 @@ func menuServiceTask(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 		Summary: []menuRow{
 			{Text: i18n.T(cfg.lang, "menu.service.unit", i18n.T(cfg.lang, unitKey)), Tone: menuToneTitle, Card: true},
 			{Text: i18n.T(cfg.lang, map[string]string{
-				"start": "menu.service.impact.start", "stop": "menu.service.impact.stop", "restart": "menu.service.impact.restart",
+				"start": "menu.service.impact.start", "stop": "menu.service.impact.stop", "restart": "menu.service.impact.restart", "reload": "menu.service.impact.reload",
 			}[action]), Tone: menuToneWarning, Wrap: true, Card: true},
 			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneMuted, Wrap: true, Card: true},
 		},
@@ -93,6 +99,59 @@ func menuServiceTask(ctx context.Context, scanner *bufio.Scanner, opts Options, 
 		Summary:        rows,
 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 	}, nil, "menu.back")
+}
+
+func menuServiceLogsTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	choice := menuShowResult(ctx, scanner, opts, cfg, menuPage{
+		Title:      i18n.T(cfg.lang, "menu.action.serviceLogs"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.action.services"),
+		Summary:    []menuRow{{Text: i18n.T(cfg.lang, "menu.service.logs.choose"), Tone: menuToneMuted, Wrap: true, Card: true}},
+	}, []menuResultOption{{Key: "1", LabelKey: "menu.xray"}, {Key: "2", LabelKey: "menu.nginx"}}, "menu.cancel")
+	if choice != "1" && choice != "2" {
+		return
+	}
+	unit, unitKey := "xray", "menu.xray"
+	if choice == "2" {
+		unit, unitKey = "nginx", "menu.nginx"
+	}
+	code, raw, errRaw := menuServiceDispatch(ctx, opts, cfg, "service", []string{"logs", "--unit", unit, "--lines", "100", "--json"})
+	var report service.LogsReport
+	if code != 0 || json.Unmarshal(raw, &report) != nil {
+		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.service.logs.unavailable"), Tone: menuToneWarning, Wrap: true, Card: true}}
+		if detail := menuFirstLine(menuLogDisplayText(string(errRaw))); detail != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.serviceLogs"), Summary: rows}, nil, "menu.back")
+		return
+	}
+	rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.service.logs.scope", i18n.T(cfg.lang, unitKey), report.Lines), Tone: menuToneMuted, Wrap: true, Card: true}}
+	output := strings.ReplaceAll(report.Output, "\r", "")
+	lines := strings.Split(output, "\n")
+	for _, line := range lines {
+		line = menuServiceLogLine(line)
+		if line == "" {
+			continue
+		}
+		rows = append(rows, menuRow{Text: line, Tone: menuToneMuted, Wrap: false})
+	}
+	if len(rows) == 1 {
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.service.logs.empty"), Tone: menuToneMuted, Card: true})
+	}
+	menuReadonlyPaginatedResultLoop(ctx, scanner, opts, cfg, func(c config) menuPage {
+		return menuPage{Title: i18n.T(c.lang, "menu.action.serviceLogs"), Breadcrumb: i18n.T(c.lang, "menu.action.services"), Summary: rows, OverflowNotice: i18n.T(c.lang, "menu.overflow")}
+	}, nil, "menu.back")
+}
+
+func menuServiceLogLine(value string) string {
+	value = menuFirstLine(menuLogDisplayText(value))
+	if len(value) <= 500 {
+		return value
+	}
+	end := 500
+	for end > 0 && !utf8.RuneStart(value[end]) {
+		end--
+	}
+	return value[:end] + "…"
 }
 
 func menuServiceStatusPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {

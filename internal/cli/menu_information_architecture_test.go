@@ -60,6 +60,24 @@ func TestMenuIALegacyNumericShortcutStillSelectsOriginalAction(t *testing.T) {
 	}
 }
 
+func TestMenuIAAllTasksPreservesLegacyNumericOrder(t *testing.T) {
+	for index, want := range menuLegacyRouteOrder["5"] {
+		if index >= len(menuActions["5-all"]) {
+			t.Fatalf("5-all has only %d actions, missing legacy %s", len(menuActions["5-all"]), want)
+		}
+		if got := menuRouteID(menuActions["5-all"][index]); got != want {
+			t.Errorf("5-all/%d = %s, want legacy route %s", index+1, got, want)
+		}
+		if got := menuRouteID(menuActions["5"][index]); got != want {
+			t.Errorf("5/%d = %s, want legacy route %s", index+1, got, want)
+		}
+	}
+	last := menuActions["5-all"][len(menuLegacyRouteOrder["5"]):]
+	if len(last) != 3 || menuRouteID(last[0]) != "logs-clean" || menuRouteID(last[1]) != "service-reload" || menuRouteID(last[2]) != "service-logs" {
+		t.Fatalf("new routes must be appended after legacy positions: %#v", last)
+	}
+}
+
 func TestMenuIAAllTasksLetterAndLanguageKeyDoNotConflict(t *testing.T) {
 	for page, want := range map[string]string{"4": "4-all", "5": "5-logs"} {
 		if target, ok := menuIAHandleChoice(page, "t"); !ok || target != want {

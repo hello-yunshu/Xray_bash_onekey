@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -52,6 +53,64 @@ type menuLogChunk struct {
 type menuLogInput struct {
 	line string
 	ok   bool
+}
+
+var menuLogsCleanDispatch = menuDispatchJSONErr
+
+func menuLogsCleanTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	page := menuPage{
+		Title:      i18n.T(cfg.lang, "menu.action.logsClean"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.ia.logsTraffic"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.logs.clean.impact"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.logs.clean.scope"), Tone: menuToneMuted, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.logs.clean.confirm"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) || ctx.Err() != nil {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	args := []string{"logs", "clean", "--yes", "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuLogsCleanDispatch(ctx, opts, cfg, "xray", args)
+	var report deploy.LogsReport
+	parseErr := json.Unmarshal(raw, &report)
+	if code != 0 || parseErr != nil {
+		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.logs.clean.failed"), Tone: menuToneError, Wrap: true, Card: true}}
+		if detail := menuFirstLine(menuLogDisplayText(string(errRaw))); detail != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title: i18n.T(cfg.lang, "menu.action.logsClean"), Summary: rows,
+		}, nil, "menu.back")
+		return
+	}
+	tone := menuToneSuccess
+	titleText := i18n.T(cfg.lang, "menu.logs.clean.done")
+	if len(report.Failed) > 0 {
+		tone = menuToneWarning
+		titleText = i18n.T(cfg.lang, "menu.logs.clean.partial", len(report.Failed))
+	}
+	rows := []menuRow{
+		{Text: titleText, Tone: tone, Wrap: true, Card: true},
+		menuLocalizedCountRow(cfg.lang, "menu.logs.clean.summary", len(report.Truncated), report.Freed, len(report.Failed)),
+		{Text: i18n.T(cfg.lang, "menu.logs.clean.noRestart"), Tone: menuToneMuted, Wrap: true, Card: true},
+	}
+	for _, failure := range report.Failed {
+		detail := menuFirstLine(menuLogDisplayText(failure.Path + ": " + failure.Error))
+		if detail != "" {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneWarning, Wrap: true, Card: true})
+		}
+	}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.logsClean"), Summary: rows}, nil, "menu.back")
 }
 
 func menuLogsTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, follow bool) {

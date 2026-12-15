@@ -98,6 +98,10 @@ var menuActions = map[string][]menuChoice{
 		{ID: "rill", key: "menu.action.rill", cmd: "rill status", mode: "rill-status"},
 		{key: "menu.action.statsSample", cmd: "stats --watch --samples 3", mode: "traffic-sample"},
 		{ID: "speedtest", key: "menu.action.speedtest", cmd: "speedtest", mode: "speedtest"},
+		// New numeric routes are appended so legacy positions 1..13 never change.
+		{ID: "logs-clean", key: "menu.action.logsClean", cmd: "xray logs clean", mode: "logs-clean"},
+		{ID: "service-reload", key: "menu.action.serviceReload", cmd: "service reload", mode: "service-reload"},
+		{ID: "service-logs", key: "menu.action.serviceLogs", cmd: "service logs", mode: "service-logs"},
 	},
 	"6": {
 		{key: "menu.group.updates", mode: "submenu", target: "6-updates"},
@@ -110,6 +114,7 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.updateStatus", cmd: "update status", mode: "update-status"},
 		{key: "menu.action.updates", cmd: "update check", mode: "update-check"},
 		{key: "menu.action.updateApply", cmd: "update apply", mode: "update-apply"},
+		{ID: "update-channel-configure", key: "menu.action.updateChannelConfigure", cmd: "update configure", mode: "update-channel-configure"},
 	},
 	"6-components": {
 		{key: "menu.action.componentChannelConfigure", mode: "component-channel-configure"},
@@ -408,8 +413,12 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 			continue
 		}
 		if routeID := menuRouteID(selected); routeID == "service-status" || routeID == "service-start" ||
-			routeID == "service-stop" || routeID == "service-restart" {
+			routeID == "service-stop" || routeID == "service-restart" || routeID == "service-reload" || routeID == "service-logs" {
 			menuServiceTask(ctx, scanner, opts, displayCfg, routeID)
+			continue
+		}
+		if selected.mode == "logs-clean" {
+			menuLogsCleanTask(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "logs" || selected.mode == "logs-follow" {
@@ -438,6 +447,10 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "cert-status" {
 			menuCertStatus(ctx, scanner, opts, displayCfg)
+			continue
+		}
+		if selected.mode == "update-channel-configure" {
+			menuConfigureReleaseChannel(ctx, scanner, opts, displayCfg)
 			continue
 		}
 		if selected.mode == "update-status" {
@@ -891,6 +904,65 @@ func menuRenderMaintenanceResult(opts Options, cfg config, titleKey string, rows
 	renderTerminalMenuPage(opts.Out, caps, page)
 }
 
+func menuConfigureReleaseChannel(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	manifestURL, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
+		return menuInputPage{
+			Title:      i18n.T(c.lang, "menu.action.updateChannelConfigure"),
+			Breadcrumb: i18n.T(c.lang, "menu.group.updates"),
+			Summary: []menuRow{
+				{Text: i18n.T(c.lang, "menu.update.channel.explainer"), Tone: menuToneNormal, Card: true, Wrap: true},
+				{Text: i18n.T(c.lang, "menu.component.channel.signatureOnly"), Tone: menuToneWarning, Card: true, Wrap: true},
+			},
+			Prompt:    i18n.T(c.lang, "menu.component.channel.prompt"),
+			Help:      []menuRow{{Text: i18n.T(c.lang, "menu.component.channel.help"), Tone: menuToneMuted, Card: true, Wrap: true}},
+			Sensitive: true,
+			Validate: func(value string) string {
+				if release.ValidateManifestURL(value) != nil {
+					return i18n.T(c.lang, "menu.component.channel.invalid")
+				}
+				return ""
+			},
+		}
+	})
+	if !ok || ctx.Err() != nil {
+		return
+	}
+	page := menuPage{
+		Title:      i18n.T(cfg.lang, "menu.action.updateChannelConfigure"),
+		Breadcrumb: i18n.T(cfg.lang, "menu.group.updates"),
+		Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.update.channel.confirmImpact"), Tone: menuToneNormal, Card: true, Wrap: true},
+			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Card: true, Wrap: true},
+		},
+		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
+			{Text: "1  " + i18n.T(cfg.lang, "menu.confirm.yes"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut},
+		}}},
+		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, page) || ctx.Err() != nil {
+		menuRenderCancelled(opts, cfg)
+		return
+	}
+	args := []string{"configure", "--manifest-url", manifestURL, "--json"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, _ := menuDispatchJSONErr(ctx, opts, cfg, "update", args)
+	var saved release.Channel
+	if code != 0 || json.Unmarshal(raw, &saved) != nil || saved.SchemaVersion == 0 {
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{
+			Title:   i18n.T(cfg.lang, "menu.action.updateChannelConfigure"),
+			Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.component.channel.saveFailed"), Tone: menuToneError, Card: true, Wrap: true}},
+		}, nil, "menu.back")
+		return
+	}
+	menuShowResult(ctx, scanner, opts, cfg, menuPage{
+		Title:   i18n.T(cfg.lang, "menu.action.updateChannelConfigure"),
+		Summary: []menuRow{{Text: i18n.T(cfg.lang, "menu.update.channel.saved"), Tone: menuToneSuccess, Card: true, Wrap: true}},
+	}, nil, "menu.back")
+}
+
 func menuUpdateStatus(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
 	code, raw := menuDispatchJSON(ctx, opts, cfg, "update", []string{"status", "--json"})
 	var report menuUpdateStatusReport
@@ -900,7 +972,15 @@ func menuUpdateStatus(ctx context.Context, scanner *bufio.Scanner, opts Options,
 		return
 	}
 	if !report.Configured {
-		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{{Text: i18n.T(cfg.lang, "menu.update.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true}})
+		menuRenderUpdateResult(opts, cfg, "menu.action.updateStatus", []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.update.status.notConfigured"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: "C  " + i18n.T(cfg.lang, "menu.action.updateChannelConfigure"), Tone: menuToneAction},
+			{Text: "0  " + i18n.T(cfg.lang, "menu.back"), Tone: menuToneShortcut},
+		})
+		if menuWaitForUpdateStatusAction(ctx, scanner, opts, cfg) == "configure" {
+			menuConfigureReleaseChannel(ctx, scanner, opts, cfg)
+		}
+		return
 	} else {
 		version := strings.TrimSpace(stripTerminalControls(report.CurrentVersion))
 		if version == "" {
@@ -2052,7 +2132,7 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
-	case "submenu", "language", "speedtest", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
+	case "submenu", "language", "speedtest", "update-channel-configure", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
 		return menuDataKnown
 	case "config-edit":
 		// A transport/domain edit only makes sense where a local managed Xray
@@ -2067,7 +2147,7 @@ func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 		"schedule-install", "schedule-remove", "geodata-schedule-install", "geodata-schedule-remove",
 		"cert-schedule-install", "cert-schedule-remove", "backup-recover":
 		return menuInstalledManagerState(data)
-	case "logs-follow":
+	case "logs-follow", "logs-clean":
 		return menuInstalledManagerState(data)
 	case "local-xray-config", "guard-status":
 		if action.cmd == "show" || action.cmd == "config inspect" {
@@ -3184,6 +3264,26 @@ func menuRenderUserMutationResult(opts Options, cfg config, actionKey, state, us
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	renderTerminalMenuPage(opts.Out, caps, page)
+}
+
+func menuWaitForUpdateStatusAction(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) string {
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	for ctx.Err() == nil {
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return "back"
+		}
+		choice := strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line)))
+		if choice == "0" || choice == "q" || choice == "b" || choice == "back" {
+			return "back"
+		}
+		if choice == "c" {
+			return "configure"
+		}
+		fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+	}
+	return "back"
 }
 
 func menuWaitForUserResultReturn(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {

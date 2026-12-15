@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/service"
@@ -102,6 +103,106 @@ func TestMenuServiceRestartDispatchesAndVerifies(t *testing.T) {
 	text := menuComparableText(out.String())
 	if !strings.Contains(text, menuComparableText(i18n.T("zh", "menu.service.actionPassed", i18n.T("zh", "menu.xray")))) {
 		t.Fatalf("success state missing:\n%s", out.String())
+	}
+}
+
+func TestMenuServiceReloadDispatchesAndVerifies(t *testing.T) {
+	original := menuServiceDispatch
+	t.Cleanup(func() { menuServiceDispatch = original })
+	var actionArgs []string
+	menuServiceDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		if args[0] == "status" {
+			raw, _ := json.Marshal(service.StatusReport{Units: []service.UnitState{{Name: "nginx", Unit: "nginx.service", Active: "active", Enabled: "enabled"}}})
+			return 0, raw, nil
+		}
+		actionArgs = append([]string(nil), args...)
+		return 0, []byte(`{"exitCode":0}`), nil
+	}
+	in := strings.NewReader("2\n1\n0\n")
+	var out bytes.Buffer
+	menuServiceTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"}, "service-reload")
+	if len(actionArgs) == 0 || actionArgs[0] != "reload" || actionArgs[2] != "nginx" {
+		t.Fatalf("reload args=%q", actionArgs)
+	}
+}
+
+func TestMenuServiceLogsBindsUnitBoundsAndSanitizesOutput(t *testing.T) {
+	original := menuServiceDispatch
+	t.Cleanup(func() { menuServiceDispatch = original })
+	var gotArgs []string
+	menuServiceDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		gotArgs = append([]string(nil), args...)
+		raw, _ := json.Marshal(service.LogsReport{SchemaVersion: 1, Unit: "xray", Lines: 100, Output: "safe record uuid=11111111-1111-4111-8111-111111111111\n\x1b[2Jfake clear\n"})
+		return 0, raw, nil
+	}
+	in := strings.NewReader("1\n0\n")
+	var out bytes.Buffer
+	menuServiceLogsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+	if len(gotArgs) < 5 || gotArgs[0] != "logs" || gotArgs[2] != "xray" || gotArgs[4] != "100" {
+		t.Fatalf("logs args=%q", gotArgs)
+	}
+	if strings.Contains(out.String(), "\x1b[2Jfake clear") {
+		t.Fatalf("raw journal control sequence reached display: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "safe record") || !strings.Contains(out.String(), "fake clear") {
+		t.Fatalf("sanitized journal records missing: %q", out.String())
+	}
+	if strings.Contains(out.String(), "11111111-1111-4111-8111-111111111111") || !strings.Contains(out.String(), "uuid=[REDACTED]") {
+		t.Fatalf("journal credential was not redacted: %q", out.String())
+	}
+}
+
+func TestMenuServiceLogLineBoundsWithoutBreakingUTF8(t *testing.T) {
+	line := menuServiceLogLine("  " + strings.Repeat("诊断", 400))
+	if !utf8.ValidString(line) {
+		t.Fatalf("truncated journal line is not valid UTF-8: %x", []byte(line))
+	}
+	if len(line) > 504 || !strings.HasSuffix(line, "…") {
+		t.Fatalf("bounded line length=%d suffix=%q", len(line), line[max(0, len(line)-10):])
+	}
+}
+
+func TestMainMenuServiceLogsUsesTypedSanitizedRoute(t *testing.T) {
+	original := menuServiceDispatch
+	t.Cleanup(func() { menuServiceDispatch = original })
+	var gotArgs []string
+	menuServiceDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		gotArgs = append([]string(nil), args...)
+		raw, _ := json.Marshal(service.LogsReport{SchemaVersion: 1, Unit: "xray", Lines: 100, Output: "safe journal record\n"})
+		return 0, raw, nil
+	}
+	root := menuInstalledTestRoot(t)
+	in := strings.NewReader("5\ns\n6\n1\n0\n0\n0\n")
+	var out, errOut bytes.Buffer
+	code := menu(t.Context(), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{root: root, lang: "en"})
+	if code != 0 {
+		t.Fatalf("menu rc=%d stderr=%s", code, errOut.String())
+	}
+	if len(gotArgs) < 5 || gotArgs[0] != "logs" || gotArgs[2] != "xray" || gotArgs[4] != "100" {
+		t.Fatalf("main loop did not use service logs task; args=%q output=%s", gotArgs, out.String())
+	}
+	if !strings.Contains(out.String(), "safe journal record") {
+		t.Fatalf("typed journal result missing:\n%s", out.String())
+	}
+}
+
+func TestMainMenuLegacyServiceNumberDoesNotShift(t *testing.T) {
+	original := menuServiceDispatch
+	t.Cleanup(func() { menuServiceDispatch = original })
+	calls := 0
+	menuServiceDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		if len(args) > 0 && args[0] == "status" {
+			calls++
+		}
+		raw, _ := json.Marshal(service.StatusReport{Units: []service.UnitState{{Name: "xray", Unit: "xray.service", Active: "active", Enabled: "enabled"}}})
+		return 0, raw, nil
+	}
+	root := menuInstalledTestRoot(t)
+	in := strings.NewReader("5\n7\n0\n0\n0\n")
+	var out, errOut bytes.Buffer
+	code := menu(t.Context(), Options{In: in, Out: &out, Err: &errOut, TTY: true}, config{root: root, lang: "en"})
+	if code != 0 || calls == 0 {
+		t.Fatalf("5/7 did not preserve service-status route: rc=%d calls=%d stderr=%s", code, calls, errOut.String())
 	}
 }
 

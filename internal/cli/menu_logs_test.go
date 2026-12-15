@@ -29,6 +29,87 @@ func writeMenuLogFixture(t *testing.T, root, kind, body string) string {
 	return path
 }
 
+func TestMenuLogsCleanRequiresConfirmationAndUsesCore(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		input     string
+		wantEmpty bool
+	}{
+		{name: "default no preserves log", input: "5\nT\n4\n0\n0\n0\n", wantEmpty: false},
+		{name: "confirmed truncates", input: "5\nT\n4\n1\n0\n0\n0\n", wantEmpty: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := menuInstalledTestRoot(t)
+			markSandbox(t, root)
+			path := writeMenuLogFixture(t, root, "access", "sensitive diagnostic records\n")
+			before, err := os.Stat(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var out, errOut bytes.Buffer
+			code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+				In: strings.NewReader(tc.input), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 {
+				t.Fatalf("logs clean rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+			}
+			body, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.wantEmpty && len(body) != 0 {
+				t.Fatalf("confirmed log was not truncated: %q\nOUTPUT=%s\nSTDERR=%s", body, out.String(), errOut.String())
+			}
+			if !tc.wantEmpty && string(body) == "" {
+				t.Fatal("default-No confirmation truncated the log")
+			}
+			after, err := os.Stat(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !os.SameFile(before, after) {
+				t.Fatal("cleanup replaced the inode instead of truncating the active file")
+			}
+			if tc.wantEmpty && !strings.Contains(out.String(), i18n.T("en", "menu.logs.clean.done")) {
+				t.Fatalf("success result missing: %q", out.String())
+			}
+		})
+	}
+}
+
+func TestMenuLogsCleanFailureAndPartialRemainVisible(t *testing.T) {
+	original := menuLogsCleanDispatch
+	t.Cleanup(func() { menuLogsCleanDispatch = original })
+	for _, tc := range []struct {
+		name    string
+		code    int
+		raw     []byte
+		errRaw  []byte
+		wantKey string
+		detail  string
+	}{
+		{name: "dispatch failure", code: 1, errRaw: []byte("permission denied\n"), wantKey: "menu.logs.clean.failed", detail: "permission denied"},
+		{name: "partial report", code: 0, raw: []byte(`{"truncated":[],"failed":[{"path":"protected.log","error":"permission denied"}],"freedBytes":0}`), wantKey: "menu.logs.clean.partial", detail: "protected.log: permission denied"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			menuLogsCleanDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+				return tc.code, tc.raw, tc.errRaw
+			}
+			in := strings.NewReader("1\n0\n")
+			var out bytes.Buffer
+			menuLogsCleanTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			text := menuComparableText(menuLogDisplayText(out.String()))
+			wantTitle := i18n.T("en", tc.wantKey)
+			if tc.wantKey == "menu.logs.clean.partial" {
+				wantTitle = i18n.T("en", tc.wantKey, 1)
+			}
+			if !strings.Contains(text, menuComparableText(wantTitle)) || !strings.Contains(text, menuComparableText(tc.detail)) {
+				t.Fatalf("result missing %s/detail %q:\n%s", tc.wantKey, tc.detail, out.String())
+			}
+		})
+	}
+}
+
 func captureMenuLogsTask(t *testing.T, root, language, input string, follow bool) (string, string) {
 	t.Helper()
 	var out, errOut bytes.Buffer

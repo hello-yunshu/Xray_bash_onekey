@@ -98,11 +98,11 @@ var menuIADefinitions = map[string]menuIADefinition{
 	},
 	"5-services": {
 		Parent: "5", TitleKey: "menu.ia.services",
-		Sections: []menuIASection{{TitleKey: "menu.ia.serviceActions", Actions: []string{"service-status", "service-start", "service-stop", "service-restart"}}},
+		Sections: []menuIASection{{TitleKey: "menu.ia.serviceActions", Actions: []string{"service-status", "service-start", "service-stop", "service-restart", "service-reload", "service-logs"}}},
 	},
 	"5-logs": {
 		Parent: "5", TitleKey: "menu.ia.logsTraffic",
-		Sections: []menuIASection{{TitleKey: "menu.ia.logsTrafficActions", Actions: []string{"stats", "logs", "logs-follow", "traffic-sample"}}},
+		Sections: []menuIASection{{TitleKey: "menu.ia.logsTrafficActions", Actions: []string{"stats", "logs", "logs-follow", "logs-clean", "traffic-sample"}}},
 	},
 	"5-diagnostics": {
 		Parent: "5", TitleKey: "menu.ia.diagnostics",
@@ -126,8 +126,21 @@ func init() {
 			refs = append(refs, section.Actions...)
 		}
 		if definition.AllActions {
-			for _, action := range parentActions {
-				refs = append(refs, menuRouteID(action))
+			if legacyOrder, ok := menuLegacyRouteOrder[definition.Parent]; ok {
+				refs = append(refs, legacyOrder...)
+				seen := make(map[string]bool, len(legacyOrder))
+				for _, ref := range legacyOrder {
+					seen[ref] = true
+				}
+				for _, action := range parentActions {
+					if id := menuRouteID(action); !seen[id] {
+						refs = append(refs, id)
+					}
+				}
+			} else {
+				for _, action := range parentActions {
+					refs = append(refs, menuRouteID(action))
+				}
 			}
 		}
 		actions := make([]menuChoice, 0, len(refs))

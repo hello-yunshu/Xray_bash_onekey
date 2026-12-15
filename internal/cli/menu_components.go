@@ -44,8 +44,9 @@ func menuConfigureComponentChannel(ctx context.Context, scanner *bufio.Scanner, 
 				{Text: i18n.T(c.lang, "menu.component.channel.explainer"), Tone: menuToneNormal, Card: true, Wrap: true},
 				{Text: i18n.T(c.lang, "menu.component.channel.signatureOnly"), Tone: menuToneWarning, Card: true, Wrap: true},
 			},
-			Prompt: i18n.T(c.lang, "menu.component.channel.prompt"),
-			Help:   []menuRow{{Text: i18n.T(c.lang, "menu.component.channel.help"), Tone: menuToneMuted, Card: true, Wrap: true}},
+			Prompt:    i18n.T(c.lang, "menu.component.channel.prompt"),
+			Help:      []menuRow{{Text: i18n.T(c.lang, "menu.component.channel.help"), Tone: menuToneMuted, Card: true, Wrap: true}},
+			Sensitive: true,
 			Validate: func(value string) string {
 				u, err := url.Parse(value)
 				if err != nil || u.Scheme != "https" || u.User != nil || release.ValidateManifestURL(value) != nil {

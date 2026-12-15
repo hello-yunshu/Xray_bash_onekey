@@ -161,7 +161,7 @@ func TestMaintenanceMenuHasFiveTaskGroupsAndPreservesExistingRoutes(t *testing.T
 	// reachable entry and result page; the migration group exposes one ladder
 	// page plus the read-only repair preview and legacy audit.
 	wantRoutes := map[string]map[string]string{
-		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply"},
+		"6-updates":    {"update status": "update-status", "update check": "update-check", "update apply": "update-apply", "update configure": "update-channel-configure"},
 		"6-components": {"": "component-channel-configure", "update xray": "component-xray", "update nginx": "component-nginx", "schedule run --jobs geodata-refresh": "geodata-update", "schedule status": "geodata-status", "schedule install": "geodata-schedule-install", "schedule remove": "geodata-schedule-remove"},
 		"6-backups":    {"backup create": "backup-create", "backup verify": "backup-verify", "backup restore": "backup-restore", "backup recover": "backup-recover"},
 		"6-migration":  {"repair --dry-run": "repair-preview", "bridge audit": "bridge-audit", "": "migration"},
@@ -247,6 +247,71 @@ func TestMenuComponentChannelConfigurationUsesCoreAndDoesNotEchoFullURL(t *testi
 	}
 	if !strings.Contains(out.String(), i18n.T("en", "menu.component.channel.saved")) {
 		t.Fatalf("saved result page missing: %q", out.String())
+	}
+}
+
+func TestMenuReleaseChannelConfigurationUsesCoreAndDefaultNo(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		confirm   string
+		wantSaved bool
+	}{
+		{name: "default no writes nothing", confirm: "0\n", wantSaved: false},
+		{name: "explicit yes saves through core", confirm: "1\n", wantSaved: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := menuInstalledTestRoot(t)
+			markSandbox(t, root)
+			manifestURL := "https://releases.example.test/manager/manifest.json?token=fixture-secret"
+			input := "6\n1\n4\n" + manifestURL + "\n" + tc.confirm + "0\n0\n0\n"
+			var out, errOut bytes.Buffer
+			code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+				In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+			})
+			if code != 0 {
+				t.Fatalf("update channel rc=%d stderr=%q output=%q", code, errOut.String(), out.String())
+			}
+			path := filepath.Join(root, release.ChannelRel)
+			body, err := os.ReadFile(path)
+			if tc.wantSaved {
+				if err != nil {
+					t.Fatalf("channel was not written through core: %v", err)
+				}
+				var saved release.Channel
+				if err := json.Unmarshal(body, &saved); err != nil || saved.ManifestURL != manifestURL || saved.InstallPath != release.DefaultInstallRel {
+					t.Fatalf("saved channel=%+v err=%v", saved, err)
+				}
+				if !strings.Contains(out.String(), i18n.T("en", "menu.update.channel.saved")) {
+					t.Fatalf("saved result missing: %q", out.String())
+				}
+			} else if !os.IsNotExist(err) {
+				t.Fatalf("default-No wrote channel state: err=%v", err)
+			}
+			if strings.Contains(out.String(), manifestURL) || strings.Contains(out.String(), "fixture-secret") {
+				t.Fatalf("full manifest URL leaked into menu output")
+			}
+		})
+	}
+}
+
+func TestMenuUpdateStatusCanConfigureMissingChannelWithoutCLI(t *testing.T) {
+	root := menuInstalledTestRoot(t)
+	markSandbox(t, root)
+	manifestURL := "https://releases.example.test/manager/manifest.json"
+	input := "6\n1\n1\nc\n" + manifestURL + "\n1\n0\n0\n0\n"
+	var out, errOut bytes.Buffer
+	code := Run(context.Background(), []string{"--root", root, "--lang", "en"}, Options{
+		In: strings.NewReader(input), Out: &out, Err: &errOut, TTY: true,
+	})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("status C configure rc=%d stderr=%q", code, errOut.String())
+	}
+	if _, err := os.Stat(filepath.Join(root, release.ChannelRel)); err != nil {
+		t.Fatalf("C shortcut did not save through core: %v", err)
+	}
+	text := menuComparableText(out.String())
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.update.channel.saved"))) {
+		t.Fatalf("saved result not shown after C shortcut: %q", out.String())
 	}
 }
 

@@ -41,6 +41,10 @@ type menuInputPage struct {
 	// the literal value "0" without changing the universal 0=cancel convention.
 	// The field's help must document this escape.
 	AllowLiteralZero bool
+	// Sensitive suppresses terminal echo while the value is typed. Non-TTY
+	// readers keep their existing behavior; a real terminal that cannot
+	// disable echo fails closed instead of displaying the value.
+	Sensitive bool
 }
 
 // menuNavKeys answers the two keys every page that shows "? Help" and
@@ -225,7 +229,22 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 		} else {
 			writeMenuPrompt(opts.Out, caps, page.Prompt)
 		}
+		restoreEcho := func() {}
+		if page.Sensitive {
+			restore, _, echoErr := menuDisableInputEcho(opts.In)
+			if echoErr != nil {
+				fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.input.sensitiveEchoUnavailable"))
+				return "", false
+			}
+			restoreEcho = restore
+		}
 		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		restoreEcho()
+		if page.Sensitive && ok {
+			// Echo-off also suppresses Enter's newline. Keep the following
+			// validation/confirmation frame visually separated.
+			fmt.Fprintln(opts.Out)
+		}
 		if !ok {
 			if ctx.Err() != nil {
 				return "", false

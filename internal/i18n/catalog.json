@@ -562,6 +562,20 @@
       "reviewStatus": "owner-accepted",
       "sourceHash": "343db99a54c320ab16e0559a6047a1c05851f1e167da4be2cec79ab647768733"
     },
+    "menu.action.updateChannelConfigure": {
+      "source": "Configure update source…",
+      "context": "Go terminal menu: signed Go release channel configuration action",
+      "translations": {
+        "en": "Configure update source…",
+        "zh": "配置更新源…",
+        "fr": "Configurer la source de mise à jour…",
+        "fa": "پیکربندی منبع به‌روزرسانی…",
+        "ru": "Настроить источник обновлений…",
+        "ko": "업데이트 소스 설정…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "419181d945ceb7e1638760e32ddfe7f5d47c2c2f6e3836d824a4bd63dbb468d9"
+    },
     "menu.action.updateApply": {
       "source": "Apply a release update",
       "context": "Maintenance menu: explicit update installation route",
@@ -3572,6 +3586,48 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "389a52c174ced610c912db0637edc37cfc97dcf5e93ed657ccc13467fd06aac9"
     },
+    "menu.update.channel.explainer": {
+      "source": "Enter the HTTPS address provided by your administrator for signed Go manager release manifests. Loopback HTTP is accepted only for an isolated test origin.",
+      "context": "Go terminal menu: Go release channel setup explanation",
+      "translations": {
+        "en": "Enter the HTTPS address provided by your administrator for signed Go manager release manifests. Loopback HTTP is accepted only for an isolated test origin.",
+        "zh": "输入管理员提供的 HTTPS 地址，用于获取已签名的 Go 管理器发行清单。仅隔离测试源允许回环 HTTP。",
+        "fr": "Saisissez l’adresse HTTPS fournie par votre administrateur pour les manifestes signés du gestionnaire Go. HTTP en boucle locale est réservé aux tests isolés.",
+        "fa": "نشانی HTTPS ارائه‌شده توسط مدیر را برای فهرست‌های امضاشدهٔ مدیر Go وارد کنید. HTTP حلقه‌بازگشتی فقط برای مبدأ آزمایشی جدا شده مجاز است.",
+        "ru": "Введите HTTPS-адрес, предоставленный администратором, для подписанных манифестов Go-менеджера. Loopback HTTP допускается только для изолированного тестового источника.",
+        "ko": "관리자가 제공한 서명된 Go 관리자 릴리스 매니페스트의 HTTPS 주소를 입력하세요. 루프백 HTTP는 격리된 테스트 출처에만 허용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0ee5516fdeec13fff70acb85cc1594b1de772f5b2e2d779ce0de06251d05a37e"
+    },
+    "menu.update.channel.confirmImpact": {
+      "source": "This saves the Go manager source address only. It does not download or replace the manager; update application still requires a separate confirmation.",
+      "context": "Go terminal menu: Go release channel confirmation impact",
+      "translations": {
+        "en": "This saves the Go manager source address only. It does not download or replace the manager; update application still requires a separate confirmation.",
+        "zh": "此操作只保存 Go 管理器来源地址，不会下载或替换管理器；应用更新仍需单独确认。",
+        "fr": "Cette opération enregistre uniquement la source du gestionnaire Go. Elle ne télécharge ni ne remplace le gestionnaire ; appliquer une mise à jour nécessite une confirmation distincte.",
+        "fa": "این کار فقط نشانی منبع مدیر Go را ذخیره می‌کند؛ مدیر را دانلود یا جایگزین نمی‌کند و اعمال به‌روزرسانی همچنان به تأیید جداگانه نیاز دارد.",
+        "ru": "Будет сохранен только адрес источника Go-менеджера. Менеджер не скачивается и не заменяется; для применения обновления нужно отдельное подтверждение.",
+        "ko": "Go 관리자 소스 주소만 저장합니다. 관리자를 다운로드하거나 교체하지 않으며 업데이트 적용에는 별도 확인이 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d84da1e497c30bc64ef8527c0744ca4e0d735b3ffab58b8aeb7018a3a0be70a1"
+    },
+    "menu.update.channel.saved": {
+      "source": "Signed Go manager update source saved. You can now check for updates.",
+      "context": "Go terminal menu: Go release channel saved result",
+      "translations": {
+        "en": "Signed Go manager update source saved. You can now check for updates.",
+        "zh": "已保存 Go 管理器更新源。现在可以检查更新。",
+        "fr": "Source de mise à jour du gestionnaire Go enregistrée. Vous pouvez maintenant rechercher des mises à jour.",
+        "fa": "منبع به‌روزرسانی مدیر Go ذخیره شد. اکنون می‌توانید به‌روزرسانی‌ها را بررسی کنید.",
+        "ru": "Источник обновлений Go-менеджера сохранен. Теперь можно проверить обновления.",
+        "ko": "Go 관리자 업데이트 소스를 저장했습니다. 이제 업데이트를 확인할 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7fa3fb85822a6dbd81f18942e6dc2a96885a4e61d5f9e3c50d94e5714cb0940b"
+    },
     "menu.update.check.available": {
       "source": "A verified update is available.",
       "context": "Localized human result for update check state available",
@@ -3727,18 +3783,18 @@
       "sourceHash": "cafca430b2c6da59908879f0f828ec2b1739153e41676bc3d32440561dd549a4"
     },
     "menu.update.status.notConfigured": {
-      "source": "No update channel is configured. Use the documented advanced CLI to configure one.",
+      "source": "No update channel is configured. Choose Configure update source below or return to the update menu.",
       "context": "Maintenance menu: update status next step",
       "translations": {
-        "en": "No update channel is configured. Use the documented advanced CLI to configure one.",
-        "zh": "尚未配置更新通道。请使用文档所述的高级 CLI 命令进行配置。",
-        "fr": "Aucun canal de mise à jour n’est configuré. Utilisez la commande CLI avancée documentée pour en configurer un.",
-        "fa": "هیچ کانال به‌روزرسانی پیکربندی نشده است. برای پیکربندی آن از فرمان پیشرفتهٔ CLI که مستند شده استفاده کنید.",
-        "ru": "Канал обновлений не настроен. Используйте документированную расширенную команду CLI, чтобы его настроить.",
-        "ko": "업데이트 채널이 구성되지 않았습니다. 문서에 안내된 고급 CLI 명령으로 구성하세요."
+        "en": "No update channel is configured. Choose Configure update source below or return to the update menu.",
+        "zh": "尚未配置更新通道。可在下方选择“配置更新源”，或返回更新菜单。",
+        "fr": "Aucun canal de mise à jour n’est configuré. Choisissez Configurer la source ci-dessous ou revenez au menu des mises à jour.",
+        "fa": "هیچ کانال به‌روزرسانی پیکربندی نشده است. از زیر «پیکربندی منبع به‌روزرسانی» را انتخاب کنید یا به منوی به‌روزرسانی بازگردید.",
+        "ru": "Канал обновлений не настроен. Выберите настройку источника ниже или вернитесь в меню обновлений.",
+        "ko": "업데이트 채널이 구성되지 않았습니다. 아래에서 업데이트 소스 설정을 선택하거나 업데이트 메뉴로 돌아가세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "b3624b0943524b32c1bff03539a0403808f2d2acffef6da414e6e83d00e0e72a"
+      "sourceHash": "424d204ce931b97bffdaa3c32a8fdbca1f345425be09a23fdfdbeeabe809e97d"
     },
     "menu.update.status.summary": {
       "source": "Current Go manager version: %s",
@@ -4804,6 +4860,34 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "ffe7980ece7eddd70a90208de399ab045f72ce9eb7a3fb0194f1e42af8ce73cd"
     },
+    "menu.action.serviceReload": {
+      "source": "Reload service configuration",
+      "context": "Go service menu: reload action",
+      "translations": {
+        "en": "Reload service configuration",
+        "zh": "重新加载服务配置",
+        "fr": "Recharger la configuration du service",
+        "fa": "بارگذاری دوبارهٔ پیکربندی سرویس",
+        "ru": "Перезагрузить конфигурацию службы",
+        "ko": "서비스 구성 다시 로드"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8b1ec41112edc94a2ec5fde2d61efc30ed4a269fcd3d272dac47a51cd3dd2487"
+    },
+    "menu.action.serviceLogs": {
+      "source": "View recent service logs",
+      "context": "Go service menu: bounded journal read action",
+      "translations": {
+        "en": "View recent service logs",
+        "zh": "查看最近服务日志",
+        "fr": "Voir les journaux de service récents",
+        "fa": "مشاهدهٔ گزارش‌های اخیر سرویس",
+        "ru": "Просмотреть недавние журналы службы",
+        "ko": "최근 서비스 로그 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cb0b32524fd3ffd7fd717db9bbd3941da878eb19ddc199ee6d5505e39180fcfe"
+    },
     "menu.action.serviceRestart": {
       "source": "Restart service",
       "context": "Menu action: restart a managed service",
@@ -4817,6 +4901,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "8c5c519b34fead2b4ca69fe802f3208e4f70402bd9a51b700d008e9734c8c956"
+    },
+    "menu.action.logsClean": {
+      "source": "Clean or truncate logs…",
+      "context": "Go logs menu: destructive log cleanup action",
+      "translations": {
+        "en": "Clean or truncate logs…",
+        "zh": "清理或截断日志…",
+        "fr": "Nettoyer ou tronquer les journaux…",
+        "fa": "پاک‌سازی یا کوتاه‌کردن گزارش‌ها…",
+        "ru": "Очистить или усечь журналы…",
+        "ko": "로그 정리 또는 자르기…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "386da303b3b1ae1ad8d5f2e1489f29d079cdc2c0363aee777a03aec6c0fa1bb3"
     },
     "menu.action.logsFollow": {
       "source": "Follow logs",
@@ -10139,17 +10237,17 @@
       "reviewStatus": "unreviewed"
     },
     "menu.component.channel.prompt": {
-      "source": "Signed manifest HTTPS address (0 to cancel)",
-      "context": "Go terminal menu: component channel URL input prompt",
+      "source": "Signed manifest HTTPS address (hidden while typing; 0 to cancel)",
+      "context": "Go terminal menu: sensitive channel URL input has echo disabled",
       "translations": {
-        "en": "Signed manifest HTTPS address (0 to cancel)",
-        "zh": "已签名清单的 HTTPS 地址（输入 0 取消）",
-        "fr": "Adresse HTTPS du manifeste signé (0 pour annuler)",
-        "fa": "نشانی HTTPS فهرست امضاشده (برای لغو 0 را وارد کنید)",
-        "ru": "HTTPS-адрес подписанного манифеста (0 — отмена)",
-        "ko": "서명된 매니페스트 HTTPS 주소 (0 취소)"
+        "en": "Signed manifest HTTPS address (hidden while typing; 0 to cancel)",
+        "zh": "已签名清单的 HTTPS 地址（输入时不回显；0 取消）",
+        "fr": "Adresse HTTPS du manifeste signé (masquée à la saisie ; 0 pour annuler)",
+        "fa": "نشانی HTTPS فهرست امضاشده (هنگام ورود پنهان است؛ 0 برای لغو)",
+        "ru": "HTTPS-адрес подписанного манифеста (скрыт при вводе; 0 — отмена)",
+        "ko": "서명된 매니페스트 HTTPS 주소 (입력 중 숨김; 0 취소)"
       },
-      "sourceHash": "2917364d30bdf6ccfb31c5d908e7fee54aa96fbaf3b1a8099159ee4d0c6f2351",
+      "sourceHash": "ac6827dcc591d7b57e2830ecb5ac6c8a4b4391b11882ad5ba02a0c31402403d7",
       "reviewStatus": "unreviewed"
     },
     "menu.component.channel.saveFailed": {
@@ -10573,18 +10671,18 @@
       "sourceHash": "f6b63f6e17ddaff9a175774db4758be2facb9b734d899494a77d06e572ca7fb7"
     },
     "menu.ia.servicesSummary": {
-      "source": "Status, start, stop and restart",
-      "context": "运行分组说明：状态、启动、停止与重启",
+      "source": "Status, start, stop, restart, reload and recent logs",
+      "context": "Go runtime services group summary includes reload and journal access",
       "translations": {
-        "en": "Status, start, stop and restart",
-        "zh": "状态、启动、停止与重启",
-        "fr": "État, démarrage, arrêt et redémarrage",
-        "fa": "وضعیت، شروع، توقف و راه‌اندازی مجدد",
-        "ru": "Статус, запуск, остановка и перезапуск",
-        "ko": "상태, 시작, 중지 및 재시작"
+        "en": "Status, start, stop, restart, reload and recent logs",
+        "zh": "状态、启动、停止、重启、重新加载与最近日志",
+        "fr": "État, démarrage, arrêt, redémarrage, rechargement et journaux récents",
+        "fa": "وضعیت، شروع، توقف، راه‌اندازی مجدد، بارگذاری دوباره و گزارش‌های اخیر",
+        "ru": "Статус, запуск, остановка, перезапуск, перезагрузка и недавние журналы",
+        "ko": "상태, 시작, 중지, 재시작, 다시 로드 및 최근 로그"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "0839e9a112f2994b1c2755a3d9c5dacd59d12d15c4a09133bd1a6946073ec264"
+      "sourceHash": "8d4f32d941cc0305bc43964cc7b90594db59f379b5ce8d113237b919d6cad102"
     },
     "menu.ia.logsTraffic": {
       "source": "Logs and traffic",
@@ -10601,18 +10699,18 @@
       "sourceHash": "119202774aa2c8f1b5f477e00ac7a7b9e227ab9cd23e81d2a5aafc1f6a08854b"
     },
     "menu.ia.logsTrafficSummary": {
-      "source": "Log snapshots, follow and bounded samples",
-      "context": "运行分组说明：日志快照、跟随与有限采样",
+      "source": "Log snapshots, follow, cleanup and bounded traffic samples",
+      "context": "Go logs and traffic group summary includes cleanup",
       "translations": {
-        "en": "Log snapshots, follow and bounded samples",
-        "zh": "日志快照、实时跟随与有限采样",
-        "fr": "Instantanés, suivi et échantillons limités",
-        "fa": "نمایش گزارش، دنبال‌کردن و نمونه‌گیری محدود",
-        "ru": "Снимки, слежение и ограниченные замеры",
-        "ko": "로그 스냅샷, 추적 및 제한된 샘플"
+        "en": "Log snapshots, follow, cleanup and bounded traffic samples",
+        "zh": "日志快照、实时跟随、清理与有限流量采样",
+        "fr": "Instantanés, suivi, nettoyage et échantillons de trafic limités",
+        "fa": "نمایش گزارش، دنبال‌کردن، پاک‌سازی و نمونه‌گیری محدود ترافیک",
+        "ru": "Снимки журналов, слежение, очистка и ограниченные замеры трафика",
+        "ko": "로그 스냅샷, 추적, 정리 및 제한된 트래픽 샘플"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "ffee66edae76297b9ef1f05d94c7306585d8a104c4498a102c75872ea5561aa0"
+      "sourceHash": "06831cd86e03df49269d519327870b237ebef04f51010cd019980f94e518009e"
     },
     "menu.ia.diagnostics": {
       "source": "Diagnostics and speed",
@@ -15430,6 +15528,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "b798ef2f69122d939e9a47d2c21f15eae8b807433a2f6a0d65fab3c41195b1ec"
     },
+    "menu.input.sensitiveEchoUnavailable": {
+      "source": "Secure hidden input is unavailable on this terminal. The source was not saved; use a local terminal that supports echo control and try again.",
+      "context": "Sensitive manifest URL input fails closed when terminal echo cannot be disabled",
+      "sourceHash": "490be8e4fbf0b3c667cb6e60685cbc4007c45a8b1cd9edf07750ab16eb5007ea",
+      "translations": {
+        "en": "Secure hidden input is unavailable on this terminal. The source was not saved; use a local terminal that supports echo control and try again.",
+        "zh": "当前终端无法安全隐藏输入，已取消且未保存来源。请使用支持关闭回显的本地终端后重试。",
+        "fr": "La saisie masquée sécurisée est indisponible sur ce terminal. La source n’a pas été enregistrée ; utilisez un terminal local prenant en charge le contrôle de l’écho, puis réessayez.",
+        "fa": "ورود پنهان امن در این پایانه در دسترس نیست. منبع ذخیره نشد؛ از پایانه‌ای محلی با پشتیبانی از کنترل بازتاب استفاده کنید و دوباره تلاش کنید.",
+        "ru": "Безопасный скрытый ввод недоступен в этом терминале. Источник не сохранён; используйте локальный терминал с управлением эхом и повторите попытку.",
+        "ko": "이 터미널에서는 안전한 숨김 입력을 사용할 수 없습니다. 소스가 저장되지 않았으므로 에코 제어를 지원하는 로컬 터미널에서 다시 시도하세요."
+      },
+      "reviewStatus": "unreviewed"
+    },
     "menu.install.port.breadcrumb": {
       "source": "Node type",
       "context": "Go CLI install port input breadcrumb: step after choosing Reality or TLS node type",
@@ -16620,6 +16732,76 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "ac4af693fb778c3b8b756cd6ec68493dae0a80e139dfa0ba6bef975030c1fb65"
     },
+    "menu.service.impact.reload": {
+      "source": "Reload asks the selected service to reload its configuration without stopping it. A failed reload is shown as unverified; the menu does not claim success from exit code alone.",
+      "context": "Go service reload confirmation and outcome semantics",
+      "translations": {
+        "en": "Reload asks the selected service to reload its configuration without stopping it. A failed reload is shown as unverified; the menu does not claim success from exit code alone.",
+        "zh": "重新加载会要求所选服务在不停止的情况下重载配置。失败或无法核实的结果会明确显示，不仅凭退出码宣称成功。",
+        "fr": "Le rechargement demande au service sélectionné de recharger sa configuration sans l’arrêter. Un échec reste non vérifié ; le menu ne déclare pas le succès sur le seul code de sortie.",
+        "fa": "بارگذاری دوباره از سرویس انتخاب‌شده می‌خواهد پیکربندی را بدون توقف بخواند. شکست یا وضعیت تأییدنشده روشن می‌شود؛ منو فقط با کد خروج موفقیت اعلام نمی‌کند.",
+        "ru": "Перезагрузка просит выбранную службу перечитать конфигурацию без остановки. Ошибка или неподтверждённый результат показываются явно; меню не объявляет успех только по коду выхода.",
+        "ko": "다시 로드하면 선택한 서비스를 중지하지 않고 구성을 읽어 들입니다. 실패하거나 확인되지 않은 결과는 명확히 표시하며 종료 코드만으로 성공을 선언하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "40fd87b67b51d061d526bf8cb9e155243fd3d2201bc21ed8c14f4303c98ff62c"
+    },
+    "menu.service.logs.choose": {
+      "source": "Choose a service. Recent journal records are read-only and bounded to 100 lines.",
+      "context": "Go service logs unit chooser",
+      "translations": {
+        "en": "Choose a service. Recent journal records are read-only and bounded to 100 lines.",
+        "zh": "选择服务。最近的 journal 记录为只读，最多显示 100 行。",
+        "fr": "Choisissez un service. Les enregistrements récents du journal sont en lecture seule et limités à 100 lignes.",
+        "fa": "سرویس را انتخاب کنید. سوابق اخیر journal فقط‌خواندنی و حداکثر ۱۰۰ خط هستند.",
+        "ru": "Выберите службу. Недавние записи журнала доступны только для чтения и ограничены 100 строками.",
+        "ko": "서비스를 선택하세요. 최근 journal 기록은 읽기 전용이며 최대 100줄입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4ff8a2a21db0b2ed94dd6914e6f68dd1e950c8cfd7a8384f91eab08649568035"
+    },
+    "menu.service.logs.scope": {
+      "source": "Recent %s journal · up to %d lines. Raw records are display-sanitized.",
+      "context": "Go service logs result scope",
+      "translations": {
+        "en": "Recent %s journal · up to %d lines. Raw records are display-sanitized.",
+        "zh": "最近 %s journal · 最多 %d 行。原始记录已做显示脱敏。",
+        "fr": "Journal %s récent · jusqu’à %d lignes. Les enregistrements bruts sont nettoyés pour l’affichage.",
+        "fa": "journal اخیر %s · حداکثر %d خط. سوابق خام برای نمایش پاک‌سازی شده‌اند.",
+        "ru": "Недавний журнал %s · до %d строк. Исходные записи очищены для отображения.",
+        "ko": "최근 %s journal · 최대 %d줄. 원본 기록은 화면 표시용으로 정제되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1e859d44e38d0f63ac96094f64c344d0eb0b97a5cca8ff36b31d94d920a5cd38"
+    },
+    "menu.service.logs.unavailable": {
+      "source": "Service journal is unavailable. A sandbox root may not expose host journals; inspect the managed Xray/Nginx log files instead.",
+      "context": "Go service logs failure: no journal claim",
+      "translations": {
+        "en": "Service journal is unavailable. A sandbox root may not expose host journals; inspect the managed Xray/Nginx log files instead.",
+        "zh": "无法读取服务 journal。沙箱 root 可能不提供宿主机 journal；请改为查看受管 Xray/Nginx 日志文件。",
+        "fr": "Journal de service indisponible. Une racine sandbox peut ne pas exposer les journaux de l’hôte ; consultez plutôt les fichiers Xray/Nginx gérés.",
+        "fa": "journal سرویس در دسترس نیست. root محیط ایزوله ممکن است journal میزبان را نمایش ندهد؛ به‌جای آن فایل‌های گزارش مدیریت‌شدهٔ Xray/Nginx را بررسی کنید.",
+        "ru": "Журнал службы недоступен. Sandbox-root может не предоставлять журналы хоста; проверьте управляемые файлы журналов Xray/Nginx.",
+        "ko": "서비스 journal을 사용할 수 없습니다. 샌드박스 root는 호스트 journal을 노출하지 않을 수 있으므로 관리되는 Xray/Nginx 로그 파일을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e3c2db682a902c98296f7edb42d06256b4fb2adc6036015a79875cba27915a10"
+    },
+    "menu.service.logs.empty": {
+      "source": "No recent journal records were returned.",
+      "context": "Go service logs empty output",
+      "translations": {
+        "en": "No recent journal records were returned.",
+        "zh": "没有返回最近的 journal 记录。",
+        "fr": "Aucun enregistrement de journal récent n’a été renvoyé.",
+        "fa": "هیچ سابقهٔ journal اخیری بازگردانده نشد.",
+        "ru": "Не возвращено недавних записей журнала.",
+        "ko": "최근 journal 기록이 반환되지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "12da83d47c5baf2a7a0efe398eba6c05a94929515d4a796d6592cd13bb61c454"
+    },
     "menu.service.impact.restart": {
       "source": "Restarting briefly interrupts active connections while the service is reloaded.",
       "context": "Go menu service lifecycle, confirmation, actual state and result feedback; stable managed-unit choices.",
@@ -16801,6 +16983,118 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "636f6f4380e9098008285ae9a2c9ee673e6e68cbb8d131093a1dc6ffe2957f9d"
+    },
+    "menu.logs.clean.impact": {
+      "source": "Cleaning truncates Xray and Nginx *.log files. Current diagnostic records will be lost; this does not delete rotated archives.",
+      "context": "Go logs cleanup confirmation: impact",
+      "translations": {
+        "en": "Cleaning truncates Xray and Nginx *.log files. Current diagnostic records will be lost; this does not delete rotated archives.",
+        "zh": "清理会截断 Xray 和 Nginx 的 *.log 文件，当前诊断记录将丢失；不会删除已轮转归档。",
+        "fr": "Le nettoyage tronque les fichiers *.log de Xray et Nginx. Les enregistrements de diagnostic actuels seront perdus ; les archives pivotées ne sont pas supprimées.",
+        "fa": "پاک‌سازی فایل‌های *.log مربوط به Xray و Nginx را کوتاه می‌کند. سوابق تشخیصی فعلی از بین می‌روند؛ بایگانی‌های چرخیده حذف نمی‌شوند.",
+        "ru": "Очистка усекает файлы *.log Xray и Nginx. Текущие диагностические записи будут потеряны; ротированные архивы не удаляются.",
+        "ko": "정리하면 Xray 및 Nginx *.log 파일이 잘립니다. 현재 진단 기록이 손실되며 로테이션된 보관 파일은 삭제되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f35b8c47fee89ffc891f2e69aa7c20b3317ba3f3b469842994e90643e2aee801"
+    },
+    "menu.logs.clean.scope": {
+      "source": "The running services keep their log file handles. No restart or configuration change is performed.",
+      "context": "Go logs cleanup confirmation: service and scope semantics",
+      "translations": {
+        "en": "The running services keep their log file handles. No restart or configuration change is performed.",
+        "zh": "正在运行的服务会保留日志文件句柄；不会重启服务或修改配置。",
+        "fr": "Les services en cours conservent leurs descripteurs de fichiers journaux. Aucun redémarrage ni changement de configuration n’est effectué.",
+        "fa": "سرویس‌های در حال اجرا نشانگر فایل گزارش خود را حفظ می‌کنند. هیچ راه‌اندازی دوباره یا تغییر پیکربندی انجام نمی‌شود.",
+        "ru": "Работающие службы сохранят дескрипторы журналов. Перезапуск или изменение конфигурации не выполняется.",
+        "ko": "실행 중인 서비스는 로그 파일 핸들을 유지합니다. 서비스 재시작이나 구성 변경은 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24aec3d2c44df68fa95809dc20d8c9dbae978e48fd3c67b173f96ff1229b30d7"
+    },
+    "menu.logs.clean.confirm": {
+      "source": "Truncate current log files",
+      "context": "Go logs cleanup confirmation: explicit affirmative action",
+      "translations": {
+        "en": "Truncate current log files",
+        "zh": "截断当前日志文件",
+        "fr": "Tronquer les fichiers journaux actuels",
+        "fa": "کوتاه‌کردن فایل‌های گزارش فعلی",
+        "ru": "Усечь текущие файлы журналов",
+        "ko": "현재 로그 파일 자르기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2f22e9c97810f1de0e06bd52777b83d557623da07e708f7307ef81aaa2002c37"
+    },
+    "menu.logs.clean.done": {
+      "source": "Log cleanup completed.",
+      "context": "Go logs cleanup result: all files truncated without failure",
+      "translations": {
+        "en": "Log cleanup completed.",
+        "zh": "日志清理完成。",
+        "fr": "Nettoyage des journaux terminé.",
+        "fa": "پاک‌سازی گزارش‌ها کامل شد.",
+        "ru": "Очистка журналов завершена.",
+        "ko": "로그 정리가 완료되었습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ee789bcbaae678a9ef99695d4cae693260c7d4424b702ce67b941178aef4b21a"
+    },
+    "menu.logs.clean.partial": {
+      "source": "Log cleanup finished with %d failures. Review service permissions before retrying.",
+      "context": "Go logs cleanup result: at least one file failed",
+      "translations": {
+        "en": "Log cleanup finished with %d failures. Review service permissions before retrying.",
+        "zh": "日志清理结束，但有 %d 项失败。重试前请检查服务权限。",
+        "fr": "Nettoyage terminé avec %d échecs. Vérifiez les autorisations du service avant de réessayer.",
+        "fa": "پاک‌سازی با %d شکست به پایان رسید. پیش از تلاش دوباره مجوزهای سرویس را بررسی کنید.",
+        "ru": "Очистка завершена с %d ошибками. Перед повтором проверьте права доступа службы.",
+        "ko": "로그 정리가 %d개 실패와 함께 종료되었습니다. 다시 시도하기 전에 서비스 권한을 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "98414c6ef6612235f92ac0e5257c1c00c33c4ac62c76113a41dcf086bd45c00f"
+    },
+    "menu.logs.clean.failed": {
+      "source": "Could not clean logs. No success is claimed; check permissions and available service state.",
+      "context": "Go logs cleanup failure: dispatch or invalid report",
+      "translations": {
+        "en": "Could not clean logs. No success is claimed; check permissions and available service state.",
+        "zh": "无法清理日志；不会报告成功。请检查权限和服务状态。",
+        "fr": "Impossible de nettoyer les journaux. Aucun succès n’est annoncé ; vérifiez les autorisations et l’état du service.",
+        "fa": "پاک‌سازی گزارش‌ها ممکن نشد. موفقیت اعلام نمی‌شود؛ مجوزها و وضعیت سرویس را بررسی کنید.",
+        "ru": "Не удалось очистить журналы. Успех не заявляется; проверьте права и состояние службы.",
+        "ko": "로그를 정리하지 못했습니다. 성공으로 표시하지 않으며 권한과 서비스 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f2357525f5890a24e0f969a8834992f8e834a57b027620b7d19f9641f6b3e95"
+    },
+    "menu.logs.clean.summary": {
+      "source": "Truncated %d files, freed %d bytes, failures: %d.",
+      "context": "Go logs cleanup result: stable counts and exact freed bytes",
+      "translations": {
+        "en": "Truncated %d files, freed %d bytes, failures: %d.",
+        "zh": "已截断 %d 个文件，释放 %d 字节，失败 %d 项。",
+        "fr": "%d fichiers tronqués, %d octets libérés, %d échecs.",
+        "fa": "%d فایل کوتاه شد، %d بایت آزاد شد، شکست‌ها: %d.",
+        "ru": "Усечено файлов: %d, освобождено байт: %d, ошибок: %d.",
+        "ko": "파일 %d개 잘림, %d바이트 확보, 실패 %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ffc9bf04ca234d07d5252d25eb9ffe39729ef8c8b1e9fddeaf8794c0a9b7c481"
+    },
+    "menu.logs.clean.noRestart": {
+      "source": "No Xray or Nginx service restart was performed.",
+      "context": "Go logs cleanup result: no service restart",
+      "translations": {
+        "en": "No Xray or Nginx service restart was performed.",
+        "zh": "未重启 Xray 或 Nginx 服务。",
+        "fr": "Aucun redémarrage de Xray ou Nginx n’a été effectué.",
+        "fa": "هیچ راه‌اندازی دوباره‌ای برای Xray یا Nginx انجام نشد.",
+        "ru": "Перезапуск Xray или Nginx не выполнялся.",
+        "ko": "Xray 또는 Nginx 서비스를 재시작하지 않았습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9f63993ccd2646814b20d4c9abccd1c03b8fab660ec221347d2141ecd6faa34c"
     },
     "menu.logs.choose": {
       "source": "Choose a log to inspect. Reading logs never changes service state.",
