@@ -640,7 +640,16 @@ func TestPublicPortClientSuccessDoesNotHideUnconfirmedService(t *testing.T) {
 	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
 		cfg := config{lang: lang, root: t.TempDir()}
 		result := menuPortResult{oldPort: "8443", newPort: "18443", state: "COMMITTED", committed: true, clientOK: true}
-		page, _, _ := menuPublicPortResultPage(context.Background(), cfg, result)
+		page, options, _ := menuPublicPortResultPage(context.Background(), cfg, result)
+		hasDiagnostics := false
+		for _, option := range options {
+			if option.Key == "D" && option.Action == "doctor" {
+				hasDiagnostics = true
+			}
+		}
+		if !hasDiagnostics {
+			t.Fatalf("%s: client-ok page with unknown service lacks direct diagnostics: %+v", lang, options)
+		}
 		text := menuRowsText(page.Summary)
 		if strings.Contains(text, i18n.T(lang, "menu.port.result.okTitle")) {
 			t.Fatalf("%s: headline claims complete success while service is unconfirmed: %q", lang, text)

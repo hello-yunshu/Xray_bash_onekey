@@ -360,13 +360,16 @@ func TestMaintenanceCategoryShowsReadOnlyStatusCardAndTaskSeparation(t *testing.
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.status.unconfigured"))) {
 		t.Fatalf("maintenance page omitted truthful manager update status: %q", out.String())
 	}
-	for _, key := range []string{"menu.group.updates", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
+	for _, key := range []string{"menu.maintenance.updatesGroup", "menu.group.componentsGeoData", "menu.group.backupRestore", "menu.group.migrationRepair", "menu.group.uninstall"} {
 		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
 			t.Errorf("maintenance page omitted task group %s: %q", key, out.String())
 		}
 	}
-	if strings.Contains(text, menuComparableText(i18n.T("en", "menu.maintenance.updatesGroup"))) {
-		t.Fatalf("maintenance parent still crams update actions into one row: %q", out.String())
+	for _, actionKey := range []string{"menu.action.updateStatus", "menu.action.updates", "menu.action.updateApply"} {
+		row := "1  " + i18n.T("en", actionKey)
+		if strings.Contains(text, menuComparableText(row)) {
+			t.Fatalf("maintenance parent exposes independent update route %q instead of the group: %q", row, out.String())
+		}
 	}
 }
 

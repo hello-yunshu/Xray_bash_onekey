@@ -890,6 +890,9 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 				menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.clientOK"), Tone: menuToneSuccess, Card: true, Wrap: true},
 				menuRow{Text: i18n.T(cfg.lang, "menu.port.result.next"), Tone: menuToneWarning, Card: true, Wrap: true},
 			)
+			if !serviceKnown {
+				options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
+			}
 			options = append(options,
 				menuResultOption{Key: "1", LabelKey: "menu.port.result.showLinks", Action: "links"},
 				menuResultOption{Key: "2", LabelKey: "menu.result.details", Action: "details"})
