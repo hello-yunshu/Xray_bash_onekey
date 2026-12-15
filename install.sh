@@ -12379,7 +12379,7 @@ rxa_release_bundle_install() {
     local member
     for member in "$tree"/*; do
         case "$(basename "$member")" in
-            scripts|systemd|rill_payload) ;;
+            scripts|systemd|rill_payload|assets) ;;
             *) rm -rf "$tmp"; return 1 ;;
         esac
     done
