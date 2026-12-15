@@ -1863,8 +1863,8 @@ func TestPublicPortNarrowRealityGuidanceAvoidsOrphanedCheck(t *testing.T) {
 	}
 	for _, row := range pageRowsForCaps(page, menuTerminalCaps{Columns: 40, Rows: 24}, false) {
 		trimmed := strings.TrimSpace(row.Text)
-		if trimmed == "检查" || trimmed == "!" || trimmed == "✓" {
-			t.Fatalf("orphaned status/check row %q in %+v", row.Text, page.Summary)
+		if trimmed == "检查" || trimmed == "!" || trimmed == "✓" || trimmed == "。" || trimmed == "，" || trimmed == "；" {
+			t.Fatalf("orphaned status/check/punctuation row %q in %+v", row.Text, page.Summary)
 		}
 	}
 }

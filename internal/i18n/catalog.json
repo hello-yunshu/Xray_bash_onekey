@@ -8463,7 +8463,7 @@
       "context": "Go terminal menu: result verification",
       "translations": {
         "en": "Service state was not confirmed; open Runtime and diagnostics.",
-        "zh": "服务状态未被确认；请打开运行与诊断。",
+        "zh": "服务状态未被确认；请打开运行与诊断",
         "fr": "L’état du service n’a pas été confirmé ; ouvrez Exécution et diagnostic.",
         "fa": "وضعیت سرویس تأیید نشد؛ «اجرا و عیب‌یابی» را باز کنید.",
         "ru": "Состояние службы не подтверждено; откройте «Работа и диагностика».",
