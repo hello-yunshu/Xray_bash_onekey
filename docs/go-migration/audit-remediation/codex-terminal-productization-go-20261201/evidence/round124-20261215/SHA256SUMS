@@ -1,3 +1,4 @@
+abc1f337fa4eb0eb9467884e899ec438abef25296c0f4366ae7df91286624d65  ./ci-aa8aa7c90.json
 8c9d7f2fbd0d25937c78e117e5a67ac828c3dfda4dbd7471c4b175b8780e6b88  ./ci-bc586ede8-failures.json
 34e72f72f8b7703546cc9b8ee4ba19b3cc75851328d49e031a93a549f2f2a556  ./ci-d34cb5ab2.json
 b5e028da2c505dca961d93ff2a0a3b22cfbf0fb8600e73e9d5336b7503aebec4  ./ci-round127-snapshot.json
@@ -5,6 +6,7 @@ b5e028da2c505dca961d93ff2a0a3b22cfbf0fb8600e73e9d5336b7503aebec4  ./ci-round127-
 862c2c9aaafd18877552fce014f4697e37f6633817ac47624d49b0af68697111  ./gates/r125a-full-gates.log
 b4ae462344debb658d9bbd5f74745a6bf84c361cf0fbc9e086b24e74868a73a1  ./gates/r126a-full-gates.log
 24ac096540c1b401eb5cf32eeb6b6b5ea0e1a01605dc6783eec397620ef93cde  ./gates/r127a-full-gates.log
+e1828c3c3068419ecd0d60c1648d894660924620b492e13d483f278b4be35bfa  ./gates/r128a-full-gates.log
 8fdba32d307803de31de3032e732c0e2fd4fa046aa43e7c75bc70ef4341683ca  ./pty-grpc/capture-records.json
 8c419424d94fa592913c38d3274ed8156fc618532a06b90d76367c71644d55c9  ./pty-grpc/png/01-edit-fields.png
 78935d58bb23555f959500d307e12cd8ad6abf4cf6e2491ad2df475bb57be0d8  ./pty-grpc/png/02-grpc-input.png
@@ -186,6 +188,22 @@ bb0becf15b509e389e4f1d8931d9f8798af3992fe5878ac4acb278f1c05c9917  ./pty-lock/raw
 28b78ba9e7d4cde4101de84ed7b194b803a88f30ce7ce3df57016cd62c997d4c  ./pty-lock/rendered/confirm--06-repair-preview-fresh.render.txt
 41fab2ef77a92ee932d5fa8a643f0151130c08b4cfd056cf4611a39e195dad48  ./pty-lock/rendered/confirm--07-lock-confirm-retry.render.txt
 5779d62c0e94fedbc02d6fe325f4dae5178c3883f75d71c224584b0a543cc721  ./pty-lock/rendered/confirm--08-lock-removed-result.render.txt
+fa3428b0dbcc28e1371a6ee8651d95068c6ef2845c507a268b1c2a7fb844ebe1  ./pty-reality/capture-records.json
+6f36686d081f27a7315e687df1dc6cd0823c6b488483fc76293254f47d4d837c  ./pty-reality/png/01-edit-fields.png
+df09236d95e58013ee575d8f6371e4461af99aced82180d7304831ca17111359  ./pty-reality/png/02-shortid-menu.png
+6d9e1374f427a3beebdbec5d4b2e0a24f58381454aa6b700a23db6eda4e1102e  ./pty-reality/png/03-shortid-list.png
+5d5ca34e946deeb462e7e896bcdea576c3f4e868372b522cec1cef660ce44472  ./pty-reality/png/04-auto-add-preview.png
+7241ff29fc3ba2168a6faf093739363b824ba75c905a6cc304db1ba262443c49  ./pty-reality/png/05-auto-add-cancel.png
+06249c0daf4b40c2ea893a190c3426a4fff9bda1a2ea2a2d910a105a42b48ead  ./pty-reality/raw/01-edit-fields.pty.log
+46a5b2abc861ae1a188199cfe0e4d3f58a0675731cec3d66e587ffa8fa9a158d  ./pty-reality/raw/02-shortid-menu.pty.log
+5115d2328bf760671ae3245e60caf69cd761351941921975a5be5401e3fc62a4  ./pty-reality/raw/03-shortid-list.pty.log
+5a898ff07b6079cccfeb61d92321d28d10725d6b01f6248c96759a9466160ab4  ./pty-reality/raw/04-auto-add-preview.pty.log
+52502975235bf1edbc9df5e6fc82396bc16ea7bcba75f3fdb9d8ae77430b0030  ./pty-reality/raw/05-auto-add-cancel.pty.log
+8575215321a90276a08e22773ee641f5cfcdc63b65ce2ad4fbd13dff1fd0e14b  ./pty-reality/rendered/01-edit-fields.render.txt
+ff556e11e2975a363674775b4b956c0124b464756ba65d59c524ac7dab4afc7a  ./pty-reality/rendered/02-shortid-menu.render.txt
+088ca94c2c10333583599480ad1a21ba9657b150e018ee300093da99d1e54b17  ./pty-reality/rendered/03-shortid-list.render.txt
+cff484cdd88cc1b344187798405c85b735394a77e45ed1652bab4be243d7ecda  ./pty-reality/rendered/04-auto-add-preview.render.txt
+bb6fed5b71a41acc0ff6e8264c71d8686df74d0a704ae833cd162392f5539a8d  ./pty-reality/rendered/05-auto-add-cancel.render.txt
 02a943e05ceda45b29f09a6eb7171bd43ba934bfc96779646dc8a0c68a813fec  ./pty-rotate/capture-records.json
 b6e28442e58cbfa4ad0d15b90fd8e1c4e5b67cb8f8936751965367256ebaf957  ./pty-rotate/png/cancel--04-enable-confirm.png
 5aad8c403497c893e0f7fc191623892004fcd092a2225500c96a3d895d88b730  ./pty-rotate/png/cancel--05-enable-cancelled.png

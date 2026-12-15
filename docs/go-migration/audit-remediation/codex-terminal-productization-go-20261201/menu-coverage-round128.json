@@ -1,0 +1,46 @@
+{
+  "round": 128,
+  "date": "2026-12-15",
+  "productCommit": "aa8aa7c90",
+  "candidate": "r128a",
+  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1474,
+  "gates": "r128a full go test/vet/race/catalog/build passed; CI snapshot must be read before claiming green",
+  "realityShortIDs": {
+    "status": "LIST_REAL_PTY_AND_AUTOADD_DRY_RUN_VERIFIED",
+    "included": [
+      "Reality-only Manage short IDs entry; hidden for balance topology",
+      "read-only accepted-ID list with full share URIs, UUID and private material omitted",
+      "automatic additional-ID preview, default-No confirmation and typed result handling",
+      "main-loop dispatch seam tests for list, cancel and exact apply args"
+    ],
+    "pty": {
+      "frames": 5,
+      "list": "real core returned one accepted ID and menu displayed only the ID",
+      "autoAdd": "real dry-run reached confirmation; default-No cancelled before apply",
+      "actualAutoAddApply": "NOT_EXECUTED",
+      "postApplyClientProbe": "NOT_PROVEN"
+    },
+    "notIncluded": [
+      "selected shortId removal object chooser",
+      "Reality private-key rotation phrase confirmation and old-link warning flow",
+      "real auto-add commit/rollback and client validation"
+    ],
+    "evidence": "evidence/round124-20261215/pty-reality/capture-records.json"
+  },
+  "remainingHighConfidenceMenuGaps": [
+    "Reality selected shortId removal and private-key rotation still CLI-only",
+    "log rotation successful real enable/disable and timer-active state",
+    "grpc successful apply, Nginx regeneration and post-edit client data plane",
+    "stale-lock actively-held real process test",
+    "full six-language task/result matrix beyond logs-clean confirmation"
+  ],
+  "goalBlockersUnchanged": [
+    "owner visual acceptance and full 18-screen/full-state six-language matrix",
+    "public trusted ACME/certificate and broader client/topology matrix",
+    "full Windows build and mobile/native RTL/physical terminal verification",
+    "secondary/migration/old-session and complete OPS/D2 evidence",
+    "overall GOAL acceptance"
+  ]
+}
