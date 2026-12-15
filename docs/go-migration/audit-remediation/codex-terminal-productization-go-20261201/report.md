@@ -2,7 +2,9 @@
 
 在不停止、不修改 `idleleo-r55-nginx` 的前提下，用同镜像和受管配置副本启动一次性 TLS/WS 容器，运行 r122a 真实菜单完成 `8443→18446` 预览/确认：Nginx 实际监听 18446，metadata 端口更新，Xray/Nginx active，但核心未返回客户端探测结论，因此只记为 **COMMITTED / 客户端未验证**。随后经真实菜单恢复 `18446→8443`，Nginx 与 metadata 端口回到 8443，Xray 配置 SHA 保持 `38211bee…a95b`。临时容器已删除，r55 持续运行。
 
-这不是 18446 数据面通过、Nginx 失败回滚或公共可信证书证据；Round116 的同拓扑公共 HTTP 200/64 与受管叶子固定结果只作历史补充。详见 [TLS 增量记录](evidence/round123-20261215/tls-nginx-port/summary.json)。整体仍 **NO_GO / OPEN**，以下 Round122 主账本继续有效。
+这不是 18446 数据面通过、Nginx 失败回滚或公共可信证书证据；Round116 的同拓扑公共 HTTP 200/64 与受管叶子固定结果只作历史补充。详见 [TLS 增量记录](evidence/round123-20261215/tls-nginx-port/summary.json)。
+
+另以 r123b 在真实 PTY 中运行临时 Go capture 测试，调用真实结果页模型生成 **36 个六语 × ok/partial/error × 40/80 列显示帧**。这是 typed-state 显示夹具，不经过 dispatch、不是真实事务；独立审查提出的法文 committed 歧义和中文孤行已修复并限定 CLOSED。r123b 全量 test/vet/race/catalog 1,414/build 通过。整体仍 **NO_GO / OPEN**，以下 Round122 主账本继续有效。
 
 ---
 

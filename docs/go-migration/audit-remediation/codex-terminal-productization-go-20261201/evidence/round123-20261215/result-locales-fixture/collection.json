@@ -1,0 +1,370 @@
+{
+  "candidateCommit": "8b3505c42",
+  "candidateSha256": "21c04e1ed56e1eaee77bcf46429c78d9e63ffbe0a498271c400a330867cdd1e6",
+  "kind": "real menu result page model rendered by temporary Go test binary inside real PTY; NOT a real transaction matrix",
+  "attempted": 36,
+  "records": [
+    {
+      "name": "result-ok-zh-40x24",
+      "lang": "zh",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 351,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-zh-80x24",
+      "lang": "zh",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 393,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-zh-40x24",
+      "lang": "zh",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 386,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-zh-80x24",
+      "lang": "zh",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 443,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-zh-40x24",
+      "lang": "zh",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 316,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-zh-80x24",
+      "lang": "zh",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 413,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-en-40x24",
+      "lang": "en",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 426,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-en-80x24",
+      "lang": "en",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 471,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-en-40x24",
+      "lang": "en",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 428,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-en-80x24",
+      "lang": "en",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 508,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-en-40x24",
+      "lang": "en",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 374,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-en-80x24",
+      "lang": "en",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 481,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-fr-40x24",
+      "lang": "fr",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 496,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-fr-80x24",
+      "lang": "fr",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 549,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-fr-40x24",
+      "lang": "fr",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 498,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-fr-80x24",
+      "lang": "fr",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 608,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-fr-40x24",
+      "lang": "fr",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 419,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-fr-80x24",
+      "lang": "fr",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 543,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-fa-40x24",
+      "lang": "fa",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 640,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-fa-80x24",
+      "lang": "fa",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 706,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-fa-40x24",
+      "lang": "fa",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 614,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-fa-80x24",
+      "lang": "fa",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 728,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-fa-40x24",
+      "lang": "fa",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 584,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-fa-80x24",
+      "lang": "fa",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 765,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-ru-40x24",
+      "lang": "ru",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 685,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-ru-80x24",
+      "lang": "ru",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 794,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-ru-40x24",
+      "lang": "ru",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 713,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-ru-80x24",
+      "lang": "ru",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 906,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-ru-40x24",
+      "lang": "ru",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 660,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-ru-80x24",
+      "lang": "ru",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 864,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-ko-40x24",
+      "lang": "ko",
+      "state": "ok",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 473,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-ok-ko-80x24",
+      "lang": "ko",
+      "state": "ok",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 524,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-ko-40x24",
+      "lang": "ko",
+      "state": "partial",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 534,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-partial-ko-80x24",
+      "lang": "ko",
+      "state": "partial",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 631,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-ko-40x24",
+      "lang": "ko",
+      "state": "error",
+      "cols": 40,
+      "rc": 0,
+      "bytes": 424,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    },
+    {
+      "name": "result-error-ko-80x24",
+      "lang": "ko",
+      "state": "error",
+      "cols": 80,
+      "rc": 0,
+      "bytes": 549,
+      "unresolved": [],
+      "kind": "typed-page display fixture; no dispatch"
+    }
+  ],
+  "productCommit": "edde104b6",
+  "candidate": "r123b"
+}
