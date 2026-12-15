@@ -1,5 +1,0 @@
-sourceCommit=16e7dc39dbb7735b1cf30a08c888e94446d5dba5
-goImage=golang:1.27.4
-goImageDigest=sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
-command=go build -mod=vendor -trimpath -buildvcs=false -o /out/idleleo-recover ./cmd/idleleo-recover
-build_exit=0

@@ -1,2 +1,0 @@
-GAP: internal/cli/update.go:119: unclassified literal output; localize it or add a justified machine/raw-diagnostic allowlist entry: 'configured=%t\n'
-GAP: internal/cli/update.go:134: unclassified literal output; localize it or add a justified machine/raw-diagnostic allowlist entry: 'component update channel configured'

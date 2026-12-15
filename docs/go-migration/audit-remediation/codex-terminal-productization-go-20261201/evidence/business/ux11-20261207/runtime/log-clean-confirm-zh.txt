@@ -1,1 +1,0 @@
-xray logs clean 会清空 Xray 和 Nginx 日志目录下的所有 *.log 文件；请使用 --yes 确认。

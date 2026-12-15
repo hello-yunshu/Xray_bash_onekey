@@ -1,3 +1,0 @@
-Usage : idleleo xray logs clean [--yes] [--json] [--container]
-Sans --yes, la commande explique sa portée et ne modifie rien. Avec --yes, elle tronque les fichiers *.log des répertoires de journaux Xray et Nginx.
-Les écritures dans une racine de conteneur exigent --container. --json renvoie le résultat structuré.

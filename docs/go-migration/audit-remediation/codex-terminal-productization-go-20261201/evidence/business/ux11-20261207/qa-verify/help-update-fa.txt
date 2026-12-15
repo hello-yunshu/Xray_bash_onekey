@@ -1,4 +1,0 @@
-روش استفاده: idleleo update [زیر‌فرمان] [گزینه‌ها]
-فقط‌خواندنی: status، check، component status و preflight. configure/apply و جایگزینی مؤلفه فایل می‌نویسند.
-configure از --manifest-url استفاده می‌کند؛ --install-path مسیر نصب مدیر Go را تعیین می‌کند. اعمال مؤلفه از --manifest و preflight از --component و --manifest استفاده می‌کند.
-نوشتن به root نیاز دارد؛ نوشتن در ریشهٔ کانتینر به --container هم نیاز دارد. مصنوعات امضاشده پیش از فعال‌سازی بررسی می‌شوند و شکست سلامت باعث بازگشت می‌شود.

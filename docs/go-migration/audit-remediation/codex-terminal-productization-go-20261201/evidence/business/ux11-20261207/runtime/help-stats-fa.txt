@@ -1,4 +1,0 @@
-روش استفاده: idleleo stats [--json] [--timeout مدت] [--path مسیر_نسبی] [--pattern الگو]
-             idleleo stats --watch [--interval مدت] [--samples 2..120] [--json]
-فقط‌خواندنی: API آمار Xray را با reset=false می‌خواند. روی میزبان واقعی به root نیاز دارد؛ --path زیرمجموعه --root است.
-نمونه: idleleo stats --watch --interval 5s --samples 3

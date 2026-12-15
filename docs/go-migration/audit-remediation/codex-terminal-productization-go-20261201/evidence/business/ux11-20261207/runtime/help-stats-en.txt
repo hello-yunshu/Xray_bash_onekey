@@ -1,4 +1,0 @@
-Usage: idleleo stats [--json] [--timeout DURATION] [--path RELATIVE_PATH] [--pattern PATTERN]
-       idleleo stats --watch [--interval DURATION] [--samples 2..120] [--json]
-Read-only: queries the Xray stats API with reset=false. A real host requires root; --path stays under --root.
-Example: idleleo stats --watch --interval 5s --samples 3

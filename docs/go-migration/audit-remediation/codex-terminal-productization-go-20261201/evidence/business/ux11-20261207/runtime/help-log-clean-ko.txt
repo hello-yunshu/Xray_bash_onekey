@@ -1,3 +1,0 @@
-사용법: idleleo xray logs clean [--yes] [--json] [--container]
---yes가 없으면 범위만 안내하고 아무것도 변경하지 않습니다. --yes를 지정하면 Xray 및 Nginx 로그 디렉터리의 *.log 파일을 비웁니다.
-컨테이너 루트에 쓰려면 --container가 필요합니다. --json은 구조화된 결과를 반환합니다.

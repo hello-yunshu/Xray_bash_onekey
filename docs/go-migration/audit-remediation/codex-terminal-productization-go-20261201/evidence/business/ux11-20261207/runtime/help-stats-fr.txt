@@ -1,4 +1,0 @@
-Usage : idleleo stats [--json] [--timeout DURÉE] [--path CHEMIN_RELATIF] [--pattern MOTIF]
-        idleleo stats --watch [--interval DURÉE] [--samples 2..120] [--json]
-Lecture seule : interroge l’API de statistiques Xray avec reset=false. root est requis sur l’hôte réel ; --path reste sous --root.
-Exemple : idleleo stats --watch --interval 5s --samples 3

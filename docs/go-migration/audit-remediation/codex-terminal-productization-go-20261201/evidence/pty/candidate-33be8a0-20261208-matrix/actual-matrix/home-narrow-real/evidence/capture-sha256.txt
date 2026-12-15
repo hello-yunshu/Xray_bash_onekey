@@ -1,1 +1,0 @@
-09d4146dd894489e39d81424de2da720d5a69947676ab1c230bd052b8b2e1c68  /home/ubuntu/xray-go-work/d2-14-round21/screen-matrix-33be8a0/home-narrow/evidence/home-narrow-zh-40x24.redacted.pty.log

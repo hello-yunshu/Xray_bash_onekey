@@ -1,4 +1,0 @@
-Usage : idleleo update [SOUS-COMMANDE] [options]
-Lecture seule : status, check, component status et preflight. configure/apply et le remplacement d’un composant écrivent des fichiers.
-configure utilise --manifest-url ; --install-path définit l’emplacement du gestionnaire Go. L’application d’un composant utilise --manifest ; preflight utilise --component et --manifest.
-Les écritures exigent root ; une racine de conteneur exige aussi --container. Les artefacts signés sont vérifiés avant activation et un échec de santé déclenche un retour arrière.

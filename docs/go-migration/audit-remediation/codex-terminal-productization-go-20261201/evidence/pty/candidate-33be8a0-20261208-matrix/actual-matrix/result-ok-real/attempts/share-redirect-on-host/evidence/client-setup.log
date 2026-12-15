@@ -1,3 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 3, in <module>
-FileNotFoundError: [Errno 2] No such file or directory: '/tmp/idleleo-share-private.json'

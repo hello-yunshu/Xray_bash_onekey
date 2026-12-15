@@ -1,7 +1,0 @@
-PASS Nginx active after relay install
-PASS relay metadata present
-PASS relay role rendered
-PASS Nginx state rendered
-PASS local Xray/user operations marked inapplicable
-PASS relay home captured at 40 columns
-PASS=6 FAIL=0

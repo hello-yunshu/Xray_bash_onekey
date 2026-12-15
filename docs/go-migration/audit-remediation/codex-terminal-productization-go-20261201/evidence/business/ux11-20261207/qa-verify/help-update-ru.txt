@@ -1,4 +1,0 @@
-Использование: idleleo update [ПОДКОМАНДА] [параметры]
-Только чтение: status, check, component status и preflight. configure/apply и замена компонента записывают файлы.
-configure использует --manifest-url; --install-path задаёт путь установки Go-менеджера. Применение компонента использует --manifest; preflight — --component и --manifest.
-Для записи нужен root; для записи в корень контейнера также нужен --container. Подписанные артефакты проверяются до активации, а ошибка проверки здоровья вызывает откат.

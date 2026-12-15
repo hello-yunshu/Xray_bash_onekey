@@ -1,4 +1,0 @@
-用法：idleleo stats [--json] [--timeout 时长] [--path 相对路径] [--pattern 模式]
-       idleleo stats --watch [--interval 时长] [--samples 2..120] [--json]
-只读操作：以 reset=false 查询 Xray 统计 API。真实主机需要 root；--path 路径限定在 --root 下。
-示例：idleleo stats --watch --interval 5s --samples 3

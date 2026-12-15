@@ -1,2 +1,0 @@
-exit_code=2
-reason=fixture omitted required --domain

@@ -1,6 +1,0 @@
-issue=Go CLI xray cert issue on a Bash-installed root migrated by current Go candidate
-ownership=Go-created content-bound .managed-by-idleleo marker
-cleanup=ordinary Go menu preview; pre-confirm safety check; explicit Continue; actual removed=1
-postdelete=orphan absent; active certificate unchanged; Xray/Nginx/client/TLS remain healthy
-cron=before/after SHA-256 unchanged
-renewal-handoff=NOT RUN: Bash writer remains, Go cert task/domain not safely handed off

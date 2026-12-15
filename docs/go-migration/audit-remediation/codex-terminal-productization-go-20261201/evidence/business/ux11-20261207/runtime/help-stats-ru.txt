@@ -1,4 +1,0 @@
-Использование: idleleo stats [--json] [--timeout ДЛИТЕЛЬНОСТЬ] [--path ОТНОСИТЕЛЬНЫЙ_ПУТЬ] [--pattern ШАБЛОН]
-               idleleo stats --watch [--interval ДЛИТЕЛЬНОСТЬ] [--samples 2..120] [--json]
-Только чтение: запрос к API статистики Xray с reset=false. На реальном хосте нужен root; --path остаётся внутри --root.
-Пример: idleleo stats --watch --interval 5s --samples 3
