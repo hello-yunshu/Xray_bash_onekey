@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -36,6 +37,17 @@ func menuRealityShortIDsTask(ctx context.Context, scanner *bufio.Scanner, opts O
 
 var menuRealityDispatch = menuDispatchJSONErr
 
+var menuRealityShareURI = regexp.MustCompile(`(?i)vless://[^\s"']+`)
+
+// menuRealityDetail treats core/client diagnostics as untrusted text: they can
+// echo a rejected share URI. The management page never prints full links, so
+// remove the whole URI before the common secret-field and control-character
+// scrubbing, then keep only the first bounded line.
+func menuRealityDetail(raw string) string {
+	raw = menuRealityShareURI.ReplaceAllString(raw, "[REDACTED SHARE URI]")
+	return menuFirstLine(menuLogDisplayText(host.RedactDiagnostic(raw)))
+}
+
 func menuRealityEditArgs(cfg config, extra ...string) []string {
 	args := []string{"config", "edit"}
 	args = append(args, extra...)
@@ -50,7 +62,7 @@ func menuRealityShortIDsList(ctx context.Context, scanner *bufio.Scanner, opts O
 	code, raw, errRaw := menuRealityDispatch(ctx, opts, cfg, "xray", menuRealityEditArgs(cfg, "--short-id-list", "--dry-run"))
 	var report menuConfigEditReport
 	if code != 0 || json.Unmarshal(raw, &report) != nil {
-		detail := menuFirstLine(menuLogDisplayText(string(errRaw)))
+		detail := menuRealityDetail(string(errRaw))
 		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.reality.shortIds.unavailable"), Tone: menuToneError, Wrap: true, Card: true}}
 		if detail != "" {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
@@ -153,7 +165,7 @@ func menuRealityShortIDsRemove(ctx context.Context, scanner *bufio.Scanner, opts
 		report = menuConfigEditReport{}
 	}
 	if code != 0 {
-		report.failureDetail = menuFirstLine(menuLogDisplayText(string(errRaw)))
+		report.failureDetail = menuRealityDetail(string(errRaw))
 	}
 	resultRows := []menuRow{}
 	if code == 0 {
@@ -169,20 +181,20 @@ func menuRealityShortIDsRemove(ctx context.Context, scanner *bufio.Scanner, opts
 		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.currentCount", len(report.ShortIDs)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	if report.RealityProbe != "" {
-		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.probe", menuFirstLine(report.RealityProbe)), Tone: menuToneMuted, Wrap: true, Card: true})
+		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.probe", menuRealityDetail(report.RealityProbe)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	if report.RealityRollbackProbe != "" {
-		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.rollbackProbe", menuFirstLine(report.RealityRollbackProbe)), Tone: menuToneWarning, Wrap: true, Card: true})
+		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.rollbackProbe", menuRealityDetail(report.RealityRollbackProbe)), Tone: menuToneWarning, Wrap: true, Card: true})
 	}
 	if report.failureDetail != "" {
-		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", report.failureDetail), Tone: menuToneMuted, Wrap: true, Card: true})
+		resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", menuRealityDetail(report.failureDetail)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.reality.shortIds.title"), Summary: resultRows}, nil, "menu.back")
 	return true
 }
 
 func menuRealityShortIDsFailure(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, messageKey string, errRaw []byte) {
-	detail := menuFirstLine(menuLogDisplayText(string(errRaw)))
+	detail := menuRealityDetail(string(errRaw))
 	rows := []menuRow{{Text: i18n.T(cfg.lang, messageKey), Tone: menuToneError, Wrap: true, Card: true}}
 	if detail != "" {
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
@@ -195,7 +207,7 @@ func menuRealityShortIDsAutoAdd(ctx context.Context, scanner *bufio.Scanner, opt
 	code, raw, errRaw := menuRealityDispatch(ctx, opts, cfg, "xray", dryArgs)
 	var preview menuConfigEditReport
 	if code != 0 || json.Unmarshal(raw, &preview) != nil {
-		detail := menuFirstLine(menuLogDisplayText(string(errRaw)))
+		detail := menuRealityDetail(string(errRaw))
 		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.reality.shortIds.previewFailed"), Tone: menuToneError, Wrap: true, Card: true}}
 		if detail != "" {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
@@ -232,7 +244,7 @@ func menuRealityShortIDsAutoAdd(ctx context.Context, scanner *bufio.Scanner, opt
 		report = menuConfigEditReport{}
 	}
 	if code != 0 {
-		report.failureDetail = menuFirstLine(menuLogDisplayText(string(errRaw)))
+		report.failureDetail = menuRealityDetail(string(errRaw))
 	}
 	rows = []menuRow{}
 	if code == 0 {
@@ -248,13 +260,13 @@ func menuRealityShortIDsAutoAdd(ctx context.Context, scanner *bufio.Scanner, opt
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.currentCount", len(report.ShortIDs)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	if report.RealityProbe != "" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.probe", menuFirstLine(report.RealityProbe)), Tone: menuToneMuted, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.probe", menuRealityDetail(report.RealityProbe)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	if report.RealityRollbackProbe != "" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.rollbackProbe", menuFirstLine(report.RealityRollbackProbe)), Tone: menuToneWarning, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.reality.shortIds.rollbackProbe", menuRealityDetail(report.RealityRollbackProbe)), Tone: menuToneWarning, Wrap: true, Card: true})
 	}
 	if report.failureDetail != "" {
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", report.failureDetail), Tone: menuToneMuted, Wrap: true, Card: true})
+		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", menuRealityDetail(report.failureDetail)), Tone: menuToneMuted, Wrap: true, Card: true})
 	}
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.reality.shortIds.title"), Summary: rows}, nil, "menu.back")
 	return true

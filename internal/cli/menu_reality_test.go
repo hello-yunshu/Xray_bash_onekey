@@ -173,6 +173,131 @@ func TestMenuRealityShortIDsRemoveSelectedID(t *testing.T) {
 	})
 }
 
+func TestMenuRealityRemoveSuccessCopyDistinguishesProbe(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	for _, tc := range []struct {
+		name      string
+		probe     string
+		wantKey   string
+		forbidKey string
+	}{
+		{name: "committed only", wantKey: "menu.reality.shortIds.removeDone", forbidKey: "menu.reality.shortIds.removeDoneWithProbe"},
+		{name: "successful probe", probe: "ok: tested endpoint", wantKey: "menu.reality.shortIds.removeDoneWithProbe", forbidKey: "menu.reality.shortIds.removeDone"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+				report := menuConfigEditReport{Changed: []string{"short-id-remove"}, ShortIDs: []string{"abcd1234"}}
+				if containsArg(args, "--short-id-list") {
+					report.NoChanges = true
+					report.ShortIDs = []string{"abcd1234", "ef567890"}
+				}
+				if !containsArg(args, "--dry-run") && !containsArg(args, "--short-id-list") {
+					report.RealityProbe = tc.probe
+				}
+				raw, _ := json.Marshal(report)
+				return 0, raw, nil
+			}
+			in := strings.NewReader("3\n2\nef567890\n0\n")
+			var out bytes.Buffer
+			menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			text := menuComparableText(menuLogDisplayText(out.String()))
+			if !strings.Contains(text, menuComparableText(i18n.T("en", tc.wantKey))) {
+				t.Fatalf("missing %s: %s", tc.wantKey, out.String())
+			}
+			if strings.Contains(text, menuComparableText(i18n.T("en", tc.forbidKey))) {
+				t.Fatalf("unexpected %s: %s", tc.forbidKey, out.String())
+			}
+		})
+	}
+}
+
+func TestMenuRealityRemoveEOFDoesNotApply(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	var calls [][]string
+	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		report := menuConfigEditReport{Changed: []string{"short-id-remove"}, ShortIDs: []string{"abcd1234"}}
+		if containsArg(args, "--short-id-list") {
+			report.NoChanges = true
+			report.ShortIDs = []string{"abcd1234", "ef567890"}
+		}
+		raw, _ := json.Marshal(report)
+		return 0, raw, nil
+	}
+	for _, tc := range []struct {
+		name      string
+		input     string
+		wantCalls int
+	}{
+		{name: "at object selection", input: "3\n", wantCalls: 1},
+		{name: "at typed confirmation", input: "3\n2\n", wantCalls: 2},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls = nil
+			in := strings.NewReader(tc.input)
+			var out bytes.Buffer
+			menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			if len(calls) != tc.wantCalls {
+				t.Fatalf("calls=%#v want %d", calls, tc.wantCalls)
+			}
+			for _, args := range calls {
+				if containsArg(args, "--yes") {
+					t.Fatalf("EOF reached apply: %#v", calls)
+				}
+			}
+		})
+	}
+}
+
+func TestMenuRealityDiagnosticsRedactShareCredentials(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	const (
+		secretUUID = "11111111-2222-3333-4444-555555555555"
+		secretSID  = "deadbeef"
+		secretPBK  = "j0DFrbaPJWJK5bIU6nZ6bslNgp09e14a0bpvPiE4KF8"
+		secretURI  = "vless://" + secretUUID + "@example.invalid:8443?sid=" + secretSID + "&pbk=" + secretPBK
+	)
+	for _, action := range []string{"auto", "remove"} {
+		t.Run(action, func(t *testing.T) {
+			menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+				if containsArg(args, "--short-id-list") {
+					raw, _ := json.Marshal(menuConfigEditReport{NoChanges: true, ShortIDs: []string{"abcd1234", "ef567890"}})
+					return 0, raw, nil
+				}
+				if containsArg(args, "--dry-run") {
+					raw, _ := json.Marshal(menuConfigEditReport{Changed: []string{"short-id-auto"}, ShortIDs: []string{"abcd1234", "ef567890"}})
+					return 0, raw, nil
+				}
+				report := menuConfigEditReport{
+					RealityProbe:         "failed: bad link " + secretURI,
+					RealityRollbackProbe: "failed: old link " + secretURI,
+				}
+				raw, _ := json.Marshal(report)
+				return 1, raw, []byte("operation failed: " + secretURI + "\n")
+			}
+			input := "2\n1\n0\n"
+			if action == "remove" {
+				input = "3\n2\nef567890\n0\n"
+			}
+			in := strings.NewReader(input)
+			var out bytes.Buffer
+			menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			for _, secret := range []string{secretURI, secretUUID, secretSID, secretPBK, "vless://"} {
+				if strings.Contains(out.String(), secret) {
+					t.Fatalf("%s leaked %q in result: %s", action, secret, out.String())
+				}
+			}
+			text := menuComparableText(menuLogDisplayText(out.String()))
+			if !strings.Contains(text, menuComparableText("[REDACTED SHARE URI]")) {
+				t.Fatalf("%s lost redaction marker: %s", action, out.String())
+			}
+		})
+	}
+}
+
 func TestMenuRealityLastShortIDWarningAndCancel(t *testing.T) {
 	original := menuRealityDispatch
 	t.Cleanup(func() { menuRealityDispatch = original })
