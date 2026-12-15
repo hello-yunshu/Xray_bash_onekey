@@ -2,8 +2,8 @@
   "round": 133,
   "date": "2026-12-16",
   "productCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
-  "candidate": "r133e",
-  "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+  "candidate": "mixed per-frame; final product r133e",
+  "candidateSha256": null,
   "entrypoints": {
     "report": "../../report.md",
     "tasks": "../../tasks.md",
@@ -32,5 +32,7 @@
     "new/legacy/relay/users/remove are controlled fixtures or cancellation; not 18 real writes.",
     "PNG is VT reconstruction, not physical terminal photo; native RTL/Windows/mobile not proven.",
     "Overall GOAL remains NO_GO/OPEN; owner visual acceptance NOT_GRANTED."
-  ]
+  ],
+  "finalProductCandidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+  "bindingNote": "252 nav r133b; 107 result r133d + en-80x24-ok r133e; 15 contract screens r133d + 3 r133e. Each record carries its own SHA."
 }
