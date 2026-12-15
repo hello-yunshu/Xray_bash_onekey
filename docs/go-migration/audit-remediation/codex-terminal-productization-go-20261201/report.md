@@ -1,3 +1,18 @@
+# Round125–128 增量：日志轮转、gRPC、陈旧锁与 Reality shortId
+
+在 Round124 基础上继续关闭普通用户可达的流程断端，最终 catalog **1,474**。各候选 r125a/r126a/r127a/r128a 均通过当时的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、目录校验和构建；新增 core 诊断按既有精确字面量分类纳入用户消息清单，完整扫描在干净 Git worktree 通过。
+
+- **日志轮转**：`5 → T → 6` 增加启用/禁用受管轮转，默认否确认，复用 `xray logs rotate enable|disable`。明确区分“配置已写入/验证”和“timer 已启用”，禁用不删除归档、不停 timer。隔离容器缺少 logrotate/timer，因此真实 PTY 只证明默认取消和“缺少 logrotate”失败帮助；成功启用/禁用仍只有 core/菜单测试，**真实成功未验证**。
+- **gRPC 服务名**：单一 grpc 传输的编辑页新增 `gRPC service name`，core 在 Generate/EditRuntime 两处校验 1–128 个 ASCII 字母数字及 `._-`。真实一次性 gRPC root 中，非法值本地拒绝，`team.grpc-v1` 进入 dry-run 确认页，取消后配置 SHA 不变；**未执行成功 apply，也未证明编辑后的 Nginx 重建或客户端数据面**。
+- **陈旧更新锁**：修复预览只对明确的 stale Remaining 显示 `L`，held 锁不提供删除入口。确认页披露该操作会执行同一套安全修复并额外使用 `--fix-lock`，不是“只删一个文件”。真实隔离 root 中默认否保留旧锁；确认后完成 13 项记录动作、无剩余修复检查，锁路径消失。**被其他进程持有的锁未做真实删除测试**。
+- **Reality shortId**：普通 Reality 节点的编辑页新增管理入口，balance 拓扑保持仅 SNI 编辑。真实列表只显示 accepted ID，不显示完整分享 URI、UUID 或私钥；自动添加可进入真实 dry-run 预览并默认取消。**实际自动添加未执行，选中移除和私钥轮换仍为 CLI-only**，不能把该缺口整体标为关闭。
+
+证据：[轮转失败/取消帧](evidence/round124-20261215/pty-rotate/capture-records.json)、[gRPC dry-run/取消帧](evidence/round124-20261215/pty-grpc/capture-records.json)、[陈旧锁修复帧](evidence/round124-20261215/pty-lock/capture-records.json)、[Reality shortId 帧](evidence/round124-20261215/pty-reality/capture-records.json)，以及 [Round128 覆盖账本](menu-coverage-round128.json)。CI 方面，`aa8aa7c90` 的 catalog、parity、real-root、生产资格和隐私等成功，Test Install 为 **cancelled**；最新证据提交 `60f908afa` 的运行仍以最终快照为准，不宣称所有提交全绿。
+
+整体仍 **NO_GO / OPEN**：上述事务的成功路径和客户端验证有限，且 owner 视觉、全六语全任务/结果矩阵、公共受信证书、Windows/mobile、原生 RTL、完整拓扑和 OPS/D2 等 Goal 阻断未消失。
+
+---
+
 # Round124 增量：更新源、日志清理与服务任务进入菜单
 
 本轮关闭三项经独立审计确认的 CLI-only/流程断端，并修复复审发现的两个路由/安全问题。产品提交为 `bc586ede8` 与 `d34cb5ab2`，最终候选 **r124c** / `7df9293d…b13f`，catalog **1,435**。

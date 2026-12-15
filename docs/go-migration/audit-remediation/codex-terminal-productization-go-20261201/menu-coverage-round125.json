@@ -35,11 +35,13 @@
     "status": "PARTIAL_REAL_EVIDENCE"
   },
   "remainingHighConfidenceMenuGaps": [
-    "stale update lock cannot be cleared from repair flow",
-    "gRPC service name cannot be edited with its transport",
-    "Reality shortId list/auto/remove and private-key rotation lack complete guided flow",
     "log rotation successful real enable/disable and timer-active state"
   ],
+  "supersededGapUpdates": {
+    "staleUpdateLock": "closed for stale unlocked locks in round127; see menu-coverage-round127.json",
+    "grpcServiceName": "menu field and dry-run verified in round127; successful apply remains unproven",
+    "realityShortIDs": "list and auto-add preview added in round128; selected removal and private-key rotation remain CLI-only"
+  },
   "evidence": [
     "evidence/round124-20261215/pty-rotate/capture-records.json",
     "evidence/round124-20261215/gates/r125a-full-gates.log"
