@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -81,6 +82,185 @@ func TestMenuRealityShortIDsAutoAddConfirmationAndArgs(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestMenuRealityShortIDsRemoveSelectedID(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	var calls [][]string
+	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		report := menuConfigEditReport{Changed: []string{"short-id-remove"}, ShortIDs: []string{"abcd1234"}}
+		if containsArg(args, "--short-id-list") {
+			report.NoChanges = true
+			report.ShortIDs = []string{"abcd1234", "ef567890"}
+		}
+		raw, _ := json.Marshal(report)
+		return 0, raw, nil
+	}
+
+	t.Run("typed confirmation removes selected object only", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("3\n2\nef567890\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 3 {
+			t.Fatalf("calls=%d want list, dry-run, apply: %#v\n%s", len(calls), calls, out.String())
+		}
+		for i, want := range map[int]struct {
+			dryRun bool
+			yes    bool
+		}{1: {true, false}, 2: {false, true}} {
+			if !containsArg(calls[i], "--short-id-remove") || !containsArg(calls[i], "ef567890") {
+				t.Fatalf("call %d lost selected ID: %q", i, calls[i])
+			}
+			if containsArg(calls[i], "abcd1234") {
+				t.Fatalf("call %d included an unselected ID: %q", i, calls[i])
+			}
+			if got := containsArg(calls[i], "--dry-run"); got != want.dryRun {
+				t.Fatalf("call %d dry-run=%v want %v: %q", i, got, want.dryRun, calls[i])
+			}
+			if got := containsArg(calls[i], "--yes"); got != want.yes {
+				t.Fatalf("call %d yes=%v want %v: %q", i, got, want.yes, calls[i])
+			}
+		}
+		text := menuComparableText(menuLogDisplayText(out.String()))
+		if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.reality.shortIds.removeDone"))) {
+			t.Fatalf("remove result missing: %s", out.String())
+		}
+		for _, forbidden := range []string{"vless://", "secret-uuid", "sid=ef567890"} {
+			if strings.Contains(out.String(), forbidden) {
+				t.Fatalf("remove flow leaked %q", forbidden)
+			}
+		}
+	})
+
+	t.Run("zero cancels typed confirmation without apply", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("3\n2\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 2 || !containsArg(calls[1], "--dry-run") || containsArg(calls[1], "--yes") {
+			t.Fatalf("calls=%#v; cancellation must stop after list and dry-run", calls)
+		}
+	})
+
+	t.Run("wrong typed value retries locally without apply", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("3\n2\nabcd1234\nef567890\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 3 || !containsArg(calls[2], "--yes") {
+			t.Fatalf("calls=%#v; correct retyped ID should apply once after local retry", calls)
+		}
+		if !strings.Contains(menuComparableText(menuLogDisplayText(out.String())), menuComparableText(i18n.T("en", "menu.reality.shortIds.removeMismatch"))) {
+			t.Fatalf("missing local mismatch message: %s", out.String())
+		}
+	})
+
+	t.Run("invalid object number retries and cannot reach remove without valid selection", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("3\n9\n2\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 2 || !containsArg(calls[0], "--short-id-list") || !containsArg(calls[1], "--short-id-remove") {
+			t.Fatalf("calls=%#v; invalid selection reached apply or valid retry did not recover", calls)
+		}
+		if !strings.Contains(menuComparableText(menuLogDisplayText(out.String())), menuComparableText(i18n.T("en", "menu.reality.shortIds.removeInvalidIndex", 2))) {
+			t.Fatalf("missing range validation: %s", out.String())
+		}
+	})
+}
+
+func TestMenuRealityLastShortIDWarningAndCancel(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	var calls [][]string
+	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		report := menuConfigEditReport{Changed: []string{"short-id-remove"}, ShortIDs: []string{"abcd1234"}}
+		if containsArg(args, "--short-id-list") {
+			report.NoChanges = true
+			report.ShortIDs = []string{"abcd1234"}
+		}
+		raw, _ := json.Marshal(report)
+		return 0, raw, nil
+	}
+	in := strings.NewReader("3\n1\n0\n")
+	var out bytes.Buffer
+	menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+	text := menuComparableText(menuLogDisplayText(out.String()))
+	if !strings.Contains(text, menuComparableText("only accepted ID")) {
+		t.Fatalf("last-ID warning missing: %s", out.String())
+	}
+	if len(calls) != 2 || containsArg(calls[1], "--yes") {
+		t.Fatalf("last-ID cancel must not apply: %#v", calls)
+	}
+}
+
+func TestMenuRealityShortIDSuccessCopyDistinguishesProbe(t *testing.T) {
+	original := menuRealityDispatch
+	t.Cleanup(func() { menuRealityDispatch = original })
+	for _, tc := range []struct {
+		name      string
+		probe     string
+		wantKey   string
+		forbidKey string
+	}{
+		{name: "committed only", wantKey: "menu.reality.shortIds.autoDone", forbidKey: "menu.reality.shortIds.autoDoneWithProbe"},
+		{name: "successful probe", probe: "ok: tested endpoint", wantKey: "menu.reality.shortIds.autoDoneWithProbe", forbidKey: "menu.reality.shortIds.autoDone"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+				report := menuConfigEditReport{Changed: []string{"short-id-auto"}, ShortIDs: []string{"abcd1234"}}
+				if !containsArg(args, "--dry-run") {
+					report.RealityProbe = tc.probe
+				}
+				raw, _ := json.Marshal(report)
+				return 0, raw, nil
+			}
+			in := strings.NewReader("2\n1\n0\n")
+			var out bytes.Buffer
+			menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			text := menuComparableText(menuLogDisplayText(out.String()))
+			if !strings.Contains(text, menuComparableText(i18n.T("en", tc.wantKey))) {
+				t.Fatalf("missing %s: %s", tc.wantKey, out.String())
+			}
+			if strings.Contains(text, menuComparableText(i18n.T("en", tc.forbidKey))) {
+				t.Fatalf("unexpected %s: %s", tc.forbidKey, out.String())
+			}
+		})
+	}
+}
+
+func TestMenuRealityRemoveConfirmationFitsNarrowTerminals(t *testing.T) {
+	const selected = "ef567890" // exactly eight columns, like a real shortId
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, width := range []int{40, 80, 120} {
+			t.Run(lang+"/"+strconv.Itoa(width), func(t *testing.T) {
+				page := menuPage{
+					Title: i18n.T(lang, "menu.reality.shortIds.remove"), Breadcrumb: i18n.T(lang, "menu.action.editConfig"),
+					Summary: []menuRow{
+						{Text: i18n.T(lang, "menu.reality.shortIds.removeTarget", selected), Wrap: true, Card: true},
+						{Text: i18n.T(lang, "menu.reality.shortIds.removeImpact"), Tone: menuToneWarning, Wrap: true, Card: true},
+						{Text: i18n.T(lang, "menu.reality.shortIds.removeTypePrompt", selected), Tone: menuToneWarning, Wrap: true, Card: true},
+						{Text: i18n.T(lang, "menu.reality.shortIds.removeLast"), Tone: menuToneError, Wrap: true, Card: true},
+					},
+					Footer: menuShortcutRows(lang, menuTerminalCaps{Columns: width}, "0", "menu.cancel"),
+					Prompt: i18n.T(lang, "menu.reality.shortIds.removeTypeShort"),
+				}
+				rows := pageRows(page, width, false)
+				if len(rows) > 23 {
+					t.Fatalf("confirmation uses %d rows, want <=23 at %dx24", len(rows), width)
+				}
+				for _, row := range rows {
+					if got := displayColumns(row.Text); got > width {
+						t.Fatalf("unwrapped prompt row width %d > %d: %q", got, width, row.Text)
+					}
+				}
+			})
+		}
 	}
 }
 

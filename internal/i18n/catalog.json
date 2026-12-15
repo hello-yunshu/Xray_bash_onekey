@@ -20429,18 +20429,18 @@
       "sourceHash": "056e33fb1b1c85cb687de33efe49c7c25a81397e933527727c4a4a993147c329"
     },
     "menu.reality.shortIds.choose": {
-      "source": "View accepted short IDs or generate one additional ID. Removing a selected ID and rotating the private key remain higher-risk CLI operations; the menu does not offer them until object selection and typed confirmation are explicit.",
-      "context": "Go Reality shortId task scope excludes removal and private-key rotation",
+      "source": "View accepted short IDs, generate an additional ID, or remove one selected ID. Private-key rotation remains a separate high-risk CLI operation.",
+      "context": "Go Reality shortId task scope includes selected removal but not private-key rotation",
       "translations": {
-        "en": "View accepted short IDs or generate one additional ID. Removing a selected ID and rotating the private key remain higher-risk CLI operations; the menu does not offer them until object selection and typed confirmation are explicit.",
-        "zh": "可查看已接受的 short ID，或额外生成一个 ID。移除指定 ID 和轮换私钥属于更高风险操作，仍保留在 CLI；在具备明确对象选择和短语确认前，菜单不提供这些入口。",
-        "fr": "Affichez les short IDs acceptés ou générez un ID supplémentaire. La suppression d’un ID sélectionné et la rotation de la clé privée restent des opérations CLI à risque plus élevé ; le menu ne les propose pas sans sélection d’objet et confirmation explicites.",
-        "fa": "short IDهای پذیرفته‌شده را ببینید یا یک ID اضافی تولید کنید. حذف ID انتخاب‌شده و چرخش کلید خصوصی همچنان عملیات پرخطرتر CLI هستند؛ منو آن‌ها را بدون انتخاب دقیق شیء و تأیید عبارتی ارائه نمی‌دهد.",
-        "ru": "Просматривайте принятые short ID или создайте дополнительный. Удаление выбранного ID и ротация закрытого ключа остаются более рискованными операциями CLI; меню не предлагает их без явного выбора объекта и подтверждения фразой.",
-        "ko": "허용된 short ID를 보거나 추가 ID를 생성합니다. 선택한 ID 제거와 개인 키 교체는 더 높은 위험의 CLI 작업이며, 명확한 객체 선택과 구문 확인 전까지 메뉴에서 제공하지 않습니다."
+        "en": "View accepted short IDs, generate an additional ID, or remove one selected ID. Private-key rotation remains a separate high-risk CLI operation.",
+        "zh": "查看已接受的 short ID、额外生成一个 ID，或移除选中的 ID。私钥轮换仍是另一项高风险 CLI 操作。",
+        "fr": "Affichez les short IDs acceptés, générez un ID supplémentaire ou supprimez un ID sélectionné. La rotation de la clé privée reste une opération CLI distincte à haut risque.",
+        "fa": "short IDهای پذیرفته‌شده را ببینید، یک ID اضافی تولید کنید یا ID انتخاب‌شده را حذف کنید. چرخش کلید خصوصی همچنان یک عملیات پرخطر و جداگانهٔ CLI است.",
+        "ru": "Просматривайте принятые short ID, создавайте дополнительный ID или удаляйте выбранный ID. Ротация закрытого ключа остаётся отдельной высокорисковой операцией CLI.",
+        "ko": "허용된 short ID를 보거나 추가 ID를 생성하고 선택한 ID를 제거할 수 있습니다. 개인 키 교체는 별도의 고위험 CLI 작업으로 남아 있습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "efbc7fffa91bb141dba961cd89dc357ef058d664488248f767ca9c0940329190"
+      "sourceHash": "d377c2dd621b09159a2ba5b2499ac9534dc2ec2188d8cab8705853c411ff59ee"
     },
     "menu.reality.shortIds.list": {
       "source": "View accepted short IDs",
@@ -20637,6 +20637,216 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "32b68f2bb22808efd87920e0de24b94b27542a28672abe6e30662bd2fff71ee3"
+    },
+    "menu.reality.shortIds.remove": {
+      "source": "Remove a selected short ID",
+      "context": "Go Reality selected shortId removal action",
+      "translations": {
+        "en": "Remove a selected short ID",
+        "zh": "移除选中的 short ID",
+        "fr": "Supprimer un short ID sélectionné",
+        "fa": "حذف short ID انتخاب‌شده",
+        "ru": "Удалить выбранный short ID",
+        "ko": "선택한 short ID 제거"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "28305c3d6410c4a7b7e5215bee1c68b27a4675a8f6631ca98f25f3fafdaa5945"
+    },
+    "menu.reality.shortIds.removeChoose": {
+      "source": "Select the exact accepted ID to remove. Existing client links using that ID stop working; other accepted IDs and users are retained.",
+      "context": "Go Reality shortId object selection warning",
+      "translations": {
+        "en": "Select the exact accepted ID to remove. Existing client links using that ID stop working; other accepted IDs and users are retained.",
+        "zh": "选择要移除的准确已接受 ID。使用该 ID 的现有客户端链接将失效；其他已接受 ID 和用户会保留。",
+        "fr": "Sélectionnez l’ID accepté exact à supprimer. Les liens clients utilisant cet ID cesseront de fonctionner ; les autres ID acceptés et utilisateurs seront conservés.",
+        "fa": "ID پذیرفته‌شدهٔ دقیق برای حذف را انتخاب کنید. پیوندهای کلاینتی که از آن ID استفاده می‌کنند از کار می‌افتند؛ سایر IDهای پذیرفته‌شده و کاربران حفظ می‌شوند.",
+        "ru": "Выберите точный принятый ID для удаления. Клиентские ссылки, использующие этот ID, перестанут работать; остальные принятые ID и пользователи сохранятся.",
+        "ko": "제거할 정확한 허용 ID를 선택하세요. 해당 ID를 사용하는 기존 클라이언트 링크는 작동하지 않으며 다른 허용 ID와 사용자는 유지됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "092184870ad9bdaa793345f65116a6671feb213b0b565435064a658098fcd19f"
+    },
+    "menu.reality.shortIds.removeIndexPrompt": {
+      "source": "ID number to remove, or 0 to cancel:",
+      "context": "Go Reality shortId numbered object prompt",
+      "translations": {
+        "en": "ID number to remove, or 0 to cancel:",
+        "zh": "要移除的 ID 编号，或输入 0 取消：",
+        "fr": "Numéro de l’ID à supprimer, ou 0 pour annuler :",
+        "fa": "شماره ID برای حذف، یا 0 برای انصراف:",
+        "ru": "Номер ID для удаления или 0 для отмены:",
+        "ko": "제거할 ID 번호, 취소하려면 0:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "14fe15ee8acd79d5d9f1de1c1cffe45da9a82bcb73e6db7f1cb8b9ff483679c7"
+    },
+    "menu.reality.shortIds.removeInvalidIndex": {
+      "source": "Enter a number from 1 to %d, or 0 to cancel.",
+      "context": "Go Reality shortId object selection range validation",
+      "translations": {
+        "en": "Enter a number from 1 to %d, or 0 to cancel.",
+        "zh": "请输入 1 到 %d 之间的编号，或输入 0 取消。",
+        "fr": "Saisissez un numéro de 1 à %d, ou 0 pour annuler.",
+        "fa": "عددی از 1 تا %d وارد کنید، یا 0 برای انصراف.",
+        "ru": "Введите номер от 1 до %d или 0 для отмены.",
+        "ko": "1~%d 사이의 번호를 입력하거나 0으로 취소하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3a219e367d18872605ed5c9f27fa0fc31ec92c8ff9c94dfd7ac5c13214c5e5ec"
+    },
+    "menu.reality.shortIds.removePreviewFailed": {
+      "source": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+      "context": "Go Reality shortId removal dry-run failure",
+      "translations": {
+        "en": "The selected short ID could not be previewed. No removal was confirmed or applied; review the reason below.",
+        "zh": "无法预览选中的 short ID，因此未确认或应用移除。请查看以下原因。",
+        "fr": "Impossible de prévisualiser le short ID sélectionné. Aucune suppression n’a été confirmée ni appliquée ; examinez la raison ci-dessous.",
+        "fa": "پیش‌نمایش short ID انتخاب‌شده ممکن نشد. هیچ حذفی تأیید یا اعمال نشد؛ دلیل زیر را بررسی کنید.",
+        "ru": "Не удалось подготовить предварительный просмотр удаления выбранного short ID. Удаление не подтверждалось и не применялось; проверьте причину ниже.",
+        "ko": "선택한 short ID를 미리 볼 수 없습니다. 제거가 확인되거나 적용되지 않았으므로 아래 원인을 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8c0e9998dce11f7cc250d3c51870be295963090bd57deaeb1f6386ddb9325267"
+    },
+    "menu.reality.shortIds.removeTarget": {
+      "source": "Selected short ID: %s",
+      "context": "Go Reality shortId removal target confirmation",
+      "translations": {
+        "en": "Selected short ID: %s",
+        "zh": "选中的 short ID：%s",
+        "fr": "Short ID sélectionné : %s",
+        "fa": "short ID انتخاب‌شده: %s",
+        "ru": "Выбранный short ID: %s",
+        "ko": "선택한 short ID: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "1f02d93bc45c2183fc857500b5347095a1d8b4e3b30a4f97f617469790f9ef4b"
+    },
+    "menu.reality.shortIds.removeImpact": {
+      "source": "Links using only this ID stop working; other IDs and users stay. Xray restarts and sessions may drop.",
+      "context": "Go Reality shortId removal concise confirmation impact",
+      "translations": {
+        "en": "Links using only this ID stop working; other IDs and users stay. Xray restarts and sessions may drop.",
+        "zh": "仅使用此 ID 的链接将失效；其他 ID 和用户保留。Xray 将重启，会话可能断开。",
+        "fr": "Les liens utilisant uniquement cet ID cesseront de fonctionner ; les autres ID et utilisateurs restent. Xray redémarre et les sessions peuvent être interrompues.",
+        "fa": "پیوندهایی که فقط از این ID استفاده می‌کنند از کار می‌افتند؛ سایر IDها و کاربران می‌مانند. Xray دوباره شروع می‌شود و نشست‌ها ممکن است قطع شوند.",
+        "ru": "Ссылки, использующие только этот ID, перестанут работать; остальные ID и пользователи сохранятся. Xray перезапустится, сеансы могут прерваться.",
+        "ko": "이 ID만 사용하는 링크는 작동하지 않으며 다른 ID와 사용자는 유지됩니다. Xray가 재시작되고 세션이 끊길 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "17a623f2df0a91b3151d95ac00b165d2b452cc215321b852474cb44c590e64f4"
+    },
+    "menu.reality.shortIds.removeTypePrompt": {
+      "source": "Type the selected ID exactly (%s) to confirm removal, or 0 to cancel:",
+      "context": "Go Reality shortId exact typed confirmation prompt",
+      "translations": {
+        "en": "Type the selected ID exactly (%s) to confirm removal, or 0 to cancel:",
+        "zh": "请精确输入所选 ID（%s）以确认移除，或输入 0 取消：",
+        "fr": "Saisissez exactement l’ID sélectionné (%s) pour confirmer la suppression, ou 0 pour annuler :",
+        "fa": "برای تأیید حذف، ID انتخاب‌شده را دقیقاً وارد کنید (%s)، یا 0 برای انصراف:",
+        "ru": "Введите выбранный ID точно (%s) для подтверждения удаления или 0 для отмены:",
+        "ko": "제거를 확인하려면 선택한 ID(%s)를 정확히 입력하고, 취소하려면 0을 입력하세요:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7246aefbaa3644c7f2a860c31094efc80f05e116d4d8d6110dfd8eaf7ac1f391"
+    },
+    "menu.reality.shortIds.removeMismatch": {
+      "source": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+      "context": "Go Reality shortId typed confirmation mismatch",
+      "translations": {
+        "en": "The typed value does not match the selected short ID. Nothing was removed; try again or enter 0 to cancel.",
+        "zh": "输入值与选中的 short ID 不一致，未移除任何内容；请重试，或输入 0 取消。",
+        "fr": "La valeur saisie ne correspond pas au short ID sélectionné. Rien n’a été supprimé ; réessayez ou saisissez 0 pour annuler.",
+        "fa": "مقدار واردشده با short ID انتخاب‌شده مطابقت ندارد. چیزی حذف نشد؛ دوباره تلاش کنید یا 0 را برای انصراف وارد کنید.",
+        "ru": "Введённое значение не совпадает с выбранным short ID. Ничего не удалено; повторите попытку или введите 0 для отмены.",
+        "ko": "입력한 값이 선택한 short ID와 일치하지 않습니다. 제거되지 않았으므로 다시 시도하거나 0을 입력해 취소하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f223fbf01b3df0699bea5b5400cedbfc011b9be22d52bb4046d35ec4445d46fb"
+    },
+    "menu.reality.shortIds.removeLast": {
+      "source": "This is the only accepted ID: migrate clients first or all existing Reality links may stop working.",
+      "context": "Go Reality last shortId removal concise warning",
+      "translations": {
+        "en": "This is the only accepted ID: migrate clients first or all existing Reality links may stop working.",
+        "zh": "这是唯一已接受的 ID：请先迁移客户端，否则所有现有 Reality 链接可能失效。",
+        "fr": "C’est le seul ID accepté : migrez d’abord les clients, sinon tous les liens Reality existants peuvent cesser de fonctionner.",
+        "fa": "این تنها ID پذیرفته‌شده است: ابتدا کلاینت‌ها را مهاجرت دهید، وگرنه همه پیوندهای Reality موجود ممکن است از کار بیفتند.",
+        "ru": "Это единственный принятый ID: сначала мигрируйте клиентов, иначе все существующие ссылки Reality могут перестать работать.",
+        "ko": "이것은 유일한 허용 ID입니다. 먼저 클라이언트를 마이그레이션하지 않으면 기존 Reality 링크가 모두 작동하지 않을 수 있습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ed47f2a3b3e0f3f78466a08ed7a7d43fdfa58c96360949fe14bfc376ba94f0f6"
+    },
+    "menu.reality.shortIds.removeDone": {
+      "source": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+      "context": "Go Reality shortId removal committed; no automatic client migration claim",
+      "translations": {
+        "en": "The selected short ID was removed by the edit transaction. Clients using that ID need a link containing another accepted ID.",
+        "zh": "编辑事务已移除选中的 short ID。使用该 ID 的客户端需要包含其他已接受 ID 的链接。",
+        "fr": "Le short ID sélectionné a été supprimé par la transaction d’édition. Les clients utilisant cet ID ont besoin d’un lien contenant un autre ID accepté.",
+        "fa": "short ID انتخاب‌شده توسط تراکنش ویرایش حذف شد. کلاین‌هایی که از آن استفاده می‌کنند به پیوندی با ID پذیرفته‌شدهٔ دیگر نیاز دارند.",
+        "ru": "Выбранный short ID удалён транзакцией редактирования. Клиентам, использующим его, нужна ссылка с другим принятым ID.",
+        "ko": "편집 트랜잭션이 선택한 short ID를 제거했습니다. 해당 ID를 사용하는 클라이언트에는 다른 허용 ID가 포함된 링크가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "3d12c8261cd6989b8fabf5eda4c2b10719f9e92864424047fd0f71537644f62a"
+    },
+    "menu.reality.shortIds.removeFailed": {
+      "source": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+      "context": "Go Reality shortId removal failure",
+      "translations": {
+        "en": "The selected short ID was not removed successfully. No successful deletion is claimed; inspect the diagnostic and rollback status below.",
+        "zh": "选中的 short ID 未成功移除；不会声称删除成功。请查看以下诊断和回滚状态。",
+        "fr": "Le short ID sélectionné n’a pas été supprimé avec succès. Aucune suppression réussie n’est déclarée ; examinez le diagnostic et l’état du retour arrière ci-dessous.",
+        "fa": "short ID انتخاب‌شده با موفقیت حذف نشد. حذف موفق اعلام نمی‌شود؛ تشخیص و وضعیت بازگشت را در زیر بررسی کنید.",
+        "ru": "Выбранный short ID не удалось удалить. Успешное удаление не заявляется; проверьте диагностику и состояние отката ниже.",
+        "ko": "선택한 short ID가 성공적으로 제거되지 않았습니다. 삭제 성공을 선언하지 않으므로 아래 진단과 롤백 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "713582a4b74ff8bdc65aedb96456ffd48cf51136cc9ab48eed352697f94a143f"
+    },
+    "menu.reality.shortIds.autoDoneWithProbe": {
+      "source": "The new short ID was accepted and the core’s client probe succeeded. Distribute the updated link through the existing Share workflow; this probe covers the tested endpoint, not every client or network.",
+      "context": "Go Reality shortId auto-add committed with successful core probe",
+      "translations": {
+        "en": "The new short ID was accepted and the core’s client probe succeeded. Distribute the updated link through the existing Share workflow; this probe covers the tested endpoint, not every client or network.",
+        "zh": "新的 short ID 已被接受，且 core 客户端探测成功。请通过现有“分享”流程分发更新后的链接；该探测只覆盖被测端点，不代表所有客户端或网络。",
+        "fr": "Le nouveau short ID a été accepté et la sonde client du noyau a réussi. Distribuez le lien mis à jour via le parcours Partage ; cette sonde couvre le point de terminaison testé, pas tous les clients ni réseaux.",
+        "fa": "ID جدید پذیرفته شد و بررسی کلاینت هسته موفق بود. پیوند به‌روزرسانی‌شده را از طریق روند اشتراک موجود توزیع کنید؛ این بررسی فقط نقطه پایانی آزمایش‌شده را پوشش می‌دهد، نه همه کلاینت‌ها یا شبکه‌ها.",
+        "ru": "Новый short ID принят, и клиентская проверка ядра прошла успешно. Распространите обновлённую ссылку через существующий сценарий «Поделиться»; проверка охватывает только протестированную конечную точку, а не всех клиентов и провайдеров.",
+        "ko": "새 short ID가 수락되고 핵심 클라이언트 프로브가 성공했습니다. 기존 공유 워크플로로 업데이트된 링크를 배포하세요. 이 프로브는 테스트된 엔드포인트만 다루며 모든 클라이언트나 네트워크를 의미하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "97319ee94f29ef0dad06a6a8a6764e7dc784a82a75498da7e36afb0987354c49"
+    },
+    "menu.reality.shortIds.removeDoneWithProbe": {
+      "source": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+      "context": "Go Reality shortId removal committed with successful core probe",
+      "translations": {
+        "en": "The selected short ID was removed and the core’s client probe using the resulting configuration succeeded. Clients using the removed ID still need a link with another accepted ID.",
+        "zh": "选中的 short ID 已移除，且 core 对结果配置的客户端探测成功。使用被移除 ID 的客户端仍需改用其他已接受 ID 的链接。",
+        "fr": "Le short ID sélectionné a été supprimé et la sonde client du noyau avec la configuration résultante a réussi. Les clients utilisant l’ID supprimé ont toujours besoin d’un lien contenant un autre ID accepté.",
+        "fa": "short ID انتخاب‌شده حذف شد و بررسی کلاینت هسته با پیکربندی حاصل موفق بود. کلاین‌هایی که از ID حذف‌شده استفاده می‌کنند همچنان به پیوندی با ID پذیرفته‌شدهٔ دیگر نیاز دارند.",
+        "ru": "Выбранный short ID удалён, и клиентская проверка ядра для полученной конфигурации прошла успешно. Клиентам с удалённым ID по-прежнему нужна ссылка с другим принятым ID.",
+        "ko": "선택한 short ID가 제거되고 결과 구성에 대한 핵심 클라이언트 프로브가 성공했습니다. 제거된 ID를 사용하는 클라이언트에는 여전히 다른 허용 ID가 포함된 링크가 필요합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c25e2d04faa4b74deaeca2314ce1e54e3bf1c4718afb2bd1cae76bf368cec30c"
+    },
+    "menu.reality.shortIds.removeTypeShort": {
+      "source": "Type selected ID:",
+      "context": "Go Reality shortId removal compact input prompt",
+      "translations": {
+        "en": "Type selected ID:",
+        "zh": "输入所选 ID：",
+        "fr": "Saisir l’ID sélectionné :",
+        "fa": "ID انتخاب‌شده را وارد کنید:",
+        "ru": "Введите выбранный ID:",
+        "ko": "선택한 ID 입력:"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9e74f69d110f17d304ed3a943ba87d3f79b410bbf196d24b22e59fa472f6d326"
     }
   },
   "translationAcceptance": {
