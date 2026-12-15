@@ -2,9 +2,9 @@
 
 本轮以 `dcc8dee2d` 为基线，先重拍 18/18 契约屏并核对真实来源，再由独立设计 Agent 逐屏对照 `SCREEN_SPEC.md`。初审为 **11 PASS / 6 PARTIAL / 1 FAIL**：新增、旧版、故障、relay、添加用户、移除预览、端口预览、取消、语言、英文和 ASCII 等屏通过；主要差距集中在“客户端已验证但服务未确认却显示全部成功”、结果详情/返回动作不完整、用户对象上下文不清，以及维护与端口预览的信息密度。初审不是 owner 签收，也没有把 typed 结果页当成真实事务。
 
-产品修复分两次提交。`25e78d6a1` 修正结果标题与服务拓扑判定：只有该拓扑要求的 Xray/Nginx 均为 known/active，才允许“端口、服务和客户端检查均通过”；direct 不会被一个 active Nginx 掩盖 inactive/unknown Xray，两项都 N/A 的空 root 也不能证明服务健康。`94cd08544` 根据独立代码复审补齐详情：`2` 始终打开非空的端口变化/事务状态及报告或 stderr，NO_CHANGE 明确显示“无变更”，不再重复箭头或保留旧语言缓存；新增真实 `2 → 详情 → 0` 回归。用户列表在选择前后都明确“先选编号，再用 S/C/U/R 操作该用户”。这些改动只在展示/交互适配层，未重写业务 core，未改变 CLI/JSON schema、事务、锁、权限或回滚机制。catalog 增至 **1,501**。
+产品修复分三次提交。`25e78d6a1` 修正结果标题与服务拓扑判定：只有该拓扑要求的 Xray/Nginx 均为 known/active，才允许“端口、服务和客户端检查均通过”；direct 不会被一个 active Nginx 掩盖 inactive/unknown Xray，两项都 N/A 的空 root 也不能证明服务健康。`94cd08544` 根据独立代码复审补齐详情：`2` 始终打开非空的端口变化/事务状态及报告或 stderr，NO_CHANGE 明确显示“无变更”，不再重复箭头或保留旧语言缓存；新增真实 `2 → 详情 → 0` 回归。`5d3393123` 根据定向设计复核给客户端成功但服务未知的结果页增加直接诊断入口，并把维护父组明确标为“更新：状态/检查/确认后应用”，三个动作仍留在独立子页。用户列表在选择前后都明确“先选编号，再用 S/C/U/R 操作该用户”。这些改动只在展示/交互适配层，未重写业务 core，未改变 CLI/JSON schema、事务、锁、权限或回滚机制。catalog 为 **1,501**。
 
-最终候选 **r133d / `18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65`** 对应产品提交 **`94cd08544ac16807b674d7692696f4d2f3edd1e9`**，通过全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、`translate_go.py --check` 与 build，见 [r133d 门禁日志](evidence/round133-20261216/gates/r133d-full-gates.log)。该提交的 **8/8 可见 GitHub Actions 运行全部 success**（含 Test Install、real-root、production parity、catalog 和 Privacy Guard），见 [CI 快照](evidence/round133-20261216/ci/head-94cd08544-8of8.json)。前一提交 `25e78d6a1` 也曾 8/8 success，但只覆盖其自身；r133b/r133c 的过程门禁和失败 harness 记录未改写成最终通过。
+`94cd08544` 的候选 **r133d / `18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65`** 通过全量门禁，且该提交 **8/8 可见 CI success**，见 [r133d 门禁日志](evidence/round133-20261216/gates/r133d-full-gates.log) 与 [CI 快照](evidence/round133-20261216/ci/head-94cd08544-8of8.json)。最终候选以 `5d3393123` 的 **r133e** 为准，其门禁和最终 HEAD CI 在本文末尾补记；r133b/r133c 的过程门禁和失败 harness 记录未改写成最终通过。
 
 证据方面：
 
@@ -699,3 +699,7 @@ recover 二进制 SHA-256：`56306b9fc6a62957214acd40b559f9bf6e321268abfb5b4f1ba
 测速菜单的 zh/fr/fa/ru/ko 已在 Ubuntu 断网容器真实 PTY 补测，10 份转录分别验证取消及确认后失败。连同英文，六语的确认、默认取消和错误反馈均有运行证据。实际联网测速成功证据为英文。
 
 手动续期菜单复用现有调度器。候选 SHA-256 86d1694d9bc0776f4c88712e9445e5a36b399a3a1d99b7fdbbcfa58c111296e0，Ubuntu 真实 PTY 确认同时配置两任务时只执行 cert-renew。缺少证书时跳过；未标记沙箱被拒绝。首轮错误传入 --container 的失败转录保留。实际 ACME 签发及服务重载待验证。
+
+### Round133 最终候选补记
+
+定向复核后的 `5d3393123` / **r133e**（SHA-256 `7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2`）已通过全量 test/vet/race/catalog/build，且 **8/8 可见 CI success**。relay 已用恢复后的合法夹具重拍，维护页与英文 ok 结果页已重拍；其余结果帧保留 r133d 绑定并在账本注明。最终证据 HEAD 的 CI 在文档推送后另取快照。整体结论仍为 **NO_GO / OPEN**。

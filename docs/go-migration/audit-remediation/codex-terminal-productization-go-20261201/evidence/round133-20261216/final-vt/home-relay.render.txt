@@ -1,9 +1,14 @@
-  Idleleo · Xray Manager 0.2.0-phase04
+  Idleleo / Relay node 0.2.0-phase04
 
-  Status: Current status is unavailable; no changes were made.
+  Nginx: Unknown
+  Relay · public port 18443 · backend 127.0.0.1:8443
+  Local Xray and user management are not applicable.
+  Forwarding: unverified (needs a real client check)
+
+  D  Run diagnostics
 
   1  Nodes and sharing
-  2  Users
+  2  Users (Not applicable)
   3  Network and security
   4  Certificates
   5  Runtime and diagnostics
@@ -12,11 +17,6 @@
 
   0  Exit   ·   ?  Help   ·   L  Change language
   Choose an action ›
-
-
-
-
-
 
 
 

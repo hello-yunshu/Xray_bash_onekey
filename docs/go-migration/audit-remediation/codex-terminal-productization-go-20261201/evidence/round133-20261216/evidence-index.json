@@ -1,9 +1,9 @@
 {
   "round": 133,
   "date": "2026-12-16",
-  "productCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
-  "candidate": "r133d",
-  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "productCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+  "candidate": "r133e",
+  "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
   "entrypoints": {
     "report": "../../report.md",
     "tasks": "../../tasks.md",
@@ -13,8 +13,8 @@
     "screenMatrix": "../../design-screen-matrix-round133.json",
     "beforeAfter": "before-after-18.html",
     "localeIndex": "locale-matrix/index.html",
-    "gates": "gates/r133d-full-gates.log",
-    "ci": "ci/head-94cd08544-8of8.json",
+    "gates": "gates/r133e-full-gates.log",
+    "ci": "ci/head-5d3393123-8of8.json",
     "realClient": "core/r133d-real-client-probe.json"
   },
   "counts": {

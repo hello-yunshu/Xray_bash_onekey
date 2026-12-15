@@ -3,9 +3,9 @@
   "date": "2026-12-16",
   "contractScreens": 18,
   "captured": 18,
-  "productCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
-  "candidate": "r133d",
-  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "productCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+  "candidate": "r133e",
+  "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
   "screens": [
     {
       "id": "home-healthy",
@@ -128,8 +128,8 @@
         744,
         504
       ],
-      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
-      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+      "candidateCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
       "sourceKind": "synthetic valid relay metadata/fragment; no real forwarding proof",
       "writeConfirmed": false,
       "ownerVisualAcceptance": "NOT_GRANTED",
@@ -238,8 +238,8 @@
         744,
         504
       ],
-      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
-      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+      "candidateCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
       "sourceKind": "typed result through real interactive result loop; no transaction",
       "writeConfirmed": false,
       "ownerVisualAcceptance": "NOT_GRANTED",
@@ -326,8 +326,8 @@
         744,
         504
       ],
-      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
-      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+      "candidateCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
       "sourceKind": "real read-only maintenance group",
       "writeConfirmed": false,
       "ownerVisualAcceptance": "NOT_GRANTED",

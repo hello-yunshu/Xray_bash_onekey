@@ -2,13 +2,14 @@
   "round": 133,
   "date": "2026-12-16",
   "baseCommit": "dcc8dee2df08e89a5120fd011bd751fad17a43b5",
-  "productCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
-  "candidate": "r133d",
-  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "productCommit": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+  "candidate": "r133e",
+  "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
   "supersededCandidates": {
     "r133b": "bd06d50d4d2fd1def893bd3623c3e190f8b1d300552e75c396dcd7f60aecab77; full gates passed before topology-service review; superseded by r133c",
     "r133a/r133final": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122; Round132 product tree and initial 18-screen capture",
-    "r133c": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd; full gates passed; independent review found duplicate/missing detail-state MINORs, fixed by 94cd08544 and superseded by r133d"
+    "r133c": "811a6050ce7e26af0fd0be2d10b7484cc00cd2cf9d474e66d65f8adb795998dd; full gates passed; independent review found duplicate/missing detail-state MINORs, fixed by 94cd08544 and superseded by r133d",
+    "r133d": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65; gates and 8/8 CI passed; final D/update-group review fixes in 5d3393123 superseded it"
   },
   "overallGoal": "GOAL_NO_GO_OPEN",
   "catalogMessages": 1501,
@@ -71,8 +72,9 @@
     "candidate": "r133c",
     "kind": "typed result state injected into the real menuShowPublicPortResult interactive loop; no core transaction, rollback or probe was executed by the fixture",
     "boundary": "Frames prove rendering, visible return/footer and scripted navigation for the typed states, not real transaction outcomes.",
-    "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
-    "validation": "evidence/round133-20261216/locale-matrix/result-validation.json"
+    "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
+    "validation": "evidence/round133-20261216/locale-matrix/result-validation.json",
+    "bindingNote": "107 frames rendered by r133d and unchanged in r133e except shared D option only when service unknown; en-80x24-ok recaptured with r133e. Harness RUN/PASS lines trimmed from public raw copies; product screen bytes retained."
   },
   "eighteenScreens": {
     "initialCandidate": "r133a/r133final at dcc8dee2d",
@@ -175,5 +177,19 @@
       "evidence": "Round133 36 language frames + 252 navigation + 108 results；catalog 1501",
       "remaining": "在线 Actions 增量生成/第二次无变化、原生 RTL/Windows/mobile 和 owner 接受未完成"
     }
-  ]
+  ],
+  "targetedDesignReview": {
+    "counts": "15 PASS / 2 PARTIAL / 1 FAIL before final fixes",
+    "passes": "users, error, partial, healthy, port and 15 screens overall",
+    "partial": [
+      "ok lacked direct diagnostics beside Unknown service",
+      "maintenance update scope was not explicit enough"
+    ],
+    "fail": "relay recapture used overwritten incomplete metadata and showed generic unavailable; restored valid fixture and recaptured with role/backend/N/A",
+    "finalFixes": [
+      "D diagnostics on client-ok page when service not confirmed",
+      "maintenance group label Updates: status/check/confirmed apply; routes remain nested"
+    ],
+    "ownerAcceptance": "NOT_GRANTED"
+  }
 }

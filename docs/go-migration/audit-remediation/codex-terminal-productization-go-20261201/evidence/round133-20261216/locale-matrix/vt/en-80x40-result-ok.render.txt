@@ -1,4 +1,3 @@
-=== RUN   TestR133CaptureResultLoop
   Nodes and sharing / Change public entry port
 
   Port changed; client request verified
@@ -14,6 +13,7 @@
   0  Return to node management   ·   ?  Help   ·   L  Change language
 
   Choose an action ›
+
 
 
 

@@ -14,6 +14,12 @@
 - 维护父页仍是五个任务组，“更新”进入独立的状态/检查/应用/配置子页。主 Agent 不采纳“把三个动作重新塞回父页”的低置信建议，因为现有信息架构与 GOAL 的分层要求一致；父页顶部已说明检查与应用分离。该屏相对样例仍是 PARTIAL 差异，不宣称完全一致。
 - 端口预览保留拓扑、冲突检查、事务恢复和 S 显示链接等安全信息；没有为缩短页面删除关键风险，因此与概念样例的密度差异继续记录。
 
+## 定向复核与最后修正
+
+同一独立 Agent 随后复核关键文本，给出 **15 PASS / 2 PARTIAL / 1 FAIL**：users、result-error、result-partial、home-healthy、port-preview 等 15 屏 PASS；ok 缺少 Unknown 服务旁的直接诊断、维护“更新”未明示检查为 PARTIAL；relay FAIL 是本轮重拍使用了被后续脚本覆盖的不完整元数据，画面退化为通用“状态不可用”，并未证实为产品回归。主 Agent 恢复先前已验证的完整 relay metadata/fragment 后，r133e 重拍重新显示角色、Nginx Unknown、端口/后端、用户不适用和 forwarding unverified。
+
+`5d3393123` 为 ok 页在服务未确认时增加 `D 运行诊断`，维护父组改为“更新：状态 / 检查 / 确认后应用”，实际三个路由仍在子页；两条新断言先失败后通过，`internal/cli` 全包通过。r133e 最终全量门禁通过。owner 仍未签收，维护与端口预览相对概念样例的密度差异继续保留。
+
 ## 最终真实图像与边界
 
 [18 屏 before/after](evidence/round133-20261216/before-after-18.html) 对照 Round122 与本轮 r133d；[六语导航/取消索引](evidence/round133-20261216/locale-matrix/index.html) 包含 252 帧，另有 108 个结果帧。所有 PNG 都由真实 PTY 字节经 VT100 模拟器重建，不是设计样例或物理终端照片。中文方框曾是证据渲染器首选字体缺字，已用 CJK 回退重新生成；波斯语采用可用字体渲染，但这不证明原生 RTL shaping、阅读顺序或真实终端表现。
