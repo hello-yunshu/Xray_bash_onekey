@@ -1,0 +1,24 @@
+  Remove a selected short ID / Edit tran
+sport and domain…
+
+  Select the exact accepted ID to remove
+. Existing client links using that ID
+  stop working; other accepted IDs and u
+sers are retained.
+  1  <REDACTED_SID>
+  2  <REDACTED_SID>
+
+  0  Cancel   ·   ?  Help   ·   L  Chang
+e language
+
+  ID number to remove, or 0 to cancel: ›
+
+
+
+
+
+
+
+
+
+

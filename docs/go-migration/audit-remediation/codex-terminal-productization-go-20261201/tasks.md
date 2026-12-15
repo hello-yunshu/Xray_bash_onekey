@@ -1,4 +1,12 @@
-# 当前状态（2026-12-16，Round129）
+# 当前状态（2026-12-16，Round130）
+
+Reality 选中 shortId 移除已进入菜单：编号选择、dry-run、精确键入确认、唯一 ID 额外警告、真实 core 删除与客户端探测均已完成；临时第二 ID 已清理，原配置 SHA 恢复。成功探测与仅 committed 的文案已分开，确认页通过六语 × 40/80/120 列高度/行宽模型检查，zh/fr 40 列与 en 80 列真实 PTY 已归档。catalog 1,489。
+
+仍待办：Reality 私钥轮换菜单（typed phrase、旧链接警告与回滚探测）；logrotate.timer/到期轮转；gRPC + Nginx/TLS；gRPC 结果页去重；最终 SHA 的 18 屏重验、六语全任务/结果/尺寸矩阵、颜色/字形/原生 RTL/物理终端和 owner 签收；公共 ACME、Windows/mobile、secondary/迁移/旧会话、OPS/D2。整体 **NO_GO / OPEN**，Goal 保持 active。最终门禁和提交 SHA 以 Round130 报告/账本为准。
+
+---
+
+# 历史状态（Round129，2026-12-16）
 
 产品代码仍为 `aa8aa7c90`，本轮只用 r128a 补真实事务证据，未改 Go/catalog。日志轮转真实启用/禁用成功但 timer 未触碰；gRPC 菜单成功 apply 且独立真实客户端请求 HTTP 200/64，Nginx 重建未验证；Reality shortId 菜单实际追加并通过 core 新链接探测，新增 ID 随后清理且原配置 SHA 恢复；活进程持有 flock 时 `--fix-lock` 被拒绝，菜单不显示 stale-lock 删除入口。新增 14 帧英文 80×24 PTY，详见 [Round129 覆盖账本](menu-coverage-round129.json)。
 

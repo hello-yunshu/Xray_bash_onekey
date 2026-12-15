@@ -1,3 +1,15 @@
+# Round130 增量：Reality 选中 ID 移除进入菜单
+
+本轮把此前仍为 CLI-only 的“移除指定 shortId”接入普通 Reality 编辑流程：`1 节点与分享 → 5 编辑传输与域名 → 3 管理 Reality short ID → 3 移除选中 ID`。对象来自真实只读列表，编号越界只在本地重试；dry-run 显示目标、失效后果和 Xray 重启风险；apply 前必须精确键入所选 ID，而不是普通 y/N。唯一 ID 另显示“先迁移客户端，否则现有链接可能全部失效”的警告，但本轮没有真实删除唯一 ID，只验证警告与取消。
+
+真实 PTY 在一次性 Reality 节点完成临时第二 ID 的选择、错误键入重试、精确确认和删除。结果仍为 1 个 ID，core 对结果配置的 VLESS+Reality 请求返回 `ok`；配置恢复原始 SHA `49cb9b46…d64d`，metadata 匹配，Xray active。zh/fr 40×24 最终帧完成 dry-run 确认并取消，英文 80×24 完成真实删除。此前长底部 prompt 造成的窄屏溢出已通过压缩正文和短 prompt 修复；六语 × 40/80/120 列 × 24 行的确认页模型高度与行宽检查通过。早期溢出帧保留在 `pre-prompt-fix/`，不冒充最终通过截图。
+
+结果文案也改为按证据分层：只有 `realityProbe` 明确以 `ok:` 开头才显示“事务已接受且客户端探测成功”；仅有 committed 时仍提示需要分发/验证，不把通用免责声明与成功探测混写。私钥轮换**仍为 CLI-only**，本轮没有实现其 typed phrase、旧链接披露和回滚探测菜单。gRPC 结果页重复 “Configuration committed” 的文案也留待后续共享结果页打磨。
+
+产品提交 **`1082e4fce`**；最终源码候选 **r130c** 已通过全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 1,489 和构建，SHA-256 `489515e0…86558`，见 [r130c 日志](evidence/round130-20261216/gates/r130c-full-gates.log)。r130b 也曾完整通过并构建 `e6afb634…b7440`，最终 r130c 只额外包含一个 fail-closed 索引 guard。详见 [Round130 覆盖账本](menu-coverage-round130.json) 与 [最终 PTY 清单](evidence/round130-20261216/pty-final/capture-records.json)。整体仍 **NO_GO / OPEN**：私钥轮换、timer-active、gRPC+Nginx、最终 SHA 的 18 屏与六语全状态、owner 视觉、公共 ACME、Windows/mobile、原生 RTL、secondary/OPS/D2 等阻断未消失。
+
+---
+
 # Round129 增量：四项真实事务补证与恢复
 
 本轮没有修改产品代码，统一使用 **r128a / `689578da…2e26`** 真实 Go 二进制，产品提交仍为 `aa8aa7c90`，catalog **1,474**。r128a 的全量 test/vet/race/catalog/build 已在隔离门禁中通过；本轮没有新代码，因此不宣称重新执行了一轮全量门禁。报告基线 `6b7ea26bb` 的 8 条可见 CI 运行（七个主工作流及一次 Privacy Guard）全部 success。以下结论只 supersede 对应历史 `NOT_PROVEN`，不把整体 Goal 改成通过。

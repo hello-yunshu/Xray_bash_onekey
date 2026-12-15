@@ -1,0 +1,97 @@
+{
+  "candidate": "r130a",
+  "candidateSha256": "8a4a9289254e17b2c027deb3feb02a03898c66d81b503e60f988bec239db07d8",
+  "frames": 4,
+  "sourceCapturedAt": "2026-12-15T17:39:43.039689+00:00",
+  "container": "disposable Docker container; name omitted",
+  "sanitization": [
+    "short IDs and UUIDs replaced",
+    "workspace paths and share URIs removed"
+  ],
+  "records": [
+    {
+      "name": "01-object-list",
+      "capturedAt": "2026-12-15T17:39:30.872949+00:00",
+      "candidateSha256": "8a4a9289254e17b2c027deb3feb02a03898c66d81b503e60f988bec239db07d8",
+      "container": "disposable Docker container; name omitted",
+      "lang": "en",
+      "size": [
+        80,
+        24
+      ],
+      "keys": "",
+      "waitToken": "ID number to remove",
+      "transaction": "real short-id-list; two accepted IDs",
+      "note": "",
+      "rawFile": "01-object-list.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 2104,
+      "rawSha256Public": "2227e934c943ca82679d12d34d64d780a2702e9cc571c4ec0282e680627b3abc",
+      "rawBytesOriginal": 2104,
+      "rawSha256Original": "e4b15b406a848865fdefc09b686ef0a07e874789c92646f87a5f2493480afe6e"
+    },
+    {
+      "name": "02-typed-confirmation",
+      "capturedAt": "2026-12-15T17:39:30.877510+00:00",
+      "candidateSha256": "8a4a9289254e17b2c027deb3feb02a03898c66d81b503e60f988bec239db07d8",
+      "container": "disposable Docker container; name omitted",
+      "lang": "en",
+      "size": [
+        80,
+        24
+      ],
+      "keys": "",
+      "waitToken": "Type the selected ID exactly",
+      "transaction": "real removal dry-run; no write yet",
+      "note": "",
+      "rawFile": "02-typed-confirmation.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 2781,
+      "rawSha256Public": "97531394b3a882068b4708f4c6cc0e960a07b7691610c51ec760ab80247cde8a",
+      "rawBytesOriginal": 2781,
+      "rawSha256Original": "d6972e032cd97726fa7815f44f681c62e446a5a5307c5c4cab3d191df25d90e5"
+    },
+    {
+      "name": "03-mismatch-retry",
+      "capturedAt": "2026-12-15T17:39:30.878956+00:00",
+      "candidateSha256": "8a4a9289254e17b2c027deb3feb02a03898c66d81b503e60f988bec239db07d8",
+      "container": "disposable Docker container; name omitted",
+      "lang": "en",
+      "size": [
+        80,
+        24
+      ],
+      "keys": "",
+      "waitToken": "does not match the selected short ID",
+      "transaction": "local typed confirmation mismatch; no apply",
+      "note": "",
+      "rawFile": "03-mismatch-retry.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 3014,
+      "rawSha256Public": "e8c11b37048b5b358b26628edf75cd133d469ebd5764d34d452b4e2e884179ed",
+      "rawBytesOriginal": 3014,
+      "rawSha256Original": "75dd504fcdb67bd9e5f93520448545e7790fef363cfea5eebe39fc27c20c8e6f"
+    },
+    {
+      "name": "04-remove-result",
+      "capturedAt": "2026-12-15T17:39:43.033321+00:00",
+      "candidateSha256": "8a4a9289254e17b2c027deb3feb02a03898c66d81b503e60f988bec239db07d8",
+      "container": "disposable Docker container; name omitted",
+      "lang": "en",
+      "size": [
+        80,
+        24
+      ],
+      "keys": "",
+      "waitToken": "Choose an action ›",
+      "transaction": "real menu selected short-id remove with exact typed confirmation and core probe",
+      "note": "",
+      "rawFile": "04-remove-result.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 3476,
+      "rawSha256Public": "76f86127f8eb6f2a2446f6634bba182fd4b19bb5172d008fdfde74bc78763912",
+      "rawBytesOriginal": 3476,
+      "rawSha256Original": "3b4541a2c4ffa77c8e3392f512c8e793c09adbedb4832813d8d892d5027a2d03"
+    }
+  ]
+}

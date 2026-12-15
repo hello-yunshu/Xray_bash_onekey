@@ -1,15 +1,15 @@
 {
-  "currentRound": 129,
+  "currentRound": 130,
   "date": "2026-12-16",
-  "productHead": "aa8aa7c90",
-  "reportingBaseCommit": "6b7ea26bb",
-  "previousProductHead": "8b3505c42",
-  "candidate": "r128a",
-  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
-  "catalogMessages": 1474,
-  "currentCoverage": "menu-coverage-round129.json",
+  "productHead": "1082e4fce",
+  "reportingBaseCommit": "8c36aa3c9",
+  "previousProductHead": "aa8aa7c90",
+  "candidate": "r130c",
+  "candidateSha256": "489515e07104086df69b0de2e634ca6196b1ccd60d77da4263723c56c0286558",
+  "catalogMessages": 1489,
+  "currentCoverage": "menu-coverage-round130.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round129-20261216/",
+  "currentEvidenceIndex": "evidence/round130-20261216/",
   "currentCI": "evidence/round129-20261216/ci/reporting-base-6b7ea26bb.json",
   "ciAtReportingBase": "8/8 visible runs success at 6b7ea26bb",
   "latestCompleteContractScreenBaseline": {
@@ -21,6 +21,13 @@
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 129,
+      "productHead": "aa8aa7c90",
+      "evidenceHead": "8c36aa3c9",
+      "coverage": "menu-coverage-round129.json",
+      "note": "real rotation enable/disable, gRPC apply+client probe, Reality auto-add+probe, held-lock refusal; boundaries retained."
+    },
     {
       "round": 128,
       "productHead": "aa8aa7c90",

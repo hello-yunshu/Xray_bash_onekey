@@ -1,4 +1,13 @@
-# Round124–129 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+# Round124–130 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round130 只读代码审查 Agent | 审查 Reality 选中移除、typed confirmation、取消/索引、探测文案和测试 diff | 结论以实际返回为准；未授权修改共享文件或批准整体 Goal。主 Agent 另加最终 fail-closed 索引 guard 并重跑定向/全量门禁。 |
+| Round130 主 Agent | 菜单对象选择、精确确认、唯一 ID 警告、探测结果文案、六语高度/行宽回归、真实 PTY 删除与恢复、证据脱敏 | catalog 1,489；r130b 全量通过，r130c 为最终 guard 候选。真实删除仅限临时第二 ID；唯一 ID 未实际删除，私钥轮换仍 CLI-only。未改 r34/r55，未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
+# 历史：Round124–129 主 Agent 与子 Agent 记录
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|
