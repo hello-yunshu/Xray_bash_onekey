@@ -20399,6 +20399,244 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "e7b5c71aac2ea477d35be4c34acfa12def9957460a7040a9f072560c012fa0f2"
+    },
+    "menu.reality.shortIds.manage": {
+      "source": "Manage Reality short IDs…",
+      "context": "Go Reality transport edit entry for shortId management",
+      "translations": {
+        "en": "Manage Reality short IDs…",
+        "zh": "管理 Reality short ID…",
+        "fr": "Gérer les short IDs Reality…",
+        "fa": "مدیریت short IDهای Reality…",
+        "ru": "Управление short ID Reality…",
+        "ko": "Reality short ID 관리…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c222d8b0443aa189ebf3e936096153e3738aa00fcee7659fb785c226a9bba0ba"
+    },
+    "menu.reality.shortIds.title": {
+      "source": "Reality short IDs",
+      "context": "Go Reality shortId management title",
+      "translations": {
+        "en": "Reality short IDs",
+        "zh": "Reality short ID",
+        "fr": "Short IDs Reality",
+        "fa": "short IDهای Reality",
+        "ru": "Short ID Reality",
+        "ko": "Reality short ID"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "056e33fb1b1c85cb687de33efe49c7c25a81397e933527727c4a4a993147c329"
+    },
+    "menu.reality.shortIds.choose": {
+      "source": "View accepted short IDs or generate one additional ID. Removing a selected ID and rotating the private key remain higher-risk CLI operations; the menu does not offer them until object selection and typed confirmation are explicit.",
+      "context": "Go Reality shortId task scope excludes removal and private-key rotation",
+      "translations": {
+        "en": "View accepted short IDs or generate one additional ID. Removing a selected ID and rotating the private key remain higher-risk CLI operations; the menu does not offer them until object selection and typed confirmation are explicit.",
+        "zh": "可查看已接受的 short ID，或额外生成一个 ID。移除指定 ID 和轮换私钥属于更高风险操作，仍保留在 CLI；在具备明确对象选择和短语确认前，菜单不提供这些入口。",
+        "fr": "Affichez les short IDs acceptés ou générez un ID supplémentaire. La suppression d’un ID sélectionné et la rotation de la clé privée restent des opérations CLI à risque plus élevé ; le menu ne les propose pas sans sélection d’objet et confirmation explicites.",
+        "fa": "short IDهای پذیرفته‌شده را ببینید یا یک ID اضافی تولید کنید. حذف ID انتخاب‌شده و چرخش کلید خصوصی همچنان عملیات پرخطرتر CLI هستند؛ منو آن‌ها را بدون انتخاب دقیق شیء و تأیید عبارتی ارائه نمی‌دهد.",
+        "ru": "Просматривайте принятые short ID или создайте дополнительный. Удаление выбранного ID и ротация закрытого ключа остаются более рискованными операциями CLI; меню не предлагает их без явного выбора объекта и подтверждения фразой.",
+        "ko": "허용된 short ID를 보거나 추가 ID를 생성합니다. 선택한 ID 제거와 개인 키 교체는 더 높은 위험의 CLI 작업이며, 명확한 객체 선택과 구문 확인 전까지 메뉴에서 제공하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "efbc7fffa91bb141dba961cd89dc357ef058d664488248f767ca9c0940329190"
+    },
+    "menu.reality.shortIds.list": {
+      "source": "View accepted short IDs",
+      "context": "Go Reality shortId read-only list action",
+      "translations": {
+        "en": "View accepted short IDs",
+        "zh": "查看已接受的 short ID",
+        "fr": "Voir les short IDs acceptés",
+        "fa": "مشاهده short IDهای پذیرفته‌شده",
+        "ru": "Показать принятые short ID",
+        "ko": "허용된 short ID 보기"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "6bc7f3202d218e85c6534ae30c42004509c800d7ff25007b163dd800c28c3c1f"
+    },
+    "menu.reality.shortIds.autoAdd": {
+      "source": "Generate an additional short ID",
+      "context": "Go Reality shortId auto-generation action",
+      "translations": {
+        "en": "Generate an additional short ID",
+        "zh": "额外生成一个 short ID",
+        "fr": "Générer un short ID supplémentaire",
+        "fa": "تولید یک short ID اضافی",
+        "ru": "Создать дополнительный short ID",
+        "ko": "추가 short ID 생성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "573efaadc79c6a54983a7c496c6aeebaf3f6846a5f4bbc1c9809ec08d8301121"
+    },
+    "menu.reality.shortIds.listScope": {
+      "source": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+      "context": "Go Reality shortId list count and URI hiding",
+      "translations": {
+        "en": "Accepted Reality short IDs (%d). Full share URIs and credential query values are intentionally hidden on this page.",
+        "zh": "已接受的 Reality short ID（%d 个）。本页有意隐藏完整分享 URI 和凭据查询值。",
+        "fr": "Short IDs Reality acceptés (%d). Les URI de partage complets et les valeurs de requête d’identification sont volontairement masqués sur cette page.",
+        "fa": "short IDهای پذیرفته‌شده Reality (%d). URIهای کامل اشتراک و مقادیر پرس‌وجوی اعتبار عمداً در این صفحه پنهان شده‌اند.",
+        "ru": "Принятые short ID Reality (%d). Полные URI обмена и учётные значения запроса намеренно скрыты на этой странице.",
+        "ko": "허용된 Reality short ID(%d개). 이 페이지에서는 전체 공유 URI와 자격 증명 쿼리 값을 의도적으로 숨깁니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9a70f7e403ea9b6ce56d269f5fbb45fcd669d143109d2618539960ef8d8ec1a3"
+    },
+    "menu.reality.shortIds.empty": {
+      "source": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+      "context": "Go Reality shortId empty state and legacy boundary",
+      "translations": {
+        "en": "No accepted short ID is configured. Existing clients may depend on an empty value; use the CLI for that legacy configuration unless you intend to add an ID.",
+        "zh": "当前未配置已接受的 short ID。现有客户端可能依赖空值；除非打算添加 ID，否则这种旧配置请使用 CLI 处理。",
+        "fr": "Aucun short ID accepté n’est configuré. Les clients existants peuvent dépendre d’une valeur vide ; utilisez la CLI pour cette configuration héritée sauf si vous prévoyez d’ajouter un ID.",
+        "fa": "هیچ short ID پذیرفته‌شده‌ای پیکربندی نشده است. کلاینت‌های موجود ممکن است به مقدار خالی وابسته باشند؛ مگر قصد افزودن ID داشته باشید، برای این پیکربندی قدیمی از CLI استفاده کنید.",
+        "ru": "Принятые short ID не настроены. Существующие клиенты могут зависеть от пустого значения; для такой устаревшей конфигурации используйте CLI, если не планируете добавить ID.",
+        "ko": "허용된 short ID가 구성되지 않았습니다. 기존 클라이언트가 빈 값에 의존할 수 있으므로 ID를 추가할 의도가 없다면 이 레거시 구성은 CLI를 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e5d6c7f7c63c6706be00095227a10aa1ebb02ac78a38600b8031fd2b46634a54"
+    },
+    "menu.reality.shortIds.linkHidden": {
+      "source": "Use the existing Share workflow to generate a client link for a selected user; this management page does not print private key material or full URIs.",
+      "context": "Go shortId page directs users to existing share workflow",
+      "translations": {
+        "en": "Use the existing Share workflow to generate a client link for a selected user; this management page does not print private key material or full URIs.",
+        "zh": "如需客户端链接，请使用现有“分享”流程并选择用户；本管理页不输出私钥材料或完整 URI。",
+        "fr": "Utilisez le parcours Partage existant pour générer un lien client pour un utilisateur sélectionné ; cette page de gestion n’affiche pas de clé privée ni d’URI complet.",
+        "fa": "برای تولید پیوند کلاینت برای کاربر انتخاب‌شده از روند اشتراک موجود استفاده کنید؛ این صفحه مدیریت مواد کلید خصوصی یا URI کامل چاپ نمی‌کند.",
+        "ru": "Для создания клиентской ссылки выберите пользователя в существующем сценарии «Поделиться»; эта страница управления не выводит закрытые ключи или полные URI.",
+        "ko": "선택한 사용자의 클라이언트 링크는 기존 공유 워크플로를 사용하세요. 이 관리 페이지는 개인 키 자료나 전체 URI를 출력하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c51ff8870e95a702f72aebf1ff145b308d2694e05cbf0c1537cbac4ed681ea0f"
+    },
+    "menu.reality.shortIds.unavailable": {
+      "source": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+      "context": "Go shortId list failure",
+      "translations": {
+        "en": "Reality short IDs could not be read. No list or removal is claimed; check that this is a local managed Reality node.",
+        "zh": "无法读取 Reality short ID；不会声称已列出或移除。请确认这是本地受管 Reality 节点。",
+        "fr": "Impossible de lire les short IDs Reality. Aucune liste ni suppression n’est déclarée ; vérifiez qu’il s’agit d’un nœud Reality local géré.",
+        "fa": "short IDهای Reality خوانده نشدند. فهرست یا حذفی گزارش نمی‌شود؛ بررسی کنید که این یک گره Reality مدیریت‌شدهٔ محلی باشد.",
+        "ru": "Не удалось прочитать short ID Reality. Список или удаление не заявляются; проверьте, что это локальный управляемый узел Reality.",
+        "ko": "Reality short ID를 읽을 수 없습니다. 목록이나 제거를 선언하지 않으므로 로컬 관리형 Reality 노드인지 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d6717c95b9b741c3a7cf7580f528214f8aaa71193d1648af743f14b3300bf91f"
+    },
+    "menu.reality.shortIds.previewFailed": {
+      "source": "The additional short ID was not previewed, so no change was confirmed or applied. Review the reason below.",
+      "context": "Go shortId auto-add preview failure",
+      "translations": {
+        "en": "The additional short ID was not previewed, so no change was confirmed or applied. Review the reason below.",
+        "zh": "无法预览新增 short ID，因此未确认或应用任何更改。请查看以下原因。",
+        "fr": "L’aperçu du short ID supplémentaire a échoué ; aucune modification n’a été confirmée ni appliquée. Consultez la raison ci-dessous.",
+        "fa": "پیش‌نمایش ID اضافی ممکن نشد؛ بنابراین تغییری تأیید یا اعمال نشد. دلیل زیر را بررسی کنید.",
+        "ru": "Не удалось подготовить предварительный просмотр дополнительного short ID; изменение не подтверждалось и не применялось. Проверьте причину ниже.",
+        "ko": "추가 short ID를 미리 보지 못해 변경 사항이 확인되거나 적용되지 않았습니다. 아래 원인을 검토하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "463c08f152f76eca00956c799eb840ba85ba1a93163181c7d36e479418e286bc"
+    },
+    "menu.reality.shortIds.noChange": {
+      "source": "The core reported no configuration change. No additional ID or client disruption is claimed.",
+      "context": "Go shortId auto-add no changes",
+      "translations": {
+        "en": "The core reported no configuration change. No additional ID or client disruption is claimed.",
+        "zh": "core 报告没有配置变化；不会声称已新增 ID 或影响客户端。",
+        "fr": "Le noyau n’a signalé aucun changement de configuration. Aucun ID supplémentaire ni interruption client n’est déclaré.",
+        "fa": "هسته هیچ تغییر پیکربندی گزارش نکرد. ID اضافی یا قطعی کلاینت اعلام نمی‌شود.",
+        "ru": "Ядро сообщило об отсутствии изменений конфигурации. Дополнительный ID или разрыв соединений не заявляются.",
+        "ko": "핵심이 구성 변경 없음을 보고했습니다. 추가 ID나 클라이언트 중단을 선언하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "cb1b49340ce73b167163c43ea669f6e4db520e5d4fd74ec9c82a4f64b1a0c26d"
+    },
+    "menu.reality.shortIds.autoImpact": {
+      "source": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+      "context": "Go shortId auto-add confirmation impact",
+      "translations": {
+        "en": "The core generates one new accepted short ID and applies the same validated edit/transaction path. Existing IDs and users are retained, but client sessions may reconnect; confirm only after reviewing the preview.",
+        "zh": "core 将生成一个新的已接受 short ID，并走同一套校验/事务流程。现有 ID 和用户会保留，但客户端会话可能重连；请在查看预览后确认。",
+        "fr": "Le noyau génère un nouveau short ID accepté et utilise le même parcours d’édition/transaction validé. Les ID et utilisateurs existants sont conservés, mais les sessions client peuvent se reconnecter ; confirmez après avoir examiné l’aperçu.",
+        "fa": "هسته یک short ID پذیرفته‌شدهٔ جدید تولید می‌کند و همان مسیر اعتبارسنجی/تراکنش را طی می‌کند. IDها و کاربران موجود حفظ می‌شوند، اما نشست‌های کلاینت ممکن است دوباره متصل شوند؛ فقط پس از بررسی پیش‌نمایش تأیید کنید.",
+        "ru": "Ядро создаёт новый принятый short ID и использует тот же проверенный путь редактирования/транзакции. Существующие ID и пользователи сохраняются, но клиентские сеансы могут переподключиться; подтверждайте только после просмотра предварительного плана.",
+        "ko": "핵심이 새 허용 short ID를 하나 생성하고 동일한 검증된 편집/트랜잭션 경로를 적용합니다. 기존 ID와 사용자는 유지되지만 클라이언트 세션이 다시 연결될 수 있으므로 미리 본 후에만 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "2b46ef1b088ae1595f6e3beac3b57a29986af8cfe2175a3a7b3b0bd00db2f088"
+    },
+    "menu.reality.shortIds.autoDone": {
+      "source": "The new short ID was accepted by the edit transaction. Verify client distribution through the existing Share workflow; this result alone does not prove a successful client connection.",
+      "context": "Go shortId auto-add committed but no client success claim",
+      "translations": {
+        "en": "The new short ID was accepted by the edit transaction. Verify client distribution through the existing Share workflow; this result alone does not prove a successful client connection.",
+        "zh": "编辑事务已接受新的 short ID。请通过现有“分享”流程核验客户端分发；仅凭此结果不能证明客户端连接成功。",
+        "fr": "Le nouveau short ID a été accepté par la transaction d’édition. Vérifiez la distribution client via le parcours Partage ; ce résultat ne prouve pas à lui seul une connexion client réussie.",
+        "fa": "ID جدید توسط تراکنش ویرایش پذیرفته شد. توزیع در کلاینت را از طریق روند اشتراک بررسی کنید؛ این نتیجه به‌تنهایی اتصال موفق کلاینت را اثبات نمی‌کند.",
+        "ru": "Новый short ID принят транзакцией редактирования. Проверьтераспространение клиентских ссылок через существующий сценарий «Поделиться»; этот результат сам по себе не доказывает успешное подключение клиента.",
+        "ko": "편집 트랜잭션이 새 short ID를 수락했습니다. 기존 공유 워크플로로 클라이언트 배포를 확인하세요. 이 결과만으로 클라이언트 연결 성공이 증명되지는 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bd731e68b254b644b1687930852332fdf850ddda7afd5f9d69bcd6fad47cd47c"
+    },
+    "menu.reality.shortIds.autoFailed": {
+      "source": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+      "context": "Go shortId auto-add failure",
+      "translations": {
+        "en": "The additional short ID was not applied successfully. No new credential or successful client probe is claimed; inspect the diagnostic and rollback status.",
+        "zh": "新增 short ID 未成功应用；不会声称新凭据可用或客户端探测成功。请检查诊断和回滚状态。",
+        "fr": "Le short ID supplémentaire n’a pas été appliqué avec succès. Aucun nouveau credential ni probe client réussi n’est déclaré ; examinez le diagnostic et l’état du retour arrière.",
+        "fa": "ID اضافی با موفقیت اعمال نشد. اعتبار جدید یا probes موفق کلاینت اعلام نمی‌شود؛ تشخیص و وضعیت بازگشت را بررسی کنید.",
+        "ru": "Дополнительный short ID не применён успешно. Новые учётные данные или успешная клиентская проверка не заявляются; проверьте диагностику и состояние отката.",
+        "ko": "추가 short ID가 성공적으로 적용되지 않았습니다. 새 자격 증명이나 클라이언트 프로브 성공을 선언하지 않으므로 진단과 롤백 상태를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "194005076f069fa2b0040611d1a1a7f0c6ee124a5d51d7f4a6ea55c91d7852d5"
+    },
+    "menu.reality.shortIds.currentCount": {
+      "source": "Accepted short IDs after the operation: %d.",
+      "context": "Go shortId operation current count",
+      "translations": {
+        "en": "Accepted short IDs after the operation: %d.",
+        "zh": "操作后已接受的 short ID：%d 个。",
+        "fr": "Short IDs acceptés après l’opération : %d.",
+        "fa": "short IDهای پذیرفته‌شده پس از عملیات: %d.",
+        "ru": "Принятые short ID после операции: %d.",
+        "ko": "작업 후 허용된 short ID: %d개."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "48c08ffbebc2430a39b05202cb0d1c6287ded1746b72b610ea4ce21eb05236c2"
+    },
+    "menu.reality.shortIds.probe": {
+      "source": "Client probe: %s",
+      "context": "Go shortId result client probe detail",
+      "translations": {
+        "en": "Client probe: %s",
+        "zh": "客户端探测：%s",
+        "fr": "Sonde client : %s",
+        "fa": "بررسی کلاینت: %s",
+        "ru": "Клиентская проверка: %s",
+        "ko": "클라이언트 프로브: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7e1d4964f796ddc065b94927f7d25e38e5e2e4d9fd5372a302d3cfd666b63cae"
+    },
+    "menu.reality.shortIds.rollbackProbe": {
+      "source": "Rollback client probe: %s",
+      "context": "Go shortId result rollback probe detail",
+      "translations": {
+        "en": "Rollback client probe: %s",
+        "zh": "回滚后客户端探测：%s",
+        "fr": "Sonde client après retour arrière : %s",
+        "fa": "بررسی کلاینت پس از بازگشت: %s",
+        "ru": "Клиентская проверка после отката: %s",
+        "ko": "롤백 클라이언트 프로브: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "32b68f2bb22808efd87920e0de24b94b27542a28672abe6e30662bd2fff71ee3"
     }
   },
   "translationAcceptance": {

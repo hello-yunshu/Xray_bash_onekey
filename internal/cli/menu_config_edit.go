@@ -93,6 +93,12 @@ func menuConfigEditTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 			continue
 		}
 		field := fields[index-1]
+		if field.Key == "reality-shortids" {
+			if !menuRealityShortIDsTask(ctx, scanner, opts, cfg) {
+				return
+			}
+			return
+		}
 		if !menuConfigEditRun(ctx, scanner, opts, cfg, field) {
 			return
 		}
@@ -151,6 +157,11 @@ func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
 		fields = append(fields, menuConfigEditField{
 			Key: "grpc-service", LabelKey: "menu.edit.field.grpcService", Flag: "--grpc-service-name",
 			Prompt: "menu.edit.grpcServicePrompt",
+		})
+	}
+	if !balance && strings.Contains(tls, "reality") {
+		fields = append(fields, menuConfigEditField{
+			Key: "reality-shortids", LabelKey: "menu.reality.shortIds.manage", Flag: "--short-id-list",
 		})
 	}
 	return fields
@@ -306,6 +317,7 @@ type menuConfigEditReport struct {
 	FailurePoint string   `json:"failurePoint"`
 	Warnings     []string `json:"warnings"`
 	CertNotAfter string   `json:"certNotAfter"`
+	ShortIDs     []string `json:"shortIds"`
 	// The core runs a real client through the edited entry point and reports the
 	// verdict here; the menu may only claim a verified data plane when this is
 	// "ok:". Rollback gets its own verdict because restoring files is not proof
