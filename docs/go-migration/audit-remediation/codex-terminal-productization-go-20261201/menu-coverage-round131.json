@@ -29,7 +29,9 @@
       "log": "evidence/round130-20261216/gates/r131a-full-gates.log"
     },
     "ciAtPreviousEvidenceHead": "50d27869e: 8/8 visible runs success before this diagnostic fix; not evidence that e842de230 is green",
-    "newCI": "must be snapshotted for e842de230 and the final evidence commit; no all-green claim yet"
+    "e842de230CI": "7/8 visible runs success; Test Install run 49619178500 ended cancelled after rill-qualification failed on the existing Bash candidate-guard 5-second timeout and Stats Readout centos stream10 was cancelled; release-gate succeeded. Historical failure retained; not proven unrelated by source analysis alone, but it is outside the changed Go menu call chain and the current-HEAD rerun passed.",
+    "verifiedHead025c70ed8CI": "8/8 visible runs success, including Test Install with 23 successful jobs and one skipped; see ci/final-025c70ed8.json. Later documentation/CI-snapshot commits must be checked separately and do not invalidate this run.",
+    "overallMeaning": "CI green does not close the remaining menu design/language/topology/Goal blockers"
   },
   "remaining": [
     "private-key rotation remains CLI-only",

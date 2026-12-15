@@ -2,7 +2,7 @@
 
 独立只读审查在 Round130 diff 中指出一个 **MAJOR**：探测/回滚报告直接进入结果页时，core 若回显被拒绝的分享 URI，可能连带暴露 UUID 和 sid/pbk。修复新增统一的 `menuRealityDetail`：先移除完整 `vless://` URI，再复用 `host.RedactDiagnostic`、终端控制符清理和首行限制；auto/remove 的 probe、rollback、failure detail 与 stderr 全部经过该路径。新增两条流程的泄漏回归、remove 成功/仅 committed 文案以及选择/确认处 EOF 不 apply 测试。限定复核将 MAJOR/MINOR 标为 **CLOSED（静态 diff）**，测试由主 Agent 实际运行，不等于整体验收。
 
-r131a 的 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 1,489 均通过。最后构建首次因宿主机磁盘满（ENOSPC）失败；只清理本轮已被替代的四个旧候选二进制后，`go build` 成功，SHA-256 `cfc70bb7…ed14`，日志保留初次失败和重试。修复产品提交 `e842de230`。`50d27869e` 的 8/8 CI 是修复前证据 HEAD 的结果，不能替代新提交 CI。详见 [Round131 账本](menu-coverage-round131.json)。
+r131a 的 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 1,489 均通过。最后构建首次因宿主机磁盘满（ENOSPC）失败；只清理本轮已被替代的四个旧候选二进制后，`go build` 成功，SHA-256 `cfc70bb7…ed14`，日志保留初次失败和重试。修复产品提交 `e842de230`。`e842de230` 的可见 CI 为 7/8 success：Test Install 中既有 Bash Rill `candidate-guard` 出现 5 秒超时，随后该运行 cancelled，`release-gate` 仍 success；失败日志已保留，未通过改超时或无关脚本来消除。证据提交 `025c70ed8` 的 **8/8 可见运行全部 success**，Test Install 重跑通过（23 job success、1 skipped），见 [CI 快照](evidence/round130-20261216/ci/final-025c70ed8.json)；后续仅更新文档/CI 快照的提交另行核验。`50d27869e` 的 8/8 则属于修复前证据 HEAD。详见 [Round131 账本](menu-coverage-round131.json)。
 
 整体仍 **NO_GO / OPEN**；Round130 的功能与边界继续有效，私钥轮换、Nginx/timer、六语全矩阵、最终 18 屏、owner 与其他 Goal 阻断未关闭。
 

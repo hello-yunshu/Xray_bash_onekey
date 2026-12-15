@@ -10,8 +10,8 @@
   "currentCoverage": "menu-coverage-round131.json",
   "currentReport": "report.md",
   "currentEvidenceIndex": "evidence/round130-20261216/",
-  "currentCI": "evidence/round130-20261216/ci/evidence-50d27869e.json",
-  "ciAtReportingBase": "8/8 visible runs success at 50d27869e before Round131 diagnostic fix; e842de230/new evidence CI pending",
+  "currentCI": "evidence/round130-20261216/ci/final-025c70ed8.json",
+  "ciAtReportingBase": "8/8 visible runs success at verified evidence commit 025c70ed8; later docs/CI snapshots are checked separately; e842de230 had 7 success + 1 cancelled Test Install with historical rill timeout",
   "latestCompleteContractScreenBaseline": {
     "round": 122,
     "productHead": "8b3505c42",

@@ -1,0 +1,4 @@
+rill-qualification	Run Rill qualification	2026-12-15T18:49:24.0780976Z     raise TimeoutExpired(
+rill-qualification	Run Rill qualification	2026-12-15T18:49:24.0782246Z subprocess.TimeoutExpired: Command '['bash', '-c', 'source "$1"; rxa_candidate_guard "$2"', '_', '<runner-workspace> '<runner-workspace> timed out after 5 seconds
+rill-qualification	Run Rill qualification	2026-12-15T18:49:24.0920315Z legacy Rill candidate-guard compatibility failed
+rill-qualification	Run Rill qualification	2026-12-15T18:49:24.1170177Z ##[error]Process completed with exit code 1.
