@@ -1,4 +1,12 @@
-# 当前状态（2026-12-16，Round131）
+# 当前状态（2026-12-16，Round132）
+
+Reality 私钥轮换已接入菜单：真实 dry-run、固定短语确认、错误短语/0/EOF 不 apply、旧 URI 隐藏、成功/失败/回滚探测分层。真实一次性节点轮换和新链接探测成功，随后显式恢复原配置且旧 URI 客户端请求 200/64；这不等于产品可撤销正常轮换。catalog 1,500，r132a 全量门禁通过（build ENOSPC 后重试成功）。
+
+仍待办：故障注入下 core 自动回滚与 old-link probe；logrotate.timer/到期轮转；gRPC + Nginx/TLS；gRPC 结果页去重；最终 SHA 的 18 屏重验、六语全任务/结果/尺寸矩阵、颜色/字形/原生 RTL/物理终端和 owner 签收；公共 ACME、Windows/mobile、secondary/迁移/旧会话、OPS/D2。整体 **NO_GO / OPEN**，Goal 保持 active。
+
+---
+
+# 历史状态（Round131）
 
 Round130 独立审查发现的 Reality 诊断 share URI 泄漏已修复：所有 probe/rollback/failure/stderr 统一脱敏，auto/remove 泄漏回归、remove 三态和 EOF 不 apply 测试通过；限定复核 MAJOR/MINOR CLOSED（静态）。r131a test/vet/race/catalog 通过，build 在 ENOSPC 清理旧候选后重试成功，产品提交 `e842de230`。新 HEAD CI 以最终快照为准，整体仍 **NO_GO / OPEN**。
 

@@ -1,0 +1,58 @@
+{
+  "round": 132,
+  "date": "2026-12-16",
+  "productBaseCommit": "e7b9727fc",
+  "productCommit": "27594e84a",
+  "candidate": "r132a",
+  "candidateSha256": "45645e1edb19217ca89351633e5dab065ca42ca4946d9644d85aec66d895ffcb",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1500,
+  "privateKeyRotation": {
+    "status": "MENU_IMPLEMENTED_AND_REAL_SUCCESS_PTY_VERIFIED",
+    "flow": "Reality edit -> Manage short IDs -> 4 Rotate private key -> real dry-run -> exact phrase rotate-reality-key -> apply with --confirm-reality-rotation and --yes",
+    "safety": [
+      "wrong phrase retries locally and does not apply",
+      "0 and EOF cancel before apply",
+      "old share URI from preview/report is never displayed",
+      "success copy distinguishes committed-only from ok probe",
+      "failure and rollback probe remain separate and pass through URI/UUID/sid/pbk redaction",
+      "six-language confirmation model fits 23 rows at 40/80/120 columns"
+    ],
+    "realEvidence": {
+      "frames": 3,
+      "wrongPhrase": "rejected locally; no apply",
+      "apply": "real core transaction changed the private key and Xray remained active",
+      "newLinkProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+      "oldURIExposedInPTY": false,
+      "evidence": "evidence/round132-20261216/pty-rotate/capture-records.json"
+    },
+    "restoration": {
+      "method": "after the successful rotation, stopped Xray, restored the original config and metadata saved before the test, restored ownership/modes and restarted",
+      "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+      "xrayActive": true,
+      "oldLinkProbe": "using the original oldShareUri saved from dry-run, a real Xray client returned HTTP/1.1 200 OK and 64 body bytes after restoration",
+      "boundary": "this is an explicit disposable-node backup/restore verification, not a claim that the product can undo a committed private-key rotation or preserve the old link during normal rotation; old links remain invalid after a real rotation",
+      "evidence": "evidence/round132-20261216/core/restored-old-link-probe.json"
+    },
+    "notProven": [
+      "real injected new-link failure followed by core automatic rollback and old-link probe",
+      "Reality+Nginx/balance key rotation",
+      "physical mobile client migration after key rotation",
+      "all six real PTY locales and full result matrix"
+    ]
+  },
+  "gates": {
+    "focused": "Reality tests plus full internal/cli and internal/i18n passed",
+    "r132a": "go test ./..., go vet ./..., cli/deploy/xraycfg race and catalog 1500 passed",
+    "build": "initial ENOSPC after tests; removed superseded r131a candidate and rebuilt successfully with the same source and SHA matching PTY binary",
+    "log": "evidence/round132-20261216/gates/r132a-full-gates.log",
+    "ci": "new product/evidence commits require fresh snapshots; previous e7b9727fc 8/8 success does not cover this increment"
+  },
+  "remainingGoalBlockers": [
+    "logrotate timer-active and scheduled retention",
+    "gRPC Nginx/TLS regeneration and data plane",
+    "final-SHA 18-screen revalidation and full six-language task/result matrix",
+    "owner visual acceptance, public ACME, Windows/mobile/native RTL, secondary/migration/old-session and OPS/D2",
+    "overall GOAL acceptance"
+  ]
+}

@@ -1,0 +1,12 @@
+2d119baf77ed83ba851f578531f8f3546edbdf8c99554054e9372cf860ffae1c  core/restored-old-link-probe.json
+61ee0c1b8d76269fa0a85e995529a876d84513988a742059dd24713af736b58f  gates/r132a-full-gates.log
+567c436d9918c6a5e6c9b8665f3ebb8b732d3b98f410a5b1eb8ef16080aa8624  pty-rotate/capture-records.json
+762a7d7eba46233d41e34a2eef00f453d44224b96e30416446ce9abbb01d493c  pty-rotate/png/01-rotation-confirm.png
+47987fe978a9a8885c3e01284b705e71a84e59ec84f997edeac2f69b5635cd2d  pty-rotate/png/02-phrase-mismatch.png
+6ba81cefe700f39cd255c2de676a893823e1c26ff188cb6a693d1d7bcd849894  pty-rotate/png/03-rotation-result.png
+70e948c8a9fa4307858bd01693039d48796c3db39c77816d46c0881c1fdd3a56  pty-rotate/raw/01-rotation-confirm.pty.log
+3227a32af8b01492441c20290cebe88a7520ec99d497240ad5dfeac42acf6034  pty-rotate/raw/02-phrase-mismatch.pty.log
+f6213a171c0548c9ce9a477c47a42816da7e2d1c1ebd31e806076c1ccb259e7c  pty-rotate/raw/03-rotation-result.pty.log
+ad16f92a61cd2e40581fd8b20a1d89673c5ff5c52b460f2c89ef0dd838be1036  pty-rotate/rendered/01-rotation-confirm.render.txt
+0f9535ff2d0dcd06cfcd1d07b76fdfee4705c4085214bcb98d6dfa07d6885ab8  pty-rotate/rendered/02-phrase-mismatch.render.txt
+3e0f1c990b6599dba1a2965e61df25312dedb1922035b4b515e8af9556c2d5ff  pty-rotate/rendered/03-rotation-result.render.txt

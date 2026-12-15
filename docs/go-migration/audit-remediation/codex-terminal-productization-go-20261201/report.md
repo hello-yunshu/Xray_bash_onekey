@@ -1,3 +1,13 @@
+# Round132 增量：Reality 私钥轮换进入菜单
+
+在 shortId 管理页新增 `4 Rotate Reality private key`：先执行真实 dry-run，再展示“所有客户端在切换新链接前断开、旧链接无法保留”的高风险警告；必须精确输入 `rotate-reality-key`，错误短语仅本地重试，`0`/EOF 不 apply。确认页不显示旧 URI，apply 复用 core 的 `--rotate-reality-private-key --confirm-reality-rotation … --yes`，结果区分 committed、新链接 `ok` 探测、失败和独立 rollback probe，并继续使用 Round131 的 URI/UUID/sid/pbk 脱敏。catalog 增至 **1,500**，六语确认页通过 40/80/120 列 × 24 行高度与行宽模型检查。
+
+真实一次性 Reality 节点完成 dry-run、错误短语拒绝、正确短语 apply：私钥确实改变，Xray active，新链接 core 探测返回 `ok`。随后停止 Xray、恢复测试前保存的原 config/metadata 与权限并重启，配置回到 SHA `49cb9b46…d64d`；使用 dry-run 时保存的**原始旧 URI** 经真实 Xray 客户端请求得到 **HTTP 200 / 64 bytes**。这是一次性节点的显式备份恢复验证，**不是**产品能撤销已提交私钥轮换或让旧链接在正常轮换后继续工作的证据；故障注入后的 core 自动回滚与 old-link rollback probe 仍未真实执行。
+
+产品提交 **`27594e84a`**。r132a 的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 与构建已完成；构建首次遇到 ENOSPC，清理已被替代的 r131a 候选后重试成功，SHA-256 `45645e1e…ffcb`，与 PTY 二进制一致，日志保留重试。详见 [Round132 账本](menu-coverage-round132.json)、[3 帧 PTY](evidence/round132-20261216/pty-rotate/capture-records.json) 和 [旧链接恢复探测](evidence/round132-20261216/core/restored-old-link-probe.json)。整体仍 **NO_GO / OPEN**：timer、gRPC+Nginx、最终 SHA 的 18 屏与六语全状态、owner、公共 ACME、Windows/mobile、RTL、secondary/OPS/D2 等未关闭。
+
+---
+
 # Round131 增量：独立审查发现的 Reality 诊断泄漏已修复
 
 独立只读审查在 Round130 diff 中指出一个 **MAJOR**：探测/回滚报告直接进入结果页时，core 若回显被拒绝的分享 URI，可能连带暴露 UUID 和 sid/pbk。修复新增统一的 `menuRealityDetail`：先移除完整 `vless://` URI，再复用 `host.RedactDiagnostic`、终端控制符清理和首行限制；auto/remove 的 probe、rollback、failure detail 与 stderr 全部经过该路径。新增两条流程的泄漏回归、remove 成功/仅 committed 文案以及选择/确认处 EOF 不 apply 测试。限定复核将 MAJOR/MINOR 标为 **CLOSED（静态 diff）**，测试由主 Agent 实际运行，不等于整体验收。

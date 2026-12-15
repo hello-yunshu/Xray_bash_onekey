@@ -1,15 +1,15 @@
 {
-  "currentRound": 131,
+  "currentRound": 132,
   "date": "2026-12-16",
-  "productHead": "e842de230",
-  "reportingBaseCommit": "50d27869e",
-  "previousProductHead": "1082e4fce",
-  "candidate": "r131a",
-  "candidateSha256": "cfc70bb701f9691368c073ec5521beba9cfcf19a1fa4fe0e7f6e271035aeed14",
-  "catalogMessages": 1489,
-  "currentCoverage": "menu-coverage-round131.json",
+  "productHead": "27594e84a",
+  "reportingBaseCommit": "e7b9727fc",
+  "previousProductHead": "e842de230",
+  "candidate": "r132a",
+  "candidateSha256": "45645e1edb19217ca89351633e5dab065ca42ca4946d9644d85aec66d895ffcb",
+  "catalogMessages": 1500,
+  "currentCoverage": "menu-coverage-round132.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round130-20261216/",
+  "currentEvidenceIndex": "evidence/round132-20261216/",
   "currentCI": "evidence/round130-20261216/ci/final-025c70ed8.json",
   "ciAtReportingBase": "8/8 visible runs success at verified evidence commit 025c70ed8; later docs/CI snapshots are checked separately; e842de230 had 7 success + 1 cancelled Test Install with historical rill timeout",
   "latestCompleteContractScreenBaseline": {
@@ -21,6 +21,12 @@
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 131,
+      "productHead": "e842de230",
+      "coverage": "menu-coverage-round131.json",
+      "note": "diagnostic URI redaction, EOF/result coverage and independent review closure."
+    },
     {
       "round": 130,
       "productHead": "1082e4fce",
