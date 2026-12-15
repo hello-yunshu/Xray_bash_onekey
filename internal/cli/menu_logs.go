@@ -82,7 +82,7 @@ func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		Title:      i18n.T(cfg.lang, "menu.action.logsRotate"),
 		Breadcrumb: i18n.T(cfg.lang, "menu.ia.logsTraffic"),
 		Summary: []menuRow{
-			{Text: i18n.T(cfg.lang, "menu.logs.rotate."+mode+".impact"), Tone: menuToneWarning, Wrap: true, Card: true},
+			{Text: menuLogsRotateImpact(cfg.lang, mode), Tone: menuToneWarning, Wrap: true, Card: true},
 			{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
 		},
 		Sections: []menuSection{{SeparatorBefore: true, Rows: []menuRow{
@@ -135,6 +135,13 @@ func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		}
 	}
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.logsRotate"), Summary: rows}, nil, "menu.back")
+}
+
+func menuLogsRotateImpact(lang, mode string) string {
+	if mode == "disable" {
+		return i18n.T(lang, "menu.logs.rotate.disable.impact")
+	}
+	return i18n.T(lang, "menu.logs.rotate.enable.impact")
 }
 
 func menuLogsCleanTask(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
