@@ -45,6 +45,10 @@ type menuInputPage struct {
 	// readers keep their existing behavior; a real terminal that cannot
 	// disable echo fails closed instead of displaying the value.
 	Sensitive bool
+	// PreserveOuterSpace is for exact typed confirmation phrases, where
+	// surrounding spaces must make the comparison fail. Cancellation still
+	// accepts a trimmed 0, but the returned value keeps its original spaces.
+	PreserveOuterSpace bool
 }
 
 // menuNavKeys answers the two keys every page that shows "? Help" and
@@ -254,21 +258,28 @@ func menuReadInputPage(ctx context.Context, scanner *bufio.Scanner, opts Options
 			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, build, page)
 			return "", false
 		}
-		value := stripTerminalControls(strings.TrimSpace(line))
+		value := stripTerminalControls(line)
+		if !page.PreserveOuterSpace {
+			value = strings.TrimSpace(value)
+		}
 		literalZero := page.AllowLiteralZero && value == `\0`
 		if literalZero {
 			value = "0"
 		} else if page.Numeric {
 			value = menuASCIIDecimalDigits(value)
 		}
-		if !literalZero && menuASCIIDecimalDigits(value) == "0" {
+		if !literalZero && menuASCIIDecimalDigits(strings.TrimSpace(value)) == "0" {
 			menuRenderInputCancelledOrPage(ctx, scanner, opts, cfg, build, page)
 			return "", false
 		}
 		// The footer advertises "? Help" and "L Language", so both keys are
 		// answered before the value is validated: a bare "?" used to be taken
 		// as the user name and reached the confirmation page as a target.
-		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, value, func() menuPage {
+		navValue := value
+		if page.PreserveOuterSpace {
+			navValue = strings.TrimSpace(navValue)
+		}
+		if next, handled := menuTaskNavKeys(ctx, scanner, opts, cfg, navValue, func() menuPage {
 			return menuPage{Breadcrumb: page.Breadcrumb, Summary: page.Help}
 		}); handled {
 			cfg = next

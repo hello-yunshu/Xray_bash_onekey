@@ -216,7 +216,7 @@ func menuRealityPrivateKeyRotate(ctx context.Context, scanner *bufio.Scanner, op
 	phrase, ok := menuReadInputPage(ctx, scanner, opts, cfg, func(c config) menuInputPage {
 		return menuInputPage{
 			Title: i18n.T(c.lang, "menu.reality.rotate.title"), Breadcrumb: i18n.T(c.lang, "menu.action.editConfig"),
-			Summary: summary, Prompt: i18n.T(c.lang, "menu.reality.rotate.typeShort"), InlineValidation: true,
+			Summary: summary, Prompt: i18n.T(c.lang, "menu.reality.rotate.typeShort"), InlineValidation: true, PreserveOuterSpace: true,
 			Validate: func(value string) string {
 				if value != rotateConfirmPhrase {
 					return i18n.T(c.lang, "menu.reality.rotate.mismatch")

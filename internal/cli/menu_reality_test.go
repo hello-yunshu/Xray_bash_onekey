@@ -180,15 +180,31 @@ func TestMenuRealityPrivateKeyRotationRequiresExactPhrase(t *testing.T) {
 	const secretURI = "vless://11111111-2222-3333-4444-555555555555@example.invalid/?sid=abcd1234"
 	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
 		calls = append(calls, append([]string(nil), args...))
-		report := menuConfigEditReport{Changed: []string{"reality-private-key"}, PrivateKeyRotated: true, OldShareURI: secretURI}
+		report := menuConfigEditReport{Changed: []string{"reality-private-key"}}
 		if containsArg(args, "--dry-run") {
 			report.Disconnect = true
 		} else {
 			report.RealityProbe = "ok: vless+reality handshake+request through 127.0.0.1:8443"
 		}
 		raw, _ := json.Marshal(report)
+		if containsArg(args, "--dry-run") {
+			raw = []byte(`{"changed":["reality-private-key"],"privateKeyRotated":true,"oldShareUri":"` + secretURI + `"}`)
+		}
 		return 0, raw, nil
 	}
+
+	t.Run("space-padded phrase rejected before exact phrase", func(t *testing.T) {
+		calls = nil
+		in := strings.NewReader("4\n rotate-reality-key \nrotate-reality-key\n0\n")
+		var out bytes.Buffer
+		menuRealityShortIDsTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+		if len(calls) != 2 || !containsArg(calls[1], "--yes") {
+			t.Fatalf("padded phrase was accepted or exact retry did not apply: %#v", calls)
+		}
+		if !strings.Contains(menuComparableText(menuLogDisplayText(out.String())), menuComparableText(i18n.T("en", "menu.reality.rotate.mismatch"))) {
+			t.Fatalf("padded phrase missing mismatch: %s", out.String())
+		}
+	})
 
 	t.Run("wrong phrase then exact phrase applies once", func(t *testing.T) {
 		calls = nil
@@ -248,12 +264,15 @@ func TestMenuRealityRotationFailureShowsRollbackWithoutOldURI(t *testing.T) {
 	t.Cleanup(func() { menuRealityDispatch = original })
 	const secretURI = "vless://11111111-2222-3333-4444-555555555555@example.invalid/?sid=abcd1234"
 	menuRealityDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
-		report := menuConfigEditReport{Changed: []string{"reality-private-key"}, OldShareURI: secretURI}
+		report := menuConfigEditReport{Changed: []string{"reality-private-key"}}
 		if !containsArg(args, "--dry-run") {
 			report.RealityProbe = "failed: new link rejected"
 			report.RealityRollbackProbe = "ok: old link still completes a vless+reality handshake+request"
 			raw, _ := json.Marshal(report)
 			return 1, raw, []byte("reality handshake failed; rolled back\n")
+		}
+		if containsArg(args, "--dry-run") {
+			return 0, []byte(`{"changed":["reality-private-key"],"oldShareUri":"` + secretURI + `"}`), nil
 		}
 		raw, _ := json.Marshal(report)
 		return 0, raw, nil

@@ -306,20 +306,18 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 // menuConfigEditReport is the bounded subset of the shared edit report the
 // result page needs. It never carries config bytes or credentials.
 type menuConfigEditReport struct {
-	DryRun            bool     `json:"dryRun"`
-	NoChanges         bool     `json:"noChanges"`
-	Changed           []string `json:"changed"`
-	Transport         string   `json:"transport"`
-	Domain            string   `json:"domain"`
-	NewSHA256         string   `json:"newSha256"`
-	BackupDir         string   `json:"backupDir"`
-	Disconnect        bool     `json:"disconnect"`
-	FailurePoint      string   `json:"failurePoint"`
-	Warnings          []string `json:"warnings"`
-	CertNotAfter      string   `json:"certNotAfter"`
-	ShortIDs          []string `json:"shortIds"`
-	PrivateKeyRotated bool     `json:"privateKeyRotated"`
-	OldShareURI       string   `json:"oldShareUri,omitempty"`
+	DryRun       bool     `json:"dryRun"`
+	NoChanges    bool     `json:"noChanges"`
+	Changed      []string `json:"changed"`
+	Transport    string   `json:"transport"`
+	Domain       string   `json:"domain"`
+	NewSHA256    string   `json:"newSha256"`
+	BackupDir    string   `json:"backupDir"`
+	Disconnect   bool     `json:"disconnect"`
+	FailurePoint string   `json:"failurePoint"`
+	Warnings     []string `json:"warnings"`
+	CertNotAfter string   `json:"certNotAfter"`
+	ShortIDs     []string `json:"shortIds"`
 	// The core runs a real client through the edited entry point and reports the
 	// verdict here; the menu may only claim a verified data plane when this is
 	// "ok:". Rollback gets its own verdict because restoring files is not proof
