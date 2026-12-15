@@ -1,17 +1,17 @@
 {
-  "currentRound": 130,
+  "currentRound": 131,
   "date": "2026-12-16",
-  "productHead": "1082e4fce",
-  "reportingBaseCommit": "8c36aa3c9",
-  "previousProductHead": "aa8aa7c90",
-  "candidate": "r130c",
-  "candidateSha256": "489515e07104086df69b0de2e634ca6196b1ccd60d77da4263723c56c0286558",
+  "productHead": "e842de230",
+  "reportingBaseCommit": "50d27869e",
+  "previousProductHead": "1082e4fce",
+  "candidate": "r131a",
+  "candidateSha256": "cfc70bb701f9691368c073ec5521beba9cfcf19a1fa4fe0e7f6e271035aeed14",
   "catalogMessages": 1489,
-  "currentCoverage": "menu-coverage-round130.json",
+  "currentCoverage": "menu-coverage-round131.json",
   "currentReport": "report.md",
   "currentEvidenceIndex": "evidence/round130-20261216/",
-  "currentCI": "evidence/round129-20261216/ci/reporting-base-6b7ea26bb.json",
-  "ciAtReportingBase": "8/8 visible runs success at 6b7ea26bb",
+  "currentCI": "evidence/round130-20261216/ci/evidence-50d27869e.json",
+  "ciAtReportingBase": "8/8 visible runs success at 50d27869e before Round131 diagnostic fix; e842de230/new evidence CI pending",
   "latestCompleteContractScreenBaseline": {
     "round": 122,
     "productHead": "8b3505c42",
@@ -21,6 +21,13 @@
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 130,
+      "productHead": "1082e4fce",
+      "evidenceHead": "50d27869e",
+      "coverage": "menu-coverage-round130.json",
+      "note": "selected shortId removal; independent review found diagnostic URI leak fixed in Round131."
+    },
     {
       "round": 129,
       "productHead": "aa8aa7c90",

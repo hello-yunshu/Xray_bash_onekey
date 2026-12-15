@@ -1,4 +1,13 @@
-# Round124–130 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+# Round124–131 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round130/131 独立代码审查 Agent | 只读审查 Reality 移除 diff；随后限定复核诊断脱敏与 EOF/结果测试 | 初审 **MAJOR 1 + MINOR 1**：probe/rollback 可能回显 share URI，remove/EOF 覆盖不足。主 Agent 修复后，同一 Agent 限定复核两项 **CLOSED（静态 diff）**；未执行测试、未修改文件、未批准整体 Goal。 |
+| Round131 主 Agent | 统一 Reality 详情脱敏、补 URI/UUID/sid/pbk 泄漏回归、remove 三态与 EOF 测试、r131a 门禁、ENOSPC 后仅清理旧候选并重试 build | 产品提交 `e842de230`；test/vet/race/catalog 通过，build 重试成功并保留失败日志。新 HEAD CI 需另行快照，整体 NO_GO/OPEN。 |
+
+---
+
+# 历史：Round124–130 主 Agent 与子 Agent 记录
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|

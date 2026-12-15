@@ -1,8 +1,12 @@
-# 当前状态（2026-12-16，Round130）
+# 当前状态（2026-12-16，Round131）
+
+Round130 独立审查发现的 Reality 诊断 share URI 泄漏已修复：所有 probe/rollback/failure/stderr 统一脱敏，auto/remove 泄漏回归、remove 三态和 EOF 不 apply 测试通过；限定复核 MAJOR/MINOR CLOSED（静态）。r131a test/vet/race/catalog 通过，build 在 ENOSPC 清理旧候选后重试成功，产品提交 `e842de230`。新 HEAD CI 以最终快照为准，整体仍 **NO_GO / OPEN**。
+
+Round130 功能状态：
 
 Reality 选中 shortId 移除已进入菜单：编号选择、dry-run、精确键入确认、唯一 ID 额外警告、真实 core 删除与客户端探测均已完成；临时第二 ID 已清理，原配置 SHA 恢复。成功探测与仅 committed 的文案已分开，确认页通过六语 × 40/80/120 列高度/行宽模型检查，zh/fr 40 列与 en 80 列真实 PTY 已归档。catalog 1,489。
 
-仍待办：Reality 私钥轮换菜单（typed phrase、旧链接警告与回滚探测）；logrotate.timer/到期轮转；gRPC + Nginx/TLS；gRPC 结果页去重；最终 SHA 的 18 屏重验、六语全任务/结果/尺寸矩阵、颜色/字形/原生 RTL/物理终端和 owner 签收；公共 ACME、Windows/mobile、secondary/迁移/旧会话、OPS/D2。整体 **NO_GO / OPEN**，Goal 保持 active。最终门禁和提交 SHA 以 Round130 报告/账本为准。
+仍待办：Reality 私钥轮换菜单（typed phrase、旧链接警告与回滚探测）；logrotate.timer/到期轮转；gRPC + Nginx/TLS；gRPC 结果页去重；最终 SHA 的 18 屏重验、六语全任务/结果/尺寸矩阵、颜色/字形/原生 RTL/物理终端和 owner 签收；公共 ACME、Windows/mobile、secondary/迁移/旧会话、OPS/D2。整体 **NO_GO / OPEN**，Goal 保持 active。最终门禁和提交 SHA 以 Round131 报告/账本为准。
 
 ---
 
