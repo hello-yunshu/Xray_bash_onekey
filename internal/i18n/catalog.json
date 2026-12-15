@@ -20343,6 +20343,62 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "9085c89f8289e98c332d6e3e2e6bd7496db925ef5d966e6c1c8d3b950b6d2410"
+    },
+    "menu.repair.lock.fix": {
+      "source": "Remove stale update lock…",
+      "context": "Go repair preview explicit stale-lock action",
+      "translations": {
+        "en": "Remove stale update lock…",
+        "zh": "清除陈旧更新锁…",
+        "fr": "Supprimer un verrou de mise à jour obsolète…",
+        "fa": "حذف قفل به‌روزرسانی قدیمی…",
+        "ru": "Удалить устаревшую блокировку обновления…",
+        "ko": "오래된 업데이트 잠금 제거…"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e0d521396fbfe499aef82ff5ecb838e40d341f94e200509ab878fd8bc5cd5c7f"
+    },
+    "menu.repair.lock.confirmImpact": {
+      "source": "This runs the same safe repair pass as Apply and additionally removes the stale update lock. It does not edit Xray users, transports, certificates or node configuration.",
+      "context": "Go stale-lock repair confirmation discloses full repair pass",
+      "translations": {
+        "en": "This runs the same safe repair pass as Apply and additionally removes the stale update lock. It does not edit Xray users, transports, certificates or node configuration.",
+        "zh": "将执行与“应用”相同的安全修复流程，并额外清除陈旧更新锁；不会修改 Xray 用户、传输、证书或节点配置。",
+        "fr": "Cette action exécute la même passe de réparation sûre que Appliquer et supprime en outre le verrou obsolète. Elle ne modifie pas les utilisateurs, transports, certificats ou la configuration du nœud Xray.",
+        "fa": "این کار همان فرایند امن تعمیر «اعمال» را اجرا می‌کند و قفل قدیمی به‌روزرسانی را نیز حذف می‌کند. کاربران، انتقال‌ها، گواهی‌ها یا پیکربندی گره Xray را تغییر نمی‌دهد.",
+        "ru": "Выполняется тот же безопасный ремонт, что и при «Применить», плюс удаление устаревшей блокировки. Пользователи Xray, транспорты, сертификаты и конфигурация узла не изменяются.",
+        "ko": "적용과 동일한 안전 복구를 실행하고 오래된 업데이트 잠금을 추가로 제거합니다. Xray 사용자, 전송, 인증서 또는 노드 구성은 편집하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5b09d2d233cec663b22235b8fc2a83dc06ac2ae37d1dbd9af28f315312551d21"
+    },
+    "menu.repair.lock.heldSafety": {
+      "source": "A lock still held by another update process is not removable through this action; the core refuses it and asks you to rerun after that process finishes.",
+      "context": "Go stale-lock held process safety boundary",
+      "translations": {
+        "en": "A lock still held by another update process is not removable through this action; the core refuses it and asks you to rerun after that process finishes.",
+        "zh": "如果锁仍被其他更新进程持有，此操作不会删除；core 会拒绝并要求在该进程结束后重试。",
+        "fr": "Un verrou encore détenu par un autre processus de mise à jour ne peut pas être supprimé par cette action ; le noyau refuse et demande de réessayer après la fin du processus.",
+        "fa": "قفلی که هنوز توسط فرایند به‌روزرسانی دیگری نگه داشته شده است با این عمل حذف نمی‌شود؛ هسته آن را رد می‌کند و می‌خواهد پس از پایان فرایند دوباره تلاش کنید.",
+        "ru": "Блокировку, которую удерживает другой процесс обновления, нельзя удалить этим действием; ядро откажет и попросит повторить после завершения процесса.",
+        "ko": "다른 업데이트 프로세스가 아직 보유한 잠금은 이 작업으로 제거할 수 없으며 핵심이 거부하고 프로세스 종료 후 다시 시도하도록 요청합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "ab9e7d274fcd447405a434bfa2c417158b4efe0518efa22f329c491e9e6ecc18"
+    },
+    "menu.repair.lock.failed": {
+      "source": "The stale-lock repair did not complete. No removal or healthy result is claimed; check the reason and whether another update is running.",
+      "context": "Go stale-lock repair failure result",
+      "translations": {
+        "en": "The stale-lock repair did not complete. No removal or healthy result is claimed; check the reason and whether another update is running.",
+        "zh": "陈旧锁修复未完成；不会宣称已删除或恢复健康。请检查原因以及是否有其他更新正在运行。",
+        "fr": "La réparation du verrou obsolète n’a pas abouti. Aucune suppression ni santé n’est déclarée ; vérifiez la raison et si une autre mise à jour est en cours.",
+        "fa": "تعمیر قفل قدیمی کامل نشد. حذف یا سلامت گزارش نمی‌شود؛ دلیل و اجرای به‌روزرسانی دیگر را بررسی کنید.",
+        "ru": "Ремонт устаревшей блокировки не завершён. Удаление или исправное состояние не заявляются; проверьте причину и наличие другого выполняемого обновления.",
+        "ko": "오래된 잠금 복구가 완료되지 않았습니다. 제거 또는 정상 상태를 선언하지 않으므로 원인과 다른 업데이트 실행 여부를 확인하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e7b5c71aac2ea477d35be4c34acfa12def9957460a7040a9f072560c012fa0f2"
     }
   },
   "translationAcceptance": {

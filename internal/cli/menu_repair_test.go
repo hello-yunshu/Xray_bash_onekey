@@ -101,6 +101,54 @@ func TestMenuRepairCancelLeavesModeAndConfirmUsesCore(t *testing.T) {
 	}
 }
 
+func TestMenuRepairStaleLockActionIsExplicitAndConfirmed(t *testing.T) {
+	stale := repair.Report{SchemaVersion: 1, Remaining: []string{"stale update lock; rerun with --fix-lock to remove it"}}
+	held := repair.Report{SchemaVersion: 1, Remaining: []string{"an update lock is held; rerun after it finishes"}}
+	if !menuRepairHasStaleLock(stale) || menuRepairHasStaleLock(held) {
+		t.Fatal("stale vs actively held lock classification is wrong")
+	}
+	hasL := func(report repair.Report) bool {
+		for _, option := range menuRepairPreviewOptions(report) {
+			if option.Key == "L" {
+				return true
+			}
+		}
+		return false
+	}
+	if !hasL(stale) || hasL(held) {
+		t.Fatalf("L option visibility wrong: stale=%v held=%v", hasL(stale), hasL(held))
+	}
+	old := menuMaintenanceRepairDispatch
+	t.Cleanup(func() { menuMaintenanceRepairDispatch = old })
+	var calls [][]string
+	menuMaintenanceRepairDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
+		calls = append(calls, append([]string(nil), args...))
+		raw, _ := json.Marshal(repair.Report{SchemaVersion: 1, Healthy: true, Actions: []string{"remove stale update lock"}})
+		return 0, raw, nil
+	}
+	for _, tc := range []struct {
+		name string
+		in   string
+		want int
+	}{
+		{name: "default no", in: "0\n", want: 0},
+		{name: "confirmed", in: "1\n0\n", want: 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls = nil
+			in := strings.NewReader(tc.in)
+			var out bytes.Buffer
+			menuMaintenanceFixStaleLock(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			if len(calls) != tc.want {
+				t.Fatalf("calls=%d want %d output=%s", len(calls), tc.want, out.String())
+			}
+			if tc.want == 1 && (len(calls[0]) < 2 || calls[0][0] != "--json" || calls[0][1] != "--fix-lock") {
+				t.Fatalf("fix-lock args=%q", calls[0])
+			}
+		})
+	}
+}
+
 func TestMenuRepairApplyRequiresOneConfirmationAndUsesExistingCore(t *testing.T) {
 	root := menuInstalledTestRoot(t)
 	var calls [][]string

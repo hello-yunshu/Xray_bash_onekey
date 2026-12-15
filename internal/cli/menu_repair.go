@@ -45,13 +45,11 @@ func menuMaintenanceRepairTask(ctx context.Context, scanner *bufio.Scanner, opts
 			Title:      i18n.T(cfg.lang, "menu.action.repairPreview"),
 			Breadcrumb: i18n.T(cfg.lang, "menu.group.migrationRepair"),
 			Summary:    menuRepairSummaryRows(cfg.lang, report),
-		}, []menuResultOption{
-			{Key: "1", LabelKey: "menu.repair.preview.apply"},
-			{Key: "2", LabelKey: "menu.repair.preview.details"},
-			{Key: "R", LabelKey: "menu.doctor.recheck"},
-			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
-		}, "menu.back")
+		}, menuRepairPreviewOptions(report), "menu.back")
 		switch action {
+		case "L":
+			menuMaintenanceFixStaleLock(ctx, scanner, opts, cfg)
+			return
 		case "1":
 			rows := menuRepairSummaryRows(cfg.lang, report)
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.repair.preview.confirm"), Tone: menuToneWarning, Wrap: true, Card: true})
@@ -74,6 +72,56 @@ func menuMaintenanceRepairTask(ctx context.Context, scanner *bufio.Scanner, opts
 			return
 		}
 	}
+}
+
+func menuRepairHasStaleLock(report repair.Report) bool {
+	for _, remaining := range report.Remaining {
+		if strings.Contains(remaining, "stale update lock") {
+			return true
+		}
+	}
+	return false
+}
+
+func menuRepairPreviewOptions(report repair.Report) []menuResultOption {
+	options := []menuResultOption{
+		{Key: "1", LabelKey: "menu.repair.preview.apply"},
+		{Key: "2", LabelKey: "menu.repair.preview.details"},
+		{Key: "R", LabelKey: "menu.doctor.recheck"},
+		{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+	}
+	if menuRepairHasStaleLock(report) {
+		options = append(options, menuResultOption{Key: "L", LabelKey: "menu.repair.lock.fix"})
+	}
+	return options
+}
+
+func menuMaintenanceFixStaleLock(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config) {
+	rows := []menuRow{
+		{Text: i18n.T(cfg.lang, "menu.repair.lock.confirmImpact"), Tone: menuToneWarning, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.repair.lock.heldSafety"), Tone: menuToneMuted, Wrap: true, Card: true},
+		{Text: i18n.T(cfg.lang, "menu.confirm.defaultNo"), Tone: menuToneWarning, Wrap: true, Card: true},
+	}
+	if !menuConfirmPage(ctx, scanner, opts, cfg, menuMaintenanceConfirmPage(cfg, "menu.repair.lock.fix", rows)) || ctx.Err() != nil {
+		menuMaintenanceCancelled(ctx, scanner, opts, cfg, "menu.repair.lock.fix")
+		return
+	}
+	args := []string{"--json", "--fix-lock"}
+	if cfg.root != "/" || host.InContainer() {
+		args = append(args, "--container")
+	}
+	code, raw, errRaw := menuMaintenanceRepairDispatch(ctx, opts, cfg, "repair", args)
+	var report repair.Report
+	if code != 0 || json.Unmarshal(raw, &report) != nil || report.SchemaVersion != 1 {
+		detail := menuFirstLine(menuLogDisplayText(string(errRaw)))
+		resultRows := []menuRow{{Text: i18n.T(cfg.lang, "menu.repair.lock.failed"), Tone: menuToneError, Wrap: true, Card: true}}
+		if detail != "" {
+			resultRows = append(resultRows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
+		}
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.repair.lock.fix"), Summary: resultRows}, nil, "menu.back")
+		return
+	}
+	menuMaintenanceRepairResult(ctx, scanner, opts, cfg, report)
 }
 
 func menuMaintenanceRepairResult(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, report repair.Report) {
