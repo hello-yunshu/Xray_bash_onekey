@@ -275,6 +275,18 @@ func TestMenuASCIIDecimalDigitsOnlyNormalizesCompleteNumbers(t *testing.T) {
 	}
 }
 
+func TestWrapMenuDescriptionKeepsStatusMarkerWithFirstWord(t *testing.T) {
+	lines := wrapMenuDescription("! Service state was not confirmed; open Runtime and diagnostics.", 24)
+	if len(lines) < 2 {
+		t.Fatalf("expected wrapping at 24 columns: %#v", lines)
+	}
+	for _, line := range lines {
+		if strings.TrimSpace(line) == "!" || strings.TrimSpace(line) == "✓" {
+			t.Fatalf("status marker was isolated in %#v", lines)
+		}
+	}
+}
+
 func TestMenuSummaryPairCompactsOnlyWhenItFits(t *testing.T) {
 	left, right := menuRow{Text: "Xray: active"}, menuRow{Text: "Nginx: not applicable"}
 	if got := menuSummaryPair(left, right, 80); len(got) != 1 || !strings.Contains(got[0].Text, "Xray: active  ·  Nginx: not applicable") {

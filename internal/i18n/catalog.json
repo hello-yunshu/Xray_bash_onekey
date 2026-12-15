@@ -3144,7 +3144,7 @@
       "translations": {
         "en": "Configuration committed.",
         "zh": "配置已提交。",
-        "fr": "Configuration validée.",
+        "fr": "Configuration enregistrée.",
         "fa": "پیکربندی ثبت شد.",
         "ru": "Конфигурация зафиксирована.",
         "ko": "구성이 커밋되었습니다."
@@ -8954,7 +8954,7 @@
       "translations": {
         "en": "Configuration committed; business check incomplete",
         "zh": "配置已提交，业务验证未完成",
-        "fr": "Configuration validée ; vérification métier incomplète",
+        "fr": "Configuration enregistrée ; vérification métier incomplète",
         "fa": "پیکربندی ثبت شد؛ بررسی کارکرد کامل نشد",
         "ru": "Конфигурация применена; проверка работы не завершена",
         "ko": "구성이 반영되었으나 업무 검증이 완료되지 않았습니다"
@@ -18943,6 +18943,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "c6c5676420c1bf48fa6551a91a480db791bc9dc23e5af6046221f2899fd5da45"
+    },
+    "menu.port.result.next.realityHandshake.compact": {
+      "source": "Check DNS, firewall and listener state; then run diagnostics.",
+      "context": "Go menu narrow public-port result: compact Reality handshake guidance; explains the first diagnostic step without repeating the port-only limitation.",
+      "translations": {
+        "en": "Check DNS, firewall and listener state; then run diagnostics.",
+        "zh": "检查 DNS/防火墙/监听后运行诊断。",
+        "fr": "Vérifiez DNS, pare-feu et écoute, puis lancez les diagnostics.",
+        "fa": "DNS، دیوار آتش و وضعیت شنونده را بررسی کنید؛ سپس عیب‌یابی را اجرا کنید.",
+        "ru": "Проверьте DNS, firewall и состояние прослушивания, затем запустите диагностику.",
+        "ko": "DNS, 방화벽과 리스너 상태를 확인한 후 진단을 실행하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c980ee3a3e356375ad2319ce9408f703bfd0d9cd7ad464c885a37d1b2dee5174"
     },
     "menu.port.result.next.realityHandshake": {
       "source": "Check DNS, firewall and listener state; then run diagnostics. Changing ports alone cannot repair an unreachable path.",

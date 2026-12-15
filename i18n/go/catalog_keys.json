@@ -1055,6 +1055,7 @@
     "menu.port.result.next",
     "menu.port.result.next.busyPort",
     "menu.port.result.next.realityHandshake",
+    "menu.port.result.next.realityHandshake.compact",
     "menu.port.result.next.serviceValidation",
     "menu.port.result.next.transactionFailure",
     "menu.port.result.okTitle",

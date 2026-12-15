@@ -1653,7 +1653,7 @@ func TestPublicPortVerifiedRealityFailureOffersDirectDiagnostics(t *testing.T) {
 		renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 24}, rendered)
 		text := menuComparableText(out.String())
 		for _, want := range []string{
-			i18n.T(lang, "menu.port.result.next.realityHandshake"),
+			i18n.T(lang, "menu.port.result.next.realityHandshake.compact"),
 			i18n.T(lang, "menu.port.result.runDiagnostics"),
 			i18n.T(lang, "menu.port.result.diagnostics"),
 		} {
@@ -1850,6 +1850,22 @@ func TestPublicPortUnknownTopologyBlocksBeforeDispatch(t *testing.T) {
 	}
 	if calls != 0 {
 		t.Fatalf("dispatch calls=%d, want zero for unknown/error/ambiguous topology", calls)
+	}
+}
+
+func TestPublicPortNarrowRealityGuidanceAvoidsOrphanedCheck(t *testing.T) {
+	result := menuPortResult{state: "ROLLED_BACK", failurePoint: "reality-handshake", rollbackOK: true}
+	page, _, _ := menuPublicPortResultPageWidth(t.Context(), config{lang: "zh"}, result, 40)
+	text := menuRowsText(page.Summary)
+	want := i18n.T("zh", "menu.port.result.next.realityHandshake.compact")
+	if !strings.Contains(menuComparableText(text), menuComparableText(want)) {
+		t.Fatalf("narrow page omitted compact guidance: %q", text)
+	}
+	for _, row := range pageRowsForCaps(page, menuTerminalCaps{Columns: 40, Rows: 24}, false) {
+		trimmed := strings.TrimSpace(row.Text)
+		if trimmed == "检查" || trimmed == "!" || trimmed == "✓" {
+			t.Fatalf("orphaned status/check row %q in %+v", row.Text, page.Summary)
+		}
 	}
 }
 

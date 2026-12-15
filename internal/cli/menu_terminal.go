@@ -521,6 +521,12 @@ func wrapMenuDescription(text string, width int) []string {
 			joined = append(joined, word)
 		}
 		words = joined
+		// Keep a leading status marker attached to the first word so a narrow
+		// result row cannot leave "!" or "✓" alone on its own line.
+		if len(words) > 1 && (words[0] == "!" || words[0] == "✓" || words[0] == "×" || words[0] == "✗" || words[0] == "●" || words[0] == "○") {
+			words[1] = words[0] + " " + words[1]
+			words = words[1:]
+		}
 		line := indent + prefix
 		used := 0
 		for _, word := range words {

@@ -919,8 +919,12 @@ func menuPublicPortResultPageWidth(ctx context.Context, cfg config, result menuP
 		if !menuPublicPortRecoveryUnverified(result) && !strings.Contains(upper, "ROLLED_BACK") {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.port.result.uncommitted"), Tone: menuToneMuted, Card: true, Wrap: true})
 		}
+		guidanceKey := menuPublicPortFailureGuidance(result)
+		if compact && guidanceKey == "menu.port.result.next.realityHandshake" {
+			guidanceKey += ".compact"
+		}
 		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, menuPublicPortFailureGuidance(result)), Tone: menuToneMuted, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, guidanceKey), Tone: menuToneMuted, Card: true, Wrap: true},
 		)
 		if menuPublicPortRecoveryUnverified(result) {
 			options = append(options, menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics", Action: "doctor"})
