@@ -1,4 +1,16 @@
-# Round124–132 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+# Round133 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 18 屏独立设计审查 Agent | 只读 SCREEN_SPEC、18 份初始 render 文本及可读取 PNG；未改文件、未运行事务 | **11 PASS / 6 PARTIAL / 1 FAIL**；指出成功标题/服务未确认、结果动作、用户对象上下文、footer 和维护/端口密度。明确可方向性 review、不可签收；未批准 Goal。 |
+| 六语只读搜索 Agent | 被要求查找硬编码英文、catalog/Actions 与矩阵缺口 | 只返回宽泛文件线索，其中“translate_go 未支持增量”等未被证实；**不作为有效审计结论或通过证据**。六语结论以实际 catalog、测试和 PTY 为准。 |
+| 独立代码审查 Agent（general-purpose） | 阅读 `25e78d6a1` 实际 diff、路由/服务快照/catalog 调用链；未修改文件、未运行 Go 测试 | **无 MAJOR，3 MINOR**：无 JSON 详情箭头重复、NO_CHANGE 详情缺状态、测试未真实按 2。主 Agent 补 RED→GREEN 和 `2→details→0` 流程，提交 `94cd08544`；审查者未批准整体 Goal。 |
+| 定向设计复核 Agent | 复核 Round133 关键主页/结果文本与本轮修复 | 实际结论以本文件后续追加和 `visual-review.md` 为准；启动/文件定位不等于 PASS。 |
+| 主 Agent | 契约核对、18 屏与六语 PTY、布局模型、结果/服务/用户修复、catalog、真实客户端、r133b/c/d 门禁、脱敏、证据与报告 | 产品提交 `25e78d6a1`、`94cd08544`；最终 r133d SHA `18497599…fa65`，全量门禁与 8/8 CI。采集过程出现文件名覆盖、测试 import、并发进程、NUL 日志、字体缺字和脱敏遗漏，均保留为过程问题并以唯一命名/清理/重拍/扫描纠正，未把失败尝试计入通过数。整体 NO_GO/OPEN。 |
+
+---
+
+# 历史：Round124–132 主 Agent 与子 Agent 记录
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|

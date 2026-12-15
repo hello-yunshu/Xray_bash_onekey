@@ -1,0 +1,14 @@
+[
+  {
+    "name": "port-preview",
+    "size": [
+      80,
+      24
+    ],
+    "source": "real port dry-run preview; not applied",
+    "kind": "real-readonly",
+    "candidateSha256": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122",
+    "bytes": 664,
+    "text": "  Nodes and sharing / Change public entry port\n\n  Transport: Reality + raw\n  Current port: 8443\n  New port: 18443\n  Clients must update the connection port.\n  This moves the direct Xray listener; there is no separate Nginx front.\n  Checks for port conflicts and applicable config before the change.\n  Validation and failure recovery run through the existing transaction.\n  Connection links are hidden; press S to show them in this terminal.\n\n  S  Show old/new connection links\n  1  Confirm change\n  0  Cancel (default)\n  Confirm › "
+  }
+]

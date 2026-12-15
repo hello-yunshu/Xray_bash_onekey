@@ -1,3 +1,25 @@
+# Round133 增量：最终 18 屏、六语矩阵与结果语义修正
+
+本轮以 `dcc8dee2d` 为基线，先重拍 18/18 契约屏并核对真实来源，再由独立设计 Agent 逐屏对照 `SCREEN_SPEC.md`。初审为 **11 PASS / 6 PARTIAL / 1 FAIL**：新增、旧版、故障、relay、添加用户、移除预览、端口预览、取消、语言、英文和 ASCII 等屏通过；主要差距集中在“客户端已验证但服务未确认却显示全部成功”、结果详情/返回动作不完整、用户对象上下文不清，以及维护与端口预览的信息密度。初审不是 owner 签收，也没有把 typed 结果页当成真实事务。
+
+产品修复分两次提交。`25e78d6a1` 修正结果标题与服务拓扑判定：只有该拓扑要求的 Xray/Nginx 均为 known/active，才允许“端口、服务和客户端检查均通过”；direct 不会被一个 active Nginx 掩盖 inactive/unknown Xray，两项都 N/A 的空 root 也不能证明服务健康。`94cd08544` 根据独立代码复审补齐详情：`2` 始终打开非空的端口变化/事务状态及报告或 stderr，NO_CHANGE 明确显示“无变更”，不再重复箭头或保留旧语言缓存；新增真实 `2 → 详情 → 0` 回归。用户列表在选择前后都明确“先选编号，再用 S/C/U/R 操作该用户”。这些改动只在展示/交互适配层，未重写业务 core，未改变 CLI/JSON schema、事务、锁、权限或回滚机制。catalog 增至 **1,501**。
+
+最终候选 **r133d / `18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65`** 对应产品提交 **`94cd08544ac16807b674d7692696f4d2f3edd1e9`**，通过全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、`translate_go.py --check` 与 build，见 [r133d 门禁日志](evidence/round133-20261216/gates/r133d-full-gates.log)。该提交的 **8/8 可见 GitHub Actions 运行全部 success**（含 Test Install、real-root、production parity、catalog 和 Privacy Guard），见 [CI 快照](evidence/round133-20261216/ci/head-94cd08544-8of8.json)。前一提交 `25e78d6a1` 也曾 8/8 success，但只覆盖其自身；r133b/r133c 的过程门禁和失败 harness 记录未改写成最终通过。
+
+证据方面：
+
+- **18/18 契约屏**绑定 r133d，含脱敏原始 PTY、VT 文本和重建 PNG；另有 120×40 首页。故障屏为一次性容器内真实停止/启动 Xray，恢复后 active，配置 SHA 保持 `49cb9b46…d64d`。new/legacy/relay/users/remove/result 等受控来源逐屏标注，不代表 18 次真实写入。详见 [Round133 屏幕矩阵](design-screen-matrix-round133.json)。
+- **252 个导航/取消 PTY 帧**：6 语 × 40/80/120 列 × 24/40 行 × 首页/语言/用户列表/选中/移除预览/添加用户/取消，每语言 42 帧；结构、提示符和隐私扫描无问题。导航页在 r133b→r133d 间未改变，清单明确记录 r133b 绑定，不伪装成每帧都由 r133d 重跑。见 [六语导航截图索引](evidence/round133-20261216/locale-matrix/index.html)。
+- **108 个结果 PTY 帧**：6 语 × 6 尺寸 × ok/error/partial，全部由 **r133d** 经真实 `menuShowPublicPortResult` 交互循环渲染并确认 `0` 返回；它们是 typed state 显示夹具，**没有执行对应事务、回滚或客户端探测**，不能作为真实业务结果。
+- **144 个布局模型组合**：6 语 × 3 列宽 × 2 高度 × 首页/ok/error/partial，无超宽、超高或裸键。这是 Go 页面模型，不是 PTY 截图。
+- **真实数据面**：r133d 在一次性 Reality 节点执行只读 `--json doctor --client-probe`，返回 `REAL_CLIENT_PASS`、HTTP 200 / 64 bytes、services ok，配置 SHA 未变；doctor rc=0 仅指本次请求/相关检查，不代表所有拓扑或所有 doctor 项。见 [客户端摘要](evidence/round133-20261216/core/r133d-real-client-probe.json)。
+
+证据渲染使用 pyte/VT 网格和 CJK/阿拉伯字体回退；中文方框问题已定位为首选字体缺字并重新渲染，不是产品语言缺字。原始帧已用等长稳定别名替换测试邮箱和第二用户名，PNG 由脱敏后的字节重建。原生 RTL shaping/阅读顺序、真实终端字体、Windows ConPTY、手机 SSH、物理终端仍未实测，不能由这些 PNG 替代。
+
+整体仍 **NO_GO / OPEN**：owner 视觉接受未授予；全部真实任务×六语×尺寸矩阵、logrotate timer/保留、gRPC+Nginx/TLS 数据面、公共受信 ACME、完整拓扑/客户端、secondary/迁移/旧会话、在线 Actions 增量与第二次无变化、D2 和正式 OPS 账本仍有未关闭范围。详见 [Round133 覆盖账本](menu-coverage-round133.json)、[视觉记录](visual-review.md) 与 [Agent 记录](agent-handoffs.md)。Goal 保持 active；未合并 main、打 tag、正式发布或操作生产 VPS。
+
+---
+
 # Round132 增量：Reality 私钥轮换进入菜单
 
 在 shortId 管理页新增 `4 Rotate Reality private key`：先执行真实 dry-run，再展示“所有客户端在切换新链接前断开、旧链接无法保留”的高风险警告；必须精确输入 `rotate-reality-key`，错误短语仅本地重试，`0`/EOF 不 apply。确认页不显示旧 URI，apply 复用 core 的 `--rotate-reality-private-key --confirm-reality-rotation … --yes`，结果区分 committed、新链接 `ok` 探测、失败和独立 rollback probe，并继续使用 Round131 的 URI/UUID/sid/pbk 脱敏。catalog 增至 **1,500**，六语确认页通过 40/80/120 列 × 24 行高度与行宽模型检查。

@@ -1,0 +1,16 @@
+[2J[H[1;36m  Users[0m
+
+[2m  Node: Reality · 8443 · Users: 2[0m
+[33m  Select a user number first; then S/C/U/R act on that user. A adds a user.[0m
+
+[0m  1  user01     · Primary[0m
+[0m  2  user02    [0m
+
+  [36mA[0m  Add
+[2m  S  Share[0m
+[2m  C  QR code[0m
+[2m  U  UUID[0m
+[2m  R  Remove[0m
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  User number (0 back) › [0m

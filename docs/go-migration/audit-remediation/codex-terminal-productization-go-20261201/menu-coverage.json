@@ -1,26 +1,32 @@
 {
-  "currentRound": 132,
+  "currentRound": 133,
   "date": "2026-12-16",
-  "productHead": "27594e84a",
-  "reportingBaseCommit": "e7b9727fc",
-  "previousProductHead": "e842de230",
-  "candidate": "r132a",
-  "candidateSha256": "45645e1edb19217ca89351633e5dab065ca42ca4946d9644d85aec66d895ffcb",
-  "catalogMessages": 1500,
-  "currentCoverage": "menu-coverage-round132.json",
+  "productHead": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+  "reportingBaseCommit": "dcc8dee2df08e89a5120fd011bd751fad17a43b5",
+  "previousProductHead": "25e78d6a10d06af99ecba8960e2c0684a88ffff2",
+  "candidate": "r133d",
+  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "catalogMessages": 1501,
+  "currentCoverage": "menu-coverage-round133.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round132-20261216/",
-  "currentCI": "evidence/round130-20261216/ci/final-025c70ed8.json",
-  "ciAtReportingBase": "8/8 visible runs success at verified evidence commit 025c70ed8; later docs/CI snapshots are checked separately; e842de230 had 7 success + 1 cancelled Test Install with historical rill timeout",
+  "currentEvidenceIndex": "evidence/round133-20261216/",
+  "currentCI": "evidence/round133-20261216/ci/head-94cd08544-8of8.json",
+  "ciAtReportingBase": "94cd08544 8/8 visible runs success; evidence-only head must be checked separately after its push",
   "latestCompleteContractScreenBaseline": {
-    "round": 122,
-    "productHead": "8b3505c42",
-    "matrix": "design-screen-matrix-round122.json",
-    "note": "18/18 artifacts at r122a, not a final-SHA recheck or owner visual acceptance"
+    "round": 133,
+    "productHead": "94cd08544",
+    "matrix": "design-screen-matrix-round133.json",
+    "note": "18/18 final artifacts bound to r133d; initial independent review 11 PASS/6 PARTIAL/1 FAIL; targeted recheck recorded separately; not owner visual acceptance"
   },
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 132,
+      "productHead": "27594e84a",
+      "coverage": "menu-coverage-round132.json",
+      "note": "superseded by Round133 pointer; historical ledger remains unchanged"
+    },
     {
       "round": 131,
       "productHead": "e842de230",

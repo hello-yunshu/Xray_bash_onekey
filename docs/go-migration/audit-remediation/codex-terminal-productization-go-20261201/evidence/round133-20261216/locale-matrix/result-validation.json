@@ -1,0 +1,8 @@
+{
+  "kind": "result",
+  "records": 108,
+  "issueCount": 0,
+  "issues": [],
+  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "note": "structural/loop/bare-key validation; separate privacy scan found 0 known sensitive patterns"
+}

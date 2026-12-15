@@ -1,0 +1,24 @@
+  Utilisateurs
+
+  Nœud : Reality · 8443 · Utilisateurs : 2
+  Sélectionnez d’abord un numéro d’utilisateur, puis S/C/U/R agissent sur cet
+  utilisateur. A ajoute un utilisateur.
+
+  1  user01     · Principal
+  2  user02
+
+  A  Ajouter
+  S  Partager
+  C  QR-code
+  U  UUID
+  R  Retirer
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Numéro d’utilisateur (0 retour) ›
+
+
+
+
+
+
+

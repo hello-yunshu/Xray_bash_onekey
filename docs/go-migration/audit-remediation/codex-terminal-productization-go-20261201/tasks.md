@@ -296,7 +296,7 @@ reality-balance 双容器正式安装、真实 Reality 客户端轮询、seconda
 
 | 契约项 | 当前判定 | 真实证据与未覆盖边界 |
 |---|---|---|
-| UX01 首页与层级 | PARTIAL | 行式分组、紧凑状态、40 列与长标题换行有真实 PTY/测试；统一最终候选视觉终审和 owner 接受未完成。 |
+| UX01 首页与层级 | PARTIAL | Round133 已重拍 r133d 18 屏并完成六语×6 尺寸首页 36 帧；故障/relay/new/legacy 来源区分，120×40 有补充帧。最终设计复核与 owner 接受仍未完成。 |
 | UX02 页面/返回/结果留存 | PARTIAL | 独立结果态、显式返回、NO_COLOR 清屏与前后对照通过；并非所有任务都完成结构化结果与下一步。 |
 | UX03 安装/旧版/故障/relay | PARTIAL | 真实健康、故障、relay 安装/编辑已有证据；home-new 仅为空根发现，legacy 为只读夹具，证书临期/事务残留等完整场景未闭合，relay 探针 verdict 不回写首页。 |
 | UX04 常用任务可达性 | PARTIAL | 七类导航及用户、端口、备份、证书、服务、更新等入口存在；完整最终 SHA 任务矩阵、迁移激活、正向更新、balance 等仍有缺口。 |
@@ -305,10 +305,10 @@ reality-balance 双容器正式安装、真实 Reality 客户端轮询、seconda
 | UX07 公开端口与数据面 | PARTIAL（代表拓扑 PASS） | direct Reality 成功/失败回滚、none/ws partial、单一 Nginx/TLS 有真实客户端证据；其他传输/DNS/域名/公共 CA/全拓扑及旧会话断开未关闭。 |
 | UX08 更新状态/检查/应用 | PARTIAL | 三个入口已区分且不会未授权自动 apply；受控真实 manifest、可信正向更新和 Bash/Go 对照仍属 D2-13 OPEN。 |
 | UX09 TTY/非交互/信号 | PARTIAL | Round68 无 TTY、/dev/null、单独 --json、管道均 rc2 且不等待，stdout 无 ESC；闲置 EOF/SIGINT 有界退出。stdout/stderr redirect、所有具体 JSON 命令及输入/事务阶段信号仍未全覆盖。 |
-| UX10 结果/错误/敏感数据 | PARTIAL | 端口、用户、备份、服务等结果改善；COMMITTED 不再冒充业务成功，剩余动态报告、失败/待恢复专页和下一步仍需逐项覆盖。 |
-| UX11 六语与 Actions | PARTIAL | catalog 1125、六语主流程与格式/宽度测试通过；Round75/76 关闭两条固定警告和 12 类 balance 稳定错误，未知诊断保留；剩余动态错误/人类消息、在线 Actions 增量翻译和第二次无变化验证未完成。 |
-| UX12 布局/降级/外部终端 | PARTIAL | 六语 80/40、代表 120/高度、NO_COLOR/ASCII 有证据；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 未实测。证据图字体回退只解决截图缺字，不证明真实终端字体。 |
-| UX13 独立产品验收 | PARTIAL | Round68 独立逐屏复核 12 PASS/5 PARTIAL/1 FAIL；Round69 关闭其中 5 个 targeted 项，remove-preview 未独立目视，language 的渲染 shaping 与原生 RTL 未关闭；owner 最新接受未完成。 |
+| UX10 结果/错误/敏感数据 | PARTIAL | Round133 修正“客户端成功但服务未确认”的标题和拓扑判定，详情 2 始终有端口/状态/报告，NO_CHANGE 可进入；108 个 typed 结果帧验证真实循环和返回。其他任务动态报告、真实失败/回滚/待恢复仍需逐项覆盖。 |
+| UX11 六语与 Actions | PARTIAL | catalog 1,501；Round133 完成 252 个导航/取消与 108 个结果 PTY 帧、144 个布局模型，六语格式和目录校验通过。在线 Actions 增量生成/第二次无变化、剩余动态错误/人类消息未完成。 |
+| UX12 布局/降级/外部终端 | PARTIAL | 六语 × 40/80/120 × 24/40 均有真实 PTY 导航与结果帧，ASCII/NO_COLOR 已覆盖；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 和物理终端未实测。字体回退只用于证据图，不证明真实终端字体。 |
+| UX13 独立产品验收 | PARTIAL | Round133 独立设计初审 11 PASS/6 PARTIAL/1 FAIL；代码复审无 MAJOR、3 MINOR 已修；定向设计复核见 visual-review。owner 最新接受、完整 D2/OPS 和整体 Goal 未完成。 |
 | D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新及 Bash/Go 对照没有被本轮关闭。 |
 | 34 OPS / 已批准差异 | 历史状态保留 | 本轮未重签 32 DUAL + OPS-14/27 两项 APPROVED_DIFF，也未降低门禁。 |
 | 整体 Goal | **NO_GO / OPEN** | 未合并 main、未打 tag、未发布、未操作生产 VPS；`RELEASE_AUTHORIZED=NO`。 |

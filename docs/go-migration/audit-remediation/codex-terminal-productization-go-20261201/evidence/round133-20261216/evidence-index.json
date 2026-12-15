@@ -1,0 +1,36 @@
+{
+  "round": 133,
+  "date": "2026-12-16",
+  "productCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+  "candidate": "r133d",
+  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "entrypoints": {
+    "report": "../../report.md",
+    "tasks": "../../tasks.md",
+    "visualReview": "../../visual-review.md",
+    "agentHandoffs": "../../agent-handoffs.md",
+    "coverage": "../../menu-coverage-round133.json",
+    "screenMatrix": "../../design-screen-matrix-round133.json",
+    "beforeAfter": "before-after-18.html",
+    "localeIndex": "locale-matrix/index.html",
+    "gates": "gates/r133d-full-gates.log",
+    "ci": "ci/head-94cd08544-8of8.json",
+    "realClient": "core/r133d-real-client-probe.json"
+  },
+  "counts": {
+    "contractScreens": 18,
+    "navigationPTY": 252,
+    "resultPTY": 108,
+    "layoutModels": 144,
+    "catalogMessages": 1501,
+    "ciVisibleRuns": 8,
+    "ciSuccess": 8
+  },
+  "boundaries": [
+    "Result ok/error/partial are typed display states through the real interactive loop; no transaction/rollback executed by the fixture.",
+    "252 navigation frames are bound to r133b because those pages did not change in r133c/d; 108 result frames are r133d.",
+    "new/legacy/relay/users/remove are controlled fixtures or cancellation; not 18 real writes.",
+    "PNG is VT reconstruction, not physical terminal photo; native RTL/Windows/mobile not proven.",
+    "Overall GOAL remains NO_GO/OPEN; owner visual acceptance NOT_GRANTED."
+  ]
+}

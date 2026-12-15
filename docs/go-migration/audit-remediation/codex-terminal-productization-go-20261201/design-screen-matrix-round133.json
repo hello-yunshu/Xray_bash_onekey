@@ -1,0 +1,424 @@
+{
+  "round": 133,
+  "date": "2026-12-16",
+  "contractScreens": 18,
+  "captured": 18,
+  "productCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+  "candidate": "r133d",
+  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-healthy.pty.log",
+      "renderText": "final-vt/home-healthy.render.txt",
+      "png": "final-vt/home-healthy.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real read-only Xray status in disposable container",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "77ee1ed6c5c6ad4c8236171dcd1b25c77bf2c9bc987f99d75676a08b3dad6438",
+        "png": "aa3ba8bcda2ede3e9b4b662440e317cbbe60ad088d3c3cd55712f5f2f089e665",
+        "renderText": "672a1118127c03eda4825f7d715abb50b03223c2778ccf3bf06ee4543eb66d85"
+      }
+    },
+    {
+      "id": "home-narrow",
+      "columns": 40,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-narrow.pty.log",
+      "renderText": "final-vt/home-narrow.render.txt",
+      "png": "final-vt/home-narrow.png",
+      "pngDimensions": [
+        384,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "same real home at 40 columns",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53",
+        "png": "5537d3605d62f18abb08182b9984048d2b5e3f1f08c9fc5c72b71090727bf998",
+        "renderText": "236147ca6547a13b4967f6f653d0263bec41e7a3830bc1c66a15df50786be5c3"
+      }
+    },
+    {
+      "id": "home-new",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-new.pty.log",
+      "renderText": "final-vt/home-new.render.txt",
+      "png": "final-vt/home-new.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "synthetic empty install root",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b",
+        "png": "89a831d4e3e907832a3fbef1aa7a3726f7e32d73b7e120b0d6151ff9b1682629",
+        "renderText": "7a356773f27e4d271ff84a35d8c238af49925779006e738bbf3f9603dbdf2519"
+      }
+    },
+    {
+      "id": "home-legacy",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-legacy.pty.log",
+      "renderText": "final-vt/home-legacy.render.txt",
+      "png": "final-vt/home-legacy.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "synthetic legacy discovery metadata",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b",
+        "png": "445d7e89594fce63ac2494b694f7b1408992fb1a021fa0c36ed87fe41ed5a374",
+        "renderText": "c67fc28c380acab70851ef8bd3f02b0d38a143f7e8435b4d9bf4ffce45bcbb74"
+      }
+    },
+    {
+      "id": "home-fault",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-fault.pty.log",
+      "renderText": "final-vt/home-fault.render.txt",
+      "png": "final-vt/home-fault.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "temporary real Xray stop; restarted and config SHA restored",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "13afc03f13b86e56082c4408e40f5f55e817bf595faaac230d5de1762347e058",
+        "png": "e7710d0efe9159434b933cc10715d444b801302cb0f278402224f10f0d0924e8",
+        "renderText": "3f445f78f312653fb21542c7aac596d3ee0314a3688bf30e91bf22ceaf38ccd9"
+      }
+    },
+    {
+      "id": "home-relay",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-relay.pty.log",
+      "renderText": "final-vt/home-relay.render.txt",
+      "png": "final-vt/home-relay.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "synthetic valid relay metadata/fragment; no real forwarding proof",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "141157811e54bbeacd66ecca719a327dcebe61cea9865a67b79ba10924e6565e",
+        "png": "0d9b41f8e02ccaad5994094a5495378843574444ecb9b12b067166d451547e7b",
+        "renderText": "ff5b9933fbc9870c6859e8e2bd28c35a5aa6982ffb700019ead9bdee5edf19a4"
+      }
+    },
+    {
+      "id": "users",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/users.pty.log",
+      "renderText": "final-vt/users.render.txt",
+      "png": "final-vt/users.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "controlled two-user display root; second user synthetic",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "0b7b06119f0b33bd05c2f7e6d2bac5a9f048e4d142de9e022698004ad7bb062e",
+        "png": "f0175d698271cdf19d9bb1c65bc2959b46438396144c976253613dbdd160787e",
+        "renderText": "fab2014f8cc191c44ce4cd12f6b5460e535a0fd2d89443e1b09962cae0a764ba"
+      }
+    },
+    {
+      "id": "add-user",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/add-user.pty.log",
+      "renderText": "final-vt/add-user.render.txt",
+      "png": "final-vt/add-user.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real add-user input page; cancelled before write",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "888a55279ec5e697494da3104a041a82474cc4e6a9a07e93bdfeea1472c15a29",
+        "png": "05f27bfa429514c3b96d6e60f159f6236963a71deecc97eded847304d42f4f3f",
+        "renderText": "b94130c2955b3a85219d4c943e537281bb62ca1a336ce298bf9f115a0592248b"
+      }
+    },
+    {
+      "id": "remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/remove-preview.pty.log",
+      "renderText": "final-vt/remove-preview.render.txt",
+      "png": "final-vt/remove-preview.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real non-primary dry-run confirmation; cancelled before apply",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "b5d70be59a1cafde39e9e010388b4bbf86f3bd04d3fc7e5c48873f00bfc58903",
+        "png": "085d391db1f639faea944df62968d7447da200a722627916ace77dae77d81672",
+        "renderText": "75a980e231731e9391da9beacf7807c738a05e2b870487d83165686ffcf55c95"
+      }
+    },
+    {
+      "id": "port-preview",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/port-preview.pty.log",
+      "renderText": "final-vt/port-preview.render.txt",
+      "png": "final-vt/port-preview.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real port dry-run preview; not applied in Round133",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "c4563abe0ba85994f663cd0f1521d61aa9a3b2c8d1d26e9910f8cd4c53ab7fed",
+        "png": "1ab937469f06400b0027bc178e4996e5c6813479eb13168f14964c296d4bf9a9",
+        "renderText": "cdcaa199aabaee773bd5cdff9bded7bb094f4a59618c068aa79ab93f88b7f361"
+      }
+    },
+    {
+      "id": "result-ok",
+      "columns": 80,
+      "rows": 24,
+      "raw": "locale-matrix/result-raw/en-80x24-result-ok.pty.log",
+      "renderText": "final-vt/en-80x24-result-ok.render.txt",
+      "png": "final-vt/en-80x24-result-ok.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "typed result through real interactive result loop; no transaction",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "206a63660ecdafae18220d65cc33a602d57cb764e89ad293bb9f4d08106f2f52",
+        "png": "5d33ae39c6bf20e3826ba45c76dbcf7c9b050c45096a4b5e7b5ec33c9264ef1d",
+        "renderText": "a18992b40886810489e262ad4367177686a8a0759cf5654ee7d4628521d2bfe1"
+      }
+    },
+    {
+      "id": "result-error",
+      "columns": 80,
+      "rows": 24,
+      "raw": "locale-matrix/result-raw/en-80x24-result-error.pty.log",
+      "renderText": "final-vt/en-80x24-result-error.render.txt",
+      "png": "final-vt/en-80x24-result-error.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "typed rollback-ok display fixture; no rollback executed",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "fd34abc3e7b88960c89e127ff3aba0aa45bddab1c956dd21b2eda03d94793140",
+        "png": "ffbb85feda6dc2e1bd00c01655907327104b84d36030e1f24aaa536a48593949",
+        "renderText": "75e6e25b004b6d3fa35b32811c7bffbc8b96175a1acf03a4b938db6e91250fb8"
+      }
+    },
+    {
+      "id": "result-partial",
+      "columns": 80,
+      "rows": 24,
+      "raw": "locale-matrix/result-raw/en-80x24-result-partial.pty.log",
+      "renderText": "final-vt/en-80x24-result-partial.render.txt",
+      "png": "final-vt/en-80x24-result-partial.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "typed partial result display fixture; no transaction",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "71ce705d6b8f27efe2b0c8b18dddf6e990a2c9b9b4a3a4a7432f29a8a7ff8587",
+        "png": "8c9d1c06385e5bb4a516e7d7647af0f8fa3dc64c0b478ee37c581dd1a0b6335d",
+        "renderText": "ca964c7071e08371d5237ede7db6ec6b100da007411c78e3d814c707ee7b6d2e"
+      }
+    },
+    {
+      "id": "result-cancel",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/result-cancel.pty.log",
+      "renderText": "final-vt/result-cancel.render.txt",
+      "png": "final-vt/result-cancel.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real add-user cancellation; no apply",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "0018c999a6c70b85fbef65a7a5c1d85eedde074fa987d6143324b4eea8ec0e0a",
+        "png": "fdc87660bb9341e9e58cd3e48259557f02ef148a8fc087405d22bb67bec3a83c",
+        "renderText": "e36e69e8e9fbc64389571619e2876d66b47a3e2b78667e9fb9c75a7a684e66c3"
+      }
+    },
+    {
+      "id": "maintenance",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/maintenance.pty.log",
+      "renderText": "final-vt/maintenance.render.txt",
+      "png": "final-vt/maintenance.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real read-only maintenance group",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "2f4513b4d89568e998dd4b6bc560c913504d8c5210d414f7762d7285689f6df7",
+        "png": "749e68dd338bcddc9a15d146470242c400869d59435c5413cc2ab20248e3be9a",
+        "renderText": "ffe9aa45796ddc3cdb0834d59251d9dabe38407718b888fac55eb3741f1c558a"
+      }
+    },
+    {
+      "id": "language",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/language.pty.log",
+      "renderText": "final-vt/language.render.txt",
+      "png": "final-vt/language.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real language chooser; no selection persisted",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578",
+        "png": "16c3c52d23d6d68174a0a680588450792dc312369b866a7c0ca9c914a6881a29",
+        "renderText": "4e26082f6dea5e69587e17d19f163caf49ca72278e0f8f4ae971f2c69485af4b"
+      }
+    },
+    {
+      "id": "home-en",
+      "columns": 80,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-en.pty.log",
+      "renderText": "final-vt/home-en.render.txt",
+      "png": "final-vt/home-en.png",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real English home",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "b32dffa3b3b6e1cc4a29f18fdfa8dcc49ecbe22cb099ee05d628da1c6e249605",
+        "png": "ebdc6976c6b0698c00aa58fbafca73e20a4aef0ec60b9ed8d8d82f863459f465",
+        "renderText": "37f72995005aa960d66f74bae0b5713ab194e3f6c53a3a9f7753eeb046c17afa"
+      }
+    },
+    {
+      "id": "home-ascii",
+      "columns": 40,
+      "rows": 24,
+      "raw": "final-18screen-raw/home-ascii.pty.log",
+      "renderText": "final-vt/home-ascii.render.txt",
+      "png": "final-vt/home-ascii.png",
+      "pngDimensions": [
+        384,
+        504
+      ],
+      "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+      "candidateCommit": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
+      "sourceKind": "real ASCII/NO_COLOR home at 40 columns",
+      "writeConfirmed": false,
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "sha256": {
+        "raw": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf",
+        "png": "4cf065a4dc892eec1e4d0a7977570a666877268195b2ced25d43b41962266cdc",
+        "renderText": "0ee9dc9d7d2ceb13589cd9eb2dae424c97371148fd3db7c90da0c67396482107"
+      }
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "home-healthy-120x40",
+      "columns": 120,
+      "rows": 40,
+      "raw": "final-18screen-raw/home-healthy-120x40.pty.log",
+      "png": "final-vt/home-healthy-120x40.png",
+      "renderText": "final-vt/home-healthy-120x40.render.txt",
+      "sourceKind": "supplemental real wide/tall home"
+    }
+  ],
+  "independentInitialReview": {
+    "counts": "11 PASS / 6 PARTIAL / 1 FAIL",
+    "scope": "initial r133a 18 text frames and some PNGs",
+    "notOwnerAcceptance": true
+  },
+  "boundary": "18 artifacts do not mean 18 real transactions or owner acceptance. Ok/error/partial are typed display states through the real result loop; users/relay/new/legacy are controlled fixtures. Raw evidence was sanitized with stable aliases; PNGs were re-rendered from sanitized raw. r133d result matrix supersedes r133c for final binding."
+}

@@ -1,4 +1,28 @@
-# 当前增量视觉记录（2026-12-16，Round130）
+# Round133 最终 18 屏与六语视觉复核
+
+## 独立初审
+
+独立设计 Agent 完整阅读 SCREEN_SPEC、18 份 Round133 初始文本并查看其可读取的 PNG，按契约顺序给出 **11 PASS / 6 PARTIAL / 1 FAIL**。通过：home-new、home-legacy、home-fault、home-relay、add-user、remove-preview、port-preview、result-cancel、language、home-en、home-ascii。PARTIAL：home-healthy、home-narrow、users、result-error、result-partial、maintenance；FAIL：result-ok。
+
+最高置信问题为：①“修改成功”与“服务未确认”同时出现；②结果页缺少样例中的详情/诊断和完整返回；③users 先选对象还是直接按 S/C/U/R 不清晰；④`?/L` 与 `0` 返回在不同采集方式下不一致；⑤维护“更新”和端口预览长说明/主动作层级仍有差距。审查者明确：可交 owner 方向性 review，不可签收；未运行事务或测试，未授予 owner/Goal 接受。
+
+## 主 Agent 核对与修复
+
+- 结果标题改为只声明“端口已变更；客户端请求已验证”；只有拓扑要求的服务全部 known/active 才使用“端口、服务和客户端检查均通过”。direct 必须确认 Xray，托管 Nginx 必须确认 Xray+Nginx，N/A 或全未知不冒充健康。
+- 结果详情 `2` 始终有真实内容：端口变化、事务状态以及 typed report/stderr；NO_CHANGE 也可进入。真实交互循环统一提供 `0 返回 · ? 帮助 · L 语言`。早期直接调用 renderer 的截图漏掉循环 footer/prompt，属于采集夹具边界，已改用 `menuShowPublicPortResult` 重拍。
+- users 在未选择时提示“先选用户编号，再用 S/C/U/R”，选中后显示对象和同一下一步；保留 primary 保护。
+- 维护父页仍是五个任务组，“更新”进入独立的状态/检查/应用/配置子页。主 Agent 不采纳“把三个动作重新塞回父页”的低置信建议，因为现有信息架构与 GOAL 的分层要求一致；父页顶部已说明检查与应用分离。该屏相对样例仍是 PARTIAL 差异，不宣称完全一致。
+- 端口预览保留拓扑、冲突检查、事务恢复和 S 显示链接等安全信息；没有为缩短页面删除关键风险，因此与概念样例的密度差异继续记录。
+
+## 最终真实图像与边界
+
+[18 屏 before/after](evidence/round133-20261216/before-after-18.html) 对照 Round122 与本轮 r133d；[六语导航/取消索引](evidence/round133-20261216/locale-matrix/index.html) 包含 252 帧，另有 108 个结果帧。所有 PNG 都由真实 PTY 字节经 VT100 模拟器重建，不是设计样例或物理终端照片。中文方框曾是证据渲染器首选字体缺字，已用 CJK 回退重新生成；波斯语采用可用字体渲染，但这不证明原生 RTL shaping、阅读顺序或真实终端表现。
+
+结果 ok/error/partial 是 typed state 显示夹具；new/legacy/relay/users/remove 是受控状态或取消流程。owner 视觉接受仍为 **NOT_GRANTED**。最终结论：指定差距已收敛并有回归/截图证据，但 18 屏完全符合、六语全任务、ANSI/原生字形和 owner 签收仍不能宣称完成。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史：Round130 增量视觉记录（2026-12-16）
 
 新增 Reality 移除对象列表、精确键入确认与结果页。真实 40 列帧发现底部长 prompt 不会随摘要折行，英文/法文等存在超宽；已把完整后果留在正文、底部改为短 prompt，并加入六语 × 40/80/120 的高度与行宽回归。最终 zh/fr 40×24、en 80×24 帧已重建查看，未见超宽或提示丢失。早期溢出帧保留为 `pre-prompt-fix`，不作为通过证据。公开脱敏使用与真实 ID 等长的合成十六进制值，避免改变换行。
 
