@@ -1,4 +1,14 @@
-# 当前视觉与设计对照（2026-12-15，Round121）
+# 当前视觉与设计对照（2026-12-15，Round122）
+
+[Round122 屏幕矩阵](design-screen-matrix-round122.json) 的 18/18 屏均绑定 **r122a / `8b3505c42`**，不再使用上一轮 14+4 的混合候选。每屏都有脱敏真实 PTY、VT 文本和 PNG；尺寸全部符合契约，未发现裸 catalog 键。独立 Agent 对照 SCREEN_SPEC 完整阅读 18 份 render 文本，结论为 **17 PASS / 1 PARTIAL / 0 FAIL**。唯一 PARTIAL 是 users 与 remove-preview 的公开脱敏把多个账户写成同一别名，造成“31 用户却全部同名”的假象；原始帧确认账户不同。改为稳定的一一对应别名后，限定复核 **CLOSED（仅证据可辨识性）**。
+
+本轮还修复了独立静态/交互审查发现的四类问题：波斯语数字提示与 parser 不一致、非法确认直接取消、结果页空行退出、未知 Nginx 拓扑误按 direct；`B` 诊断备份快捷键与新增返回判断的冲突也在测试中发现并修复。波斯语 `۰` 的真实 PTY 返回已单独取证。
+
+**仍不能称为完整视觉验收**：审查者只成功查看少数 PNG，多数图片受读取限制；未完成 ANSI 色彩、实际字形/shaping、光标、物理终端和 owner 目视签收。六语 × 全 18 屏、120 列/40 行、全结果状态仍未覆盖。前后对照可逐屏查看 [Round121](evidence/round121-20261215/rendered/) 与 [Round122](evidence/round122-20261215/rendered/) 的真实转录重建图；设计样例只用于对照，未混入实机证据。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史：Round121 视觉与设计对照
 
 [统一屏幕矩阵](design-screen-matrix-round121.json) 已覆盖 18/18 真实 PTY：14 屏 r121a、4 屏 r121b；每屏均有脱敏 transcript、VT 文本和 PNG。独立 Agent 完整阅读 18 份 render 文本，初审 **14 PASS / 4 PARTIAL / 0 FAIL**，四项修正后的限定复查均 **CLOSED**。它没有评价 ANSI 色彩、真实字形、光标或图片，因此不是完整视觉 PASS，更不是 owner 接受。
 

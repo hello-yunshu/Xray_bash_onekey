@@ -1,0 +1,17 @@
+[2J[H[1;36m  Nœuds et partage / Port[0m
+
+[0m  Transport : Reality + raw[0m
+[2m  Port actuel : 8443[0m
+[0m  Nouveau port : 18445[0m
+[33m  Mettez à jour le port de connexion[0m
+[33m  client.[0m
+[2m  Déplace le port Xray direct ; pas de[0m
+[2m  façade Nginx.[0m
+[2m  Contrôles port/config avant[0m
+[2m  application ; reprise[0m
+[2m  transactionnelle en cas d’échec.[0m
+
+  [36mS[0m  Liens
+  [36m1[0m  Confirmer le changement
+[2m  0  Annuler (par défaut)[0m
+[1m  Confirmer › [0m

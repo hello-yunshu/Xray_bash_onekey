@@ -1,4 +1,12 @@
-# 当前状态（2026-12-15，Round121）
+# 当前状态（2026-12-15，Round122）
+
+18/18 契约屏已统一到 r122a / `8b3505c42`，真实 PTY、脱敏转录、VT 文本和 PNG 齐全；独立文本审查 17 PASS / 1 PARTIAL，用户别名碰撞修正后限定 CLOSED。48/48 六语任务帧采集成功，波斯语 `۰` 返回经真实输入验证。数字归一化、非法确认重试、结果页空行保留、`B` 键冲突和未知 Nginx 拓扑阻断均有回归测试；catalog 1,413。r122a 全量门禁通过，`8b3505c42` 8/8 可见 CI 成功。
+
+未完成：owner 视觉接受与完整颜色/字形终审、六语 × 全部 18 屏/全结果/120 列与 40 行、原生 RTL/Windows/手机、剩余动态消息与全路径 PTY、公共 ACME/Nginx 变更回滚、全拓扑/客户端/多 inbound、secondary/迁移恢复/旧会话、在线 Actions、D2/OPS。整体 **NO_GO / OPEN**。详见 [屏幕矩阵](design-screen-matrix-round122.json) 与 [Round122 覆盖账本](menu-coverage-round122.json)。
+
+---
+
+# 历史状态（Round121）
 
 18/18 契约屏已有真实 PTY、VT 文本和 PNG：14 屏 r121a/`37861c9f1` + 4 屏 r121b/`340d91953`。独立文本初审 14 PASS / 4 PARTIAL / 0 FAIL，四项限定复查 CLOSED；不是六语、图片/字形或 owner 签收。真实用户增删/取消、Reality 成功/拒绝回滚和 none/ws partial 已在一次性容器完成并恢复配置。r121a/b 全量门禁通过，catalog 1,411；`37861c9f1` 8/8 CI，`340d91953` CI 以本轮快照为准。
 

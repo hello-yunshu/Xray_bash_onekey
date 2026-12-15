@@ -1,4 +1,17 @@
-# Round121 子 Agent 与主 Agent 记录（2026-12-15）
+# Round122 子 Agent 与主 Agent 记录（2026-12-15）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 数字输入只读搜索 Agent | 检查六语数字提示与 parser，定位波斯语 `۰` 及 inbound/user/port 等提示 | 发现多处本土数字提示与 ASCII parser 不一致；另报告 certificate 提示误报，人工复核该条实际已是 ASCII `1/0`，未据此修改。 |
+| 18 屏静态设计审查 Agent | 阅读 SCREEN_SPEC、18 份 Round121 render 与当前源码 | 提出确认页非法输入退出、结果页空行返回、未知 Nginx 误判 direct、用户名 `0` 取消四项；主 Agent 逐条用源码/契约证实并修复。审查未运行动态测试。 |
+| 输入安全独立 diff Agent | 只读审查本轮未提交交互 diff 与调用链 | 发现“校验接受波斯数字但原始值继续传入 core，下游仍 Atoi”的真实断裂；主 Agent 补 balance/install/relay 规范化和 argv 回归。其余未报高置信问题。 |
+| 六语帧独立审查 Agent | 阅读 r122a 48 帧脱敏转录 | 高置信问题 NONE；明确未由转录证明波斯语按键、未验证原生 RTL/bidi、脱敏同一性当时受限。波斯语按键由主 Agent 另行真实 PTY 证据补齐。 |
+| 18 屏独立设计 QA Agent | 对照 SCREEN_SPEC 阅读 18 份 r122 render，抽查 PNG/源码 | 初审 17 PASS / 1 PARTIAL / 0 FAIL；PARTIAL 为脱敏碰撞导致 users/remove-preview 看似重名。稳定别名后同一 Agent 对证据可辨识性限定 CLOSED；未授予 owner 视觉或整体 Goal。 |
+| 主 Agent | 共享输入/确认/结果/拓扑、catalog、回归、r122a 构建与全量门禁、真实 PTY、事务、脱敏渲染、账本与 CI | 产品提交 `8b3505c42`；18/18 同候选、48/48 任务帧；Reality 成功/回滚与 partial 真实执行。部分采集脚本出现路径/引号/旧默认 SHA 元数据问题，均保留事实并核对实际 preflight/帧时间；未把这些 harness 事故记成产品失败或业务通过。 |
+
+---
+
+# 历史：Round121 子 Agent 与主 Agent 记录
 
 | 参与者 | 实际范围 | 结果与边界 |
 |---|---|---|

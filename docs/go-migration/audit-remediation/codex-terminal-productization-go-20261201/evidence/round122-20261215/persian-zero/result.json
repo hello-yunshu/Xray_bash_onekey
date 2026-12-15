@@ -1,0 +1,16 @@
+{
+  "candidate": "/tmp/idleleo-r122a",
+  "actions": [
+    "wait-home",
+    "۲ enter users",
+    "۰ back"
+  ],
+  "invalidShown": false,
+  "usersPromptShown": true,
+  "bytes": 2440,
+  "writeConfirmed": false,
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "realInput": "Persian U+06F0 zero",
+  "expectedBehavior": "return from users page without invalid choice",
+  "observed": "prompt shown; no invalid message; no write confirmation"
+}

@@ -1,4 +1,16 @@
-# 最新状态指针（2026-12-15，Round121）
+# 最新状态指针（2026-12-15，Round122）
+
+本轮将 **18/18 契约屏统一到同一真实候选 r122a / `8b3505c42`**，每屏均有脱敏 PTY、VT 文本和 PNG；18/18 artifact 尺寸与裸 catalog 键检查通过。独立文本审查为 **17 PASS / 1 PARTIAL / 0 FAIL**；唯一 PARTIAL 是公开脱敏把多个 `userNN` 合并成同一别名，并非已证实的产品重名。改为按原编号稳定映射不同别名后，限定复核 **CLOSED（仅证据可辨识性）**。这不是 owner 视觉签收，也不是颜色、字形、物理终端或全流程 PASS。
+
+产品修复集中在已证实的交互缺陷：波斯语/阿拉伯语等 Unicode 十进制数字可用于菜单与端口，且规范化后的 ASCII 值会继续传给 core；普通 `0` 保持取消，用户名等自由文本可用 `\0` 输入字面值 `0`；非法确认局部重试，空回车仍为默认否；结果页空行不再吞没结果，`B` 上下文动作不再被返回键吞掉；未知/错误/歧义 Nginx 拓扑在 dry-run 前阻断，只有明确 known / not-applicable 才分别按 Nginx / direct 处理。新增 2 条六语词条，catalog **1,413**。
+
+另完成 **48/48** 六语任务帧（users/add-user/remove-preview/port-preview × 六语 × 40/80 列），均停在输入或预览，`writeConfirmed=false`；独立文本审查 NONE。波斯语 `۰` 返回另有真实 PTY 输入记录。真实事务在一次性容器完成：Reality `8443→18445` 成功且产品客户端探测通过，随后恢复 8443 与配置 SHA；REJECT 失败回滚并删除规则；none/ws `18088→18087` 为已提交但客户端未验证的 partial，最终停在 18087。故障/relay 屏使用临时服务停止或 `/tmp` 元数据夹具并恢复。
+
+r122a 全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与构建通过，SHA-256 `bc7c3141…b405d`；`8b3505c42` 的 **8/8 可见运行成功**（七个主工作流及一次额外 Privacy Guard）。整体仍 **NO_GO / OPEN**：owner 视觉、六语 × 全 18 屏/全结果/全尺寸、原生 RTL、Windows/手机、公共 ACME、Nginx/TLS 变更回滚、全拓扑与客户端矩阵、secondary/迁移/旧会话、在线 Actions、D2 与 OPS 未关闭。详见 [Round122 屏幕矩阵](design-screen-matrix-round122.json)、[覆盖账本](menu-coverage-round122.json) 与 [证据目录](evidence/round122-20261215/)。
+
+---
+
+# 历史状态指针（Round121）
 
 本轮首次在**同一产品主线的紧邻候选**上完成 18/18 契约屏真实 PTY 采集、VT 文本与 PNG：14 屏为 r121a/`37861c9f1`，home-fault、home-relay、maintenance、result-error 经独立文本初审后由 r121b/`340d91953` 重拍。独立审查初始 **14 PASS / 4 PARTIAL / 0 FAIL**；四项分别为 `None + ws`、歧义 `[x]`、中文错误建议孤行、维护编号间距，限定复查均 **CLOSED**。这不是六语、颜色/字形、物理终端或 owner 验收。
 

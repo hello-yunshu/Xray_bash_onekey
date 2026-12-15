@@ -1,0 +1,433 @@
+{
+  "round": 122,
+  "date": "2026-12-15",
+  "candidate": "r122a",
+  "productCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "contractScreens": 18,
+  "sameCandidateScreens": 18,
+  "artifactIssues": [],
+  "independentTextReview": {
+    "initial": "17 PASS / 1 PARTIAL / 0 FAIL",
+    "partial": "users evidence used colliding sanitized alias, not proven duplicate product accounts",
+    "recheck": "PARTIAL CLOSED for evidence identifiability after stable distinct aliases",
+    "scope": "information hierarchy/state/navigation text; most PNGs not viewed; no owner acceptance"
+  },
+  "screens": [
+    {
+      "id": "home-healthy",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-healthy.pty.png",
+      "renderText": "rendered/home-healthy.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-healthy.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "5bfe68d2fcb49248de918021b372c5368cffe06ab5452c30d1b1e2dda61ac9d1",
+        "render": "672a1118127c03eda4825f7d715abb50b03223c2778ccf3bf06ee4543eb66d85",
+        "sanitized": "77ee1ed6c5c6ad4c8236171dcd1b25c77bf2c9bc987f99d75676a08b3dad6438"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual real read-only status",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-narrow",
+      "columns": 40,
+      "rows": 24,
+      "png": "rendered/home-narrow.pty.png",
+      "renderText": "rendered/home-narrow.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-narrow.pty.log",
+      "pngDimensions": [
+        384,
+        504
+      ],
+      "sha256": {
+        "png": "b0ce8e9f46244f0e36b52e87257e350d5278f1a1cbab5daf34609018769b18f8",
+        "render": "236147ca6547a13b4967f6f653d0263bec41e7a3830bc1c66a15df50786be5c3",
+        "sanitized": "2a974bd2c2dc75ca0eb0f3d702eccbe62631deb1f0f03276d1b455d0b45f8c53"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual real read-only status",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-new",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-new.pty.png",
+      "renderText": "rendered/home-new.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-new.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "adf7ee859c5d8558065003a017e399b740dfb18bcd1c9ddb640452a1c0605078",
+        "render": "7a356773f27e4d271ff84a35d8c238af49925779006e738bbf3f9603dbdf2519",
+        "sanitized": "db4003e04c840bd5a0d79249acd8dd6e35b00db0f553264977ed5241d047ad2b"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual synthetic empty root",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-legacy",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-legacy.pty.png",
+      "renderText": "rendered/home-legacy.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-legacy.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "60d907d515094ae8d3acd3b1437baf4fb72c3631f1835a9dc3095bfe31e8c3a3",
+        "render": "c67fc28c380acab70851ef8bd3f02b0d38a143f7e8435b4d9bf4ffce45bcbb74",
+        "sanitized": "e512ab99f1ce120ec4687b415f7e191114d08f10c8cd485075d538514e65464b"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual synthetic legacy root",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-fault",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-fault.pty.png",
+      "renderText": "rendered/home-fault.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-fault.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "c6ee8345eff33627655cfe6683eb78453989066b8f0efc036b91721664803d20",
+        "render": "7f2fcee8b11c6492b7e8767419e08911217b806db115af10fc02fbeb11020fbe",
+        "sanitized": "3f1743046949cdaa8c4b3c655a17aa3cc9bd51adf196296367ed6aa00e32c78e"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-partial-pty real temporary Xray stop; recovered active/config unchanged",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-relay",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-relay.pty.png",
+      "renderText": "rendered/home-relay.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-relay.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "aada0d389025c5bfadfb161d54f3295ecc17e3f82089b44e871a91d071b0ba75",
+        "render": "b0b60f88915045d4e703a026e55f286b21f909d75d079cbb68a7d31dce362dc8",
+        "sanitized": "e5bc63d7e08167f72905fdc9bdad62861e60776488a993b7bf37431c03f86680"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-partial-pty temporary /tmp/r121-relay-root metadata and unreferenced fragment; restored",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "users",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/users.pty.png",
+      "renderText": "rendered/users.pty.render.txt",
+      "sanitizedTranscript": "sanitized/users.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "3452e579e76b057aa28bf0ae32167dfb0abd5740928b46bf181128bad91f976b",
+        "render": "d64648fe0edd2ce19f94356cc60ee5050b439e351bd5225dd56c1caf6981e48e",
+        "sanitized": "7322cd3576c9aa0ccec91ebd350b9f309aba7eb0f7dfd20cc9fe3b094eecf0f0"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r34 /tmp/r111-root 31-user read-only display fixture",
+      "textReview": "PASS_AFTER_DISTINCT_SANITIZED_ALIASES; previous PARTIAL was evidence collision, recheck CLOSED for identifiability only",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "add-user",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/add-user.pty.png",
+      "renderText": "rendered/add-user.pty.render.txt",
+      "sanitizedTranscript": "sanitized/add-user.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "4223116830cad82cae21acf33579c9c925326ff17d3e6b20c18d2959162d77bc",
+        "render": "0291e4b034c80b174b2fcb8771164baddd7b4a52dd65dcb8c6255af6ab1210cc",
+        "sanitized": "3c3aebecc360bbb9dbc4581603664cded1ce38eccc5ebd39db92447bf3c72067"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r34 /tmp/r111-root; captured before name submission",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/remove-preview.pty.png",
+      "renderText": "rendered/remove-preview.pty.render.txt",
+      "sanitizedTranscript": "sanitized/remove-preview.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "49d318cb4cb04a0d083d53e90dbbdb82cced10287c9a1265fbb079ba2f6a0321",
+        "render": "76c50e672c706379ed955120265747b50faa0feeff35425398733c6ac1638a20",
+        "sanitized": "27ce985e59dcfccf45d7c34c20cefdd80a6e271f9ac94ad0c0d2f0a9cf2afa2f"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r34 /tmp/r111-root; target user30; no removal confirmation",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "port-preview",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/port-preview.pty.png",
+      "renderText": "rendered/port-preview.pty.render.txt",
+      "sanitizedTranscript": "sanitized/port-preview.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "a4af7fbbd1193bb310d07a0325f8d2abe6ff410382bc20fc83f915c072c754c2",
+        "render": "5699dfc0526f792934a1f98793e29d6615b19dadd633e30d78f6ae00a1cac252",
+        "sanitized": "d70a44fe06cc3cf9af92c0ffb0b657c724745450d2588d1924a38d2c5ddf1855"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-port-pty real dry-run before 8443->18445",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "result-ok",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/result-ok.pty.png",
+      "renderText": "rendered/result-ok.pty.render.txt",
+      "sanitizedTranscript": "sanitized/result-ok.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "53307c3d5fe3ab32254067f0c473a56d6a69709aff92b7720a06ca9a45f6c0c9",
+        "render": "515ed9503abafe2512f799d20dda17b2bedaa5911c895940d2e6b5d128d1631f",
+        "sanitized": "288af2ef4069fd0e15daf39d9f775e495d02e39eb667da198159145e0c433556"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-port-pty real committed 8443->18445 and client probe PASS; restored 8443",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "result-error",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/result-error.pty.png",
+      "renderText": "rendered/result-error.pty.render.txt",
+      "sanitizedTranscript": "sanitized/result-error.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "01046648007259c87452ad95fab91226b32a2eb9dc978cc57290b33fcc9f24e0",
+        "render": "6dd79ec9f93b7b1428e0746dc413a2cdcfe0e473248aaf8854df6bc1318d0eed",
+        "sanitized": "7735467e9a7f0126d1c5ec38acef4058bd064b158f5ea9a05513c815eaf6dc46"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-port-pty real REJECT failure with verified rollback; rule removed/config restored",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "result-partial",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/result-partial.pty.png",
+      "renderText": "rendered/result-partial.pty.render.txt",
+      "sanitizedTranscript": "sanitized/result-partial.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "eafaa797e2e16e8cb27349436fbcea6fcbc9312398f9f9021cd5aabc6ee108ce",
+        "render": "b0896f1714c56458577f713573bdfd94af2cbf8610f1f9ea5e9adc2bfb3bf9e5",
+        "sanitized": "07d1c15ac3f4400fef7bd25535ca3a6822b5e04a261bee259dd6a9eb03af3880"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r114-partial-pty real committed 18088->18087 none/ws; client unverified; final 18087",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "result-cancel",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/result-cancel.pty.png",
+      "renderText": "rendered/result-cancel.pty.render.txt",
+      "sanitizedTranscript": "sanitized/result-cancel.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "cd64969dbf3f5e85c0076fc0e4e40266e1c1170b5f77e219787c83f1d9f9390d",
+        "render": "001717fbae54b163acdaaba0a5cdddece05a527ed5afdc41a46c5e7475fdf2a0",
+        "sanitized": "ede5436e6321fe9b09eec9b8472ab452d0398f9f63df3ceb2e8faa6222f552d6"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "r34 /tmp/r111-root cancellation before name submission; zero write",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "maintenance",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/maintenance.pty.png",
+      "renderText": "rendered/maintenance.pty.render.txt",
+      "sanitizedTranscript": "sanitized/maintenance.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "b8f2945288c1d41a0c58e64be0aeaee7405346007895fa519a836604809f25a1",
+        "render": "ffe9aa45796ddc3cdb0834d59251d9dabe38407718b888fac55eb3741f1c558a",
+        "sanitized": "2f4513b4d89568e998dd4b6bc560c913504d8c5210d414f7762d7285689f6df7"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual read-only group page",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "language",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/language.pty.png",
+      "renderText": "rendered/language.pty.render.txt",
+      "sanitizedTranscript": "sanitized/language.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "b374aa0d2a821eb502383f91c04a92c97439945ee4f7972b9a63c60b87135fa0",
+        "render": "4e26082f6dea5e69587e17d19f163caf49ca72278e0f8f4ae971f2c69485af4b",
+        "sanitized": "bfa3f3e14c4cf40dac52427fd5db2ca6577654268dff7c9a8f48e479d721b578"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual language chooser; no selection",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-en",
+      "columns": 80,
+      "rows": 24,
+      "png": "rendered/home-en.pty.png",
+      "renderText": "rendered/home-en.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-en.pty.log",
+      "pngDimensions": [
+        744,
+        504
+      ],
+      "sha256": {
+        "png": "a02a74a56691ba7f5e27771f9abb548d3909f0997917859984fa4e345c6ca3cd",
+        "render": "37f72995005aa960d66f74bae0b5713ab194e3f6c53a3a9f7753eeb046c17afa",
+        "sanitized": "b32dffa3b3b6e1cc4a29f18fdfa8dcc49ecbe22cb099ee05d628da1c6e249605"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual real read-only status",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    },
+    {
+      "id": "home-ascii",
+      "columns": 40,
+      "rows": 24,
+      "png": "rendered/home-ascii.pty.png",
+      "renderText": "rendered/home-ascii.pty.render.txt",
+      "sanitizedTranscript": "sanitized/home-ascii.pty.log",
+      "pngDimensions": [
+        384,
+        504
+      ],
+      "sha256": {
+        "png": "1f895d322e56e5ea8cee15cddf16bbfe80a6ee4e28830aac0ccad96bf7d57b3a",
+        "render": "0ee9dc9d7d2ceb13589cd9eb2dae424c97371148fd3db7c90da0c67396482107",
+        "sanitized": "32a4945397c5db948e02752075bf7ee81c42632956989cc1a9aff4903bcb35bf"
+      },
+      "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+      "candidateCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+      "source": "idleleo-r34-visual ASCII/NO_COLOR",
+      "textReview": "PASS",
+      "ownerVisualAcceptance": "NOT_GRANTED",
+      "notes": "real PTY transcript restored to text/PNG; not design mock or physical terminal photo"
+    }
+  ],
+  "overall": "GOAL_NO_GO_OPEN"
+}
