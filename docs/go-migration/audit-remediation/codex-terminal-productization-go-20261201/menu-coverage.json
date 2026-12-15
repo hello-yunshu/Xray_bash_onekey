@@ -104,5 +104,10 @@
   "evidenceHead": "3c7f17ea3",
   "productCIAllSuccess": true,
   "previousProductCIAllSuccess": true,
-  "evidenceCIAllSuccess": true
+  "evidenceCIAllSuccess": true,
+  "round123Increment": {
+    "coverage": "menu-coverage-round123.json",
+    "evidence": "evidence/round123-20261215/tls-nginx-port/",
+    "note": "isolated Nginx/TLS WS port 8443->18446->8443 and service restoration; new-port client data plane/failure rollback/public ACME remain open"
+  }
 }

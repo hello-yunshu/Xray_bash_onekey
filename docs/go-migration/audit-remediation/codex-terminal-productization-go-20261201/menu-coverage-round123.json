@@ -1,0 +1,20 @@
+{
+  "round": 123,
+  "date": "2026-12-15",
+  "productCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+  "candidate": "r122a",
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closedPartial": [
+    "isolated TLS/WS Nginx topology recreated without touching r55",
+    "real menu 8443->18446 committed and Nginx listened on 18446",
+    "real menu restore 18446->8443; services active and metadata/Xray config restored"
+  ],
+  "notProven": [
+    "18446 client data plane",
+    "failure rollback for Nginx/TLS port mutation",
+    "public ACME/trusted unexpired certificate",
+    "all TLS/multi-inbound topologies"
+  ],
+  "evidence": "evidence/round123-20261215/tls-nginx-port/summary.json"
+}
