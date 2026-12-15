@@ -101,5 +101,6 @@
     "Windows and mobile verification, native RTL/physical terminals",
     "secondary/migration/old-session and complete OPS/D2 evidence",
     "overall GOAL acceptance"
-  ]
+  ],
+  "followUp": "menu-coverage-round125.json records log rotation and later CI state"
 }
