@@ -550,7 +550,8 @@ func menuNewPortResult(cfg config, oldPort, newPort, state string, raw, errRaw [
 		}
 	}
 	result.stderrDetail = menuFirstLine(string(errRaw))
-	result.detail = menuPortResultDetailRows(cfg.lang, &result)
+	// Detail rows are rebuilt with the current language when 2 is pressed;
+	// caching them here would retain the old language after an L switch.
 	result.clientOK = probePassed(result.probe)
 	result.rollbackOK = probePassed(result.rollback)
 	return result
@@ -560,14 +561,21 @@ func menuPortResultDetailRows(lang string, result *menuPortResult) []menuRow {
 	rows := []menuRow{
 		{Text: fmt.Sprintf(i18n.T(lang, "menu.port.result.arrow"), result.oldPort, result.newPort), Tone: menuToneMuted, Card: true},
 	}
+	if state := menuFirstLine(result.state); state != "" {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.userChange.transaction", sanitizeMenuText(state)), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
+	if strings.Contains(strings.ToUpper(result.state), "NO_CHANGE") {
+		rows = append(rows, menuRow{Text: i18n.T(lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
+	}
 	if result.parsedReport == nil {
 		// A preview/exec failure can be plain stderr with no JSON report. Keep
 		// that detail available instead of filtering the "2" action away.
-		for _, row := range result.detail {
-			rows = append(rows, row)
-		}
-		if len(result.detail) == 0 && result.stderrDetail != "" {
+		if result.stderrDetail != "" {
 			rows = append(rows, menuRow{Text: "stderr: " + result.stderrDetail, Tone: menuToneMuted, Card: true, Wrap: true})
+		} else {
+			// Compatibility for callers/tests that construct detail rows
+			// directly; the production parser retains stderrDetail instead.
+			rows = append(rows, result.detail...)
 		}
 		return rows
 	}

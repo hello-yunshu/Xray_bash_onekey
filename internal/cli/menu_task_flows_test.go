@@ -708,6 +708,51 @@ func TestPublicPortResultAlwaysKeepsExecutionDetailsAndExplicitReturn(t *testing
 	}
 }
 
+func TestPublicPortDetailsAreCompleteWithoutDuplicatingSummary(t *testing.T) {
+	t.Run("plain stderr has one port summary", func(t *testing.T) {
+		result := menuNewPortResult(config{lang: "en"}, "8443", "18443", "FAILED", nil, []byte("validator permission denied"))
+		rows := menuPortResultDetailRows("en", &result)
+		joined := menuRowsText(rows)
+		if got := strings.Count(joined, "8443 → 18443"); got != 1 {
+			t.Fatalf("port arrow count=%d, want 1: %q", got, joined)
+		}
+		if !strings.Contains(joined, i18n.T("en", "menu.userChange.transaction", "FAILED")) {
+			t.Fatalf("detail omits transaction state: %q", joined)
+		}
+		if !strings.Contains(joined, "validator permission denied") {
+			t.Fatalf("stderr evidence missing: %q", joined)
+		}
+	})
+	t.Run("no change has explicit state and reachable details", func(t *testing.T) {
+		result := menuPortResult{oldPort: "8443", newPort: "18443", state: "NO_CHANGE"}
+		_, options, _ := menuPublicPortResultPage(context.Background(), config{lang: "en"}, result)
+		found := false
+		for _, option := range options {
+			if option.Key == "2" && option.Action == "details" {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("NO_CHANGE details action missing: %+v", options)
+		}
+		rows := menuPortResultDetailRows("en", &result)
+		if !strings.Contains(menuRowsText(rows), i18n.T("en", "menu.result.noChange")) {
+			t.Fatalf("NO_CHANGE detail omits unchanged outcome: %+v", rows)
+		}
+		input := strings.NewReader("2\n0\n0\n")
+		var out, errOut bytes.Buffer
+		menuPublicPortTaskLoop(t.Context(), bufio.NewScanner(input), Options{In: input, Out: &out, Err: &errOut, TTY: true}, config{lang: "en", root: t.TempDir()}, menuDailyData{}, func(context.Context, *bufio.Scanner, Options, config, menuDailyData) (menuPortResult, bool) {
+			return result, true
+		})
+		text := menuComparableText(out.String())
+		for _, want := range []string{i18n.T("en", "menu.result.details"), i18n.T("en", "menu.result.noChange"), "8443 → 18443"} {
+			if !strings.Contains(text, menuComparableText(want)) {
+				t.Fatalf("NO_CHANGE 2→details flow omitted %q:\n%s", want, out.String())
+			}
+		}
+	})
+}
+
 func TestPublicPortVerifiedRollbackDoesNotClaimNothingWasCommitted(t *testing.T) {
 	for _, lang := range []string{"en", "zh"} {
 		result := menuPortResult{

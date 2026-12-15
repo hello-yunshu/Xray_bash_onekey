@@ -1438,8 +1438,9 @@ func TestPublicPortRealityFailurePageShowsStageAndNoBlanketPortRetry(t *testing.
 		if strings.Contains(got, menuComparableText(i18n.T(lang, "menu.port.result.stage.realityHandshake"))) {
 			t.Errorf("%s long stage explanation must stay out of the primary result: %q", lang, out.String())
 		}
-		detailText := make([]string, 0, len(result.detail))
-		for _, row := range result.detail {
+		detailRows := menuPortResultDetailRows(lang, &result)
+		detailText := make([]string, 0, len(detailRows))
+		for _, row := range detailRows {
 			detailText = append(detailText, row.Text)
 		}
 		if !strings.Contains(menuComparableText(strings.Join(detailText, "\n")), menuComparableText(i18n.T(lang, "menu.port.result.stage.realityHandshake"))) {
