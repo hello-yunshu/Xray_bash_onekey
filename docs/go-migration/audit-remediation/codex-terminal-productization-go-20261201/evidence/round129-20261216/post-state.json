@@ -1,0 +1,22 @@
+{
+  "reality-disposable": {
+    "xrayActive": true,
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d"
+  },
+  "grpc-ws-restored": {
+    "xrayActive": true,
+    "configSha256": "0d7b0bc994ce0e3d18e321af7a8ebfeb4deab285a6fce321281c526410e5d8d5"
+  },
+  "reference-reality": {
+    "xrayActive": true,
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d"
+  },
+  "reference-tls-ws": {
+    "xrayActive": true,
+    "configSha256": "38211beee6b0829161b81c58a478bc3c0c2e2f38a22c3d790471662ce8c5a95b"
+  },
+  "rotationDisposableRoot": {
+    "logrotateFilePresent": false,
+    "serviceDropinPresent": false
+  }
+}

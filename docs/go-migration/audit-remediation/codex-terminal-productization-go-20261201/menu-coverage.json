@@ -1,18 +1,63 @@
 {
-  "currentRound": 122,
-  "date": "2026-12-15",
-  "productHead": "8b3505c42",
-  "previousProductHead": "ac76f6154",
-  "candidate": "r122a",
-  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
-  "catalogMessages": 1413,
-  "currentCoverage": "menu-coverage-round122.json",
+  "currentRound": 129,
+  "date": "2026-12-16",
+  "productHead": "aa8aa7c90",
+  "reportingBaseCommit": "6b7ea26bb",
+  "previousProductHead": "8b3505c42",
+  "candidate": "r128a",
+  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+  "catalogMessages": 1474,
+  "currentCoverage": "menu-coverage-round129.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round122-20261215/",
-  "currentCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
-  "previousCI": "evidence/round112-20261214/ci-dd591c3f9.json",
+  "currentEvidenceIndex": "evidence/round129-20261216/",
+  "currentCI": "evidence/round129-20261216/ci/reporting-base-6b7ea26bb.json",
+  "ciAtReportingBase": "8/8 visible runs success at 6b7ea26bb",
+  "latestCompleteContractScreenBaseline": {
+    "round": 122,
+    "productHead": "8b3505c42",
+    "matrix": "design-screen-matrix-round122.json",
+    "note": "18/18 artifacts at r122a, not a final-SHA recheck or owner visual acceptance"
+  },
+  "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 128,
+      "productHead": "aa8aa7c90",
+      "coverage": "menu-coverage-round128.json",
+      "note": "Reality shortId list and auto-add preview; Round129 supersedes only actual apply/probe gaps."
+    },
+    {
+      "round": 127,
+      "productHead": "b7143f2bb",
+      "coverage": "menu-coverage-round127.json",
+      "note": "stale unlocked lock removal and gRPC diagnostics."
+    },
+    {
+      "round": 125,
+      "productHead": "9ccde6d5f",
+      "coverage": "menu-coverage-round125.json",
+      "note": "log rotation menu; Round129 adds real enable/disable evidence but not timer-active proof."
+    },
+    {
+      "round": 124,
+      "productHead": "d34cb5ab2",
+      "coverage": "menu-coverage-round124.json",
+      "note": "update source, log cleanup, service reload/logs and navigation fixes."
+    },
+    {
+      "round": 123,
+      "coverage": "menu-coverage-round123.json",
+      "note": "isolated TLS/WS Nginx port change and typed result display fixture."
+    },
+    {
+      "round": 122,
+      "productHead": "8b3505c42",
+      "coverage": "menu-coverage-round122.json",
+      "report": "report.md#历史状态指针round122",
+      "ci": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
+      "note": "latest complete 18-screen baseline, not current final-SHA visual acceptance."
+    },
     {
       "round": 121,
       "productHead": "340d91953",

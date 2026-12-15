@@ -1,0 +1,24 @@
+  Edit transport and domain…
+
+  gRPC service name → team.grpc-v1
+  Configuration committed
+  ✓ Configuration committed.
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Update the client connection information before handing it out.
+
+  2  Execution details
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

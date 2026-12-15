@@ -1,3 +1,13 @@
+# Round124–129 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round124–128 主 Agent | 更新源、日志清理、服务 reload/logs、日志轮转、gRPC 字段与诊断、陈旧锁、Reality shortId 列表/预览；共享菜单、六语 catalog、测试、门禁、真实 PTY、事务恢复和 CI | 产品提交 `bc586ede8`、`d34cb5ab2`、`cecd86c9f`、`9ccde6d5f`、`5516244fd`、`73a49f6f1`、`b7143f2bb`、`aa8aa7c90`；证据/报告提交 `60f908afa`、`6b7ea26bb`。各候选通过当时全量门禁；`6b7ea26bb` 8/8 可见 CI。历史 NOT_PROVEN 保留在各轮账本。 |
+| Round129 只读证据审计 Agent | 被要求只读核对 Round125/128 账本、报告、tasks/visual/handoffs 与 Round122 屏幕矩阵的 supersession 缺口 | 已启动；最终可用结论以本轮实际收到的返回为准，未把启动或文件定位写成独立 PASS。主 Agent 自行核验原始 JSON、PTY、配置 SHA 与远端 CI。 |
+| Round129 主 Agent | 轮转真实启用/禁用；gRPC 菜单 apply + 真实客户端探测 + WS 恢复；Reality 自动添加/探测/移除/原 SHA 恢复；真实 flock 持锁拒绝；脱敏、VT/PNG、哈希、覆盖账本和中文报告 | 无产品代码改动，沿用 r128a。14 帧英文 80×24；未做 Nginx gRPC、timer-active、选中移除/私钥轮换菜单、六语全矩阵或最终 18 屏重验。Reality 采集器后续导航超时，清单由原始帧重建；gRPC doctor 总体 rc=1；均如实记录。未改 r34/r55，未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
 # Round122 子 Agent 与主 Agent 记录（2026-12-15）
 
 | 参与者 | 实际范围 | 结果与边界 |

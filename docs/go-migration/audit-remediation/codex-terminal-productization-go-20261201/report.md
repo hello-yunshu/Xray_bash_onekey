@@ -1,3 +1,18 @@
+# Round129 增量：四项真实事务补证与恢复
+
+本轮没有修改产品代码，统一使用 **r128a / `689578da…2e26`** 真实 Go 二进制，产品提交仍为 `aa8aa7c90`，catalog **1,474**。r128a 的全量 test/vet/race/catalog/build 已在隔离门禁中通过；本轮没有新代码，因此不宣称重新执行了一轮全量门禁。报告基线 `6b7ea26bb` 的 8 条可见 CI 运行（七个主工作流及一次 Privacy Guard）全部 success。以下结论只 supersede 对应历史 `NOT_PROVEN`，不把整体 Goal 改成通过。
+
+- **日志轮转：真实启用与禁用成功，timer 仍未证明。** 在一次性 systemd 容器中，菜单确认后 core 实际写入并验证受管 logrotate 配置和 service drop-in；结果页明确显示 sandbox root 未触碰 systemd timer，没有宣称 timer 成功。随后真实禁用删除 **2 个受管文件**，归档和既有 timer 设置未动，最终两个文件均不存在。容器原本缺少 logrotate，本轮仅从宿主机复制二进制及 `libpopt`，未在宿主机安装软件包。真实 `logrotate.timer` 启用/active、到期执行和归档保留仍未验证。见 [5 帧 PTY 清单](evidence/round129-20261216/pty-rotate/capture-records.json)、[启用结果](evidence/round129-20261216/pty-rotate/rendered/03-enable-result.render.txt) 与 [禁用结果](evidence/round129-20261216/pty-rotate/rendered/05-disable-result.render.txt)。
+- **gRPC：菜单成功 apply，并由独立真实客户端探测补证；Nginx 重建仍未证明。** 一次性节点先由共享 core 完成 WS→gRPC 的前置转换，再经真实菜单把 serviceName 改为 `team.grpc-v1`。配置 SHA `29439129…39056`、metadata 匹配、Xray active；通用编辑结果页仍如实写“客户端连接未验证”。随后 `doctor --client-probe` 对 `127.0.0.1:18087` 返回 **REAL_CLIENT_PASS / HTTP 200 / 64 bytes**。该 doctor 总体 rc=1，因为容器磁盘不足及陈旧锁/缺 GeoData 等检查未通过，不能写成“doctor 全绿”。原 WS 配置与 metadata 已恢复到 SHA `0d7b0bc9…d5d5`，属主/权限恢复，Xray 重启后 active。**此拓扑没有 Nginx**，所以没有证明 gRPC 的 Nginx/TLS fragment 重建、`nginx -t`/reload 或该入口的数据面。早前最小 root 的 `lstat root/usr` 失败是运行树不完整的夹具问题，事务已回滚，不改记为产品缺陷或成功 apply。见 [4 帧 PTY](evidence/round129-20261216/pty-grpc/capture-records.json)、[脱敏运行配置](evidence/round129-20261216/grpc/grpc-config-after.sanitized.json) 与 [客户端检查](evidence/round129-20261216/grpc/grpc-client-doctor-final.json)。
+- **Reality shortId：真实自动添加和新链接探测通过，新增 ID 已全部清理。** 先由一次真实 core 调用追加 ID，再由菜单完成 dry-run、确认和第二次实际追加；结果页显示 3 个 ID，并显示 core 的 `ok: vless+reality handshake+request through 127.0.0.1:8443`。采集器在后续可选的列表返回导航中超时，未写出原始清单；目标结果帧完整，归档清单由原始文件重建且不虚构采集时间，因此不记为“全程干净退出”。随后两次真实 `--short-id-remove` 只删除本轮新增的两个 ID，每次删除后的客户端探测均为 ok。最终仅保留原 1 个 ID，配置精确恢复 SHA `49cb9b46…d64d`，metadata 匹配，Xray active。**菜单内选中移除与私钥轮换仍为 CLI-only**，不能因本轮清理使用了 CLI 就宣称这两个菜单流程已完成。见 [菜单结果](evidence/round129-20261216/pty-reality/rendered/04-auto-add-result.render.txt) 与 [清理/恢复事实](evidence/round129-20261216/reality/cleanup-facts.json)。
+- **陈旧锁：活进程持有时拒绝删除，UI 不提供 stale-lock 入口。** 独立进程对陈旧时间戳的锁文件持有真实 flock 后，`--fix-lock` dry-run 返回“锁被持有”，实际修复在获取同一更新互斥锁时以 rc=1 失败；PTY 预览只有“1 项未解决”和诊断/返回，没有 `L Remove stale update lock`。两次尝试后锁文件和持有者均存在。取证结束后才停止持有者，未再把该文件记作已作为 stale 删除。Round127 的“未持锁陈旧文件真实删除”继续有效。见 [持锁预览](evidence/round129-20261216/lock/rendered/01-held-preview.render.txt)、[dry-run JSON](evidence/round129-20261216/lock/dryrun.json) 与 [状态说明](evidence/round129-20261216/lock/state.json)。
+
+本轮新增 **14 帧英文 80×24 真实 PTY**（轮转 5、gRPC 4、Reality 4、持锁预览 1），不是 18 屏重拍，也不是六语矩阵。直接查看 PNG 后记录两处下一轮文案打磨：Reality 成功页的通用“结果本身不证明连接”与同屏成功探测需要明确分层；gRPC 结果页“Configuration committed”作为状态标题和勾选项重复。二者本轮只登记，未以临时改文案替代证据。最近一次完整契约屏基线仍是 **Round122 / r122a / `8b3505c42`**，它不自动等价于当前产品 SHA `aa8aa7c90` 的最终视觉验收。完整六语 × 全任务/确认/结果/错误 × 40/80/120 列 × 24/40 行、最终 SHA 的 18 屏重验、颜色/字形/原生 RTL/物理终端和 owner 签收仍未完成。
+
+证据：[Round129 覆盖账本](menu-coverage-round129.json)、[SHA256SUMS](evidence/round129-20261216/SHA256SUMS)、[基线 CI 快照](evidence/round129-20261216/ci/reporting-base-6b7ea26bb.json)。整体继续 **NO_GO / OPEN**，Goal 保持 active；未合并 main、打 tag、正式发布或操作生产 VPS。
+
+---
+
 # Round125–128 增量：日志轮转、gRPC、陈旧锁与 Reality shortId
 
 在 Round124 基础上继续关闭普通用户可达的流程断端，最终 catalog **1,474**。各候选 r125a/r126a/r127a/r128a 均通过当时的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、目录校验和构建；新增 core 诊断按既有精确字面量分类纳入用户消息清单，完整扫描在干净 Git worktree 通过。

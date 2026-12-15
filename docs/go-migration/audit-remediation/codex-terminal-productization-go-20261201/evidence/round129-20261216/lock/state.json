@@ -1,0 +1,18 @@
+{
+  "duringHeldAttempt": {
+    "separateHolderProcessAlive": true,
+    "flockProbe": "LOCK_HELD_CONFIRMED",
+    "lockFilePresent": true,
+    "dryRunExitCode": 1,
+    "dryRunRemaining": ["an update lock is held; rerun after it finishes"],
+    "applyExitCode": 1,
+    "applyStderrClassification": "another update is running; rerun repair after it finishes",
+    "ptyPreview": "1 unresolved check and only diagnostics/back; no L stale-lock removal action",
+    "lockFileRemoved": false
+  },
+  "afterCapture": {
+    "holderStoppedByCleanup": true,
+    "note": "The holder was stopped only after both dry-run and apply were rejected and the PTY was captured. This does not convert the earlier held-lock result into stale-unlocked removal evidence."
+  },
+  "notProven": ["concurrent writer exclusion beyond this isolated flock test", "production update-lock behavior"]
+}

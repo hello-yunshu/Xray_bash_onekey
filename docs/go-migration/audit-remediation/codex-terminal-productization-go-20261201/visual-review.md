@@ -1,4 +1,12 @@
-# 当前视觉与设计对照（2026-12-15，Round122）
+# 当前增量视觉记录（2026-12-16，Round129）
+
+本轮直接查看了轮转启用/禁用、gRPC 提交结果、Reality 自动添加结果和持锁修复预览的真实 PTY 重建 PNG。它们证明这些新增任务页在 80×24 英文终端中可读，**不是独立设计审查、六语验收或 owner 签收**。记录两项后续打磨：Reality 页通用“结果本身不证明连接”与同屏 `Client probe: ok` 同时出现，应明确通用提示与独立探测的层级；gRPC 页“Configuration committed”标题与绿色勾选句重复，可在下一轮结果页共享样式中收敛。
+
+最新完整 18 屏基线仍为下方 Round122 / r122a；当前产品已到 `aa8aa7c90`，需要最终 SHA 重验。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史：Round122 视觉与设计对照（2026-12-15）
 
 [Round122 屏幕矩阵](design-screen-matrix-round122.json) 的 18/18 屏均绑定 **r122a / `8b3505c42`**，不再使用上一轮 14+4 的混合候选。每屏都有脱敏真实 PTY、VT 文本和 PNG；尺寸全部符合契约，未发现裸 catalog 键。独立 Agent 对照 SCREEN_SPEC 完整阅读 18 份 render 文本，结论为 **17 PASS / 1 PARTIAL / 0 FAIL**。唯一 PARTIAL 是 users 与 remove-preview 的公开脱敏把多个账户写成同一别名，造成“31 用户却全部同名”的假象；原始帧确认账户不同。改为稳定的一一对应别名后，限定复核 **CLOSED（仅证据可辨识性）**。
 

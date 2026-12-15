@@ -1,4 +1,14 @@
-# 当前状态（2026-12-15，Round122）
+# 当前状态（2026-12-16，Round129）
+
+产品代码仍为 `aa8aa7c90`，本轮只用 r128a 补真实事务证据，未改 Go/catalog。日志轮转真实启用/禁用成功但 timer 未触碰；gRPC 菜单成功 apply 且独立真实客户端请求 HTTP 200/64，Nginx 重建未验证；Reality shortId 菜单实际追加并通过 core 新链接探测，新增 ID 随后清理且原配置 SHA 恢复；活进程持有 flock 时 `--fix-lock` 被拒绝，菜单不显示 stale-lock 删除入口。新增 14 帧英文 80×24 PTY，详见 [Round129 覆盖账本](menu-coverage-round129.json)。
+
+仍待办：Reality 选中移除与私钥轮换菜单流程；logrotate.timer/到期轮转；gRPC + Nginx/TLS 重建与数据面；最终 SHA 的 18 屏重验、六语全任务/结果/尺寸矩阵、两处新发现的结果页文案分层/去重、颜色/字形/原生 RTL/物理终端和 owner 签收；公共 ACME、Windows/mobile、secondary/迁移/旧会话、OPS/D2。整体 **NO_GO / OPEN**，Goal 保持 active。
+
+最近一次完整 18 屏基线仍是 Round122 / r122a / `8b3505c42`，见下节；它不是 `aa8aa7c90` 的最终视觉验收。
+
+---
+
+# 历史状态（Round122，2026-12-15）
 
 18/18 契约屏已统一到 r122a / `8b3505c42`，真实 PTY、脱敏转录、VT 文本和 PNG 齐全；独立文本审查 17 PASS / 1 PARTIAL，用户别名碰撞修正后限定 CLOSED。48/48 六语任务帧采集成功，波斯语 `۰` 返回经真实输入验证。数字归一化、非法确认重试、结果页空行保留、`B` 键冲突和未知 Nginx 拓扑阻断均有回归测试；catalog 1,413。r122a 全量门禁通过，`8b3505c42` 与最终证据 HEAD `3c7f17ea3` 均为 8/8 可见 CI 成功。补充零写入取消矩阵为 9/12，ru-80 与 ko 两档未完成，不计入全矩阵通过。
 

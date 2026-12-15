@@ -1,0 +1,40 @@
+{
+  "initialCoreAutoAdd": {
+    "changed": [
+      "short-id-auto"
+    ],
+    "oldSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "newSha256": "023960f404916a76150940a55210feeb19e8db26a178ad516132a0460aed77d2",
+    "disconnect": false,
+    "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+    "realityRollbackProbe": null,
+    "shortIdCount": 2
+  },
+  "cleanupRemovals": [
+    {
+      "changed": [
+        "short-id-remove"
+      ],
+      "newSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+      "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+      "realityRollbackProbe": null
+    },
+    {
+      "changed": [
+        "short-id-remove"
+      ],
+      "newSha256": "b3b788f407b756fb604d2dcd66a6c9b705e452a6a26e81a334b3e3d43e3e3630",
+      "realityProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+      "realityRollbackProbe": null
+    }
+  ],
+  "afterClean": {
+    "shortIdCount": 1,
+    "noChanges": true
+  },
+  "finalState": {
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "metadataShaMatches": true,
+    "matchesOriginal": true
+  }
+}

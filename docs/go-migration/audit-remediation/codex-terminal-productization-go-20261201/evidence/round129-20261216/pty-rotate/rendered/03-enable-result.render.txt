@@ -1,0 +1,24 @@
+  Configure log rotation…
+
+  Managed log rotation configuration was written and validated.
+  This root is not systemd-managed or the timer was not activated; no timer
+  success is claimed.
+  Detail: sandbox root: systemd timer not touched
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

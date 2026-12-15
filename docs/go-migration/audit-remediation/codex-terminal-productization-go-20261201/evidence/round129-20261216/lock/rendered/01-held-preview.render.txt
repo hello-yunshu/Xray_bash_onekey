@@ -1,0 +1,24 @@
+  Preview directory and permission repair
+
+  Repair ran, but some checks remain unresolved. Run diagnostics and review
+  the CLI report before considering the node healthy.
+  Remaining unresolved checks: 1
+
+  D  Run diagnostics
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

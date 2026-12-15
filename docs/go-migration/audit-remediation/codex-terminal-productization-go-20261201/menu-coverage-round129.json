@@ -1,0 +1,132 @@
+{
+  "round": 129,
+  "date": "2026-12-16",
+  "productCommit": "aa8aa7c90",
+  "reportingBaseCommit": "6b7ea26bb",
+  "candidate": "r128a",
+  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+  "productCodeChangedInRound129": false,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1474,
+  "gates": {
+    "r128a": "full go test ./..., go vet ./..., cli/deploy/xraycfg race, translate_go.py --check and build passed in the isolated r128a run; see evidence/round124-20261215/gates/r128a-full-gates.log",
+    "round129": "no product-code change and no claim of a newly executed full gate; real transactions used the same r128a binary",
+    "ciAtReportingBase": "8/8 visible runs success at 6b7ea26bba7997ebec3d2abdfe7fc4d402d27620 (seven main workflows plus Privacy Guard)",
+    "newEvidenceCommitCI": "must be snapshotted after push; not preclaimed"
+  },
+  "logRotation": {
+    "status": "REAL_ENABLE_AND_DISABLE_VERIFIED_TIMER_NOT_VERIFIED",
+    "menu": "5 Runtime and diagnostics -> T Logs and traffic -> 6 Configure log rotation",
+    "pty": {
+      "frames": 5,
+      "enable": "real menu confirmation and core enable returned written/validated configuration; one managed logrotate file and one service drop-in were created in the disposable root",
+      "enableWarning": "sandbox root: systemd timer not touched; no timer-active claim",
+      "disable": "real menu confirmation and core disable succeeded; two owned files removed, archives and timer setting untouched",
+      "finalState": "both managed files absent from the disposable root"
+    },
+    "environment": "disposable privileged container; host logrotate binary and libpopt were copied into the container because the image lacked logrotate; no host package installation and no production service change",
+    "stillOpen": ["real logrotate.timer enable/active state on a systemd-managed non-sandbox root", "actual scheduled rotation and archive retention"],
+    "evidence": "evidence/round129-20261216/pty-rotate/capture-records.json"
+  },
+  "grpcServiceName": {
+    "status": "MENU_APPLY_AND_REAL_CLIENT_PROBE_VERIFIED_FOR_NONE_GRPC",
+    "menu": "1 Nodes and sharing -> 5 Edit transport and domain -> 2 gRPC service name",
+    "pty": {
+      "frames": 4,
+      "preview": "real dry-run for team.grpc-v1 reached confirmation",
+      "apply": "real menu apply succeeded; configuration committed and Xray active",
+      "menuProbeCopy": "the generic edit result still said Client connection was not verified; this was true for the edit transaction itself and must not be overwritten by the later independent doctor probe"
+    },
+    "postApplyState": {
+      "serviceName": "team.grpc-v1",
+      "configSha256": "2943912907a54ecbea446c71f5de79565904c466ed74a4f058ca119d9b339056",
+      "metadataShaMatches": true,
+      "xrayActive": true,
+      "clientProbe": "doctor --client-probe returned check status=ok, evidence=REAL_CLIENT_PASS, HTTP/1.1 200 OK and 64 body bytes through 127.0.0.1:18087",
+      "doctorOverallExit": 1,
+      "doctorOverallReason": "disk fail and stale-lock/geodata warnings in the disposable container; not a clean all-checks doctor run"
+    },
+    "fixtureAndRestore": "the original disposable node was WS; a real shared-core WS-to-gRPC conversion was used only as a prerequisite. After evidence capture the original WS config and metadata were restored, SHA256 0d7b0bc994ce0e3d18e321af7a8ebfeb4deab285a6fce321281c526410e5d8d5, ownership/modes restored, Xray restarted and active. The earlier minimal-root apply failure lstat root/usr was an incomplete fixture and rolled back; it is not evidence of a gRPC product defect or a successful Nginx transaction.",
+    "stillOpen": ["gRPC behind the managed Nginx/TLS front: regeneration, nginx -t/reload and post-edit data plane", "multi-transport gRPC editing, intentionally not offered by this single-transport field"],
+    "evidence": [
+      "evidence/round129-20261216/pty-grpc/capture-records.json",
+      "evidence/round129-20261216/grpc/grpc-config-after.sanitized.json",
+      "evidence/round129-20261216/grpc/grpc-client-doctor-final.json"
+    ]
+  },
+  "realityShortIDs": {
+    "status": "REAL_AUTOADD_APPLY_AND_NEW_LINK_PROBE_VERIFIED; SELECTED_REMOVE_AND_KEY_ROTATION_STILL_CLI_ONLY",
+    "pty": {
+      "frames": 4,
+      "preview": "real short-id-auto dry-run reached explicit confirmation",
+      "apply": "real menu apply succeeded and result showed three accepted IDs after a prior core auto-add plus this menu auto-add",
+      "coreProbe": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+      "collectorCaveat": "target result frame captured; collector later timed out during optional list-after navigation and did not write its manifest. The manifest was reconstructed from raw files with no inferred capture timestamps.",
+      "firstCoreAutoAdd": "separate real core invocation appended one ID and passed the same new-link probe; this explains count=2 before the menu invocation and count=3 afterward"
+    },
+    "cleanup": {
+      "method": "two real CLI short-id-remove operations removed only the two IDs added by this round",
+      "probeAfterEachRemoval": "ok: vless+reality handshake+request through 127.0.0.1:8443",
+      "finalIdCount": 1,
+      "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+      "matchesOriginal": true,
+      "metadataShaMatches": true,
+      "xrayActive": true
+    },
+    "notIncluded": [
+      "selected shortId removal object chooser in the menu",
+      "Reality private-key rotation phrase confirmation and old-link warning flow in the menu",
+      "mobile client import and arbitrary public-origin/topology proof"
+    ],
+    "evidence": [
+      "evidence/round129-20261216/pty-reality/capture-records.json",
+      "evidence/round129-20261216/reality/cleanup-facts.json"
+    ]
+  },
+  "staleUpdateLock": {
+    "status": "ACTIVELY_HELD_REAL_PROCESS_TESTED; STALE_UNLOCKED_REMOVAL_ALREADY_VERIFIED_IN_ROUND127",
+    "realTest": {
+      "holder": "separate flock process on an aged lock file in a disposable root",
+      "independentFlockProbe": "LOCK_HELD_CONFIRMED",
+      "dryRun": "exit 1; remaining=[an update lock is held; rerun after it finishes]",
+      "applyFixLock": "exit 1 before repair report; stderr says another update is running; rerun repair after it finishes",
+      "ptyPreview": "one unresolved check, only diagnostics/back, and no L Remove stale update lock action",
+      "lockFilePreservedDuringAttempts": true
+    },
+    "cleanupCaveat": "holder was stopped after the rejected attempts and PTY capture; no claim that this held-lock file was then removed as stale",
+    "evidence": [
+      "evidence/round129-20261216/lock/capture-records.json",
+      "evidence/round129-20261216/lock/dryrun.json",
+      "evidence/round129-20261216/lock/apply.err",
+      "evidence/round129-20261216/lock/state.json"
+    ]
+  },
+  "designAndLanguageState": {
+    "latestCompleteContractScreenBaseline": "round122 at r122a / 8b3505c42",
+    "currentProductHeadAtThisReport": "aa8aa7c90, later than that 18-screen baseline",
+    "round129Frames": "14 new English 80x24 real PTY frames for four task outcomes; not a new 18-screen matrix and not six-language coverage",
+    "supersessionRule": "Round129 result evidence supersedes only the specific NOT_PROVEN transaction states listed here; it does not rebind all 18 design screens to aa8aa7c90 and does not grant owner visual acceptance",
+    "newlyObservedCopyPolish": [
+      "Reality auto-add success page keeps the generic sentence saying the result alone does not prove a connection while also showing a successful core probe; clarify that the probe is separate evidence",
+      "gRPC success page repeats Configuration committed as both state heading and checked detail; consider removing duplication in the next shared result-page polish"
+    ],
+    "stillOpen": [
+      "rebind or explicitly revalidate all 18 contract screens at the final product SHA",
+      "six languages x all task/confirm/result/error pages x 40/80/120 columns x 24/40 rows",
+      "ANSI colour/glyph/shaping/native RTL/physical terminal and owner acceptance"
+    ]
+  },
+  "remainingHighConfidenceMenuGaps": [
+    "Reality selected shortId removal and private-key rotation remain CLI-only",
+    "logrotate timer enable/active and scheduled rotation are not proven",
+    "gRPC Nginx/TLS regeneration, reload and client data plane are not proven",
+    "full six-language task/result matrix and final-SHA 18-screen visual review remain incomplete"
+  ],
+  "goalBlockersUnchanged": [
+    "owner visual acceptance and full 18-screen/full-state six-language matrix",
+    "public trusted ACME/certificate and broader client/topology matrix",
+    "full Windows build and mobile/native RTL/physical terminal verification",
+    "secondary/migration/old-session and complete OPS/D2 evidence",
+    "overall GOAL acceptance"
+  ]
+}

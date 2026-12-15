@@ -19,8 +19,13 @@
       "frames": 5,
       "list": "real core returned one accepted ID and menu displayed only the ID",
       "autoAdd": "real dry-run reached confirmation; default-No cancelled before apply",
-      "actualAutoAddApply": "NOT_EXECUTED",
-      "postApplyClientProbe": "NOT_PROVEN"
+      "actualAutoAddApply": "SUPERSEDED_BY_ROUND129: real menu apply committed and reported three IDs after a prior core auto-add; see menu-coverage-round129.json",
+      "postApplyClientProbe": "SUPERSEDED_BY_ROUND129: core reported ok for the new VLESS+Reality link through 127.0.0.1:8443; added IDs were then removed and original config SHA restored",
+      "statusAtRound128": {
+        "actualAutoAddApply": "NOT_EXECUTED",
+        "postApplyClientProbe": "NOT_PROVEN"
+      },
+      "supersedingEvidence": "evidence/round129-20261216/pty-reality/capture-records.json"
     },
     "notIncluded": [
       "selected shortId removal object chooser",

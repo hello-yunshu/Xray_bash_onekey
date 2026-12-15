@@ -29,8 +29,13 @@
       "candidate": "r125a",
       "defaultNo": "recaptured valid confirmation and cancellation frames; no dispatch",
       "missingLogrotate": "real enable returned failure before configuration success; menu showed reason and install guidance",
-      "successfulEnable": "NOT_PROVEN: disposable container lacks logrotate and logrotate.timer",
-      "successfulDisable": "NOT_PROVEN in real PTY; core and menu tests cover managed-file removal/report"
+      "successfulEnable": "SUPERSEDED_BY_ROUND129: real menu/core enable succeeded and validated managed configuration; timer activation remained unverified",
+      "successfulDisable": "SUPERSEDED_BY_ROUND129: real menu/core disable succeeded and removed two owned files; archives and timer setting untouched",
+      "statusAtRound125": {
+        "successfulEnable": "NOT_PROVEN: disposable container lacks logrotate and logrotate.timer",
+        "successfulDisable": "NOT_PROVEN in real PTY; core and menu tests cover managed-file removal/report"
+      },
+      "supersedingEvidence": "evidence/round129-20261216/pty-rotate/capture-records.json"
     },
     "status": "PARTIAL_REAL_EVIDENCE"
   },
