@@ -339,6 +339,22 @@ func hasChange(changed []string, names ...string) bool {
 	return false
 }
 
+// ValidateGRPCServiceName accepts the conservative service-name alphabet used
+// by generated share links and Nginx fragments. Slashes, whitespace, controls,
+// commas and URI query separators are refused rather than escaped late.
+func ValidateGRPCServiceName(name string) error {
+	if len(name) < 1 || len(name) > 128 {
+		return fmt.Errorf("gRPC service name must be 1-128 bytes")
+	}
+	for _, r := range name {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '.' || r == '_' || r == '-' {
+			continue
+		}
+		return fmt.Errorf("gRPC service name may contain only letters, digits, '.', '_' and '-'")
+	}
+	return nil
+}
+
 // ValidateXHTTPPath refuses any value that would render an unusable Xray path.
 // unicode.IsSpace covers NBSP, ideographic space and the other Unicode spaces a
 // plain ASCII ` \t\r\n` check silently accepts; control characters are refused
@@ -568,6 +584,9 @@ func applyEditRequest(spec *Spec, base EditDefaults, req EditRequest) ([]string,
 	if req.GRPCServiceName != "" {
 		if !usesGRPC {
 			return nil, fmt.Errorf("--grpc-service-name requires a transport with grpc")
+		}
+		if err := ValidateGRPCServiceName(req.GRPCServiceName); err != nil {
+			return nil, fmt.Errorf("--grpc-service-name: %w", err)
 		}
 		spec.ServiceName = req.GRPCServiceName
 		changed = append(changed, "grpc-service-name")

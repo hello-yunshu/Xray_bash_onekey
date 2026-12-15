@@ -10,6 +10,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/deploy"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg"
 )
 
 // menuConfigEditField is one editable common transport field. The menu offers
@@ -146,6 +147,12 @@ func menuConfigEditFields(data menuDailyData) []menuConfigEditField {
 			Prompt: "menu.edit.pathPrompt",
 		})
 	}
+	if !balance && transport == "grpc" {
+		fields = append(fields, menuConfigEditField{
+			Key: "grpc-service", LabelKey: "menu.edit.field.grpcService", Flag: "--grpc-service-name",
+			Prompt: "menu.edit.grpcServicePrompt",
+		})
+	}
 	return fields
 }
 
@@ -160,6 +167,11 @@ func menuConfigEditValidate(field menuConfigEditField, lang string) func(string)
 			return i18n.T(lang, "menu.edit.transportInvalid")
 		case "domain", "server-name":
 			return menuValidateDomain(value, lang)
+		case "grpc-service":
+			if xraycfg.ValidateGRPCServiceName(value) != nil {
+				return i18n.T(lang, "menu.edit.grpcServiceInvalid")
+			}
+			return ""
 		default:
 			if !strings.HasPrefix(value, "/") {
 				return i18n.T(lang, "menu.edit.pathInvalid")
@@ -193,6 +205,8 @@ func menuConfigEditRun(ctx context.Context, scanner *bufio.Scanner, opts Options
 			ruleKey = "menu.edit.transportInvalid"
 		case "domain", "server-name":
 			ruleKey = "menu.edit.domainInvalid"
+		case "grpc-service":
+			ruleKey = "menu.edit.grpcServiceInvalid"
 		}
 		return menuInputPage{
 			Title:      i18n.T(c.lang, "menu.action.editConfig"),

@@ -20301,6 +20301,48 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "f94caf4a3d881c0bd5a2049aaf5c697d4731c6ab8442f05306273c7ece42f8be"
+    },
+    "menu.edit.field.grpcService": {
+      "source": "gRPC service name",
+      "context": "Go config edit field label for gRPC service name",
+      "translations": {
+        "en": "gRPC service name",
+        "zh": "gRPC 服务名",
+        "fr": "Nom de service gRPC",
+        "fa": "نام سرویس gRPC",
+        "ru": "Имя службы gRPC",
+        "ko": "gRPC 서비스 이름"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "24c863f367280b768606e2a1572c7071c1088242a231d4931ee5a5550fb4c28d"
+    },
+    "menu.edit.grpcServicePrompt": {
+      "source": "gRPC service name (1-128 letters, digits, dot, underscore or hyphen)",
+      "context": "Go gRPC service-name input prompt",
+      "translations": {
+        "en": "gRPC service name (1-128 letters, digits, dot, underscore or hyphen)",
+        "zh": "gRPC 服务名（1–128 个字母、数字、点、下划线或连字符）",
+        "fr": "Nom de service gRPC (1 à 128 lettres, chiffres, point, trait de soulignement ou trait d’union)",
+        "fa": "نام سرویس gRPC (۱ تا ۱۲۸ حرف، رقم، نقطه، زیرخط یا خط تیره)",
+        "ru": "Имя службы gRPC (1–128 букв, цифр, точка, подчёркивание или дефис)",
+        "ko": "gRPC 서비스 이름(1~128자 영문, 숫자, 점, 밑줄 또는 하이픈)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a3765bebe2bcb1319c458eb5cae0b4178181517cc2535359bd83ebdebea488bc"
+    },
+    "menu.edit.grpcServiceInvalid": {
+      "source": "Use 1-128 characters: letters, digits, dot, underscore or hyphen. Slashes, spaces, controls, commas and query separators are not allowed.",
+      "context": "Go gRPC service-name validation error",
+      "translations": {
+        "en": "Use 1-128 characters: letters, digits, dot, underscore or hyphen. Slashes, spaces, controls, commas and query separators are not allowed.",
+        "zh": "长度为 1–128 个字符，仅限字母、数字、点、下划线或连字符；不允许斜杠、空格、控制符、逗号和查询串分隔符。",
+        "fr": "Utilisez 1 à 128 caractères : lettres, chiffres, point, trait de soulignement ou trait d’union. Les barres obliques, espaces, contrôles, virgules et séparateurs de requête sont interdits.",
+        "fa": "از ۱ تا ۱۲۸ نویسه استفاده کنید: حرف، رقم، نقطه، زیرخط یا خط تیره. اسلش، فاصله، نویسه‌های کنترلی، ویرگول و جداکننده‌های پرس‌وجو مجاز نیستند.",
+        "ru": "Используйте 1–128 символов: буквы, цифры, точку, подчёркивание или дефис. Слэши, пробелы, управляющие символы, запятые и разделители запросов запрещены.",
+        "ko": "1~128자의 영문, 숫자, 점, 밑줄 또는 하이픈을 사용하세요. 슬래시, 공백, 제어 문자, 쉼표 및 쿼리 구분자는 허용되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9085c89f8289e98c332d6e3e2e6bd7496db925ef5d966e6c1c8d3b950b6d2410"
     }
   },
   "translationAcceptance": {

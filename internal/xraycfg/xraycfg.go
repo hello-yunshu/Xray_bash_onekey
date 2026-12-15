@@ -333,6 +333,11 @@ func Generate(spec Spec) (Generated, error) {
 	if spec.ServiceName == "" {
 		spec.ServiceName = defaultGRPCService
 	}
+	if spec.Transport == TransportGRPC || spec.Transport == TransportMulti {
+		if err := ValidateGRPCServiceName(spec.ServiceName); err != nil {
+			return Generated{}, err
+		}
+	}
 	if spec.Mode == ModeTLS && spec.Domain == "" {
 		return Generated{}, fmt.Errorf("tls mode requires --domain")
 	}

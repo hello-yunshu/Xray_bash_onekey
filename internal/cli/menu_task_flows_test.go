@@ -106,6 +106,44 @@ func TestMenuConfigEditHidesUnsupportedBalanceTransports(t *testing.T) {
 	}
 }
 
+func TestMenuConfigEditGRPCServiceFieldAndArgs(t *testing.T) {
+	for _, tc := range []struct {
+		transport string
+		want      bool
+	}{
+		{transport: "grpc", want: true},
+		{transport: "multi", want: false},
+		{transport: "ws", want: false},
+		{transport: "xhttp", want: false},
+	} {
+		data := menuDailyData{Transport: menuDataValue[string]{State: menuDataKnown, Value: tc.transport}}
+		found := false
+		for _, field := range menuConfigEditFields(data) {
+			if field.Key == "grpc-service" {
+				found = true
+				if field.Flag != "--grpc-service-name" || field.Prompt != "menu.edit.grpcServicePrompt" {
+					t.Fatalf("%s field=%#v", tc.transport, field)
+				}
+				if got := menuConfigEditValidate(field, "en")("idleleo-grpc.internal"); got != "" {
+					t.Fatalf("valid service rejected: %s", got)
+				}
+				for _, invalid := range []string{"", "a/b", "two words", "a?token=x", "a,b", strings.Repeat("a", 129)} {
+					if got := menuConfigEditValidate(field, "en")(invalid); got == "" {
+						t.Errorf("invalid service %q accepted", invalid)
+					}
+				}
+				args := menuConfigEditArgs(config{}, field, "team.grpc-v1", true)
+				if len(args) < 4 || args[0] != "config" || args[1] != "edit" || args[2] != "--grpc-service-name" || args[3] != "team.grpc-v1" {
+					t.Fatalf("dry-run args=%q", args)
+				}
+			}
+		}
+		if found != tc.want {
+			t.Errorf("transport %s grpc field found=%v want %v", tc.transport, found, tc.want)
+		}
+	}
+}
+
 // TestMenuConfigEditRejectsInvalidValueLocally keeps the validation in the menu
 // layer: an unusable transport name must retry in place instead of dispatching a
 // command that can only fail.

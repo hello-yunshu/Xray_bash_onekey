@@ -456,6 +456,38 @@ func TestEditTransportRebuildsInbounds(t *testing.T) {
 	}
 }
 
+func TestEditGRPCServiceNameValidation(t *testing.T) {
+	for _, valid := range []string{"idleleo-grpc", "team.service_1", "a", strings.Repeat("a", 128)} {
+		if err := ValidateGRPCServiceName(valid); err != nil {
+			t.Errorf("valid %q rejected: %v", valid, err)
+		}
+	}
+	for _, invalid := range []string{"", "a/b", "two words", "a?token=x", "a,b", "host:443", "服务", strings.Repeat("a", 129)} {
+		if err := ValidateGRPCServiceName(invalid); err == nil {
+			t.Errorf("invalid %q accepted", invalid)
+		}
+	}
+	raw := editBase(t)
+	g, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},
+		EditRequest{Transport: TransportGRPC, GRPCServiceName: "team.grpc-v1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, inbound := range editInbounds(t, g.Config) {
+		if got := asString(asMap(asMap(inbound["streamSettings"])["grpcSettings"])["serviceName"]); got == "team.grpc-v1" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("valid service name was not applied to generated grpc inbound")
+	}
+	if _, _, err := EditRuntime(raw, EditDefaults{Mode: ModeReality, PublicPort: 443},
+		EditRequest{Transport: TransportGRPC, GRPCServiceName: "bad/name"}); err == nil {
+		t.Fatal("invalid grpc service name passed the edit core")
+	}
+}
+
 func TestEditXHTTPPathNormalizesSlashesAndPreservesTrailingSlash(t *testing.T) {
 	raw := editBase(t)
 	for _, tc := range []struct{ in, want string }{
