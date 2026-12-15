@@ -29,5 +29,6 @@
     "timestamps",
     "rollback and cleanup facts"
   ],
-  "note": "Sanitization changes evidence bytes; SHA256SUMS is regenerated for the public copy. Original remote evidence and its manifest remain separately traceable."
+  "note": "Sanitization changes evidence bytes; SHA256SUMS is regenerated for the public copy. Original remote evidence and its manifest remain separately traceable.",
+  "evidenceSourceRename": "driver-main.go -> driver-main.go.txt so the one-time evidence wrapper is not scanned as product Go source; bytes unchanged"
 }
