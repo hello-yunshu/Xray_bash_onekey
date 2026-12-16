@@ -1,5 +1,20 @@
 {
-  "canonicalCommit": "dfb060e7854319d532dab9d3dbbf135a2a0adec7",
-  "canonicalDigest": "7b5fbe462da54f85a0f163e5ec2b47c4ac59f5cbba30fb6f1905e810061df68a",
-  "schemaVersion": 1
+  "bundleSha256": "70fbd42b6937627f19f7a96a07e1fa70e7e0458ecd3812915a8bb2d1bc14fe43",
+  "canonicalCommit": "eb5db98e45b2b4b0c089d3645960222bef3a4f4b",
+  "canonicalDigest": "115dc4c478238b8cc4a0d9e279aa603326f48bcd4107692f3647cf8a869c66fd",
+  "nativeHelpers": {
+    "aarch64-linux-musl": {
+      "asset": "rill-xray-agent-install-aarch64-linux-musl",
+      "sha256": "32f9a6e24a1cd532a809dda557cc839263524fad1e2d738fd022753d8f55b415"
+    },
+    "arm-linux-musleabihf": {
+      "asset": "rill-xray-agent-install-arm-linux-musleabihf",
+      "sha256": "8556017eb658c108865fd635d67aec92dfa4657dc6ccfa4b4de71f8241cd3027"
+    },
+    "x86_64-linux-musl": {
+      "asset": "rill-xray-agent-install-x86_64-linux-musl",
+      "sha256": "e2de95796f05e9cbb838dd9c4098ca52d2f4b319c315f1cd03f861498c85d374"
+    }
+  },
+  "schemaVersion": 2
 }

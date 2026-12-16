@@ -14,64 +14,50 @@ fi
 actual=$(sha256sum "$BUNDLE" | awk '{print $1}')
 [[ "$actual" == "$EXPECTED_SHA256" ]] || { echo 'Rill 安装包 SHA-256 校验不匹配' >&2; exit 65; }
 
-# The bundle is only extracted after every member is proven to be an expected
-# regular file. Path escape, absolute paths, duplicates, symlinks/devices and
-# unknown members are rejected before any byte lands on the host filesystem.
-python3 - "$BUNDLE" <<'PY'
-import sys
-import tarfile
-from pathlib import PurePosixPath
-
-TRIPLES = {'x86_64-linux-musl', 'aarch64-linux-musl', 'arm-linux-musleabihf'}
-ENTRYPOINTS = {
-    'rill-xray-agent-agent', 'rill-xray-agent-auto-evaluate',
-    'rill-xray-agent-root-policy', 'rill-xray-agent-runtime',
-}
-TOP_TOPS = {'rill_payload', 'scripts', 'systemd'}
-
-
-def fail(message):
-    print(f'Rill bundle 内容校验失败: {message}', file=sys.stderr)
-    raise SystemExit(65)
-
-
-def check(name):
-    if name.startswith('/'):
-        fail(f'absolute member {name}')
-    parts = PurePosixPath(name).parts
-    if not parts or any(part in ('..', '') for part in parts):
-        fail(f'unsafe member path {name}')
-    top = parts[0]
-    if top in TOP_TOPS:
-        return
-    if top != 'assets':
-        fail(f'unexpected top-level member {name}')
-    # assets only carries the whitelisted native payloads.
-    if len(parts) < 4 or parts[1] != 'zig' or parts[2] not in TRIPLES:
-        fail(f'unexpected asset member {name}')
-    rest = '/'.join(parts[3:])
-    if rest in ('manifest.json', 'SHA256SUMS'):
-        return
-    if rest.startswith('bin/') and rest[len('bin/'):] in ENTRYPOINTS:
-        return
-    fail(f'unexpected native payload member {name}')
-
-
-with tarfile.open(sys.argv[1], mode='r:gz') as tar:
-    seen = set()
-    for member in tar.getmembers():
-        if not member.isfile():
-            fail(f'non-regular member {member.name}')
-        if member.name in seen:
-            fail(f'duplicate member {member.name}')
-        seen.add(member.name)
-        check(member.name)
-    if 'scripts/rill_xray_agent_install.sh' not in seen:
-        fail('installer script missing')
-    if 'scripts/native_payload_check.py' not in seen:
-        fail('native payload validator missing')
-PY
+# ---------------------------------------------------------------------------
+# Independent native bootstrap trust anchor.
+#
+# RILL_XRAY_AGENT_HELPER_FILE is the already-downloaded static helper for this
+# host; RILL_XRAY_AGENT_HELPER_SHA256 MUST come from an external trusted pin
+# (immutable release checksum/manifest or downstream-reviewed pin), never from
+# the bundle being verified. The helper then verifies the outer bundle digest,
+# decompresses and validates every member before invoking system tar.
+#
+# For compatibility with an already verified local helper, callers may set
+# RILL_XRAY_AGENT_INSTALL_HELPER directly to an executable whose identity they
+# independently established. There is deliberately no Python fallback.
+HELPER=${RILL_XRAY_AGENT_INSTALL_HELPER:-${RILL_XRAY_AGENT_HELPER_FILE:-}}
+if [[ -z "$HELPER" ]]; then
+    echo '缺少独立可信 native bootstrap helper（RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256）' >&2
+    exit 64
+fi
+if [[ -n "${RILL_XRAY_AGENT_HELPER_SHA256:-}" ]]; then
+    [[ "$RILL_XRAY_AGENT_HELPER_SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo 'helper SHA-256 无效' >&2; exit 64; }
+    helper_sha=$(sha256sum "$HELPER" | awk '{print $1}')
+    [[ "$helper_sha" == "$RILL_XRAY_AGENT_HELPER_SHA256" ]] || { echo 'native bootstrap helper SHA-256 不匹配' >&2; exit 65; }
+elif [[ -z "${RILL_XRAY_AGENT_INSTALL_HELPER:-}" ]]; then
+    echo 'RILL_XRAY_AGENT_HELPER_SHA256 必须由外部可信 pin 提供' >&2
+    exit 64
+fi
+# The helper must be a real regular file, never a symlink: a symlink could be
+# repointed between the digest check and exec. It must also not be writable by
+# group/other, otherwise an unprivileged writer could swap its bytes.
+[[ -f "$HELPER" && ! -L "$HELPER" ]] || { echo 'native bootstrap helper 必须是普通文件（拒绝符号链接）' >&2; exit 65; }
+helper_mode=$(stat -c %a "$HELPER" 2>/dev/null || echo '')
+if [[ -n "$helper_mode" ]] && (( 8#$helper_mode & 8#022 )); then
+    echo 'native bootstrap helper 不得对 group/other 可写' >&2
+    exit 65
+fi
+[[ -x "$HELPER" ]] || { echo 'native bootstrap helper 不可执行' >&2; exit 65; }
+# Re-check the digest of the exact path we are about to execute (the checks
+# above already established an external trusted pin for its bytes).
+if [[ -n "${RILL_XRAY_AGENT_HELPER_SHA256:-}" ]]; then
+    [[ "$(sha256sum "$HELPER" | awk '{print $1}')" == "$RILL_XRAY_AGENT_HELPER_SHA256" ]] || {
+        echo 'native bootstrap helper SHA-256 在执行前复核失败' >&2
+        exit 65
+    }
+fi
 
 mkdir "$TMP/tree"
-tar -xzf "$BUNDLE" -C "$TMP/tree" --no-same-owner --no-same-permissions
+"$HELPER" bundle --file "$BUNDLE" --sha256 "$EXPECTED_SHA256" --extract "$TMP/tree"
 bash "$TMP/tree/scripts/rill_xray_agent_install.sh" "$@"

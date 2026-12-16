@@ -45,7 +45,17 @@ else
 fi
 
 # --- deliver the Rill payload + best-effort RillML (real install) ---
-if ! OUT=$(env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" bash "${BOOTSTRAP}" 2>&1); then
+# D03: the native bootstrap requires an independently pinned helper.  In this
+# gate the helper is taken from the payload already on the test host; a
+# production host takes it from the Release pin instead.
+HELPER_DIR=$(mktemp -d)
+tar -xzf "${ASSET}" -C "${HELPER_DIR}" assets/zig/x86_64-linux-musl/bin/rill-xray-agent-install
+HELPER="${HELPER_DIR}/assets/zig/x86_64-linux-musl/bin/rill-xray-agent-install"
+HELPER_SHA=$(sha256sum "${HELPER}" | awk '{print $1}')
+trap 'rm -rf "${HELPER_DIR}"' EXIT
+if ! OUT=$(env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" \
+    RILL_XRAY_AGENT_HELPER_FILE="${HELPER}" RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA}" \
+    bash "${BOOTSTRAP}" 2>&1); then
     bad "rill payload bootstrap+install exit 0"
     printf '%s\n' "${OUT}" | tail -20
 else

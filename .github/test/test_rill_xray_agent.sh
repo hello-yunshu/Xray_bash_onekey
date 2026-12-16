@@ -26,7 +26,16 @@ else
     fi
 fi
 scan_fixture_dir=$(mktemp -d)
-trap 'rm -rf "${scan_fixture_dir}"' EXIT
+# D08: the manager drives the native binaries. Extract them from the frozen
+# bundle so guards, legacy-candidate probes and UI rendering run against the
+# real production executables instead of a Python module.
+native_dir=$(mktemp -d)
+tar -xzf assets/rill-xray-agent-xray-bundle.tar.gz -C "${native_dir}" \
+  assets/zig/x86_64-linux-musl/bin
+export RILL_XRAY_AGENT_MANAGE="${native_dir}/assets/zig/x86_64-linux-musl/bin/rill-xray-agent-manage"
+export RILL_XRAY_AGENT_ROOT_POLICY="${native_dir}/assets/zig/x86_64-linux-musl/bin/rill-xray-agent-root-policy"
+export RILL_XRAY_AGENT_OBSERVER="${native_dir}/assets/zig/x86_64-linux-musl/bin/rill-xray-agent-observer"
+trap 'rm -rf "${scan_fixture_dir}" "${native_dir}"' EXIT
 printf '%s\n' 'https://raw.githubusercontent.com/hello-yunshu/Xray_bash_onekey/main/install.sh' > "${scan_fixture_dir}/fixture"
 if grep -REn "${mutable_main_pattern}" "${scan_fixture_dir}/fixture" >/dev/null 2>&1; then
     echo 'PASS: mutable-main scanner detects a fixture match'
@@ -52,7 +61,7 @@ grep -Fq 'rxa_reload_manager' install.sh
 bash -n scripts/rill_xray_agent_manager.sh
 bash -n scripts/rill_xray_agent_install.sh
 bash -n scripts/rill_xray_agent_uninstall.sh
-python3 -m py_compile scripts/rill_xray_agent_observe.py
+bash -n scripts/rill_xray_agent_verify.sh
 bash -n install.sh
 grep -q 'menu_item 9 "$(gettext "Rill Xray AI 运维助手")"' install.sh
 grep -Fq -- '--rill-agent-install) rxa_dispatch install' install.sh
@@ -94,14 +103,31 @@ grep -Fq '"supported": true' rill_payload/share/release-capabilities.json
 grep -Fq '"released": false' rill_payload/share/release-capabilities.json
 grep -Fq 'routeAssist' rill_payload/share/release-capabilities.json
 grep -Fq 'boundedAuto' rill_payload/share/release-capabilities.json
-# The payload carries the full locked route-assist implementation.
-for mod in release_capabilities route_executor route_planner route_policy \
-           route_topology route_history auto_policy; do
-    test -f "rill_payload/python/rill_xray_agent/${mod}.py" || {
-        echo "missing payload module: ${mod}.py" >&2
-        exit 1
-    }
-done
+# The payload carries the full locked route-assist implementation as native
+# code: ten entrypoints per supported triple inside the bundle, and no Python
+# implementation or launcher anywhere in the payload.
+test ! -d rill_payload/python
+test ! -e scripts/rill_xray_agent_observe.py
+python3 - <<'PY'
+import tarfile
+ENTRIES = ["rill-xray-agent", "rill-xray-agent-agent", "rill-xray-agent-apply",
+           "rill-xray-agent-auto-evaluate", "rill-xray-agent-install",
+           "rill-xray-agent-manage", "rill-xray-agent-observer",
+           "rill-xray-agent-rillml", "rill-xray-agent-root-policy",
+           "rill-xray-agent-runtime"]
+with tarfile.open("assets/rill-xray-agent-xray-bundle.tar.gz") as tar:
+    members = {m.name: m for m in tar.getmembers()}
+    for triple in ("x86_64-linux-musl", "aarch64-linux-musl", "arm-linux-musleabihf"):
+        for entry in ENTRIES:
+            path = f"assets/zig/{triple}/bin/{entry}"
+            assert path in members, f"bundle is missing {path}"
+            assert members[path].isfile(), path
+            assert members[path].mode & 0o111, f"not executable: {path}"
+    python_payload = [n for n in members
+                      if n.startswith("rill_payload/") and n.endswith(".py")]
+    assert not python_payload, f"python payload in bundle: {python_payload[:5]}"
+print("native bundle layout ok")
+PY
 
 # An older installed manager probes the new integration block with only
 # menu_pause() available.  Exercise that exact manager -> candidate path: the
@@ -234,17 +260,14 @@ grep -Fq '已取消安装' <<<"${install_notice_output}"
 grep -q 'rxa_observe_fresh' scripts/rill_xray_agent_manager.sh
 grep -q 'rxa_verify_runtime_mode' scripts/rill_xray_agent_manager.sh
 grep -Fq 'rxa_runtime mode "$old"' scripts/rill_xray_agent_manager.sh
-# P0-7: observation reads the real host Xray configuration.
-grep -Fq 'RILL_XRAY_HOST_ROOT", "/etc/idleleo' scripts/rill_xray_agent_observe.py
+# P0-7: observation reads the real host Xray configuration through the fixed
+# native observer entry (no Python observer ships any more).
 grep -Fq 'PathChanged=/etc/idleleo/conf/xray/config.json' systemd/rill-xray-agent-xray-observe.path
 grep -Fq 'Environment=RILL_XRAY_HOST_ROOT=/etc/idleleo' systemd/rill-xray-agent-xray-observe.service
+grep -Fq 'ExecStart=/opt/rill-xray-agent/bin/rill-xray-agent-observer' systemd/rill-xray-agent-xray-observe.service
+grep -Fq 'rxa_observer_bin' install.sh
 # P0-4: root observer emits the safe route-topology projection; the Runtime
 # only consumes the projection (READ-ONLY), never the raw Xray config.
-grep -Fq 'ROUTE_TOPOLOGY' scripts/rill_xray_agent_observe.py
-grep -Fq 'route-topology.json' scripts/rill_xray_agent_observe.py
-grep -Fq 'RouteTopologyProjection' scripts/rill_xray_agent_observe.py
-grep -Fq 'topology_path' rill_payload/python/rill_xray_agent/runtime_service.py
-grep -Fq 'DEFAULT_TOPOLOGY_PATH' rill_payload/python/rill_xray_agent/runtime_service.py
 grep -Fq 'ReadOnlyPaths=' systemd/rill-xray-agent-runtime.service
 grep -Fq '/var/lib/rill-xray-agent-xray' systemd/rill-xray-agent-runtime.service
 grep -Fq 'topologyPath' rill_payload/config/default.json

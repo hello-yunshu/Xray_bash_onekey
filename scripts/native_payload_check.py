@@ -25,13 +25,17 @@ import stat
 import struct
 import sys
 
-# The canonical distribution contains exactly these production entrypoints.
-# ``rill-xray-agent-apply`` is a research/qualification binary: production
-# Apply is the complete Python executor, so a payload carrying it is rejected
-# instead of being silently installed as an execution entry.
+# Build-time independent reference validator. Installation uses the native
+# payload verifier with the same exact production allowlist.
 PRODUCTION_ENTRYPOINTS = (
+    "rill-xray-agent",
     "rill-xray-agent-agent",
+    "rill-xray-agent-apply",
     "rill-xray-agent-auto-evaluate",
+    "rill-xray-agent-install",
+    "rill-xray-agent-manage",
+    "rill-xray-agent-observer",
+    "rill-xray-agent-rillml",
     "rill-xray-agent-root-policy",
     "rill-xray-agent-runtime",
 )
