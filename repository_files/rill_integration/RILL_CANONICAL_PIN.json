@@ -1,7 +1,7 @@
 {
-  "bundleSha256": "70fbd42b6937627f19f7a96a07e1fa70e7e0458ecd3812915a8bb2d1bc14fe43",
-  "canonicalCommit": "eb5db98e45b2b4b0c089d3645960222bef3a4f4b",
-  "canonicalDigest": "115dc4c478238b8cc4a0d9e279aa603326f48bcd4107692f3647cf8a869c66fd",
+  "bundleSha256": "99938ee6fc63758bc9e3908320afcd210db56700a32ab6e589c60e708f4840ee",
+  "canonicalCommit": "41a95096250b624ff1d3435c6935f5485bf59cf8",
+  "canonicalDigest": "fd64d8f8ae9579768d702cd8f765f4a41d9458e4c57d76a0ba951e48d62301a4",
   "nativeHelpers": {
     "aarch64-linux-musl": {
       "asset": "rill-xray-agent-install-aarch64-linux-musl",

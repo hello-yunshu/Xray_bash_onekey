@@ -85,6 +85,7 @@ install -d -m 0750 \
   "$(root /etc/rill-xray-agent)" \
   "$(root /etc/rill-xray-agent/scripts)" \
   "$(root /var/lib/rill-xray-agent-runtime)" \
+  "$(root /var/lib/rill-xray-agent-runtime/delivery)" \
   "$(root /var/lib/rill-xray-agent-root/transactions)" \
   "$(root /var/lib/rill-xray-agent-xray/status)" \
   "$(root /var/lib/rill-xray-agent-xray/history)" \
