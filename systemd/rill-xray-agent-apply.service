@@ -10,6 +10,11 @@ Type=oneshot
 User=root
 Group=root
 UMask=0027
+# P0-5 host contract: the root oneshot must be able to find the single
+# root-managed Xray config. Without this the executor fails closed on every
+# request (managed_config_missing) and no approved change could ever apply.
+# The value is host-owned and fixed here; a request can never choose it.
+Environment=RILL_MANAGED_CONFIG=/etc/idleleo/conf/xray/config.json
 ExecStart=/opt/rill-xray-agent/bin/rill-xray-agent-apply
 NoNewPrivileges=true
 PrivateTmp=true

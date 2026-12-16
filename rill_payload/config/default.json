@@ -6,12 +6,12 @@
   "maximumConcurrentConnections": 32,
   "maximumRequestBytes": 1048576,
   "mode": "observe-only",
-  "nativeRuntimeSupported": false,
+  "nativeRuntimeSupported": true,
   "routeAssistEnabled": false,
   "routeStage": "observe",
   "schemaVersion": 4,
   "sentinelEnabled": true,
-  "supportedRuntime": "portable-python",
+  "supportedRuntime": "static-zig",
   "timeline": {
     "enabled": true,
     "historyPath": "/var/lib/rill-xray-agent-xray/history",
@@ -25,8 +25,9 @@
   "userLevelStatistics": false,
   "xrayIntegration": {
     "enabled": false,
-    "hostContractDigest": "2508a96e79ce53b2354f345e2dded74774a7a2f1242af5a0628a703f09c0d8e4",
-    "hostContractSchema": 1,
+    "hostContractDigest": "7169f3abcabf38e5f6d0badf5a788a5d6a32f93815f6ac89f662654a67e80d8b",
+    "hostContractSchema": 2,
+    "hostContractSemanticVersion": 2,
     "observeOnly": true,
     "upstreamRepository": "hello-yunshu/Xray_bash_onekey"
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "enabled": false,
-  "reason": "Rill Xray Agent final Zig convergence migration window (2026-12-16): canonical payload, Canonical Pin v2 and Host Contract v2 are being landed in a fixed cross-repository order.",
+  "enabled": true,
+  "reason": "Migration window closed (2026-12-16): both mains carry the final canonical/Pin pair and the bidirectional dry run reports NO_CHANGE.",
   "resumeRequires": "Both repositories' main carry the final canonical/Pin pair and a bidirectional dry run reports NO_CHANGE. Set enabled to true only from a reviewed main commit.",
   "owner": "hello-yunshu/rill-xray-agent main coordination"
 }

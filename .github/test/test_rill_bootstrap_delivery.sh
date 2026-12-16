@@ -38,11 +38,42 @@ else
     bad "bootstrap does not enforce explicit immutable bundle contract"
 fi
 
+# D03: the native bootstrap requires an independently pinned helper. This is a
+# delivery/functional harness, so the helper is taken from the payload that is
+# already on the test host; production callers must use the Release asset pin
+# (never a helper derived from the bundle they are about to trust).
+HELPER_DIR="${TMP_ROOT}/helper"
+mkdir -p "${HELPER_DIR}"
+tar -xzf "${ASSET}" -C "${HELPER_DIR}" assets/zig/x86_64-linux-musl/bin/rill-xray-agent-install
+HELPER="${HELPER_DIR}/assets/zig/x86_64-linux-musl/bin/rill-xray-agent-install"
+HELPER_SHA=$(sha256sum "${HELPER}" | awk '{print $1}')
+
+# Fail-closed proof: without an external helper pin the native bootstrap must
+# refuse the bundle instead of extracting it.
+if env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" \
+    DESTDIR="${TMP_ROOT}/no-helper" bash "${BOOTSTRAP}" >/dev/null 2>&1; then
+    bad "bootstrap accepted a bundle without an external helper pin"
+else
+    ok "bootstrap fails closed without an external helper pin"
+fi
+if env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" \
+    RILL_XRAY_AGENT_HELPER_FILE="${HELPER}" RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA%?}0" \
+    DESTDIR="${TMP_ROOT}/bad-helper" bash "${BOOTSTRAP}" >/dev/null 2>&1; then
+    bad "bootstrap accepted a helper with the wrong pinned SHA-256"
+else
+    ok "bootstrap rejects a helper whose SHA-256 does not match the pin"
+fi
+
 export RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}"
+export RILL_XRAY_AGENT_HELPER_FILE="${HELPER}"
+export RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA}"
 export DESTDIR="${TMP_ROOT}/stage"
 
 run_bootstrap_root() {
-    env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" DESTDIR="${TMP_ROOT}/stage" bash "${BOOTSTRAP}"
+    env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" \
+        RILL_XRAY_AGENT_HELPER_FILE="${HELPER}" \
+        RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA}" \
+        DESTDIR="${TMP_ROOT}/stage" bash "${BOOTSTRAP}"
 }
 
 if ! OUT=$(RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" run_bootstrap_root 2>&1); then
@@ -54,7 +85,7 @@ fi
 echo "${OUT}" | grep -q "Rill Xray AI 运维助手已暂存安装到" \
     && ok "installer staged install completed" \
     || bad "installer staged install marker missing"
-unset RILL_XRAY_AGENT_BUNDLE_FILE DESTDIR
+unset RILL_XRAY_AGENT_BUNDLE_FILE RILL_XRAY_AGENT_HELPER_FILE RILL_XRAY_AGENT_HELPER_SHA256 DESTDIR
 if [[ -f "${TMP_ROOT}/stage/etc/rill-xray-agent/config.json" ]]; then
     chmod -R a+rX "${TMP_ROOT}/stage" 2>/dev/null || true
 fi

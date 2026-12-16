@@ -375,6 +375,21 @@ def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -
             stale.unlink(missing_ok=True)
     for source, target in owned:
         copy_file(source, xray / target)
+    # Deleting owned files can leave empty owned directories behind (the
+    # removed Python payload is the main case).  Prune them inside the owned
+    # roots only, deepest first, and never follow symlinks.
+    for root in sorted(CANONICAL_ROOTS.values()):
+        base = xray / root
+        if not base.is_dir() or base.is_symlink():
+            continue
+        for path in sorted(base.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+            if path.is_dir() and not path.is_symlink():
+                try:
+                    next(path.iterdir())
+                except StopIteration:
+                    path.rmdir()
+                except OSError:
+                    continue
 
     digest = digest or canonical_identity(rill)
     if not re.fullmatch(r"[0-9a-f]{64}", digest):

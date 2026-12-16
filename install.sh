@@ -1290,16 +1290,13 @@ rxa_observer_bin(){
 }
 # Best-effort observation refresh.  The observation file is a derived view
 # (the observe path/timer refreshes it too), so a missing binary is not a host
-# transaction failure -- but a present binary that cannot run is reported.
+# transaction failure.  Keep it silent: menu and reconfigure flows must never
+# emit noise for a derived view, and the caller already ignores the status.
 rxa_observe_refresh(){
     local bin
     bin=$(rxa_observer_bin)
     [[ -x "$bin" ]] || return 0
-    if ! RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" "$bin" >/dev/null 2>&1; then
-        echo 'Rill 观察数据刷新失败（不影响当前操作）' >&2
-        return 1
-    fi
-    return 0
+    RILL_XRAY_AGENT_OUTPUT="$(rxa_observe_out)" "$bin" >/dev/null 2>&1
 }
 rxa_reconfigure_enter() {
     local cfg mode
