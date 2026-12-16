@@ -1,0 +1,21 @@
+{"generation": 2, "state": "Result=success\nExecMainStatus=0", "files": ["access.log", "access.log.1.gz", "access.log.2.gz"], "archiveCount": 2, "contents": {"access.log.1.gz": "generation-2", "access.log.2.gz": "seed-0\nseed-1\nseed-2\nseed-3\nseed-4\nseed-5"}, "current": ""}
+{"generation": 3, "state": "Result=success\nExecMainStatus=0", "files": ["access.log", "access.log.1.gz", "access.log.2.gz", "access.log.3.gz"], "archiveCount": 3, "contents": {"access.log.1.gz": "generation-3", "access.log.2.gz": "generation-2", "access.log.3.gz": "seed-0\nseed-1\nseed-2\nseed-3\nseed-4\nseed-5"}, "current": ""}
+{"generation": 4, "state": "Result=success\nExecMainStatus=0", "files": ["access.log", "access.log.1.gz", "access.log.2.gz", "access.log.3.gz"], "archiveCount": 3, "contents": {"access.log.1.gz": "generation-4", "access.log.2.gz": "generation-3", "access.log.3.gz": "generation-2"}, "current": ""}
+{"generation": 5, "state": "Result=success\nExecMainStatus=0", "files": ["access.log", "access.log.1.gz", "access.log.2.gz", "access.log.3.gz"], "archiveCount": 3, "contents": {"access.log.1.gz": "generation-5", "access.log.2.gz": "generation-4", "access.log.3.gz": "generation-3"}, "current": ""}
+{"generation": 6, "state": "Result=success\nExecMainStatus=0", "files": ["access.log", "access.log.1.gz", "access.log.2.gz", "access.log.3.gz"], "archiveCount": 3, "contents": {"access.log.1.gz": "generation-6", "access.log.2.gz": "generation-5", "access.log.3.gz": "generation-4"}, "current": ""}
+Traceback (most recent call last):
+  File "<test-harness>/r134_exercise.py", line 29, in <module>
+    sh("systemctl","restart","logrotate.service")
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<test-harness>/r134_exercise.py", line 7, in sh
+    return subprocess.check_output(["docker", "exec", C, *args], text=True, stderr=subprocess.STDOUT)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'r134-logrotate-init', 'systemctl', 'restart', 'logrotate.service']' returned non-zero exit status 1.

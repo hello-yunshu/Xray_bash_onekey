@@ -1,0 +1,57 @@
+{
+  "head": "a1046d51e7940d3281c495e50bae14edf2aeb57e",
+  "runs": [
+    {
+      "conclusion": "success",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Privacy Guard",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Go parity stage gate",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Go production parity release qualification",
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "name": "Test Install",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Go CLI catalog",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "name": "Privacy Guard",
+      "status": "completed"
+    }
+  ],
+  "failure": {
+    "workflow": "Test Install",
+    "jobs": [
+      "Install (tls)",
+      "release-gate"
+    ],
+    "jobId": "152998696735",
+    "cause": "packages.microsoft.com Ubuntu 26.04 InRelease returned 403 Forbidden; repository no longer signed; apt update exited 1 before product install checks",
+    "classification": "EXTERNAL_PACKAGE_REPOSITORY_403_NOT_GO_PRODUCT_ASSERTION",
+    "retried": false,
+    "note": "Historical failure retained; bc80bffe4 8/8 success does not cover a1046d51e. No apt source/gate was changed."
+  }
+}

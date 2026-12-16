@@ -1,4 +1,14 @@
-# 当前状态（2026-12-16，Round132）
+# 当前状态（2026-12-16，Round134）
+
+logrotate 具体缺口已推进：真实 systemd timer active/enabled、回拨状态后的真实到期 service、copytruncate、6 个成功代次、Xray access 段 rotate 3/压缩、disable 后 3 个归档保留均已验证；自然周等待和真实 Nginx postrotate/ReadWritePaths 仍未单独证明。产品提交 `71a0a2b20`，r134b 全量 test/vet/race/catalog 1,503/build 通过，SHA `8423e4f2…1ca52`。独立审查的 3 项 MINOR 已静态复核 CLOSED：partial 失败报告、disable 确认语义、文本 unknown；真实故障注入也验证 rc=1 时 JSON/菜单保留部分事实。24 个六语 40×24 轮转 PTY 帧通过 VT 行宽/缺键检查，但不是全任务矩阵或 owner 视觉接受。
+
+`71a0a2b20` 可见 CI 7 success / 1 failure：Test Install 在拉取 `debian:13-slim` 时遇 Docker Hub auth 403，测试脚本未执行，release-gate 传递失败；未重跑或改门禁。整体 **NO_GO / OPEN**，Goal 保持 active。
+
+仍待办：gRPC + Nginx/TLS 数据面；最终 SHA 的 18 屏与六语全任务/结果/尺寸矩阵、颜色/字形/原生 RTL/物理终端和 owner 签收；故障注入下 core 自动回滚与 old-link probe；公共 ACME、Windows/mobile、secondary/迁移/旧会话、在线 Actions、OPS/D2。
+
+---
+
+# 历史状态（Round132）
 
 Reality 私钥轮换已接入菜单：真实 dry-run、固定短语确认、错误短语/0/EOF 不 apply、旧 URI 隐藏、成功/失败/回滚探测分层。真实一次性节点轮换和新链接探测成功，随后显式恢复原配置且旧 URI 客户端请求 200/64；这不等于产品可撤销正常轮换。catalog 1,500，r132a 全量门禁通过（build ENOSPC 后重试成功）。
 
@@ -305,10 +315,10 @@ reality-balance 双容器正式安装、真实 Reality 客户端轮询、seconda
 | UX07 公开端口与数据面 | PARTIAL（代表拓扑 PASS） | direct Reality 成功/失败回滚、none/ws partial、单一 Nginx/TLS 有真实客户端证据；其他传输/DNS/域名/公共 CA/全拓扑及旧会话断开未关闭。 |
 | UX08 更新状态/检查/应用 | PARTIAL | 三个入口已区分且不会未授权自动 apply；受控真实 manifest、可信正向更新和 Bash/Go 对照仍属 D2-13 OPEN。 |
 | UX09 TTY/非交互/信号 | PARTIAL | Round68 无 TTY、/dev/null、单独 --json、管道均 rc2 且不等待，stdout 无 ESC；闲置 EOF/SIGINT 有界退出。stdout/stderr redirect、所有具体 JSON 命令及输入/事务阶段信号仍未全覆盖。 |
-| UX10 结果/错误/敏感数据 | PARTIAL | Round133 修正“客户端成功但服务未确认”的标题和拓扑判定，详情 2 始终有端口/状态/报告，NO_CHANGE 可进入；108 个 typed 结果帧验证真实循环和返回。其他任务动态报告、真实失败/回滚/待恢复仍需逐项覆盖。 |
-| UX11 六语与 Actions | PARTIAL | catalog 1,501；Round133 完成 252 个导航/取消与 108 个结果 PTY 帧、144 个布局模型，六语格式和目录校验通过。在线 Actions 增量生成/第二次无变化、剩余动态错误/人类消息未完成。 |
+| UX10 结果/错误/敏感数据 | PARTIAL | Round133 修正“客户端成功但服务未确认”的标题和拓扑判定，详情 2 始终有端口/状态/报告，NO_CHANGE 可进入；108 个 typed 结果帧验证真实循环和返回。Round134 又为 logrotate 增加 timer 三态与 partial 失败事实，真实注入验证 rc=1 时 JSON/菜单不丢已观测状态；这不证明自动回滚。其他任务动态报告、真实失败/回滚/待恢复仍需逐项覆盖。 |
+| UX11 六语与 Actions | PARTIAL | catalog 1,503；Round133 完成 252 个导航/取消与 108 个结果 PTY 帧、144 个布局模型；Round134 新增 24 个六语 40×24 轮转确认/结果帧并通过 VT 行宽/缺键检查。在线 Actions 增量生成/第二次无变化、全部任务/尺寸和剩余动态错误/人类消息未完成。 |
 | UX12 布局/降级/外部终端 | PARTIAL | 六语 × 40/80/120 × 24/40 均有真实 PTY 导航与结果帧，ASCII/NO_COLOR 已覆盖；原生 RTL shaping/阅读顺序、Windows/ConPTY、真实手机 SSH 和物理终端未实测。字体回退只用于证据图，不证明真实终端字体。 |
-| UX13 独立产品验收 | PARTIAL | Round133 独立设计初审 11 PASS/6 PARTIAL/1 FAIL；代码复审无 MAJOR、3 MINOR 已修；定向设计复核见 visual-review。owner 最新接受、完整 D2/OPS 和整体 Goal 未完成。 |
+| UX13 独立产品验收 | PARTIAL | Round133 独立设计初审 11 PASS/6 PARTIAL/1 FAIL；Round134 logrotate 代码审查 3 MINOR 已修并限定复核 CLOSED，未运行测试/未批准 Goal。定向设计复核见 visual-review。owner 最新接受、完整 D2/OPS 和整体 Goal 未完成。 |
 | D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新及 Bash/Go 对照没有被本轮关闭。 |
 | 34 OPS / 已批准差异 | 历史状态保留 | 本轮未重签 32 DUAL + OPS-14/27 两项 APPROVED_DIFF，也未降低门禁。 |
 | 整体 Goal | **NO_GO / OPEN** | 未合并 main、未打 tag、未发布、未操作生产 VPS；`RELEASE_AUTHORIZED=NO`。 |

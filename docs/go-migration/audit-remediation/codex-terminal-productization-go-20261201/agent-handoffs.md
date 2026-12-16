@@ -1,3 +1,13 @@
+# Round134 主 Agent 与子 Agent 记录（更新至 2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round134 独立代码审查 Agent | 只读审查 timer 三态、enable/disable 失败语义、菜单展示、六语 key/hash 与测试 seam；未修改文件、未运行 Go 测试 | 初审 **无 MAJOR、3 MINOR**：enable 后续失败丢部分报告；disable 确认页预设 timer enabled；文本输出缺 unknown。主 Agent 修 core/CLI/菜单/catalog 并补 RED→GREEN 后，同一 Agent 限定复核：**三项静态 CLOSED，无新的可证实 MAJOR/MINOR**。未运行测试或真实 systemd，未批准整体 Goal。 |
+| gRPC/Nginx 只读搜索 Agent | 调查 serviceName 编辑后 Nginx fragment 重建条件、测试和可复用证据；未写文件、未连接远端 | 只返回宽泛文件/行号线索，没有形成可核验调用链结论，**不作为通过或缺陷证据**。主 Agent 随后直接读到 `xraycfg.buildNginx` 的 `/<serviceName>`、`deploy.Edit` 的快照/`nginx -t`/Finalize 路径；真实 gRPC+Nginx/TLS 数据面仍待执行。 |
+| 主 Agent | 当前/远端基线核对、timer 三态与 partial 修复、六语 catalog、r134a/b 全量门禁、真实 systemd/logrotate、故障注入、PTY/VT、脱敏与证据、提交推送、CI 分类和中文报告 | 产品提交 `71a0a2b20`；r134b SHA `8423e4f2…1ca52`，catalog 1,503。真实 6 个到期代次、rotate 3 和归档保留已证；自然周与 Nginx postrotate 未证。24 个六语 40×24 帧通过行宽/缺键检查；采集中的导航、raw 覆盖和 CJK 字体问题均保留并纠正。可见 CI 7/8，Docker Hub 403 导致 Test Install 未进入仓库脚本。整体 NO_GO/OPEN，未合并 main、打 tag、发布或操作生产 VPS。 |
+
+---
+
 # Round133 主 Agent 与子 Agent 记录（更新至 2026-12-16）
 
 | 参与者 | 实际范围 | 结果与边界 |

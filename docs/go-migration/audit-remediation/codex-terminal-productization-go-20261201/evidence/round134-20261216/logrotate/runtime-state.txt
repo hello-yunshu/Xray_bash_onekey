@@ -1,0 +1,58 @@
+== identity ==
+logrotate 3.22.0
+systemd 255 (255.4-1ubuntu8.19)
+== timer ==
+active
+enabled
+NextElapseUSecRealtime=Wed 2026-12-16 00:01:05 UTC
+LastTriggerUSec=Tue 2026-12-15 23:19:34 UTC
+ActiveState=active
+UnitFileState=enabled
+== last service ==
+Result=success
+NRestarts=0
+ExecMainStatus=0
+== managed files after disable ==
+ABSENT /etc/logrotate.d/xray_log_cleanup
+ABSENT /etc/systemd/system/logrotate.service.d/10-idleleo-readwrite.conf
+== archives ==
+total 12
+-rw------- 1 root root  0 Dec 15 23:24 access.log
+-rw------- 1 root root 46 Dec 15 23:24 access.log.1.gz
+-rw------- 1 root root 33 Dec 15 23:22 access.log.2.gz
+-rw------- 1 root root 33 Dec 15 23:22 access.log.3.gz
+== state ==
+== recent journal ==
+2026-12-15T23:21:05+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:21:05+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:21:05+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:21:21+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:21:21+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:21:21+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:21:35+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:21:35+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:21:35+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:21:50+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:21:50+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:21:50+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:28+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:22:28+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:22:28+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:22:29+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:30+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:22:30+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:22:30+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:31+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:22:31+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:22:31+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.
+2026-12-15T23:22:32+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Start request repeated too quickly.
+2026-12-15T23:22:32+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Failed with result 'start-limit-hit'.
+2026-12-15T23:22:32+00:00 disposable-logrotate-node systemd[1]: Failed to start logrotate.service - Rotate log files.
+2026-12-15T23:24:08+00:00 disposable-logrotate-node systemd[1]: Starting logrotate.service - Rotate log files...
+2026-12-15T23:24:08+00:00 disposable-logrotate-node systemd[1]: logrotate.service: Deactivated successfully.
+2026-12-15T23:24:08+00:00 disposable-logrotate-node systemd[1]: Finished logrotate.service - Rotate log files.

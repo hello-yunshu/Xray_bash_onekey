@@ -1,0 +1,10 @@
+[2J[H[1;36m  Configure log rotation… / Logs and traffic[0m
+
+[33m  This removes only the managed logrotate configuration and service drop-in.[0m
+[33m  Rotated archives stay on disk and logrotate.timer remains enabled; other[0m
+[33m  logrotate files are untouched.[0m
+[33m  Default is cancel. Choose 1 to continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m

@@ -1,3 +1,23 @@
+# Round134 增量：logrotate 真实到期轮转、三态 timer 与部分失败透明性
+
+本轮关闭的是日志轮转这一具体功能证据，不是整体终端产品化 Goal。产品提交 **`71a0a2b20`**，最终候选 **r134b / `8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52`**，catalog **1,503**。r134b 的全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与 build 均通过，见 [全量门禁日志](evidence/round134-20261216/gates/r134b-full-gates.log)。149 个 Git 跟踪产品 Go 源文件通过同一用户消息扫描器；本地未跟踪的历史 `* 2.go/* 3.go` 副本被显式排除，完整 CI 源发现仍以干净工作树为准。
+
+**真实 systemd/logrotate 验证。** 在一次性 privileged Ubuntu 24.04 容器运行 `/sbin/init`，使用真实 systemd 255 与复制进来的 logrotate 3.22.0；未操作生产 VPS，也未改变该容器的 Xray 流量配置。真实菜单经共享 core 写入并校验受管配置与 service drop-in，`logrotate.timer` 为 active/enabled，JSON 返回 `timerActive=true`、`timerStateKnown=true`。将 `/var/log/xray/access.log` 的状态日期回拨 8 天后，真实 `logrotate.service` 完成 copytruncate：活动日志归零并生成 `.1.gz`。连续 6 个到期代次均为 `Result=success / ExecMainStatus=0`，归档数稳定为 3，`.1/.2/.3` 内容依次为 generation-6/5/4，证明 Xray access 段的 `rotate 3`、压缩和保留策略。禁用经真实 PTY 删除 **2 个受管文件**，3 个归档保留，timer 未被停止或禁用，最终仍 active/enabled。原始事实见 [运行状态](evidence/round134-20261216/logrotate/runtime-state.txt)、[到期轮转记录](evidence/round134-20261216/logrotate/retention-exercise.log) 和 [最终 PTY 清单](evidence/round134-20261216/pty-r134b/records.json)。
+
+这里的“到期”是**回拨状态日期后调用真实 service 的到期模拟**，不是等待完整一周自然触发；已观察 timer 的 active/enabled、LastTrigger/NextElapse 和手动到点 service 执行，不能写成自然周调度已完整等待验证。上述保留证明针对 Xray access 段；Nginx 段的 `postrotate`/`nginx -s reopen` 与真实 Nginx TLS 部署下 `ReadWritePaths` 尚未单独实测。第 7 次高频手动 restart 触发 systemd `start-limit-hit`，此前已有 6 次成功到期轮转；`reset-failed` 后再次成功且 timer 保持 active。该限制由测试频率诱发，保留原始 journal，不改记为产品配置失败，也不据此宣称 timer 永久健康。
+
+**独立审查与修复。** 只读审查先指出无 MAJOR、3 MINOR：① enable 已先操作 timer、后续写配置失败时返回空报告，丢失部分状态；② disable 确认页无条件称 timer “保持启用”；③ 普通文本输出无法区分 known inactive 与 unknown。主 Agent 先补 RED，再改为具名报告返回：进入实际步骤后的错误保留 `partial`、已写路径/删除项与 timer 观测；CLI 在 partial 失败时仍返回非零，同时把同一 JSON 写到 stdout，菜单显示“部分状态、无回滚或完整成功保证”及已知事实。确认页改为“不会停止或禁用 timer”，不再预设当前 enabled；sandbox/查询失败统一 unknown，known inactive 单独表述；文本输出增加稳定 `timerState=unknown`。新增 core/CLI 回归覆盖 enable 校验失败、disable 第二个文件删除失败、菜单 partial 和文本/JSON 分流。原审查者限定复核结论为 **三项静态 CLOSED，无新的可证实 MAJOR/MINOR**；其未运行 Go 测试或真实 systemd，也未批准 Goal。
+
+另用真实故障注入把受管配置路径替换为目录，使 rename 失败：实际 CLI rc=1，stdout JSON 保留 `partial=true`、`timerActive=true`、`timerStateKnown=true`，stderr 给出失败原因；真实 PTY 显示失败、部分状态和 active timer。取证后已删除注入目录并确认两个受管路径均不存在，见 [partial JSON](evidence/round134-20261216/logrotate/partial-failure.json) 与 [partial PTY](evidence/round134-20261216/pty-r134b/partial-record.json)。这证明状态透明性，**不证明自动回滚**。
+
+**六语与视觉边界。** 最终采集 6 语 × enable/disable 确认/结果共 **24 个 40×24 真实 PTY 帧**，均绑定 r134b。VT 网格检查 24/24 无超过 40 终端单元格的行、无未解析 `menu.*` 键；中文 PNG 首次因渲染器缺 CJK 字体而为方框，已用 Round133 的字体回退重新生成。首轮一次 disable 导航少进入 `T→6`，停在日志查看页，不计入通过；一次脚本复用导致原始帧文件名覆盖，已修正并重新采集，失败尝试只作为过程问题保留。40 列下部分标题仍换行、部分 breadcrumb 有额外空行，因此这不是设计完美或 owner 签收，也不是六语全任务/全尺寸矩阵。见 [六语验证](evidence/round134-20261216/pty-r134b-locale-final/validation.json) 与 [覆盖账本](menu-coverage-round134.json)。
+
+**CI 与总体结论。** `71a0a2b20` 的 8 条可见运行为 **7 success / 1 failure**。Test Install 的 Minimal Bootstrap 在拉取 `debian:13-slim` 时遇到 `auth.docker.io` token POST **403**，`docker run` exit 125，仓库测试脚本尚未执行；`release-gate` 因必需作业失败而失败。该运行未重跑，未改 apt 源、镜像、测试预期或门禁，见 [CI 快照与失败日志](evidence/round134-20261216/ci/head-71a0a2b20.json)。上一基线 `a1046d51e` 的 packages.microsoft.com Ubuntu 26.04 InRelease 403 也继续保留，不混同为同一故障。
+
+整体仍 **NO_GO / OPEN**：自然周触发与真实 Nginx postrotate、gRPC+Nginx/TLS 数据面、owner 视觉接受、全部真实任务×六语×尺寸矩阵、公共受信 ACME、完整拓扑/客户端、secondary/迁移/旧会话、Windows/mobile/原生 RTL、在线 Actions 增量翻译、D2 与正式 OPS 仍未关闭。Goal 保持 active；未合并 main、打 tag、正式发布或操作生产 VPS。
+
+---
+
 # Round133 增量：最终 18 屏、六语矩阵与结果语义修正
 
 本轮以 `dcc8dee2d` 为基线，先重拍 18/18 契约屏并核对真实来源，再由独立设计 Agent 逐屏对照 `SCREEN_SPEC.md`。初审为 **11 PASS / 6 PARTIAL / 1 FAIL**：新增、旧版、故障、relay、添加用户、移除预览、端口预览、取消、语言、英文和 ASCII 等屏通过；主要差距集中在“客户端已验证但服务未确认却显示全部成功”、结果详情/返回动作不完整、用户对象上下文不清，以及维护与端口预览的信息密度。初审不是 owner 签收，也没有把 typed 结果页当成真实事务。

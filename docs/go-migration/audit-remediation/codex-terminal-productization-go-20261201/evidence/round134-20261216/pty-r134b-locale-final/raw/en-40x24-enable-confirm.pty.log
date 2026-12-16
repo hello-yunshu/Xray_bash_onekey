@@ -1,0 +1,16 @@
+[2J[H[1;36m  Configure log rotation… / Logs and[0m
+[1;36m  traffic[0m
+
+[33m  This writes the validated weekly[0m
+[33m  logrotate configuration and Nginx[0m
+[33m  reopen hook, installs the service[0m
+[33m  drop-in, and enables logrotate.timer[0m
+[33m  when systemd is managed. It does not[0m
+[33m  rotate logs immediately or delete[0m
+[33m  archives.[0m
+[33m  Default is cancel. Choose 1 to[0m
+[33m  continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m

@@ -1,0 +1,38 @@
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	﻿2026-12-16T00:26:42.9721012Z ##[group]Run set -euo pipefail
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9721442Z ^[[36;1mset -euo pipefail^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9721712Z ^[[36;1mdocker run --rm \^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9721973Z ^[[36;1m  -v "$PWD":/repo:ro \^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9722265Z ^[[36;1m  -e REPO_DIR=/repo \^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9722531Z ^[[36;1m  "debian:13-slim" \^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9723124Z ^[[36;1m  bash /repo/.github/test/test_minimal_bootstrap.sh^[[0m
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9748027Z shell: /usr/bin/bash -e {0}
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:42.9748451Z ##[endgroup]
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:44.7597859Z Unable to find image 'debian:13-slim' locally
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:44.9985648Z docker: Error response from daemon: unknown: failed to resolve reference "docker.io/library/debian:13-slim": failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 403 Forbidden
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:44.9986961Z 
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:44.9987185Z Run 'docker run --help' for more information
+Minimal Bootstrap (debian:13-slim)	Run minimal bootstrap test in container	2026-12-16T00:26:45.0016891Z ##[error]Process completed with exit code 125.
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	﻿2026-12-16T00:30:49.5735547Z ##[group]Run echo "release-gate: all qualification jobs evaluated"
+^[[36;1mecho "release-gate: all qualification jobs evaluated"^[[0m
+^[[36;1mecho "security-regression: success"^[[0m
+^[[36;1mecho "test-install matrix: success"^[[0m
+^[[36;1mecho "minimal-bootstrap matrix: failure"^[[0m
+^[[36;1mecho "true-fresh-install: success"^[[0m
+^[[36;1mecho "true-fresh-modes matrix: success"^[[0m
+^[[36;1mfor job in success success success failure success success; do^[[0m
+^[[36;1m  if [ "$job" != "success" ]; then^[[0m
+^[[36;1m    echo "release-gate FAIL: required job result '$job' (only success qualifies)" >&2^[[0m
+^[[36;1m    exit 1^[[0m
+^[[36;1m  fi^[[0m
+^[[36;1mdone^[[0m
+^[[36;1mecho "release-gate PASS"^[[0m
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+release-gate FAIL: required job result 'failure' (only success qualifies)
+release-gate: all qualification jobs evaluated
+security-regression: success
+test-install matrix: success
+minimal-bootstrap matrix: failure
+true-fresh-install: success
+true-fresh-modes matrix: success
+##[error]Process completed with exit code 1.

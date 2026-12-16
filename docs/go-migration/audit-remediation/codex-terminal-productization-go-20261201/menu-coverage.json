@@ -1,26 +1,32 @@
 {
-  "currentRound": 133,
+  "currentRound": 134,
   "date": "2026-12-16",
-  "productHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
-  "reportingBaseCommit": "dcc8dee2df08e89a5120fd011bd751fad17a43b5",
-  "previousProductHead": "94cd08544ac16807b674d7692696f4d2f3edd1e9",
-  "candidate": "r133e",
-  "candidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
-  "catalogMessages": 1501,
-  "currentCoverage": "menu-coverage-round133.json",
+  "productHead": "71a0a2b20af47c5080bd22b9ce313792e62ab0eb",
+  "reportingBaseCommit": "a1046d51e7940d3281c495e50bae14edf2aeb57e",
+  "previousProductHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+  "candidate": "r134b",
+  "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+  "catalogMessages": 1503,
+  "currentCoverage": "menu-coverage-round134.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round133-20261216/",
-  "currentCI": "evidence/round133-20261216/ci/head-94cd08544-8of8.json",
-  "ciAtReportingBase": "94cd08544 8/8 visible runs success; evidence-only head must be checked separately after its push",
+  "currentEvidenceIndex": "evidence/round134-20261216/evidence-index.json",
+  "currentCI": "evidence/round134-20261216/ci/head-71a0a2b20.json",
+  "ciAtReportingBase": "71a0a2b20: 7/8 visible success; Test Install failed before product tests on Docker Hub auth 403; evidence-only head must be checked separately after push",
   "latestCompleteContractScreenBaseline": {
     "round": 133,
-    "productHead": "94cd08544",
+    "productHead": "5d3393123",
     "matrix": "design-screen-matrix-round133.json",
-    "note": "18/18 final artifacts bound to r133d; initial independent review 11 PASS/6 PARTIAL/1 FAIL; targeted recheck recorded separately; not owner visual acceptance"
+    "note": "18/18 Round133 artifacts; not recaptured for r134b because only logrotate task copy/report changed; not owner visual acceptance"
   },
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 133,
+      "productHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+      "coverage": "menu-coverage-round133.json",
+      "note": "previous pointer; 18 screens, six-language navigation/result matrices and service topology semantics"
+    },
     {
       "round": 132,
       "productHead": "27594e84a",
@@ -173,7 +179,7 @@
     }
   ],
   "evidenceHead": "3c7f17ea3",
-  "productCIAllSuccess": true,
+  "productCIAllSuccess": false,
   "previousProductCIAllSuccess": true,
   "evidenceCIAllSuccess": true,
   "round123Increment": {

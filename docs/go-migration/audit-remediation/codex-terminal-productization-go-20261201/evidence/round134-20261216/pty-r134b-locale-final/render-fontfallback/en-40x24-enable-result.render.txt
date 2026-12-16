@@ -1,0 +1,24 @@
+  Configure log rotation…
+
+  Managed log rotation configuration
+  was written and validated.
+  logrotate.timer is active.
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
