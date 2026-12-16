@@ -141,6 +141,8 @@ var menuActions = map[string][]menuChoice{
 		{key: "menu.action.language", mode: "language"},
 		{key: "menu.action.help", cmd: "help"},
 		{key: "menu.action.version", cmd: "version"},
+		{key: "menu.settings.terminal.title", mode: "settings-terminal"},
+		{key: "menu.settings.cli.title", mode: "settings-cli"},
 	},
 }
 
@@ -354,6 +356,9 @@ func menu(ctx context.Context, opts Options, cfg config) int {
 		}
 		if selected.mode == "language" {
 			cfg.lang = chooseMenuLanguage(ctx, scanner, opts, cfg)
+			continue
+		}
+		if runMenuSettingsTask(ctx, scanner, opts, displayCfg, selected) {
 			continue
 		}
 		if selected.mode == "add-user" || selected.mode == "remove-user" {
@@ -2151,7 +2156,7 @@ func menuActionApplicable(data menuDailyData, action menuChoice) bool {
 
 func menuActionState(data menuDailyData, action menuChoice) menuDataState {
 	switch action.mode {
-	case "submenu", "language", "speedtest", "update-channel-configure", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
+	case "submenu", "language", "settings-terminal", "settings-cli", "speedtest", "update-channel-configure", "update-status", "update-check", "update-apply", "backup-restore", "geodata-status", "schedule-status", "cert-status", "cert-cleanup", "migration":
 		return menuDataKnown
 	case "config-edit":
 		// A transport/domain edit only makes sense where a local managed Xray

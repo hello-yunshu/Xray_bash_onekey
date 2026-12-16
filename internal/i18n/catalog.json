@@ -21673,6 +21673,202 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "832a5385c6c9f10762c32091e94241a555641c69ba9bf90c25093b31f59e9d20"
+    },
+    "menu.settings.terminal.title": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Terminal and compatibility",
+      "translations": {
+        "en": "Terminal and compatibility",
+        "zh": "终端与兼容性",
+        "fr": "Terminal et compatibilité",
+        "fa": "پایانه و سازگاری",
+        "ru": "Терминал и совместимость",
+        "ko": "터미널 및 호환성"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "dbde4380764133bf39543f10f6016da1468d97f16f95ba895228cf80fdbd5fae"
+    },
+    "menu.settings.terminal.intro": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Current display capabilities detected for this menu session. These settings are read-only here; restart with the documented environment options to change them.",
+      "translations": {
+        "en": "Current display capabilities detected for this menu session. These settings are read-only here; restart with the documented environment options to change them.",
+        "zh": "此处显示本次菜单会话检测到的显示能力；本页只读。如需更改，请按文档使用环境选项后重新启动。",
+        "fr": "Capacités d’affichage détectées pour cette session. Page en lecture seule ; utilisez les options d’environnement documentées et redémarrez pour les modifier.",
+        "fa": "قابلیت‌های نمایش شناسایی‌شده برای این نشست منو. این صفحه فقط‌خواندنی است؛ برای تغییر، گزینه‌های محیطی مستند را به کار ببرید و دوباره شروع کنید.",
+        "ru": "Текущие возможности отображения для сеанса меню. Страница только для чтения; для изменения перезапустите с описанными параметрами окружения.",
+        "ko": "이 메뉴 세션에서 감지된 표시 기능입니다. 이 페이지는 읽기 전용이며, 변경하려면 문서화된 환경 옵션으로 다시 시작하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c87d0e01d0579d8174a56cedc80fc25539970be8542c7800e2aac6a030a1f708"
+    },
+    "menu.settings.terminal.dimensions": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Detected size: %d columns × %d rows",
+      "translations": {
+        "en": "Detected size: %d columns × %d rows",
+        "zh": "检测尺寸：%d 列 × %d 行",
+        "fr": "Taille détectée : %d colonnes × %d lignes",
+        "fa": "اندازه شناسایی‌شده: %d ستون × %d ردیف",
+        "ru": "Обнаруженный размер: %d столбцов × %d строк",
+        "ko": "감지된 크기: %d열 × %d행"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "215b54aaae5070ebc1c6151e8a7bf1fbd345828ce2eb0ab7969c099387891222"
+    },
+    "menu.settings.terminal.mode": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Session mode: %s",
+      "translations": {
+        "en": "Session mode: %s",
+        "zh": "会话模式：%s",
+        "fr": "Mode de session : %s",
+        "fa": "حالت نشست: %s",
+        "ru": "Режим сеанса: %s",
+        "ko": "세션 모드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a9935aa43183e357e34cce3a9e8090c0d081768502d9f11809700a798ce8ea94"
+    },
+    "menu.settings.terminal.interactive": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "interactive TTY",
+      "translations": {
+        "en": "interactive TTY",
+        "zh": "交互式 TTY 终端",
+        "fr": "TTY interactif",
+        "fa": "TTY تعاملی",
+        "ru": "интерактивный TTY",
+        "ko": "대화형 TTY"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "308bef1e3f1c1dd9efc7ca516ca4ddd821f1db0be1abf2713b3a0124e27e0189"
+    },
+    "menu.settings.terminal.plain": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "plain or redirected output",
+      "translations": {
+        "en": "plain or redirected output",
+        "zh": "普通或重定向输出",
+        "fr": "sortie simple ou redirigée",
+        "fa": "خروجی ساده یا هدایت‌شده",
+        "ru": "простой или перенаправленный вывод",
+        "ko": "일반 또는 리디렉션된 출력"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "376afd705b447c816a33f2fdf73ee63bf92d48b613eedc79b322270b00c1054e"
+    },
+    "menu.settings.terminal.color": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Color: %s",
+      "translations": {
+        "en": "Color: %s",
+        "zh": "颜色：%s",
+        "fr": "Couleur : %s",
+        "fa": "رنگ: %s",
+        "ru": "Цвет: %s",
+        "ko": "색상: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b4b001947eae92dbd31008c7f632cf9aae6efedc7289b7626674dca4f5da6f3b"
+    },
+    "menu.settings.terminal.screenControl": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Screen redraw controls: %s",
+      "translations": {
+        "en": "Screen redraw controls: %s",
+        "zh": "屏幕重绘控制：%s",
+        "fr": "Commandes de redraw écran : %s",
+        "fa": "کنترل‌های بازترسیم صفحه: %s",
+        "ru": "Управление перерисовкой: %s",
+        "ko": "화면 다시 그리기 제어: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "94b571cc2d26c2c8a29ecd83ce05ee004a0bc00b779faa433f55f7780957ce20"
+    },
+    "menu.settings.terminal.ascii": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "ASCII compatibility mode: %s",
+      "translations": {
+        "en": "ASCII compatibility mode: %s",
+        "zh": "ASCII 兼容模式：%s",
+        "fr": "Mode compatibilité ASCII : %s",
+        "fa": "حالت سازگاری ASCII: %s",
+        "ru": "Режим совместимости ASCII: %s",
+        "ko": "ASCII 호환 모드: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "54845413eb53fb11d0f6a4d9a2b6f30a481ff24df22d083f36ec7d3c17bbc97e"
+    },
+    "menu.settings.terminal.envHint": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+      "translations": {
+        "en": "NO_COLOR disables color; TERM=dumb disables screen control; IDLELEO_ASCII=1 uses English ASCII-compatible labels. COLUMNS and LINES are fallbacks for non-PTY output.",
+        "zh": "NO_COLOR 关闭颜色；TERM=dumb 关闭屏幕控制；IDLELEO_ASCII=1 使用英文 ASCII 兼容标签。COLUMNS 和 LINES 用作非 PTY 输出的尺寸回退。",
+        "fr": "NO_COLOR désactive la couleur ; TERM=dumb désactive le contrôle écran ; IDLELEO_ASCII=1 utilise des libellés anglais ASCII. COLUMNS et LINES servent de repli hors PTY.",
+        "fa": "NO_COLOR رنگ را خاموش می‌کند؛ TERM=dumb کنترل صفحه را غیرفعال می‌کند؛ IDLELEO_ASCII=1 برچسب‌های انگلیسی ASCII به کار می‌برد. COLUMNS و LINES برای خروجی غیرPTY جایگزین‌اند.",
+        "ru": "NO_COLOR отключает цвет; TERM=dumb — управление экраном; IDLELEO_ASCII=1 включает английские ASCII-подписи. COLUMNS и LINES — запасной размер для не-PTY вывода.",
+        "ko": "NO_COLOR는 색상을 끄고 TERM=dumb은 화면 제어를 끄며 IDLELEO_ASCII=1은 영어 ASCII 라벨을 사용합니다. COLUMNS와 LINES는 비PTY 출력의 크기 대체값입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4e6916b2fc5c032e76a9a9b2520cf52b1c82fdc427dcec402e2725eecf172d09"
+    },
+    "menu.settings.cli.title": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Advanced CLI command index",
+      "translations": {
+        "en": "Advanced CLI command index",
+        "zh": "高级 CLI 命令索引",
+        "fr": "Index des commandes CLI avancées",
+        "fa": "فهرست دستورهای پیشرفته CLI",
+        "ru": "Указатель расширенных CLI-команд",
+        "ko": "고급 CLI 명령 색인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "bfb81562e6b450a6ab1592b2ec07a8482538a325edf0c6a0ed0f712f7d9305d6"
+    },
+    "menu.settings.cli.intro": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Use these commands only when a task specifically asks for the advanced CLI. Ordinary setup and common changes do not require validator or service-manager paths.",
+      "translations": {
+        "en": "Use these commands only when a task specifically asks for the advanced CLI. Ordinary setup and common changes do not require validator or service-manager paths.",
+        "zh": "仅当任务明确要求高级 CLI 时使用这些命令。普通安装和常用变更不需要填写校验器或服务管理器路径。",
+        "fr": "Utilisez ces commandes seulement si une tâche demande explicitement la CLI avancée. L’installation ordinaire et les changements courants ne nécessitent pas de chemins de validateur ou de gestionnaire de services.",
+        "fa": "این دستورها را فقط زمانی به کار ببرید که کار به‌طور مشخص CLI پیشرفته بخواهد. نصب معمولی و تغییرات رایج به مسیر اعتبارسنج یا مدیر سرویس نیاز ندارند.",
+        "ru": "Используйте эти команды, только если задача прямо требует расширенный CLI. Для обычной установки и частых изменений пути к валидатору или менеджеру служб не нужны.",
+        "ko": "작업에서 고급 CLI를 명시적으로 요구할 때만 이 명령을 사용하세요. 일반 설치와 일반 변경에는 검증기나 서비스 관리자 경로가 필요하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "976807111b842dbf2ab4dceb8587f940b5692fc11ca8b01bd3deac9eaab394af"
+    },
+    "menu.settings.cli.groups": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Command groups: %s",
+      "translations": {
+        "en": "Command groups: %s",
+        "zh": "命令组：%s",
+        "fr": "Groupes de commandes : %s",
+        "fa": "گروه‌های دستور: %s",
+        "ru": "Группы команд: %s",
+        "ko": "명령 그룹: %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "71dab63e633c8a80c871db4d232521573c7b3bcbc05ed55f2676450b91213ea8"
+    },
+    "menu.settings.cli.helpHint": {
+      "context": "Go menu settings: terminal capability disclosure and advanced CLI index",
+      "source": "Add --help to a command or subgroup to see the help available for that route. The menu does not ask for low-level executable paths.",
+      "translations": {
+        "en": "Add --help to a command or subgroup to see the help available for that route. The menu does not ask for low-level executable paths.",
+        "zh": "在命令或子组后添加 --help，可查看该路由提供的帮助。菜单不会要求填写底层可执行文件路径。",
+        "fr": "Ajoutez --help à une commande ou un sous-groupe pour afficher l’aide disponible pour cette route. Le menu ne demande pas de chemins d’exécutables de bas niveau.",
+        "fa": "برای مشاهده راهنمای موجود برای آن مسیر، --help را به دستور یا زیرگروه اضافه کنید. منو مسیر فایل‌های اجرایی سطح پایین را نمی‌پرسد.",
+        "ru": "Добавьте --help к команде или подгруппе, чтобы открыть доступную для этого маршрута справку. Меню не запрашивает низкоуровневые пути к исполняемым файлам.",
+        "ko": "명령이나 하위 그룹에 --help를 추가해 해당 경로에서 제공되는 도움말을 볼 수 있습니다. 메뉴는 저수준 실행 파일 경로를 요구하지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5a69547e7097a3a82b20c410dd771acfaab86208fd98dbf106944184f6884548"
     }
   },
   "translationAcceptance": {
