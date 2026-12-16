@@ -1,3 +1,17 @@
+# Round145 增量：18 屏证据复核与标题/用户层级
+
+独立只读 Agent 对照契约检查了 18 项映射、38 个矩阵帧和 relay 渲染。其最重要结论是证据问题而非新的业务缺陷：原 `result-error` 的最终 VT 网格停在后续端口输入页，失败标题只存在于原始流的前一帧；`home-healthy` 曾错误复用英文首页。主 Agent 已分别用真实 r145a 占用端口失败结果和 `home-zh` 中文帧修正映射，旧原始帧与 65/1 矩阵结果继续保留，没有重写历史。
+
+`result-partial` 已从完整 PTY 重新 VT 渲染并绑定 r142a：标题“Configuration committed; business check incomplete”、8443→9443、配置/服务检查、客户端未验证原因及 D/2/0 动作完整。它是真实提交结果，不是 typed fixture，也不证明新端口客户端成功或自动回滚。`language` 的 `✓ Current` 被复核为清楚，不需要修改；标题与样例的差异继续记录。
+
+标题修复后的真实 80×24/40×24 画面显示：顶级 `Idleleo / 分类`，子页“父分类 / 当前任务”，消除旧 `Menu › … › …` 的三级重复。中文维护、英文证书和法文更新组在 40 列均保留动作、footer 与提示符；法文长标题折成两行，仍不算所有语言/页面的最终密度签收。用户页的 `Selected + ▸ + Primary` 被独立复核列为低严重度冗余；最终单用户行箭头已移除，多用户显式选择保留箭头，Primary 保护文字保留。
+
+[真实前后对照](evidence/round145-20261216/before-after-r145.png)来自两个候选的真实 PTY，节点状态不同（Reality/443 与 WS/10000），因此只用于标题和选择层级对照，不能用于声称业务状态完全相同的像素级 A/B。所有 PNG 均为 VT 网格重建，不是设计样例、物理终端照片或原生 RTL shaping 证明。
+
+**未关闭：** 同一最终 SHA 的 18 屏、同 inbound 多用户选择、最终 SHA 非 primary 删除、全部 PNG/ANSI 色彩独立目检、六语全任务/尺寸、Windows/mobile/原生 RTL 和 owner 视觉签收。整体 **NO_GO / OPEN**。
+
+---
+
 # Round142 增量：对象中心文案密度打磨
 
 真实六语 40×24 PTY 重拍显示：中文标题由两行降为一行，英文说明由三行降为两行；动作、计数和提示符均保留。法/俄/韩的 breadcrumb 或长计数行仍有合理折行，不能据此宣称所有语言已达到 SCREEN_SPEC 的紧凑度。PNG 与 VT 文本见 [Round142](evidence/round142-20261216/summary.json)。这只是局部改善，不是 18 屏最终复审或 owner 签收；整体 NO_GO/OPEN。

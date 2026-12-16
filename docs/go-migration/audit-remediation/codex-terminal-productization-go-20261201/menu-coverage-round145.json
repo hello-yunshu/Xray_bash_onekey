@@ -1,0 +1,79 @@
+{
+  "round": 145,
+  "date": "2026-12-16",
+  "baseCommit": "f42448834e472b9dd206a9d492d2e1e3bfa2e304",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "finalCandidate": "r145d",
+  "finalCandidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "matrixCandidate": "r142a / 80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1562,
+  "productChanges": [
+    "Top-level IA pages use Idleleo / category instead of the redundant Menu › category hierarchy.",
+    "Task and maintenance-group pages use parent category / current task; maintenance and users top-level pages carry the same product heading.",
+    "Single-user pages remove the redundant row arrow while retaining Selected object context and Primary protection. Explicitly selected users in a multi-user inbound retain the arrow.",
+    "No business core, CLI/JSON schema, transaction, validation path, permission or rollback behavior changed."
+  ],
+  "gates": {
+    "r145a": "passed full go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1562 and build for title-only state; SHA 77eea2bd618441214e9eaf17fb9e716862242760cf63b5cda4d598cc7adb1b3c",
+    "r145b": "failed only an old single-inbound bob arrow assertion; assertion corrected, no business failure",
+    "r145c": "passed full gates after sole-user marker fix; SHA 7881e4016fef7b1407c2c5ffe60a2b45d6d88c10907c5a537a86197835a91fcb; users final frames captured",
+    "r145d": "passed full go test ./..., go vet ./..., CLI/deploy/xraycfg race, catalog 1562 and build after preserving users help breadcrumb; SHA 6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "log": "evidence/round145-20261216/gates/r145d-full-gates.log",
+    "note": "r145a initial full run also caught and updated the old Users heading assertion; failed intermediate logs are on the remote execution host and summarized here, not rewritten as green."
+  },
+  "realPTYMatrix": {
+    "authoritativeRun": {"pass":65,"fail":1,"captures":38,"summary":"evidence/round145-20261216/matrix/summary.json"},
+    "failure": "old harness expected Cancel (default); actual visible semantics are Default is cancel. Raw failure retained; no clean rerun claimed.",
+    "screensMapped": 18,
+    "sameCandidateAll18": false,
+    "sameFinalCommitAll18": false,
+    "screenReview": "evidence/round145-20261216/design-compliance.json",
+    "titleIncrement": "evidence/round145-20261216/title-r145a/summary.json",
+    "finalUsers": "evidence/round145-20261216/final-r145c/users-final-80x24.render.txt",
+    "partialAndError": "evidence/round145-20261216/partial/runtime-state.json",
+    "privacy": "public raw captures redact share URIs, UUIDs and email addresses; title/final user captures were additionally scrubbed and rerendered after discovering the real test email."
+  },
+  "realBusinessEvidence": [
+    "One disposable Ubuntu 24.04 systemd container: real menu install, metadata, active Xray and SOCKS client HTTP 301 / 167 bytes.",
+    "Occupied port refusal preserved port 443 and client service; successful real 443 -> 8443 change then new-port SOCKS HTTP 301 / 167 bytes.",
+    "visual-user persisted after confirmed add; result said client verification incomplete. Cancelled add made no config write and user absent.",
+    "Fault home captured with real Xray stopped and restarted; six-language home/cancel, ASCII, NO_COLOR and 40/80/120-column sweeps captured.",
+    "Real relay role installed with local backend and Nginx active; real uninstall and legacy fixture homes captured.",
+    "Real TLS+WS 8443 -> 9443 partial result archived; Xray/Nginx active, config SHA 1e003bb7...bdf5b and no probe verdict claimed.",
+    "r145a occupied-port 7000 refusal on TLS+WS kept the same config SHA and public 9443 with both services active."
+  ],
+  "taskCoverageDelta": [
+    {"area":"initial deployment","status":"REAL_PRIMARY_INSTALL_UNINSTALL_AND_LEGACY_HOME","remaining":"migration execution, secondary join and final-SHA repeat"},
+    {"area":"nodes and sharing","status":"REAL_PORT_SUCCESS_REFUSAL_PARTIAL_AND_RELAY","remaining":"all transports/topologies, public DNS/CA, multi-inbound and final-SHA full matrix"},
+    {"area":"users","status":"REAL_ADD_CANCEL_AND_NON_PRIMARY_PREVIEW_OLD_SHA","remaining":"final-SHA non-primary removal, same-inbound multi-user explicit selection and old-session disconnect proof"},
+    {"area":"network and security","status":"PREVIOUS_REAL_CORE_HISTORY_PLUS_NAVIGATION","remaining":"BBR-capable apply/rollback, secondary balance, active attacks and broader jail types"},
+    {"area":"certificates","status":"STATUS_RENEWAL_NAVIGATION_AND_PINNED_TLS_HISTORY","remaining":"trusted public ACME, real renewal and third-party certificate protection"},
+    {"area":"runtime and diagnostics","status":"HOME_FAULT_AND_PREVIOUS_REAL_LOG_SERVICE_HISTORY","remaining":"all tasks x six languages x sizes and natural scheduling/watch coverage"},
+    {"area":"maintenance","status":"FIVE_GROUP_IA_AND_PREVIOUS_REAL_BACKUP_TIMER_HISTORY","remaining":"restore execution/rollback, positive signed update and full migration paths"},
+    {"area":"settings and language","status":"SIX_LANGUAGE_HOME_CANCEL_AND_LANGUAGE_SCREEN","remaining":"new settings pages in six-language PTY, online Actions and native RTL/Windows/mobile"}
+  ],
+  "independentReview": {
+    "round145EvidenceReview": "completed read-only review of 18 contract items and 38 matrix/relay frames",
+    "corrected": [
+      "result-error final grid was a retry input page; replaced for contract mapping by a real stopped-on-result capture",
+      "home-healthy/home-en English duplication corrected to zh/en respective evidence",
+      "partial evidence archived and bound to r142a",
+      "sole-user redundant arrow removed"
+    ],
+    "notGranted": ["whole-Goal approval", "owner visual acceptance", "final same-SHA 18-screen sign-off"]
+  },
+  "ci": {
+    "df8db2579a62eb6f5703178c2b8824ca91532416": "8/8 visible completed runs success",
+    "artifact": "evidence/round145-20261216/ci-df8db2579-8of8.json",
+    "note": "Includes Test Install, real-root change acceptance, stage and production parity qualification. A later documentation-only HEAD requires its own snapshot; CI does not close visual or behavioral Goal blockers."
+  },
+  "remainingGoalBlockers": [
+    "same final SHA reusable 18-screen matrix including non-primary remove and multi-user selection",
+    "owner visual acceptance and independent final design review of actual PNG/ANSI/native glyph behavior",
+    "all real task x six-language x size matrix and online Actions translation generation/second no-change run",
+    "real recovery execution/rollback, BBR-capable kernel, migration/secondary, positive signed update, public ACME and broader topologies",
+    "D2/OPS/release authorization; CI does not close product acceptance"
+  ],
+  "safety": "No main merge, tag, formal release or production VPS operation. Only work/go-hardening-parity-20261119 was pushed."
+}

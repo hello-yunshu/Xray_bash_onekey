@@ -1,3 +1,12 @@
+# Round145 主 Agent 与独立审查记录
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 独立 18 屏证据复核 Agent | 只读契约、18 项符合性映射、38 个 matrix 帧和 relay 渲染；未改文件、未运行产品或本机 pyte | 指出 result-error 最终网格为后续输入页（高/证据）、partial 当时未归档及 healthy/home-en 共用英文帧（中/证据）、单用户三重选择提示冗余（低/产品）；认为 language 当前标记清楚。未批准整体 Goal 或 owner 签收。 |
+| 主 Agent | 真实 systemd 矩阵、partial/error 补证、标题层级、用户标记最小修复、六语断言、r145a–d 门禁、PTY/VT/PNG、脱敏、覆盖账本和报告 | 产品提交 `df8db2579`；r145d SHA `6a683bd7…be9c4` 全量门禁通过。修正 healthy 映射并归档真实 error/partial；未宣称同 SHA 18/18、干净第三次矩阵、自动回滚或客户端成功。CI 与最终 owner 结论以另行快照/签收为准。 |
+
+---
+
 # Round137 主 Agent 与独立审查记录
 
 | 参与者 | 实际范围 | 结果与边界 |

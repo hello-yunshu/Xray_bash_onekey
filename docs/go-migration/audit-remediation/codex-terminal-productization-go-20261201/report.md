@@ -1,3 +1,23 @@
+# Round145 增量：真实 18 屏矩阵、标题层级与证据纠错
+
+本轮在一次性 systemd 容器中以 r142a 真实完成菜单安装、SOCKS 客户端验证、占用端口拒绝、443→8443 成功变更、真实添加/取消用户、故障首页、六语首页与取消页、ASCII/响应式、真实 relay、卸载及旧版首页。第二轮矩阵为 **65 PASS / 1 FAIL / 38 个 PTY**；唯一失败是采集器仍等待旧文案 `Cancel (default)`，实际页面为 `Default is cancel`，原始失败保留，不改记为产品缺陷，也不宣称修正后进行了一次干净全量重跑。
+
+18 个契约屏现已都有真实 PTY 映射，但**不是同一最终提交的 18/18 重拍**：partial 来自 r142a 的真实 8443→9443 提交结果；失败页使用 r145a 的真实占用端口拒绝；标题增量来自 r145a；最终单用户页来自 r145c。中文 healthy 与英文 home-en 已分别绑定 `home-zh` 和 `home-healthy`，纠正此前共用英文帧的映射。详见 [18 屏符合性](evidence/round145-20261216/design-compliance.json)。
+
+**标题与用户层级。** 顶级 IA 页统一为 `Idleleo / 分类`，任务子页为“父分类 / 当前任务”；维护和用户顶级页采用同一产品层级。中/法/英 40×24 实测保留动作、返回和提示符，法语长标题折行但未丢失操作。独立只读复核指出单用户 `Selected + ▸ + Primary` 重复；最终仅移除单用户行箭头，多用户显式选择仍保留箭头，Primary 保护与选择/事务逻辑不变。用户帮助页继续继承父标题。
+
+最终产品提交 **`df8db2579`**；r145d / `6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4` 的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog **1,562** 与 build 通过，见 [门禁日志](evidence/round145-20261216/gates/r145d-full-gates.log)。中间失败的旧标题/箭头断言均按真实行为更新，没有降低测试或门禁。
+
+**结果证据边界。** [partial 真实结果](evidence/round145-20261216/partial/result-partial-80x24.render.txt)显示配置校验通过、Xray+Nginx active、客户端未验证及无 probe verdict，不把 committed 写成客户端成功。[失败结果重拍](evidence/round145-20261216/partial/result-error-real-80x24.render.txt)来自真实 7000 端口占用，配置 SHA 前后不变、公共端口保持 9443；它证明预检拒绝与零写入，**不证明提交后故障注入或核心自动回滚**。原矩阵失败页最终网格停在重试输入页的问题已由独立复核指出并纠正映射，旧帧仍保留。
+
+[真实前后对照](evidence/round145-20261216/before-after-r145.png)由脱敏 PTY 经 VT 网格重建，不是设计样例或物理终端照片。公开证据已替换邮箱、URI/UUID；采集器新增邮箱脱敏、逐步等待和结果 marker 超时。采集器一次错误等待 `Confirm` 的超时及最终帧问题均如实记录。
+
+产品提交 `df8db2579` 的 **8/8 可见 CI 运行均 success**，含 Test Install、真实 root 变更验收、stage/production parity qualification，见 [CI 快照](evidence/round145-20261216/ci-df8db2579-8of8.json)；后续文档 HEAD 需另取快照。CI 绿色不替代下述产品验收。
+
+整体仍 **NO_GO / OPEN**：同一最终 SHA 的完整 18 屏、同 inbound 多用户选择、最终 SHA 非 primary 删除预览、全任务×六语×尺寸、owner 视觉签收、真实恢复/回滚、BBR 支持内核、迁移/secondary、正向签名更新、公共 ACME、在线 Actions 与 D2/OPS 等仍未关闭。详见 [Round145 覆盖账本](menu-coverage-round145.json)、[视觉记录](visual-review.md) 和 [Agent 记录](agent-handoffs.md)。未合并 main、打 tag、发布或操作生产 VPS。
+
+---
+
 # Round144 增量：语言、用户与 ASCII 屏幕刷新
 
 在一次性单用户节点以 r142a 真实 PTY 重拍中文语言页、用户列表、添加用户输入、取消结果和 ASCII 首页。添加与删除均未确认，用户配置未发生变更。唯一用户为 primary，因此 `R` 正确显示“受保护、不可删除”，**没有拍到非 primary 删除确认**；Round133 的双用户删除预览仍只是旧 SHA 证据。公开副本已将显示邮箱替换为保留示例别名。见 [Round144 证据](evidence/round144-20261216/summary.json)。
