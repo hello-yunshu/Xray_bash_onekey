@@ -406,6 +406,28 @@ func TestMenuConfigEditResultSeparatesOutcomeFromValidation(t *testing.T) {
 	}
 }
 
+func TestMenuConfigEditResultFitsNarrowLayoutInSixLanguages(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			cfg := config{lang: lang}
+			field := menuConfigEditField{LabelKey: "menu.edit.field.grpcService"}
+			for _, probe := range []string{"", "ok: verified"} {
+				page, options := menuConfigEditResultPage(context.Background(), cfg, field, "team.grpc-v1", menuConfigEditReport{RealityProbe: probe}, true)
+				page = menuResultPage(cfg, page, options)
+				var out bytes.Buffer
+				info := renderTerminalMenuPage(&out, menuTerminalCaps{Columns: 40, Rows: 23}, page)
+				if info.NeedsScroll {
+					t.Fatalf("result needs scrolling at 40x24: %+v", info)
+				}
+				text := menuComparableText(out.String())
+				if strings.Contains(text, "menu.") {
+					t.Fatalf("unresolved i18n key in result: %s", out.String())
+				}
+			}
+		})
+	}
+}
+
 func TestMenuConfigEditDoesNotClaimRestoreFromOldLinkProbe(t *testing.T) {
 	cfg := config{lang: "en"}
 	page, options := menuConfigEditResultPage(context.Background(), cfg,
