@@ -66,6 +66,16 @@ DEFAULT_PUBLIC_KEY_HEX = (
     '29fd1fc2f22bd7e405aec167ff0a0d8de'
     '791f011c415075d4c5f9f64fd93fc2e'
 )
+# Rotation overlap: old key remains trusted for historical immutable indexes
+# (including the pinned v1.5.3 release); new indexes use the 002 key. Each
+# publisherKeyId is bound to exactly one public key.
+DEFAULT_PUBLISHER_KEYS = {
+    'rillml-examples-2026-001': DEFAULT_PUBLIC_KEY_HEX,
+    'rillml-examples-2026-002': (
+        '20ca447b4659b7f7fd8ae1eb3f74f4f6'
+        '320c51b6c192857d6c54d921186eaf31'
+    ),
+}
 # Release-index schema v3 is the current signed contract (adds ``targetLibc``).
 # The consumer pins to the exact set it has audited; a future v4 is reviewed
 # before being added, never auto-accepted (the index is a security boundary).
@@ -233,8 +243,15 @@ def parse_release_index(text, *, trusted_key_id=None, public_key_hex=None,
         raise RillMLValidationError('release index payload missing or invalid')
     if not isinstance(signature, str):
         raise RillMLValidationError('release index signature missing or invalid')
-    key_id = trusted_key_id or DEFAULT_PUBLISHER_KEY_ID
-    pub_hex = public_key_hex or DEFAULT_PUBLIC_KEY_HEX
+    if trusted_key_id is None and public_key_hex is None:
+        key_id = payload.get('publisherKeyId')
+        if not isinstance(key_id, str) or key_id not in DEFAULT_PUBLISHER_KEYS:
+            raise RillMLValidationError(
+                f'release index publisherKeyId {key_id!r} is not trusted')
+        pub_hex = DEFAULT_PUBLISHER_KEYS[key_id]
+    else:
+        key_id = trusted_key_id or DEFAULT_PUBLISHER_KEY_ID
+        pub_hex = public_key_hex or DEFAULT_PUBLIC_KEY_HEX
     if not rillml_ed25519.verify_hex(pub_hex, canonical_index_bytes(payload), signature):
         raise RillMLValidationError('release index Ed25519 signature verification failed')
     if payload.get('schemaVersion') not in SUPPORTED_INDEX_SCHEMAS:
@@ -837,8 +854,12 @@ class RillMLRuntimeManager:
         self.root = Path(root)
         self.index_url = index_url or os.environ.get(
             'RILLML_INDEX_URL', STABLE_INDEX_URL)
-        self.public_key_hex = public_key_hex or DEFAULT_PUBLIC_KEY_HEX
-        self.trusted_key_id = trusted_key_id or DEFAULT_PUBLISHER_KEY_ID
+        if trusted_key_id is None and public_key_hex is None:
+            self.public_key_hex = None
+            self.trusted_key_id = None
+        else:
+            self.public_key_hex = public_key_hex or DEFAULT_PUBLIC_KEY_HEX
+            self.trusted_key_id = trusted_key_id or DEFAULT_PUBLISHER_KEY_ID
         self.channel = channel
         self.api_version = api_version
         self.expected_release_version = expected_release_version
@@ -1143,13 +1164,18 @@ class RillMLRuntimeManager:
                                            timeout=timeout, attempts=attempts)
             handler_path = download_artifact(handler, self.staging_dir,
                                              timeout=timeout, attempts=attempts)
+        trust_key_id = self.trusted_key_id or payload.get('publisherKeyId')
+        trust_pub_hex = self.public_key_hex or DEFAULT_PUBLISHER_KEYS.get(trust_key_id)
+        if trust_pub_hex is None:
+            raise RillMLValidationError(
+                f'release index publisherKeyId {trust_key_id!r} is not trusted')
         probe_result = probe_runtime(
             staged, expected_version=artifact['version'],
             expected_model_version=(model or {}).get('version'),
             expected_handler_version=(handler or {}).get('version'),
             model_path=model_path, handler_path=handler_path,
-            trusted_key_id=self.trusted_key_id,
-            public_key_hex=self.public_key_hex)
+            trusted_key_id=trust_key_id,
+            public_key_hex=trust_pub_hex)
         self._activate(artifact, staged, probe_result, resolved=resolved)
         return {'activated': True, 'status': self.status(), 'probe': probe_result}
 
