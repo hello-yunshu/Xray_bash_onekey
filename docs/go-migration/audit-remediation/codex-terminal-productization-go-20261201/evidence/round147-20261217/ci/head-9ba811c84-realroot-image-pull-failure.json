@@ -1,0 +1,11 @@
+{
+  "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+  "job": "realroot",
+  "jobId": 153778762267,
+  "phase": "golang:1.27.4 image pull before repository container tests",
+  "exitCode": 125,
+  "classification": "docker-registry-too-many-failed-login-attempts",
+  "testScriptExecuted": false,
+  "log": "head-9ba811c84-realroot-image-pull-failure.log",
+  "note": "The PR merge ref and commit shown by checkout differ from the head SHA; this snapshot is bound to head 9ba811c84 through the check run query. No real-root test result was produced."
+}

@@ -111,6 +111,10 @@
     ],
     "testInstall": "FAILURE: 15 success, 7 image-pull failures, 1 consequential release-gate failure, 1 skipped on both attempts",
     "finalAtThisSha": "NOT_ALL_GREEN; Docker Hub auth/rate-limit blocker remains. Do not classify unexecuted tests as pass.",
-    "newHeadRule": "A later documentation commit requires its own SHA snapshot."
+    "newHeadRule": "A later documentation commit requires its own SHA snapshot.",
+    "latestCheckedHead": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+    "latestSnapshot": "evidence/round147-20261217/ci/head-9ba811c84-ci.json",
+    "latestResult": "6 workflows success; Test Install and real-root failure; 8 image-pull job failures + consequential release-gate; no unclassified assertion failure",
+    "finalArchiveHead": "PENDING_AFTER_CI_SNAPSHOT_COMMIT"
   }
 }
