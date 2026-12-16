@@ -1,0 +1,46 @@
+{
+  "round": 135,
+  "date": "2026-12-16",
+  "candidate": "r134b",
+  "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+  "productCommit": "71a0a2b20af47c5080bd22b9ce313792e62ab0eb",
+  "result": "REAL_MENU_GRPC_NGINX_TLS_AND_POSTROTATE_VERIFIED_SINGLE_NODE",
+  "topology": "one disposable privileged systemd clone of the existing TLS+WS Nginx node; Nginx TLS :8443 -> loopback Xray; no published Docker ports; pinned test leaf certificate, not public CA trust",
+  "steps": [
+    "WS -> gRPC dry-run listed nginx+xray, xray -test, nginx -t and runtime+Nginx rollback scope; apply reported nginxUpdated=true, nginxVerified=true and both services active.",
+    "Default idleleo-grpc share: one real Xray client probe through Nginx/TLS returned HTTP 200 / 589 bytes; service-name old/new comparisons were each repeated twice after the menu edit.",
+    "Real menu: invalid bad/name rejected locally; team.grpc-v1 dry-run preview confirmed and applied; Xray grpcSettings.serviceName and Nginx location /team.grpc-v1 changed; metadata SHA matched.",
+    "Old idleleo-grpc link failed twice; new team.grpc-v1 link passed twice with HTTP 200 / 589 bytes; after Nginx logrotate a further new-link request passed and new access bytes were written.",
+    "Real logrotate service rotated /usr/local/nginx/logs/access.log to access.log.1.gz with Result=success/0; replacement was 0640 idleleo-nginx:idleleo-nginx; gzip integrity and nginx -t passed; postrotate reopen did not interrupt the verified data plane."
+  ],
+  "probeSummary": {
+    "default": "PASS HTTP 200 / 589 bytes",
+    "oldService": "FAIL twice, expected negative control after location replacement",
+    "newService": "PASS twice HTTP 200 / 589 bytes",
+    "afterNginxLogrotate": "PASS HTTP 200 / 589 bytes"
+  },
+  "logrotateFixtureFailures": [
+    {
+      "attempt": 1,
+      "cause": "/var/lib/logrotate/status parent directory absent; service exited 3 before rotation",
+      "productConfigChanged": false
+    },
+    {
+      "attempt": 2,
+      "cause": "status file lacked required logrotate state version 2 header; service exited 1 before rotation",
+      "productConfigChanged": false
+    },
+    {
+      "attempt": 3,
+      "result": "success after creating the standard state directory/header and mode 0600"
+    }
+  ],
+  "r55Control": "read-only inspection only: Xray/Nginx active, MainPID 3915/208 and config/Nginx SHA-256 unchanged; r55 was not stopped or modified",
+  "boundaries": [
+    "single node/primary inbound only",
+    "certificate is expired and explicitly pinned; no public trusted ACME verification",
+    "no DNS/public network, mobile client, relay/balance/multi-inbound or all-transport matrix",
+    "old-link failure is a topology-specific negative control, not a claim about all possible gRPC routing behavior",
+    "no automatic rollback/fault injection in this round"
+  ]
+}

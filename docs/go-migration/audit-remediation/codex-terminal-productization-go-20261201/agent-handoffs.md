@@ -1,3 +1,11 @@
+# Round135 主 Agent 记录（2026-12-16）
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 主 Agent | 创建 r135 一次性 systemd TLS 克隆、修复日志属主等克隆环境、WS→gRPC dry-run/apply、真实菜单 serviceName、真实 Xray 客户端新旧链接差分、Nginx logrotate/reopen、r55 只读对照、证据脱敏与报告 | 未改产品代码，沿用 `71a0a2b20`/r134b。默认探测 1 次通过；旧链接 2 次失败、新链接 2 次 HTTP 200/589；Nginx 轮转后再次通过。两次状态文件初始化失败均保留，第三次成功。r55 未变。未做公共 CA/DNS、多 inbound/relay/balance、移动客户端或故障回滚；整体 NO_GO/OPEN。 |
+
+---
+
 # Round134 主 Agent 与子 Agent 记录（更新至 2026-12-16）
 
 | 参与者 | 实际范围 | 结果与边界 |

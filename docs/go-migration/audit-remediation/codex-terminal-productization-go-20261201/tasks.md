@@ -1,4 +1,12 @@
-# 当前状态（2026-12-16，Round134）
+# 当前状态（2026-12-16，Round135）
+
+在 `71a0a2b20` / r134b 上完成单 primary 节点的 gRPC+Nginx/TLS 真实验证：WS→gRPC 重建 location/upstream，真实菜单拒绝非法 serviceName 并应用 `team.grpc-v1`，metadata SHA 匹配；旧链接两次失败、新链接两次 HTTP 200/589，Nginx 日志轮转/reopen 后再次通过。真实 Nginx access 段生成 `.1.gz`、新文件 0640 属主正确。r55 未改变。此结论不覆盖公共 CA/DNS、多 inbound、relay/balance、其他传输、移动客户端或故障回滚。
+
+仍待办：自然周 logrotate 等待与更多部署权限形态；最终 SHA 的 18 屏/六语全任务矩阵和 owner 视觉；结果页重复标题打磨；secondary/迁移/旧会话、Windows/原生 RTL、在线 Actions、公共 ACME、D2/OPS。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史状态（Round134）
 
 logrotate 具体缺口已推进：真实 systemd timer active/enabled、回拨状态后的真实到期 service、copytruncate、6 个成功代次、Xray access 段 rotate 3/压缩、disable 后 3 个归档保留均已验证；自然周等待和真实 Nginx postrotate/ReadWritePaths 仍未单独证明。产品提交 `71a0a2b20`，r134b 全量 test/vet/race/catalog 1,503/build 通过，SHA `8423e4f2…1ca52`。独立审查的 3 项 MINOR 已静态复核 CLOSED：partial 失败报告、disable 确认语义、文本 unknown；真实故障注入也验证 rc=1 时 JSON/菜单保留部分事实。24 个六语 40×24 轮转 PTY 帧通过 VT 行宽/缺键检查，但不是全任务矩阵或 owner 视觉接受。
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "currentRound": 134,
+  "currentRound": 135,
   "date": "2026-12-16",
   "branch": "work/go-hardening-parity-20261119",
   "productAndEvidenceHead": "71a0a2b20",
@@ -9,7 +9,7 @@
   "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
   "currentEvidenceCI": "evidence/round134-20261216/ci/head-71a0a2b20.json",
   "currentEvidenceCIAllSuccess": false,
-  "headNote": "Round134: observed logrotate timer tri-state, partial failure report, real systemd due rotation/rotate-3 retention and archive preservation; 24 six-language 40x24 rotation PTY frames. r134b full gates pass; 7/8 visible CI with external Docker Hub 403 before Test Install script. Overall NO_GO_OPEN.",
+  "headNote": "Round135: real menu gRPC serviceName edit through shared core, Nginx location rebuild, new/old link client differential and Nginx logrotate postrotate verified on one disposable TLS node. No product change. Overall NO_GO_OPEN.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
   "previousRound112CI": "evidence/round112-20261214/ci-dd591c3f9.json",
   "round77FinalProductCommit": "3857edf02",
@@ -32,11 +32,11 @@
   "candidateSha256Round107c": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round134-20261216/; evidence/round133-20261216/",
-  "currentChecksums": "evidence/round134-20261216/SHA256SUMS",
+  "currentEvidence": "evidence/round135-20261216/; evidence/round134-20261216/",
+  "currentChecksums": "evidence/round135-20261216/SHA256SUMS; evidence/round134-20261216/SHA256SUMS",
   "currentReport": "report.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
-  "currentCoverage": "menu-coverage-round134.json",
+  "currentCoverage": "menu-coverage-round135.json",
   "currentScreenMatrix": "design-screen-matrix-round133.json",
   "designScreenCoverage": "design-screen-matrix-round81.json",
   "productCommitRound84": "31dd8c63ccbcc7512cdf6cf2cfa64c82893b4a4c",
@@ -678,5 +678,11 @@
     "report": "report.md",
     "ci": "evidence/round134-20261216/ci/head-71a0a2b20.json",
     "note": "Does not close owner design, full task matrix, gRPC Nginx/TLS, public ACME, native/mobile/secondary/OPS or overall Goal."
+  },
+  "round135Increment": {
+    "coverage": "menu-coverage-round135.json",
+    "evidence": "evidence/round135-20261216/",
+    "summary": "evidence/round135-20261216/summary.json",
+    "note": "single primary TLS node/pinned cert only; no public CA, all topology, owner visual or overall Goal approval"
   }
 }

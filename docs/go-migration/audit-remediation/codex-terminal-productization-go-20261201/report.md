@@ -1,3 +1,17 @@
+# Round135 增量：gRPC+Nginx/TLS 真实菜单、客户端差分与 Nginx 日志 reopen
+
+本轮没有新增产品代码，继续使用 **`71a0a2b20` / r134b / `8423e4f2…1ca52`**。在一个一次性 privileged systemd 克隆中复刻既有 TLS+WS 节点的可变配置、证书、Xray/Nginx 与服务账户；Nginx TLS 监听 8443，Xray 仅监听 loopback，未发布额外 Docker 端口。r55 只进行只读对照，Xray/Nginx MainPID 与 config/Nginx SHA-256 均未变化。测试证书已过期，客户端显式固定该叶证书，因此这不是公共受信 ACME 或公网 DNS 验证。
+
+**WS→gRPC 与菜单 serviceName。** 先执行 dry-run，报告明确列出 `affectedServices=[nginx,xray]`、`xray -test`、`nginx -t` 和 `runtime config + nginx front` 回滚范围；真实 apply 返回 `nginxUpdated=true`、`nginxVerified=true`，两服务 active，默认 `idleleo-grpc` location 与 upstream 生成。随后经真实 PTY 进入 `1 → 5 → 3 gRPC service name`：非法值 `bad/name` 在本地被拒绝且未进入 dry-run；`team.grpc-v1` 经预览确认后 apply。Xray `grpcSettings.serviceName` 与 Nginx `location /team.grpc-v1` 同步改变，`grpc_pass grpc://xray-grpc-server` 保留，`nginx -t` 成功，metadata 的 runtime SHA 匹配。结果页仍显示“客户端连接未验证”，没有把 committed 冒充客户端成功。5 帧原始 PTY、VT 文本/PNG 已归档，见 [PTY 清单](evidence/round135-20261216/grpc/pty/records.json)。
+
+**真实客户端新旧差分。** 复用真实 Xray 26.11.9 客户端和内部 `clientprobe`，经 Nginx/TLS 请求 `http://example.com/`。默认 serviceName 单次探测为 **HTTP 200 / 589 bytes / Example Domain**；菜单修改后，旧 `idleleo-grpc` 链接连续两次失败，新 `team.grpc-v1` 链接连续两次 **HTTP 200 / 589 bytes**。这证明在该单 inbound 拓扑中，location/serviceName 重建确实改变了数据面，而不是只改了 JSON 文本。旧链接失败是该拓扑的阴性对照，不外推为所有 gRPC 路由或客户端行为。详见 [脱敏探测摘要](evidence/round135-20261216/grpc/probes.json)。
+
+**Nginx 日志段与 postrotate。** 同一容器复制真实 logrotate 3.22.0 与 systemd 单元后，产品 enable 写入 Xray/Nginx 两段配置及 `ReadWritePaths=-/usr/local/nginx/logs` drop-in。两次手工初始化 `/var/lib/logrotate/status` 失败（先缺父目录，后缺 `logrotate state -- version 2` 头）均发生在实际轮转前，已保留；补齐标准状态后真实 service `Result=success / ExecMainStatus=0`，`access.log` 轮转为 `access.log.1.gz` 且 gzip 完整性通过，新文件为 `0640 idleleo-nginx:idleleo-nginx`。postrotate 执行 `nginx -s reopen` 后，再次真实 gRPC 请求 **HTTP 200 / 589 bytes**，新 access.log 继续写入 `POST /team.grpc-v1/Tun 200`，Xray/Nginx 保持 active。这关闭了“真实 Nginx postrotate/reopen 与该路径写权限”的单节点证据，但不覆盖其他 Nginx 部署形态或所有日志权限组合。
+
+整体仍 **NO_GO / OPEN**：这只是单 primary inbound、单节点、固定测试证书的 gRPC/TLS 验证；公网 DNS/公共 CA、多 inbound、relay/balance、其他 transport、移动客户端、故障注入自动回滚、自然周 logrotate、完整六语/18 屏/owner 视觉、secondary/迁移/旧会话、Windows/原生 RTL、在线 Actions、D2 与正式 OPS 未关闭。详见 [Round135 账本](menu-coverage-round135.json) 与 [证据摘要](evidence/round135-20261216/summary.json)。未合并 main、打 tag、发布或操作生产 VPS。
+
+---
+
 # Round134 增量：logrotate 真实到期轮转、三态 timer 与部分失败透明性
 
 本轮关闭的是日志轮转这一具体功能证据，不是整体终端产品化 Goal。产品提交 **`71a0a2b20`**，最终候选 **r134b / `8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52`**，catalog **1,503**。r134b 的全量 `go test ./...`、`go vet ./...`、CLI/deploy/xraycfg race、catalog 与 build 均通过，见 [全量门禁日志](evidence/round134-20261216/gates/r134b-full-gates.log)。149 个 Git 跟踪产品 Go 源文件通过同一用户消息扫描器；本地未跟踪的历史 `* 2.go/* 3.go` 副本被显式排除，完整 CI 源发现仍以干净工作树为准。
