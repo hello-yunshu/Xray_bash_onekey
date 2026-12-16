@@ -21365,6 +21365,314 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "d7e05a829afccace327b0a2e62bb59bf480b9bbf0e576be328d2cd0cc2d907c1"
+    },
+    "menu.network.block.objects.manage": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Manage countries, domains and custom IP lists",
+      "translations": {
+        "en": "Manage countries, domains and custom IP lists",
+        "zh": "管理国家/地区、域名和自定义 IP 列表",
+        "fr": "Gérer les pays/régions, domaines et listes IP personnalisées",
+        "fa": "مدیریت کشورها/مناطق، دامنه‌ها و فهرست‌های IP سفارشی",
+        "ru": "Управление странами/регионами, доменами и своими IP-списками",
+        "ko": "국가/지역, 도메인 및 사용자 지정 IP 목록 관리"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "948979f60384ec5c322e071b8aa3bac69d0cae7bc65612be3ff0c394e61c1c85"
+    },
+    "menu.network.block.objects.title": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Blocked countries and custom lists",
+      "translations": {
+        "en": "Blocked countries and custom lists",
+        "zh": "阻断的国家/地区与自定义列表",
+        "fr": "Pays/régions et listes personnalisées bloqués",
+        "fa": "کشورها/مناطق و فهرست‌های سفارشی مسدودشده",
+        "ru": "Заблокированные страны/регионы и свои списки",
+        "ko": "차단된 국가/지역 및 사용자 지정 목록"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "7629158acddd24bb02d7fcee5c5cd31325d91b2e0f870f976069d615fce74e20"
+    },
+    "menu.network.block.objects.intro": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Add or remove saved objects. Changes apply only after you return and choose Apply.",
+      "translations": {
+        "en": "Add or remove saved objects. Changes apply only after you return and choose Apply.",
+        "zh": "添加或删除已保存对象。只有返回并选择“应用”后才会生效。",
+        "fr": "Ajoutez ou supprimez des objets enregistrés. Les changements ne sont appliqués qu’après retour et choix d’application.",
+        "fa": "اشیای ذخیره‌شده را اضافه یا حذف کنید. تغییرات تنها پس از بازگشت و انتخاب اعمال می‌شوند.",
+        "ru": "Добавляйте и удаляйте сохранённые объекты. Изменения применятся только после возврата и выбора «Применить».",
+        "ko": "저장된 객체를 추가하거나 제거합니다. 돌아가서 적용을 선택한 후에만 변경 사항이 적용됩니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "69e4d1b0dfa65246429fcba5fcc222d2f4dbd80a4f2a12d0fa4ad22d84a84735"
+    },
+    "menu.network.block.objects.countrySummary": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "%s · %d entries",
+      "translations": {
+        "en": "%s · %d entries",
+        "zh": "%s · %d 项",
+        "fr": "%s · %d entrées",
+        "fa": "%s · %d مورد",
+        "ru": "%s · %d записей",
+        "ko": "%s · %d개 항목"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8ec0836b717d4d8c35e47dcfd78dfb2bd7f37165abd92209c26f49a41cc39ccb"
+    },
+    "menu.network.block.objects.customSummary": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "%s · %s · %d entries",
+      "translations": {
+        "en": "%s · %s · %d entries",
+        "zh": "%s · %s · %d 项",
+        "fr": "%s · %s · %d entrées",
+        "fa": "%s · %s · %d مورد",
+        "ru": "%s · %s · %d записей",
+        "ko": "%s · %s · %d개 항목"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "539ba04f696607c3e4ad941a9b6879b06f2669e8ede9a1b318939f772152139f"
+    },
+    "menu.network.block.objects.categoryHint": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Choose a visible number to remove, or use the actions below. 0 returns.",
+      "translations": {
+        "en": "Choose a visible number to remove, or use the actions below. 0 returns.",
+        "zh": "选择当前页可见编号可删除对象，或使用下方操作；0 返回。",
+        "fr": "Choisissez un numéro visible pour supprimer un objet ou utilisez les actions ci-dessous. 0 pour revenir.",
+        "fa": "برای حذف شیء، شمارهٔ قابل‌مشاهده را انتخاب کنید یا از کارهای زیر استفاده کنید. 0 بازگشت.",
+        "ru": "Выберите видимый номер для удаления объекта или используйте действия ниже. 0 — назад.",
+        "ko": "표시된 번호를 선택해 객체를 제거하거나 아래 작업을 사용하세요. 0은 뒤로가기입니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b237b44d4b480f20ff30a1820bab10bcc041ffa9ea82f6a4dbaa513d15be9bb7"
+    },
+    "menu.network.block.objects.empty": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "No objects in this list.",
+      "translations": {
+        "en": "No objects in this list.",
+        "zh": "此列表为空。",
+        "fr": "Aucun objet dans cette liste.",
+        "fa": "این فهرست خالی است.",
+        "ru": "В этом списке нет объектов.",
+        "ko": "이 목록에 객체가 없습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "a1d1dbda0db1fd95dbbc4d2b6851407e925e6298a179147391ece87663ce712c"
+    },
+    "menu.network.block.objects.add": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Add objects",
+      "translations": {
+        "en": "Add objects",
+        "zh": "添加对象",
+        "fr": "Ajouter des objets",
+        "fa": "افزودن اشیا",
+        "ru": "Добавить объекты",
+        "ko": "객체 추가"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "8185d0942114b57d2e8eeb94afcd0634fea6da42963393cfd36ce1dddb598422"
+    },
+    "menu.network.block.objects.toggle": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Enable or disable this custom list",
+      "translations": {
+        "en": "Enable or disable this custom list",
+        "zh": "启用或停用此自定义列表",
+        "fr": "Activer ou désactiver cette liste personnalisée",
+        "fa": "فعال یا غیرفعال کردن این فهرست سفارشی",
+        "ru": "Включить или отключить этот свой список",
+        "ko": "이 사용자 지정 목록 활성화 또는 비활성화"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "5d649c848d06d34c57ccc5056f869ed037398145154b4b49c12fa477f98e8193"
+    },
+    "menu.network.block.objects.addConfirm": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Add these saved blocking objects? %s",
+      "translations": {
+        "en": "Add these saved blocking objects? %s",
+        "zh": "添加这些已保存的阻断对象？%s",
+        "fr": "Ajouter ces objets de blocage enregistrés ? %s",
+        "fa": "این اشیای مسدودسازی ذخیره‌شده اضافه شوند؟ %s",
+        "ru": "Добавить эти сохранённые объекты блокировки? %s",
+        "ko": "저장된 차단 객체를 추가할까요? %s"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "9bf3cd09d1f73128b17bed02bad5aee6dcde7bcb3a6e8c56a565991eaba66e6b"
+    },
+    "menu.network.block.objects.removeConfirm": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Remove %s from the saved blocking list? Xray stays unchanged until you apply.",
+      "translations": {
+        "en": "Remove %s from the saved blocking list? Xray stays unchanged until you apply.",
+        "zh": "从已保存的阻断列表删除 %s？应用前不会改变 Xray。",
+        "fr": "Retirer %s de la liste de blocage enregistrée ? Xray reste inchangé jusqu’à l’application.",
+        "fa": "%s از فهرست مسدودسازی ذخیره‌شده حذف شود؟ Xray تا زمان اعمال تغییر نمی‌کند.",
+        "ru": "Удалить %s из сохранённого списка блокировки? До применения Xray не изменится.",
+        "ko": "저장된 차단 목록에서 %s을(를) 제거할까요? 적용 전까지 Xray는 변경되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f8eb4c6059f4a77ed3a81b393fd783c397d8108f0c6d1ee16303432270867e52"
+    },
+    "menu.network.block.objects.inputCountries": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+      "translations": {
+        "en": "Enter two-letter country/region codes separated by commas or spaces, for example: CN, US.",
+        "zh": "输入两位国家/地区代码，用逗号或空格分隔，例如：CN, US。",
+        "fr": "Saisissez des codes pays/région à deux lettres séparés par des virgules ou espaces, par exemple : CN, US.",
+        "fa": "کدهای دوحرفی کشور/منطقه را با ویرگول یا فاصله وارد کنید، برای مثال: CN, US.",
+        "ru": "Введите двухбуквенные коды стран/регионов через запятую или пробел, например: CN, US.",
+        "ko": "쉼표나 공백으로 구분한 두 글자 국가/지역 코드를 입력하세요. 예: CN, US."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e009e15ddf924dac090ffaba79a86a9b50c2741718fd712d294e0de76a8ac238"
+    },
+    "menu.network.block.objects.inputDomains": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Enter domains separated by commas. Bare domains use suffix matching; Xray matcher prefixes are allowed.",
+      "translations": {
+        "en": "Enter domains separated by commas. Bare domains use suffix matching; Xray matcher prefixes are allowed.",
+        "zh": "输入域名并用逗号分隔。裸域名使用后缀匹配，也允许 Xray 匹配器前缀。",
+        "fr": "Saisissez des domaines séparés par des virgules. Les domaines nus utilisent la correspondance de suffixe ; les préfixes de correspondance Xray sont autorisés.",
+        "fa": "دامنه‌ها را با ویرگول جدا کنید. دامنه‌های ساده از تطبیق پسوند استفاده می‌کنند؛ پیشوندهای تطبیق‌دهنده Xray مجازند.",
+        "ru": "Введите домены через запятую. Обычные домены сопоставляются как суффиксы; допускаются префиксы сопоставления Xray.",
+        "ko": "쉼표로 구분해 도메인을 입력하세요. 일반 도메인은 접미사 일치를 사용하며 Xray 일치자 접두사를 허용합니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "fb33486cc5cad43c0ee8bffe5ac89eec9e9afe2abfcda59baa66c71778164cab"
+    },
+    "menu.network.block.objects.inputIPs": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Enter IP addresses or CIDR ranges separated by commas.",
+      "translations": {
+        "en": "Enter IP addresses or CIDR ranges separated by commas.",
+        "zh": "输入 IP 地址或 CIDR 范围，用逗号分隔。",
+        "fr": "Saisissez des adresses IP ou plages CIDR séparées par des virgules.",
+        "fa": "نشانی‌های IP یا بازه‌های CIDR را با ویرگول جدا کنید.",
+        "ru": "Введите IP-адреса или диапазоны CIDR через запятую.",
+        "ko": "쉼표로 구분해 IP 주소 또는 CIDR 범위를 입력하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "19066ef60500de99cfe519a0e5cbf0a0313a76d9051299130ca3575d1d4ddf32"
+    },
+    "menu.network.block.objects.valuesPrompt": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Values",
+      "translations": {
+        "en": "Values",
+        "zh": "值",
+        "fr": "Valeurs",
+        "fa": "مقادیر",
+        "ru": "Значения",
+        "ko": "값"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "f80c00d61ad071ff4c763b2caf0cdfcf36ee116edf8481cd37aa90240eb2aef2"
+    },
+    "menu.network.block.objects.saved": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Saved object list. Review the policy and apply when ready.",
+      "translations": {
+        "en": "Saved object list. Review the policy and apply when ready.",
+        "zh": "对象列表已保存。请核对策略，准备好后应用。",
+        "fr": "Liste d’objets enregistrée. Vérifiez la politique puis appliquez lorsque prêt.",
+        "fa": "فهرست اشیا ذخیره شد. سیاست را بررسی کنید و در زمان مناسب اعمال کنید.",
+        "ru": "Список объектов сохранён. Проверьте политику и примените её, когда будете готовы.",
+        "ko": "객체 목록이 저장되었습니다. 정책을 검토한 후 준비되면 적용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "0e6de08237703e67320a43514ac7cd8d72821e5d1f74ef0add9bf24570bd364e"
+    },
+    "menu.network.block.objects.countries": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Countries/regions",
+      "translations": {
+        "en": "Countries/regions",
+        "zh": "国家/地区",
+        "fr": "Pays/régions",
+        "fa": "کشورها/مناطق",
+        "ru": "Страны/регионы",
+        "ko": "국가/지역"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b7331003f8251aeddf92102f54de2c24895cd7514703725135cf5e5ac5403c63"
+    },
+    "menu.network.block.objects.domains": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Custom domains",
+      "translations": {
+        "en": "Custom domains",
+        "zh": "自定义域名",
+        "fr": "Domaines personnalisés",
+        "fa": "دامنه‌های سفارشی",
+        "ru": "Свои домены",
+        "ko": "사용자 지정 도메인"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e303d631aa3e00ba0268470eda0bbb68d63027c38051f81a836552de42591f78"
+    },
+    "menu.network.block.objects.ips": {
+      "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
+      "source": "Custom IP addresses",
+      "translations": {
+        "en": "Custom IP addresses",
+        "zh": "自定义 IP 地址",
+        "fr": "Adresses IP personnalisées",
+        "fa": "نشانی‌های IP سفارشی",
+        "ru": "Свои IP-адреса",
+        "ko": "사용자 지정 IP 주소"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "16854810e4826576374d189091a818ad6eae4f8fc21af4228a13921997c92b32"
+    },
+    "menu.network.block.objects.emptyEnable": {
+      "context": "Go menu blocking object editor: empty custom list guard",
+      "source": "Add at least one object before enabling this custom list.",
+      "translations": {
+        "en": "Add at least one object before enabling this custom list.",
+        "zh": "请先添加至少一个对象，再启用此自定义列表。",
+        "fr": "Ajoutez au moins un objet avant d’activer cette liste personnalisée.",
+        "fa": "پیش از فعال‌سازی این فهرست سفارشی، حداقل یک شیء اضافه کنید.",
+        "ru": "Сначала добавьте хотя бы один объект, затем включайте этот свой список.",
+        "ko": "이 사용자 지정 목록을 활성화하기 전에 객체를 하나 이상 추가하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4024870b672bf4e64898c646cf2e457054d31b054c81cfb58a30a7a97bc7152b"
+    },
+    "menu.network.block.objects.lastRemoved": {
+      "context": "Go menu blocking object editor: empty policy and last-item removal guidance",
+      "source": "The list is now empty. Disable it or add another object before applying if no other blocking rule is enabled.",
+      "translations": {
+        "en": "The list is now empty. Disable it or add another object before applying if no other blocking rule is enabled.",
+        "zh": "列表现已为空。若没有其他已启用的阻断规则，请先停用此列表或添加其他对象，再应用。",
+        "fr": "La liste est vide. Désactivez-la ou ajoutez un autre objet avant application si aucune autre règle de blocage n’est active.",
+        "fa": "فهرست اکنون خالی است. اگر هیچ قاعدهٔ مسدودسازی دیگری فعال نیست، پیش از اعمال آن را غیرفعال کنید یا شیئی دیگر اضافه کنید.",
+        "ru": "Список теперь пуст. Если другие правила блокировки не включены, отключите его или добавьте объект перед применением.",
+        "ko": "목록이 비었습니다. 다른 차단 규칙이 활성화되어 있지 않다면 적용 전에 이 목록을 비활성화하거나 객체를 추가하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b4c9f578f75da8c4d7d50af57ff4d0c0958dee3cdcbd6c6446d569ec420965a1"
+    },
+    "menu.network.block.apply.emptyPolicy": {
+      "context": "Go menu blocking object editor: empty policy and last-item removal guidance",
+      "source": "No effective blocking object is enabled. Add an object, enable a built-in switch, or disable the empty list before applying.",
+      "translations": {
+        "en": "No effective blocking object is enabled. Add an object, enable a built-in switch, or disable the empty list before applying.",
+        "zh": "没有有效的已启用阻断对象。请先添加对象、启用内置开关，或停用空列表，再应用。",
+        "fr": "Aucun objet de blocage effectif n’est activé. Ajoutez un objet, activez un commutateur intégré ou désactivez la liste vide avant d’appliquer.",
+        "fa": "هیچ شیء مسدودسازی مؤثری فعال نیست. پیش از اعمال، شیئی اضافه کنید، کلید داخلی را فعال کنید یا فهرست خالی را غیرفعال کنید.",
+        "ru": "Нет активного объекта блокировки. Перед применением добавьте объект, включите встроенный переключатель или отключите пустой список.",
+        "ko": "활성화된 유효한 차단 객체가 없습니다. 적용 전에 객체를 추가하거나 내장 스위치를 켜거나 빈 목록을 비활성화하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "832a5385c6c9f10762c32091e94241a555641c69ba9bf90c25093b31f59e9d20"
     }
   },
   "translationAcceptance": {

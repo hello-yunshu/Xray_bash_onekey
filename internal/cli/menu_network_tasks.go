@@ -968,6 +968,7 @@ func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Op
 		}, []menuResultOption{
 			{Key: "2", LabelKey: "menu.network.block.status.details"},
 			{Key: "E", LabelKey: "menu.network.block.editSwitches"},
+			{Key: "O", LabelKey: "menu.network.block.objects.manage"},
 			{Key: "A", LabelKey: "menu.network.block.apply"},
 			{Key: "R", LabelKey: "menu.doctor.recheck"},
 			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
@@ -979,7 +980,15 @@ func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Op
 			}, "menu.back", false)
 		case "E":
 			menuNetworkBlockSwitches(ctx, scanner, opts, cfg, execution.report)
+			continue
+		case "O":
+			menuNetworkBlockObjects(ctx, scanner, opts, cfg, execution.report)
+			continue
 		case "A":
+			if !menuNetworkBlockHasEffectivePolicy(execution.report) {
+				menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.block.apply", "menu.network.block.apply.emptyPolicy")
+				continue
+			}
 			menuNetworkBlockApply(ctx, scanner, opts, cfg, menuChoice{mode: "xray-block-apply", cmd: "xray block apply"})
 		case "R":
 			continue
@@ -1049,6 +1058,22 @@ func menuNetworkBlockSwitches(ctx context.Context, scanner *bufio.Scanner, opts 
 			{Text: i18n.T(cfg.lang, "menu.network.block.switches.applyHint"), Tone: menuToneWarning, Wrap: true, Card: true},
 		}}, nil, "menu.back")
 	}
+}
+
+func menuNetworkBlockHasEffectivePolicy(report map[string]any) bool {
+	if report["ads"] == true || report["privateIp"] == true || report["bittorrent"] == true {
+		return true
+	}
+	if len(menuNetworkStringSlice(report["countries"])) > 0 {
+		return true
+	}
+	for _, key := range []string{"customDomains", "customIps"} {
+		item, ok := report[key].(map[string]any)
+		if ok && item["enabled"] == true && len(menuNetworkSlice(item["items"])) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func menuNetworkBlockStatusRows(lang string, report map[string]any) []menuRow {
