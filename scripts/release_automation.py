@@ -124,15 +124,25 @@ def canonical_identity(rill_repo: Path) -> str:
     return digest
 
 
-def canonical_native_helpers(rill_repo: Path) -> dict[str, dict[str, str]]:
+def canonical_native_helpers(rill_repo: Path) -> dict[str, dict[str, str]] | None:
     """Export the pinned helper map from the verified canonical manifest.
 
     The manifest is the single source of truth for the payload bytes; the pin
-    must never be hand-edited.  Every supported triple is mandatory: a partial
-    map would let a host install a helper that does not belong to the bundle.
+    must never be hand-edited.  A manifest that carries no helper entries at all
+    describes the legacy payload and keeps Pin v1; a partial map is always a
+    rejection, because it would let a host install a helper that does not belong
+    to the bundle.
     """
     manifest = _canonical_manifest(rill_repo)
     files = manifest["files"]
+    present = [triple for triple in NATIVE_TRIPLES
+               if NATIVE_HELPER_REL.format(triple=triple) in files]
+    if not present:
+        return None
+    if len(present) != len(NATIVE_TRIPLES):
+        raise SystemExit(
+            "canonical manifest has a partial native helper map: " + ", ".join(present)
+        )
     helpers: dict[str, dict[str, str]] = {}
     for triple in NATIVE_TRIPLES:
         rel = NATIVE_HELPER_REL.format(triple=triple)
@@ -325,6 +335,32 @@ def sync_rill(xray: Path, rill: Path) -> None:
     run(sys.executable, "scripts/verify_package_sums.py", cwd=rill)
 
 
+def _pin_document(commit: str, digest: str, manifest: dict, rill: Path) -> dict:
+    """Build the Canonical Pin from the verified manifest.
+
+    A helper-carrying payload gets Pin v2 with the full helper map; a legacy
+    payload without helper entries keeps the documented v1 shape so existing
+    consumers stay readable.
+    """
+    helpers = canonical_native_helpers(rill)
+    if helpers is None:
+        return {
+            "schemaVersion": LEGACY_PIN_SCHEMA_VERSION,
+            "canonicalCommit": commit,
+            "canonicalDigest": digest,
+        }
+    bundle_sha = manifest.get("bundleSha256")
+    if not isinstance(bundle_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", bundle_sha):
+        raise SystemExit("canonical manifest lacks a bundle digest")
+    return {
+        "schemaVersion": PIN_SCHEMA_VERSION,
+        "canonicalCommit": commit,
+        "canonicalDigest": digest,
+        "bundleSha256": bundle_sha,
+        "nativeHelpers": helpers,
+    }
+
+
 def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise SystemExit("canonical commit must be a full 40-character SHA")
@@ -346,16 +382,7 @@ def apply_rill(xray: Path, rill: Path, commit: str, digest: str | None = None) -
     pin = xray / PIN_FILE
     pin.parent.mkdir(parents=True, exist_ok=True)
     manifest = _canonical_manifest(rill)
-    bundle_sha = manifest.get("bundleSha256")
-    if not isinstance(bundle_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", bundle_sha):
-        raise SystemExit("canonical manifest lacks a bundle digest")
-    pin.write_text(json.dumps({
-        "schemaVersion": PIN_SCHEMA_VERSION,
-        "canonicalCommit": commit,
-        "canonicalDigest": digest,
-        "bundleSha256": bundle_sha,
-        "nativeHelpers": canonical_native_helpers(rill),
-    }, indent=2, sort_keys=True) + "\n")
+    pin.write_text(json.dumps(_pin_document(commit, digest, manifest, rill), indent=2, sort_keys=True) + "\n")
 
     run(
         sys.executable,
