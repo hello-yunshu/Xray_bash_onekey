@@ -118,9 +118,10 @@
   ],
   "realClientProbe": "evidence/round133-20261216/core/r133d-real-client-probe.json",
   "ci": {
-    "productHead": "a75d798cf",
-    "status": "pending fresh CI snapshot",
-    "previousEvidenceHead": "0c22b8d8e 8/8 success"
+    "evidenceHead": "66443dafa",
+    "visible": "8/8 success",
+    "artifact": "evidence/round137-20261216/ci-66443dafa-8of8.json",
+    "productCommit": "2a9d262fe: 6 success + 2 cancelled by later push, not claimed 8/8"
   },
   "taskCoverage": [
     {
