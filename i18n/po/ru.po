@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: xray_install 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/hello-yunshu/Xray_bash_onekey/"
 "issues\n"
-"POT-Creation-Date: 2026-11-07 07:48+0000\n"
+"POT-Creation-Date: 2026-12-16 16:20+0000\n"
 "PO-Revision-Date: 2026-05-14 05:38+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,9 +19,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: install.sh:219 install.sh:287 install.sh:2751 install.sh:7278
-#: install.sh:8829 install.sh:8844 install.sh:11966 install.sh:13502
-#: install.sh:13517 install.sh:13520 install.sh:13521 install.sh:13658
+#: install.sh:219 install.sh:287 install.sh:2785 install.sh:7312
+#: install.sh:8863 install.sh:8878 install.sh:12000 install.sh:13677
+#: install.sh:13692 install.sh:13695 install.sh:13696 install.sh:13833
 #: scripts/fail2ban_manager.sh:163 scripts/fail2ban_manager.sh:716
 #: scripts/fail2ban_manager.sh:1124 scripts/fail2ban_manager.sh:1204
 #: scripts/rill_xray_agent_manager.sh:101 scripts/traffic_blocker.sh:664
@@ -61,20 +61,20 @@ msgstr "файл журнала был переключен и архивиро�
 msgid "拒绝删除空路径或根目录"
 msgstr "отказаться от удаления пустого пути или корневого каталога"
 
-#: install.sh:867 install.sh:9009
+#: install.sh:867 install.sh:9043
 msgid "参数不能为空"
 msgstr "параметр не может быть пустым"
 
-#: install.sh:871 install.sh:10583 install.sh:10587
+#: install.sh:871 install.sh:10617 install.sh:10621
 msgid "文件不存在"
 msgstr "файл не существует"
 
-#: install.sh:895 install.sh:9013 install.sh:9033 install.sh:9043
-#: install.sh:9051
+#: install.sh:895 install.sh:9047 install.sh:9067 install.sh:9077
+#: install.sh:9085
 msgid "生成的 JSON 无效，已保留原文件"
 msgstr "Сгенерированный JSON недействителен; исходный файл сохранён."
 
-#: install.sh:901 install.sh:4922 install.sh:9057
+#: install.sh:901 install.sh:4956 install.sh:9091
 msgid "配置文件权限收紧失败"
 msgstr "не удалось ужесточить права доступа к конфигурационному файлу"
 
@@ -106,43 +106,43 @@ msgstr ""
 msgid "已取消安装。"
 msgstr "установка отменена."
 
-#: install.sh:1211 scripts/rill_xray_agent_manager.sh:779
+#: install.sh:1225 scripts/rill_xray_agent_manager.sh:779
 msgid "AI 判断: 未安装"
 msgstr "AI проверка: не установлено"
 
-#: install.sh:1212 scripts/rill_xray_agent_manager.sh:780
+#: install.sh:1226 scripts/rill_xray_agent_manager.sh:780
 msgid "工作模式: 不可用"
 msgstr "режим работы: недоступно"
 
-#: install.sh:1213 scripts/rill_xray_agent_manager.sh:781
+#: install.sh:1227 scripts/rill_xray_agent_manager.sh:781
 #: scripts/rill_xray_agent_manager.sh:793
 msgid "服务: 未运行"
 msgstr "служба: не запущена"
 
-#: install.sh:1214 scripts/rill_xray_agent_manager.sh:782
+#: install.sh:1228 scripts/rill_xray_agent_manager.sh:782
 #: scripts/rill_xray_agent_manager.sh:795
 msgid "路由辅助: 关闭"
 msgstr "помощь в маршрутизации: выключено"
 
-#: install.sh:1225 install.sh:16110 install.sh:16151
+#: install.sh:1239 install.sh:16285 install.sh:16326
 #: scripts/rill_xray_agent_manager.sh:1119
 msgid "Rill Xray AI 运维助手"
 msgstr "Rill Xray AI Ассистент по эксплуатации и обслуживанию"
 
-#: install.sh:1226
+#: install.sh:1240
 msgid "AI 判断引擎尚未安装"
 msgstr "AI движок принятия решений ещё не установлен"
 
-#: install.sh:1228
+#: install.sh:1242
 msgid "安装 AI 判断引擎"
 msgstr "установка движка проверки AI"
 
-#: install.sh:1230 install.sh:4216 install.sh:7988 install.sh:8151
-#: install.sh:11811 install.sh:11845 install.sh:15551 install.sh:15576
-#: install.sh:15667 install.sh:15743 install.sh:15806 install.sh:15831
-#: install.sh:15853 install.sh:15874 install.sh:15893 install.sh:15914
-#: install.sh:15936 install.sh:15957 install.sh:15976 install.sh:15996
-#: install.sh:16030 install.sh:16055 install.sh:16080
+#: install.sh:1244 install.sh:4250 install.sh:8022 install.sh:8185
+#: install.sh:11845 install.sh:11879 install.sh:15726 install.sh:15751
+#: install.sh:15842 install.sh:15918 install.sh:15981 install.sh:16006
+#: install.sh:16028 install.sh:16049 install.sh:16068 install.sh:16089
+#: install.sh:16111 install.sh:16132 install.sh:16151 install.sh:16171
+#: install.sh:16205 install.sh:16230 install.sh:16255
 #: scripts/fail2ban_manager.sh:730 scripts/fail2ban_manager.sh:784
 #: scripts/fail2ban_manager.sh:816 scripts/fail2ban_manager.sh:851
 #: scripts/fail2ban_manager.sh:886 scripts/fail2ban_manager.sh:911
@@ -156,570 +156,570 @@ msgstr "установка движка проверки AI"
 msgid "返回"
 msgstr "вернуться"
 
-#: install.sh:1244
+#: install.sh:1258
 msgid "Rill AI 判断引擎安装失败，请检查上方错误信息。"
 msgstr ""
 "Rill AI Не удалось установить движок проверки, пожалуйста, проверьте "
 "приведённое выше сообщение об ошибке."
 
-#: install.sh:1257
+#: install.sh:1271
 msgid "检测：Rill 组件版本较旧，请更新"
 msgstr "Проверка: версия компонента Rill устарела, выполните обновление."
 
-#: install.sh:1858
+#: install.sh:1892
 msgid "等待 apt/dpkg 锁释放"
 msgstr "Ожидание освобождения блокировки apt/dpkg"
 
-#: install.sh:1865
+#: install.sh:1899
 msgid "等待 apt/dpkg 锁超时"
 msgstr "Превышено время ожидания блокировки apt/dpkg"
 
-#: install.sh:1954 install.sh:1964 install.sh:1972 install.sh:1987
+#: install.sh:1988 install.sh:1998 install.sh:2006 install.sh:2021
 msgid "当前系统为"
 msgstr "текущая система —"
 
-#: install.sh:1959
+#: install.sh:1993
 msgid "软件源更新失败"
 msgstr "ошибка обновления репозитория программного обеспечения"
 
-#: install.sh:1979
+#: install.sh:2013
 msgid "apt/dpkg 锁等待超时, 请稍后重试或手动检查占用进程"
 msgstr ""
 "apt/dpkg Превышено время ожидания блокировки, попробуйте позже или вручную "
 "проверьте процесс, удерживающий блокировку."
 
-#: install.sh:1987
+#: install.sh:2021
 msgid "不在支持的系统列表内, 安装中断"
 msgstr "не входит в список поддерживаемых систем, установка прервана"
 
-#: install.sh:1994
+#: install.sh:2028
 msgid "当前用户是 root 用户, 开始安装"
 msgstr "текущий пользователь — root, начать установку"
 
-#: install.sh:1996
+#: install.sh:2030
 msgid "当前用户不是 root 用户, 请切换到 root 用户后重新运行脚本"
 msgstr ""
 "текущий пользователь не является пользователем root. переключитесь на "
 "пользователя root и запустите скрипт снова"
 
-#: install.sh:2022
+#: install.sh:2056
 msgid "无法获取远程语言文件信息"
 msgstr "не удалось получить информацию о языковых файлах удаленного сервера"
 
-#: install.sh:2040
+#: install.sh:2074
 msgid "正在更新语言文件"
 msgstr "обновляется файл языка"
 
-#: install.sh:2043 install.sh:2267
+#: install.sh:2077 install.sh:2301
 msgid "语言文件更新失败"
 msgstr "сбой обновления языкового файла"
 
-#: install.sh:2048
+#: install.sh:2082
 msgid "语言文件无效"
 msgstr "файл языка недействителен"
 
-#: install.sh:2054
+#: install.sh:2088
 msgid "版本文件更新失败"
 msgstr "сбой обновления файла версии"
 
-#: install.sh:2061
+#: install.sh:2095
 msgid "语言文件更新"
 msgstr "обновление языкового файла"
 
-#: install.sh:2061 install.sh:2312 install.sh:4384 install.sh:4794
-#: install.sh:5055 install.sh:6636 install.sh:7191 install.sh:7329
-#: install.sh:8805 install.sh:9779 install.sh:11627 install.sh:11987
-#: install.sh:12821 scripts/file_manager.sh:199 scripts/file_manager.sh:203
+#: install.sh:2095 install.sh:2346 install.sh:4418 install.sh:4828
+#: install.sh:5089 install.sh:6670 install.sh:7225 install.sh:7363
+#: install.sh:8839 install.sh:9813 install.sh:11661 install.sh:12021
+#: install.sh:12996 scripts/file_manager.sh:199 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207
 msgid "完成"
 msgstr "завершить"
 
-#: install.sh:2092
+#: install.sh:2126
 msgid "language.conf 包含可疑字符, 跳过该行"
 msgstr "language.conf содержит подозрительные символы, строка пропущена"
 
-#: install.sh:2100
+#: install.sh:2134
 msgid "language.conf 行格式无效, 跳过"
 msgstr "Формат строки language.conf недопустим, пропускается"
 
-#: install.sh:2120
+#: install.sh:2154
 msgid "language.conf 键格式无效, 跳过"
 msgstr "language.conf Недопустимый формат ключа, пропуск"
 
-#: install.sh:2130
+#: install.sh:2164
 msgid "language.conf 值包含非法字符, 跳过"
 msgstr "Значение language.conf содержит недопустимые символы, пропускаем."
 
-#: install.sh:2141
+#: install.sh:2175
 msgid "language.conf 未知键, 跳过"
 msgstr "language.conf Неизвестный ключ, пропуск"
 
-#: install.sh:2179 install.sh:9720
+#: install.sh:2213 install.sh:9754
 msgid "正在安装"
 msgstr "устанавливается"
 
-#: install.sh:2181 install.sh:2385 install.sh:5621 install.sh:9779
-#: install.sh:11627 install.sh:13391 install.sh:13392 install.sh:13393
+#: install.sh:2215 install.sh:2419 install.sh:5655 install.sh:9813
+#: install.sh:11661 install.sh:13566 install.sh:13567 install.sh:13568
 #: scripts/fail2ban_manager.sh:63 scripts/fail2ban_manager.sh:91
 msgid "安装"
 msgstr "установка"
 
-#: install.sh:2181 install.sh:2315 install.sh:4111 install.sh:4381
-#: install.sh:4788 install.sh:5692 install.sh:5773 install.sh:5812
-#: install.sh:5813 install.sh:6632 install.sh:6640 install.sh:7188
-#: install.sh:7243 install.sh:7332 install.sh:7749 install.sh:7753
-#: install.sh:8795 install.sh:9248 install.sh:9252 install.sh:9257
-#: install.sh:11984 install.sh:12017 install.sh:13781 install.sh:13789
-#: install.sh:13842 install.sh:13856 install.sh:13863 install.sh:14160
-#: install.sh:14168 install.sh:14208 install.sh:15432 install.sh:15441
-#: install.sh:16280 scripts/file_manager.sh:366
+#: install.sh:2215 install.sh:2349 install.sh:4145 install.sh:4415
+#: install.sh:4822 install.sh:5726 install.sh:5807 install.sh:5846
+#: install.sh:5847 install.sh:6666 install.sh:6674 install.sh:7222
+#: install.sh:7277 install.sh:7366 install.sh:7783 install.sh:7787
+#: install.sh:8829 install.sh:9282 install.sh:9286 install.sh:9291
+#: install.sh:12018 install.sh:12051 install.sh:13956 install.sh:13964
+#: install.sh:14017 install.sh:14031 install.sh:14038 install.sh:14335
+#: install.sh:14343 install.sh:14383 install.sh:15607 install.sh:15616
+#: install.sh:16455 scripts/file_manager.sh:366
 msgid "失败"
 msgstr "неудача"
 
-#: install.sh:2181 install.sh:2211 install.sh:2249 install.sh:2267
+#: install.sh:2215 install.sh:2245 install.sh:2283 install.sh:2301
 msgid "将使用默认语言"
 msgstr "будет использован язык по умолчанию"
 
-#: install.sh:2211 scripts/file_manager.sh:90
+#: install.sh:2245 scripts/file_manager.sh:90
 msgid "未找到"
 msgstr "не найдено"
 
-#: install.sh:2234
+#: install.sh:2268
 msgid "language.conf 校验失败, 将使用默认语言"
 msgstr ""
 "проверка language.conf не пройдена; будет использован язык по умолчанию"
 
-#: install.sh:2249
+#: install.sh:2283
 msgid "不支持的语言"
 msgstr "язык, который не поддерживается"
 
-#: install.sh:2265 install.sh:2276
+#: install.sh:2299 install.sh:2310
 msgid "语言文件缺失, 已回退英文"
 msgstr "Файл языка отсутствует; использован английский."
 
-#: install.sh:2284
+#: install.sh:2318
 msgid "发现语言文件更新"
 msgstr "обнаружено обновление языкового файла"
 
-#: install.sh:2327 install.sh:2333 install.sh:13141
+#: install.sh:2361 install.sh:2367 install.sh:13316
 msgid "在线版本检测失败, 请稍后再试"
 msgstr "не удалось проверить онлайн-версию, попробуйте позже"
 
-#: install.sh:2375
+#: install.sh:2409
 msgid "软件包安装失败"
 msgstr "ошибка установки пакета программного обеспечения"
 
-#: install.sh:2382 install.sh:5630 install.sh:5658 install.sh:9729
-#: install.sh:13510 scripts/traffic_blocker.sh:667
+#: install.sh:2416 install.sh:5664 install.sh:5692 install.sh:9763
+#: install.sh:13685 scripts/traffic_blocker.sh:667
 #: scripts/traffic_blocker.sh:699
 msgid "已安装"
 msgstr "установлено"
 
-#: install.sh:2405 install.sh:2408
+#: install.sh:2439 install.sh:2442
 msgid "自启动配置"
 msgstr "конфигурация автозапуска"
 
-#: install.sh:2420
+#: install.sh:2454
 msgid "链接库安装"
 msgstr "установка библиотеки ссылок"
 
-#: install.sh:2434 install.sh:4145 install.sh:8225 install.sh:13771
+#: install.sh:2468 install.sh:4179 install.sh:8259 install.sh:13946
 msgid "值为空或超出范围, 请重新输入"
 msgstr ""
 "значение пустое или выходит за пределы допустимого диапазона, введите снова"
 
-#: install.sh:2439
+#: install.sh:2473
 msgid "输入已结束, 操作取消"
 msgstr "ввод завершён, операция отменена"
 
-#: install.sh:2447
+#: install.sh:2481
 msgid "值为空, 请重新输入"
 msgstr "значение пустое, введите заново"
 
-#: install.sh:2525 install.sh:2579 install.sh:2900 install.sh:2924
-#: install.sh:2949 install.sh:8383 install.sh:8393 install.sh:8404
-#: install.sh:8411
+#: install.sh:2559 install.sh:2613 install.sh:2934 install.sh:2958
+#: install.sh:2983 install.sh:8417 install.sh:8427 install.sh:8438
+#: install.sh:8445
 msgid "端口不允许使用, 请重新输入"
 msgstr "порт недоступен, введите снова"
 
-#: install.sh:2565
+#: install.sh:2599
 msgid "端口重复"
 msgstr "повторение порта"
 
-#: install.sh:2576
+#: install.sh:2610
 msgid "确定端口"
 msgstr "определить порт"
 
-#: install.sh:2577 install.sh:2580 scripts/file_manager.sh:173
+#: install.sh:2611 install.sh:2614 scripts/file_manager.sh:173
 #: scripts/file_manager.sh:175
 msgid "请输入端口"
 msgstr "пожалуйста, введите порт"
 
-#: install.sh:2577 install.sh:2580 install.sh:6023 scripts/file_manager.sh:173
+#: install.sh:2611 install.sh:2614 install.sh:6057 scripts/file_manager.sh:173
 #: scripts/file_manager.sh:178
 msgid "默认值"
 msgstr "значение по умолчанию"
 
-#: install.sh:2577 install.sh:2580 install.sh:2898 install.sh:2901
-#: install.sh:2922 install.sh:2925 install.sh:2947 install.sh:2950
-#: install.sh:10067 install.sh:10070 install.sh:10073 install.sh:10076
-#: install.sh:10077 install.sh:10081 install.sh:10082 install.sh:10083
-#: install.sh:10090 install.sh:10093 install.sh:10096 install.sh:10099
-#: install.sh:10100 install.sh:10104 install.sh:10105 install.sh:10106
-#: install.sh:11445 install.sh:11446 install.sh:11557 install.sh:11580
+#: install.sh:2611 install.sh:2614 install.sh:2932 install.sh:2935
+#: install.sh:2956 install.sh:2959 install.sh:2981 install.sh:2984
+#: install.sh:10101 install.sh:10104 install.sh:10107 install.sh:10110
+#: install.sh:10111 install.sh:10115 install.sh:10116 install.sh:10117
+#: install.sh:10124 install.sh:10127 install.sh:10130 install.sh:10133
+#: install.sh:10134 install.sh:10138 install.sh:10139 install.sh:10140
+#: install.sh:11479 install.sh:11480 install.sh:11591 install.sh:11614
 msgid "请输入 1-65535 之间的值"
 msgstr "введите значение в диапазоне от 1 до 65535"
 
-#: install.sh:2672
+#: install.sh:2706
 msgid "未知的安装配置"
 msgstr "Неизвестный профиль установки"
 
-#: install.sh:2689
+#: install.sh:2723
 msgid "请选择传输协议"
 msgstr "пожалуйста, выберите протокол передачи данных"
 
-#: install.sh:2690 install.sh:7371 install.sh:7393 install.sh:7411
-#: install.sh:7432 install.sh:7447 install.sh:7468 install.sh:7483
-#: install.sh:7512 install.sh:7527 install.sh:7573 install.sh:9992
-#: install.sh:10298 install.sh:10308 install.sh:10400 install.sh:10410
-#: install.sh:10492 install.sh:10502 scripts/fail2ban_manager.sh:956
+#: install.sh:2724 install.sh:7405 install.sh:7427 install.sh:7445
+#: install.sh:7466 install.sh:7481 install.sh:7502 install.sh:7517
+#: install.sh:7546 install.sh:7561 install.sh:7607 install.sh:10026
+#: install.sh:10332 install.sh:10342 install.sh:10434 install.sh:10444
+#: install.sh:10526 install.sh:10536 scripts/fail2ban_manager.sh:956
 #: scripts/fail2ban_manager.sh:957
 msgid "默认"
 msgstr "по умолчанию"
 
-#: install.sh:2696 install.sh:2898 install.sh:2901 install.sh:2922
-#: install.sh:2925 install.sh:2947 install.sh:2950 install.sh:3795
-#: install.sh:3833 install.sh:3871 install.sh:4098 install.sh:4218
-#: install.sh:7374 install.sh:7394 install.sh:7412 install.sh:7433
-#: install.sh:7448 install.sh:7469 install.sh:7484 install.sh:7493
-#: install.sh:7513 install.sh:7528 install.sh:7577 install.sh:7611
-#: install.sh:9979 install.sh:9995 install.sh:10067 install.sh:10070
-#: install.sh:10073 install.sh:10076 install.sh:10077 install.sh:10081
-#: install.sh:10082 install.sh:10083 install.sh:10090 install.sh:10093
-#: install.sh:10096 install.sh:10099 install.sh:10100 install.sh:10104
-#: install.sh:10105 install.sh:10106 install.sh:10300 install.sh:10311
-#: install.sh:10326 install.sh:10402 install.sh:10413 install.sh:10494
-#: install.sh:10505 install.sh:10524 scripts/fail2ban_manager.sh:732
+#: install.sh:2730 install.sh:2932 install.sh:2935 install.sh:2956
+#: install.sh:2959 install.sh:2981 install.sh:2984 install.sh:3829
+#: install.sh:3867 install.sh:3905 install.sh:4132 install.sh:4252
+#: install.sh:7408 install.sh:7428 install.sh:7446 install.sh:7467
+#: install.sh:7482 install.sh:7503 install.sh:7518 install.sh:7527
+#: install.sh:7547 install.sh:7562 install.sh:7611 install.sh:7645
+#: install.sh:10013 install.sh:10029 install.sh:10101 install.sh:10104
+#: install.sh:10107 install.sh:10110 install.sh:10111 install.sh:10115
+#: install.sh:10116 install.sh:10117 install.sh:10124 install.sh:10127
+#: install.sh:10130 install.sh:10133 install.sh:10134 install.sh:10138
+#: install.sh:10139 install.sh:10140 install.sh:10334 install.sh:10345
+#: install.sh:10360 install.sh:10436 install.sh:10447 install.sh:10528
+#: install.sh:10539 install.sh:10558 scripts/fail2ban_manager.sh:732
 #: scripts/fail2ban_manager.sh:913 scripts/fail2ban_manager.sh:954
 #: scripts/file_manager.sh:143
 msgid "请输入"
 msgstr "пожалуйста, введите"
 
-#: install.sh:2696 install.sh:4218 install.sh:6023 install.sh:7374
-#: install.sh:7394 install.sh:7412 install.sh:7433 install.sh:7448
-#: install.sh:7469 install.sh:7484 install.sh:7513 install.sh:7528
-#: install.sh:7577 install.sh:9979 install.sh:9995 install.sh:10300
-#: install.sh:10311 install.sh:10402 install.sh:10413 install.sh:10494
-#: install.sh:10505 install.sh:15268
+#: install.sh:2730 install.sh:4252 install.sh:6057 install.sh:7408
+#: install.sh:7428 install.sh:7446 install.sh:7467 install.sh:7482
+#: install.sh:7503 install.sh:7518 install.sh:7547 install.sh:7562
+#: install.sh:7611 install.sh:10013 install.sh:10029 install.sh:10334
+#: install.sh:10345 install.sh:10436 install.sh:10447 install.sh:10528
+#: install.sh:10539 install.sh:15443
 msgid "请输入有效的数字"
 msgstr "пожалуйста, введите действительное число"
 
-#: install.sh:2748 install.sh:13253
+#: install.sh:2782 install.sh:13428
 msgid "旧版 XTLS 模式 (已取消)"
 msgstr "Старый режим XTLS (отменён)"
 
-#: install.sh:2824
+#: install.sh:2858
 msgid "是否添加用于负载均衡的 ws/gRPC 协议"
 msgstr "Добавлять ли протокол ws/gRPC для балансировки нагрузки"
 
-#: install.sh:2825 install.sh:5839
+#: install.sh:2859 install.sh:5873
 msgid "如不清楚具体用途, 请勿选择"
 msgstr "если неясно конкретное назначение, пожалуйста, не выбирайте"
 
-#: install.sh:2856
+#: install.sh:2890
 msgid "已跳过添加简单 ws/gRPC/xHTTP 协议"
 msgstr "добавление простых протоколов ws/gRPC/xHTTP пропущено"
 
-#: install.sh:2894 install.sh:2918 install.sh:2943 install.sh:3791
-#: install.sh:3808 install.sh:3829 install.sh:3846 install.sh:3867
-#: install.sh:3884 install.sh:3908 install.sh:4069 install.sh:4094
-#: install.sh:4139
+#: install.sh:2928 install.sh:2952 install.sh:2977 install.sh:3825
+#: install.sh:3842 install.sh:3863 install.sh:3880 install.sh:3901
+#: install.sh:3918 install.sh:3942 install.sh:4103 install.sh:4128
+#: install.sh:4173
 msgid "是否需要自定义"
 msgstr "требуется ли настройка"
 
-#: install.sh:2898 install.sh:2901 install.sh:2922 install.sh:2925
-#: install.sh:2947 install.sh:2950
+#: install.sh:2932 install.sh:2935 install.sh:2956 install.sh:2959
+#: install.sh:2981 install.sh:2984
 msgid "请勿与其他端口相同"
 msgstr "не используйте тот же порт, что и другие"
 
-#: install.sh:3078 install.sh:3085 install.sh:3090 install.sh:3774
+#: install.sh:3112 install.sh:3119 install.sh:3124 install.sh:3808
 #: scripts/file_manager.sh:199 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207
 msgid "防火墙"
 msgstr "брандмауэр"
 
-#: install.sh:3078 install.sh:3085 install.sh:3090
+#: install.sh:3112 install.sh:3119 install.sh:3124
 msgid "规则持久化失败"
 msgstr "ошибка сохранения правил"
 
-#: install.sh:3409 install.sh:3499
+#: install.sh:3443 install.sh:3533
 msgid "基础防火墙规则回滚未完成, 部分规则仍保留并已记录"
 msgstr ""
 "Откат базовых правил межсетевого экрана не завершён; часть правил "
 "по‑прежнему активна и зафиксирована в журнале."
 
-#: install.sh:3414 install.sh:3473 install.sh:3495 install.sh:3504
+#: install.sh:3448 install.sh:3507 install.sh:3529 install.sh:3538
 msgid "基础防火墙规则状态写入失败"
 msgstr "сбой при записи состояния базовых правил межсетевого экрана"
 
-#: install.sh:3469
+#: install.sh:3503
 msgid "基础防火墙规则清理未完成, 未能删除的规则仍保持记录"
 msgstr ""
 "Очистка базовых правил межсетевого экрана не завершена; правила, которые не "
 "удалось удалить, по‑прежнему сохраняются в журнале."
 
-#: install.sh:3678
+#: install.sh:3712
 msgid "防火墙规则前向修改失败且反向恢复未完成, 全局回滚时将再次尝试"
 msgstr ""
 "Изменение правил межсетевого экрана в прямом направлении не удалось, а "
 "восстановление в обратном направлении не завершено; при выполнении "
 "глобального отката будет предпринята повторная попытка."
 
-#: install.sh:3687
+#: install.sh:3721
 msgid "防火墙状态写入失败且反向恢复未完成, 全局回滚时将再次尝试"
 msgstr ""
 "Сбой записи состояния межсетевого экрана и незавершённое обратное "
 "восстановление — при выполнении глобального отката будет предпринята "
 "повторная попытка."
 
-#: install.sh:3696 scripts/file_manager.sh:185
+#: install.sh:3730 scripts/file_manager.sh:185
 msgid "是否需要设置防火墙"
 msgstr "нужно ли устанавливать брандмауэр"
 
-#: install.sh:3717
+#: install.sh:3751
 msgid "当前网络模式所需的防火墙工具缺失 (iptables/ip6tables), 防火墙配置已中止"
 msgstr ""
 "Не найден необходимый для текущего сетевого режима инструмент межсетевого "
 "экрана (iptables/ip6tables), настройка межсетевого экрана прервана."
 
-#: install.sh:3728
+#: install.sh:3762
 msgid "基础防火墙规则配置失败"
 msgstr "сбой настройки базовых правил межсетевого экрана"
 
-#: install.sh:3763
+#: install.sh:3797
 msgid "防火墙规则更新失败"
 msgstr "ошибка обновления правил брандмауэра"
 
-#: install.sh:3774 install.sh:8606 install.sh:8615 install.sh:8622
-#: install.sh:10009 install.sh:10012 install.sh:11373 install.sh:11806
-#: install.sh:15931 scripts/fail2ban_manager.sh:909
+#: install.sh:3808 install.sh:8640 install.sh:8649 install.sh:8656
+#: install.sh:10043 install.sh:10046 install.sh:11407 install.sh:11840
+#: install.sh:16106 scripts/fail2ban_manager.sh:909
 #: scripts/fail2ban_manager.sh:1116 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207 scripts/file_manager.sh:254
 #: scripts/file_manager.sh:363 scripts/file_manager.sh:366
 msgid "重启"
 msgstr "перезапуск"
 
-#: install.sh:3776
+#: install.sh:3810
 msgid "开放防火墙相关端口"
 msgstr "открыть соответствующие порты брандмауэра"
 
-#: install.sh:3777
+#: install.sh:3811
 msgid "若修改配置, 请注意关闭防火墙相关端口"
 msgstr ""
 "если изменяете настройки, обратите внимание на закрытие соответствующих "
 "портов брандмауэра"
 
-#: install.sh:3778 install.sh:11843 install.sh:13396 install.sh:13429
-#: install.sh:13430 install.sh:15870 install.sh:15891 install.sh:15994
+#: install.sh:3812 install.sh:11877 install.sh:13571 install.sh:13604
+#: install.sh:13605 install.sh:16045 install.sh:16066 install.sh:16169
 #: scripts/fail2ban_manager.sh:88 scripts/fail2ban_manager.sh:93
 #: scripts/fail2ban_manager.sh:250
 msgid "配置"
 msgstr "конфигурация"
 
-#: install.sh:3781 scripts/file_manager.sh:211
+#: install.sh:3815 scripts/file_manager.sh:211
 msgid "跳过防火墙设置"
 msgstr "пропустить настройку брандмауэра"
 
-#: install.sh:3791 install.sh:3795 install.sh:3797 install.sh:3801
-#: install.sh:3808 install.sh:3829 install.sh:3833 install.sh:3835
-#: install.sh:3839 install.sh:3846 install.sh:3867 install.sh:3871
-#: install.sh:3873 install.sh:3877 install.sh:3884 install.sh:4788
-#: install.sh:4794
+#: install.sh:3825 install.sh:3829 install.sh:3831 install.sh:3835
+#: install.sh:3842 install.sh:3863 install.sh:3867 install.sh:3869
+#: install.sh:3873 install.sh:3880 install.sh:3901 install.sh:3905
+#: install.sh:3907 install.sh:3911 install.sh:3918 install.sh:4822
+#: install.sh:4828
 msgid "伪装路径"
 msgstr "путь маскировки"
 
-#: install.sh:3795 install.sh:3833 install.sh:3871
+#: install.sh:3829 install.sh:3867 install.sh:3905
 msgid "不需要"
 msgstr "не нужно"
 
-#: install.sh:3903 install.sh:3908 install.sh:3918 install.sh:10339
+#: install.sh:3937 install.sh:3942 install.sh:3952 install.sh:10373
 msgid "用户名"
 msgstr "имя пользователя"
 
-#: install.sh:3912
+#: install.sh:3946
 msgid "请输入正确的 email"
 msgstr "пожалуйста, введите правильный адрес электронной почты [email]"
 
-#: install.sh:3930
+#: install.sh:3964
 msgid "是否需要自定义字符串映射"
 msgstr "требуется ли пользовательское сопоставление строк"
 
-#: install.sh:3934
+#: install.sh:3968
 msgid "请输入自定义字符串"
 msgstr "пожалуйста, введите пользовательскую строку"
 
-#: install.sh:3934
+#: install.sh:3968
 msgid "最多30字符"
 msgstr "максимум 30 символов"
 
-#: install.sh:3936
+#: install.sh:3970
 msgid "自定义字符串"
 msgstr "пользовательская строка"
 
-#: install.sh:3943 install.sh:9813 install.sh:13433 install.sh:15352
-#: install.sh:15847
+#: install.sh:3977 install.sh:9847 install.sh:13608 install.sh:15527
+#: install.sh:16022
 msgid "映射字符串"
 msgstr "сопоставление строки"
 
-#: install.sh:3954
+#: install.sh:3988
 msgid "检测到 target 域名已配置, 是否保留"
 msgstr "обнаружено, что домен target уже настроен. сохранить"
 
-#: install.sh:3975
+#: install.sh:4009
 msgid "请输入一个域名"
 msgstr "пожалуйста, введите доменное имя"
 
-#: install.sh:3976
+#: install.sh:4010
 msgid "域名必须支持 TLSv1.3、X25519、H2, 且不能跳转"
 msgstr ""
 "Доменное имя должно поддерживать TLSv1.3, X25519, H2 и не может быть "
 "перенаправлено."
 
-#: install.sh:3977
+#: install.sh:4011
 msgid "确认域名符合要求后请输入"
 msgstr "после подтверждения соответствия доменного имени требованиям, введите"
 
-#: install.sh:3978
+#: install.sh:4012
 msgid "正在检测域名请等待"
 msgstr "проверка домена, пожалуйста, подождите"
 
-#: install.sh:3985 install.sh:3990 install.sh:3995
+#: install.sh:4019 install.sh:4024 install.sh:4029
 msgid "该域名不支持"
 msgstr "данный домен не поддерживается"
 
-#: install.sh:4000
+#: install.sh:4034
 msgid "该域名发生了跳转"
 msgstr "это доменное имя перенаправляется"
 
-#: install.sh:4007
+#: install.sh:4041
 msgid "该域名可能不满足所有要求"
 msgstr "данный домен может не соответствовать всем требованиям"
 
-#: install.sh:4008
+#: install.sh:4042
 msgid "是否仍要设置此域名"
 msgstr "нужно ли все еще настраивать это доменное имя"
 
-#: install.sh:4020 install.sh:4025
+#: install.sh:4054 install.sh:4059
 msgid "域名"
 msgstr "доменное имя"
 
-#: install.sh:4020
+#: install.sh:4054
 msgid "满足所有要求"
 msgstr "удовлетворить все требования"
 
-#: install.sh:4058
+#: install.sh:4092
 msgid "自愈: 移除损坏的旧 serverNames 配置"
 msgstr ""
 "Самовосстановление: удаление повреждённой старой конфигурации serverNames"
 
-#: install.sh:4069
+#: install.sh:4103
 msgid "域名的"
 msgstr "домена"
 
-#: install.sh:4070
+#: install.sh:4104
 msgid "默认为"
 msgstr "по умолчанию"
 
-#: install.sh:4070
+#: install.sh:4104
 msgid "域名本身"
 msgstr "само доменное имя"
 
-#: install.sh:4071 install.sh:4207 install.sh:4251
+#: install.sh:4105 install.sh:4241 install.sh:4285
 msgid "如不清楚具体用途, 请勿继续"
 msgstr "если неясно конкретное назначение, не продолжайте"
 
-#: install.sh:4075 install.sh:4078
+#: install.sh:4109 install.sh:4112
 msgid "请输入单个域名"
 msgstr "введите один доменное имя"
 
-#: install.sh:4077
+#: install.sh:4111
 msgid "serverNames 仅支持单个合法域名, 请重新输入"
 msgstr ""
 "serverNames Поддерживается только один допустимый домен. Пожалуйста, введите "
 "снова."
 
-#: install.sh:4111 install.sh:4828 install.sh:4835 install.sh:5012
-#: install.sh:8253 install.sh:8363 install.sh:8485 install.sh:8493
-#: install.sh:8503 install.sh:8541 install.sh:9248 install.sh:9252
-#: install.sh:9257 install.sh:16280
+#: install.sh:4145 install.sh:4862 install.sh:4869 install.sh:5046
+#: install.sh:8287 install.sh:8397 install.sh:8519 install.sh:8527
+#: install.sh:8537 install.sh:8575 install.sh:9282 install.sh:9286
+#: install.sh:9291 install.sh:16455
 msgid "配置修改"
 msgstr "изменение конфигурации"
 
-#: install.sh:4115 install.sh:9846
+#: install.sh:4149 install.sh:9880
 msgid "已生成并保存（不显示）"
 msgstr "сгенерировано и сохранено (не отображается)"
 
-#: install.sh:4143 install.sh:4146
+#: install.sh:4177 install.sh:4180
 msgid "请输入单个 shortId"
 msgstr "введите один shortId"
 
-#: install.sh:4167
+#: install.sh:4201
 msgid "本地文件"
 msgstr "локальный файл"
 
-#: install.sh:4167
+#: install.sh:4201
 msgid "不存在, 正在下载"
 msgstr "не существует, загрузка…"
 
-#: install.sh:4169 install.sh:4183 scripts/fail2ban_manager.sh:1180
+#: install.sh:4203 install.sh:4217 scripts/fail2ban_manager.sh:1180
 #: scripts/file_manager.sh:346 scripts/traffic_blocker.sh:1383
 msgid "下载失败, 请手动下载并安装新版本"
 msgstr ""
 "скачивание не удалось, пожалуйста, скачайте и установите новую версию вручную"
 
-#: install.sh:4176
+#: install.sh:4210
 msgid "版本过旧, 建议更新"
 msgstr "версия устарела, рекомендуется обновить"
 
-#: install.sh:4177 scripts/fail2ban_manager.sh:1169 scripts/file_manager.sh:335
+#: install.sh:4211 scripts/fail2ban_manager.sh:1169 scripts/file_manager.sh:335
 #: scripts/traffic_blocker.sh:1372
 msgid "是否下载并安装新版本"
 msgstr "скачать и установить новую версию"
 
-#: install.sh:4188
+#: install.sh:4222
 msgid "版本过旧, 可能存在兼容性问题"
 msgstr "версия устарела, возможны проблемы совместимости"
 
-#: install.sh:4195 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
+#: install.sh:4229 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
 #: scripts/traffic_blocker.sh:9
 msgid "需要主脚本版本"
 msgstr "требуется основная версия скрипта"
 
-#: install.sh:4195 install.sh:12668 scripts/fail2ban_manager.sh:10
+#: install.sh:4229 install.sh:12843 scripts/fail2ban_manager.sh:10
 #: scripts/fail2ban_manager.sh:1166 scripts/file_manager.sh:10
 #: scripts/file_manager.sh:332 scripts/traffic_blocker.sh:9
 #: scripts/traffic_blocker.sh:1369
 msgid "当前版本"
 msgstr "текущая версия"
 
-#: install.sh:4195 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
+#: install.sh:4229 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
 #: scripts/traffic_blocker.sh:9
 msgid "请先更新主脚本"
 msgstr "пожалуйста, сначала обновите основной скрипт"
 
-#: install.sh:4206 install.sh:4250
+#: install.sh:4240 install.sh:4284
 msgid "是否变更"
 msgstr "изменить ли"
 
-#: install.sh:4206 install.sh:15574 install.sh:15871
+#: install.sh:4240 install.sh:15749 install.sh:16046
 msgid "负载均衡"
 msgstr "балансировка нагрузки"
 
-#: install.sh:4212
+#: install.sh:4246
 msgid "请选择协议为 ws 或 gRPC 或 xHTTP"
 msgstr "пожалуйста, выберите протокол: ws, gRPC или xHTTP"
 
-#: install.sh:4227 install.sh:13721 scripts/fail2ban_manager.sh:78
+#: install.sh:4261 install.sh:13896 scripts/fail2ban_manager.sh:78
 #: scripts/fail2ban_manager.sh:758 scripts/fail2ban_manager.sh:787
 #: scripts/fail2ban_manager.sh:819 scripts/fail2ban_manager.sh:854
 #: scripts/fail2ban_manager.sh:889 scripts/fail2ban_manager.sh:936
@@ -730,393 +730,393 @@ msgstr "пожалуйста, выберите протокол: ws, gRPC или
 msgid "无效的选择, 请重试"
 msgstr "недопустимый выбор, попробуйте еще раз"
 
-#: install.sh:4239 install.sh:4265 install.sh:6229 install.sh:8695
-#: install.sh:8732 install.sh:8738 install.sh:10004
+#: install.sh:4273 install.sh:4299 install.sh:6263 install.sh:8729
+#: install.sh:8766 install.sh:8772 install.sh:10038
 msgid "当前模式不支持此操作"
 msgstr "текущий режим не поддерживает эту операцию"
 
-#: install.sh:4252
+#: install.sh:4286
 msgid "配置用途可以参考文章"
 msgstr "конфигурацию использования можно найти в статье"
 
-#: install.sh:4305
+#: install.sh:4339
 msgid "监听地址无效, 已回退到 127.0.0.1"
 msgstr "Адрес прослушивания недействителен, произведён откат к 127.0.0.1"
 
-#: install.sh:4317
+#: install.sh:4351
 msgid "无传输层加密的后端入站监听地址"
 msgstr ""
 "Адрес входящего прослушивания бэкенда без шифрования транспортного уровня"
 
-#: install.sh:4322 install.sh:4326 install.sh:4330 install.sh:4381
-#: install.sh:4384 install.sh:4704 install.sh:4710 install.sh:4788
-#: install.sh:4794 install.sh:4820 install.sh:5055 install.sh:13430
+#: install.sh:4356 install.sh:4360 install.sh:4364 install.sh:4415
+#: install.sh:4418 install.sh:4738 install.sh:4744 install.sh:4822
+#: install.sh:4828 install.sh:4854 install.sh:5089 install.sh:13605
 msgid "修改"
 msgstr "изменить"
 
-#: install.sh:4539
+#: install.sh:4573
 msgid "用户创建失败, 将回退到 nobody"
 msgstr "Создание пользователя не удалось, будет выполнен откат к nobody"
 
-#: install.sh:4557
+#: install.sh:4591
 msgid "用户不存在, 跳过分层权限"
 msgstr "пользователь не существует; настройка многоуровневых прав пропущена"
 
-#: install.sh:4635
+#: install.sh:4669
 msgid "Nginx 分层权限应用不完整"
 msgstr "Nginx Неполное применение разнесённых прав доступа"
 
-#: install.sh:4712 install.sh:8192 install.sh:8196 install.sh:8200
-#: install.sh:9791 install.sh:9794 install.sh:9797 install.sh:9800
-#: install.sh:9804 install.sh:9807 install.sh:9810 install.sh:9854
-#: install.sh:9858 install.sh:9862
+#: install.sh:4746 install.sh:8226 install.sh:8230 install.sh:8234
+#: install.sh:9825 install.sh:9828 install.sh:9831 install.sh:9834
+#: install.sh:9838 install.sh:9841 install.sh:9844 install.sh:9888
+#: install.sh:9892 install.sh:9896
 msgid "端口"
 msgstr "порт"
 
-#: install.sh:4792
+#: install.sh:4826
 msgid "不支持"
 msgstr "не поддерживается"
 
-#: install.sh:4803 install.sh:4816
+#: install.sh:4837 install.sh:4850
 msgid "请先删除多余的用户"
 msgstr "пожалуйста, сначала удалите лишних пользователей"
 
-#: install.sh:4807
+#: install.sh:4841
 msgid "用户名修改"
 msgstr "изменение имени пользователя"
 
-#: install.sh:4867
+#: install.sh:4901
 msgid "写入 REALITY minClientVer 失败, 已恢复原配置"
 msgstr ""
 "Ошибка записи в REALITY minClientVer; восстановлены исходные настройки."
 
-#: install.sh:4875
+#: install.sh:4909
 msgid "加入 minClientVer 后配置测试失败, 已恢复原配置"
 msgstr ""
 "После добавления minClientVer проверка конфигурации завершилась неудачно, "
 "возвращена исходная конфигурация."
 
-#: install.sh:4879
+#: install.sh:4913
 msgid "已为 REALITY 入站补上 minClientVer"
 msgstr "Для входящего REALITY добавлено minClientVer"
 
-#: install.sh:5032
+#: install.sh:5066
 msgid "检测到 Xray 的权限控制, 启动修改程序"
 msgstr "обнаружено управление доступом Xray, запуск программы модификации"
 
-#: install.sh:5053
+#: install.sh:5087
 msgid "GeoData 文件权限恢复失败"
 msgstr "Не удалось восстановить права доступа к файлу GeoData"
 
-#: install.sh:5171
+#: install.sh:5205
 msgid "无法创建 GeoData 资源目录"
 msgstr "Не удалось создать каталог ресурсов GeoData"
 
-#: install.sh:5175
+#: install.sh:5209
 msgid "缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置"
 msgstr ""
 "Отсутствует geoip.dat/geosite.dat; пропускается нативная конфигурация GeoData"
 
-#: install.sh:5181
+#: install.sh:5215
 msgid "GeoData 资源目录与 Xray 实际读取路径不一致, 跳过原生配置"
 msgstr ""
 "GeoData Директория ресурсов не совпадает с Xray фактическим путём чтения, "
 "пропускаем родную конфигурацию."
 
-#: install.sh:5185
+#: install.sh:5219
 msgid "systemd 沙箱禁止写入 GeoData 资源目录, 跳过原生配置"
 msgstr ""
 "systemd В песочнице запрещена запись в каталог ресурсов GeoData, пропуск "
 "оригинальной конфигурации."
 
-#: install.sh:5256
+#: install.sh:5290
 msgid "低内存设备 (小于 1 GiB): GeoData 自动刷新会有短暂内存峰值, 请留意"
 msgstr ""
 "На устройствах с малым объемом памяти (менее 1 GiB): автоматические "
 "обновления GeoData могут вызывать кратковременные пики использования памяти, "
 "пожалуйста, учитывайте это."
 
-#: install.sh:5269
+#: install.sh:5303
 msgid "检测到自定义 geodata 配置, 保留原样"
 msgstr ""
 "Обнаружена пользовательская конфигурация geodata; оставлена без изменений."
 
-#: install.sh:5273
+#: install.sh:5307
 msgid "Xray 配置无法解析, 跳过 GeoData 原生配置"
 msgstr ""
 "Xray Конфигурация не может быть разобрана, пропуск GeoData родной "
 "конфигурации"
 
-#: install.sh:5302 install.sh:5332
+#: install.sh:5336 install.sh:5366
 msgid "Xray 服务账号仍无法写入 GeoData 文件, 自动刷新可能失败"
 msgstr ""
 "Учётная запись службы по-прежнему не может записать файл Xray, обновление из "
 "источника может завершиться неудачно."
 
-#: install.sh:5309
+#: install.sh:5343
 msgid "当前 Xray 配置未通过 xray run -test, 跳过 GeoData 原生配置"
 msgstr ""
 "Текущая конфигурация Xray не прошла тестирование xray run, пропускается "
 "нативная настройка GeoData."
 
-#: install.sh:5323
+#: install.sh:5357
 msgid "加入 geodata 后 Xray 配置测试失败, 已恢复原配置"
 msgstr ""
 "После добавления geodata проверка конфигурации Xray завершилась неудачно, "
 "возвращена исходная конфигурация."
 
-#: install.sh:5328
+#: install.sh:5362
 msgid "GeoData 文件权限设置失败"
 msgstr "Не удалось установить разрешения для файла GeoData"
 
-#: install.sh:5333
+#: install.sh:5367
 msgid "已启用 Xray 原生 GeoData 自动刷新"
 msgstr "Включено нативное автоматическое обновление GeoData в Xray"
 
-#: install.sh:5384
+#: install.sh:5418
 msgid "已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行"
 msgstr ""
 "Удалена периодическая задача geo_update.sh, созданная скриптом, чтобы "
 "избежать её дублирования с системным обновлением."
 
-#: install.sh:5387
+#: install.sh:5421
 msgid "移除 geo_update.sh 周期任务失败, 请手动检查 crontab"
 msgstr ""
 "Ошибка удаления периодического задания geo_update.sh; проверьте вручную "
 "crontab."
 
-#: install.sh:5405
+#: install.sh:5439
 msgid "GeoData 资源目录软链创建失败"
 msgstr "Создание мягкой ссылки на каталог ресурсов GeoData не удалось."
 
-#: install.sh:5408
+#: install.sh:5442
 msgid "已恢复 GeoData 资源目录软链"
 msgstr "Символьная ссылка каталога ресурсов GeoData восстановлена."
 
-#: install.sh:5414
+#: install.sh:5448
 msgid "GeoData 软链指向其他目录, 跳过自动迁移"
 msgstr ""
 "GeoData Символическая ссылка указывает на другую директорию, автоматическое "
 "переносирование пропускается."
 
-#: install.sh:5429
+#: install.sh:5463
 msgid "旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录"
 msgstr ""
 "Старый каталог GeoData содержит необычный элемент; миграция пропущена, "
 "исходный каталог сохранён"
 
-#: install.sh:5446 install.sh:13982
+#: install.sh:5480 install.sh:14157
 msgid "旧 GeoData 文件复制失败, 保留原目录"
 msgstr "Сбой копирования старого файла GeoData, исходный каталог сохранён."
 
-#: install.sh:5456
+#: install.sh:5490
 msgid "迁移后缺少 geoip.dat/geosite.dat, 保留原目录"
 msgstr ""
 "После переноса отсутствует geoip.dat/geosite.dat; оставить исходную "
 "директорию."
 
-#: install.sh:5461
+#: install.sh:5495
 msgid "旧 GeoData 目录替换失败, 保留原目录"
 msgstr "Ошибка замены старого каталога GeoData, оставлен исходный каталог."
 
-#: install.sh:5466
+#: install.sh:5500
 msgid "GeoData 目录迁移失败且无法恢复, 请手动检查"
 msgstr ""
 "GeoData Перемещение каталога завершилось неудачно и восстановить его "
 "невозможно, проверьте вручную."
 
-#: install.sh:5483
+#: install.sh:5517
 msgid "旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于"
 msgstr ""
 "Старый файл GeoData отличается от управляемого файла с тем же именем; "
 "резервная копия старого каталога сохранена в"
 
-#: install.sh:5486
+#: install.sh:5520
 msgid "旧 GeoData 迁移备份未清理"
 msgstr "Резервная копия для миграции старого GeoData не удалена."
 
-#: install.sh:5488
+#: install.sh:5522
 msgid "已将旧 GeoData 目录迁移到"
 msgstr "Старый каталог GeoData был перемещён в"
 
-#: install.sh:5531
+#: install.sh:5565
 msgid "检测到自定义 geodata 配置, 保留原样且不改动旧刷新任务"
 msgstr ""
 "Обнаружена пользовательская конфигурация geodata; оставлена без изменений, "
 "старая задача обновления не изменяется."
 
-#: install.sh:5536
+#: install.sh:5570
 msgid "Xray 配置无法解析, 保留旧 GeoData 刷新任务"
 msgstr ""
 "Конфигурация Xray не может быть проанализирована, сохранена старая задача "
 "обновления GeoData."
 
-#: install.sh:5557
+#: install.sh:5591
 msgid "GeoData 路径迁移失败, 保留旧刷新任务"
 msgstr "Не удалось перенести путь GeoData; старая задача обновления сохранена"
 
-#: install.sh:5563
+#: install.sh:5597
 msgid "GeoData 自动刷新启用失败, 保留旧刷新任务"
 msgstr ""
 "Не удалось включить автоматическое обновление GeoData; старая задача "
 "сохранена"
 
-#: install.sh:5569
+#: install.sh:5603
 msgid "GeoData 自动刷新配置未生效, 保留旧刷新任务"
 msgstr ""
 "Конфигурация автоматического обновления GeoData не вступила в силу; старая "
 "задача сохранена"
 
-#: install.sh:5576
+#: install.sh:5610
 msgid "Xray 重启失败, 正在回滚 GeoData 原生配置"
 msgstr ""
 "Xray Сбой перезагрузки, выполняется откат GeoData к исходным настройкам"
 
-#: install.sh:5586
+#: install.sh:5620
 msgid "已恢复原配置并重启 Xray, 保留旧刷新任务"
 msgstr ""
 "Восстановлена исходная конфигурация и перезагружен Xray; старая задача "
 "обновления сохранена."
 
-#: install.sh:5589
+#: install.sh:5623
 msgid "RECOVERY REQUIRED: 原配置恢复或服务重启失败, 备份保留于"
 msgstr ""
 "RECOVERY REQUIRED: Восстановление исходной конфигурации или перезапуск "
 "службы не удалось, резервная копия сохранена в"
 
-#: install.sh:5597
+#: install.sh:5631
 msgid "旧 GeoData 刷新任务移除失败, 请手动检查 crontab"
 msgstr ""
 "Ошибка удаления задачи обновления для старого GeoData; проверьте вручную "
 "crontab."
 
-#: install.sh:5601
+#: install.sh:5635
 msgid "GeoData 已从脚本模式切换为自动刷新 (Xray 原生)"
 msgstr ""
 "GeoData переведён из режима скрипта в автоматическое обновление (нативный "
 "Xray)"
 
-#: install.sh:5617
+#: install.sh:5651
 msgid "本机版本高于清单钉定版本, 将按清单重新安装"
 msgstr ""
 "Локальная версия выше указанной в списке, будет переустановлена согласно "
 "списку."
 
-#: install.sh:5619
+#: install.sh:5653
 msgid "即将安装"
 msgstr "Скоро будет установлено"
 
-#: install.sh:5624
+#: install.sh:5658
 msgid "GeoData 布局迁移失败, 已中止安装"
 msgstr "Сбой переноса структуры GeoData; установка прервана"
 
-#: install.sh:5657
+#: install.sh:5691
 msgid "已安装版本高于在线清单, 不执行降级"
 msgstr ""
 "Установленная версия выше, чем в онлайн-списке, понижение версии не "
 "выполняется."
 
-#: install.sh:5659
+#: install.sh:5693
 msgid "在线清单"
 msgstr "онлайн-список"
 
-#: install.sh:5660
+#: install.sh:5694
 msgid "如确需降级, 请手动指定版本或先卸载再安装"
 msgstr ""
 "Если понижение версии действительно необходимо, пожалуйста, вручную укажите "
 "нужную версию или сначала удалите, а затем установите заново."
 
-#: install.sh:5667
+#: install.sh:5701
 msgid "若更新无效, 建议直接卸载再安装"
 msgstr ""
 "если обновление неэффективно, рекомендуется полностью удалить приложение, а "
 "затем установить заново"
 
-#: install.sh:5668
+#: install.sh:5702
 msgid "部分新功能需要重新安装才可生效"
 msgstr ""
 "некоторые новые функции вступают в силу только после повторной установки"
 
-#: install.sh:5670 install.sh:5678 install.sh:5690 install.sh:5692
-#: install.sh:5812 install.sh:5813 install.sh:7120 install.sh:7270
-#: install.sh:11841 install.sh:11842 install.sh:11977 install.sh:12023
-#: install.sh:12821 install.sh:13412 install.sh:13436 install.sh:15991
-#: install.sh:15992 install.sh:15993
+#: install.sh:5704 install.sh:5712 install.sh:5724 install.sh:5726
+#: install.sh:5846 install.sh:5847 install.sh:7154 install.sh:7304
+#: install.sh:11875 install.sh:11876 install.sh:12011 install.sh:12057
+#: install.sh:12996 install.sh:13587 install.sh:13611 install.sh:16166
+#: install.sh:16167 install.sh:16168
 msgid "更新"
 msgstr "обновление"
 
-#: install.sh:5672
+#: install.sh:5706
 msgid "检测到存在最新版"
 msgstr "обнаружена новейшая версия"
 
-#: install.sh:5673
+#: install.sh:5707
 msgid "脚本可能未兼容此版本"
 msgstr "скрипт может быть несовместим с этой версией"
 
-#: install.sh:5674
+#: install.sh:5708
 msgid "是否更新"
 msgstr "обновить ли"
 
-#: install.sh:5682 install.sh:5736
+#: install.sh:5716 install.sh:5770
 msgid "本机备份失败, 拒绝继续更新"
 msgstr ""
 "ошибка резервного копирования на этом устройстве, запрет на продолжение "
 "обновления."
 
-#: install.sh:5694 install.sh:5777 install.sh:7251
+#: install.sh:5728 install.sh:5811 install.sh:7285
 msgid "是否回滚到之前的版本"
 msgstr "вернуться ли к предыдущей версии"
 
-#: install.sh:5698 install.sh:5781 install.sh:7258
+#: install.sh:5732 install.sh:5815 install.sh:7292
 msgid "未执行回滚操作"
 msgstr "операция отката не выполнена"
 
-#: install.sh:5699
+#: install.sh:5733
 msgid "更新失败且未回滚, 当前服务可能不可用, 请手动检查"
 msgstr ""
 "Обновление завершилось неудачно, откат не выполнен; текущий сервис может "
 "быть недоступен. Пожалуйста, проверьте вручную."
 
-#: install.sh:5701
+#: install.sh:5735
 msgid "高优先级错误: Xray 服务已停止"
 msgstr "Ошибка высокого приоритета: служба Xray остановлена"
 
-#: install.sh:5706 install.sh:5786 install.sh:7262
+#: install.sh:5740 install.sh:5820 install.sh:7296
 msgid "正在回滚"
 msgstr "возвращается к исходному состоянию"
 
-#: install.sh:5709 install.sh:5788 install.sh:6995
+#: install.sh:5743 install.sh:5822 install.sh:7029
 msgid "已成功回滚到之前的"
 msgstr "успешно отменено до предыдущего"
 
-#: install.sh:5709 install.sh:5788 install.sh:6995 install.sh:15367
-#: install.sh:15850
+#: install.sh:5743 install.sh:5822 install.sh:7029 install.sh:15542
+#: install.sh:16025
 msgid "版本"
 msgstr "версия"
 
-#: install.sh:5714 install.sh:6975
+#: install.sh:5748 install.sh:7009
 msgid "Layer 1 失败, 尝试 Layer 2 tested_version 恢复"
 msgstr "Layer 1 Сбой, попытка Layer 2 tested_version восстановления"
 
-#: install.sh:5720 install.sh:5754 install.sh:5797
+#: install.sh:5754 install.sh:5788 install.sh:5831
 msgid "回滚失败"
 msgstr "откат не удался"
 
-#: install.sh:5760 install.sh:5771 install.sh:5773
+#: install.sh:5794 install.sh:5805 install.sh:5807
 msgid "重装"
 msgstr "переустановить"
 
-#: install.sh:5764
+#: install.sh:5798
 msgid "本机备份失败, 拒绝继续重装"
 msgstr ""
 "ошибка резервного копирования на этом устройстве, отказ от продолжения "
 "переустановки."
 
-#: install.sh:5804
+#: install.sh:5838
 msgid "GeoData 布局迁移失败, 已中止更新"
 msgstr "Сбой переноса структуры GeoData; обновление прервано"
 
-#: install.sh:5830 install.sh:5844 scripts/fail2ban_manager.sh:179
+#: install.sh:5864 install.sh:5878 scripts/fail2ban_manager.sh:179
 #: scripts/fail2ban_manager.sh:189 scripts/fail2ban_manager.sh:214
 #: scripts/fail2ban_manager.sh:240 scripts/fail2ban_manager.sh:1000
 #: scripts/rill_xray_agent_manager.sh:100 scripts/traffic_blocker.sh:576
@@ -1124,48 +1124,48 @@ msgstr "Сбой переноса структуры GeoData; обновлени
 msgid "已启用"
 msgstr "уже включено"
 
-#: install.sh:5832 install.sh:5848
+#: install.sh:5866 install.sh:5882
 msgid "已跳过"
 msgstr "пропущено"
 
-#: install.sh:5837
+#: install.sh:5871
 msgid "是否添加 Reality 负载均衡"
 msgstr "добавить ли балансировку нагрузки Reality"
 
-#: install.sh:5838
+#: install.sh:5872
 msgid "使用此功能前，建议先阅读作者教程"
 msgstr ""
 "перед использованием этой функции рекомендуется сначала ознакомиться с "
 "учебным материалом автора"
 
-#: install.sh:6017
+#: install.sh:6051
 msgid "异常 SNI 处理方式"
 msgstr "способ обработки исключения SNI"
 
-#: install.sh:6018
+#: install.sh:6052
 msgid "隔离异常流量, 不转发到 Xray"
 msgstr "Отсекать аномический трафик, не перенаправлять в Xray"
 
-#: install.sh:6018 install.sh:6288 install.sh:7370 install.sh:7572
-#: install.sh:15570 install.sh:15740
+#: install.sh:6052 install.sh:6322 install.sh:7404 install.sh:7606
+#: install.sh:15745 install.sh:15915
 msgid "推荐"
 msgstr "рекомендовать"
 
-#: install.sh:6019
+#: install.sh:6053
 msgid "使用指向本机 IP 的自建 HTTPS 站点作为回落"
 msgstr ""
 "Использовать собственный сайт HTTPS, указывающий на локальный IP, в качестве "
 "резервного варианта."
 
-#: install.sh:6019 install.sh:6020 install.sh:15574 install.sh:15741
+#: install.sh:6053 install.sh:6054 install.sh:15749 install.sh:15916
 msgid "高级"
 msgstr "высший"
 
-#: install.sh:6020
+#: install.sh:6054
 msgid "直接拒绝异常 TLS 连接"
 msgstr "напрямую отклонить подключение с ошибкой TLS"
 
-#: install.sh:6021
+#: install.sh:6055
 msgid ""
 "第 2 项需要你已有自己的域名, 并且该域名的 A/AAAA 记录指向本机公网 IP。若不了"
 "解含义, 请使用默认隔离策略。"
@@ -1174,1789 +1174,1789 @@ msgstr ""
 "этого домена указывала на ваш публичный IP‑адрес. Если вы не понимаете, что "
 "это означает, используйте политику изоляции по умолчанию."
 
-#: install.sh:6023 install.sh:15268
+#: install.sh:6057 install.sh:15443
 msgid "请输入选项"
 msgstr "пожалуйста, введите вариант"
 
-#: install.sh:6031 install.sh:8388
+#: install.sh:6065 install.sh:8422
 msgid "decoy 站点设置失败, 回退到默认隔离策略"
 msgstr ""
 "decoy Сбой настройки сайта, возвращено к политике изоляции по умолчанию"
 
-#: install.sh:6037
+#: install.sh:6071
 msgid "已选择直接拒绝异常 TLS 连接"
 msgstr "Установлено прямое отклонение подключений с ошибкой TLS"
 
-#: install.sh:6041
+#: install.sh:6075
 msgid "已选择隔离异常流量"
 msgstr "выбрано изолирование аномального трафика"
 
-#: install.sh:6113
+#: install.sh:6147
 msgid "decoy 站点设置"
 msgstr "decoy настройки сайта"
 
-#: install.sh:6114
+#: install.sh:6148
 msgid "请输入你自己的域名, 该域名的 A/AAAA 记录必须指向本机公网 IP"
 msgstr ""
 "Введите свой доменное имя; запись A/AAAA для этого домена должна указывать "
 "на ваш публичный IP адрес."
 
-#: install.sh:6116 install.sh:6118
+#: install.sh:6150 install.sh:6152
 msgid "请输入 decoy 域名"
 msgstr "пожалуйста, введите доменное имя decoy"
 
-#: install.sh:6127
+#: install.sh:6161
 msgid "无法解析该域名的 A/AAAA 记录, 请检查 DNS 是否已生效"
 msgstr ""
 "Не удалось разрешить запись A/AAAA для данного доменного имени. Проверьте, "
 "вступил ли в силу DNS."
 
-#: install.sh:6131
+#: install.sh:6165
 msgid "该域名 A/AAAA 记录"
 msgstr "запись этого доменного имени A/AAAA"
 
-#: install.sh:6131
+#: install.sh:6165
 msgid "未指向本机公网 IP"
 msgstr "не указывает на публичный ip-адрес этого узла IP"
 
-#: install.sh:6132
+#: install.sh:6166
 msgid "请先将域名 A/AAAA 记录指向本机, 或使用默认隔离策略"
 msgstr ""
 "Сначала настройте запись доменного имени A/AAAA так, чтобы она указывала на "
 "локальный хост, или воспользуйтесь политикой изоляции по умолчанию."
 
-#: install.sh:6137
+#: install.sh:6171
 msgid "域名校验通过"
 msgstr "проверка доменного имени прошла успешно"
 
-#: install.sh:6147
+#: install.sh:6181
 msgid "自签证书生成失败"
 msgstr "ошибка генерации самоподписанного сертификата"
 
-#: install.sh:6180
+#: install.sh:6214
 msgid "decoy 站点配置完成"
 msgstr "decoy конфигурация сайта завершена"
 
-#: install.sh:6181
+#: install.sh:6215
 msgid "当前使用自签证书, 浏览器访问会有证书提示。高级用户可自行替换"
 msgstr ""
 "В настоящее время используется самоподписанный сертификат; при доступе через "
 "браузер будет выводиться уведомление о сертификате. Продвинутые пользователи "
 "могут заменить его самостоятельно."
 
-#: install.sh:6181
+#: install.sh:6215
 msgid "与"
 msgstr "с"
 
-#: install.sh:6266
+#: install.sh:6300
 msgid "检测到已安装"
 msgstr "обнаружено установленное"
 
-#: install.sh:6267
+#: install.sh:6301
 msgid "已跳过安装 nginx, 保留现有 nginx 不卸载"
 msgstr "Установка nginx пропущена, существующий nginx сохранён"
 
-#: install.sh:6269
+#: install.sh:6303
 msgid "已跳过安装"
 msgstr "установка пропущена"
 
-#: install.sh:6286
+#: install.sh:6320
 msgid "Reality 协议可能存在流量绕过风险"
 msgstr "Протокол Reality может иметь риск обхода трафика"
 
-#: install.sh:6288 install.sh:6304
+#: install.sh:6322 install.sh:6338
 msgid "是否额外安装 nginx 前置保护"
 msgstr "устанавливать ли дополнительный защитный прокси nginx"
 
-#: install.sh:6301
+#: install.sh:6335
 msgid "检测到已开启 Reality 负载均衡"
 msgstr "обнаружено, что включен балансировщик нагрузки Reality"
 
-#: install.sh:6302
+#: install.sh:6336
 msgid "作为 Reality 负载均衡主服务器时必须安装"
 msgstr ""
 "Требуется при работе в качестве главного сервера балансировки нагрузки "
 "Reality."
 
-#: install.sh:6303
+#: install.sh:6337
 msgid "作为 Reality 负载均衡二级服务器时无需安装"
 msgstr ""
 "Установка не требуется при использовании в качестве вторичного сервера "
 "балансировки нагрузки Reality."
 
-#: install.sh:6347
+#: install.sh:6381
 msgid "已存在, 跳过编译安装过程"
 msgstr "существует, пропустить процесс компиляции и установки"
 
-#: install.sh:6349
+#: install.sh:6383
 msgid "检测到其他套件安装的 Nginx, 继续安装会造成冲突, 请处理后安装"
 msgstr ""
 "обнаружен Nginx, установленный другим пакетом. продолжение установки "
 "приведёт к конфликту. пожалуйста, устраните проблему перед установкой"
 
-#: install.sh:6374
+#: install.sh:6408
 msgid "tar 安全检查: 文件不存在"
 msgstr "проверка безопасности tar: файл не существует"
 
-#: install.sh:6378
+#: install.sh:6412
 msgid "tar 安全检查: 目标目录未指定"
 msgstr "tar Проверка безопасности: целевая директория не указана"
 
-#: install.sh:6495
+#: install.sh:6529
 msgid "tar 安全检查"
 msgstr "tar проверка безопасности"
 
-#: install.sh:6509
+#: install.sh:6543
 msgid "tar 安全检查: 解压失败"
 msgstr "tar проверка безопасности: сбой при распаковке"
 
-#: install.sh:6571
+#: install.sh:6605
 msgid "不支持的系统架构"
 msgstr "неподдерживаемая архитектура системы"
 
-#: install.sh:6578
+#: install.sh:6612
 msgid "即将下载已编译的"
 msgstr "готовится к загрузке скомпилированный"
 
-#: install.sh:6585
+#: install.sh:6619
 msgid "release-manifest.json 下载失败或无效, 拒绝安装"
 msgstr ""
 "release-manifest.json Скачивание завершилось неудачно или файл "
 "недействителен, установка отклонена"
 
-#: install.sh:6600
+#: install.sh:6634
 msgid "manifest 中未找到架构"
 msgstr "Схема не найдена в manifest"
 
-#: install.sh:6600
+#: install.sh:6634
 msgid "的产物记录, 拒绝安装"
 msgstr "запись продукта, отказ от установки"
 
-#: install.sh:6606
+#: install.sh:6640
 msgid "manifest 中未提供 SHA256, 拒绝未校验安装"
 msgstr ""
 "manifest не предоставил SHA256; установка отклонена, проверка не выполнена."
 
-#: install.sh:6611
+#: install.sh:6645
 msgid "manifest 产物文件名与架构契约不匹配, 拒绝安装"
 msgstr ""
 "manifest Имя файла продукта не соответствует архитектурному соглашению, "
 "установка отклонена"
 
-#: install.sh:6616
+#: install.sh:6650
 msgid "manifest SHA256 格式无效, 拒绝安装"
 msgstr "manifest SHA256 Формат недопустим, установка отклонена"
 
-#: install.sh:6622
+#: install.sh:6656
 msgid "manifest 版本或 tag 不匹配, 拒绝安装"
 msgstr "Версия manifest или tag не совпадает, установка отклонена"
 
-#: install.sh:6632 install.sh:6636
+#: install.sh:6666 install.sh:6670
 msgid "下载"
 msgstr "скачать"
 
-#: install.sh:6640 install.sh:6644
+#: install.sh:6674 install.sh:6678
 msgid "校验"
 msgstr "проверка"
 
-#: install.sh:6640
+#: install.sh:6674
 msgid ", 拒绝安装"
 msgstr ", отказаться от установки"
 
-#: install.sh:6644
+#: install.sh:6678
 msgid "通过"
 msgstr "через"
 
-#: install.sh:6652
+#: install.sh:6686
 msgid "Nginx 压缩包安全检查失败, 拒绝安装"
 msgstr "Nginx Проверка безопасности архива не пройдена, установка запрещена"
 
-#: install.sh:6656
+#: install.sh:6690
 msgid "Nginx 压缩包安全检查通过"
 msgstr "Nginx Проверка безопасности архива пройдена"
 
-#: install.sh:6660
+#: install.sh:6694
 msgid "解压后未找到 sbin/nginx 或不是常规文件, 结构校验失败"
 msgstr ""
 "После распаковки не найден файл sbin/nginx или он не является обычным "
 "файлом, проверка структуры завершилась неудачей."
 
-#: install.sh:6668
+#: install.sh:6702
 msgid "sbin/nginx 不是可执行 ELF 二进制, 拒绝安装"
 msgstr ""
 "sbin/nginx не является исполняемым двоичным файлом ELF; установка отклонена"
 
-#: install.sh:6676
+#: install.sh:6710
 msgid "staging 目录移动失败"
 msgstr "staging сбой перемещения каталога"
 
-#: install.sh:6686
+#: install.sh:6720
 msgid "Nginx 现有目录备份失败, 拒绝替换"
 msgstr ""
 "Nginx Резервное копирование существующей директории выполнено с ошибкой, "
 "замена запрещена"
 
-#: install.sh:6694
+#: install.sh:6728
 msgid "Nginx 替换失败"
 msgstr "Nginx ошибка замены"
 
-#: install.sh:6724
+#: install.sh:6758
 msgid "Nginx 分层权限应用失败, 可能影响服务运行"
 msgstr ""
 "Nginx Сбой применения разграниченных прав; возможно влияние на работу "
 "сервисов"
 
-#: install.sh:6730
+#: install.sh:6764
 msgid "Nginx 分层权限验证失败"
 msgstr "Nginx сбой проверки разграниченных прав доступа"
 
-#: install.sh:6741 scripts/rill_xray_agent_manager.sh:958
+#: install.sh:6775 scripts/rill_xray_agent_manager.sh:958
 msgid "Nginx 配置校验失败"
 msgstr "Nginx сбой проверки конфигурации"
 
-#: install.sh:6767
+#: install.sh:6801
 msgid "配置检测"
 msgstr "Проверка конфигурации"
 
-#: install.sh:6773 install.sh:6789
+#: install.sh:6807 install.sh:6823
 msgid "服务日志"
 msgstr "Журнал обслуживания"
 
-#: install.sh:6783 install.sh:16105
+#: install.sh:6817 install.sh:16280
 msgid "版本检测"
 msgstr "проверка версии"
 
-#: install.sh:6797 install.sh:11893
+#: install.sh:6831 install.sh:11927
 msgid "错误日志"
 msgstr "журнал ошибок"
 
-#: install.sh:6838
+#: install.sh:6872
 msgid "未找到 Xray 二进制，按安装/修复处理"
 msgstr "Бинарный файл Xray не найден, выполните установку или восстановление."
 
-#: install.sh:6844
+#: install.sh:6878
 msgid "二进制备份失败"
 msgstr "ошибка бинарного резервного копирования"
 
-#: install.sh:6865
+#: install.sh:6899
 msgid "本机备份不存在, 跳过 Layer 1 恢复"
 msgstr ""
 "Резервная копия на этом устройстве отсутствует, пропуск Layer 1 "
 "восстановления"
 
-#: install.sh:6873
+#: install.sh:6907
 msgid "备份校验失败, 拒绝恢复"
 msgstr "сбой проверки резервной копии, восстановление отклонено"
 
-#: install.sh:6879
+#: install.sh:6913
 msgid "二进制恢复失败"
 msgstr "сбой восстановления из двоичного файла"
 
-#: install.sh:6898 install.sh:6928
+#: install.sh:6932 install.sh:6962
 msgid "tested_version 不可用, 跳过 Layer 2 恢复"
 msgstr "tested_version недоступно, пропускается Layer 2 восстановление"
 
-#: install.sh:6901 install.sh:6931
+#: install.sh:6935 install.sh:6965
 msgid "尝试使用 tested_version 恢复"
 msgstr "Попробуйте восстановить с помощью tested_version"
 
-#: install.sh:6904 install.sh:6938
+#: install.sh:6938 install.sh:6972
 msgid "安装失败"
 msgstr "сбой установки"
 
-#: install.sh:6908 install.sh:7009 install.sh:7053
+#: install.sh:6942 install.sh:7043 install.sh:7087
 msgid "二进制不可执行"
 msgstr "двоичный файл не является исполняемым"
 
-#: install.sh:6919 install.sh:6953 install.sh:6997
+#: install.sh:6953 install.sh:6987 install.sh:7031
 msgid "已恢复到 tested_version"
 msgstr "Восстановлено до tested_version"
 
-#: install.sh:6970
+#: install.sh:7004
 msgid "旧版本记录恢复失败, 继续 tested_version 恢复"
 msgstr ""
 "Восстановление записей старой версии завершилось неудачно, продолжить "
 "восстановление tested_version"
 
-#: install.sh:6983
+#: install.sh:7017
 msgid "所有回滚层均失败"
 msgstr "все уровни отката выполнены с ошибкой"
 
-#: install.sh:6986
+#: install.sh:7020
 msgid "更新失败且所有回滚层均失败, 请手动检查"
 msgstr ""
 "Обновление не удалось, и все уровни отката также не выполнились. Пожалуйста, "
 "проверьте вручную."
 
-#: install.sh:7011
+#: install.sh:7045
 msgid "二进制执行失败"
 msgstr "сбой выполнения двоичного файла"
 
-#: install.sh:7021
+#: install.sh:7055
 msgid "版本不匹配"
 msgstr "несоответствие версий"
 
-#: install.sh:7028
+#: install.sh:7062
 msgid "配置解析失败"
 msgstr "не удалось разобрать конфигурацию"
 
-#: install.sh:7033 install.sh:7060
+#: install.sh:7067 install.sh:7094
 msgid "服务未运行"
 msgstr "служба не работает"
 
-#: install.sh:7041 install.sh:7069
+#: install.sh:7075 install.sh:7103
 msgid "端口未监听"
 msgstr "порт не прослушивается"
 
-#: install.sh:7055
+#: install.sh:7089
 msgid "配置检测失败"
 msgstr "проверка конфигурации не пройдена"
 
-#: install.sh:7064
+#: install.sh:7098
 msgid "分层权限验证失败"
 msgstr "сбой проверки прав доступа на основе уровней"
 
-#: install.sh:7092
+#: install.sh:7126
 msgid "脚本不存在"
 msgstr "скрипт не существует"
 
-#: install.sh:7096
+#: install.sh:7130
 msgid "脚本语法检查失败"
 msgstr "ошибка проверки синтаксиса скрипта"
 
-#: install.sh:7103
+#: install.sh:7137
 msgid "脚本版本不匹配"
 msgstr "версии скрипта не совпадают"
 
-#: install.sh:7160 install.sh:7161 install.sh:7168 install.sh:7169
+#: install.sh:7194 install.sh:7195 install.sh:7202 install.sh:7203
 msgid "配置不完整, 退出更新"
 msgstr "конфигурация неполная, выйти из обновления"
 
-#: install.sh:7173 install.sh:7174
+#: install.sh:7207 install.sh:7208
 msgid "当前安装模式不需要"
 msgstr "текущий режим установки не требуется"
 
-#: install.sh:7178 install.sh:7179
+#: install.sh:7212 install.sh:7213
 msgid "配置不存在, 退出更新"
 msgstr "конфигурация не существует, выходим из обновления"
 
-#: install.sh:7188 install.sh:7191 install.sh:11984 install.sh:11987
+#: install.sh:7222 install.sh:7225 install.sh:12018 install.sh:12021
 msgid "备份旧版"
 msgstr "резервная копия старой версии"
 
-#: install.sh:7192
+#: install.sh:7226
 msgid "删除旧版"
 msgstr "удалить старую версию"
 
-#: install.sh:7196
+#: install.sh:7230
 msgid "是否保留原 Nginx 配置文件"
 msgstr "сохранить ли исходный файл конфигурации Nginx"
 
-#: install.sh:7204 install.sh:7873
+#: install.sh:7238 install.sh:7907
 msgid "原配置文件已删除"
 msgstr "исходный файл конфигурации удален"
 
-#: install.sh:7208
+#: install.sh:7242
 msgid "原配置文件已保留"
 msgstr "исходный конфигурационный файл сохранен"
 
-#: install.sh:7239 install.sh:12013
+#: install.sh:7273 install.sh:12047
 msgid "版本记录更新失败, 执行回滚"
 msgstr "сбой обновления журнала версий, выполнено откатывание"
 
-#: install.sh:7243 install.sh:8632 install.sh:8641 install.sh:8648
-#: install.sh:9761 install.sh:11378 install.sh:11807 install.sh:12017
-#: install.sh:15432 install.sh:15932 scripts/fail2ban_manager.sh:907
+#: install.sh:7277 install.sh:8666 install.sh:8675 install.sh:8682
+#: install.sh:9795 install.sh:11412 install.sh:11841 install.sh:12051
+#: install.sh:15607 install.sh:16107 scripts/fail2ban_manager.sh:907
 #: scripts/fail2ban_manager.sh:1085
 msgid "启动"
 msgstr "запуск"
 
-#: install.sh:7272 install.sh:15829
+#: install.sh:7306 install.sh:16004
 msgid "删除"
 msgstr "удалить"
 
-#: install.sh:7272 install.sh:13419 install.sh:13781 install.sh:13789
-#: install.sh:13842 install.sh:13856 install.sh:13863 install.sh:13869
-#: install.sh:16075
+#: install.sh:7306 install.sh:13594 install.sh:13956 install.sh:13964
+#: install.sh:14017 install.sh:14031 install.sh:14038 install.sh:14044
+#: install.sh:16250
 msgid "备份"
 msgstr "резервная копия"
 
-#: install.sh:7275 install.sh:11971
+#: install.sh:7309 install.sh:12005
 msgid "已为最新版"
 msgstr "уже для последней версии"
 
-#: install.sh:7288
+#: install.sh:7322
 msgid "设置后台定时自动更新程序 (包含: 脚本/Xray/Nginx)"
 msgstr ""
 "Настроить фоновую программу автоматического обновления (включая: скрипт/Xray/"
 "Nginx)"
 
-#: install.sh:7289
+#: install.sh:7323
 msgid "可能自动更新后有兼容问题, 谨慎启用"
 msgstr ""
 "после автоматического обновления могут возникнуть проблемы с совместимостью, "
 "поэтому включайте с осторожностью"
 
-#: install.sh:7290 scripts/fail2ban_manager.sh:206
+#: install.sh:7324 scripts/fail2ban_manager.sh:206
 #: scripts/fail2ban_manager.sh:232
 msgid "是否启用"
 msgstr "включить или нет"
 
-#: install.sh:7295
+#: install.sh:7329
 msgid "下载自动更新脚本"
 msgstr "скачать скрипт автоматического обновления"
 
-#: install.sh:7297 install.sh:13398
+#: install.sh:7331 install.sh:13573
 msgid "设置自动更新"
 msgstr "настроить автоматическое обновление"
 
-#: install.sh:7302
+#: install.sh:7336
 msgid "已设置自动更新"
 msgstr "автоматическое обновление установлено"
 
-#: install.sh:7303
+#: install.sh:7337
 msgid "是否关闭"
 msgstr "закрыть ли"
 
-#: install.sh:7309
+#: install.sh:7343
 msgid "删除自动更新"
 msgstr "удалить автоматическое обновление"
 
-#: install.sh:7319
+#: install.sh:7353
 msgid "安装 SSL 证书生成脚本依赖"
 msgstr "установить зависимости для скрипта генерации SSL-сертификата [SSL]"
 
-#: install.sh:7322
+#: install.sh:7356
 msgid "下载 SSL 证书生成脚本失败"
 msgstr "не удалось скачать скрипт генерации SSL‑сертификата"
 
-#: install.sh:7329 install.sh:7332
+#: install.sh:7363 install.sh:7366
 msgid "安装 SSL 证书生成脚本"
 msgstr "установить скрипт для создания SSL-сертификата [SSL]"
 
-#: install.sh:7342
+#: install.sh:7376
 msgid "检测到原域名配置存在, 是否跳过域名设置"
 msgstr ""
 "обнаружено существующее конфигурирование исходного домена, пропустить ли "
 "настройку домена"
 
-#: install.sh:7358 install.sh:7560 install.sh:7595 install.sh:7624
+#: install.sh:7392 install.sh:7594 install.sh:7629 install.sh:7658
 msgid "无法获取公网IP地址"
 msgstr "невозможно получить публичный IP-адрес [IP]"
 
-#: install.sh:7358 install.sh:7406 install.sh:7415 install.sh:7442
-#: install.sh:7451 install.sh:7478 install.sh:7487 install.sh:7522
-#: install.sh:7531 install.sh:7560 install.sh:7595 install.sh:7624
+#: install.sh:7392 install.sh:7440 install.sh:7449 install.sh:7476
+#: install.sh:7485 install.sh:7512 install.sh:7521 install.sh:7556
+#: install.sh:7565 install.sh:7594 install.sh:7629 install.sh:7658
 msgid "安装终止"
 msgstr "установка завершена"
 
-#: install.sh:7361
+#: install.sh:7395
 msgid "已跳过域名设置"
 msgstr "настройка домена пропущена"
 
-#: install.sh:7367
+#: install.sh:7401
 msgid "确定域名信息"
 msgstr "подтвердить информацию о домене"
 
-#: install.sh:7368
+#: install.sh:7402
 msgid "请输入你的域名信息"
 msgstr "пожалуйста, введите информацию о вашем домене"
 
-#: install.sh:7369
+#: install.sh:7403
 msgid "请选择网络与域名校验方式"
 msgstr "пожалуйста, выберите метод проверки сети и домена"
 
-#: install.sh:7370 install.sh:7572
+#: install.sh:7404 install.sh:7606
 msgid "自动检测"
 msgstr "автоматическое обнаружение"
 
-#: install.sh:7373
+#: install.sh:7407
 msgid "手动输入域名"
 msgstr "вручную ввести доменное имя"
 
-#: install.sh:7373
+#: install.sh:7407
 msgid "服务器商仅提供域名"
 msgstr "хостинг-провайдер предоставляет только доменное имя."
 
-#: install.sh:7375 install.sh:7579
+#: install.sh:7409 install.sh:7613
 msgid "正在获取公网IP信息, 请耐心等待"
 msgstr "получение информации о публичном IP-адресе, пожалуйста, подождите [IP]"
 
-#: install.sh:7386 install.sh:7425 install.sh:7461 install.sh:7506
+#: install.sh:7420 install.sh:7459 install.sh:7495 install.sh:7540
 msgid "域名 DNS 解析记录与公网 IP 匹配"
 msgstr "Запись разрешения доменного имени DNS совпадает с публичным IP"
 
-#: install.sh:7389 install.sh:7428 install.sh:7464 install.sh:7509
+#: install.sh:7423 install.sh:7462 install.sh:7498 install.sh:7543
 msgid "检测到错误的 A/AAAA 记录, 可能导致部分客户端连接失败"
 msgstr ""
 "Обнаружен некорректный запись A/AAAA, что может привести к сбою подключения "
 "некоторых клиентов."
 
-#: install.sh:7390 install.sh:7429 install.sh:7465
+#: install.sh:7424 install.sh:7463 install.sh:7499
 msgid "请修正或删除错误的 DNS 记录后再继续, 请选择"
 msgstr ""
 "Пожалуйста, исправьте или удалите ошибочную запись DNS и продолжите; выберите"
 
-#: install.sh:7391 install.sh:7430 install.sh:7466 install.sh:7510
+#: install.sh:7425 install.sh:7464 install.sh:7500 install.sh:7544
 msgid "仍然继续安装"
 msgstr "продолжение установки"
 
-#: install.sh:7391 install.sh:7430 install.sh:7466 install.sh:7510
+#: install.sh:7425 install.sh:7464 install.sh:7500 install.sh:7544
 msgid "高风险"
 msgstr "высокий риск"
 
-#: install.sh:7392 install.sh:7410 install.sh:7431 install.sh:7446
-#: install.sh:7467 install.sh:7482 install.sh:7511 install.sh:7526
+#: install.sh:7426 install.sh:7444 install.sh:7465 install.sh:7480
+#: install.sh:7501 install.sh:7516 install.sh:7545 install.sh:7560
 msgid "重新输入"
 msgstr "повторно ввести"
 
-#: install.sh:7393 install.sh:7411 install.sh:7432 install.sh:7447
-#: install.sh:7468 install.sh:7483 install.sh:7512 install.sh:7527
+#: install.sh:7427 install.sh:7445 install.sh:7466 install.sh:7481
+#: install.sh:7502 install.sh:7517 install.sh:7546 install.sh:7561
 msgid "终止安装"
 msgstr "прервать установку"
 
-#: install.sh:7402 install.sh:7438 install.sh:7474 install.sh:7518
+#: install.sh:7436 install.sh:7472 install.sh:7508 install.sh:7552
 msgid "继续安装"
 msgstr "продолжить установку"
 
-#: install.sh:7409 install.sh:7445 install.sh:7481 install.sh:7525
+#: install.sh:7443 install.sh:7479 install.sh:7515 install.sh:7559
 msgid "无法通过域名 A/AAAA 记录校验公网 IP"
 msgstr ""
 "Не удалось выполнить проверку записи по доменному имени A/AAAA для "
 "общедоступного IP"
 
-#: install.sh:7409 install.sh:7445 install.sh:7481 install.sh:7525
-#: install.sh:7990 install.sh:8153 install.sh:8217
+#: install.sh:7443 install.sh:7479 install.sh:7515 install.sh:7559
+#: install.sh:8024 install.sh:8187 install.sh:8251
 #: scripts/fail2ban_manager.sh:722
 msgid "请选择"
 msgstr "пожалуйста, выберите"
 
-#: install.sh:7491
+#: install.sh:7525
 msgid "此选项用于服务器商仅提供域名访问服务器"
 msgstr ""
 "этот вариант используется, когда серверный провайдер предоставляет доступ к "
 "серверу только по доменному имени"
 
-#: install.sh:7492
+#: install.sh:7526
 msgid "请为服务器商提供的域名添加 CNAME 记录"
 msgstr ""
 "Добавьте запись CNAME для доменного имени, предоставленного провайдером "
 "сервера."
 
-#: install.sh:7542
+#: install.sh:7576
 msgid "检测到原IP配置存在, 是否跳过IP设置"
 msgstr ""
 "обнаружено существующее исходное ip-конфигурация, пропустить настройку IP"
 
-#: install.sh:7564
+#: install.sh:7598
 msgid "已跳过IP设置"
 msgstr "настройка IP пропущена"
 
-#: install.sh:7570
+#: install.sh:7604
 msgid "确定公网IP信息"
 msgstr "определить информацию о публичном IP-адресе [IP]"
 
-#: install.sh:7571
+#: install.sh:7605
 msgid "请选择公网IP为IPv4或IPv6"
 msgstr "выберите публичный IP-адрес в формате IPv4 или IPv6 [IP]"
 
-#: install.sh:7575
+#: install.sh:7609
 msgid "手动输入"
 msgstr "ручной ввод"
 
-#: install.sh:7585
+#: install.sh:7619
 msgid "已检测到 IPv4 和 IPv6 均可用, 将启用双栈"
 msgstr "Обнаружено, что IPv4 и IPv6 оба доступны; будет включён двойной стек."
 
-#: install.sh:7589
+#: install.sh:7623
 msgid "当前仅 IPv4 可用"
 msgstr "в настоящее время доступен только IPv4"
 
-#: install.sh:7593
+#: install.sh:7627
 msgid "当前仅 IPv6 可用"
 msgstr "в настоящее время доступен только IPv6"
 
-#: install.sh:7627
+#: install.sh:7661
 msgid "公网IP/域名"
 msgstr "общедоступный IP/доменное имя"
 
-#: install.sh:7678
+#: install.sh:7712
 msgid "端口格式无效"
 msgstr "недопустимый формат порта"
 
-#: install.sh:7683
+#: install.sh:7717
 msgid "端口未被占用"
 msgstr "порт не занят"
 
-#: install.sh:7716
+#: install.sh:7750
 msgid "端口由本项目服务占用, 将在安装前停止"
 msgstr ""
 "Порт занят службой данного проекта; перед установкой он будет остановлен."
 
-#: install.sh:7720
+#: install.sh:7754
 msgid "检测到端口被占用"
 msgstr "обнаружено, что порт занят"
 
-#: install.sh:7722
+#: install.sh:7756
 msgid "脚本不会自动终止占用该端口的进程"
 msgstr ""
 "Скрипт не будет автоматически завершать процессы, занимающие указанный порт."
 
-#: install.sh:7723
+#: install.sh:7757
 msgid "请更换端口或自行停止对应服务后重试"
 msgstr ""
 "Пожалуйста, смените порт или самостоятельно остановите соответствующий "
 "сервис и повторите попытку."
 
-#: install.sh:7731
+#: install.sh:7765
 msgid "证书测试签发成功, 开始正式签发"
 msgstr "сертификат успешно протестирован, начинается официальная выдача"
 
-#: install.sh:7734
+#: install.sh:7768
 msgid "证书测试签发失败"
 msgstr "сертификат не удалось выпустить для тестирования"
 
-#: install.sh:7740 install.sh:7753
+#: install.sh:7774 install.sh:7787
 msgid "证书生成"
 msgstr "генерация сертификата"
 
-#: install.sh:7740 install.sh:7746 install.sh:13869 install.sh:14295
+#: install.sh:7774 install.sh:7780 install.sh:14044 install.sh:14470
 #: scripts/fail2ban_manager.sh:1108 scripts/file_manager.sh:254
 #: scripts/file_manager.sh:363
 msgid "成功"
 msgstr "успех"
 
-#: install.sh:7746 install.sh:7749
+#: install.sh:7780 install.sh:7783
 msgid "证书配置"
 msgstr "настройка сертификатов"
 
-#: install.sh:7823
+#: install.sh:7857
 msgid "下载 Xray TLS 配置"
 msgstr "скачать конфигурацию Xray TLS"
 
-#: install.sh:7840
+#: install.sh:7874
 msgid "下载 Xray Reality 配置"
 msgstr "скачать конфигурацию Xray Reality"
 
-#: install.sh:7845
+#: install.sh:7879
 msgid "下载 Xray 配置"
 msgstr "скачать конфигурацию Xray"
 
-#: install.sh:7866
+#: install.sh:7900
 msgid "检测到 Xray 配置过多用户"
 msgstr "обнаружено, что в конфигурации Xray слишком много пользователей"
 
-#: install.sh:7867
+#: install.sh:7901
 msgid "是否保留原 Xray 配置文件"
 msgstr "сохранить ли исходный файл конфигурации Xray"
 
-#: install.sh:7895
+#: install.sh:7929
 msgid "添加简单 ws/gRPC/xHTTP 协议"
 msgstr "добавить простые протоколы ws/gRPC/xHTTP"
 
-#: install.sh:7920
+#: install.sh:7954
 msgid "当前服务器为中转节点, 不支持与普通节点混装"
 msgstr ""
 "Текущий сервер является транзитным узлом и не поддерживает совместную "
 "установку с обычными узлами."
 
-#: install.sh:7921
+#: install.sh:7955
 msgid "请先删除中转节点, 再安装普通节点"
 msgstr "Сначала удалите узел-транзит, затем установите обычный узел."
 
-#: install.sh:7925
+#: install.sh:7959
 msgid "检测到旧版 XTLS 模式, 该模式已取消, 不支持重装或模式切换"
 msgstr ""
 "Обнаружен устаревший режим XTLS; этот режим был отменён, переустановка или "
 "переключение между режимами не поддерживаются."
 
-#: install.sh:7926
+#: install.sh:7960
 msgid "现有配置与服务不会被改动; 如需继续使用请卸载后重新部署"
 msgstr ""
 "Текущая конфигурация и службы не будут изменены; для дальнейшего "
 "использования необходимо удалить и повторно развернуть."
 
-#: install.sh:7975
+#: install.sh:8009
 msgid "无法完成安全备份, 已取消重新配置"
 msgstr ""
 "Не удалось выполнить безопасное резервное копирование, перенастройка "
 "отменена."
 
-#: install.sh:7985
+#: install.sh:8019
 msgid "检测到已有安装配置"
 msgstr "обнаружена существующая установленная конфигурация"
 
-#: install.sh:7986
+#: install.sh:8020
 msgid "保留配置重新安装"
 msgstr "переустановка с сохранением настроек"
 
-#: install.sh:7987
+#: install.sh:8021
 msgid "使用标准模板重建"
 msgstr "восстановление с использованием стандартного шаблона"
 
-#: install.sh:7996
+#: install.sh:8030
 msgid "已选择保留配置重新安装"
 msgstr "выбрана переустановка с сохранением настроек"
 
-#: install.sh:8010
+#: install.sh:8044
 msgid "自定义 routing、outbounds、DNS 和其他非标准字段可能被移除"
 msgstr ""
 "Пользовательские переменные routing, outbounds, DNS и другие нестандартные "
 "поля могут быть удалены."
 
-#: install.sh:8011
+#: install.sh:8045
 msgid "原配置已备份"
 msgstr "исходная конфигурация уже сохранена в резервной копии"
 
-#: install.sh:8012 install.sh:9891 install.sh:10699 install.sh:11941
-#: install.sh:15771
+#: install.sh:8046 install.sh:9925 install.sh:10733 install.sh:11975
+#: install.sh:15946
 msgid "是否继续"
 msgstr "продолжить ли"
 
-#: install.sh:8020
+#: install.sh:8054
 msgid "已删除配置文件, 将使用标准模板重建"
 msgstr ""
 "Файл конфигурации был удалён, будет создан заново на основе стандартного "
 "шаблона."
 
-#: install.sh:8023 install.sh:8029 install.sh:8072 install.sh:8170
+#: install.sh:8057 install.sh:8063 install.sh:8106 install.sh:8204
 msgid "已取消, 返回菜单"
 msgstr "отменено, вернуться в меню"
 
-#: install.sh:8040
+#: install.sh:8074
 msgid "检测到当前安装模式与配置文件的安装模式不一致"
 msgstr ""
 "обнаружено несоответствие текущего режима установки с режимом установки в "
 "конфигурационном файле"
 
-#: install.sh:8041 install.sh:11875 install.sh:16096
+#: install.sh:8075 install.sh:11909 install.sh:16271
 msgid "当前模式"
 msgstr "текущий режим"
 
-#: install.sh:8042
+#: install.sh:8076
 msgid "目标模式"
 msgstr "целевой режим"
 
-#: install.sh:8044
+#: install.sh:8078
 msgid "可以复用"
 msgstr "может быть повторно использовано"
 
-#: install.sh:8046
+#: install.sh:8080
 msgid "用户名 (email)"
 msgstr "имя пользователя (email)"
 
-#: install.sh:8048
+#: install.sh:8082
 msgid "不能直接复用"
 msgstr "нельзя напрямую повторно использовать"
 
-#: install.sh:8049
+#: install.sh:8083
 msgid "模式相关参数 (target/privateKey/shortIds/路径等)"
 msgstr ""
 "Параметры, связанные с режимом (__путь target/privateKey/shortIds/ и т. п.)"
 
-#: install.sh:8051
+#: install.sh:8085
 msgid "将保留"
 msgstr "будет сохранено"
 
-#: install.sh:8052
+#: install.sh:8086
 msgid "原 Xray 配置备份"
 msgstr "оригинальная резервная копия конфигурации Xray"
 
-#: install.sh:8053
+#: install.sh:8087
 msgid "原 Nginx 配置备份"
 msgstr "оригинальная резервная копия конфигурации Nginx"
 
-#: install.sh:8054
+#: install.sh:8088
 msgid "原证书"
 msgstr "оригинальное свидетельство"
 
-#: install.sh:8056
+#: install.sh:8090
 msgid "是否继续切换模式"
 msgstr "продолжить ли переключение режима?"
 
-#: install.sh:8069
+#: install.sh:8103
 msgid "已删除旧配置文件, 将使用目标模式标准模板生成新配置"
 msgstr ""
 "Старый конфигурационный файл удалён; новый конфигурационный файл будет "
 "сгенерирован на основе стандартного шаблона целевого режима."
 
-#: install.sh:8148
+#: install.sh:8182
 msgid "检测到配置文件不完整"
 msgstr "обнаружено, что конфигурационный файл неполон"
 
-#: install.sh:8149
+#: install.sh:8183
 msgid "尝试从实际 Xray 配置补全安装信息"
 msgstr ""
 "Попытка дополнить информацию об установке на основе фактической конфигурации "
 "Xray"
 
-#: install.sh:8150
+#: install.sh:8184
 msgid "备份旧配置后使用标准模板重建"
 msgstr ""
 "после резервного копирования старой конфигурации выполните её восстановление "
 "на основе стандартного шаблона."
 
-#: install.sh:8161
+#: install.sh:8195
 msgid "将尝试使用已读取的配置继续"
 msgstr ""
 "будет предпринята попытка продолжить работу с уже прочитанной конфигурацией."
 
-#: install.sh:8167
+#: install.sh:8201
 msgid "已删除不完整配置文件, 将使用标准模板重建"
 msgstr ""
 "Неполный файл конфигурации был удалён; будет создан новый на основе "
 "стандартного шаблона."
 
-#: install.sh:8183
+#: install.sh:8217
 msgid "当前配置摘要"
 msgstr "краткое изложение текущей конфигурации"
 
-#: install.sh:8184
+#: install.sh:8218
 msgid "安装模式"
 msgstr "режим установки"
 
-#: install.sh:8185
+#: install.sh:8219
 msgid "传输组合"
 msgstr "комбинация передачи"
 
-#: install.sh:8186
+#: install.sh:8220
 msgid "主端口"
 msgstr "основной порт"
 
-#: install.sh:8193 install.sh:8201 install.sh:9833 install.sh:9839
-#: install.sh:9855 install.sh:9863
+#: install.sh:8227 install.sh:8235 install.sh:9867 install.sh:9873
+#: install.sh:9889 install.sh:9897
 msgid "路径"
 msgstr "путь"
 
-#: install.sh:8204
+#: install.sh:8238
 msgid "可选择需要修改的项目 (未选择的保持原值)"
 msgstr ""
 "Можно выбрать параметры, которые требуется изменить (не выбранные останутся "
 "без изменений)"
 
-#: install.sh:8205
+#: install.sh:8239
 msgid "修改主端口"
 msgstr "изменить основной порт"
 
-#: install.sh:8206
+#: install.sh:8240
 msgid "修改内部端口"
 msgstr "изменить внутренний порт"
 
-#: install.sh:8207
+#: install.sh:8241
 msgid "修改传输路径"
 msgstr "изменить маршрут передачи"
 
-#: install.sh:8208
+#: install.sh:8242
 msgid "修改 Reality 参数"
 msgstr "изменить параметр Reality"
 
-#: install.sh:8209
+#: install.sh:8243
 msgid "不再修改, 开始重新部署"
 msgstr "больше не внося изменения, приступаю к повторному развертыванию."
 
-#: install.sh:8211
+#: install.sh:8245
 msgid "UUID 和多用户信息请使用现有用户管理或 UUID 变更功能"
 msgstr ""
 "UUID и сведения о множественных пользователях следует обновлять с помощью "
 "существующего инструмента управления пользователями или функции изменения "
 "UUID."
 
-#: install.sh:8212
+#: install.sh:8246
 msgid "传输组合变更请使用标准模板重建"
 msgstr ""
 "Для внесения изменений в транспортную комбинацию следует воспользоваться "
 "стандартным шаблоном."
 
-#: install.sh:8213
+#: install.sh:8247
 msgid "Nginx/SNI 修改请使用标准模板重建"
 msgstr ""
 "Nginx/SNI Для внесения изменений воспользуйтесь стандартным шаблоном для "
 "повторного создания"
 
-#: install.sh:8220
+#: install.sh:8254
 msgid "已选择修改主端口"
 msgstr "выбрано изменение основного порта"
 
-#: install.sh:8221
+#: install.sh:8255
 msgid "已选择修改内部端口"
 msgstr "выбрано изменение внутреннего порта"
 
-#: install.sh:8222
+#: install.sh:8256
 msgid "已选择修改传输路径"
 msgstr "выбрано изменение пути передачи"
 
-#: install.sh:8223
+#: install.sh:8257
 msgid "已选择修改 Reality 参数"
 msgstr "Выбрано изменение параметра Reality"
 
-#: install.sh:8509
+#: install.sh:8543
 msgid "配置删除"
 msgstr "удаление конфигурации"
 
-#: install.sh:8548 install.sh:8554
+#: install.sh:8582 install.sh:8588
 msgid "设置 Nginx 开机自启"
 msgstr "настройка автозапуска Nginx при включении компьютера"
 
-#: install.sh:8558 scripts/fail2ban_manager.sh:61
+#: install.sh:8592 scripts/fail2ban_manager.sh:61
 #: scripts/traffic_blocker.sh:625
 msgid "设置"
 msgstr "настройка"
 
-#: install.sh:8558 install.sh:8575
+#: install.sh:8592 install.sh:8609
 msgid "开机自启"
 msgstr "автозапуск при включении"
 
-#: install.sh:8565 install.sh:8571
+#: install.sh:8599 install.sh:8605
 msgid "关闭 Nginx 开机自启"
 msgstr "отключить автозапуск Nginx при включении"
 
-#: install.sh:8575
+#: install.sh:8609
 msgid "关闭"
 msgstr "закрыть"
 
-#: install.sh:8581 install.sh:8591 install.sh:8658 install.sh:8664
-#: install.sh:8668 install.sh:11808 install.sh:15441 install.sh:15933
+#: install.sh:8615 install.sh:8625 install.sh:8692 install.sh:8698
+#: install.sh:8702 install.sh:11842 install.sh:15616 install.sh:16108
 #: scripts/fail2ban_manager.sh:908 scripts/fail2ban_manager.sh:1108
 msgid "停止"
 msgstr "остановить"
 
-#: install.sh:8589
+#: install.sh:8623
 msgid "已清理残留的证书自动更新定时任务"
 msgstr ""
 "остаточные задачи планирования автоматического обновления сертификатов "
 "очищены"
 
-#: install.sh:8597
+#: install.sh:8631
 msgid "已清理证书自动更新定时任务"
 msgstr "задача планирования автоматического обновления сертификатов очищена"
 
-#: install.sh:8677 install.sh:8692
+#: install.sh:8711 install.sh:8726
 msgid "新版本已自动设置证书自动更新"
 msgstr ""
 "новая версия автоматически настроена для автоматического обновления "
 "сертификатов"
 
-#: install.sh:8678
+#: install.sh:8712
 msgid "老版本请及时删除 废弃的 改版证书自动更新"
 msgstr ""
 "старые версии следует своевременно удалить. устаревшие сертификаты "
 "автоматически обновляются при изменении версии"
 
-#: install.sh:8679
+#: install.sh:8713
 msgid "已设置改版证书自动更新"
 msgstr "автоматическое обновление сертификата изменений уже настроено"
 
-#: install.sh:8680
+#: install.sh:8714
 msgid "是否需要删除改版证书自动更新 (请删除)"
 msgstr ""
 "нужно ли удалить автоматическое обновление сертификата измененной версии "
 "(пожалуйста, удалите)"
 
-#: install.sh:8687
+#: install.sh:8721
 msgid "删除改版证书自动更新"
 msgstr "удалить обновление сертификата автоматически"
 
-#: install.sh:8709
+#: install.sh:8743
 msgid "已过期"
 msgstr "истекло"
 
-#: install.sh:8711
+#: install.sh:8745
 msgid "证书生成日期"
 msgstr "дата создания сертификата"
 
-#: install.sh:8712
+#: install.sh:8746
 msgid "证书生成天数"
 msgstr "количество дней для генерации сертификата"
 
-#: install.sh:8713
+#: install.sh:8747
 msgid "证书剩余天数"
 msgstr "оставшиеся дни сертификата"
 
-#: install.sh:8717
+#: install.sh:8751
 msgid "是否立即更新证书"
 msgstr "обновить сертификат немедленно"
 
-#: install.sh:8729 install.sh:8745
+#: install.sh:8763 install.sh:8779
 msgid "证书签发工具不存在, 请确认是否证书为脚本签发"
 msgstr ""
 "инструмент для выдачи сертификатов не существует, пожалуйста, убедитесь, был "
 "ли сертификат выдан с помощью скрипта"
 
-#: install.sh:8752
+#: install.sh:8786
 msgid "无法读取域名, 已取消证书更新"
 msgstr "Не удалось прочитать доменное имя, обновление сертификата отменено."
 
-#: install.sh:8756
+#: install.sh:8790
 msgid "证书目录不可用, 已取消证书更新"
 msgstr "Каталог сертификатов недоступен, обновление сертификатов отменено."
 
-#: install.sh:8762
+#: install.sh:8796
 msgid "证书所需的服务组不存在, 已取消证书更新"
 msgstr ""
 "Группа служб, необходимая для сертификата, не существует. Обновление "
 "сертификата отменено."
 
-#: install.sh:8769
+#: install.sh:8803
 msgid "无法停止 Xray, 已取消证书更新"
 msgstr "Невозможно остановить Xray, обновление сертификата отменено"
 
-#: install.sh:8779
+#: install.sh:8813
 msgid "续签失败"
 msgstr "продление не удалось"
 
-#: install.sh:8784
+#: install.sh:8818
 msgid "证书安装失败"
 msgstr "ошибка установки сертификата"
 
-#: install.sh:8795 install.sh:8805
+#: install.sh:8829 install.sh:8839
 msgid "证书更新"
 msgstr "обновление сертификата"
 
-#: install.sh:8798
+#: install.sh:8832
 msgid "已恢复 Xray 原有运行状态"
 msgstr "Восстановлено прежнее состояние работы Xray"
 
-#: install.sh:8800
+#: install.sh:8834
 msgid "Xray 服务恢复失败, 请手动检查"
 msgstr "Сбой восстановления службы Xray; проверьте вручную."
 
-#: install.sh:8829 install.sh:8844 install.sh:9735 install.sh:9746
-#: install.sh:10042 install.sh:10196 install.sh:10259 install.sh:10272
-#: install.sh:10476 install.sh:10578 install.sh:10742
+#: install.sh:8863 install.sh:8878 install.sh:9769 install.sh:9780
+#: install.sh:10076 install.sh:10230 install.sh:10293 install.sh:10306
+#: install.sh:10510 install.sh:10612 install.sh:10776
 #: scripts/fail2ban_manager.sh:163 scripts/fail2ban_manager.sh:716
 #: scripts/fail2ban_manager.sh:1124 scripts/fail2ban_manager.sh:1204
 msgid "请先安装"
 msgstr "пожалуйста, сначала установите"
 
-#: install.sh:8860
+#: install.sh:8894
 msgid "是否需要设置自动清理日志"
 msgstr "нужно ли настроить автоматическую очистку журнала"
 
-#: install.sh:8864
+#: install.sh:8898
 msgid "已跳过设置自动清理日志"
 msgstr "настройка автоматической очистки журналов пропущена"
 
-#: install.sh:8867
+#: install.sh:8901
 msgid "将每周轮转并压缩日志"
 msgstr "будет осуществляться еженедельная ротация и сжатие журналов."
 
-#: install.sh:8874
+#: install.sh:8908
 msgid "已设置自动清理日志任务"
 msgstr "автоматическая задача очистки журнала уже настроена"
 
-#: install.sh:8875
+#: install.sh:8909
 msgid "是否需要删除现有自动清理日志任务"
 msgstr "нужно ли удалить существующую задачу автоматической очистки журнала"
 
-#: install.sh:8880
+#: install.sh:8914
 msgid "删除自动清理日志任务"
 msgstr "удалить задачу автоматической очистки журнала"
 
-#: install.sh:8883
+#: install.sh:8917
 msgid "保留现有自动清理日志任务"
 msgstr "сохранить существующую задачу автоматической очистки журнала"
 
-#: install.sh:8922
+#: install.sh:8956
 msgid "logrotate 配置检查失败"
 msgstr "logrotate Проверка конфигурации завершилась неудачно"
 
-#: install.sh:8930
+#: install.sh:8964
 msgid "设置自动清理日志"
 msgstr "настроить автоматическую очистку журнала"
 
-#: install.sh:8942
+#: install.sh:8976
 msgid "检测到日志文件大小如下:"
 msgstr "обнаружено, что размер файла журнала следующий"
 
-#: install.sh:8944
+#: install.sh:8978
 msgid "即将清除"
 msgstr "скоро очистить"
 
-#: install.sh:8950
+#: install.sh:8984
 msgid "未能清理"
 msgstr "не удалось очистить"
 
-#: install.sh:8950
+#: install.sh:8984
 msgid "未知错误"
 msgstr "неизвестная ошибка"
 
-#: install.sh:8954
+#: install.sh:8988
 msgid "日志清理"
 msgstr "очистка журнала"
 
-#: install.sh:8956
+#: install.sh:8990
 msgid "日志清理完成，但部分文件未清理"
 msgstr "Очистка журналов завершена, но некоторые файлы не были очищены."
 
-#: install.sh:9604
+#: install.sh:9638
 msgid "链接分享"
 msgstr "поделиться ссылкой"
 
-#: install.sh:9606 install.sh:9611 install.sh:9618 install.sh:9623
-#: install.sh:9630 install.sh:9635 install.sh:9642 install.sh:9647
-#: install.sh:10359 install.sh:10363
+#: install.sh:9640 install.sh:9645 install.sh:9652 install.sh:9657
+#: install.sh:9664 install.sh:9669 install.sh:9676 install.sh:9681
+#: install.sh:10393 install.sh:10397
 msgid "分享链接"
 msgstr "поделиться ссылкой"
 
-#: install.sh:9607 install.sh:9612 install.sh:9619 install.sh:9624
-#: install.sh:9631 install.sh:9636 install.sh:9643 install.sh:9648
+#: install.sh:9641 install.sh:9646 install.sh:9653 install.sh:9658
+#: install.sh:9665 install.sh:9670 install.sh:9677 install.sh:9682
 msgid "二维码"
 msgstr "qr-код"
 
-#: install.sh:9655 install.sh:9656
+#: install.sh:9689 install.sh:9690
 msgid "配置分享"
 msgstr "настройка и обмен"
 
-#: install.sh:9671
+#: install.sh:9705
 msgid "生成分享链接"
 msgstr "создать ссылку для обмена"
 
-#: install.sh:9725
+#: install.sh:9759
 msgid "iftop 安装失败, 流量监控功能不可用"
 msgstr "iftop Сбой установки, функция мониторинга трафика недоступна"
 
-#: install.sh:9753
+#: install.sh:9787
 msgid "无法获取网卡, 将监控所有网卡"
 msgstr ""
 "не удалось получить сетевую карту, будет вестись мониторинг всех сетевых карт"
 
-#: install.sh:9755
+#: install.sh:9789
 msgid "监控网卡"
 msgstr "мониторинг сетевой карты"
 
-#: install.sh:9758
+#: install.sh:9792
 msgid "监控端口"
 msgstr "мониторинговый порт"
 
-#: install.sh:9760
+#: install.sh:9794
 msgid "按 q 键退出 iftop"
 msgstr "нажмите клавишу q, чтобы выйти из iftop"
 
-#: install.sh:9781
+#: install.sh:9815
 msgid "目前分享链接规范为实验阶段, 请自行判断是否适用"
 msgstr ""
 "в настоящее время формат ссылки для совместного использования находится на "
 "экспериментальной стадии, пожалуйста, самостоятельно определите, применим ли "
 "он"
 
-#: install.sh:9783
+#: install.sh:9817
 msgid "当前 xHTTP 仅支持 stream-one 和 stream-up 模式"
 msgstr ""
 "В настоящее время xHTTP поддерживает только режимы stream-one и stream-up."
 
-#: install.sh:9784
+#: install.sh:9818
 msgid "xHTTP 需要 mihomo (Meta) 内核, 原版 Clash 不支持"
 msgstr ""
 "xHTTP требует ядра версии mihomo (Meta), оригинальная версия Clash не "
 "поддерживается"
 
-#: install.sh:9787 install.sh:15909
+#: install.sh:9821 install.sh:16084
 msgid "配置信息"
 msgstr "информация о настройках"
 
-#: install.sh:9788
+#: install.sh:9822
 msgid "主机"
 msgstr "хост"
 
-#: install.sh:9814
+#: install.sh:9848
 msgid "用户id"
 msgstr "идентификатор пользователя [id]"
 
-#: install.sh:9816
+#: install.sh:9850
 msgid "加密"
 msgstr "шифрование"
 
-#: install.sh:9817
+#: install.sh:9851
 msgid "传输协议"
 msgstr "протокол передачи"
 
-#: install.sh:9818
+#: install.sh:9852
 msgid "底层传输安全"
 msgstr "безопасность нижнего уровня передачи"
 
-#: install.sh:9823 install.sh:11450 install.sh:11633 install.sh:15731
+#: install.sh:9857 install.sh:11484 install.sh:11667 install.sh:15906
 msgid "监听地址"
 msgstr "адрес прослушивания"
 
-#: install.sh:9824
+#: install.sh:9858
 msgid "此模式没有传输层加密 (VLESS 载荷自身仍有加密), 只应用于可信后端链路"
 msgstr ""
 "В этом режиме отсутствует шифрование на транспортном уровне (сам полезный "
 "загрузчик VLESS по-прежнему зашифрован), он применяется только для "
 "доверенных внутренних каналов связи."
 
-#: install.sh:9827
+#: install.sh:9861
 msgid "当前仅监听本机, 外部客户端需经可信代理接入, 或改用 TLS/Reality 模式"
 msgstr ""
 "В настоящее время осуществляется прослушивание только на локальном хосте; "
 "внешние клиенты должны подключаться через доверенный прокси-сервер или "
 "использовать режим TLS/Reality."
 
-#: install.sh:9833 install.sh:9839 install.sh:9855 install.sh:9863
+#: install.sh:9867 install.sh:9873 install.sh:9889 install.sh:9897
 msgid "不要落下"
 msgstr "не отставать"
 
-#: install.sh:9836 install.sh:9859
+#: install.sh:9870 install.sh:9893
 msgid "不需要加"
 msgstr "не нужно добавлять"
 
-#: install.sh:9843
+#: install.sh:9877
 msgid "流控"
 msgstr "контроль потока"
 
-#: install.sh:9886
+#: install.sh:9920
 msgid "即将申请证书, 支持使用自定义证书"
 msgstr ""
 "планируется подача заявки на сертификат, поддерживается использование "
 "пользовательского сертификата"
 
-#: install.sh:9887
+#: install.sh:9921
 msgid "如需使用自定义证书, 请按如下步骤:"
 msgstr ""
 "если требуется использовать пользовательский сертификат, выполните следующие "
 "шаги"
 
-#: install.sh:9888
+#: install.sh:9922
 msgid "1. 将证书文件重命名: 私钥(xray.key)、证书(xray.crt)"
 msgstr ""
 "1. переименуйте файлы сертификатов: приватный ключ (xray.key), сертификат "
 "(xray.crt)"
 
-#: install.sh:9889
+#: install.sh:9923
 msgid "2. 将重命名后的证书文件放入"
 msgstr "2. разместите переименованный файл сертификата в"
 
-#: install.sh:9889
+#: install.sh:9923
 msgid "目录后再运行脚本"
 msgstr "запустить скрипт после каталога"
 
-#: install.sh:9890
+#: install.sh:9924
 msgid "3. 重新运行脚本"
 msgstr "3. запустить скрипт заново"
 
-#: install.sh:9902
+#: install.sh:9936
 msgid "所有证书文件均已存在, 是否保留"
 msgstr "все файлы сертификатов уже существуют, сохранить"
 
-#: install.sh:9904
+#: install.sh:9938
 msgid "证书文件已存在, 是否保留"
 msgstr "файл сертификата уже существует, сохранить"
 
-#: install.sh:9911 install.sh:9928 scripts/file_manager.sh:279
+#: install.sh:9945 install.sh:9962 scripts/file_manager.sh:279
 msgid "已删除"
 msgstr "удалено"
 
-#: install.sh:9919 install.sh:9937
+#: install.sh:9953 install.sh:9971
 msgid "证书应用"
 msgstr "применение сертификата"
 
-#: install.sh:9923
+#: install.sh:9957
 msgid "证书签发残留文件已存在, 是否保留"
 msgstr "оставшиеся файлы выдачи сертификата уже существуют, сохранить"
 
-#: install.sh:9965 install.sh:15828
+#: install.sh:9999 install.sh:16003
 msgid "添加"
 msgstr "добавить"
 
-#: install.sh:9974
+#: install.sh:10008
 msgid "请选择支持的 TLS 版本"
 msgstr "выберите поддерживаемую версию TLS"
 
-#: install.sh:9975
+#: install.sh:10009
 msgid "建议选择 TLSv1.3 only (安全模式)"
 msgstr "рекомендуется выбрать только TLSv1.3 (безопасный режим) [only]"
 
-#: install.sh:9976 install.sh:9993
+#: install.sh:10010 install.sh:10027
 msgid "兼容模式"
 msgstr "режим совместимости"
 
-#: install.sh:9977
+#: install.sh:10011
 msgid "安全模式"
 msgstr "безопасный режим"
 
-#: install.sh:9981
+#: install.sh:10015
 msgid "由于 h3 仅支持 TLSv1.3, 此处只支持 TLSv1.3 only (安全模式)"
 msgstr ""
 "Поскольку h3 поддерживает только TLSv1.3, здесь поддерживается только "
 "TLSv1.3 (безопасный режим)."
 
-#: install.sh:9984 install.sh:9998 install.sh:10001
+#: install.sh:10018 install.sh:10032 install.sh:10035
 msgid "已切换至"
 msgstr "уже переключено на"
 
-#: install.sh:9990
+#: install.sh:10024
 msgid "请选择 TLS 版本"
 msgstr "выберите версию TLS"
 
-#: install.sh:9991
+#: install.sh:10025
 msgid "建议选择 TLSv1.3 (安全模式)"
 msgstr "рекомендуется выбрать TLSv1.3 (безопасный режим)"
 
-#: install.sh:10015
+#: install.sh:10049
 msgid "Nginx 配置文件不存在或当前模式不支持"
 msgstr ""
 "Nginx Файл конфигурации не существует или текущий режим не поддерживается."
 
-#: install.sh:10256
+#: install.sh:10290
 msgid "此模式不支持修改"
 msgstr "этот режим не поддерживает изменение"
 
-#: install.sh:10268
+#: install.sh:10302
 msgid "此模式不支持查看用户"
 msgstr "в данном режиме просмотр пользователей не поддерживается"
 
-#: install.sh:10288
+#: install.sh:10322
 msgid "即将显示用户, 一次仅能显示一个"
 msgstr ""
 "пользователь будет показан в ближайшее время, одновременно может быть "
 "показан только один пользователь"
 
-#: install.sh:10297 install.sh:10307
+#: install.sh:10331 install.sh:10341
 msgid "请选择显示用户使用的协议"
 msgstr "выберите протокол, используемый пользователем для отображения"
 
-#: install.sh:10324
+#: install.sh:10358
 msgid "请选择要显示的用户编号"
 msgstr "выберите номер пользователя, который хотите отобразить"
 
-#: install.sh:10328
+#: install.sh:10362
 msgid "请直接在主菜单选择 [查看 Xray 配置信息] 显示主用户"
 msgstr ""
 "пожалуйста, выберите напрямую в главном меню [просмотр информации о "
 "конфигурации Xray], чтобы отобразить основного пользователя"
 
-#: install.sh:10335 install.sh:10526 install.sh:10529 install.sh:10532
+#: install.sh:10369 install.sh:10560 install.sh:10563 install.sh:10566
 msgid "选择错误"
 msgstr "выбор неверный"
 
-#: install.sh:10369
+#: install.sh:10403
 msgid "是否继续显示用户"
 msgstr "продолжать ли показывать пользователя"
 
-#: install.sh:10389
+#: install.sh:10423
 msgid "即将添加用户, 一次仅能添加一个"
 msgstr ""
 "пользователь будет добавлен в ближайшее время, можно добавить только одного "
 "за раз"
 
-#: install.sh:10399 install.sh:10409
+#: install.sh:10433 install.sh:10443
 msgid "请选择添加用户使用的协议"
 msgstr "выберите протокол, используемый для добавления пользователя"
 
-#: install.sh:10435
+#: install.sh:10469
 msgid "该用户名已存在, 请使用不同的用户名"
 msgstr ""
 "это имя пользователя уже существует, пожалуйста, используйте другое имя"
 
-#: install.sh:10448
+#: install.sh:10482
 msgid "添加用户"
 msgstr "добавить пользователя"
 
-#: install.sh:10458
+#: install.sh:10492
 msgid "已为当前客户端生成独立 shortId。"
 msgstr "Для текущего клиента уже создано отдельное shortId."
 
-#: install.sh:10464
+#: install.sh:10498
 msgid "是否继续添加用户"
 msgstr "продолжить добавление пользователя"
 
-#: install.sh:10491 install.sh:10501
+#: install.sh:10525 install.sh:10535
 msgid "请选择删除用户使用的协议"
 msgstr "пожалуйста, выберите протокол, используемый для удаления пользователя"
 
-#: install.sh:10521
+#: install.sh:10555
 msgid "即将删除用户, 一次仅能删除一个"
 msgstr "пользователь будет удален, можно удалить только одного за раз"
 
-#: install.sh:10522
+#: install.sh:10556
 msgid "请选择要删除的用户编号"
 msgstr "выберите номер пользователя, которого хотите удалить"
 
-#: install.sh:10536
+#: install.sh:10570
 msgid "主用户无法删除"
 msgstr "основной пользователь не может быть удален"
 
-#: install.sh:10549
+#: install.sh:10583
 msgid "删除用户"
 msgstr "удалить пользователя"
 
-#: install.sh:10566
+#: install.sh:10600
 msgid "是否继续删除用户"
 msgstr "продолжить удаление пользователя"
 
-#: install.sh:10619 install.sh:10624 install.sh:10632 install.sh:10711
+#: install.sh:10653 install.sh:10658 install.sh:10666 install.sh:10745
 msgid "流量统计配置解析失败"
 msgstr "сбой при парсинге конфигурации статистики трафика"
 
-#: install.sh:10628
+#: install.sh:10662
 msgid "流量统计配置缺少 api 段"
 msgstr "В конфигурации статистики трафика отсутствует сегмент api."
 
-#: install.sh:10639
+#: install.sh:10673
 msgid "统计 API 仅允许监听 127.0.0.1"
 msgstr "Статистика API разрешает прослушивание только на 127.0.0.1"
 
-#: install.sh:10643
+#: install.sh:10677
 msgid "统计 API 端口已被占用"
 msgstr "Порт API уже занят."
 
-#: install.sh:10662
+#: install.sh:10696
 msgid "Xray 配置测试失败, 已还原原配置"
 msgstr ""
 "Xray Тестирование конфигурации завершилось неудачно, восстановлена исходная "
 "конфигурация."
 
-#: install.sh:10666
+#: install.sh:10700
 msgid "Xray 配置测试失败, 还原失败"
 msgstr "Xray Тест конфигурации не прошёл, откат не выполнен."
 
-#: install.sh:10677
+#: install.sh:10711
 msgid "已配置 Xray 流量统计"
 msgstr "статистика трафика Xray уже настроена"
 
-#: install.sh:10678
+#: install.sh:10712
 msgid "关闭统计会重启 Xray (短暂中断)"
 msgstr "Отключение статистики перезапускает Xray (краткий перерыв)"
 
-#: install.sh:10684
+#: install.sh:10718
 msgid "关闭 Xray 流量统计"
 msgstr "закрыть статистику трафика Xray"
 
-#: install.sh:10696
+#: install.sh:10730
 msgid "流量统计需要使用"
 msgstr "для статистики трафика необходимо использовать"
 
-#: install.sh:10697
+#: install.sh:10731
 msgid "将写入 stats/api/policy 并重启 Xray (短暂中断)"
 msgstr "Записывает stats/api/policy и перезапускает Xray (краткий перерыв)"
 
-#: install.sh:10698
+#: install.sh:10732
 msgid "可能会影响 Xray 性能"
 msgstr "может повлиять на производительность рентгеновского аппарата [Xray]"
 
-#: install.sh:10704
+#: install.sh:10738
 msgid "下载流量统计配置"
 msgstr "скачать настройки статистики трафика"
 
-#: install.sh:10728
+#: install.sh:10762
 msgid "设置 Xray 流量统计"
 msgstr "настройка статистики трафика Xray"
 
-#: install.sh:10761 scripts/xray_stats.sh:491
+#: install.sh:10795 scripts/xray_stats.sh:491
 msgid "统计查询需要 root 权限"
 msgstr "Для выполнения статистического запроса требуется разрешение root."
 
-#: install.sh:10769
+#: install.sh:10803
 msgid "统计脚本缺失, 请先运行 --stats 完成下载与校验"
 msgstr ""
 "Скрипт для подсчёта отсутствует. Сначала выполните команду --stats, чтобы "
 "завершить загрузку и проверку."
 
-#: install.sh:10773
+#: install.sh:10807
 msgid "统计脚本下载或校验失败, 不影响统计开关"
 msgstr ""
 "Сбой загрузки или проверки статистического скрипта не влияет на "
 "переключатель статистики."
 
-#: install.sh:10783
+#: install.sh:10817
 msgid "统计已开启但缺少 api.listen, 是否补写并重启 Xray"
 msgstr ""
 "Статистика включена, но отсутствует api.listen. Заполнить и перезапустить "
 "Xray?"
 
-#: install.sh:10796
+#: install.sh:10830
 msgid "未修改配置, 统计查询需要 api.listen"
 msgstr ""
 "Конфигурация не изменена, для выполнения статистического запроса требуется "
 "api.listen."
 
-#: install.sh:10839
+#: install.sh:10873
 msgid "加速脚本下载失败"
 msgstr "сбой при скачивании скрипта ускорения"
 
-#: install.sh:10894 install.sh:10927
+#: install.sh:10928 install.sh:10961
 msgid "安装配置损坏, 跳过"
 msgstr "установка и конфигурация повреждены, пропустить"
 
-#: install.sh:10894 install.sh:10927
+#: install.sh:10928 install.sh:10961
 msgid "元数据清理"
 msgstr "очистка метаданных"
 
-#: install.sh:10897 install.sh:10930
+#: install.sh:10931 install.sh:10964
 msgid "已卸载"
 msgstr "удалено"
 
-#: install.sh:10899
+#: install.sh:10933
 msgid "Xray 卸载失败"
 msgstr "Xray сбой при удалении"
 
-#: install.sh:10907
+#: install.sh:10941
 msgid "是否卸载"
 msgstr "удалить ли"
 
-#: install.sh:10911
+#: install.sh:10945
 msgid "已取消卸载"
 msgstr "установка отменена"
 
-#: install.sh:10932
+#: install.sh:10966
 msgid "Nginx 卸载失败"
 msgstr "Nginx сбой при удалении"
 
-#: install.sh:10946
+#: install.sh:10980
 msgid "Rill Agent 准备失败, 已取消卸载"
 msgstr "Rill Agent Подготовка завершилась неудачно, деинсталляция отменена"
 
-#: install.sh:10970 install.sh:11763
+#: install.sh:11004 install.sh:11797
 msgid "是否保留配置文件"
 msgstr "сохранить файл конфигурации"
 
-#: install.sh:10974
+#: install.sh:11008
 msgid "已保留配置文件"
 msgstr "конфигурационный файл сохранен"
 
-#: install.sh:10978
+#: install.sh:11012
 msgid "将删除配置文件"
 msgstr "файл конфигурации будет удалён"
 
-#: install.sh:10982 install.sh:11777
+#: install.sh:11016 install.sh:11811
 msgid "是否删除所有脚本文件"
 msgstr "удалить все файлы скриптов"
 
-#: install.sh:11004 install.sh:11787
+#: install.sh:11038 install.sh:11821
 msgid "已删除所有文件"
 msgstr "все файлы удалены"
 
-#: install.sh:11005
+#: install.sh:11039
 msgid "ヾ(￣▽￣) 拜拜~"
 msgstr "(￣▽￣) привет"
 
-#: install.sh:11009 install.sh:11026
+#: install.sh:11043 install.sh:11060
 msgid "卸载后校验失败, 已保留 Rill 诊断"
 msgstr ""
 "Проверка после удаления завершилась неудачно, диагностика Rill сохранена."
 
-#: install.sh:11017
+#: install.sh:11051
 msgid "已删除配置文件"
 msgstr "файл конфигурации удален"
 
-#: install.sh:11020
+#: install.sh:11054
 msgid "已保留脚本文件 (包含 SSL 证书等)"
 msgstr "скрипт-файл сохранён (включая SSL-сертификат и т.д.) [SSL]"
 
-#: install.sh:11048
+#: install.sh:11082
 msgid "已清空证书遗留文件"
 msgstr "файлы, оставшиеся от сертификата, уже удалены"
 
-#: install.sh:11085
+#: install.sh:11119
 msgid "秒后"
 msgstr "секунду спустя"
 
-#: install.sh:11108 install.sh:11176 install.sh:11627 install.sh:11875
-#: install.sh:13254 install.sh:15804
+#: install.sh:11142 install.sh:11210 install.sh:11661 install.sh:11909
+#: install.sh:13429 install.sh:15979
 msgid "中转节点"
 msgstr "узел пересадки"
 
-#: install.sh:11200
+#: install.sh:11234
 msgid "落地服务器地址无效"
 msgstr "адрес сервера развертывания недействителен"
 
-#: install.sh:11205
+#: install.sh:11239
 msgid "端口无效, 必须是 1-65535"
 msgstr "Порт недопустим, он должен быть в диапазоне от 1 до 65535."
 
-#: install.sh:11210
+#: install.sh:11244
 msgid "监听地址无效"
 msgstr "недопустимый адрес прослушивания"
 
-#: install.sh:11257
+#: install.sh:11291
 msgid "写入中转配置失败"
 msgstr "сбой при записи промежуточной конфигурации"
 
-#: install.sh:11303
+#: install.sh:11337
 msgid "Nginx 主配置中已存在自定义 stream 块, 请手动处理后重试"
 msgstr ""
 "В главной конфигурации уже существует пользовательский блок Nginx, "
 "пожалуйста, обработайте его вручную и повторите попытку."
 
-#: install.sh:11338
+#: install.sh:11372
 msgid "已恢复上一次的转发配置"
 msgstr "восстановлена последняя конфигурация переадресации."
 
-#: install.sh:11340
+#: install.sh:11374
 msgid "恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志"
 msgstr ""
 "После восстановления конфигурации ретрансляции проверка Nginx по-прежнему не "
 "проходит. Пожалуйста, просмотрите журнал ошибок Nginx."
 
-#: install.sh:11367
+#: install.sh:11401
 msgid "Nginx 配置校验失败, 已恢复原转发配置"
 msgstr ""
 "Nginx Проверка конфигурации не прошла, исходная конфигурация переадресации "
 "восстановлена."
 
-#: install.sh:11408
+#: install.sh:11442
 msgid "检测到已有普通节点安装, 中转节点需要独立服务器"
 msgstr ""
 "Обнаружено, что уже установлен обычный узел; для промежуточного узла "
 "требуется отдельный сервер."
 
-#: install.sh:11409
+#: install.sh:11443
 msgid "请先卸载原节点或改用普通节点安装, 本脚本不会覆盖现有配置"
 msgstr ""
 "Сначала удалите существующий узел или используйте для установки обычный "
 "узел; данный скрипт не будет перезаписывать текущую конфигурацию."
 
-#: install.sh:11416
+#: install.sh:11450
 msgid "检测到脚本管理的 Nginx 站点配置"
 msgstr "Обнаружена конфигурация сайта Nginx, управляемая скриптом."
 
-#: install.sh:11417
+#: install.sh:11451
 msgid "中转节点不能与普通节点或受管站点混装, 请先手动处理"
 msgstr ""
 "Узлы пересылки нельзя устанавливать совместно с обычными узлами или "
 "управляемыми сайтами. Сначала выполните ручное устранение."
 
-#: install.sh:11422
+#: install.sh:11456
 msgid "检测到 Xray 配置文件"
 msgstr "обнаружен конфигурационный файл Xray"
 
-#: install.sh:11423
+#: install.sh:11457
 msgid "中转节点不安装 Xray, 请先手动处理现有 Xray 配置"
 msgstr ""
 "На узле пересылки не установлен Xray; сначала вручную обработайте "
 "существующую конфигурацию Xray."
 
-#: install.sh:11436
+#: install.sh:11470
 msgid "中转节点安装向导"
 msgstr "мастер установки узла пересылки"
 
-#: install.sh:11437
+#: install.sh:11471
 msgid "中转节点只做 TCP 透明转发, 不安装 Xray, 不终止 TLS/REALITY"
 msgstr ""
 "Узел транзита осуществляет только прозрачную пересылку TCP, не устанавливает "
 "Xray и не завершает TLS/REALITY."
 
-#: install.sh:11438
+#: install.sh:11472
 msgid ""
 "客户端只修改服务器地址和端口, 落地节点的 REALITY 公钥/SNI/ShortId 保持不变"
 msgstr ""
 "Клиент изменяет только адрес сервера и порт, а открытый ключ/SNI/ShortId "
 "узла доставки REALITY остаются неизменными."
 
-#: install.sh:11441 install.sh:11551
+#: install.sh:11475 install.sh:11585
 msgid "落地服务器地址 (IP 或域名)"
 msgstr "Адрес сервера развертывания (IP или доменное имя)"
 
-#: install.sh:11443
+#: install.sh:11477
 msgid "落地服务器地址无效, 请重新输入"
 msgstr "Адрес сервера развертывания недействителен, введите его снова."
 
-#: install.sh:11445 install.sh:11557
+#: install.sh:11479 install.sh:11591
 msgid "落地服务器端口"
 msgstr "порт сервера развертывания"
 
-#: install.sh:11446 install.sh:11580
+#: install.sh:11480 install.sh:11614
 msgid "本机监听端口"
 msgstr "локальный порт прослушивания"
 
-#: install.sh:11450
+#: install.sh:11484
 msgid "默认监听所有地址"
 msgstr "по умолчанию прослушивается все адреса"
 
-#: install.sh:11451 install.sh:15717
+#: install.sh:11485 install.sh:15892
 msgid "是否需要指定其他监听地址"
 msgstr "нужно ли указывать другие адреса для прослушивания?"
 
-#: install.sh:11456
+#: install.sh:11490
 msgid "监听地址 (IPv4/IPv6)"
 msgstr "Адрес прослушивания (IPv4/IPv6)"
 
-#: install.sh:11458 install.sh:15726
+#: install.sh:11492 install.sh:15901
 msgid "监听地址无效, 请重新输入"
 msgstr "недопустимый адрес прослушивания, введите снова."
 
-#: install.sh:11514
+#: install.sh:11548
 msgid "转发已生效, 但配置记录写入失败, 请重新运行安装向导"
 msgstr ""
 "Перенаправление активировано, но запись конфигурации не выполнена. "
 "Пожалуйста, повторно запустите мастер установки."
 
-#: install.sh:11531
+#: install.sh:11565
 msgid "防火墙端口同步失败, 请手动放行新端口"
 msgstr ""
 "Синхронизация портов брандмауэра не удалась. Пожалуйста, вручную разрешите "
 "новые порты."
 
-#: install.sh:11543 install.sh:11573
+#: install.sh:11577 install.sh:11607
 msgid "当前没有可修改的中转配置"
 msgstr "в настоящее время нет настроек пересылки, которые можно изменить."
 
-#: install.sh:11550 install.sh:11888
+#: install.sh:11584 install.sh:11922
 msgid "修改落地目标"
 msgstr "изменить целевые показатели реализации"
 
-#: install.sh:11553
+#: install.sh:11587
 msgid "落地服务器地址无效, 已取消"
 msgstr "адрес сервера развертывания недействителен, операция отменена."
 
-#: install.sh:11564
+#: install.sh:11598
 msgid "落地目标已更新"
 msgstr "цель посадки обновлена"
 
-#: install.sh:11579 install.sh:11889
+#: install.sh:11613 install.sh:11923
 msgid "修改监听端口"
 msgstr "изменить порт прослушивания"
 
-#: install.sh:11592
+#: install.sh:11626
 msgid "监听端口已更新"
 msgstr "порт прослушивания обновлён"
 
-#: install.sh:11599
+#: install.sh:11633
 msgid "当前没有可测试的中转配置"
 msgstr ""
 "в настоящее время нет доступных для тестирования конфигураций переадресации."
 
-#: install.sh:11602
+#: install.sh:11636
 msgid "测试到落地节点的 TCP 连通性"
 msgstr "Тестирование связи с узлом доставки TCP"
 
-#: install.sh:11604
+#: install.sh:11638
 msgid "TCP 连接成功 (仅代表端口可达, 不代表 REALITY/TLS 握手成功)"
 msgstr ""
 "TCP Подключение успешно (означает только доступность порта, не означает "
 "успешного завершения REALITY/TLS рукопожатия)"
 
-#: install.sh:11607
+#: install.sh:11641
 msgid "无法连接落地节点端口, 请检查地址/端口/防火墙"
 msgstr ""
 "Не удалось подключиться к порту узла. Проверьте адрес, порт и настройки "
 "брандмауэра."
 
-#: install.sh:11629
+#: install.sh:11663
 msgid "中转节点配置信息"
 msgstr "информация о конфигурации узла пересылки"
 
-#: install.sh:11630
+#: install.sh:11664
 msgid "本机中转入口"
 msgstr "вход для местной пересылки"
 
-#: install.sh:11631
+#: install.sh:11665
 msgid "落地服务器"
 msgstr "сервер на месте установки"
 
-#: install.sh:11632
+#: install.sh:11666
 msgid "转发方式"
 msgstr "способ пересылки"
 
-#: install.sh:11632
+#: install.sh:11666
 msgid "透传"
 msgstr "прозрачная передача"
 
-#: install.sh:11634
+#: install.sh:11668
 msgid "启用状态"
 msgstr "статус активации"
 
-#: install.sh:11639
+#: install.sh:11673
 msgid ""
 "客户端只修改服务器地址和端口, 落地节点的 REALITY 公钥/SNI/ShortId 等参数保持"
 "不变"
@@ -2965,217 +2965,217 @@ msgstr ""
 "доставки — открытый ключ REALITY, SNI, ShortId и другие — остаются "
 "неизменными."
 
-#: install.sh:11640
+#: install.sh:11674
 msgid "TCP 端口可达不代表 REALITY/TLS 握手成功, 请以客户端实际连接为准"
 msgstr ""
 "Доступность порта не означает успешного завершения REALITY/TLS; "
 "ориентируйтесь на фактическое подключение клиента."
 
-#: install.sh:11641
+#: install.sh:11675
 msgid "本机不安装 Xray, 不终止 TLS, 也不保存落地节点的私钥"
 msgstr ""
 "На этом узле не устанавливается Xray, не завершается выполнение TLS, а также "
 "не сохраняется закрытый ключ узла."
 
-#: install.sh:11655 install.sh:13530 install.sh:13538 install.sh:13545
-#: install.sh:16115 scripts/rill_xray_agent_manager.sh:885
+#: install.sh:11689 install.sh:13705 install.sh:13713 install.sh:13720
+#: install.sh:16290 scripts/rill_xray_agent_manager.sh:885
 msgid "运行中"
 msgstr "в процессе выполнения"
 
-#: install.sh:11657 install.sh:13532 install.sh:13542 install.sh:13547
+#: install.sh:11691 install.sh:13707 install.sh:13717 install.sh:13722
 msgid "未运行"
 msgstr "не запущено"
 
-#: install.sh:11666 install.sh:13642 install.sh:13644 install.sh:13646
-#: install.sh:13648 install.sh:13650 install.sh:13653 install.sh:13655
+#: install.sh:11700 install.sh:13817 install.sh:13819 install.sh:13821
+#: install.sh:13823 install.sh:13825 install.sh:13828 install.sh:13830
 msgid "本地正常"
 msgstr "локально нормально"
 
-#: install.sh:11668 install.sh:13636 install.sh:13638
+#: install.sh:11702 install.sh:13811 install.sh:13813
 msgid "无法连通"
 msgstr "невозможно подключиться"
 
-#: install.sh:11676
+#: install.sh:11710
 msgid "Nginx 错误日志不存在"
 msgstr "Nginx журнал ошибок не существует"
 
-#: install.sh:11735
+#: install.sh:11769
 msgid "检测到旧 node 残留, 一并清理"
 msgstr "Обнаружены остатки старого node, также удалены."
 
-#: install.sh:11743
+#: install.sh:11777
 msgid "将删除中转配置并卸载 Nginx, 是否继续"
 msgstr ""
 "Будет удалена конфигурация переадресации и будет выполнен откат Nginx. "
 "Продолжить?"
 
-#: install.sh:11748
+#: install.sh:11782
 msgid "已取消"
 msgstr "отменено"
 
-#: install.sh:11758
+#: install.sh:11792
 msgid "删除中转配置后 Nginx 仍无法通过校验, 请手动检查"
 msgstr ""
 "После удаления конфигурации проксирования Nginx по-прежнему не проходит "
 "проверку, пожалуйста, выполните ручную проверку."
 
-#: install.sh:11790
+#: install.sh:11824
 msgid "已保留脚本文件"
 msgstr "скрипт-файл сохранён."
 
-#: install.sh:11795
+#: install.sh:11829
 msgid "中转节点已删除"
 msgstr "узел пересылки удален"
 
-#: install.sh:11805 install.sh:11890 install.sh:15930 install.sh:15973
+#: install.sh:11839 install.sh:11924 install.sh:16105 install.sh:16148
 msgid "服务相关"
 msgstr "сервисный связанный"
 
-#: install.sh:11809 install.sh:13414 install.sh:13422 install.sh:15827
-#: install.sh:15934 scripts/fail2ban_manager.sh:66
+#: install.sh:11843 install.sh:13589 install.sh:13597 install.sh:16002
+#: install.sh:16109 scripts/fail2ban_manager.sh:66
 msgid "查看"
 msgstr "просмотреть"
 
-#: install.sh:11809 scripts/fail2ban_manager.sh:66
+#: install.sh:11843 scripts/fail2ban_manager.sh:66
 #: scripts/fail2ban_manager.sh:999 scripts/traffic_blocker.sh:575
 #: scripts/traffic_blocker.sh:933
 msgid "状态"
 msgstr "состояние"
 
-#: install.sh:11840 install.sh:11891 install.sh:15990 install.sh:16147
+#: install.sh:11874 install.sh:11925 install.sh:16165 install.sh:16322
 msgid "更新向导"
 msgstr "мастер обновления"
 
-#: install.sh:11841 install.sh:15991 install.sh:16078 install.sh:16098
+#: install.sh:11875 install.sh:16166 install.sh:16253 install.sh:16273
 msgid "脚本"
 msgstr "сценарий"
 
-#: install.sh:11843 install.sh:15994
+#: install.sh:11877 install.sh:16169
 msgid "自动更新"
 msgstr "автоматическое обновление"
 
-#: install.sh:11853 install.sh:15289
+#: install.sh:11887 install.sh:15464
 msgid "不建议"
 msgstr "не рекомендуется"
 
-#: install.sh:11853 install.sh:15289
+#: install.sh:11887 install.sh:15464
 msgid "频繁更新 Nginx, 请确认 Nginx 有更新的必要"
 msgstr ""
 "часто обновляйте Nginx; убедитесь, что обновление Nginx действительно "
 "необходимо"
 
-#: install.sh:11854 install.sh:15290
+#: install.sh:11888 install.sh:15465
 msgid "开始更新"
 msgstr "начать обновление"
 
-#: install.sh:11873
+#: install.sh:11907
 msgid "中转节点管理"
 msgstr "управление узлами пересылки"
 
-#: install.sh:11876 install.sh:16097
+#: install.sh:11910 install.sh:16272
 msgid "当前语言"
 msgstr "текущий язык"
 
-#: install.sh:11877
+#: install.sh:11911
 msgid "转发信息"
 msgstr "переслать информацию"
 
-#: install.sh:11879
+#: install.sh:11913
 msgid "入口"
 msgstr "вход"
 
-#: install.sh:11880
+#: install.sh:11914
 msgid "落地"
 msgstr "приземление"
 
-#: install.sh:11881 install.sh:16107
+#: install.sh:11915 install.sh:16282
 msgid "运行状态"
 msgstr "рабочее состояние"
 
-#: install.sh:11882 install.sh:16103
+#: install.sh:11916 install.sh:16278
 msgid "连通性"
 msgstr "связность"
 
-#: install.sh:11885
+#: install.sh:11919
 msgid "中转节点菜单"
 msgstr "меню узла пересадки"
 
-#: install.sh:11887 install.sh:15908 install.sh:16145
+#: install.sh:11921 install.sh:16083 install.sh:16320
 msgid "查看信息"
 msgstr "просмотр информации"
 
-#: install.sh:11892
+#: install.sh:11926
 msgid "测试后端连通"
 msgstr "проверка подключения к бэкенду"
 
-#: install.sh:11894 install.sh:13411 install.sh:16150
+#: install.sh:11928 install.sh:13586 install.sh:16325
 msgid "修改语言"
 msgstr "изменить язык"
 
-#: install.sh:11895
+#: install.sh:11929
 msgid "删除中转"
 msgstr "удаление промежуточного узла"
 
-#: install.sh:11897 install.sh:16153 scripts/fail2ban_manager.sh:67
+#: install.sh:11931 install.sh:16328 scripts/fail2ban_manager.sh:67
 #: scripts/file_manager.sh:308 scripts/traffic_blocker.sh:635
 msgid "退出"
 msgstr "выйти"
 
-#: install.sh:11939
+#: install.sh:11973
 msgid "中转节点需要一台独立服务器, 只做单目标 TCP 转发"
 msgstr ""
 "Транзитный узел требует отдельного сервера, который выполняет только "
 "пересылку на один целевой TCP."
 
-#: install.sh:11940
+#: install.sh:11974
 msgid "不安装 Xray, 不终止 TLS/REALITY, 也不需要落地节点的 SSH 凭据"
 msgstr ""
 "Не устанавливать Xray, не завершать TLS/REALITY и не требуются учетные "
 "данные для узла привязки SSH."
 
-#: install.sh:11955
+#: install.sh:11989
 msgid "中转节点安装失败"
 msgstr "сбой установки узла пересылки"
 
-#: install.sh:12306
+#: install.sh:12340
 msgid "正在更新 Xray 管理脚本，请勿关闭终端……"
 msgstr "Идёт обновление управляющего скрипта Xray; не закрывайте терминал…"
 
-#: install.sh:12645
+#: install.sh:12820
 msgid "候选校验失败, 已阻止脚本更新"
 msgstr "Сбой проверки на стороне кандидата, обновление скрипта заблокировано."
 
-#: install.sh:12648
+#: install.sh:12823
 msgid "集成校验失败, 已阻止脚本更新"
 msgstr "Сбой интеграционной проверки, обновление скрипта заблокировано."
 
-#: install.sh:12651
+#: install.sh:12826
 msgid "替换后校验失败, 已回滚"
 msgstr ""
 "после замены проверка завершилась неудачно, выполнена откатная операция."
 
-#: install.sh:12654
+#: install.sh:12829
 msgid "替换后校验失败, 已阻止启动"
 msgstr "проверка после замены завершилась неудачей, запуск заблокирован."
 
-#: install.sh:12657 install.sh:12767
+#: install.sh:12832 install.sh:12942
 msgid "脚本更新失败"
 msgstr "ошибка обновления скрипта"
 
-#: install.sh:12668
+#: install.sh:12843
 msgid "校验详情"
 msgstr "сведения о проверке"
 
-#: install.sh:12668
+#: install.sh:12843
 msgid "阶段"
 msgstr "этап"
 
-#: install.sh:12668
+#: install.sh:12843
 msgid "来源"
 msgstr "источник"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12697
+#: install.sh:12872
 msgid ""
 "检测到旧版 Nginx 模板：xHTTP 上行超过 1MB 会被 Nginx 拒绝 (413)。更新脚本不会"
 "重建 Nginx 配置，请重新运行安装脚本重建，或手工在 xHTTP location 放开 "
@@ -3186,106 +3186,106 @@ msgstr ""
 "запустите скрипт установки повторно для пересоздания или вручную включите "
 "client_max_body_size 0; в location xHTTP."
 
-#: install.sh:12706 install.sh:12755
+#: install.sh:12881 install.sh:12930
 msgid "检测最新版本失败"
 msgstr "не удалось проверить последнюю версию"
 
-#: install.sh:12716 install.sh:13459
+#: install.sh:12891 install.sh:13634
 msgid "新版本"
 msgstr "новая версия"
 
-#: install.sh:12716 install.sh:13459
+#: install.sh:12891 install.sh:13634
 msgid "更新内容"
 msgstr "содержание обновления"
 
-#: install.sh:12720
+#: install.sh:12895
 msgid "存在新版本, 但版本变化较大, 可能存在不兼容情况, 是否更新"
 msgstr ""
 "доступна новая версия, но изменения в ней значительные, возможны "
 "несовместимости. обновить"
 
-#: install.sh:12723
+#: install.sh:12898
 msgid "存在新版本, 是否更新"
 msgstr "доступна новая версия, обновить"
 
-#: install.sh:12732 install.sh:12745 install.sh:12750
+#: install.sh:12907 install.sh:12920 install.sh:12925
 msgid "未升级"
 msgstr "не обновлено"
 
-#: install.sh:12732
+#: install.sh:12907
 msgid "跨 minor 更新需要显式 --allow-major；--yes 仅自动确认同一 minor"
 msgstr ""
 "Обновление через minor требует явного указания флага --allow-major; флаг --"
 "yes автоматически подтверждает обновления только в пределах одной и той же "
 "версии minor."
 
-#: install.sh:12735
+#: install.sh:12910
 msgid "跨 minor 更新未被 --yes 自动确认；请确认或改用 --allow-major"
 msgstr ""
 "Обновление через minor не было автоматически подтверждено с помощью --yes; "
 "подтвердите или используйте --allow-major."
 
-#: install.sh:12738
+#: install.sh:12913
 msgid "已按 --yes --allow-major 自动确认跨 minor 更新"
 msgstr ""
 "Автоматически подтверждено обновление через minor с параметрами --yes и --"
 "allow-major."
 
-#: install.sh:12740
+#: install.sh:12915
 msgid "已按 --yes 自动确认更新"
 msgstr ""
 "Обновление автоматически подтверждено с использованием параметра --yes."
 
-#: install.sh:12745
+#: install.sh:12920
 msgid "当前输入不是交互终端；自动化请使用 --yes"
 msgstr ""
 "Текущий ввод не является интерактивным терминалом; для автоматизации "
 "используйте --yes."
 
-#: install.sh:12750
+#: install.sh:12925
 msgid "无法读取确认输入"
 msgstr "не удалось прочитать подтверждение ввода"
 
-#: install.sh:12756
+#: install.sh:12931
 msgid "脚本版本差别过大, 跳过更新"
 msgstr "разница версий скрипта слишком велика, пропустите обновление."
 
-#: install.sh:12779
+#: install.sh:12954
 msgid "下载脚本版本校验失败"
 msgstr "ошибка проверки версии скачанного скрипта"
 
-#: install.sh:12815
+#: install.sh:12990
 msgid "GeoData 已自动迁移为 Xray 原生刷新"
 msgstr "GeoData автоматически переключён на нативное обновление Xray"
 
-#: install.sh:12817
+#: install.sh:12992
 msgid "GeoData 自动迁移未完成, 旧刷新任务已保留; 下次启动会自动重试"
 msgstr ""
 "Автоматическая миграция GeoData не завершена; старое задание обновления "
 "сохранено и будет повторено при следующем запуске"
 
-#: install.sh:12823 install.sh:13471
+#: install.sh:12998 install.sh:13646
 msgid "脚本版本变化较大, 若服务无法正常运行请卸载后重装"
 msgstr ""
 "версия скрипта сильно изменилась, если служба не работает нормально, "
 "пожалуйста, удалите её и установите заново"
 
-#: install.sh:12830
+#: install.sh:13005
 msgid "已取消更新，未升级"
 msgstr "обновление отменено, не обновлено"
 
-#: install.sh:12845 scripts/fail2ban_manager.sh:1188
+#: install.sh:13020 scripts/fail2ban_manager.sh:1188
 #: scripts/file_manager.sh:354 scripts/traffic_blocker.sh:1391
 msgid "当前已经是最新版本"
 msgstr "в настоящее время уже установлена последняя версия"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12954
+#: install.sh:13129
 msgid "检测到已提交的 Go 迁移，保留 Go 入口"
 msgstr "Обнаружена подтверждённая миграция Go; точка входа Go сохраняется"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12956
+#: install.sh:13131
 msgid ""
 "检测到已提交的 Go 迁移但 Go 入口缺失，未创建 Bash 入口；请运行 idleleo-"
 "recover"
@@ -3294,34 +3294,34 @@ msgstr ""
 "входа Bash не создана. Запустите idleleo-recover"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12976
+#: install.sh:13151
 msgid "Go 迁移资产尚未发布，跳过（未下载、未改动"
 msgstr ""
 "Ресурсы миграции Go ещё не опубликованы; пропуск (ничего не загружено и не "
 "изменено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12985
+#: install.sh:13160
 msgid "Go 迁移清单不完整，跳过（未下载、未改动"
 msgstr ""
 "Манифест миграции Go неполный; пропуск (ничего не загружено и не изменено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:12990
+#: install.sh:13165
 msgid "未设置 IDLELEO_ALLOW_SYSTEM_WRITES，拒绝切换；未下载、未改动"
 msgstr ""
 "IDLELEO_ALLOW_SYSTEM_WRITES не задан; переключение отклонено (ничего не "
 "загружено и не изменено)"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13000
+#: install.sh:13175
 msgid "无法写入迁移审计日志，拒绝切换；未下载、未改动"
 msgstr ""
 "Не удалось записать журнал аудита миграции; переключение отклонено (ничего "
 "не загружено и не изменено)"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13005
+#: install.sh:13180
 msgid ""
 "检测到可迁移的 Bash 安装。迁移只切换入口并保留原配置/证书/用户；是否继续"
 msgstr ""
@@ -3330,31 +3330,31 @@ msgstr ""
 "пользователей. Продолжить"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13013
+#: install.sh:13188
 msgid "已取消 Go 迁移，未下载、未改动"
 msgstr "Миграция Go отменена; ничего не загружено и не изменено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13037
+#: install.sh:13212
 msgid "Go 候选下载或校验失败，未改动"
 msgstr "Загрузка или проверка кандидата Go не удалась; ничего не изменено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13047
+#: install.sh:13222
 msgid "Go 迁移预检准备失败，未切换"
 msgstr ""
 "Подготовка предварительной проверки миграции Go не удалась; переключение не "
 "выполнено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13059
+#: install.sh:13234
 msgid "xray -test / nginx -t 预检失败，未切换"
 msgstr ""
 "Предварительная проверка xray -test / nginx -t не удалась; переключение не "
 "выполнено"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13062
+#: install.sh:13237
 msgid "预检通过。切换后入口为 Go 管理器，旧 Bash 仅保留为恢复备份；是否切换"
 msgstr ""
 "Предварительная проверка пройдена. После переключения точкой входа станет "
@@ -3362,24 +3362,24 @@ msgstr ""
 "восстановления. Переключить"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13074
+#: install.sh:13249
 msgid "已取消切换，候选已丢弃"
 msgstr "Переключение отменено; кандидат удалён"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13081
+#: install.sh:13256
 msgid "切换失败，已按恢复流程处理"
 msgstr "Переключение не удалось; применена процедура восстановления"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13085
+#: install.sh:13260
 msgid "Go 迁移已提交；旧 Bash 已保留为 /opt/idleleo/recovery/legacy-install.sh"
 msgstr ""
 "Миграция Go подтверждена; прежний Bash сохранён в /opt/idleleo/recovery/"
 "legacy-install.sh"
 
 # 3.3.5 i18n backfill: missing translation
-#: install.sh:13086
+#: install.sh:13261
 msgid ""
 "Go 原生定时任务已接管旧 cron；auto-update 与 cert-renew 为明确降级项（见 "
 "schedule status）"
@@ -3387,835 +3387,835 @@ msgstr ""
 "Встроенные расписания Go перехватили прежний cron; auto-update и cert-renew "
 "явно деградированы (см. schedule status)"
 
-#: install.sh:13104
+#: install.sh:13279
 msgid "已修正"
 msgstr "уже исправлено"
 
-#: install.sh:13106
+#: install.sh:13281
 msgid "修正"
 msgstr "исправление"
 
-#: install.sh:13106
+#: install.sh:13281
 msgid "失败，保留原文件"
 msgstr "ошибка, сохранить исходный файл"
 
-#: install.sh:13127 install.sh:13454 install.sh:13469 install.sh:13482
+#: install.sh:13302 install.sh:13629 install.sh:13644 install.sh:13657
 msgid "下载最新脚本"
 msgstr "скачать последний скрипт"
 
-#: install.sh:13214
+#: install.sh:13389
 msgid "该选项暂时无法使用"
 msgstr "этот вариант временно недоступен"
 
-#: install.sh:13233 install.sh:15326
+#: install.sh:13408 install.sh:15501
 msgid "此模式推荐用于负载均衡, 一般情况不推荐使用, 是否安装"
 msgstr ""
 "этот режим рекомендуется для балансировки нагрузки, обычно не рекомендуется "
 "к использованию, установить"
 
-#: install.sh:13393
+#: install.sh:13568
 msgid "默认仅监听 127.0.0.1"
 msgstr "По умолчанию прослушивается только 127.0.0.1"
 
-#: install.sh:13394
+#: install.sh:13569
 msgid "安装中转节点"
 msgstr "установка узла-перехвата"
 
-#: install.sh:13394
+#: install.sh:13569
 msgid "转发"
 msgstr "переслать"
 
-#: install.sh:13394
+#: install.sh:13569
 msgid "不安装"
 msgstr "не устанавливать"
 
-#: install.sh:13395 install.sh:13396 install.sh:13397 install.sh:13413
-#: install.sh:13428 install.sh:13433 install.sh:15352 install.sh:15357
-#: install.sh:15362 install.sh:15367 install.sh:15380 install.sh:15847
-#: install.sh:15848 install.sh:15849 install.sh:15850 install.sh:15851
+#: install.sh:13570 install.sh:13571 install.sh:13572 install.sh:13588
+#: install.sh:13603 install.sh:13608 install.sh:15527 install.sh:15532
+#: install.sh:15537 install.sh:15542 install.sh:15555 install.sh:16022
+#: install.sh:16023 install.sh:16024 install.sh:16025 install.sh:16026
 msgid "变更"
 msgstr "изменение"
 
-#: install.sh:13395
+#: install.sh:13570
 msgid "负载均衡配置"
 msgstr "конфигурация балансировки нагрузки"
 
-#: install.sh:13399
+#: install.sh:13574
 msgid "清除日志文件"
 msgstr "очистить файлы журнала"
 
-#: install.sh:13400
+#: install.sh:13575
 msgid "查看证书状态"
 msgstr "просмотреть статус сертификата"
 
-#: install.sh:13401
+#: install.sh:13576
 msgid "更新证书有效期"
 msgstr "обновить срок действия сертификата"
 
-#: install.sh:13402
+#: install.sh:13577
 msgid "设置证书自动更新"
 msgstr "настроить автоматическое обновление сертификата"
 
-#: install.sh:13403
+#: install.sh:13578
 msgid "设置 Fail2ban 防暴力破解"
 msgstr "настройка Fail2ban для защиты от brute-force атак"
 
-#: install.sh:13404 scripts/fail2ban_manager.sh:1242
+#: install.sh:13579 scripts/fail2ban_manager.sh:1242
 msgid "查看 Fail2ban 状态"
 msgstr "просмотреть статус Fail2ban"
 
-#: install.sh:13405 scripts/fail2ban_manager.sh:725
+#: install.sh:13580 scripts/fail2ban_manager.sh:725
 #: scripts/fail2ban_manager.sh:1243
 msgid "快速解封 IP"
 msgstr "быстрое разблокирование IP"
 
-#: install.sh:13406 scripts/fail2ban_manager.sh:726
+#: install.sh:13581 scripts/fail2ban_manager.sh:726
 #: scripts/fail2ban_manager.sh:1244
 msgid "添加可信 IP/CIDR"
 msgstr "добавить доверенный IP/CIDR"
 
-#: install.sh:13407 scripts/fail2ban_manager.sh:727
+#: install.sh:13582 scripts/fail2ban_manager.sh:727
 #: scripts/fail2ban_manager.sh:1245
 msgid "移除可信 IP/CIDR"
 msgstr "удалить доверенный IP/CIDR"
 
-#: install.sh:13408
+#: install.sh:13583
 msgid "设置 Xray 流量阻断"
 msgstr "настройка блокировки трафика в Xray"
 
-#: install.sh:13409
+#: install.sh:13584
 msgid "跳过 GeoData 手动刷新确认 (仅自动化)"
 msgstr ""
 "Пропустить подтверждение ручного обновления GeoData (только автоматизация)"
 
-#: install.sh:13410
+#: install.sh:13585
 msgid "显示帮助"
 msgstr "показать справку"
 
-#: install.sh:13414 install.sh:15912
+#: install.sh:13589 install.sh:16087
 msgid "实时流量"
 msgstr "поток в реальном времени"
 
-#: install.sh:13415
+#: install.sh:13590
 msgid "查看 Xray 流量统计"
 msgstr "Просмотреть статистику трафика Xray"
 
-#: install.sh:13416
+#: install.sh:13591
 msgid "重置 Xray 流量统计"
 msgstr "Сбросить статистику трафика для Xray"
 
-#: install.sh:13417
+#: install.sh:13592
 msgid "实时刷新 Xray 流量统计"
 msgstr "Мгновенное обновление статистики трафика Xray"
 
-#: install.sh:13418
+#: install.sh:13593
 msgid "脚本卸载"
 msgstr "удаление скрипта"
 
-#: install.sh:13419 install.sh:13420 install.sh:16075 install.sh:16076
+#: install.sh:13594 install.sh:13595 install.sh:16250 install.sh:16251
 msgid "脚本管理文件"
 msgstr "Файл управления скриптами"
 
-#: install.sh:13420 install.sh:14160 install.sh:14168 install.sh:14208
-#: install.sh:14295 install.sh:16076
+#: install.sh:13595 install.sh:14335 install.sh:14343 install.sh:14383
+#: install.sh:14470 install.sh:16251
 msgid "恢复"
 msgstr "восстановление"
 
-#: install.sh:13421
+#: install.sh:13596
 msgid "安装或修复 Rill AI 判断引擎"
 msgstr "Установка или восстановление движка логического вывода Rill AI"
 
-#: install.sh:13422
+#: install.sh:13597
 msgid "判断引擎状态"
 msgstr "определение состояния движка"
 
-#: install.sh:13423
+#: install.sh:13598
 msgid "切换路由辅助阶段"
 msgstr "фаза вспомогательного переключения маршрутов"
 
-#: install.sh:13424
+#: install.sh:13599
 msgid "查看自动修改状态"
 msgstr "просмотреть статус автоматических изменений"
 
-#: install.sh:13425
+#: install.sh:13600
 msgid "确认自动修改授权"
 msgstr "подтвердить автоматическое изменение авторизации"
 
-#: install.sh:13426
+#: install.sh:13601
 msgid "撤销自动修改授权"
 msgstr "отозвать авторизацию на автоматические изменения"
 
-#: install.sh:13427
+#: install.sh:13602
 msgid "显示安装信息"
 msgstr "отобразить информацию об установке"
 
-#: install.sh:13429 install.sh:16047
+#: install.sh:13604 install.sh:16222
 msgid "加速"
 msgstr "ускорение"
 
-#: install.sh:13432
+#: install.sh:13607
 msgid "更新脚本"
 msgstr "обновить скрипт"
 
-#: install.sh:13432
+#: install.sh:13607
 msgid "自动化请加"
 msgstr "автоматизация, пожалуйста, добавьте"
 
-#: install.sh:13432
+#: install.sh:13607
 msgid "跨 minor 另加"
 msgstr "перейти к minor и добавить"
 
-#: install.sh:13434 install.sh:13435
+#: install.sh:13609 install.sh:13610
 msgid "显示"
 msgstr "показать"
 
-#: install.sh:13434
+#: install.sh:13609
 msgid "访问信息"
 msgstr "информация о посещении"
 
-#: install.sh:13435
+#: install.sh:13610
 msgid "错误信息"
 msgstr "сообщение об ошибке"
 
-#: install.sh:13463
+#: install.sh:13638
 msgid "脚本版本变化较大, 可能存在不兼容情况, 是否继续使用"
 msgstr ""
 "версия скрипта сильно изменилась, возможно, существуют несовместимости. "
 "продолжить использование"
 
-#: install.sh:13490
+#: install.sh:13665
 msgid "检测失败"
 msgstr "ошибка проверки"
 
-#: install.sh:13494 install.sh:13504 install.sh:13512
+#: install.sh:13669 install.sh:13679 install.sh:13687
 msgid "有新版"
 msgstr "есть новая версия"
 
-#: install.sh:13497 install.sh:13506 install.sh:13514
+#: install.sh:13672 install.sh:13681 install.sh:13689
 msgid "最新版"
 msgstr "последняя версия"
 
-#: install.sh:13510
+#: install.sh:13685
 msgid "版本未知"
 msgstr "версия неизвестна"
 
-#: install.sh:13534
+#: install.sh:13709
 msgid "不适用"
 msgstr "не применяется"
 
-#: install.sh:13540
+#: install.sh:13715
 msgid "无需测试"
 msgstr "не требуется тестирование"
 
-#: install.sh:13666
+#: install.sh:13841
 msgid "脚本维护中.. 请稍后再试"
 msgstr "скрипт находится на обслуживании. пожалуйста, попробуйте позже"
 
-#: install.sh:13672
+#: install.sh:13847
 msgid "无法检测所需依赖的在线版本, 请稍后再试"
 msgstr ""
 "невозможно обнаружить онлайн-версию необходимой зависимости, попробуйте позже"
 
-#: install.sh:13689
+#: install.sh:13864
 msgid "请输入数字"
 msgstr "пожалуйста, введите цифры"
 
-#: install.sh:13689
+#: install.sh:13864
 msgid "请输入 1 到 6 之间的有效数字"
 msgstr "пожалуйста, введите действительное число от 1 до 6"
 
-#: install.sh:13767
+#: install.sh:13942
 msgid "请输入备份名称"
 msgstr "введите имя резервной копии"
 
-#: install.sh:13767
+#: install.sh:13942
 msgid "不需要后缀"
 msgstr "не требуется суффикс"
 
-#: install.sh:13789
+#: install.sh:13964
 msgid "无法创建临时文件"
 msgstr "не удалось создать временный файл"
 
-#: install.sh:13842
+#: install.sh:14017
 msgid "完整性清单生成失败"
 msgstr "Сбой создания списка целостности"
 
-#: install.sh:13854
+#: install.sh:14029
 msgid "报错信息"
 msgstr "сообщение об ошибке"
 
-#: install.sh:13856
+#: install.sh:14031
 msgid "返回非零"
 msgstr "вернуть ненулевое значение"
 
-#: install.sh:13863
+#: install.sh:14038
 msgid "无法写入备份文件"
 msgstr "не удалось записать файл резервной копии"
 
-#: install.sh:13917 install.sh:13922
+#: install.sh:14092 install.sh:14097
 msgid "恢复前配置快照创建失败"
 msgstr "Не удалось создать снимок конфигурации перед восстановлением"
 
-#: install.sh:13961
+#: install.sh:14136
 msgid "GeoData 自愈失败, 已回滚到恢复前状态"
 msgstr ""
 "Самовосстановление GeoData не удалось; выполнен откат к состоянию до "
 "восстановления"
 
-#: install.sh:13963
+#: install.sh:14138
 msgid "RECOVERY REQUIRED: GeoData 自愈回滚不完整"
 msgstr ""
 "RECOVERY REQUIRED: откат самовосстановления GeoData выполнен не полностью"
 
-#: install.sh:14017
+#: install.sh:14192
 msgid "GeoData 软链指向其他目录, 保留现状"
 msgstr ""
 "Символическая ссылка GeoData указывает на другой каталог; оставлена без "
 "изменений"
 
-#: install.sh:14019
+#: install.sh:14194
 msgid "旧归档 GeoData 文件未合并, 现有软链未被覆盖"
 msgstr ""
 "Файлы GeoData из архива не объединены; существующая символическая ссылка не "
 "изменена"
 
-#: install.sh:14048
+#: install.sh:14223
 msgid "已将旧 GeoData 目录合并到"
 msgstr "Старый каталог GeoData объединён с"
 
-#: install.sh:14049
+#: install.sh:14224
 msgid "同名文件以目标目录为准, 原目录回退副本保留于"
 msgstr ""
 "Файлы, уже присутствующие в целевом каталоге, имеют приоритет; исходный "
 "каталог сохранён как резервная копия в"
 
-#: install.sh:14051
+#: install.sh:14226
 msgid "旧 GeoData 目录缺少 geoip.dat/geosite.dat, 保留原目录且不建软链"
 msgstr ""
 "В старом каталоге GeoData нет geoip.dat/geosite.dat; каталог сохранён, "
 "ссылка не создаётся"
 
-#: install.sh:14070
+#: install.sh:14245
 msgid "已创建 GeoData 资源目录软链"
 msgstr "Создана символическая ссылка на каталог ресурсов GeoData"
 
-#: install.sh:14072
+#: install.sh:14247
 msgid "未找到可用的 GeoData 资源, 跳过软链自愈"
 msgstr ""
 "Пригодные ресурсы GeoData не найдены; самовосстановление ссылки пропущено"
 
-#: install.sh:14079
+#: install.sh:14254
 msgid "未找到可执行的 Xray, 跳过 GeoData 自愈后自检"
 msgstr ""
 "Исполняемый Xray не найден; самопроверка после восстановления пропущена"
 
-#: install.sh:14085
+#: install.sh:14260
 msgid "恢复后缺少 Xray 配置, 跳过 GeoData 自愈后自检"
 msgstr ""
 "Восстановленный конфиг Xray отсутствует; самопроверка после восстановления "
 "пропущена"
 
-#: install.sh:14091
+#: install.sh:14266
 msgid "GeoData 自愈后 Xray 配置自检失败"
 msgstr "После восстановления проверка конфигурации Xray завершилась неудачно."
 
-#: install.sh:14099
+#: install.sh:14274
 msgid "GeoData 自愈后 Xray 自检通过"
 msgstr "Самопроверка Xray после самовосстановления GeoData прошла успешно"
 
-#: install.sh:14106
+#: install.sh:14281
 msgid "请确保备份文件在目录"
 msgstr "пожалуйста, убедитесь, что файлы резервных копий находятся в каталоге"
 
-#: install.sh:14110
+#: install.sh:14285
 msgid "没有找到备份文件"
 msgstr "резервная файл не найдена"
 
-#: install.sh:14115
+#: install.sh:14290
 msgid "发现多个备份文件"
 msgstr "обнаружено несколько файлов резервных копий"
 
-#: install.sh:14115
+#: install.sh:14290
 msgid "将使用最新的文件进行恢复"
 msgstr "будет использован последний файл для восстановления"
 
-#: install.sh:14133
+#: install.sh:14308
 msgid "找到最新备份文件"
 msgstr "найти последний файл резервной копии"
 
-#: install.sh:14139 install.sh:14148 install.sh:14176 install.sh:14543
+#: install.sh:14314 install.sh:14323 install.sh:14351 install.sh:14718
 msgid "备份完整性校验失败, 拒绝恢复"
 msgstr "Сбой проверки целостности резервной копии, восстановление отказано"
 
-#: install.sh:14152
+#: install.sh:14327
 msgid "备份内容不符合预期, 拒绝恢复"
 msgstr ""
 "Содержимое резервной копии не соответствует ожиданиям, восстановление "
 "отклонено."
 
-#: install.sh:14156
+#: install.sh:14331
 msgid "恢复备份"
 msgstr "восстановить резервную копию"
 
-#: install.sh:14182
+#: install.sh:14357
 msgid "旧备份无完整性清单, 仅做结构校验"
 msgstr ""
 "Старая резервная копия не содержит списка целостности, выполняется только "
 "проверка структуры."
 
-#: install.sh:14196 install.sh:14201
+#: install.sh:14371 install.sh:14376
 msgid "旧 GeoData 目录暂存失败, 拒绝恢复"
 msgstr ""
 "Не удалось поместить старый каталог GeoData во временное хранилище; "
 "восстановление отклонено"
 
-#: install.sh:14239
+#: install.sh:14414
 msgid "旧备份未做跨模式清理, 请手动检查残留配置"
 msgstr ""
 "Старая резервная копия не была очищена от межрежимных данных, пожалуйста, "
 "вручную проверьте оставшиеся настройки."
 
-#: install.sh:14248
+#: install.sh:14423
 msgid "恢复后权限收紧未完全成功, 请手动检查"
 msgstr ""
 "После восстановления ограничение прав доступа не было полностью выполнено, "
 "пожалуйста, проверьте вручную."
 
-#: install.sh:14265
+#: install.sh:14440
 msgid "恢复失败: GeoData 资源目录自愈未通过"
 msgstr ""
 "Восстановление не удалось: самовосстановление каталога GeoData не прошло"
 
-#: install.sh:14274
+#: install.sh:14449
 msgid "恢复后 daemon-reload 失败, 请手动检查"
 msgstr "Восстановление daemon-reload завершилось неудачно, проверьте вручную."
 
-#: install.sh:14285
+#: install.sh:14460
 msgid "恢复后 Xray 配置自检失败"
 msgstr "После восстановления проверка конфигурации Xray завершилась неудачно."
 
-#: install.sh:14297
+#: install.sh:14472
 msgid "已恢复脚本版本"
 msgstr "Версия скрипта восстановлена."
 
-#: install.sh:14299
+#: install.sh:14474
 msgid "脚本与配置版本不一致, 请重新执行安装"
 msgstr ""
 "Версия скрипта не совпадает с версией конфигурации, пожалуйста, повторно "
 "выполните установку."
 
-#: install.sh:14341
+#: install.sh:14516
 msgid "部署失败且自动恢复未完成"
 msgstr ""
 "развертывание завершилось неудачей, а автоматическое восстановление не "
 "завершено."
 
-#: install.sh:14342 install.sh:14783 install.sh:14902 install.sh:14988
-#: install.sh:14997
+#: install.sh:14517 install.sh:14958 install.sh:15077 install.sh:15163
+#: install.sh:15172
 msgid "备份目录保留在"
 msgstr "каталог резервного копирования сохранён в"
 
-#: install.sh:14368
+#: install.sh:14543
 msgid "备份父目录创建失败, 中止重配置"
 msgstr ""
 "Не удалось создать резервную копию родительского каталога, прерывание "
 "повторной настройки"
 
-#: install.sh:14374
+#: install.sh:14549
 msgid "备份目录创建失败, 中止重配置"
 msgstr ""
 "Не удалось создать каталог резервного копирования, прервать повторную "
 "настройку."
 
-#: install.sh:14420
+#: install.sh:14595
 msgid "关键文件备份失败, 中止重配置"
 msgstr "Сбой резервного копирования ключевых файлов, прерывание перенастройки"
 
-#: install.sh:14516
+#: install.sh:14691
 msgid "备份元数据校验失败, 中止重配置"
 msgstr ""
 "Сбой проверки метаданных резервной копии, прерывание повторной настройки"
 
-#: install.sh:14531
+#: install.sh:14706
 msgid "部署失败, 正在恢复原配置"
 msgstr ""
 "развертывание завершилось неудачно, выполняется восстановление исходной "
 "конфигурации."
 
-#: install.sh:14539
+#: install.sh:14714
 msgid "备份完整性清单缺失, 拒绝恢复"
 msgstr ""
 "Отсутствует список целостности резервной копии, восстановление отказано."
 
-#: install.sh:14639
+#: install.sh:14814
 msgid "防火墙规则回滚失败"
 msgstr "откат правил межсетевого экрана не выполнен"
 
-#: install.sh:14665 install.sh:14671
+#: install.sh:14840 install.sh:14846
 msgid "基础防火墙规则回滚失败"
 msgstr "откат базовых правил брандмауэра не выполнен"
 
-#: install.sh:14685
+#: install.sh:14860
 msgid "防火墙持久化恢复未完成, 重启后可能回到失败状态"
 msgstr ""
 "Постоянное восстановление брандмауэра не завершено; после перезагрузки он "
 "может вернуться в сбойное состояние."
 
-#: install.sh:14782
+#: install.sh:14957
 msgid "恢复未完全成功, 请手动检查"
 msgstr "восстановление завершено не полностью, проверьте вручную."
 
-#: install.sh:14793
+#: install.sh:14968
 msgid "Xray 服务恢复后未运行"
 msgstr "служба Xray после восстановления не запущена"
 
-#: install.sh:14797
+#: install.sh:14972
 msgid "Xray 服务恢复后仍在运行"
 msgstr "служба Xray продолжает работать даже после восстановления"
 
-#: install.sh:14801
+#: install.sh:14976
 msgid "Xray 服务恢复后未启用"
 msgstr "служба Xray не была активирована после восстановления"
 
-#: install.sh:14805
+#: install.sh:14980
 msgid "Xray 服务恢复后仍启用"
 msgstr "Xray остаться включённым после восстановления службы"
 
-#: install.sh:14810
+#: install.sh:14985
 msgid "Xray 服务恢复后仍被 systemd 加载为 active, 但原系统无此 unit"
 msgstr ""
 "После восстановления службы она по‑прежнему загружается в systemd как "
 "active, однако в исходной системе такого unit не существует."
 
-#: install.sh:14814
+#: install.sh:14989
 msgid "Xray 服务恢复后仍为 enabled, 但原系统无此 unit"
 msgstr ""
 "Служба Xray после восстановления по‑прежнему имеет статус enabled, однако в "
 "исходной системе такого unit не существует."
 
-#: install.sh:14820
+#: install.sh:14995
 msgid "Nginx 服务恢复后未运行"
 msgstr "служба Nginx после восстановления не запущена"
 
-#: install.sh:14824
+#: install.sh:14999
 msgid "Nginx 服务恢复后仍在运行"
 msgstr "Служба Nginx продолжает работать даже после восстановления"
 
-#: install.sh:14828
+#: install.sh:15003
 msgid "Nginx 服务恢复后未启用"
 msgstr "служба Nginx не была активирована после восстановления"
 
-#: install.sh:14832
+#: install.sh:15007
 msgid "Nginx 服务恢复后仍启用"
 msgstr "Nginx остаться включённым после восстановления службы"
 
-#: install.sh:14837
+#: install.sh:15012
 msgid "Nginx 服务恢复后仍被 systemd 加载为 active, 但原系统无此 unit"
 msgstr ""
 "После восстановления службы Nginx она по-прежнему загружается systemd как "
 "active, но в исходной системе такого unit нет."
 
-#: install.sh:14841
+#: install.sh:15016
 msgid "Nginx 服务恢复后仍为 enabled, 但原系统无此 unit"
 msgstr ""
 "Служба Nginx после восстановления по‑прежнему имеет статус enabled, однако в "
 "исходной системе такого unit не существует."
 
-#: install.sh:14867 install.sh:14871
+#: install.sh:15042 install.sh:15046
 msgid "ACME 定时任务未能恢复, 请手动检查"
 msgstr "ACME Планируемое задание не удалось восстановить, проверьте вручную."
 
-#: install.sh:14894
+#: install.sh:15069
 msgid "ACME 定时任务删除后仍存在, 请手动检查"
 msgstr ""
 "ACME Планируемое задание по‑прежнему существует даже после удаления; "
 "проверьте вручную."
 
-#: install.sh:14901
+#: install.sh:15076
 msgid "恢复后验证失败, 请手动检查"
 msgstr "проверка после восстановления не прошла, выполните проверку вручную."
 
-#: install.sh:14921
+#: install.sh:15096
 msgid "已恢复原配置"
 msgstr "восстановлена исходная конфигурация"
 
-#: install.sh:14928
+#: install.sh:15103
 msgid "Xray 配置测试失败"
 msgstr "Xray тест конфигурации не прошёл"
 
-#: install.sh:14933
+#: install.sh:15108
 msgid "Nginx 配置测试失败"
 msgstr "Nginx тест конфигурации не прошёл"
 
-#: install.sh:14938 scripts/rill_xray_agent_manager.sh:959
+#: install.sh:15113 scripts/rill_xray_agent_manager.sh:959
 msgid "Xray 服务未运行"
 msgstr "служба Xray не запущена"
 
-#: install.sh:14943 scripts/rill_xray_agent_manager.sh:960
+#: install.sh:15118 scripts/rill_xray_agent_manager.sh:960
 msgid "Nginx 服务未运行"
 msgstr "служба Nginx не запущена"
 
-#: install.sh:14972
+#: install.sh:15147
 msgid "用户 UUID 集合发生变化, 将恢复原配置"
 msgstr ""
 "Коллекция пользователя UUID изменилась, будет восстановлена исходная "
 "конфигурация."
 
-#: install.sh:14987 install.sh:14996
+#: install.sh:15162 install.sh:15171
 msgid "最终验证失败且自动恢复未完成"
 msgstr ""
 "в итоге проверка завершилась неудачей, а автоматическое восстановление не "
 "было выполнено."
 
-#: install.sh:15262
+#: install.sh:15437
 msgid "回到菜单"
 msgstr "вернуться к меню"
 
-#: install.sh:15303 install.sh:15318 install.sh:15338 install.sh:15592
-#: install.sh:15609 install.sh:15627 install.sh:15645 install.sh:15683
-#: install.sh:15700 install.sh:15760 install.sh:15787
+#: install.sh:15478 install.sh:15493 install.sh:15513 install.sh:15767
+#: install.sh:15784 install.sh:15802 install.sh:15820 install.sh:15858
+#: install.sh:15875 install.sh:15935 install.sh:15962
 msgid "安装失败且自动恢复失败, 备份已保留, 请手动检查"
 msgstr ""
 "Сбой установки и сбой автоматического восстановления; резервная копия "
 "сохранена, проверьте вручную."
 
-#: install.sh:15305 install.sh:15320 install.sh:15340 install.sh:15594
-#: install.sh:15611 install.sh:15629 install.sh:15647 install.sh:15685
-#: install.sh:15702 install.sh:15762 install.sh:15789
+#: install.sh:15480 install.sh:15495 install.sh:15515 install.sh:15769
+#: install.sh:15786 install.sh:15804 install.sh:15822 install.sh:15860
+#: install.sh:15877 install.sh:15937 install.sh:15964
 msgid "安装失败, 原配置已恢复"
 msgstr "сбой установки, прежняя конфигурация восстановлена."
 
-#: install.sh:15432 install.sh:15441 install.sh:15931 install.sh:15932
-#: install.sh:15933 install.sh:15934
+#: install.sh:15607 install.sh:15616 install.sh:16106 install.sh:16107
+#: install.sh:16108 install.sh:16109
 msgid "所有服务"
 msgstr "все услуги"
 
-#: install.sh:15501
+#: install.sh:15676
 msgid "网速测试脚本下载失败"
 msgstr "скрипт для тестирования скорости интернета не удалось скачать"
 
-#: install.sh:15511
+#: install.sh:15686
 msgid "将用最新备份覆盖当前配置与程序, 是否继续"
 msgstr ""
 "Заменить текущую конфигурацию и программы последней резервной копией. "
 "Продолжить?"
 
-#: install.sh:15517
+#: install.sh:15692
 msgid "将停止并卸载 Xray/Nginx, 是否继续"
 msgstr "Остановить и удалить Xray/Nginx. Продолжить?"
 
-#: install.sh:15523
+#: install.sh:15698
 msgid "将删除 ACME 证书与证书残留文件, 是否继续"
 msgstr "Удалить сертификат ACME и оставшиеся файлы сертификатов. Продолжить?"
 
-#: install.sh:15544
+#: install.sh:15719
 msgid "选择传输协议"
 msgstr "Выберите транспортный протокол"
 
-#: install.sh:15569
+#: install.sh:15744
 msgid "Reality 部署方式"
 msgstr "Метод развёртывания Reality"
 
-#: install.sh:15570
+#: install.sh:15745
 msgid "前置保护"
 msgstr "Фронтальная защита"
 
-#: install.sh:15571
+#: install.sh:15746
 msgid "标准"
 msgstr "Стандартный"
 
-#: install.sh:15663
+#: install.sh:15838
 msgid "Reality 负载均衡角色"
 msgstr "Роль балансировки нагрузки Reality"
 
-#: install.sh:15664
+#: install.sh:15839
 msgid "主服务器"
 msgstr "Основной сервер"
 
-#: install.sh:15664
+#: install.sh:15839
 msgid "安装 Nginx"
 msgstr "установить Nginx"
 
-#: install.sh:15665
+#: install.sh:15840
 msgid "二级服务器"
 msgstr "Вторичный сервер"
 
-#: install.sh:15665
+#: install.sh:15840
 msgid "仅提供 Reality 后端"
 msgstr "Только бэкенд Reality"
 
-#: install.sh:15716
+#: install.sh:15891
 msgid "此模式没有传输层加密, 仅应用于可信后端链路"
 msgstr ""
 "В этом режиме отсутствует шифрование на транспортном уровне; он применяется "
 "только к доверенным внутренним каналам связи."
 
-#: install.sh:15717
+#: install.sh:15892
 msgid "默认仅监听"
 msgstr "по умолчанию только отслеживает"
 
-#: install.sh:15722
+#: install.sh:15897
 msgid "请输入监听地址"
 msgstr "введите адрес прослушивания."
 
-#: install.sh:15722
+#: install.sh:15897
 msgid "例如"
 msgstr "например"
 
-#: install.sh:15739
+#: install.sh:15914
 msgid "部署方式"
 msgstr "Метод развёртывания"
 
-#: install.sh:15741
+#: install.sh:15916
 msgid "无 Nginx、无传输层加密"
 msgstr "без Nginx и без шифрования транспортного уровня"
 
-#: install.sh:15741
+#: install.sh:15916
 msgid "仅限可信后端"
 msgstr "только для доверенного бэкенда"
 
-#: install.sh:15770
+#: install.sh:15945
 msgid "ONLY 模式没有传输层加密, 主要用于中转、负载均衡后端或已有上层代理的环境"
 msgstr ""
 "Режим ONLY не использует шифрование на транспортном уровне и в основном "
 "применяется в средах с проксированием, балансировкой нагрузки на стороне "
 "сервера или при наличии внешнего прокси-сервера."
 
-#: install.sh:15801 install.sh:16143
+#: install.sh:15976 install.sh:16318
 msgid "安装向导"
 msgstr "мастер установки"
 
-#: install.sh:15804
+#: install.sh:15979
 msgid "Nginx Stream TCP 转发"
 msgstr "Nginx Stream TCP Переслать"
 
-#: install.sh:15826 install.sh:15889
+#: install.sh:16001 install.sh:16064
 msgid "用户管理"
 msgstr "управление пользователями"
 
-#: install.sh:15827 install.sh:15828 install.sh:15829
+#: install.sh:16002 install.sh:16003 install.sh:16004
 msgid "用户"
 msgstr "пользователь"
 
-#: install.sh:15846 install.sh:15888 install.sh:15890 install.sh:16144
+#: install.sh:16021 install.sh:16063 install.sh:16065 install.sh:16319
 msgid "配置变更"
 msgstr "изменение конфигурации"
 
-#: install.sh:15910
+#: install.sh:16085
 msgid "实时访问日志"
 msgstr "журнал доступа в реальном времени"
 
-#: install.sh:15911
+#: install.sh:16086
 msgid "实时错误日志"
 msgstr "журнал ошибок в реальном времени"
 
-#: install.sh:15952 install.sh:15974
+#: install.sh:16127 install.sh:16149
 msgid "证书相关"
 msgstr "сертификаты, связанные"
 
-#: install.sh:15953
+#: install.sh:16128
 msgid "证书状态"
 msgstr "статус сертификата"
 
-#: install.sh:15954
+#: install.sh:16129
 msgid "证书有效期"
 msgstr "срок действия сертификата"
 
-#: install.sh:15955
+#: install.sh:16130
 msgid "证书自动更新"
 msgstr "автоматическое обновление сертификата"
 
-#: install.sh:16012
+#: install.sh:16187
 msgid "未开启"
 msgstr "Отключено"
 
-#: install.sh:16014 scripts/rill_xray_agent_manager.sh:745
+#: install.sh:16189 scripts/rill_xray_agent_manager.sh:745
 msgid "已开启"
 msgstr "уже включено"
 
-#: install.sh:16019
+#: install.sh:16194
 msgid "缺少 api.listen"
 msgstr "отсутствует api.listen"
 
-#: install.sh:16022 install.sh:16049
+#: install.sh:16197 install.sh:16224
 msgid "流量统计"
 msgstr "статистика трафика"
 
-#: install.sh:16023
+#: install.sh:16198
 msgid "当前状态"
 msgstr "Текущее состояние"
 
-#: install.sh:16025
+#: install.sh:16200
 msgid "开启/关闭统计"
 msgstr "Включить/Выключить статистику"
 
-#: install.sh:16026
+#: install.sh:16201
 msgid "查看统计"
 msgstr "Просмотреть статистику"
 
-#: install.sh:16027
+#: install.sh:16202
 msgid "重置统计"
 msgstr "Сбросить статистику"
 
-#: install.sh:16028 scripts/xray_stats.sh:840 scripts/xray_stats.sh:843
+#: install.sh:16203 scripts/xray_stats.sh:840 scripts/xray_stats.sh:843
 msgid "实时监控"
 msgstr "Реальное время мониторинга"
 
-#: install.sh:16046 install.sh:16148
+#: install.sh:16221 install.sh:16323
 msgid "其他选项"
 msgstr "другие варианты"
 
-#: install.sh:16050 scripts/traffic_blocker.sh:625
+#: install.sh:16225 scripts/traffic_blocker.sh:625
 msgid "流量阻断"
 msgstr "блокировка трафика"
 
-#: install.sh:16051
+#: install.sh:16226
 msgid "清除"
 msgstr "очистить"
 
-#: install.sh:16051
+#: install.sh:16226
 msgid "日志文件"
 msgstr "журнал файлов"
 
-#: install.sh:16052
+#: install.sh:16227
 msgid "服务器网速"
 msgstr "скорость интернета на сервере"
 
-#: install.sh:16053 scripts/traffic_blocker.sh:633
+#: install.sh:16228 scripts/traffic_blocker.sh:633
 #: scripts/traffic_blocker.sh:885
 msgid "刷新 GeoData"
 msgstr "Обновить GeoData"
 
-#: install.sh:16074 install.sh:16149
+#: install.sh:16249 install.sh:16324
 msgid "备份恢复"
 msgstr "резервное восстановление"
 
-#: install.sh:16077
+#: install.sh:16252
 msgid "清空"
 msgstr "очистить"
 
-#: install.sh:16077
+#: install.sh:16252
 msgid "证书文件"
 msgstr "файл сертификата"
 
-#: install.sh:16078 scripts/fail2ban_manager.sh:65
+#: install.sh:16253 scripts/fail2ban_manager.sh:65
 #: scripts/fail2ban_manager.sh:1093
 msgid "卸载"
 msgstr "удалить"
 
-#: install.sh:16095
+#: install.sh:16270
 msgid "Xray 管理脚本"
 msgstr "Xray скрипт управления"
 
-#: install.sh:16131
+#: install.sh:16306
 msgid "Xray 管理菜单"
 msgstr "Xray меню управления"
 
-#: install.sh:16330
+#: install.sh:16505
 msgid "读取安装信息需要 root 权限"
 msgstr "Для чтения информации об установке требуется разрешение root."
 
-#: install.sh:16330
+#: install.sh:16505
 msgid "信息文件权限为"
 msgstr "разрешения на файл информации:"
 
