@@ -1,0 +1,63 @@
+=== RUN   TestMenuIAGroupReferencesResolve
+--- PASS: TestMenuIAGroupReferencesResolve (0.00s)
+=== RUN   TestMenuIABreadcrumbsUseProductAndParentTaskHierarchy
+--- PASS: TestMenuIABreadcrumbsUseProductAndParentTaskHierarchy (0.00s)
+=== RUN   TestMenuIALegacyNumericShortcutStillSelectsOriginalAction
+--- PASS: TestMenuIALegacyNumericShortcutStillSelectsOriginalAction (0.00s)
+=== RUN   TestMenuIAAllTasksPreservesLegacyNumericOrder
+--- PASS: TestMenuIAAllTasksPreservesLegacyNumericOrder (0.00s)
+=== RUN   TestMenuIAAllTasksLetterAndLanguageKeyDoNotConflict
+--- PASS: TestMenuIAAllTasksLetterAndLanguageKeyDoNotConflict (0.00s)
+=== RUN   TestMenuIAMainLoopAllTasksAndLegacyNumber
+--- PASS: TestMenuIAMainLoopAllTasksAndLegacyNumber (0.01s)
+=== RUN   TestMenuIAGroupIncludesRelayAndStableRoutes
+--- PASS: TestMenuIAGroupIncludesRelayAndStableRoutes (0.00s)
+=== RUN   TestMenuIANewActionsHaveSixLanguageText
+--- PASS: TestMenuIANewActionsHaveSixLanguageText (0.00s)
+=== RUN   TestAuditLocaleResultMatrix
+    menu_locale_audit_test.go:41: set IDLELEO_LOCALE_AUDIT_DIR to export the locale result matrix
+--- SKIP: TestAuditLocaleResultMatrix (0.00s)
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/zh
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/en
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/fr
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/fa
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/ru
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/ko
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/zh
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/en
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/fr
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/fa
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/ru
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/ko
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/zh
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/en
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/fr
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/fa
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/ru
+=== RUN   TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/ko
+--- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/zh (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/en (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/fr (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/fa (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/ru (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/ok/ko (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/zh (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/en (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/fr (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/fa (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/ru (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/partial/ko (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/zh (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/en (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/fr (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/fa (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/ru (0.00s)
+    --- PASS: TestPublicPortResultStatesPaginateWithin40x24InSixLanguages/rolled-back/ko (0.00s)
+=== RUN   TestMenuNavigationTerminatesPromptWithoutTerminalEcho
+--- PASS: TestMenuNavigationTerminatesPromptWithoutTerminalEcho (0.00s)
+=== RUN   TestMenuZeroShortcutMatchesHomeAndSubmenuNavigation
+--- PASS: TestMenuZeroShortcutMatchesHomeAndSubmenuNavigation (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.064s

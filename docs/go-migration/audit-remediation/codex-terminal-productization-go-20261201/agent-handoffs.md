@@ -1,3 +1,12 @@
+# Round147 主 Agent 与独立审查记录
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 六语关键页面只读复核 Agent | 复核 remove-preview、add-user、cancel、home/language/users 及 ok/partial/rolled-back 的语义；独立于结构校验，未授权修改产品或批准 Goal | 已启动；最终结论只按实际返回记录。启动、文件定位或结构 0 bad 均不写成独立语义 PASS。 |
+| 主 Agent | 252 个真实 PTY 导航、108 个 opt-in typed 结果页、最终帧/VT 辨析、真实恢复失败注入与 10 文件 SHA 比对、回滚后客户端探测、r147a 全量门禁、15 张代表性重建图、脱敏/索引/报告 | 产品 SHA 未变，仍为 `6a683bd7…be9c4`；全量 Go/race/catalog/build、56 i18n、17 ledger、101 color、语法检查通过。真实恢复为 ROLLED_BACK 且 10/10 old SHA 一致、客户端 HTTP 200；未证明中断恢复、全拓扑或 owner 视觉。整体 NO_GO/OPEN。 |
+
+---
+
 # Round146 主 Agent 与独立审查记录
 
 | 参与者 | 实际范围 | 结果与边界 |

@@ -1,0 +1,2284 @@
+{
+  "summary": {
+    "mode": "nav",
+    "records": 252,
+    "bad": 0,
+    "issueCounts": {
+      "row-over-width": 0,
+      "unresolved-menu-key": 0,
+      "empty-grid": 0,
+      "missing-zero-return": 0
+    },
+    "boundary": "Final VT grid only; localized semantic completeness and visual quality require separate review."
+  },
+  "records": [
+    {
+      "id": "en-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically; advanced UUID options are available on the confirmation page\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray Manager 0.2.0-phase04\n\n  ● Xray: active                                              ● Nginx: active\n  Protocol: TLS + ws                                          Public port 8443\n  Users 2                                                     Cert 1 days\n\n  The certificate is due or expired. Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Change language\n\n  Used for this session only; system settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user cannot establish new connections.\n  Other users and shared short IDs remain unchanged.\n  Existing sessions may continue or be interrupted depending on the live connection; immediate disconnection is not\n  promised.\n  Confirming writes the managed config and restarts Xray through the existing transaction.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Users\n\n  Node: Ws · 10000 · Users: 2\n  Selected: r145-user2. Then choose S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Users\n\n  Node: Ws · 10000 · Users: 2\n  Selected: abc@x.test. Then choose S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove · protected\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically; advanced UUID options are available on the confirmation page\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray Manager 0.2.0-phase04\n\n  ● Xray: active                                              ● Nginx: active\n  Protocol: TLS + ws                                          Public port 8443\n  Users 2                                                     Cert 1 days\n\n  The certificate is due or expired. Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Change language\n\n  Used for this session only; system settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user cannot establish new connections.\n  Other users and shared short IDs remain unchanged.\n  Existing sessions may continue or be interrupted depending on the live connection; immediate disconnection is not\n  promised.\n  Confirming writes the managed config and restarts Xray through the existing transaction.\n  A real-root user change writes system config and restarts a service. Confirm its target and impact before\n  continuing.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are hidden in this list.\n  Node: Ws · 10000 · Users: 2\n  Selected: r145-user2. Then choose S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Show selected user's connection info\n  C  Show QR code for selected user\n  U  Change selected user's credentials (UUID)\n  R  Remove a user…\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are hidden in this list.\n  Node: Ws · 10000 · Users: 2\n  Selected: abc@x.test. Then choose S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Show selected user's connection info\n  C  Show QR code for selected user\n  U  Change selected user's credentials (UUID)\n  R  Remove a user… · protected\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 7,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically;\n  advanced UUID options are available\n  on the confirmation page\n\n  0  Cancel  ?  Help  L  Language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray active · ● Nginx active\n  TLS + ws · Public port 8443\n  Users 2 · Cert 1 days\n\n  The certificate is due or expired.\n  Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit  ?  Help  L  Language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Change language\n\n  Used for this session only; system\n  settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 17,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user\n  cannot establish new connections.\n  Other users and shared short IDs\n  remain unchanged.\n  Existing sessions may continue or be\n  interrupted depending on the live\n  connection; immediate disconnection\n  is not promised.\n  Confirming writes the managed config\n  and restarts Xray through the\n  existing transaction.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Ws · 10000 · 2 users\n  Selected: r145-user2. Then choose\n  S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove\n\n  0  Back  ?  Help  L  Language\n  Choose an action › "
+    },
+    {
+      "id": "en-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Ws · 10000 · 2 users\n  Selected: abc@x.test. Then choose\n  S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove · protected\n\n  0  Back  ?  Help  L  Language\n  Choose an action › "
+    },
+    {
+      "id": "en-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 7,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically;\n  advanced UUID options are available\n  on the confirmation page\n\n  0  Cancel  ?  Help  L  Language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray active · ● Nginx active\n  TLS + ws · Public port 8443\n  Users 2 · Cert 1 days\n\n  The certificate is due or expired.\n  Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit  ?  Help  L  Language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Change language\n\n  Used for this session only; system\n  settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 21,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user\n  cannot establish new connections.\n  Other users and shared short IDs\n  remain unchanged.\n  Existing sessions may continue or be\n  interrupted depending on the live\n  connection; immediate disconnection\n  is not promised.\n  Confirming writes the managed config\n  and restarts Xray through the\n  existing transaction.\n  A real-root user change writes\n  system config and restarts a\n  service. Confirm its target and\n  impact before continuing.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are\n  hidden in this list.\n  Ws · 10000 · 2 users\n  Selected: r145-user2. Then choose\n  S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove\n\n  0  Back  ?  Help  L  Language\n  Choose an action › "
+    },
+    {
+      "id": "en-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are\n  hidden in this list.\n  Ws · 10000 · 2 users\n  Selected: abc@x.test. Then choose\n  S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove · protected\n\n  0  Back  ?  Help  L  Language\n  Choose an action › "
+    },
+    {
+      "id": "en-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically; advanced UUID options are available on the\n  confirmation page\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray Manager 0.2.0-phase04\n\n  ● Xray active                           ● Nginx active\n  TLS + ws                                Public port 8443\n  Users 2                                 Cert 1 days\n\n  The certificate is due or expired. Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Change language\n\n  Used for this session only; system settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user cannot establish new connections.\n  Other users and shared short IDs remain unchanged.\n  Existing sessions may continue or be interrupted depending on the live\n  connection; immediate disconnection is not promised.\n  Confirming writes the managed config and restarts Xray through the existing\n  transaction.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Users\n\n  Node: Ws · 10000 · Users: 2\n  Selected: r145-user2. Then choose S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Users\n\n  Node: Ws · 10000 · Users: 2\n  Selected: abc@x.test. Then choose S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove · protected\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Users / Add a user…\n\n  Node: Ws · 10000\n  UUID: generated automatically; advanced UUID options are available on the\n  confirmation page\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  Enter the user name ›\n"
+    },
+    {
+      "id": "en-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Users / Add a user…\n\n  Cancelled; no changes were made.\n\n  0  Back\n  Choose an action › "
+    },
+    {
+      "id": "en-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray Manager 0.2.0-phase04\n\n  ● Xray active                           ● Nginx active\n  TLS + ws                                Public port 8443\n  Users 2                                 Cert 1 days\n\n  The certificate is due or expired. Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit   ·   ?  Help   ·   L  Change language\n  Choose an action › 0\n"
+    },
+    {
+      "id": "en-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Change language\n\n  Used for this session only; system settings were not changed.\n\n  1  简体中文\n  2  English   ✓ Current\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Cancel\n  Choose an action › "
+    },
+    {
+      "id": "en-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  Users / Remove a user…\n\n  User: r145-user2\n  Inbound: Ws · 10000\n\n  After removal is active, this user cannot establish new connections.\n  Other users and shared short IDs remain unchanged.\n  Existing sessions may continue or be interrupted depending on the live\n  connection; immediate disconnection is not promised.\n  Confirming writes the managed config and restarts Xray through the existing\n  transaction.\n  A real-root user change writes system config and restarts a service. Confirm\n  its target and impact before continuing.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+    },
+    {
+      "id": "en-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are hidden in this list.\n  Node: Ws · 10000 · Users: 2\n  Selected: r145-user2. Then choose S/C/U/R for this user.\n\n  1  abc@x.test · Primary\n  2  ▸ r145-user2\n\n  A  Add\n  S  Show selected user's connection info\n  C  Show QR code for selected user\n  U  Change selected user's credentials (UUID)\n  R  Remove a user…\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "en-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Users\n\n  Credentials and connection links are hidden in this list.\n  Node: Ws · 10000 · Users: 2\n  Selected: abc@x.test. Then choose S/C/U/R for this user.\n\n  1  ▸ abc@x.test · Primary\n  2  r145-user2\n\n  A  Add\n  S  Show selected user's connection info\n  C  Show QR code for selected user\n  U  Change selected user's credentials (UUID)\n  R  Remove a user… · protected\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  Choose an action › "
+    },
+    {
+      "id": "fa-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای پیشرفته UUID در صفحه تأیید\n\n  لغو  0   ·   راهنما  ?   ·   تغییر زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · مدیر Xray 0.2.0-phase04\n\n  ● سرویس Xray: فعال                                          ● سرویس Nginx: فعال\n  پروتکل: TLS + ws                                            درگاه عمومی 8443\n  کاربران 2                                                   گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛ تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال زنده ادامه یابند یا قطع شوند؛ قطع فوری تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و Xray از طریق تراکنش موجود راهاندازی مجدد میشود.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / کاربران\n\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: r145-user2. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / کاربران\n\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: abc@x.test. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف · محافظتشده\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای پیشرفته UUID در صفحه تأیید\n\n  لغو  0   ·   راهنما  ?   ·   تغییر زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · مدیر Xray 0.2.0-phase04\n\n  ● سرویس Xray: فعال                                          ● سرویس Nginx: فعال\n  پروتکل: TLS + ws                                            درگاه عمومی 8443\n  کاربران 2                                                   گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛ تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال زنده ادامه یابند یا قطع شوند؛ قطع فوری تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و Xray از طریق تراکنش موجود راهاندازی مجدد میشود.\n  تغییر کاربر در ریشهٔ واقعی پیکربندی سیستم را مینویسد و سرویس را راهاندازی مجدد میکند. پیش از ادامه هدف و پیامد را\n  تأیید کنید.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این فهرست پنهان هستند.\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: r145-user2. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  نمایش اطلاعات اتصال کاربر انتخابشده\n  C  نمایش کد QR کاربر انتخابشده\n  U  تغییر اعتبارنامههای کاربر انتخابشده (UUID)\n  R  حذف کاربر…\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این فهرست پنهان هستند.\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: abc@x.test. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  نمایش اطلاعات اتصال کاربر انتخابشده\n  C  نمایش کد QR کاربر انتخابشده\n  U  تغییر اعتبارنامههای کاربر انتخابشده (UUID)\n  R  حذف کاربر… · محافظتشده\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای\n  پیشرفته UUID در صفحه تأیید\n\n  لغو  0  راهنما  ?  زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 17,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● سرویس Xray فعال\n  ● سرویس Nginx فعال\n  TLS + ws · درگاه عمومی 8443\n  کاربران 2 · گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده\n  است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛\n  تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند\n  اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک\n  بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال\n  زنده ادامه یابند یا قطع شوند؛ قطع\n  فوری تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و\n  Xray از طریق تراکنش موجود راهاندازی\n  مجدد میشود.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  Ws · 10000 · 2 کاربر\n  انتخابشده: r145-user2. سپس S/C/U/R\n  را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف\n\n  بازگشت  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  Ws · 10000 · 2 کاربر\n  انتخابشده: abc@x.test. سپس S/C/U/R\n  را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف · محافظتشده\n\n  بازگشت  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای\n  پیشرفته UUID در صفحه تأیید\n\n  لغو  0  راهنما  ?  زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 17,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● سرویس Xray فعال\n  ● سرویس Nginx فعال\n  TLS + ws · درگاه عمومی 8443\n  کاربران 2 · گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده\n  است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛\n  تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 20,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند\n  اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک\n  بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال\n  زنده ادامه یابند یا قطع شوند؛ قطع\n  فوری تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و\n  Xray از طریق تراکنش موجود راهاندازی\n  مجدد میشود.\n  تغییر کاربر در ریشهٔ واقعی پیکربندی\n  سیستم را مینویسد و سرویس را\n  راهاندازی مجدد میکند. پیش از ادامه\n  هدف و پیامد را تأیید کنید.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این\n  فهرست پنهان هستند.\n  Ws · 10000 · 2 کاربر\n  انتخابشده: r145-user2. سپس S/C/U/R\n  را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف\n\n  بازگشت  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این\n  فهرست پنهان هستند.\n  Ws · 10000 · 2 کاربر\n  انتخابشده: abc@x.test. سپس S/C/U/R\n  را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف · محافظتشده\n\n  بازگشت  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای پیشرفته UUID در صفحه تأیید\n\n  لغو  0   ·   راهنما  ?   ·   تغییر زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · مدیر Xray 0.2.0-phase04\n\n  ● سرویس Xray فعال                       ● سرویس Nginx فعال\n  TLS + ws                                درگاه عمومی 8443\n  کاربران 2                               گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛ تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال زنده ادامه یابند یا قطع شوند؛ قطع فوری\n  تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و Xray از طریق تراکنش موجود راهاندازی\n  مجدد میشود.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / کاربران\n\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: r145-user2. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / کاربران\n\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: abc@x.test. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  اشتراک\n  C  کد QR\n  U  UUID\n  R  حذف · محافظتشده\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  گره: Ws · 10000\n  UUID خودکار تولید میشود؛ گزینههای پیشرفته UUID در صفحه تأیید\n\n  لغو  0   ·   راهنما  ?   ·   تغییر زبان  L\n\n  نام کاربر را وارد کنید ›\n"
+    },
+    {
+      "id": "fa-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  کاربران / افزودن کاربر…\n\n  لغو شد؛ تغییری انجام نشد.\n\n  0  بازگشت\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · مدیر Xray 0.2.0-phase04\n\n  ● سرویس Xray فعال                       ● سرویس Nginx فعال\n  TLS + ws                                درگاه عمومی 8443\n  کاربران 2                               گواهی 1 روز\n\n  گواهی نزدیک به انقضا یا منقضی شده است. تمدید را بررسی کنید.\n  4  گواهیها\n\n  1  گرهها و اشتراک\n  2  کاربران\n  3  شبکه و امنیت\n  4  گواهیها\n  5  اجرا و عیبیابی\n  6  نگهداری و بهروزرسانی\n  7  تنظیمات\n\n  خروج  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › 0\n"
+    },
+    {
+      "id": "fa-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  تغییر زبان\n\n  فقط برای این نشست استفاده میشود؛ تنظیمات سیستم تغییر نکرد.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی   ✓ فعلی\n  5  Русский\n  6  한국어\n\n  0  لغو\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  کاربران / حذف کاربر…\n\n  کاربر: r145-user2\n  ورودی: Ws · 10000\n\n  پس از اعمال حذف، این کاربر نمیتواند اتصال جدیدی برقرار کند.\n  سایر کاربران و short IDهای مشترک بدون تغییر میمانند.\n  نشستهای موجود ممکن است بسته به اتصال زنده ادامه یابند یا قطع شوند؛ قطع فوری\n  تضمین نمیشود.\n  با تأیید، پیکربندی مدیریتشده نوشته و Xray از طریق تراکنش موجود راهاندازی\n  مجدد میشود.\n  تغییر کاربر در ریشهٔ واقعی پیکربندی سیستم را مینویسد و سرویس را راهاندازی\n  مجدد میکند. پیش از ادامه هدف و پیامد را تأیید کنید.\n\n  1  تأیید حذف\n  0  لغو (پیشفرض)\n  تأیید عملیات › "
+    },
+    {
+      "id": "fa-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این فهرست پنهان هستند.\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: r145-user2. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  abc@x.test · اصلی\n  2  ▸ r145-user2\n\n  A  افزودن\n  S  نمایش اطلاعات اتصال کاربر انتخابشده\n  C  نمایش کد QR کاربر انتخابشده\n  U  تغییر اعتبارنامههای کاربر انتخابشده (UUID)\n  R  حذف کاربر…\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fa-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / کاربران\n\n  اعتبارنامهها و پیوندهای اتصال در این فهرست پنهان هستند.\n  گره: Ws · 10000 · کاربران: 2\n  انتخابشده: abc@x.test. سپس S/C/U/R را برای این کاربر انتخاب کنید.\n\n  1  ▸ abc@x.test · اصلی\n  2  r145-user2\n\n  A  افزودن\n  S  نمایش اطلاعات اتصال کاربر انتخابشده\n  C  نمایش کد QR کاربر انتخابشده\n  U  تغییر اعتبارنامههای کاربر انتخابشده (UUID)\n  R  حذف کاربر… · محافظتشده\n\n  بازگشت  0   ·   راهنما  ?   ·   تغییر زبان  L\n  یک گزینه انتخاب کنید › "
+    },
+    {
+      "id": "fr-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ; options UUID avancées sur la page de confirmation\n\n  0  Annuler   ·   ?  Aide   ·   L  Changer de langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Annulé ; aucune modification effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Gestionnaire Xray 0.2.0-phase04\n\n  ● Xray : actif                                              ● Nginx : actif\n  Protocole : TLS + ws                                        Port public 8443\n  Utilisateurs 2                                              Cert. 1 j\n\n  Le certificat arrive à échéance ou a expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Utilisateurs / Supprimer un utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet utilisateur ne peut plus établir de nouvelles connexions.\n  Les autres utilisateurs et les short ID partagés restent inchangés.\n  Les sessions existantes peuvent continuer ou être interrompues selon la connexion active ; une déconnexion immédiate\n  n’est pas garantie.\n  La confirmation écrit la configuration gérée et redémarre Xray via la transaction existante.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : r145-user2. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : abc@x.test. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer · protégé\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ; options UUID avancées sur la page de confirmation\n\n  0  Annuler   ·   ?  Aide   ·   L  Changer de langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Annulé ; aucune modification effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Gestionnaire Xray 0.2.0-phase04\n\n  ● Xray : actif                                              ● Nginx : actif\n  Protocole : TLS + ws                                        Port public 8443\n  Utilisateurs 2                                              Cert. 1 j\n\n  Le certificat arrive à échéance ou a expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Utilisateurs / Supprimer un utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet utilisateur ne peut plus établir de nouvelles connexions.\n  Les autres utilisateurs et les short ID partagés restent inchangés.\n  Les sessions existantes peuvent continuer ou être interrompues selon la connexion active ; une déconnexion immédiate\n  n’est pas garantie.\n  La confirmation écrit la configuration gérée et redémarre Xray via la transaction existante.\n  Une modification sur la racine réelle écrit la configuration système et redémarre un service. Confirmez la cible et\n  l’impact avant de continuer.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de connexion sont masqués dans cette liste.\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : r145-user2. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Afficher les infos de connexion de l'utilisateur sélectionné\n  C  Afficher le code QR de l’utilisateur sélectionné\n  U  Modifier les identifiants de l’utilisateur sélectionné (UUID)\n  R  Supprimer un utilisateur…\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de connexion sont masqués dans cette liste.\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : abc@x.test. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Afficher les infos de connexion de l'utilisateur sélectionné\n  C  Afficher le code QR de l’utilisateur sélectionné\n  U  Modifier les identifiants de l’utilisateur sélectionné (UUID)\n  R  Supprimer un utilisateur… · protégé\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 8,
+      "rendered": "  Utilisateurs / Ajouter un\n  utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ;\n  options UUID avancées sur la page de\n  confirmation\n\n  0  Annuler  ?  Aide  L  Langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Utilisateurs / Ajouter un\n  utilisateur…\n\n  Annulé ; aucune modification\n  effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray actif · ● Nginx actif\n  TLS + ws · Port public 8443\n  Utilisateurs 2 · Cert. 1 j\n\n  Le certificat arrive à échéance ou a\n  expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter  ?  Aide  L  Langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les\n  paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 20,
+      "rendered": "  Utilisateurs / Supprimer un\n  utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet\n  utilisateur ne peut plus établir de\n  nouvelles connexions.\n  Les autres utilisateurs et les short\n  ID partagés restent inchangés.\n  Les sessions existantes peuvent\n  continuer ou être interrompues selon\n  la connexion active ; une\n  déconnexion immédiate n’est pas\n  garantie.\n  La confirmation écrit la\n  configuration gérée et redémarre\n  Xray via la transaction existante.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Ws · 10000 · 2 util.\n  Sélectionné : r145-user2. Choisissez\n  ensuite S/C/U/R pour cet\n  utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer\n\n  0  Retour  ?  Aide  L  Langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Ws · 10000 · 2 util.\n  Sélectionné : abc@x.test. Choisissez\n  ensuite S/C/U/R pour cet\n  utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer · protégé\n\n  0  Retour  ?  Aide  L  Langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 8,
+      "rendered": "  Utilisateurs / Ajouter un\n  utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ;\n  options UUID avancées sur la page de\n  confirmation\n\n  0  Annuler  ?  Aide  L  Langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Utilisateurs / Ajouter un\n  utilisateur…\n\n  Annulé ; aucune modification\n  effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray actif · ● Nginx actif\n  TLS + ws · Port public 8443\n  Utilisateurs 2 · Cert. 1 j\n\n  Le certificat arrive à échéance ou a\n  expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter  ?  Aide  L  Langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les\n  paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 25,
+      "rendered": "  Utilisateurs / Supprimer un\n  utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet\n  utilisateur ne peut plus établir de\n  nouvelles connexions.\n  Les autres utilisateurs et les short\n  ID partagés restent inchangés.\n  Les sessions existantes peuvent\n  continuer ou être interrompues selon\n  la connexion active ; une\n  déconnexion immédiate n’est pas\n  garantie.\n  La confirmation écrit la\n  configuration gérée et redémarre\n  Xray via la transaction existante.\n  Une modification sur la racine\n  réelle écrit la configuration\n  système et redémarre un service.\n  Confirmez la cible et l’impact avant\n  de continuer.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 17,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de\n  connexion sont masqués dans cette\n  liste.\n  Ws · 10000 · 2 util.\n  Sélectionné : r145-user2. Choisissez\n  ensuite S/C/U/R pour cet\n  utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer\n\n  0  Retour  ?  Aide  L  Langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 17,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de\n  connexion sont masqués dans cette\n  liste.\n  Ws · 10000 · 2 util.\n  Sélectionné : abc@x.test. Choisissez\n  ensuite S/C/U/R pour cet\n  utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer · protégé\n\n  0  Retour  ?  Aide  L  Langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ; options UUID avancées sur la page de\n  confirmation\n\n  0  Annuler   ·   ?  Aide   ·   L  Changer de langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Annulé ; aucune modification effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Gestionnaire Xray 0.2.0-phase04\n\n  ● Xray actif                            ● Nginx actif\n  TLS + ws                                Port public 8443\n  Utilisateurs 2                          Cert. 1 j\n\n  Le certificat arrive à échéance ou a expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Utilisateurs / Supprimer un utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet utilisateur ne peut plus établir de\n  nouvelles connexions.\n  Les autres utilisateurs et les short ID partagés restent inchangés.\n  Les sessions existantes peuvent continuer ou être interrompues selon la\n  connexion active ; une déconnexion immédiate n’est pas garantie.\n  La confirmation écrit la configuration gérée et redémarre Xray via la\n  transaction existante.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : r145-user2. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : abc@x.test. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Partager\n  C  QR-code\n  U  UUID\n  R  Retirer · protégé\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Nœud : Ws · 10000\n  UUID généré automatiquement ; options UUID avancées sur la page de\n  confirmation\n\n  0  Annuler   ·   ?  Aide   ·   L  Changer de langue\n\n  Saisissez le nom de l’utilisateur ›\n"
+    },
+    {
+      "id": "fr-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Utilisateurs / Ajouter un utilisateur…\n\n  Annulé ; aucune modification effectuée.\n\n  0  Retour\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Gestionnaire Xray 0.2.0-phase04\n\n  ● Xray actif                            ● Nginx actif\n  TLS + ws                                Port public 8443\n  Utilisateurs 2                          Cert. 1 j\n\n  Le certificat arrive à échéance ou a expiré. Vérifiez le renouvellement.\n  4  Certificats\n\n  1  Nœuds et partage\n  2  Utilisateurs\n  3  Réseau et sécurité\n  4  Certificats\n  5  Exécution et diagnostic\n  6  Maintenance et mises à jour\n  7  Paramètres\n\n  0  Quitter   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › 0\n"
+    },
+    {
+      "id": "fr-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Changer de langue\n\n  Utilisée pour cette session ; les paramètres système n’ont pas changé.\n\n  1  简体中文\n  2  English\n  3  Français   ✓ Actuelle\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  Annuler\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Utilisateurs / Supprimer un utilisateur…\n\n  Utilisateur : r145-user2\n  Entrée : Ws · 10000\n\n  Une fois la suppression active, cet utilisateur ne peut plus établir de\n  nouvelles connexions.\n  Les autres utilisateurs et les short ID partagés restent inchangés.\n  Les sessions existantes peuvent continuer ou être interrompues selon la\n  connexion active ; une déconnexion immédiate n’est pas garantie.\n  La confirmation écrit la configuration gérée et redémarre Xray via la\n  transaction existante.\n  Une modification sur la racine réelle écrit la configuration système et\n  redémarre un service. Confirmez la cible et l’impact avant de continuer.\n\n  1  Confirmer la suppression\n  0  Annuler (par défaut)\n  Confirmer l’action › "
+    },
+    {
+      "id": "fr-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de connexion sont masqués dans cette liste.\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : r145-user2. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  abc@x.test · Principal\n  2  ▸ r145-user2\n\n  A  Ajouter\n  S  Afficher les infos de connexion de l'utilisateur sélectionné\n  C  Afficher le code QR de l’utilisateur sélectionné\n  U  Modifier les identifiants de l’utilisateur sélectionné (UUID)\n  R  Supprimer un utilisateur…\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "fr-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Utilisateurs\n\n  Les identifiants et liens de connexion sont masqués dans cette liste.\n  Nœud : Ws · 10000 · Utilisateurs : 2\n  Sélectionné : abc@x.test. Choisissez ensuite S/C/U/R pour cet utilisateur.\n\n  1  ▸ abc@x.test · Principal\n  2  r145-user2\n\n  A  Ajouter\n  S  Afficher les infos de connexion de l'utilisateur sélectionné\n  C  Afficher le code QR de l’utilisateur sélectionné\n  U  Modifier les identifiants de l’utilisateur sélectionné (UUID)\n  R  Supprimer un utilisateur… · protégé\n\n  0  Retour   ·   ?  Aide   ·   L  Changer de langue\n  Choisissez une action › "
+    },
+    {
+      "id": "ko-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은 확인 페이지에 있습니다\n\n  0  취소   ·   ?  도움말   ·   L  언어 변경\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 관리자 0.2.0-phase04\n\n  ● Xray: 실행 중                                             ● Nginx: 실행 중\n  프로토콜: TLS + ws                                          공용 포트 8443\n  사용자 2                                                    인증서 1일\n\n  인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은 바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새 연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는 변경되지 않습니다.\n  기존 세션은 활성 연결에 따라 계속되거나 중단될 수 있으며 즉시 연결 해제를 보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형 구성을 기록하고 Xray를 재시작합니다.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 사용자 관리\n\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: r145-user2. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 사용자 관리\n\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거 · 보호됨\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은 확인 페이지에 있습니다\n\n  0  취소   ·   ?  도움말   ·   L  언어 변경\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 관리자 0.2.0-phase04\n\n  ● Xray: 실행 중                                             ● Nginx: 실행 중\n  프로토콜: TLS + ws                                          공용 포트 8443\n  사용자 2                                                    인증서 1일\n\n  인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은 바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새 연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는 변경되지 않습니다.\n  기존 세션은 활성 연결에 따라 계속되거나 중단될 수 있으며 즉시 연결 해제를 보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형 구성을 기록하고 Xray를 재시작합니다.\n  실제 루트 사용자 변경은 시스템 구성을 쓰고 서비스를 재시작합니다. 계속하기 전에 대상과 영향을 확인하세요.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결 링크를 숨깁니다.\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: r145-user2. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  선택한 사용자의 연결 정보 보기\n  C  선택한 사용자의 QR 코드 표시\n  U  선택한 사용자의 자격 증명(UUID) 변경\n  R  사용자 삭제…\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결 링크를 숨깁니다.\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  선택한 사용자의 연결 정보 보기\n  C  선택한 사용자의 QR 코드 표시\n  U  선택한 사용자의 자격 증명(UUID) 변경\n  R  사용자 삭제… · 보호됨\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은\n  확인 페이지에 있습니다\n\n  0  취소  ?  도움말  L  언어\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray 실행 중 · ● Nginx 실행 중\n  TLS + ws · 공용 포트 8443\n  사용자 2 · 인증서 1일\n\n  인증서가 곧 만료되거나 이미\n  만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료  ?  도움말  L  언어\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은\n  바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새\n  연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는\n  변경되지 않습니다.\n  기존 세션은 활성 연결에 따라\n  계속되거나 중단될 수 있으며 즉시\n  연결 해제를 보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형\n  구성을 기록하고 Xray를 재시작합니다.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  Ws · 10000 · 사용자 2\n  선택됨: r145-user2. 그다음 S/C/U/R로\n  이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거\n\n  0  뒤로  ?  도움말  L  언어\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  Ws · 10000 · 사용자 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로\n  이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거 · 보호됨\n\n  0  뒤로  ?  도움말  L  언어\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은\n  확인 페이지에 있습니다\n\n  0  취소  ?  도움말  L  언어\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray 실행 중 · ● Nginx 실행 중\n  TLS + ws · 공용 포트 8443\n  사용자 2 · 인증서 1일\n\n  인증서가 곧 만료되거나 이미\n  만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료  ?  도움말  L  언어\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은\n  바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 19,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새\n  연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는\n  변경되지 않습니다.\n  기존 세션은 활성 연결에 따라\n  계속되거나 중단될 수 있으며 즉시\n  연결 해제를 보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형\n  구성을 기록하고 Xray를 재시작합니다.\n  실제 루트 사용자 변경은 시스템\n  구성을 쓰고 서비스를 재시작합니다.\n  계속하기 전에 대상과 영향을\n  확인하세요.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결\n  링크를 숨깁니다.\n  Ws · 10000 · 사용자 2\n  선택됨: r145-user2. 그다음 S/C/U/R로\n  이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거\n\n  0  뒤로  ?  도움말  L  언어\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결\n  링크를 숨깁니다.\n  Ws · 10000 · 사용자 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로\n  이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거 · 보호됨\n\n  0  뒤로  ?  도움말  L  언어\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은 확인 페이지에 있습니다\n\n  0  취소   ·   ?  도움말   ·   L  언어 변경\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 관리자 0.2.0-phase04\n\n  ● Xray 실행 중                          ● Nginx 실행 중\n  TLS + ws                                공용 포트 8443\n  사용자 2                                인증서 1일\n\n  인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은 바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새 연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는 변경되지 않습니다.\n  기존 세션은 활성 연결에 따라 계속되거나 중단될 수 있으며 즉시 연결 해제를\n  보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형 구성을 기록하고 Xray를 재시작합니다.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 사용자 관리\n\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: r145-user2. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 사용자 관리\n\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  공유\n  C  QR 코드\n  U  UUID\n  R  제거 · 보호됨\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  노드: Ws · 10000\n  UUID 자동 생성; 고급 UUID 옵션은 확인 페이지에 있습니다\n\n  0  취소   ·   ?  도움말   ·   L  언어 변경\n\n  사용자 이름 입력 ›\n"
+    },
+    {
+      "id": "ko-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  사용자 관리 / 사용자 추가…\n\n  취소했습니다. 변경 사항은 없습니다.\n\n  0  뒤로\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 관리자 0.2.0-phase04\n\n  ● Xray 실행 중                          ● Nginx 실행 중\n  TLS + ws                                공용 포트 8443\n  사용자 2                                인증서 1일\n\n  인증서가 곧 만료되거나 이미 만료되었습니다. 갱신을 확인하세요.\n  4  인증서 관리\n\n  1  노드 및 공유\n  2  사용자 관리\n  3  네트워크 및 보안\n  4  인증서 관리\n  5  실행 및 진단\n  6  유지 관리 및 업데이트\n  7  시스템 설정\n\n  0  종료   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › 0\n"
+    },
+    {
+      "id": "ko-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  언어 변경\n\n  이번 세션에만 적용되며 시스템 설정은 바뀌지 않았습니다.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어   ✓ 현재\n\n  0  취소\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  사용자 관리 / 사용자 삭제…\n\n  사용자: r145-user2\n  인바운드: Ws · 10000\n\n  제거가 적용된 후 이 사용자는 새 연결을 만들 수 없습니다.\n  다른 사용자와 공유 short ID는 변경되지 않습니다.\n  기존 세션은 활성 연결에 따라 계속되거나 중단될 수 있으며 즉시 연결 해제를\n  보장하지 않습니다.\n  확인하면 기존 트랜잭션을 통해 관리형 구성을 기록하고 Xray를 재시작합니다.\n  실제 루트 사용자 변경은 시스템 구성을 쓰고 서비스를 재시작합니다. 계속하기\n  전에 대상과 영향을 확인하세요.\n\n  1  제거 확인\n  0  취소(기본값)\n  작업 확인 › "
+    },
+    {
+      "id": "ko-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결 링크를 숨깁니다.\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: r145-user2. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  abc@x.test · 기본\n  2  ▸ r145-user2\n\n  A  추가\n  S  선택한 사용자의 연결 정보 보기\n  C  선택한 사용자의 QR 코드 표시\n  U  선택한 사용자의 자격 증명(UUID) 변경\n  R  사용자 삭제…\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ko-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 사용자 관리\n\n  이 목록에서는 자격 증명과 연결 링크를 숨깁니다.\n  노드: Ws · 10000 · 사용자: 2\n  선택됨: abc@x.test. 그다음 S/C/U/R로 이 사용자에게 작업을 수행하세요.\n\n  1  ▸ abc@x.test · 기본\n  2  r145-user2\n\n  A  추가\n  S  선택한 사용자의 연결 정보 보기\n  C  선택한 사용자의 QR 코드 표시\n  U  선택한 사용자의 자격 증명(UUID) 변경\n  R  사용자 삭제… · 보호됨\n\n  0  뒤로   ·   ?  도움말   ·   L  언어 변경\n  작업을 선택하세요 › "
+    },
+    {
+      "id": "ru-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически; дополнительные UUID-параметры — на странице подтверждения\n\n  0  Отмена   ·   ?  Справка   ·   L  Сменить язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Менеджер Xray 0.2.0-phase04\n\n  ● Xray: работает                                            ● Nginx: работает\n  Протокол: TLS + ws                                          Порт 8443\n  Пользователи 2                                              Серт. 1 дн.\n\n  Срок сертификата истекает или истёк. Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот пользователь не сможет устанавливать новые соединения.\n  Другие пользователи и общие short ID не изменятся.\n  Существующие сеансы могут продолжиться или прерваться в зависимости от соединения; немедленное отключение не\n  гарантируется.\n  Подтверждение записывает управляемую конфигурацию и перезапускает Xray через существующую транзакцию.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Пользователи\n\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: r145-user2. Затем выберите S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Пользователи\n\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: abc@x.test. Затем выберите S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить · защищён\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически; дополнительные UUID-параметры — на странице подтверждения\n\n  0  Отмена   ·   ?  Справка   ·   L  Сменить язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Менеджер Xray 0.2.0-phase04\n\n  ● Xray: работает                                            ● Nginx: работает\n  Протокол: TLS + ws                                          Порт 8443\n  Пользователи 2                                              Серт. 1 дн.\n\n  Срок сертификата истекает или истёк. Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот пользователь не сможет устанавливать новые соединения.\n  Другие пользователи и общие short ID не изменятся.\n  Существующие сеансы могут продолжиться или прерваться в зависимости от соединения; немедленное отключение не\n  гарантируется.\n  Подтверждение записывает управляемую конфигурацию и перезапускает Xray через существующую транзакцию.\n  Изменение пользователя в реальной корневой системе записывает конфигурацию и перезапускает службу. Перед\n  продолжением подтвердите цель и последствия.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на подключение в этом списке скрыты.\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: r145-user2. Затем выберите S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Показать данные подключения выбранного пользователя\n  C  Показать QR-код выбранного пользователя\n  U  Изменить учётные данные выбранного пользователя (UUID)\n  R  Удалить пользователя…\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на подключение в этом списке скрыты.\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: abc@x.test. Затем выберите S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Показать данные подключения выбранного пользователя\n  C  Показать QR-код выбранного пользователя\n  U  Изменить учётные данные выбранного пользователя (UUID)\n  R  Удалить пользователя… · защищён\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 8,
+      "rendered": "  Пользователи / Добавить\n  пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически;\n  дополнительные UUID-параметры — на\n  странице подтверждения\n\n  0  Отмена  ?  Справка  L  Язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Пользователи / Добавить\n  пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray работает · ● Nginx работает\n  TLS + ws · Порт 8443\n  Пользователи 2 · Серт. 1 дн.\n\n  Срок сертификата истекает или истёк.\n  Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход  ?  Справка  L  Язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные\n  настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 19,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот\n  пользователь не сможет устанавливать\n  новые соединения.\n  Другие пользователи и общие short ID\n  не изменятся.\n  Существующие сеансы могут\n  продолжиться или прерваться в\n  зависимости от соединения;\n  немедленное отключение не\n  гарантируется.\n  Подтверждение записывает управляемую\n  конфигурацию и перезапускает Xray\n  через существующую транзакцию.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Ws · 10000 · 2 польз.\n  Выбрано: r145-user2. Затем выберите\n  S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить\n\n  0  Назад  ?  Справка  L  Язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Ws · 10000 · 2 польз.\n  Выбрано: abc@x.test. Затем выберите\n  S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить · защищён\n\n  0  Назад  ?  Справка  L  Язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 8,
+      "rendered": "  Пользователи / Добавить\n  пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически;\n  дополнительные UUID-параметры — на\n  странице подтверждения\n\n  0  Отмена  ?  Справка  L  Язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  Пользователи / Добавить\n  пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 16,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray работает · ● Nginx работает\n  TLS + ws · Порт 8443\n  Пользователи 2 · Серт. 1 дн.\n\n  Срок сертификата истекает или истёк.\n  Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход  ?  Справка  L  Язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные\n  настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 24,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот\n  пользователь не сможет устанавливать\n  новые соединения.\n  Другие пользователи и общие short ID\n  не изменятся.\n  Существующие сеансы могут\n  продолжиться или прерваться в\n  зависимости от соединения;\n  немедленное отключение не\n  гарантируется.\n  Подтверждение записывает управляемую\n  конфигурацию и перезапускает Xray\n  через существующую транзакцию.\n  Изменение пользователя в реальной\n  корневой системе записывает\n  конфигурацию и перезапускает службу.\n  Перед продолжением подтвердите цель\n  и последствия.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на\n  подключение в этом списке скрыты.\n  Ws · 10000 · 2 польз.\n  Выбрано: r145-user2. Затем выберите\n  S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить\n\n  0  Назад  ?  Справка  L  Язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на\n  подключение в этом списке скрыты.\n  Ws · 10000 · 2 польз.\n  Выбрано: abc@x.test. Затем выберите\n  S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить · защищён\n\n  0  Назад  ?  Справка  L  Язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически; дополнительные UUID-параметры — на странице\n  подтверждения\n\n  0  Отмена   ·   ?  Справка   ·   L  Сменить язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Менеджер Xray 0.2.0-phase04\n\n  ● Xray работает                         ● Nginx работает\n  TLS + ws                                Порт 8443\n  Пользователи 2                          Серт. 1 дн.\n\n  Срок сертификата истекает или истёк. Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот пользователь не сможет устанавливать новые\n  соединения.\n  Другие пользователи и общие short ID не изменятся.\n  Существующие сеансы могут продолжиться или прерваться в зависимости от\n  соединения; немедленное отключение не гарантируется.\n  Подтверждение записывает управляемую конфигурацию и перезапускает Xray через\n  существующую транзакцию.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Пользователи\n\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: r145-user2. Затем выберите S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / Пользователи\n\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: abc@x.test. Затем выберите S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Обмен\n  C  QR-код\n  U  UUID\n  R  Удалить · защищён\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Узел: Ws · 10000\n  UUID создаётся автоматически; дополнительные UUID-параметры — на странице\n  подтверждения\n\n  0  Отмена   ·   ?  Справка   ·   L  Сменить язык\n\n  Введите имя пользователя ›\n"
+    },
+    {
+      "id": "ru-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  Пользователи / Добавить пользователя…\n\n  Отменено; изменения не внесены.\n\n  0  Назад\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Менеджер Xray 0.2.0-phase04\n\n  ● Xray работает                         ● Nginx работает\n  TLS + ws                                Порт 8443\n  Пользователи 2                          Серт. 1 дн.\n\n  Срок сертификата истекает или истёк. Проверьте продление.\n  4  Сертификаты\n\n  1  Узлы и ссылки\n  2  Пользователи\n  3  Сеть и безопасность\n  4  Сертификаты\n  5  Работа и диагностика\n  6  Обслуживание и обновления\n  7  Настройки\n\n  0  Выход   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › 0\n"
+    },
+    {
+      "id": "ru-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  Сменить язык\n\n  Только для этого сеанса; системные настройки не изменены.\n\n  1  简体中文\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский   ✓ Текущий\n  6  한국어\n\n  0  Отмена\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Пользователи / Удалить пользователя…\n\n  Пользователь: r145-user2\n  Входящее подключение: Ws · 10000\n\n  После применения удаления этот пользователь не сможет устанавливать новые\n  соединения.\n  Другие пользователи и общие short ID не изменятся.\n  Существующие сеансы могут продолжиться или прерваться в зависимости от\n  соединения; немедленное отключение не гарантируется.\n  Подтверждение записывает управляемую конфигурацию и перезапускает Xray через\n  существующую транзакцию.\n  Изменение пользователя в реальной корневой системе записывает конфигурацию и\n  перезапускает службу. Перед продолжением подтвердите цель и последствия.\n\n  1  Подтвердить удаление\n  0  Отмена (по умолчанию)\n  Подтверждение действия › "
+    },
+    {
+      "id": "ru-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на подключение в этом списке скрыты.\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: r145-user2. Затем выберите S/C/U/R для этого пользователя.\n\n  1  abc@x.test · Основной\n  2  ▸ r145-user2\n\n  A  Добавить\n  S  Показать данные подключения выбранного пользователя\n  C  Показать QR-код выбранного пользователя\n  U  Изменить учётные данные выбранного пользователя (UUID)\n  R  Удалить пользователя…\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "ru-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / Пользователи\n\n  Учётные данные и ссылки на подключение в этом списке скрыты.\n  Узел: Ws · 10000 · Пользователи: 2\n  Выбрано: abc@x.test. Затем выберите S/C/U/R для этого пользователя.\n\n  1  ▸ abc@x.test · Основной\n  2  r145-user2\n\n  A  Добавить\n  S  Показать данные подключения выбранного пользователя\n  C  Показать QR-код выбранного пользователя\n  U  Изменить учётные данные выбранного пользователя (UUID)\n  R  Удалить пользователя… · защищён\n\n  0  Назад   ·   ?  Справка   ·   L  Сменить язык\n  Выберите действие › "
+    },
+    {
+      "id": "zh-120x24-add-user",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID 选项\n\n  0  取消   ·   ?  帮助   ·   L  切换语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-120x24-cancel",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x24-home",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray：运行中                                              ● Nginx：运行中\n  协议：TLS + ws                                              端口 8443\n  用户 2                                                      证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-120x24-language",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x24-remove-preview",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重启 Xray。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-120x24-selected",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 用户管理\n\n  节点：Ws · 10000 · 用户：2\n  已选：r145-user2。然后用 S/C/U/R 操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x24-users",
+      "columns": 120,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 用户管理\n\n  节点：Ws · 10000 · 用户：2\n  已选：abc@x.test。然后用 S/C/U/R 操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除 · 受保护\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x40-add-user",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID 选项\n\n  0  取消   ·   ?  帮助   ·   L  切换语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-120x40-cancel",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x40-home",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray：运行中                                              ● Nginx：运行中\n  协议：TLS + ws                                              端口 8443\n  用户 2                                                      证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-120x40-language",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x40-remove-preview",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重启 Xray。\n  真实根目录用户变更会写入系统配置并重启服务。继续前必须明确确认目标与影响。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-120x40-selected",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  节点：Ws · 10000 · 用户：2\n  已选：r145-user2。然后用 S/C/U/R 操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  查看所选用户的连接信息\n  C  显示所选用户的二维码\n  U  修改所选用户的凭据（UUID）\n  R  删除用户…\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-120x40-users",
+      "columns": 120,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  节点：Ws · 10000 · 用户：2\n  已选：abc@x.test。然后用 S/C/U/R 操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  查看所选用户的连接信息\n  C  显示所选用户的二维码\n  U  修改所选用户的凭据（UUID）\n  R  删除用户… · 受保护\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x24-add-user",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID\n  选项\n\n  0  取消  ?  帮助  L  语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-40x24-cancel",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x24-home",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray 运行中 · ● Nginx 运行中\n  TLS + ws · 端口 8443\n  用户 2 · 证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出  ?  帮助  L  语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-40x24-language",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x24-remove-preview",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连\n  接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重\n  启 Xray。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-40x24-selected",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  Ws · 10000 · 用户 2\n  已选：r145-user2。然后用 S/C/U/R\n  操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除\n\n  0  返回上一级  ?  帮助  L  语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x24-users",
+      "columns": 40,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  Ws · 10000 · 用户 2\n  已选：abc@x.test。然后用 S/C/U/R\n  操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除 · 受保护\n\n  0  返回上一级  ?  帮助  L  语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x40-add-user",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 6,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID\n  选项\n\n  0  取消  ?  帮助  L  语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-40x40-cancel",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x40-home",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray 运行中 · ● Nginx 运行中\n  TLS + ws · 端口 8443\n  用户 2 · 证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出  ?  帮助  L  语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-40x40-language",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x40-remove-preview",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连\n  接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重\n  启 Xray。\n  真实根目录用户变更会写入系统配置并重\n  启服务。继续前必须明确确认目标与影响\n  。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-40x40-selected",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  Ws · 10000 · 用户 2\n  已选：r145-user2。然后用 S/C/U/R\n  操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除\n\n  0  返回上一级  ?  帮助  L  语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-40x40-users",
+      "columns": 40,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 14,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  Ws · 10000 · 用户 2\n  已选：abc@x.test。然后用 S/C/U/R\n  操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除 · 受保护\n\n  0  返回上一级  ?  帮助  L  语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x24-add-user",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID 选项\n\n  0  取消   ·   ?  帮助   ·   L  切换语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-80x24-cancel",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x24-home",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray 运行中                           ● Nginx 运行中\n  TLS + ws                                端口 8443\n  用户 2                                  证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-80x24-language",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x24-remove-preview",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重启 Xray。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-80x24-selected",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 用户管理\n\n  节点：Ws · 10000 · 用户：2\n  已选：r145-user2。然后用 S/C/U/R 操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x24-users",
+      "columns": 80,
+      "rows": 24,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 12,
+      "rendered": "  Idleleo / 用户管理\n\n  节点：Ws · 10000 · 用户：2\n  已选：abc@x.test。然后用 S/C/U/R 操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  分享\n  C  二维码\n  U  UUID\n  R  移除 · 受保护\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x40-add-user",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 5,
+      "rendered": "  用户管理 / 添加用户…\n\n  节点：Ws · 10000\n  UUID：自动生成；确认页提供高级 UUID 选项\n\n  0  取消   ·   ?  帮助   ·   L  切换语言\n\n  输入用户名称 ›\n"
+    },
+    {
+      "id": "zh-80x40-cancel",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 4,
+      "rendered": "  用户管理 / 添加用户…\n\n  已取消，未执行更改。\n\n  0  返回上一级\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x40-home",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 15,
+      "rendered": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray 运行中                           ● Nginx 运行中\n  TLS + ws                                端口 8443\n  用户 2                                  证书 1 天\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › 0\n"
+    },
+    {
+      "id": "zh-80x40-language",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 10,
+      "rendered": "  切换语言\n\n  仅本次会话使用；未写入系统设置。\n\n  1  简体中文   ✓ 当前\n  2  English\n  3  Français\n  4  فارسی\n  5  Русский\n  6  한국어\n\n  0  取消\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x40-remove-preview",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 11,
+      "rendered": "  用户管理 / 删除用户…\n\n  用户：r145-user2\n  入站节点：Ws · 10000\n\n  移除生效后，该用户将无法建立新连接。\n  其他用户和共享 short ID 保持不变。\n  既有会话可能继续或中断，取决于实时连接；不承诺立即断开。\n  确认后将通过现有事务写入受管配置并重启 Xray。\n  真实根目录用户变更会写入系统配置并重启服务。继续前必须明确确认目标与影响。\n\n  1  确认移除\n  0  取消（默认）\n  操作确认 › "
+    },
+    {
+      "id": "zh-80x40-selected",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  节点：Ws · 10000 · 用户：2\n  已选：r145-user2。然后用 S/C/U/R 操作该用户。\n\n  1  abc@x.test · 主用户\n  2  ▸ r145-user2\n\n  A  添加\n  S  查看所选用户的连接信息\n  C  显示所选用户的二维码\n  U  修改所选用户的凭据（UUID）\n  R  删除用户…\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    },
+    {
+      "id": "zh-80x40-users",
+      "columns": 80,
+      "rows": 40,
+      "issues": [],
+      "overWidthRows": [],
+      "nonemptyRows": 13,
+      "rendered": "  Idleleo / 用户管理\n\n  此列表隐藏凭据和连接链接。\n  节点：Ws · 10000 · 用户：2\n  已选：abc@x.test。然后用 S/C/U/R 操作该用户。\n\n  1  ▸ abc@x.test · 主用户\n  2  r145-user2\n\n  A  添加\n  S  查看所选用户的连接信息\n  C  显示所选用户的二维码\n  U  修改所选用户的凭据（UUID）\n  R  删除用户… · 受保护\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › "
+    }
+  ]
+}

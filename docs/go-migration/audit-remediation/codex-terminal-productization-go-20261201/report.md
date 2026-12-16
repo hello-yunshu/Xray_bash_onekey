@@ -1,3 +1,19 @@
+# Round147 增量：六语×尺寸显示矩阵与真实恢复失败回滚
+
+本轮产品代码仍为 **`df8db2579`**，没有修改菜单业务逻辑、CLI/JSON schema、事务、权限或回滚实现。新增的 `internal/cli/menu_locale_audit_test.go` 是默认 skip 的 opt-in 显示矩阵导出测试；r147a 重新构建的 `idleleo` SHA-256 仍为 **`6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4`**，与 Round147 真实 PTY 候选完全一致。
+
+**D1 六语显示覆盖。** 在一次性双用户 TLS+WS 节点完成 **252/252 个真实 PTY 导航组合**：6 语（zh/en/fr/fa/ru/ko）× 6 尺寸（40/80/120 列 × 24/40 行）× 7 页面（home、language、users、selected、add-user、remove-preview、cancel）。驱动失败 0，耗时 433.3 秒。添加和删除均停在输入或确认前，cancel 在用户名提示输入 `0`；配置 SHA 前后均为 `f96d99be…fcd`，证明这些采集没有业务写入。另导出 **108/108 个 typed-state 结果页**：6 语 × 6 尺寸 × ok/partial/rolled-back，共 108 页、无分页遗漏。结果页明确标记为 **显示夹具，不是事务、探测或回滚证据**。合计 **360 个显示组合**，最终清屏帧的行宽、空网格、裸 `menu.*` 键和返回项检查为 **nav 252/252、result 108/108，bad=0**。原始 PTY、屏幕字节、记录和校验 JSON 在 [Round147 证据目录](evidence/round147-20261217/)，账本见 [menu-coverage-round147.json](menu-coverage-round147.json)。
+
+辅助 pyte 网格曾报告 48 项超宽；复核确认是宽字符填充/拆行伪影，不作为产品缺陷，也不与最终清屏帧的 0 bad 混用。失败的 `vt-validation.json` 原样保留并标记为不用于门禁。本轮仍未覆盖每个真实业务操作 × 六语 × 尺寸、原生波斯语 shaping/bidi、Windows Terminal/ConPTY、手机 SSH、物理终端或 owner 视觉签收；结构通过和少量重建 PNG 都不等于这些结论。
+
+**真实恢复失败与自动回滚。** 在同一 disposable 节点先保留恢复前配置和临时用户，再注入一次性 Xray `ExecStartPre` 失败并执行真实 `backup restore --container --json`。命令 **rc=1**，stderr 保留 `systemctl restart xray` 失败；`restore.json` 为 **`ROLLED_BACK`**。逐项比较全部 **10 个恢复目标**，当前 SHA-256 均等于 journal 的 `oldSha256`，无 mismatch；Xray 配置回到 **`adf1be4c…e7c2`**，恢复前临时用户仍在。pre-restore 归档可读，含 10 个受管文件和 1 个 manifest；当前事务快照目录已删除，`restore-*` 目录残留为 0。清理故障注入后，Xray/Nginx active，真实客户端经 Nginx/Xray 请求 `http://example.com/` 得到 **HTTP/1.1 200 OK / 589 bytes**，doctor 汇总 **ok=9、warn=4、fail=0**。这证明该次“服务应用失败→自动回滚→恢复前文件与数据面保留”，不证明进程中断/断电恢复、所有恢复错误、公网探测或全部拓扑。详见 [回滚状态](evidence/round147-20261217/restore-rollback/post-rollback-state.json) 与 [回滚后探测](evidence/round147-20261217/restore-rollback/post-rollback-probe.json)。
+
+**门禁。** r147a 的全量 `go test ./... -count=1`、`go vet ./...`、CLI/deploy/xraycfg race、catalog **1,562** 和 idleleo build 全部通过；`idleleo-recover` 也构建成功，SHA-256 `ea00cd7c…25d0`。远端完整工作树中的 i18n Python 测试 **56/56 PASS**，ledger transition **17/17 PASS**。新增审计测试在未设置 `IDLELEO_LOCALE_AUDIT_DIR` 时按设计 skip，定向测试通过。本机缺少 Go 时的 13 个 i18n 错误/失败和精简远端目录缺少 workflow 的 3 个错误均为执行环境问题；补齐 Go 工具链与既有工作流文件后同一套 56 项测试通过，没有修改测试预期。日志见 [gates](evidence/round147-20261217/gates/)。
+
+**CI 与总体结论。** 起始远端 HEAD `401a78949` 的 8/8 可见成功只属于该 SHA，不自动适用于本轮提交；Round147 新 HEAD 的推送与最终 CI 快照在提交后回填。34 OPS 分类及历史批准差异未重签，D2-07/D2-13、迁移/secondary、正向签名更新、公共 ACME、BBR 真实 apply/rollback、完整拓扑/旧会话、在线 Actions 和 D2/OPS 等既有开放项不被本轮证据关闭。整体仍 **NO_GO / OPEN**，Goal 保持 active，发布仍 NO。未合并 main、打 tag、正式发布或操作生产 VPS。
+
+---
+
 # Round146 增量：r145d 最终候选矩阵、多用户/恢复补证
 
 以产品提交 `df8db2579` 的同一候选 **r145d / `6a683bd7…be9c4`** 在全新一次性 systemd 容器重跑真实矩阵：**65 PASS / 1 FAIL / 38 PTY**。真实安装、metadata、Xray active、baseline 与新端口 SOCKS 均为 HTTP 301/167 bytes；占用端口拒绝保持旧端口和客户端可用，443→8443 成功；添加/取消用户、故障首页、六语首页/取消、ASCII/NO_COLOR、响应式、卸载和 legacy 首页完成。唯一 FAIL 仍是旧采集器等待 `Cancel (default)`，实际为 `Default is cancel`，未改断言或门禁，也不宣称干净重跑。首次新容器漏设 `IDLELEO_ALLOW_SYSTEM_WRITES` 导致安装前置检查拒绝，该次未计入；修正后的夹具会拒绝缺少授权的运行，并把 PTY 结束与业务检查分开。

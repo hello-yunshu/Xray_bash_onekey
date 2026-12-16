@@ -1,0 +1,147 @@
+{
+  "round": 147,
+  "date": "2026-12-17",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "r145d / r147a rebuild",
+  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "purpose": "Close specific D1 display-matrix and restore-failure evidence gaps; do not relabel historical task approvals or owner acceptance.",
+  "displayMatrix": {
+    "realPTYNavigation": {
+      "combinations": 252,
+      "languages": 6,
+      "sizes": 6,
+      "pages": 7,
+      "driverFailures": 0,
+      "configShaBeforeAndAfter": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+      "evidence": "evidence/round147-20261217/nav/",
+      "status": "STRUCTURAL_PASS_NOT_SEMANTIC_OR_OWNER_PASS"
+    },
+    "typedResults": {
+      "combinations": 108,
+      "states": [
+        "ok",
+        "partial",
+        "rolled-back"
+      ],
+      "pages": 108,
+      "pageCountTotal": 108,
+      "kind": "typed-result-display-fixture-not-transaction-evidence",
+      "evidence": "evidence/round147-20261217/results/",
+      "status": "STRUCTURAL_PASS_NOT_TRANSACTION_EVIDENCE"
+    },
+    "totalDisplayCombinations": 360,
+    "finalFrameValidation": {
+      "navBad": 0,
+      "resultBad": 0,
+      "checks": [
+        "row over width",
+        "unresolved menu.* key",
+        "empty grid",
+        "missing zero return"
+      ]
+    },
+    "auxiliaryVT": {
+      "reportedOverWidth": 48,
+      "acceptedForGate": false,
+      "reason": "pyte wide-cell/split-line artifacts; retained as failed diagnostic"
+    },
+    "notCovered": [
+      "every business operation in every language and size",
+      "native Persian shaping and bidi",
+      "Windows Terminal/ConPTY",
+      "mobile SSH",
+      "physical terminal/color/glyph independent visual sign-off",
+      "owner acceptance"
+    ]
+  },
+  "restoreRollback": {
+    "kind": "real-service-failure-injection-automatic-transaction-rollback",
+    "exitCode": 1,
+    "journalState": "ROLLED_BACK",
+    "restoreTargets": 10,
+    "targetsMatchingPreRestoreSha256": 10,
+    "configSha256": "adf1be4cccb3f1599e8c79817e02ca7ffbfcf2c7143f7a1acae47ab74bd5e7c2",
+    "preRestoreMarkerUserPresent": true,
+    "preRestoreArchive": "10 managed files + manifest, readable",
+    "snapshotDirectoriesRemaining": 0,
+    "xrayActive": true,
+    "nginxActive": true,
+    "postRollbackClientProbe": "PASS: real client HTTP 200; doctor summary ok=9 warn=4 fail=0",
+    "evidence": "restore-rollback/",
+    "boundary": "One disposable TLS+WS container and one injected Xray restart failure. This proves automatic rollback for that failure, not interrupted-process/power-loss recovery, every restore error, public Internet probing or all topologies."
+  },
+  "d2TaskStatus": [
+    {
+      "task": "install / migration",
+      "status": "PRIMARY_INSTALL_UNINSTALL_AND_LEGACY_HOME_REAL; MIGRATION_EXECUTION_OPEN",
+      "currentOrHistoricalEvidence": "Round145 fresh systemd install/uninstall and legacy fixture; fixed-history Bash/Go migration comparison not newly closed here"
+    },
+    {
+      "task": "add / remove users",
+      "status": "REAL_ADD_CANCEL_REMOVE_PREVIEW_AND_HISTORICAL_REMOVAL; ALL_LANGUAGE_WRITE_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round147 no-write six-language add/remove/cancel navigation; Round146 non-primary preview; earlier real removal evidence remains bound to its own SHA"
+    },
+    {
+      "task": "public port",
+      "status": "REAL_SUCCESS_REFUSAL_PARTIAL_AND_CLIENT_PROBE; FULL_TOPOLOGY_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round145/146 real 443->8443, occupied-port refusal, 9443->8443 committed/partial and external HTTP 200; Round147 only typed result display states"
+    },
+    {
+      "task": "certificates",
+      "status": "PINNED_TLS_AND_RENEWAL_HISTORY; PUBLIC_ACME_AND_FINAL_SHA_FULL_FLOW_OPEN",
+      "currentOrHistoricalEvidence": "D2-14 Round26 PASS only for its defined Bash-owned HTTP-01 handoff; not re-signed for r145d"
+    },
+    {
+      "task": "services / logs",
+      "status": "REAL_SERVICE_LOG_ROTATION_REOPEN_AND_UNBAN_HISTORY; FULL_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round134 real due logrotate; Round135 Nginx postrotate/reopen and client 200; Round137 real fail2ban unban; not rerun in Round147"
+    },
+    {
+      "task": "update",
+      "status": "CHECK_AND_SIGNED_CHANNEL_HISTORY; D2-07_D2-13_OPEN",
+      "currentOrHistoricalEvidence": "No positive trusted upstream update or scheduler handoff closed in Round147"
+    },
+    {
+      "task": "backup / restore",
+      "status": "ROUND146_SUCCESS_PLUS_ROUND147_FAILURE_ROLLBACK_VERIFIED; INTERRUPTED_RECOVERY_OPEN",
+      "currentOrHistoricalEvidence": "Round146 real menu restore 10 files; Round147 injected Xray restart failure, ROLLED_BACK and all 10 old SHA-256 restored, post-rollback real client HTTP 200"
+    }
+  ],
+  "gates": {
+    "candidateRebuilt": "r147a",
+    "idleleoSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "sameAsPTYCandidate": true,
+    "goTestAll": "PASS",
+    "goVetAll": "PASS",
+    "race": [
+      "internal/cli",
+      "internal/deploy",
+      "internal/xraycfg"
+    ],
+    "catalogMessages": 1562,
+    "i18nPythonTests": "56 PASS (remote with Go toolchain and complete workflow directory)",
+    "ledgerTransitionTests": "17 PASS",
+    "recoverBuildSha256": "ea00cd7c052011d062fecc0858695ff4dd94959cdf8a279a60051ef370d425d0",
+    "defaultAuditExport": "SKIP when IDLELEO_LOCALE_AUDIT_DIR is unset; targeted test verified",
+    "logs": "gates/",
+    "note": "The new test file changes only opt-in audit export; product source and binary are unchanged from df8db2579/r145d."
+  },
+  "ci": {
+    "baseHeadAtStart": "401a78949",
+    "baseVisibleCI": "8/8 success for 401a78949 only",
+    "newHead": "PENDING_PUSH_AND_FINAL_SNAPSHOT",
+    "rule": "Do not carry old SHA green to the Round147 evidence/test commit or any later HEAD."
+  },
+  "opsLedger": {
+    "classification": "34 OPS retained: 32 DUAL plus OPS-14/27 prior APPROVED_DIFF",
+    "changedInRound147": false,
+    "note": "No historical approval is renewed by this evidence-only increment."
+  },
+  "independentReview": {
+    "sixLanguageSemanticAgent": "RUNNING_OR_PENDING_RESULT",
+    "ownerVisualAcceptance": "NOT_GRANTED",
+    "note": "Only actual returned findings may be recorded as review conclusions."
+  },
+  "safety": "Only disposable containers and test origins; no production VPS, main merge, tag or release. Push only work/go-hardening-parity-20261119."
+}

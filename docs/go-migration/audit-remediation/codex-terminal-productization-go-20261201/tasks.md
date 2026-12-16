@@ -1,4 +1,15 @@
-# 当前状态（2026-12-16，Round137）
+# 当前状态（2026-12-17，Round147）
+
+本轮没有改变 UX01–13 的整体验收结论，只补两项具体证据：
+
+- **UX11 / UX12（六语与终端显示）：PARTIAL / EVIDENCE_EXPANDED。** 六语 × 6 尺寸 × 7 个真实 PTY 导航页面共 252 组，以及六语 × 6 尺寸 × ok/partial/rolled-back 共 108 个 typed 结果页，最终清屏帧结构检查 0 bad；添加/删除未确认，配置 SHA 不变。结果夹具不是事务证据，结构检查不是语义、原生 RTL、物理终端或 owner 视觉签收。全业务×六语×尺寸仍不要求重复部署，但关键确认的独立语义复核与剩余真实任务动态消息仍未由本轮关闭。
+- **UX10（真实结果与恢复状态）：EVIDENCE_EXPANDED。** 真实恢复失败返回 rc=1，journal 为 ROLLED_BACK，10/10 目标与恢复前 SHA-256 一致，服务恢复 active，真实客户端 HTTP 200。仅证明本次 Xray restart 失败注入；中断/断电恢复、其他错误与全部拓扑仍 OPEN。
+
+r147a 全量 Go test/vet、CLI/deploy/xraycfg race、catalog 1,562、idleleo/idleleo-recover build 通过；i18n Python 56 项与 ledger 17 项通过。产品仍为 `df8db2579` / `6a683bd7…be9c4`，本轮新增 opt-in 审计测试与证据。D2-07、D2-13、迁移/secondary、正向签名更新、公共 ACME、BBR 真实写入、完整拓扑/旧会话、在线 Actions、D2/OPS、owner 视觉与整体 Goal 继续 **OPEN / NO_GO**。UX01–13 的逐项历史状态和证据边界以下方既有审计及 `menu-coverage-round147.json` 为准，本轮不重签任何历史 PASS 或 OPS14/27。
+
+---
+
+# 历史状态（Round137）
 
 Fail2ban 状态页新增 `B` 封禁对象列表与解封：严格校验 jail/IP 列表、编号/分页、默认 No，复用既有 core 并复查 live list。真实一次性 Nginx jail 中注入 TEST-NET IP 后，r137b 菜单解封成功且独立 status 确认清空；r137c 更新 B 提示并重拍 0 封禁/空列表，全量门禁通过，catalog 1,515，产品提交 `2a9d262fe`，SHA `df099886…fb2a3`。未覆盖 SSH/真实攻击/其他 jail/真实分页/六语 PTY。整体 **NO_GO / OPEN**。
 
