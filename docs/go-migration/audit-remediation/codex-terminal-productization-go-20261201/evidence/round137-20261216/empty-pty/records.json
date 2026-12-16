@@ -1,0 +1,16 @@
+[
+  {
+    "id": "status",
+    "kind": "real Fail2ban status with one injected test ban",
+    "candidateSha256": "df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3",
+    "raw": "raw/status.pty.log",
+    "text": "  View Fail2ban status / Firewall and Fail2ban\n\n  Fail2ban status is available. Query success is not presented as a successful installation or\n  jail change.\n  Jails: 2 · currently banned: 0 · total banned (reported): 1\n  Counts stay on this summary. Press B to inspect or unban selected addresses; no IP is shown in\n  the jail-count details.\n\n  2  View per-jail ban counts\n  B  Banned IPs / unban\n  R  Run again\n  D  Run diagnostics\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "empty-list",
+    "kind": "r137c empty ban list after verified unban",
+    "candidateSha256": "df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3",
+    "raw": "raw/empty-list.pty.log",
+    "text": "  Banned IP addresses\n\n  No currently banned IP was reported. Refresh after new bans are recorded.\n\n  0  Back\n\n  Choose an action ›\n"
+  }
+]

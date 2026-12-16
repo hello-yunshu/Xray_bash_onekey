@@ -1,16 +1,16 @@
 {
-  "currentRound": 136,
+  "currentRound": 137,
   "date": "2026-12-16",
-  "productHead": "a75d798cf3b6fc7eb7ce7d4fd0d0e8828fc42639",
+  "productHead": "2a9d262fef43a41ebe216dd583e98ff38e1190f0",
   "reportingBaseCommit": "a1046d51e7940d3281c495e50bae14edf2aeb57e",
   "previousProductHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
-  "candidate": "r136b",
-  "candidateSha256": "e3d46fe168d35ab88375b42f017b3adbc678ab4dd554aed3e2d1889e627f8fb0",
-  "catalogMessages": 1504,
-  "currentCoverage": "menu-coverage-round136.json",
+  "candidate": "r137c",
+  "candidateSha256": "df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3",
+  "catalogMessages": 1515,
+  "currentCoverage": "menu-coverage-round137.json",
   "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round136-20261216/evidence-index.json",
-  "currentCI": "pending fresh a75d798cf/06c319953 snapshot",
+  "currentEvidenceIndex": "evidence/round137-20261216/evidence-index.json",
+  "currentCI": "pending 2a9d262fe snapshot",
   "ciAtReportingBase": "product 71a0a2b20 7/8 visible success; evidence HEAD CI pending separate snapshot",
   "latestCompleteContractScreenBaseline": {
     "round": 133,
@@ -21,6 +21,12 @@
   "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
+    {
+      "round": 136,
+      "productHead": "a75d798cf",
+      "coverage": "menu-coverage-round136.json",
+      "note": "result hierarchy and backup create/verify; evidence 1592fdf71"
+    },
     {
       "round": 135,
       "productHead": "71a0a2b20",

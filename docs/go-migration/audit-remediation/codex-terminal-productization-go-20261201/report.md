@@ -1,3 +1,15 @@
+# Round137 增量：Fail2ban 封禁对象列表与真实菜单解封
+
+本轮把“误封后必须先记 jail/IP、再使用 CLI”的恢复断点接入状态页 `B`。复用既有 `fail2ban banned` JSON 与 `UnbanFail2banIP` core，没有新增第二套封禁管理逻辑。状态总览和各 jail 计数详情仍不显示 IP；只有用户主动进入 `B` 后，才严格解析每个 jail 的 `bannedIPs`，要求数组长度与 `currentlyBanned` 一致、地址合法且无重复。选择页每页 8 项，支持 N/P、非法编号本地重试和 0 取消；确认页只移除选定封禁，并明确“不加入信任忽略列表”。结果校验 jail/IP、unbanned/alreadyAbsent 和 remainingIPs，若目标仍在列表中则显示无法确认，不返回假成功。
+
+真实环境使用一次性 TLS 容器中的产品 `fail2ban install`：nginx-badbots 与 nginx-botsearch 写入并启用，sshd 和缺少日志的 Nginx jail 按原因跳过。向 nginx-badbots 注入 TEST-NET-3 保留地址 `203.0.113.250` 后，r137b 真实 PTY 完成 `状态 → B → 1 → 确认`；core 解封并复查，结果页显示剩余 0，独立 `fail2ban-client status` 同样为 Currently banned=0、Banned IP list 为空。没有操作 SSH、真实攻击封禁或生产主机。
+
+审查前自查发现中文/韩文成功与确认译文把 IP/jail 占位符顺序写反，已修正并新增六语“IP 必须在 jail 前”的语义测试。状态页旧提示仍要求用户使用高级 CLI，也改为“按 B 查看或解封”；r137c 在解封后以 0 封禁状态重拍新提示和空列表。最终 **r137c / `df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3`** 全量 test/vet/race/catalog 1,515/build 通过。真实有封禁/解封帧绑定 r137b `ecd981c4…a4d9d`，r137c 只改变状态提示并增加顺序测试，不把空列表帧冒充解封瞬间。
+
+整体仍 **NO_GO / OPEN**：只验证一个 Nginx jail 的手动注入封禁，未覆盖 SSH、真实攻击流量、其他 jail、超过 8 个对象的真实分页、六语真实 PTY 或阻断策略编辑。详见 [Round137 账本](menu-coverage-round137.json) 与 [证据摘要](evidence/round137-20261216/summary.json)。
+
+---
+
 # Round136 增量：配置编辑结果去重、六语窄屏回归与备份创建/校验
 
 本轮产品提交 **`a75d798cf`**，测试补强提交 **`06c319953`**，catalog **1,504**；最终产品候选 **r136b / `e3d46fe168d35ab88375b42f017b3adbc678ab4dd554aed3e2d1889e627f8fb0`** 全量 test/vet/CLI+deploy+xraycfg race/catalog/build 通过。真实 gRPC 编辑页暴露出 `Configuration committed` 同时作为标题和绿色勾选项的重复；独立审查又指出 probe 成功时“client request verified”标题会与下方 client-ok 行再次重复。最终按 SCREEN_SPEC 改为：未验证时标题为“配置已提交，业务验证未完成”，probe 通过时标题为稳定的“修改已完成”；下方分别保留“配置校验通过”、服务状态和唯一客户端检查行，不让 COMMITTED 冒充数据面成功。六语测试覆盖两种状态、参数与唯一 client-ok 行，且 40×24 无需滚动、无未解析键。

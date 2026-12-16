@@ -1,4 +1,10 @@
-# 当前状态（2026-12-16，Round136）
+# 当前状态（2026-12-16，Round137）
+
+Fail2ban 状态页新增 `B` 封禁对象列表与解封：严格校验 jail/IP 列表、编号/分页、默认 No，复用既有 core 并复查 live list。真实一次性 Nginx jail 中注入 TEST-NET IP 后，r137b 菜单解封成功且独立 status 确认清空；r137c 更新 B 提示并重拍 0 封禁/空列表，全量门禁通过，catalog 1,515，产品提交 `2a9d262fe`，SHA `df099886…fb2a3`。未覆盖 SSH/真实攻击/其他 jail/真实分页/六语 PTY。整体 **NO_GO / OPEN**。
+
+---
+
+# 历史状态（Round136）
 
 配置编辑结果页已去除重复 committed/client 结论：partial 使用“配置已提交，业务验证未完成”，probe 成功使用稳定“修改已完成”，配置/服务/客户端检查行各自独立。六语语义与 40×24 布局回归通过；r136b 全量门禁通过，catalog 1,504。真实 r136a gRPC v2 客户端 200/589，真实备份创建 10 files 并校验同一归档 10 entries；未执行恢复。整体仍 **NO_GO / OPEN**。
 

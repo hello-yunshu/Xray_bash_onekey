@@ -1,0 +1,17 @@
+{
+  "round": 137,
+  "productCommit": "2a9d262fe",
+  "candidate": "r137c",
+  "entrypoints": {
+    "report": "../../report.md",
+    "coverage": "../../menu-coverage-round137.json",
+    "gates": "r137c-full-gates.log",
+    "summary": "summary.json"
+  },
+  "boundaries": [
+    "one Nginx test jail and manual TEST-NET ban",
+    "r137b actual unban, r137c zero-ban status/empty state",
+    "not SSH/active attack/all jails/six-language PTY",
+    "overall NO_GO_OPEN"
+  ]
+}
