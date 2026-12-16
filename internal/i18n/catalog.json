@@ -21382,31 +21382,31 @@
     },
     "menu.network.block.objects.title": {
       "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
-      "source": "Blocked countries and custom lists",
+      "source": "Blocking objects",
       "translations": {
-        "en": "Blocked countries and custom lists",
-        "zh": "阻断的国家/地区与自定义列表",
-        "fr": "Pays/régions et listes personnalisées bloqués",
-        "fa": "کشورها/مناطق و فهرست‌های سفارشی مسدودشده",
-        "ru": "Заблокированные страны/регионы и свои списки",
-        "ko": "차단된 국가/지역 및 사용자 지정 목록"
+        "en": "Blocking objects",
+        "zh": "阻断对象",
+        "fr": "Objets de blocage",
+        "fa": "اشیای مسدودسازی",
+        "ru": "Объекты блокировки",
+        "ko": "차단 객체"
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "7629158acddd24bb02d7fcee5c5cd31325d91b2e0f870f976069d615fce74e20"
+      "sourceHash": "95298ba8dc97777fa6dab73a616ea0ef1d384a53c3d8d1e2e9978a8df0b2b205"
     },
     "menu.network.block.objects.intro": {
       "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
-      "source": "Add or remove saved objects. Changes apply only after you return and choose Apply.",
+      "source": "Edit saved lists. Return and choose Apply to change Xray.",
       "translations": {
-        "en": "Add or remove saved objects. Changes apply only after you return and choose Apply.",
-        "zh": "添加或删除已保存对象。只有返回并选择“应用”后才会生效。",
-        "fr": "Ajoutez ou supprimez des objets enregistrés. Les changements ne sont appliqués qu’après retour et choix d’application.",
-        "fa": "اشیای ذخیره‌شده را اضافه یا حذف کنید. تغییرات تنها پس از بازگشت و انتخاب اعمال می‌شوند.",
-        "ru": "Добавляйте и удаляйте сохранённые объекты. Изменения применятся только после возврата и выбора «Применить».",
-        "ko": "저장된 객체를 추가하거나 제거합니다. 돌아가서 적용을 선택한 후에만 변경 사항이 적용됩니다."
+        "en": "Edit saved lists. Return and choose Apply to change Xray.",
+        "zh": "编辑已保存列表；返回并选择“应用”后才会修改 Xray。",
+        "fr": "Modifiez les listes enregistrées. Revenez et choisissez Appliquer pour modifier Xray.",
+        "fa": "فهرست‌های ذخیره‌شده را ویرایش کنید. برای تغییر Xray بازگردید و اعمال را انتخاب کنید.",
+        "ru": "Изменяйте сохранённые списки. Чтобы изменить Xray, вернитесь и выберите «Применить».",
+        "ko": "저장된 목록을 편집합니다. Xray를 변경하려면 돌아가서 적용을 선택하세요."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "69e4d1b0dfa65246429fcba5fcc222d2f4dbd80a4f2a12d0fa4ad22d84a84735"
+      "sourceHash": "f6a1c715a03cb3d13fdc94774f027bf91e67a1db4dc98a86c2ee5b29b7e550fa"
     },
     "menu.network.block.objects.countrySummary": {
       "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
@@ -21438,17 +21438,17 @@
     },
     "menu.network.block.objects.categoryHint": {
       "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
-      "source": "Choose a visible number to remove, or use the actions below. 0 returns.",
+      "source": "Number: remove · A: add · N/P: pages · 0: back.",
       "translations": {
-        "en": "Choose a visible number to remove, or use the actions below. 0 returns.",
-        "zh": "选择当前页可见编号可删除对象，或使用下方操作；0 返回。",
-        "fr": "Choisissez un numéro visible pour supprimer un objet ou utilisez les actions ci-dessous. 0 pour revenir.",
-        "fa": "برای حذف شیء، شمارهٔ قابل‌مشاهده را انتخاب کنید یا از کارهای زیر استفاده کنید. 0 بازگشت.",
-        "ru": "Выберите видимый номер для удаления объекта или используйте действия ниже. 0 — назад.",
-        "ko": "표시된 번호를 선택해 객체를 제거하거나 아래 작업을 사용하세요. 0은 뒤로가기입니다."
+        "en": "Number: remove · A: add · N/P: pages · 0: back.",
+        "zh": "编号：删除 · A：添加 · N/P：翻页 · 0：返回。",
+        "fr": "Numéro : retirer · A : ajouter · N/P : pages · 0 : retour.",
+        "fa": "شماره: حذف · A: افزودن · N/P: صفحه‌ها · 0: بازگشت.",
+        "ru": "Номер: удалить · A: добавить · N/P: страницы · 0: назад.",
+        "ko": "번호: 제거 · A: 추가 · N/P: 페이지 · 0: 뒤로."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "b237b44d4b480f20ff30a1820bab10bcc041ffa9ea82f6a4dbaa513d15be9bb7"
+      "sourceHash": "381dbcebf80300bc520dafa8cfa8b82a941800178e063ef83bfdee0f3e3f00d6"
     },
     "menu.network.block.objects.empty": {
       "context": "Go menu blocking object editor: countries, custom domains and custom IPs",
