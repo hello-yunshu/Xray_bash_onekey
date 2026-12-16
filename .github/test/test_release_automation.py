@@ -138,6 +138,12 @@ class ReleaseAutomationTests(unittest.TestCase):
             manifest_files[f"repository_files/{rel}"] = MODULE.hashlib.sha256(blob).hexdigest()
         manifest = {"schemaVersion": 1, "bundleSha256": MODULE.hashlib.sha256(b"bundle").hexdigest(),
                     "canonicalDigest": "a" * 64, "files": manifest_files}
+        # D02: the pin generator exports the helper map from the manifest; every
+        # supported triple must be present in the canonical manifest.
+        for index, triple in enumerate(MODULE.NATIVE_TRIPLES):
+            manifest_files[MODULE.NATIVE_HELPER_REL.format(triple=triple)] = (
+                f"{index + 1:02d}" * 32
+            )
         integration.mkdir(parents=True, exist_ok=True)
         (integration / "CANONICAL_MANIFEST.json").write_text(json.dumps(manifest))
         for rel, blob in {
@@ -210,6 +216,93 @@ class ReleaseAutomationTests(unittest.TestCase):
                 cwd=xray, text=True).splitlines())
             self.assertIn("D\trill_payload/python/rill_xray_agent/old.py", staged)
             self.assertIn("D\tscripts/rill_xray_agent_stale.sh", staged)
+
+    def test_apply_writes_pin_v2_and_second_apply_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            xray, rill = self._canonical_fixture(Path(tmp))
+            MODULE.run("git", "init", cwd=xray)
+            MODULE.run("git", "config", "user.email", "test@example.com", cwd=xray)
+            MODULE.run("git", "config", "user.name", "test", cwd=xray)
+            MODULE.run("git", "add", ".", cwd=xray)
+            MODULE.run("git", "commit", "-m", "fixture", cwd=xray)
+            with mock.patch.object(MODULE, "run"):
+                MODULE.apply_rill(xray, rill, "a" * 40)
+            pin = json.loads((xray / MODULE.PIN_FILE).read_text())
+            self.assertEqual(pin["schemaVersion"], 2)
+            self.assertEqual(pin["canonicalCommit"], "a" * 40)
+            self.assertEqual(pin["bundleSha256"], MODULE.hashlib.sha256(b"bundle").hexdigest())
+            self.assertEqual(set(pin["nativeHelpers"]), set(MODULE.NATIVE_TRIPLES))
+            self.assertEqual(pin["nativeHelpers"]["x86_64-linux-musl"]["asset"],
+                             "rill-xray-agent-install-x86_64-linux-musl")
+            # The stale files are gone from the worktree but still tracked: a
+            # second apply must not raise FileNotFoundError.
+            self.assertFalse((xray / "rill_payload/python/rill_xray_agent/old.py").exists())
+            with mock.patch.object(MODULE, "run"):
+                MODULE.apply_rill(xray, rill, "a" * 40)
+            self.assertEqual(json.loads((xray / MODULE.PIN_FILE).read_text()), pin)
+
+    def test_pin_reader_rejects_unknown_and_partial_helper_maps(self):
+        for broken in (
+            {"schemaVersion": 3, "canonicalCommit": "a" * 40, "canonicalDigest": "b" * 64},
+            {"schemaVersion": 2, "canonicalCommit": "a" * 40, "canonicalDigest": "b" * 64,
+             "nativeHelpers": {}},
+            {"schemaVersion": 2, "canonicalCommit": "a" * 40, "canonicalDigest": "b" * 64,
+             "nativeHelpers": {"x86_64-linux-musl": {"asset": "wrong", "sha256": "c" * 64}}},
+            {"schemaVersion": 1, "canonicalCommit": "not-a-sha", "canonicalDigest": "b" * 64},
+        ):
+            with self.assertRaises(SystemExit):
+                MODULE.validate_pin(broken, Path("pin.json"))
+
+    def test_host_contract_v2_requires_both_surfaces(self):
+        import importlib
+        spec = importlib.util.spec_from_file_location(
+            "verify_contract", ROOT / "scripts/verify_rill_host_contract.py")
+        verify_contract = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(verify_contract)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            blob = (
+                "# BEGIN RILL XRAY AGENT INTEGRATION\n"
+                "x\n"
+                "# END RILL XRAY AGENT INTEGRATION\n"
+                "# BEGIN RILL XRAY AGENT RELEASE SURFACE\n"
+                "y\n"
+                "# END RILL XRAY AGENT RELEASE SURFACE\n"
+            )
+            (repo / "install.sh").write_text(blob)
+            contract = {
+                "schemaVersion": 2,
+                "contract": "xray-rill-host-surface",
+                "repository": "hello-yunshu/Xray_bash_onekey",
+                "hostOwnedFiles": {
+                    name: MODULE.hashlib.sha256(
+                        verify_contract.host_surface(blob.encode(), name)).hexdigest()
+                    for name in verify_contract.REGIONS
+                },
+                "semanticVersion": 2,
+            }
+            contract["digest"] = MODULE.hashlib.sha256(
+                verify_contract.canonical_payload(contract)).hexdigest()
+            path = repo / "HOST_CONTRACT.json"
+            path.write_text(json.dumps(contract))
+            with contextlib.redirect_stdout(io.StringIO()):
+                verify_contract.verify(repo, path)
+            # Dropping the release surface from a v2 contract must fail.
+            broken = dict(contract)
+            broken["hostOwnedFiles"] = {
+                "install.sh#RILL_XRAY_AGENT_INTEGRATION":
+                    contract["hostOwnedFiles"]["install.sh#RILL_XRAY_AGENT_INTEGRATION"],
+            }
+            broken["digest"] = MODULE.hashlib.sha256(
+                verify_contract.canonical_payload(broken)).hexdigest()
+            path.write_text(json.dumps(broken))
+            with self.assertRaises(SystemExit):
+                verify_contract.verify(repo, path)
+            # A real change inside the release surface must be detected.
+            (repo / "install.sh").write_text(blob.replace("y\n", "z\n"))
+            path.write_text(json.dumps(contract))
+            with self.assertRaises(SystemExit):
+                verify_contract.verify(repo, path)
 
     def test_update_api_changes_online_fields_only(self):
         with tempfile.TemporaryDirectory() as tmp:
