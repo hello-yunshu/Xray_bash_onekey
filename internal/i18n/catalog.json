@@ -19141,18 +19141,18 @@
       "sourceHash": "ce0ab98ff747086b1012ae2bad9d4d6f5f3fe21e69dad34243de9065dbcc8b26"
     },
     "menu.network.fail2ban.status.note": {
-      "source": "Banned IP addresses are intentionally omitted from this summary. Use the advanced CLI only when object-level review is required.",
-      "context": "Go menu Fail2ban read-only status: install state, jail counts and bounded names; banned IPs are not shown",
+      "source": "Counts stay on this summary. Press B to inspect or unban selected addresses; no IP is shown in the jail-count details.",
+      "context": "Go menu Fail2ban status summary; B opens bounded object-level ban list",
       "translations": {
-        "en": "Banned IP addresses are intentionally omitted from this summary. Use the advanced CLI only when object-level review is required.",
-        "zh": "本摘要有意不显示被封 IP。需要对象级审查时请使用高级 CLI。",
-        "fr": "Les adresses IP bannies sont volontairement omises de ce résumé. Utilisez la CLI avancée pour un examen par objet.",
-        "fa": "نشانی‌های IP مسدودشده عمداً در این خلاصه نمایش داده نمی‌شوند. برای بررسی شیءمحور از CLI پیشرفته استفاده کنید.",
-        "ru": "Заблокированные IP намеренно опущены в сводке. Для проверки по объектам используйте расширенный CLI.",
-        "ko": "이 요약에서는 차단된 IP 주소를 표시하지 않습니다. 객체 수준 검토가 필요하면 고급 CLI를 사용하세요."
+        "en": "Counts stay on this summary. Press B to inspect or unban selected addresses; no IP is shown in the jail-count details.",
+        "zh": "本页只显示计数。按 B 查看或解封选定地址；jail 计数详情不显示 IP。",
+        "fr": "Les comptages restent sur ce résumé. Appuyez sur B pour inspecter ou débannir une adresse ; les détails des jails n’affichent pas les IP.",
+        "fa": "شمارش‌ها در این خلاصه می‌مانند. برای مشاهده یا رفع مسدودیت نشانی انتخاب‌شده B را بزنید؛ جزئیات jail IPها را نشان نمی‌دهد.",
+        "ru": "На сводке отображаются только счётчики. Нажмите B, чтобы просмотреть или снять блокировку выбранного адреса; в деталях jail IP не показываются.",
+        "ko": "이 요약에는 집계만 표시됩니다. B를 눌러 선택한 주소를 확인하거나 차단 해제하세요. jail별 상세에서는 IP를 표시하지 않습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "0c3a956c5b477149c82b4d2b251258e975be1f5a48dcd9ec88fb67e0f650b758"
+      "sourceHash": "f9ea3a2cb6e2faf672f5ac159f44cb8620c53cf0a59427b226c38f73c1da7b87"
     },
     "menu.network.fail2ban.status.jailLine": {
       "source": "%s · currently banned: %d · total banned: %d",
@@ -21056,6 +21056,160 @@
         "ko": "변경이 완료되었습니다"
       },
       "sourceHash": "688088321e9be47ecca18cfd85e5b8f1c9502ce3cdfa2b63d1f87bcf3015a9ad",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.banned.action": {
+      "context": "Go Fail2ban status result action",
+      "source": "Banned IPs / unban",
+      "translations": {
+        "en": "Banned IPs / unban",
+        "zh": "查看封禁 IP / 解封",
+        "fr": "IP bannies / débannir",
+        "fa": "IPهای مسدود / رفع مسدودیت",
+        "ru": "Заблокированные IP / разбан",
+        "ko": "차단된 IP / 차단 해제"
+      },
+      "sourceHash": "3352b59b81376e7eefb55def785cae07191023cd6eda07489fdb1d3a80ac5320",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.banned.title": {
+      "context": "Go Fail2ban banned IP selector title",
+      "source": "Banned IP addresses",
+      "translations": {
+        "en": "Banned IP addresses",
+        "zh": "已封禁的 IP 地址",
+        "fr": "Adresses IP bannies",
+        "fa": "نشانی‌های IP مسدودشده",
+        "ru": "Заблокированные IP-адреса",
+        "ko": "차단된 IP 주소"
+      },
+      "sourceHash": "2e9d714cede1591317463b6377d1f58326bb0f389e8f621f1c4626c7f7278c9a",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.banned.choose": {
+      "context": "Go Fail2ban ban selection instruction",
+      "source": "Select a numbered ban to remove it. N/P changes pages; 0 cancels.",
+      "translations": {
+        "en": "Select a numbered ban to remove it. N/P changes pages; 0 cancels.",
+        "zh": "选择编号以移除对应封禁；N/P 翻页，0 取消。",
+        "fr": "Sélectionnez un numéro de bannissement à supprimer. N/P pour les pages ; 0 pour annuler.",
+        "fa": "برای حذف یک مسدودیت، شماره آن را انتخاب کنید. N/P برای صفحه‌ها؛ 0 برای لغو.",
+        "ru": "Выберите номер блокировки, чтобы снять её. N/P — страницы; 0 — отмена.",
+        "ko": "제거할 차단 번호를 선택하세요. N/P 페이지 이동, 0 취소."
+      },
+      "sourceHash": "2055c34aa8872df1e8e4951b48ab1b04bc77ded0cd764239b8f45168f6fa1546",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.banned.none": {
+      "context": "Go Fail2ban empty ban list",
+      "source": "No currently banned IP was reported. Refresh after new bans are recorded.",
+      "translations": {
+        "en": "No currently banned IP was reported. Refresh after new bans are recorded.",
+        "zh": "当前未报告封禁 IP；如有新封禁，请重新读取状态。",
+        "fr": "Aucune IP actuellement bannie n’a été signalée. Actualisez après de nouveaux bannissements.",
+        "fa": "هیچ IP مسدود فعلی گزارش نشده است؛ پس از ثبت مسدودیت‌های جدید، وضعیت را تازه کنید.",
+        "ru": "Текущие заблокированные IP не обнаружены; после новых блокировок обновите состояние.",
+        "ko": "현재 차단된 IP가 보고되지 않았습니다. 새 차단이 기록된 후 다시 확인하세요."
+      },
+      "sourceHash": "04948cc2fb9e420064d544f479824b769f833d911750fcfa31d21269c6a56982",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.confirm": {
+      "context": "Go Fail2ban unban confirmation",
+      "source": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list. Default is cancel.",
+      "translations": {
+        "en": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list. Default is cancel.",
+        "zh": "仅移除 %s 在 jail %s 中的封禁？不会把该地址加入信任忽略列表。默认取消。",
+        "fr": "Supprimer uniquement le bannissement de %s dans la jail %s ? Cette action n’ajoute pas l’adresse à la liste de confiance. Annulation par défaut.",
+        "fa": "فقط مسدودیت %s در jail %s حذف شود؟ این کار نشانی را به فهرست نادیده‌گرفتن مورد اعتماد اضافه نمی‌کند. لغو پیش‌فرض است.",
+        "ru": "Снять только блокировку %s в jail %s? Адрес не добавляется в доверенный список. По умолчанию отмена.",
+        "ko": "%s 주소의 jail %s 차단만 해제할까요? 이 작업은 주소를 신뢰 무시 목록에 추가하지 않습니다. 기본값은 취소입니다."
+      },
+      "sourceHash": "270b0c13cf75e88d4abd1cc61be5f8417cf6cc607eaf07755e07bfff6fdf0339",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.title": {
+      "context": "Go Fail2ban unban result title",
+      "source": "Unban IP",
+      "translations": {
+        "en": "Unban IP",
+        "zh": "解封 IP",
+        "fr": "Débannir une IP",
+        "fa": "رفع مسدودیت IP",
+        "ru": "Разблокировать IP",
+        "ko": "IP 차단 해제"
+      },
+      "sourceHash": "2c8a467514094e17c89ed64c873bc4df5a5df18e4b8e73e203f8b81892fbf444",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.failed": {
+      "context": "Go Fail2ban unban failure",
+      "source": "The unban did not complete. The ban list was not treated as changed; review the reason and current jail state.",
+      "translations": {
+        "en": "The unban did not complete. The ban list was not treated as changed; review the reason and current jail state.",
+        "zh": "解封未完成；不会把封禁列表视为已变更。请查看原因和当前 jail 状态。",
+        "fr": "Le débannissement n’est pas terminé. La liste n’a pas été considérée comme modifiée ; vérifiez la raison et l’état de la prison.",
+        "fa": "رفع مسدودیت کامل نشد؛ فهرست مسدودیت‌ها تغییرکرده فرض نشد. دلیل و وضعیت فعلی jail را بررسی کنید.",
+        "ru": "Разблокировка не завершена; список не считается изменённым. Проверьте причину и состояние jail.",
+        "ko": "차단 해제가 완료되지 않았습니다. 차단 목록이 변경된 것으로 간주하지 않으므로 원인과 현재 jail 상태를 확인하세요."
+      },
+      "sourceHash": "396428e7373c375d0576efabc17c38bb53524de76d8ae82924101aff5d71aa75",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.success": {
+      "context": "Go Fail2ban verified unban success",
+      "source": "Unbanned %s from jail %s; the live ban list no longer contains it.",
+      "translations": {
+        "en": "Unbanned %s from jail %s; the live ban list no longer contains it.",
+        "zh": "已解除 %s 在 jail %s 中的封禁；实时封禁列表已不再包含该地址。",
+        "fr": "%s a été débanni de la prison %s ; la liste en direct ne le contient plus.",
+        "fa": "مسدودیت %s در jail %s برداشته شد؛ فهرست زنده دیگر آن را شامل نمی‌شود.",
+        "ru": "%s разблокирован в jail %s; в текущем списке блокировок его больше нет.",
+        "ko": "%s 주소를 jail %s에서 차단 해제했으며 실시간 차단 목록에 더 이상 없습니다."
+      },
+      "sourceHash": "75f39231c6ae8b472659def28435f8314e99d0e8a27fddedb596147bca904662",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.alreadyAbsent": {
+      "context": "Go Fail2ban already absent result",
+      "source": "The address %s was already absent from jail %s; no new unban was needed.",
+      "translations": {
+        "en": "The address %s was already absent from jail %s; no new unban was needed.",
+        "zh": "地址 %s 已不在 jail %s 中；无需再次解封。",
+        "fr": "L’adresse %s était déjà absente de la prison %s ; aucun nouveau débannissement n’était nécessaire.",
+        "fa": "نشانی %s از پیش در jail %s نبود؛ نیازی به رفع مسدودیت تازه نبود.",
+        "ru": "Адреса %s уже не было в jail %s; новая разблокировка не требовалась.",
+        "ko": "주소 %s가 jail %s에 이미 없어 새 차단 해제가 필요하지 않습니다."
+      },
+      "sourceHash": "5199de1ed0f875b2104e9d8bd44727d47d2d526b48f7de230f70161aea4cb438",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.remaining": {
+      "context": "Go Fail2ban unban remaining count",
+      "source": "Remaining banned addresses reported by this jail: %d.",
+      "translations": {
+        "en": "Remaining banned addresses reported by this jail: %d.",
+        "zh": "该 jail 报告的剩余封禁地址数：%d。",
+        "fr": "Adresses encore bannies signalées par cette prison : %d.",
+        "fa": "نشانی‌های مسدود باقی‌مانده گزارش‌شده توسط این jail: %d.",
+        "ru": "Оставшиеся заблокированные адреса в этом jail: %d.",
+        "ko": "이 jail에 남은 차단 주소 수: %d."
+      },
+      "sourceHash": "13b581060aa795642940f4ef514d8d3b1761b976ec4d6b883ededb8792cae785",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.unban.stillBanned": {
+      "context": "Go Fail2ban unban verification failed closed",
+      "source": "The address is still present in the returned ban list; unban result cannot be confirmed. Check Fail2ban before retrying.",
+      "translations": {
+        "en": "The address is still present in the returned ban list; unban result cannot be confirmed. Check Fail2ban before retrying.",
+        "zh": "返回的封禁列表仍包含该地址，无法确认解封结果。重试前请检查 Fail2ban。",
+        "fr": "L’adresse figure encore dans la liste renvoyée ; le débannissement ne peut pas être confirmé. Vérifiez Fail2ban avant de réessayer.",
+        "fa": "نشانی هنوز در فهرست بازگشتی است؛ نتیجه رفع مسدودیت تأیید نمی‌شود. پیش از تلاش دوباره Fail2ban را بررسی کنید.",
+        "ru": "Адрес всё ещё есть в возвращённом списке; результат разблокировки не подтверждён. Проверьте Fail2ban перед повтором.",
+        "ko": "반환된 차단 목록에 주소가 여전히 있어 해제 결과를 확인할 수 없습니다. 다시 시도하기 전에 Fail2ban을 확인하세요."
+      },
+      "sourceHash": "8aa2ec97b3e65e7e82d7f3e02087c4bc03dc464bc3afbff76f4c1b095261a799",
       "reviewStatus": "unreviewed"
     }
   },

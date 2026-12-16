@@ -33,9 +33,14 @@ func TestMenuFail2banStatusCountsWithoutBannedIPs(t *testing.T) {
 				t.Errorf("%s details missing %q: %q", lang, want, details)
 			}
 		}
+		for _, want := range []string{i18n.T(lang, "menu.network.fail2ban.status.note")} {
+			if !strings.Contains(text, want) {
+				t.Fatalf("%s missing B object-list guidance %q: %q", lang, want, text)
+			}
+		}
 		for _, leaked := range []string{"203.0.113.10", "198.51.100.20", "/private/host", "raw status with"} {
 			if strings.Contains(text+details, leaked) {
-				t.Fatalf("%s leaked %q: %q", lang, leaked, text+details)
+				t.Fatalf("%s leaked %q outside the explicit B object list: %q", lang, leaked, text+details)
 			}
 		}
 	}
