@@ -1,0 +1,17 @@
+[2J[H[1;36m  Show blocking status / Guard and blocking[0m
+
+[33m  Blocking configuration or live application needs attention; review the facts below before[0m
+[33m  changing rules.[0m
+[2m  Configured: true · applied: false · drift: false · owned rules: 0[0m
+[2m  Ads: false · private IP blocking: false · BitTorrent blocking: false[0m
+[2m  Custom domains: 0 items · custom IPs: 0 items · warnings: 2[0m
+
+  [36m2[0m  View countries, sniffing and geo asset state
+  [36mE[0m  Edit ad/private-IP/BitTorrent rules
+  [36mA[0m  Apply saved blocking rules
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

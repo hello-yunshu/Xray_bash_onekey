@@ -1,10 +1,10 @@
 {
-  "round": 137,
+  "round": 139,
   "date": "2026-12-16",
-  "baseCommit": "a1046d51e7940d3281c495e50bae14edf2aeb57e",
-  "productCommit": "2a9d262fef43a41ebe216dd583e98ff38e1190f0",
-  "candidate": "r137c",
-  "candidateSha256": "df09988677b998bbcedea0d4c12b64b5fe55b8fdefa7a5f71e2644337b8fb2a3",
+  "baseCommit": "46e06d93a611265cce4b03be879c2851f303a7fa",
+  "productCommit": "3040818af949381419466161315473f13668ac84",
+  "candidate": "r139d/r139e",
+  "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
   "supersededCandidates": {
     "r133b": "bd06d50d4d2fd1def893bd3623c3e190f8b1d300552e75c396dcd7f60aecab77; full gates passed before topology-service review; superseded by r133c",
     "r133a/r133final": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122; Round132 product tree and initial 18-screen capture",
@@ -12,12 +12,11 @@
     "r133d": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65; gates and 8/8 CI passed; final D/update-group review fixes in 5d3393123 superseded it"
   },
   "overallGoal": "GOAL_NO_GO_OPEN",
-  "catalogMessages": 1515,
+  "catalogMessages": 1548,
   "productChanges": [
-    "Rotation reports distinguish observed active, confirmed inactive and unknown timer state; enable success no longer infers active from the enable command and disable no longer claims timer state when unknown.",
-    "After a post-start failure, core returns partial facts and timer observation; JSON CLI emits the same report on stdout with nonzero rc, while menu shows a partial-state warning and known timer/removal facts.",
-    "Disable confirmation says the timer is never stopped or disabled rather than unconditionally claiming it remains enabled; human CLI emits timerState=unknown when unobserved.",
-    "Six-language catalog and key manifest updated; stable machine output classified in user-message inventory."
+    "Fail2ban object pagination advances by actual visible page capacity and supports exact previous-page offsets.",
+    "Blocking status exposes E for ADS/private-IP/BitTorrent saved switches and O for country/custom-domain/custom-IP object management; A applies only after fresh status and effective-policy validation.",
+    "Object add/remove reuses existing core commands and validation; numbered selection, default-No confirmation, saved-only results, empty-list guards and six-language catalog are included."
   ],
   "layoutMatrix": {
     "kind": "Go page/layout model, not PTY screenshots and not transactions",
@@ -104,24 +103,19 @@
     "trackedUserMessageScan": "149 tracked product Go sources passed using the same checker with untracked historical * 2.go/* 3.go copies excluded explicitly; clean CI source discovery remains authoritative"
   },
   "remainingGoalBlockers": [
-    "broader network policy editing and real active-attack jail coverage; Fail2ban unban only one Nginx test jail",
-    "owner visual acceptance and final all-screen review; result hierarchy only locally fixed",
-    "owner visual acceptance and final independent review of r133c evidence",
-    "real all-task/all-result business matrix beyond typed display states",
-    "natural weekly logrotate trigger; broader Nginx deployments",
-    "all transport/multi-inbound/relay/balance gRPC topology and public DNS/mobile clients",
-    "public trusted ACME and complete Nginx/relay/balance/transport topology",
-    "Windows ConPTY/native mobile SSH/native RTL shaping",
-    "secondary install/join, migration and old-session coverage",
-    "online Actions translation generation/second no-change run",
-    "D2, formal OPS ledger and release authorization"
+    "owner visual acceptance and final all-18-screen review; new object hub still PARTIAL for long-title/density",
+    "all real task x six-language x size matrix and native RTL/Windows/mobile",
+    "TCP/BBR and secondary balance; broader Fail2ban jail types/active attacks",
+    "real recovery execution/rollback, positive signed update, trusted public ACME and broader topologies",
+    "online Actions translation generation/second no-change run, D2/OPS/release authorization"
   ],
   "realClientProbe": "evidence/round133-20261216/core/r133d-real-client-probe.json",
   "ci": {
-    "evidenceHead": "66443dafa",
+    "productHead": "3040818af",
     "visible": "8/8 success",
-    "artifact": "evidence/round137-20261216/ci-66443dafa-8of8.json",
-    "productCommit": "2a9d262fe: 6 success + 2 cancelled by later push, not claimed 8/8"
+    "artifact": "evidence/round139-20261216/ci-3040818af-8of8.json",
+    "round138Head": "13085c018 8/8 success",
+    "note": "CI green does not close visual acceptance, all-task real matrix or remaining Goal blockers."
   },
   "taskCoverage": [
     {
@@ -153,8 +147,8 @@
       "task": "Guard、block、Fail2ban、TCP、防火墙、balance/relay",
       "status": "PARTIAL",
       "menuRoute": "3 网络与安全",
-      "evidence": "Round89/90/95 等真实只读/受控写入历史；SCREEN_SPEC 路由存在；Round137 Fail2ban 真实受管 jail、注入保留 IP、菜单选择/确认/解封和 live list 复查",
-      "remaining": "活跃真实攻击 jail、其他 jail 类型、封禁分页真实环境、阻断策略编辑、TCP/BBR、secondary balance 仍未覆盖"
+      "evidence": "Round137 real Fail2ban unban; Round138 real 40x12 A/Z/A pagination+unban and real BT saved-toggle/apply/restart/probe; Round139 real country add/remove, custom domain add/enable, empty-list guard, empty-policy apply refusal and six-language 40x24 object hub; all used existing core dispatch.",
+      "remaining": "Active real attack jails/other jail types, TCP/BBR, secondary balance, broader custom-IP PTY (unit+core covered), and final visual density remain open."
     },
     {
       "area": "证书",
@@ -204,9 +198,11 @@
     "ownerAcceptance": "NOT_GRANTED"
   },
   "independentReview": {
-    "initial": "no MAJOR, three MINOR: lost partial timer/report on enable failure; disable confirmation assumed enabled; human CLI omitted unknown state",
-    "recheck": "all three statically CLOSED, no new provable MAJOR/MINOR; reviewer did not run Go tests or real systemd and did not approve Goal",
-    "evidence": "agent-handoffs.md Round134 row"
+    "round137Initial": "CHANGES_REQUESTED: nested pagination, IPv6 identity, diagnostic redaction, hidden B and test gaps fixed in 46e06d93a.",
+    "round137Recheck": "found fixed-step pagination MAJOR; closed by a340e1061 with actual end offsets and real 40x12 PTY A/Z/A unban.",
+    "round138": "read-only review found no functional MAJOR/MINOR; added three-policy, apply/refresh and real-dispatch persistence tests.",
+    "round139Initial": "MAJOR empty-list enable dead-end and MINOR missing renamed button labels; fixed. Recheck noted last-item removal semantics; menu now warns and blocks totally empty apply while preserving core test contract that clearing items does not auto-disable.",
+    "approval": "No reviewer or owner approved the whole Goal; reviews cover only the listed slices."
   },
   "logrotateEvidence": {
     "status": "REAL_SYSTEMD_DUE_ROTATION_AND_RETENTION_VERIFIED_WITH_BOUNDARIES",
@@ -276,5 +272,15 @@
     "r137c": "status note updated to direct users to B; after unban recaptured status with zero bans and empty-list page; full gates passed",
     "safety": "status counters do not expose IPs; only explicit B flow strictly validates complete bannedIPs; no trust/CIDR whitelist mutation; object selected from jail+IP list; default No; result must match jail/IP and target absent from remaining list",
     "notProven": "real malicious bans, SSH jail, active attack traffic, all jail types, >8 IP pagination in live fail2ban (unit/design only), all six languages in real PTY"
-  }
+  },
+  "round138Evidence": {
+    "commits": [
+      "a340e1061",
+      "13085c018"
+    ],
+    "pagination": "real 40x12: 4 objects page 1, next starts at underlying fifth item, Z restores page 1, A selects and unbans; live Fail2ban list verified.",
+    "blockApply": "real PTY BT enable saved only, status refresh, explicit apply, Xray active and one owned rule; off restored config SHA 7375475e...b1003.",
+    "catalog": 1526
+  },
+  "round139Evidence": "evidence/round139-20261216/summary.json"
 }

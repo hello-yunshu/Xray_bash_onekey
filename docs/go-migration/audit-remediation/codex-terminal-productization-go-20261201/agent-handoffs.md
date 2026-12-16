@@ -349,3 +349,40 @@
 ## 第十三轮 CI 回归修复（2026-12-07）
 
 主 Agent 对推送提交 `0854b88f02807d27d44ffadb7c76b8977f048e99` 的全部 workflow 逐 SHA 读取；release qualification 的 F13 失败日志显示被拒 manifest 令 sandbox 根目录多出锁文件。未修改契约/断言门槛，而是先复现并将加锁延后到只读 manifest/asset 预检后，同时在锁内复读版本。F13 再测发现 JSON action 字段回归，又修复并以 Nginx 完整容器环境复跑 58/0。之后 pinned Go race/vet 和真实 Docker Phase E/F 24/0 均通过。失败、修复前失败尝试与最终原始产物已独立索引；本轮没有代理审批或改写历史通过记录。
+# Round138–139 子 Agent 与主 Agent 工作记录
+
+## 主 Agent
+
+- 确认本地/远端开发分支起点均为 `46e06d93a`，未合并 main、未打 tag、未发布、未操作生产 VPS。
+- 完成共享接口、提交拆分、远端 Go 1.27.4 构建、全量门禁、真实 PTY/Docker/Fail2ban/Xray 验证、证据脱敏与最终验收结论。
+- Round138 提交 `a340e1061`（Fail2ban 可见行分页）与 `13085c018`（阻断开关）；Round139 提交 `3040818af`（国家/自定义对象管理与空策略保护）。
+- 所有整体结论保持 **NO_GO / OPEN**；没有授权子 Agent 批准整体差异或降低门禁。
+
+## 独立只读复核 Agent cd371ed4
+
+- 范围：Round138 未提交分页与开关 diff。
+- 结论：未发现可证实的 MAJOR/MINOR；指出 Z/末页/矮终端、private-ip/BT、E/A→apply→刷新测试覆盖不足。
+- 处置：主 Agent 补齐三策略映射、apply/refresh 调用序列和真实 dispatch 落盘测试。该复核不等于 Goal 批准。
+
+## Goal 缺口审计 Agent 31a1beb0
+
+- 只读核对 GOAL、SCREEN_SPEC、覆盖账本与报告，列出对象编辑、恢复结果、设置页、18 屏视觉和六语动态错误优先级。
+- 本轮采纳“阻断国家/自定义对象编辑”作为下一可编码切片；其他项仍 OPEN，未宣称已由该 Agent 全部修复。
+
+## Round139 独立审查 Agent 219f5687
+
+- 初次结论：1 MAJOR（空自定义列表可启用，后续 apply 无有效对象）+ 1 MINOR（重命名后三个按钮 LabelKey 未登记）。
+- 修复：空列表启用守卫、六语提示、按钮键统一、标签/输入六语测试。
+- 复核：MINOR CLOSED；指出启用列表删光末项后仍保持 enabled。主 Agent 核对 `internal/deploy/block_test.go` 后保留 core“清空不自动改 enabled”契约，新增末项删除提示和完全空有效策略 apply 预检；没有擅自改变 core 兼容语义。
+- 最终仅覆盖该切片的静态复核，不是整体验收。
+
+## 证据归档 Agent arun_6b2270908
+
+- 被分配 Round138 证据目录归档；主 Agent 在其尚未落盘后直接完成必要归档，未把未返回结果计为完成证据。
+- Round138/139 最终文件、摘要和 SHA256SUMS 由主 Agent 核对生成。
+
+## 采集脚本与无效尝试
+
+- 等待英文提示、错误的返回层级、把局部错误只放在清屏帧、误按数字顺序判断 Fail2ban 列表，均导致采集脚本失败；修正后才计入最终通过。
+- Round139 初次真实 PTY 还发现三个实际按钮仍引用旧 LabelKey，这是产品问题，已在 `3040818af` 前修复并重新构建验证。
+- 中间候选和失败日志不冒充最终通过；最终二进制 SHA 与提交同源关系记录在各轮 summary。

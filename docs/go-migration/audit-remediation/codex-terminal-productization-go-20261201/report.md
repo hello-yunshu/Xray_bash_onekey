@@ -1,3 +1,17 @@
+# Round138–139 增量：封禁分页、阻断开关与对象编辑闭环
+
+本轮产品提交为 **`a340e1061`、`13085c018`、`3040818af`**，catalog 增至 **1,548**；最终候选 **r139d/r139e / `bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340`** 的全量 `go test ./...`、vet、CLI/deploy/xraycfg race、catalog 与 build 通过。`13085c018` 和 `3040818af` 的可见 CI 均为 **8/8 success**；CI 绿色不替代整体设计、六语和真实业务矩阵验收。
+
+**Fail2ban 分页修复。** 独立复核发现固定 8 项步进会在矮终端缩减页容量后跳过对象。最终改为从实际 `end` 推进并保存 `previousStarts`，数字只映射当前可见行。真实 40×12 PTY 中第一页显示 4 项，`A` 从底层第五项继续，`Z` 精确返回，再次前进后选择并解封目标，core 与 live Fail2ban 列表确认成功。见 [Round138 证据](evidence/round138-20261216/summary.json)。
+
+**阻断策略从只读状态进入可操作闭环。** 状态页新增 `E`（ADS/私网 IP/BT 开关）与 `O`（国家/地区、自定义域名、自定义 IP），保留既有 `A` 应用与 `D` 诊断。对象页显示三类数量，支持批量校验添加、当前页编号删除、默认否确认、自定义列表启停；编辑只保存，不自动重启。返回状态页会重新读取报告，`A` 对完全空的有效策略在确认前解释并拦截。core 既有“清空项目不自动改变 enabled”语义保持不变，菜单在删除末项时给出停用/继续添加指引。真实 PTY 完成 BT 保存→返回刷新→apply→Xray active/1 条自有规则，以及国家 `ZZ` 添加/删除、`blocked.example` 添加/启用、空列表保护和空策略 apply 拒绝；清理后配置 SHA 恢复 `7375475e…b1003`，`ownedRuleCount=0`。
+
+**真实截图与设计边界。** [中文 40×24 对象中心](evidence/round139-20261216/screenshots/zh-40x24-object-hub.png)、[英文](evidence/round139-20261216/screenshots/en-40x24-object-hub.png)及其他四语 PNG 均来自真实 PTY 字节经 VT100 网格渲染，不是设计样例。六语画面均保留动作与提示符、无未解析键；但长标题在 40 列换两行、下部留白较多，信息密度和标题层级与 SCREEN_SPEC 仍有差距，故该新页面只评 **PARTIAL**，不宣称 18 屏或 owner 签收。波斯语原生 shaping/阅读顺序、Windows ConPTY、移动 SSH 与全任务六语矩阵仍未验证。
+
+整体仍 **NO_GO / OPEN**：TCP/BBR、secondary balance、更多真实 jail/攻击类型、恢复执行与回滚、正向签名更新、公共 ACME、完整拓扑、在线 Actions 二次无变化运行、D2/OPS 等未关闭。详见 [Round139 覆盖账本](menu-coverage-round139.json)、[Round139 证据摘要](evidence/round139-20261216/summary.json) 与 [CI 快照](evidence/round139-20261216/ci-3040818af-8of8.json)。未合并 main、打 tag、发布或操作生产 VPS。
+
+---
+
 # Round137 增量：Fail2ban 封禁对象列表与真实菜单解封
 
 本轮把“误封后必须先记 jail/IP、再使用 CLI”的恢复断点接入状态页 `B`。复用既有 `fail2ban banned` JSON 与 `UnbanFail2banIP` core，没有新增第二套封禁管理逻辑。状态总览和各 jail 计数详情仍不显示 IP；只有用户主动进入 `B` 后，才严格解析每个 jail 的 `bannedIPs`，要求数组长度与 `currentlyBanned` 一致、地址合法且无重复。选择页每页 8 项，支持 N/P、非法编号本地重试和 0 取消；确认页只移除选定封禁，并明确“不加入信任忽略列表”。结果校验 jail/IP、unbanned/alreadyAbsent 和 remainingIPs，若目标仍在列表中则显示无法确认，不返回假成功。

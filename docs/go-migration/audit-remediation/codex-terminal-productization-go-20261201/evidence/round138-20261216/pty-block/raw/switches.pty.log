@@ -1,0 +1,11 @@
+[2J[H[1;36m  Blocking policy switches[0m
+
+[2m  Select a number to toggle its saved setting. Changes are not applied to Xray until you return[0m
+[2m  and choose Apply.[0m
+[0m  1  Block advertising and tracking domains · Disabled[0m
+[0m  2  Block access to private IP destinations · Disabled[0m
+[0m  3  Block BitTorrent traffic · Disabled[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m
