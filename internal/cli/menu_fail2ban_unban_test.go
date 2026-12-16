@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -141,6 +142,79 @@ func TestMenuFail2banUnbanRejectsInvalidOrContradictoryReports(t *testing.T) {
 	text := menuComparableText(menuLogDisplayText(out.String()))
 	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.network.fail2ban.unban.stillBanned"))) {
 		t.Fatalf("target still present must fail closed: %s", out.String())
+	}
+}
+
+func TestMenuFail2banUnbanPaginatesObjectsWithIndependentKeys(t *testing.T) {
+	report := testFail2banBanReport()
+	jail := report["jails"].([]any)[0].(map[string]any)
+	ips := make([]any, 0, 10)
+	for i := 0; i < 10; i++ {
+		ips = append(ips, fmt.Sprintf("203.0.113.%d", i+1))
+	}
+	jail["bannedIPs"] = ips
+	jail["currentlyBanned"] = float64(10)
+	original := menuNetworkDispatchCommand
+	t.Cleanup(func() { menuNetworkDispatchCommand = original })
+	var got []string
+	menuNetworkDispatchCommand = func(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
+		got = append([]string(nil), args...)
+		_ = writeJSONNoExit(opts.Out, map[string]any{"jail": "sshd", "ip": got[4], "unbanned": true, "alreadyAbsent": false, "remainingIPs": []any{}})
+		return 0
+	}
+	// A -> second batch item 2 (global IP index 9), confirm, result return.
+	in := strings.NewReader("a\n2\n1\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: in, Out: &out, Err: &out, TTY: true}
+	if !menuNetworkFail2banUnban(t.Context(), bufio.NewScanner(in), opts, config{lang: "en"}, report) {
+		t.Fatal("expected refresh after unban")
+	}
+	if len(got) != 5 || got[4] != "203.0.113.10" {
+		t.Fatalf("A-page selection args=%v, want second object on second page 203.0.113.10", got)
+	}
+	if strings.Contains(out.String(), "Next page (N)") || strings.Contains(out.String(), "N/P changes pages") {
+		t.Fatalf("stale N/P guidance remains after A/Z pagination: %s", out.String())
+	}
+}
+
+func TestMenuFail2banUnbanCanonicalizesIPv6ForRemainingList(t *testing.T) {
+	report := testFail2banBanReport()
+	jail := report["jails"].([]any)[0].(map[string]any)
+	jail["bannedIPs"] = []any{"2001:db8::10"}
+	jail["currentlyBanned"] = float64(1)
+	original := menuNetworkDispatchCommand
+	t.Cleanup(func() { menuNetworkDispatchCommand = original })
+	menuNetworkDispatchCommand = func(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
+		_ = writeJSONNoExit(opts.Out, map[string]any{
+			"jail": "sshd", "ip": "2001:db8::10", "unbanned": true, "alreadyAbsent": false,
+			"remainingIPs": []any{"2001:0db8:0000:0000:0000:0000:0000:0010"},
+		})
+		return 0
+	}
+	in := strings.NewReader("1\n1\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: in, Out: &out, Err: &out, TTY: true}
+	menuNetworkFail2banUnban(t.Context(), bufio.NewScanner(in), opts, config{lang: "en"}, report)
+	text := menuComparableText(menuLogDisplayText(out.String()))
+	if !strings.Contains(text, menuComparableText(i18n.T("en", "menu.network.fail2ban.unban.stillBanned"))) {
+		t.Fatalf("equivalent expanded IPv6 must be recognized as still banned: %s", out.String())
+	}
+}
+
+func TestMenuFail2banUnbanFailureHidesHostPaths(t *testing.T) {
+	report := testFail2banBanReport()
+	original := menuNetworkDispatchCommand
+	t.Cleanup(func() { menuNetworkDispatchCommand = original })
+	menuNetworkDispatchCommand = func(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
+		_, _ = opts.Err.Write([]byte("unban failed at /private/host/fail2ban.sock permission denied\n"))
+		return 1
+	}
+	in := strings.NewReader("1\n1\n0\n0\n")
+	var out bytes.Buffer
+	opts := Options{In: in, Out: &out, Err: &out, TTY: true}
+	menuNetworkFail2banUnban(t.Context(), bufio.NewScanner(in), opts, config{lang: "en"}, report)
+	if strings.Contains(out.String(), "/private/host") {
+		t.Fatalf("failure leaked host path: %s", out.String())
 	}
 }
 

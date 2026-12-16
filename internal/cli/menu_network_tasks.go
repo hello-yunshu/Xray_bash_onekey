@@ -514,16 +514,19 @@ func menuNetworkFail2banStatus(ctx context.Context, scanner *bufio.Scanner, opts
 			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, selected.key, "menu.network.fail2ban.status.unavailable")
 			return
 		}
+		options := []menuResultOption{{Key: "2", LabelKey: "menu.network.fail2ban.status.details"}}
+		if execution.report["installed"] == true {
+			options = append(options, menuResultOption{Key: "B", LabelKey: "menu.network.fail2ban.banned.action"})
+		}
+		options = append(options,
+			menuResultOption{Key: "R", LabelKey: "menu.doctor.recheck"},
+			menuResultOption{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
+		)
 		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{
 			Title:      i18n.T(cfg.lang, selected.key),
 			Breadcrumb: i18n.T(cfg.lang, "menu.ia.firewall"),
 			Summary:    menuNetworkFail2banStatusRows(cfg.lang, execution.report),
-		}, []menuResultOption{
-			{Key: "2", LabelKey: "menu.network.fail2ban.status.details"},
-			{Key: "B", LabelKey: "menu.network.fail2ban.banned.action"},
-			{Key: "R", LabelKey: "menu.doctor.recheck"},
-			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
-		}, "menu.back")
+		}, options, "menu.back")
 		switch action {
 		case "2":
 			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
@@ -627,10 +630,15 @@ func menuNetworkFail2banBannedIPs(report map[string]any) ([]menuFail2banBannedIP
 		seen := map[string]bool{}
 		for _, rawIP := range ipValues {
 			ip, ok := rawIP.(string)
-			if !ok || net.ParseIP(ip) == nil || seen[ip] {
+			parsed := net.ParseIP(ip)
+			if !ok || parsed == nil {
 				return nil, false
 			}
-			seen[ip] = true
+			canonical := parsed.String()
+			if seen[canonical] {
+				return nil, false
+			}
+			seen[canonical] = true
 			items = append(items, menuFail2banBannedIP{jail: view.jails[index].name, ip: ip})
 		}
 	}
@@ -653,43 +661,65 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 		}, nil, "menu.back")
 		return false
 	}
-	const pageSize = 8
 	pageIndex := 0
+	caps := detectMenuTerminalCaps(opts.In, opts.Out)
+	caps.Rows = max(1, caps.Rows-1)
 	for ctx.Err() == nil {
-		start := pageIndex * pageSize
-		end := min(start+pageSize, len(items))
-		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.network.fail2ban.banned.choose"), Tone: menuToneMuted, Wrap: true, Card: true}}
-		for i := start; i < end; i++ {
-			rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s · %s", i-start+1, items[i].ip, items[i].jail), Tone: menuToneAction, Wrap: true, Card: true})
+		start := pageIndex * 8
+		if start >= len(items) {
+			pageIndex = 0
+			start = 0
 		}
-		options := []menuResultOption{}
-		if pageIndex > 0 {
-			options = append(options, menuResultOption{Key: "P", LabelKey: "menu.maintenance.archive.previousPage"})
+		end := min(start+8, len(items))
+		pageSize := end - start
+		var page menuPage
+		for pageSize > 0 {
+			end = start + pageSize
+			rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.network.fail2ban.banned.choose"), Tone: menuToneMuted, Wrap: true, Card: true}}
+			for i := start; i < end; i++ {
+				rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s · %s", i-start+1, items[i].ip, items[i].jail), Tone: menuToneAction, Wrap: true, Card: true})
+			}
+			footer := []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut}}
+			if pageIndex > 0 {
+				footer = append(footer, menuRow{Text: "Z  " + i18n.T(cfg.lang, "menu.network.fail2ban.banned.previous"), Tone: menuToneShortcut})
+			}
+			if end < len(items) {
+				footer = append(footer, menuRow{Text: "A  " + i18n.T(cfg.lang, "menu.network.fail2ban.banned.next"), Tone: menuToneShortcut})
+			}
+			page = menuPage{Title: i18n.T(cfg.lang, "menu.network.fail2ban.banned.title"), Summary: rows, Footer: footer, OverflowNotice: i18n.T(cfg.lang, "menu.overflow")}
+			if len(pageRowsForCaps(page, caps, false)) <= caps.Rows {
+				break
+			}
+			pageSize--
 		}
-		if end < len(items) {
-			options = append(options, menuResultOption{Key: "N", LabelKey: "menu.maintenance.archive.nextPage"})
+		if pageSize == 0 {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.fail2ban.banned.title", "menu.overflow")
+			return false
 		}
-		for i := start; i < end; i++ {
-			options = append(options, menuResultOption{Key: strconv.Itoa(i - start + 1), Hidden: true})
+		renderTerminalMenuPage(opts.Out, caps, page)
+		writeMenuPrompt(opts.Out, caps, i18n.T(cfg.lang, "menu.prompt"))
+		line, ok := menuReadLine(ctx, scanner, opts, caps)
+		if !ok {
+			return false
 		}
-		page := menuPage{Title: i18n.T(cfg.lang, "menu.network.fail2ban.banned.title"), Summary: rows}
-		action := menuShowResult(ctx, scanner, opts, cfg, page, options, "menu.cancel")
-		switch strings.ToLower(action) {
-		case "n":
+		action := strings.ToLower(menuASCIIDecimalDigits(strings.TrimSpace(line)))
+		switch action {
+		case "0", "":
+			return false
+		case "a":
 			if end < len(items) {
 				pageIndex++
 			}
 			continue
-		case "p":
+		case "z":
 			if pageIndex > 0 {
 				pageIndex--
 			}
 			continue
-		case "":
-			return false
 		}
 		choice, err := menuAtoi(action)
-		if err != nil || choice < 1 || choice > end-start {
+		if err != nil || choice < 1 || choice > pageSize {
+			fmt.Fprintln(opts.Err, i18n.T(cfg.lang, "menu.invalid"))
 			continue
 		}
 		target := items[start+choice-1]
@@ -706,7 +736,7 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 				Title: i18n.T(cfg.lang, "menu.network.fail2ban.unban.title"),
 				Summary: []menuRow{
 					{Text: i18n.T(cfg.lang, "menu.network.fail2ban.unban.failed"), Tone: menuToneError, Wrap: true, Card: true},
-					{Text: menuFirstLine(execution.diagnostic), Tone: menuToneMuted, Wrap: true, Card: true},
+					{Text: menuNetworkFail2banErrorText(cfg.lang, execution.diagnostic), Tone: menuToneMuted, Wrap: true, Card: true},
 				},
 			}, nil, "menu.back")
 			return true
@@ -724,13 +754,22 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 		}
 		remainingIPs := make([]string, 0, len(remainingItems))
 		targetStillBanned := false
+		targetIP := net.ParseIP(target.ip)
+		seenRemaining := map[string]bool{}
 		for _, rawIP := range remainingItems {
 			ip, ok := rawIP.(string)
-			if !ok || net.ParseIP(ip) == nil {
+			parsed := net.ParseIP(ip)
+			if !ok || parsed == nil {
 				menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.fail2ban.unban.title", "menu.ops.invalidReport")
 				return true
 			}
-			if ip == target.ip {
+			canonical := parsed.String()
+			if seenRemaining[canonical] {
+				menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.fail2ban.unban.title", "menu.ops.invalidReport")
+				return true
+			}
+			seenRemaining[canonical] = true
+			if targetIP != nil && parsed.Equal(targetIP) {
 				targetStillBanned = true
 			}
 			remainingIPs = append(remainingIPs, ip)

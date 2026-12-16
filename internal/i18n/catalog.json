@@ -21088,16 +21088,16 @@
     },
     "menu.network.fail2ban.banned.choose": {
       "context": "Go Fail2ban ban selection instruction",
-      "source": "Select a numbered ban to remove it. N/P changes pages; 0 cancels.",
+      "source": "Select a numbered ban to remove it. A/Z changes pages; 0 cancels.",
       "translations": {
-        "en": "Select a numbered ban to remove it. N/P changes pages; 0 cancels.",
-        "zh": "选择编号以移除对应封禁；N/P 翻页，0 取消。",
-        "fr": "Sélectionnez un numéro de bannissement à supprimer. N/P pour les pages ; 0 pour annuler.",
-        "fa": "برای حذف یک مسدودیت، شماره آن را انتخاب کنید. N/P برای صفحه‌ها؛ 0 برای لغو.",
-        "ru": "Выберите номер блокировки, чтобы снять её. N/P — страницы; 0 — отмена.",
-        "ko": "제거할 차단 번호를 선택하세요. N/P 페이지 이동, 0 취소."
+        "en": "Select a numbered ban to remove it. A/Z changes pages; 0 cancels.",
+        "zh": "选择编号以移除对应封禁；A/Z 翻页，0 取消。",
+        "fr": "Sélectionnez un numéro à supprimer. A/Z pour les pages ; 0 pour annuler.",
+        "fa": "شماره مسدودیت را انتخاب کنید. A/Z برای صفحه‌ها؛ 0 برای لغو.",
+        "ru": "Выберите номер блокировки. A/Z — страницы; 0 — отмена.",
+        "ko": "제거할 차단 번호를 선택하세요. A/Z 페이지 이동, 0 취소."
       },
-      "sourceHash": "2055c34aa8872df1e8e4951b48ab1b04bc77ded0cd764239b8f45168f6fa1546",
+      "sourceHash": "7a6af979ec03644eae70e12487d0cc10a4c56087b64682ebf42e020cb9a00dfd",
       "reviewStatus": "unreviewed"
     },
     "menu.network.fail2ban.banned.none": {
@@ -21116,16 +21116,16 @@
     },
     "menu.network.fail2ban.unban.confirm": {
       "context": "Go Fail2ban unban confirmation",
-      "source": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list. Default is cancel.",
+      "source": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list.",
       "translations": {
-        "en": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list. Default is cancel.",
-        "zh": "仅移除 %s 在 jail %s 中的封禁？不会把该地址加入信任忽略列表。默认取消。",
-        "fr": "Supprimer uniquement le bannissement de %s dans la jail %s ? Cette action n’ajoute pas l’adresse à la liste de confiance. Annulation par défaut.",
-        "fa": "فقط مسدودیت %s در jail %s حذف شود؟ این کار نشانی را به فهرست نادیده‌گرفتن مورد اعتماد اضافه نمی‌کند. لغو پیش‌فرض است.",
-        "ru": "Снять только блокировку %s в jail %s? Адрес не добавляется в доверенный список. По умолчанию отмена.",
-        "ko": "%s 주소의 jail %s 차단만 해제할까요? 이 작업은 주소를 신뢰 무시 목록에 추가하지 않습니다. 기본값은 취소입니다."
+        "en": "Remove only the ban for %s in jail %s? This does not add the address to the trusted ignore list.",
+        "zh": "仅移除 %s 在 jail %s 中的封禁？不会把该地址加入信任忽略列表。",
+        "fr": "Supprimer uniquement le bannissement de %s dans la jail %s ? Cette action n’ajoute pas l’adresse à la liste de confiance.",
+        "fa": "فقط مسدودیت %s در jail %s حذف شود؟ این کار نشانی را به فهرست نادیده‌گرفتن مورد اعتماد اضافه نمی‌کند.",
+        "ru": "Снять только блокировку %s в jail %s? Адрес не добавляется в доверенный список.",
+        "ko": "%s 주소의 jail %s 차단만 해제할까요? 이 작업은 주소를 신뢰 무시 목록에 추가하지 않습니다."
       },
-      "sourceHash": "270b0c13cf75e88d4abd1cc61be5f8417cf6cc607eaf07755e07bfff6fdf0339",
+      "sourceHash": "f723e78ee8bcf27f828af8f4b5c53729552676a4aa968a1bedc6a46039ff819f",
       "reviewStatus": "unreviewed"
     },
     "menu.network.fail2ban.unban.title": {
@@ -21211,6 +21211,34 @@
       },
       "sourceHash": "8aa2ec97b3e65e7e82d7f3e02087c4bc03dc464bc3afbff76f4c1b095261a799",
       "reviewStatus": "unreviewed"
+    },
+    "menu.network.fail2ban.banned.next": {
+      "context": "Go Fail2ban object selector batch pagination",
+      "source": "Next batch (A)",
+      "translations": {
+        "en": "Next batch (A)",
+        "zh": "下一批（A）",
+        "fr": "Lot suivant (A)",
+        "fa": "دسته بعد (A)",
+        "ru": "Следующая партия (A)",
+        "ko": "다음 묶음(A)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "b40e295f74799c3e3952497b21488d4998ed099bf90d3e8e8532ea9b3076ca45"
+    },
+    "menu.network.fail2ban.banned.previous": {
+      "context": "Go Fail2ban object selector batch pagination",
+      "source": "Previous batch (Z)",
+      "translations": {
+        "en": "Previous batch (Z)",
+        "zh": "上一批（Z）",
+        "fr": "Lot précédent (Z)",
+        "fa": "دسته قبل (Z)",
+        "ru": "Предыдущая партия (Z)",
+        "ko": "이전 묶음(Z)"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "735f167d12131b8bc3f59eab6f15144f00640738a2d95fea0c9648578cde83f7"
     }
   },
   "translationAcceptance": {
