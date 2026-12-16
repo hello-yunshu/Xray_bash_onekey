@@ -59,7 +59,19 @@ jobs:
           pin = json.loads(pin_path.read_text(encoding="utf-8"))
           commit = pin.get("canonicalCommit")
           digest = pin.get("canonicalDigest")
-          if pin.get("schemaVersion") != 1:
+          schema = pin.get("schemaVersion")
+          triples = ("x86_64-linux-musl", "aarch64-linux-musl", "arm-linux-musleabihf")
+          if schema == 2:
+              helpers = pin.get("nativeHelpers")
+              if not isinstance(helpers, dict) or set(helpers) != set(triples):
+                  raise SystemExit(f"canonical pin nativeHelpers incomplete: {pin_path}")
+              for triple in triples:
+                  entry = helpers[triple]
+                  if entry.get("asset") != f"rill-xray-agent-install-{triple}":
+                      raise SystemExit(f"canonical pin helper asset mismatch: {triple}")
+                  if not re.fullmatch(r"[0-9a-f]{64}", entry.get("sha256", "")):
+                      raise SystemExit(f"canonical pin helper digest invalid: {triple}")
+          elif schema != 1:
               raise SystemExit(f"unsupported canonical pin schema: {pin_path}")
           if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
               raise SystemExit(f"invalid canonical commit in {pin_path}")
