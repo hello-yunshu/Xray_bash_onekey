@@ -967,6 +967,8 @@ func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Op
 			Summary:    menuNetworkBlockStatusRows(cfg.lang, execution.report),
 		}, []menuResultOption{
 			{Key: "2", LabelKey: "menu.network.block.status.details"},
+			{Key: "E", LabelKey: "menu.network.block.editSwitches"},
+			{Key: "A", LabelKey: "menu.network.block.apply"},
 			{Key: "R", LabelKey: "menu.doctor.recheck"},
 			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
 		}, "menu.back")
@@ -975,6 +977,10 @@ func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Op
 			menuShowPaginatedResult(ctx, scanner, opts, cfg, func(c config) menuPage {
 				return menuPage{Title: i18n.T(c.lang, selected.key), Breadcrumb: i18n.T(c.lang, "menu.ia.guard"), Summary: menuNetworkBlockDetailRows(c.lang, execution.report)}
 			}, "menu.back", false)
+		case "E":
+			menuNetworkBlockSwitches(ctx, scanner, opts, cfg, execution.report)
+		case "A":
+			menuNetworkBlockApply(ctx, scanner, opts, cfg, menuChoice{mode: "xray-block-apply", cmd: "xray block apply"})
 		case "R":
 			continue
 		case "D":
@@ -982,6 +988,66 @@ func menuNetworkBlockStatus(ctx context.Context, scanner *bufio.Scanner, opts Op
 		default:
 			return
 		}
+	}
+}
+
+func menuNetworkBlockSwitches(ctx context.Context, scanner *bufio.Scanner, opts Options, cfg config, report map[string]any) {
+	for _, key := range []string{"ads", "privateIp", "bittorrent"} {
+		if _, ok := report[key].(bool); !ok {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.block.switches.title", "menu.network.block.status.unavailable")
+			return
+		}
+	}
+	switches := []struct {
+		flag, jsonKey, label string
+		value                bool
+	}{
+		{flag: "ads", jsonKey: "ads", label: "menu.network.block.switch.ads", value: report["ads"] == true},
+		{flag: "private-ip", jsonKey: "privateIp", label: "menu.network.block.switch.privateIP", value: report["privateIp"] == true},
+		{flag: "bittorrent", jsonKey: "bittorrent", label: "menu.network.block.switch.bittorrent", value: report["bittorrent"] == true},
+	}
+	for ctx.Err() == nil {
+		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.network.block.switches.intro"), Tone: menuToneMuted, Wrap: true, Card: true}}
+		for i, item := range switches {
+			state := i18n.T(cfg.lang, "menu.disabled")
+			if item.value {
+				state = i18n.T(cfg.lang, "menu.enabled")
+			}
+			rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s · %s", i+1, i18n.T(cfg.lang, item.label), state), Tone: menuToneAction, Wrap: true, Card: true})
+		}
+		action := menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.network.block.switches.title"), Summary: rows}, []menuResultOption{
+			{Key: "1", Hidden: true}, {Key: "2", Hidden: true}, {Key: "3", Hidden: true},
+		}, "menu.back")
+		index, err := strconv.Atoi(action)
+		if err != nil || index < 1 || index > len(switches) {
+			return
+		}
+		item := &switches[index-1]
+		next := !item.value
+		verb := "disable"
+		if next {
+			verb = "enable"
+		}
+		selected := menuChoice{mode: "xray-block-switch", cmd: "xray block " + item.flag + " " + verb}
+		execution := menuNetworkDispatchCapture(ctx, opts, cfg, selected, menuNetworkContainerArgs(nil), "")
+		if execution.code != 0 {
+			menuNetworkShowResult(ctx, scanner, opts, cfg, selected, execution.code, execution.report, execution.diagnostic)
+			return
+		}
+		value, ok := execution.report[item.jsonKey].(bool)
+		if !ok {
+			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.block.switches.title", "menu.ops.invalidReport")
+			return
+		}
+		item.value = value
+		stateLabel := i18n.T(cfg.lang, "menu.disabled")
+		if value {
+			stateLabel = i18n.T(cfg.lang, "menu.enabled")
+		}
+		menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.network.block.switches.title"), Summary: []menuRow{
+			{Text: i18n.T(cfg.lang, "menu.network.block.switches.saved", i18n.T(cfg.lang, item.label), stateLabel), Tone: menuToneSuccess, Wrap: true, Card: true},
+			{Text: i18n.T(cfg.lang, "menu.network.block.switches.applyHint"), Tone: menuToneWarning, Wrap: true, Card: true},
+		}}, nil, "menu.back")
 	}
 }
 

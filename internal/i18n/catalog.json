@@ -21239,6 +21239,132 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "735f167d12131b8bc3f59eab6f15144f00640738a2d95fea0c9648578cde83f7"
+    },
+    "menu.network.block.editSwitches": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Edit ad/private-IP/BitTorrent rules",
+      "translations": {
+        "en": "Edit ad/private-IP/BitTorrent rules",
+        "zh": "编辑广告/私网 IP/BT 阻断规则",
+        "fr": "Modifier les règles pubs/IP privées/BitTorrent",
+        "fa": "ویرایش قواعد مسدودسازی تبلیغات/IP خصوصی/BitTorrent",
+        "ru": "Изменить правила рекламы/частных IP/BitTorrent",
+        "ko": "광고/사설 IP/BitTorrent 차단 규칙 편집"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "09e8b56ac1b457b8bc20e130a2182f7329a85aa882fae5290cf6ae1bf99f555a"
+    },
+    "menu.network.block.apply": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Apply saved blocking rules",
+      "translations": {
+        "en": "Apply saved blocking rules",
+        "zh": "应用已保存的阻断规则",
+        "fr": "Appliquer les règles de blocage enregistrées",
+        "fa": "اعمال قواعد مسدودسازی ذخیره‌شده",
+        "ru": "Применить сохранённые правила блокировки",
+        "ko": "저장된 차단 규칙 적용"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4ff73030f82b5632491182c1d68634a055806d9c6760a21e2cb8ed3a3a1aad93"
+    },
+    "menu.network.block.switches.title": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Blocking policy switches",
+      "translations": {
+        "en": "Blocking policy switches",
+        "zh": "阻断策略开关",
+        "fr": "Interrupteurs de politique de blocage",
+        "fa": "کلیدهای سیاست مسدودسازی",
+        "ru": "Переключатели политики блокировки",
+        "ko": "차단 정책 스위치"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "112eee0d99acaafb00c3c1446486afa8bef07fb63e9d5279e44a096b60598f24"
+    },
+    "menu.network.block.switches.intro": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Select a number to toggle its saved setting. Changes are not applied to Xray until you return and choose Apply.",
+      "translations": {
+        "en": "Select a number to toggle its saved setting. Changes are not applied to Xray until you return and choose Apply.",
+        "zh": "选择编号切换已保存设置；返回并选择“应用”后才会写入 Xray。",
+        "fr": "Sélectionnez un numéro pour modifier le réglage enregistré. Les changements ne sont appliqués à Xray qu’après retour et choix d’application.",
+        "fa": "برای تغییر تنظیم ذخیره‌شده شماره را انتخاب کنید. تغییرات تا بازگشت و انتخاب اعمال در Xray اعمال نمی‌شوند.",
+        "ru": "Выберите номер, чтобы изменить сохранённую настройку. В Xray изменения применятся только после возврата и выбора «Применить».",
+        "ko": "번호를 선택해 저장된 설정을 전환하세요. 돌아가서 적용을 선택하기 전에는 Xray에 반영되지 않습니다."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e94ac467f0900dbe0e48e1a8c5161b4a07ac851365eee63ef23e15bee440fee3"
+    },
+    "menu.network.block.switch.ads": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Block advertising and tracking domains",
+      "translations": {
+        "en": "Block advertising and tracking domains",
+        "zh": "阻断广告与追踪域名",
+        "fr": "Bloquer les domaines publicitaires et de suivi",
+        "fa": "مسدودسازی دامنه‌های تبلیغاتی و ردیابی",
+        "ru": "Блокировать рекламные и трекинговые домены",
+        "ko": "광고 및 추적 도메인 차단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "92c49b654ece117fd45278fb9779a061c3e8069da382d8ae6ff583fb31704dd8"
+    },
+    "menu.network.block.switch.privateIP": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Block access to private IP destinations",
+      "translations": {
+        "en": "Block access to private IP destinations",
+        "zh": "阻断访问私网 IP 目标",
+        "fr": "Bloquer l’accès aux destinations IP privées",
+        "fa": "مسدودسازی دسترسی به مقصدهای IP خصوصی",
+        "ru": "Блокировать доступ к частным IP-адресам",
+        "ko": "사설 IP 대상 접근 차단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "4f28a94d869cca9e9a91dceb8ba4ff50dc91c9439b8c2fea036aa67db1a19b17"
+    },
+    "menu.network.block.switch.bittorrent": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Block BitTorrent traffic",
+      "translations": {
+        "en": "Block BitTorrent traffic",
+        "zh": "阻断 BitTorrent 流量",
+        "fr": "Bloquer le trafic BitTorrent",
+        "fa": "مسدودسازی ترافیک BitTorrent",
+        "ru": "Блокировать трафик BitTorrent",
+        "ko": "BitTorrent 트래픽 차단"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d2c9edfba9ede2ec64b1de64787496f846742e9df0e4a28a96a99e75e6f2f22f"
+    },
+    "menu.network.block.switches.saved": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Saved setting: %s = %s.",
+      "translations": {
+        "en": "Saved setting: %s = %s.",
+        "zh": "已保存设置：%s = %s。",
+        "fr": "Réglage enregistré : %s = %s.",
+        "fa": "تنظیم ذخیره‌شده: %s = %s.",
+        "ru": "Сохранённая настройка: %s = %s.",
+        "ko": "저장된 설정: %s = %s."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "c54444c5d548bad9f0885893f1e2ba2c036a0ef126dd0464396333ac8a5049bc"
+    },
+    "menu.network.block.switches.applyHint": {
+      "context": "Go menu blocking-policy switch editor",
+      "source": "Saved only; Xray routing has not been changed by this toggle. Return and use Apply after reviewing the impact and confirmation.",
+      "translations": {
+        "en": "Saved only; Xray routing has not been changed by this toggle. Return and use Apply after reviewing the impact and confirmation.",
+        "zh": "仅保存设置；此开关尚未改变 Xray 路由。返回并核对影响与确认后，使用“应用”。",
+        "fr": "Enregistré uniquement ; ce commutateur n’a pas modifié le routage Xray. Revenez et utilisez Appliquer après vérification de l’impact et confirmation.",
+        "fa": "فقط ذخیره شد؛ این کلید مسیریابی Xray را تغییر نداده است. پس از بررسی اثر و تأیید، بازگردید و اعمال را انتخاب کنید.",
+        "ru": "Только сохранено; этот переключатель не изменил маршрутизацию Xray. Вернитесь и выберите «Применить» после проверки последствий и подтверждения.",
+        "ko": "저장만 되었으며 이 스위치는 Xray 라우팅을 변경하지 않았습니다. 영향과 확인을 검토한 후 돌아가서 적용을 사용하세요."
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "d7e05a829afccace327b0a2e62bb59bf480b9bbf0e576be328d2cd0cc2d907c1"
     }
   },
   "translationAcceptance": {
