@@ -41,15 +41,15 @@
     },
     {
       "item": "backup restore execution",
-      "status": "REAL_RESTORE_CONFIG_AND_SERVICES_VERIFIED_DATA_PLANE_FAILED",
+      "status": "REAL_RESTORE_CONFIG_SERVICES_AND_EXTERNAL_CLIENT_PROBE_VERIFIED",
       "evidence": "evidence/round146-20261216/restore-and-tcp-boundaries.json",
-      "fact": "menu restored 10 files, config SHA returned to backup baseline, marker user disappeared, pre-restore archive verified and Xray/Nginx active; two real client probes timed out and local origin control succeeded"
+      "fact": "menu restored 10 files, config SHA returned to backup baseline, marker user disappeared, pre-restore archive verified and Xray/Nginx active; loopback origin probes were blocked by Xray finalrule, then an external real-client request returned HTTP 200/589 and doctor fail=0"
     }
   ],
   "stillOpen": [
     "owner visual acceptance and independent final PNG/ANSI/native-glyph review",
     "all real tasks x six languages x sizes; the 18 contract mappings are mostly English, not six-language evidence",
-    "post-restore data-plane failure diagnosis; no claim that restore caused it or that data plane passed",
+    "post-restore external data plane is proven for one HTTP request only; loopback finalrule policy, other destinations and all topologies remain unproven",
     "restore failure injection and automatic rollback/interrupted recovery",
     "BBR apply/rollback/persistence: host lists bbr but ordinary container lacks net.core.default_qdisc; plan exited unsupported before writes",
     "migration/secondary, positive signed update, public ACME, broader transports/topologies and old-session behavior",
