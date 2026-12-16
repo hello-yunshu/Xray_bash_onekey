@@ -40,6 +40,23 @@ func TestMenuIAGroupReferencesResolve(t *testing.T) {
 	}
 }
 
+func TestMenuIABreadcrumbsUseProductAndParentTaskHierarchy(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		for _, id := range []string{"3", "4", "5"} {
+			got := menuIABreadcrumb(lang, id)
+			if !strings.HasPrefix(got, "Idleleo / ") || strings.Contains(got, "Menu ›") || strings.Contains(got, "菜单 ›") {
+				t.Errorf("%s %s top-level breadcrumb = %q", lang, id, got)
+			}
+		}
+		for _, id := range []string{"3-all", "4-cert", "5-all"} {
+			got := menuIABreadcrumb(lang, id)
+			if !strings.Contains(got, " / ") || strings.HasPrefix(got, "Idleleo /") || strings.Count(got, " › ") != 0 {
+				t.Errorf("%s %s child breadcrumb = %q, want parent / current task", lang, id, got)
+			}
+		}
+	}
+}
+
 func TestMenuIALegacyNumericShortcutStillSelectsOriginalAction(t *testing.T) {
 	// 3/12 is the pre-IA balance list route and 5/5 is log snapshot. Direct
 	// numeric entry on the compact group page remains an explicit shortcut.

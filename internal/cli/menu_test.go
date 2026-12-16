@@ -70,7 +70,7 @@ func TestMenuNavigationTerminatesPromptWithoutTerminalEcho(t *testing.T) {
 	if code != 0 || errOut.Len() != 0 {
 		t.Fatalf("menu exit=%d stderr=%q out=%q", code, errOut.String(), out.String())
 	}
-	if !strings.Contains(out.String(), "  Choose an action › \n  Menu › Certificates") {
+	if !strings.Contains(out.String(), "  Choose an action › \n  Idleleo / Certificates") {
 		t.Fatalf("page heading was not separated from the input prompt: %q", out.String())
 	}
 }
@@ -2599,7 +2599,7 @@ func TestMenuUsersDirectSelectsInboundAndNeverDisplaysUUIDs(t *testing.T) {
 			t.Fatalf("menu leaked a UUID: %s", out.String())
 		}
 	}
-	usersHeading := "\n  Users\n"
+	usersHeading := "\n  Idleleo / Users\n"
 	usersStart := strings.Index(out.String(), usersHeading)
 	if usersStart < 0 {
 		t.Fatalf("user list page missing: %q", out.String())
@@ -2631,8 +2631,8 @@ func TestMenuUsersDirectSingleInboundSkipsLegacyCategory(t *testing.T) {
 	if strings.Contains(out.String(), i18n.T("en", "menu.inbound.select")) {
 		t.Fatalf("single inbound should not add a selection step: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "▸ alice") || !strings.Contains(out.String(), "A  "+i18n.T("en", "menu.users.compact.add")) {
-		t.Fatalf("2 did not open the object workspace directly: %q", out.String())
+	if !strings.Contains(out.String(), "1  alice") || strings.Contains(out.String(), "▸ alice") || !strings.Contains(out.String(), "A  "+i18n.T("en", "menu.users.compact.add")) {
+		t.Fatalf("2 did not open the object workspace directly without a redundant sole-user marker: %q", out.String())
 	}
 }
 
@@ -3429,7 +3429,7 @@ func TestUsersPageShowsTaskBarAndSelectsUser(t *testing.T) {
 		"A  " + i18n.T("en", "menu.users.compact.add"),
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
-		"▸ bob",
+		"1  bob",
 	} {
 		if !strings.Contains(out.String(), want) {
 			t.Errorf("users page omitted %q: %q", want, out.String())
@@ -3505,8 +3505,8 @@ func TestUsersSelectedObjectIsNamedInSummary(t *testing.T) {
 	if idx := strings.LastIndex(lastFrame, "\x1b[2J\x1b[H"); idx >= 0 {
 		lastFrame = lastFrame[idx:]
 	}
-	if !strings.Contains(lastFrame, i18n.T("en", "menu.users.selected", "bob")) {
-		t.Fatalf("selected user bob is not named in the summary: %q", lastFrame)
+	if !strings.Contains(lastFrame, i18n.T("en", "menu.users.selected", "bob")) || !strings.Contains(lastFrame, "▸ bob") {
+		t.Fatalf("selected user bob is not named in both summary and multi-user row marker: %q", lastFrame)
 	}
 	if !strings.Contains(menuComparableText(lastFrame), menuComparableText("Then choose S/C/U/R for this user")) {
 		t.Fatalf("selected user summary does not explain the next object action: %q", lastFrame)
@@ -3649,9 +3649,10 @@ func TestUsersPagePrimaryConstraintIsShortBeforeAttemptingRemove(t *testing.T) {
 	if !strings.Contains(out.String(), i18n.T("en", "menu.users.primaryProtectedShort")) {
 		t.Fatalf("primary R action lacks the compact protected marker: %q", out.String())
 	}
-	if !strings.Contains(out.String(), "▸ alice") ||
+	if !strings.Contains(out.String(), i18n.T("en", "menu.users.selected", "alice")) ||
+		strings.Contains(out.String(), "▸ alice") ||
 		strings.Contains(out.String(), i18n.T("en", "menu.users.primaryCannotRemove")) {
-		t.Fatalf("user list lacks selected object or dumped the full restriction before R: %q", out.String())
+		t.Fatalf("user list lacks selected-object context, repeats a sole-user marker, or dumps the full restriction before R: %q", out.String())
 	}
 }
 
@@ -3855,7 +3856,7 @@ func TestUsersPageShowsUUIDActionAndSelection(t *testing.T) {
 		"S  " + i18n.T("en", "menu.users.action.share"),
 		"U  " + i18n.T("en", "menu.users.action.uuid"),
 		"R  " + i18n.T("en", "menu.action.removeUser"),
-		"▸ alice",
+		"1  alice",
 		"alice",
 	} {
 		if !strings.Contains(text, want) {

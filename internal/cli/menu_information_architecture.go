@@ -193,9 +193,9 @@ func menuIABreadcrumb(lang, id string) string {
 	}
 	rootLabel := i18n.T(lang, "menu.category."+root)
 	if definition.Parent == "" {
-		return i18n.T(lang, "menu.breadcrumb") + " › " + rootLabel
+		return "Idleleo / " + rootLabel
 	}
-	return i18n.T(lang, "menu.breadcrumb") + " › " + rootLabel + " › " + i18n.T(lang, definition.TitleKey)
+	return rootLabel + " / " + i18n.T(lang, definition.TitleKey)
 }
 
 // renderMenuIACategory renders compact group pages and their task sections.

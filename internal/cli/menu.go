@@ -2120,10 +2120,10 @@ func renderCategoryData(opts Options, cfg config, id string, data menuDailyData)
 	}
 	footer = append(footer, menuShortcutRows(cfg.lang, caps, "0", "menu.back")...)
 	pageLabel := "menu.category." + id
-	breadcrumb := i18n.T(cfg.lang, "menu.breadcrumb") + " › " + i18n.T(cfg.lang, pageLabel)
+	breadcrumb := "Idleleo / " + i18n.T(cfg.lang, pageLabel)
 	if strings.HasPrefix(id, "6-") {
 		pageLabel = menuMaintenanceGroupKey(id)
-		breadcrumb = i18n.T(cfg.lang, "menu.breadcrumb") + " › " + i18n.T(cfg.lang, "menu.category.6") + " › " + i18n.T(cfg.lang, pageLabel)
+		breadcrumb = i18n.T(cfg.lang, "menu.category.6") + " / " + i18n.T(cfg.lang, pageLabel)
 	}
 	page := menuPage{
 		Breadcrumb:     breadcrumb,
@@ -2417,7 +2417,7 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 		}
 		var actions []menuRow
 		page := menuPage{
-			Breadcrumb:     i18n.T(cfg.lang, "menu.category.2"),
+			Breadcrumb:     "Idleleo / " + i18n.T(cfg.lang, "menu.category.2"),
 			OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
 			Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
 		}
@@ -2487,7 +2487,9 @@ func menuUsersPage(ctx context.Context, scanner *bufio.Scanner, opts Options, cf
 				if user.Primary {
 					label += " · " + i18n.T(cfg.lang, "menu.users.primary")
 				}
-				if i == selected {
+				if len(users) > 1 && i == selected {
+					// A sole object is already named in the Selected summary; an
+					// additional row marker would repeat the same selection.
 					label = "▸ " + label
 				}
 				allRows = append(allRows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true, Wrap: true})
@@ -2851,9 +2853,6 @@ func menuRenderUsers(opts Options, cfg config, data menuDailyData, inboundIndex 
 			}
 			if user.Primary {
 				label += " · " + i18n.T(cfg.lang, "menu.users.primary")
-			}
-			if len(users) == 1 {
-				label = "▸ " + label
 			}
 			rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, sanitizeMenuText(label)), Card: true})
 		}

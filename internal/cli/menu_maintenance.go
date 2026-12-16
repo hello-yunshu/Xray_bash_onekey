@@ -40,7 +40,7 @@ func renderMaintenanceCategory(opts Options, cfg config) {
 		rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s", i+1, label), Tone: menuToneAction, Wrap: true})
 	}
 	page := menuPage{
-		Title:          i18n.T(cfg.lang, "menu.category.6"),
+		Title:          "Idleleo / " + i18n.T(cfg.lang, "menu.category.6"),
 		Summary:        []menuRow{{Text: summary, Tone: state, Card: true, Wrap: true}},
 		Sections:       []menuSection{{SeparatorBefore: true, Rows: rows}},
 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.back"),
