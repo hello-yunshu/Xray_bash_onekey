@@ -285,6 +285,100 @@ func TestEnableLogRotationKeepsLiveConfigWhenCheckFails(t *testing.T) {
 	}
 }
 
+func TestRotationTimerStateIsObservedAfterEnableAndDisable(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", nil)
+	oldCmd, oldQuery, oldManaged := serviceCommand, serviceQuery, serviceManaged
+	t.Cleanup(func() {
+		serviceCommand, serviceQuery, serviceManaged = oldCmd, oldQuery, oldManaged
+	})
+	serviceManaged = func(string) bool { return true }
+	serviceCommand = func(context.Context, ...string) error { return nil }
+	state := "active"
+	serviceQuery = func(_ context.Context, args ...string) string {
+		if len(args) >= 2 && args[0] == "is-active" && args[1] == logrotateTimer {
+			return state
+		}
+		return "unknown"
+	}
+	enabled, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !enabled.TimerActive || !enabled.TimerStateKnown {
+		t.Fatalf("active enable report = %+v", enabled)
+	}
+	state = "inactive"
+	disabled, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if disabled.TimerActive || !disabled.TimerStateKnown {
+		t.Fatalf("inactive disable report = %+v", disabled)
+	}
+	state = "unknown"
+	unknown, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if unknown.TimerActive || unknown.TimerStateKnown {
+		t.Fatalf("unknown timer must not be reported as confirmed kept: %+v", unknown)
+	}
+}
+
+func TestEnableRotationFailureKeepsObservedTimerReport(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", errors.New("syntax error"))
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(context.Context, ...string) string { return "active" },
+	)
+
+	report, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err == nil {
+		t.Fatal("invalid logrotate config must fail")
+	}
+	if report.Enabled {
+		t.Fatalf("failed enable cannot claim completion: %+v", report)
+	}
+	if !report.TimerStateKnown || !report.TimerActive {
+		t.Fatalf("post-failure timer observation was lost: %+v", report)
+	}
+}
+
+func TestDisableRotationFailureKeepsRemovedFilesAndTimerState(t *testing.T) {
+	root := sandbox(t)
+	stubLogrotate(t, "/usr/sbin/logrotate", nil)
+	enabled, err := EnableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(enabled.DropinPath); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(enabled.DropinPath, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(enabled.DropinPath, "keep"), []byte("keep"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	stubService(t,
+		func(context.Context, ...string) error { return nil },
+		func(context.Context, ...string) string { return "inactive" },
+	)
+
+	report, err := DisableLogRotation(context.Background(), LogsSpec{Root: root})
+	if err == nil {
+		t.Fatal("removing a non-empty directory in place of the drop-in must fail")
+	}
+	if !report.Partial || len(report.Removed) != 1 || report.Removed[0] != enabled.ConfigPath {
+		t.Fatalf("partial removal facts were lost: %+v", report)
+	}
+	if !report.TimerStateKnown || report.TimerActive {
+		t.Fatalf("timer observation was lost: %+v", report)
+	}
+}
+
 func TestDisableLogRotationRemovesOnlyManagedFiles(t *testing.T) {
 	root := sandbox(t)
 	stubLogrotate(t, "/usr/sbin/logrotate", nil)

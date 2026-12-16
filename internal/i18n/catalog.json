@@ -17055,18 +17055,18 @@
       "sourceHash": "76e719ee7995da2b0565c36648c39b8a40b83d1db61600518dd7a97a1f95d07c"
     },
     "menu.logs.rotate.disable.impact": {
-      "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk and logrotate.timer remains enabled; other logrotate files are untouched.",
-      "context": "Go log rotation disable confirmation preserves archives and timer",
+      "source": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+      "context": "Go log rotation disable confirmation preserves archives and does not stop timer",
       "translations": {
-        "en": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk and logrotate.timer remains enabled; other logrotate files are untouched.",
-        "zh": "仅移除受管 logrotate 配置和服务 drop-in。轮转归档保留在磁盘，logrotate.timer 保持启用；其他 logrotate 文件不受影响。",
-        "fr": "Seuls la configuration logrotate gérée et le drop-in de service sont supprimés. Les archives restent sur le disque et logrotate.timer reste activé ; les autres fichiers logrotate ne sont pas modifiés.",
-        "fa": "فقط پیکربندی مدیریت‌شدهٔ logrotate و drop-in سرویس حذف می‌شوند. بایگانی‌ها روی دیسک می‌مانند و logrotate.timer فعال می‌ماند؛ سایر فایل‌های logrotate دست‌نخورده‌اند.",
-        "ru": "Удаляются только управляемая конфигурация logrotate и drop-in службы. Архивы остаются на диске, logrotate.timer остаётся включённым; другие файлы logrotate не затрагиваются.",
-        "ko": "관리되는 logrotate 구성과 서비스 drop-in만 제거합니다. 로테이션 보관 파일은 디스크에 남고 logrotate.timer는 계속 활성화되며 다른 logrotate 파일은 변경되지 않습니다."
+        "en": "This removes only the managed logrotate configuration and service drop-in. Rotated archives stay on disk, and this action never stops or disables logrotate.timer; other logrotate files are untouched.",
+        "zh": "仅移除受管 logrotate 配置和服务 drop-in。轮转归档保留在磁盘，且此操作不会停止或禁用 logrotate.timer；其他 logrotate 文件不受影响。",
+        "fr": "Seuls la configuration logrotate gérée et le drop-in de service sont supprimés. Les archives restent sur le disque, et cette action n’arrête ni ne désactive logrotate.timer ; les autres fichiers logrotate ne sont pas modifiés.",
+        "fa": "فقط پیکربندی مدیریت‌شدهٔ logrotate و drop-in سرویس حذف می‌شوند. بایگانی‌ها روی دیسک می‌مانند و این عملیات هرگز logrotate.timer را متوقف یا غیرفعال نمی‌کند؛ سایر فایل‌های logrotate دست‌نخورده‌اند.",
+        "ru": "Удаляются только управляемая конфигурация logrotate и drop-in службы. Архивы остаются на диске; это действие не останавливает и не отключает logrotate.timer. Другие файлы logrotate не затрагиваются.",
+        "ko": "관리되는 logrotate 구성과 서비스 drop-in만 제거합니다. 로테이션 보관 파일은 디스크에 남으며 이 작업은 logrotate.timer를 중지하거나 비활성화하지 않습니다. 다른 logrotate 파일은 변경되지 않습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "33df209e6211f9349688b31970bb4d7f2babc297d70054ae09e1e0bf9edfc56d"
+      "sourceHash": "f74f0d1037071470f30ab6975e75af347af6e2179f5b4fe46ccf782100f0e114"
     },
     "menu.logs.rotate.failed": {
       "source": "Log rotation settings were not changed successfully. No success is claimed from a failed or invalid report; review the reason below and the current service state.",
@@ -17125,32 +17125,32 @@
       "sourceHash": "05380433b7c1e21656714d8bbdf5d864ed3258bde227d0bd1e590ddd66fa9e00"
     },
     "menu.logs.rotate.timerActive": {
-      "source": "logrotate.timer was enabled by the core operation.",
+      "source": "logrotate.timer is active.",
       "context": "Go log rotation timer active report",
       "translations": {
-        "en": "logrotate.timer was enabled by the core operation.",
-        "zh": "核心操作已启用 logrotate.timer。",
-        "fr": "logrotate.timer a été activé par l’opération principale.",
-        "fa": "logrotate.timer توسط عملیات اصلی فعال شد.",
-        "ru": "logrotate.timer был включён основной операцией.",
-        "ko": "핵심 작업에서 logrotate.timer를 활성화했습니다."
+        "en": "logrotate.timer is active.",
+        "zh": "检测到 logrotate.timer 处于 active 状态。",
+        "fr": "logrotate.timer est actif.",
+        "fa": "logrotate.timer فعال است.",
+        "ru": "logrotate.timer активен.",
+        "ko": "logrotate.timer가 활성 상태입니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "932a68d9b2caff778eaf982d35c38b178859edb9f46c5572b7ed9ecf5a809171"
+      "sourceHash": "3e657d635efffe53a88bcee3834a401f00ee38a0c94753ef9f106dbfdabb1ae5"
     },
     "menu.logs.rotate.timerUntouched": {
-      "source": "This root is not systemd-managed or the timer was not activated; no timer success is claimed.",
-      "context": "Go log rotation sandbox or inactive timer boundary",
+      "source": "logrotate.timer is not active; no active rotation schedule is confirmed.",
+      "context": "Go log rotation confirmed inactive timer boundary",
       "translations": {
-        "en": "This root is not systemd-managed or the timer was not activated; no timer success is claimed.",
-        "zh": "该根目录不受 systemd 管理，或 timer 未激活；不会宣称 timer 已成功启用。",
-        "fr": "Cette racine n’est pas gérée par systemd ou le minuteur n’a pas été activé ; aucun succès du minuteur n’est déclaré.",
-        "fa": "این ریشه با systemd مدیریت نمی‌شود یا timer فعال نشده است؛ موفقیت timer اعلام نمی‌شود.",
-        "ru": "Этот корень не управляется systemd или таймер не активирован; успех таймера не заявляется.",
-        "ko": "이 루트는 systemd로 관리되지 않거나 타이머가 활성화되지 않았으므로 타이머 성공을 선언하지 않습니다."
+        "en": "logrotate.timer is not active; no active rotation schedule is confirmed.",
+        "zh": "logrotate.timer 未处于 active 状态；无法确认当前存在有效的轮转计划。",
+        "fr": "logrotate.timer n’est pas actif ; aucun programme de rotation actif n’est confirmé.",
+        "fa": "logrotate.timer فعال نیست؛ هیچ زمان‌بندی چرخش فعالی تأیید نمی‌شود.",
+        "ru": "logrotate.timer не активен; активное расписание ротации не подтверждено.",
+        "ko": "logrotate.timer가 활성 상태가 아니며 활성 로테이션 일정이 확인되지 않았습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "cff832cb68637cba865ab7348a31e93d5d54e7af93de05a411ead524af0493a7"
+      "sourceHash": "3453b0a745d99a13c911f1e58dd274037cf8e60626ab5e5bbedba041b7cd575d"
     },
     "menu.logs.rotate.disabled": {
       "source": "Managed rotation removal completed; only the owned configuration and drop-in were eligible for removal.",
@@ -17181,18 +17181,18 @@
       "sourceHash": "08fbccc091c384f4223419bd6843a03fef6860b55101e98c6b8bef021e81a09e"
     },
     "menu.logs.rotate.timerKept": {
-      "source": "The existing logrotate.timer setting was not changed.",
-      "context": "Go log rotation disable leaves timer enabled",
+      "source": "logrotate.timer is active; this operation did not stop or disable it.",
+      "context": "Go log rotation disable observes active timer without stopping it",
       "translations": {
-        "en": "The existing logrotate.timer setting was not changed.",
-        "zh": "现有 logrotate.timer 设置未更改。",
-        "fr": "Le réglage existant de logrotate.timer n’a pas été modifié.",
-        "fa": "تنظیمات موجود logrotate.timer تغییر نکرد.",
-        "ru": "Существующая настройка logrotate.timer не изменена.",
-        "ko": "기존 logrotate.timer 설정은 변경되지 않았습니다."
+        "en": "logrotate.timer is active; this operation did not stop or disable it.",
+        "zh": "检测到 logrotate.timer 处于 active 状态；本次操作没有停止或禁用它。",
+        "fr": "logrotate.timer est actif ; cette opération ne l’a ni arrêté ni désactivé.",
+        "fa": "logrotate.timer فعال است؛ این عملیات آن را متوقف یا غیرفعال نکرد.",
+        "ru": "logrotate.timer активен; эта операция не останавливала и не отключала его.",
+        "ko": "logrotate.timer가 활성 상태이며 이 작업은 타이머를 중지하거나 비활성화하지 않았습니다."
       },
       "reviewStatus": "unreviewed",
-      "sourceHash": "75b7e18e9c5b6f80b150928d39da1bf61180872cd2e5c55e08af49187e6ef486"
+      "sourceHash": "2e16d1faf02683c7be34e64c8741c31e6f2ab2098474d52f9b92f723852f2509"
     },
     "menu.logs.clean.impact": {
       "source": "Cleaning truncates Xray and Nginx *.log files. Current diagnostic records will be lost; this does not delete rotated archives.",
@@ -21014,6 +21014,34 @@
         "ko": "포트가 변경되었으며 클라이언트 요청이 확인되었습니다"
       },
       "sourceHash": "1a7ece0e75e5785955569bb268766cfce0de5c4d28b2f1eaad13653d7359b545",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.logs.rotate.timerUnknown": {
+      "context": "Go log rotation timer state could not be observed",
+      "source": "logrotate.timer state could not be confirmed, and no active rotation schedule is claimed; this operation did not stop or disable it.",
+      "translations": {
+        "en": "logrotate.timer state could not be confirmed, and no active rotation schedule is claimed; this operation did not stop or disable it.",
+        "zh": "无法确认 logrotate.timer 状态，也不宣称存在有效轮转计划；本次操作没有停止或禁用它。",
+        "fr": "L’état de logrotate.timer n’a pas pu être confirmé et aucun programme actif n’est déclaré ; cette opération ne l’a ni arrêté ni désactivé.",
+        "fa": "وضعیت logrotate.timer تأیید نشد و زمان‌بندی فعالی اعلام نمی‌شود؛ این عملیات آن را متوقف یا غیرفعال نکرد.",
+        "ru": "Состояние logrotate.timer не подтверждено; активное расписание не заявляется. Эта операция не останавливала и не отключала таймер.",
+        "ko": "logrotate.timer 상태를 확인할 수 없어 활성 일정을 선언하지 않습니다. 이 작업은 타이머를 중지하거나 비활성화하지 않았습니다."
+      },
+      "sourceHash": "34edb6ff8c7cadd02e3349da391a8c311444f3eca6d70e2e72de57016d5cc66f",
+      "reviewStatus": "unreviewed"
+    },
+    "menu.logs.rotate.failedPartial": {
+      "context": "Go log rotation failure after one or more steps may have changed state",
+      "source": "Some earlier steps may have changed the system. The observations below are partial state only; no rollback or complete success is claimed.",
+      "translations": {
+        "en": "Some earlier steps may have changed the system. The observations below are partial state only; no rollback or complete success is claimed.",
+        "zh": "此前的部分步骤可能已改变系统。以下仅为部分观测状态，不代表已回滚或全部成功。",
+        "fr": "Certaines étapes précédentes peuvent avoir modifié le système. Les observations ci-dessous ne décrivent qu’un état partiel ; aucun retour arrière ni succès complet n’est déclaré.",
+        "fa": "ممکن است برخی مراحل پیشین سیستم را تغییر داده باشند. مشاهدات زیر فقط وضعیت جزئی هستند؛ بازگردانی یا موفقیت کامل اعلام نمی‌شود.",
+        "ru": "Некоторые предыдущие шаги могли изменить систему. Приведённые наблюдения описывают только частичное состояние; откат или полный успех не заявляются.",
+        "ko": "이전 단계 중 일부가 시스템을 변경했을 수 있습니다. 아래 관측 결과는 부분 상태일 뿐이며 롤백이나 완전한 성공을 의미하지 않습니다."
+      },
+      "sourceHash": "739a0453b8c5abdf6e7d7d7445e8a2eb1ebfb828b384ae8d443dfc90b4321349",
       "reviewStatus": "unreviewed"
     }
   },

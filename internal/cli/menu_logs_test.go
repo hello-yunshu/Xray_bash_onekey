@@ -118,7 +118,7 @@ func TestMenuLogsRotateRequiresConfirmationAndUsesCore(t *testing.T) {
 	var calls [][]string
 	menuLogsRotateDispatch = func(_ context.Context, _ Options, _ config, _ string, args []string) (int, []byte, []byte) {
 		calls = append(calls, append([]string(nil), args...))
-		raw, _ := json.Marshal(deploy.RotationReport{Enabled: args[1] == "enable", TimerActive: false, Removed: []string{}})
+		raw, _ := json.Marshal(deploy.RotationReport{Enabled: args[1] == "enable", TimerActive: false, TimerStateKnown: true, Removed: []string{}})
 		return 0, raw, nil
 	}
 	for _, tc := range []struct {
@@ -146,6 +146,103 @@ func TestMenuLogsRotateRequiresConfirmationAndUsesCore(t *testing.T) {
 				t.Fatalf("sandbox/inactive timer boundary missing: %s", out.String())
 			}
 		})
+	}
+}
+
+func TestMenuLogsRotateDisableDistinguishesUnknownTimer(t *testing.T) {
+	original := menuLogsRotateDispatch
+	t.Cleanup(func() { menuLogsRotateDispatch = original })
+	for _, tc := range []struct {
+		name string
+		rep  deploy.RotationReport
+		want string
+	}{
+		{name: "active confirmed", rep: deploy.RotationReport{TimerActive: true, TimerStateKnown: true}, want: "menu.logs.rotate.timerKept"},
+		{name: "inactive confirmed", rep: deploy.RotationReport{TimerStateKnown: true}, want: "menu.logs.rotate.timerUntouched"},
+		{name: "unknown not claimed kept", rep: deploy.RotationReport{}, want: "menu.logs.rotate.timerUnknown"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			menuLogsRotateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+				raw, _ := json.Marshal(tc.rep)
+				return 0, raw, nil
+			}
+			in := strings.NewReader("2\n1\n0\n")
+			var out bytes.Buffer
+			menuLogsRotateTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+			text := menuComparableText(menuLogDisplayText(out.String()))
+			if !strings.Contains(text, menuComparableText(i18n.T("en", tc.want))) {
+				t.Fatalf("missing %q in %s", tc.want, out.String())
+			}
+			for _, other := range []string{"menu.logs.rotate.timerKept", "menu.logs.rotate.timerUntouched", "menu.logs.rotate.timerUnknown"} {
+				if other != tc.want && strings.Contains(text, menuComparableText(i18n.T("en", other))) {
+					t.Fatalf("contradictory timer state %q also shown: %s", other, out.String())
+				}
+			}
+		})
+	}
+}
+
+func TestXrayLogsRotateTextAndJSONKeepTimerState(t *testing.T) {
+	original := xrayLogsEnableRotation
+	t.Cleanup(func() { xrayLogsEnableRotation = original })
+	xrayLogsEnableRotation = func(context.Context, deploy.LogsSpec) (deploy.RotationReport, error) {
+		return deploy.RotationReport{
+			Enabled: true, ConfigPath: "/managed/logrotate", DropinPath: "/managed/dropin",
+			Warnings: []string{},
+		}, nil
+	}
+	var out, errOut bytes.Buffer
+	code := xrayLogs(t.Context(), Options{Out: &out, Err: &errOut}, config{lang: "en"}, []string{"rotate", "enable"})
+	if code != 0 || errOut.Len() != 0 {
+		t.Fatalf("text rotate rc=%d stderr=%q", code, errOut.String())
+	}
+	if !strings.Contains(out.String(), "timerActive=false") || !strings.Contains(out.String(), "timerState=unknown") {
+		t.Fatalf("text output lost unknown timer state: %q", out.String())
+	}
+
+	xrayLogsEnableRotation = func(context.Context, deploy.LogsSpec) (deploy.RotationReport, error) {
+		return deploy.RotationReport{Partial: true, TimerActive: true, TimerStateKnown: true}, errors.New("validation failed")
+	}
+	out.Reset()
+	errOut.Reset()
+	code = xrayLogs(t.Context(), Options{Out: &out, Err: &errOut}, config{lang: "en", json: true}, []string{"rotate", "enable", "--json"})
+	if code == 0 {
+		t.Fatal("partial failure must remain nonzero")
+	}
+	var report deploy.RotationReport
+	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+		t.Fatalf("failure stdout must retain the JSON report: %v\n%s", err, out.String())
+	}
+	if !report.Partial || !report.TimerActive || !report.TimerStateKnown {
+		t.Fatalf("failure report lost observed state: %+v", report)
+	}
+	if !strings.Contains(errOut.String(), "validation failed") {
+		t.Fatalf("error detail missing: %q", errOut.String())
+	}
+}
+
+func TestMenuLogsRotateFailureShowsPartialTimerReport(t *testing.T) {
+	original := menuLogsRotateDispatch
+	t.Cleanup(func() { menuLogsRotateDispatch = original })
+	menuLogsRotateDispatch = func(context.Context, Options, config, string, []string) (int, []byte, []byte) {
+		raw, _ := json.Marshal(deploy.RotationReport{
+			Enabled: false, TimerActive: true, TimerStateKnown: true, Partial: true,
+			Warnings: []string{},
+		})
+		return 1, raw, []byte("logrotate --debug failed\n")
+	}
+	in := strings.NewReader("1\n1\n0\n")
+	var out bytes.Buffer
+	menuLogsRotateTask(t.Context(), bufio.NewScanner(in), Options{In: in, Out: &out, Err: &out, TTY: true}, config{lang: "en"})
+	text := menuComparableText(menuLogDisplayText(out.String()))
+	for _, key := range []string{
+		"menu.logs.rotate.failed",
+		"menu.logs.rotate.failedPartial",
+		"menu.logs.rotate.timerActive",
+	} {
+		if !strings.Contains(text, menuComparableText(i18n.T("en", key))) {
+			t.Fatalf("failure result missing %s:\n%s", key, out.String())
+		}
 	}
 }
 

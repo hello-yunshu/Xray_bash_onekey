@@ -2971,6 +2971,12 @@
     },
     {
       "path": "internal/cli/xraylogs.go",
+      "literal": "timerState=unknown",
+      "kind": "machine",
+      "reason": "Stable key=value evidence marker distinguishing an unobserved timer from confirmed timerActive=false; translating it would break the diagnostic schema."
+    },
+    {
+      "path": "internal/cli/xraylogs.go",
       "literal": "truncated: %s\n",
       "kind": "raw-diagnostic",
       "reason": "Raw diagnostic (external command text or pre-language argument error); kept verbatim so logs and tests stay comparable."

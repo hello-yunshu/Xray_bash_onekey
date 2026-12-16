@@ -101,8 +101,16 @@ func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 	}
 	code, raw, errRaw := menuLogsRotateDispatch(ctx, opts, cfg, "xray", args)
 	var report deploy.RotationReport
-	if code != 0 || json.Unmarshal(raw, &report) != nil {
+	reportErr := json.Unmarshal(raw, &report)
+	if code != 0 || reportErr != nil {
 		rows := []menuRow{{Text: i18n.T(cfg.lang, "menu.logs.rotate.failed"), Tone: menuToneError, Wrap: true, Card: true}}
+		if code != 0 && reportErr == nil && report.Partial {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.failedPartial"), Tone: menuToneWarning, Wrap: true, Card: true})
+			if mode == "disable" {
+				rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.logs.rotate.removedCount", len(report.Removed)))
+			}
+			rows = append(rows, menuLogsRotateTimerRow(cfg.lang, report, mode == "disable"))
+		}
 		if detail := menuFirstLine(menuLogDisplayText(string(errRaw))); detail != "" {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.doctor.detail", detail), Tone: menuToneMuted, Wrap: true, Card: true})
 			if strings.Contains(strings.ToLower(detail), "logrotate is not installed") {
@@ -119,15 +127,15 @@ func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		} else {
 			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.enabled"), Tone: menuToneSuccess, Wrap: true, Card: true})
 		}
-		if report.TimerActive {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerActive"), Tone: menuToneMuted, Wrap: true, Card: true})
-		} else {
-			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerUntouched"), Tone: menuToneWarning, Wrap: true, Card: true})
-		}
+		rows = append(rows, menuLogsRotateTimerRow(cfg.lang, report, false))
 	} else {
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.disabled"), Tone: menuToneSuccess, Wrap: true, Card: true})
 		rows = append(rows, menuLocalizedCountRow(cfg.lang, "menu.logs.rotate.removedCount", len(report.Removed)))
-		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerKept"), Tone: menuToneMuted, Wrap: true, Card: true})
+		if report.TimerActive {
+			rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.logs.rotate.timerKept"), Tone: menuToneMuted, Wrap: true, Card: true})
+		} else {
+			rows = append(rows, menuLogsRotateTimerRow(cfg.lang, report, true))
+		}
 	}
 	for _, warning := range report.Warnings {
 		if detail := menuFirstLine(menuLogDisplayText(warning)); detail != "" {
@@ -135,6 +143,22 @@ func menuLogsRotateTask(ctx context.Context, scanner *bufio.Scanner, opts Option
 		}
 	}
 	menuShowResult(ctx, scanner, opts, cfg, menuPage{Title: i18n.T(cfg.lang, "menu.action.logsRotate"), Summary: rows}, nil, "menu.back")
+}
+
+func menuLogsRotateTimerRow(lang string, report deploy.RotationReport, disable bool) menuRow {
+	key := "menu.logs.rotate.timerUnknown"
+	tone := menuToneWarning
+	switch {
+	case report.TimerActive && disable:
+		key = "menu.logs.rotate.timerKept"
+		tone = menuToneMuted
+	case report.TimerActive:
+		key = "menu.logs.rotate.timerActive"
+		tone = menuToneMuted
+	case report.TimerStateKnown:
+		key = "menu.logs.rotate.timerUntouched"
+	}
+	return menuRow{Text: i18n.T(lang, key), Tone: tone, Wrap: true, Card: true}
 }
 
 func menuLogsRotateImpact(lang, mode string) string {

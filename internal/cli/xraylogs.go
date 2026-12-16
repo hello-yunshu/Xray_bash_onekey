@@ -10,6 +10,11 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
+var (
+	xrayLogsEnableRotation  = deploy.EnableLogRotation
+	xrayLogsDisableRotation = deploy.DisableLogRotation
+)
+
 func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int {
 	if len(args) == 0 {
 		return usage(opts, cfg.lang, "help")
@@ -71,16 +76,19 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 		)
 		switch mode {
 		case "enable":
-			report, err = deploy.EnableLogRotation(ctx, spec)
+			report, err = xrayLogsEnableRotation(ctx, spec)
 		case "disable":
-			report, err = deploy.DisableLogRotation(ctx, spec)
+			report, err = xrayLogsDisableRotation(ctx, spec)
 		default:
 			return usage(opts, cfg.lang, "help")
 		}
+		cfg.json = cfg.json || hasFlag(flags, "--json")
 		if err != nil {
+			if cfg.json && report.Partial {
+				_ = writeJSONNoExit(opts.Out, report)
+			}
 			return fail(opts, cfg, err)
 		}
-		cfg.json = cfg.json || hasFlag(flags, "--json")
 		if cfg.json {
 			return writeJSON(opts, report)
 		}
@@ -90,6 +98,9 @@ func xrayLogs(ctx context.Context, opts Options, cfg config, args []string) int 
 			fmt.Fprintf(opts.Out, "timerActive=%t\n", report.TimerActive)
 		} else {
 			fmt.Fprintf(opts.Out, "removed: %s\n", fmt.Sprint(report.Removed))
+		}
+		if !report.TimerStateKnown {
+			fmt.Fprintln(opts.Out, "timerState=unknown")
 		}
 		for _, warning := range report.Warnings {
 			fmt.Fprintf(opts.Out, "warning=%s\n", warning)
