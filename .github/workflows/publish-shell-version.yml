@@ -122,15 +122,32 @@ jobs:
             --expected-canonical-digest "$EXPECTED_CANONICAL_DIGEST"
           bundle=assets/rill-xray-agent-xray-bundle.tar.gz
           [[ -s "$bundle" ]] || { echo 'Rill bundle missing'; exit 1; }
-          python3 - "$EXPECTED_CANONICAL_COMMIT" "$EXPECTED_CANONICAL_DIGEST" <<'PY'
+          python3 - "$EXPECTED_CANONICAL_COMMIT" "$EXPECTED_CANONICAL_DIGEST" "$version" <<'PY'
           import hashlib, json, pathlib, subprocess, sys
-          commit, digest = sys.argv[1:]
+          commit, digest, version = sys.argv[1:]
           pin=json.loads(pathlib.Path('repository_files/rill_integration/RILL_CANONICAL_PIN.json').read_text())
           manifest=json.loads(pathlib.Path('.canonical/integrations/xray_bash_onekey/CANONICAL_MANIFEST.json').read_text())
           bundle=hashlib.sha256(pathlib.Path('assets/rill-xray-agent-xray-bundle.tar.gz').read_bytes()).hexdigest()
           assert pin['canonicalCommit']==commit and pin['canonicalDigest']==digest
           assert subprocess.check_output(['git','-C','.canonical','rev-parse','HEAD'],text=True).strip()==commit
           assert manifest['canonicalDigest']==digest and manifest['bundleSha256']==bundle
+          triples=('x86_64-linux-musl','aarch64-linux-musl','arm-linux-musleabihf')
+          required_from=(3,3,7)
+          version_tuple=tuple(int(part) for part in version.split('.'))
+          if pin.get('schemaVersion')==2:
+              helpers=pin.get('nativeHelpers')
+              assert isinstance(helpers,dict) and set(helpers)==set(triples), helpers
+              for triple in triples:
+                  entry=helpers[triple]
+                  assert entry['asset']==f'rill-xray-agent-install-{triple}', entry
+                  rel=f'native/zig/{triple}/bin/rill-xray-agent-install'
+                  assert manifest['files'].get(rel)==entry['sha256'], (triple, rel)
+                  source=pathlib.Path('.canonical/integrations/xray_bash_onekey')/rel
+                  actual=hashlib.sha256(source.read_bytes()).hexdigest()
+                  assert actual==entry['sha256'], (str(source), actual, entry['sha256'])
+              print('native_helpers=verified')
+          elif version_tuple >= required_from:
+              raise SystemExit(f'shell {version} requires a Canonical Pin v2 with native helpers')
           print(f"canonical_bundle_sha={bundle}")
           PY
           install_sha=$(sha256sum install.sh | awk '{print $1}')
@@ -212,22 +229,58 @@ jobs:
           tmp="$RUNNER_TEMP/xray-release-${GITHUB_RUN_ID}"
           mkdir -p "$tmp"
           cp install.sh assets/rill-xray-agent-xray-bundle.tar.gz scripts/xray_stats.sh "$tmp/"
-          (cd "$tmp" && sha256sum install.sh rill-xray-agent-xray-bundle.tar.gz xray_stats.sh > SHA256SUMS)
-          python3 - "$tmp/release-manifest.json" <<'PY'
-          import json, os, sys
-          doc={
-            "schemaVersion":1,
-            "version":os.environ["VERSION"],
-            "candidateCommit":os.environ["CANDIDATE_COMMIT"],
-            "installSha256":os.environ["INSTALL_SHA"],
-            "bundleSha256":os.environ["BUNDLE_SHA"],
-            "statsScriptSha256":os.environ["STATS_SHA"],
-            "canonicalCommit":os.environ["CANONICAL_COMMIT"],
-            "canonicalDigest":os.environ["CANONICAL_DIGEST"],
-            "qualificationRunId":os.environ["GITHUB_RUN_ID"],
-            "qualificationWorkflow":".github/workflows/test-install.yml",
+          # The canonical checkout is the only source of the native helper
+          # bytes: the release must not rebuild a second helper variant.
+          scripts/checkout_external_repo.sh "hello-yunshu/rill-xray-agent" "$CANONICAL_COMMIT" ".canonical"
+          python3 - "$tmp" <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          tmp = pathlib.Path(sys.argv[1])
+          triples = ('x86_64-linux-musl', 'aarch64-linux-musl', 'arm-linux-musleabihf')
+          pin = json.loads(pathlib.Path('repository_files/rill_integration/RILL_CANONICAL_PIN.json').read_text())
+          manifest = json.loads(pathlib.Path(
+              '.canonical/integrations/xray_bash_onekey/CANONICAL_MANIFEST.json').read_text())
+          assert subprocess.check_output(
+              ['git', '-C', '.canonical', 'rev-parse', 'HEAD'], text=True).strip() \
+              == os.environ['CANONICAL_COMMIT']
+          helpers = {}
+          if pin.get('schemaVersion') == 2:
+              for triple in triples:
+                  entry = pin['nativeHelpers'][triple]
+                  rel = f'native/zig/{triple}/bin/rill-xray-agent-install'
+                  source = pathlib.Path('.canonical/integrations/xray_bash_onekey') / rel
+                  blob = source.read_bytes()
+                  actual = hashlib.sha256(blob).hexdigest()
+                  assert actual == entry['sha256'], (triple, actual, entry['sha256'])
+                  assert manifest['files'].get(rel) == entry['sha256']
+                  asset = entry['asset']
+                  (tmp / asset).write_bytes(blob)
+                  (tmp / asset).chmod(0o755)
+                  helpers[asset] = actual
+          names = ['install.sh', 'rill-xray-agent-xray-bundle.tar.gz', 'xray_stats.sh', *sorted(helpers)]
+          sums = {name: hashlib.sha256((tmp / name).read_bytes()).hexdigest() for name in names}
+          (tmp / 'SHA256SUMS').write_text(''.join(f'{sums[n]}  {n}\n' for n in sorted(sums)))
+          doc = {
+              'schemaVersion': 2 if helpers else 1,
+              'version': os.environ['VERSION'],
+              'candidateCommit': os.environ['CANDIDATE_COMMIT'],
+              'installSha256': os.environ['INSTALL_SHA'],
+              'bundleSha256': os.environ['BUNDLE_SHA'],
+              'statsScriptSha256': os.environ['STATS_SHA'],
+              'canonicalCommit': os.environ['CANONICAL_COMMIT'],
+              'canonicalDigest': os.environ['CANONICAL_DIGEST'],
+              'qualificationRunId': os.environ['GITHUB_RUN_ID'],
+              'qualificationWorkflow': '.github/workflows/test-install.yml',
           }
-          with open(sys.argv[1],"w") as f: json.dump(doc,f,indent=2,sort_keys=True); f.write("\n")
+          if helpers:
+              doc['nativeHelpers'] = {
+                  triple: {'asset': f'rill-xray-agent-install-{triple}',
+                           'sha256': helpers[f'rill-xray-agent-install-{triple}']}
+                  for triple in triples
+              }
+          (tmp / 'release-manifest.json').write_text(
+              json.dumps(doc, indent=2, sort_keys=True) + '\n')
+          (tmp / 'native-helpers.list').write_text('\n'.join(sorted(helpers)) + ('\n' if helpers else ''))
+          print(f"release assets: {sorted(sums)}")
           PY
           details=${INPUT_DETAILS:-release: publish Xray shell ${VERSION}}
           printf '%s' "$details" > "$tmp/details"
@@ -257,12 +310,30 @@ jobs:
               --pattern release-manifest.json --dir "$SUMS_DIR/download"
             existing="$SUMS_DIR/download/release-manifest.json"
             stats_expected=$(jq -r '.statsScriptSha256 // empty' "$existing")
+            manifest_schema=$(jq -r '.schemaVersion // 1' "$existing")
             patterns=(--pattern install.sh --pattern rill-xray-agent-xray-bundle.tar.gz --pattern SHA256SUMS)
             if [[ -n "$stats_expected" ]]; then
               [[ "$stats_expected" =~ ^[0-9a-f]{64}$ ]]
               patterns+=(--pattern xray_stats.sh)
             else
               echo "Legacy release has no statsScriptSha256; skipping stats asset verification." >&2
+            fi
+            helper_assets=()
+            if [[ "$manifest_schema" == "2" ]]; then
+              while IFS= read -r asset; do
+                [[ -n "$asset" ]] || continue
+                helper_assets+=("$asset")
+                patterns+=(--pattern "$asset")
+              done < <(jq -r '.nativeHelpers[].asset' "$existing")
+              [[ ${#helper_assets[@]} -eq 3 ]]
+              # The new evidence must describe exactly the same helper bytes.
+              for asset in "${helper_assets[@]}"; do
+                [[ $(jq -r --arg a "$asset" '.nativeHelpers | to_entries[] | select(.value.asset==$a) | .value.sha256' "$existing") \
+                   == "$(jq -r --arg a "$asset" '.nativeHelpers | to_entries[] | select(.value.asset==$a) | .value.sha256' "$SUMS_DIR/release-manifest.json")" ]]
+              done
+            elif [[ $(jq -r '.schemaVersion // 1' "$SUMS_DIR/release-manifest.json") != "1" ]]; then
+              echo "Existing release is schema 1 but the candidate expects native helpers; refusing to rewrite history." >&2
+              exit 1
             fi
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" \
               "${patterns[@]}" --dir "$SUMS_DIR/download"
@@ -296,10 +367,16 @@ jobs:
             fi
           else
             (cd "$SUMS_DIR" && sha256sum -c SHA256SUMS)
+            helper_args=()
+            while IFS= read -r asset; do
+              [[ -n "$asset" ]] || continue
+              helper_args+=("$SUMS_DIR/$asset")
+            done < "$SUMS_DIR/native-helpers.list"
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$CANDIDATE_COMMIT" \
               --title "Xray ${VERSION}" --notes "${VERSION} Release" \
               "$SUMS_DIR/install.sh" "$SUMS_DIR/rill-xray-agent-xray-bundle.tar.gz" \
               "$SUMS_DIR/xray_stats.sh" \
+              "${helper_args[@]}" \
               "$SUMS_DIR/SHA256SUMS" "$expected_manifest"
           fi
           tag_ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.type + " " + .object.sha')

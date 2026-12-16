@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Verify an Xray-owned Rill host contract against real source bytes."""
+"""Verify an Xray-owned Rill host contract against real source bytes.
+
+Both contract schemas are accepted:
+
+* v1: only the menu/reconfigure/uninstall integration surface (transitional
+  host that cannot install a native helper chain).
+* v2: integration + release surface, which is what a payload carrying native
+  helpers and Canonical Pin v2 requires.
+
+A contract is verified only against its own schema: a v1 contract may not drop
+the release surface silently, and a v2 contract must cover both regions.
+"""
 
 from __future__ import annotations
 
@@ -9,29 +20,34 @@ import json
 from pathlib import Path
 
 
-BEGIN = b"# BEGIN RILL XRAY AGENT INTEGRATION"
-END = b"# END RILL XRAY AGENT INTEGRATION"
-EXPECTED_KEYS = {
-    "schemaVersion",
-    "contract",
-    "repository",
-    "hostOwnedFiles",
-    "semanticVersion",
-    "digest",
+REGIONS = {
+    "install.sh#RILL_XRAY_AGENT_INTEGRATION": (
+        b"# BEGIN RILL XRAY AGENT INTEGRATION",
+        b"# END RILL XRAY AGENT INTEGRATION",
+    ),
+    "install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE": (
+        b"# BEGIN RILL XRAY AGENT RELEASE SURFACE",
+        b"# END RILL XRAY AGENT RELEASE SURFACE",
+    ),
 }
-EXPECTED_SURFACE = "install.sh#RILL_XRAY_AGENT_INTEGRATION"
+INTEGRATION_SURFACE = "install.sh#RILL_XRAY_AGENT_INTEGRATION"
+RELEASE_SURFACE = "install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE"
+BASE_KEYS = {"schemaVersion", "contract", "repository", "hostOwnedFiles", "semanticVersion", "digest"}
 
 
-def host_surface(blob: bytes) -> bytes:
+def host_surface(blob: bytes, name: str) -> bytes:
+    begin, end = REGIONS[name]
     # Git may materialize this tracked shell file with CRLF on Windows hosts.
     # Hash the same logical source bytes on every platform.
     blob = blob.replace(b"\r\n", b"\n")
-    start = blob.find(BEGIN)
-    end_marker = END + b"\n"
-    end = blob.find(end_marker, start)
-    if start < 0 or end < 0:
-        raise SystemExit("Rill host integration markers are missing")
-    return blob[start : end + len(end_marker)]
+    start = blob.find(begin)
+    if start < 0:
+        raise SystemExit(f"host surface begin marker missing: {name}")
+    end_marker = end + b"\n"
+    end_at = blob.find(end_marker, start)
+    if end_at < 0:
+        raise SystemExit(f"host surface end marker missing: {name}")
+    return blob[start : end_at + len(end_marker)]
 
 
 def canonical_payload(contract: dict[str, object]) -> bytes:
@@ -44,32 +60,44 @@ def verify(repo: Path, contract_path: Path) -> str:
         contract = json.loads(contract_path.read_text())
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"invalid host contract: {exc}") from exc
-    if set(contract) != EXPECTED_KEYS:
+    if set(contract) != BASE_KEYS:
         raise SystemExit(f"host contract keys mismatch: {sorted(contract)}")
-    if contract["schemaVersion"] != 1 or contract["semanticVersion"] != 1:
-        raise SystemExit("unsupported host contract version")
+    schema = contract["schemaVersion"]
+    semantic = contract["semanticVersion"]
+    if not isinstance(schema, int) or not isinstance(semantic, int):
+        raise SystemExit("host contract versions must be integers")
+    if (schema, semantic) not in {(1, 1), (2, 2)}:
+        raise SystemExit(f"unsupported host contract version: schema={schema} semantic={semantic}")
     if contract["contract"] != "xray-rill-host-surface":
         raise SystemExit("unexpected host contract name")
     if contract["repository"] != "hello-yunshu/Xray_bash_onekey":
         raise SystemExit("unexpected host contract repository")
+    expected_surfaces = {INTEGRATION_SURFACE} if schema == 1 else set(REGIONS)
     files = contract["hostOwnedFiles"]
-    if not isinstance(files, dict) or set(files) != {EXPECTED_SURFACE}:
-        raise SystemExit("host contract must contain only the Rill install surface")
-    expected_surface_sha = files[EXPECTED_SURFACE]
-    if not isinstance(expected_surface_sha, str) or len(expected_surface_sha) != 64:
-        raise SystemExit("invalid host surface SHA-256")
-    install_surface_sha = hashlib.sha256(host_surface((repo / "install.sh").read_bytes())).hexdigest()
-    if install_surface_sha != expected_surface_sha:
+    if not isinstance(files, dict) or set(files) != expected_surfaces:
         raise SystemExit(
-            f"host surface drift: install.sh block {install_surface_sha} != {expected_surface_sha}"
+            f"host contract surfaces mismatch for schema {schema}: {sorted(files) if isinstance(files, dict) else files}"
         )
+    blob = (repo / "install.sh").read_bytes()
+    for name in sorted(expected_surfaces):
+        expected_sha = files[name]
+        if not isinstance(expected_sha, str) or len(expected_sha) != 64:
+            raise SystemExit(f"invalid host surface SHA-256: {name}")
+        actual = hashlib.sha256(host_surface(blob, name)).hexdigest()
+        if actual != expected_sha:
+            raise SystemExit(f"host surface drift: {name} {actual} != {expected_sha}")
     expected_digest = contract["digest"]
     if not isinstance(expected_digest, str) or len(expected_digest) != 64:
         raise SystemExit("invalid host contract digest")
     actual_digest = hashlib.sha256(canonical_payload(contract)).hexdigest()
     if actual_digest != expected_digest:
         raise SystemExit(f"host contract digest mismatch: {actual_digest} != {expected_digest}")
-    print(json.dumps({"contract": contract["contract"], "digest": actual_digest}, sort_keys=True))
+    print(json.dumps({
+        "contract": contract["contract"],
+        "digest": actual_digest,
+        "schemaVersion": schema,
+        "semanticVersion": semantic,
+    }, sort_keys=True))
     print("PASS: Rill host contract matches install.sh source")
     return actual_digest
 
