@@ -249,3 +249,27 @@ func TestMenuTCPRollbackWithoutJournalIsNoopAndFailureIsNotSuccess(t *testing.T)
 		t.Fatalf("failed rollback leaked path or omitted recovery state: %q", out)
 	}
 }
+func TestMenuTCPStatusPlanActionUsesExistingPlanFlow(t *testing.T) {
+	oldStatus := menuTCPStatus
+	oldFactory := menuTCPActionManager
+	t.Cleanup(func() {
+		menuTCPStatus = oldStatus
+		menuTCPActionManager = oldFactory
+	})
+	menuTCPStatus = func(config) (tcpcfg.Status, error) {
+		return tcpcfg.Status{Supported: true, Current: map[string]string{}}, nil
+	}
+	fake := &fakeMenuTCPActions{plan: testMenuTCPPlan()}
+	menuTCPActionManager = func(config) (menuTCPActionService, error) { return fake, nil }
+	in := strings.NewReader("P\n0\n0\n")
+	var out, errOut bytes.Buffer
+	opts := Options{In: in, Out: &out, Err: &errOut, TTY: true}
+	selected := menuChoice{ID: "tcp-status", key: "menu.action.tcpStatus", cmd: "tcp status", mode: "tcp-status"}
+	runMenuTCPStatusTask(t.Context(), bufio.NewScanner(in), opts, config{lang: "en"}, selected)
+	if fake.plans != 1 || fake.applies != 0 || fake.rollbacks != 0 {
+		t.Fatalf("plan/apply/rollback=%d/%d/%d, want 1/0/0", fake.plans, fake.applies, fake.rollbacks)
+	}
+	if strings.Contains(out.String(), "menu.action.tcpPlan") {
+		t.Fatalf("unresolved action label: %s", out.String())
+	}
+}

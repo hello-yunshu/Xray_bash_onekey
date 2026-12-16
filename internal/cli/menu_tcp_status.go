@@ -36,6 +36,9 @@ func runMenuTCPStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Opti
 		}
 		options := []menuResultOption{
 			{Key: "2", LabelKey: "menu.tcp.status.details"},
+			{Key: "P", LabelKey: "menu.action.tcpPlan"},
+			{Key: "A", LabelKey: "menu.action.tcpApply"},
+			{Key: "U", LabelKey: "menu.action.tcpRollback"},
 			{Key: "R", LabelKey: "menu.doctor.recheck"},
 			{Key: "D", LabelKey: "menu.port.result.runDiagnostics"},
 		}
@@ -53,6 +56,13 @@ func runMenuTCPStatusTask(ctx context.Context, scanner *bufio.Scanner, opts Opti
 					Summary:    menuTCPStatusDetailRows(c.lang, report),
 				}
 			}, "menu.back", false)
+		case "P", "A", "U":
+			routeID := map[string]string{"P": "tcp-plan", "A": "tcp-apply", "U": "tcp-rollback"}[action]
+			selected := menuChoice{ID: routeID, key: map[string]string{
+				"P": "menu.action.tcpPlan", "A": "menu.action.tcpApply", "U": "menu.action.tcpRollback",
+			}[action], cmd: "tcp " + map[string]string{"P": "plan", "A": "apply", "U": "rollback"}[action], mode: "tcp-confirm"}
+			runMenuTCPActionTask(ctx, scanner, opts, cfg, selected)
+			continue
 		case "R":
 			continue
 		case "D":
