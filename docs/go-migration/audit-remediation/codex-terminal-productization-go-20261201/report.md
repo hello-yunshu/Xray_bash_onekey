@@ -1,3 +1,17 @@
+# Round146 增量：r145d 最终候选矩阵、多用户/恢复补证
+
+以产品提交 `df8db2579` 的同一候选 **r145d / `6a683bd7…be9c4`** 在全新一次性 systemd 容器重跑真实矩阵：**65 PASS / 1 FAIL / 38 PTY**。真实安装、metadata、Xray active、baseline 与新端口 SOCKS 均为 HTTP 301/167 bytes；占用端口拒绝保持旧端口和客户端可用，443→8443 成功；添加/取消用户、故障首页、六语首页/取消、ASCII/NO_COLOR、响应式、卸载和 legacy 首页完成。唯一 FAIL 仍是旧采集器等待 `Cancel (default)`，实际为 `Default is cancel`，未改断言或门禁，也不宣称干净重跑。首次新容器漏设 `IDLELEO_ALLOW_SYSTEM_WRITES` 导致安装前置检查拒绝，该次未计入；修正后的夹具会拒绝缺少授权的运行，并把 PTY 结束与业务检查分开。
+
+本轮补齐同候选的同 inbound 双用户选择、非 primary `visual-user`/`r145-user2` 删除预览、真实 relay，以及 TLS+WS 9443→8443 的真实 **partial** 结果。18 个契约映射的最终 VT 网格锚点和字符宽度检查 **18/18、bad=0**，并显式记录 `home-healthy` 为中文、其余 17 屏为英文；这不是六语覆盖，也不是 owner 签收。失败页最终停在真实占用端口结果，不再是后续重试输入页。独立复核确认多用户和非 primary 目标清楚、未见缺帧/冒名，同时指出“失败已回滚”仍未证明。见 [Round146 摘要](evidence/round146-20261216/summary.json)、[18 屏检查](evidence/round146-20261216/canonical-grid-check.json) 与 [覆盖账本](menu-coverage-round146.json)。
+
+**备份恢复。** 在一次性 TLS+WS 节点先创建并验证恢复点（10 files、配置 SHA `f96d99be…fcd`），再经菜单真实添加 `restore-marker`，随后 `6→3→3→1→1` 恢复。结果页显示 **Restore completed / 10 files**，pre-restore 归档 `pre-restore-20261216T180527Z.tar.gz` 可验证；配置 SHA 回到基线，临时用户消失，原两用户保留，Xray/Nginx active。可是恢复后两次真实客户端探测均在读取 origin 响应时 i/o timeout，本地 origin curl 对照返回标记文本，故**不能宣称恢复后数据面通过**，也不能归因于恢复事务。报告还显示 `status=fail` 与 `evidence=REAL_CLIENT_PASS` 并存，消费者必须以 status 为准；该字段语义问题待查。没有执行恢复失败注入或自动回滚/中断恢复证明。
+
+**BBR。** 远端内核列出 bbr，但普通容器缺少 `/proc/sys/net/core/default_qdisc`，只读 `tcp plan` 以 unsupported 退出；未执行任何宿主机 sysctl 写入。QEMU/KVM 方案因根分区不足 1 GiB 且无现成基础镜像而未强行推进，真实 apply/rollback/persistence 仍 OPEN。详见 [恢复与 TCP 边界](evidence/round146-20261216/restore-and-tcp-boundaries.json)。
+
+整体仍 **NO_GO / OPEN**。本轮证据提交后的 HEAD CI 需单独快照；不得从 `df8db2579` 的 8/8 或 `8b51d34c1` 的 6/2 推断新提交状态。未合并 main、打 tag、发布或操作生产 VPS。
+
+---
+
 # Round145 增量：真实 18 屏矩阵、标题层级与证据纠错
 
 本轮在一次性 systemd 容器中以 r142a 真实完成菜单安装、SOCKS 客户端验证、占用端口拒绝、443→8443 成功变更、真实添加/取消用户、故障首页、六语首页与取消页、ASCII/响应式、真实 relay、卸载及旧版首页。第二轮矩阵为 **65 PASS / 1 FAIL / 38 个 PTY**；唯一失败是采集器仍等待旧文案 `Cancel (default)`，实际页面为 `Default is cancel`，原始失败保留，不改记为产品缺陷，也不宣称修正后进行了一次干净全量重跑。
@@ -12,7 +26,7 @@
 
 [真实前后对照](evidence/round145-20261216/before-after-r145.png)由脱敏 PTY 经 VT 网格重建，不是设计样例或物理终端照片。公开证据已替换邮箱、URI/UUID；采集器新增邮箱脱敏、逐步等待和结果 marker 超时。采集器一次错误等待 `Confirm` 的超时及最终帧问题均如实记录。
 
-产品提交 `df8db2579` 的 **8/8 可见 CI 运行均 success**，含 Test Install、真实 root 变更验收、stage/production parity qualification，见 [CI 快照](evidence/round145-20261216/ci-df8db2579-8of8.json)；后续文档 HEAD 需另取快照。CI 绿色不替代下述产品验收。
+产品提交 `df8db2579` 的 **8/8 可见 CI 运行均 success**，含 Test Install、真实 root 变更验收、stage/production parity qualification，见 [CI 快照](evidence/round145-20261216/ci-df8db2579-8of8.json)。但文档提交 `8b51d34c1` 的最终可见快照为 **6 success / 2 failure**：Test Install 的 True Fresh Mode (relay) 在 apt 阶段遇到 packages.microsoft.com 403，另有 Ubuntu 镜像索引大小不一致，release-gate 因此失败；real-root 在构建 systemd 镜像的 apt-get 阶段 exit 100，仓库验收脚本尚未执行，具体源错误未保留，根因记为未证实。失败日志与 [文档 HEAD 快照](evidence/round145-20261216/ci-8b51d34c1.json)均保留，未重跑或降低门禁。CI 绿色不替代下述产品验收，后续失败也不得隐藏在产品 HEAD 的 8/8 之后。
 
 整体仍 **NO_GO / OPEN**：同一最终 SHA 的完整 18 屏、同 inbound 多用户选择、最终 SHA 非 primary 删除预览、全任务×六语×尺寸、owner 视觉签收、真实恢复/回滚、BBR 支持内核、迁移/secondary、正向签名更新、公共 ACME、在线 Actions 与 D2/OPS 等仍未关闭。详见 [Round145 覆盖账本](menu-coverage-round145.json)、[视觉记录](visual-review.md) 和 [Agent 记录](agent-handoffs.md)。未合并 main、打 tag、发布或操作生产 VPS。
 

@@ -1,3 +1,13 @@
+# Round146 主 Agent 与独立审查记录
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| 第二轮 18 屏独立复核 Agent | 只读 round146 主矩阵、focused multi-user/relay/partial 与 canonical-grid-check；未改文件、未运行本机 pyte | 确认失败页停在结果、两个删除目标为非 primary、多用户第二人明确、未见缺帧/冒名；指出“失败已回滚”未证、单用户 Selected/Primary 仍轻微重复，并把契约 zh 与英文实现帧的差异标为证据疑问。主 Agent 已增加 actualLanguage 字段澄清；未视为 owner 签收。 |
+| 恢复/BBR 只读搜索 Agent | 定位 backup/tcp 代码与历史证据 | 仅返回宽泛文件线索，未形成可执行调用链；主 Agent 直接阅读 backup.go、menu_tcp_actions.go、tcp.go 与 tcpcfg.go 后才执行，不把搜索摘要当验证。 |
+| 主 Agent | r145d 全新矩阵、首次授权失败甄别、38 帧脱敏/VT、多用户/非 primary/relay/partial、真实菜单恢复、恢复后客户端探测、BBR 只读 plan、CI 失败日志与报告 | 65/1 旧断言失败；18 映射结构检查通过但非视觉签收。恢复 10 文件/SHA/用户/pre-backup/services 已证，两次 client probe 超时且 origin 直连成功，数据面未证；BBR 因 default_qdisc 缺失在 plan 阻止，未写宿主机 sysctl。整体 NO_GO/OPEN。 |
+
+---
+
 # Round145 主 Agent 与独立审查记录
 
 | 参与者 | 实际范围 | 结果与边界 |
