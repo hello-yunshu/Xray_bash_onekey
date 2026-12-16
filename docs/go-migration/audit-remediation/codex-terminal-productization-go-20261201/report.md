@@ -1,3 +1,15 @@
+# Round136 增量：配置编辑结果去重、六语窄屏回归与备份创建/校验
+
+本轮产品提交 **`a75d798cf`**，测试补强提交 **`06c319953`**，catalog **1,504**；最终产品候选 **r136b / `e3d46fe168d35ab88375b42f017b3adbc678ab4dd554aed3e2d1889e627f8fb0`** 全量 test/vet/CLI+deploy+xraycfg race/catalog/build 通过。真实 gRPC 编辑页暴露出 `Configuration committed` 同时作为标题和绿色勾选项的重复；独立审查又指出 probe 成功时“client request verified”标题会与下方 client-ok 行再次重复。最终按 SCREEN_SPEC 改为：未验证时标题为“配置已提交，业务验证未完成”，probe 通过时标题为稳定的“修改已完成”；下方分别保留“配置校验通过”、服务状态和唯一客户端检查行，不让 COMMITTED 冒充数据面成功。六语测试覆盖两种状态、参数与唯一 client-ok 行，且 40×24 无需滚动、无未解析键。
+
+真实业务复验使用 r136a 在一次性 TLS 节点把 gRPC serviceName 改为 `team.grpc-v2`，随后真实客户端经 Nginx/TLS 得到 HTTP 200 / 589 bytes，Nginx 仍指向 `/team.grpc-v2`。该 v2 帧绑定 r136a，不冒充最终 r136b；r136b 的变化仅是结果标题从 clientOK 改为通用 completed，全量门禁与定向测试通过。before/after 对照使用 r134b/v1 与 r136a/v2 两次真实 PTY，见 [对照页](evidence/round136-20261216/before-after.html)。
+
+D2 备份链路补证：r136a 在同一节点真实创建备份 **10 files / 6064 bytes**，随后在独立 PTY 的归档列表选择刚创建的 `manual-20261216T012803Z.tar.gz`，core 校验返回 **10 entries**，创建时间一致。没有执行恢复，因此不证明恢复/回滚。采集器两次等待词错误导致记录/最后一帧未按原计划保存；最终使用完整的创建 raw 帧和同一归档的列表/校验 raw 帧，过程在 `CAPTURE-NOTES.txt` 保留，不宣称采集器干净退出。
+
+整体仍 **NO_GO / OPEN**：这只是局部结果层级与备份证据改善，不是 18 屏整体视觉签收或六语全任务矩阵。r136 产品 HEAD 的 CI 以最终快照为准；Round135 证据 HEAD `0c22b8d8e` 已取得 8/8 visible success，不替代新产品提交的 CI。详见 [Round136 账本](menu-coverage-round136.json)。
+
+---
+
 # Round135 增量：gRPC+Nginx/TLS 真实菜单、客户端差分与 Nginx 日志 reopen
 
 本轮没有新增产品代码，继续使用 **`71a0a2b20` / r134b / `8423e4f2…1ca52`**。在一个一次性 privileged systemd 克隆中复刻既有 TLS+WS 节点的可变配置、证书、Xray/Nginx 与服务账户；Nginx TLS 监听 8443，Xray 仅监听 loopback，未发布额外 Docker 端口。r55 只进行只读对照，Xray/Nginx MainPID 与 config/Nginx SHA-256 均未变化。测试证书已过期，客户端显式固定该叶证书，因此这不是公共受信 ACME 或公网 DNS 验证。

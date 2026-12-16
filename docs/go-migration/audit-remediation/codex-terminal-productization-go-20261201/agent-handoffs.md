@@ -1,3 +1,12 @@
+# Round136 主 Agent 与独立审查记录
+
+| 参与者 | 实际范围 | 结果与边界 |
+|---|---|---|
+| Round136 结果页独立审查 Agent | 只读审查结果标题、probe 分支、六语 key/hash、测试和 SCREEN_SPEC 分层 | 初次指出 clientOKTitle 与下方 client-ok 行重复（MINOR）；主 Agent 改为稳定 completed 标题、保留唯一 client 检查行，并补六语/窄屏回归。审查未运行测试，未批准 Goal。 |
+| 主 Agent | r136a/b、真实 gRPC v2 客户端、备份创建与同一归档校验、前后对照、证据脱敏和报告 | 产品提交 `a75d798cf`，测试补强 `06c319953`；r136b SHA `e3d46fe1…f8fb0`。采集器等待词失误已保留，不宣称全程干净退出；未执行恢复，整体 NO_GO/OPEN。 |
+
+---
+
 # Round135 主 Agent 记录（2026-12-16）
 
 | 参与者 | 实际范围 | 结果与边界 |

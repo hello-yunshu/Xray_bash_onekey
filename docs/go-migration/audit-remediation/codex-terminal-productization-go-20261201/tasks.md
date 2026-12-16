@@ -1,3 +1,9 @@
+# 当前状态（2026-12-16，Round136）
+
+配置编辑结果页已去除重复 committed/client 结论：partial 使用“配置已提交，业务验证未完成”，probe 成功使用稳定“修改已完成”，配置/服务/客户端检查行各自独立。六语语义与 40×24 布局回归通过；r136b 全量门禁通过，catalog 1,504。真实 r136a gRPC v2 客户端 200/589，真实备份创建 10 files 并校验同一归档 10 entries；未执行恢复。整体仍 **NO_GO / OPEN**。
+
+---
+
 # 当前状态（2026-12-16，Round135）
 
 在 `71a0a2b20` / r134b 上完成单 primary 节点的 gRPC+Nginx/TLS 真实验证：WS→gRPC 重建 location/upstream，真实菜单拒绝非法 serviceName 并应用 `team.grpc-v1`，metadata SHA 匹配；旧链接两次失败、新链接两次 HTTP 200/589，Nginx 日志轮转/reopen 后再次通过。真实 Nginx access 段生成 `.1.gz`、新文件 0640 属主正确。r55 未改变。此结论不覆盖公共 CA/DNS、多 inbound、relay/balance、其他传输、移动客户端或故障回滚。
