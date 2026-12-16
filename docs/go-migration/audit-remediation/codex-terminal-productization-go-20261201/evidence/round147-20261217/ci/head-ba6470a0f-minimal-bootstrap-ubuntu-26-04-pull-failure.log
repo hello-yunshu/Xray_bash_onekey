@@ -1,0 +1,5 @@
+Unable to find image 'ubuntu:26.04' locally
+docker: Error response from daemon: authentication required - incorrect username or password
+
+Run 'docker run --help' for more information
+##[error]Process completed with exit code 125.

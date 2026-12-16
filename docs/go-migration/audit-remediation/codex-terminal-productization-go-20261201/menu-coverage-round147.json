@@ -146,7 +146,11 @@
     "latestCheckedHead": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
     "latestSnapshot": "evidence/round147-20261217/ci/head-9ba811c84-ci.json",
     "latestResult": "6 workflows success; Test Install and real-root failure; 8 image-pull job failures + consequential release-gate; no unclassified assertion failure",
-    "finalArchiveHead": "PENDING_AFTER_CI_SNAPSHOT_COMMIT"
+    "finalArchiveHead": "PENDING_AFTER_CI_SNAPSHOT_COMMIT",
+    "finalCheckedHead": "ba6470a0fba9b625b17aed9950992742aa400385",
+    "finalSnapshot": "evidence/round147-20261217/ci/head-ba6470a0f-ci-final.json",
+    "finalResult": "6 workflows success; Test Install and real-root failure; 7 Test Install image-pull failures + realroot image-pull failure + consequential release-gate; 0 unclassified assertion failures, but unexecuted tests are not PASS",
+    "finalArchiveHeadNote": "This pointer update is local final documentation; if committed it creates a new SHA requiring a fresh snapshot."
   },
   "opsLedger": {
     "classification": "34 OPS retained: 32 DUAL plus OPS-14/27 prior APPROVED_DIFF",
