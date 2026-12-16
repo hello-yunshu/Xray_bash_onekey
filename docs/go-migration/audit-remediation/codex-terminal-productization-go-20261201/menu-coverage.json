@@ -10,7 +10,7 @@
   "currentCoverage": "menu-coverage-round147.json",
   "currentReport": "report.md",
   "currentEvidenceIndex": "evidence/round147-20261217/evidence-index.json",
-  "currentCI": "PENDING_PUSH_AND_NEW_HEAD_SNAPSHOT",
+  "currentCI": "bfa1f5bda: 7 workflows success; Test Install failure on two attempts due Docker Hub image auth/429; release-gate failed; new docs HEAD pending",
   "ciAtReportingBase": "401a78949: 8/8 visible completed runs success; not inherited by the Round147 commit",
   "latestCompleteContractScreenBaseline": {
     "round": 146,

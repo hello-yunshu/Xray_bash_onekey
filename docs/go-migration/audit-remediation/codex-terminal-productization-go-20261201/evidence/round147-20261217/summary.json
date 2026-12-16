@@ -95,5 +95,22 @@
   "privacy": {
     "hygiene": "0 findings in the final scan; see gates/hygiene.log",
     "credentialIdentifiers": "0 UUIDs, 0 share URIs, 0 real personal email addresses in public evidence; regex definitions in harness are not credentials"
+  },
+  "ci": {
+    "headSha": "bfa1f5bda70ac7318e694951bf5d041b1efd3a39",
+    "pullRequest": 182,
+    "attempt1": "ci/workflow-runs-attempt1.json and ci/test-install-attempt1.json",
+    "attempt2": "ci/test-install-attempt2.json",
+    "workflowsSucceededFirstAttempt": [
+      "Privacy Guard (2 runs)",
+      "Go CLI catalog",
+      "Go parity stage gate",
+      "Go real-root change acceptance",
+      "Go preview qualification",
+      "Go production parity release qualification"
+    ],
+    "testInstall": "FAILURE: 15 success, 7 image-pull failures, 1 consequential release-gate failure, 1 skipped on both attempts",
+    "finalAtThisSha": "NOT_ALL_GREEN; Docker Hub auth/rate-limit blocker remains. Do not classify unexecuted tests as pass.",
+    "newHeadRule": "A later documentation commit requires its own SHA snapshot."
   }
 }
