@@ -56,6 +56,8 @@
     "online Actions translation generation/second no-change run and D2/OPS"
   ],
   "ci": {
+    "7b6e056f979fdd3a917efd9f945ce9f5af2c3fff": "8/8 visible completed runs success after archived-log path/IP sanitization",
+    "greenHeadArtifact": "evidence/round146-20261216/ci-7b6e056f9.json",
     "d13348714dee3b2673f20ca4c53da4990c5f20dd": "7 success / 1 failure across 8 visible runs",
     "snapshot": "evidence/round146-20261216/ci-d13348714.json",
     "success": [

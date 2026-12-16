@@ -8,9 +8,9 @@
 
 **BBR。** 远端内核列出 bbr，但普通容器缺少 `/proc/sys/net/core/default_qdisc`，只读 `tcp plan` 以 unsupported 退出；未执行任何宿主机 sysctl 写入。QEMU/KVM 方案因根分区不足 1 GiB 且无现成基础镜像而未强行推进，真实 apply/rollback/persistence 仍 OPEN。详见 [恢复与 TCP 边界](evidence/round146-20261216/restore-and-tcp-boundaries.json)。
 
-Round146 证据提交 `d13348714` 的最终可见 CI 为 **7 success / 1 failure**：Test Install、stage/catalog/preview/production qualification 和两条 Privacy Guard 成功；real-root 仍在 systemd 镜像 apt 构建阶段 exit 100，未进入仓库验收脚本，具体源错误未保留，见 [CI 快照](evidence/round146-20261216/ci-d13348714.json) 与 [失败日志](evidence/round146-20261216/ci-realroot-failed.log)。后续 CI 账本提交需另取 HEAD 快照。
+Round146 证据提交 `d13348714` 的最终可见 CI 为 **7 success / 1 failure**：Test Install、stage/catalog/preview/production qualification 和两条 Privacy Guard 成功；real-root 仍在 systemd 镜像 apt 构建阶段 exit 100，未进入仓库验收脚本，具体源错误未保留，见 [CI 快照](evidence/round146-20261216/ci-d13348714.json) 与 [失败日志](evidence/round146-20261216/ci-realroot-failed.log)。后续 `1caa712e5` 又因新归档 CI 日志的 `/home/runner` 路径导致 Privacy Guard 与 stage gate 失败；已在 `7b6e056f9` 对 Round145/146 的 CI 日志统一脱敏，官方源 IP 替换为 `vendor-mirror`，目标目录 hygiene 为 0。**`7b6e056f9` 的最终可见 CI 为 8/8 success**，real-root 与 Test Install 均通过，见 [绿色 HEAD 快照](evidence/round146-20261216/ci-7b6e056f9.json)。这说明此前 real-root 的 apt 构建失败不是持续代码回归，但具体源错误仍未保留，不能补写根因。
 
-整体仍 **NO_GO / OPEN**。不得从 `df8db2579` 的 8/8、`8b51d34c1` 的 6/2 或 `d13348714` 的 7/1 推断新提交状态。未合并 main、打 tag、发布或操作生产 VPS。
+整体仍 **NO_GO / OPEN**。不得从任一旧 HEAD 推断后续提交状态；CI 8/8 也不替代视觉、六语和真实业务验收。未合并 main、打 tag、发布或操作生产 VPS。
 
 ---
 
