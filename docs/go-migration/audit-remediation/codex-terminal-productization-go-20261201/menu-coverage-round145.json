@@ -66,7 +66,13 @@
   "ci": {
     "df8db2579a62eb6f5703178c2b8824ca91532416": "8/8 visible completed runs success",
     "artifact": "evidence/round145-20261216/ci-df8db2579-8of8.json",
-    "note": "Includes Test Install, real-root change acceptance, stage and production parity qualification. A later documentation-only HEAD requires its own snapshot; CI does not close visual or behavioral Goal blockers."
+    "note": "Includes Test Install, real-root change acceptance, stage and production parity qualification. CI does not close visual or behavioral Goal blockers.",
+    "8b51d34c18e016ed4a5051165110c8802c19aee6": "6 success / 2 failure across 8 visible runs; documentation-only diff",
+    "docsHeadArtifact": "evidence/round145-20261216/ci-8b51d34c1.json",
+    "docsHeadFailures": [
+      "Test Install / True Fresh Mode (relay): packages.microsoft.com Ubuntu 24.04 InRelease 403 and repository no longer signed; an Ubuntu mirror index also had unexpected size. release-gate failed because true-fresh-modes failed. Logs retained; no rerun or gate weakening.",
+      "Go real-root change acceptance: failed while building the systemd fixture image during apt-get update/install with exit 100, before the repository acceptance script ran. The visible log excerpt did not retain a specific apt source error, so the root cause is NOT_PROVEN rather than assumed network flake."
+    ]
   },
   "remainingGoalBlockers": [
     "same final SHA reusable 18-screen matrix including non-primary remove and multi-user selection",

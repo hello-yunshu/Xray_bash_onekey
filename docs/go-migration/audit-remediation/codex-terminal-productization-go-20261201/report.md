@@ -4,11 +4,13 @@
 
 本轮补齐同候选的同 inbound 双用户选择、非 primary `visual-user`/`r145-user2` 删除预览、真实 relay，以及 TLS+WS 9443→8443 的真实 **partial** 结果。18 个契约映射的最终 VT 网格锚点和字符宽度检查 **18/18、bad=0**，并显式记录 `home-healthy` 为中文、其余 17 屏为英文；这不是六语覆盖，也不是 owner 签收。失败页最终停在真实占用端口结果，不再是后续重试输入页。独立复核确认多用户和非 primary 目标清楚、未见缺帧/冒名，同时指出“失败已回滚”仍未证明。见 [Round146 摘要](evidence/round146-20261216/summary.json)、[18 屏检查](evidence/round146-20261216/canonical-grid-check.json) 与 [覆盖账本](menu-coverage-round146.json)。
 
-**备份恢复。** 在一次性 TLS+WS 节点先创建并验证恢复点（10 files、配置 SHA `f96d99be…fcd`），再经菜单真实添加 `restore-marker`，随后 `6→3→3→1→1` 恢复。结果页显示 **Restore completed / 10 files**，pre-restore 归档 `pre-restore-20261216T180527Z.tar.gz` 可验证；配置 SHA 回到基线，临时用户消失，原两用户保留，Xray/Nginx active。可是恢复后两次真实客户端探测均在读取 origin 响应时 i/o timeout，本地 origin curl 对照返回标记文本，故**不能宣称恢复后数据面通过**，也不能归因于恢复事务。报告还显示 `status=fail` 与 `evidence=REAL_CLIENT_PASS` 并存，消费者必须以 status 为准；该字段语义问题待查。没有执行恢复失败注入或自动回滚/中断恢复证明。
+**备份恢复。** 在一次性 TLS+WS 节点先创建并验证恢复点（10 files、配置 SHA `f96d99be…fcd`），再经菜单真实添加 `restore-marker`，随后 `6→3→3→1→1` 恢复。结果页显示 **Restore completed / 10 files**，pre-restore 归档 `pre-restore-20261216T180527Z.tar.gz` 可验证；配置 SHA 回到基线，临时用户消失，原两用户保留，Xray/Nginx active。可是恢复后两次真实客户端探测均在读取 origin 响应时 i/o timeout，本地 origin curl 对照返回标记文本，故**不能宣称恢复后数据面通过**，也不能归因于恢复事务。报告还显示 `status=fail` 与 `evidence=REAL_CLIENT_PASS` 并存；源码确认该 evidence 只表示真实客户端已运行，并非请求通过，枚举命名易误导，消费者必须以 status 为准。没有执行恢复失败注入或自动回滚/中断恢复证明。
 
 **BBR。** 远端内核列出 bbr，但普通容器缺少 `/proc/sys/net/core/default_qdisc`，只读 `tcp plan` 以 unsupported 退出；未执行任何宿主机 sysctl 写入。QEMU/KVM 方案因根分区不足 1 GiB 且无现成基础镜像而未强行推进，真实 apply/rollback/persistence 仍 OPEN。详见 [恢复与 TCP 边界](evidence/round146-20261216/restore-and-tcp-boundaries.json)。
 
-整体仍 **NO_GO / OPEN**。本轮证据提交后的 HEAD CI 需单独快照；不得从 `df8db2579` 的 8/8 或 `8b51d34c1` 的 6/2 推断新提交状态。未合并 main、打 tag、发布或操作生产 VPS。
+Round146 证据提交 `d13348714` 的最终可见 CI 为 **7 success / 1 failure**：Test Install、stage/catalog/preview/production qualification 和两条 Privacy Guard 成功；real-root 仍在 systemd 镜像 apt 构建阶段 exit 100，未进入仓库验收脚本，具体源错误未保留，见 [CI 快照](evidence/round146-20261216/ci-d13348714.json) 与 [失败日志](evidence/round146-20261216/ci-realroot-failed.log)。后续 CI 账本提交需另取 HEAD 快照。
+
+整体仍 **NO_GO / OPEN**。不得从 `df8db2579` 的 8/8、`8b51d34c1` 的 6/2 或 `d13348714` 的 7/1 推断新提交状态。未合并 main、打 tag、发布或操作生产 VPS。
 
 ---
 

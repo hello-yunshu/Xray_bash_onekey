@@ -56,9 +56,18 @@
     "online Actions translation generation/second no-change run and D2/OPS"
   ],
   "ci": {
-    "df8db2579": "8/8 visible success",
-    "8b51d34c1": "6 success / 2 failure: Test Install dependency/apt 403 plus mirror index mismatch; real-root apt image build exit 100 before repository acceptance; logs under evidence/round145-20261216/gates and snapshot ci-8b51d34c1.json",
-    "newPushPolicy": "This Round146 evidence/docs commit requires its own HEAD CI snapshot; do not infer it from either prior SHA."
+    "d13348714dee3b2673f20ca4c53da4990c5f20dd": "7 success / 1 failure across 8 visible runs",
+    "snapshot": "evidence/round146-20261216/ci-d13348714.json",
+    "success": [
+      "Go CLI catalog",
+      "Go parity stage gate",
+      "Go preview qualification",
+      "Go production parity release qualification",
+      "Privacy Guard (2 visible runs)",
+      "Test Install"
+    ],
+    "failure": "Go real-root change acceptance (container): systemd fixture image apt-get update/install exit 100 before repository acceptance; exact apt source error absent in retained log; root cause NOT_PROVEN. Log: evidence/round146-20261216/ci-realroot-failed.log",
+    "note": "Test Install completed success including release-gate. A subsequent CI-ledger documentation commit needs its own HEAD snapshot."
   },
   "safety": "Only disposable containers and local test origin used; no host sysctl write, production VPS, main merge, tag or release."
 }
