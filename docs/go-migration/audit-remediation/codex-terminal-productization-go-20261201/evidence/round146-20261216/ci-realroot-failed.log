@@ -2,9 +2,9 @@ realroot	Run privileged systemd acceptance	﻿2026-12-16T18:17:17.6471944Z ##[gr
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6472393Z ^[[36;1mbash tests/go-parity/parity/run_realroot_container.sh^[[0m
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6501321Z shell: /usr/bin/bash -e {0}
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6501602Z env:
-realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6501941Z   IDLELEO_REALROOT_EVIDENCE: /home/runner/work/_temp/realroot-evidence
+realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6501941Z   IDLELEO_REALROOT_EVIDENCE: /home/<redacted>/work/_temp/realroot-evidence
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6502277Z ##[endgroup]
-realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6599878Z [1/5] build idleleo from /home/runner/work/Xray_bash_onekey/Xray_bash_onekey
+realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6599878Z [1/5] build idleleo from /home/<redacted>/work/Xray_bash_onekey/Xray_bash_onekey
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.6710448Z Unable to find image 'golang:1.27.4@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c' locally
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.8146208Z docker.io/library/golang@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c: Pulling from library/golang
 realroot	Run privileged systemd acceptance	2026-12-16T18:17:17.8757509Z a6dd1c05fbba: Pulling fs layer
@@ -55,5 +55,5 @@ realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5107161Z   11 | >
 realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5107624Z   12 |     
 realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5108007Z --------------------
 realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5109427Z ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         systemd systemd-sysv dbus ca-certificates curl iproute2 procps python3         nginx libnginx-mod-stream openssl jq gettext bc util-linux shellcheck     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
-realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5166510Z realroot evidence: /home/runner/work/_temp/realroot-evidence
+realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5166510Z realroot evidence: /home/<redacted>/work/_temp/realroot-evidence
 realroot	Run privileged systemd acceptance	2026-12-16T18:20:24.5186371Z ##[error]Process completed with exit code 1.

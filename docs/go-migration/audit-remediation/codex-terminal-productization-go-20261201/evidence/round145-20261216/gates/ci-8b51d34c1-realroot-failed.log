@@ -1,0 +1,58 @@
+realroot	Run privileged systemd acceptance	﻿2026-12-16T17:40:19.4178480Z ##[group]Run bash tests/go-parity/parity/run_realroot_container.sh
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4178962Z ^[[36;1mbash tests/go-parity/parity/run_realroot_container.sh^[[0m
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4207209Z shell: /usr/bin/bash -e {0}
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4207492Z env:
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4207774Z   IDLELEO_REALROOT_EVIDENCE: /home/<redacted>/work/_temp/realroot-evidence
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4208126Z ##[endgroup]
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4304162Z [1/5] build idleleo from /home/<redacted>/work/Xray_bash_onekey/Xray_bash_onekey
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:19.4405276Z Unable to find image 'golang:1.27.4@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c' locally
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.0483163Z docker.io/library/golang@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c: Pulling from library/golang
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2924198Z a6dd1c05fbba: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2924722Z e8a88afca2bd: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2925276Z 411d2dc8717d: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2925563Z 91d8d09967d5: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2925965Z 83d129a974dd: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2926287Z e34fd850821b: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2926513Z 4f4fb700ef54: Pulling fs layer
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2926816Z 91d8d09967d5: Waiting
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2927089Z 83d129a974dd: Waiting
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2927318Z e34fd850821b: Waiting
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.2927531Z 4f4fb700ef54: Waiting
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.7885996Z e8a88afca2bd: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.7886554Z e8a88afca2bd: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.8386818Z 411d2dc8717d: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.8387310Z 411d2dc8717d: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.8922738Z a6dd1c05fbba: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:20.8923305Z a6dd1c05fbba: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.1013891Z e34fd850821b: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.2979930Z 4f4fb700ef54: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.2980726Z 4f4fb700ef54: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.5922942Z 83d129a974dd: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.5923782Z 83d129a974dd: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.6669143Z 91d8d09967d5: Verifying Checksum
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.6669725Z 91d8d09967d5: Download complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:21.8532311Z a6dd1c05fbba: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:22.2355913Z e8a88afca2bd: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:23.4607321Z 411d2dc8717d: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:24.9178883Z 91d8d09967d5: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:27.3426426Z 83d129a974dd: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:27.3463231Z e34fd850821b: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:27.3492624Z 4f4fb700ef54: Pull complete
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:27.3514767Z Digest: sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:27.3516798Z Status: Downloaded newer image for golang@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:43.3776214Z [2/5] resolve a Linux Xray for the Docker arch
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:43.3969949Z downloading Xray-linux-64.zip for linux/amd64
+realroot	Run privileged systemd acceptance	2026-12-16T17:40:45.0347860Z [3/5] build the systemd fixture image
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5271722Z Dockerfile:7
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5273832Z --------------------
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5274780Z    6 |     
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5275153Z    7 | >>> RUN apt-get update \
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5275696Z    8 | >>>     && apt-get install -y --no-install-recommends \
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5276313Z    9 | >>>         systemd systemd-sysv dbus ca-certificates curl iproute2 procps python3 \
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5277014Z   10 | >>>         nginx libnginx-mod-stream openssl jq gettext bc util-linux shellcheck \
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5277503Z   11 | >>>     && rm -rf /var/lib/apt/lists/*
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5277853Z   12 |     
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5278136Z --------------------
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5279224Z ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update     && apt-get install -y --no-install-recommends         systemd systemd-sysv dbus ca-certificates curl iproute2 procps python3         nginx libnginx-mod-stream openssl jq gettext bc util-linux shellcheck     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5365831Z realroot evidence: /home/<redacted>/work/_temp/realroot-evidence
+realroot	Run privileged systemd acceptance	2026-12-16T17:41:16.5380711Z ##[error]Process completed with exit code 1.
