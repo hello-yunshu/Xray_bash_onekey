@@ -21043,6 +21043,20 @@
       },
       "sourceHash": "739a0453b8c5abdf6e7d7d7445e8a2eb1ebfb828b384ae8d443dfc90b4321349",
       "reviewStatus": "unreviewed"
+    },
+    "menu.edit.result.completed": {
+      "context": "Go config edit stable completion title; checks carry verification details",
+      "source": "Change completed",
+      "translations": {
+        "en": "Change completed",
+        "zh": "修改已完成",
+        "fr": "Modification terminée",
+        "fa": "تغییر انجام شد",
+        "ru": "Изменение завершено",
+        "ko": "변경이 완료되었습니다"
+      },
+      "sourceHash": "688088321e9be47ecca18cfd85e5b8f1c9502ce3cdfa2b63d1f87bcf3015a9ad",
+      "reviewStatus": "unreviewed"
     }
   },
   "translationAcceptance": {

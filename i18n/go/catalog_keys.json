@@ -548,6 +548,7 @@
     "menu.edit.preview.sniDialHost",
     "menu.edit.previewImpact",
     "menu.edit.result.committed",
+    "menu.edit.result.completed",
     "menu.edit.result.failed",
     "menu.edit.result.failedNext",
     "menu.edit.result.next",

@@ -386,9 +386,15 @@ func menuConfigEditResultPage(ctx context.Context, cfg config, field menuConfigE
 	case ok && report.NoChanges:
 		rows = append(rows, menuRow{Text: i18n.T(cfg.lang, "menu.result.noChange"), Tone: menuToneMuted, Card: true, Wrap: true})
 	case ok:
+		titleKey := "menu.edit.result.completed"
+		titleTone := menuToneSuccess
+		if !probePassed(report.RealityProbe) {
+			titleKey = "menu.port.result.partialTitle"
+			titleTone = menuToneWarning
+		}
 		rows = append(rows,
-			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.committed"), Tone: menuToneSuccess, Card: true, Wrap: true},
-			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.result.verify.config"), Tone: menuToneSuccess, Card: true, Wrap: true},
+			menuRow{Text: i18n.T(cfg.lang, titleKey), Tone: titleTone, Card: true, Wrap: true},
+			menuRow{Text: "✓ " + i18n.T(cfg.lang, "menu.port.result.validated"), Tone: menuToneSuccess, Card: true, Wrap: true},
 			menuServiceReadinessRow(ctx, cfg),
 			menuConfigEditClientRow(cfg.lang, report.RealityProbe),
 			menuRow{Text: i18n.T(cfg.lang, "menu.edit.result.next"), Tone: menuToneMuted, Card: true, Wrap: true},

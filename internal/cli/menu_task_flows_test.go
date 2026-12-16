@@ -361,6 +361,51 @@ func TestMenuMigrationRollbackExportsMetadataFirst(t *testing.T) {
 	}
 }
 
+func TestMenuConfigEditResultSeparatesOutcomeFromValidation(t *testing.T) {
+	for _, lang := range []string{"zh", "en", "fr", "fa", "ru", "ko"} {
+		t.Run(lang, func(t *testing.T) {
+			cfg := config{lang: lang}
+			field := menuConfigEditField{LabelKey: "menu.edit.field.grpcService"}
+			page, _ := menuConfigEditResultPage(context.Background(), cfg, field, "team.grpc-v1", menuConfigEditReport{Changed: []string{"grpc-service-name"}}, true)
+			text := menuRowsText(page.Summary)
+			if !strings.Contains(text, i18n.T(lang, "menu.port.result.partialTitle")) {
+				t.Fatalf("unverified result lacks partial outcome: %s", text)
+			}
+			for _, row := range page.Summary {
+				if row.Text == i18n.T(lang, "menu.edit.result.committed") ||
+					row.Text == "✓ "+i18n.T(lang, "menu.result.verify.config") {
+					t.Fatalf("result repeats a standalone committed title/checklist row: %s", text)
+				}
+			}
+			if !strings.Contains(text, i18n.T(lang, "menu.port.result.validated")) ||
+				!strings.Contains(text, i18n.T(lang, "menu.result.verify.client")) {
+				t.Fatalf("result lacks distinct validation/client rows: %s", text)
+			}
+
+			page, _ = menuConfigEditResultPage(context.Background(), cfg, field, "team.grpc-v1", menuConfigEditReport{RealityProbe: "ok: verified"}, true)
+			text = menuRowsText(page.Summary)
+			if !strings.Contains(text, i18n.T(lang, "menu.edit.result.completed")) {
+				t.Fatalf("verified result lacks stable completion title: %s", text)
+			}
+			if strings.Contains(text, i18n.T(lang, "menu.port.result.partialTitle")) {
+				t.Fatalf("verified result retains contradictory partial title: %s", text)
+			}
+			clientRows := 0
+			for _, row := range page.Summary {
+				if row.Text == "✓ "+i18n.T(lang, "menu.result.verify.client.ok") {
+					clientRows++
+				}
+				if row.Text == i18n.T(lang, "menu.edit.result.clientOKTitle") {
+					t.Fatalf("client conclusion duplicated in title: %s", text)
+				}
+			}
+			if clientRows != 1 {
+				t.Fatalf("verified result must have exactly one client-ok check row, got %d: %s", clientRows, text)
+			}
+		})
+	}
+}
+
 func TestMenuConfigEditDoesNotClaimRestoreFromOldLinkProbe(t *testing.T) {
 	cfg := config{lang: "en"}
 	page, options := menuConfigEditResultPage(context.Background(), cfg,
