@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: xray_install 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/hello-yunshu/Xray_bash_onekey/"
 "issues\n"
-"POT-Creation-Date: 2026-12-16 16:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:08+0000\n"
 "PO-Revision-Date: 2026-05-14 05:38+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: install.sh:219 install.sh:287 install.sh:2785 install.sh:7312
-#: install.sh:8863 install.sh:8878 install.sh:12000 install.sh:13677
-#: install.sh:13692 install.sh:13695 install.sh:13696 install.sh:13833
+#: install.sh:219 install.sh:287 install.sh:2782 install.sh:7309
+#: install.sh:8860 install.sh:8875 install.sh:11997 install.sh:13674
+#: install.sh:13689 install.sh:13692 install.sh:13693 install.sh:13830
 #: scripts/fail2ban_manager.sh:163 scripts/fail2ban_manager.sh:716
 #: scripts/fail2ban_manager.sh:1124 scripts/fail2ban_manager.sh:1204
-#: scripts/rill_xray_agent_manager.sh:101 scripts/traffic_blocker.sh:664
+#: scripts/rill_xray_agent_manager.sh:117 scripts/traffic_blocker.sh:664
 #: scripts/traffic_blocker.sh:701
 msgid "未安装"
 msgstr ""
@@ -59,63 +59,63 @@ msgstr ""
 msgid "拒绝删除空路径或根目录"
 msgstr ""
 
-#: install.sh:867 install.sh:9043
+#: install.sh:867 install.sh:9040
 msgid "参数不能为空"
 msgstr ""
 
-#: install.sh:871 install.sh:10617 install.sh:10621
+#: install.sh:871 install.sh:10614 install.sh:10618
 msgid "文件不存在"
 msgstr ""
 
-#: install.sh:895 install.sh:9047 install.sh:9067 install.sh:9077
-#: install.sh:9085
+#: install.sh:895 install.sh:9044 install.sh:9064 install.sh:9074
+#: install.sh:9082
 msgid "生成的 JSON 无效，已保留原文件"
 msgstr ""
 
-#: install.sh:901 install.sh:4956 install.sh:9091
+#: install.sh:901 install.sh:4953 install.sh:9088
 msgid "配置文件权限收紧失败"
 msgstr ""
 
-#: install.sh:1171 scripts/rill_xray_agent_manager.sh:754
+#: install.sh:1171 scripts/rill_xray_agent_manager.sh:425
 msgid "提示：Rill AI 判断引擎目前仍处于测试阶段。"
 msgstr ""
 
-#: install.sh:1172 scripts/rill_xray_agent_manager.sh:755
+#: install.sh:1172 scripts/rill_xray_agent_manager.sh:426
 msgid "可能存在兼容性、判断准确性或稳定性问题，不能保证完全无故障。"
 msgstr ""
 
-#: install.sh:1173 scripts/rill_xray_agent_manager.sh:756
+#: install.sh:1173 scripts/rill_xray_agent_manager.sh:427
 msgid "安装后默认仅启用 AI 观察模式，路由辅助保持关闭。"
 msgstr ""
 
-#: install.sh:1177 scripts/rill_xray_agent_manager.sh:760
+#: install.sh:1177 scripts/rill_xray_agent_manager.sh:431
 msgid "确认了解测试风险并继续安装吗？ [y/N]: "
 msgstr ""
 
-#: install.sh:1182 scripts/rill_xray_agent_manager.sh:765
+#: install.sh:1182 scripts/rill_xray_agent_manager.sh:436
 msgid "已取消安装。"
 msgstr ""
 
-#: install.sh:1225 scripts/rill_xray_agent_manager.sh:779
+#: install.sh:1225 scripts/rill_xray_agent_manager.sh:450
 msgid "AI 判断: 未安装"
 msgstr ""
 
-#: install.sh:1226 scripts/rill_xray_agent_manager.sh:780
+#: install.sh:1226 scripts/rill_xray_agent_manager.sh:451
 msgid "工作模式: 不可用"
 msgstr ""
 
-#: install.sh:1227 scripts/rill_xray_agent_manager.sh:781
-#: scripts/rill_xray_agent_manager.sh:793
+#: install.sh:1227 scripts/rill_xray_agent_manager.sh:452
+#: scripts/rill_xray_agent_manager.sh:464
 msgid "服务: 未运行"
 msgstr ""
 
-#: install.sh:1228 scripts/rill_xray_agent_manager.sh:782
-#: scripts/rill_xray_agent_manager.sh:795
+#: install.sh:1228 scripts/rill_xray_agent_manager.sh:453
+#: scripts/rill_xray_agent_manager.sh:466
 msgid "路由辅助: 关闭"
 msgstr ""
 
-#: install.sh:1239 install.sh:16285 install.sh:16326
-#: scripts/rill_xray_agent_manager.sh:1119
+#: install.sh:1239 install.sh:16282 install.sh:16323
+#: scripts/rill_xray_agent_manager.sh:724
 msgid "Rill Xray AI 运维助手"
 msgstr ""
 
@@ -127,20 +127,20 @@ msgstr ""
 msgid "安装 AI 判断引擎"
 msgstr ""
 
-#: install.sh:1244 install.sh:4250 install.sh:8022 install.sh:8185
-#: install.sh:11845 install.sh:11879 install.sh:15726 install.sh:15751
-#: install.sh:15842 install.sh:15918 install.sh:15981 install.sh:16006
-#: install.sh:16028 install.sh:16049 install.sh:16068 install.sh:16089
-#: install.sh:16111 install.sh:16132 install.sh:16151 install.sh:16171
-#: install.sh:16205 install.sh:16230 install.sh:16255
+#: install.sh:1244 install.sh:4247 install.sh:8019 install.sh:8182
+#: install.sh:11842 install.sh:11876 install.sh:15723 install.sh:15748
+#: install.sh:15839 install.sh:15915 install.sh:15978 install.sh:16003
+#: install.sh:16025 install.sh:16046 install.sh:16065 install.sh:16086
+#: install.sh:16108 install.sh:16129 install.sh:16148 install.sh:16168
+#: install.sh:16202 install.sh:16227 install.sh:16252
 #: scripts/fail2ban_manager.sh:730 scripts/fail2ban_manager.sh:784
 #: scripts/fail2ban_manager.sh:816 scripts/fail2ban_manager.sh:851
 #: scripts/fail2ban_manager.sh:886 scripts/fail2ban_manager.sh:911
 #: scripts/fail2ban_manager.sh:1009 scripts/fail2ban_manager.sh:1049
-#: scripts/rill_xray_agent_manager.sh:1055
-#: scripts/rill_xray_agent_manager.sh:1076
-#: scripts/rill_xray_agent_manager.sh:1100
-#: scripts/rill_xray_agent_manager.sh:1135 scripts/traffic_blocker.sh:289
+#: scripts/rill_xray_agent_manager.sh:660
+#: scripts/rill_xray_agent_manager.sh:681
+#: scripts/rill_xray_agent_manager.sh:705
+#: scripts/rill_xray_agent_manager.sh:740 scripts/traffic_blocker.sh:289
 #: scripts/traffic_blocker.sh:327 scripts/traffic_blocker.sh:892
 #: scripts/traffic_blocker.sh:963 scripts/traffic_blocker.sh:979
 msgid "返回"
@@ -154,534 +154,534 @@ msgstr ""
 msgid "检测：Rill 组件版本较旧，请更新"
 msgstr ""
 
-#: install.sh:1892
+#: install.sh:1889
 msgid "等待 apt/dpkg 锁释放"
 msgstr ""
 
-#: install.sh:1899
+#: install.sh:1896
 msgid "等待 apt/dpkg 锁超时"
 msgstr ""
 
-#: install.sh:1988 install.sh:1998 install.sh:2006 install.sh:2021
+#: install.sh:1985 install.sh:1995 install.sh:2003 install.sh:2018
 msgid "当前系统为"
 msgstr ""
 
-#: install.sh:1993
+#: install.sh:1990
 msgid "软件源更新失败"
 msgstr ""
 
-#: install.sh:2013
+#: install.sh:2010
 msgid "apt/dpkg 锁等待超时, 请稍后重试或手动检查占用进程"
 msgstr ""
 
-#: install.sh:2021
+#: install.sh:2018
 msgid "不在支持的系统列表内, 安装中断"
 msgstr ""
 
-#: install.sh:2028
+#: install.sh:2025
 msgid "当前用户是 root 用户, 开始安装"
 msgstr ""
 
-#: install.sh:2030
+#: install.sh:2027
 msgid "当前用户不是 root 用户, 请切换到 root 用户后重新运行脚本"
 msgstr ""
 
-#: install.sh:2056
+#: install.sh:2053
 msgid "无法获取远程语言文件信息"
 msgstr ""
 
-#: install.sh:2074
+#: install.sh:2071
 msgid "正在更新语言文件"
 msgstr ""
 
-#: install.sh:2077 install.sh:2301
+#: install.sh:2074 install.sh:2298
 msgid "语言文件更新失败"
 msgstr ""
 
-#: install.sh:2082
+#: install.sh:2079
 msgid "语言文件无效"
 msgstr ""
 
-#: install.sh:2088
+#: install.sh:2085
 msgid "版本文件更新失败"
 msgstr ""
 
-#: install.sh:2095
+#: install.sh:2092
 msgid "语言文件更新"
 msgstr ""
 
-#: install.sh:2095 install.sh:2346 install.sh:4418 install.sh:4828
-#: install.sh:5089 install.sh:6670 install.sh:7225 install.sh:7363
-#: install.sh:8839 install.sh:9813 install.sh:11661 install.sh:12021
-#: install.sh:12996 scripts/file_manager.sh:199 scripts/file_manager.sh:203
+#: install.sh:2092 install.sh:2343 install.sh:4415 install.sh:4825
+#: install.sh:5086 install.sh:6667 install.sh:7222 install.sh:7360
+#: install.sh:8836 install.sh:9810 install.sh:11658 install.sh:12018
+#: install.sh:12993 scripts/file_manager.sh:199 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207
 msgid "完成"
 msgstr ""
 
-#: install.sh:2126
+#: install.sh:2123
 msgid "language.conf 包含可疑字符, 跳过该行"
 msgstr ""
 
-#: install.sh:2134
+#: install.sh:2131
 msgid "language.conf 行格式无效, 跳过"
 msgstr ""
 
-#: install.sh:2154
+#: install.sh:2151
 msgid "language.conf 键格式无效, 跳过"
 msgstr ""
 
-#: install.sh:2164
+#: install.sh:2161
 msgid "language.conf 值包含非法字符, 跳过"
 msgstr ""
 
-#: install.sh:2175
+#: install.sh:2172
 msgid "language.conf 未知键, 跳过"
 msgstr ""
 
-#: install.sh:2213 install.sh:9754
+#: install.sh:2210 install.sh:9751
 msgid "正在安装"
 msgstr ""
 
-#: install.sh:2215 install.sh:2419 install.sh:5655 install.sh:9813
-#: install.sh:11661 install.sh:13566 install.sh:13567 install.sh:13568
+#: install.sh:2212 install.sh:2416 install.sh:5652 install.sh:9810
+#: install.sh:11658 install.sh:13563 install.sh:13564 install.sh:13565
 #: scripts/fail2ban_manager.sh:63 scripts/fail2ban_manager.sh:91
 msgid "安装"
 msgstr ""
 
-#: install.sh:2215 install.sh:2349 install.sh:4145 install.sh:4415
-#: install.sh:4822 install.sh:5726 install.sh:5807 install.sh:5846
-#: install.sh:5847 install.sh:6666 install.sh:6674 install.sh:7222
-#: install.sh:7277 install.sh:7366 install.sh:7783 install.sh:7787
-#: install.sh:8829 install.sh:9282 install.sh:9286 install.sh:9291
-#: install.sh:12018 install.sh:12051 install.sh:13956 install.sh:13964
-#: install.sh:14017 install.sh:14031 install.sh:14038 install.sh:14335
-#: install.sh:14343 install.sh:14383 install.sh:15607 install.sh:15616
-#: install.sh:16455 scripts/file_manager.sh:366
+#: install.sh:2212 install.sh:2346 install.sh:4142 install.sh:4412
+#: install.sh:4819 install.sh:5723 install.sh:5804 install.sh:5843
+#: install.sh:5844 install.sh:6663 install.sh:6671 install.sh:7219
+#: install.sh:7274 install.sh:7363 install.sh:7780 install.sh:7784
+#: install.sh:8826 install.sh:9279 install.sh:9283 install.sh:9288
+#: install.sh:12015 install.sh:12048 install.sh:13953 install.sh:13961
+#: install.sh:14014 install.sh:14028 install.sh:14035 install.sh:14332
+#: install.sh:14340 install.sh:14380 install.sh:15604 install.sh:15613
+#: install.sh:16452 scripts/file_manager.sh:366
 msgid "失败"
 msgstr ""
 
-#: install.sh:2215 install.sh:2245 install.sh:2283 install.sh:2301
+#: install.sh:2212 install.sh:2242 install.sh:2280 install.sh:2298
 msgid "将使用默认语言"
 msgstr ""
 
-#: install.sh:2245 scripts/file_manager.sh:90
+#: install.sh:2242 scripts/file_manager.sh:90
 msgid "未找到"
 msgstr ""
 
-#: install.sh:2268
+#: install.sh:2265
 msgid "language.conf 校验失败, 将使用默认语言"
 msgstr ""
 
-#: install.sh:2283
+#: install.sh:2280
 msgid "不支持的语言"
 msgstr ""
 
-#: install.sh:2299 install.sh:2310
+#: install.sh:2296 install.sh:2307
 msgid "语言文件缺失, 已回退英文"
 msgstr ""
 
-#: install.sh:2318
+#: install.sh:2315
 msgid "发现语言文件更新"
 msgstr ""
 
-#: install.sh:2361 install.sh:2367 install.sh:13316
+#: install.sh:2358 install.sh:2364 install.sh:13313
 msgid "在线版本检测失败, 请稍后再试"
 msgstr ""
 
-#: install.sh:2409
+#: install.sh:2406
 msgid "软件包安装失败"
 msgstr ""
 
-#: install.sh:2416 install.sh:5664 install.sh:5692 install.sh:9763
-#: install.sh:13685 scripts/traffic_blocker.sh:667
+#: install.sh:2413 install.sh:5661 install.sh:5689 install.sh:9760
+#: install.sh:13682 scripts/traffic_blocker.sh:667
 #: scripts/traffic_blocker.sh:699
 msgid "已安装"
 msgstr ""
 
-#: install.sh:2439 install.sh:2442
+#: install.sh:2436 install.sh:2439
 msgid "自启动配置"
 msgstr ""
 
-#: install.sh:2454
+#: install.sh:2451
 msgid "链接库安装"
 msgstr ""
 
-#: install.sh:2468 install.sh:4179 install.sh:8259 install.sh:13946
+#: install.sh:2465 install.sh:4176 install.sh:8256 install.sh:13943
 msgid "值为空或超出范围, 请重新输入"
 msgstr ""
 
-#: install.sh:2473
+#: install.sh:2470
 msgid "输入已结束, 操作取消"
 msgstr ""
 
-#: install.sh:2481
+#: install.sh:2478
 msgid "值为空, 请重新输入"
 msgstr ""
 
-#: install.sh:2559 install.sh:2613 install.sh:2934 install.sh:2958
-#: install.sh:2983 install.sh:8417 install.sh:8427 install.sh:8438
-#: install.sh:8445
+#: install.sh:2556 install.sh:2610 install.sh:2931 install.sh:2955
+#: install.sh:2980 install.sh:8414 install.sh:8424 install.sh:8435
+#: install.sh:8442
 msgid "端口不允许使用, 请重新输入"
 msgstr ""
 
-#: install.sh:2599
+#: install.sh:2596
 msgid "端口重复"
 msgstr ""
 
-#: install.sh:2610
+#: install.sh:2607
 msgid "确定端口"
 msgstr ""
 
-#: install.sh:2611 install.sh:2614 scripts/file_manager.sh:173
+#: install.sh:2608 install.sh:2611 scripts/file_manager.sh:173
 #: scripts/file_manager.sh:175
 msgid "请输入端口"
 msgstr ""
 
-#: install.sh:2611 install.sh:2614 install.sh:6057 scripts/file_manager.sh:173
+#: install.sh:2608 install.sh:2611 install.sh:6054 scripts/file_manager.sh:173
 #: scripts/file_manager.sh:178
 msgid "默认值"
 msgstr ""
 
-#: install.sh:2611 install.sh:2614 install.sh:2932 install.sh:2935
-#: install.sh:2956 install.sh:2959 install.sh:2981 install.sh:2984
-#: install.sh:10101 install.sh:10104 install.sh:10107 install.sh:10110
-#: install.sh:10111 install.sh:10115 install.sh:10116 install.sh:10117
-#: install.sh:10124 install.sh:10127 install.sh:10130 install.sh:10133
-#: install.sh:10134 install.sh:10138 install.sh:10139 install.sh:10140
-#: install.sh:11479 install.sh:11480 install.sh:11591 install.sh:11614
+#: install.sh:2608 install.sh:2611 install.sh:2929 install.sh:2932
+#: install.sh:2953 install.sh:2956 install.sh:2978 install.sh:2981
+#: install.sh:10098 install.sh:10101 install.sh:10104 install.sh:10107
+#: install.sh:10108 install.sh:10112 install.sh:10113 install.sh:10114
+#: install.sh:10121 install.sh:10124 install.sh:10127 install.sh:10130
+#: install.sh:10131 install.sh:10135 install.sh:10136 install.sh:10137
+#: install.sh:11476 install.sh:11477 install.sh:11588 install.sh:11611
 msgid "请输入 1-65535 之间的值"
 msgstr ""
 
-#: install.sh:2706
+#: install.sh:2703
 msgid "未知的安装配置"
 msgstr ""
 
-#: install.sh:2723
+#: install.sh:2720
 msgid "请选择传输协议"
 msgstr ""
 
-#: install.sh:2724 install.sh:7405 install.sh:7427 install.sh:7445
-#: install.sh:7466 install.sh:7481 install.sh:7502 install.sh:7517
-#: install.sh:7546 install.sh:7561 install.sh:7607 install.sh:10026
-#: install.sh:10332 install.sh:10342 install.sh:10434 install.sh:10444
-#: install.sh:10526 install.sh:10536 scripts/fail2ban_manager.sh:956
+#: install.sh:2721 install.sh:7402 install.sh:7424 install.sh:7442
+#: install.sh:7463 install.sh:7478 install.sh:7499 install.sh:7514
+#: install.sh:7543 install.sh:7558 install.sh:7604 install.sh:10023
+#: install.sh:10329 install.sh:10339 install.sh:10431 install.sh:10441
+#: install.sh:10523 install.sh:10533 scripts/fail2ban_manager.sh:956
 #: scripts/fail2ban_manager.sh:957
 msgid "默认"
 msgstr ""
 
-#: install.sh:2730 install.sh:2932 install.sh:2935 install.sh:2956
-#: install.sh:2959 install.sh:2981 install.sh:2984 install.sh:3829
-#: install.sh:3867 install.sh:3905 install.sh:4132 install.sh:4252
-#: install.sh:7408 install.sh:7428 install.sh:7446 install.sh:7467
-#: install.sh:7482 install.sh:7503 install.sh:7518 install.sh:7527
-#: install.sh:7547 install.sh:7562 install.sh:7611 install.sh:7645
-#: install.sh:10013 install.sh:10029 install.sh:10101 install.sh:10104
-#: install.sh:10107 install.sh:10110 install.sh:10111 install.sh:10115
-#: install.sh:10116 install.sh:10117 install.sh:10124 install.sh:10127
-#: install.sh:10130 install.sh:10133 install.sh:10134 install.sh:10138
-#: install.sh:10139 install.sh:10140 install.sh:10334 install.sh:10345
-#: install.sh:10360 install.sh:10436 install.sh:10447 install.sh:10528
-#: install.sh:10539 install.sh:10558 scripts/fail2ban_manager.sh:732
+#: install.sh:2727 install.sh:2929 install.sh:2932 install.sh:2953
+#: install.sh:2956 install.sh:2978 install.sh:2981 install.sh:3826
+#: install.sh:3864 install.sh:3902 install.sh:4129 install.sh:4249
+#: install.sh:7405 install.sh:7425 install.sh:7443 install.sh:7464
+#: install.sh:7479 install.sh:7500 install.sh:7515 install.sh:7524
+#: install.sh:7544 install.sh:7559 install.sh:7608 install.sh:7642
+#: install.sh:10010 install.sh:10026 install.sh:10098 install.sh:10101
+#: install.sh:10104 install.sh:10107 install.sh:10108 install.sh:10112
+#: install.sh:10113 install.sh:10114 install.sh:10121 install.sh:10124
+#: install.sh:10127 install.sh:10130 install.sh:10131 install.sh:10135
+#: install.sh:10136 install.sh:10137 install.sh:10331 install.sh:10342
+#: install.sh:10357 install.sh:10433 install.sh:10444 install.sh:10525
+#: install.sh:10536 install.sh:10555 scripts/fail2ban_manager.sh:732
 #: scripts/fail2ban_manager.sh:913 scripts/fail2ban_manager.sh:954
 #: scripts/file_manager.sh:143
 msgid "请输入"
 msgstr ""
 
-#: install.sh:2730 install.sh:4252 install.sh:6057 install.sh:7408
-#: install.sh:7428 install.sh:7446 install.sh:7467 install.sh:7482
-#: install.sh:7503 install.sh:7518 install.sh:7547 install.sh:7562
-#: install.sh:7611 install.sh:10013 install.sh:10029 install.sh:10334
-#: install.sh:10345 install.sh:10436 install.sh:10447 install.sh:10528
-#: install.sh:10539 install.sh:15443
+#: install.sh:2727 install.sh:4249 install.sh:6054 install.sh:7405
+#: install.sh:7425 install.sh:7443 install.sh:7464 install.sh:7479
+#: install.sh:7500 install.sh:7515 install.sh:7544 install.sh:7559
+#: install.sh:7608 install.sh:10010 install.sh:10026 install.sh:10331
+#: install.sh:10342 install.sh:10433 install.sh:10444 install.sh:10525
+#: install.sh:10536 install.sh:15440
 msgid "请输入有效的数字"
 msgstr ""
 
-#: install.sh:2782 install.sh:13428
+#: install.sh:2779 install.sh:13425
 msgid "旧版 XTLS 模式 (已取消)"
 msgstr ""
 
-#: install.sh:2858
+#: install.sh:2855
 msgid "是否添加用于负载均衡的 ws/gRPC 协议"
 msgstr ""
 
-#: install.sh:2859 install.sh:5873
+#: install.sh:2856 install.sh:5870
 msgid "如不清楚具体用途, 请勿选择"
 msgstr ""
 
-#: install.sh:2890
+#: install.sh:2887
 msgid "已跳过添加简单 ws/gRPC/xHTTP 协议"
 msgstr ""
 
-#: install.sh:2928 install.sh:2952 install.sh:2977 install.sh:3825
-#: install.sh:3842 install.sh:3863 install.sh:3880 install.sh:3901
-#: install.sh:3918 install.sh:3942 install.sh:4103 install.sh:4128
-#: install.sh:4173
+#: install.sh:2925 install.sh:2949 install.sh:2974 install.sh:3822
+#: install.sh:3839 install.sh:3860 install.sh:3877 install.sh:3898
+#: install.sh:3915 install.sh:3939 install.sh:4100 install.sh:4125
+#: install.sh:4170
 msgid "是否需要自定义"
 msgstr ""
 
-#: install.sh:2932 install.sh:2935 install.sh:2956 install.sh:2959
-#: install.sh:2981 install.sh:2984
+#: install.sh:2929 install.sh:2932 install.sh:2953 install.sh:2956
+#: install.sh:2978 install.sh:2981
 msgid "请勿与其他端口相同"
 msgstr ""
 
-#: install.sh:3112 install.sh:3119 install.sh:3124 install.sh:3808
+#: install.sh:3109 install.sh:3116 install.sh:3121 install.sh:3805
 #: scripts/file_manager.sh:199 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207
 msgid "防火墙"
 msgstr ""
 
-#: install.sh:3112 install.sh:3119 install.sh:3124
+#: install.sh:3109 install.sh:3116 install.sh:3121
 msgid "规则持久化失败"
 msgstr ""
 
-#: install.sh:3443 install.sh:3533
+#: install.sh:3440 install.sh:3530
 msgid "基础防火墙规则回滚未完成, 部分规则仍保留并已记录"
 msgstr ""
 
-#: install.sh:3448 install.sh:3507 install.sh:3529 install.sh:3538
+#: install.sh:3445 install.sh:3504 install.sh:3526 install.sh:3535
 msgid "基础防火墙规则状态写入失败"
 msgstr ""
 
-#: install.sh:3503
+#: install.sh:3500
 msgid "基础防火墙规则清理未完成, 未能删除的规则仍保持记录"
 msgstr ""
 
-#: install.sh:3712
+#: install.sh:3709
 msgid "防火墙规则前向修改失败且反向恢复未完成, 全局回滚时将再次尝试"
 msgstr ""
 
-#: install.sh:3721
+#: install.sh:3718
 msgid "防火墙状态写入失败且反向恢复未完成, 全局回滚时将再次尝试"
 msgstr ""
 
-#: install.sh:3730 scripts/file_manager.sh:185
+#: install.sh:3727 scripts/file_manager.sh:185
 msgid "是否需要设置防火墙"
 msgstr ""
 
-#: install.sh:3751
+#: install.sh:3748
 msgid "当前网络模式所需的防火墙工具缺失 (iptables/ip6tables), 防火墙配置已中止"
 msgstr ""
 
-#: install.sh:3762
+#: install.sh:3759
 msgid "基础防火墙规则配置失败"
 msgstr ""
 
-#: install.sh:3797
+#: install.sh:3794
 msgid "防火墙规则更新失败"
 msgstr ""
 
-#: install.sh:3808 install.sh:8640 install.sh:8649 install.sh:8656
-#: install.sh:10043 install.sh:10046 install.sh:11407 install.sh:11840
-#: install.sh:16106 scripts/fail2ban_manager.sh:909
+#: install.sh:3805 install.sh:8637 install.sh:8646 install.sh:8653
+#: install.sh:10040 install.sh:10043 install.sh:11404 install.sh:11837
+#: install.sh:16103 scripts/fail2ban_manager.sh:909
 #: scripts/fail2ban_manager.sh:1116 scripts/file_manager.sh:203
 #: scripts/file_manager.sh:207 scripts/file_manager.sh:254
 #: scripts/file_manager.sh:363 scripts/file_manager.sh:366
 msgid "重启"
 msgstr ""
 
-#: install.sh:3810
+#: install.sh:3807
 msgid "开放防火墙相关端口"
 msgstr ""
 
-#: install.sh:3811
+#: install.sh:3808
 msgid "若修改配置, 请注意关闭防火墙相关端口"
 msgstr ""
 
-#: install.sh:3812 install.sh:11877 install.sh:13571 install.sh:13604
-#: install.sh:13605 install.sh:16045 install.sh:16066 install.sh:16169
+#: install.sh:3809 install.sh:11874 install.sh:13568 install.sh:13601
+#: install.sh:13602 install.sh:16042 install.sh:16063 install.sh:16166
 #: scripts/fail2ban_manager.sh:88 scripts/fail2ban_manager.sh:93
 #: scripts/fail2ban_manager.sh:250
 msgid "配置"
 msgstr ""
 
-#: install.sh:3815 scripts/file_manager.sh:211
+#: install.sh:3812 scripts/file_manager.sh:211
 msgid "跳过防火墙设置"
 msgstr ""
 
-#: install.sh:3825 install.sh:3829 install.sh:3831 install.sh:3835
-#: install.sh:3842 install.sh:3863 install.sh:3867 install.sh:3869
-#: install.sh:3873 install.sh:3880 install.sh:3901 install.sh:3905
-#: install.sh:3907 install.sh:3911 install.sh:3918 install.sh:4822
-#: install.sh:4828
+#: install.sh:3822 install.sh:3826 install.sh:3828 install.sh:3832
+#: install.sh:3839 install.sh:3860 install.sh:3864 install.sh:3866
+#: install.sh:3870 install.sh:3877 install.sh:3898 install.sh:3902
+#: install.sh:3904 install.sh:3908 install.sh:3915 install.sh:4819
+#: install.sh:4825
 msgid "伪装路径"
 msgstr ""
 
-#: install.sh:3829 install.sh:3867 install.sh:3905
+#: install.sh:3826 install.sh:3864 install.sh:3902
 msgid "不需要"
 msgstr ""
 
-#: install.sh:3937 install.sh:3942 install.sh:3952 install.sh:10373
+#: install.sh:3934 install.sh:3939 install.sh:3949 install.sh:10370
 msgid "用户名"
 msgstr ""
 
-#: install.sh:3946
+#: install.sh:3943
 msgid "请输入正确的 email"
 msgstr ""
 
-#: install.sh:3964
+#: install.sh:3961
 msgid "是否需要自定义字符串映射"
 msgstr ""
 
-#: install.sh:3968
+#: install.sh:3965
 msgid "请输入自定义字符串"
 msgstr ""
 
-#: install.sh:3968
+#: install.sh:3965
 msgid "最多30字符"
 msgstr ""
 
-#: install.sh:3970
+#: install.sh:3967
 msgid "自定义字符串"
 msgstr ""
 
-#: install.sh:3977 install.sh:9847 install.sh:13608 install.sh:15527
-#: install.sh:16022
+#: install.sh:3974 install.sh:9844 install.sh:13605 install.sh:15524
+#: install.sh:16019
 msgid "映射字符串"
 msgstr ""
 
-#: install.sh:3988
+#: install.sh:3985
 msgid "检测到 target 域名已配置, 是否保留"
 msgstr ""
 
-#: install.sh:4009
+#: install.sh:4006
 msgid "请输入一个域名"
 msgstr ""
 
-#: install.sh:4010
+#: install.sh:4007
 msgid "域名必须支持 TLSv1.3、X25519、H2, 且不能跳转"
 msgstr ""
 
-#: install.sh:4011
+#: install.sh:4008
 msgid "确认域名符合要求后请输入"
 msgstr ""
 
-#: install.sh:4012
+#: install.sh:4009
 msgid "正在检测域名请等待"
 msgstr ""
 
-#: install.sh:4019 install.sh:4024 install.sh:4029
+#: install.sh:4016 install.sh:4021 install.sh:4026
 msgid "该域名不支持"
 msgstr ""
 
-#: install.sh:4034
+#: install.sh:4031
 msgid "该域名发生了跳转"
 msgstr ""
 
-#: install.sh:4041
+#: install.sh:4038
 msgid "该域名可能不满足所有要求"
 msgstr ""
 
-#: install.sh:4042
+#: install.sh:4039
 msgid "是否仍要设置此域名"
 msgstr ""
 
-#: install.sh:4054 install.sh:4059
+#: install.sh:4051 install.sh:4056
 msgid "域名"
 msgstr ""
 
-#: install.sh:4054
+#: install.sh:4051
 msgid "满足所有要求"
 msgstr ""
 
-#: install.sh:4092
+#: install.sh:4089
 msgid "自愈: 移除损坏的旧 serverNames 配置"
 msgstr ""
 
-#: install.sh:4103
+#: install.sh:4100
 msgid "域名的"
 msgstr ""
 
-#: install.sh:4104
+#: install.sh:4101
 msgid "默认为"
 msgstr ""
 
-#: install.sh:4104
+#: install.sh:4101
 msgid "域名本身"
 msgstr ""
 
-#: install.sh:4105 install.sh:4241 install.sh:4285
+#: install.sh:4102 install.sh:4238 install.sh:4282
 msgid "如不清楚具体用途, 请勿继续"
 msgstr ""
 
-#: install.sh:4109 install.sh:4112
+#: install.sh:4106 install.sh:4109
 msgid "请输入单个域名"
 msgstr ""
 
-#: install.sh:4111
+#: install.sh:4108
 msgid "serverNames 仅支持单个合法域名, 请重新输入"
 msgstr ""
 
-#: install.sh:4145 install.sh:4862 install.sh:4869 install.sh:5046
-#: install.sh:8287 install.sh:8397 install.sh:8519 install.sh:8527
-#: install.sh:8537 install.sh:8575 install.sh:9282 install.sh:9286
-#: install.sh:9291 install.sh:16455
+#: install.sh:4142 install.sh:4859 install.sh:4866 install.sh:5043
+#: install.sh:8284 install.sh:8394 install.sh:8516 install.sh:8524
+#: install.sh:8534 install.sh:8572 install.sh:9279 install.sh:9283
+#: install.sh:9288 install.sh:16452
 msgid "配置修改"
 msgstr ""
 
-#: install.sh:4149 install.sh:9880
+#: install.sh:4146 install.sh:9877
 msgid "已生成并保存（不显示）"
 msgstr ""
 
-#: install.sh:4177 install.sh:4180
+#: install.sh:4174 install.sh:4177
 msgid "请输入单个 shortId"
 msgstr ""
 
-#: install.sh:4201
+#: install.sh:4198
 msgid "本地文件"
 msgstr ""
 
-#: install.sh:4201
+#: install.sh:4198
 msgid "不存在, 正在下载"
 msgstr ""
 
-#: install.sh:4203 install.sh:4217 scripts/fail2ban_manager.sh:1180
+#: install.sh:4200 install.sh:4214 scripts/fail2ban_manager.sh:1180
 #: scripts/file_manager.sh:346 scripts/traffic_blocker.sh:1383
 msgid "下载失败, 请手动下载并安装新版本"
 msgstr ""
 
-#: install.sh:4210
+#: install.sh:4207
 msgid "版本过旧, 建议更新"
 msgstr ""
 
-#: install.sh:4211 scripts/fail2ban_manager.sh:1169 scripts/file_manager.sh:335
+#: install.sh:4208 scripts/fail2ban_manager.sh:1169 scripts/file_manager.sh:335
 #: scripts/traffic_blocker.sh:1372
 msgid "是否下载并安装新版本"
 msgstr ""
 
-#: install.sh:4222
+#: install.sh:4219
 msgid "版本过旧, 可能存在兼容性问题"
 msgstr ""
 
-#: install.sh:4229 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
+#: install.sh:4226 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
 #: scripts/traffic_blocker.sh:9
 msgid "需要主脚本版本"
 msgstr ""
 
-#: install.sh:4229 install.sh:12843 scripts/fail2ban_manager.sh:10
+#: install.sh:4226 install.sh:12840 scripts/fail2ban_manager.sh:10
 #: scripts/fail2ban_manager.sh:1166 scripts/file_manager.sh:10
 #: scripts/file_manager.sh:332 scripts/traffic_blocker.sh:9
 #: scripts/traffic_blocker.sh:1369
 msgid "当前版本"
 msgstr ""
 
-#: install.sh:4229 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
+#: install.sh:4226 scripts/fail2ban_manager.sh:10 scripts/file_manager.sh:10
 #: scripts/traffic_blocker.sh:9
 msgid "请先更新主脚本"
 msgstr ""
 
-#: install.sh:4240 install.sh:4284
+#: install.sh:4237 install.sh:4281
 msgid "是否变更"
 msgstr ""
 
-#: install.sh:4240 install.sh:15749 install.sh:16046
+#: install.sh:4237 install.sh:15746 install.sh:16043
 msgid "负载均衡"
 msgstr ""
 
-#: install.sh:4246
+#: install.sh:4243
 msgid "请选择协议为 ws 或 gRPC 或 xHTTP"
 msgstr ""
 
-#: install.sh:4261 install.sh:13896 scripts/fail2ban_manager.sh:78
+#: install.sh:4258 install.sh:13893 scripts/fail2ban_manager.sh:78
 #: scripts/fail2ban_manager.sh:758 scripts/fail2ban_manager.sh:787
 #: scripts/fail2ban_manager.sh:819 scripts/fail2ban_manager.sh:854
 #: scripts/fail2ban_manager.sh:889 scripts/fail2ban_manager.sh:936
@@ -692,3122 +692,3122 @@ msgstr ""
 msgid "无效的选择, 请重试"
 msgstr ""
 
-#: install.sh:4273 install.sh:4299 install.sh:6263 install.sh:8729
-#: install.sh:8766 install.sh:8772 install.sh:10038
+#: install.sh:4270 install.sh:4296 install.sh:6260 install.sh:8726
+#: install.sh:8763 install.sh:8769 install.sh:10035
 msgid "当前模式不支持此操作"
 msgstr ""
 
-#: install.sh:4286
+#: install.sh:4283
 msgid "配置用途可以参考文章"
 msgstr ""
 
-#: install.sh:4339
+#: install.sh:4336
 msgid "监听地址无效, 已回退到 127.0.0.1"
 msgstr ""
 
-#: install.sh:4351
+#: install.sh:4348
 msgid "无传输层加密的后端入站监听地址"
 msgstr ""
 
-#: install.sh:4356 install.sh:4360 install.sh:4364 install.sh:4415
-#: install.sh:4418 install.sh:4738 install.sh:4744 install.sh:4822
-#: install.sh:4828 install.sh:4854 install.sh:5089 install.sh:13605
+#: install.sh:4353 install.sh:4357 install.sh:4361 install.sh:4412
+#: install.sh:4415 install.sh:4735 install.sh:4741 install.sh:4819
+#: install.sh:4825 install.sh:4851 install.sh:5086 install.sh:13602
 msgid "修改"
 msgstr ""
 
-#: install.sh:4573
+#: install.sh:4570
 msgid "用户创建失败, 将回退到 nobody"
 msgstr ""
 
-#: install.sh:4591
+#: install.sh:4588
 msgid "用户不存在, 跳过分层权限"
 msgstr ""
 
-#: install.sh:4669
+#: install.sh:4666
 msgid "Nginx 分层权限应用不完整"
 msgstr ""
 
-#: install.sh:4746 install.sh:8226 install.sh:8230 install.sh:8234
-#: install.sh:9825 install.sh:9828 install.sh:9831 install.sh:9834
-#: install.sh:9838 install.sh:9841 install.sh:9844 install.sh:9888
-#: install.sh:9892 install.sh:9896
+#: install.sh:4743 install.sh:8223 install.sh:8227 install.sh:8231
+#: install.sh:9822 install.sh:9825 install.sh:9828 install.sh:9831
+#: install.sh:9835 install.sh:9838 install.sh:9841 install.sh:9885
+#: install.sh:9889 install.sh:9893
 msgid "端口"
 msgstr ""
 
-#: install.sh:4826
+#: install.sh:4823 scripts/rill_xray_agent_manager.sh:144
 msgid "不支持"
 msgstr ""
 
-#: install.sh:4837 install.sh:4850
+#: install.sh:4834 install.sh:4847
 msgid "请先删除多余的用户"
 msgstr ""
 
-#: install.sh:4841
+#: install.sh:4838
 msgid "用户名修改"
 msgstr ""
 
-#: install.sh:4901
+#: install.sh:4898
 msgid "写入 REALITY minClientVer 失败, 已恢复原配置"
 msgstr ""
 
-#: install.sh:4909
+#: install.sh:4906
 msgid "加入 minClientVer 后配置测试失败, 已恢复原配置"
 msgstr ""
 
-#: install.sh:4913
+#: install.sh:4910
 msgid "已为 REALITY 入站补上 minClientVer"
 msgstr ""
 
-#: install.sh:5066
+#: install.sh:5063
 msgid "检测到 Xray 的权限控制, 启动修改程序"
 msgstr ""
 
-#: install.sh:5087
+#: install.sh:5084
 msgid "GeoData 文件权限恢复失败"
 msgstr ""
 
-#: install.sh:5205
+#: install.sh:5202
 msgid "无法创建 GeoData 资源目录"
 msgstr ""
 
-#: install.sh:5209
+#: install.sh:5206
 msgid "缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置"
 msgstr ""
 
-#: install.sh:5215
+#: install.sh:5212
 msgid "GeoData 资源目录与 Xray 实际读取路径不一致, 跳过原生配置"
 msgstr ""
 
-#: install.sh:5219
+#: install.sh:5216
 msgid "systemd 沙箱禁止写入 GeoData 资源目录, 跳过原生配置"
 msgstr ""
 
-#: install.sh:5290
+#: install.sh:5287
 msgid "低内存设备 (小于 1 GiB): GeoData 自动刷新会有短暂内存峰值, 请留意"
 msgstr ""
 
-#: install.sh:5303
+#: install.sh:5300
 msgid "检测到自定义 geodata 配置, 保留原样"
 msgstr ""
 
-#: install.sh:5307
+#: install.sh:5304
 msgid "Xray 配置无法解析, 跳过 GeoData 原生配置"
 msgstr ""
 
-#: install.sh:5336 install.sh:5366
+#: install.sh:5333 install.sh:5363
 msgid "Xray 服务账号仍无法写入 GeoData 文件, 自动刷新可能失败"
 msgstr ""
 
-#: install.sh:5343
+#: install.sh:5340
 msgid "当前 Xray 配置未通过 xray run -test, 跳过 GeoData 原生配置"
 msgstr ""
 
-#: install.sh:5357
+#: install.sh:5354
 msgid "加入 geodata 后 Xray 配置测试失败, 已恢复原配置"
 msgstr ""
 
-#: install.sh:5362
+#: install.sh:5359
 msgid "GeoData 文件权限设置失败"
 msgstr ""
 
-#: install.sh:5367
+#: install.sh:5364
 msgid "已启用 Xray 原生 GeoData 自动刷新"
 msgstr ""
 
-#: install.sh:5418
+#: install.sh:5415
 msgid "已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行"
 msgstr ""
 
-#: install.sh:5421
+#: install.sh:5418
 msgid "移除 geo_update.sh 周期任务失败, 请手动检查 crontab"
 msgstr ""
 
-#: install.sh:5439
+#: install.sh:5436
 msgid "GeoData 资源目录软链创建失败"
 msgstr ""
 
-#: install.sh:5442
+#: install.sh:5439
 msgid "已恢复 GeoData 资源目录软链"
 msgstr ""
 
-#: install.sh:5448
+#: install.sh:5445
 msgid "GeoData 软链指向其他目录, 跳过自动迁移"
 msgstr ""
 
-#: install.sh:5463
+#: install.sh:5460
 msgid "旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录"
 msgstr ""
 
-#: install.sh:5480 install.sh:14157
+#: install.sh:5477 install.sh:14154
 msgid "旧 GeoData 文件复制失败, 保留原目录"
 msgstr ""
 
-#: install.sh:5490
+#: install.sh:5487
 msgid "迁移后缺少 geoip.dat/geosite.dat, 保留原目录"
 msgstr ""
 
-#: install.sh:5495
+#: install.sh:5492
 msgid "旧 GeoData 目录替换失败, 保留原目录"
 msgstr ""
 
-#: install.sh:5500
+#: install.sh:5497
 msgid "GeoData 目录迁移失败且无法恢复, 请手动检查"
 msgstr ""
 
-#: install.sh:5517
+#: install.sh:5514
 msgid "旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于"
 msgstr ""
 
-#: install.sh:5520
+#: install.sh:5517
 msgid "旧 GeoData 迁移备份未清理"
 msgstr ""
 
-#: install.sh:5522
+#: install.sh:5519
 msgid "已将旧 GeoData 目录迁移到"
 msgstr ""
 
-#: install.sh:5565
+#: install.sh:5562
 msgid "检测到自定义 geodata 配置, 保留原样且不改动旧刷新任务"
 msgstr ""
 
-#: install.sh:5570
+#: install.sh:5567
 msgid "Xray 配置无法解析, 保留旧 GeoData 刷新任务"
 msgstr ""
 
-#: install.sh:5591
+#: install.sh:5588
 msgid "GeoData 路径迁移失败, 保留旧刷新任务"
 msgstr ""
 
-#: install.sh:5597
+#: install.sh:5594
 msgid "GeoData 自动刷新启用失败, 保留旧刷新任务"
 msgstr ""
 
-#: install.sh:5603
+#: install.sh:5600
 msgid "GeoData 自动刷新配置未生效, 保留旧刷新任务"
 msgstr ""
 
-#: install.sh:5610
+#: install.sh:5607
 msgid "Xray 重启失败, 正在回滚 GeoData 原生配置"
 msgstr ""
 
-#: install.sh:5620
+#: install.sh:5617
 msgid "已恢复原配置并重启 Xray, 保留旧刷新任务"
 msgstr ""
 
-#: install.sh:5623
+#: install.sh:5620
 msgid "RECOVERY REQUIRED: 原配置恢复或服务重启失败, 备份保留于"
 msgstr ""
 
-#: install.sh:5631
+#: install.sh:5628
 msgid "旧 GeoData 刷新任务移除失败, 请手动检查 crontab"
 msgstr ""
 
-#: install.sh:5635
+#: install.sh:5632
 msgid "GeoData 已从脚本模式切换为自动刷新 (Xray 原生)"
 msgstr ""
 
-#: install.sh:5651
+#: install.sh:5648
 msgid "本机版本高于清单钉定版本, 将按清单重新安装"
 msgstr ""
 
-#: install.sh:5653
+#: install.sh:5650
 msgid "即将安装"
 msgstr ""
 
-#: install.sh:5658
+#: install.sh:5655
 msgid "GeoData 布局迁移失败, 已中止安装"
 msgstr ""
 
-#: install.sh:5691
+#: install.sh:5688
 msgid "已安装版本高于在线清单, 不执行降级"
 msgstr ""
 
-#: install.sh:5693
+#: install.sh:5690
 msgid "在线清单"
 msgstr ""
 
-#: install.sh:5694
+#: install.sh:5691
 msgid "如确需降级, 请手动指定版本或先卸载再安装"
 msgstr ""
 
-#: install.sh:5701
+#: install.sh:5698
 msgid "若更新无效, 建议直接卸载再安装"
 msgstr ""
 
-#: install.sh:5702
+#: install.sh:5699
 msgid "部分新功能需要重新安装才可生效"
 msgstr ""
 
-#: install.sh:5704 install.sh:5712 install.sh:5724 install.sh:5726
-#: install.sh:5846 install.sh:5847 install.sh:7154 install.sh:7304
-#: install.sh:11875 install.sh:11876 install.sh:12011 install.sh:12057
-#: install.sh:12996 install.sh:13587 install.sh:13611 install.sh:16166
-#: install.sh:16167 install.sh:16168
+#: install.sh:5701 install.sh:5709 install.sh:5721 install.sh:5723
+#: install.sh:5843 install.sh:5844 install.sh:7151 install.sh:7301
+#: install.sh:11872 install.sh:11873 install.sh:12008 install.sh:12054
+#: install.sh:12993 install.sh:13584 install.sh:13608 install.sh:16163
+#: install.sh:16164 install.sh:16165
 msgid "更新"
 msgstr ""
 
-#: install.sh:5706
+#: install.sh:5703
 msgid "检测到存在最新版"
 msgstr ""
 
-#: install.sh:5707
+#: install.sh:5704
 msgid "脚本可能未兼容此版本"
 msgstr ""
 
-#: install.sh:5708
+#: install.sh:5705
 msgid "是否更新"
 msgstr ""
 
-#: install.sh:5716 install.sh:5770
+#: install.sh:5713 install.sh:5767
 msgid "本机备份失败, 拒绝继续更新"
 msgstr ""
 
-#: install.sh:5728 install.sh:5811 install.sh:7285
+#: install.sh:5725 install.sh:5808 install.sh:7282
 msgid "是否回滚到之前的版本"
 msgstr ""
 
-#: install.sh:5732 install.sh:5815 install.sh:7292
+#: install.sh:5729 install.sh:5812 install.sh:7289
 msgid "未执行回滚操作"
 msgstr ""
 
-#: install.sh:5733
+#: install.sh:5730
 msgid "更新失败且未回滚, 当前服务可能不可用, 请手动检查"
 msgstr ""
 
-#: install.sh:5735
+#: install.sh:5732
 msgid "高优先级错误: Xray 服务已停止"
 msgstr ""
 
-#: install.sh:5740 install.sh:5820 install.sh:7296
+#: install.sh:5737 install.sh:5817 install.sh:7293
 msgid "正在回滚"
 msgstr ""
 
-#: install.sh:5743 install.sh:5822 install.sh:7029
+#: install.sh:5740 install.sh:5819 install.sh:7026
 msgid "已成功回滚到之前的"
 msgstr ""
 
-#: install.sh:5743 install.sh:5822 install.sh:7029 install.sh:15542
-#: install.sh:16025
+#: install.sh:5740 install.sh:5819 install.sh:7026 install.sh:15539
+#: install.sh:16022
 msgid "版本"
 msgstr ""
 
-#: install.sh:5748 install.sh:7009
+#: install.sh:5745 install.sh:7006
 msgid "Layer 1 失败, 尝试 Layer 2 tested_version 恢复"
 msgstr ""
 
-#: install.sh:5754 install.sh:5788 install.sh:5831
+#: install.sh:5751 install.sh:5785 install.sh:5828
 msgid "回滚失败"
 msgstr ""
 
-#: install.sh:5794 install.sh:5805 install.sh:5807
+#: install.sh:5791 install.sh:5802 install.sh:5804
 msgid "重装"
 msgstr ""
 
-#: install.sh:5798
+#: install.sh:5795
 msgid "本机备份失败, 拒绝继续重装"
 msgstr ""
 
-#: install.sh:5838
+#: install.sh:5835
 msgid "GeoData 布局迁移失败, 已中止更新"
 msgstr ""
 
-#: install.sh:5864 install.sh:5878 scripts/fail2ban_manager.sh:179
+#: install.sh:5861 install.sh:5875 scripts/fail2ban_manager.sh:179
 #: scripts/fail2ban_manager.sh:189 scripts/fail2ban_manager.sh:214
 #: scripts/fail2ban_manager.sh:240 scripts/fail2ban_manager.sh:1000
-#: scripts/rill_xray_agent_manager.sh:100 scripts/traffic_blocker.sh:576
+#: scripts/rill_xray_agent_manager.sh:116 scripts/traffic_blocker.sh:576
 #: scripts/traffic_blocker.sh:934
 msgid "已启用"
 msgstr ""
 
-#: install.sh:5866 install.sh:5882
+#: install.sh:5863 install.sh:5879
 msgid "已跳过"
 msgstr ""
 
-#: install.sh:5871
+#: install.sh:5868
 msgid "是否添加 Reality 负载均衡"
 msgstr ""
 
-#: install.sh:5872
+#: install.sh:5869
 msgid "使用此功能前，建议先阅读作者教程"
 msgstr ""
 
-#: install.sh:6051
+#: install.sh:6048
 msgid "异常 SNI 处理方式"
 msgstr ""
 
-#: install.sh:6052
+#: install.sh:6049
 msgid "隔离异常流量, 不转发到 Xray"
 msgstr ""
 
-#: install.sh:6052 install.sh:6322 install.sh:7404 install.sh:7606
-#: install.sh:15745 install.sh:15915
+#: install.sh:6049 install.sh:6319 install.sh:7401 install.sh:7603
+#: install.sh:15742 install.sh:15912
 msgid "推荐"
 msgstr ""
 
-#: install.sh:6053
+#: install.sh:6050
 msgid "使用指向本机 IP 的自建 HTTPS 站点作为回落"
 msgstr ""
 
-#: install.sh:6053 install.sh:6054 install.sh:15749 install.sh:15916
+#: install.sh:6050 install.sh:6051 install.sh:15746 install.sh:15913
 msgid "高级"
 msgstr ""
 
-#: install.sh:6054
+#: install.sh:6051
 msgid "直接拒绝异常 TLS 连接"
 msgstr ""
 
-#: install.sh:6055
+#: install.sh:6052
 msgid ""
 "第 2 项需要你已有自己的域名, 并且该域名的 A/AAAA 记录指向本机公网 IP。若不了"
 "解含义, 请使用默认隔离策略。"
 msgstr ""
 
-#: install.sh:6057 install.sh:15443
+#: install.sh:6054 install.sh:15440
 msgid "请输入选项"
 msgstr ""
 
-#: install.sh:6065 install.sh:8422
+#: install.sh:6062 install.sh:8419
 msgid "decoy 站点设置失败, 回退到默认隔离策略"
 msgstr ""
 
-#: install.sh:6071
+#: install.sh:6068
 msgid "已选择直接拒绝异常 TLS 连接"
 msgstr ""
 
-#: install.sh:6075
+#: install.sh:6072
 msgid "已选择隔离异常流量"
 msgstr ""
 
-#: install.sh:6147
+#: install.sh:6144
 msgid "decoy 站点设置"
 msgstr ""
 
-#: install.sh:6148
+#: install.sh:6145
 msgid "请输入你自己的域名, 该域名的 A/AAAA 记录必须指向本机公网 IP"
 msgstr ""
 
-#: install.sh:6150 install.sh:6152
+#: install.sh:6147 install.sh:6149
 msgid "请输入 decoy 域名"
 msgstr ""
 
-#: install.sh:6161
+#: install.sh:6158
 msgid "无法解析该域名的 A/AAAA 记录, 请检查 DNS 是否已生效"
 msgstr ""
 
-#: install.sh:6165
+#: install.sh:6162
 msgid "该域名 A/AAAA 记录"
 msgstr ""
 
-#: install.sh:6165
+#: install.sh:6162
 msgid "未指向本机公网 IP"
 msgstr ""
 
-#: install.sh:6166
+#: install.sh:6163
 msgid "请先将域名 A/AAAA 记录指向本机, 或使用默认隔离策略"
 msgstr ""
 
-#: install.sh:6171
+#: install.sh:6168
 msgid "域名校验通过"
 msgstr ""
 
-#: install.sh:6181
+#: install.sh:6178
 msgid "自签证书生成失败"
 msgstr ""
 
-#: install.sh:6214
+#: install.sh:6211
 msgid "decoy 站点配置完成"
 msgstr ""
 
-#: install.sh:6215
+#: install.sh:6212
 msgid "当前使用自签证书, 浏览器访问会有证书提示。高级用户可自行替换"
 msgstr ""
 
-#: install.sh:6215
+#: install.sh:6212
 msgid "与"
 msgstr ""
 
-#: install.sh:6300
+#: install.sh:6297
 msgid "检测到已安装"
 msgstr ""
 
-#: install.sh:6301
+#: install.sh:6298
 msgid "已跳过安装 nginx, 保留现有 nginx 不卸载"
 msgstr ""
 
-#: install.sh:6303
+#: install.sh:6300
 msgid "已跳过安装"
 msgstr ""
 
-#: install.sh:6320
+#: install.sh:6317
 msgid "Reality 协议可能存在流量绕过风险"
 msgstr ""
 
-#: install.sh:6322 install.sh:6338
+#: install.sh:6319 install.sh:6335
 msgid "是否额外安装 nginx 前置保护"
 msgstr ""
 
-#: install.sh:6335
+#: install.sh:6332
 msgid "检测到已开启 Reality 负载均衡"
 msgstr ""
 
-#: install.sh:6336
+#: install.sh:6333
 msgid "作为 Reality 负载均衡主服务器时必须安装"
 msgstr ""
 
-#: install.sh:6337
+#: install.sh:6334
 msgid "作为 Reality 负载均衡二级服务器时无需安装"
 msgstr ""
 
-#: install.sh:6381
+#: install.sh:6378
 msgid "已存在, 跳过编译安装过程"
 msgstr ""
 
-#: install.sh:6383
+#: install.sh:6380
 msgid "检测到其他套件安装的 Nginx, 继续安装会造成冲突, 请处理后安装"
 msgstr ""
 
-#: install.sh:6408
+#: install.sh:6405
 msgid "tar 安全检查: 文件不存在"
 msgstr ""
 
-#: install.sh:6412
+#: install.sh:6409
 msgid "tar 安全检查: 目标目录未指定"
 msgstr ""
 
-#: install.sh:6529
+#: install.sh:6526
 msgid "tar 安全检查"
 msgstr ""
 
-#: install.sh:6543
+#: install.sh:6540
 msgid "tar 安全检查: 解压失败"
 msgstr ""
 
-#: install.sh:6605
+#: install.sh:6602
 msgid "不支持的系统架构"
 msgstr ""
 
-#: install.sh:6612
+#: install.sh:6609
 msgid "即将下载已编译的"
 msgstr ""
 
-#: install.sh:6619
+#: install.sh:6616
 msgid "release-manifest.json 下载失败或无效, 拒绝安装"
 msgstr ""
 
-#: install.sh:6634
+#: install.sh:6631
 msgid "manifest 中未找到架构"
 msgstr ""
 
-#: install.sh:6634
+#: install.sh:6631
 msgid "的产物记录, 拒绝安装"
 msgstr ""
 
-#: install.sh:6640
+#: install.sh:6637
 msgid "manifest 中未提供 SHA256, 拒绝未校验安装"
 msgstr ""
 
-#: install.sh:6645
+#: install.sh:6642
 msgid "manifest 产物文件名与架构契约不匹配, 拒绝安装"
 msgstr ""
 
-#: install.sh:6650
+#: install.sh:6647
 msgid "manifest SHA256 格式无效, 拒绝安装"
 msgstr ""
 
-#: install.sh:6656
+#: install.sh:6653
 msgid "manifest 版本或 tag 不匹配, 拒绝安装"
 msgstr ""
 
-#: install.sh:6666 install.sh:6670
+#: install.sh:6663 install.sh:6667
 msgid "下载"
 msgstr ""
 
-#: install.sh:6674 install.sh:6678
+#: install.sh:6671 install.sh:6675
 msgid "校验"
 msgstr ""
 
-#: install.sh:6674
+#: install.sh:6671
 msgid ", 拒绝安装"
 msgstr ""
 
-#: install.sh:6678
+#: install.sh:6675
 msgid "通过"
 msgstr ""
 
-#: install.sh:6686
+#: install.sh:6683
 msgid "Nginx 压缩包安全检查失败, 拒绝安装"
 msgstr ""
 
-#: install.sh:6690
+#: install.sh:6687
 msgid "Nginx 压缩包安全检查通过"
 msgstr ""
 
-#: install.sh:6694
+#: install.sh:6691
 msgid "解压后未找到 sbin/nginx 或不是常规文件, 结构校验失败"
 msgstr ""
 
-#: install.sh:6702
+#: install.sh:6699
 msgid "sbin/nginx 不是可执行 ELF 二进制, 拒绝安装"
 msgstr ""
 
-#: install.sh:6710
+#: install.sh:6707
 msgid "staging 目录移动失败"
 msgstr ""
 
-#: install.sh:6720
+#: install.sh:6717
 msgid "Nginx 现有目录备份失败, 拒绝替换"
 msgstr ""
 
-#: install.sh:6728
+#: install.sh:6725
 msgid "Nginx 替换失败"
 msgstr ""
 
-#: install.sh:6758
+#: install.sh:6755
 msgid "Nginx 分层权限应用失败, 可能影响服务运行"
 msgstr ""
 
-#: install.sh:6764
+#: install.sh:6761
 msgid "Nginx 分层权限验证失败"
 msgstr ""
 
-#: install.sh:6775 scripts/rill_xray_agent_manager.sh:958
+#: install.sh:6772 scripts/rill_xray_agent_manager.sh:578
 msgid "Nginx 配置校验失败"
 msgstr ""
 
-#: install.sh:6801
+#: install.sh:6798
 msgid "配置检测"
 msgstr ""
 
-#: install.sh:6807 install.sh:6823
+#: install.sh:6804 install.sh:6820
 msgid "服务日志"
 msgstr ""
 
-#: install.sh:6817 install.sh:16280
+#: install.sh:6814 install.sh:16277
 msgid "版本检测"
 msgstr ""
 
-#: install.sh:6831 install.sh:11927
+#: install.sh:6828 install.sh:11924
 msgid "错误日志"
 msgstr ""
 
-#: install.sh:6872
+#: install.sh:6869
 msgid "未找到 Xray 二进制，按安装/修复处理"
 msgstr ""
 
-#: install.sh:6878
+#: install.sh:6875
 msgid "二进制备份失败"
 msgstr ""
 
-#: install.sh:6899
+#: install.sh:6896
 msgid "本机备份不存在, 跳过 Layer 1 恢复"
 msgstr ""
 
-#: install.sh:6907
+#: install.sh:6904
 msgid "备份校验失败, 拒绝恢复"
 msgstr ""
 
-#: install.sh:6913
+#: install.sh:6910
 msgid "二进制恢复失败"
 msgstr ""
 
-#: install.sh:6932 install.sh:6962
+#: install.sh:6929 install.sh:6959
 msgid "tested_version 不可用, 跳过 Layer 2 恢复"
 msgstr ""
 
-#: install.sh:6935 install.sh:6965
+#: install.sh:6932 install.sh:6962
 msgid "尝试使用 tested_version 恢复"
 msgstr ""
 
-#: install.sh:6938 install.sh:6972
+#: install.sh:6935 install.sh:6969
 msgid "安装失败"
 msgstr ""
 
-#: install.sh:6942 install.sh:7043 install.sh:7087
+#: install.sh:6939 install.sh:7040 install.sh:7084
 msgid "二进制不可执行"
 msgstr ""
 
-#: install.sh:6953 install.sh:6987 install.sh:7031
+#: install.sh:6950 install.sh:6984 install.sh:7028
 msgid "已恢复到 tested_version"
 msgstr ""
 
-#: install.sh:7004
+#: install.sh:7001
 msgid "旧版本记录恢复失败, 继续 tested_version 恢复"
 msgstr ""
 
-#: install.sh:7017
+#: install.sh:7014
 msgid "所有回滚层均失败"
 msgstr ""
 
-#: install.sh:7020
+#: install.sh:7017
 msgid "更新失败且所有回滚层均失败, 请手动检查"
 msgstr ""
 
-#: install.sh:7045
+#: install.sh:7042
 msgid "二进制执行失败"
 msgstr ""
 
-#: install.sh:7055
+#: install.sh:7052
 msgid "版本不匹配"
 msgstr ""
 
-#: install.sh:7062
+#: install.sh:7059
 msgid "配置解析失败"
 msgstr ""
 
-#: install.sh:7067 install.sh:7094
+#: install.sh:7064 install.sh:7091
 msgid "服务未运行"
 msgstr ""
 
-#: install.sh:7075 install.sh:7103
+#: install.sh:7072 install.sh:7100
 msgid "端口未监听"
 msgstr ""
 
-#: install.sh:7089
+#: install.sh:7086
 msgid "配置检测失败"
 msgstr ""
 
-#: install.sh:7098
+#: install.sh:7095
 msgid "分层权限验证失败"
 msgstr ""
 
-#: install.sh:7126
+#: install.sh:7123
 msgid "脚本不存在"
 msgstr ""
 
-#: install.sh:7130
+#: install.sh:7127
 msgid "脚本语法检查失败"
 msgstr ""
 
-#: install.sh:7137
+#: install.sh:7134
 msgid "脚本版本不匹配"
 msgstr ""
 
-#: install.sh:7194 install.sh:7195 install.sh:7202 install.sh:7203
+#: install.sh:7191 install.sh:7192 install.sh:7199 install.sh:7200
 msgid "配置不完整, 退出更新"
 msgstr ""
 
-#: install.sh:7207 install.sh:7208
+#: install.sh:7204 install.sh:7205
 msgid "当前安装模式不需要"
 msgstr ""
 
-#: install.sh:7212 install.sh:7213
+#: install.sh:7209 install.sh:7210
 msgid "配置不存在, 退出更新"
 msgstr ""
 
-#: install.sh:7222 install.sh:7225 install.sh:12018 install.sh:12021
+#: install.sh:7219 install.sh:7222 install.sh:12015 install.sh:12018
 msgid "备份旧版"
 msgstr ""
 
-#: install.sh:7226
+#: install.sh:7223
 msgid "删除旧版"
 msgstr ""
 
-#: install.sh:7230
+#: install.sh:7227
 msgid "是否保留原 Nginx 配置文件"
 msgstr ""
 
-#: install.sh:7238 install.sh:7907
+#: install.sh:7235 install.sh:7904
 msgid "原配置文件已删除"
 msgstr ""
 
-#: install.sh:7242
+#: install.sh:7239
 msgid "原配置文件已保留"
 msgstr ""
 
-#: install.sh:7273 install.sh:12047
+#: install.sh:7270 install.sh:12044
 msgid "版本记录更新失败, 执行回滚"
 msgstr ""
 
-#: install.sh:7277 install.sh:8666 install.sh:8675 install.sh:8682
-#: install.sh:9795 install.sh:11412 install.sh:11841 install.sh:12051
-#: install.sh:15607 install.sh:16107 scripts/fail2ban_manager.sh:907
+#: install.sh:7274 install.sh:8663 install.sh:8672 install.sh:8679
+#: install.sh:9792 install.sh:11409 install.sh:11838 install.sh:12048
+#: install.sh:15604 install.sh:16104 scripts/fail2ban_manager.sh:907
 #: scripts/fail2ban_manager.sh:1085
 msgid "启动"
 msgstr ""
 
-#: install.sh:7306 install.sh:16004
+#: install.sh:7303 install.sh:16001
 msgid "删除"
 msgstr ""
 
-#: install.sh:7306 install.sh:13594 install.sh:13956 install.sh:13964
-#: install.sh:14017 install.sh:14031 install.sh:14038 install.sh:14044
-#: install.sh:16250
+#: install.sh:7303 install.sh:13591 install.sh:13953 install.sh:13961
+#: install.sh:14014 install.sh:14028 install.sh:14035 install.sh:14041
+#: install.sh:16247
 msgid "备份"
 msgstr ""
 
-#: install.sh:7309 install.sh:12005
+#: install.sh:7306 install.sh:12002
 msgid "已为最新版"
 msgstr ""
 
-#: install.sh:7322
+#: install.sh:7319
 msgid "设置后台定时自动更新程序 (包含: 脚本/Xray/Nginx)"
 msgstr ""
 
-#: install.sh:7323
+#: install.sh:7320
 msgid "可能自动更新后有兼容问题, 谨慎启用"
 msgstr ""
 
-#: install.sh:7324 scripts/fail2ban_manager.sh:206
+#: install.sh:7321 scripts/fail2ban_manager.sh:206
 #: scripts/fail2ban_manager.sh:232
 msgid "是否启用"
 msgstr ""
 
-#: install.sh:7329
+#: install.sh:7326
 msgid "下载自动更新脚本"
 msgstr ""
 
-#: install.sh:7331 install.sh:13573
+#: install.sh:7328 install.sh:13570
 msgid "设置自动更新"
 msgstr ""
 
-#: install.sh:7336
+#: install.sh:7333
 msgid "已设置自动更新"
 msgstr ""
 
-#: install.sh:7337
+#: install.sh:7334
 msgid "是否关闭"
 msgstr ""
 
-#: install.sh:7343
+#: install.sh:7340
 msgid "删除自动更新"
 msgstr ""
 
-#: install.sh:7353
+#: install.sh:7350
 msgid "安装 SSL 证书生成脚本依赖"
 msgstr ""
 
-#: install.sh:7356
+#: install.sh:7353
 msgid "下载 SSL 证书生成脚本失败"
 msgstr ""
 
-#: install.sh:7363 install.sh:7366
+#: install.sh:7360 install.sh:7363
 msgid "安装 SSL 证书生成脚本"
 msgstr ""
 
-#: install.sh:7376
+#: install.sh:7373
 msgid "检测到原域名配置存在, 是否跳过域名设置"
 msgstr ""
 
-#: install.sh:7392 install.sh:7594 install.sh:7629 install.sh:7658
+#: install.sh:7389 install.sh:7591 install.sh:7626 install.sh:7655
 msgid "无法获取公网IP地址"
 msgstr ""
 
-#: install.sh:7392 install.sh:7440 install.sh:7449 install.sh:7476
-#: install.sh:7485 install.sh:7512 install.sh:7521 install.sh:7556
-#: install.sh:7565 install.sh:7594 install.sh:7629 install.sh:7658
+#: install.sh:7389 install.sh:7437 install.sh:7446 install.sh:7473
+#: install.sh:7482 install.sh:7509 install.sh:7518 install.sh:7553
+#: install.sh:7562 install.sh:7591 install.sh:7626 install.sh:7655
 msgid "安装终止"
 msgstr ""
 
-#: install.sh:7395
+#: install.sh:7392
 msgid "已跳过域名设置"
 msgstr ""
 
-#: install.sh:7401
+#: install.sh:7398
 msgid "确定域名信息"
 msgstr ""
 
-#: install.sh:7402
+#: install.sh:7399
 msgid "请输入你的域名信息"
 msgstr ""
 
-#: install.sh:7403
+#: install.sh:7400
 msgid "请选择网络与域名校验方式"
 msgstr ""
 
-#: install.sh:7404 install.sh:7606
+#: install.sh:7401 install.sh:7603
 msgid "自动检测"
 msgstr ""
 
-#: install.sh:7407
+#: install.sh:7404
 msgid "手动输入域名"
 msgstr ""
 
-#: install.sh:7407
+#: install.sh:7404
 msgid "服务器商仅提供域名"
 msgstr ""
 
-#: install.sh:7409 install.sh:7613
+#: install.sh:7406 install.sh:7610
 msgid "正在获取公网IP信息, 请耐心等待"
 msgstr ""
 
-#: install.sh:7420 install.sh:7459 install.sh:7495 install.sh:7540
+#: install.sh:7417 install.sh:7456 install.sh:7492 install.sh:7537
 msgid "域名 DNS 解析记录与公网 IP 匹配"
 msgstr ""
 
-#: install.sh:7423 install.sh:7462 install.sh:7498 install.sh:7543
+#: install.sh:7420 install.sh:7459 install.sh:7495 install.sh:7540
 msgid "检测到错误的 A/AAAA 记录, 可能导致部分客户端连接失败"
 msgstr ""
 
-#: install.sh:7424 install.sh:7463 install.sh:7499
+#: install.sh:7421 install.sh:7460 install.sh:7496
 msgid "请修正或删除错误的 DNS 记录后再继续, 请选择"
 msgstr ""
 
-#: install.sh:7425 install.sh:7464 install.sh:7500 install.sh:7544
+#: install.sh:7422 install.sh:7461 install.sh:7497 install.sh:7541
 msgid "仍然继续安装"
 msgstr ""
 
-#: install.sh:7425 install.sh:7464 install.sh:7500 install.sh:7544
+#: install.sh:7422 install.sh:7461 install.sh:7497 install.sh:7541
 msgid "高风险"
 msgstr ""
 
-#: install.sh:7426 install.sh:7444 install.sh:7465 install.sh:7480
-#: install.sh:7501 install.sh:7516 install.sh:7545 install.sh:7560
+#: install.sh:7423 install.sh:7441 install.sh:7462 install.sh:7477
+#: install.sh:7498 install.sh:7513 install.sh:7542 install.sh:7557
 msgid "重新输入"
 msgstr ""
 
-#: install.sh:7427 install.sh:7445 install.sh:7466 install.sh:7481
-#: install.sh:7502 install.sh:7517 install.sh:7546 install.sh:7561
+#: install.sh:7424 install.sh:7442 install.sh:7463 install.sh:7478
+#: install.sh:7499 install.sh:7514 install.sh:7543 install.sh:7558
 msgid "终止安装"
 msgstr ""
 
-#: install.sh:7436 install.sh:7472 install.sh:7508 install.sh:7552
+#: install.sh:7433 install.sh:7469 install.sh:7505 install.sh:7549
 msgid "继续安装"
 msgstr ""
 
-#: install.sh:7443 install.sh:7479 install.sh:7515 install.sh:7559
+#: install.sh:7440 install.sh:7476 install.sh:7512 install.sh:7556
 msgid "无法通过域名 A/AAAA 记录校验公网 IP"
 msgstr ""
 
-#: install.sh:7443 install.sh:7479 install.sh:7515 install.sh:7559
-#: install.sh:8024 install.sh:8187 install.sh:8251
+#: install.sh:7440 install.sh:7476 install.sh:7512 install.sh:7556
+#: install.sh:8021 install.sh:8184 install.sh:8248
 #: scripts/fail2ban_manager.sh:722
 msgid "请选择"
 msgstr ""
 
-#: install.sh:7525
+#: install.sh:7522
 msgid "此选项用于服务器商仅提供域名访问服务器"
 msgstr ""
 
-#: install.sh:7526
+#: install.sh:7523
 msgid "请为服务器商提供的域名添加 CNAME 记录"
 msgstr ""
 
-#: install.sh:7576
+#: install.sh:7573
 msgid "检测到原IP配置存在, 是否跳过IP设置"
 msgstr ""
 
-#: install.sh:7598
+#: install.sh:7595
 msgid "已跳过IP设置"
 msgstr ""
 
-#: install.sh:7604
+#: install.sh:7601
 msgid "确定公网IP信息"
 msgstr ""
 
-#: install.sh:7605
+#: install.sh:7602
 msgid "请选择公网IP为IPv4或IPv6"
 msgstr ""
 
-#: install.sh:7609
+#: install.sh:7606
 msgid "手动输入"
 msgstr ""
 
-#: install.sh:7619
+#: install.sh:7616
 msgid "已检测到 IPv4 和 IPv6 均可用, 将启用双栈"
 msgstr ""
 
-#: install.sh:7623
+#: install.sh:7620
 msgid "当前仅 IPv4 可用"
 msgstr ""
 
-#: install.sh:7627
+#: install.sh:7624
 msgid "当前仅 IPv6 可用"
 msgstr ""
 
-#: install.sh:7661
+#: install.sh:7658
 msgid "公网IP/域名"
 msgstr ""
 
-#: install.sh:7712
+#: install.sh:7709
 msgid "端口格式无效"
 msgstr ""
 
-#: install.sh:7717
+#: install.sh:7714
 msgid "端口未被占用"
 msgstr ""
 
-#: install.sh:7750
+#: install.sh:7747
 msgid "端口由本项目服务占用, 将在安装前停止"
 msgstr ""
 
-#: install.sh:7754
+#: install.sh:7751
 msgid "检测到端口被占用"
 msgstr ""
 
-#: install.sh:7756
+#: install.sh:7753
 msgid "脚本不会自动终止占用该端口的进程"
 msgstr ""
 
-#: install.sh:7757
+#: install.sh:7754
 msgid "请更换端口或自行停止对应服务后重试"
 msgstr ""
 
-#: install.sh:7765
+#: install.sh:7762
 msgid "证书测试签发成功, 开始正式签发"
 msgstr ""
 
-#: install.sh:7768
+#: install.sh:7765
 msgid "证书测试签发失败"
 msgstr ""
 
-#: install.sh:7774 install.sh:7787
+#: install.sh:7771 install.sh:7784
 msgid "证书生成"
 msgstr ""
 
-#: install.sh:7774 install.sh:7780 install.sh:14044 install.sh:14470
+#: install.sh:7771 install.sh:7777 install.sh:14041 install.sh:14467
 #: scripts/fail2ban_manager.sh:1108 scripts/file_manager.sh:254
 #: scripts/file_manager.sh:363
 msgid "成功"
 msgstr ""
 
-#: install.sh:7780 install.sh:7783
+#: install.sh:7777 install.sh:7780
 msgid "证书配置"
 msgstr ""
 
-#: install.sh:7857
+#: install.sh:7854
 msgid "下载 Xray TLS 配置"
 msgstr ""
 
-#: install.sh:7874
+#: install.sh:7871
 msgid "下载 Xray Reality 配置"
 msgstr ""
 
-#: install.sh:7879
+#: install.sh:7876
 msgid "下载 Xray 配置"
 msgstr ""
 
-#: install.sh:7900
+#: install.sh:7897
 msgid "检测到 Xray 配置过多用户"
 msgstr ""
 
-#: install.sh:7901
+#: install.sh:7898
 msgid "是否保留原 Xray 配置文件"
 msgstr ""
 
-#: install.sh:7929
+#: install.sh:7926
 msgid "添加简单 ws/gRPC/xHTTP 协议"
 msgstr ""
 
-#: install.sh:7954
+#: install.sh:7951
 msgid "当前服务器为中转节点, 不支持与普通节点混装"
 msgstr ""
 
-#: install.sh:7955
+#: install.sh:7952
 msgid "请先删除中转节点, 再安装普通节点"
 msgstr ""
 
-#: install.sh:7959
+#: install.sh:7956
 msgid "检测到旧版 XTLS 模式, 该模式已取消, 不支持重装或模式切换"
 msgstr ""
 
-#: install.sh:7960
+#: install.sh:7957
 msgid "现有配置与服务不会被改动; 如需继续使用请卸载后重新部署"
 msgstr ""
 
-#: install.sh:8009
+#: install.sh:8006
 msgid "无法完成安全备份, 已取消重新配置"
 msgstr ""
 
-#: install.sh:8019
+#: install.sh:8016
 msgid "检测到已有安装配置"
 msgstr ""
 
-#: install.sh:8020
+#: install.sh:8017
 msgid "保留配置重新安装"
 msgstr ""
 
-#: install.sh:8021
+#: install.sh:8018
 msgid "使用标准模板重建"
 msgstr ""
 
-#: install.sh:8030
+#: install.sh:8027
 msgid "已选择保留配置重新安装"
 msgstr ""
 
-#: install.sh:8044
+#: install.sh:8041
 msgid "自定义 routing、outbounds、DNS 和其他非标准字段可能被移除"
 msgstr ""
 
-#: install.sh:8045
+#: install.sh:8042
 msgid "原配置已备份"
 msgstr ""
 
-#: install.sh:8046 install.sh:9925 install.sh:10733 install.sh:11975
-#: install.sh:15946
+#: install.sh:8043 install.sh:9922 install.sh:10730 install.sh:11972
+#: install.sh:15943
 msgid "是否继续"
 msgstr ""
 
-#: install.sh:8054
+#: install.sh:8051
 msgid "已删除配置文件, 将使用标准模板重建"
 msgstr ""
 
-#: install.sh:8057 install.sh:8063 install.sh:8106 install.sh:8204
+#: install.sh:8054 install.sh:8060 install.sh:8103 install.sh:8201
 msgid "已取消, 返回菜单"
 msgstr ""
 
-#: install.sh:8074
+#: install.sh:8071
 msgid "检测到当前安装模式与配置文件的安装模式不一致"
 msgstr ""
 
-#: install.sh:8075 install.sh:11909 install.sh:16271
+#: install.sh:8072 install.sh:11906 install.sh:16268
 msgid "当前模式"
 msgstr ""
 
-#: install.sh:8076
+#: install.sh:8073
 msgid "目标模式"
 msgstr ""
 
-#: install.sh:8078
+#: install.sh:8075
 msgid "可以复用"
 msgstr ""
 
-#: install.sh:8080
+#: install.sh:8077
 msgid "用户名 (email)"
 msgstr ""
 
-#: install.sh:8082
+#: install.sh:8079
 msgid "不能直接复用"
 msgstr ""
 
-#: install.sh:8083
+#: install.sh:8080
 msgid "模式相关参数 (target/privateKey/shortIds/路径等)"
 msgstr ""
 
-#: install.sh:8085
+#: install.sh:8082
 msgid "将保留"
 msgstr ""
 
-#: install.sh:8086
+#: install.sh:8083
 msgid "原 Xray 配置备份"
 msgstr ""
 
-#: install.sh:8087
+#: install.sh:8084
 msgid "原 Nginx 配置备份"
 msgstr ""
 
-#: install.sh:8088
+#: install.sh:8085
 msgid "原证书"
 msgstr ""
 
-#: install.sh:8090
+#: install.sh:8087
 msgid "是否继续切换模式"
 msgstr ""
 
-#: install.sh:8103
+#: install.sh:8100
 msgid "已删除旧配置文件, 将使用目标模式标准模板生成新配置"
 msgstr ""
 
-#: install.sh:8182
+#: install.sh:8179
 msgid "检测到配置文件不完整"
 msgstr ""
 
-#: install.sh:8183
+#: install.sh:8180
 msgid "尝试从实际 Xray 配置补全安装信息"
 msgstr ""
 
-#: install.sh:8184
+#: install.sh:8181
 msgid "备份旧配置后使用标准模板重建"
 msgstr ""
 
-#: install.sh:8195
+#: install.sh:8192
 msgid "将尝试使用已读取的配置继续"
 msgstr ""
 
-#: install.sh:8201
+#: install.sh:8198
 msgid "已删除不完整配置文件, 将使用标准模板重建"
 msgstr ""
 
-#: install.sh:8217
+#: install.sh:8214
 msgid "当前配置摘要"
 msgstr ""
 
-#: install.sh:8218
+#: install.sh:8215
 msgid "安装模式"
 msgstr ""
 
-#: install.sh:8219
+#: install.sh:8216
 msgid "传输组合"
 msgstr ""
 
-#: install.sh:8220
+#: install.sh:8217
 msgid "主端口"
 msgstr ""
 
-#: install.sh:8227 install.sh:8235 install.sh:9867 install.sh:9873
-#: install.sh:9889 install.sh:9897
+#: install.sh:8224 install.sh:8232 install.sh:9864 install.sh:9870
+#: install.sh:9886 install.sh:9894
 msgid "路径"
 msgstr ""
 
-#: install.sh:8238
+#: install.sh:8235
 msgid "可选择需要修改的项目 (未选择的保持原值)"
 msgstr ""
 
-#: install.sh:8239
+#: install.sh:8236
 msgid "修改主端口"
 msgstr ""
 
-#: install.sh:8240
+#: install.sh:8237
 msgid "修改内部端口"
 msgstr ""
 
-#: install.sh:8241
+#: install.sh:8238
 msgid "修改传输路径"
 msgstr ""
 
-#: install.sh:8242
+#: install.sh:8239
 msgid "修改 Reality 参数"
 msgstr ""
 
-#: install.sh:8243
+#: install.sh:8240
 msgid "不再修改, 开始重新部署"
 msgstr ""
 
-#: install.sh:8245
+#: install.sh:8242
 msgid "UUID 和多用户信息请使用现有用户管理或 UUID 变更功能"
 msgstr ""
 
-#: install.sh:8246
+#: install.sh:8243
 msgid "传输组合变更请使用标准模板重建"
 msgstr ""
 
-#: install.sh:8247
+#: install.sh:8244
 msgid "Nginx/SNI 修改请使用标准模板重建"
 msgstr ""
 
-#: install.sh:8254
+#: install.sh:8251
 msgid "已选择修改主端口"
 msgstr ""
 
-#: install.sh:8255
+#: install.sh:8252
 msgid "已选择修改内部端口"
 msgstr ""
 
-#: install.sh:8256
+#: install.sh:8253
 msgid "已选择修改传输路径"
 msgstr ""
 
-#: install.sh:8257
+#: install.sh:8254
 msgid "已选择修改 Reality 参数"
 msgstr ""
 
-#: install.sh:8543
+#: install.sh:8540
 msgid "配置删除"
 msgstr ""
 
-#: install.sh:8582 install.sh:8588
+#: install.sh:8579 install.sh:8585
 msgid "设置 Nginx 开机自启"
 msgstr ""
 
-#: install.sh:8592 scripts/fail2ban_manager.sh:61
+#: install.sh:8589 scripts/fail2ban_manager.sh:61
 #: scripts/traffic_blocker.sh:625
 msgid "设置"
 msgstr ""
 
-#: install.sh:8592 install.sh:8609
+#: install.sh:8589 install.sh:8606
 msgid "开机自启"
 msgstr ""
 
-#: install.sh:8599 install.sh:8605
+#: install.sh:8596 install.sh:8602
 msgid "关闭 Nginx 开机自启"
 msgstr ""
 
-#: install.sh:8609
+#: install.sh:8606
 msgid "关闭"
 msgstr ""
 
-#: install.sh:8615 install.sh:8625 install.sh:8692 install.sh:8698
-#: install.sh:8702 install.sh:11842 install.sh:15616 install.sh:16108
+#: install.sh:8612 install.sh:8622 install.sh:8689 install.sh:8695
+#: install.sh:8699 install.sh:11839 install.sh:15613 install.sh:16105
 #: scripts/fail2ban_manager.sh:908 scripts/fail2ban_manager.sh:1108
 msgid "停止"
 msgstr ""
 
-#: install.sh:8623
+#: install.sh:8620
 msgid "已清理残留的证书自动更新定时任务"
 msgstr ""
 
-#: install.sh:8631
+#: install.sh:8628
 msgid "已清理证书自动更新定时任务"
 msgstr ""
 
-#: install.sh:8711 install.sh:8726
+#: install.sh:8708 install.sh:8723
 msgid "新版本已自动设置证书自动更新"
 msgstr ""
 
-#: install.sh:8712
+#: install.sh:8709
 msgid "老版本请及时删除 废弃的 改版证书自动更新"
 msgstr ""
 
-#: install.sh:8713
+#: install.sh:8710
 msgid "已设置改版证书自动更新"
 msgstr ""
 
-#: install.sh:8714
+#: install.sh:8711
 msgid "是否需要删除改版证书自动更新 (请删除)"
 msgstr ""
 
-#: install.sh:8721
+#: install.sh:8718
 msgid "删除改版证书自动更新"
 msgstr ""
 
-#: install.sh:8743
+#: install.sh:8740
 msgid "已过期"
 msgstr ""
 
-#: install.sh:8745
+#: install.sh:8742
 msgid "证书生成日期"
 msgstr ""
 
-#: install.sh:8746
+#: install.sh:8743
 msgid "证书生成天数"
 msgstr ""
 
-#: install.sh:8747
+#: install.sh:8744
 msgid "证书剩余天数"
 msgstr ""
 
-#: install.sh:8751
+#: install.sh:8748
 msgid "是否立即更新证书"
 msgstr ""
 
-#: install.sh:8763 install.sh:8779
+#: install.sh:8760 install.sh:8776
 msgid "证书签发工具不存在, 请确认是否证书为脚本签发"
 msgstr ""
 
-#: install.sh:8786
+#: install.sh:8783
 msgid "无法读取域名, 已取消证书更新"
 msgstr ""
 
-#: install.sh:8790
+#: install.sh:8787
 msgid "证书目录不可用, 已取消证书更新"
 msgstr ""
 
-#: install.sh:8796
+#: install.sh:8793
 msgid "证书所需的服务组不存在, 已取消证书更新"
 msgstr ""
 
-#: install.sh:8803
+#: install.sh:8800
 msgid "无法停止 Xray, 已取消证书更新"
 msgstr ""
 
-#: install.sh:8813
+#: install.sh:8810
 msgid "续签失败"
 msgstr ""
 
-#: install.sh:8818
+#: install.sh:8815
 msgid "证书安装失败"
 msgstr ""
 
-#: install.sh:8829 install.sh:8839
+#: install.sh:8826 install.sh:8836
 msgid "证书更新"
 msgstr ""
 
-#: install.sh:8832
+#: install.sh:8829
 msgid "已恢复 Xray 原有运行状态"
 msgstr ""
 
-#: install.sh:8834
+#: install.sh:8831
 msgid "Xray 服务恢复失败, 请手动检查"
 msgstr ""
 
-#: install.sh:8863 install.sh:8878 install.sh:9769 install.sh:9780
-#: install.sh:10076 install.sh:10230 install.sh:10293 install.sh:10306
-#: install.sh:10510 install.sh:10612 install.sh:10776
+#: install.sh:8860 install.sh:8875 install.sh:9766 install.sh:9777
+#: install.sh:10073 install.sh:10227 install.sh:10290 install.sh:10303
+#: install.sh:10507 install.sh:10609 install.sh:10773
 #: scripts/fail2ban_manager.sh:163 scripts/fail2ban_manager.sh:716
 #: scripts/fail2ban_manager.sh:1124 scripts/fail2ban_manager.sh:1204
 msgid "请先安装"
 msgstr ""
 
-#: install.sh:8894
+#: install.sh:8891
 msgid "是否需要设置自动清理日志"
 msgstr ""
 
-#: install.sh:8898
+#: install.sh:8895
 msgid "已跳过设置自动清理日志"
 msgstr ""
 
-#: install.sh:8901
+#: install.sh:8898
 msgid "将每周轮转并压缩日志"
 msgstr ""
 
-#: install.sh:8908
+#: install.sh:8905
 msgid "已设置自动清理日志任务"
 msgstr ""
 
-#: install.sh:8909
+#: install.sh:8906
 msgid "是否需要删除现有自动清理日志任务"
 msgstr ""
 
-#: install.sh:8914
+#: install.sh:8911
 msgid "删除自动清理日志任务"
 msgstr ""
 
-#: install.sh:8917
+#: install.sh:8914
 msgid "保留现有自动清理日志任务"
 msgstr ""
 
-#: install.sh:8956
+#: install.sh:8953
 msgid "logrotate 配置检查失败"
 msgstr ""
 
-#: install.sh:8964
+#: install.sh:8961
 msgid "设置自动清理日志"
 msgstr ""
 
-#: install.sh:8976
+#: install.sh:8973
 msgid "检测到日志文件大小如下:"
 msgstr ""
 
-#: install.sh:8978
+#: install.sh:8975
 msgid "即将清除"
 msgstr ""
 
-#: install.sh:8984
+#: install.sh:8981
 msgid "未能清理"
 msgstr ""
 
-#: install.sh:8984
+#: install.sh:8981
 msgid "未知错误"
 msgstr ""
 
-#: install.sh:8988
+#: install.sh:8985
 msgid "日志清理"
 msgstr ""
 
-#: install.sh:8990
+#: install.sh:8987
 msgid "日志清理完成，但部分文件未清理"
 msgstr ""
 
-#: install.sh:9638
+#: install.sh:9635
 msgid "链接分享"
 msgstr ""
 
-#: install.sh:9640 install.sh:9645 install.sh:9652 install.sh:9657
-#: install.sh:9664 install.sh:9669 install.sh:9676 install.sh:9681
-#: install.sh:10393 install.sh:10397
+#: install.sh:9637 install.sh:9642 install.sh:9649 install.sh:9654
+#: install.sh:9661 install.sh:9666 install.sh:9673 install.sh:9678
+#: install.sh:10390 install.sh:10394
 msgid "分享链接"
 msgstr ""
 
-#: install.sh:9641 install.sh:9646 install.sh:9653 install.sh:9658
-#: install.sh:9665 install.sh:9670 install.sh:9677 install.sh:9682
+#: install.sh:9638 install.sh:9643 install.sh:9650 install.sh:9655
+#: install.sh:9662 install.sh:9667 install.sh:9674 install.sh:9679
 msgid "二维码"
 msgstr ""
 
-#: install.sh:9689 install.sh:9690
+#: install.sh:9686 install.sh:9687
 msgid "配置分享"
 msgstr ""
 
-#: install.sh:9705
+#: install.sh:9702
 msgid "生成分享链接"
 msgstr ""
 
-#: install.sh:9759
+#: install.sh:9756
 msgid "iftop 安装失败, 流量监控功能不可用"
 msgstr ""
 
-#: install.sh:9787
+#: install.sh:9784
 msgid "无法获取网卡, 将监控所有网卡"
 msgstr ""
 
-#: install.sh:9789
+#: install.sh:9786
 msgid "监控网卡"
 msgstr ""
 
-#: install.sh:9792
+#: install.sh:9789
 msgid "监控端口"
 msgstr ""
 
-#: install.sh:9794
+#: install.sh:9791
 msgid "按 q 键退出 iftop"
 msgstr ""
 
-#: install.sh:9815
+#: install.sh:9812
 msgid "目前分享链接规范为实验阶段, 请自行判断是否适用"
 msgstr ""
 
-#: install.sh:9817
+#: install.sh:9814
 msgid "当前 xHTTP 仅支持 stream-one 和 stream-up 模式"
 msgstr ""
 
-#: install.sh:9818
+#: install.sh:9815
 msgid "xHTTP 需要 mihomo (Meta) 内核, 原版 Clash 不支持"
 msgstr ""
 
-#: install.sh:9821 install.sh:16084
+#: install.sh:9818 install.sh:16081
 msgid "配置信息"
 msgstr ""
 
-#: install.sh:9822
+#: install.sh:9819
 msgid "主机"
 msgstr ""
 
-#: install.sh:9848
+#: install.sh:9845
 msgid "用户id"
 msgstr ""
 
-#: install.sh:9850
+#: install.sh:9847
 msgid "加密"
 msgstr ""
 
-#: install.sh:9851
+#: install.sh:9848
 msgid "传输协议"
 msgstr ""
 
-#: install.sh:9852
+#: install.sh:9849
 msgid "底层传输安全"
 msgstr ""
 
-#: install.sh:9857 install.sh:11484 install.sh:11667 install.sh:15906
+#: install.sh:9854 install.sh:11481 install.sh:11664 install.sh:15903
 msgid "监听地址"
 msgstr ""
 
-#: install.sh:9858
+#: install.sh:9855
 msgid "此模式没有传输层加密 (VLESS 载荷自身仍有加密), 只应用于可信后端链路"
 msgstr ""
 
-#: install.sh:9861
+#: install.sh:9858
 msgid "当前仅监听本机, 外部客户端需经可信代理接入, 或改用 TLS/Reality 模式"
 msgstr ""
 
-#: install.sh:9867 install.sh:9873 install.sh:9889 install.sh:9897
+#: install.sh:9864 install.sh:9870 install.sh:9886 install.sh:9894
 msgid "不要落下"
 msgstr ""
 
-#: install.sh:9870 install.sh:9893
+#: install.sh:9867 install.sh:9890
 msgid "不需要加"
 msgstr ""
 
-#: install.sh:9877
+#: install.sh:9874
 msgid "流控"
 msgstr ""
 
-#: install.sh:9920
+#: install.sh:9917
 msgid "即将申请证书, 支持使用自定义证书"
 msgstr ""
 
-#: install.sh:9921
+#: install.sh:9918
 msgid "如需使用自定义证书, 请按如下步骤:"
 msgstr ""
 
-#: install.sh:9922
+#: install.sh:9919
 msgid "1. 将证书文件重命名: 私钥(xray.key)、证书(xray.crt)"
 msgstr ""
 
-#: install.sh:9923
+#: install.sh:9920
 msgid "2. 将重命名后的证书文件放入"
 msgstr ""
 
-#: install.sh:9923
+#: install.sh:9920
 msgid "目录后再运行脚本"
 msgstr ""
 
-#: install.sh:9924
+#: install.sh:9921
 msgid "3. 重新运行脚本"
 msgstr ""
 
-#: install.sh:9936
+#: install.sh:9933
 msgid "所有证书文件均已存在, 是否保留"
 msgstr ""
 
-#: install.sh:9938
+#: install.sh:9935
 msgid "证书文件已存在, 是否保留"
 msgstr ""
 
-#: install.sh:9945 install.sh:9962 scripts/file_manager.sh:279
+#: install.sh:9942 install.sh:9959 scripts/file_manager.sh:279
 msgid "已删除"
 msgstr ""
 
-#: install.sh:9953 install.sh:9971
+#: install.sh:9950 install.sh:9968
 msgid "证书应用"
 msgstr ""
 
-#: install.sh:9957
+#: install.sh:9954
 msgid "证书签发残留文件已存在, 是否保留"
 msgstr ""
 
-#: install.sh:9999 install.sh:16003
+#: install.sh:9996 install.sh:16000
 msgid "添加"
 msgstr ""
 
-#: install.sh:10008
+#: install.sh:10005
 msgid "请选择支持的 TLS 版本"
 msgstr ""
 
-#: install.sh:10009
+#: install.sh:10006
 msgid "建议选择 TLSv1.3 only (安全模式)"
 msgstr ""
 
-#: install.sh:10010 install.sh:10027
+#: install.sh:10007 install.sh:10024
 msgid "兼容模式"
 msgstr ""
 
-#: install.sh:10011
+#: install.sh:10008
 msgid "安全模式"
 msgstr ""
 
-#: install.sh:10015
+#: install.sh:10012
 msgid "由于 h3 仅支持 TLSv1.3, 此处只支持 TLSv1.3 only (安全模式)"
 msgstr ""
 
-#: install.sh:10018 install.sh:10032 install.sh:10035
+#: install.sh:10015 install.sh:10029 install.sh:10032
 msgid "已切换至"
 msgstr ""
 
-#: install.sh:10024
+#: install.sh:10021
 msgid "请选择 TLS 版本"
 msgstr ""
 
-#: install.sh:10025
+#: install.sh:10022
 msgid "建议选择 TLSv1.3 (安全模式)"
 msgstr ""
 
-#: install.sh:10049
+#: install.sh:10046
 msgid "Nginx 配置文件不存在或当前模式不支持"
 msgstr ""
 
-#: install.sh:10290
+#: install.sh:10287
 msgid "此模式不支持修改"
 msgstr ""
 
-#: install.sh:10302
+#: install.sh:10299
 msgid "此模式不支持查看用户"
 msgstr ""
 
-#: install.sh:10322
+#: install.sh:10319
 msgid "即将显示用户, 一次仅能显示一个"
 msgstr ""
 
-#: install.sh:10331 install.sh:10341
+#: install.sh:10328 install.sh:10338
 msgid "请选择显示用户使用的协议"
 msgstr ""
 
-#: install.sh:10358
+#: install.sh:10355
 msgid "请选择要显示的用户编号"
 msgstr ""
 
-#: install.sh:10362
+#: install.sh:10359
 msgid "请直接在主菜单选择 [查看 Xray 配置信息] 显示主用户"
 msgstr ""
 
-#: install.sh:10369 install.sh:10560 install.sh:10563 install.sh:10566
+#: install.sh:10366 install.sh:10557 install.sh:10560 install.sh:10563
 msgid "选择错误"
 msgstr ""
 
-#: install.sh:10403
+#: install.sh:10400
 msgid "是否继续显示用户"
 msgstr ""
 
-#: install.sh:10423
+#: install.sh:10420
 msgid "即将添加用户, 一次仅能添加一个"
 msgstr ""
 
-#: install.sh:10433 install.sh:10443
+#: install.sh:10430 install.sh:10440
 msgid "请选择添加用户使用的协议"
 msgstr ""
 
-#: install.sh:10469
+#: install.sh:10466
 msgid "该用户名已存在, 请使用不同的用户名"
 msgstr ""
 
-#: install.sh:10482
+#: install.sh:10479
 msgid "添加用户"
 msgstr ""
 
-#: install.sh:10492
+#: install.sh:10489
 msgid "已为当前客户端生成独立 shortId。"
 msgstr ""
 
-#: install.sh:10498
+#: install.sh:10495
 msgid "是否继续添加用户"
 msgstr ""
 
-#: install.sh:10525 install.sh:10535
+#: install.sh:10522 install.sh:10532
 msgid "请选择删除用户使用的协议"
 msgstr ""
 
-#: install.sh:10555
+#: install.sh:10552
 msgid "即将删除用户, 一次仅能删除一个"
 msgstr ""
 
-#: install.sh:10556
+#: install.sh:10553
 msgid "请选择要删除的用户编号"
 msgstr ""
 
-#: install.sh:10570
+#: install.sh:10567
 msgid "主用户无法删除"
 msgstr ""
 
-#: install.sh:10583
+#: install.sh:10580
 msgid "删除用户"
 msgstr ""
 
-#: install.sh:10600
+#: install.sh:10597
 msgid "是否继续删除用户"
 msgstr ""
 
-#: install.sh:10653 install.sh:10658 install.sh:10666 install.sh:10745
+#: install.sh:10650 install.sh:10655 install.sh:10663 install.sh:10742
 msgid "流量统计配置解析失败"
 msgstr ""
 
-#: install.sh:10662
+#: install.sh:10659
 msgid "流量统计配置缺少 api 段"
 msgstr ""
 
-#: install.sh:10673
+#: install.sh:10670
 msgid "统计 API 仅允许监听 127.0.0.1"
 msgstr ""
 
-#: install.sh:10677
+#: install.sh:10674
 msgid "统计 API 端口已被占用"
 msgstr ""
 
-#: install.sh:10696
+#: install.sh:10693
 msgid "Xray 配置测试失败, 已还原原配置"
 msgstr ""
 
-#: install.sh:10700
+#: install.sh:10697
 msgid "Xray 配置测试失败, 还原失败"
 msgstr ""
 
-#: install.sh:10711
+#: install.sh:10708
 msgid "已配置 Xray 流量统计"
 msgstr ""
 
-#: install.sh:10712
+#: install.sh:10709
 msgid "关闭统计会重启 Xray (短暂中断)"
 msgstr ""
 
-#: install.sh:10718
+#: install.sh:10715
 msgid "关闭 Xray 流量统计"
 msgstr ""
 
-#: install.sh:10730
+#: install.sh:10727
 msgid "流量统计需要使用"
 msgstr ""
 
-#: install.sh:10731
+#: install.sh:10728
 msgid "将写入 stats/api/policy 并重启 Xray (短暂中断)"
 msgstr ""
 
-#: install.sh:10732
+#: install.sh:10729
 msgid "可能会影响 Xray 性能"
 msgstr ""
 
-#: install.sh:10738
+#: install.sh:10735
 msgid "下载流量统计配置"
 msgstr ""
 
-#: install.sh:10762
+#: install.sh:10759
 msgid "设置 Xray 流量统计"
 msgstr ""
 
-#: install.sh:10795 scripts/xray_stats.sh:491
+#: install.sh:10792 scripts/xray_stats.sh:491
 msgid "统计查询需要 root 权限"
 msgstr ""
 
-#: install.sh:10803
+#: install.sh:10800
 msgid "统计脚本缺失, 请先运行 --stats 完成下载与校验"
 msgstr ""
 
-#: install.sh:10807
+#: install.sh:10804
 msgid "统计脚本下载或校验失败, 不影响统计开关"
 msgstr ""
 
-#: install.sh:10817
+#: install.sh:10814
 msgid "统计已开启但缺少 api.listen, 是否补写并重启 Xray"
 msgstr ""
 
-#: install.sh:10830
+#: install.sh:10827
 msgid "未修改配置, 统计查询需要 api.listen"
 msgstr ""
 
-#: install.sh:10873
+#: install.sh:10870
 msgid "加速脚本下载失败"
 msgstr ""
 
-#: install.sh:10928 install.sh:10961
+#: install.sh:10925 install.sh:10958
 msgid "安装配置损坏, 跳过"
 msgstr ""
 
-#: install.sh:10928 install.sh:10961
+#: install.sh:10925 install.sh:10958
 msgid "元数据清理"
 msgstr ""
 
-#: install.sh:10931 install.sh:10964
+#: install.sh:10928 install.sh:10961
 msgid "已卸载"
 msgstr ""
 
-#: install.sh:10933
+#: install.sh:10930
 msgid "Xray 卸载失败"
 msgstr ""
 
-#: install.sh:10941
+#: install.sh:10938
 msgid "是否卸载"
 msgstr ""
 
-#: install.sh:10945
+#: install.sh:10942
 msgid "已取消卸载"
 msgstr ""
 
-#: install.sh:10966
+#: install.sh:10963
 msgid "Nginx 卸载失败"
 msgstr ""
 
-#: install.sh:10980
+#: install.sh:10977
 msgid "Rill Agent 准备失败, 已取消卸载"
 msgstr ""
 
-#: install.sh:11004 install.sh:11797
+#: install.sh:11001 install.sh:11794
 msgid "是否保留配置文件"
 msgstr ""
 
-#: install.sh:11008
+#: install.sh:11005
 msgid "已保留配置文件"
 msgstr ""
 
-#: install.sh:11012
+#: install.sh:11009
 msgid "将删除配置文件"
 msgstr ""
 
-#: install.sh:11016 install.sh:11811
+#: install.sh:11013 install.sh:11808
 msgid "是否删除所有脚本文件"
 msgstr ""
 
-#: install.sh:11038 install.sh:11821
+#: install.sh:11035 install.sh:11818
 msgid "已删除所有文件"
 msgstr ""
 
-#: install.sh:11039
+#: install.sh:11036
 msgid "ヾ(￣▽￣) 拜拜~"
 msgstr ""
 
-#: install.sh:11043 install.sh:11060
+#: install.sh:11040 install.sh:11057
 msgid "卸载后校验失败, 已保留 Rill 诊断"
 msgstr ""
 
-#: install.sh:11051
+#: install.sh:11048
 msgid "已删除配置文件"
 msgstr ""
 
-#: install.sh:11054
+#: install.sh:11051
 msgid "已保留脚本文件 (包含 SSL 证书等)"
 msgstr ""
 
-#: install.sh:11082
+#: install.sh:11079
 msgid "已清空证书遗留文件"
 msgstr ""
 
-#: install.sh:11119
+#: install.sh:11116
 msgid "秒后"
 msgstr ""
 
-#: install.sh:11142 install.sh:11210 install.sh:11661 install.sh:11909
-#: install.sh:13429 install.sh:15979
+#: install.sh:11139 install.sh:11207 install.sh:11658 install.sh:11906
+#: install.sh:13426 install.sh:15976
 msgid "中转节点"
 msgstr ""
 
-#: install.sh:11234
+#: install.sh:11231
 msgid "落地服务器地址无效"
 msgstr ""
 
-#: install.sh:11239
+#: install.sh:11236
 msgid "端口无效, 必须是 1-65535"
 msgstr ""
 
-#: install.sh:11244
+#: install.sh:11241
 msgid "监听地址无效"
 msgstr ""
 
-#: install.sh:11291
+#: install.sh:11288
 msgid "写入中转配置失败"
 msgstr ""
 
-#: install.sh:11337
+#: install.sh:11334
 msgid "Nginx 主配置中已存在自定义 stream 块, 请手动处理后重试"
 msgstr ""
 
-#: install.sh:11372
+#: install.sh:11369
 msgid "已恢复上一次的转发配置"
 msgstr ""
 
-#: install.sh:11374
+#: install.sh:11371
 msgid "恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志"
 msgstr ""
 
-#: install.sh:11401
+#: install.sh:11398
 msgid "Nginx 配置校验失败, 已恢复原转发配置"
 msgstr ""
 
-#: install.sh:11442
+#: install.sh:11439
 msgid "检测到已有普通节点安装, 中转节点需要独立服务器"
 msgstr ""
 
-#: install.sh:11443
+#: install.sh:11440
 msgid "请先卸载原节点或改用普通节点安装, 本脚本不会覆盖现有配置"
 msgstr ""
 
-#: install.sh:11450
+#: install.sh:11447
 msgid "检测到脚本管理的 Nginx 站点配置"
 msgstr ""
 
-#: install.sh:11451
+#: install.sh:11448
 msgid "中转节点不能与普通节点或受管站点混装, 请先手动处理"
 msgstr ""
 
-#: install.sh:11456
+#: install.sh:11453
 msgid "检测到 Xray 配置文件"
 msgstr ""
 
-#: install.sh:11457
+#: install.sh:11454
 msgid "中转节点不安装 Xray, 请先手动处理现有 Xray 配置"
 msgstr ""
 
-#: install.sh:11470
+#: install.sh:11467
 msgid "中转节点安装向导"
 msgstr ""
 
-#: install.sh:11471
+#: install.sh:11468
 msgid "中转节点只做 TCP 透明转发, 不安装 Xray, 不终止 TLS/REALITY"
 msgstr ""
 
-#: install.sh:11472
+#: install.sh:11469
 msgid ""
 "客户端只修改服务器地址和端口, 落地节点的 REALITY 公钥/SNI/ShortId 保持不变"
 msgstr ""
 
-#: install.sh:11475 install.sh:11585
+#: install.sh:11472 install.sh:11582
 msgid "落地服务器地址 (IP 或域名)"
 msgstr ""
 
-#: install.sh:11477
+#: install.sh:11474
 msgid "落地服务器地址无效, 请重新输入"
 msgstr ""
 
-#: install.sh:11479 install.sh:11591
+#: install.sh:11476 install.sh:11588
 msgid "落地服务器端口"
 msgstr ""
 
-#: install.sh:11480 install.sh:11614
+#: install.sh:11477 install.sh:11611
 msgid "本机监听端口"
 msgstr ""
 
-#: install.sh:11484
+#: install.sh:11481
 msgid "默认监听所有地址"
 msgstr ""
 
-#: install.sh:11485 install.sh:15892
+#: install.sh:11482 install.sh:15889
 msgid "是否需要指定其他监听地址"
 msgstr ""
 
-#: install.sh:11490
+#: install.sh:11487
 msgid "监听地址 (IPv4/IPv6)"
 msgstr ""
 
-#: install.sh:11492 install.sh:15901
+#: install.sh:11489 install.sh:15898
 msgid "监听地址无效, 请重新输入"
 msgstr ""
 
-#: install.sh:11548
+#: install.sh:11545
 msgid "转发已生效, 但配置记录写入失败, 请重新运行安装向导"
 msgstr ""
 
-#: install.sh:11565
+#: install.sh:11562
 msgid "防火墙端口同步失败, 请手动放行新端口"
 msgstr ""
 
-#: install.sh:11577 install.sh:11607
+#: install.sh:11574 install.sh:11604
 msgid "当前没有可修改的中转配置"
 msgstr ""
 
-#: install.sh:11584 install.sh:11922
+#: install.sh:11581 install.sh:11919
 msgid "修改落地目标"
 msgstr ""
 
-#: install.sh:11587
+#: install.sh:11584
 msgid "落地服务器地址无效, 已取消"
 msgstr ""
 
-#: install.sh:11598
+#: install.sh:11595
 msgid "落地目标已更新"
 msgstr ""
 
-#: install.sh:11613 install.sh:11923
+#: install.sh:11610 install.sh:11920
 msgid "修改监听端口"
 msgstr ""
 
-#: install.sh:11626
+#: install.sh:11623
 msgid "监听端口已更新"
 msgstr ""
 
-#: install.sh:11633
+#: install.sh:11630
 msgid "当前没有可测试的中转配置"
 msgstr ""
 
-#: install.sh:11636
+#: install.sh:11633
 msgid "测试到落地节点的 TCP 连通性"
 msgstr ""
 
-#: install.sh:11638
+#: install.sh:11635
 msgid "TCP 连接成功 (仅代表端口可达, 不代表 REALITY/TLS 握手成功)"
 msgstr ""
 
-#: install.sh:11641
+#: install.sh:11638
 msgid "无法连接落地节点端口, 请检查地址/端口/防火墙"
 msgstr ""
 
-#: install.sh:11663
+#: install.sh:11660
 msgid "中转节点配置信息"
 msgstr ""
 
-#: install.sh:11664
+#: install.sh:11661
 msgid "本机中转入口"
 msgstr ""
 
-#: install.sh:11665
+#: install.sh:11662
 msgid "落地服务器"
 msgstr ""
 
-#: install.sh:11666
+#: install.sh:11663
 msgid "转发方式"
 msgstr ""
 
-#: install.sh:11666
+#: install.sh:11663
 msgid "透传"
 msgstr ""
 
-#: install.sh:11668
+#: install.sh:11665
 msgid "启用状态"
 msgstr ""
 
-#: install.sh:11673
+#: install.sh:11670
 msgid ""
 "客户端只修改服务器地址和端口, 落地节点的 REALITY 公钥/SNI/ShortId 等参数保持"
 "不变"
 msgstr ""
 
-#: install.sh:11674
+#: install.sh:11671
 msgid "TCP 端口可达不代表 REALITY/TLS 握手成功, 请以客户端实际连接为准"
 msgstr ""
 
-#: install.sh:11675
+#: install.sh:11672
 msgid "本机不安装 Xray, 不终止 TLS, 也不保存落地节点的私钥"
 msgstr ""
 
-#: install.sh:11689 install.sh:13705 install.sh:13713 install.sh:13720
-#: install.sh:16290 scripts/rill_xray_agent_manager.sh:885
+#: install.sh:11686 install.sh:13702 install.sh:13710 install.sh:13717
+#: install.sh:16287 scripts/rill_xray_agent_manager.sh:505
 msgid "运行中"
 msgstr ""
 
-#: install.sh:11691 install.sh:13707 install.sh:13717 install.sh:13722
+#: install.sh:11688 install.sh:13704 install.sh:13714 install.sh:13719
 msgid "未运行"
 msgstr ""
 
-#: install.sh:11700 install.sh:13817 install.sh:13819 install.sh:13821
-#: install.sh:13823 install.sh:13825 install.sh:13828 install.sh:13830
+#: install.sh:11697 install.sh:13814 install.sh:13816 install.sh:13818
+#: install.sh:13820 install.sh:13822 install.sh:13825 install.sh:13827
 msgid "本地正常"
 msgstr ""
 
-#: install.sh:11702 install.sh:13811 install.sh:13813
+#: install.sh:11699 install.sh:13808 install.sh:13810
 msgid "无法连通"
 msgstr ""
 
-#: install.sh:11710
+#: install.sh:11707
 msgid "Nginx 错误日志不存在"
 msgstr ""
 
-#: install.sh:11769
+#: install.sh:11766
 msgid "检测到旧 node 残留, 一并清理"
 msgstr ""
 
-#: install.sh:11777
+#: install.sh:11774
 msgid "将删除中转配置并卸载 Nginx, 是否继续"
 msgstr ""
 
-#: install.sh:11782
+#: install.sh:11779
 msgid "已取消"
 msgstr ""
 
-#: install.sh:11792
+#: install.sh:11789
 msgid "删除中转配置后 Nginx 仍无法通过校验, 请手动检查"
 msgstr ""
 
-#: install.sh:11824
+#: install.sh:11821
 msgid "已保留脚本文件"
 msgstr ""
 
-#: install.sh:11829
+#: install.sh:11826
 msgid "中转节点已删除"
 msgstr ""
 
-#: install.sh:11839 install.sh:11924 install.sh:16105 install.sh:16148
+#: install.sh:11836 install.sh:11921 install.sh:16102 install.sh:16145
 msgid "服务相关"
 msgstr ""
 
-#: install.sh:11843 install.sh:13589 install.sh:13597 install.sh:16002
-#: install.sh:16109 scripts/fail2ban_manager.sh:66
+#: install.sh:11840 install.sh:13586 install.sh:13594 install.sh:15999
+#: install.sh:16106 scripts/fail2ban_manager.sh:66
 msgid "查看"
 msgstr ""
 
-#: install.sh:11843 scripts/fail2ban_manager.sh:66
+#: install.sh:11840 scripts/fail2ban_manager.sh:66
 #: scripts/fail2ban_manager.sh:999 scripts/traffic_blocker.sh:575
 #: scripts/traffic_blocker.sh:933
 msgid "状态"
 msgstr ""
 
-#: install.sh:11874 install.sh:11925 install.sh:16165 install.sh:16322
+#: install.sh:11871 install.sh:11922 install.sh:16162 install.sh:16319
 msgid "更新向导"
 msgstr ""
 
-#: install.sh:11875 install.sh:16166 install.sh:16253 install.sh:16273
+#: install.sh:11872 install.sh:16163 install.sh:16250 install.sh:16270
 msgid "脚本"
 msgstr ""
 
-#: install.sh:11877 install.sh:16169
+#: install.sh:11874 install.sh:16166
 msgid "自动更新"
 msgstr ""
 
-#: install.sh:11887 install.sh:15464
+#: install.sh:11884 install.sh:15461
 msgid "不建议"
 msgstr ""
 
-#: install.sh:11887 install.sh:15464
+#: install.sh:11884 install.sh:15461
 msgid "频繁更新 Nginx, 请确认 Nginx 有更新的必要"
 msgstr ""
 
-#: install.sh:11888 install.sh:15465
+#: install.sh:11885 install.sh:15462
 msgid "开始更新"
 msgstr ""
 
-#: install.sh:11907
+#: install.sh:11904
 msgid "中转节点管理"
 msgstr ""
 
-#: install.sh:11910 install.sh:16272
+#: install.sh:11907 install.sh:16269
 msgid "当前语言"
 msgstr ""
 
-#: install.sh:11911
+#: install.sh:11908
 msgid "转发信息"
 msgstr ""
 
-#: install.sh:11913
+#: install.sh:11910
 msgid "入口"
 msgstr ""
 
-#: install.sh:11914
+#: install.sh:11911
 msgid "落地"
 msgstr ""
 
-#: install.sh:11915 install.sh:16282
+#: install.sh:11912 install.sh:16279
 msgid "运行状态"
 msgstr ""
 
-#: install.sh:11916 install.sh:16278
+#: install.sh:11913 install.sh:16275
 msgid "连通性"
 msgstr ""
 
-#: install.sh:11919
+#: install.sh:11916
 msgid "中转节点菜单"
 msgstr ""
 
-#: install.sh:11921 install.sh:16083 install.sh:16320
+#: install.sh:11918 install.sh:16080 install.sh:16317
 msgid "查看信息"
 msgstr ""
 
-#: install.sh:11926
+#: install.sh:11923
 msgid "测试后端连通"
 msgstr ""
 
-#: install.sh:11928 install.sh:13586 install.sh:16325
+#: install.sh:11925 install.sh:13583 install.sh:16322
 msgid "修改语言"
 msgstr ""
 
-#: install.sh:11929
+#: install.sh:11926
 msgid "删除中转"
 msgstr ""
 
-#: install.sh:11931 install.sh:16328 scripts/fail2ban_manager.sh:67
+#: install.sh:11928 install.sh:16325 scripts/fail2ban_manager.sh:67
 #: scripts/file_manager.sh:308 scripts/traffic_blocker.sh:635
 msgid "退出"
 msgstr ""
 
-#: install.sh:11973
+#: install.sh:11970
 msgid "中转节点需要一台独立服务器, 只做单目标 TCP 转发"
 msgstr ""
 
-#: install.sh:11974
+#: install.sh:11971
 msgid "不安装 Xray, 不终止 TLS/REALITY, 也不需要落地节点的 SSH 凭据"
 msgstr ""
 
-#: install.sh:11989
+#: install.sh:11986
 msgid "中转节点安装失败"
 msgstr ""
 
-#: install.sh:12340
+#: install.sh:12337
 msgid "正在更新 Xray 管理脚本，请勿关闭终端……"
 msgstr ""
 
-#: install.sh:12820
+#: install.sh:12817
 msgid "候选校验失败, 已阻止脚本更新"
 msgstr ""
 
-#: install.sh:12823
+#: install.sh:12820
 msgid "集成校验失败, 已阻止脚本更新"
 msgstr ""
 
-#: install.sh:12826
+#: install.sh:12823
 msgid "替换后校验失败, 已回滚"
 msgstr ""
 
-#: install.sh:12829
+#: install.sh:12826
 msgid "替换后校验失败, 已阻止启动"
 msgstr ""
 
-#: install.sh:12832 install.sh:12942
+#: install.sh:12829 install.sh:12939
 msgid "脚本更新失败"
 msgstr ""
 
-#: install.sh:12843
+#: install.sh:12840
 msgid "校验详情"
 msgstr ""
 
-#: install.sh:12843
+#: install.sh:12840
 msgid "阶段"
 msgstr ""
 
-#: install.sh:12843
+#: install.sh:12840
 msgid "来源"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:12872
+#: install.sh:12869
 msgid ""
 "检测到旧版 Nginx 模板：xHTTP 上行超过 1MB 会被 Nginx 拒绝 (413)。更新脚本不会"
 "重建 Nginx 配置，请重新运行安装脚本重建，或手工在 xHTTP location 放开 "
 "client_max_body_size 0;"
 msgstr ""
 
-#: install.sh:12881 install.sh:12930
+#: install.sh:12878 install.sh:12927
 msgid "检测最新版本失败"
 msgstr ""
 
-#: install.sh:12891 install.sh:13634
+#: install.sh:12888 install.sh:13631
 msgid "新版本"
 msgstr ""
 
-#: install.sh:12891 install.sh:13634
+#: install.sh:12888 install.sh:13631
 msgid "更新内容"
 msgstr ""
 
-#: install.sh:12895
+#: install.sh:12892
 msgid "存在新版本, 但版本变化较大, 可能存在不兼容情况, 是否更新"
 msgstr ""
 
-#: install.sh:12898
+#: install.sh:12895
 msgid "存在新版本, 是否更新"
 msgstr ""
 
-#: install.sh:12907 install.sh:12920 install.sh:12925
+#: install.sh:12904 install.sh:12917 install.sh:12922
 msgid "未升级"
 msgstr ""
 
-#: install.sh:12907
+#: install.sh:12904
 msgid "跨 minor 更新需要显式 --allow-major；--yes 仅自动确认同一 minor"
 msgstr ""
 
-#: install.sh:12910
+#: install.sh:12907
 msgid "跨 minor 更新未被 --yes 自动确认；请确认或改用 --allow-major"
 msgstr ""
 
-#: install.sh:12913
+#: install.sh:12910
 msgid "已按 --yes --allow-major 自动确认跨 minor 更新"
 msgstr ""
 
-#: install.sh:12915
+#: install.sh:12912
 msgid "已按 --yes 自动确认更新"
 msgstr ""
 
-#: install.sh:12920
+#: install.sh:12917
 msgid "当前输入不是交互终端；自动化请使用 --yes"
 msgstr ""
 
-#: install.sh:12925
+#: install.sh:12922
 msgid "无法读取确认输入"
 msgstr ""
 
-#: install.sh:12931
+#: install.sh:12928
 msgid "脚本版本差别过大, 跳过更新"
 msgstr ""
 
-#: install.sh:12954
+#: install.sh:12951
 msgid "下载脚本版本校验失败"
 msgstr ""
 
-#: install.sh:12990
+#: install.sh:12987
 msgid "GeoData 已自动迁移为 Xray 原生刷新"
 msgstr ""
 
-#: install.sh:12992
+#: install.sh:12989
 msgid "GeoData 自动迁移未完成, 旧刷新任务已保留; 下次启动会自动重试"
 msgstr ""
 
-#: install.sh:12998 install.sh:13646
+#: install.sh:12995 install.sh:13643
 msgid "脚本版本变化较大, 若服务无法正常运行请卸载后重装"
 msgstr ""
 
-#: install.sh:13005
+#: install.sh:13002
 msgid "已取消更新，未升级"
 msgstr ""
 
-#: install.sh:13020 scripts/fail2ban_manager.sh:1188
+#: install.sh:13017 scripts/fail2ban_manager.sh:1188
 #: scripts/file_manager.sh:354 scripts/traffic_blocker.sh:1391
 msgid "当前已经是最新版本"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13129
+#: install.sh:13126
 msgid "检测到已提交的 Go 迁移，保留 Go 入口"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13131
+#: install.sh:13128
 msgid ""
 "检测到已提交的 Go 迁移但 Go 入口缺失，未创建 Bash 入口；请运行 idleleo-"
 "recover"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13151
+#: install.sh:13148
 msgid "Go 迁移资产尚未发布，跳过（未下载、未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13160
+#: install.sh:13157
 msgid "Go 迁移清单不完整，跳过（未下载、未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13165
+#: install.sh:13162
 msgid "未设置 IDLELEO_ALLOW_SYSTEM_WRITES，拒绝切换；未下载、未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13175
+#: install.sh:13172
 msgid "无法写入迁移审计日志，拒绝切换；未下载、未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13180
+#: install.sh:13177
 msgid ""
 "检测到可迁移的 Bash 安装。迁移只切换入口并保留原配置/证书/用户；是否继续"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13188
+#: install.sh:13185
 msgid "已取消 Go 迁移，未下载、未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13212
+#: install.sh:13209
 msgid "Go 候选下载或校验失败，未改动"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13222
+#: install.sh:13219
 msgid "Go 迁移预检准备失败，未切换"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13234
+#: install.sh:13231
 msgid "xray -test / nginx -t 预检失败，未切换"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13237
+#: install.sh:13234
 msgid "预检通过。切换后入口为 Go 管理器，旧 Bash 仅保留为恢复备份；是否切换"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13249
+#: install.sh:13246
 msgid "已取消切换，候选已丢弃"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13256
+#: install.sh:13253
 msgid "切换失败，已按恢复流程处理"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13260
+#: install.sh:13257
 msgid "Go 迁移已提交；旧 Bash 已保留为 /opt/idleleo/recovery/legacy-install.sh"
 msgstr ""
 
 # 3.3.5 i18n backfill: source-language entry
-#: install.sh:13261
+#: install.sh:13258
 msgid ""
 "Go 原生定时任务已接管旧 cron；auto-update 与 cert-renew 为明确降级项（见 "
 "schedule status）"
 msgstr ""
 
-#: install.sh:13279
+#: install.sh:13276
 msgid "已修正"
 msgstr ""
 
-#: install.sh:13281
+#: install.sh:13278
 msgid "修正"
 msgstr ""
 
-#: install.sh:13281
+#: install.sh:13278
 msgid "失败，保留原文件"
 msgstr ""
 
-#: install.sh:13302 install.sh:13629 install.sh:13644 install.sh:13657
+#: install.sh:13299 install.sh:13626 install.sh:13641 install.sh:13654
 msgid "下载最新脚本"
 msgstr ""
 
-#: install.sh:13389
+#: install.sh:13386
 msgid "该选项暂时无法使用"
 msgstr ""
 
-#: install.sh:13408 install.sh:15501
+#: install.sh:13405 install.sh:15498
 msgid "此模式推荐用于负载均衡, 一般情况不推荐使用, 是否安装"
 msgstr ""
 
-#: install.sh:13568
+#: install.sh:13565
 msgid "默认仅监听 127.0.0.1"
 msgstr ""
 
-#: install.sh:13569
+#: install.sh:13566
 msgid "安装中转节点"
 msgstr ""
 
-#: install.sh:13569
+#: install.sh:13566
 msgid "转发"
 msgstr ""
 
-#: install.sh:13569
+#: install.sh:13566
 msgid "不安装"
 msgstr ""
 
-#: install.sh:13570 install.sh:13571 install.sh:13572 install.sh:13588
-#: install.sh:13603 install.sh:13608 install.sh:15527 install.sh:15532
-#: install.sh:15537 install.sh:15542 install.sh:15555 install.sh:16022
-#: install.sh:16023 install.sh:16024 install.sh:16025 install.sh:16026
+#: install.sh:13567 install.sh:13568 install.sh:13569 install.sh:13585
+#: install.sh:13600 install.sh:13605 install.sh:15524 install.sh:15529
+#: install.sh:15534 install.sh:15539 install.sh:15552 install.sh:16019
+#: install.sh:16020 install.sh:16021 install.sh:16022 install.sh:16023
 msgid "变更"
 msgstr ""
 
-#: install.sh:13570
+#: install.sh:13567
 msgid "负载均衡配置"
 msgstr ""
 
-#: install.sh:13574
+#: install.sh:13571
 msgid "清除日志文件"
 msgstr ""
 
-#: install.sh:13575
+#: install.sh:13572
 msgid "查看证书状态"
 msgstr ""
 
-#: install.sh:13576
+#: install.sh:13573
 msgid "更新证书有效期"
 msgstr ""
 
-#: install.sh:13577
+#: install.sh:13574
 msgid "设置证书自动更新"
 msgstr ""
 
-#: install.sh:13578
+#: install.sh:13575
 msgid "设置 Fail2ban 防暴力破解"
 msgstr ""
 
-#: install.sh:13579 scripts/fail2ban_manager.sh:1242
+#: install.sh:13576 scripts/fail2ban_manager.sh:1242
 msgid "查看 Fail2ban 状态"
 msgstr ""
 
-#: install.sh:13580 scripts/fail2ban_manager.sh:725
+#: install.sh:13577 scripts/fail2ban_manager.sh:725
 #: scripts/fail2ban_manager.sh:1243
 msgid "快速解封 IP"
 msgstr ""
 
-#: install.sh:13581 scripts/fail2ban_manager.sh:726
+#: install.sh:13578 scripts/fail2ban_manager.sh:726
 #: scripts/fail2ban_manager.sh:1244
 msgid "添加可信 IP/CIDR"
 msgstr ""
 
-#: install.sh:13582 scripts/fail2ban_manager.sh:727
+#: install.sh:13579 scripts/fail2ban_manager.sh:727
 #: scripts/fail2ban_manager.sh:1245
 msgid "移除可信 IP/CIDR"
 msgstr ""
 
-#: install.sh:13583
+#: install.sh:13580
 msgid "设置 Xray 流量阻断"
 msgstr ""
 
-#: install.sh:13584
+#: install.sh:13581
 msgid "跳过 GeoData 手动刷新确认 (仅自动化)"
 msgstr ""
 
-#: install.sh:13585
+#: install.sh:13582
 msgid "显示帮助"
 msgstr ""
 
-#: install.sh:13589 install.sh:16087
+#: install.sh:13586 install.sh:16084
 msgid "实时流量"
 msgstr ""
 
-#: install.sh:13590
+#: install.sh:13587
 msgid "查看 Xray 流量统计"
 msgstr ""
 
-#: install.sh:13591
+#: install.sh:13588
 msgid "重置 Xray 流量统计"
 msgstr ""
 
-#: install.sh:13592
+#: install.sh:13589
 msgid "实时刷新 Xray 流量统计"
 msgstr ""
 
-#: install.sh:13593
+#: install.sh:13590
 msgid "脚本卸载"
 msgstr ""
 
-#: install.sh:13594 install.sh:13595 install.sh:16250 install.sh:16251
+#: install.sh:13591 install.sh:13592 install.sh:16247 install.sh:16248
 msgid "脚本管理文件"
 msgstr ""
 
-#: install.sh:13595 install.sh:14335 install.sh:14343 install.sh:14383
-#: install.sh:14470 install.sh:16251
+#: install.sh:13592 install.sh:14332 install.sh:14340 install.sh:14380
+#: install.sh:14467 install.sh:16248
 msgid "恢复"
 msgstr ""
 
-#: install.sh:13596
+#: install.sh:13593
 msgid "安装或修复 Rill AI 判断引擎"
 msgstr ""
 
-#: install.sh:13597
+#: install.sh:13594
 msgid "判断引擎状态"
 msgstr ""
 
-#: install.sh:13598
+#: install.sh:13595
 msgid "切换路由辅助阶段"
 msgstr ""
 
-#: install.sh:13599
+#: install.sh:13596
 msgid "查看自动修改状态"
 msgstr ""
 
-#: install.sh:13600
+#: install.sh:13597
 msgid "确认自动修改授权"
 msgstr ""
 
-#: install.sh:13601
+#: install.sh:13598
 msgid "撤销自动修改授权"
 msgstr ""
 
-#: install.sh:13602
+#: install.sh:13599
 msgid "显示安装信息"
 msgstr ""
 
-#: install.sh:13604 install.sh:16222
+#: install.sh:13601 install.sh:16219
 msgid "加速"
 msgstr ""
 
-#: install.sh:13607
+#: install.sh:13604
 msgid "更新脚本"
 msgstr ""
 
-#: install.sh:13607
+#: install.sh:13604
 msgid "自动化请加"
 msgstr ""
 
-#: install.sh:13607
+#: install.sh:13604
 msgid "跨 minor 另加"
 msgstr ""
 
-#: install.sh:13609 install.sh:13610
+#: install.sh:13606 install.sh:13607
 msgid "显示"
 msgstr ""
 
-#: install.sh:13609
+#: install.sh:13606
 msgid "访问信息"
 msgstr ""
 
-#: install.sh:13610
+#: install.sh:13607
 msgid "错误信息"
 msgstr ""
 
-#: install.sh:13638
+#: install.sh:13635
 msgid "脚本版本变化较大, 可能存在不兼容情况, 是否继续使用"
 msgstr ""
 
-#: install.sh:13665
+#: install.sh:13662
 msgid "检测失败"
 msgstr ""
 
-#: install.sh:13669 install.sh:13679 install.sh:13687
+#: install.sh:13666 install.sh:13676 install.sh:13684
 msgid "有新版"
 msgstr ""
 
-#: install.sh:13672 install.sh:13681 install.sh:13689
+#: install.sh:13669 install.sh:13678 install.sh:13686
 msgid "最新版"
 msgstr ""
 
-#: install.sh:13685
+#: install.sh:13682
 msgid "版本未知"
 msgstr ""
 
-#: install.sh:13709
+#: install.sh:13706
 msgid "不适用"
 msgstr ""
 
-#: install.sh:13715
+#: install.sh:13712
 msgid "无需测试"
 msgstr ""
 
-#: install.sh:13841
+#: install.sh:13838
 msgid "脚本维护中.. 请稍后再试"
 msgstr ""
 
-#: install.sh:13847
+#: install.sh:13844
 msgid "无法检测所需依赖的在线版本, 请稍后再试"
 msgstr ""
 
-#: install.sh:13864
+#: install.sh:13861
 msgid "请输入数字"
 msgstr ""
 
-#: install.sh:13864
+#: install.sh:13861
 msgid "请输入 1 到 6 之间的有效数字"
 msgstr ""
 
-#: install.sh:13942
+#: install.sh:13939
 msgid "请输入备份名称"
 msgstr ""
 
-#: install.sh:13942
+#: install.sh:13939
 msgid "不需要后缀"
 msgstr ""
 
-#: install.sh:13964
+#: install.sh:13961
 msgid "无法创建临时文件"
 msgstr ""
 
-#: install.sh:14017
+#: install.sh:14014
 msgid "完整性清单生成失败"
 msgstr ""
 
-#: install.sh:14029
+#: install.sh:14026
 msgid "报错信息"
 msgstr ""
 
-#: install.sh:14031
+#: install.sh:14028
 msgid "返回非零"
 msgstr ""
 
-#: install.sh:14038
+#: install.sh:14035
 msgid "无法写入备份文件"
 msgstr ""
 
-#: install.sh:14092 install.sh:14097
+#: install.sh:14089 install.sh:14094
 msgid "恢复前配置快照创建失败"
 msgstr ""
 
-#: install.sh:14136
+#: install.sh:14133
 msgid "GeoData 自愈失败, 已回滚到恢复前状态"
 msgstr ""
 
-#: install.sh:14138
+#: install.sh:14135
 msgid "RECOVERY REQUIRED: GeoData 自愈回滚不完整"
 msgstr ""
 
-#: install.sh:14192
+#: install.sh:14189
 msgid "GeoData 软链指向其他目录, 保留现状"
 msgstr ""
 
-#: install.sh:14194
+#: install.sh:14191
 msgid "旧归档 GeoData 文件未合并, 现有软链未被覆盖"
 msgstr ""
 
-#: install.sh:14223
+#: install.sh:14220
 msgid "已将旧 GeoData 目录合并到"
 msgstr ""
 
-#: install.sh:14224
+#: install.sh:14221
 msgid "同名文件以目标目录为准, 原目录回退副本保留于"
 msgstr ""
 
-#: install.sh:14226
+#: install.sh:14223
 msgid "旧 GeoData 目录缺少 geoip.dat/geosite.dat, 保留原目录且不建软链"
 msgstr ""
 
-#: install.sh:14245
+#: install.sh:14242
 msgid "已创建 GeoData 资源目录软链"
 msgstr ""
 
-#: install.sh:14247
+#: install.sh:14244
 msgid "未找到可用的 GeoData 资源, 跳过软链自愈"
 msgstr ""
 
-#: install.sh:14254
+#: install.sh:14251
 msgid "未找到可执行的 Xray, 跳过 GeoData 自愈后自检"
 msgstr ""
 
-#: install.sh:14260
+#: install.sh:14257
 msgid "恢复后缺少 Xray 配置, 跳过 GeoData 自愈后自检"
 msgstr ""
 
-#: install.sh:14266
+#: install.sh:14263
 msgid "GeoData 自愈后 Xray 配置自检失败"
 msgstr ""
 
-#: install.sh:14274
+#: install.sh:14271
 msgid "GeoData 自愈后 Xray 自检通过"
 msgstr ""
 
-#: install.sh:14281
+#: install.sh:14278
 msgid "请确保备份文件在目录"
 msgstr ""
 
-#: install.sh:14285
+#: install.sh:14282
 msgid "没有找到备份文件"
 msgstr ""
 
-#: install.sh:14290
+#: install.sh:14287
 msgid "发现多个备份文件"
 msgstr ""
 
-#: install.sh:14290
+#: install.sh:14287
 msgid "将使用最新的文件进行恢复"
 msgstr ""
 
-#: install.sh:14308
+#: install.sh:14305
 msgid "找到最新备份文件"
 msgstr ""
 
-#: install.sh:14314 install.sh:14323 install.sh:14351 install.sh:14718
+#: install.sh:14311 install.sh:14320 install.sh:14348 install.sh:14715
 msgid "备份完整性校验失败, 拒绝恢复"
 msgstr ""
 
-#: install.sh:14327
+#: install.sh:14324
 msgid "备份内容不符合预期, 拒绝恢复"
 msgstr ""
 
-#: install.sh:14331
+#: install.sh:14328
 msgid "恢复备份"
 msgstr ""
 
-#: install.sh:14357
+#: install.sh:14354
 msgid "旧备份无完整性清单, 仅做结构校验"
 msgstr ""
 
-#: install.sh:14371 install.sh:14376
+#: install.sh:14368 install.sh:14373
 msgid "旧 GeoData 目录暂存失败, 拒绝恢复"
 msgstr ""
 
-#: install.sh:14414
+#: install.sh:14411
 msgid "旧备份未做跨模式清理, 请手动检查残留配置"
 msgstr ""
 
-#: install.sh:14423
+#: install.sh:14420
 msgid "恢复后权限收紧未完全成功, 请手动检查"
 msgstr ""
 
-#: install.sh:14440
+#: install.sh:14437
 msgid "恢复失败: GeoData 资源目录自愈未通过"
 msgstr ""
 
-#: install.sh:14449
+#: install.sh:14446
 msgid "恢复后 daemon-reload 失败, 请手动检查"
 msgstr ""
 
-#: install.sh:14460
+#: install.sh:14457
 msgid "恢复后 Xray 配置自检失败"
 msgstr ""
 
-#: install.sh:14472
+#: install.sh:14469
 msgid "已恢复脚本版本"
 msgstr ""
 
-#: install.sh:14474
+#: install.sh:14471
 msgid "脚本与配置版本不一致, 请重新执行安装"
 msgstr ""
 
-#: install.sh:14516
+#: install.sh:14513
 msgid "部署失败且自动恢复未完成"
 msgstr ""
 
-#: install.sh:14517 install.sh:14958 install.sh:15077 install.sh:15163
-#: install.sh:15172
+#: install.sh:14514 install.sh:14955 install.sh:15074 install.sh:15160
+#: install.sh:15169
 msgid "备份目录保留在"
 msgstr ""
 
-#: install.sh:14543
+#: install.sh:14540
 msgid "备份父目录创建失败, 中止重配置"
 msgstr ""
 
-#: install.sh:14549
+#: install.sh:14546
 msgid "备份目录创建失败, 中止重配置"
 msgstr ""
 
-#: install.sh:14595
+#: install.sh:14592
 msgid "关键文件备份失败, 中止重配置"
 msgstr ""
 
-#: install.sh:14691
+#: install.sh:14688
 msgid "备份元数据校验失败, 中止重配置"
 msgstr ""
 
-#: install.sh:14706
+#: install.sh:14703
 msgid "部署失败, 正在恢复原配置"
 msgstr ""
 
-#: install.sh:14714
+#: install.sh:14711
 msgid "备份完整性清单缺失, 拒绝恢复"
 msgstr ""
 
-#: install.sh:14814
+#: install.sh:14811
 msgid "防火墙规则回滚失败"
 msgstr ""
 
-#: install.sh:14840 install.sh:14846
+#: install.sh:14837 install.sh:14843
 msgid "基础防火墙规则回滚失败"
 msgstr ""
 
-#: install.sh:14860
+#: install.sh:14857
 msgid "防火墙持久化恢复未完成, 重启后可能回到失败状态"
 msgstr ""
 
-#: install.sh:14957
+#: install.sh:14954
 msgid "恢复未完全成功, 请手动检查"
 msgstr ""
 
-#: install.sh:14968
+#: install.sh:14965
 msgid "Xray 服务恢复后未运行"
 msgstr ""
 
-#: install.sh:14972
+#: install.sh:14969
 msgid "Xray 服务恢复后仍在运行"
 msgstr ""
 
-#: install.sh:14976
+#: install.sh:14973
 msgid "Xray 服务恢复后未启用"
 msgstr ""
 
-#: install.sh:14980
+#: install.sh:14977
 msgid "Xray 服务恢复后仍启用"
 msgstr ""
 
-#: install.sh:14985
+#: install.sh:14982
 msgid "Xray 服务恢复后仍被 systemd 加载为 active, 但原系统无此 unit"
 msgstr ""
 
-#: install.sh:14989
+#: install.sh:14986
 msgid "Xray 服务恢复后仍为 enabled, 但原系统无此 unit"
 msgstr ""
 
-#: install.sh:14995
+#: install.sh:14992
 msgid "Nginx 服务恢复后未运行"
 msgstr ""
 
-#: install.sh:14999
+#: install.sh:14996
 msgid "Nginx 服务恢复后仍在运行"
 msgstr ""
 
-#: install.sh:15003
+#: install.sh:15000
 msgid "Nginx 服务恢复后未启用"
 msgstr ""
 
-#: install.sh:15007
+#: install.sh:15004
 msgid "Nginx 服务恢复后仍启用"
 msgstr ""
 
-#: install.sh:15012
+#: install.sh:15009
 msgid "Nginx 服务恢复后仍被 systemd 加载为 active, 但原系统无此 unit"
 msgstr ""
 
-#: install.sh:15016
+#: install.sh:15013
 msgid "Nginx 服务恢复后仍为 enabled, 但原系统无此 unit"
 msgstr ""
 
-#: install.sh:15042 install.sh:15046
+#: install.sh:15039 install.sh:15043
 msgid "ACME 定时任务未能恢复, 请手动检查"
 msgstr ""
 
-#: install.sh:15069
+#: install.sh:15066
 msgid "ACME 定时任务删除后仍存在, 请手动检查"
 msgstr ""
 
-#: install.sh:15076
+#: install.sh:15073
 msgid "恢复后验证失败, 请手动检查"
 msgstr ""
 
-#: install.sh:15096
+#: install.sh:15093
 msgid "已恢复原配置"
 msgstr ""
 
-#: install.sh:15103
+#: install.sh:15100
 msgid "Xray 配置测试失败"
 msgstr ""
 
-#: install.sh:15108
+#: install.sh:15105
 msgid "Nginx 配置测试失败"
 msgstr ""
 
-#: install.sh:15113 scripts/rill_xray_agent_manager.sh:959
+#: install.sh:15110 scripts/rill_xray_agent_manager.sh:579
 msgid "Xray 服务未运行"
 msgstr ""
 
-#: install.sh:15118 scripts/rill_xray_agent_manager.sh:960
+#: install.sh:15115 scripts/rill_xray_agent_manager.sh:580
 msgid "Nginx 服务未运行"
 msgstr ""
 
-#: install.sh:15147
+#: install.sh:15144
 msgid "用户 UUID 集合发生变化, 将恢复原配置"
 msgstr ""
 
-#: install.sh:15162 install.sh:15171
+#: install.sh:15159 install.sh:15168
 msgid "最终验证失败且自动恢复未完成"
 msgstr ""
 
-#: install.sh:15437
+#: install.sh:15434
 msgid "回到菜单"
 msgstr ""
 
-#: install.sh:15478 install.sh:15493 install.sh:15513 install.sh:15767
-#: install.sh:15784 install.sh:15802 install.sh:15820 install.sh:15858
-#: install.sh:15875 install.sh:15935 install.sh:15962
+#: install.sh:15475 install.sh:15490 install.sh:15510 install.sh:15764
+#: install.sh:15781 install.sh:15799 install.sh:15817 install.sh:15855
+#: install.sh:15872 install.sh:15932 install.sh:15959
 msgid "安装失败且自动恢复失败, 备份已保留, 请手动检查"
 msgstr ""
 
-#: install.sh:15480 install.sh:15495 install.sh:15515 install.sh:15769
-#: install.sh:15786 install.sh:15804 install.sh:15822 install.sh:15860
-#: install.sh:15877 install.sh:15937 install.sh:15964
+#: install.sh:15477 install.sh:15492 install.sh:15512 install.sh:15766
+#: install.sh:15783 install.sh:15801 install.sh:15819 install.sh:15857
+#: install.sh:15874 install.sh:15934 install.sh:15961
 msgid "安装失败, 原配置已恢复"
 msgstr ""
 
-#: install.sh:15607 install.sh:15616 install.sh:16106 install.sh:16107
-#: install.sh:16108 install.sh:16109
+#: install.sh:15604 install.sh:15613 install.sh:16103 install.sh:16104
+#: install.sh:16105 install.sh:16106
 msgid "所有服务"
 msgstr ""
 
-#: install.sh:15676
+#: install.sh:15673
 msgid "网速测试脚本下载失败"
 msgstr ""
 
-#: install.sh:15686
+#: install.sh:15683
 msgid "将用最新备份覆盖当前配置与程序, 是否继续"
 msgstr ""
 
-#: install.sh:15692
+#: install.sh:15689
 msgid "将停止并卸载 Xray/Nginx, 是否继续"
 msgstr ""
 
-#: install.sh:15698
+#: install.sh:15695
 msgid "将删除 ACME 证书与证书残留文件, 是否继续"
 msgstr ""
 
-#: install.sh:15719
+#: install.sh:15716
 msgid "选择传输协议"
 msgstr ""
 
-#: install.sh:15744
+#: install.sh:15741
 msgid "Reality 部署方式"
 msgstr ""
 
-#: install.sh:15745
+#: install.sh:15742
 msgid "前置保护"
 msgstr ""
 
-#: install.sh:15746
+#: install.sh:15743
 msgid "标准"
 msgstr ""
 
-#: install.sh:15838
+#: install.sh:15835
 msgid "Reality 负载均衡角色"
 msgstr ""
 
-#: install.sh:15839
+#: install.sh:15836
 msgid "主服务器"
 msgstr ""
 
-#: install.sh:15839
+#: install.sh:15836
 msgid "安装 Nginx"
 msgstr ""
 
-#: install.sh:15840
+#: install.sh:15837
 msgid "二级服务器"
 msgstr ""
 
-#: install.sh:15840
+#: install.sh:15837
 msgid "仅提供 Reality 后端"
 msgstr ""
 
-#: install.sh:15891
+#: install.sh:15888
 msgid "此模式没有传输层加密, 仅应用于可信后端链路"
 msgstr ""
 
-#: install.sh:15892
+#: install.sh:15889
 msgid "默认仅监听"
 msgstr ""
 
-#: install.sh:15897
+#: install.sh:15894
 msgid "请输入监听地址"
 msgstr ""
 
-#: install.sh:15897
+#: install.sh:15894
 msgid "例如"
 msgstr ""
 
-#: install.sh:15914
+#: install.sh:15911
 msgid "部署方式"
 msgstr ""
 
-#: install.sh:15916
+#: install.sh:15913
 msgid "无 Nginx、无传输层加密"
 msgstr ""
 
-#: install.sh:15916
+#: install.sh:15913
 msgid "仅限可信后端"
 msgstr ""
 
-#: install.sh:15945
+#: install.sh:15942
 msgid "ONLY 模式没有传输层加密, 主要用于中转、负载均衡后端或已有上层代理的环境"
 msgstr ""
 
-#: install.sh:15976 install.sh:16318
+#: install.sh:15973 install.sh:16315
 msgid "安装向导"
 msgstr ""
 
-#: install.sh:15979
+#: install.sh:15976
 msgid "Nginx Stream TCP 转发"
 msgstr ""
 
-#: install.sh:16001 install.sh:16064
+#: install.sh:15998 install.sh:16061
 msgid "用户管理"
 msgstr ""
 
-#: install.sh:16002 install.sh:16003 install.sh:16004
+#: install.sh:15999 install.sh:16000 install.sh:16001
 msgid "用户"
 msgstr ""
 
-#: install.sh:16021 install.sh:16063 install.sh:16065 install.sh:16319
+#: install.sh:16018 install.sh:16060 install.sh:16062 install.sh:16316
 msgid "配置变更"
 msgstr ""
 
-#: install.sh:16085
+#: install.sh:16082
 msgid "实时访问日志"
 msgstr ""
 
-#: install.sh:16086
+#: install.sh:16083
 msgid "实时错误日志"
 msgstr ""
 
-#: install.sh:16127 install.sh:16149
+#: install.sh:16124 install.sh:16146
 msgid "证书相关"
 msgstr ""
 
-#: install.sh:16128
+#: install.sh:16125
 msgid "证书状态"
 msgstr ""
 
-#: install.sh:16129
+#: install.sh:16126
 msgid "证书有效期"
 msgstr ""
 
-#: install.sh:16130
+#: install.sh:16127
 msgid "证书自动更新"
 msgstr ""
 
-#: install.sh:16187
+#: install.sh:16184
 msgid "未开启"
 msgstr ""
 
-#: install.sh:16189 scripts/rill_xray_agent_manager.sh:745
+#: install.sh:16186 scripts/rill_xray_agent_manager.sh:416
 msgid "已开启"
 msgstr ""
 
-#: install.sh:16194
+#: install.sh:16191
 msgid "缺少 api.listen"
 msgstr ""
 
-#: install.sh:16197 install.sh:16224
+#: install.sh:16194 install.sh:16221
 msgid "流量统计"
 msgstr ""
 
-#: install.sh:16198
+#: install.sh:16195
 msgid "当前状态"
 msgstr ""
 
-#: install.sh:16200
+#: install.sh:16197
 msgid "开启/关闭统计"
 msgstr ""
 
-#: install.sh:16201
+#: install.sh:16198
 msgid "查看统计"
 msgstr ""
 
-#: install.sh:16202
+#: install.sh:16199
 msgid "重置统计"
 msgstr ""
 
-#: install.sh:16203 scripts/xray_stats.sh:840 scripts/xray_stats.sh:843
+#: install.sh:16200 scripts/xray_stats.sh:840 scripts/xray_stats.sh:843
 msgid "实时监控"
 msgstr ""
 
-#: install.sh:16221 install.sh:16323
+#: install.sh:16218 install.sh:16320
 msgid "其他选项"
 msgstr ""
 
-#: install.sh:16225 scripts/traffic_blocker.sh:625
+#: install.sh:16222 scripts/traffic_blocker.sh:625
 msgid "流量阻断"
 msgstr ""
 
-#: install.sh:16226
+#: install.sh:16223
 msgid "清除"
 msgstr ""
 
-#: install.sh:16226
+#: install.sh:16223
 msgid "日志文件"
 msgstr ""
 
-#: install.sh:16227
+#: install.sh:16224
 msgid "服务器网速"
 msgstr ""
 
-#: install.sh:16228 scripts/traffic_blocker.sh:633
+#: install.sh:16225 scripts/traffic_blocker.sh:633
 #: scripts/traffic_blocker.sh:885
 msgid "刷新 GeoData"
 msgstr ""
 
-#: install.sh:16249 install.sh:16324
+#: install.sh:16246 install.sh:16321
 msgid "备份恢复"
 msgstr ""
 
-#: install.sh:16252
+#: install.sh:16249
 msgid "清空"
 msgstr ""
 
-#: install.sh:16252
+#: install.sh:16249
 msgid "证书文件"
 msgstr ""
 
-#: install.sh:16253 scripts/fail2ban_manager.sh:65
+#: install.sh:16250 scripts/fail2ban_manager.sh:65
 #: scripts/fail2ban_manager.sh:1093
 msgid "卸载"
 msgstr ""
 
-#: install.sh:16270
+#: install.sh:16267
 msgid "Xray 管理脚本"
 msgstr ""
 
-#: install.sh:16306
+#: install.sh:16303
 msgid "Xray 管理菜单"
 msgstr ""
 
-#: install.sh:16505
+#: install.sh:16502
 msgid "读取安装信息需要 root 权限"
 msgstr ""
 
-#: install.sh:16505
+#: install.sh:16502
 msgid "信息文件权限为"
 msgstr ""
 
@@ -4330,364 +4330,380 @@ msgstr ""
 msgid "删除一个已存在的"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:102
-#: scripts/rill_xray_agent_manager.sh:748
+#: scripts/rill_xray_agent_manager.sh:118
+#: scripts/rill_xray_agent_manager.sh:419
 msgid "不可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:111
+#: scripts/rill_xray_agent_manager.sh:127
 msgid "RillML 状态读取失败（需要 root 权限）"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:135
-msgid "将下载并安装 RillML 预编译运行时（需联网获取 signed stable index）。"
-msgstr ""
-
-#: scripts/rill_xray_agent_manager.sh:136
-msgid "确认安装吗？ [y/N]: "
+#: scripts/rill_xray_agent_manager.sh:132
+msgid "RillML 状态读取失败"
 msgstr ""
 
 #: scripts/rill_xray_agent_manager.sh:140
-#: scripts/rill_xray_agent_manager.sh:153
-#: scripts/rill_xray_agent_manager.sh:166
-#: scripts/rill_xray_agent_manager.sh:179
-#: scripts/rill_xray_agent_manager.sh:922
-msgid "已取消。"
+msgid "目标平台"
+msgstr ""
+
+#: scripts/rill_xray_agent_manager.sh:141
+msgid "已激活版本"
 msgstr ""
 
 #: scripts/rill_xray_agent_manager.sh:142
-msgid "RillML 安装失败。"
+msgid "回滚可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:148
-msgid "将检查并升级到可用的 RillML 预编译运行时（严格拒绝降级）。"
+#: scripts/rill_xray_agent_manager.sh:150
+msgid "将下载并安装 RillML 预编译运行时（需联网获取 signed stable index）。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:149
-msgid "确认升级吗？ [y/N]: "
+#: scripts/rill_xray_agent_manager.sh:151
+msgid "确认安装吗？ [y/N]: "
 msgstr ""
 
 #: scripts/rill_xray_agent_manager.sh:155
+#: scripts/rill_xray_agent_manager.sh:168
+#: scripts/rill_xray_agent_manager.sh:181
+#: scripts/rill_xray_agent_manager.sh:194
+#: scripts/rill_xray_agent_manager.sh:542
+msgid "已取消。"
+msgstr ""
+
+#: scripts/rill_xray_agent_manager.sh:157
+msgid "RillML 安装失败。"
+msgstr ""
+
+#: scripts/rill_xray_agent_manager.sh:163
+msgid "将检查并升级到可用的 RillML 预编译运行时（严格拒绝降级）。"
+msgstr ""
+
+#: scripts/rill_xray_agent_manager.sh:164
+msgid "确认升级吗？ [y/N]: "
+msgstr ""
+
+#: scripts/rill_xray_agent_manager.sh:170
 msgid "RillML 升级失败。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:161
+#: scripts/rill_xray_agent_manager.sh:176
 msgid "将重新安装当前版本的 RillML 预编译运行时。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:162
+#: scripts/rill_xray_agent_manager.sh:177
 msgid "确认重新安装吗？ [y/N]: "
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:168
+#: scripts/rill_xray_agent_manager.sh:183
 msgid "RillML 重新安装失败。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:174
+#: scripts/rill_xray_agent_manager.sh:189
 msgid "将回滚到上一个已验证的 RillML 版本（无可用时失败）。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:175
+#: scripts/rill_xray_agent_manager.sh:190
 msgid "确认回滚吗？ [y/N]: "
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:181
+#: scripts/rill_xray_agent_manager.sh:196
 msgid "RillML 回滚失败。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:670
+#: scripts/rill_xray_agent_manager.sh:401
 msgid "智能判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:671
-#: scripts/rill_xray_agent_manager.sh:746
+#: scripts/rill_xray_agent_manager.sh:402
+#: scripts/rill_xray_agent_manager.sh:417
 msgid "仅观察"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:672
+#: scripts/rill_xray_agent_manager.sh:403
 msgid "安全停用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:747
+#: scripts/rill_xray_agent_manager.sh:418
 msgid "已停用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:783
-#: scripts/rill_xray_agent_manager.sh:807
+#: scripts/rill_xray_agent_manager.sh:454
+#: scripts/rill_xray_agent_manager.sh:473
 msgid "RillML: 不可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:787
+#: scripts/rill_xray_agent_manager.sh:458
 msgid "工作模式"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:789
-#: scripts/rill_xray_agent_manager.sh:1028
+#: scripts/rill_xray_agent_manager.sh:460
+#: scripts/rill_xray_agent_manager.sh:633
 msgid "AI 判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:790
+#: scripts/rill_xray_agent_manager.sh:461
 msgid "服务: 运行中"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:792
+#: scripts/rill_xray_agent_manager.sh:463
 msgid "AI 判断: 不可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:805
+#: scripts/rill_xray_agent_manager.sh:471
 msgid "RillML"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:903
+#: scripts/rill_xray_agent_manager.sh:523
 msgid ""
 "开启 AI 智能判断后，系统将持续观测 Xray/Nginx 状态，自动诊断故障并给出处理建"
 "议。说明：自动修改功能暂不开放，当前不会自动更改系统。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:906
+#: scripts/rill_xray_agent_manager.sh:526
 msgid "切换到 AI 观察模式后，AI 仅观测和判断，不会自动修改系统，结果仅供参考。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:909
+#: scripts/rill_xray_agent_manager.sh:529
 msgid "安全停用后，AI 判断功能暂停，引擎保留，可随时重新开启。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:917
+#: scripts/rill_xray_agent_manager.sh:537
 msgid "确认切换吗？ [y/N]: "
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:931
+#: scripts/rill_xray_agent_manager.sh:551
 msgid "工作模式已切换"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:933
+#: scripts/rill_xray_agent_manager.sh:553
 msgid "工作模式切换失败"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:940
+#: scripts/rill_xray_agent_manager.sh:560
 msgid "AI 判断引擎校验通过"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:942
+#: scripts/rill_xray_agent_manager.sh:562
 msgid "AI 判断引擎校验失败，请检查后台服务和观测数据"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:949
+#: scripts/rill_xray_agent_manager.sh:569
 msgid "Xray 相关服务运行正常，未发现近期故障"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:950
+#: scripts/rill_xray_agent_manager.sh:570
 msgid "近期配置发生过变化，但当前服务与配置校验均正常"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:951
+#: scripts/rill_xray_agent_manager.sh:571
 msgid "Rill 内部恢复尚未完成，暂时无法进行可靠判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:952
+#: scripts/rill_xray_agent_manager.sh:572
 msgid "尚无可用的观测数据，暂时无法判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:953
+#: scripts/rill_xray_agent_manager.sh:573
 msgid "观测时间无效，当前证据不可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:954
+#: scripts/rill_xray_agent_manager.sh:574
 msgid "观测数据已过期，需要先刷新观测"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:955
+#: scripts/rill_xray_agent_manager.sh:575
 msgid "检测到不安全的配置路径，需要人工检查"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:956
+#: scripts/rill_xray_agent_manager.sh:576
 msgid "Xray 与 Nginx 均未运行"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:957
+#: scripts/rill_xray_agent_manager.sh:577
 msgid "Xray 配置校验失败"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:961
+#: scripts/rill_xray_agent_manager.sh:581
 msgid "现有证据不足，暂时无法判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:962
+#: scripts/rill_xray_agent_manager.sh:582
 msgid "已生成判断结果，请结合诊断代码继续检查"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:972
-#: scripts/rill_xray_agent_manager.sh:981
+#: scripts/rill_xray_agent_manager.sh:592
+#: scripts/rill_xray_agent_manager.sh:596
 msgid "检测：不可用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:987
-#: scripts/rill_xray_agent_manager.sh:990
+#: scripts/rill_xray_agent_manager.sh:602
+#: scripts/rill_xray_agent_manager.sh:605
 msgid "检测"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:997
+#: scripts/rill_xray_agent_manager.sh:612
 msgid "高"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:998
+#: scripts/rill_xray_agent_manager.sh:613
 msgid "中"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:999
+#: scripts/rill_xray_agent_manager.sh:614
 msgid "低"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1000
+#: scripts/rill_xray_agent_manager.sh:615
 msgid "证据不足"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1001 scripts/traffic_blocker.sh:526
+#: scripts/rill_xray_agent_manager.sh:616 scripts/traffic_blocker.sh:526
 msgid "未知"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1008
+#: scripts/rill_xray_agent_manager.sh:623
 msgid "AI 故障诊断失败，后台服务没有返回有效结果"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1022
+#: scripts/rill_xray_agent_manager.sh:627
 msgid "AI 故障诊断失败，返回内容无法解析"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1029
+#: scripts/rill_xray_agent_manager.sh:634
 msgid "判断置信度"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1030
+#: scripts/rill_xray_agent_manager.sh:635
 msgid "诊断代码"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1032
+#: scripts/rill_xray_agent_manager.sh:637
 msgid "此结果允许自动处理"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1034
+#: scripts/rill_xray_agent_manager.sh:639
 msgid "此结果仅提供判断建议，不会自动修改系统"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1039
+#: scripts/rill_xray_agent_manager.sh:644
 msgid "三种工作模式说明："
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1040
+#: scripts/rill_xray_agent_manager.sh:645
 msgid ""
 "智能判断：AI 实时诊断故障并给出处理建议。自动修改功能暂不开放，当前不会自动更"
 "改系统。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1041
+#: scripts/rill_xray_agent_manager.sh:646
 msgid "观察模式：AI 仅观察和判断，不会自动修改系统，结果仅供参考。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1042
+#: scripts/rill_xray_agent_manager.sh:647
 msgid "安全停用：暂停 AI 判断功能，引擎保留，可随时重新开启。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1048
+#: scripts/rill_xray_agent_manager.sh:653
 msgid "Rill Xray AI 运维助手 / 切换工作模式"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1049
+#: scripts/rill_xray_agent_manager.sh:654
 msgid "开启 AI 智能判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1050
+#: scripts/rill_xray_agent_manager.sh:655
 msgid "切换到 AI 观察模式"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1051
+#: scripts/rill_xray_agent_manager.sh:656
 msgid "安全停用 AI 判断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1053
+#: scripts/rill_xray_agent_manager.sh:658
 msgid "查看工作模式说明"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1072
+#: scripts/rill_xray_agent_manager.sh:677
 msgid "Rill Xray AI 运维助手 / 校验与诊断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1073
+#: scripts/rill_xray_agent_manager.sh:678
 msgid "校验 AI 判断引擎"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1074
+#: scripts/rill_xray_agent_manager.sh:679
 msgid "运行 AI 故障诊断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1091
+#: scripts/rill_xray_agent_manager.sh:696
 msgid "Rill Xray AI 运维助手 / RillML 管理"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1092
+#: scripts/rill_xray_agent_manager.sh:697
 msgid ""
 "RillML 预编译运行时：安装 / 升级 / 重装 / 回滚（root 操作，失败不阻塞主引"
 "擎）。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1094
+#: scripts/rill_xray_agent_manager.sh:699
 msgid "查看 RillML 状态"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1095
+#: scripts/rill_xray_agent_manager.sh:700
 msgid "安装 RillML"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1096
+#: scripts/rill_xray_agent_manager.sh:701
 msgid "升级 RillML"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1097
+#: scripts/rill_xray_agent_manager.sh:702
 msgid "重新安装 RillML"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1098
+#: scripts/rill_xray_agent_manager.sh:703
 msgid "回滚 RillML"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1120
+#: scripts/rill_xray_agent_manager.sh:725
 msgid ""
 "本地 AI 运维助手：实时监控 Xray/Nginx 健康，自动诊断故障并给出处理建议。"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1121
+#: scripts/rill_xray_agent_manager.sh:726
 msgid "• 监控：实时观测服务与配置状态"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1122
+#: scripts/rill_xray_agent_manager.sh:727
 msgid "• 诊断：定位故障原因，附置信度建议"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1123
+#: scripts/rill_xray_agent_manager.sh:728
 msgid "• 模式：智能判断 / 仅观察 / 安全停用"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1126
+#: scripts/rill_xray_agent_manager.sh:731
 msgid "查看 AI 判断状态"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1127
+#: scripts/rill_xray_agent_manager.sh:732
 msgid "切换工作模式"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1128
+#: scripts/rill_xray_agent_manager.sh:733
 msgid "校验与诊断"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1130
+#: scripts/rill_xray_agent_manager.sh:735
 msgid "安装或修复 AI 判断引擎"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1131
+#: scripts/rill_xray_agent_manager.sh:736
 msgid "卸载 Rill AI 引擎"
 msgstr ""
 
-#: scripts/rill_xray_agent_manager.sh:1133
+#: scripts/rill_xray_agent_manager.sh:738
 msgid "RillML 管理"
 msgstr ""
 
