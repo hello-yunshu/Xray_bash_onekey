@@ -177,6 +177,61 @@ func TestMenuFail2banUnbanPaginatesObjectsWithIndependentKeys(t *testing.T) {
 	}
 }
 
+func TestMenuFail2banUnbanShortTerminalPagesByRenderedCapacity(t *testing.T) {
+	report := testFail2banBanReport()
+	jail := report["jails"].([]any)[0].(map[string]any)
+	ips := make([]any, 0, 10)
+	for i := 0; i < 10; i++ {
+		ips = append(ips, fmt.Sprintf("203.0.113.%d", i+1))
+	}
+	jail["bannedIPs"] = ips
+	jail["currentlyBanned"] = float64(10)
+	t.Setenv("COLUMNS", "20")
+	// Non-PTY environment dimensions have a supported lower bound of 20;
+	// narrow object rows wrap, while real short PTY heights are captured alone.
+	t.Setenv("LINES", "24")
+
+	t.Run("next starts after every visible object and previous returns", func(t *testing.T) {
+		original := menuNetworkDispatchCommand
+		t.Cleanup(func() { menuNetworkDispatchCommand = original })
+		var gotIP string
+		menuNetworkDispatchCommand = func(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
+			values := networkArgsMap(args)
+			gotIP = values["--ip"]
+			_ = writeJSONNoExit(opts.Out, map[string]any{
+				"jail": values["--jail"], "ip": gotIP, "unbanned": true,
+				"alreadyAbsent": false, "remainingIPs": []any{},
+			})
+			return 0
+		}
+		// Capture page 1, advance by its actual capacity, go back, then advance
+		// again and select the first object on the second page.
+		in := strings.NewReader("a\nz\na\n1\n1\n0\n")
+		var out bytes.Buffer
+		opts := Options{In: in, Out: &out, Err: &out, TTY: true}
+		menuNetworkFail2banUnban(t.Context(), bufio.NewScanner(in), opts, config{lang: "en"}, report)
+		if gotIP == "" {
+			t.Fatal("no unban dispatched")
+		}
+		// The exact first-page capacity depends on localized wrapping. Derive
+		// it from the first rendered page rather than hard-coding 8 or 1.
+		firstPage := strings.Split(menuLogDisplayText(out.String()), "A  ")[0]
+		visible := 0
+		for i := 1; i <= 8; i++ {
+			if strings.Contains(firstPage, fmt.Sprintf("%d  203.0.113.%d", i, i)) {
+				visible++
+			}
+		}
+		if visible == 0 || visible >= 8 {
+			t.Fatalf("test requires a reduced first page, got %d objects: %s", visible, firstPage)
+		}
+		want := fmt.Sprintf("203.0.113.%d", visible+1)
+		if gotIP != want {
+			t.Fatalf("selected %s after A/Z/A, want first object after %d visible rows %s", gotIP, visible, want)
+		}
+	})
+}
+
 func TestMenuFail2banUnbanCanonicalizesIPv6ForRemainingList(t *testing.T) {
 	report := testFail2banBanReport()
 	jail := report["jails"].([]any)[0].(map[string]any)

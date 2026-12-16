@@ -661,15 +661,11 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 		}, nil, "menu.back")
 		return false
 	}
-	pageIndex := 0
+	start := 0
+	previousStarts := []int{}
 	caps := detectMenuTerminalCaps(opts.In, opts.Out)
 	caps.Rows = max(1, caps.Rows-1)
 	for ctx.Err() == nil {
-		start := pageIndex * 8
-		if start >= len(items) {
-			pageIndex = 0
-			start = 0
-		}
 		end := min(start+8, len(items))
 		pageSize := end - start
 		var page menuPage
@@ -680,7 +676,7 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 				rows = append(rows, menuRow{Text: fmt.Sprintf("%d  %s · %s", i-start+1, items[i].ip, items[i].jail), Tone: menuToneAction, Wrap: true, Card: true})
 			}
 			footer := []menuRow{{Text: "0  " + i18n.T(cfg.lang, "menu.cancel"), Tone: menuToneShortcut}}
-			if pageIndex > 0 {
+			if len(previousStarts) > 0 {
 				footer = append(footer, menuRow{Text: "Z  " + i18n.T(cfg.lang, "menu.network.fail2ban.banned.previous"), Tone: menuToneShortcut})
 			}
 			if end < len(items) {
@@ -692,6 +688,7 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 			}
 			pageSize--
 		}
+		end = start + pageSize
 		if pageSize == 0 {
 			menuMaintenanceReportFailure(ctx, scanner, opts, cfg, "menu.network.fail2ban.banned.title", "menu.overflow")
 			return false
@@ -708,12 +705,14 @@ func menuNetworkFail2banUnban(ctx context.Context, scanner *bufio.Scanner, opts 
 			return false
 		case "a":
 			if end < len(items) {
-				pageIndex++
+				previousStarts = append(previousStarts, start)
+				start = end
 			}
 			continue
 		case "z":
-			if pageIndex > 0 {
-				pageIndex--
+			if len(previousStarts) > 0 {
+				start = previousStarts[len(previousStarts)-1]
+				previousStarts = previousStarts[:len(previousStarts)-1]
 			}
 			continue
 		}
