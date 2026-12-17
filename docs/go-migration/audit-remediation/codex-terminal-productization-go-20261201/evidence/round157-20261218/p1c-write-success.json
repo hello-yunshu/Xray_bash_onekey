@@ -1,0 +1,1805 @@
+{
+  "binary": {
+    "path": "idleleo-r157",
+    "sha256": "7a18c8560b6ecda7033c4cd498b0e43ae5779db1c480d55c0a802714ed57bb2a"
+  },
+  "cases": [
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200121Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200121Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-zh",
+      "lang": "zh",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-zh.raw.txt",
+      "rootAfterSha256": "32d0880e3c8a768a44101037224b07d266e3d262f96b03544de392bb0c5b4eae",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200138Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200138Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-zh",
+      "lang": "zh",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-zh.raw.txt",
+      "rootAfterSha256": "fc929062de59180cbcae2d653b70a172e2c4e322f98d7f21b9e5427a3e201204",
+      "rootBeforeSha256": "166b2837fe04c5bcf95130d80387c032feae7be8b034e25798dc24aee2121c70",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '066ffb88b8d63288769386c4fc9a0bcb61c1dafd3be60e5b314d5bd96b64f1d0'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '3aeb4b3e836da885fbbe3f5c06a3ea292347b1beb2758c0e7253aff90541e652'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "066ffb88b8d63288769386c4fc9a0bcb61c1dafd3be60e5b314d5bd96b64f1d0",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "3aeb4b3e836da885fbbe3f5c06a3ea292347b1beb2758c0e7253aff90541e652",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-zh",
+      "lang": "zh",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-zh.raw.txt",
+      "rootAfterSha256": "a80e425d29088cbd44af23e175952309f2fea9f173a9a9f5afd0d1597777e992",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200216/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200216/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200216/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': 'd6df00f9e087be486a8b30f0b99cacf716ee7641ba4bb0c121d7a2aeea59988e'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '67aed74910f64872f7e11cfe11342bc22817945f0c0ba4ca8d191456c0747ce9'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200216/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200216/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200216/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "d6df00f9e087be486a8b30f0b99cacf716ee7641ba4bb0c121d7a2aeea59988e",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "67aed74910f64872f7e11cfe11342bc22817945f0c0ba4ca8d191456c0747ce9",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-zh",
+      "lang": "zh",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-zh.raw.txt",
+      "rootAfterSha256": "befdd2932bcd303336598f078c84d43eef3c23ef78f51e13c1065db15c210a38",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200238Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200238Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-en",
+      "lang": "en",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-en.raw.txt",
+      "rootAfterSha256": "9bc3ea3ab5d4db079c3cdc5ac99e4cca74636994ba667c7e4d6d39ea1db04cbf",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200255Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200255Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-en",
+      "lang": "en",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-en.raw.txt",
+      "rootAfterSha256": "1f5aa671ed71b7f07815e731be7568e751ff309d729cc67011964da3da0843e3",
+      "rootBeforeSha256": "aa4d84eb92e5c5fa7c5946c9b9c1eb9a055688d70965e25a6628feedce5468b0",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '3ceaae9f3efb71fb5baf6cbe53603290c99c8bdd450284cb566bfddc4f386d32'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': 'ee8396f3a55701c146d8826ae2b0527042e070f0c4867e6a34f5aea9b59757d3'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "3ceaae9f3efb71fb5baf6cbe53603290c99c8bdd450284cb566bfddc4f386d32",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "ee8396f3a55701c146d8826ae2b0527042e070f0c4867e6a34f5aea9b59757d3",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-en",
+      "lang": "en",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-en.raw.txt",
+      "rootAfterSha256": "f47ad139f69ff9fe7a38e227ade88c8c2639a80d1fe6a0bff979aa21ce3a41b2",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200333/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200333/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200333/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '8fecbd8b11a94226af7d279385fde937c1f5909747965938567420c4be8471cd'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '4c54ef7c418f98752b170eee24b74767358d088f6e14742c8aa8fb69c4abb880'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200333/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200333/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200333/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "8fecbd8b11a94226af7d279385fde937c1f5909747965938567420c4be8471cd",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "4c54ef7c418f98752b170eee24b74767358d088f6e14742c8aa8fb69c4abb880",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-en",
+      "lang": "en",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-en.raw.txt",
+      "rootAfterSha256": "9c391bb03e9108a028dfbd571e90327dfda6a97d8d5209ce3a7cc0450410c7c3",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200356Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200356Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-fr",
+      "lang": "fr",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-fr.raw.txt",
+      "rootAfterSha256": "697cdb5b3f9ec58cec22f1b757255b36dcc9de6ee738e33610d4f4eb136a755a",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200413Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200413Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-fr",
+      "lang": "fr",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-fr.raw.txt",
+      "rootAfterSha256": "0757d3e85662c5ef3ec31e1ea7505ea9713595263b124ce2b3cf7d4b98d98c2e",
+      "rootBeforeSha256": "fec8280d4942fc7e9a6ac357e63c57b1bf786f734573e339109e94d876835787",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': 'cb7d55400b165d08f30e5893b901a5c912213c0d1979d29ebc0f3208a53200a7'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '229f808afe0f58cad361aacc329e3dde60b0bd15f4c7ffd18b597ac2e81dbfb4'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "cb7d55400b165d08f30e5893b901a5c912213c0d1979d29ebc0f3208a53200a7",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "229f808afe0f58cad361aacc329e3dde60b0bd15f4c7ffd18b597ac2e81dbfb4",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-fr",
+      "lang": "fr",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-fr.raw.txt",
+      "rootAfterSha256": "29a2863a77d82dfcce9ba482ff288309dabf0aa0cdc3f1853d1d103faa80918e",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200451/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200451/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200451/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '33623d3fd4716b94d48ad8b3a6e38bafd65e3a2456d73047c297c5022134f763'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': 'a9d103fcb2b8d1ba8293aa999fcbea76385f5a8e6e7019895ca27959d06125c6'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200451/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200451/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200451/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "33623d3fd4716b94d48ad8b3a6e38bafd65e3a2456d73047c297c5022134f763",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "a9d103fcb2b8d1ba8293aa999fcbea76385f5a8e6e7019895ca27959d06125c6",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-fr",
+      "lang": "fr",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-fr.raw.txt",
+      "rootAfterSha256": "8538061393c0f5cb0b1a74d1f99f86e5ee87853889c81ee08f502a5a92d16fd4",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200514Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200514Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-fa",
+      "lang": "fa",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-fa.raw.txt",
+      "rootAfterSha256": "425f2ae223e85735ba24c0a590cca5664d5e6ae5f692c134cf2fbaf6cbf93717",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200531Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200531Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-fa",
+      "lang": "fa",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-fa.raw.txt",
+      "rootAfterSha256": "b5ee47dda4c1b23874d9dabed2e223b172c9ce052a40fee8c0aa1408a6a26343",
+      "rootBeforeSha256": "6d5566ae13fe50d1f85a261b31a90735024e53c38c4d1d107ff7e3e696379319",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '1ca717f586b9fcf393e1520ab8adbd1f7b1105f70e697acd3e33e3ce7aad7497'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '0b224c29b3bd0391c05a6ce4d0d9e188edb33f8a8442d483c41ca48ddab2cc65'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "1ca717f586b9fcf393e1520ab8adbd1f7b1105f70e697acd3e33e3ce7aad7497",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "0b224c29b3bd0391c05a6ce4d0d9e188edb33f8a8442d483c41ca48ddab2cc65",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-fa",
+      "lang": "fa",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-fa.raw.txt",
+      "rootAfterSha256": "23eb18da7f4566b4faf68d316faf4ae04258f4ca16556547997dd3392c782a93",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200609/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200609/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200609/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '6d7407fd9a1374db59a9e024b8b408351f1035ab6755cccb70351de6e615bd08'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '302031f101e5b390381168b97f8a3b4d4b3aea6602682f678034d5783ae64f81'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200609/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200609/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200609/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "6d7407fd9a1374db59a9e024b8b408351f1035ab6755cccb70351de6e615bd08",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "302031f101e5b390381168b97f8a3b4d4b3aea6602682f678034d5783ae64f81",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-fa",
+      "lang": "fa",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-fa.raw.txt",
+      "rootAfterSha256": "8a4cbdfb2eabf45037770700b32ce58df322e2cbf522ee662a48683edb841216",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200631Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200631Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-ru",
+      "lang": "ru",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-ru.raw.txt",
+      "rootAfterSha256": "71ad9d172b788f621a62e62f12454df1caede807f32a6091eb238bc451fcab48",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200648Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200648Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-ru",
+      "lang": "ru",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-ru.raw.txt",
+      "rootAfterSha256": "87fc1610fd4193679c6b64d1bf9c7fbaa37ad46618ad1f04b09f564b72e96e76",
+      "rootBeforeSha256": "1ee86f95be16c3614b0b022eccff37c26e417fc780bea7dccb3e543165da8432",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '56162689de8c2dfa006eca7730ca3abb256ce9c2cb3215e07b501af8258ec45e'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '65801620cc3383d08b0966c83c6927db06bc9d68f9daf8ddadaca78bf8f7c982'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "56162689de8c2dfa006eca7730ca3abb256ce9c2cb3215e07b501af8258ec45e",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "65801620cc3383d08b0966c83c6927db06bc9d68f9daf8ddadaca78bf8f7c982",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-ru",
+      "lang": "ru",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-ru.raw.txt",
+      "rootAfterSha256": "feaf2f3331f9273d5aa219f28cd3c003bbb0ac6bf4f041257e7e3e901e64109a",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200726/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200726/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200726/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '562ce9cc30ccb75e9ea8e51a0fcfb7c6ff4ea49bda789987be7ecec5acf45b6d'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '10da3935fb7d39eef7f079cd44370c8308069b20bdd8a41ae97cbc2144025f4e'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200726/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200726/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200726/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "562ce9cc30ccb75e9ea8e51a0fcfb7c6ff4ea49bda789987be7ecec5acf45b6d",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "10da3935fb7d39eef7f079cd44370c8308069b20bdd8a41ae97cbc2144025f4e",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-ru",
+      "lang": "ru",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-ru.raw.txt",
+      "rootAfterSha256": "d3dd5d22af0169e5494c966c21e7edb426a55ebbcb49a6ee6155ccc117d213a4",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/manual-20261217T200749Z.tar.gz', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/manual-20261217T200749Z.tar.gz"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-backup-create-ko",
+      "lang": "ko",
+      "notes": "",
+      "operation": "backup-create",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-backup-create-ko.raw.txt",
+      "rootAfterSha256": "607377ecf7deb658a5e9aa725c82689f0bba4c6ca7b82fd126ad60d9cdf77b48",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/pre-restore-20261217T200806Z.tar.gz', 'change': 'added'}, {'path': 'var/lib/idleleo/transactions/restore.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/pre-restore-20261217T200806Z.tar.gz"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/restore.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-restore-success-ko",
+      "lang": "ko",
+      "notes": "",
+      "operation": "restore-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-restore-success-ko.raw.txt",
+      "rootAfterSha256": "9ec08ad44d31c49092386d7a829f792fef96a770614a5a40f71d10ee93f87eb1",
+      "rootBeforeSha256": "267b7feface8a35aa3354e6326214fc8f1191b0467298ab226f73a7760085434",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': '0092eaa18bc4f63ea7805b3b1ccc7a2114fca327d681bee5d79a84b764288dd0'}, 'size': {'before': 1388, 'after': 1528}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': '4a1aa74a2a1403586bb29e35c3c061dfbf5634e93912e2be3e17ee99cd42a7cb'}}}, {'path': 'var/lib/idleleo/transactions/phase01.json', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "0092eaa18bc4f63ea7805b3b1ccc7a2114fca327d681bee5d79a84b764288dd0",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1528,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "4a1aa74a2a1403586bb29e35c3c061dfbf5634e93912e2be3e17ee99cd42a7cb",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "var/lib/idleleo/transactions/phase01.json"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-user-add-success-ko",
+      "lang": "ko",
+      "notes": "",
+      "operation": "user-add-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-user-add-success-ko.raw.txt",
+      "rootAfterSha256": "4ed020cd423e3d09bffbcc3a1d02d9ea8fef7fe94b20ebbe9a79a50ad8f06eae",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "missing=[]",
+          "name": "localized success markers",
+          "ok": true
+        },
+        {
+          "detail": "unresolved=[]",
+          "name": "no unresolved i18n keys",
+          "ok": true
+        },
+        {
+          "detail": "found=[]",
+          "name": "no fmt placeholder leakage",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[{'path': 'etc/idleleo/backup/edit-20261217T200844/config.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200844/manifest.json', 'change': 'added'}, {'path': 'etc/idleleo/backup/edit-20261217T200844/plan.json', 'change': 'added'}, {'path': 'etc/idleleo/conf/xray/config.json', 'change': 'modified', 'fields': {'sha256': {'before': '607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c', 'after': 'c1c4ab2350582ab04795b0e5081d75e89fdcd7707d59825b877eaced954003f3'}, 'size': {'before': 1388, 'after': 1390}}}, {'path': 'etc/idleleo/v1/metadata.json', 'change': 'modified', 'fields': {'sha256': {'before': '53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74', 'after': 'de0d718854cddc0b76787faba1946360b51f9db8f398932e33b3028a1eca79b8'}, 'size': {'before': 519, 'after': 521}}}, {'path': 'run/xray.pid', 'change': 'added'}, {'path': 'tmp/xray-life.log', 'change': 'added'}, {'path': 'tmp/xray.out', 'change': 'added'}]",
+          "name": "sandbox root changed as expected",
+          "ok": true
+        }
+      ],
+      "changedPaths": [
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200844/config.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200844/manifest.json"
+        },
+        {
+          "change": "added",
+          "path": "etc/idleleo/backup/edit-20261217T200844/plan.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "c1c4ab2350582ab04795b0e5081d75e89fdcd7707d59825b877eaced954003f3",
+              "before": "607cd3aff4d2d60e13f4188b55324502c8fddf0c67c8c5cf35dda16823ba2c5c"
+            },
+            "size": {
+              "after": 1390,
+              "before": 1388
+            }
+          },
+          "path": "etc/idleleo/conf/xray/config.json"
+        },
+        {
+          "change": "modified",
+          "fields": {
+            "sha256": {
+              "after": "de0d718854cddc0b76787faba1946360b51f9db8f398932e33b3028a1eca79b8",
+              "before": "53768641258fe3315f280ffd65a3b809310a4200251c3cfc9040523ec7c2cf74"
+            },
+            "size": {
+              "after": 521,
+              "before": 519
+            }
+          },
+          "path": "etc/idleleo/v1/metadata.json"
+        },
+        {
+          "change": "added",
+          "path": "run/xray.pid"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray-life.log"
+        },
+        {
+          "change": "added",
+          "path": "tmp/xray.out"
+        }
+      ],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": null,
+      "id": "p1c-port-success-ko",
+      "lang": "ko",
+      "notes": "",
+      "operation": "port-success",
+      "part": "P1-C",
+      "rawLog": "raw/p1c-port-success-ko.raw.txt",
+      "rootAfterSha256": "a831e57a6880cd9c55741fbd600400f5b885fad8cf7a1de9424dafae9c18b9bd",
+      "rootBeforeSha256": "bceef5668a5d3bb270d3d73cfa483b62a2a93957eeef2d0356ae00205dcc4fea",
+      "signal": null,
+      "stage": null,
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "environment": {
+    "arch": "x86_64",
+    "namespace": "unshare -rm with tmpfs /var/log and /usr/local/sbin",
+    "os": "Linux 6.18.5",
+    "python": "3.13.5",
+    "service": "SERVICE_EMULATED systemctl shim; real Xray-core process",
+    "terminal": "os.forkpty + TIOCSWINSZ 24x80"
+  },
+  "generatedAt": "2026-12-17T20:09:06Z",
+  "part": "P1-C",
+  "round": "round157-20261218",
+  "schemaVersion": 1,
+  "summary": {
+    "fail": 0,
+    "pass": 24,
+    "total": 24
+  },
+  "xrayCore": {
+    "sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)"
+  }
+}

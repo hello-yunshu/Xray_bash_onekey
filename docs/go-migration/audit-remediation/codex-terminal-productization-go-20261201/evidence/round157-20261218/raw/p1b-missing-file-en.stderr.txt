@@ -1,0 +1,1 @@
+The xray component operation did not complete. Details: invalid component manifest: open /tmp/p1b-work/p1b/manifests/does-not-exist.json: no such file or directory

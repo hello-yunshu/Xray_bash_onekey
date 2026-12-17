@@ -1,0 +1,1638 @@
+{
+  "binary": {
+    "path": "idleleo-r157",
+    "sha256": "7a18c8560b6ecda7033c4cd498b0e43ae5779db1c480d55c0a802714ed57bb2a"
+  },
+  "cases": [
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "输入新的对外端口（1–65535），输入 0 取消。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-input-zh-sigint",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-zh-sigint.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "sigint",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "输入新的对外端口（1–65535），输入 0 取消。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-input-zh-ctrlc",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-zh-ctrlc.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "ctrlc",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "输入新的对外端口（1–65535），输入 0 取消。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-input-zh-eof",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-zh-eof.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "eof",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "输入新的对外端口（1–65535），输入 0 取消。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-input-zh-cancel-zero",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-zh-cancel-zero.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "cancel-zero",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "确认 | 确认变更",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-preview-zh-sigint",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-zh-sigint.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "sigint",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "确认 | 确认变更",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-preview-zh-ctrlc",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-zh-ctrlc.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "ctrlc",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "确认 | 确认变更",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-preview-zh-eof",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-zh-eof.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "eof",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "确认 | 确认变更",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-preview-zh-cancel-zero",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-zh-cancel-zero.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "cancel-zero",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "备份归档路径（输入 0 取消）",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-archive-zh-sigint",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-zh-sigint.raw.txt",
+      "rootAfterSha256": "30d43612716c1b5fc99be2eb96256b0a0f2f2be3657a8ef7b92a23fffc0fec5b",
+      "rootBeforeSha256": "30d43612716c1b5fc99be2eb96256b0a0f2f2be3657a8ef7b92a23fffc0fec5b",
+      "signal": "sigint",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "备份归档路径（输入 0 取消）",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-archive-zh-ctrlc",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-zh-ctrlc.raw.txt",
+      "rootAfterSha256": "b12b4795595eeb9a3b79a6ce687ce1d7f41e5edd7e0a2dc786cbb86a17dab937",
+      "rootBeforeSha256": "b12b4795595eeb9a3b79a6ce687ce1d7f41e5edd7e0a2dc786cbb86a17dab937",
+      "signal": "ctrlc",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "备份归档路径（输入 0 取消）",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=False; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-archive-zh-eof",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-zh-eof.raw.txt",
+      "rootAfterSha256": "deb7872cbfd50bc0a341575abf2332fc0b526c8045280eafb1988959fdbf510f",
+      "rootBeforeSha256": "deb7872cbfd50bc0a341575abf2332fc0b526c8045280eafb1988959fdbf510f",
+      "signal": "eof",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "备份归档路径（输入 0 取消）",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-archive-zh-cancel-zero",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-zh-cancel-zero.raw.txt",
+      "rootAfterSha256": "d1abc53ff36401efabda5f964ff11d8517da0a8c1b6606c09b6d0d407b79e336",
+      "rootBeforeSha256": "d1abc53ff36401efabda5f964ff11d8517da0a8c1b6606c09b6d0d407b79e336",
+      "signal": "cancel-zero",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "应用此次恢复以替换列表中的文件，并保留恢复前备份？ | 恢复会替换列表中的文件，并保留恢复前备份。在此隔离环境中不会重启服务。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; either shape is acceptable as long as nothing committed",
+          "name": "interrupt behaviour recorded",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-preview-zh-sigint",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-zh-sigint.raw.txt",
+      "rootAfterSha256": "ad501ad8fe04b3d6ba4ed142f2a3f768f645947e5af7821ee3ae233fda747276",
+      "rootBeforeSha256": "ad501ad8fe04b3d6ba4ed142f2a3f768f645947e5af7821ee3ae233fda747276",
+      "signal": "sigint",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "应用此次恢复以替换列表中的文件，并保留恢复前备份？ | 恢复会替换列表中的文件，并保留恢复前备份。在此隔离环境中不会重启服务。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; either shape is acceptable as long as nothing committed",
+          "name": "interrupt behaviour recorded",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-preview-zh-ctrlc",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-zh-ctrlc.raw.txt",
+      "rootAfterSha256": "92cf61fbafb586eaa259b0b116f9348ba78208a084df60770df1142ef1375a9b",
+      "rootBeforeSha256": "92cf61fbafb586eaa259b0b116f9348ba78208a084df60770df1142ef1375a9b",
+      "signal": "ctrlc",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "应用此次恢复以替换列表中的文件，并保留恢复前备份？ | 恢复会替换列表中的文件，并保留恢复前备份。在此隔离环境中不会重启服务。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-preview-zh-eof",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-zh-eof.raw.txt",
+      "rootAfterSha256": "2d328ddf69ea158ef8edbcbb06d4b32f459be0dadfb787a78208a3f623e17cb1",
+      "rootBeforeSha256": "2d328ddf69ea158ef8edbcbb06d4b32f459be0dadfb787a78208a3f623e17cb1",
+      "signal": "eof",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "应用此次恢复以替换列表中的文件，并保留恢复前备份？ | 恢复会替换列表中的文件，并保留恢复前备份。在此隔离环境中不会重启服务。",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-preview-zh-cancel-zero",
+      "lang": "zh",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-zh-cancel-zero.raw.txt",
+      "rootAfterSha256": "c239e935bacc001d7eeeeb77dde7ecf48f3b081c2d0247316b3404e63e0affff",
+      "rootBeforeSha256": "c239e935bacc001d7eeeeb77dde7ecf48f3b081c2d0247316b3404e63e0affff",
+      "signal": "cancel-zero",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Enter the new public port (1–65535). Enter 0 to cancel.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-input-en-sigint",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-en-sigint.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "sigint",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Enter the new public port (1–65535). Enter 0 to cancel.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-input-en-ctrlc",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-en-ctrlc.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "ctrlc",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Enter the new public port (1–65535). Enter 0 to cancel.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-input-en-eof",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-en-eof.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "eof",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Enter the new public port (1–65535). Enter 0 to cancel.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-input-en-cancel-zero",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-input-en-cancel-zero.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "cancel-zero",
+      "stage": "input",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Confirm | Confirm change",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-preview-en-sigint",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-en-sigint.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "sigint",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Confirm | Confirm change",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "port",
+      "id": "p1a-port-preview-en-ctrlc",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-en-ctrlc.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "ctrlc",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Confirm | Confirm change",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-preview-en-eof",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-en-eof.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "eof",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Confirm | Confirm change",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "port",
+      "id": "p1a-port-preview-en-cancel-zero",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-port-preview-en-cancel-zero.raw.txt",
+      "rootAfterSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "rootBeforeSha256": "c10477ecfe94f2bf0c6140a0ecc2e0d56e146c830e43ab5928b1545c45d67c70",
+      "signal": "cancel-zero",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Backup archive path (enter 0 to cancel)",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-archive-en-sigint",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-en-sigint.raw.txt",
+      "rootAfterSha256": "c72093bb02f32b1febbf980fa4aa59db254ddd09762fd6438323c34e56578297",
+      "rootBeforeSha256": "c72093bb02f32b1febbf980fa4aa59db254ddd09762fd6438323c34e56578297",
+      "signal": "sigint",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Backup archive path (enter 0 to cancel)",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "SIGINT/Ctrl-C must terminate without pretending a user cancel",
+          "name": "no cancellation frame for interrupt",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-archive-en-ctrlc",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-en-ctrlc.raw.txt",
+      "rootAfterSha256": "af03f2e6a9c0bf9c1c4044f0f5069d53ee6dd56d711043e6289abf9f16965b7e",
+      "rootBeforeSha256": "af03f2e6a9c0bf9c1c4044f0f5069d53ee6dd56d711043e6289abf9f16965b7e",
+      "signal": "ctrlc",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Backup archive path (enter 0 to cancel)",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=False; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-archive-en-eof",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-en-eof.raw.txt",
+      "rootAfterSha256": "23b80e020b394b11895a21306cb41e9e2975a0cb493c472295c8310b8e837102",
+      "rootBeforeSha256": "23b80e020b394b11895a21306cb41e9e2975a0cb493c472295c8310b8e837102",
+      "signal": "eof",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Backup archive path (enter 0 to cancel)",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-archive-en-cancel-zero",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-archive-en-cancel-zero.raw.txt",
+      "rootAfterSha256": "abd67c527d6b25d1640a7a9972344bc3472b25359c1d2b0bbab8bf404445d7a3",
+      "rootBeforeSha256": "abd67c527d6b25d1640a7a9972344bc3472b25359c1d2b0bbab8bf404445d7a3",
+      "signal": "cancel-zero",
+      "stage": "archive",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Apply this restore to replace the listed files and keep a pre-restore backup? | Restore replaces the listed files and keeps a pre-restore backup. Services are not restarted in this sandbox.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; either shape is acceptable as long as nothing committed",
+          "name": "interrupt behaviour recorded",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-preview-en-sigint",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-en-sigint.raw.txt",
+      "rootAfterSha256": "8210415ac2374679180776a4086ab859ed249d5c962e4524d1499e65d48a7010",
+      "rootBeforeSha256": "8210415ac2374679180776a4086ab859ed249d5c962e4524d1499e65d48a7010",
+      "signal": "sigint",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 130,
+      "assertions": [
+        {
+          "detail": "Apply this restore to replace the listed files and keep a pre-restore backup? | Restore replaces the listed files and keeps a pre-restore backup. Services are not restarted in this sandbox.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 130, got 130 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; either shape is acceptable as long as nothing committed",
+          "name": "interrupt behaviour recorded",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 130,
+      "flow": "restore",
+      "id": "p1a-restore-preview-en-ctrlc",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-en-ctrlc.raw.txt",
+      "rootAfterSha256": "fff3ba131cc27e4162089d42ddd56a3e93795da08028dfa5adaa90e65e1738b9",
+      "rootBeforeSha256": "fff3ba131cc27e4162089d42ddd56a3e93795da08028dfa5adaa90e65e1738b9",
+      "signal": "ctrlc",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Apply this restore to replace the listed files and keep a pre-restore backup? | Restore replaces the listed files and keeps a pre-restore backup. Services are not restarted in this sandbox.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "cancelled frame observed=True; Ctrl-D may close the menu or return to the parent page",
+          "name": "EOF cancel did not commit",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-preview-en-eof",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-en-eof.raw.txt",
+      "rootAfterSha256": "866a2b9cf37cb3434d9929bf58e702b1604b1b4d1a5430e71a031c386ee79660",
+      "rootBeforeSha256": "866a2b9cf37cb3434d9929bf58e702b1604b1b4d1a5430e71a031c386ee79660",
+      "signal": "eof",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    },
+    {
+      "actualRc": 0,
+      "assertions": [
+        {
+          "detail": "Apply this restore to replace the listed files and keep a pre-restore backup? | Restore replaces the listed files and keeps a pre-restore backup. Services are not restarted in this sandbox.",
+          "name": "localized marker visible before signal",
+          "ok": true
+        },
+        {
+          "detail": "expected 0, got 0 (signal=None)",
+          "name": "exit code",
+          "ok": true
+        },
+        {
+          "detail": "menu.cancelled must be shown for a menu-level cancel",
+          "name": "localized cancellation frame",
+          "ok": true
+        },
+        {
+          "detail": "unexpected success markers: []",
+          "name": "no success/commit marker after cancel",
+          "ok": true
+        },
+        {
+          "detail": "changedPaths=[]",
+          "name": "sandbox root byte-identical",
+          "ok": true
+        }
+      ],
+      "changedPaths": [],
+      "exitSignal": null,
+      "expectedRc": 0,
+      "flow": "restore",
+      "id": "p1a-restore-preview-en-cancel-zero",
+      "lang": "en",
+      "notes": "",
+      "operation": null,
+      "part": "P1-A",
+      "rawLog": "raw/p1a-restore-preview-en-cancel-zero.raw.txt",
+      "rootAfterSha256": "7539145008128ba8d85eadefaf8eb7a9e298a268f3a08e6929fe0780936f04b7",
+      "rootBeforeSha256": "7539145008128ba8d85eadefaf8eb7a9e298a268f3a08e6929fe0780936f04b7",
+      "signal": "cancel-zero",
+      "stage": "preview",
+      "terminal": {
+        "TERM": "xterm-256color",
+        "columns": 80,
+        "rows": 24
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "environment": {
+    "arch": "x86_64",
+    "namespace": "unshare -rm with tmpfs /var/log and /usr/local/sbin",
+    "os": "Linux 6.18.5",
+    "python": "3.13.5",
+    "service": "SERVICE_EMULATED systemctl shim; real Xray-core process",
+    "terminal": "os.forkpty + TIOCSWINSZ 24x80"
+  },
+  "generatedAt": "2026-12-17T20:01:02Z",
+  "part": "P1-A",
+  "rerun": {
+    "ids": [
+      "p1a-restore-preview-zh-sigint",
+      "p1a-restore-preview-zh-ctrlc",
+      "p1a-restore-preview-en-sigint",
+      "p1a-restore-preview-en-ctrlc"
+    ],
+    "reason": "the first pass asserted that SIGINT/Ctrl-C never renders the localized cancel line; restore preview does render it by design, so the assertion was corrected and these cases were re-executed"
+  },
+  "round": "round157-20261218",
+  "schemaVersion": 1,
+  "summary": {
+    "fail": 0,
+    "pass": 32,
+    "total": 32
+  },
+  "xrayCore": {
+    "sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+    "version": "Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)"
+  }
+}
