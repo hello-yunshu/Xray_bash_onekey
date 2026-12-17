@@ -1,166 +1,38 @@
 name: Translate README
 
-# P1-4: same hardening as the Update Translations workflow. README
-# translation changes are staged on a PR, never pushed straight to main.
-# All actions are pinned to immutable SHAs; permissions are minimal
-# (contents: write + pull-requests: write only on the job that pushes the
-# branch and opens/updates the PR).
+# RETIRED 2026-12-18, together with `Update Translations`. README machine
+# translation is no longer automated: translated README output is produced on
+# demand by an agent and lands through a normal reviewed pull request.
+#
+# What this file deliberately no longer does:
+#   - it has no `push` trigger, so editing README.md or any i18n tool never
+#     starts a translation run;
+#   - it runs no translator, so no machine output can reach the repository
+#     unattended;
+#   - the job has read-only permissions and no branch/PR/merge steps, so the
+#     `readme/auto-translations` branch can no longer be force-pushed and no
+#     translation PR can be opened or auto-merged by CI.
+#
+# The workflow name and the `translate-readme` job id are kept on purpose so
+# historical references to this check still resolve.
+#
+# Manual procedure (run locally, review through a normal PR):
+#   python3 i18n/tools/translate_readme.py README.md i18n/languages/
+#   python3 i18n/tools/validate_readme.py README.md i18n/languages/
 
 on:
-  push:
-    paths:
-      - 'README.md'
-      - 'i18n/tools/translate_readme.py'
-      - 'i18n/tools/translation_terms.py'
-      - 'i18n/tools/translation_backend.py'
-      - 'i18n/tools/translation_glossary.py'
-      - 'i18n/tools/translation_overrides.py'
-      - 'i18n/tools/text_quality.py'
-      - 'i18n/tools/readme_validation.py'
-      - 'i18n/tools/validate_readme.py'
-      - 'i18n/glossary/**'
-      - 'i18n/overrides/**'
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Machine translation is serial per workflow. i18n and README use separate
-# groups so a push touching both paths cannot drop one of the two validations.
-concurrency:
-  group: readme-translations
-  cancel-in-progress: false
-
 jobs:
   translate-readme:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      has_changes: ${{ steps.detect.outputs.has_changes }}
+    timeout-minutes: 5
     steps:
-      - name: Verify automation token
-        env:
-          AUTOMATION_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
+      - name: Report retirement
         run: |
-          if [ -z "${AUTOMATION_TOKEN}" ]; then
-            echo "RELEASE_AUTOMATION_TOKEN is required to push the translation branch, open the PR and merge it." >&2
-            exit 1
-          fi
-
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          token: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
-
-      - name: Set up Python
-        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
-        with:
-          python-version: '3.x'
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gettext
-          pip install --upgrade pip
-          pip install deep-translator markdown beautifulsoup4 openai
-
-      - name: Run translation unit tests
-        run: python3 -m unittest discover -s i18n/tests -p 'test_*.py'
-
-      - name: Cache Python dependencies
-        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('i18n/tools/translate_readme.py', 'i18n/tools/translation_backend.py') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
-      - name: Restore translation cache
-        id: cache
-        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
-        with:
-          path: translation_cache_readme.json
-          key: ${{ runner.os }}-readme-translations-${{ hashFiles('README.md') }}
-          restore-keys: |
-            ${{ runner.os }}-readme-translations-
-
-      - name: Translate README
-        # Qwen-MT-Plus is tried first when AI_API_KEY is configured; Google
-        # remains the fallback. The script no-ops only when the source hash
-        # matches and every committed output passes structural validation.
-        run: python3 i18n/tools/translate_readme.py README.md i18n/languages/
-        env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          LIBRETRANSLATE_URL: ${{ secrets.LIBRETRANSLATE_URL }}
-          LIBRETRANSLATE_API_KEY: ${{ secrets.LIBRETRANSLATE_API_KEY }}
-          TRANSLATION_PROVIDER_CHAIN: ${{ vars.TRANSLATION_PROVIDER_CHAIN }}
-
-      - name: Save translation cache
-        # Keep completed segments even when a later segment fails, so the
-        # next run resumes instead of restarting from an empty cache.
-        if: always() && steps.cache.outputs.cache-hit != 'true' && hashFiles('translation_cache_readme.json') != ''
-        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
-        with:
-          path: translation_cache_readme.json
-          key: ${{ runner.os }}-readme-translations-${{ hashFiles('README.md') }}
-
-      - name: Validate README translation outputs
-        run: python3 i18n/tools/validate_readme.py README.md i18n/languages/
-
-      - name: Detect translation changes
-        id: detect
-        run: |
-          git add i18n/languages/
-          if git diff --cached --quiet; then
-            echo "has_changes=false" >> "$GITHUB_OUTPUT"
-            echo "No changes to commit."
-          else
-            echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            echo "Translation changes detected."
-          fi
-
-      - name: Commit and push translation branch
-        if: steps.detect.outputs.has_changes == 'true'
-        # P1-4: never push to main; stage on a dedicated branch for normal CI.
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git commit -m "Update translations for README [$(date +%Y-%m-%d)]"
-          git branch -f readme/auto-translations HEAD
-          git push -f origin readme/auto-translations
-
-      - name: Create or update translation PR
-        if: steps.detect.outputs.has_changes == 'true'
-        id: pr
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
-        run: |
-          set -euo pipefail
-          PR_EXISTS=$(gh pr list --head readme/auto-translations --json number --jq '.[0].number' 2>/dev/null || true)
-          if [ -n "$PR_EXISTS" ]; then
-            gh pr edit "$PR_EXISTS" --base main
-            PR_NUMBER=$PR_EXISTS
-          else
-            pr_url=$(gh pr create --base main --head readme/auto-translations \
-              --title "Update README translations" \
-              --body "Auto-generated README translation update. This PR runs the normal CI gates before merge so production main is never produced without qualification.")
-            PR_NUMBER=${pr_url##*/}
-          fi
-          VERIFIED=$(gh pr list --head readme/auto-translations --json number,url --jq '.[0] | "\(.number) \(.url)"')
-          if [ -z "$VERIFIED" ]; then
-            echo "FAIL: translation changes staged on readme/auto-translations but no PR exists" >&2
-            exit 1
-          fi
-          echo "translation PR confirmed: $VERIFIED"
-          echo "number=${PR_NUMBER}" >>"${GITHUB_OUTPUT}"
-
-      - name: Merge translation PR after checks pass
-        if: steps.detect.outputs.has_changes == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
-          PR_CHECK_ATTEMPTS: 180
-        run: scripts/merge_checked_pr.sh "${GITHUB_REPOSITORY}" "${{ steps.pr.outputs.number }}"
+          echo "README translation automation is retired (2026-12-18)."
+          echo "Translated README output is updated on demand and reviewed like any other change."
+          echo "This workflow no longer translates, pushes readme/auto-translations or opens/merges a PR."
