@@ -106,6 +106,8 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。未合并 main、未打 tag、未发布、未操作生产 VPS。
 
+P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.json`、`acceptance.json` 与 `feature_contracts.json` 均保持 **34 OPS = 32 DUAL + OPS-14/27 APPROVED_DIFF**，无缺失/未知 OPS，fail/blocked/notRun 均为 0；OPS-14/27 的授权指纹与 `fingerprintOf` 证据文件 SHA-256 完全一致，批准记录 provenance 对原始审批文件的 SHA-256 也一致。发现 3 个仅需主 Agent 更新的索引 stale 字段：`menu-coverage-round147.json` 的 `catalogMessages=1562`（当前 1564）、`productHead=df8db257`（Round148 产品修复未重绑定）、`currentCI` 仍是 Round147 的旧描述。证据：`p2/ledger-consistency.json`。
+
 ### UX01–13 当前判定（本轮未升级）
 
 | 项 | 判定 | 本轮影响 |
@@ -142,6 +144,7 @@ P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。
 5. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
 6. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
 7. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
+8. 菜单覆盖账本 `catalogMessages` / `productHead` / `currentCI` 的当前 HEAD 重绑定：由主 Agent 集成，本轮只读发现未修改。
 
 ### 可复现命令（摘要）
 

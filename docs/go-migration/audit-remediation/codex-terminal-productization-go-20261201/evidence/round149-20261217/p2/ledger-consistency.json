@@ -1,0 +1,168 @@
+{
+  "kind": "round149-p2c-readonly-ledger-consistency",
+  "date": "2026-12-17",
+  "sourceHead": "9f670e5f275ff11c858c19555771053844a7a41f",
+  "readOnly": true,
+  "note": "No shared ledger, acceptance, contract, coverage or approval file was modified or re-signed.",
+  "files": [
+    {
+      "path": "tests/e2e-diff/ledger.json",
+      "sha256": "67970b07a20f04e4f0238dfc541e809ccbe62a5c923103c7ba959983bc15c940",
+      "bytes": 50325588,
+      "lastCommit": "cc30e083ec0ba39406d9b3fc872419724366b98a 2026-11-29 docs: record owner approval of Go OPS differences"
+    },
+    {
+      "path": "tests/go-parity/parity/cases/feature_contracts.json",
+      "sha256": "51c76d576ea2ff7f3d954562eb0422a0176af4ee7565179769f2f233ccde7848",
+      "bytes": 15584,
+      "lastCommit": "d0434438cb82e061885c6d5364bbf201921d2e2d 2026-11-19 feat(parity): sign F01-F28 with real container evidence"
+    },
+    {
+      "path": "docs/go-evolution/hardening/acceptance.json",
+      "sha256": "3150c426d92f2bbc776487080498b42d61f3047d899d5362c0b563644f2b96ff",
+      "bytes": 38415,
+      "lastCommit": "cc30e083ec0ba39406d9b3fc872419724366b98a 2026-11-29 docs: record owner approval of Go OPS differences"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/menu-coverage-round147.json",
+      "sha256": "9ec7532193e0aca8a6bac4e5c49e722db47caddf78f2fc3f2795338a32b59443",
+      "bytes": 13238,
+      "lastCommit": "422b881ed40658d67ed6ad268b40a53ed93a04f4 2026-12-17 docs: finalize round147 acceptance evidence"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approvals-20261129.json",
+      "sha256": "f216c3d9fe76a431947f513374dd28fbd5998073305061c138be39ff92f21c78",
+      "bytes": 2645,
+      "lastCommit": "cc30e083ec0ba39406d9b3fc872419724366b98a 2026-11-29 docs: record owner approval of Go OPS differences"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json",
+      "sha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d",
+      "bytes": 536,
+      "lastCommit": "cc30e083ec0ba39406d9b3fc872419724366b98a 2026-11-29 docs: record owner approval of Go OPS differences"
+    }
+  ],
+  "ops": {
+    "ledger": {
+      "opsTotal": 34,
+      "counts": {
+        "DUAL_SIDE_VERIFIED": 32,
+        "GO_ONLY": 0,
+        "FAIL": 0,
+        "BASH_ONLY": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0,
+        "APPROVED_DIFF": 2,
+        "APPROVED_SINGLE_SIDE": 0
+      },
+      "results": 34,
+      "uniqueIds": 34,
+      "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "approvedDiffIds": [
+        "OPS-14",
+        "OPS-27"
+      ]
+    },
+    "acceptance": {
+      "total": 34,
+      "dualSideVerified": 32,
+      "approvedDiffIds": [
+        "OPS-14",
+        "OPS-27"
+      ],
+      "failIds": [],
+      "blockedIds": [],
+      "notRunIds": [],
+      "codeSha": "74765d7a35841bfaebd8ad95e61960bb95640aaa",
+      "source": "tests/e2e-diff/ledger.json"
+    },
+    "denominatorAgrees": true,
+    "noMissingOrUnknownIds": true,
+    "approvedDifferences": [
+      {
+        "id": "OPS-14",
+        "verdict": "DIFF",
+        "approvalFingerprint": "cfc42942c2f2112735f471671cc744677a06927a7f9d8486e769f765b21617b5",
+        "fingerprintOf": "tests/e2e-diff/evidence/codex-ops14-85340b48-20261128/p2/OPS-14/ops.json",
+        "evidenceSha256": "cfc42942c2f2112735f471671cc744677a06927a7f9d8486e769f765b21617b5",
+        "fingerprintMatchesEvidence": true,
+        "scope": "documented-difference:go-bounded-xray-api-rate-sampling",
+        "provenanceContentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d",
+        "provenanceMatches": true,
+        "provenanceSourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json"
+      },
+      {
+        "id": "OPS-27",
+        "verdict": "DIFF",
+        "approvalFingerprint": "ca87ce9683ea6f2825ff90c3498583c5ebe26428fa0837325672cb68c7993aea",
+        "fingerprintOf": "tests/e2e-diff/evidence/ops27-current-7d3e19d9-20261127/p2/OPS-27/cert-clear-difference.json",
+        "evidenceSha256": "ca87ce9683ea6f2825ff90c3498583c5ebe26428fa0837325672cb68c7993aea",
+        "fingerprintMatchesEvidence": true,
+        "scope": "documented-difference:go-owned-certificate-cleanup",
+        "provenanceContentSha256": "c8fd957f86f0c224ed5948c53b11d5d1bd059fb017ffcaf9ad2d32804c42533d",
+        "provenanceMatches": true,
+        "provenanceSourcePath": "docs/go-migration/audit-remediation/codex-i18n-menu-20261128/evidence/owner-ops-difference-approval-20261129.json"
+      }
+    ]
+  },
+  "features": {
+    "baselineCommit": "3b2a5045fec4535e189a0b25ca27dc534945bab5",
+    "total": 28,
+    "statusCounts": {
+      "APPROVED_SAFE_DIVERGENCE": 2,
+      "VERIFIED_GO_PARITY": 26
+    },
+    "approvedDivergenceIds": [
+      "F20",
+      "F25"
+    ]
+  },
+  "menuCoverage": {
+    "currentRound": null,
+    "productHead": null,
+    "candidate": "r145d / r147a rebuild",
+    "catalogMessages": null,
+    "currentCI": null,
+    "opsLedger": {
+      "classification": "34 OPS retained: 32 DUAL plus OPS-14/27 prior APPROVED_DIFF",
+      "changedInRound147": false,
+      "note": "No historical approval is renewed by this evidence-only increment."
+    },
+    "overallGoal": "GOAL_NO_GO_OPEN"
+  },
+  "discrepancies": [
+    {
+      "item": "catalogMessages",
+      "ledgerValue": null,
+      "currentValue": 1564,
+      "source": "translate_go --check archived in gates/i18n-python.log",
+      "status": "STALE_INDEX_NEEDS_MAIN_AGENT"
+    },
+    {
+      "item": "menu coverage productHead/candidate",
+      "ledgerValue": [
+        null,
+        "r145d / r147a rebuild"
+      ],
+      "currentProductCommit": "3834a40bd",
+      "note": "Round148 product fix is not rebound in the coverage index",
+      "status": "STALE_INDEX_NEEDS_MAIN_AGENT"
+    },
+    {
+      "item": "currentCI",
+      "ledgerValue": null,
+      "currentObserved": "9f670e5f2: 30 success / 2 skipped / 0 failure (Round149)",
+      "status": "STALE_INDEX_NEEDS_MAIN_AGENT"
+    },
+    {
+      "item": "acceptance top-level codeSha vs ops.codeSha",
+      "values": [
+        "96f77eae8849e1f1a73f0d8e6dfaaac922255f03",
+        "74765d7a35841bfaebd8ad95e61960bb95640aaa"
+      ],
+      "note": "top-level acceptance and OPS ledger bind different historical SHAs; OPS section itself names ledger.json as source",
+      "status": "HISTORICAL_BINDING_DOCUMENTED"
+    }
+  ],
+  "verdict": "HISTORICAL_OPS_CONSISTENT__CURRENT_HEAD_NOT_REBOUND__NO_RELEASE"
+}
