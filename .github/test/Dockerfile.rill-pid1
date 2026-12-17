@@ -1,0 +1,27 @@
+# R1/R2: genuinely systemd-PID1 image for the clean-checkout native install.
+# Deliberately ships NO python/python2/python3 and no Zig toolchain: the whole
+# install must run from the checkout with the shipped native binaries only.
+ARG BASE=debian:12
+FROM ${BASE}
+ENV container=docker
+# Ubuntu/Debian archive pockets are occasionally caught mid-sync, so every
+# attempt starts from clean package lists (same retry shape as the Agent repo).
+RUN set -eux; \
+    for attempt in 1 2 3 4; do \
+      rm -rf /var/lib/apt/lists/*; \
+      if apt-get update -o Acquire::Retries=5 && \
+         DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+           -o Acquire::Retries=5 \
+           systemd systemd-sysv bash coreutils findutils gawk grep sed tar gzip util-linux \
+           passwd curl ca-certificates procps iproute2 psmisc openssl jq file; then \
+        break; \
+      fi; \
+      if [ "$attempt" = 4 ]; then exit 1; fi; \
+      sleep 10; \
+    done; \
+    rm -rf /var/lib/apt/lists/*; \
+    if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1 \
+       || command -v python2 >/dev/null 2>&1 || command -v zig >/dev/null 2>&1; then \
+         echo 'unexpected interpreter/compiler in the Rill qualification image' >&2; exit 1; fi
+STOPSIGNAL SIGRTMIN+3
+CMD ["/sbin/init"]
