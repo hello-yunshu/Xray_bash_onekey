@@ -4524,6 +4524,20 @@
       "reviewStatus": "unreviewed",
       "sourceHash": "0429bc389ded68a40eca18c79652be1153e5be8c2c5b857069aedfb96ff3bc21"
     },
+    "menu.summary.certDay": {
+      "source": "Certificate: %d day",
+      "context": "Menu home: certificate lifetime when exactly one day remains",
+      "translations": {
+        "en": "Certificate: %d day",
+        "zh": "证书剩余 %d 天",
+        "fr": "Certificat : %d jour",
+        "fa": "گواهی: %d روز",
+        "ru": "Сертификат: %d дн.",
+        "ko": "인증서: %d일"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "733a39efbb6dff7465e73930ba66e9dc91d26cda5819b4205077e6223e357a73"
+    },
     "menu.summary.certExpired": {
       "source": "Certificate: expired",
       "context": "Menu home: managed certificate has expired",
@@ -15345,6 +15359,20 @@
       },
       "reviewStatus": "unreviewed",
       "sourceHash": "26ef91d0380a43fb9c2d429b4b1850a5e838b0cc275aae0d5a44c64e1dcb153b"
+    },
+    "menu.home.compact.certDay": {
+      "source": "Cert %d day",
+      "context": "Menu home 40-column summary: exactly one day of managed certificate lifetime",
+      "translations": {
+        "en": "Cert %d day",
+        "zh": "证书 %d 天",
+        "fr": "Cert. %d j",
+        "fa": "گواهی %d روز",
+        "ru": "Серт. %d дн.",
+        "ko": "인증서 %d일"
+      },
+      "reviewStatus": "unreviewed",
+      "sourceHash": "e9ebc0c8869da20af5fedf0ba4a1ed737197f2ff009eeea1927576101e5f360c"
     },
     "menu.home.compact.certExpired": {
       "source": "Cert expired",

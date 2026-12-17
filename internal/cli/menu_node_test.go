@@ -105,6 +105,39 @@ func TestMenuNodeSummaryAndDetailsLocalizeWithoutSecrets(t *testing.T) {
 	}
 }
 
+func TestMenuCertificateRowUsesSingularDayOnlyForOne(t *testing.T) {
+	for _, lang := range []string{"en", "fr"} {
+		for _, tc := range []struct {
+			days int
+			want string
+		}{
+			{days: 0, want: i18n.T(lang, "menu.summary.certDays", 0)},
+			{days: 1, want: i18n.T(lang, "menu.summary.certDay", 1)},
+			{days: 2, want: i18n.T(lang, "menu.summary.certDays", 2)},
+		} {
+			data := menuDailyData{}
+			data.Certificate.State = menuDataKnown
+			data.Certificate.Value.RemainingDays = tc.days
+			row, ok := menuCertificateRow(lang, data)
+			if !ok || row.Text != tc.want {
+				t.Errorf("%s days=%d row=%q ok=%v want=%q", lang, tc.days, row.Text, ok, tc.want)
+			}
+			compact, ok := menuCertificateRow(lang, data, true)
+			compactKey := "menu.home.compact.certDays"
+			if tc.days == 1 {
+				compactKey = "menu.home.compact.certDay"
+			}
+			wantCompact := i18n.T(lang, compactKey, tc.days)
+			if !ok || compact.Text != wantCompact {
+				t.Errorf("%s compact days=%d row=%q ok=%v want=%q", lang, tc.days, compact.Text, ok, wantCompact)
+			}
+		}
+	}
+	if got := i18n.T("en", "menu.home.compact.certDay", 1); got != "Cert 1 day" {
+		t.Fatalf("English singular compact row = %q", got)
+	}
+}
+
 func TestMenuNodeMixedServiceStatesAreNotPaintedAllHealthy(t *testing.T) {
 	report := testMenuNodeReport()
 	rows := menuNodeSummaryRows("en", report)

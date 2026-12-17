@@ -1795,17 +1795,21 @@ func menuCertificateRow(lang string, data menuDailyData, compact ...bool) (menuR
 	switch data.Certificate.State {
 	case menuDataKnown:
 		info := data.Certificate.Value
+		daysKey := "menu.summary.certDays"
+		if info.RemainingDays == 1 {
+			daysKey = "menu.summary.certDay"
+		}
 		switch {
 		case info.Missing:
 			return menuRow{Text: i18n.T(lang, key("menu.summary.certMissing")), Tone: menuToneWarning}, true
 		case info.Expired:
 			return menuRow{Text: i18n.T(lang, key("menu.summary.certExpired")), Tone: menuToneError}, true
 		case info.UserManaged:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certUserManaged")), info.RemainingDays), Tone: menuToneMuted}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key(daysKey)), info.RemainingDays), Tone: menuToneMuted}, true
 		case info.Due:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certDays")), info.RemainingDays), Tone: menuToneWarning}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key(daysKey)), info.RemainingDays), Tone: menuToneWarning}, true
 		default:
-			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key("menu.summary.certDays")), info.RemainingDays), Tone: menuToneNormal}, true
+			return menuRow{Text: fmt.Sprintf(i18n.T(lang, key(daysKey)), info.RemainingDays), Tone: menuToneNormal}, true
 		}
 	case menuDataNotApplicable:
 		return menuRow{Text: i18n.T(lang, key("menu.summary.certNotApplicable")), Tone: menuToneMuted}, true
