@@ -11,8 +11,16 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "605c271a7: 8/8 workflow runs success; 32 checks = 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; snapshots under evidence/round149-20261217/ci/head-605c271a7-*",
-  "ciAtReportingBase": "index integration 11d889578 = INCONCLUSIVE (7 success / 23 cancelled / 1 release-gate failure / 1 skipped, superseded by the later push); CI archive 0fac0999d still running at close-out; neither is scored as PASS",
+  "currentCI": "ee9c2bb38: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; 0fac0999d was INCONCLUSIVE (cancelled by the later push); snapshots under evidence/round150-20261217/ and evidence/round149-20261217/ci/",
+  "ciAtReportingBase": "Round150 close-out commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "round150Increment": {
+    "evidence": "evidence/round150-20261217/",
+    "report": "report-cloud-round150-20261217.md",
+    "kind": "capability-probe-and-sandbox-real-write-path",
+    "writePathMatrix": "10/10 groups PASS: backup create/verify/restore in six languages; user add/list/remove and inbound-port 443->8443->443 in zh/en; sandbox root only, no systemd unit, listener or client data plane",
+    "liveNodeBlockers": "passwordless root exists but CapEff/CapBnd lacks CAP_SYS_ADMIN; PID1 is tini with no systemd; apt mirror has 709 packages without podman/docker.io/uidmap/crun/debootstrap; unblock by a root+systemd VM, a CAP_SYS_ADMIN runtime, or an installed disposable node with SSH",
+    "note": "Coverage ledger stays at Round149 because Round150 adds write-path evidence, not new menu screens."
+  },
   "latestCompleteContractScreenBaseline": {
     "round": 146,
     "productHead": "df8db2579",
