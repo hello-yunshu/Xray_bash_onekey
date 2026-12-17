@@ -94,7 +94,14 @@
 
 ## 6. CI（真实）
 
-待推送后回填：新 HEAD、`gh run list` 的 check 统计与失败作业原文。
+| HEAD | 运行 | 结果 |
+|---|---|---|
+| `f25fd4a95`（首版证据） | 7 个 workflow | 6 success；`Test Install` failure：`security-regression` 报 `no production output path carries a literal ANSI escape (found 3972)`，`release-gate` 传递失败 |
+| `8a301a85b`（修正证据文件分类） | 7 个 workflow | **全部 success**；`Test Install` = 23 success / 1 skipped（`release-candidate-gate`）/ 0 failure |
+
+- `f25fd4a95` 的失败原因：PTY 原始日志被命名为 `.raw.txt`，绕过了颜色门禁对 `.raw.log` 的 terminal-evidence 分类；不是产品代码问题。修正方式：恢复 `.raw.log` 后缀（门禁既有豁免），并在 `pty_matrix.py` 内用 `chr(27)` 生成 ESC，源码不再携带字面转义。**未修改门禁、未放宽门禁、未加白名单**。
+- `8a301a85b` 的 `security-regression` 原文：`PASS: no production output path carries a literal ANSI escape (found 0)`、`PASS: no README/doc example carries a literal ANSI escape (found 0)`、`Result: 101 passed, 0 failed`、`release-gate PASS`。
+- 运行 ID：`Go CLI catalog` 50149274859、`Privacy Guard` 50149274909、`Go preview qualification` 50149274995、`Go real-root change acceptance` 50149274979、`Go production parity release qualification` 50149274915、`Go parity stage gate` 50149274847、`Test Install` 50149274922。
 
 ## 7. 复现
 
