@@ -6,6 +6,29 @@
   "branch": "work/go-hardening-parity-20261119",
   "productCommit": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
   "evidenceCommit": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "indexIntegrationHead": "11d88957804438a2f4d09ff4a980e7d01701ec7d",
+  "evidenceCI": {
+    "head": "605c271a75cab0ee01ef500c23082f437cf31978",
+    "workflowRuns": "8/8 success, including Test Install run 50067534113",
+    "checks": "32 total = 30 success / 2 skipped / 0 failure",
+    "skippedNotPass": [
+      "release-candidate-gate",
+      "generate-review-artifact"
+    ],
+    "testInstall": "23 success / 1 skipped (release-candidate-gate) / 0 failure",
+    "snapshots": [
+      "ci/head-605c271a7-check-runs.json",
+      "ci/head-605c271a7-runs.json",
+      "ci/head-605c271a7-test-install-jobs.json"
+    ],
+    "boundary": "Green CI proves the color/privacy/Go gates and the existing Test Install matrix, not the main contract, live-node behaviour, owner visual acceptance or release authorization. Skipped jobs are recorded as skipped, not PASS."
+  },
+  "indexIntegration": {
+    "head": "11d88957804438a2f4d09ff4a980e7d01701ec7d",
+    "diffVsEvidenceCommit": "docs-only: this index, menu-coverage-round149.json, root menu-coverage.json, root evidence-index.json, design-screen-matrix-round133.json and the Round149 report; no cmd/ or internal/ change",
+    "ci": "read against the real API for this HEAD and reported separately; a later pointer commit again requires its own snapshot",
+    "newHeadRule": "No earlier SHA result is inherited by a later documentation commit."
+  },
   "catalogMessages": 1564,
   "overallGoal": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": "NO",

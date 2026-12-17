@@ -97,6 +97,13 @@
   "ci": {
     "productHeadSnapshot": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
     "evidenceHeadSnapshot": "evidence/round149-20261217/ci/head-605c271a7-check-runs.json",
+    "evidenceHeadRuns": "evidence/round149-20261217/ci/head-605c271a7-runs.json",
+    "evidenceHeadTestInstall": "evidence/round149-20261217/ci/head-605c271a7-test-install-jobs.json",
+    "evidenceHeadResult": "8/8 workflow runs success; 32 checks = 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure",
+    "skippedNotPass": [
+      "release-candidate-gate",
+      "generate-review-artifact"
+    ],
     "newHeadRule": "Any later index/report commit requires its own real GitHub Actions snapshot; an earlier green SHA is not inherited."
   },
   "notClosed": [

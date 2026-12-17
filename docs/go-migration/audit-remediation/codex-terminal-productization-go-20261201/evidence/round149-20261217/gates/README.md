@@ -36,3 +36,5 @@
 - 3834a40bd 原始失败日志（`found 3` 与三处 DETAIL）已归档为 `../ci/head-3834a40bd-security-regression.sanitized.log`，未改写原始流。
 - P1-A 可重放：`python3 .../p1a/replay_signal_matrix.py --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/replay-p1a --all`，18/18 与归档一致；日志 `p1a-replay.log`。
 - `8c36c7794` 真实 CI：8/8 workflow success，32 checks = 30 success / 2 skipped / 0 failure；Test Install run `50062486726` = 23 success / 1 skipped / 0 failure。API 快照：`../ci/head-8c36c7794-*`。
+- `605c271a7`（P1-C 证据提交）真实 CI：8/8 workflow runs success（Test Install run `50067534113`），32 checks = 30 success / 2 skipped / 0 failure，Test Install 23 success / 1 skipped / 0 failure；skipped 为 `release-candidate-gate` 与 `generate-review-artifact`，未计为 PASS。API 快照：`../ci/head-605c271a7-*`。
+- 随后的 `11d889578` 为文档/索引集成提交，未继承 `605c271a7` 的结果，需按新 HEAD 重新读取真实 CI。

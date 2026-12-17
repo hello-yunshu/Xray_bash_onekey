@@ -107,6 +107,10 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 `8c36c7794` 的真实 GitHub Actions 已完成：**8/8 workflow success；32 checks = 30 success / 2 skipped / 0 failure**。Test Install run `50062486726` 为 **23 success / 1 skipped / 0 failure**，skipped 仅 `release-candidate-gate`。证据：`ci/head-8c36c7794-check-runs.json`、`ci/head-8c36c7794-runs.json`、`ci/head-8c36c7794-test-install-jobs.json`。
 
+P1-C 证据提交 `605c271a7` 的真实 CI 同样完成：**8/8 workflow runs success**（含 Test Install run `50067534113`）；**32 checks = 30 success / 2 skipped / 0 failure**；Test Install 为 **23 success / 1 skipped / 0 failure**。两个 skipped 分别是 `release-candidate-gate`（条件未满足）与 `generate-review-artifact`（需受保护 ref 与翻译凭据），按 skipped 记录，**不写成 PASS**。证据：`ci/head-605c271a7-check-runs.json`、`ci/head-605c271a7-runs.json`、`ci/head-605c271a7-test-install-jobs.json`。
+
+随后的索引集成提交 `11d889578` 只改文档（`menu-coverage-round149.json`、根 `menu-coverage.json`、两份 `evidence-index.json`、`design-screen-matrix-round133.json` 的 Round149 补充与本报告），未改 `cmd/`、`internal/`、`go.mod` 或 `go.sum`。按新 HEAD 规则，它**不继承** `605c271a7` 的结果，其自身 CI 另以真实 API 读取；任何再往后的指针提交同样需要新的快照。
+
 七类命令的真实健康节点、写操作和事务阶段动态输出仍未穷尽；本矩阵只关闭默认只读状态子集。service 直接 CLI 的第一方安全错误保持固定英文，菜单提供本地化安全摘要与固定英文详情，未冒称完整六语化。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
 
 ## 6. P2 与整体状态
