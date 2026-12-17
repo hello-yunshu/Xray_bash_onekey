@@ -16,6 +16,8 @@ on:
       - 'scripts/rill*'
       - 'repository_files/rill_integration/**'
       - 'assets/**'
+      - '.github/test/test_rill*'
+      - '.github/test/Dockerfile.rill-pid1'
       - '.github/workflows/rill-xray-agent.yml'
   pull_request:
     paths:
@@ -23,6 +25,8 @@ on:
       - 'scripts/rill*'
       - 'repository_files/rill_integration/**'
       - 'assets/**'
+      - '.github/test/test_rill*'
+      - '.github/test/Dockerfile.rill-pid1'
       - '.github/workflows/rill-xray-agent.yml'
   workflow_dispatch:
 
@@ -113,4 +117,49 @@ jobs:
       - name: RillML no-downstream-build gate (Xray must never compile RillML, §44)
         run: python3 rill-canonical/scripts/verify_no_build_gate.py --root "$GITHUB_WORKSPACE"
 
+      - name: Release input dry run (asset names, three helpers, manifest, pin; nothing published)
+        run: bash .github/test/test_rill_release_pin_dryrun.sh "$GITHUB_WORKSPACE/rill-canonical"
+
       - run: bash .github/test/test_rill_xray_agent.sh
+
+      # R1/R2: the clean-checkout/offline trust chain and the release-version
+      # gate are only meaningful when the REAL install.sh functions run, so they
+      # are gated here (this workflow triggers on install.sh / scripts/rill* /
+      # rill_integration / assets changes).
+      - name: Release-version gate (R2)
+        run: bash .github/test/test_rill_native_version_gate.sh
+
+      - name: Clean checkout and offline trust chain (R1)
+        run: bash .github/test/test_rill_local_checkout_trust.sh
+
+      - name: Bootstrap delivery and helper override precedence (D01/D03, R1)
+        run: bash .github/test/test_rill_bootstrap_delivery.sh
+
+  clean-checkout-install:
+    # R1 acceptance: the documented entry performs a REAL install (root, real
+    # systemd PID1, no interpreter) from a clean checkout with the network
+    # disabled. The staged DESTDIR test above cannot prove unit lifecycle.
+    name: Clean checkout native install (debian12 PID1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Build interpreter-free systemd PID1 image
+        run: docker build -t rxa-rill-pid1 -f .github/test/Dockerfile.rill-pid1 .github/test
+
+      - name: Real clean-checkout install in systemd PID1
+        run: |
+          set -euo pipefail
+          docker run -d --name rxa-rill-pid1 --privileged --cgroupns=host \
+            -v /sys/fs/cgroup:/sys/fs/cgroup:rw \
+            -v "$PWD:/repo:ro" rxa-rill-pid1 /sbin/init
+          trap 'docker rm -f rxa-rill-pid1 >/dev/null 2>&1 || true' EXIT
+          for _ in $(seq 1 60); do
+            docker exec rxa-rill-pid1 test -S /run/systemd/private 2>/dev/null && break
+            sleep 1
+          done
+          docker exec rxa-rill-pid1 bash /repo/.github/test/test_rill_clean_checkout_install.sh
+

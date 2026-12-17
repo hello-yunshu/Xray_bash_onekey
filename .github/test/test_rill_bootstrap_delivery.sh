@@ -64,6 +64,28 @@ else
     ok "bootstrap rejects a helper whose SHA-256 does not match the pin"
 fi
 
+# R1/R2: the alias RILL_XRAY_AGENT_INSTALL_HELPER must never bypass the pin,
+# and it may never name a different file than the verified helper (otherwise a
+# caller could verify A and execute B).
+if env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" \
+    RILL_XRAY_AGENT_INSTALL_HELPER="${HELPER}" \
+    DESTDIR="${TMP_ROOT}/alias-no-pin" bash "${BOOTSTRAP}" >/dev/null 2>&1; then
+    bad "bootstrap accepted an alias helper without an external pin"
+else
+    ok "bootstrap rejects INSTALL_HELPER without an external pin"
+fi
+CP_HELPER="${TMP_ROOT}/other-helper"
+cp "${HELPER}" "${CP_HELPER}"
+chmod 755 "${CP_HELPER}"
+if env RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}" RILL_XRAY_AGENT_BUNDLE_SHA256="${ACTUAL}" \
+    RILL_XRAY_AGENT_HELPER_FILE="${HELPER}" RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA}" \
+    RILL_XRAY_AGENT_INSTALL_HELPER="${CP_HELPER}" \
+    DESTDIR="${TMP_ROOT}/alias-conflict" bash "${BOOTSTRAP}" >/dev/null 2>&1; then
+    bad "bootstrap accepted conflicting helper/alias paths"
+else
+    ok "bootstrap rejects a helper alias that names a different file"
+fi
+
 export RILL_XRAY_AGENT_BUNDLE_FILE="${ASSET}"
 export RILL_XRAY_AGENT_HELPER_FILE="${HELPER}"
 export RILL_XRAY_AGENT_HELPER_SHA256="${HELPER_SHA}"
