@@ -7,10 +7,16 @@
 #   docker exec <ctr> bash /repo/.github/test/test_rill_clean_checkout_install.sh
 #
 # Covers the required matrix rows:
-#   * clean checkout, no preset environment  -> real install, helper recorded
 #   * complete offline material, no network  -> real install, native observer
+#   * clean checkout, no preset environment  -> real install, helper recorded
+#   * tampered / incomplete material         -> refused before anything runs
 #   * reinstall                              -> config and service preserved
-#   * tampered material                      -> refused, old service unchanged
+#   * failed install after a good one        -> old service/config bytes intact
+#
+# Note on delegation: on an already installed host `install.sh` sources the
+# installed manager and routes "install" through it (that is the documented
+# behaviour). The fallback functions -- which own the checkout pin path -- are
+# reached on a clean host, or in tests through RILL_XRAY_AGENT_MANAGER.
 
 set -uo pipefail
 
@@ -52,20 +58,64 @@ done
 check "PID1 is systemd" test "$(ps -p 1 -o comm=)" = systemd
 
 # The checkout is the only material used: bundle, pin and helper all come from
-# it, and the run is executed with the network namespace unshared.
-install_offline() { # checkout-dir
-    unshare -n bash -c "
-        cd '$1' || exit 1
-        export _TEST_MODE=1
-        # shellcheck source=/dev/null
-        source ./install.sh >/dev/null 2>&1 || exit 1
-        rxa_install_bootstrap
-    "
+# it, and every run executes with the network namespace unshared.
+install_entry() { # checkout-dir [fallback|manager]
+    local mode=${2:-auto}
+    unshare -n bash -s -- "$1" "${mode}" <<'SH'
+set -u
+checkout=$1
+mode=$2
+cd "$checkout" || { echo "cannot enter ${checkout}" >&2; exit 90; }
+export _TEST_MODE=1
+export RILL_XRAY_AGENT_ACCEPT_TEST_RISK=1
+[[ "${mode}" == "fallback" ]] && export RILL_XRAY_AGENT_MANAGER=/nonexistent-manager
+# shellcheck source=/dev/null
+source ./install.sh
+if declare -F rxa_install_bootstrap >/dev/null 2>&1; then
+    rxa_install_bootstrap
+    exit $?
+fi
+if [[ "${mode}" == "fallback" ]]; then
+    echo "checkout fallback functions were not defined" >&2
+    exit 91
+fi
+# Installed host: install.sh delegates to the installed manager, exactly like
+# the documented menu item does.
+rxa_dispatch install
+SH
 }
 
-# --- 1. clean checkout, no preset environment, no network ------------------
+# --- 1. tampered material is refused before anything runs -----------------
+rm -rf /tmp/rill-bad && cp -a "${REPO}" /tmp/rill-bad
+printf 'x' >>/tmp/rill-bad/assets/rill-xray-agent-xray-bundle.tar.gz
+if install_entry /tmp/rill-bad fallback >/tmp/rill-bad.log 2>&1; then
+    bad "tampered bundle was accepted"
+else
+    ok "tampered bundle refused"
+fi
+grep -q 'bundle 与可信摘要不一致' /tmp/rill-bad.log \
+    && ok "tampered bundle refusal names the digest mismatch" \
+    || bad "tampered bundle refusal has no explicit diagnostic: $(tail -2 /tmp/rill-bad.log)"
+check "tampered bundle installed nothing" test ! -e /opt/rill-xray-agent
+
+# --- 2. a pin without this architecture is refused up front ---------------
+rm -rf /tmp/rill-noarch && cp -a "${REPO}" /tmp/rill-noarch
+jq --arg t "${TRIPLE}" 'del(.nativeHelpers[$t])' \
+    "/tmp/rill-noarch/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >/tmp/pin.json
+mv /tmp/pin.json "/tmp/rill-noarch/repository_files/rill_integration/RILL_CANONICAL_PIN.json"
+if install_entry /tmp/rill-noarch fallback >/tmp/rill-noarch.log 2>&1; then
+    bad "pin without this architecture was accepted"
+else
+    ok "pin without this architecture refused"
+fi
+grep -q 'Canonical Pin 缺少当前架构' /tmp/rill-noarch.log \
+    && ok "missing-architecture refusal explains how to supply the helper" \
+    || bad "missing-architecture refusal has no explicit diagnostic: $(tail -2 /tmp/rill-noarch.log)"
+check "missing architecture installed nothing" test ! -e /opt/rill-xray-agent
+
+# --- 3. clean checkout, no preset environment, no network ------------------
 INSTALL_LOG=/tmp/rill-clean-install.log
-if install_offline "${REPO}" 2>&1 | tee "${INSTALL_LOG}"; then
+if install_entry "${REPO}" >"${INSTALL_LOG}" 2>&1; then
     ok "clean checkout install (network disabled) exit 0"
 else
     bad "clean checkout install failed"
@@ -96,10 +146,11 @@ check "native manage status" bash -c \
 check "native root policy" /opt/rill-xray-agent/bin/rill-xray-agent-root-policy status
 check "config installed" test -f /etc/rill-xray-agent/config.json
 
-# --- 2. reinstall keeps the configuration and the service ------------------
+# --- 4. reinstall through the installed manager keeps everything -----------
 CONFIG_SHA=$(sha256sum /etc/rill-xray-agent/config.json | awk '{print $1}')
-if install_offline "${REPO}" >/tmp/rill-reinstall.log 2>&1; then
-    ok "reinstall exit 0"
+RUNTIME_SHA=$(sha256sum /opt/rill-xray-agent/bin/rill-xray-agent-runtime | awk '{print $1}')
+if install_entry "${REPO}" manager >/tmp/rill-reinstall.log 2>&1; then
+    ok "reinstall through the installed manager exit 0"
 else
     bad "reinstall failed"
     tail -20 /tmp/rill-reinstall.log
@@ -111,18 +162,15 @@ check "runtime active after reinstall" systemctl is-active --quiet rill-xray-age
 check "health after reinstall" bash -c \
     '/opt/rill-xray-agent/bin/rill-xray-agent --json health | grep -q "\"status\": \"ready\""'
 
-# --- 3. tampered material is refused and changes nothing -------------------
-RUNTIME_SHA=$(sha256sum /opt/rill-xray-agent/bin/rill-xray-agent-runtime | awk '{print $1}')
-rm -rf /tmp/rill-bad && cp -a "${REPO}" /tmp/rill-bad
-printf 'x' >>/tmp/rill-bad/assets/rill-xray-agent-xray-bundle.tar.gz
-if install_offline /tmp/rill-bad >/tmp/rill-bad.log 2>&1; then
-    bad "tampered bundle was accepted"
+# --- 5. a failed checkout install leaves the running host untouched --------
+if install_entry /tmp/rill-bad fallback >/tmp/rill-bad-after.log 2>&1; then
+    bad "tampered bundle was accepted on an installed host"
 else
-    ok "tampered bundle refused"
+    ok "tampered bundle refused on an installed host"
 fi
-grep -q 'bundle 与可信摘要不一致' /tmp/rill-bad.log \
-    && ok "tampered bundle refusal names the digest mismatch" \
-    || bad "tampered bundle refusal has no explicit diagnostic: $(tail -2 /tmp/rill-bad.log)"
+grep -q 'bundle 与可信摘要不一致' /tmp/rill-bad-after.log \
+    && ok "installed-host refusal names the digest mismatch" \
+    || bad "installed-host refusal has no explicit diagnostic: $(tail -2 /tmp/rill-bad-after.log)"
 [[ "$(sha256sum /opt/rill-xray-agent/bin/rill-xray-agent-runtime | awk '{print $1}')" == "${RUNTIME_SHA}" ]] \
     && ok "failed install left the installed runtime untouched" \
     || bad "failed install replaced the installed runtime"
@@ -130,22 +178,6 @@ grep -q 'bundle 与可信摘要不一致' /tmp/rill-bad.log \
     && ok "failed install left the configuration untouched" \
     || bad "failed install changed the configuration"
 check "runtime still active after the failed install" systemctl is-active --quiet rill-xray-agent-runtime
-
-# --- 4. a pin without this architecture is refused up front ---------------
-rm -rf /tmp/rill-noarch && cp -a "${REPO}" /tmp/rill-noarch
-jq --arg t "${TRIPLE}" 'del(.nativeHelpers[$t])' \
-    "/tmp/rill-noarch/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >/tmp/pin.json
-mv /tmp/pin.json "/tmp/rill-noarch/repository_files/rill_integration/RILL_CANONICAL_PIN.json"
-if install_offline /tmp/rill-noarch >/tmp/rill-noarch.log 2>&1; then
-    bad "pin without this architecture was accepted"
-else
-    ok "pin without this architecture refused"
-fi
-grep -q 'Canonical Pin 缺少当前架构' /tmp/rill-noarch.log \
-    && ok "missing-architecture refusal tells how to supply the helper" \
-    || bad "missing-architecture refusal has no explicit diagnostic"
-check "runtime still active after the missing-architecture attempt" \
-    systemctl is-active --quiet rill-xray-agent-runtime
 
 printf '\nCLEAN CHECKOUT INSTALL TOTALS: %d PASS, %d FAIL\n' "${PASS}" "${FAIL}"
 [[ ${FAIL} -eq 0 ]]
