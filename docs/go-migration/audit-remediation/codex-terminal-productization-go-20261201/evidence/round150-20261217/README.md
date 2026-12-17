@@ -47,7 +47,7 @@
 
 共同校验：每例记录 argv/rc/stdout/stderr、被替换为 `<sandbox-root>` 的脱敏路径、root 前后快照与 `changedPaths`；非交互输出无原始 ESC。
 
-门禁记录：首次暂存后颜色门禁报 `found 1`，定位为本脚本中 `b"\x1b"` 字面写法；改为 `bytes([27])` 后矩阵重跑仍 PASS，门禁恢复 `101 passed / 0 failed`（production-risk=0、docs=0），隐私 `0 finding(s)`。未修改扫描器、未添加目录豁免。
+门禁记录：首次暂存后颜色门禁报 `found 1`，定位为本脚本用字节串字面量写了转义拼写；改为 `bytes([27])` 后矩阵重跑仍 PASS，门禁恢复 `101 passed / 0 failed`（production-risk=0、docs=0），隐私 `0 finding(s)`。未修改扫描器、未添加目录豁免。该说明最初的原样写法在 CI `security-regression` 的文档扫描中被判为 doc-example 风险（详见 Round151 记录），已改写措辞。
 
 ### 边界（不得升级）
 

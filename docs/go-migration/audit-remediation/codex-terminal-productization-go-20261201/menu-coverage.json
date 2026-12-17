@@ -11,8 +11,16 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "ee9c2bb38: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; 0fac0999d was INCONCLUSIVE (cancelled by the later push); snapshots under evidence/round150-20261217/ and evidence/round149-20261217/ci/",
-  "ciAtReportingBase": "Round150 close-out commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "currentCI": "17853daae: security-regression failed on a documentation escape spelling (production-risk stayed 0), fixed by rewording only; ee9c2bb38 30 success / 2 skipped / 0 failure remains the last fully green HEAD; new HEAD requires a fresh read",
+  "ciAtReportingBase": "Round151 fix commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "round151Increment": {
+    "evidence": "evidence/round151-20261217/",
+    "report": "report-cloud-round151-20261217.md",
+    "kind": "ci-fix-and-six-language-readonly-paths",
+    "readonlyMatrix": "30/30 records PASS: cert status json/human/missing, log access read, ops summary unknown service state; six languages; zero writes",
+    "fix": "only the Round150 README wording changed; no scanner relaxation, no exemption, original failure log kept",
+    "note": "Coverage ledger stays at Round149; Round151 adds read-only path evidence, not new menu screens."
+  },
   "round150Increment": {
     "evidence": "evidence/round150-20261217/",
     "report": "report-cloud-round150-20261217.md",
