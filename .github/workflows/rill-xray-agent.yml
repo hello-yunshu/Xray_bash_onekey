@@ -132,6 +132,9 @@ jobs:
       - name: Clean checkout and offline trust chain (R1)
         run: bash .github/test/test_rill_local_checkout_trust.sh
 
+      - name: Offline kit missing bundle never falls back to the Release (R3)
+        run: bash .github/test/test_rill_offline_missing_bundle.sh
+
       - name: Bootstrap delivery and helper override precedence (D01/D03, R1)
         run: bash .github/test/test_rill_bootstrap_delivery.sh
 

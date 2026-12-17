@@ -1243,12 +1243,39 @@ fi
 # Paths honour RILL_XRAY_AGENT_* + DESTDIR (same sandbox semantics as the
 # agent scripts) so confirm tests and _TEST_MODE runs never touch /etc,/var.
 rxa_root() { printf '%s%s' "${DESTDIR:-}" "$1"; }
+
+# R3: a local Rill kit (source checkout or a transferred offline kit) carries
+# Rill sources next to install.sh, while an installed host runs the menu from
+# /usr/local/bin and a standalone downloaded script has no markers at all.
+# A missing local bundle therefore means "broken kit" here, and "online" only
+# when none of these markers exists. Installed trees are deliberately not
+# consulted: a file that happens to sit under /etc is not offline intent.
+rxa_local_rill_kit() {
+    local dir=$1
+    [[ -n "${RILL_XRAY_AGENT_BUNDLE_FILE:-}" ]] && return 0
+    [[ -d "${dir}/repository_files/rill_integration" ]] && return 0
+    [[ -d "${dir}/assets/zig" ]] && return 0
+    [[ -f "${dir}/repository_files/scripts/rill_xray_agent_bootstrap.sh" ]] && return 0
+    [[ -f "${dir}/scripts/rill_xray_agent_bootstrap.sh" ]] && return 0
+    return 1
+}
+
+# True when the installed payload is the native implementation. Used to refuse
+# a silent native -> legacy downgrade: shell_version <= 3.3.6 only has a legacy
+# Release, so "reconciling" it over a native install would replace working
+# native binaries with the retired Python-era payload.
+rxa_installed_native() {
+    local marker
+    marker=$(rxa_root /etc/rill-xray-agent/implementation.json)
+    [[ -f ${marker} ]] && grep -q '"implementation"[[:space:]]*:[[:space:]]*"zig"' "${marker}"
+}
+
 rxa_install_bootstrap(){
     local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
     local bundle expected pinned_asset pinned_sha mode=${1:-}
     local -a install_args=()
     source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-    bundle="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz"
+    bundle="${RILL_XRAY_AGENT_BUNDLE_FILE:-${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz}"
 
     # Reinstalling over a running payload must use the transactional upgrade
     # path: a plain copy over live binaries fails with ETXTBSY and leaves no
@@ -1263,6 +1290,17 @@ rxa_install_bootstrap(){
     # No local payload (installed deployment): the immutable Release channel
     # owns both the bundle and the helper of that exact version.
     if [[ ! -f ${bundle} ]]; then
+        # R3: an identifiable local kit that lost its bundle must never fall
+        # back to the Release channel. Doing so downloaded 3.3.6 (legacy) and
+        # ran the retired installer over a native deployment. Fail closed,
+        # before any network access, and say exactly what is missing.
+        if rxa_local_rill_kit "${source_dir}"; then
+            triple=$(rxa_native_triple 2>/dev/null || printf 'unknown')
+            echo "离线 Rill 套件缺少安装包：${bundle}" >&2
+            echo "目标架构：${triple}。请补齐该文件（或 repository_files 下的同步副本），或显式提供 RILL_XRAY_AGENT_BUNDLE_FILE + RILL_XRAY_AGENT_BUNDLE_SHA256 与 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256。" >&2
+            echo "本地套件缺件时不会转入 Release 在线安装，也不执行旧版安装器。" >&2
+            return 1
+        fi
         rxa_release_bundle_install "${shell_version}" "${mode}" "" "" \
             "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
         return $?
@@ -12780,6 +12818,27 @@ rxa_reconcile_release() {
         rxa_stage_done 2 "检测 Rill Xray AI 运维助手" "已安装"
     else
         rxa_stage_done 2 "检测 Rill Xray AI 运维助手" "— 未安装"
+    fi
+    # R3: never let a shell-version reconciliation downgrade a native install.
+    # shell_version 3.3.6 has only a legacy Release, so continuing here would
+    # download the retired Python-era payload and overwrite the native binaries
+    # the host is already running. The marker is committed so the next startup
+    # does not retry; a later native Release still upgrades normally.
+    if ((installed)) && [[ "${channel}" == "legacy" ]] && rxa_installed_native; then
+        echo "已安装 Rill 原生实现；${version} 的 Release 仅提供旧版载荷，保留当前原生实现、不执行在线降级" >&2
+        rxa_stage_done 3 "下载并校验 Rill 更新包" "— 保留原生实现"
+        # The marker only stops the next startup from repeating this check. It
+        # is best effort: an unwritable /etc must never turn the refusal into a
+        # failure, and the retry re-enters the same zero-download branch.
+        if mkdir -p "$(dirname "${managed_file}")" 2>/dev/null &&
+            printf '%s\n' "${version}" >"${managed_file}.tmp.$$" 2>/dev/null &&
+            mv -f "${managed_file}.tmp.$$" "${managed_file}" 2>/dev/null; then
+            :
+        else
+            rm -f "${managed_file}.tmp.$$" 2>/dev/null || true
+            echo "提示：未能写入 ${managed_file}，下次启动会重新检查（不会下载旧版载荷）" >&2
+        fi
+        return 0
     fi
     rxa_stage_begin 3 "下载并校验 Rill 更新包"
     if ((installed)); then
