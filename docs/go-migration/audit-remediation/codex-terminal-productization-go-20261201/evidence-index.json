@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "currentRound": 154,
+  "currentRound": 155,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "product 8c36c7794b1de73f10088b73b29aa4a6bc503ef9; last fully green CI HEAD a9a953306fc6",
+  "productAndEvidenceHead": "product 8c36c7794b1de73f10088b73b29aa4a6bc503ef9; last green CI head a9a953306fc6 (2820a6597 queued at read time)",
   "productCommit": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
   "candidate": "idleleo-r152-clean c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec; VM used the same binary",
   "candidateSha256": "c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec",
@@ -34,11 +34,11 @@
   "candidateSha256Round107c": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round154-20261218/",
+  "currentEvidence": "evidence/round155-20261218/",
   "currentChecksums": null,
   "currentBinaryChecksums": "evidence/round149-20261217/gates/binaries.sha256",
   "currentChecksumsNote": "Rounds 149-153 have per-record artifact hashes and a binary checksum file, not a whole-evidence-tree SHA256SUMS manifest; VM image SHA512 is in evidence/round153-20261218/vm/image-verify.txt.",
-  "currentReport": "report-cloud-round154-20261218.md",
+  "currentReport": "report-cloud-round155-20261218.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "menu-coverage-round149.json",
   "currentScreenMatrix": "evidence/round146-20261216/canonical-grid-check.json",
@@ -753,5 +753,11 @@
     "evidence": "evidence/round154-20261218/",
     "report": "report-cloud-round154-20261218.md",
     "note": "TLS+WS reinstall blocked by the product's Nginx version fetch from GitHub raw inside QEMU slirp; rc=0 with retained config is not a mode switch; PTY home still refused by the TTY check with six raw logs kept. Deferred sandbox items carry no resource blocker."
+  },
+  "round155Increment": {
+    "evidence": "evidence/round155-20261218/",
+    "report": "report-cloud-round155-20261218.md",
+    "vm": "evidence/round155-20261218/vm/",
+    "note": "Emulated TLS+WS node: mode/transport/nginxVerified verified, six 80x24 PTY home records with Cert 1 day; emulated host only, no client data plane."
   }
 }
