@@ -33,6 +33,20 @@ func TestChineseCatalogHasNoAccidentalKoreanOrJapaneseText(t *testing.T) {
 	}
 }
 
+func TestDoctorRuntimeParseRussianSaysParsedNotMerelyReadable(t *testing.T) {
+	got := T("ru", "cli.doctor.check.runtimeParsesNoValidator")
+	if !strings.Contains(got, "успешно разобрана") {
+		t.Fatalf("Russian doctor runtime message weakens successful parsing: %q", got)
+	}
+}
+
+func TestDoctorRuntimeParseKoreanKeepsWordBoundary(t *testing.T) {
+	got := T("ko", "cli.doctor.check.runtimeParsesNoValidator")
+	if !strings.Contains(got, "구성을 분석할") {
+		t.Fatalf("Korean doctor runtime message lost a word boundary: %q", got)
+	}
+}
+
 func TestCatalogFormatStringsFormatWithoutDiagnostics(t *testing.T) {
 	arguments := map[string][]any{
 		"help":            {"0.2.0-test"},
