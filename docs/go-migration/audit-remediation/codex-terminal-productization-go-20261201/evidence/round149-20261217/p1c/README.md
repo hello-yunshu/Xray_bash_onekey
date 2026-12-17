@@ -16,6 +16,24 @@
 
 这证明：既有 catalog 六语完整、消息接入静态检查通过、格式合同校验通过；**不等于**所有动态人类消息都已逐条人工复核，也不等于在线增量翻译已运行。
 
+## 当前 SHA 语言偏好真实进程矩阵（新增）
+
+- 源码：`0fa413d5dfba50c0a2d29d6a60c4af55ce67fecc`；`3834a40bd..0fa413d5d` 的 `cmd/`、`internal/`、`go.mod`、`go.sum` 无 diff。
+- 新构建候选：`/tmp/idleleo-r149-lang`，SHA-256 `1265007a3bfc423d825ceb253d51167f07e74f5d40011d1edd07ccdcfc7f7ce9`，Go 1.27.4 linux/amd64；Go build metadata 的 module version 为 `v0.0.0-20261217101050-0fa413d5dfba`。
+- 环境：80×24、`TERM=xterm-256color`、无 `NO_COLOR`，每例新建带 sandbox marker 的合成 root；不启动 Xray/Nginx/systemd，不执行业务事务或客户端数据面。
+
+`language_preference_matrix.py` 通过真实 CLI 进程和真实 PTY 执行 **14 个用例 / 17 个 PTY 会话，14/14 PASS**：
+
+| 范围 | 实测结果 |
+| --- | --- |
+| 会话内切换 + 重开持久化 | 中文首页 `L→2` 后显示英文 saved/Back/首页；新进程仍为英文；`language.conf` 精确为 `en_US.UTF-8` 两行、mode 0644 |
+| `--lang` 临时覆盖 | 已存英文，`--lang fr` 进入法文，再选韩文；当次会话变韩文并显示 temporary；配置文件哈希不变，重开仍英文 |
+| 历史 `language.conf` 读取 | en/fr/fa/ru/ko 五种合法文件均由新进程读取并显示对应首页；无文件时默认中文；文件均无变化 |
+| 异常偏好 | LANG/LC_MESSAGES 不匹配、不支持 locale、未知键、重复键、带 shell 数据共 5 例均回退中文；原文件不变，未创建 `should-not-run` |
+| 恢复默认中文 | 英文配置下交互选择中文后 `language.conf` 删除；当次及重开均中文 |
+
+每个会话记录 argv、rc、输入/可见 marker、完整 root 文件 SHA/mode/uid/gid 前后快照及原始 PTY 日志 SHA。除明确的 `etc/idleleo/language.conf` 新增/修改/删除外，所有用例其他文件变化为 0。证据：`language-preference/language-preference-matrix.json`、`language-preference/pty/*.log`、运行日志 `../gates/p1c-language-preference.log`。这些是**语言偏好与 UI 行为证据**，不是实机业务事务证据。
+
 ## 环境差异记录（未改测试）
 
 默认中文 locale 下同一套测试出现 1 个失败：
@@ -39,5 +57,5 @@
 ## 未覆盖边界
 
 - 全部 doctor/service/update/stats/logs/backup/restore 动态人类输出的逐条六语语义复核：**NOT_RUN**（需要可运行的一次性节点捕获真实状态文本）。
-- 语言切换会话生效、重开持久化、`--lang` 不持久化、历史 `language.conf` 迁移：已有历史证据，但未在当前 SHA 重跑；**OPEN**。
+- 语言切换会话生效、重开持久化、`--lang` 不持久化、历史 `language.conf` 读取、异常偏好：已由上述当前 SHA 合成沙箱真实进程矩阵覆盖；未把这组结果显示为真实节点业务事务证据。
 - 原生波斯语 shaping/bidi、Windows Terminal/手机 SSH：**NOT_TESTED**。

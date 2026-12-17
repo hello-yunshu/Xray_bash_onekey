@@ -4,7 +4,7 @@
 - 授权分支：`work/go-hardening-parity-20261119`
 - 交接基线：`3834a40bd`；云端 HEAD 起点 `7eff6b32`（仅 docs）
 - 产品基线：`df8db2579`（Round147/148），Round148 候选 `idleleo-r148a` / `2788d9ea…c8a4`
-- 本轮云端二进制：`idleleo-r149` / `4a6b3c58…aa1f`；`idleleo-recover-r149` / `6f0ceb4f…c34f`
+- 本轮云端二进制：`idleleo-r149` / `4a6b3c58…aa1f`；`idleleo-recover-r149` / `6f0ceb4f…c34f`；P1-C 语言偏好补证另用当前 HEAD 干净构建 `idleleo-r149-lang` / `1265007a…7ce9`
 - GitHub 账号：`hello-yunshu`（token 仅用于推送授权分支与读取 Actions；未合并 main、未打 tag、未发布）
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO，Goal 保持 active**
 
@@ -96,7 +96,11 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 ## 5. P1-C：六语动态消息与在线 Actions
 
-离线：`Ran 56 tests → OK`；`check_go_user_messages` 151 product sources 通过；`translate_go --check` 1564 messages 通过。默认中文 locale 的 1 个断言失败是 git 本地化导致的环境差异，CI 英文 locale 通过；未改测试。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
+离线：`Ran 56 tests → OK`；`check_go_user_messages` 151 product sources 通过；`translate_go --check` 1564 messages 通过。默认中文 locale 的 1 个断言失败是 git 本地化导致的环境差异，CI 英文 locale 通过；未改测试。
+
+续作补充了当前 SHA 的语言偏好真实进程矩阵：干净构建 `0fa413d5d` / `1265007a…7ce9`，在独立合成 root 上用真实 CLI + 80×24 PTY 完成 **14 用例 / 17 会话，14/14 PASS**。覆盖会话内语言切换及重开持久化、`--lang` 下交互选择也只限当次、五种合法历史 `language.conf` 与默认中文读取、五类异常文件安全回退中文、恢复中文时删除偏好文件。每例保留原始 PTY、输入/marker/rc、root 文件 SHA/mode/uid/gid 前后快照；除预期的 `language.conf` 变更外无其他写入，未启动服务或执行业务事务。证据：`p1c/language-preference/`、`gates/p1c-language-preference.log`。
+
+全部 doctor/service/update/stats/logs/backup/restore 动态输出的逐条六语人工语义复核仍未完成。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
 
 ## 6. P2 与整体状态
 
@@ -116,7 +120,7 @@ P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。
 | UX08 更新状态/检查/应用 | PARTIAL | 未执行 |
 | UX09 TTY/非交互/信号 | PARTIAL | `/dev/null`、pipe、`--json`、redirect 补证 |
 | UX10 结果/错误/敏感数据 | PARTIAL | 取消结果页零写入补证 |
-| UX11 六语与 Actions | PARTIAL | 离线通过；在线 BLOCKED |
+| UX11 六语与 Actions | PARTIAL | 离线通过；当前 SHA 语言偏好 14/14 真实进程用例通过；动态输出人工语义复核与在线 Actions 未完成 |
 | UX12 布局/降级/外部终端 | PARTIAL | 证书行 6 语 40/80 实拍；原生 RTL/Windows/手机未测 |
 | UX13 独立产品验收 | PARTIAL | 无 owner 签收；本轮最多 `READY_FOR_OWNER_VISUAL_REVIEW`（仅证书显示子集） |
 | D2-07 / D2-13 | OPEN | 未关闭 |
@@ -153,6 +157,10 @@ go build -o /tmp/idleleo-recover-r149 ./cmd/idleleo-recover
 python3 .github/test/test_color_output.py
 python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
 bash docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p0b/make_fixture.sh 1d "30 hours"
+go build -o /tmp/idleleo-r149-lang ./cmd/idleleo
+# work 必须是一个不存在的新目录；脚本拒绝复用已有 root。
+test ! -e /tmp/r149-language-repro-work && python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1c/language_preference_matrix.py \
+  --bin /tmp/idleleo-r149-lang --work /tmp/r149-language-repro-work --out /tmp/r149-language-repro-out --source-head "$(git rev-parse HEAD)"
 python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1a/replay_signal_matrix.py \
   --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/replay-p1a --all
 ```

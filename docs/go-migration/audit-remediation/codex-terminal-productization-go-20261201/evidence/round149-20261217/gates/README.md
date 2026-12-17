@@ -15,12 +15,15 @@
 | `python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .` | `0 finding(s)`（提交前，94053 files） | 0 | `privacy-hygiene-pre-commit.log` |
 | i18n 56 tests / 用户消息扫描 / catalog | OK；151 sources；1564 messages | 0 | `i18n-python.log` |
 | `python3 -m py_compile` 两个 harness | 通过 | 0 | 本地命令，见报告 |
+| P1-C 当前 SHA 语言偏好真实进程矩阵 | 14/14 用例 PASS；17 个真实 PTY 会话；业务事务 NOT_RUN | 0 | `p1c-language-preference.log` |
 
 ## 说明
 
 - `race` 需要 cgo；系统无 gcc，使用仓库外的 bundled GCC 14 wrapper（绝对路径不入库）仅用于本机验证，不改变仓库或 CI。
 - 默认中文 locale 的 1 个 i18n 断言失败属于环境差异，CI 英文 locale 通过；详见 `../p1c/README.md`。
 - 颜色扫描修复前的 CI 失败原样保留在 `../ci/head-3834a40bd-security-regression.sanitized.log`。
+- 语言偏好补证后复跑：颜色 `101 passed, 0 failed`、隐私 `0 finding(s)`；3 个相关 Go 语言偏好回归均 PASS。日志：`p1c-language-color.log`、`p1c-language-privacy.log`、`p1c-language-go-test.log`。
+- 首次暂存时原始流命名为普通 `.log`，颜色门禁正确报 `found 316`；失败保留为 `p1c-language-color-staged-failure.log`。随后仅将原始流改为扫描器既有的 `.pty.log` 终端证据类型，没有修改扫描器或新增豁免。
 
 ## 推送后 CI 尝试记录
 
