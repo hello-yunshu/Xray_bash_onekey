@@ -119,7 +119,7 @@ Xray GeoData 刷新，F15 的真实 Stats API 采集，F22 的 Rill 状态/交�
 | F20 | Fail2ban（含 trusted/unban） | `test_fail2ban` | 已验证 | 未实现 | **已批准差异**：不得 `rm -f jail.d/*.local` |
 | F21 | 流量阻断与自定义路由 | `test_firewall_reconcile`、`test_geodata_manual_confirm` | 部分验证 | 未实现 | 规则生成后必须 `xray -test` |
 | F22 | Rill 观察/诊断/授权/卸载 | `test_rill_*`（7 个）、CI `rill-qualification` | 已验证 | 部分实现（容器级） | Phase 03 审计/快照/预验收/激活/回滚纳入 Rill 状态与哈希；观测漂移 → validate exit 6。Phase 04 新增只读 `rill status`（absent/active/stale），复用 legacybridge 投影、不写 Rill 状态；**安装/诊断/授权/两阶段卸载命令未迁移**；R03：`.py` 被 `bash` 启动并吞错 |
-| F23 | 六语言 | `test_i18n_catalog`、`test_color_output`、CI `i18n.yml` | 已验证 | 部分实现（容器级） | zh/en 完整，fr/fa/ru/ko 回退英文；未与 Bash 文案逐条差分 |
+| F23 | 六语言 | `test_i18n_catalog`、`test_color_output`（CI 只验证已提交的 `.mo`；`i18n.yml` 自动翻译已于 2026-12-18 停用，翻译改为按需人工） | 已验证 | 部分实现（容器级） | zh/en 完整，fr/fa/ru/ko 回退英文；未与 Bash 文案逐条差分 |
 | F24 | Docker 交付 | `test_relay_container`、`test_minimal_bootstrap`、`docker/fake-systemctl` | 部分验证 | 未实现 | R16：不能假设宿主 systemd DBus |
 | F25 | TCP 优化/测速 | 无自动化（仅有菜单项） | 未验证 | 未实现 | **已批准差异**：不执行浮动远程脚本；仍无自动化 |
 | F26 | XTLS ONLY 旧模式 | `test_install_menu_profiles`、CI `Relay mixing and legacy-mode guards` | 已验证（只读识别/阻断） | 部分实现（容器级） | Phase 03 容器内实测：audit 识别 `legacy-xtls-removed` 并判定 `blocked`，prepare 拒绝（exit 3），入口/cron 不变、无 journal；按设计不执行迁移 |
