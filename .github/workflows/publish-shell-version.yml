@@ -154,7 +154,11 @@ jobs:
                   assert entry['asset']==f'rill-xray-agent-install-{triple}', entry
                   rel=f'native/zig/{triple}/bin/rill-xray-agent-install'
                   assert manifest['files'].get(rel)==entry['sha256'], (triple, rel)
-                  source=pathlib.Path('.canonical/integrations/xray_bash_onekey')/rel
+                  # The manifest identity uses the canonical `native/zig/...`
+                  # key, but the bytes live under the integration's `assets`
+                  # tree. Point at the real file; the old `native/zig` source
+                  # path never existed and would have crashed a release.
+                  source=pathlib.Path('.canonical/integrations/xray_bash_onekey/assets/zig')/triple/'bin/rill-xray-agent-install'
                   actual=hashlib.sha256(source.read_bytes()).hexdigest()
                   assert actual==entry['sha256'], (str(source), actual, entry['sha256'])
               print('native_helpers=verified')
