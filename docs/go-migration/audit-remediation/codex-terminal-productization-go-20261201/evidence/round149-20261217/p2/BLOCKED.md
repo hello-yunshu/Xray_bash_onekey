@@ -18,7 +18,7 @@
 | P2-B3 波斯语原生 shaping/bidi | NOT_TESTED | 需要原生 RTL 终端；VT 网格重建不能证明 | 原生波斯语终端/系统 |
 | P2-B4 18 屏最终 owner 视觉签收 | NOT_RUN / NO_GO | 只能由 owner 明确接受；云端最多 `READY_FOR_OWNER_VISUAL_REVIEW` | 产品 owner |
 | P2-C OPS 账本重签 | NOT_RUN | 不重签 OPS-14/27；34 OPS 分母保持 | 主 Agent / owner |
-| P1-C 在线翻译 Actions | BLOCKED_NO_CREDENTIALS | 无 `AI_API_KEY`/`LIBRETRANSLATE_*`/provider chain，且 workflow 需受保护 ref | 受保护 ref + 翻译服务凭据 |
+| P1-C 在线翻译 Actions | CANCELLED_BY_OWNER | 2026-12-18 用户停用 `Update Translations` 自动化及自动分支/PR；原记录为 BLOCKED_NO_CREDENTIALS，现不再作为门禁 | 无（按需人工翻译） |
 
 ## 本轮可交付的替代验证
 

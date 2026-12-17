@@ -143,8 +143,14 @@ def main():
                 failures.append(f"{lang}/{name}: unexpected writes {record['changedPaths'][:3]}")
             if record["rawEsc"]:
                 failures.append(f"{lang}/{name}: raw ESC in non-interactive output")
-            if "operation_failed" not in (record["stdout"] + record["stderr"]):
-                failures.append(f"{lang}/{name}: no operation_failed classification")
+            diagnostic = record["stderr"].strip().splitlines()[-1] if record["stderr"].strip() else ""
+            if not diagnostic:
+                failures.append(f"{lang}/{name}: no failure diagnostic on stderr")
+            if name == "verify-missing" and "no such file or directory" not in diagnostic:
+                failures.append(f"{lang}/{name}: missing-file diagnostic lost")
+            if name != "verify-missing" and not ("flate: corrupt input" in diagnostic
+                                                 or "archive/tar:" in diagnostic):
+                failures.append(f"{lang}/{name}: corrupt-input diagnostic lost")
         if hashlib.sha256(open(archive, "rb").read()).hexdigest() != corrupt_sha:
             failures.append(f"{lang}: corrupt archive changed by read-only commands")
         failures_all += failures

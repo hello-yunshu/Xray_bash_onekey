@@ -84,7 +84,7 @@
       "coverage": "108/108 records: 54 default human CLI cases and 54 real 80x24 PTY result pages across six languages; 24 encountered translation keys and 7 stable-contract groups checked; zero root writes.",
       "evidence": "evidence/round149-20261217/p1c/dynamic-output/dynamic-output-matrix.json",
       "review": "Independent semantic review found ru/ko issues; both were fixed in 8c36c7794 and the full matrix was recaptured. Follow-up review passed.",
-      "remaining": "Healthy installed-node output, writes, active transaction phases and native Persian shaping/bidi remain NOT_RUN or NOT_TESTED. Online translation Actions remain BLOCKED_NO_CREDENTIALS."
+      "remaining": "Healthy installed-node output, writes, active transaction phases and native Persian shaping/bidi remain NOT_RUN or NOT_TESTED. Online translation Actions were BLOCKED_NO_CREDENTIALS and are now CANCELLED_BY_OWNER (2026-12-18); they are no longer a gate."
     },
     {
       "id": "P2-C",

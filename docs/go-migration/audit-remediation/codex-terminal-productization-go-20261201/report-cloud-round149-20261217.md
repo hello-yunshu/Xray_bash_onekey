@@ -113,7 +113,7 @@ P1-C 证据提交 `605c271a7` 的真实 CI 同样完成：**8/8 workflow runs su
 
 `0fac0999d`（本轮 CI 归档提交）在本轮收尾时仍在运行：当时 30 个 check 中 12 success、0 failure、其余 queued/in_progress、1 skipped（`generate-review-artifact`）。该 HEAD 的最终结果按新 HEAD 规则在获得下一轮授权后重新读取，不在本轮写成通过。
 
-七类命令的真实健康节点、写操作和事务阶段动态输出仍未穷尽；本矩阵只关闭默认只读状态子集。service 直接 CLI 的第一方安全错误保持固定英文，菜单提供本地化安全摘要与固定英文详情，未冒称完整六语化。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
+七类命令的真实健康节点、写操作和事务阶段动态输出仍未穷尽；本矩阵只关闭默认只读状态子集。service 直接 CLI 的第一方安全错误保持固定英文，菜单提供本地化安全摘要与固定英文详情，未冒称完整六语化。在线 Actions：**CANCELLED_BY_OWNER（2026-12-18）**——原记录为 `BLOCKED_NO_CREDENTIALS`（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）；用户已决定停用 `Update Translations` 工作流及自动分支/PR，本项不再作为可用门禁，也不再重开或触发。详见 `p1c/README.md`。
 
 ## 6. P2 与整体状态
 
@@ -159,7 +159,7 @@ P2-C 只读账本一致性核对（不改正式账本、不重签）：`ledger.j
 4. 公共 ACME/DNS-01/EAB、BBR、secondary/迁移激活、签名正向更新、中断恢复、完整拓扑：BLOCKED。
 5. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
 6. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
-7. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
+7. 在线翻译 Actions：CANCELLED_BY_OWNER（2026-12-18 用户停用该自动化；原记录 BLOCKED_NO_CREDENTIALS 仅作历史，不再作为门禁）。
 8. 七类命令默认只读子集之外的真实健康状态、写操作与事务阶段动态输出：NOT_RUN/BLOCKED；service 第一方 CLI 安全错误仍按固定英文合同记录。
 
 ### 可复现命令（摘要）

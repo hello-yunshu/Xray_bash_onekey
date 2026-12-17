@@ -1,15 +1,16 @@
 {
   "schemaVersion": 2,
-  "currentRound": 151,
-  "date": "2026-12-17",
+  "currentRound": 152,
+  "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "product 8c36c7794b1de73f10088b73b29aa4a6bc503ef9; last fully green CI HEAD ee9c2bb383695115457400fda624eed5aaad0fc6; 17853daae failed only on documentation wording and is fixed in Round151",
+  "productAndEvidenceHead": "product 8c36c7794b1de73f10088b73b29aa4a6bc503ef9; last fully green CI HEAD de7ebd4fef184cc602adc570e230d4a6421f4be1",
   "productCommit": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
-  "candidate": "multi-candidate; exact per-artifact bindings in evidence/round149-20261217/evidence-index.json and evidence/round150-20261217/README.md",
-  "candidateSha256": null,
-  "currentEvidenceCI": "evidence/round151-20261217/ci/head-c77e05beb-check-runs.json",
+  "candidate": "idleleo-r152-clean c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec; earlier per-artifact bindings remain in evidence/round149-20261217/ and evidence/round150-20261217/",
+  "candidateSha256": "c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec",
+  "currentEvidenceCI": "evidence/round152-20261218/ci/head-de7ebd4fe-check-runs.json",
   "currentEvidenceCIAllSuccess": true,
-  "currentEvidenceCIResult": "c77e05beb: 32 checks = 30 success / 2 skipped / 0 failure; Test Install run 50083273644 = 23 success / 1 skipped / 0 failure; skipped release-candidate-gate and generate-review-artifact are not PASS; 17853daae failed only on documentation wording and is superseded",
+  "currentEvidenceCIResult": "de7ebd4fe: 32 checks = 30 success / 2 skipped / 0 failure; Test Install run 50085040996 = 23 success / 1 skipped / 0 failure; skipped jobs are not PASS",
+  "translationAutomation": "CANCELLED_BY_OWNER on 2026-12-18: Update Translations and its auto branch/PR flow are disabled; do not reopen, trigger or depend on i18n/auto-translations; translations are manual on demand and this is no longer a gate.",
   "headNote": "Round149: scoped P0-A/P0-B/P1-A/P1-C evidence and read-only P1-B/P2-C indexing. Default dynamic output covers 108 synthetic-root CLI/PTY records; live business, full 18-screen owner acceptance and release remain open. Overall NO_GO_OPEN.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
   "previousRound112CI": "evidence/round112-20261214/ci-dd591c3f9.json",
@@ -33,11 +34,11 @@
   "candidateSha256Round107c": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
   "candidateSha256Round94": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
   "candidateSha256Round93": "30f923917da79766479b837e120fbdab812d32122fac63cd673651d25a8dd60f",
-  "currentEvidence": "evidence/round151-20261217/",
+  "currentEvidence": "evidence/round152-20261218/",
   "currentChecksums": null,
   "currentBinaryChecksums": "evidence/round149-20261217/gates/binaries.sha256",
-  "currentChecksumsNote": "Rounds 149-151 have per-record artifact hashes and a binary checksum file, not a whole-evidence-tree SHA256SUMS manifest.",
-  "currentReport": "report-cloud-round151-20261217.md",
+  "currentChecksumsNote": "Rounds 149-152 have per-record artifact hashes and a binary checksum file, not a whole-evidence-tree SHA256SUMS manifest; Round152 candidate is recorded here and in the Round152 README.",
+  "currentReport": "report-cloud-round152-20261218.md",
   "acceptanceReport": "acceptance-report-round65-20261212.md",
   "currentCoverage": "menu-coverage-round149.json",
   "currentScreenMatrix": "evidence/round146-20261216/canonical-grid-check.json",
@@ -729,5 +730,16 @@
     "ciFailure": "evidence/round151-20261217/ci/head-17853daae-security-regression.failure.log",
     "readonlyMatrix": "evidence/round151-20261217/readonly/matrix.json",
     "note": "Documentation-only CI fix plus 30/30 six-language read-only records (cert status, log read, ops summary with explicitly unknown service state); zero writes; live-node work still BLOCKED."
+  },
+  "round152Increment": {
+    "evidence": "evidence/round152-20261218/",
+    "report": "report-cloud-round152-20261218.md",
+    "refusalMatrix": "evidence/round152-20261218/refusal/matrix.json",
+    "ciSnapshots": [
+      "evidence/round152-20261218/ci/head-de7ebd4fe-check-runs.json",
+      "evidence/round152-20261218/ci/head-de7ebd4fe-test-install-jobs.json"
+    ],
+    "unblockProbe": "podman/crun/uidmap/slirp4netns install rc=100; qemu no candidate; deb.debian.org and cloud.debian.org unreachable; only GitHub reachable; no CAP_SYS_ADMIN and PID1 is not systemd, so live-node items stay BLOCKED",
+    "note": "18/18 refusal records pass with localized failure prefixes plus raw diagnostics and zero writes; translation automation is CANCELLED_BY_OWNER and no longer a gate."
   }
 }

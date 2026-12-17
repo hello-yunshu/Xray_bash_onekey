@@ -11,8 +11,17 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "c77e05beb: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; 17853daae failed only on documentation wording and is superseded by the fix; archive commit requires a fresh read",
-  "ciAtReportingBase": "Round151 CI snapshot commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "currentCI": "de7ebd4fe: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; archive commit requires a fresh read",
+  "ciAtReportingBase": "Round152 commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "translationAutomation": "CANCELLED_BY_OWNER on 2026-12-18: Update Translations and its auto branch/PR flow are disabled; do not reopen, trigger or depend on i18n/auto-translations; translations are manual on demand and this is no longer a gate.",
+  "round152Increment": {
+    "evidence": "evidence/round152-20261218/",
+    "report": "report-cloud-round152-20261218.md",
+    "kind": "unblock-probe-and-refusal-paths",
+    "refusalMatrix": "18/18 records PASS: corrupted and missing archives are refused with rc=1, localized failure prefix plus raw diagnostic, zero writes",
+    "unblockProbe": "podman/crun/uidmap install rc=100; qemu has no candidate; deb.debian.org and cloud.debian.org unreachable (000); only GitHub reachable; root still lacks CAP_SYS_ADMIN and PID1 is not systemd",
+    "candidateBinary": "idleleo-r152-clean c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec (vcs.modified=false, HEAD de7ebd4fe)"
+  },
   "round151Increment": {
     "evidence": "evidence/round151-20261217/",
     "report": "report-cloud-round151-20261217.md",

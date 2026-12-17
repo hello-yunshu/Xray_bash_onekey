@@ -56,7 +56,7 @@
 
 首次六语采集保留在 `dynamic-output-attempt1-failed-zwnj/`：原始波斯语 PTY 含完整句子，pyte 在 ZWNJ 处截断重建网格。随后仅在送入 VT 重建器前移除零宽字符，原始字节和完整语义断言不变；新增回归先失败后通过。该处理与 Round147 既有 renderer 一致，**不证明原生波斯语 shaping/bidi**。
 
-边界：这只是七类命令的**默认只读状态子集**，不是所有成功/失败/事务阶段动态输出的穷尽。真实健康节点、真实 systemd 状态、配置/应用更新、服务生命周期、备份创建、真实 restore/recover 及其六语结果仍 **NOT_RUN/BLOCKED**；在线 Actions 仍为 **BLOCKED_NO_CREDENTIALS**。整体保持 **NO_GO / OPEN**。
+边界：这只是七类命令的**默认只读状态子集**，不是所有成功/失败/事务阶段动态输出的穷尽。真实健康节点、真实 systemd 状态、配置/应用更新、服务生命周期、备份创建、真实 restore/recover 及其六语结果仍 **NOT_RUN/BLOCKED**；在线 Actions 现为 **CANCELLED_BY_OWNER（2026-12-18）**，不再作为门禁。整体保持 **NO_GO / OPEN**。
 
 ## 环境差异记录（未改测试）
 
@@ -67,7 +67,9 @@
 - 本轮没有修改测试或放宽断言；`LC_ALL=C` 复跑全部通过。
 - 另有一次尝试因 `go` 未在 PATH 前置 Go 1.27.4、工具链下载锁阻塞而停在 `test_cli_incremental…`；该失败属于环境配置，已保留为 `gates/i18n-unittest-C-verbose-blocked-no-go-path.log`，不计入产品结论。
 
-## 在线 Actions：BLOCKED_NO_CREDENTIALS
+## 在线 Actions：CANCELLED_BY_OWNER（原 BLOCKED_NO_CREDENTIALS）
+
+2026-12-18 用户决定停用 `Update Translations` 工作流及自动开分支/PR，后续翻译按需人工完成。因此本项**不再是待解除的阻断，也不再作为可用门禁**；不得重开或触发该自动化，不得依赖 `i18n/auto-translations` 分支。以下原始记录仅作历史：
 
 当前环境未提供 `AI_API_KEY`、`LIBRETRANSLATE_URL`、`LIBRETRANSLATE_API_KEY` 或 `TRANSLATION_PROVIDER_CHAIN`。因此以下项目 **NOT_RUN**：
 
