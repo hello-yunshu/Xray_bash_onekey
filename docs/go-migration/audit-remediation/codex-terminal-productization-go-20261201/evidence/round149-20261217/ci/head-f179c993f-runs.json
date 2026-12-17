@@ -1,0 +1,69 @@
+{
+  "commit": "f179c993f",
+  "runs": [
+    {
+      "id": 50009297608,
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Privacy Guard",
+      "status": "completed"
+    },
+    {
+      "id": 50009329520,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Go CLI catalog",
+      "status": "completed"
+    },
+    {
+      "id": 50009329569,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed"
+    },
+    {
+      "id": 50009329572,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Test Install",
+      "status": "completed"
+    },
+    {
+      "id": 50009329585,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Privacy Guard",
+      "status": "completed"
+    },
+    {
+      "id": 50009329609,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed"
+    },
+    {
+      "id": 50009329710,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Go parity stage gate",
+      "status": "completed"
+    },
+    {
+      "id": 50009330144,
+      "conclusion": "success",
+      "event": "pull_request",
+      "headSha": "f179c993fe01d10cb35aceeb10cc3a376a14855b",
+      "name": "Go production parity release qualification",
+      "status": "completed"
+    }
+  ]
+}

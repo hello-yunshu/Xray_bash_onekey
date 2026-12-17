@@ -25,3 +25,4 @@
 ## 推送后 CI 尝试记录
 
 - 首次推送 `b18256e31`：production-risk 已为 0（原 3 处修复生效），但本报告一句说明包含反例转义字面量，触发 `docs=1`；失败 job 日志归档为 `../ci/head-b18256e31-attempt1-security-regression.sanitized.log`，随后改写措辞并复跑本地 `101 passed / docs=0`。
+- 第二次推送 `f179c993f`：8/8 workflow success，32 checks 中 30 success / 2 skipped / 0 failure；Test Install 23 success / 0 failure / 1 skipped，security-regression 与 release-gate 均 success；CI 日志明确 `found 0` 与 `101 passed, 0 failed`。证据：`../ci/head-f179c993f-*`。

@@ -45,9 +45,18 @@ security-regression 失败断言：
 
 `test_color_output.py`：**101 passed, 0 failed**，`production-risk=0`（修复前本地同复现 found 3）。隐私扫描：**0 findings**。Go 全量 test/vet/gofmt/race/build、i18n 56 tests、用户消息扫描、catalog 1564 均通过。详见 `gates/README.md` 与 `gates/` 日志。
 
-### 1.4 新 HEAD CI
+### 1.4 新 HEAD CI（真实 Actions）
 
-首次推送 `b18256e31` 的 security-regression 结果：**原始 3 处 production-risk 已修复为 0**，但本报告自身一句说明包含反例转义字面量，触发 `docs=1` 失败；该失败 job 日志已脱敏归档为 `ci/head-b18256e31-attempt1-security-regression.sanitized.log`，未删除或改写。已改写该句并复跑本地 `101 passed / docs=0` 后再次推送；最终 HEAD CI 以推送后的真实 Actions 结果为准，不沿用旧 SHA 绿色。
+首次推送 `b18256e31` 的 security-regression：**原始 3 处 production-risk 已修复为 0**，但本报告自身一句说明包含反例转义字面量，触发 `docs=1`；该失败 job 日志已脱敏归档为 `ci/head-b18256e31-attempt1-security-regression.sanitized.log`，未删除或改写。改写措辞并复跑本地 `101 passed / docs=0` 后推送 `f179c993f`。
+
+`f179c993f` 真实结果（2026-12-17，GitHub Actions）：
+
+- 8/8 workflow **success**；32 个 check：**30 success、2 skipped、0 failure**。
+- 2 个 skipped 为 `generate-review-artifact`（需受保护 ref + 翻译凭据）与 `release-candidate-gate`（条件未满足），未写成 PASS。
+- Test Install：**23 success / 0 failure / 1 skipped**；`security-regression` **success**，`release-gate` **success**（不再传递失败）。
+- security-regression 实际日志：`no production output path carries a literal ANSI escape (found 0)`、`no README/doc example carries a literal ANSI escape (found 0)`、`Result: 101 passed, 0 failed`。证据：`ci/head-f179c993f-security-regression.sanitized.log`、`ci/head-f179c993f-test-install-jobs.json`、`ci/head-f179c993f-runs.json`。
+
+这是 3834a40bd 红测之后第一个全绿 HEAD；它只证明颜色/文档扫描回绿与既有 Test Install 矩阵通过，**不**代表主契约完成或允许发布。
 
 ## 2. P0-B：Round147/148 证据重绑定
 

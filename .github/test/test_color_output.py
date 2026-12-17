@@ -273,6 +273,9 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     # the doc-example assertion failed on the Round149 report wording. The log
     # embeds the scanner's own counterexample text, so it is test evidence.
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-b18256e31-attempt1-security-regression.sanitized.log",
+    # First fully green post-fix security-regression console transcript. Its
+    # assertion descriptions quote the escape spelling under test.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-f179c993f-security-regression.sanitized.log",
 }) | {
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log",
 }
