@@ -6,14 +6,14 @@
   },
   "schemaVersion": 1,
   "xray": {
-    "hostContractDigest": "9789b28a8ff801fc2bc1314424eaae645f13bfab7b39614a5f328e4d5af5159a",
+    "hostContractDigest": "04d5c7f083c48b358eec82cbc7b24dac026da603aba4779c667ee35802c6da49",
     "hostContractSchema": 2,
     "hostContractSemanticVersion": 2,
     "releaseRule": "The reviewed host-owned install.sh surface is identified by the independently verified Host Contract digest; full commit and blob values remain audit metadata only.",
     "repository": "hello-yunshu/Xray_bash_onekey",
-    "reviewedAt": "2026-12-17T10:57:18+00:00",
-    "reviewedCommit": "6ea7fa75dee61cab60010b2feb62a1d5a28cad24",
-    "reviewedInstallScriptBlob": "272463eeda648b0699b4574726c8b1c6c845cee6",
+    "reviewedAt": "2026-12-17T18:17:53+00:00",
+    "reviewedCommit": "c8c34da3bfe0338deb5fc46f66cb3f551c21294c",
+    "reviewedInstallScriptBlob": "388f9506b1156fafe68530a68d209485e8de2a79",
     "reviewedInstallScriptPath": "install.sh",
     "schemaVersion": 1
   }

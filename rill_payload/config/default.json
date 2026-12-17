@@ -25,7 +25,7 @@
   "userLevelStatistics": false,
   "xrayIntegration": {
     "enabled": false,
-    "hostContractDigest": "9789b28a8ff801fc2bc1314424eaae645f13bfab7b39614a5f328e4d5af5159a",
+    "hostContractDigest": "04d5c7f083c48b358eec82cbc7b24dac026da603aba4779c667ee35802c6da49",
     "hostContractSchema": 2,
     "hostContractSemanticVersion": 2,
     "observeOnly": true,
