@@ -1,24 +1,25 @@
 {
-  "currentRound": 147,
+  "currentRound": 149,
   "date": "2026-12-17",
-  "productHead": "df8db2579a62eb6f5703178c2b8824ca91532416",
-  "reportingBaseCommit": "401a78949c30a25f510c49a1805eab8a01bacd4c",
-  "previousProductHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
-  "candidate": "r145d / r147a rebuild",
-  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
-  "catalogMessages": 1562,
-  "currentCoverage": "menu-coverage-round147.json",
-  "currentReport": "report.md",
-  "currentEvidenceIndex": "evidence/round147-20261217/evidence-index.json",
-  "currentCI": "9ba811c84: 6 workflows success; Test Install + real-root blocked by Docker registry auth/429; final archive HEAD pending",
-  "ciAtReportingBase": "401a78949: 8/8 visible completed runs success; not inherited by the Round147 commit",
+  "productHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+  "reportingBaseCommit": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "previousProductHead": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "multi-candidate; exact per-artifact bindings in menu-coverage-round149.json",
+  "candidateSha256": null,
+  "candidateBindingNote": "Round149 has no single unified binary. Round147's r145d/r147a candidate and SHA remain unchanged in menu-coverage-round147.json; no historical frame is relabelled.",
+  "catalogMessages": 1564,
+  "currentCoverage": "menu-coverage-round149.json",
+  "currentReport": "report-cloud-round149-20261217.md",
+  "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
+  "currentCI": "605c271a7: see evidence/round149-20261217/ci/head-605c271a7-check-runs.json and the matching Test Install snapshot; no earlier SHA result is inherited",
+  "ciAtReportingBase": "605c271a7: real API snapshots are archived under evidence/round149-20261217/ci/; skipped or unexecuted jobs are not PASS",
   "latestCompleteContractScreenBaseline": {
     "round": 146,
     "productHead": "df8db2579",
     "matrix": "evidence/round146-20261216/canonical-grid-check.json",
-    "note": "18 contract mappings with explicit actual languages; not a single continuous run, six-language acceptance or owner sign-off. Round147 adds 360 display combinations."
+    "note": "18 contract mappings with explicit actual languages; not a single continuous run, six-language acceptance or owner sign-off. Round147 adds 360 display combinations. Round149 adds only scoped supplements and does not replace this full-screen baseline."
   },
-  "previousCI": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
+  "previousCI": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
   "overall": "GOAL_NO_GO_OPEN",
   "history": [
     {
@@ -196,8 +197,8 @@
       "report": "report-round109-20261214.md"
     }
   ],
-  "evidenceHead": "3c7f17ea3",
-  "productCIAllSuccess": false,
+  "evidenceHead": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "productCIAllSuccess": true,
   "previousProductCIAllSuccess": true,
   "evidenceCIAllSuccess": true,
   "round123Increment": {

@@ -423,5 +423,19 @@
   "boundary": "18 artifacts do not mean 18 real transactions or owner acceptance. Ok/error/partial are typed display states through the real result loop; users/relay/new/legacy are controlled fixtures. Raw evidence was sanitized with stable aliases; PNGs were re-rendered from sanitized raw. r133d result matrix supersedes r133c for final binding.",
   "finalProductCandidate": "r133e",
   "finalProductCandidateSha256": "7945124989f896a60829edba736c32c91757b6c2ea0751b5131f7c6288af80d2",
-  "bindingNote": "15 screens captured with r133d; home-relay, maintenance and result-ok recaptured with r133e after targeted review. Each screen retains its own exact candidate SHA. Product changes from r133d to r133e affect only those final review findings."
+  "bindingNote": "15 screens captured with r133d; home-relay, maintenance and result-ok recaptured with r133e after targeted review. Each screen retains its own exact candidate SHA. Product changes from r133d to r133e affect only those final review findings.",
+  "round149Supplement": {
+    "kind": "scoped-certificate-singular-display-supplement-not-full-screen-supersession",
+    "productCommit": "3834a40bd",
+    "candidate": "idleleo-r149",
+    "candidateSha256": "4a6b3c5810fa4749d1b15ed10e444b11aadb1a143c4f0cd43c66bae6c95faa1f",
+    "evidence": "evidence/round149-20261217/p0b/summary.json",
+    "affectedScreens": [
+      "home-healthy",
+      "home-narrow"
+    ],
+    "coverage": "Six languages at 40x24 and 80x24, plus en/fr at 120x24 for one remaining day; en zero/two-day plural checks at 40x24 and 80x24.",
+    "supersession": "Only the certificate-row singular/plural semantics are supplemented. Every original screen path, hash, candidate and sourceKind above remains unchanged; no Round133 frame is relabelled as idleleo-r149.",
+    "boundary": "Round149 captures use a synthetic TLS sandbox root, not a live dual-user TLS+WS node. The required live-node reshoot is BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD; owner visual acceptance remains NOT_GRANTED."
+  }
 }

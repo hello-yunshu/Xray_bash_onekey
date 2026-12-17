@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "round": 149,
+  "date": "2026-12-17",
+  "kind": "cloud-terminal-productization-scoped-evidence-index",
+  "branch": "work/go-hardening-parity-20261119",
+  "productCommit": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+  "evidenceCommit": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "catalogMessages": 1564,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "releaseAuthorized": "NO",
+  "reports": [
+    "../../report-cloud-round149-20261217.md",
+    "../../menu-coverage-round149.json",
+    "../../menu-coverage-round147.json"
+  ],
+  "artifacts": {
+    "p0aColorAndCI": "ci/",
+    "p0bCertificateDisplay": "p0b/summary.json",
+    "p1aSignalMatrix": "p1a/signal-matrix.json",
+    "p1aReplay": "p1a/replay-signal-matrix.json",
+    "p1bTaskComparison": "p1b/README.md",
+    "p1cLanguagePreference": "p1c/language-preference/language-preference-matrix.json",
+    "p1cDefaultDynamicOutput": "p1c/dynamic-output/dynamic-output-matrix.json",
+    "p1cSemanticFollowup": "p1c/dynamic-output/semantic-review-followup.json",
+    "p2LedgerConsistency": "p2/ledger-consistency.json",
+    "gates": "gates/README.md",
+    "binaryChecksums": "gates/binaries.sha256"
+  },
+  "counts": {
+    "certificateDisplayRecords": 18,
+    "signalAndCancelPTYCases": 14,
+    "noninteractiveCases": 4,
+    "replayedSignalCases": 18,
+    "languagePreferenceCases": 14,
+    "languagePreferenceSessions": 17,
+    "defaultDynamicCLIRecords": 54,
+    "defaultDynamicPTYRecords": 54,
+    "defaultDynamicTotalRecords": 108,
+    "dynamicOutputRootChangedPaths": 0
+  },
+  "candidateBindings": [
+    {
+      "candidate": "idleleo-r149",
+      "sha256": "4a6b3c5810fa4749d1b15ed10e444b11aadb1a143c4f0cd43c66bae6c95faa1f",
+      "artifacts": [
+        "p0b/",
+        "p1a/"
+      ]
+    },
+    {
+      "candidate": "idleleo-r149-lang",
+      "sourceHead": "0fa413d5dfba50c0a2d29d6a60c4af55ce67fecc",
+      "sha256": "1265007a3bfc423d825ceb253d51167f07e74f5d40011d1edd07ccdcfc7f7ce9",
+      "artifacts": [
+        "p1c/language-preference/"
+      ]
+    },
+    {
+      "candidate": "idleleo-r149-dynamic-v2",
+      "sourceHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+      "sha256": "9e98ee60ef143c8e80ba8a542ea29751759dfbc991b9204226d6a87209f7eee6",
+      "artifacts": [
+        "p1c/dynamic-output/"
+      ]
+    }
+  ],
+  "ci": {
+    "productHead": "ci/head-8c36c7794-check-runs.json",
+    "productHeadWorkflows": "ci/head-8c36c7794-runs.json",
+    "productHeadTestInstall": "ci/head-8c36c7794-test-install-jobs.json",
+    "evidenceHead": "ci/head-605c271a7-check-runs.json",
+    "evidenceHeadWorkflows": "ci/head-605c271a7-runs.json",
+    "evidenceHeadTestInstall": "ci/head-605c271a7-test-install-jobs.json",
+    "newHeadRule": "A later documentation/index commit requires a new real CI read; skipped or unexecuted jobs are not PASS."
+  },
+  "reviews": {
+    "independentSemanticAgent": "0808be50-9f44-4c26-a0d2-490d6ddb9736",
+    "initialFindings": "Two low-severity translation issues: Russian weakened parse success and Korean lost a word boundary.",
+    "resolution": "Regression tests and catalog fixes in 8c36c7794; all 108 records recaptured with the new binary; follow-up review passed.",
+    "ownerVisualAcceptance": "NOT_GRANTED",
+    "opsReapproval": "NOT_GRANTED"
+  },
+  "sensitiveData": "Sandbox absolute paths are replaced with stable aliases in dynamic-output argv/stdout/stderr. Public evidence retains no production credentials, private keys, client URIs or production host facts.",
+  "boundaries": [
+    "Synthetic roots and local certificates are not live installed-node evidence.",
+    "Typed result pages and PTY result screens are not business-transaction proof.",
+    "Dry-run backup/restore verification is not a real restore or interrupted recovery test.",
+    "Zero writes applies only to the recorded disposable sandbox roots.",
+    "Logical Unicode/VT-grid checks do not prove native Persian shaping or bidi.",
+    "Historical OPS ledger consistency is not a fresh OPS or owner approval.",
+    "Overall state remains NO_GO / OPEN; RELEASE_AUTHORIZED=NO."
+  ]
+}

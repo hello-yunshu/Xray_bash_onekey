@@ -113,7 +113,9 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。未合并 main、未打 tag、未发布、未操作生产 VPS。
 
-P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.json`、`acceptance.json` 与 `feature_contracts.json` 均保持 **34 OPS = 32 DUAL + OPS-14/27 APPROVED_DIFF**，无缺失/未知 OPS，fail/blocked/notRun 均为 0；OPS-14/27 的授权指纹与 `fingerprintOf` 证据文件 SHA-256 完全一致，批准记录 provenance 对原始审批文件的 SHA-256 也一致。发现 3 个仅需主 Agent 更新的索引 stale 字段：`menu-coverage-round147.json` 的 `catalogMessages=1562`（当前 1564）、`productHead=df8db257`（Round148 产品修复未重绑定）、`currentCI` 仍是 Round147 的旧描述。证据：`p2/ledger-consistency.json`。
+P2-C 只读账本一致性核对（不改正式账本、不重签）：`ledger.json`、`acceptance.json` 与 `feature_contracts.json` 均保持 **34 OPS = 32 DUAL + OPS-14/27 APPROVED_DIFF**，无缺失/未知 OPS，fail/blocked/notRun 均为 0；OPS-14/27 的授权指纹与 `fingerprintOf` 证据文件 SHA-256 完全一致，批准记录 provenance 对原始审批文件的 SHA-256 也一致。原始扫描见 `p2/ledger-consistency.json`，其中把部分 stale 当前指针定位到 `menu-coverage-round147.json` 的表述不准确；主 Agent 复核后确认实际字段位于规范指针 `menu-coverage.json`，原始扫描作为历史证据保留、不回写。
+
+主 Agent 随后完成索引集成：新增 `menu-coverage-round149.json` 与 `evidence/round149-20261217/evidence-index.json`，将规范 `menu-coverage.json` / `evidence-index.json` 的当前轮次、`catalogMessages=1564`、产品 HEAD `8c36c7794`、证据 HEAD `605c271a7` 和对应 CI 快照路径重绑定；在 `design-screen-matrix-round133.json` 仅追加 `round149Supplement`。Round149 多个真实 candidate 分别登记，没有伪造统一二进制 SHA；Round147 的 `6a683bd7…` 与 Round133 每屏原始 candidate/hash 均未改写。
 
 ### UX01–13 当前判定（本轮未升级）
 
@@ -140,8 +142,8 @@ P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.j
 
 - 主云端 Agent（开发工程师）完成门禁修复、证据 harness、两条 catalog 语义修正和报告集成；未派生写代码子 Agent，未并行修改共享 `menu.go` / catalog / `report.md` / `tasks.md` / 正式账本。
 - 只读 Explore Agent 梳理七类命令的写操作边界；独立只读 QA Agent `0808be50-9f44-4c26-a0d2-490d6ddb9736` 复核 24 个翻译条目、54 组 PTY 和关键六语屏幕，提出两项低严重度译文问题并在 `8c36c7794` 新矩阵上复审 PASS。Agent 均未获 owner/OPS 批准权限，未把合成证据当实机事务。
-- 共享报告与索引留给主 Agent 集成；本报告与 `evidence/round149-20261217/` 只描述本轮新增证据。
-- 未使用会话前本地未提交文件；提交范围限制在 `.github/test/test_color_output.py` 注释分类、两条 `internal/i18n/` 译文及其回归、`round149-20261217/` 与本报告，未带入 Round80 或历史未跟踪材料。
+- 主 Agent 已统一集成共享报告与索引；新增 Round149 增量覆盖/证据索引并更新规范指针，未并行修改 `menu.go`、正式 `report.md` / `tasks.md` 或 OPS 账本。
+- 未使用会话前本地未提交文件；提交范围限制在 `.github/test/test_color_output.py` 注释分类、两条 `internal/i18n/` 译文及其回归、`round149-20261217/`、本报告和明确的 Round149 索引/设计补充，未带入 Round80 或历史未跟踪材料。
 
 ### 剩余 BLOCKED / NOT_RUN
 
@@ -153,7 +155,6 @@ P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.j
 6. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
 7. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
 8. 七类命令默认只读子集之外的真实健康状态、写操作与事务阶段动态输出：NOT_RUN/BLOCKED；service 第一方 CLI 安全错误仍按固定英文合同记录。
-9. 菜单覆盖账本 `catalogMessages` / `productHead` / `currentCI` 的当前 HEAD 重绑定：由主 Agent 集成，本轮只读发现未修改。
 
 ### 可复现命令（摘要）
 
