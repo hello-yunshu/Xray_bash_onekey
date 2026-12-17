@@ -109,7 +109,9 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 P1-C 证据提交 `605c271a7` 的真实 CI 同样完成：**8/8 workflow runs success**（含 Test Install run `50067534113`）；**32 checks = 30 success / 2 skipped / 0 failure**；Test Install 为 **23 success / 1 skipped / 0 failure**。两个 skipped 分别是 `release-candidate-gate`（条件未满足）与 `generate-review-artifact`（需受保护 ref 与翻译凭据），按 skipped 记录，**不写成 PASS**。证据：`ci/head-605c271a7-check-runs.json`、`ci/head-605c271a7-runs.json`、`ci/head-605c271a7-test-install-jobs.json`。
 
-随后的索引集成提交 `11d889578` 只改文档（`menu-coverage-round149.json`、根 `menu-coverage.json`、两份 `evidence-index.json`、`design-screen-matrix-round133.json` 的 Round149 补充与本报告），未改 `cmd/`、`internal/`、`go.mod` 或 `go.sum`。按新 HEAD 规则，它**不继承** `605c271a7` 的结果，其自身 CI 另以真实 API 读取；任何再往后的指针提交同样需要新的快照。
+随后的索引集成提交 `11d889578` 只改文档（`menu-coverage-round149.json`、根 `menu-coverage.json`、两份 `evidence-index.json`、`design-screen-matrix-round133.json` 的 Round149 补充与本报告），未改 `cmd/`、`internal/`、`go.mod` 或 `go.sum`。按新 HEAD 规则，它**不继承** `605c271a7` 的结果。其真实 CI 结果为：**7 success / 23 cancelled / 1 failure（`release-gate`）/ 1 skipped**。23 个 cancelled 是该 HEAD 被紧随其后的 `0fac0999d` 推送以并发策略取代，`release-gate` 因必需作业被取消而失败。因此 `11d889578` 判定为 **INCONCLUSIVE（被后续提交取代）**，既不算 PASS，也不作为产品代码失败。快照：`ci/head-11d889578-check-runs.json`。
+
+`0fac0999d`（本轮 CI 归档提交）在本轮收尾时仍在运行：当时 30 个 check 中 12 success、0 failure、其余 queued/in_progress、1 skipped（`generate-review-artifact`）。该 HEAD 的最终结果按新 HEAD 规则在获得下一轮授权后重新读取，不在本轮写成通过。
 
 七类命令的真实健康节点、写操作和事务阶段动态输出仍未穷尽；本矩阵只关闭默认只读状态子集。service 直接 CLI 的第一方安全错误保持固定英文，菜单提供本地化安全摘要与固定英文详情，未冒称完整六语化。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
 
@@ -193,3 +195,25 @@ git worktree remove /tmp/r149-dynamic-repro-src
 ```
 
 最终状态：**NO_GO / OPEN；RELEASE_AUTHORIZED=NO；云端最多给出 READY_FOR_OWNER_VISUAL_REVIEW，不宣布 Goal 完成、不代替 owner 签收。**
+
+## 7. Round149 收尾记录（等待用户授权后进入下一轮）
+
+| 项 | 记录 |
+|---|---|
+| 本轮范围 | P0-A 颜色门禁窄修复与 CI 对账；P0-B/P1-A/P1-B/P1-C/P2-C 在云端资源允许范围内取证；共享索引与报告集成 |
+| 授权分支 | `work/go-hardening-parity-20261119`（远端已同步至本轮收尾提交） |
+| 产品提交 | `8c36c7794b1de73f10088b73b29aa4a6bc503ef9`（ru/ko doctor 语义修复） |
+| 证据提交 | `605c271a75cab0ee01ef500c23082f437cf31978`（真实 CI：8/8 runs success；32 checks = 30 success / 2 skipped / 0 failure；Test Install 23/1/0） |
+| 索引集成提交 | `11d88957804438a2f4d09ff4a980e7d01701ec7d`（CI INCONCLUSIVE：7 success / 23 cancelled / 1 release-gate failure / 1 skipped，被后续推送取代） |
+| CI 归档提交 | `0fac0999d018529f36e921d8c60f96c0487cf5b0`（收尾时 CI 运行中，0 failure；最终结果留待下一轮重新读取） |
+| 二进制候选 | `idleleo-r149` `4a6b3c58…aa1f`；`idleleo-r149-lang` `1265007a…7ce9`；`idleleo-r149-dynamic-v2` `9e98ee60…f7eee6`（三个候选分别绑定各自工作包，不合并为同一 SHA） |
+| 证据索引 | `menu-coverage-round149.json`、`evidence/round149-20261217/evidence-index.json`；根 `menu-coverage.json` / `evidence-index.json` 已重绑定；历史 Round133/147 绑定未改写 |
+| 门禁（本轮最终暂存后） | 颜色 `101 passed / 0 failed`（93632 tracked files，production-risk=0、docs=0）；隐私 `0 finding(s)`（94461 files） |
+| 整体状态 | **NO_GO / OPEN；RELEASE_AUTHORIZED=NO；Goal 保持 active** |
+
+下一动作（**未获用户明确授权前不执行**）：
+
+1. 读取 `0fac0999d` 及本轮收尾提交的真实 GitHub Actions 最终结果；若失败则保留原始日志并修复。
+2. 资源允许时推进 P0-B 实机双用户 TLS+WS 六语首页重拍；当前仍为 `BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD`。
+3. P1-A 端口/备份恢复/事务执行阶段信号、P1-B 当前 SHA 七类真实业务、P1-C 健康节点与写操作动态输出仍为 NOT_RUN/BLOCKED。
+4. owner 18 屏视觉签收与正式 OPS 重签未取得，任何情况下不由云端 Agent 自行批准。

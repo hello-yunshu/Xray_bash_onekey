@@ -104,7 +104,18 @@
       "release-candidate-gate",
       "generate-review-artifact"
     ],
+    "indexIntegrationHead": "11d88957804438a2f4d09ff4a980e7d01701ec7d",
+    "indexIntegrationResult": "7 success / 23 cancelled / 1 failure (release-gate) / 1 skipped → INCONCLUSIVE, superseded by the later 0fac0999d push; not PASS, not a product-code failure",
+    "indexIntegrationSnapshot": "evidence/round149-20261217/ci/head-11d889578-check-runs.json",
+    "ciArchiveHead": "0fac0999d018529f36e921d8c60f96c0487cf5b0",
+    "ciArchiveHeadResult": "still running at round close-out (12 success / 0 failure at observation); final result requires a fresh read",
     "newHeadRule": "Any later index/report commit requires its own real GitHub Actions snapshot; an earlier green SHA is not inherited."
+  },
+  "roundCloseout": {
+    "status": "COMPLETE_PENDING_USER_AUTHORIZATION_FOR_NEXT_ROUND",
+    "nextAction": "Read the real CI of 0fac0999d and of this close-out commit; then await explicit user authorization before continuing P0-B/P1/P2 work.",
+    "overallGoal": "GOAL_NO_GO_OPEN",
+    "releaseAuthorized": "NO"
   },
   "notClosed": [
     "Current-SHA live D2 business matrix, D2-07 and D2-13",

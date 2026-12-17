@@ -26,8 +26,25 @@
   "indexIntegration": {
     "head": "11d88957804438a2f4d09ff4a980e7d01701ec7d",
     "diffVsEvidenceCommit": "docs-only: this index, menu-coverage-round149.json, root menu-coverage.json, root evidence-index.json, design-screen-matrix-round133.json and the Round149 report; no cmd/ or internal/ change",
-    "ci": "read against the real API for this HEAD and reported separately; a later pointer commit again requires its own snapshot",
-    "newHeadRule": "No earlier SHA result is inherited by a later documentation commit."
+    "ci": "7 success / 23 cancelled / 1 failure (release-gate) / 1 skipped",
+    "ciVerdict": "INCONCLUSIVE_SUPERSEDED_BY_LATER_PUSH",
+    "ciNote": "The 23 cancellations came from the later 0fac0999d push under workflow concurrency; release-gate failed because its required jobs were cancelled. This is not scored as PASS and not as a product-code failure.",
+    "snapshot": "ci/head-11d889578-check-runs.json"
+  },
+  "roundCloseout": {
+    "closedAt": "2026-12-17T22:16:30+08:00",
+    "roundStatus": "COMPLETE_PENDING_USER_AUTHORIZATION_FOR_NEXT_ROUND",
+    "overallGoal": "GOAL_NO_GO_OPEN",
+    "releaseAuthorized": "NO",
+    "ciArchiveCommit": "0fac0999d018529f36e921d8c60f96c0487cf5b0",
+    "ciArchiveCommitObserved": "CI still running at close-out: 30 checks with 12 success, 0 failure, 1 skipped, remainder queued/in_progress",
+    "newHeadRule": "The final CI of 0fac0999d and of this close-out commit must be read with the real API after user authorization; no earlier result is inherited.",
+    "nextAction": [
+      "Read the real GitHub Actions result for 0fac0999d and for the close-out commit; keep original logs on failure.",
+      "P0-B live dual-user TLS+WS six-language home reshoot remains BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD.",
+      "P1-A port/backup-restore/active-transaction signals, P1-B current-SHA seven-category live rerun and P1-C healthy-node/write-operation dynamic output remain NOT_RUN/BLOCKED.",
+      "Owner 18-screen visual acceptance and formal OPS re-signing remain NOT_GRANTED."
+    ]
   },
   "catalogMessages": 1564,
   "overallGoal": "GOAL_NO_GO_OPEN",

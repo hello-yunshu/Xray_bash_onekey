@@ -10,6 +10,8 @@
   "currentEvidenceCI": "evidence/round149-20261217/ci/head-605c271a7-check-runs.json",
   "currentEvidenceCIAllSuccess": true,
   "currentEvidenceCIResult": "605c271a7: 8/8 workflow runs success; 32 checks = 30 success / 2 skipped / 0 failure; Test Install run 50067534113 = 23 success / 1 skipped / 0 failure; skipped release-candidate-gate and generate-review-artifact are not PASS",
+  "indexIntegrationCI": "11d889578: INCONCLUSIVE (7 success / 23 cancelled / 1 release-gate failure / 1 skipped, superseded by the later 0fac0999d push); snapshot evidence/round149-20261217/ci/head-11d889578-check-runs.json",
+  "ciArchiveHeadStatus": "0fac0999d: still running at round close-out (12 success / 0 failure at observation); final result must be re-read after user authorization",
   "headNote": "Round149: scoped P0-A/P0-B/P1-A/P1-C evidence and read-only P1-B/P2-C indexing. Default dynamic output covers 108 synthetic-root CLI/PTY records; live business, full 18-screen owner acceptance and release remain open. Overall NO_GO_OPEN.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
   "previousRound112CI": "evidence/round112-20261214/ci-dd591c3f9.json",
