@@ -88,7 +88,7 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 | 删除非 primary-确认页 0 取消 | 结果态 | PASS，显示 `no changes were made`，0 写入 |
 | `/dev/null`、pipe、`--json`、stdout/stderr redirect | 2 | 不进入菜单、不等待、stdout/stderr 0 ESC |
 
-共 **14/14 PTY + 4/4 非交互 PASS**。边界：sandbox root 不是已安装节点，未执行真实事务；0 写入只证明该沙箱未被写，不证明活动事务回滚。端口修改、备份恢复、事务执行阶段 SIGINT 仍 **NOT_RUN**（需要 root/systemd 一次性节点）。证据：`p1a/signal-matrix.json`、`p1a/pty/`、`p1a/noninteractive/`、`gates/p1a-signal-matrix.log`。
+共 **14/14 PTY + 4/4 非交互 PASS**。为让矩阵可复核，本轮新增 `p1a/replay_signal_matrix.py`：先校验候选二进制 SHA-256，再读取归档 `signal-matrix.json` 的 `inputs`/`action` 在真实 PTY 重放；本次 18/18 的 rc / marker / result 与归档一致，且 0 沙箱写入（`gates/p1a-replay.log`、`p1a/replay-signal-matrix.json`）。边界：sandbox root 不是已安装节点，未执行真实事务；0 写入只证明该沙箱未被写，不证明活动事务回滚。端口修改、备份恢复、事务执行阶段 SIGINT 仍 **NOT_RUN**（需要 root/systemd 一次性节点）。证据：`p1a/signal-matrix.json`、`p1a/replay-signal-matrix.json`、`p1a/pty/`、`p1a/noninteractive/`、`gates/p1a-signal-matrix.log`、`gates/p1a-replay.log`。
 
 ## 4. P1-B：D2 七类任务对照索引
 
@@ -127,7 +127,7 @@ P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。
 
 - 单一云端 Agent（开发工程师）完成；未派生写代码子 Agent，未并行修改共享 `menu.go` / catalog / `report.md` / `tasks.md` / 正式账本。
 - 共享报告与索引留给主 Agent 集成；本报告与 `evidence/round149-20261217/` 只描述本轮新增证据。
-- 未使用会话前本地未提交文件；`git status` 仅本轮 2 改 + 1 新目录。
+- 未使用会话前本地未提交文件；提交范围限制在 `.github/test/test_color_output.py` 注释分类、`round149-20261217/` 与本报告，未带入 Round80 或历史未跟踪材料。
 
 ### 剩余 BLOCKED / NOT_RUN
 
@@ -154,8 +154,8 @@ go build -o /tmp/idleleo-recover-r149 ./cmd/idleleo-recover
 python3 .github/test/test_color_output.py
 python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
 bash docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p0b/make_fixture.sh 1d "30 hours"
-python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1a/signal_matrix.py \
-  --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/r149-evidence/p1a
+python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1a/replay_signal_matrix.py \
+  --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/replay-p1a --all
 ```
 
 最终状态：**NO_GO / OPEN；RELEASE_AUTHORIZED=NO；云端最多给出 READY_FOR_OWNER_VISUAL_REVIEW，不宣布 Goal 完成、不代替 owner 签收。**

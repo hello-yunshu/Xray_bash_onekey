@@ -21,7 +21,7 @@
 默认中文 locale 下同一套测试出现 1 个失败：
 `test_non_git_tree_fails_closed_instead_of_using_legacy_sources` 依赖 git 英文 stderr（`fatal: not a git repository`）匹配正则 `git worktree|git repository`；中文 git 输出使该断言不匹配。
 - 默认 locale 证据：`gates/i18n-unittest-default-locale-verbose.log`（56 tests，1 failure）。
-- CI 使用英文 locale，3834a40bd 的 **Go CLI catalog** workflow 实际为 `Ran 56 tests` → `OK`（证据：`ci/head-3834a40bd-go-cli-catalog.log`）。
+- CI 使用英文 locale，3834a40bd 的 **Go CLI catalog** workflow 实际为 `Ran 56 tests` → `OK`（证据：`ci/head-3834a40bd-go-cli-catalog.sanitized.log`）。
 - 本轮没有修改测试或放宽断言；`LC_ALL=C` 复跑全部通过。
 - 另有一次尝试因 `go` 未在 PATH 前置 Go 1.27.4、工具链下载锁阻塞而停在 `test_cli_incremental…`；该失败属于环境配置，已保留为 `gates/i18n-unittest-C-verbose-blocked-no-go-path.log`，不计入产品结论。
 
