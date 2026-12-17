@@ -71,7 +71,10 @@ fi
 helper_sha=$(sha256sum "$HELPER" | awk '{print $1}')
 [[ "$helper_sha" == "$HELPER_SHA" ]] || { echo 'native bootstrap helper SHA-256 不匹配' >&2; exit 65; }
 
-mkdir -p "$TMP/tree" && chmod 700 "$TMP/tree" || { echo '无法创建 Rill 私有解包目录' >&2; exit 66; }
+if ! mkdir -p "$TMP/tree" || ! chmod 700 "$TMP/tree"; then
+    echo '无法创建 Rill 私有解包目录' >&2
+    exit 66
+fi
 # Re-check the digest of the exact path we are about to execute.
 [[ "$(sha256sum "$HELPER" | awk '{print $1}')" == "$HELPER_SHA" ]] || {
     echo 'native bootstrap helper SHA-256 在执行前复核失败' >&2
