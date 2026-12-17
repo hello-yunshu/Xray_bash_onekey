@@ -11,7 +11,7 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "2820a6597: queued at read time (1 check); a9a953306 was the last green head (30 success / 2 skipped / 0 failure)",
+  "currentCI": "2820a6597: INCONCLUSIVE (11 cancelled by the d98e37e41 push, 0 failure); d98e37e41 still running at read time; a9a953306 remains the last fully green head",
   "ciAtReportingBase": "Round154 commit requires its own real CI read; skipped jobs are never scored as PASS",
   "round154Increment": {
     "evidence": "evidence/round154-20261218/",
@@ -252,5 +252,12 @@
     "kind": "emulated-tls-ws-home-six-languages",
     "result": "TLS+WS install verified by mode/transport/nginxVerified (rc=0 alone rejected as evidence); six PTY home captures at 80x24 on a real-systemd emulated host show Cert 1 day in zh/en/fr/fa/ru/ko; PTY guard needed TIOCSWINSZ 24x80",
     "remaining": "client data plane, public ACME, BBR, interruption recovery, secondary and owner acceptance; deferred R154 sandbox items still open without a resource blocker"
+  },
+  "round156Increment": {
+    "evidence": "evidence/round156-20261218/",
+    "report": "report-cloud-round156-20261218.md",
+    "kind": "cert-ownership-preview-and-delivery-index",
+    "result": "xray cert clear --dry-run keeps 2 files with ownership-not-proven reasons and unchanged hashes; report.md and tasks.md carry the Round149-156 index",
+    "remaining": "P1-A port/backup stage signals, P1-C write-success pages, update precheck and VM client data plane remain open without a resource blocker"
   }
 }

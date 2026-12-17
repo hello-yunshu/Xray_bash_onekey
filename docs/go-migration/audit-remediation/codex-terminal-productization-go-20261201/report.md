@@ -1,3 +1,17 @@
+# Round156 增量：云端交付收口索引（Round149–156）
+
+本节只做交付索引，不改变任何历史结论或账本分母。Rounds 149–156 的完整报告分别为 [149](report-cloud-round149-20261217.md)、[150](report-cloud-round150-20261217.md)、[151](report-cloud-round151-20261217.md)、[152](report-cloud-round152-20261218.md)、[153](report-cloud-round153-20261218.md)、[154](report-cloud-round154-20261218.md)、[155](report-cloud-round155-20261218.md)、[156](report-cloud-round156-20261218.md)。
+
+- **P0-A**：3834a40bd 的 3 处 literal ANSI 以 `chr(27)`/`bytes([27])` 窄修复，扫描器未放宽；后续 `f179c993f`、`8c36c7794`、`605c271a7`、`ee9c2bb38`、`c77e05beb`、`de7ebd4fe`、`a9a953306` 均为 30 success / 2 skipped / 0 failure；`11d889578`、`0fac0999d`、`2820a6597` 因并发取消记 INCONCLUSIVE。
+- **P0-B**：Round155 在 TCG 模拟主机（`EMULATED_SYSTEMD_HOST`，pid1=systemd）完成真实 TLS+WS 安装（`mode=tls`、`transport=ws`、`nginxVerified=true`），六语 80×24 首页实拍显示 `证书 1 天 / Cert 1 day / Cert. 1 j / گواهی 1 روز / Серт. 1 дн. / 인증서 1일`。自签证书、无客户端数据面，不构成真实 VPS 或 owner 验收。
+- **P1-A**：Round149 的 14 PTY + 4 非交互取消/信号负例与 18/18 重放保持有效；端口与备份恢复的输入/预览阶段信号仍 **NOT_RUN**。
+- **P1-B**：Round150 沙箱真实用户/端口/备份恢复往返 PASS；Round151 证书状态与日志读取只读 PASS；Round152 篡改/缺失归档拒绝 PASS；Round156 证书所有权预览 `dry-run` 显示 `removed=0 kept=2`、`ownership is not proven` 且文件哈希不变。安装/迁移、服务生命周期、更新、公共 CA 仍 NOT_RUN。
+- **P1-C**：语言偏好 14/14；默认只读动态输出 108/108；只读扩展 30/30；拒绝路径 18/18。健康节点与写操作/事务阶段的人类输出仍未系统采集；在线翻译动作已 `CANCELLED_BY_OWNER`，不再是门禁。
+- **P2**：34 OPS 只读一致性核对保持 32 DUAL + OPS-14/27 APPROVED_DIFF，未重签；18 屏 owner 终审、原生终端、ACME/BBR/中断恢复/secondary/客户端数据面仍缺真实资源。
+- 状态不变：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**；未合并 main、未打 tag、未发布、未接触生产 VPS。
+
+---
+
 # Round147 增量：六语×尺寸显示矩阵与真实恢复失败回滚
 
 本轮产品代码仍为 **`df8db2579`**，没有修改菜单业务逻辑、CLI/JSON schema、事务、权限或回滚实现。新增的 `internal/cli/menu_locale_audit_test.go` 是默认 skip 的 opt-in 显示矩阵导出测试；r147a 重新构建的 `idleleo` SHA-256 仍为 **`6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4`**，与 Round147 真实 PTY 候选完全一致。

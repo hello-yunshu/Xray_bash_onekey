@@ -1,3 +1,7 @@
+# 当前状态（2026-12-18，Round156）
+
+Round149–156 的云端增量见 [report.md 顶部索引](report.md)。要点：P0-A 门禁已修复并多次全绿；P0-B 六语 TLS+WS 首页已在 TCG 模拟 systemd 主机实拍（`EMULATED_SYSTEMD_HOST`，非真实 VPS/owner 验收）；P1-B 用户/端口/备份恢复沙箱真实往返、证书状态与日志读取、拒绝路径、证书所有权预览均有证据；P1-A 端口/备份阶段信号与 P1-C 写操作成功页、健康节点动态输出仍 NOT_RUN；34 OPS 未重签；整体仍 **NO_GO / OPEN，RELEASE_AUTHORIZED=NO**。
+
 # 当前状态（2026-12-17，Round147）
 
 本轮没有改变 UX01–13 的整体验收结论，只补两项具体证据：
