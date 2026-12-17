@@ -12,6 +12,8 @@
 
 最小修复：只改写该句措辞，不再出现该拼写，事实不变；未放宽扫描器、未新增豁免、未删除原始日志。原始失败证据保留在 `evidence/round151-20261217/ci/`（转义拼写已替换为 `<esc-spelling>` 以适配同一扫描，其余保持原样）。同时修正流程：本地门禁必须在**最终内容**暂存之后再跑。
 
+修复提交 `c77e05beb` 的真实 CI 已完成：**32 checks = 30 success / 2 skipped / 0 failure**；Test Install run `50083273644` = **23 success / 1 skipped / 0 failure**；skipped 仍为 `release-candidate-gate` 与 `generate-review-artifact`，不计 PASS。快照：`evidence/round151-20261217/ci/head-c77e05beb-check-runs.json`、`head-c77e05beb-test-install-jobs.json`。
+
 ## 2. 解除条件复核
 
 Round150 探测结论不变：有免密 root，但 bounding set 无 `CAP_SYS_ADMIN`、PID 1 非 systemd、apt 镜像无容器运行时。因此 P0-B 实机首页、P1-A 事务阶段信号、P1-C 健康节点动态输出仍 **BLOCKED**，本轮没有执行、也没有记 PASS。精确解除条件：root + systemd PID1 的一次性 VM；或具备 `CAP_SYS_ADMIN` 的容器运行时；或已装实例 + SSH 凭据。
@@ -35,4 +37,4 @@ Round150 探测结论不变：有免密 root，但 bounding set 无 `CAP_SYS_ADM
 
 - 未合并 main、未打 tag、未发布、未接触生产 VPS。
 - 状态：**NO_GO / OPEN；RELEASE_AUTHORIZED=NO；Goal 保持 active**。
-- 下一动作：① 读取本轮提交的新 HEAD 真实 CI；② 若资源满足解除条件，优先 P0-B 实机首页，其次 P1-A/P1-C 实机部分；③ 继续补沙箱可执行的只读类别（如证书所有权保护预览、更新预检只读路径）；④ owner 视觉签收与正式 OPS 重签仍不由云端 Agent 批准。
+- 下一动作：① 读取本轮 CI 快照归档提交的新 HEAD 真实 CI；② 若资源满足解除条件，优先 P0-B 实机首页，其次 P1-A/P1-C 实机部分；③ 继续补沙箱可执行的只读类别（如证书所有权保护预览、更新预检只读路径）；④ owner 视觉签收与正式 OPS 重签仍不由云端 Agent 批准。

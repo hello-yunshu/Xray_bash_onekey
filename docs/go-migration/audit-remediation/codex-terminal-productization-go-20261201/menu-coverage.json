@@ -11,8 +11,8 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "17853daae: security-regression failed on a documentation escape spelling (production-risk stayed 0), fixed by rewording only; ee9c2bb38 30 success / 2 skipped / 0 failure remains the last fully green HEAD; new HEAD requires a fresh read",
-  "ciAtReportingBase": "Round151 fix commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "currentCI": "c77e05beb: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure; 17853daae failed only on documentation wording and is superseded by the fix; archive commit requires a fresh read",
+  "ciAtReportingBase": "Round151 CI snapshot commit requires its own real CI read; skipped jobs are never scored as PASS",
   "round151Increment": {
     "evidence": "evidence/round151-20261217/",
     "report": "report-cloud-round151-20261217.md",

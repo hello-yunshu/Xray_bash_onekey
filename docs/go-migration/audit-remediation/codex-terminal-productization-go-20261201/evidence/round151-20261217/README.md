@@ -13,6 +13,7 @@
 - 最小修复：只改写该句措辞（不再出现该转义拼写），事实保持不变；未放宽容差、未加豁免、未删原始日志。
 - 原始失败证据：`ci/head-17853daae-security-regression.failure.log`（已把转义拼写替换为 `<esc-spelling>` 以通过同一扫描，其余行保持原样）、`ci/head-17853daae-check-runs.failure.json`。
 - 教训记录：本地门禁必须在**最终内容**暂存后再跑；本轮曾先跑门禁、后补说明，导致漏检。
+- 修复提交 `c77e05beb` 的真实 CI（2026-12-17 23:07 CST）：**32 checks = 30 success / 2 skipped / 0 failure**；Test Install run `50083273644` = **23 success / 1 skipped / 0 failure**；skipped 为 `release-candidate-gate`、`generate-review-artifact`，不计 PASS。快照：`ci/head-c77e05beb-check-runs.json`、`ci/head-c77e05beb-test-install-jobs.json`。
 
 ## 2. 解除条件复核（与 Round150 一致）
 
