@@ -439,9 +439,27 @@ rxa_install_testing_confirm() {
     esac
 }
 
+# Rill's own scripts are installed next to this manager
+# (/etc/rill-xray-agent/scripts). Xray also ships a copy inside its scripts
+# directory, but that copy can lag behind the installed payload, so the manager
+# always prefers the scripts that live beside it and only falls back to Xray's
+# directory when the paired script is missing. Without this the installed
+# "install / uninstall" menu items ran ${scripts_dir} (Xray's directory) and
+# failed with "No such file or directory" on a host where Xray's payload copy
+# was absent or stale.
+rxa_scripts_file() {
+    local name=$1 here
+    here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+    if [[ -f "${here}/${name}" ]]; then
+        printf '%s\n' "${here}/${name}"
+        return 0
+    fi
+    printf '%s\n' "${scripts_dir:-${here}}/${name}"
+}
+
 rxa_install_with_notice() {
     rxa_install_testing_confirm || return 1
-    bash "${scripts_dir}/rill_xray_agent_install.sh"
+    bash "$(rxa_scripts_file rill_xray_agent_install.sh)"
 }
 
 rxa_refresh_summary() {
@@ -747,7 +765,7 @@ rxa_menu() {
             2) rxa_mode_menu ;;
             3) rxa_verify_diag_menu ;;
             4) rxa_install_with_notice; menu_pause ;;
-            5) bash "${scripts_dir}/rill_xray_agent_uninstall.sh"; return ;;
+            5) bash "$(rxa_scripts_file rill_xray_agent_uninstall.sh)"; return ;;
             6) rxa_rillml_menu ;;
         esac
     done
@@ -771,7 +789,7 @@ rxa_dispatch() {
         autoConfirm) rxa_apply_auto_confirm ;;
         autoRevoke) rxa_apply_auto_revoke ;;
         fuseAck) rxa_acknowledge_fuse ;;
-        uninstall) bash "${scripts_dir}/rill_xray_agent_uninstall.sh" ;;
+        uninstall) bash "$(rxa_scripts_file rill_xray_agent_uninstall.sh)" ;;
         # RillML native runtime: read-only status over IPC; lifecycle ops are
         # root-only (never proxied through the Runtime, §P0-16).
         rillmlStatus) rxa_rillml_native_status ;;
