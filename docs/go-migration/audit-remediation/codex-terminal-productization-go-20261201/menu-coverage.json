@@ -11,8 +11,14 @@
   "currentCoverage": "menu-coverage-round149.json",
   "currentReport": "report-cloud-round149-20261217.md",
   "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
-  "currentCI": "71777ccbd: 30 success / 2 skipped / 0 failure; Test Install 23 success / 1 skipped / 0 failure in the prior green head; this round's commit requires a fresh read",
-  "ciAtReportingBase": "Round153 commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "currentCI": "a9a953306: 30 success / 2 skipped / 0 failure; this round's close-out commit requires a fresh read",
+  "ciAtReportingBase": "Round154 commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "round154Increment": {
+    "evidence": "evidence/round154-20261218/",
+    "report": "report-cloud-round154-20261218.md",
+    "kind": "vm-tls-attempt",
+    "result": "TLS+WS install inside the VM is blocked by the product's Nginx version fetch (GitHub raw unreachable from QEMU slirp); node reinstalled as Reality and active. PTY home still rejected by the TTY check; six raw failure logs kept. P0-B stays NOT_RUN; R154 sandbox items deferred without a resource blocker."
+  },
   "emulatedSystemdHost": "Round153 booted Debian 13 under QEMU TCG (no KVM, no CAP_SYS_ADMIN): pid1=systemd, xray installed and active/enabled on *:443, real COMMITTED/ROLLED_BACK transactions and backup restore verified. Classified EMULATED_SYSTEMD_HOST: no public CA, no client data plane, not a real VPS.",
   "round153Increment": {
     "evidence": "evidence/round153-20261218/",
