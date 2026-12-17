@@ -1,0 +1,25 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+tls_install_rc=0
+{
+  "mode": "reality",
+  "transport": "raw",
+  "tls": "Reality",
+  "binaryPath": "/usr/local/bin/xray",
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "unitPath": "/etc/systemd/system/xray.service",
+  "metadataPath": "/etc/idleleo/v1/metadata.json",
+active
+LISTEN 0      4096               *:443             *:*   
+installed: true
+engine: xray
+role: node
+tls: Reality
+transport: raw
+config: /etc/idleleo/conf/xray/config.json
+sha256: aa69b5248f846815d205e1cbadea3d34530fcd26e3f0f9b3cb897ca0c1b89970
+matchesMetadata: true
+service: xray=active nginx=inactive enabled=enabled source=systemctl
+warnings: custom-dns-present,custom-routing-present
+cert state=renewal-due keyPresent=true notBefore=2026-12-17T17:26:42Z notAfter=2026-12-19T17:26:42Z elapsedDays=0 remainingDays=1 renewAt=2026-11-19T17:26:42Z
+renewal configured=false jobEnabled=false timer=not-installed lastRun= lastResult= alert=false

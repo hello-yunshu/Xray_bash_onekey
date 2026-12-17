@@ -1,0 +1,75 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+LISTEN 0      4096               *:443             *:*    users:(("xray",pid=2356,fd=3))           
+== users ==
+Idleleo · Xray 管理器 0.2.0-phase04
+用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>
+
+命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change set-inbound-port 命令。
+
+节点与分享：xray generate、xray share、xray relay、show
+用户管理：xray user list|add|remove|uuid、xray config edit
+网络与安全：xray balance、xray guard、xray tls、xray block、net、tcp、fail2ban
+证书管理：xray cert status|issue|renew|clear、schedule
+运行与诊断：status、ops summary、doctor、service、container、stats、xray logs、speedtest
+维护与更新：backup、update、xray install|uninstall|recover、bridge、metadata import|export、repair、recover
+系统设置：language show|set、rill status
+
+危险操作沿用 CLI 的权限、预检、确认和事务保护。
+user_list_rc=2
+== backup create ==
+{
+  "schemaVersion": 1,
+  "archive": "<vm-root>/qa150.tar.gz",
+  "archiveSha256": "5dde0ff3f40e4ba1682cff4d402fe5a755c0f4b8b0b1ff9d0af48c93d7a540c7",
+  "bytes": 1535,
+  "files": 2,
+  "createdAt": "2026-12-17T17:26:33Z",
+  "sensitive": true
+}
+backup_rc=0
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-17T17:26:33Z",
+  "includeGeodata": false,
+  "sourceArch": "amd64",
+  "sourceVersion": "0.2.0-phase04",
+  "managedResources": [
+    "etc/idleleo/conf",
+    "etc/idleleo/cert",
+    "etc/idleleo/v1",
+    "etc/idleleo/info",
+    "etc/idleleo/alerts"
+  ],
+  "restoreLimits": [
+    "only etc/idleleo/{conf,cert,v1,info,alerts} and opt-in geo assets",
+    "regular files only; symlinks, devices and path escapes are rejected",
+    "the whole archive must expand to at most 4 GiB",
+    "the staged xray config must pass the managed validator before any swap"
+  ],
+  "entries": [
+    {
+      "path": "etc/idleleo/conf/xray/config.json",
+      "mode": 416,
+      "size": 1858,
+      "sha256": "aa69b5248f846815d205e1cbadea3d34530fcd26e3f0f9b3cb897ca0c1b89970"
+    },
+    {
+      "path": "etc/idleleo/v1/metadata.json",
+      "mode": 420,
+      "size": 612,
+      "sha256": "d0bce8c4d3c3dd0ae6192a009d8db06a528af36022a35449a80147f98fa650bb"
+    }
+  ],
+  "skipped": [
+    "etc/idleleo/cert (absent)",
+    "etc/idleleo/info (absent)",
+    "etc/idleleo/alerts (absent)"
+  ]
+}
+verify_rc=0
+== restore ==
+unknown flag: --service
+restore_rc=0
+active
+LISTEN 0      4096               *:443             *:*   

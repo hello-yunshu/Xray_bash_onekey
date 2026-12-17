@@ -1,0 +1,24 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[PASS] layout           관리 디렉터리가 있습니다
+[PASS] metadata         관리자 메타데이터를 읽을 수 있습니다
+[PASS] validator        Xray가 런타임 구성을 승인했습니다
+[PASS] permissions      구성 및 키 권한이 제한되어 있습니다
+[PASS] service-access   서비스 계정이 커밋된 구성을 읽을 수 있습니다
+[SKIPPED] certificate      확인할 관리 인증서가 없습니다
+[SKIPPED] nginx            관리 Nginx가 설치되어 있지 않습니다
+[PASS] services         관리 서비스 유닛이 active 상태입니다
+[WARN] backup           사용 가능한 백업이 없습니다
+        제안: 백업을 만들려면 idleleo backup create를 실행하세요
+[PASS] disk             사용 가능한 디스크 공간이 충분합니다 (2028 MiB)
+[PASS] lock             업데이트 잠금이 없습니다
+[WARN] geodata          Geo 데이터 파일이 없습니다 ([geoip.dat geosite.dat])
+        제안: 세부 정보를 확인하세요. 이 검사는 아무것도 쓰지 않습니다
+제한 사항:
+  - 인증서 체인, SAN 일치 및 만료는 관리 PEM에서 읽으며 공개 CA 신뢰 저장소는 조회하지 않습니다
+  - 외부 원본, DNS 및 클라우드 보안 그룹은 이 프로세스 범위 밖이며 이 호스트가 연결할 수 있는 대상만 테스트합니다
+  - Reality 인바운드를 통한 TCP 연결 또는 TLS 핸드셰이크는 사용자 세션이 아니며 --client-probe만 이를 증명합니다
+  - TLS 리스너 프로브는 터널을 증명할 뿐 공개 인증서 체인을 증명하지 않습니다
+  - relay 노드에는 Xray 인바운드나 사용자 자격 증명이 없으며, --client-probe는 Nginx 스트림을 통한 실제 HTTP 요청으로 전달만 증명하고 VLESS 세션은 증명하지 않습니다
+summary: pass=8 warn=2 fail=0 unknown=0 skipped=2
+evidence-level: FILE_AND_SERVICE
