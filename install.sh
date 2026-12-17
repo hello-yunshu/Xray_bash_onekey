@@ -1245,14 +1245,25 @@ fi
 rxa_root() { printf '%s%s' "${DESTDIR:-}" "$1"; }
 rxa_install_bootstrap(){
     local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
-    local bundle expected pinned_asset pinned_sha
+    local bundle expected pinned_asset pinned_sha mode=${1:-}
+    local -a install_args=()
     source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
     bundle="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz"
+
+    # Reinstalling over a running payload must use the transactional upgrade
+    # path: a plain copy over live binaries fails with ETXTBSY and leaves no
+    # rollback point. The caller may still ask for a mode explicitly.
+    if [[ -z ${mode} && -x "$(rxa_root /opt/rill-xray-agent/bin/rill-xray-agent)" ]]; then
+        mode="--upgrade"
+    fi
+    if [[ -n ${mode} ]]; then
+        install_args=("${mode}")
+    fi
 
     # No local payload (installed deployment): the immutable Release channel
     # owns both the bundle and the helper of that exact version.
     if [[ ! -f ${bundle} ]]; then
-        rxa_release_bundle_install "${shell_version}" "" "" "" \
+        rxa_release_bundle_install "${shell_version}" "${mode}" "" "" \
             "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
         return $?
     fi
@@ -1343,7 +1354,7 @@ rxa_install_bootstrap(){
             RILL_XRAY_AGENT_BUNDLE_SHA256="${expected}" \
             RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
             RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
-                bash "${bootstrap}"
+                bash "${bootstrap}" ${install_args[@]+"${install_args[@]}"}
             rc=$?
             [[ -n ${tmp} ]] && rm -rf "${tmp}"
             return ${rc}
@@ -1351,7 +1362,7 @@ rxa_install_bootstrap(){
     done
     # The local bundle is a native-format payload regardless of the still
     # unbumped shell_version, so the channel is stated explicitly here.
-    rxa_release_bundle_install "${shell_version}" "" "${bundle}" "${expected}" \
+    rxa_release_bundle_install "${shell_version}" "${mode}" "${bundle}" "${expected}" \
         "${helper}" "${helper_sha}" native
     rc=$?
     [[ -n ${tmp} ]] && rm -rf "${tmp}"
