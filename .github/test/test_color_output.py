@@ -261,6 +261,14 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/gates-color-output.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round34-20261211/gates/color-output.log",
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round35-20261211/gates/color-output.log",
+    # Round149 archives the real 3834a40bd security-regression job output that
+    # reported this failure. It prints the scanner's own counterexample lines,
+    # so it is captured test evidence, never a product output path. The exact
+    # file is classified; the rest of the round149 tree keeps the normal rules.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-3834a40bd-security-regression.sanitized.log",
+    # Same run: GitHub Actions colourises the echoed command lines, so this
+    # captured console transcript carries real SGR bytes. It is test evidence.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-3834a40bd-go-cli-catalog.sanitized.log",
 }) | {
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log",
 }

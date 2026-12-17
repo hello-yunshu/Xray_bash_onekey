@@ -1,0 +1,4 @@
+== gofmt ==
+gofmt_rc=0
+== go vet ==
+vet_rc=0

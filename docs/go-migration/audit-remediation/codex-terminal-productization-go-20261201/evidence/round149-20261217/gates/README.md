@@ -1,0 +1,23 @@
+# Round149 云端门禁记录（P0-A）
+
+- 日期：2026-12-17
+- 源码：`3834a40bd`（HEAD `7eff6b32` 仅 docs）；仅修改 Round147 harness 两个 Python 文件
+- 环境：Linux amd64，uid 1000 非 root；Go 1.27.4（`go1.27.4 linux/amd64`）；Python 3.13；bundled GCC 14（仅 race 需要的 cgo）；无 Docker/systemd/根权限
+- 二进制：`idleleo-r149` `4a6b3c58…aa1f`；`idleleo-recover-r149` `6f0ceb4f…c34f`（见 `binaries.sha256`）
+
+| 命令 | 结果 | rc | 日志 |
+|---|---|---|---|
+| `gofmt -l cmd internal` | 无输出 | 0 | `fmt-vet.log` |
+| `go vet ./...` | 通过 | 0 | `fmt-vet.log` |
+| `go test ./... -count=1` | 29 个包 ok，无 FAIL | 0 | `full-test.log` |
+| `CGO_ENABLED=1 CC=<bundled gcc> go test -race ./internal/cli ./internal/deploy ./internal/xraycfg -count=1` | 三包 ok | 0 | `race.log` |
+| `python3 .github/test/test_color_output.py` | `101 passed, 0 failed`；production-risk=0 | 0 | `color-output-r149.log` |
+| `python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .` | `0 finding(s)`（提交前，94053 files） | 0 | `privacy-hygiene-pre-commit.log` |
+| i18n 56 tests / 用户消息扫描 / catalog | OK；151 sources；1564 messages | 0 | `i18n-python.log` |
+| `python3 -m py_compile` 两个 harness | 通过 | 0 | 本地命令，见报告 |
+
+## 说明
+
+- `race` 需要 cgo；系统无 gcc，使用仓库外的 bundled GCC 14 wrapper（绝对路径不入库）仅用于本机验证，不改变仓库或 CI。
+- 默认中文 locale 的 1 个 i18n 断言失败属于环境差异，CI 英文 locale 通过；详见 `../p1c/README.md`。
+- 颜色扫描修复前的 CI 失败原样保留在 `../ci/head-3834a40bd-security-regression.sanitized.log`。

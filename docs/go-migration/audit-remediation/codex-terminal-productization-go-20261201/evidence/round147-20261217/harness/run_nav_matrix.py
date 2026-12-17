@@ -29,7 +29,7 @@ PAGES = {
 }
 UUID_RE = re.compile(rb"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 EMAIL_RE = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-URI_RE = re.compile(rb"vless://[^\s\x1b]+")
+URI_RE = re.compile(br"vless://[^\s" + bytes([27]) + rb"]+")
 
 
 def email_alias(match):

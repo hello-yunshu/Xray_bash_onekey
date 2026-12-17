@@ -1,0 +1,18 @@
+home-idle-sigint             rc=130  marker=True  result=False timedOut=False writes=0 PASS
+home-idle-eof                rc=0    marker=True  result=False timedOut=False writes=0 PASS
+users-page-sigint            rc=130  marker=True  result=False timedOut=False writes=0 PASS
+add-user-name-sigint         rc=130  marker=True  result=False timedOut=False writes=0 PASS
+add-user-name-ctrlc          rc=130  marker=True  result=False timedOut=False writes=0 PASS
+add-user-name-eof            rc=0    marker=True  result=False timedOut=False writes=0 PASS
+add-user-confirm-sigint      rc=130  marker=True  result=False timedOut=False writes=0 PASS
+add-user-confirm-zero        rc=-9   marker=True  result=True  timedOut=False writes=0 PASS
+add-user-uuid-sigint         rc=130  marker=True  result=False timedOut=False writes=0 PASS
+add-user-uuid-eof            rc=0    marker=True  result=False timedOut=False writes=0 PASS
+remove-preview-sigint        rc=130  marker=True  result=False timedOut=False writes=0 PASS
+remove-preview-ctrlc         rc=130  marker=True  result=False timedOut=False writes=0 PASS
+remove-preview-eof           rc=0    marker=True  result=False timedOut=False writes=0 PASS
+remove-preview-zero          rc=-9   marker=True  result=True  timedOut=False writes=0 PASS
+noninteractive/devnull      rc=2    timedOut=False stdoutEsc=0 stderrEsc=0
+noninteractive/pipe         rc=2    timedOut=False stdoutEsc=0 stderrEsc=0
+noninteractive/json         rc=2    timedOut=False stdoutEsc=0 stderrEsc=0
+noninteractive/redirect     rc=2    timedOut=False stdoutEsc=0 stderrEsc=0

@@ -1,0 +1,18 @@
+{
+  "mode": "devnull",
+  "argv": [
+    "/tmp/idleleo-r149",
+    "--root",
+    "/tmp/r149-fakeroot",
+    "--lang",
+    "en"
+  ],
+  "timedOut": false,
+  "exitCode": 2,
+  "elapsedSeconds": 0.03,
+  "stdoutEscapes": 0,
+  "stderrEscapes": 0,
+  "redirectFiles": null,
+  "stdout": "Idleleo · Xray Manager 0.2.0-phase04\nUsage: idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <command>\n\nCommands are grouped by task. See each command for its full flags and safety conditions. The help, version, and change set-inbound-port commands are also available.\n\nNodes and sharing: xray generate, xray share, xray relay, show\nUsers: xray user list|add|remove|uuid, xray config edit\nNetwork and security: xray balance, xray guard, xray tls, xray block, net, tcp, fail2ban\nCertificates: xray cert status|issue|renew|clear, schedule\nRuntime and diagnostics: status, ops summary, doctor, service, container, stats, xray logs, speedtest\nMaintenance and updates: backup, update, xray install|uninstall|recover, bridge, metadata import|export, repair, recover\nSettings: language show|set, rill status\n\nRisky actions keep the CLI permission, preflight, confirmation, and transaction guards.\n",
+  "stderr": "no TTY: interactive menu not entered\n"
+}

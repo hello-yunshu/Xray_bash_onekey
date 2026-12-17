@@ -1,0 +1,19 @@
+{
+  "mode": "json",
+  "argv": [
+    "/tmp/idleleo-r149",
+    "--json",
+    "--root",
+    "/tmp/r149-fakeroot",
+    "--lang",
+    "en"
+  ],
+  "timedOut": false,
+  "exitCode": 2,
+  "elapsedSeconds": 0.03,
+  "stdoutEscapes": 0,
+  "stderrEscapes": 0,
+  "redirectFiles": null,
+  "stdout": "",
+  "stderr": "no TTY: interactive menu not entered\n"
+}

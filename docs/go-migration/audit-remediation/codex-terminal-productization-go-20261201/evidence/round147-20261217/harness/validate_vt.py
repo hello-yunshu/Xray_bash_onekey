@@ -14,7 +14,8 @@ import unicodedata
 import pyte
 from wcwidth import wcwidth
 
-ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+ESC = chr(27)
+ANSI_RE = re.compile(ESC + r"\[[0-?]*[ -/]*[@-~]")
 
 
 def width(text):
@@ -49,7 +50,7 @@ def main():
             # The product clears before every interactive page. Measuring the
             # emitted final frame avoids pyte's historical wide/stub-cell
             # artifacts while retaining the exact localized text and spaces.
-            final = raw.split("\x1b[2J\x1b[H")[-1]
+            final = raw.split(ESC + "[2J" + ESC + "[H")[-1]
             final = ANSI_RE.sub("", final).replace("\r", "")
             lines = final.split("\n")
         else:

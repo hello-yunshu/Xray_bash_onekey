@@ -1,0 +1,152 @@
+# Round149 云端报告：P0-A 颜色门禁修复与后续任务包执行
+
+- 日期：2026-12-17
+- 授权分支：`work/go-hardening-parity-20261119`
+- 交接基线：`3834a40bd`；云端 HEAD 起点 `7eff6b32`（仅 docs）
+- 产品基线：`df8db2579`（Round147/148），Round148 候选 `idleleo-r148a` / `2788d9ea…c8a4`
+- 本轮云端二进制：`idleleo-r149` / `4a6b3c58…aa1f`；`idleleo-recover-r149` / `6f0ceb4f…c34f`
+- GitHub 账号：`hello-yunshu`（token 仅用于推送授权分支与读取 Actions；未合并 main、未打 tag、未发布）
+- 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO，Goal 保持 active**
+
+## 0. 交接材料与环境说明
+
+云端沙箱**没有收到附件 zip**（`/workspace/.uploads` 不存在，全盘未找到 `Xray_Goal_Cloud_Handoff_20261217.zip`），也没有 `scripts/bootstrap-cloud.sh` / `scripts/check-cloud-env.sh`。为不中断任务，已从授权分支 `work/go-hardening-parity-20261119` 读取等价材料并手工执行 bootstrap 等价步骤：
+
+- `docs/.../codex-terminal-productization-go-20261201/CLOUD-TASKS-ROUND148-20261217.md`
+- `docs/.../codex-terminal-productization-20261129/source-contracts/GOAL.md`（唯一主契约）、`SCREEN_SPEC.md`、`screens.json`、`design-preview.html`
+- `report.md` 顶部 Round147/148、`tasks.md` UX01–13、Round147 证据与 CI 快照
+- `git fetch origin work/go-hardening-parity-20261119`，checkout 到该分支
+- Go 1.27.4 工具链（`go1.27.4 linux/amd64`）；PTY Python 依赖 `pyte`/`wcwidth` 安装到 `/tmp/pty-venv`（PEP 668 限制，未污染系统 Python）
+- 环境盘点：非 root（uid 1000）、无 Docker/Podman、无 systemd、无 KVM、无域名/CA、无翻译 API 凭据、无 SSH 跳板；有 GitHub 凭据
+
+因此本报告不以“已读原 zip”自称；文档内容以远端分支为准，zip 缺失本身作为交付环境问题记录。
+
+## 1. P0-A：颜色门禁修复与 CI 对账
+
+### 1.1 交接事实复核（真实 GitHub）
+
+`3834a40bd` 的可见 CI：**7 个 workflow success，Test Install failure**；Test Install 为 **21 success / 1 skipped / 1 failure（security-regression）+ 1 传递失败（release-gate）**，real-root success。与交接文档一致。证据：`evidence/round149-20261217/ci/head-3834a40bd-*.json`。
+
+security-regression 失败断言：
+`no production output path carries a literal ANSI escape (found 3)`，`100 passed, 1 failed`；三处均在 Round147 归档 harness：
+`run_nav_matrix.py:32`、`validate_vt.py:17`、`validate_vt.py:52`。release-gate 为必需 job 失败的传递失败。
+
+### 1.2 修复（窄修复，不放宽扫描器）
+
+- `run_nav_matrix.py:32`：URI 正则改为 `rb"vless://[^\s" + bytes([27]) + rb"]+"`
+- `validate_vt.py:17`：新增 `ESC = chr(27)`，`ANSI_RE = re.compile(ESC + r"\[[0-?]*[ -/]*[@-~]")`
+- `validate_vt.py:52`：`raw.split(ESC + "[2J" + ESC + "[H")[-1]`
+
+未豁免整个证据目录、未删除原始证据、未放宽扫描器；原始失败日志保留在 `ci/head-3834a40bd-security-regression.sanitized.log`。正则语义已用真实 ESC 字节验证，行为等价。
+
+另有一处必要的**精确文件**分类：本轮归档的两份 CI 抓取日志本身包含扫描器反例行（`\x1b` 文本）或 GitHub Actions 原生 SGR 字节，因此把这两个确切路径加入 `.github/test/test_color_output.py` 的 `CAPTURED_TEST_EVIDENCE_FILES`；不是目录豁免，Round149 其他文件仍按生产输出规则扫描。
+
+### 1.3 本地门禁
+
+`test_color_output.py`：**101 passed, 0 failed**，`production-risk=0`（修复前本地同复现 found 3）。隐私扫描：**0 findings**。Go 全量 test/vet/gofmt/race/build、i18n 56 tests、用户消息扫描、catalog 1564 均通过。详见 `gates/README.md` 与 `gates/` 日志。
+
+### 1.4 新 HEAD CI
+
+见第 6 节；以推送后的真实 Actions 结果为准，不沿用旧 SHA 绿色。
+
+## 2. P0-B：Round147/148 证据重绑定
+
+Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays == 1` 用 `menu.summary.certDay` / `menu.home.compact.certDay`），影响面仅首页证书行；其他页面与业务逻辑未变。
+
+- **真实 PTY 显示证据（合成 TLS sandbox root，不是实机节点）**：6 语 × 40×24 / 80×24，另加 en/fr 120×24，证书剩余 1 天；en 另拍 0 天与 2 天复数。实际渲染：
+  - en：`Cert 1 day`；fr：`Cert. 1 j`；zh：`证书 1 天`；fa：`گواهی 1 روز`；ru：`Серт. 1 дн.`；ko：`인증서 1일`
+  - en 0/2：`Cert 0 days` / `Cert 2 days`
+  - 首页在 40/80/120 均使用 compact 证书行；catalog 全量串 `Certificate: 1 day` / `Certificat : 1 jour` 由 Go 回归测试覆盖，不冒充布局实拍。
+- **未执行**：在一次性双用户 TLS+WS **实机节点**重拍六语首页。原因：云端无 Docker/root/systemd → `BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD`。
+- 复用规则：Round147 的 252 nav + 108 typed result 帧仍绑定 `df8db2579` / `6a683bd7…`；除“证书恰好剩余 1 天”的首页外可按影响分析复用，但保留原 SHA，不标成 `2788d9ea` 或本轮二进制。
+
+证据：`p0b/summary.json`、`p0b/one|two|zero/*.pty.log|*.screen.log`、`p0b/make_fixture.sh`。
+
+## 3. P1-A：输入、确认、信号与非交互负例
+
+真实二进制 + 真实 PTY，在合成 sandbox root（双用户、Reality/raw）上执行；停在输入/确认页，不进入 dispatch。每例前后对 root 做 SHA-256/mode/uid/gid 快照。
+
+| 用例 | rc | 结果 |
+|---|---|---|
+| home 闲置 SIGINT | 130 | PASS，0 写入 |
+| home 闲置 EOF | 0 | PASS，0 写入 |
+| users 页 SIGINT | 130 | PASS，0 写入 |
+| 添加用户-用户名 SIGINT / Ctrl-C / EOF | 130 / 130 / 0 | 全 PASS，0 写入 |
+| 添加用户-确认页 SIGINT | 130 | PASS，0 写入 |
+| 添加用户-确认页 0 取消 | 结果态 | PASS，显示 `no changes were made`，0 写入 |
+| 添加用户-高级 UUID 页 SIGINT / EOF | 130 / 0 | PASS，0 写入 |
+| 删除非 primary-确认页 SIGINT / Ctrl-C / EOF | 130 / 130 / 0 | 全 PASS，0 写入 |
+| 删除非 primary-确认页 0 取消 | 结果态 | PASS，显示 `no changes were made`，0 写入 |
+| `/dev/null`、pipe、`--json`、stdout/stderr redirect | 2 | 不进入菜单、不等待、stdout/stderr 0 ESC |
+
+共 **14/14 PTY + 4/4 非交互 PASS**。边界：sandbox root 不是已安装节点，未执行真实事务；0 写入只证明该沙箱未被写，不证明活动事务回滚。端口修改、备份恢复、事务执行阶段 SIGINT 仍 **NOT_RUN**（需要 root/systemd 一次性节点）。证据：`p1a/signal-matrix.json`、`p1a/pty/`、`p1a/noninteractive/`、`gates/p1a-signal-matrix.log`。
+
+## 4. P1-B：D2 七类任务对照索引
+
+未新跑真实业务（无 Docker/root/systemd）；只读索引已有可信证据，并分开标注分类。七类结论：安装/迁移、添加/移除用户、备份恢复有历史 Bash+Go 实测；公告端口 Go 被所有权保护安全阻断（非 PASS）；证书仅 D2-14 handoff 历史 PASS；服务/日志 Bash 侧对照缺失；更新 D2-07 BLOCKED、D2-13 PARTIAL。所有历史 PASS 绑定候选 `d036074b`，不转移到当前 SHA。详见 `p1b/README.md`。
+
+## 5. P1-C：六语动态消息与在线 Actions
+
+离线：`Ran 56 tests → OK`；`check_go_user_messages` 151 product sources 通过；`translate_go --check` 1564 messages 通过。默认中文 locale 的 1 个断言失败是 git 本地化导致的环境差异，CI 英文 locale 通过；未改测试。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
+
+## 6. P2 与整体状态
+
+P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。未合并 main、未打 tag、未发布、未操作生产 VPS。
+
+### UX01–13 当前判定（本轮未升级）
+
+| 项 | 判定 | 本轮影响 |
+|---|---|---|
+| UX01 首页与层级 | PARTIAL | 证书单复数显示补拍（合成 fixture）；实机 18 屏签收仍未完成 |
+| UX02 页面/返回/结果留存 | PARTIAL | 未改产品逻辑 |
+| UX03 安装/旧版/故障/relay | PARTIAL | 无实机重跑 |
+| UX04 常用任务可达性 | PARTIAL | 无实机重跑 |
+| UX05 普通用户输入 | PARTIAL | 添加/删除输入页信号负例补强 |
+| UX06 取消/EOF/Ctrl-C | PARTIAL | 14 个真实 PTY 负例 PASS，但无真实事务阶段 |
+| UX07 公开端口与数据面 | PARTIAL | 未执行 |
+| UX08 更新状态/检查/应用 | PARTIAL | 未执行 |
+| UX09 TTY/非交互/信号 | PARTIAL | `/dev/null`、pipe、`--json`、redirect 补证 |
+| UX10 结果/错误/敏感数据 | PARTIAL | 取消结果页零写入补证 |
+| UX11 六语与 Actions | PARTIAL | 离线通过；在线 BLOCKED |
+| UX12 布局/降级/外部终端 | PARTIAL | 证书行 6 语 40/80 实拍；原生 RTL/Windows/手机未测 |
+| UX13 独立产品验收 | PARTIAL | 无 owner 签收；本轮最多 `READY_FOR_OWNER_VISUAL_REVIEW`（仅证书显示子集） |
+| D2-07 / D2-13 | OPEN | 未关闭 |
+| 34 OPS | 历史口径保留 | 未重签、未改分母 |
+| 整体 Goal | **NO_GO / OPEN** | `RELEASE_AUTHORIZED=NO` |
+
+### 本轮 Agent 记录
+
+- 单一云端 Agent（开发工程师）完成；未派生写代码子 Agent，未并行修改共享 `menu.go` / catalog / `report.md` / `tasks.md` / 正式账本。
+- 共享报告与索引留给主 Agent 集成；本报告与 `evidence/round149-20261217/` 只描述本轮新增证据。
+- 未使用会话前本地未提交文件；`git status` 仅本轮 2 改 + 1 新目录。
+
+### 剩余 BLOCKED / NOT_RUN
+
+1. 新 HEAD CI（推送后读取；见下节/CI 证据）。
+2. 实机双用户 TLS+WS 六语首页重拍：BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD。
+3. 端口/备份恢复/事务执行阶段信号与真实回滚：NOT_RUN。
+4. D2 七类当前 SHA 实机重跑、D2-07/D2-13：BLOCKED/OPEN。
+5. 公共 ACME/DNS-01/EAB、BBR、secondary/迁移激活、签名正向更新、中断恢复、完整拓扑：BLOCKED。
+6. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
+7. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
+8. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
+
+### 可复现命令（摘要）
+
+```bash
+git fetch origin work/go-hardening-parity-20261119
+git checkout work/go-hardening-parity-20261119
+# Go 1.27.4 已在 toolchain cache；避免从仓库内触发下载锁：
+export PATH="$HOME/.cache/go-mod/golang.org/toolchain@v0.0.1-go1.27.4.linux-amd64/bin:$PATH"
+gofmt -l cmd internal && go vet ./... && go test ./... -count=1
+CGO_ENABLED=1 CC="$BUNDLED_CC" go test -race ./internal/cli ./internal/deploy ./internal/xraycfg -count=1
+go build -o /tmp/idleleo-r149 ./cmd/idleleo
+go build -o /tmp/idleleo-recover-r149 ./cmd/idleleo-recover
+python3 .github/test/test_color_output.py
+python3 tests/go-parity/parity/scripts/check_evidence_hygiene.py --mask .
+bash docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p0b/make_fixture.sh 1d "30 hours"
+python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1a/signal_matrix.py \
+  --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/r149-evidence/p1a
+```
+
+最终状态：**NO_GO / OPEN；RELEASE_AUTHORIZED=NO；云端最多给出 READY_FOR_OWNER_VISUAL_REVIEW，不宣布 Goal 完成、不代替 owner 签收。**
