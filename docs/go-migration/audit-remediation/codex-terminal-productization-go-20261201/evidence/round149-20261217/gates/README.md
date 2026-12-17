@@ -16,6 +16,9 @@
 | i18n 56 tests / 用户消息扫描 / catalog | OK；151 sources；1564 messages | 0 | `i18n-python.log` |
 | `python3 -m py_compile` 两个 harness | 通过 | 0 | 本地命令，见报告 |
 | P1-C 当前 SHA 语言偏好真实进程矩阵 | 14/14 用例 PASS；17 个真实 PTY 会话；业务事务 NOT_RUN | 0 | `p1c-language-preference.log` |
+| P1-C 默认动态输出 harness 与六语矩阵 | 6 个 harness 测试 PASS；108/108（54 CLI + 54 PTY）；0 沙箱写入 | 0 | `p1c-dynamic-output.log` |
+| `8c36c7794` 翻译精度与全量 Go 门禁 | ru/ko 回归先红后绿；go vet/test 全过；i18n 56 tests；catalog 1564；151 sources | 0 | `p1c-dynamic-product-gates.log` |
+| P1-C 动态输出最终**暂存后**颜色/隐私门禁 | 颜色 101 passed / 0 failed；隐私 0 findings | 0 | `p1c-dynamic-final-gates.log` |
 
 ## 说明
 
@@ -24,6 +27,7 @@
 - 颜色扫描修复前的 CI 失败原样保留在 `../ci/head-3834a40bd-security-regression.sanitized.log`。
 - 语言偏好补证后复跑：颜色 `101 passed, 0 failed`、隐私 `0 finding(s)`；3 个相关 Go 语言偏好回归均 PASS。日志：`p1c-language-color.log`、`p1c-language-privacy.log`、`p1c-language-go-test.log`。
 - 首次暂存时原始流命名为普通 `.log`，颜色门禁正确报 `found 316`；失败保留为 `p1c-language-color-staged-failure.log`。随后仅将原始流改为扫描器既有的 `.pty.log` 终端证据类型，没有修改扫描器或新增豁免。
+- 默认动态输出证据也先精确暂存再跑最终颜色门禁，避免只扫 tracked baseline 而漏掉新增文件。首次 pyte/ZWNJ 失败和修复前矩阵分别原样保留在 `../p1c/dynamic-output-attempt1-failed-zwnj/`、`../p1c/dynamic-output-attempt2-pre-translation-fix/`；没有为它们新增目录豁免。
 
 ## 推送后 CI 尝试记录
 
@@ -31,3 +35,4 @@
 - 第二次推送 `f179c993f`：8/8 workflow success，32 checks 中 30 success / 2 skipped / 0 failure；Test Install 23 success / 0 failure / 1 skipped，security-regression 与 release-gate 均 success；CI 日志明确 `found 0` 与 `101 passed, 0 failed`。证据：`../ci/head-f179c993f-*`。
 - 3834a40bd 原始失败日志（`found 3` 与三处 DETAIL）已归档为 `../ci/head-3834a40bd-security-regression.sanitized.log`，未改写原始流。
 - P1-A 可重放：`python3 .../p1a/replay_signal_matrix.py --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/replay-p1a --all`，18/18 与归档一致；日志 `p1a-replay.log`。
+- `8c36c7794` 真实 CI：8/8 workflow success，32 checks = 30 success / 2 skipped / 0 failure；Test Install run `50062486726` = 23 success / 1 skipped / 0 failure。API 快照：`../ci/head-8c36c7794-*`。

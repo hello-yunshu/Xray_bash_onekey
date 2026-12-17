@@ -5,6 +5,7 @@
 - 交接基线：`3834a40bd`；云端 HEAD 起点 `7eff6b32`（仅 docs）
 - 产品基线：`df8db2579`（Round147/148），Round148 候选 `idleleo-r148a` / `2788d9ea…c8a4`
 - 本轮云端二进制：`idleleo-r149` / `4a6b3c58…aa1f`；`idleleo-recover-r149` / `6f0ceb4f…c34f`；P1-C 语言偏好补证另用当前 HEAD 干净构建 `idleleo-r149-lang` / `1265007a…7ce9`
+- P1-C 默认动态输出续作：`8c36c7794` 干净构建 `idleleo-r149-dynamic-v2` / `9e98ee60…f7eee6`（Go metadata `vcs.modified=false`）
 - GitHub 账号：`hello-yunshu`（token 仅用于推送授权分支与读取 Actions；未合并 main、未打 tag、未发布）
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO，Goal 保持 active**
 
@@ -100,7 +101,13 @@ Round148 只改 `menuCertificateRow` 的证书天数单复数（`RemainingDays =
 
 续作补充了当前 SHA 的语言偏好真实进程矩阵：干净构建 `0fa413d5d` / `1265007a…7ce9`，在独立合成 root 上用真实 CLI + 80×24 PTY 完成 **14 用例 / 17 会话，14/14 PASS**。覆盖会话内语言切换及重开持久化、`--lang` 下交互选择也只限当次、五种合法历史 `language.conf` 与默认中文读取、五类异常文件安全回退中文、恢复中文时删除偏好文件。每例保留原始 PTY、输入/marker/rc、root 文件 SHA/mode/uid/gid 前后快照；除预期的 `language.conf` 变更外无其他写入，未启动服务或执行业务事务。证据：`p1c/language-preference/`、`gates/p1c-language-preference.log`。
 
-全部 doctor/service/update/stats/logs/backup/restore 动态输出的逐条六语人工语义复核仍未完成。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
+续作又完成七类命令的**默认只读动态输出子集**：`8c36c7794` 干净构建 `idleleo-r149-dynamic-v2` / `9e98ee60…f7eee6`，六语共 **108/108 PASS**（54 个非交互默认人类 CLI + 54 个 80×24 真实 PTY 默认菜单页），24 个实际遇到的翻译 key 与 7 组稳定 CLI/第一方固定错误/原始诊断均显式分类。每例记录 argv/rc/可见文本/快照，204 个翻译或稳定合同标记通过，108 例及整个合成 root 均 0 写入。备份使用手工单文件合法归档做真实 verify/dry-run，恢复菜单预览后取消；未运行 backup create、真实 restore/recover、服务生命周期、更新配置/应用或客户端数据面。证据：`p1c/dynamic-output/`。
+
+独立只读 QA 复核 24 个翻译条目和 54 组 PTY，未发现状态反转；指出 ru“解析成功”被弱化为“可读取”和 ko 缺词间空格两项低严重度问题。先添加失败 Go 回归，再在 `8c36c7794` 仅修正这两条译文，随后以该提交新二进制重拍 108 例；同一 Agent 复审两项与 service 分类均 PASS。首次 pyte/ZWNJ 失败与修复前矩阵分别保留在 `p1c/dynamic-output-attempt1-failed-zwnj/`、`p1c/dynamic-output-attempt2-pre-translation-fix/`，没有覆盖原始失败证据。波斯语仍只证明逻辑文本与 VT 网格，不证明原生 shaping/bidi。
+
+`8c36c7794` 的真实 GitHub Actions 已完成：**8/8 workflow success；32 checks = 30 success / 2 skipped / 0 failure**。Test Install run `50062486726` 为 **23 success / 1 skipped / 0 failure**，skipped 仅 `release-candidate-gate`。证据：`ci/head-8c36c7794-check-runs.json`、`ci/head-8c36c7794-runs.json`、`ci/head-8c36c7794-test-install-jobs.json`。
+
+七类命令的真实健康节点、写操作和事务阶段动态输出仍未穷尽；本矩阵只关闭默认只读状态子集。service 直接 CLI 的第一方安全错误保持固定英文，菜单提供本地化安全摘要与固定英文详情，未冒称完整六语化。在线 Actions：**BLOCKED_NO_CREDENTIALS**（无 `AI_API_KEY` / `LIBRETRANSLATE_*` / provider chain，且 workflow 需受保护 ref）。详见 `p1c/README.md`。
 
 ## 6. P2 与整体状态
 
@@ -122,7 +129,7 @@ P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.j
 | UX08 更新状态/检查/应用 | PARTIAL | 未执行 |
 | UX09 TTY/非交互/信号 | PARTIAL | `/dev/null`、pipe、`--json`、redirect 补证 |
 | UX10 结果/错误/敏感数据 | PARTIAL | 取消结果页零写入补证 |
-| UX11 六语与 Actions | PARTIAL | 离线通过；当前 SHA 语言偏好 14/14 真实进程用例通过；动态输出人工语义复核与在线 Actions 未完成 |
+| UX11 六语与 Actions | PARTIAL | 离线通过；语言偏好 14/14；默认只读动态输出 108/108 与独立语义复核通过；真实事务/健康状态动态输出与在线 Actions 未完成 |
 | UX12 布局/降级/外部终端 | PARTIAL | 证书行 6 语 40/80 实拍；原生 RTL/Windows/手机未测 |
 | UX13 独立产品验收 | PARTIAL | 无 owner 签收；本轮最多 `READY_FOR_OWNER_VISUAL_REVIEW`（仅证书显示子集） |
 | D2-07 / D2-13 | OPEN | 未关闭 |
@@ -131,9 +138,10 @@ P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.j
 
 ### 本轮 Agent 记录
 
-- 单一云端 Agent（开发工程师）完成；未派生写代码子 Agent，未并行修改共享 `menu.go` / catalog / `report.md` / `tasks.md` / 正式账本。
+- 主云端 Agent（开发工程师）完成门禁修复、证据 harness、两条 catalog 语义修正和报告集成；未派生写代码子 Agent，未并行修改共享 `menu.go` / catalog / `report.md` / `tasks.md` / 正式账本。
+- 只读 Explore Agent 梳理七类命令的写操作边界；独立只读 QA Agent `0808be50-9f44-4c26-a0d2-490d6ddb9736` 复核 24 个翻译条目、54 组 PTY 和关键六语屏幕，提出两项低严重度译文问题并在 `8c36c7794` 新矩阵上复审 PASS。Agent 均未获 owner/OPS 批准权限，未把合成证据当实机事务。
 - 共享报告与索引留给主 Agent 集成；本报告与 `evidence/round149-20261217/` 只描述本轮新增证据。
-- 未使用会话前本地未提交文件；提交范围限制在 `.github/test/test_color_output.py` 注释分类、`round149-20261217/` 与本报告，未带入 Round80 或历史未跟踪材料。
+- 未使用会话前本地未提交文件；提交范围限制在 `.github/test/test_color_output.py` 注释分类、两条 `internal/i18n/` 译文及其回归、`round149-20261217/` 与本报告，未带入 Round80 或历史未跟踪材料。
 
 ### 剩余 BLOCKED / NOT_RUN
 
@@ -144,7 +152,8 @@ P2-C 只读账本一致性核对（不改共享账本、不重签）：`ledger.j
 5. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
 6. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
 7. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
-8. 菜单覆盖账本 `catalogMessages` / `productHead` / `currentCI` 的当前 HEAD 重绑定：由主 Agent 集成，本轮只读发现未修改。
+8. 七类命令默认只读子集之外的真实健康状态、写操作与事务阶段动态输出：NOT_RUN/BLOCKED；service 第一方 CLI 安全错误仍按固定英文合同记录。
+9. 菜单覆盖账本 `catalogMessages` / `productHead` / `currentCI` 的当前 HEAD 重绑定：由主 Agent 集成，本轮只读发现未修改。
 
 ### 可复现命令（摘要）
 
@@ -166,6 +175,16 @@ test ! -e /tmp/r149-language-repro-work && python3 -u docs/go-migration/audit-re
   --bin /tmp/idleleo-r149-lang --work /tmp/r149-language-repro-work --out /tmp/r149-language-repro-out --source-head "$(git rev-parse HEAD)"
 python3 -u docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1a/replay_signal_matrix.py \
   --bin /tmp/idleleo-r149 --root /tmp/r149-fakeroot --out /tmp/replay-p1a --all
+# 默认动态输出矩阵：从确切产品提交干净构建，避免证据工作树产生 dirty metadata。
+test ! -e /tmp/r149-dynamic-repro-src && git worktree add --detach /tmp/r149-dynamic-repro-src 8c36c7794b1de73f10088b73b29aa4a6bc503ef9
+go -C /tmp/r149-dynamic-repro-src build -o /tmp/idleleo-r149-dynamic-v2 ./cmd/idleleo
+IDLELEO_BIN=/tmp/idleleo-r149-dynamic-v2 /tmp/pty-venv/bin/python \
+  docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1c/dynamic_output_matrix_test.py -v
+test ! -e /tmp/r149-dynamic-repro-work && test ! -e /tmp/r149-dynamic-repro-out && \
+  /tmp/pty-venv/bin/python docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/p1c/dynamic_output_matrix.py \
+  --bin /tmp/idleleo-r149-dynamic-v2 --work /tmp/r149-dynamic-repro-work --out /tmp/r149-dynamic-repro-out \
+  --source-head 8c36c7794b1de73f10088b73b29aa4a6bc503ef9
+git worktree remove /tmp/r149-dynamic-repro-src
 ```
 
 最终状态：**NO_GO / OPEN；RELEASE_AUTHORIZED=NO；云端最多给出 READY_FOR_OWNER_VISUAL_REVIEW，不宣布 Goal 完成、不代替 owner 签收。**

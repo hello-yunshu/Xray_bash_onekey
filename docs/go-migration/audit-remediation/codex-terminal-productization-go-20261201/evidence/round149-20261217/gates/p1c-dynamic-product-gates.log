@@ -1,0 +1,37 @@
+Round149 P1-C translation precision gates
+source=8c36c7794b1de73f10088b73b29aa4a6bc503ef9
+
+RED (observed before catalog fix):
+COMMAND: go test ./internal/i18n -run TestDoctorRuntimeParse -count=1
+TestDoctorRuntimeParseRussianSaysParsedNotMerelyReadable: FAIL
+  Russian doctor runtime message weakens successful parsing: "Рабочая конфигурация читается; валидатор не установлен"
+TestDoctorRuntimeParseKoreanKeepsWordBoundary: FAIL
+  Korean doctor runtime message lost a word boundary: "런타임 구성을분석할 수 있으나 검증기가 설치되지 않았습니다"
+RC=1
+
+GREEN (observed after exactly two translation edits):
+COMMAND: go test ./internal/i18n -count=1
+ok github.com/hello-yunshu/Xray_bash_onekey/internal/i18n 0.050s
+RC=0
+
+COMMAND: gofmt -l cmd internal; go vet ./...; go test ./... -count=1
+gofmt output was empty. go vet returned 0. All packages returned ok or [no test files]; no FAIL.
+Affected packages included internal/i18n ok 0.049s, internal/cli ok 91.410s, internal/backup ok 1.323s, internal/doctor ok 0.130s.
+RC=0
+
+COMMAND: LC_ALL=C LANG=C python3 -m unittest discover -s i18n/tests -p test_*.py
+Ran 56 tests in 31.584s
+OK
+RC=0
+
+COMMAND with required Go 1.27.4 PATH: python3 i18n/tools/translate_go.py --check
+Go catalog validated: 1564 messages
+RC=0
+COMMAND: python3 i18n/tools/check_go_user_messages.py
+Go user-message source scan passed (151 product Go sources)
+RC=0
+
+ENVIRONMENT FAILURE PRESERVED:
+An earlier translate_go/check_go_user_messages shell invocation did not prepend Go 1.27.4 to PATH. translate_go internally starts go run for format validation; it remained blocked on the toolchain path/lock and was stopped locally. It was not counted as a product failure or a passing check. Rerunning the same checks with the documented Go 1.27.4 PATH produced the green results above.
+
+Only internal/i18n/catalog.json and internal/i18n/catalog_test.go were included in product commit 8c36c7794. Message count remained 1564; no product transaction logic changed.

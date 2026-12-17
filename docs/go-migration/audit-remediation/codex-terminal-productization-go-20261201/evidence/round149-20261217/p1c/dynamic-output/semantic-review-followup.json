@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-read-only-followup-semantic-review",
+  "agent": "0808be50-9f44-4c26-a0d2-490d6ddb9736",
+  "sourceHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+  "binarySha256": "9e98ee60ef143c8e80ba8a542ea29751759dfbc991b9204226d6a87209f7eee6",
+  "priorReview": "../dynamic-output-attempt2-pre-translation-fix/semantic-review.json",
+  "result": "PASS_LIMITED_TO_THREE_PRIOR_LOW_FINDINGS",
+  "checks": [
+    {
+      "item": "ru cli.doctor.check.runtimeParsesNoValidator",
+      "result": "PASS",
+      "evidence": "The inventory and real noninteractive doctor stdout say 'успешно разобрана', preserving successful parsing rather than mere readability."
+    },
+    {
+      "item": "ko cli.doctor.check.runtimeParsesNoValidator",
+      "result": "PASS",
+      "evidence": "The inventory and real stdout contain '구성을 분석할', restoring the word boundary."
+    },
+    {
+      "item": "service PTY classification",
+      "result": "PASS",
+      "evidence": "All six languages explicitly classify the detail as first-party stable English ErrRealRootOnly, not a third-party diagnostic or complete-localization claim. Localized safety summaries remain visible."
+    }
+  ],
+  "evidenceConsistency": {
+    "rawPtyHashesMatched": 54,
+    "screensMatchedTargetScreen": 54,
+    "semanticMarkersPresent": true,
+    "oldToNewSemanticDifferences": "Only the two corrected translations/markers and the six narrowed service classifications; no new semantic issue or overclaim found."
+  },
+  "limits": [
+    "The reviewer did not rerun the binary or independently replay VT in this follow-up.",
+    "The direct service CLI safety error remains fixed English; complete six-language localization is not claimed.",
+    "The ru/ko doctor PTY shows only the summary; detailed corrected lines are evidenced by noninteractive stdout.",
+    "Synthetic fixture, no real systemd/healthy node/client data plane, native Persian shaping/bidi NOT_TESTED.",
+    "NO_GO / OPEN; RELEASE_AUTHORIZED=NO; owner visual and OPS approval NOT_GRANTED."
+  ]
+}

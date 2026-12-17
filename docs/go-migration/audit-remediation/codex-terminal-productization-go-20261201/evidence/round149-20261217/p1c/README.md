@@ -34,6 +34,30 @@
 
 每个会话记录 argv、rc、输入/可见 marker、完整 root 文件 SHA/mode/uid/gid 前后快照及原始 PTY 日志 SHA。除明确的 `etc/idleleo/language.conf` 新增/修改/删除外，所有用例其他文件变化为 0。证据：`language-preference/language-preference-matrix.json`、`language-preference/pty/*.log`、运行日志 `../gates/p1c-language-preference.log`。这些是**语言偏好与 UI 行为证据**，不是实机业务事务证据。
 
+## 默认动态输出六语语义矩阵（续作）
+
+- 产品源码：`8c36c7794b1de73f10088b73b29aa4a6bc503ef9`；从临时干净 worktree 构建 `/tmp/idleleo-r149-dynamic-v2`，SHA-256 `9e98ee60ef143c8e80ba8a542ea29751759dfbc991b9204226d6a87209f7eee6`。Go 1.27.4 metadata 的 `vcs.revision` 为该提交，`vcs.modified=false`。
+- 真实进程证据：`dynamic-output/dynamic-output-matrix.json`。六语共 **108/108 PASS**：每语 9 个非交互默认人类 CLI + 9 个 80×24 真实 PTY 默认菜单页；54 份脱敏原始 `.pty.log` 与 54 份重建 `.screen.log` 均保存在 `dynamic-output/pty/`。每例记录 argv、rc、可见输出/屏幕、语义标记、root 快照 SHA 和 changedPaths。
+- 消息清单：实际遇到并复核 **24 个必须翻译的 catalog key**，另有 7 组稳定 CLI/第一方固定错误/原始诊断分类。共 204 个逐例标记（90 个 CLI + 114 个 PTY），不是“无英文 fallback”或“字符串非空”检查。
+- 零写入：108/108 的 `changedPaths=[]`，整个合成 root 前后快照相同。手工构造的单文件合法归档只用于真实 `backup verify` 和 `restore --dry-run`；`backup create` 未执行，恢复菜单在预览后默认取消。没有启动服务、访问宿主机 systemd、执行真实恢复/更新或客户端数据面。
+
+| 范围 | 非交互默认输出 | 真实 PTY 默认结果页 |
+| --- | --- | --- |
+| doctor | rc=0；六语检查、建议、限制；状态 token、检查 ID、detail、summary/evidence-level 分类保留 | rc=0；六语警告摘要，不把合成 fixture 称为健康实机 |
+| service status | rc=2；`ErrRealRootOnly` 是第一方固定英文安全错误，未声称已六语化 | rc=0；六语“不可读取不代表健康”摘要 + 固定英文详情 |
+| update status/check | rc=0/3；稳定 key=value 与 pinned legacy CLI 错误单独分类 | rc=0；六语未配置通道、失败摘要和下一步，无网络/配置写入 |
+| stats | rc=3；六语 `stats/api.listen` 未配置错误 | rc=0；六语“不可用不代表零流量” |
+| logs | rc=1；六语 `operation_failed` 外层 + 原始 OS 诊断 | rc=0；六语日志尚不存在及刷新建议 |
+| backup verify | rc=0；稳定归档字段，手工 fixture 不是实机备份 | rc=0；六语校验通过摘要 |
+| restore dry-run | rc=0；仅 unchanged/path/dry-run 字段 | rc=0；六语仅预览、影响和默认取消，无真实恢复 |
+| recover dry-run | rc=0；无待恢复事务的稳定字段 | rc=0；六语无待恢复事务，无真实 recover |
+
+独立只读 QA Agent 复核了 24 个翻译条目、54 组 PTY 证据和每语关键页面，未发现状态反转或语义阻断；发现 ru 将“解析成功”弱化为“可读取”、ko 缺少词间空格两项低严重度问题。二者先以失败 Go 回归固定，再在 `8c36c7794` 精确修正译文；修正后同一 Agent 对两项及 service 分类复审 PASS。记录：`dynamic-output-attempt2-pre-translation-fix/semantic-review.json`、`dynamic-output/semantic-review-followup.json`。这不是 owner 视觉签收或 OPS 批准。
+
+首次六语采集保留在 `dynamic-output-attempt1-failed-zwnj/`：原始波斯语 PTY 含完整句子，pyte 在 ZWNJ 处截断重建网格。随后仅在送入 VT 重建器前移除零宽字符，原始字节和完整语义断言不变；新增回归先失败后通过。该处理与 Round147 既有 renderer 一致，**不证明原生波斯语 shaping/bidi**。
+
+边界：这只是七类命令的**默认只读状态子集**，不是所有成功/失败/事务阶段动态输出的穷尽。真实健康节点、真实 systemd 状态、配置/应用更新、服务生命周期、备份创建、真实 restore/recover 及其六语结果仍 **NOT_RUN/BLOCKED**；在线 Actions 仍为 **BLOCKED_NO_CREDENTIALS**。整体保持 **NO_GO / OPEN**。
+
 ## 环境差异记录（未改测试）
 
 默认中文 locale 下同一套测试出现 1 个失败：
@@ -56,6 +80,6 @@
 
 ## 未覆盖边界
 
-- 全部 doctor/service/update/stats/logs/backup/restore 动态人类输出的逐条六语语义复核：**NOT_RUN**（需要可运行的一次性节点捕获真实状态文本）。
+- doctor/service/update/stats/logs/backup/restore 的**默认只读状态子集**已由上述当前 SHA 108 例真实进程矩阵覆盖；其余真实健康状态、写操作与事务阶段动态人类输出的逐条六语语义复核仍 **NOT_RUN/BLOCKED**（需要可运行的一次性节点）。
 - 语言切换会话生效、重开持久化、`--lang` 不持久化、历史 `language.conf` 读取、异常偏好：已由上述当前 SHA 合成沙箱真实进程矩阵覆盖；未把这组结果显示为真实节点业务事务证据。
 - 原生波斯语 shaping/bidi、Windows Terminal/手机 SSH：**NOT_TESTED**。

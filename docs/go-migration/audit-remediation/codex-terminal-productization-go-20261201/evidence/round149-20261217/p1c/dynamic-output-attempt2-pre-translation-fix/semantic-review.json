@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-read-only-six-language-semantic-review",
+  "agent": "0808be50-9f44-4c26-a0d2-490d6ddb9736",
+  "sourceHead": "70fbf0f2bcbd11397885d2141664760a00fc2ac7",
+  "binarySha256": "19fd2b7cf2a4cc075735709bd8b06e05e44c6564647e3669fa8a716521656340",
+  "scope": {
+    "matrixRecords": 108,
+    "ptyPairsReviewed": 54,
+    "translatedInventoryKeysReviewed": 24,
+    "perLanguageScreensChecked": ["doctor", "service-status", "update-status", "update-check", "restore-preview-cancel"],
+    "additionalScreensChecked": ["stats", "logs-missing", "backup-verify", "backup-recover-none"],
+    "binaryRerun": false,
+    "nativePersianShapingAndBidi": "NOT_TESTED",
+    "ownerOrOpsApproval": "NOT_GRANTED"
+  },
+  "result": {
+    "semanticBlockers": 0,
+    "stateReversals": 0,
+    "overclaim": "No matrix state reversal was found. The fixture is not a healthy installed node; dry-run and preview were not described as applied transactions.",
+    "lowFindings": [
+      {
+        "key": "cli.doctor.check.runtimeParsesNoValidator",
+        "language": "ru",
+        "finding": "The translation said readable rather than successfully parsed.",
+        "disposition": "A failing Go catalog regression was added, then the Russian translation was narrowed to successful parsing. The final candidate is recaptured separately."
+      },
+      {
+        "key": "cli.doctor.check.runtimeParsesNoValidator",
+        "language": "ko",
+        "finding": "A missing word space remained non-semantic but was a visible typo.",
+        "disposition": "A failing Go catalog regression was added, then the Korean word boundary was corrected. The final candidate is recaptured separately."
+      },
+      {
+        "key": "service-status",
+        "language": "all non-English",
+        "finding": "The localized safety summary is accompanied by the first-party stable English ErrRealRootOnly detail; it is not a third-party diagnostic or proof of complete localization.",
+        "disposition": "The harness classification was narrowed explicitly. No claim was made that the direct CLI safety error is localized."
+      }
+    ]
+  },
+  "machineClassification": {
+    "acceptedStableFields": ["update key=value fields", "backup archive/files/timestamp/geodata fields", "restore dry-run paths/actions", "recover fields", "doctor status tokens/check IDs/summary/evidence-level"],
+    "firstPartyPinnedErrors": ["update-check legacy CLI error", "service ErrRealRootOnly safety error"],
+    "thirdPartyDiagnostics": ["logs preserves the original OS diagnostic under a localized operation_failed envelope"],
+    "limitation": "Not every doctor technical detail is machine data; detailed human findings were checked through the noninteractive doctor report, while the PTY case covers only the default summary page."
+  },
+  "persian": "The evidence supports logical Unicode text and an 80x24 VT grid only. Raw logs retain ZWNJ; the pyte grid removes zero-width joiners to avoid its known truncation. Native shaping and bidi remain NOT_TESTED.",
+  "release": "NO_GO / OPEN; RELEASE_AUTHORIZED=NO"
+}
