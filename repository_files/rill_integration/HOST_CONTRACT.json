@@ -1,8 +1,8 @@
 {
   "contract": "xray-rill-host-surface",
-  "digest": "0d2982bb77e8fdcfcf11d69c773f6fb051469ca4a4f57faed891ecc212a59e38",
+  "digest": "1cdba31324b1f9fb02fa7afd3dcb486e8cee38b4d35c62dd9b517cfb077994c2",
   "hostOwnedFiles": {
-    "install.sh#RILL_XRAY_AGENT_INTEGRATION": "3aabd7e57a4f46bc4ac8b5682702bd2d3596634ee5dc15fb4e54b9719064d5a1",
+    "install.sh#RILL_XRAY_AGENT_INTEGRATION": "ecb01a2e748328de2d8603749beea29d09b7b1830948ab67308cebf91426a83d",
     "install.sh#RILL_XRAY_AGENT_RELEASE_SURFACE": "0123c173f37165554a96cb2f9568a7dd57935b0f809337ebb00ab6488f78887b"
   },
   "repository": "hello-yunshu/Xray_bash_onekey",

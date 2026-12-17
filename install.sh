@@ -1184,120 +1184,6 @@ else
                 ;;
         esac
     }
-    rxa_install_bootstrap(){
-        local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
-        local bundle expected pinned_asset pinned_sha
-        source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-        bundle="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz"
-
-        # No local payload (installed deployment): the immutable Release channel
-        # owns both the bundle and the helper of that exact version.
-        if [[ ! -f ${bundle} ]]; then
-            rxa_release_bundle_install "${shell_version}" "" "" "" \
-                "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
-            return $?
-        fi
-
-        # Local checkout / offline kit: the checkout carries the pinned bundle
-        # and the Canonical Pin that fixes the expected bundle and helper
-        # digests. Trust never comes from the bundle's own self-reported
-        # digests; it comes from that pin (or an equally external caller pin).
-        if ! command -v jq >/dev/null 2>&1; then
-            echo "本地 Rill 安装需要 jq 读取 Canonical Pin：${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
-            return 1
-        fi
-        for candidate in \
-            "${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json"; do
-            if [[ -f ${candidate} && ! -L ${candidate} ]]; then
-                pin="${candidate}"
-                break
-            fi
-        done
-        if ! triple=$(rxa_native_triple); then
-            echo "不支持的 CPU 架构：$(uname -m)。Rill 原生安装包支持的架构：x86_64、aarch64、armv7" >&2
-            return 1
-        fi
-        asset="rill-xray-agent-install-${triple}"
-
-        expected=${RILL_XRAY_AGENT_BUNDLE_SHA256:-}
-        if [[ -z ${expected} && -n ${pin} ]]; then
-            expected=$(jq -er '.bundleSha256' "${pin}" 2>/dev/null) || expected=""
-        fi
-        if [[ ! ${expected} =~ ^[0-9a-f]{64}$ ]]; then
-            echo "缺少可信的 Rill bundle 摘要：请提供 RILL_XRAY_AGENT_BUNDLE_SHA256，或保留检出目录中的 repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
-            return 1
-        fi
-        if [[ "$(sha256sum "${bundle}" | awk '{print $1}')" != "${expected}" ]]; then
-            echo "本地 Rill bundle 与可信摘要不一致：期望 ${expected}。本地构建请显式提供 RILL_XRAY_AGENT_BUNDLE_SHA256" >&2
-            return 1
-        fi
-
-        if [[ -n "${RILL_XRAY_AGENT_HELPER_FILE:-}" ]]; then
-            helper="${RILL_XRAY_AGENT_HELPER_FILE}"
-            helper_sha="${RILL_XRAY_AGENT_HELPER_SHA256:-}"
-            if [[ ! ${helper_sha} =~ ^[0-9a-f]{64}$ ]]; then
-                echo "RILL_XRAY_AGENT_HELPER_FILE 必须同时提供外部可信的 RILL_XRAY_AGENT_HELPER_SHA256" >&2
-                return 1
-            fi
-            pinned_sha=""
-            [[ -n ${pin} ]] && pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
-            if [[ -n ${pinned_sha} && ${pinned_sha} != "${helper_sha}" ]]; then
-                echo "Rill helper 摘要与 Canonical Pin 冲突：${helper_sha} != ${pinned_sha}" >&2
-                return 1
-            fi
-        elif [[ -n ${pin} ]]; then
-            pinned_asset=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].asset' "${pin}" 2>/dev/null) || pinned_asset=""
-            pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
-            if [[ ${pinned_asset} != "${asset}" || ! ${pinned_sha} =~ ^[0-9a-f]{64}$ ]]; then
-                echo "Canonical Pin 缺少当前架构（${triple}）的 ${asset} 条目：请补齐 Pin v2 的 nativeHelpers，或显式提供 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256" >&2
-                return 1
-            fi
-            tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-helper.XXXXXX") || return 1
-            chmod 700 "${tmp}" 2>/dev/null || true
-            helper="${tmp}/${asset}"
-            # The bundle digest was verified against the pin above, so this
-            # member is transport only; the bytes that will be executed are
-            # still checked against the pin below (never self-reported).
-            if ! tar -xzOf "${bundle}" "assets/zig/${triple}/bin/rill-xray-agent-install" >"${helper}" 2>/dev/null; then
-                rm -rf "${tmp}"
-                echo "已校验的 Rill bundle 不包含 ${triple} 的 helper（assets/zig/${triple}/bin/${asset}）" >&2
-                return 1
-            fi
-            chmod 700 "${helper}" 2>/dev/null || { rm -rf "${tmp}"; return 1; }
-            if [[ "$(sha256sum "${helper}" | awk '{print $1}')" != "${pinned_sha}" ]]; then
-                rm -rf "${tmp}"
-                echo "Rill bundle 内 ${triple} helper 的摘要与 Canonical Pin 不一致" >&2
-                return 1
-            fi
-            helper_sha="${pinned_sha}"
-        else
-            echo "缺少 Rill native helper 的可信来源：需要 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256，或检出目录中的 Canonical Pin v2（repository_files/rill_integration/RILL_CANONICAL_PIN.json）" >&2
-            return 1
-        fi
-        echo "使用已校验的 native helper：${asset} (sha256 ${helper_sha})"
-
-        for bootstrap in \
-            "${scripts_dir}/rill_xray_agent_bootstrap.sh" \
-            "${source_dir}/scripts/rill_xray_agent_bootstrap.sh"; do
-            if [[ -f ${bootstrap} ]]; then
-                RILL_XRAY_AGENT_BUNDLE_FILE="${bundle}" \
-                RILL_XRAY_AGENT_BUNDLE_SHA256="${expected}" \
-                RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
-                RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
-                    bash "${bootstrap}"
-                rc=$?
-                [[ -n ${tmp} ]] && rm -rf "${tmp}"
-                return ${rc}
-            fi
-        done
-        # The local bundle is a native-format payload regardless of the still
-        # unbumped shell_version, so the channel is stated explicitly here.
-        rxa_release_bundle_install "${shell_version}" "" "${bundle}" "${expected}" \
-            "${helper}" "${helper_sha}" native
-        rc=$?
-        [[ -n ${tmp} ]] && rm -rf "${tmp}"
-        return ${rc}
-    }
     rxa_install_with_notice(){
         rxa_install_testing_confirm || return 1
         rxa_install_bootstrap
@@ -1357,6 +1243,121 @@ fi
 # Paths honour RILL_XRAY_AGENT_* + DESTDIR (same sandbox semantics as the
 # agent scripts) so confirm tests and _TEST_MODE runs never touch /etc,/var.
 rxa_root() { printf '%s%s' "${DESTDIR:-}" "$1"; }
+rxa_install_bootstrap(){
+    local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
+    local bundle expected pinned_asset pinned_sha
+    source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+    bundle="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz"
+
+    # No local payload (installed deployment): the immutable Release channel
+    # owns both the bundle and the helper of that exact version.
+    if [[ ! -f ${bundle} ]]; then
+        rxa_release_bundle_install "${shell_version}" "" "" "" \
+            "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
+        return $?
+    fi
+
+    # Local checkout / offline kit: the checkout carries the pinned bundle
+    # and the Canonical Pin that fixes the expected bundle and helper
+    # digests. Trust never comes from the bundle's own self-reported
+    # digests; it comes from that pin (or an equally external caller pin).
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "本地 Rill 安装需要 jq 读取 Canonical Pin：${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+        return 1
+    fi
+    for candidate in \
+        "${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json"; do
+        if [[ -f ${candidate} && ! -L ${candidate} ]]; then
+            pin="${candidate}"
+            break
+        fi
+    done
+    if ! triple=$(rxa_native_triple); then
+        echo "不支持的 CPU 架构：$(uname -m)。Rill 原生安装包支持的架构：x86_64、aarch64、armv7" >&2
+        return 1
+    fi
+    asset="rill-xray-agent-install-${triple}"
+
+    expected=${RILL_XRAY_AGENT_BUNDLE_SHA256:-}
+    if [[ -z ${expected} && -n ${pin} ]]; then
+        expected=$(jq -er '.bundleSha256' "${pin}" 2>/dev/null) || expected=""
+    fi
+    if [[ ! ${expected} =~ ^[0-9a-f]{64}$ ]]; then
+        echo "缺少可信的 Rill bundle 摘要：请提供 RILL_XRAY_AGENT_BUNDLE_SHA256，或保留检出目录中的 repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+        return 1
+    fi
+    if [[ "$(sha256sum "${bundle}" | awk '{print $1}')" != "${expected}" ]]; then
+        echo "本地 Rill bundle 与可信摘要不一致：期望 ${expected}。本地构建请显式提供 RILL_XRAY_AGENT_BUNDLE_SHA256" >&2
+        return 1
+    fi
+
+    if [[ -n "${RILL_XRAY_AGENT_HELPER_FILE:-}" ]]; then
+        helper="${RILL_XRAY_AGENT_HELPER_FILE}"
+        helper_sha="${RILL_XRAY_AGENT_HELPER_SHA256:-}"
+        if [[ ! ${helper_sha} =~ ^[0-9a-f]{64}$ ]]; then
+            echo "RILL_XRAY_AGENT_HELPER_FILE 必须同时提供外部可信的 RILL_XRAY_AGENT_HELPER_SHA256" >&2
+            return 1
+        fi
+        pinned_sha=""
+        [[ -n ${pin} ]] && pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+        if [[ -n ${pinned_sha} && ${pinned_sha} != "${helper_sha}" ]]; then
+            echo "Rill helper 摘要与 Canonical Pin 冲突：${helper_sha} != ${pinned_sha}" >&2
+            return 1
+        fi
+    elif [[ -n ${pin} ]]; then
+        pinned_asset=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].asset' "${pin}" 2>/dev/null) || pinned_asset=""
+        pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+        if [[ ${pinned_asset} != "${asset}" || ! ${pinned_sha} =~ ^[0-9a-f]{64}$ ]]; then
+            echo "Canonical Pin 缺少当前架构（${triple}）的 ${asset} 条目：请补齐 Pin v2 的 nativeHelpers，或显式提供 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256" >&2
+            return 1
+        fi
+        tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-helper.XXXXXX") || return 1
+        chmod 700 "${tmp}" 2>/dev/null || true
+        helper="${tmp}/${asset}"
+        # The bundle digest was verified against the pin above, so this
+        # member is transport only; the bytes that will be executed are
+        # still checked against the pin below (never self-reported).
+        if ! tar -xzOf "${bundle}" "assets/zig/${triple}/bin/rill-xray-agent-install" >"${helper}" 2>/dev/null; then
+            rm -rf "${tmp}"
+            echo "已校验的 Rill bundle 不包含 ${triple} 的 helper（assets/zig/${triple}/bin/${asset}）" >&2
+            return 1
+        fi
+        chmod 700 "${helper}" 2>/dev/null || { rm -rf "${tmp}"; return 1; }
+        if [[ "$(sha256sum "${helper}" | awk '{print $1}')" != "${pinned_sha}" ]]; then
+            rm -rf "${tmp}"
+            echo "Rill bundle 内 ${triple} helper 的摘要与 Canonical Pin 不一致" >&2
+            return 1
+        fi
+        helper_sha="${pinned_sha}"
+    else
+        echo "缺少 Rill native helper 的可信来源：需要 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256，或检出目录中的 Canonical Pin v2（repository_files/rill_integration/RILL_CANONICAL_PIN.json）" >&2
+        return 1
+    fi
+    echo "使用已校验的 native helper：${asset} (sha256 ${helper_sha})"
+
+    for bootstrap in \
+        "${scripts_dir}/rill_xray_agent_bootstrap.sh" \
+        "${source_dir}/scripts/rill_xray_agent_bootstrap.sh"; do
+        if [[ -f ${bootstrap} ]]; then
+            RILL_XRAY_AGENT_BUNDLE_FILE="${bundle}" \
+            RILL_XRAY_AGENT_BUNDLE_SHA256="${expected}" \
+            RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
+            RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
+                bash "${bootstrap}"
+            rc=$?
+            [[ -n ${tmp} ]] && rm -rf "${tmp}"
+            return ${rc}
+        fi
+    done
+    # The local bundle is a native-format payload regardless of the still
+    # unbumped shell_version, so the channel is stated explicitly here.
+    rxa_release_bundle_install "${shell_version}" "" "${bundle}" "${expected}" \
+        "${helper}" "${helper_sha}" native
+    rc=$?
+    [[ -n ${tmp} ]] && rm -rf "${tmp}"
+    return ${rc}
+}
+
 rxa_agent_dir(){ printf '%s%s' "${DESTDIR:-}" "${RILL_XRAY_AGENT_HOME:-/etc/rill-xray-agent}"; }
 rxa_observe_out(){ printf '%s%s' "${DESTDIR:-}" "${RILL_XRAY_AGENT_STATUS:-/var/lib/rill-xray-agent-xray/status/xray-observation.json}"; }
 # D04: the observation entry is the fixed native binary shipped by the current

@@ -459,6 +459,15 @@ rxa_scripts_file() {
 
 rxa_install_with_notice() {
     rxa_install_testing_confirm || return 1
+    # Prefer the host installer's bootstrap: it owns the Canonical-Pin trust
+    # chain (or the immutable Release channel) and is the only route that can
+    # install from a bundle tree. The installed copy below lives in
+    # /etc/rill-xray-agent/scripts with no payload next to it, so running it in
+    # place fails with "cp: cannot stat .../rill_payload".
+    if declare -F rxa_install_bootstrap >/dev/null 2>&1; then
+        rxa_install_bootstrap
+        return $?
+    fi
     bash "$(rxa_scripts_file rill_xray_agent_install.sh)"
 }
 
