@@ -56,7 +56,7 @@ security-regression 失败断言：
 - Test Install：**23 success / 0 failure / 1 skipped**；`security-regression` **success**，`release-gate` **success**（不再传递失败）。
 - security-regression 实际日志：`no production output path carries a literal ANSI escape (found 0)`、`no README/doc example carries a literal ANSI escape (found 0)`、`Result: 101 passed, 0 failed`。证据：`ci/head-f179c993f-security-regression.sanitized.log`、`ci/head-f179c993f-test-install-jobs.json`、`ci/head-f179c993f-runs.json`。
 
-这是 3834a40bd 红测之后第一个全绿 HEAD；它只证明颜色/文档扫描回绿与既有 Test Install 矩阵通过，**不**代表主契约完成或允许发布。
+这是 3834a40bd 红测之后第一个全绿 HEAD；它只证明颜色/文档扫描回绿与既有 Test Install 矩阵通过，**不**代表主契约完成或允许发布。后续提交 `f11dfa88f`（P1-A 重放脚本与原始失败日志归档）读取结果同为 **30 success / 2 skipped / 0 failure**，Test Install **23 success / 0 failure / 1 skipped**。
 
 ## 2. P0-B：Round147/148 证据重绑定
 
@@ -131,14 +131,13 @@ P2 全部按资源标记 BLOCKED / NOT_TESTED / NOT_RUN，见 `p2/BLOCKED.md`。
 
 ### 剩余 BLOCKED / NOT_RUN
 
-1. 新 HEAD CI（推送后读取；见下节/CI 证据）。
-2. 实机双用户 TLS+WS 六语首页重拍：BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD。
-3. 端口/备份恢复/事务执行阶段信号与真实回滚：NOT_RUN。
-4. D2 七类当前 SHA 实机重跑、D2-07/D2-13：BLOCKED/OPEN。
-5. 公共 ACME/DNS-01/EAB、BBR、secondary/迁移激活、签名正向更新、中断恢复、完整拓扑：BLOCKED。
-6. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
-7. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
-8. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
+1. 实机双用户 TLS+WS 六语首页重拍：BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD。
+2. 端口/备份恢复/事务执行阶段信号与真实回滚：NOT_RUN。
+3. D2 七类当前 SHA 实机重跑、D2-07/D2-13：BLOCKED/OPEN。
+4. 公共 ACME/DNS-01/EAB、BBR、secondary/迁移激活、签名正向更新、中断恢复、完整拓扑：BLOCKED。
+5. Windows/手机/物理终端、原生波斯语 RTL：NOT_TESTED。
+6. owner 18 屏视觉签收与正式 OPS 重签：未取得，NO_GO。
+7. 在线翻译 Actions：BLOCKED_NO_CREDENTIALS。
 
 ### 可复现命令（摘要）
 
