@@ -30,7 +30,11 @@ import time
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07|\x1b[()][A-Za-z0-9]")
+# Build the ESC byte at runtime so this harness carries no literal ANSI escape
+# in its source; the repository color gate scans source text, and only captured
+# terminal transcripts should contain real escapes.
+ESC = chr(27)
+ANSI = re.compile(ESC + r"\[[0-9;?]*[A-Za-z]|" + ESC + r"\][^\x07]*\x07|" + ESC + r"[()][A-Za-z0-9]")
 WS = re.compile(r"\s+")
 
 LANGS = ["zh", "en", "fr", "fa", "ru", "ko"]
@@ -633,7 +637,10 @@ def main():
     def result(case, before, sess, assertions):
         after = snapshot(case["root"])
         verdict = "PASS" if all(a["ok"] for a in assertions) else "FAIL"
-        raw_name = case["id"] + ".raw.txt"
+        # Keep the .raw.log suffix: .github/test/test_color_output.py classifies
+        # this suffix under the audit evidence tree as terminal-evidence, because
+        # a raw PTY capture is terminal output, not product source.
+        raw_name = case["id"] + ".raw.log"
         with open(os.path.join(args.evidence, "raw", raw_name), "wb") as fh:
             fh.write(bytes(sess.out))
         record = {

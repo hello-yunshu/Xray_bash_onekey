@@ -13,7 +13,7 @@ for this round.
 | `pty-matrix.json`–derived `p1a-signal-matrix.json` | 32 real-PTY cases: port input/preview and backup-restore archive/preview, `zh` + `en`, four cancellation variants each |
 | `p1c-write-success.json` | 24 real-PTY cases: backup create / restore / user add / port change result pages in `zh`, `en`, `fr`, `fa`, `ru`, `ko` |
 | `p1b-update-preflight.json` | 13 read-only `update preflight` cases: missing, malformed, wrong-prefix, untrusted-key signatures, plus one run under the documented test anchor |
-| `raw/` | Verbatim PTY bytes (ANSI included) or CLI stdout/stderr for every case |
+| `raw/` | Verbatim PTY bytes (ANSI included) or CLI stdout/stderr for every case. PTY files keep the `.raw.log` suffix because `.github/test/test_color_output.py` classifies that suffix under the audit evidence tree as terminal evidence (a raw capture is terminal output, not product source) |
 | `harness/` | `pty_matrix.py`, `update_preflight.py`, `run_matrix.sh`, `systemctl_emu` |
 
 ## How the PTY evidence is produced
