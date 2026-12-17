@@ -114,3 +114,17 @@ jobs:
         run: python3 rill-canonical/scripts/verify_no_build_gate.py --root "$GITHUB_WORKSPACE"
 
       - run: bash .github/test/test_rill_xray_agent.sh
+
+      # R1/R2: the clean-checkout/offline trust chain and the release-version
+      # gate are only meaningful when the REAL install.sh functions run, so they
+      # are gated here (this workflow triggers on install.sh / scripts/rill* /
+      # rill_integration / assets changes).
+      - name: Release-version gate (R2)
+        run: bash .github/test/test_rill_native_version_gate.sh
+
+      - name: Clean checkout and offline trust chain (R1)
+        run: bash .github/test/test_rill_local_checkout_trust.sh
+
+      - name: Bootstrap delivery and helper override precedence (D01/D03, R1)
+        run: bash .github/test/test_rill_bootstrap_delivery.sh
+

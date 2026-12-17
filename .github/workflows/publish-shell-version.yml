@@ -132,8 +132,20 @@ jobs:
           assert subprocess.check_output(['git','-C','.canonical','rev-parse','HEAD'],text=True).strip()==commit
           assert manifest['canonicalDigest']==digest and manifest['bundleSha256']==bundle
           triples=('x86_64-linux-musl','aarch64-linux-musl','arm-linux-musleabihf')
-          required_from=(3,3,7)
-          version_tuple=tuple(int(part) for part in version.split('.'))
+          # No duplicated threshold: the release gate reads the same floor the
+          # installer uses, and both sides reject non-canonical versions
+          # (leading zeros, missing/extra segments, suffixes) instead of
+          # guessing a channel from a malformed value.
+          import re
+          def canonical_version(value):
+              if not re.fullmatch(r'(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})', value or ''):
+                  raise SystemExit(f'shell version is not canonical: {value!r}')
+              return tuple(int(part) for part in value.split('.'))
+          floor_match=re.search(r'^RILL_NATIVE_HELPER_MIN_VERSION="([^"]+)"$', pathlib.Path('install.sh').read_text(encoding='utf-8'), re.M)
+          if not floor_match:
+              raise SystemExit('RILL_NATIVE_HELPER_MIN_VERSION missing from install.sh')
+          required_from=canonical_version(floor_match.group(1))
+          version_tuple=canonical_version(version)
           if pin.get('schemaVersion')==2:
               helpers=pin.get('nativeHelpers')
               assert isinstance(helpers,dict) and set(helpers)==set(triples), helpers

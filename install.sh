@@ -1185,37 +1185,118 @@ else
         esac
     }
     rxa_install_bootstrap(){
-        local bootstrap source_dir tmp rc=0 helper="" helper_sha="" triple
+        local bootstrap source_dir tmp="" rc=0 helper="" helper_sha="" triple asset pin="" candidate
+        local bundle expected pinned_asset pinned_sha
         source_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-        # Local checkout / offline installs have no Release channel: the helper
-        # must come from the same explicit local trust boundary as the bundle.
+        bundle="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz"
+
+        # No local payload (installed deployment): the immutable Release channel
+        # owns both the bundle and the helper of that exact version.
+        if [[ ! -f ${bundle} ]]; then
+            rxa_release_bundle_install "${shell_version}" "" "" "" \
+                "${RILL_XRAY_AGENT_HELPER_FILE:-}" "${RILL_XRAY_AGENT_HELPER_SHA256:-}"
+            return $?
+        fi
+
+        # Local checkout / offline kit: the checkout carries the pinned bundle
+        # and the Canonical Pin that fixes the expected bundle and helper
+        # digests. Trust never comes from the bundle's own self-reported
+        # digests; it comes from that pin (or an equally external caller pin).
+        if ! command -v jq >/dev/null 2>&1; then
+            echo "本地 Rill 安装需要 jq 读取 Canonical Pin：${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+            return 1
+        fi
+        for candidate in \
+            "${source_dir}/repository_files/rill_integration/RILL_CANONICAL_PIN.json"; do
+            if [[ -f ${candidate} && ! -L ${candidate} ]]; then
+                pin="${candidate}"
+                break
+            fi
+        done
+        if ! triple=$(rxa_native_triple); then
+            echo "不支持的 CPU 架构：$(uname -m)。Rill 原生安装包支持的架构：x86_64、aarch64、armv7" >&2
+            return 1
+        fi
+        asset="rill-xray-agent-install-${triple}"
+
+        expected=${RILL_XRAY_AGENT_BUNDLE_SHA256:-}
+        if [[ -z ${expected} && -n ${pin} ]]; then
+            expected=$(jq -er '.bundleSha256' "${pin}" 2>/dev/null) || expected=""
+        fi
+        if [[ ! ${expected} =~ ^[0-9a-f]{64}$ ]]; then
+            echo "缺少可信的 Rill bundle 摘要：请提供 RILL_XRAY_AGENT_BUNDLE_SHA256，或保留检出目录中的 repository_files/rill_integration/RILL_CANONICAL_PIN.json" >&2
+            return 1
+        fi
+        if [[ "$(sha256sum "${bundle}" | awk '{print $1}')" != "${expected}" ]]; then
+            echo "本地 Rill bundle 与可信摘要不一致：期望 ${expected}。本地构建请显式提供 RILL_XRAY_AGENT_BUNDLE_SHA256" >&2
+            return 1
+        fi
+
         if [[ -n "${RILL_XRAY_AGENT_HELPER_FILE:-}" ]]; then
             helper="${RILL_XRAY_AGENT_HELPER_FILE}"
             helper_sha="${RILL_XRAY_AGENT_HELPER_SHA256:-}"
-        elif triple=$(rxa_native_triple 2>/dev/null); then
-            local candidate="${source_dir}/assets/zig/${triple}/bin/rill-xray-agent-install"
-            if [[ -f "${candidate}" ]]; then
-                helper="${candidate}"
-                helper_sha=$(sha256sum "${candidate}" | awk '{print $1}')
+            if [[ ! ${helper_sha} =~ ^[0-9a-f]{64}$ ]]; then
+                echo "RILL_XRAY_AGENT_HELPER_FILE 必须同时提供外部可信的 RILL_XRAY_AGENT_HELPER_SHA256" >&2
+                return 1
             fi
+            pinned_sha=""
+            [[ -n ${pin} ]] && pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+            if [[ -n ${pinned_sha} && ${pinned_sha} != "${helper_sha}" ]]; then
+                echo "Rill helper 摘要与 Canonical Pin 冲突：${helper_sha} != ${pinned_sha}" >&2
+                return 1
+            fi
+        elif [[ -n ${pin} ]]; then
+            pinned_asset=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].asset' "${pin}" 2>/dev/null) || pinned_asset=""
+            pinned_sha=$(jq -er --arg t "${triple}" '.nativeHelpers[$t].sha256' "${pin}" 2>/dev/null) || pinned_sha=""
+            if [[ ${pinned_asset} != "${asset}" || ! ${pinned_sha} =~ ^[0-9a-f]{64}$ ]]; then
+                echo "Canonical Pin 缺少当前架构（${triple}）的 ${asset} 条目：请补齐 Pin v2 的 nativeHelpers，或显式提供 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256" >&2
+                return 1
+            fi
+            tmp=$(mktemp -d "${TMPDIR:-/tmp}/xray-rill-helper.XXXXXX") || return 1
+            chmod 700 "${tmp}" 2>/dev/null || true
+            helper="${tmp}/${asset}"
+            # The bundle digest was verified against the pin above, so this
+            # member is transport only; the bytes that will be executed are
+            # still checked against the pin below (never self-reported).
+            if ! tar -xzOf "${bundle}" "assets/zig/${triple}/bin/rill-xray-agent-install" >"${helper}" 2>/dev/null; then
+                rm -rf "${tmp}"
+                echo "已校验的 Rill bundle 不包含 ${triple} 的 helper（assets/zig/${triple}/bin/${asset}）" >&2
+                return 1
+            fi
+            chmod 700 "${helper}" 2>/dev/null || { rm -rf "${tmp}"; return 1; }
+            if [[ "$(sha256sum "${helper}" | awk '{print $1}')" != "${pinned_sha}" ]]; then
+                rm -rf "${tmp}"
+                echo "Rill bundle 内 ${triple} helper 的摘要与 Canonical Pin 不一致" >&2
+                return 1
+            fi
+            helper_sha="${pinned_sha}"
+        else
+            echo "缺少 Rill native helper 的可信来源：需要 RILL_XRAY_AGENT_HELPER_FILE + RILL_XRAY_AGENT_HELPER_SHA256，或检出目录中的 Canonical Pin v2（repository_files/rill_integration/RILL_CANONICAL_PIN.json）" >&2
+            return 1
         fi
+        echo "使用已校验的 native helper：${asset} (sha256 ${helper_sha})"
+
         for bootstrap in \
             "${scripts_dir}/rill_xray_agent_bootstrap.sh" \
             "${source_dir}/scripts/rill_xray_agent_bootstrap.sh"; do
             if [[ -f ${bootstrap} ]]; then
-                if [[ -f ${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz ]]; then
-                    RILL_XRAY_AGENT_BUNDLE_FILE="${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz" \
-                    RILL_XRAY_AGENT_BUNDLE_SHA256="$(sha256sum "${source_dir}/assets/rill-xray-agent-xray-bundle.tar.gz" | awk '{print $1}')" \
-                    RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
-                    RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
-                        bash "${bootstrap}"
-                else
-                    rxa_release_bundle_install "${shell_version}" "" "" "" "${helper}" "${helper_sha}"
-                fi
-                return $?
+                RILL_XRAY_AGENT_BUNDLE_FILE="${bundle}" \
+                RILL_XRAY_AGENT_BUNDLE_SHA256="${expected}" \
+                RILL_XRAY_AGENT_HELPER_FILE="${helper}" \
+                RILL_XRAY_AGENT_HELPER_SHA256="${helper_sha}" \
+                    bash "${bootstrap}"
+                rc=$?
+                [[ -n ${tmp} ]] && rm -rf "${tmp}"
+                return ${rc}
             fi
         done
-        rxa_release_bundle_install "${shell_version}" "" "" "" "${helper}" "${helper_sha}"
+        # The local bundle is a native-format payload regardless of the still
+        # unbumped shell_version, so the channel is stated explicitly here.
+        rxa_release_bundle_install "${shell_version}" "" "${bundle}" "${expected}" \
+            "${helper}" "${helper_sha}" native
+        rc=$?
+        [[ -n ${tmp} ]] && rm -rf "${tmp}"
+        return ${rc}
     }
     rxa_install_with_notice(){
         rxa_install_testing_confirm || return 1
@@ -12372,19 +12453,54 @@ rxa_native_helper_asset() {
     printf 'rill-xray-agent-install-%s' "${triple}"
 }
 
-# True only for versions that must use the trusted helper chain.  Anything
-# unparsable is treated as "requires helper" so a malformed version can never
-# silently fall back to the pre-extraction path.
-rxa_release_requires_native_helper() {
-    local version=${1:-} major=0 minor=0 patch=0
-    if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        return 0
-    fi
-    IFS=. read -r major minor patch <<<"${version}"
-    if (( major > 3 )); then return 0; fi
-    if (( major == 3 && minor > 3 )); then return 0; fi
-    if (( major == 3 && minor == 3 && patch >= 7 )); then return 0; fi
+# Canonical release version: exactly three dot-separated decimal segments, no
+# leading zeros, no sign/space/suffix and a bounded size.  A leading zero is not
+# only cosmetic: Bash arithmetic reads `08` as octal and fails, which used to
+# send a native package down the legacy path.
+rxa_version_canonical() {
+    local version=${1:-}
+    [[ ${#version} -le 32 ]] || return 1
+    [[ "${version}" =~ ^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$ ]] || return 1
+    printf '%s' "${version}"
+}
+
+# Strict numeric comparison of two canonical versions: succeeds when $1 < $2.
+# `10#` forces decimal so no segment can ever be read as octal, and each segment
+# is capped at nine digits by rxa_version_canonical (no signed overflow).
+rxa_version_lt() {
+    local -a a b
+    local i
+    IFS=. read -r -a a <<<"${1}"
+    IFS=. read -r -a b <<<"${2}"
+    for i in 0 1 2; do
+        (( 10#${a[i]} < 10#${b[i]} )) && return 0
+        (( 10#${a[i]} > 10#${b[i]} )) && return 1
+    done
     return 1
+}
+
+# Release channel for one shell version.  Prints `native` or `legacy` and
+# returns 0; an invalid version is an error (return 2), NEVER a silent legacy
+# downgrade.
+rxa_release_channel() {
+    local version
+    version=$(rxa_version_canonical "${1:-}") || return 2
+    if rxa_version_lt "${version}" "${RILL_NATIVE_HELPER_MIN_VERSION}"; then
+        printf 'legacy'
+    else
+        printf 'native'
+    fi
+    return 0
+}
+
+# True only for versions that must use the trusted helper chain.  Return codes:
+# 0 native, 1 legacy, 2 invalid version.  Callers must treat 2 as a hard error
+# before any download or unpack, because a malformed version must never be
+# mistaken for an old release by an if/else.
+rxa_release_requires_native_helper() {
+    local channel
+    channel=$(rxa_release_channel "${1:-}") || return 2
+    [[ "${channel}" == "native" ]]
 }
 
 # A helper supplied by the caller must have an external pin.  The pin can never
@@ -12452,11 +12568,21 @@ rxa_download_release_asset() {
 rxa_release_bundle_install() {
     local version=$1 mode=${2:-} supplied_bundle=${3:-} supplied_expected=${4:-}
     local supplied_helper=${5:-${RILL_XRAY_AGENT_HELPER_FILE:-}}
-    local supplied_helper_sha=${6:-${RILL_XRAY_AGENT_HELPER_SHA256:-}}
-    local tmp tree bundle expected helper helper_sha bootstrap installer asset cleanup=1
+    local supplied_helper_sha=${6:-${RILL_XRAY_AGENT_HELPER_SHA256:-}} forced_channel=${7:-}
+    local tmp tree bundle expected helper helper_sha bootstrap installer asset cleanup=1 channel
     local -a installer_args=()
     if [[ -n "$mode" ]]; then
         installer_args+=("$mode")
+    fi
+    if [[ -n "${forced_channel}" ]]; then
+        # Local checkout installs route by the format they actually carry (a
+        # pinned native bundle), not by the still-unbumped shell_version.
+        channel="${forced_channel}"
+    else
+        channel=$(rxa_release_channel "$version") || {
+            echo "不支持的 Rill 版本号格式：${version}，已停止安装 Rill 组件" >&2
+            return 1
+        }
     fi
     if [[ -n "$supplied_bundle" ]]; then
         bundle="$supplied_bundle"
@@ -12480,7 +12606,7 @@ rxa_release_bundle_install() {
     chmod 700 "$tmp" 2>/dev/null || true
     tree="${tmp}/tree"
 
-    if rxa_release_requires_native_helper "$version"; then
+    if [[ "${channel}" == "native" ]]; then
         # Trusted native format: independent helper (pinned by the immutable
         # Release checksum, or by an explicit caller pin for offline bundles)
         # verifies and extracts the archive.  There is deliberately NO
@@ -12627,7 +12753,14 @@ rxa_sync_release_helpers() {
 
 rxa_reconcile_release() {
     local version=$1 installed=0 managed_file="${idleleo_dir}/release-managed.version"
-    local bundle_tmp bundle expected mode helper="" helper_sha=""
+    local bundle_tmp bundle expected mode helper="" helper_sha="" channel
+    # The channel is decided from the target version BEFORE anything is
+    # downloaded: an unparsable version must fail closed instead of being read
+    # as an old release by an if/else.
+    channel=$(rxa_release_channel "$version") || {
+        echo "不支持的 Rill 版本号格式：${version}，已停止升级 Rill 组件" >&2
+        return 1
+    }
     rxa_update_title
     rxa_stage_begin 2 "检测 Rill Xray AI 运维助手"
     if rxa_rill_installed; then
@@ -12648,7 +12781,7 @@ rxa_reconcile_release() {
             rxa_stage_done 3 "下载并校验 Rill 更新包" "✗ 失败"
             return 1
         fi
-        if rxa_release_requires_native_helper "$version"; then
+        if [[ "${channel}" == "native" ]]; then
             local helper_asset
             if ! helper_asset=$(rxa_native_helper_asset); then
                 echo "不支持的 CPU 架构：$(uname -m)，已停止升级 Rill 组件" >&2
