@@ -2,7 +2,7 @@
 
 - 日期：2026-12-17
 - 授权分支：`work/go-hardening-parity-20261119`
-- 交接 HEAD：`3834a40bdeff03e55e71d2dbacacbd6c2dc378bd`
+- 代码/CI 交接基线：`3834a40bdeff03e55e71d2dbacacbd6c2dc378bd`（上一份交接文档提交为 `2dee31671f717f9c15ad53069afbd052541aa914`；云端以最新远端 HEAD 为准）
 - 产品基线：`df8db2579a62eb6f5703178c2b8824ca91532416`
 - Round148 候选：`idleleo-r148a`，SHA-256 `2788d9ea2741e6aeae94fc01388efce16d3e0b883e06c236e3051bf5f634c8a4`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO，Goal 保持 active**
@@ -38,10 +38,15 @@
 
 ## P0-A：最终候选 CI 对账与 Docker Hub 阻断
 
-**为什么优先**：`3834a40bd` 推送时 CI 已注册但未完成；上一 HEAD `422b881ed` 为 6 workflow success / 2 failure。失败不是已证实的产品断言，而是 Docker Hub 认证/429：
+**最新进展（交接审计时已核实）**：`3834a40bd` 已不是此前的 7 个镜像失败。7 个 workflow 成功，real-root 成功；Test Install 为 **21 success / 1 skipped / 1 security-regression failure + release-gate 传递失败**。唯一颜色断言为 `no production output path carries a literal ANSI escape (found 3)`，本地同复现，3 个具体位置均在 Round147 归档 harness：
 
-- Test Install：7 个底层 job 在镜像 pull 阶段 exit 125，release-gate 传递失败；其余 15 success、1 skipped。
-- real-root：`golang:1.27.4` pull 时 unauthorized/failed-login-limit，未进入仓库测试。
+- `evidence/round147-20261217/harness/run_nav_matrix.py:32`
+- `evidence/round147-20261217/harness/validate_vt.py:17`
+- `evidence/round147-20261217/harness/validate_vt.py:52`
+
+详见 `evidence/round148-20261217/ci-3834-security-color-failure.json`。这些是脱敏/VT 校验脚本中的 ESC 正则或清屏分隔，不是菜单运行时输出。云端应优先把 ESC 改为 `chr(27)`/`bytes([27])` 构造，或对这些精确声明做窄分类；**不能豁免整个证据目录、删除原始证据或放宽扫描器**。修复后重跑 `.github/test/test_color_output.py`，再处理新 HEAD CI。
+
+**历史背景**：上一 HEAD `422b881ed` 为 6 workflow success / 2 failure；Test Install 的 7 个底层 job 曾在镜像 pull 阶段 exit 125，real-root 也曾因 `golang:1.27.4` 认证/限流未进入测试。这些失败与当前颜色扫描失败分开保留，不得混写。
 
 **执行**：
 
@@ -178,7 +183,7 @@ Round147 已覆盖关键导航和 typed 结果页；独立只读复核 252 nav +
 
 ## 建议云端执行顺序与并行边界
 
-1. **先做 P0-A**，得到最终 HEAD CI 的可信状态。
+1. **先做 P0-A**：修复已定位的 3 个 harness ANSI 扫描问题，取得新 HEAD CI 的可信状态。
 2. **P0-B + P1-A 可并行**：一个只做证据/截图，一个只做信号负例；不要同时改 `menu.go`。
 3. **P1-B + P1-C 可并行**：分别使用隔离容器和 i18n 文件；catalog 由主 Agent 统一集成，避免覆盖共享 JSON。
 4. P2 按资源分配，每项使用独立一次性容器/VM 和独立证据目录。
@@ -188,12 +193,12 @@ Round147 已覆盖关键导航和 typed 结果页；独立只读复核 252 nav +
 ## 可直接粘贴给云端总控的提示词
 
 ```text
-继续 Xray_bash_onekey 终端产品化 Goal。先读 docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/GOAL.md 和 docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/CLOUD-TASKS-ROUND148-20261217.md。基线为 origin/work/go-hardening-parity-20261119 的 3834a40bd。严格遵守不合并 main、不打 tag、不发布、不操作生产 VPS、不降门禁、不伪造证据。先完成 P0-A 的最终 CI 对账，再按 P0-B/P1-A/P1-B/P1-C 推进；每项先索引已有证据，只补真实缺口。所有业务操作仅在一次性 Docker/VM，记录候选 SHA、rc、配置/权限/服务/客户端事实和隐私脱敏。共享 menu.go/catalog/报告由总控统一集成。遇到 Docker Hub 限流只记录并有限重试，不改 CI 或测试规避。最终提交到同一授权分支，读取新 HEAD CI，给出每项 PASS/FAIL/PARTIAL/NOT_RUN/BLOCKED 和证据路径；不得自行宣布 Goal 完成或 owner 签收。
+继续 Xray_bash_onekey 终端产品化 Goal。先读 docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts/GOAL.md 和 docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/CLOUD-TASKS-ROUND148-20261217.md。先 fetch 并以 origin/work/go-hardening-parity-20261119 最新 HEAD 为准；代码基线为 3834a40bd，交接文档见 2dee31671 及其后续提交。严格遵守不合并 main、不打 tag、不发布、不操作生产 VPS、不降门禁、不伪造证据。先完成 P0-A 的最终 CI 对账，再按 P0-B/P1-A/P1-B/P1-C 推进；每项先索引已有证据，只补真实缺口。所有业务操作仅在一次性 Docker/VM，记录候选 SHA、rc、配置/权限/服务/客户端事实和隐私脱敏。共享 menu.go/catalog/报告由总控统一集成。遇到 Docker Hub 限流只记录并有限重试，不改 CI 或测试规避。最终提交到同一授权分支，读取新 HEAD CI，给出每项 PASS/FAIL/PARTIAL/NOT_RUN/BLOCKED 和证据路径；不得自行宣布 Goal 完成或 owner 签收。
 ```
 
 ## 当前明确不能宣布完成的事项
 
-- 最终 HEAD CI 全绿；Test Install/real-root 的镜像获取阻断仍需对账。
+- 最终 HEAD CI 全绿；当前已知直接阻断是 Round147 harness 的 3 处 literal ANSI 扫描失败及 release-gate，需在新提交修复并重新验证。
 - 全任务 × 六语 × 尺寸；现有 360 组合只是关键导航 + typed 结果。
 - 每个输入/确认/事务阶段的 SIGINT/EOF/Ctrl-C 与零写入/真实回滚矩阵。
 - 固定历史 Bash 与当前 Go 的 7 类任务独立对照及 D2-07/13。
