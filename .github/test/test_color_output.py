@@ -269,6 +269,10 @@ CAPTURED_TEST_EVIDENCE_FILES = frozenset({
     # Same run: GitHub Actions colourises the echoed command lines, so this
     # captured console transcript carries real SGR bytes. It is test evidence.
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-3834a40bd-go-cli-catalog.sanitized.log",
+    # First post-fix attempt: the production-risk assertion is already green;
+    # the doc-example assertion failed on the Round149 report wording. The log
+    # embeds the scanner's own counterexample text, so it is test evidence.
+    "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round149-20261217/ci/head-b18256e31-attempt1-security-regression.sanitized.log",
 }) | {
     "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round33-20261211/port-conflict-fixed4.log",
 }

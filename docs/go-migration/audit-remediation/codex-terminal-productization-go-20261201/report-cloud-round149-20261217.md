@@ -39,7 +39,7 @@ security-regression 失败断言：
 
 未豁免整个证据目录、未删除原始证据、未放宽扫描器；原始失败日志保留在 `ci/head-3834a40bd-security-regression.sanitized.log`。正则语义已用真实 ESC 字节验证，行为等价。
 
-另有一处必要的**精确文件**分类：本轮归档的两份 CI 抓取日志本身包含扫描器反例行（`\x1b` 文本）或 GitHub Actions 原生 SGR 字节，因此把这两个确切路径加入 `.github/test/test_color_output.py` 的 `CAPTURED_TEST_EVIDENCE_FILES`；不是目录豁免，Round149 其他文件仍按生产输出规则扫描。
+另有一处必要的**精确文件**分类：本轮归档的两份 CI 抓取日志本身包含扫描器反例转义拼写或 GitHub Actions 原生 SGR 字节，因此把这两个确切路径加入 `.github/test/test_color_output.py` 的 `CAPTURED_TEST_EVIDENCE_FILES`；不是目录豁免，Round149 其他文件仍按生产输出规则扫描。
 
 ### 1.3 本地门禁
 
@@ -47,7 +47,7 @@ security-regression 失败断言：
 
 ### 1.4 新 HEAD CI
 
-见第 6 节；以推送后的真实 Actions 结果为准，不沿用旧 SHA 绿色。
+首次推送 `b18256e31` 的 security-regression 结果：**原始 3 处 production-risk 已修复为 0**，但本报告自身一句说明包含反例转义字面量，触发 `docs=1` 失败；该失败 job 日志已脱敏归档为 `ci/head-b18256e31-attempt1-security-regression.sanitized.log`，未删除或改写。已改写该句并复跑本地 `101 passed / docs=0` 后再次推送；最终 HEAD CI 以推送后的真实 Actions 结果为准，不沿用旧 SHA 绿色。
 
 ## 2. P0-B：Round147/148 证据重绑定
 

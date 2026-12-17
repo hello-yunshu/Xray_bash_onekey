@@ -21,3 +21,7 @@
 - `race` 需要 cgo；系统无 gcc，使用仓库外的 bundled GCC 14 wrapper（绝对路径不入库）仅用于本机验证，不改变仓库或 CI。
 - 默认中文 locale 的 1 个 i18n 断言失败属于环境差异，CI 英文 locale 通过；详见 `../p1c/README.md`。
 - 颜色扫描修复前的 CI 失败原样保留在 `../ci/head-3834a40bd-security-regression.sanitized.log`。
+
+## 推送后 CI 尝试记录
+
+- 首次推送 `b18256e31`：production-risk 已为 0（原 3 处修复生效），但本报告一句说明包含反例转义字面量，触发 `docs=1`；失败 job 日志归档为 `../ci/head-b18256e31-attempt1-security-regression.sanitized.log`，随后改写措辞并复跑本地 `101 passed / docs=0`。

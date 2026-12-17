@@ -1,0 +1,1910 @@
+﻿2026-12-17T08:14:03.2829995Z Current runner version: '2.338.2'
+2026-12-17T08:14:03.2849727Z ##[group]Runner Image Provisioner
+2026-12-17T08:14:03.2850262Z Hosted Compute Agent
+2026-12-17T08:14:03.2850718Z Version: 20261207.648
+2026-12-17T08:14:03.2851103Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-17T08:14:03.2851564Z Build Date: 2026-12-07T12:11:09Z
+2026-12-17T08:14:03.2852015Z Worker ID: {f3adc70d-f742-4455-8115-8610ffcb844b}
+2026-12-17T08:14:03.2852434Z Region: centralus
+2026-12-17T08:14:03.2852807Z Cloud: Azure
+2026-12-17T08:14:03.2853140Z ##[endgroup]
+2026-12-17T08:14:03.2853969Z ##[group]Operating System
+2026-12-17T08:14:03.2854379Z Ubuntu
+2026-12-17T08:14:03.2854696Z 26.04.1
+2026-12-17T08:14:03.2855046Z LTS
+2026-12-17T08:14:03.2855367Z ##[endgroup]
+2026-12-17T08:14:03.2855690Z ##[group]Runner Image
+2026-12-17T08:14:03.2856167Z Image: ubuntu-26.04
+2026-12-17T08:14:03.2856512Z Version: 20261214.36.1
+2026-12-17T08:14:03.2857558Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-17T08:14:03.2858467Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-17T08:14:03.2859035Z ##[endgroup]
+2026-12-17T08:14:03.2859729Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T08:14:03.2860968Z Contents: read
+2026-12-17T08:14:03.2861319Z Metadata: read
+2026-12-17T08:14:03.2861769Z ##[endgroup]
+2026-12-17T08:14:03.2863121Z Secret source: Actions
+2026-12-17T08:14:03.2863705Z Cache mode: write
+2026-12-17T08:14:03.2864157Z Prepare workflow directory
+2026-12-17T08:14:03.3081954Z Prepare all required actions
+2026-12-17T08:14:03.3129504Z Getting action download info
+2026-12-17T08:14:03.6001633Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-17T08:14:03.8136025Z Complete job name: security-regression
+2026-12-17T08:14:03.8708085Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-17T08:14:03.8708592Z with:
+2026-12-17T08:14:03.8708876Z   ref: ca2727d623aba4668c0940e9542509c3fb1977a1
+2026-12-17T08:14:03.8709205Z   persist-credentials: false
+2026-12-17T08:14:03.8709504Z   fetch-depth: 0
+2026-12-17T08:14:03.8709764Z   repository: hello-yunshu/Xray_bash_onekey
+2026-12-17T08:14:03.8711971Z   token: ***
+2026-12-17T08:14:03.8712203Z   ssh-strict: true
+2026-12-17T08:14:03.8712442Z   ssh-user: git
+2026-12-17T08:14:03.8712677Z   clean: true
+2026-12-17T08:14:03.8712922Z   sparse-checkout-cone-mode: true
+2026-12-17T08:14:03.8713222Z   fetch-tags: false
+2026-12-17T08:14:03.8713474Z   show-progress: true
+2026-12-17T08:14:03.8713719Z   lfs: false
+2026-12-17T08:14:03.8713948Z   submodules: false
+2026-12-17T08:14:03.8714196Z   set-safe-directory: true
+2026-12-17T08:14:03.8714476Z   allow-unsafe-pr-checkout: false
+2026-12-17T08:14:03.8714828Z ##[endgroup]
+2026-12-17T08:14:03.9422422Z Syncing repository: hello-yunshu/Xray_bash_onekey
+2026-12-17T08:14:03.9424194Z ##[group]Getting Git version info
+2026-12-17T08:14:03.9424862Z Working directory is '/home/user/work/Xray_bash_onekey/Xray_bash_onekey'
+2026-12-17T08:14:03.9426113Z [command]/usr/bin/git version
+2026-12-17T08:14:03.9463640Z git version 2.56.1
+2026-12-17T08:14:03.9477340Z ##[endgroup]
+2026-12-17T08:14:03.9491251Z Temporarily overriding HOME='/home/user/work/_temp/3b0f7b96-3a6a-4a8f-9aca-21cb6b274b99' before making global git config changes
+2026-12-17T08:14:03.9492586Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T08:14:03.9497216Z [command]/usr/bin/git config --global --add safe.directory /home/user/work/Xray_bash_onekey/Xray_bash_onekey
+2026-12-17T08:14:03.9562268Z Deleting the contents of '/home/user/work/Xray_bash_onekey/Xray_bash_onekey'
+2026-12-17T08:14:03.9564236Z ##[group]Initializing the repository
+2026-12-17T08:14:03.9568885Z [command]/usr/bin/git init /home/user/work/Xray_bash_onekey/Xray_bash_onekey
+2026-12-17T08:14:03.9680198Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T08:14:03.9681391Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T08:14:03.9682525Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T08:14:03.9683242Z hint: call:
+2026-12-17T08:14:03.9683470Z hint:
+2026-12-17T08:14:03.9683762Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T08:14:03.9684089Z hint:
+2026-12-17T08:14:03.9684396Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T08:14:03.9684880Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T08:14:03.9685270Z hint:
+2026-12-17T08:14:03.9685509Z hint: 	git branch -m <name>
+2026-12-17T08:14:03.9685768Z hint:
+2026-12-17T08:14:03.9686102Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T08:14:03.9695700Z Initialized empty Git repository in /home/user/work/Xray_bash_onekey/Xray_bash_onekey/.git/
+2026-12-17T08:14:03.9706488Z [command]/usr/bin/git remote add origin https://github.com/hello-yunshu/Xray_bash_onekey
+2026-12-17T08:14:03.9775620Z ##[endgroup]
+2026-12-17T08:14:03.9776057Z ##[group]Disabling automatic garbage collection
+2026-12-17T08:14:03.9783030Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T08:14:03.9815058Z ##[endgroup]
+2026-12-17T08:14:03.9815808Z ##[group]Setting up auth
+2026-12-17T08:14:03.9837817Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:14:03.9869526Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:14:04.0256352Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:14:04.0283937Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:14:04.0495456Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:14:04.0523149Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:14:04.0741000Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T08:14:04.0775946Z ##[endgroup]
+2026-12-17T08:14:04.0776493Z ##[group]Fetching the repository
+2026-12-17T08:14:04.0782852Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-17T08:14:10.8662789Z From https://github.com/hello-yunshu/Xray_bash_onekey
+2026-12-17T08:14:10.8664224Z  * [new branch]          backup/pre-squash-20261118 -> origin/backup/pre-squash-20261118
+2026-12-17T08:14:10.8665567Z  * [new branch]          develop/go-native -> origin/develop/go-native
+2026-12-17T08:14:10.8666853Z  * [new branch]          fix/r2-native-helper-trust -> origin/fix/r2-native-helper-trust
+2026-12-17T08:14:10.8668775Z  * [new branch]          fix/rill-publisher-key-2026-002 -> origin/fix/rill-publisher-key-2026-002
+2026-12-17T08:14:10.8670132Z  * [new branch]          main              -> origin/main
+2026-12-17T08:14:10.8671308Z  * [new branch]          trae/agent-878ff5623380cad2 -> origin/trae/agent-878ff5623380cad2
+2026-12-17T08:14:10.8673023Z  * [new branch]          trae/xray-cloud-verify-20261130 -> origin/trae/xray-cloud-verify-20261130
+2026-12-17T08:14:10.8674972Z  * [new branch]          work/go-hardening-parity-20261119 -> origin/work/go-hardening-parity-20261119
+2026-12-17T08:14:10.8676596Z  * [new tag]             v3.2.10           -> v3.2.10
+2026-12-17T08:14:10.8677756Z  * [new tag]             v3.2.11           -> v3.2.11
+2026-12-17T08:14:10.8678738Z  * [new tag]             v3.2.3            -> v3.2.3
+2026-12-17T08:14:10.8679783Z  * [new tag]             v3.2.5            -> v3.2.5
+2026-12-17T08:14:10.8680859Z  * [new tag]             v3.2.6            -> v3.2.6
+2026-12-17T08:14:10.8681705Z  * [new tag]             v3.2.7            -> v3.2.7
+2026-12-17T08:14:10.8682588Z  * [new tag]             v3.2.8            -> v3.2.8
+2026-12-17T08:14:10.8683371Z  * [new tag]             v3.2.9            -> v3.2.9
+2026-12-17T08:14:10.8684157Z  * [new tag]             v3.3.0            -> v3.3.0
+2026-12-17T08:14:10.8685000Z  * [new tag]             v3.3.1            -> v3.3.1
+2026-12-17T08:14:10.8685785Z  * [new tag]             v3.3.2            -> v3.3.2
+2026-12-17T08:14:10.8686716Z  * [new tag]             v3.3.3            -> v3.3.3
+2026-12-17T08:14:10.8687722Z  * [new tag]             v3.3.4            -> v3.3.4
+2026-12-17T08:14:10.8688698Z  * [new tag]             v3.3.5            -> v3.3.5
+2026-12-17T08:14:10.8689627Z  * [new tag]             v3.3.6            -> v3.3.6
+2026-12-17T08:14:10.8692534Z [command]/usr/bin/git rev-parse --verify --quiet ca2727d623aba4668c0940e9542509c3fb1977a1^{object}
+2026-12-17T08:14:10.8714649Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin ca2727d623aba4668c0940e9542509c3fb1977a1
+2026-12-17T08:14:11.1309904Z From https://github.com/hello-yunshu/Xray_bash_onekey
+2026-12-17T08:14:11.1311502Z  * branch                ca2727d623aba4668c0940e9542509c3fb1977a1 -> FETCH_HEAD
+2026-12-17T08:14:11.1325391Z ##[endgroup]
+2026-12-17T08:14:11.1332530Z ##[group]Determining the checkout info
+2026-12-17T08:14:11.1333063Z ##[endgroup]
+2026-12-17T08:14:11.1333360Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T08:14:11.1401780Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T08:14:11.1490464Z ##[group]Checking out the ref
+2026-12-17T08:14:11.1493599Z [command]/usr/bin/git checkout --progress --force ca2727d623aba4668c0940e9542509c3fb1977a1
+2026-12-17T08:14:12.2331550Z Updating files:  21% (20487/97432)
+2026-12-17T08:14:12.2595312Z Updating files:  22% (21436/97432)
+2026-12-17T08:14:12.3890325Z Updating files:  23% (22410/97432)
+2026-12-17T08:14:12.4173396Z Updating files:  24% (23384/97432)
+2026-12-17T08:14:12.4425040Z Updating files:  25% (24358/97432)
+2026-12-17T08:14:12.4703631Z Updating files:  26% (25333/97432)
+2026-12-17T08:14:12.4976324Z Updating files:  27% (26307/97432)
+2026-12-17T08:14:12.5224698Z Updating files:  28% (27281/97432)
+2026-12-17T08:14:12.5508703Z Updating files:  29% (28256/97432)
+2026-12-17T08:14:12.5760706Z Updating files:  30% (29230/97432)
+2026-12-17T08:14:12.5991368Z Updating files:  31% (30204/97432)
+2026-12-17T08:14:12.6235091Z Updating files:  32% (31179/97432)
+2026-12-17T08:14:12.6484751Z Updating files:  33% (32153/97432)
+2026-12-17T08:14:12.7397622Z Updating files:  34% (33127/97432)
+2026-12-17T08:14:12.7662621Z Updating files:  35% (34102/97432)
+2026-12-17T08:14:12.8795956Z Updating files:  36% (35076/97432)
+2026-12-17T08:14:12.9066389Z Updating files:  37% (36050/97432)
+2026-12-17T08:14:12.9334323Z Updating files:  38% (37025/97432)
+2026-12-17T08:14:12.9666710Z Updating files:  39% (37999/97432)
+2026-12-17T08:14:13.0265765Z Updating files:  40% (38973/97432)
+2026-12-17T08:14:13.1299623Z Updating files:  41% (39948/97432)
+2026-12-17T08:14:13.2265838Z Updating files:  42% (40922/97432)
+2026-12-17T08:14:13.3451854Z Updating files:  42% (41488/97432)
+2026-12-17T08:14:13.7334939Z Updating files:  43% (41896/97432)
+2026-12-17T08:14:13.8463114Z Updating files:  44% (42871/97432)
+2026-12-17T08:14:13.8722410Z Updating files:  45% (43845/97432)
+2026-12-17T08:14:13.8990015Z Updating files:  46% (44819/97432)
+2026-12-17T08:14:13.9247233Z Updating files:  47% (45794/97432)
+2026-12-17T08:14:13.9518922Z Updating files:  48% (46768/97432)
+2026-12-17T08:14:13.9767495Z Updating files:  49% (47742/97432)
+2026-12-17T08:14:14.0023201Z Updating files:  50% (48716/97432)
+2026-12-17T08:14:14.0266253Z Updating files:  51% (49691/97432)
+2026-12-17T08:14:14.0521892Z Updating files:  52% (50665/97432)
+2026-12-17T08:14:14.1796024Z Updating files:  53% (51639/97432)
+2026-12-17T08:14:14.2066358Z Updating files:  54% (52614/97432)
+2026-12-17T08:14:14.2082926Z Updating files:  55% (53588/97432)
+2026-12-17T08:14:14.2337591Z Updating files:  55% (53653/97432)
+2026-12-17T08:14:14.2606762Z Updating files:  56% (54562/97432)
+2026-12-17T08:14:14.2863938Z Updating files:  57% (55537/97432)
+2026-12-17T08:14:14.3144605Z Updating files:  58% (56511/97432)
+2026-12-17T08:14:14.3409781Z Updating files:  59% (57485/97432)
+2026-12-17T08:14:14.3660028Z Updating files:  60% (58460/97432)
+2026-12-17T08:14:14.6424024Z Updating files:  61% (59434/97432)
+2026-12-17T08:14:14.8107309Z Updating files:  62% (60408/97432)
+2026-12-17T08:14:14.9075028Z Updating files:  63% (61383/97432)
+2026-12-17T08:14:14.9331053Z Updating files:  64% (62357/97432)
+2026-12-17T08:14:15.0499705Z Updating files:  65% (63331/97432)
+2026-12-17T08:14:15.1040279Z Updating files:  66% (64306/97432)
+2026-12-17T08:14:15.1255687Z Updating files:  67% (65280/97432)
+2026-12-17T08:14:15.1570950Z Updating files:  68% (66254/97432)
+2026-12-17T08:14:15.2106253Z Updating files:  69% (67229/97432)
+2026-12-17T08:14:15.2995879Z Updating files:  69% (67667/97432)
+2026-12-17T08:14:15.5825828Z Updating files:  70% (68203/97432)
+2026-12-17T08:14:15.7390452Z Updating files:  71% (69177/97432)
+2026-12-17T08:14:15.8785943Z Updating files:  72% (70152/97432)
+2026-12-17T08:14:15.9104549Z Updating files:  73% (71126/97432)
+2026-12-17T08:14:16.1218999Z Updating files:  74% (72100/97432)
+2026-12-17T08:14:16.2126599Z Updating files:  75% (73074/97432)
+2026-12-17T08:14:16.2216293Z Updating files:  75% (73743/97432)
+2026-12-17T08:14:16.2455219Z Updating files:  76% (74049/97432)
+2026-12-17T08:14:16.2709932Z Updating files:  77% (75023/97432)
+2026-12-17T08:14:16.2990700Z Updating files:  78% (75997/97432)
+2026-12-17T08:14:16.3242247Z Updating files:  79% (76972/97432)
+2026-12-17T08:14:16.3523325Z Updating files:  80% (77946/97432)
+2026-12-17T08:14:16.3794900Z Updating files:  81% (78920/97432)
+2026-12-17T08:14:16.4050715Z Updating files:  82% (79895/97432)
+2026-12-17T08:14:16.4323556Z Updating files:  83% (80869/97432)
+2026-12-17T08:14:16.4563445Z Updating files:  84% (81843/97432)
+2026-12-17T08:14:16.4804623Z Updating files:  85% (82818/97432)
+2026-12-17T08:14:16.5058141Z Updating files:  86% (83792/97432)
+2026-12-17T08:14:16.5345709Z Updating files:  87% (84766/97432)
+2026-12-17T08:14:16.5583712Z Updating files:  88% (85741/97432)
+2026-12-17T08:14:16.5843951Z Updating files:  89% (86715/97432)
+2026-12-17T08:14:16.6106614Z Updating files:  90% (87689/97432)
+2026-12-17T08:14:16.6348568Z Updating files:  91% (88664/97432)
+2026-12-17T08:14:16.6727704Z Updating files:  92% (89638/97432)
+2026-12-17T08:14:16.7108884Z Updating files:  93% (90612/97432)
+2026-12-17T08:14:16.7386636Z Updating files:  94% (91587/97432)
+2026-12-17T08:14:16.7642934Z Updating files:  95% (92561/97432)
+2026-12-17T08:14:16.9567331Z Updating files:  96% (93535/97432)
+2026-12-17T08:14:17.0048061Z Updating files:  97% (94510/97432)
+2026-12-17T08:14:17.0446819Z Updating files:  98% (95484/97432)
+2026-12-17T08:14:17.0964894Z Updating files:  99% (96458/97432)
+2026-12-17T08:14:17.0965136Z Updating files: 100% (97432/97432)
+2026-12-17T08:14:17.0965306Z Updating files: 100% (97432/97432), done.
+2026-12-17T08:14:17.3001590Z Note: switching to 'ca2727d623aba4668c0940e9542509c3fb1977a1'.
+2026-12-17T08:14:17.3002119Z 
+2026-12-17T08:14:17.3002545Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-17T08:14:17.3002955Z changes and commit them, and you can discard any commits you make in this
+2026-12-17T08:14:17.3003352Z state without impacting any branches by switching back to a branch.
+2026-12-17T08:14:17.3003581Z 
+2026-12-17T08:14:17.3003732Z If you want to create a new branch to retain commits you create, you may
+2026-12-17T08:14:17.3004112Z do so (now or later) by using -c with the switch command. Example:
+2026-12-17T08:14:17.3004317Z 
+2026-12-17T08:14:17.3004470Z   git switch -c <new-branch-name>
+2026-12-17T08:14:17.3004611Z 
+2026-12-17T08:14:17.3004698Z Or undo this operation with:
+2026-12-17T08:14:17.3005240Z 
+2026-12-17T08:14:17.3005315Z   git switch -
+2026-12-17T08:14:17.3005422Z 
+2026-12-17T08:14:17.3005596Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-17T08:14:17.3005851Z 
+2026-12-17T08:14:17.3006416Z HEAD is now at ca2727d62 Merge b18256e31eadedadd43b05116693426dcb06ccf7 into eceee1a022e33ebf16e4cf4e4f944f8a274f78ef
+2026-12-17T08:14:17.3107652Z ##[endgroup]
+2026-12-17T08:14:17.3144768Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T08:14:17.3170780Z ca2727d623aba4668c0940e9542509c3fb1977a1
+2026-12-17T08:14:17.3178087Z ##[group]Removing auth
+2026-12-17T08:14:17.3247344Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:14:17.3249125Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:14:17.3563415Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:14:17.3587019Z http.https://github.com/.extraheader
+2026-12-17T08:14:17.3593267Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-17T08:14:17.3627228Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:14:17.3977318Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:14:17.4007986Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:14:17.4358751Z ##[endgroup]
+2026-12-17T08:14:17.4518254Z ##[group]Run set -euo pipefail
+2026-12-17T08:14:17.4518596Z [36;1mset -euo pipefail[0m
+2026-12-17T08:14:17.4518879Z [36;1mif [[ ! -f scripts/checkout_external_repo.sh ]]; then[0m
+2026-12-17T08:14:17.4519198Z [36;1m  mkdir -p scripts[0m
+2026-12-17T08:14:17.4519444Z [36;1m  git fetch --quiet --depth=1 origin main[0m
+2026-12-17T08:14:17.4519857Z [36;1m  git show FETCH_HEAD:scripts/checkout_external_repo.sh > scripts/checkout_external_repo.sh[0m
+2026-12-17T08:14:17.4520188Z [36;1m  chmod +x scripts/checkout_external_repo.sh[0m
+2026-12-17T08:14:17.4520353Z [36;1mfi[0m
+2026-12-17T08:14:17.4558475Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:14:17.4558705Z ##[endgroup]
+2026-12-17T08:14:17.6364986Z ##[group]Run scripts/checkout_external_repo.sh "hello-yunshu/Xray_bash_onekey_api" "main" ".phase1-contracts/api"
+2026-12-17T08:14:17.6365455Z [36;1mscripts/checkout_external_repo.sh "hello-yunshu/Xray_bash_onekey_api" "main" ".phase1-contracts/api"[0m
+2026-12-17T08:14:17.6396832Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:14:17.6397116Z env:
+2026-12-17T08:14:17.6397596Z   GH_TOKEN: ***
+2026-12-17T08:14:17.6397722Z ##[endgroup]
+2026-12-17T08:14:17.9500765Z external checkout repo=hello-yunshu/Xray_bash_onekey_api ref=main attempt=1/4 http=200
+2026-12-17T08:14:18.8948950Z checked out repo=hello-yunshu/Xray_bash_onekey_api ref=main path=.phase1-contracts/api
+2026-12-17T08:14:18.9551645Z ##[group]Run scripts/checkout_external_repo.sh "hello-yunshu/Xray_bash_onekey_Nginx" "main" ".phase1-contracts/nginx"
+2026-12-17T08:14:18.9552099Z [36;1mscripts/checkout_external_repo.sh "hello-yunshu/Xray_bash_onekey_Nginx" "main" ".phase1-contracts/nginx"[0m
+2026-12-17T08:14:18.9583134Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:14:18.9583274Z env:
+2026-12-17T08:14:18.9583700Z   GH_TOKEN: ***
+2026-12-17T08:14:18.9583825Z ##[endgroup]
+2026-12-17T08:14:19.3011478Z external checkout repo=hello-yunshu/Xray_bash_onekey_Nginx ref=main attempt=1/4 http=200
+2026-12-17T08:14:20.4137699Z checked out repo=hello-yunshu/Xray_bash_onekey_Nginx ref=main path=.phase1-contracts/nginx
+2026-12-17T08:14:20.4327387Z ##[group]Run set -euo pipefail
+2026-12-17T08:14:20.4328204Z [36;1mset -euo pipefail[0m
+2026-12-17T08:14:20.4328542Z [36;1m# S1: the ONLINE mutation entrypoint must exit at the Go metadata gate[0m
+2026-12-17T08:14:20.4329141Z [36;1m# before OS validation, logging, network, packages or /etc writes.[0m
+2026-12-17T08:14:20.4329551Z [36;1m# Runs first because it needs a clean runner without /etc/idleleo.[0m
+2026-12-17T08:14:20.4329882Z [36;1mdocker run --rm --network none \[0m
+2026-12-17T08:14:20.4330151Z [36;1m  -v "$GITHUB_WORKSPACE:/workspace:ro" \[0m
+2026-12-17T08:14:20.4330411Z [36;1m  -w /workspace \[0m
+2026-12-17T08:14:20.4330616Z [36;1m  ubuntu:24.04 \[0m
+2026-12-17T08:14:20.4330872Z [36;1m  bash .github/test/test_install_top_level_refusal.sh[0m
+2026-12-17T08:14:20.4331176Z [36;1mbash .github/test/test_redact.sh[0m
+2026-12-17T08:14:20.4331436Z [36;1mbash .github/test/test_fail2ban.sh[0m
+2026-12-17T08:14:20.4331748Z [36;1mbash .github/test/test_nginx_tar_security.sh[0m
+2026-12-17T08:14:20.4332070Z [36;1mbash .github/test/test_nginx_update_rollback.sh[0m
+2026-12-17T08:14:20.4332633Z [36;1m# Historical template defect 335f4d8c: the generated xhttp location[0m
+2026-12-17T08:14:20.4333030Z [36;1m# must carry an active client_max_body_size 0 and no dead[0m
+2026-12-17T08:14:20.4333356Z [36;1m# proxy_buffering next to grpc_pass.[0m
+2026-12-17T08:14:20.4333644Z [36;1mbash .github/test/test_nginx_xhttp_limits.sh[0m
+2026-12-17T08:14:20.4334001Z [36;1m# The Go migration offer must stay invisible to ordinary Bash users:[0m
+2026-12-17T08:14:20.4334402Z [36;1m# `-u` never arms it, only explicit --internal-bridge-offer may.[0m
+2026-12-17T08:14:20.4334753Z [36;1mbash .github/test/test_bridge_offer_dormant.sh[0m
+2026-12-17T08:14:20.4335104Z [36;1m# S1: Bash derives state from Go metadata read-only and fails loudly on[0m
+2026-12-17T08:14:20.4335448Z [36;1m# a missing field instead of defaulting.[0m
+2026-12-17T08:14:20.4335743Z [36;1mbash .github/test/test_go_metadata_adapter.sh[0m
+2026-12-17T08:14:20.4336041Z [36;1mbash .github/test/test_phase1_safety.sh[0m
+2026-12-17T08:14:20.4336411Z [36;1m# Bootstrap dependency / error-propagation regression (13.2-13.4, 13.10):[0m
+2026-12-17T08:14:20.4336868Z [36;1m# pkg_install multi-package failure propagation, offline/online language[0m
+2026-12-17T08:14:20.4337410Z [36;1m# init ordering, lazy config load, candidate-guard stage diagnostics.[0m
+2026-12-17T08:14:20.4337797Z [36;1mbash .github/test/test_bootstrap_dependencies.sh[0m
+2026-12-17T08:14:20.4338100Z [36;1mbash .github/test/test_log_rotation.sh[0m
+2026-12-17T08:14:20.4338433Z [36;1m# Issue #102: metadata must be loaded before the first immutable[0m
+2026-12-17T08:14:20.4338825Z [36;1m# candidate URL is constructed; this is separate from the full[0m
+2026-12-17T08:14:20.4339160Z [36;1m# zero-state user journey below.[0m
+2026-12-17T08:14:20.4339454Z [36;1mbash .github/test/test_shell_bootstrap_ordering.sh[0m
+2026-12-17T08:14:20.4339820Z [36;1m# Xray update transaction tests (auto + manual mode coverage)[0m
+2026-12-17T08:14:20.4340181Z [36;1mbash .github/test/test_xray_update_transaction.sh[0m
+2026-12-17T08:14:20.4340522Z [36;1mbash .github/test/test_shell_update_confirmation.sh[0m
+2026-12-17T08:14:20.4340849Z [36;1mbash .github/test/test_backup_permissions.sh[0m
+2026-12-17T08:14:20.4341202Z [36;1m# User-facing --backup/restore: content completeness, timestamp[0m
+2026-12-17T08:14:20.4341634Z [36;1m# selection, corrupt/truncated archive rejection, version reporting.[0m
+2026-12-17T08:14:20.4342059Z [36;1m# Immutable release candidates published before this test existed[0m
+2026-12-17T08:14:20.4342474Z [36;1m# cannot contain it; log the exception instead of failing the legacy[0m
+2026-12-17T08:14:20.4342871Z [36;1m# re-verification. Every new candidate from main runs it.[0m
+2026-12-17T08:14:20.4343232Z [36;1mif [[ -f .github/test/test_backup_restore.sh ]]; then[0m
+2026-12-17T08:14:20.4343716Z [36;1m  bash .github/test/test_backup_restore.sh[0m
+2026-12-17T08:14:20.4344069Z [36;1m  # Legacy archives without the managed asset symlink must self-heal[0m
+2026-12-17T08:14:20.4344372Z [36;1m  # on restore; layout/rollback assertions run here, the real-Xray[0m
+2026-12-17T08:14:20.4344695Z [36;1m  # read-through probe runs in stats-readout-matrix.[0m
+2026-12-17T08:14:20.4344912Z [36;1m  bash .github/test/test_restore_geodata_selfheal.sh[0m
+2026-12-17T08:14:20.4345145Z [36;1m  # Traffic stats: api/stats/policy merge is idempotent, the[0m
+2026-12-17T08:14:20.4345376Z [36;1m  # downloaded status_config merge source is removed, and[0m
+2026-12-17T08:14:20.4345597Z [36;1m  # enable->disable->enable converges byte-for-byte.[0m
+2026-12-17T08:14:20.4345791Z [36;1m  bash .github/test/test_xray_stats.sh[0m
+2026-12-17T08:14:20.4345949Z [36;1melse[0m
+2026-12-17T08:14:20.4346186Z [36;1m  echo "legacy candidate predates test_backup_restore.sh; skipped only for immutable re-verification"[0m
+2026-12-17T08:14:20.4346447Z [36;1mfi[0m
+2026-12-17T08:14:20.4346585Z [36;1mbash .github/test/test_log_privacy.sh[0m
+2026-12-17T08:14:20.4346794Z [36;1mbash .github/test/test_install_uninstall_transaction.sh[0m
+2026-12-17T08:14:20.4347198Z [36;1mbash .github/test/test_legacy_auto_update_path.sh[0m
+2026-12-17T08:14:20.4347409Z [36;1mbash .github/test/test_xray_version_pipefail.sh[0m
+2026-12-17T08:14:20.4347613Z [36;1mbash .github/test/test_xray_installer_metadata.sh[0m
+2026-12-17T08:14:20.4347844Z [36;1m# Xray config/log ownership must follow the systemd unit account[0m
+2026-12-17T08:14:20.4348078Z [36;1m# (Xray-install switched User=nobody -> User=xray).[0m
+2026-12-17T08:14:20.4348298Z [36;1mbash .github/test/test_xray_service_user_permissions.sh[0m
+2026-12-17T08:14:20.4348572Z [36;1m# Stage 01: certificate renewal must never leave a running Nginx down,[0m
+2026-12-17T08:14:20.4348879Z [36;1m# Xray logs must not be world-readable, and new ws/gRPC/xHTTP ONLY[0m
+2026-12-17T08:14:20.4349110Z [36;1m# backends must not bind 0.0.0.0 by default.[0m
+2026-12-17T08:14:20.4349303Z [36;1mbash .github/test/test_ssl_update_recovery.sh[0m
+2026-12-17T08:14:20.4349503Z [36;1mbash .github/test/test_cert_update_recovery.sh[0m
+2026-12-17T08:14:20.4349710Z [36;1mbash .github/test/test_ws_only_listen_address.sh[0m
+2026-12-17T08:14:20.4349943Z [36;1m# Stage 02: the XTLS ONLY profile is gone (Vision/Reality untouched)[0m
+2026-12-17T08:14:20.4350203Z [36;1m# and the independent relay role only ever writes a managed Nginx[0m
+2026-12-17T08:14:20.4350444Z [36;1m# Stream fragment, with rollback and role persistence.[0m
+2026-12-17T08:14:20.4350647Z [36;1mbash .github/test/test_relay_node.sh[0m
+2026-12-17T08:14:20.4350851Z [36;1m# Stage 03: normal nodes get Xray's native geodata schedule (no[0m
+2026-12-17T08:14:20.4351093Z [36;1m# external cron, no restart), scoped asset permissions, and an[0m
+2026-12-17T08:14:20.4351335Z [36;1m# honest status view instead of the legacy geo_version.json.[0m
+2026-12-17T08:14:20.4351555Z [36;1mbash .github/test/test_geodata_native.sh[0m
+2026-12-17T08:14:20.4351782Z [36;1m# Stage 05: `-u` runs the newly installed script's internal migration[0m
+2026-12-17T08:14:20.4352044Z [36;1m# in the same run; the startup hook remains the fallback for older[0m
+2026-12-17T08:14:20.4352282Z [36;1m# updaters and for hosts where the child cannot run.[0m
+2026-12-17T08:14:20.4352490Z [36;1mbash .github/test/test_geodata_update_path.sh[0m
+2026-12-17T08:14:20.4352715Z [36;1m# ANSI output: color variables must be real ESC bytes, non-TTY logs[0m
+2026-12-17T08:14:20.4352975Z [36;1m# must stay control-byte free, and a PTY must still render colors.[0m
+2026-12-17T08:14:20.4353221Z [36;1m# The wrapper turns a missing python3 into an explicit SKIP.[0m
+2026-12-17T08:14:20.4353430Z [36;1mbash .github/test/test_color_output.sh[0m
+2026-12-17T08:14:20.4353636Z [36;1m# Stage 04: auto-update retries are keyed on the failed target[0m
+2026-12-17T08:14:20.4353884Z [36;1m# version (legacy .xray/.nginx markers no longer block forever),[0m
+2026-12-17T08:14:20.4354248Z [36;1m# metadata falls back to GitHub Raw, and relay nodes never treat a[0m
+2026-12-17T08:14:20.4354463Z [36;1m# missing Xray as a failure.[0m
+2026-12-17T08:14:20.4354732Z [36;1mbash .github/test/test_auto_update_failure_records.sh[0m
+2026-12-17T08:14:20.4354963Z [36;1m# Stage 04: Xray 26.7.11 made an unset REALITY minClientVer reject[0m
+2026-12-17T08:14:20.4355220Z [36;1m# older clients; the installer/template now write it explicitly and[0m
+2026-12-17T08:14:20.4355480Z [36;1m# repair existing configs without touching a user-chosen value.[0m
+2026-12-17T08:14:20.4355710Z [36;1mbash .github/test/test_reality_min_client_ver.sh[0m
+2026-12-17T08:14:20.4355939Z [36;1m# Stage 04: "different" is not "newer". A regressed metadata target[0m
+2026-12-17T08:14:20.4356187Z [36;1m# must never reinstall an older Xray/Nginx over a working host.[0m
+2026-12-17T08:14:20.4356414Z [36;1mbash .github/test/test_version_downgrade_guard.sh[0m
+2026-12-17T08:14:20.4356657Z [36;1m# The release workflow tags whatever install.sh declares; CHANGELOG[0m
+2026-12-17T08:14:20.4357041Z [36;1m# must have the matching entry. README is product documentation, not[0m
+2026-12-17T08:14:20.4357299Z [36;1m# release history, and must not narrate a shell version.[0m
+2026-12-17T08:14:20.4357521Z [36;1mbash .github/test/test_shell_version_consistency.sh[0m
+2026-12-17T08:14:20.4357744Z [36;1mbash -n .github/test/test_installer_candidate_smoke.sh[0m
+2026-12-17T08:14:20.4357971Z [36;1mbash .github/test/test_vps_auto_update_schedule.sh[0m
+2026-12-17T08:14:20.4358228Z [36;1m# Online version metadata must fall back cleanly without contaminating values.[0m
+2026-12-17T08:14:20.4358480Z [36;1mbash .github/test/test_version_loading.sh[0m
+2026-12-17T08:14:20.4358694Z [36;1m# Install wizard profile tests (hierarchical menu profiles)[0m
+2026-12-17T08:14:20.4358918Z [36;1mbash .github/test/test_install_menu_profiles.sh[0m
+2026-12-17T08:14:20.4359169Z [36;1m# Reinstall config preservation tests (8 scenarios: backup/restore/merge)[0m
+2026-12-17T08:14:20.4359424Z [36;1mbash .github/test/test_reinstall_preservation.sh[0m
+2026-12-17T08:14:20.4359663Z [36;1m# Reinstall call-chain RETURN trap tests (real install chain coverage)[0m
+2026-12-17T08:14:20.4359905Z [36;1mbash .github/test/test_reinstall_call_chain.sh[0m
+2026-12-17T08:14:20.4360102Z [36;1msudo bash .github/test/test_nginx_security.sh[0m
+2026-12-17T08:14:20.4360298Z [36;1m# Production Nginx health default path (P0-3)[0m
+2026-12-17T08:14:20.4360519Z [36;1mbash .github/test/test_nginx_health_production_defaults.sh[0m
+2026-12-17T08:14:20.4360778Z [36;1m# Reality+Nginx user-feedback regressions: serverNames single-hostname[0m
+2026-12-17T08:14:20.4361045Z [36;1m# validation, stale/corrupt *.serverNames self-heal on reinstall,[0m
+2026-12-17T08:14:20.4361280Z [36;1m# and Reality privateKey not printed to terminal.[0m
+2026-12-17T08:14:20.4361486Z [36;1mbash .github/test/test_reality_nginx_feedback.sh[0m
+2026-12-17T08:14:20.4361738Z [36;1m# Cross-repository release automation must remain deterministic and[0m
+2026-12-17T08:14:20.4362005Z [36;1m# must never overwrite manually promoted tested-version metadata.[0m
+2026-12-17T08:14:20.4362239Z [36;1mpython3 .github/test/test_release_automation.py[0m
+2026-12-17T08:14:20.4362438Z [36;1mpython3 .github/test/test_convergence.py[0m
+2026-12-17T08:14:20.4362664Z [36;1m# S6-2/S6-3 trust roots: unsigned metadata is only tolerated below the[0m
+2026-12-17T08:14:20.4362927Z [36;1m# cutover, and an unpinned helper is refused at its own cutover.[0m
+2026-12-17T08:14:20.4363150Z [36;1mbash .github/test/test_versions_signature.sh[0m
+2026-12-17T08:14:20.4363343Z [36;1mbash .github/test/test_helper_checksum.sh[0m
+2026-12-17T08:14:20.4363564Z [36;1m# Both publishers must sign before upload and fail closed when the[0m
+2026-12-17T08:14:20.4363822Z [36;1m# signing secret is missing; the preflight is executed against real[0m
+2026-12-17T08:14:20.4364057Z [36;1m# fixtures, so a weakened check turns this red.[0m
+2026-12-17T08:14:20.4364370Z [36;1mpython3 .github/test/test_release_signing_workflows.py[0m
+2026-12-17T08:14:20.4364580Z [36;1mbash -n scripts/merge_checked_pr.sh[0m
+2026-12-17T08:14:20.4395535Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:14:20.4395678Z ##[endgroup]
+2026-12-17T08:14:20.6288234Z Unable to find image 'ubuntu:24.04' locally
+2026-12-17T08:14:21.4350365Z 24.04: Pulling from library/ubuntu
+2026-12-17T08:14:21.7439228Z 973cd1c1109b: Pulling fs layer
+2026-12-17T08:14:22.2865097Z 973cd1c1109b: Download complete
+2026-12-17T08:14:22.2867974Z 88657e69aee8: Download complete
+2026-12-17T08:14:22.6713185Z 973cd1c1109b: Pull complete
+2026-12-17T08:14:22.6713896Z Digest: sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+2026-12-17T08:14:22.6714611Z Status: Downloaded newer image for ubuntu:24.04
+2026-12-17T08:14:29.5241280Z PASS: refused at the metadata gate (rc=1); no network, package, log or system write
+2026-12-17T08:14:29.5649232Z ============================================
+2026-12-17T08:14:29.5649652Z   Testing redaction helpers
+2026-12-17T08:14:29.5649915Z ============================================
+2026-12-17T08:14:29.5650126Z 
+2026-12-17T08:14:29.5650305Z --- Test: redact_json_for_diagnostics ---
+2026-12-17T08:14:29.5770821Z   PASS: JSON: UUID redacted (does not contain 'f4k3-uu1d-0000-aaaa-bbbbccccdddd')
+2026-12-17T08:14:29.5791129Z   PASS: JSON: privateKey redacted (does not contain 'FAKE_PRIV_KEY_abc123xyz789')
+2026-12-17T08:14:29.5812726Z   PASS: JSON: publicKey redacted (does not contain 'FAKE_PUB_KEY_def456uvw012')
+2026-12-17T08:14:29.5827561Z   PASS: JSON: password redacted (does not contain 'FAKE_PASS_word098')
+2026-12-17T08:14:29.5840002Z   PASS: JSON: shortIds redacted (does not contain '0123456789abcdef')
+2026-12-17T08:14:29.5852239Z   PASS: JSON: host redacted (does not contain 'fake.host.example.com')
+2026-12-17T08:14:29.5864587Z   PASS: JSON: domain redacted (does not contain 'fake.domain.example.com')
+2026-12-17T08:14:29.5877239Z   PASS: JSON: email redacted (does not contain 'fake@example.com')
+2026-12-17T08:14:29.5889677Z   PASS: JSON: nested uuid redacted (does not contain 'f4k3-uu1d-0000-aaaa-bbbbccccdddd')
+2026-12-17T08:14:29.5901759Z   PASS: JSON: nested privateKey in array redacted (does not contain 'FAKE_PRIV_KEY_abc123xyz789')
+2026-12-17T08:14:29.5913694Z   PASS: JSON: shell_mode visible (contains expected 'Relay')
+2026-12-17T08:14:29.5926247Z   PASS: JSON: shell_version visible (contains expected '3.0.1')
+2026-12-17T08:14:29.5939219Z   PASS: JSON: tag visible (contains expected 'VLESS-Reality-in')
+2026-12-17T08:14:29.5939463Z 
+2026-12-17T08:14:29.5939582Z --- Test: redact_text_for_diagnostics ---
+2026-12-17T08:14:29.6079192Z   PASS: Text: UUID redacted (does not contain 'f4k3-uu1d-0000-aaaa-bbbbccccdddd')
+2026-12-17T08:14:29.6092012Z   PASS: Text: bare UUID redacted (does not contain '79a6a501-9c51-510a-88ec-50a2343db441')
+2026-12-17T08:14:29.6105028Z   PASS: Text: privateKey redacted (does not contain 'FAKE_PRIV_KEY_abc123xyz789')
+2026-12-17T08:14:29.6118623Z   PASS: Text: publicKey redacted (does not contain 'FAKE_PUB_KEY_def456uvw012')
+2026-12-17T08:14:29.6131858Z   PASS: Text: password redacted (does not contain 'FAKE_PASS_word098')
+2026-12-17T08:14:29.6145256Z   PASS: Text: shortIds redacted (does not contain '0123456789abcdef')
+2026-12-17T08:14:29.6158854Z   PASS: Text: host redacted (does not contain 'fake.host.example.com')
+2026-12-17T08:14:29.6171965Z   PASS: Text: domain redacted (does not contain 'fake.domain.example.com')
+2026-12-17T08:14:29.6187109Z   PASS: Text: share link redacted (does not contain 'vless://f4k3-uu1d-0000-aaaa-bbbbccccdddd@fake.host.example.com:443?path=%2Fciws&type=ws&security=reality&pbk=FAKE_PUB_KEY_def456uvw012&spx=%2F&sid=0123456789abcdef#fake.host.example.com')
+2026-12-17T08:14:29.6200210Z   PASS: Text: token redacted (does not contain 'ghp_FAKEtoken00000000000000000000000000aa')
+2026-12-17T08:14:29.6214348Z   PASS: Text: UUIDv5 mapping string redacted (does not contain 'fakeidc9x8y7z6w5v4u3')
+2026-12-17T08:14:29.6228280Z   PASS: Text: idc value redacted (does not contain 'fakeidc9x8y7z6w5v4u3')
+2026-12-17T08:14:29.6244347Z   PASS: Text: email redacted (does not contain 'fake@example.com')
+2026-12-17T08:14:29.6262134Z   PASS: Text: INFO lines visible (contains expected 'Starting xray')
+2026-12-17T08:14:29.6274470Z   PASS: Text: connection context visible (contains expected 'Connecting to')
+2026-12-17T08:14:29.6287820Z   PASS: Text: user context visible (contains expected 'connected')
+2026-12-17T08:14:29.6288071Z 
+2026-12-17T08:14:29.6288144Z --- Test: safe_print_config_summary ---
+2026-12-17T08:14:29.6380158Z   PASS: Summary: mode visible (contains expected 'ws+gRPC+xHTTP ONLY')
+2026-12-17T08:14:29.6393643Z   PASS: Summary: shell_version visible (contains expected '3.0.1')
+2026-12-17T08:14:29.6406870Z   PASS: Summary: xray_version visible (contains expected '25.12.8')
+2026-12-17T08:14:29.6420262Z   PASS: Summary: has_UUID true (contains expected 'true')
+2026-12-17T08:14:29.6433799Z   PASS: Summary: has_privateKey true (contains expected 'true')
+2026-12-17T08:14:29.6447581Z   PASS: Summary: UUID value redacted (does not contain 'f4k3-uu1d-0000-aaaa-bbbbccccdddd')
+2026-12-17T08:14:29.6460367Z   PASS: Summary: privateKey value redacted (does not contain 'FAKE_PRIV_KEY_abc123xyz789')
+2026-12-17T08:14:29.6473513Z   PASS: Summary: host value redacted (does not contain 'fake.host.example.com')
+2026-12-17T08:14:29.6484442Z 
+2026-12-17T08:14:29.6484576Z --- Test: diagnostics artifact secret scan ---
+2026-12-17T08:14:29.6533423Z /tmp/tmp.yZIt5PyWB9/raw.log:2:[INFO] Generated user id 79a6a501-9c51-510a-88ec-50a2343db441
+2026-12-17T08:14:29.6533819Z /tmp/tmp.yZIt5PyWB9/raw.log:3:[DEBUG] privateKey=FAKE_PRIV_KEY_abc123xyz789 publicKey=FAKE_PUB_KEY_def456uvw012
+2026-12-17T08:14:29.6534448Z /tmp/tmp.yZIt5PyWB9/raw.log:4:[DEBUG] *** shortIds=0123456789abcdef
+2026-12-17T08:14:29.6535140Z /tmp/tmp.yZIt5PyWB9/raw.log:6:[INFO] Share link: vless://f4k3-uu1d-0000-aaaa-bbbbccccdddd@fake.host.example.com:443?path=%2Fciws&type=ws&security=reality&pbk=FAKE_PUB_KEY_def456uvw012&spx=%2F&sid=0123456789abcdef#fake.host.example.com
+2026-12-17T08:14:29.6535902Z /tmp/tmp.yZIt5PyWB9/raw.log:7:[INFO] Token: ghp_FAKEtoken00000000000000000000000000aa
+2026-12-17T08:14:29.6536490Z /tmp/tmp.yZIt5PyWB9/raw.log:8:[INFO] UUIDv5 映射字符串: fakeidc9x8y7z6w5v4u3
+2026-12-17T08:14:29.6536741Z /tmp/tmp.yZIt5PyWB9/raw.log:9:[DEBUG] idc=fakeidc9x8y7z6w5v4u3
+2026-12-17T08:14:29.6537205Z   PASS: raw diagnostics artifact rejected
+2026-12-17T08:14:29.6563605Z   PASS: redacted diagnostics artifact accepted
+2026-12-17T08:14:29.6572844Z 
+2026-12-17T08:14:29.6572990Z --- Test: empty/invalid input handling ---
+2026-12-17T08:14:29.6643774Z   PASS: Empty JSON: produces valid output (contains expected '{}')
+2026-12-17T08:14:29.6674285Z   PASS: Non-existent file returns failure
+2026-12-17T08:14:29.6692639Z   PASS: Summary: non-existent file returns not found (contains expected '(not found)')
+2026-12-17T08:14:29.6692956Z 
+2026-12-17T08:14:29.6693045Z ============================================
+2026-12-17T08:14:29.6693324Z   Passed: 42
+2026-12-17T08:14:29.6693495Z   Failed: 0
+2026-12-17T08:14:29.6693672Z ============================================
+2026-12-17T08:14:29.6759057Z ============================================
+2026-12-17T08:14:29.6759375Z   Fail2ban Management Functionality Tests
+2026-12-17T08:14:29.6759669Z   (P0-C: unban, trusted IP, persistence, CLI)
+2026-12-17T08:14:29.6759930Z ============================================
+2026-12-17T08:14:29.6941811Z 
+2026-12-17T08:14:29.6942295Z --- Section 1: IP validation ---
+2026-12-17T08:14:29.7067196Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 192.168.1.1
+2026-12-17T08:14:29.7195109Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 10.0.0.1
+2026-12-17T08:14:29.7316529Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 172.16.0.1
+2026-12-17T08:14:29.7433845Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 192.0.2.10
+2026-12-17T08:14:29.7550992Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 192.0.2.10
+2026-12-17T08:14:29.7673098Z   ✅ PASS: mf_validate_ip accepts valid IPv4: 255.255.255.255
+2026-12-17T08:14:29.7800091Z   ✅ PASS: mf_validate_ip accepts valid IPv6: ::1
+2026-12-17T08:14:29.7911103Z   ✅ PASS: mf_validate_ip accepts valid IPv6: 2001:db8::1
+2026-12-17T08:14:29.8024442Z   ✅ PASS: mf_validate_ip accepts valid IPv6: fe80::1
+2026-12-17T08:14:29.8141393Z   ✅ PASS: mf_validate_ip accepts valid IPv6: ::
+2026-12-17T08:14:29.8257575Z   ✅ PASS: mf_validate_ip accepts valid IPv6: 2001:db8:85a3::8a2e:370:7334
+2026-12-17T08:14:29.8257987Z   ✅ PASS: mf_validate_ip rejects invalid IP: ''
+2026-12-17T08:14:29.8373881Z   ✅ PASS: mf_validate_ip rejects invalid IP: '999.1.1.1'
+2026-12-17T08:14:29.8491923Z   ✅ PASS: mf_validate_ip rejects invalid IP: '1.2.3.4.5'
+2026-12-17T08:14:29.8606233Z   ✅ PASS: mf_validate_ip rejects invalid IP: '::::'
+2026-12-17T08:14:29.8720151Z   ✅ PASS: mf_validate_ip rejects invalid IP: '256.0.0.1'
+2026-12-17T08:14:29.8837698Z   ✅ PASS: mf_validate_ip rejects invalid IP: 'abc'
+2026-12-17T08:14:29.8949669Z   ✅ PASS: mf_validate_ip rejects invalid IP: '1.2.3'
+2026-12-17T08:14:29.9064447Z   ✅ PASS: mf_validate_ip rejects invalid IP: '192.0.2.10/24'
+2026-12-17T08:14:29.9175247Z   ✅ PASS: mf_validate_ip rejects invalid IP: 'not-an-ip'
+2026-12-17T08:14:29.9175500Z 
+2026-12-17T08:14:29.9175609Z --- Section 2: CIDR validation ---
+2026-12-17T08:14:29.9286264Z   ✅ PASS: mf_validate_cidr accepts valid IPv4 CIDR: 192.168.1.0/24
+2026-12-17T08:14:29.9399715Z   ✅ PASS: mf_validate_cidr accepts valid IPv4 CIDR: 10.0.0.0/8
+2026-12-17T08:14:29.9512159Z   ✅ PASS: mf_validate_cidr accepts valid IPv4 CIDR: 172.16.0.0/12
+2026-12-17T08:14:29.9625395Z   ✅ PASS: mf_validate_cidr accepts valid IPv4 CIDR: 0.0.0.0/0
+2026-12-17T08:14:29.9742627Z   ✅ PASS: mf_validate_cidr accepts valid IPv4 CIDR: 192.168.1.1/32
+2026-12-17T08:14:29.9855100Z   ✅ PASS: mf_validate_cidr accepts valid IPv6 CIDR: 2001:db8::/32
+2026-12-17T08:14:29.9969235Z   ✅ PASS: mf_validate_cidr accepts valid IPv6 CIDR: fe80::/10
+2026-12-17T08:14:30.0082311Z   ✅ PASS: mf_validate_cidr accepts valid IPv6 CIDR: ::1/128
+2026-12-17T08:14:30.0195854Z   ✅ PASS: mf_validate_cidr accepts valid IPv6 CIDR: ::/0
+2026-12-17T08:14:30.0308384Z   ✅ PASS: mf_validate_cidr accepts valid IPv6 CIDR: 2001:db8:85a3::/48
+2026-12-17T08:14:30.0419076Z   ✅ PASS: mf_validate_cidr accepts bare IP as valid CIDR: 192.168.1.1
+2026-12-17T08:14:30.0529492Z   ✅ PASS: mf_validate_cidr accepts bare IP as valid CIDR: ::1
+2026-12-17T08:14:30.0638981Z   ✅ PASS: mf_validate_cidr accepts bare IP as valid CIDR: 2001:db8::1
+2026-12-17T08:14:30.0752127Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '192.0.2.10/100'
+2026-12-17T08:14:30.0867018Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '192.0.2.10/-1'
+2026-12-17T08:14:30.0981200Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '192.0.2.10/33'
+2026-12-17T08:14:30.1103254Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '::::/64'
+2026-12-17T08:14:30.1221118Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '999.1.1.1/24'
+2026-12-17T08:14:30.1340745Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: '192.0.2.10/abc'
+2026-12-17T08:14:30.1361425Z   ✅ PASS: mf_validate_cidr rejects invalid CIDR: ''
+2026-12-17T08:14:30.1361698Z 
+2026-12-17T08:14:30.1361826Z --- Section 3: Active jail parsing ---
+2026-12-17T08:14:30.1432307Z   ✅ PASS: mf_get_active_jails returns sshd
+2026-12-17T08:14:30.1446537Z   ✅ PASS: mf_get_active_jails returns nginx-no-host
+2026-12-17T08:14:30.1460664Z   ✅ PASS: mf_get_active_jails returns nginx-tls-error
+2026-12-17T08:14:30.1474355Z   ✅ PASS: mf_get_active_jails does not return non-existent jail
+2026-12-17T08:14:30.1474617Z 
+2026-12-17T08:14:30.1474716Z --- Section 4: Quick unban ---
+2026-12-17T08:14:30.1901479Z   ✅ PASS: mf_quick_unban succeeds for banned IP
+2026-12-17T08:14:30.2003489Z   ✅ PASS: IP was actually removed from banned list after unban
+2026-12-17T08:14:30.2311901Z   ✅ PASS: mf_quick_unban returns 0 for IP not in banned list (warning)
+2026-12-17T08:14:30.2391724Z   ✅ PASS: mf_quick_unban rejects non-existent jail
+2026-12-17T08:14:30.2600925Z   ✅ PASS: mf_quick_unban rejects invalid IP address
+2026-12-17T08:14:30.2611388Z   ✅ PASS: mf_quick_unban rejects empty IP
+2026-12-17T08:14:30.2621605Z   ✅ PASS: mf_quick_unban rejects empty jail
+2026-12-17T08:14:30.2819408Z   ✅ PASS: mf_quick_unban rejects CIDR (only single IP allowed)
+2026-12-17T08:14:30.3132295Z   ✅ PASS: mf_quick_unban succeeds for banned IPv4 in nginx-no-host jail
+2026-12-17T08:14:30.3451029Z   ✅ PASS: mf_quick_unban succeeds for banned IPv6 in nginx-no-host jail
+2026-12-17T08:14:30.3451403Z 
+2026-12-17T08:14:30.3451547Z --- Section 5: Shell injection prevention ---
+2026-12-17T08:14:30.3461321Z   ✅ PASS: Shell injection rejected in jail name: 'sshd; rm -rf /'
+2026-12-17T08:14:30.3472312Z   ✅ PASS: Shell injection rejected in jail name: 'sshd && echo "injected"'
+2026-12-17T08:14:30.3483151Z   ✅ PASS: Shell injection rejected in jail name: 'sshd | cat /etc/passwd'
+2026-12-17T08:14:30.3495469Z   ✅ PASS: Shell injection rejected in jail name: 'sshd$(whoami)'
+2026-12-17T08:14:30.3506490Z   ✅ PASS: Shell injection rejected in jail name: 'sshd`whoami`'
+2026-12-17T08:14:30.3517370Z   ✅ PASS: Shell injection rejected in jail name: 'sshd\nwhoami'
+2026-12-17T08:14:30.3528230Z   ✅ PASS: Regex-like jail name is rejected instead of matching the active list
+2026-12-17T08:14:30.3758566Z   ✅ PASS: Shell injection rejected in IP: '192.0.2.10; rm -rf /'
+2026-12-17T08:14:30.3952809Z   ✅ PASS: Shell injection rejected in IP: '192.0.2.10 && whoami'
+2026-12-17T08:14:30.4162854Z   ✅ PASS: Shell injection rejected in IP: '192.0.2.10 | cat /etc/shadow'
+2026-12-17T08:14:30.4371632Z   ✅ PASS: Shell injection rejected in IP: '192.0.2.10$(id)'
+2026-12-17T08:14:30.4572843Z   ✅ PASS: Shell injection rejected in IP: '192.0.2.10`id`'
+2026-12-17T08:14:30.4779053Z   ✅ PASS: Shell injection rejected in CIDR: '192.0.2.10/24; rm -rf /'
+2026-12-17T08:14:30.4986071Z   ✅ PASS: Shell injection rejected in CIDR: '192.0.2.10/24$(whoami)'
+2026-12-17T08:14:30.5187275Z   ✅ PASS: Shell injection rejected in CIDR: '192.0.2.10/24`whoami`'
+2026-12-17T08:14:30.5187745Z 
+2026-12-17T08:14:30.5188008Z --- Section 6: Trusted IP add/remove ---
+2026-12-17T08:14:30.5593502Z OK
+2026-12-17T08:14:30.6070605Z   ✅ PASS: mf_add_trust_ip succeeds for valid IPv4
+2026-12-17T08:14:30.6362545Z OK
+2026-12-17T08:14:30.6948327Z   ✅ PASS: mf_add_trust_ip succeeds for valid IPv6
+2026-12-17T08:14:30.7235817Z OK
+2026-12-17T08:14:30.7823040Z   ✅ PASS: mf_add_trust_ip succeeds for valid CIDR
+2026-12-17T08:14:30.8022826Z   ✅ PASS: mf_add_trust_ip rejects invalid CIDR
+2026-12-17T08:14:30.8103290Z   ✅ PASS: mf_add_trust_ip rejects non-existent jail
+2026-12-17T08:14:30.8385585Z OK
+2026-12-17T08:14:30.8961325Z   ✅ PASS: mf_remove_trust_ip succeeds for existing trusted IP
+2026-12-17T08:14:30.9041402Z   ✅ PASS: mf_remove_trust_ip rejects non-existent jail
+2026-12-17T08:14:30.9241577Z   ✅ PASS: mf_remove_trust_ip rejects invalid CIDR
+2026-12-17T08:14:30.9241998Z 
+2026-12-17T08:14:30.9242202Z --- Section 7: Persistence (atomic + validation) ---
+2026-12-17T08:14:30.9691579Z   ✅ PASS: mf_persist_ignoreip creates new config file successfully
+2026-12-17T08:14:30.9692054Z   ✅ PASS: Config file sshd.local was created
+2026-12-17T08:14:31.0617379Z   ✅ PASS: mf_persist_ignoreip appends to existing config successfully
+2026-12-17T08:14:31.0627321Z   ✅ PASS: New CIDR was persisted in config file
+2026-12-17T08:14:31.0858397Z   ✅ PASS: mf_persist_ignoreip handles duplicate CIDR gracefully
+2026-12-17T08:14:31.1429306Z   ✅ PASS: mf_persist_ignoreip removes CIDR successfully
+2026-12-17T08:14:31.1440427Z   ✅ PASS: CIDR was removed from config file
+2026-12-17T08:14:31.1941463Z   ✅ PASS: mf_persist_ignoreip fails when config validation fails
+2026-12-17T08:14:31.1965855Z   ✅ PASS: Original config file preserved when validation fails
+2026-12-17T08:14:31.2610299Z   ✅ PASS: mf_persist_ignoreip fails when reload fails
+2026-12-17T08:14:31.2631670Z   ✅ PASS: Original config restored after reload failure
+2026-12-17T08:14:31.2631828Z 
+2026-12-17T08:14:31.2631910Z --- Section 8: CLI entry point ---
+2026-12-17T08:14:31.2741918Z 
+2026-12-17T08:14:31.2799911Z |- Number of jail: 3
+2026-12-17T08:14:31.2800469Z `- Jail list: sshd, nginx-no-host, nginx-tls-error
+2026-12-17T08:14:31.2801604Z 
+2026-12-17T08:14:31.2812513Z ----------------------------------------
+2026-12-17T08:14:31.2813494Z 
+2026-12-17T08:14:31.2814341Z   ✅ PASS: mf_cli --list executes successfully
+2026-12-17T08:14:31.3122361Z   ✅ PASS: mf_cli --unban executes successfully with valid parameters
+2026-12-17T08:14:31.3133063Z   ✅ PASS: mf_cli --unban rejects missing IP parameter
+2026-12-17T08:14:31.3144614Z   ✅ PASS: mf_cli --unban rejects missing jail parameter
+2026-12-17T08:14:31.3428929Z OK
+2026-12-17T08:14:31.3680214Z   ✅ PASS: mf_cli --trust-add executes successfully with valid parameters
+2026-12-17T08:14:31.3690244Z   ✅ PASS: mf_cli --trust-add rejects missing CIDR parameter
+2026-12-17T08:14:31.3976180Z OK
+2026-12-17T08:14:31.4557387Z   ✅ PASS: mf_cli --trust-del executes successfully with valid parameters
+2026-12-17T08:14:31.4619591Z   ✅ PASS: mf_cli rejects unknown command
+2026-12-17T08:14:31.4679589Z   ✅ PASS: mf_cli rejects empty action
+2026-12-17T08:14:31.4679938Z 
+2026-12-17T08:14:31.4680147Z --- Section 9: SNI/TLS jail policy strictness ---
+2026-12-17T08:14:31.4734839Z   ✅ PASS: nginx-no-host bantime = 604800 (not relaxed)
+2026-12-17T08:14:31.4746066Z   ✅ PASS: nginx-no-host maxretry = 5 (not relaxed)
+2026-12-17T08:14:31.4757549Z   ✅ PASS: nginx-no-host findtime = 120 (not relaxed)
+2026-12-17T08:14:31.4769364Z   ✅ PASS: nginx-tls-error bantime = 43200 (not relaxed)
+2026-12-17T08:14:31.4780899Z   ✅ PASS: nginx-tls-error maxretry = 8 (not relaxed)
+2026-12-17T08:14:31.4792608Z   ✅ PASS: nginx-tls-error findtime = 300 (not relaxed)
+2026-12-17T08:14:31.4792805Z 
+2026-12-17T08:14:31.4792884Z --- Section 10: Incremental ban policy ---
+2026-12-17T08:14:31.4815123Z   ✅ PASS: Incremental ban config file exists
+2026-12-17T08:14:31.4827004Z   ✅ PASS: bantime.increment = true (incremental banning enabled)
+2026-12-17T08:14:31.4839216Z   ✅ PASS: bantime.multipliers = 1 2 4 8 16 32 64 (correct escalation)
+2026-12-17T08:14:31.4851158Z   ✅ PASS: bantime.maxtime = 180d (correct maximum)
+2026-12-17T08:14:31.4862909Z   ✅ PASS: bantime.rndtime = 10m (correct randomization)
+2026-12-17T08:14:31.4875234Z   ✅ PASS: bantime.overalljails = false (per-jail isolation)
+2026-12-17T08:14:31.4928314Z   ✅ PASS: Incremental ban config passes fail2ban-client -t validation
+2026-12-17T08:14:31.4928588Z 
+2026-12-17T08:14:31.4928715Z --- Section 11: Persistence failure handling ---
+2026-12-17T08:14:31.5657819Z   ✅ PASS: mf_add_trust_ip shows persistence failure warning (not shown as fully successful)
+2026-12-17T08:14:31.5979131Z OK
+2026-12-17T08:14:31.6520539Z   ✅ PASS: mf_add_trust_ip returns non-zero when persistence fails
+2026-12-17T08:14:31.6801149Z OK
+2026-12-17T08:14:31.7295951Z   ✅ PASS: mf_remove_trust_ip returns non-zero when persistence fails
+2026-12-17T08:14:31.7296377Z 
+2026-12-17T08:14:31.7296579Z --- Section 12: Menu structure verification ---
+2026-12-17T08:14:31.7296863Z   ✅ PASS: mf_manage_fail2ban function exists (menu entry point)
+2026-12-17T08:14:31.7315431Z   ✅ PASS: Menu contains option: '管理模块'
+2026-12-17T08:14:31.7329272Z   ✅ PASS: Menu contains option: '查看已封禁'
+2026-12-17T08:14:31.7343372Z   ✅ PASS: Menu contains option: '快速解封'
+2026-12-17T08:14:31.7357129Z   ✅ PASS: Menu contains option: '添加可信'
+2026-12-17T08:14:31.7371015Z   ✅ PASS: Menu contains option: '移除可信'
+2026-12-17T08:14:31.7384608Z   ✅ PASS: Menu contains option: '添加自定义规则'
+2026-12-17T08:14:31.7398783Z   ✅ PASS: Menu contains option: '服务与配置检查'
+2026-12-17T08:14:31.7412312Z   ✅ PASS: Menu contains option: '返回'
+2026-12-17T08:14:31.7412493Z 
+2026-12-17T08:14:31.7412628Z --- Section 13: CLI entry point in install.sh ---
+2026-12-17T08:14:31.7427088Z   ✅ PASS: set_fail2ban_cli function exists in install.sh
+2026-12-17T08:14:31.7441428Z   ✅ PASS: CLI option '--fail2ban-list' exists in install.sh list()
+2026-12-17T08:14:31.7455110Z   ✅ PASS: CLI option '--fail2ban-unban' exists in install.sh list()
+2026-12-17T08:14:31.7469493Z   ✅ PASS: CLI option '--fail2ban-trust-add' exists in install.sh list()
+2026-12-17T08:14:31.7483466Z   ✅ PASS: CLI option '--fail2ban-trust-del' exists in install.sh list()
+2026-12-17T08:14:31.7515569Z   ✅ PASS: Help text exists for '--fail2ban-list'
+2026-12-17T08:14:31.7528913Z   ✅ PASS: Help text exists for '--fail2ban-unban'
+2026-12-17T08:14:31.7542394Z   ✅ PASS: Help text exists for '--fail2ban-trust-add'
+2026-12-17T08:14:31.7555582Z   ✅ PASS: Help text exists for '--fail2ban-trust-del'
+2026-12-17T08:14:31.7567919Z 
+2026-12-17T08:14:31.7568057Z ============================================
+2026-12-17T08:14:31.7568325Z   Summary
+2026-12-17T08:14:31.7568446Z ============================================
+2026-12-17T08:14:31.7568591Z   PASS: 131
+2026-12-17T08:14:31.7568702Z   FAIL: 0
+2026-12-17T08:14:31.7568760Z 
+2026-12-17T08:14:31.7568869Z   ✅ All tests passed
+2026-12-17T08:14:31.7818766Z ============================================================
+2026-12-17T08:14:31.7819141Z   P1-B: nginx_tar_safe_check() security tests
+2026-12-17T08:14:31.7819324Z ============================================================
+2026-12-17T08:14:31.7819479Z 
+2026-12-17T08:14:31.7819554Z --- Section 1: safe archive passes ---
+2026-12-17T08:14:31.8223142Z   PASS: safe archive with sbin/nginx ELF binary: accepted (expected pass)
+2026-12-17T08:14:31.8632969Z   PASS: safe archive extracted files correctly
+2026-12-17T08:14:31.8645861Z --- Section 2: absolute path is rejected ---
+2026-12-17T08:14:31.9149773Z   PASS: archive with absolute path entry: rejected (expected reject)
+2026-12-17T08:14:31.9163748Z --- Section 3: parent traversal (..) is rejected ---
+2026-12-17T08:14:31.9673524Z   PASS: archive with ../ traversal entry: rejected (expected reject)
+2026-12-17T08:14:31.9686992Z --- Section 4: non-nginx/ top-level entry is rejected ---
+2026-12-17T08:14:32.0052677Z   PASS: archive with non-nginx/ top-level entry: rejected (expected reject)
+2026-12-17T08:14:32.0066056Z --- Section 5: symlink pointing outside nginx/ is rejected ---
+2026-12-17T08:14:32.0429789Z   PASS: archive with symlink pointing outside nginx/: rejected (expected reject)
+2026-12-17T08:14:32.0443803Z --- Section 6: symlink with absolute target is rejected ---
+2026-12-17T08:14:32.0827894Z   PASS: archive with symlink absolute target: rejected (expected reject)
+2026-12-17T08:14:32.0841747Z --- Section 7: symlink pointing inside nginx/ is accepted ---
+2026-12-17T08:14:32.1267809Z   PASS: archive with safe internal symlink: accepted (expected pass)
+2026-12-17T08:14:32.1281716Z --- Section 8: FIFO is rejected ---
+2026-12-17T08:14:32.1665620Z   PASS: archive with FIFO rejected
+2026-12-17T08:14:32.1680126Z --- Section 9: device file is rejected (requires root) ---
+2026-12-17T08:14:32.1710637Z   SKIP: device file test requires root (cannot mknod without CAP_MKNOD)
+2026-12-17T08:14:32.1711094Z --- Section 10: control character in file name is rejected ---
+2026-12-17T08:14:32.2082916Z   PASS: archive with control character in file name rejected
+2026-12-17T08:14:32.2095595Z --- Section 11: empty / unreadable archive is rejected ---
+2026-12-17T08:14:32.2353752Z   PASS: empty / invalid archive rejected
+2026-12-17T08:14:32.2365732Z --- Section 12: archive without sbin/nginx passes safe_check ---
+2026-12-17T08:14:32.2694970Z   PASS: archive without sbin/nginx passes safe_check (structure check is caller's job): accepted (expected pass)
+2026-12-17T08:14:32.2707267Z --- Section 13: non-existent archive is rejected ---
+2026-12-17T08:14:32.2748371Z   PASS: non-existent archive rejected
+2026-12-17T08:14:32.2759183Z --- Section 14: missing target_dir is rejected ---
+2026-12-17T08:14:32.2925745Z   PASS: missing target_dir rejected
+2026-12-17T08:14:32.2938072Z --- Section 15: --no-same-owner is applied ---
+2026-12-17T08:14:32.3388319Z   PASS: extracted file owner is current user (--no-same-owner applied)
+2026-12-17T08:14:32.3401859Z --- Section 16: hardlink with target outside nginx/ ---
+2026-12-17T08:14:32.3814655Z   PASS: hardlink pointing outside nginx/ rejected
+2026-12-17T08:14:32.3826667Z 
+2026-12-17T08:14:32.3826889Z ============================================================
+2026-12-17T08:14:32.3827626Z   P1-B test summary
+2026-12-17T08:14:32.3827834Z ============================================================
+2026-12-17T08:14:32.3828076Z   PASS: 16
+2026-12-17T08:14:32.3828375Z   FAIL: 0
+2026-12-17T08:14:32.3828532Z   SKIP: 1
+2026-12-17T08:14:32.3828626Z 
+2026-12-17T08:14:32.4132412Z --- nginx_install failure propagation ---
+2026-12-17T08:14:32.4273747Z   PASS: manifest_download_failure returns instead of exiting the parent
+2026-12-17T08:14:32.4286464Z   PASS: manifest_download_failure preserves the previous directory
+2026-12-17T08:14:32.4525807Z   PASS: manifest_missing_sha returns instead of exiting the parent
+2026-12-17T08:14:32.4538009Z   PASS: manifest_missing_sha preserves the previous directory
+2026-12-17T08:14:32.4819629Z   PASS: download_failure returns instead of exiting the parent
+2026-12-17T08:14:32.4831583Z   PASS: download_failure preserves the previous directory
+2026-12-17T08:14:32.5203861Z   PASS: sha_mismatch returns instead of exiting the parent
+2026-12-17T08:14:32.5215778Z   PASS: sha_mismatch preserves the previous directory
+2026-12-17T08:14:32.5747645Z   PASS: invalid_tar returns instead of exiting the parent
+2026-12-17T08:14:32.5762308Z   PASS: invalid_tar preserves the previous directory
+2026-12-17T08:14:32.6491044Z   PASS: illegal_tar returns instead of exiting the parent
+2026-12-17T08:14:32.6505124Z   PASS: illegal_tar preserves the previous directory
+2026-12-17T08:14:32.7093147Z   PASS: missing_binary returns instead of exiting the parent
+2026-12-17T08:14:32.7104777Z   PASS: missing_binary preserves the previous directory
+2026-12-17T08:14:32.7812691Z   PASS: permission_failure triggers transaction failure
+2026-12-17T08:14:32.7825224Z   PASS: permission_failure restores the previous directory
+2026-12-17T08:14:32.8574982Z   PASS: config_test_failure triggers transaction failure
+2026-12-17T08:14:32.8586772Z   PASS: config_test_failure restores the previous directory
+2026-12-17T08:14:32.9333359Z   PASS: config test failure remains non-zero
+2026-12-17T08:14:32.9333860Z   PASS: pre-install backup exists until permission and nginx -t gates finish
+2026-12-17T08:14:32.9334220Z --- real local-backup restoration ---
+2026-12-17T08:14:33.9508172Z   PASS: Layer 1 restores the old directory, user config, and version record
+2026-12-17T08:14:33.9508609Z --- new service activation failure ---
+2026-12-17T08:14:33.9509049Z   PASS: new service startup failure is propagated
+2026-12-17T08:14:33.9509360Z --- layered rollback control flow ---
+2026-12-17T08:14:33.9510771Z   PASS: Layer 1 success prevents Layer 2
+2026-12-17T08:14:33.9555584Z   PASS: Layer 1 failure calls Layer 2 exactly once
+2026-12-17T08:14:33.9555891Z   PASS: outer backup is kept until tested fallback succeeds
+2026-12-17T08:14:33.9571670Z   PASS: Layer 1 version-record failure continues to Layer 2
+2026-12-17T08:14:33.9594667Z   PASS: Layer 3 is reached once after both recovery layers fail
+2026-12-17T08:14:33.9609722Z   PASS: failed update returns non-zero even after successful service recovery
+2026-12-17T08:14:33.9610001Z 
+2026-12-17T08:14:33.9610131Z Summary: PASS=28 FAIL=0
+2026-12-17T08:14:34.0068139Z [OK]  Xray port 修改 完成 
+2026-12-17T08:14:34.5247900Z [OK]  Nginx 配置修改 完成 
+2026-12-17T08:14:35.0324954Z   PASS: generated xhttp location exists
+2026-12-17T08:14:35.0325195Z   PASS: generated ws location exists
+2026-12-17T08:14:35.0340571Z   PASS: xhttp location has an active client_max_body_size 0
+2026-12-17T08:14:35.0355000Z   PASS: xhttp location has no commented client_max_body_size
+2026-12-17T08:14:35.0369494Z   PASS: xhttp location proxies with grpc_pass
+2026-12-17T08:14:35.0383545Z   PASS: xhttp location has no ineffective active proxy_buffering
+2026-12-17T08:14:35.0397715Z   PASS: ws location keeps the active client_max_body_size 0
+2026-12-17T08:14:35.0398048Z   Result: 7 passed, 0 failed
+2026-12-17T08:14:35.0480955Z ok: -u branch is free of bridge arming
+2026-12-17T08:14:35.0519296Z ok: update implementation cannot reach the Go migration offer
+2026-12-17T08:14:35.0562180Z ok: only the 2 explicit parameter branches arm the offer
+2026-12-17T08:14:35.0872225Z ok: bridge flag is off after load
+2026-12-17T08:14:35.0872606Z ok: -u still reaches update_sh
+2026-12-17T08:14:35.0872847Z ok: -u leaves the bridge flag off
+2026-12-17T08:14:35.0927065Z ok: --internal-bridge-offer still reaches the offer
+2026-12-17T08:14:35.0939352Z bridge offer dormancy check PASSED
+2026-12-17T08:14:35.1681339Z PASS: go metadata adapter
+2026-12-17T08:14:35.1986591Z --- safe language.conf parsing ---
+2026-12-17T08:14:35.1998172Z   PASS: valid LANG and LC_MESSAGES are applied
+2026-12-17T08:14:35.2007185Z   PASS: mixed valid/malicious language.conf is rejected as a unit
+2026-12-17T08:14:35.2007613Z   PASS: language.conf command substitution was not executed
+2026-12-17T08:14:35.2007993Z   PASS: rejected language.conf does not partially change the environment
+2026-12-17T08:14:35.2008327Z --- apt/dpkg lock waiting ---
+2026-12-17T08:14:35.2033295Z   PASS: apt lock wait succeeds only after the holder releases it
+2026-12-17T08:14:35.2033573Z   PASS: apt lock file is never deleted
+2026-12-17T08:14:35.2138065Z   PASS: apt lock timeout fails closed
+2026-12-17T08:14:35.2138275Z   PASS: timed-out apt lock file is preserved
+2026-12-17T08:14:35.2138460Z --- production diagnostic redaction ---
+2026-12-17T08:14:35.2219140Z   PASS: production diagnostic redactor removes UUID, bearer token, and private-key blocks
+2026-12-17T08:14:35.2219419Z --- pre-existing Nginx worker bootstrap ---
+2026-12-17T08:14:35.2378467Z   PASS: existing Nginx tree bootstraps its dedicated worker before hardening
+2026-12-17T08:14:35.2378888Z --- pre-existing custom Nginx TLS bootstrap order ---
+2026-12-17T08:14:35.2504866Z   PASS: existing custom Nginx creates its worker before TLS config preparation
+2026-12-17T08:14:35.2505176Z 
+2026-12-17T08:14:35.2505257Z Summary: PASS=11 FAIL=0
+2026-12-17T08:14:35.2819447Z ============================================================
+2026-12-17T08:14:35.2819855Z   13.2: pkg_install multi-package failure propagation
+2026-12-17T08:14:35.2820192Z ============================================================
+2026-12-17T08:14:35.2822487Z --- partial failure: pkgA ok, pkgB fails ---
+2026-12-17T08:14:35.2838432Z   PASS: pkg_install returns non-zero on partial package failure
+2026-12-17T08:14:35.2838855Z   PASS: both failing-needed packages were attempted (pkgA, pkgB)
+2026-12-17T08:14:35.2839174Z --- all-success installs ---
+2026-12-17T08:14:35.2863703Z   PASS: pkg_install returns 0 when all packages install
+2026-12-17T08:14:35.2863931Z   PASS: both packages attempted
+2026-12-17T08:14:35.2864113Z --- already-installed packages need no install ---
+2026-12-17T08:14:35.2882750Z   PASS: pkg_install returns 0 when everything is already installed
+2026-12-17T08:14:35.2883138Z   PASS: no package-manager call made for installed deps
+2026-12-17T08:14:35.2883454Z ============================================================
+2026-12-17T08:14:35.2883766Z   13.3: language init does not install before INS is known
+2026-12-17T08:14:35.2884063Z ============================================================
+2026-12-17T08:14:35.2886293Z   PASS: init_package_manager sets INS without installing packages
+2026-12-17T08:14:35.2892482Z   PASS: offline init_language with gettext absent performs zero package installs
+2026-12-17T08:14:35.2975508Z   PASS: online init_language installs gettext only via the known package manager
+2026-12-17T08:14:35.3001160Z   PASS: fallback gettext() function is not detected as a real binary
+2026-12-17T08:14:35.3027190Z   PASS: real gettext executable is detected by has_gettext_binary
+2026-12-17T08:14:35.3038250Z ============================================================
+2026-12-17T08:14:35.3038530Z   13.4: lazy config load (no top-level jq, never mis-clears)
+2026-12-17T08:14:35.3038744Z ============================================================
+2026-12-17T08:14:35.3092369Z   PASS: lazy load populates info_extraction_all from config
+2026-12-17T08:14:35.3092645Z   PASS: lazy config load is idempotent (no re-read)
+2026-12-17T08:14:35.3120919Z   PASS: lazy load returns non-zero on malformed JSON (fail closed)
+2026-12-17T08:14:35.3121154Z   PASS: malformed JSON sets read_config_status=0
+2026-12-17T08:14:35.3121357Z   PASS: malformed JSON leaves info_extraction_all empty
+2026-12-17T08:14:35.3121697Z   PASS: malformed config file is preserved (not deleted)
+2026-12-17T08:14:35.3129199Z   PASS: jq-absent + config present returns non-zero (fail closed)
+2026-12-17T08:14:35.3129599Z   PASS: jq-absent path records read_config_status=0
+2026-12-17T08:14:35.3129932Z   PASS: jq-absent path does not fabricate config content
+2026-12-17T08:14:35.3133762Z   PASS: existing config preserved when jq absent
+2026-12-17T08:14:35.3158692Z   PASS: info_extraction returns non-zero on malformed config (public entry)
+2026-12-17T08:14:35.3159154Z   PASS: malformed config sets read_config_status=0 via public entry
+2026-12-17T08:14:35.3159488Z ============================================================
+2026-12-17T08:14:35.3159799Z   13.5: P1-9 pkg_install call-site failure propagation
+2026-12-17T08:14:35.3160108Z ============================================================
+2026-12-17T08:14:35.3160377Z ============================================================
+2026-12-17T08:14:35.3160666Z   13.6: Ubuntu 26.04 Nginx dependency compatibility
+2026-12-17T08:14:35.3160962Z ============================================================
+2026-12-17T08:14:35.3282727Z   PASS: Ubuntu 26.04 TLS dependency installation completes
+2026-12-17T08:14:35.3283223Z   PASS: Ubuntu 26.04 TLS path keeps the required ping dependency
+2026-12-17T08:14:35.3283646Z   PASS: Ubuntu 26.04 TLS path has no obsolete PCRE3/zlib development dependency
+2026-12-17T08:14:35.3290934Z --- firewall_set requires iptables-services/persistent ---
+2026-12-17T08:14:35.3310343Z   PASS: firewall_set fails when iptables-persistent install fails (debian)
+2026-12-17T08:14:35.3310623Z --- ssl_install requires socat ---
+2026-12-17T08:14:35.3358258Z   PASS: ssl_install fails when socat install fails
+2026-12-17T08:14:35.3358548Z --- install_iftop degrades gracefully on optional pkg_install failure ---
+2026-12-17T08:14:35.3374391Z   PASS: install_iftop returns 1 when iftop install fails (optional, warning logged)
+2026-12-17T08:14:35.3374770Z ============================================================
+2026-12-17T08:14:35.3374977Z   13.10: candidate-guard failure-stage diagnostics
+2026-12-17T08:14:35.3375162Z ============================================================
+2026-12-17T08:14:35.3409972Z   PASS: stage=path for missing candidate
+2026-12-17T08:14:35.3488757Z   PASS: stage=syntax
+2026-12-17T08:14:35.3597188Z   PASS: stage=schema
+2026-12-17T08:14:35.3782336Z   PASS: stage=capability
+2026-12-17T08:14:35.3978300Z   PASS: stage=menu-anchor
+2026-12-17T08:14:35.4209500Z   PASS: stage=semantic-probe (no block)
+2026-12-17T08:14:35.4209847Z ============================================================
+2026-12-17T08:14:35.4210195Z   13.9: RPM-family manager selection (never a hard-coded alias)
+2026-12-17T08:14:35.4210510Z ============================================================
+2026-12-17T08:14:35.4274437Z   PASS: rpm_package_manager prefers dnf when present
+2026-12-17T08:14:35.4322395Z   PASS: rpm_package_manager falls back to yum when dnf absent
+2026-12-17T08:14:35.4595879Z   PASS: init_package_manager selects dnf on an RPM family when dnf is on PATH
+2026-12-17T08:14:35.4902887Z   PASS: RPM-family pkg_install_judge queries the selected INS (dnf), not dpkg
+2026-12-17T08:14:35.4903175Z ============================================================
+2026-12-17T08:14:35.4903342Z   Summary
+2026-12-17T08:14:35.4903468Z ============================================================
+2026-12-17T08:14:35.4903628Z   PASS=39 FAIL=0
+2026-12-17T08:14:35.5308959Z Checking generated rotation rules...
+2026-12-17T08:14:35.5309140Z 
+2026-12-17T08:14:35.5547071Z   PASS: log rotation setup succeeds with an available timer
+2026-12-17T08:14:35.5547360Z   PASS: configuration is installed at the requested path
+2026-12-17T08:14:35.5595665Z   PASS: Xray truncates safely and Nginx reopens logs with its worker owner
+2026-12-17T08:14:35.5596164Z   PASS: logrotate package is requested
+2026-12-17T08:14:35.5607766Z   PASS: logrotate timer is enabled
+2026-12-17T08:14:35.5608068Z   PASS: generated configuration is validated before installation
+2026-12-17T08:14:35.5633106Z   PASS: systemd drop-in grants ReadWritePaths for the nginx log directory
+2026-12-17T08:14:35.5645118Z   PASS: logrotate.service drop-in is reloaded by systemd
+2026-12-17T08:14:35.5645441Z Checking manual cleanup error reporting...
+2026-12-17T08:14:35.5780687Z   PASS: cleanup completes while reporting files it could not truncate
+2026-12-17T08:14:35.5780954Z   PASS: cleanup continues and clears later writable logs
+2026-12-17T08:14:35.5811106Z   PASS: failed path and summary are reported
+2026-12-17T08:14:35.5826320Z   PASS: underlying filesystem error is included in the warning
+2026-12-17T08:14:35.5826561Z 
+2026-12-17T08:14:35.5826645Z Result: 12 passed, 0 failed
+2026-12-17T08:14:35.6683767Z   PASS: metadata loads after dependency bootstrap and before candidate download
+2026-12-17T08:14:35.6684249Z   PASS: candidate URL contains an exact Release version
+2026-12-17T08:14:35.6684578Z   PASS: metadata exposes the expected version and SHA256
+2026-12-17T08:14:35.6684810Z 
+2026-12-17T08:14:35.6684939Z Focused bootstrap ordering result: 3 passed, 0 failed
+2026-12-17T08:14:35.7013543Z --- [auto] backup failure refuses to stop service ---
+2026-12-17T08:14:35.7220404Z   PASS: backup failure returns non-zero
+2026-12-17T08:14:35.7220737Z   PASS: backup failure refuses to stop service
+2026-12-17T08:14:35.7221029Z   PASS: backup failure refuses to overwrite binary
+2026-12-17T08:14:35.7221332Z --- [auto] online update success -> 0 ---
+2026-12-17T08:14:35.7506311Z   PASS: online update success returns 0
+2026-12-17T08:14:35.7506669Z   PASS: online update called xray_install_release
+2026-12-17T08:14:35.7506881Z   PASS: online update success did not call restore
+2026-12-17T08:14:35.7507236Z   PASS: online update success did not call fallback
+2026-12-17T08:14:35.7507474Z   PASS: online update re-applied service account ownership
+2026-12-17T08:14:35.7507672Z   PASS: ownership applied before the health gate
+2026-12-17T08:14:35.7507867Z --- [auto] missing binary is repaired, not refused ---
+2026-12-17T08:14:35.7642431Z   PASS: missing binary repair returns 0
+2026-12-17T08:14:35.7642695Z   PASS: missing binary repair called xray_install_release
+2026-12-17T08:14:35.7642912Z   PASS: missing binary repair stopped/restarted the service
+2026-12-17T08:14:35.7643123Z   PASS: missing binary repair skipped the production backup
+2026-12-17T08:14:35.7643372Z --- [auto] online update failure, local backup restore success -> non-zero ---
+2026-12-17T08:14:35.7944870Z   PASS: rollback success still returns non-zero
+2026-12-17T08:14:35.7945213Z   PASS: restore called exactly once
+2026-12-17T08:14:35.7945416Z   PASS: fallback not called when restore succeeds
+2026-12-17T08:14:35.7945665Z --- [auto] online update failure, local restore failure, tested success -> non-zero ---
+2026-12-17T08:14:35.8242428Z   PASS: tested_version fallback success still returns non-zero
+2026-12-17T08:14:35.8242686Z   PASS: restore attempted exactly once
+2026-12-17T08:14:35.8242840Z   PASS: fallback called exactly once
+2026-12-17T08:14:35.8243030Z --- [auto] three-layer total failure -> non-zero ---
+2026-12-17T08:14:35.8543366Z   PASS: three-layer failure returns non-zero
+2026-12-17T08:14:35.8543692Z   PASS: restore attempted
+2026-12-17T08:14:35.8543833Z   PASS: fallback attempted
+2026-12-17T08:14:35.8544004Z --- [auto] same-version reinstall success -> 0 ---
+2026-12-17T08:14:35.8841779Z   PASS: same-version reinstall success returns 0
+2026-12-17T08:14:35.8842047Z   PASS: same-version reinstall called xray_install_release
+2026-12-17T08:14:35.8842239Z   PASS: reinstall success did not call restore
+2026-12-17T08:14:35.8842466Z --- [auto] same-version reinstall failure, local restore success -> non-zero ---
+2026-12-17T08:14:35.9177068Z   PASS: same-version reinstall rollback success returns non-zero
+2026-12-17T08:14:35.9177713Z   PASS: restore called exactly once
+2026-12-17T08:14:35.9177946Z --- [auto] same-version reinstall failure, tested restore success -> non-zero ---
+2026-12-17T08:14:35.9500343Z   PASS: same-version reinstall tested fallback returns non-zero
+2026-12-17T08:14:35.9500899Z   PASS: fallback called exactly once
+2026-12-17T08:14:35.9501111Z --- [auto] same-version reinstall backup failure refuses to proceed ---
+2026-12-17T08:14:35.9710611Z   PASS: same-version reinstall backup failure returns non-zero
+2026-12-17T08:14:35.9710916Z   PASS: same-version reinstall backup failure refuses to stop service
+2026-12-17T08:14:35.9711169Z   PASS: same-version reinstall backup failure refuses to overwrite binary
+2026-12-17T08:14:35.9711415Z --- [manual] reject update -> no install call, return 0 ---
+2026-12-17T08:14:35.9874126Z   PASS: manual reject update returns 0
+2026-12-17T08:14:35.9874383Z   PASS: manual reject update did not call install
+2026-12-17T08:14:35.9874578Z   PASS: manual reject update did not stop service
+2026-12-17T08:14:35.9874835Z --- [manual] update failure, local restore success -> non-zero ---
+2026-12-17T08:14:36.0262737Z   PASS: manual update rollback success returns non-zero
+2026-12-17T08:14:36.0263163Z   PASS: manual update called install exactly once
+2026-12-17T08:14:36.0263357Z   PASS: manual update restore called exactly once
+2026-12-17T08:14:36.0263552Z   PASS: manual update rollback restored xray_version
+2026-12-17T08:14:36.0263780Z --- [manual] update failure, tested restore success -> non-zero ---
+2026-12-17T08:14:36.0655386Z   PASS: manual update tested fallback returns non-zero
+2026-12-17T08:14:36.0655646Z   PASS: manual update restore attempted
+2026-12-17T08:14:36.0655830Z   PASS: manual update fallback called exactly once
+2026-12-17T08:14:36.0656033Z   PASS: manual update fallback set xray_version to tested
+2026-12-17T08:14:36.0656300Z --- [manual] reject rollback after failure -> non-zero, failure preserved ---
+2026-12-17T08:14:36.1021037Z   PASS: manual reject rollback returns non-zero
+2026-12-17T08:14:36.1021331Z   PASS: manual reject rollback did not call restore
+2026-12-17T08:14:36.1021527Z   PASS: manual reject rollback did not call fallback
+2026-12-17T08:14:36.1021781Z --- [manual] same-version reinstall failure, local restore success -> non-zero ---
+2026-12-17T08:14:36.1370761Z   PASS: manual reinstall rollback success returns non-zero
+2026-12-17T08:14:36.1371135Z   PASS: manual reinstall called install exactly once
+2026-12-17T08:14:36.1371324Z   PASS: manual reinstall restore called exactly once
+2026-12-17T08:14:36.1371515Z   PASS: manual reinstall rollback restored xray_version
+2026-12-17T08:14:36.1371767Z --- [manual] same-version reinstall failure, tested restore success -> non-zero ---
+2026-12-17T08:14:36.1710843Z   PASS: manual reinstall tested fallback returns non-zero
+2026-12-17T08:14:36.1711089Z   PASS: manual reinstall restore attempted
+2026-12-17T08:14:36.1711270Z   PASS: manual reinstall fallback called exactly once
+2026-12-17T08:14:36.1711473Z   PASS: manual reinstall fallback set xray_version to tested
+2026-12-17T08:14:36.1711732Z --- [manual] same-version reinstall reject rollback -> non-zero ---
+2026-12-17T08:14:36.2029165Z   PASS: manual reinstall reject rollback returns non-zero
+2026-12-17T08:14:36.2029569Z   PASS: manual reinstall reject rollback did not call restore
+2026-12-17T08:14:36.2029790Z --- fake secrets do not appear in diagnostic output ---
+2026-12-17T08:14:36.2185316Z   PASS: fake secrets do not appear in diagnostic output
+2026-12-17T08:14:36.2185559Z --- summary ---
+2026-12-17T08:14:36.2185687Z   Total: 57, Pass: 57, Fail: 0
+2026-12-17T08:14:36.2240674Z --- non-TTY / EOF ---
+2026-12-17T08:14:36.2867101Z   PASS: non-TTY -u returns non-zero
+2026-12-17T08:14:36.2878092Z   PASS: non-TTY prints 未升级
+2026-12-17T08:14:36.2887846Z   PASS: non-TTY leaves version unchanged
+2026-12-17T08:14:36.2888041Z --- TTY n ---
+2026-12-17T08:14:36.5617830Z   PASS: TTY n returns 0 (intentional cancel)
+2026-12-17T08:14:36.5633029Z   PASS: TTY n prints cancel
+2026-12-17T08:14:36.5645090Z   PASS: TTY n leaves version unchanged
+2026-12-17T08:14:36.5645349Z --- TTY y ---
+2026-12-17T08:14:36.8368346Z   PASS: TTY y returns 0
+2026-12-17T08:14:36.8382729Z   PASS: TTY y updates to 3.3.1
+2026-12-17T08:14:36.8383466Z --- --yes without TTY (same minor) ---
+2026-12-17T08:14:36.9196120Z   PASS: --yes returns 0
+2026-12-17T08:14:36.9206049Z   PASS: --yes updates to 3.3.1
+2026-12-17T08:14:36.9206312Z --- --yes without TTY (cross minor) ---
+2026-12-17T08:14:36.9827361Z   PASS: cross-minor --yes returns non-zero
+2026-12-17T08:14:36.9838156Z   PASS: cross-minor --yes leaves version unchanged
+2026-12-17T08:14:36.9849360Z   PASS: cross-minor --yes explains --allow-major
+2026-12-17T08:14:36.9849672Z --- --allow-major without --yes (cross minor, no TTY) ---
+2026-12-17T08:14:37.0466575Z   PASS: cross-minor --allow-major alone still needs --yes
+2026-12-17T08:14:37.0476253Z   PASS: cross-minor --allow-major alone leaves version unchanged
+2026-12-17T08:14:37.0476604Z --- --yes --allow-major without TTY (cross minor) ---
+2026-12-17T08:14:37.1301472Z   PASS: cross-minor --yes --allow-major returns 0
+2026-12-17T08:14:37.1311362Z   PASS: cross-minor --yes --allow-major updates to 3.4.0
+2026-12-17T08:14:37.1311602Z 
+2026-12-17T08:14:37.1311686Z Summary: PASS=17 FAIL=0
+2026-12-17T08:14:37.1831606Z   PASS: existing backup migrated to 0600
+2026-12-17T08:14:37.1860276Z   PASS: existing install.log migrated to 0600
+2026-12-17T08:14:37.2147896Z   PASS: backup succeeds
+2026-12-17T08:14:37.2182455Z   PASS: backup archive created
+2026-12-17T08:14:37.2211248Z   PASS: backup archive mode 0600
+2026-12-17T08:14:37.2232681Z   PASS: backup archive readable
+2026-12-17T08:14:37.2246199Z   PASS: backup warns that the archive contains the ACME account private key
+2026-12-17T08:14:37.2457363Z   PASS: low-privilege read probe works with 0644
+2026-12-17T08:14:37.2546048Z   PASS: a low-privilege account cannot read the 0600 backup probe
+2026-12-17T08:14:37.2885005Z 
+2026-12-17T08:14:37.2904318Z   PASS: tar failure returns non-zero
+2026-12-17T08:14:37.2904702Z   PASS: no final backup archive was left behind
+2026-12-17T08:14:37.2904992Z   PASS: the half-written backup temp file was removed
+2026-12-17T08:14:37.2905115Z 
+2026-12-17T08:14:37.2905183Z Summary: PASS=12 FAIL=0
+2026-12-17T08:14:37.4056707Z   PASS: backup succeeds
+2026-12-17T08:14:37.4092637Z   PASS: backup archive created
+2026-12-17T08:14:37.4122496Z   PASS: backup archive mode 0600
+2026-12-17T08:14:37.4172968Z   PASS: backup contains checksum manifest
+2026-12-17T08:14:37.4184856Z   PASS: backup excludes idleleo/backup
+2026-12-17T08:14:37.4197457Z   PASS: backup contains conf/install_config.json
+2026-12-17T08:14:37.4209388Z   PASS: backup contains cert/xray.key
+2026-12-17T08:14:37.4221184Z   PASS: backup contains info/xray_info.inf
+2026-12-17T08:14:37.4232912Z   PASS: backup contains bin/xray
+2026-12-17T08:14:37.4244976Z   PASS: backup contains usr/local/share/xray
+2026-12-17T08:14:37.4256800Z   PASS: backup contains systemd/xray.service
+2026-12-17T08:14:37.4268944Z   PASS: backup contains systemd/nginx.service
+2026-12-17T08:14:37.4280917Z   PASS: backup contains nginx/conf/nginx.conf
+2026-12-17T08:14:37.4312017Z   PASS: existing archive is not overwritten
+2026-12-17T08:14:37.4338078Z   PASS: collision archive content unchanged
+2026-12-17T08:14:37.4623711Z   PASS: corrupt archive restore returns non-zero
+2026-12-17T08:14:37.4623935Z   PASS: corrupt archive rejected before extraction
+2026-12-17T08:14:37.4648270Z   PASS: live tree untouched on corrupt archive
+2026-12-17T08:14:37.5020968Z   PASS: checksum mismatch restore returns non-zero
+2026-12-17T08:14:37.5021330Z   PASS: checksum mismatch rejected before copy
+2026-12-17T08:14:37.5046768Z   PASS: live tree untouched on checksum mismatch
+2026-12-17T08:14:37.6462236Z   PASS: valid restore returns 0
+2026-12-17T08:14:37.6462572Z   PASS: newest timestamp archive selected
+2026-12-17T08:14:37.6489439Z   PASS: newest archive content restored
+2026-12-17T08:14:37.6949479Z   PASS: truncated archive restore returns non-zero
+2026-12-17T08:14:37.6974903Z   PASS: live tree untouched on truncated archive
+2026-12-17T08:14:37.7592696Z   PASS: versioned restore returns 0
+2026-12-17T08:14:37.7593059Z   PASS: restored script version reported
+2026-12-17T08:14:37.7593697Z   PASS: script/config version drift reported
+2026-12-17T08:14:37.7655568Z   PASS: traversal backup name rejected
+2026-12-17T08:14:37.7657653Z   PASS: no archive written outside idleleo
+2026-12-17T08:14:37.8599550Z   PASS: cross-mode restore returns 0
+2026-12-17T08:14:37.8599896Z   PASS: backup-managed file restored
+2026-12-17T08:14:37.8600133Z   PASS: target TLS 80 file pruned
+2026-12-17T08:14:37.8600363Z   PASS: target upstream file pruned
+2026-12-17T08:14:37.8600596Z   PASS: target relay file pruned
+2026-12-17T08:14:37.8600838Z   PASS: user custom nginx file preserved
+2026-12-17T08:14:37.8630944Z   PASS: restored config mode 0600
+2026-12-17T08:14:37.8660902Z   PASS: restored private key mode 0640
+2026-12-17T08:14:37.8674390Z   PASS: daemon-reload invoked
+2026-12-17T08:14:37.8687496Z   PASS: restore did not start services
+2026-12-17T08:14:37.8700468Z   PASS: xray -test invoked
+2026-12-17T08:14:37.8700625Z 
+2026-12-17T08:14:37.8700713Z Summary: PASS=42 FAIL=0
+2026-12-17T08:14:37.9057453Z ============================================================
+2026-12-17T08:14:37.9057877Z   Restore GeoData layout self-heal (legacy archives)
+2026-12-17T08:14:37.9058157Z ============================================================
+2026-12-17T08:14:37.9058339Z 
+2026-12-17T08:14:37.9058467Z -- A. legacy real directory restores to a fresh root --
+2026-12-17T08:14:38.0268280Z   PASS: legacy archive restore returns 0
+2026-12-17T08:14:38.0268626Z   PASS: managed symlink created
+2026-12-17T08:14:38.0297240Z   PASS: symlink points at the managed asset directory
+2026-12-17T08:14:38.0307481Z   PASS: managed geodata present after heal
+2026-12-17T08:14:38.0338645Z   PASS: legacy directory kept as one rollback copy
+2026-12-17T08:14:38.0398441Z   PASS: rollback copy holds the original legacy file
+2026-12-17T08:14:38.0398751Z   PASS: merge is reported
+2026-12-17T08:14:38.0399015Z   PASS: same-name policy is reported
+2026-12-17T08:14:38.0399581Z   SKIP: real Xray read-through-symlink assertions (set XRAY_BIN)
+2026-12-17T08:14:38.0399945Z -- A2. repeating the same restore is idempotent --
+2026-12-17T08:14:38.1188028Z   PASS: repeat restore returns 0
+2026-12-17T08:14:38.1188283Z   PASS: repeat restore keeps the symlink
+2026-12-17T08:14:38.1222465Z   PASS: repeat restore does not create another rollback copy
+2026-12-17T08:14:38.1252718Z   PASS: repeat restore keeps managed geodata unchanged
+2026-12-17T08:14:38.1253054Z   SKIP: repeat real xray probe (set XRAY_BIN)
+2026-12-17T08:14:38.1253238Z 
+2026-12-17T08:14:38.1253375Z -- B. missing asset path with restored managed geodata --
+2026-12-17T08:14:38.2322088Z   PASS: archive without asset entry restores 0
+2026-12-17T08:14:38.2322456Z   PASS: symlink created from managed geodata
+2026-12-17T08:14:38.2322727Z   PASS: link creation is reported
+2026-12-17T08:14:38.2322969Z   SKIP: state 2 real xray probe (set XRAY_BIN)
+2026-12-17T08:14:38.2323197Z 
+2026-12-17T08:14:38.2323368Z -- C. target already has geodata; legacy file must not overwrite it --
+2026-12-17T08:14:38.3558345Z   PASS: pre-seeded target restores 0
+2026-12-17T08:14:38.3558722Z   PASS: pre-seeded target gets the symlink
+2026-12-17T08:14:38.3617385Z   PASS: existing managed geodata wins on filename collision
+2026-12-17T08:14:38.3677478Z   PASS: legacy file is preserved in the rollback copy
+2026-12-17T08:14:38.3677820Z   SKIP: target-wins real xray probe (set XRAY_BIN)
+2026-12-17T08:14:38.3678018Z 
+2026-12-17T08:14:38.3678172Z -- C2. legacy-only archive fills an empty managed directory --
+2026-12-17T08:14:38.4552401Z   PASS: legacy-only archive restores 0
+2026-12-17T08:14:38.4552757Z   PASS: legacy-only archive creates the symlink
+2026-12-17T08:14:38.4553062Z   PASS: legacy files are copied into the managed directory
+2026-12-17T08:14:38.4588304Z   PASS: copied legacy tree keeps its rollback copy
+2026-12-17T08:14:38.4588556Z   SKIP: copied-legacy real xray probe (set XRAY_BIN)
+2026-12-17T08:14:38.4588992Z 
+2026-12-17T08:14:38.4589078Z -- D. failed xray -test rolls the heal back --
+2026-12-17T08:14:38.5740737Z   SKIP: validation-failure rollback assertions (set XRAY_BIN)
+2026-12-17T08:14:38.5741402Z 
+2026-12-17T08:14:38.5741485Z -- E. restore never starts services --
+2026-12-17T08:14:38.5753989Z   PASS: restore never starts or restarts services
+2026-12-17T08:14:38.5754189Z 
+2026-12-17T08:14:38.5754305Z Summary: PASS=24 FAIL=0 SKIP=6
+2026-12-17T08:14:38.6118691Z mkdir: Permission denied
+2026-12-17T08:14:38.6391793Z   PASS: main config exists
+2026-12-17T08:14:38.6392120Z   PASS: status_config merge artifact removed
+2026-12-17T08:14:38.6414992Z   PASS: api StatsService present
+2026-12-17T08:14:38.6437808Z   PASS: policy stats enabled
+2026-12-17T08:14:38.6569048Z   PASS: repeat enable is byte-identical
+2026-12-17T08:14:38.6588592Z   PASS: literal diff empty after repeat enable
+2026-12-17T08:14:38.6588907Z   PASS: no status artifact after repeat
+2026-12-17T08:14:38.6723270Z   PASS: api removed on disable
+2026-12-17T08:14:38.6746251Z   PASS: stats removed on disable
+2026-12-17T08:14:38.6768366Z   PASS: policy removed on disable
+2026-12-17T08:14:38.7056167Z   PASS: enable->disable->enable converges
+2026-12-17T08:14:38.7056512Z   PASS: no status artifact after re-enable
+2026-12-17T08:14:38.7071659Z   PASS: single "api" key
+2026-12-17T08:14:38.7086009Z   PASS: single "stats" key
+2026-12-17T08:14:38.7100693Z   PASS: single "policy" key
+2026-12-17T08:14:38.7112657Z   PASS: legacy status_config.json is cleaned
+2026-12-17T08:14:38.8079606Z   PASS: stats menu reports missing api.listen
+2026-12-17T08:14:38.8117260Z   PASS: config JSON valid (xray binary absent)
+2026-12-17T08:14:38.8117488Z 
+2026-12-17T08:14:38.8117574Z Summary: PASS=18 FAIL=0
+2026-12-17T08:14:38.8620879Z   PASS: log directory migrated to 0700
+2026-12-17T08:14:38.8649308Z   PASS: install.log migrated to 0600
+2026-12-17T08:14:38.9006865Z   PASS: UUID generated for test
+2026-12-17T08:14:38.9018177Z   PASS: full UUID not in install.log
+2026-12-17T08:14:38.9031575Z   PASS: UUID mapping material not in install.log
+2026-12-17T08:14:38.9050302Z   PASS: mode-switch UUID not in install.log
+2026-12-17T08:14:38.9050642Z --- basic_information install-success path ---
+2026-12-17T08:14:38.9991107Z   PASS: basic_information still prints the mapping string for the operator
+2026-12-17T08:14:39.0002366Z   PASS: basic_information does not leak the mapping string into install.log
+2026-12-17T08:14:39.0014565Z   PASS: basic_information does not leak the UUID into install.log
+2026-12-17T08:14:39.0027729Z   PASS: install.log contains no mapping-string material after basic_information
+2026-12-17T08:14:39.0028013Z 
+2026-12-17T08:14:39.0028094Z Summary: PASS=10 FAIL=0
+2026-12-17T08:14:39.0456152Z   PASS: prepare failure exits non-zero
+2026-12-17T08:14:39.0484980Z   PASS: prepare failure never reaches commit/abort
+2026-12-17T08:14:39.0665761Z   PASS: stop_service_all failure exits non-zero
+2026-12-17T08:14:39.0694702Z   PASS: stop_service_all failure routes to abort
+2026-12-17T08:14:39.0880493Z   PASS: acme_cron_cleanup failure exits non-zero
+2026-12-17T08:14:39.0910444Z   PASS: acme_cron_cleanup failure routes to abort
+2026-12-17T08:14:39.1097445Z   PASS: disable xray failure exits non-zero
+2026-12-17T08:14:39.1126475Z   PASS: disable xray failure routes to abort
+2026-12-17T08:14:39.1307659Z   PASS: offline uninstall without installer metadata exits 0
+2026-12-17T08:14:39.1336630Z   PASS: offline uninstall without installer metadata routes to commit
+2026-12-17T08:14:39.1514495Z   PASS: xray config safe_rm failure exits non-zero
+2026-12-17T08:14:39.1545355Z   PASS: xray config safe_rm failure routes to abort
+2026-12-17T08:14:39.1727113Z   PASS: disable nginx failure exits non-zero
+2026-12-17T08:14:39.1756253Z   PASS: disable nginx failure routes to abort
+2026-12-17T08:14:39.1929322Z   PASS: nginx safe_rm failure exits non-zero
+2026-12-17T08:14:39.1957875Z   PASS: nginx safe_rm failure routes to abort
+2026-12-17T08:14:39.2133011Z   PASS: daemon-reload failure exits non-zero
+2026-12-17T08:14:39.2161365Z   PASS: daemon-reload failure routes to abort
+2026-12-17T08:14:39.2342580Z   PASS: post-verify failure exits non-zero
+2026-12-17T08:14:39.2370818Z   PASS: post-verify failure routes to abort (never commits)
+2026-12-17T08:14:39.2545834Z   PASS: all-success uninstall exits 0
+2026-12-17T08:14:39.2573994Z   PASS: all-success routes to commit
+2026-12-17T08:14:39.2749217Z   PASS: no-Rill success exits 0
+2026-12-17T08:14:39.2777815Z   PASS: no-Rill success skips finish (no phantom commit)
+2026-12-17T08:14:39.2950386Z   PASS: no-Rill host failure exits non-zero
+2026-12-17T08:14:39.2978771Z   PASS: no-Rill host failure skips finish (no phantom abort)
+2026-12-17T08:14:39.2979015Z 
+2026-12-17T08:14:39.2979101Z 26 passed, 0 failed
+2026-12-17T08:14:39.3533844Z   PASS: legacy auto_update exits non-zero on refused Shell jump
+2026-12-17T08:14:39.3543492Z   PASS: legacy path did not proceed to an Xray update after Shell refusal
+2026-12-17T08:14:39.3553273Z   PASS: legacy failure is logged
+2026-12-17T08:14:39.3563256Z   PASS: legacy cross-minor refusal is logged
+2026-12-17T08:14:39.3563559Z 
+2026-12-17T08:14:39.3563645Z Summary: PASS=4 FAIL=0
+2026-12-17T08:14:39.4300268Z PASS: version health check consumes complete output under pipefail
+2026-12-17T08:14:39.4789788Z PASS: valid installer ref and SHA execute
+2026-12-17T08:14:39.4884601Z Verified installer metadata regression passed
+2026-12-17T08:14:39.5240999Z ============================================================
+2026-12-17T08:14:39.5241476Z   Xray systemd account ownership regression tests
+2026-12-17T08:14:39.5241983Z ============================================================
+2026-12-17T08:14:39.5310261Z   PASS: base unit User=nobody resolved
+2026-12-17T08:14:39.5380977Z   PASS: drop-in User=xray overrides base unit
+2026-12-17T08:14:39.5504227Z   PASS: missing User= falls back to nobody
+2026-12-17T08:14:39.5538599Z   PASS: unknown account group falls back to its name
+2026-12-17T08:14:39.5713743Z   PASS: harden_config_permissions owns config.json by unit user xray
+2026-12-17T08:14:39.5954579Z   PASS: xray_privilege_escalation re-owns config.json for User=xray
+2026-12-17T08:14:39.5967018Z   PASS: xray_privilege_escalation owns /var/log/xray by xray
+2026-12-17T08:14:39.5979679Z   PASS: xray_privilege_escalation keeps /var/log/xray at 750 (not world-readable)
+2026-12-17T08:14:39.5991754Z   PASS: xray_privilege_escalation keeps Xray log files at 640 (not world-readable)
+2026-12-17T08:14:39.6043900Z   PASS: no world-readable log permissions are applied
+2026-12-17T08:14:39.6249311Z   PASS: root unit keeps config.json owned by root
+2026-12-17T08:14:39.6289588Z   PASS: root unit repairs log ownership even with restricted capabilities
+2026-12-17T08:14:39.6289835Z ============================================================
+2026-12-17T08:14:39.6290009Z   PASS: 12  FAIL: 0  SKIP: 0
+2026-12-17T08:14:39.6290154Z ============================================================
+2026-12-17T08:14:39.6368940Z ============================================================
+2026-12-17T08:14:39.6369334Z   ssl_update.sh certificate renewal recovery tests
+2026-12-17T08:14:39.6369533Z ============================================================
+2026-12-17T08:14:39.6703679Z   PASS: installcert failure returns non-zero
+2026-12-17T08:14:39.6728596Z   PASS: installcert failure restores a running Nginx
+2026-12-17T08:14:39.6739984Z   PASS: installcert failure is reported on stderr
+2026-12-17T08:14:39.7076527Z   PASS: certificate permission failure returns non-zero
+2026-12-17T08:14:39.7100955Z   PASS: certificate permission failure restores a running Nginx
+2026-12-17T08:14:39.7111636Z   PASS: permission failure is reported
+2026-12-17T08:14:39.7417863Z   PASS: failure with an initially stopped Nginx returns non-zero
+2026-12-17T08:14:39.7442280Z   PASS: initially stopped Nginx stays stopped on failure
+2026-12-17T08:14:39.7763756Z   PASS: renewal succeeds with an initially stopped Nginx
+2026-12-17T08:14:39.7788613Z   PASS: initially stopped Nginx stays stopped on success
+2026-12-17T08:14:39.7815178Z   PASS: no Nginx start command is issued for a stopped unit
+2026-12-17T08:14:39.8163793Z   PASS: successful renewal returns 0
+2026-12-17T08:14:39.8188062Z   PASS: successful renewal leaves Nginx running
+2026-12-17T08:14:39.8218012Z   PASS: Xray is restarted exactly once
+2026-12-17T08:14:39.8248466Z   PASS: Nginx is started exactly once
+2026-12-17T08:14:39.8248698Z   PASS: ssl update lock directory is cleaned up
+2026-12-17T08:14:39.8617285Z   PASS: inactive Xray is left untouched
+2026-12-17T08:14:39.8887077Z   PASS: missing certificate group fails the run
+2026-12-17T08:14:39.8914845Z   PASS: Nginx is not stopped when a precondition is missing
+2026-12-17T08:14:39.8940680Z   PASS: Nginx keeps running after a pre-check failure
+2026-12-17T08:14:39.9252420Z   PASS: unrecoverable Nginx state returns exit code 2
+2026-12-17T08:14:39.9262521Z   PASS: unrecoverable Nginx state is reported clearly
+2026-12-17T08:14:39.9421364Z   PASS: an in-flight renewal blocks a second run
+2026-12-17T08:14:39.9447907Z   PASS: a blocked run does not touch services
+2026-12-17T08:14:39.9472849Z   PASS: a blocked run leaves Nginx running
+2026-12-17T08:14:39.9657221Z   PASS: a held shared update lock aborts the renewal
+2026-12-17T08:14:39.9668688Z   PASS: held shared update lock is reported
+2026-12-17T08:14:39.9695076Z   PASS: a lock-blocked run does not stop Nginx
+2026-12-17T08:14:39.9695390Z ============================================================
+2026-12-17T08:14:39.9695586Z   PASS: 28  FAIL: 0
+2026-12-17T08:14:39.9695718Z ============================================================
+2026-12-17T08:14:40.0033364Z ============================================================
+2026-12-17T08:14:40.0033732Z   manual certificate update recovery tests
+2026-12-17T08:14:40.0034003Z ============================================================
+2026-12-17T08:14:40.0219206Z   PASS: installcert failure returns non-zero
+2026-12-17T08:14:40.0219601Z   PASS: installcert failure restarts the previously running Xray
+2026-12-17T08:14:40.0219971Z   PASS: Xray is running again after a failed renewal
+2026-12-17T08:14:40.0390105Z   PASS: failure with an initially stopped Xray returns non-zero
+2026-12-17T08:14:40.0390494Z   PASS: an initially stopped Xray is not started
+2026-12-17T08:14:40.0529266Z   PASS: successful manual renewal returns 0
+2026-12-17T08:14:40.0567088Z   PASS: manual renewal restarts services exactly once
+2026-12-17T08:14:40.0594547Z   PASS: the acme.sh reload hook only adjusts certificate permissions
+2026-12-17T08:14:40.0686591Z   PASS: missing acme.sh returns non-zero
+2026-12-17T08:14:40.0687022Z   PASS: no service is stopped when acme.sh is missing
+2026-12-17T08:14:40.0833558Z   PASS: certificate permission failure returns non-zero
+2026-12-17T08:14:40.0833905Z   PASS: Xray keeps running after a permission failure
+2026-12-17T08:14:40.0910091Z   PASS: non-TLS mode is refused
+2026-12-17T08:14:40.0910356Z   PASS: refused mode does not stop Xray
+2026-12-17T08:14:40.0910620Z ============================================================
+2026-12-17T08:14:40.0910905Z   PASS: 14  FAIL: 0
+2026-12-17T08:14:40.0911104Z ============================================================
+2026-12-17T08:14:40.1201692Z ============================================================
+2026-12-17T08:14:40.1202001Z   ws/gRPC/xHTTP ONLY listen-address baseline tests
+2026-12-17T08:14:40.1202191Z ============================================================
+2026-12-17T08:14:40.1202375Z   -- is_valid_listen_address --
+2026-12-17T08:14:40.1202643Z   PASS: address '127.0.0.1' is accepted
+2026-12-17T08:14:40.1203484Z   PASS: address '0.0.0.0' is accepted
+2026-12-17T08:14:40.1204310Z   PASS: address '10.0.0.2' is accepted
+2026-12-17T08:14:40.1205426Z   PASS: address '255.255.255.255' is accepted
+2026-12-17T08:14:40.1206140Z   PASS: address '::1' is accepted
+2026-12-17T08:14:40.1206461Z   PASS: address '2001:db8::1' is accepted
+2026-12-17T08:14:40.1207075Z   PASS: malformed address 'fd00::/64' is rejected
+2026-12-17T08:14:40.1207382Z   PASS: malformed address '' is rejected
+2026-12-17T08:14:40.1208650Z   PASS: invalid address '256.1.1.1' is rejected
+2026-12-17T08:14:40.1208953Z   PASS: invalid address '1.2.3' is rejected
+2026-12-17T08:14:40.1209404Z   PASS: invalid address '1.2.3.4.5' is rejected
+2026-12-17T08:14:40.1209952Z   PASS: invalid address 'host.example.com' is rejected
+2026-12-17T08:14:40.1210444Z   PASS: invalid address '1..2.3' is rejected
+2026-12-17T08:14:40.1210882Z   PASS: invalid address '1:2' is rejected
+2026-12-17T08:14:40.1211379Z   PASS: invalid address '::1::2' is rejected
+2026-12-17T08:14:40.1211574Z   -- new install --
+2026-12-17T08:14:40.1260753Z [警告]  无传输层加密的后端入站监听地址: 127.0.0.1 
+2026-12-17T08:14:40.1342690Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:40.6403795Z   PASS: new ws ONLY install listens on 127.0.0.1 (got 127.0.0.1)
+2026-12-17T08:14:40.6452903Z [警告]  无传输层加密的后端入站监听地址: 10.10.0.5 
+2026-12-17T08:14:40.6532381Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:41.1588723Z   PASS: explicit trusted address is applied (got 10.10.0.5)
+2026-12-17T08:14:41.1627516Z 监听地址无效, 已回退到 127.0.0.1
+2026-12-17T08:14:41.1649016Z [警告]  无传输层加密的后端入站监听地址: 127.0.0.1 
+2026-12-17T08:14:41.1728315Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:41.6785177Z   PASS: invalid override falls back to 127.0.0.1 (got 127.0.0.1)
+2026-12-17T08:14:41.6841823Z [警告]  无传输层加密的后端入站监听地址: 127.0.0.1 
+2026-12-17T08:14:41.6921483Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:42.1978682Z   PASS: unset override falls back to 127.0.0.1 (got 127.0.0.1)
+2026-12-17T08:14:42.2085430Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:42.7141799Z   PASS: TLS mode backend stays on 127.0.0.1 (got 127.0.0.1)
+2026-12-17T08:14:42.7248089Z [OK]  Xray listen address 修改 完成 
+2026-12-17T08:14:43.2304328Z   PASS: Reality inbound listen address is untouched (got 0.0.0.0)
+2026-12-17T08:14:43.2304706Z   -- existing install --
+2026-12-17T08:14:43.2391369Z   PASS: existing listen address is preserved by a keep-config run (got 0.0.0.0)
+2026-12-17T08:14:43.2391765Z ============================================================
+2026-12-17T08:14:43.2392073Z   PASS: 22  FAIL: 0
+2026-12-17T08:14:43.2392274Z ============================================================
+2026-12-17T08:14:43.2669520Z ============================================================
+2026-12-17T08:14:43.2669817Z   Stage 02: XTLS ONLY removal + relay node role
+2026-12-17T08:14:43.2670082Z ============================================================
+2026-12-17T08:14:43.2694480Z 
+2026-12-17T08:14:43.2694690Z -- A. XTLS ONLY profile removal --
+2026-12-17T08:14:43.2694944Z   PASS: install_xray_xtls_only() is gone
+2026-12-17T08:14:43.2695197Z   PASS: install_config_xtls_only() is gone
+2026-12-17T08:14:43.2695440Z   PASS: config/vless_xtls.json is deleted
+2026-12-17T08:14:43.2714952Z   PASS: CLI flag --install-xtls survives only as a rejection stub
+2026-12-17T08:14:43.2732570Z   PASS: help no longer lists the -4 flag
+2026-12-17T08:14:43.2747593Z   PASS: CLI flag --install-relay exists
+2026-12-17T08:14:43.2763272Z   PASS: apply_install_profile has no xtls_only branch
+2026-12-17T08:14:43.2778701Z   PASS: install wizard presets have no xtls_only branch
+2026-12-17T08:14:43.2824295Z   PASS: installer code still offers XTLS ONLY
+2026-12-17T08:14:43.2838129Z   PASS: installer menu offers 中转节点
+2026-12-17T08:14:43.2853239Z   PASS: first-level install menu routes to menu_install_relay
+2026-12-17T08:14:43.2869023Z   PASS: legacy XTLS reinstall is explicitly refused
+2026-12-17T08:14:43.2869415Z is_legacy_xtls_mode
+2026-12-17T08:14:43.2869636Z   PASS: legacy XTLS detection helper exists
+2026-12-17T08:14:43.2894366Z   PASS: stale -4 CLI flag is rejected
+2026-12-17T08:14:43.2895292Z   PASS: --install-relay dispatches the relay role
+2026-12-17T08:14:43.2895475Z 
+2026-12-17T08:14:43.2895614Z -- A2. general XTLS/Vision and Reality capability preserved --
+2026-12-17T08:14:43.2910289Z   PASS: Vision flow xtls-rprx-vision is still referenced
+2026-12-17T08:14:43.2910574Z install_xray_reality
+2026-12-17T08:14:43.2910780Z   PASS: Reality installer is untouched
+2026-12-17T08:14:43.2911298Z nginx_reality_conf_add
+2026-12-17T08:14:43.2911509Z   PASS: Reality Nginx front-end is untouched
+2026-12-17T08:14:43.2924188Z   PASS: Reality settings builder is untouched
+2026-12-17T08:14:43.2936124Z   PASS: no XTLS ONLY reference survives in README
+2026-12-17T08:14:43.2936318Z 
+2026-12-17T08:14:43.2936414Z -- B1. relay role detection --
+2026-12-17T08:14:43.2936639Z   PASS: default role is not relay
+2026-12-17T08:14:43.2936860Z   PASS: relay role is detected
+2026-12-17T08:14:43.2937205Z   PASS: legacy XTLS installs are detected
+2026-12-17T08:14:43.2937489Z   PASS: normal node installs are not flagged as legacy XTLS
+2026-12-17T08:14:43.2937693Z 
+2026-12-17T08:14:43.2937785Z -- B2. backend host validation --
+2026-12-17T08:14:43.3054908Z   PASS: accepts backend host 203.0.113.10
+2026-12-17T08:14:43.3168946Z   PASS: accepts backend host 10.0.0.1
+2026-12-17T08:14:43.3280601Z   PASS: accepts backend host 2001:db8::1
+2026-12-17T08:14:43.3395320Z   PASS: accepts backend host ::1
+2026-12-17T08:14:43.3509613Z   PASS: accepts backend host relay.example.com
+2026-12-17T08:14:43.3622365Z   PASS: accepts backend host a-b.example.com
+2026-12-17T08:14:43.3661933Z   PASS: rejects backend host ''
+2026-12-17T08:14:43.3662520Z   PASS: rejects backend host '443'
+2026-12-17T08:14:43.3774783Z   PASS: rejects backend host '192.0.2.10; rm -rf /'
+2026-12-17T08:14:43.3775256Z   PASS: rejects backend host 'evil host'
+2026-12-17T08:14:43.3775879Z   PASS: rejects backend host 'evil}'
+2026-12-17T08:14:43.3776526Z   PASS: rejects backend host 'evil"'
+2026-12-17T08:14:43.3887907Z   PASS: rejects backend host 'a..b'
+2026-12-17T08:14:43.3888324Z   PASS: rejects backend host '-bad-'
+2026-12-17T08:14:43.3888813Z   PASS: rejects backend host 'aaaaaaaaaaaaaaaaaaaaaaaa'
+2026-12-17T08:14:43.3889027Z 
+2026-12-17T08:14:43.3889117Z -- B3. input validation --
+2026-12-17T08:14:43.4002939Z   PASS: valid IPv4 target accepted
+2026-12-17T08:14:43.4115527Z   PASS: valid IPv6 target accepted
+2026-12-17T08:14:43.4231707Z   PASS: valid DNS target accepted
+2026-12-17T08:14:43.4354834Z   PASS: backend port 0 rejected
+2026-12-17T08:14:43.4479018Z   PASS: backend port 65536 rejected
+2026-12-17T08:14:43.4602776Z   PASS: non-numeric backend port rejected
+2026-12-17T08:14:43.4725484Z   PASS: listen port 0 rejected
+2026-12-17T08:14:43.4850499Z   PASS: invalid listen address rejected
+2026-12-17T08:14:43.4863823Z   PASS: empty backend host rejected
+2026-12-17T08:14:43.4863984Z 
+2026-12-17T08:14:43.4864080Z -- B4. stream config rendering --
+2026-12-17T08:14:43.4909200Z   PASS: renders the managed listen line
+2026-12-17T08:14:43.4921713Z   PASS: renders the single proxy_pass target
+2026-12-17T08:14:43.4942499Z   PASS: declares exactly one stream context
+2026-12-17T08:14:43.4955604Z   PASS: never declares an http context
+2026-12-17T08:14:43.4968917Z   PASS: does not enable PROXY protocol
+2026-12-17T08:14:43.4982312Z   PASS: does not terminate TLS
+2026-12-17T08:14:43.4995347Z   PASS: does not reference reality
+2026-12-17T08:14:43.5007770Z   PASS: keeps TCP sessions alive with keepalive
+2026-12-17T08:14:43.5053392Z   PASS: IPv6 listen address is bracketed
+2026-12-17T08:14:43.5066166Z   PASS: IPv6 backend target is bracketed
+2026-12-17T08:14:43.5066356Z 
+2026-12-17T08:14:43.5066469Z -- B5. top-level include management --
+2026-12-17T08:14:43.5216479Z   PASS: main conf accepts the managed include
+2026-12-17T08:14:43.5229536Z   PASS: include line is appended to the main conf
+2026-12-17T08:14:43.5246240Z   PASS: include is added exactly once
+2026-12-17T08:14:43.5368475Z   PASS: re-preparing does not duplicate the include
+2026-12-17T08:14:43.5384115Z   PASS: include sits outside any http block
+2026-12-17T08:14:43.5495739Z [错误]  Nginx 主配置中已存在自定义 stream 块, 请手动处理后重试 
+2026-12-17T08:14:43.5496073Z   PASS: refuses a main conf that already owns a stream block
+2026-12-17T08:14:43.5507398Z   PASS: refused prepare leaves the main conf untouched
+2026-12-17T08:14:43.5740164Z   PASS: include can be removed again
+2026-12-17T08:14:43.5751836Z   PASS: managed marker comment is removed too
+2026-12-17T08:14:43.5752036Z 
+2026-12-17T08:14:43.5752381Z -- B6. transactional apply and rollback --
+2026-12-17T08:14:43.6046534Z [OK]  Nginx 重启 完成 
+2026-12-17T08:14:44.1088136Z   PASS: apply succeeds when nginx -t passes
+2026-12-17T08:14:44.1101049Z   PASS: applied content reaches the managed fragment
+2026-12-17T08:14:44.1418507Z [错误]  Nginx 配置校验失败, 已恢复原转发配置 
+2026-12-17T08:14:44.1556770Z [错误]  恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志 
+2026-12-17T08:14:44.1557528Z   PASS: apply fails when nginx -t rejects the config
+2026-12-17T08:14:44.1569303Z   PASS: failed apply restores the previous forwarding
+2026-12-17T08:14:44.1581626Z   PASS: failed apply does not leave the rejected target behind
+2026-12-17T08:14:44.1870360Z [错误]  Nginx 配置校验失败, 已恢复原转发配置 
+2026-12-17T08:14:44.1983386Z [错误]  恢复转发配置后 Nginx 校验仍失败, 请查看 Nginx 错误日志 
+2026-12-17T08:14:44.1984112Z   PASS: first-time apply failure is reported
+2026-12-17T08:14:44.1984621Z   PASS: first-time failure leaves no managed fragment
+2026-12-17T08:14:44.1997645Z   PASS: first-time failure leaves no dangling include
+2026-12-17T08:14:44.1998366Z 
+2026-12-17T08:14:44.1998478Z -- B7. role persistence and re-detection --
+2026-12-17T08:14:44.2366674Z   PASS: relay config write succeeds
+2026-12-17T08:14:44.2388324Z   PASS: role is persisted as relay
+2026-12-17T08:14:44.2411111Z   PASS: backend target is persisted
+2026-12-17T08:14:44.2433811Z   PASS: backend port is persisted
+2026-12-17T08:14:44.2455958Z   PASS: listen port is persisted
+2026-12-17T08:14:44.2478521Z   PASS: listen address is persisted
+2026-12-17T08:14:44.2500877Z   PASS: relay is recorded as enabled
+2026-12-17T08:14:44.2523371Z   PASS: nginx build version is persisted
+2026-12-17T08:14:44.2545894Z   PASS: relay config carries no xray_version
+2026-12-17T08:14:44.2568164Z   PASS: relay config carries no UUID client
+2026-12-17T08:14:44.2734768Z   PASS: role is re-detected from install_config.json
+2026-12-17T08:14:44.2735082Z   PASS: re-detected role is relay
+2026-12-17T08:14:44.2735324Z   PASS: re-detected backend host is restored
+2026-12-17T08:14:44.2735623Z   PASS: re-detected listen port is restored
+2026-12-17T08:14:44.2735893Z   PASS: generic port mirrors the relay listen port
+2026-12-17T08:14:44.2736166Z   PASS: re-detected mode is not an Xray mode
+2026-12-17T08:14:44.2811863Z   PASS: node config is not treated as relay
+2026-12-17T08:14:44.2812153Z   PASS: node role stays node
+2026-12-17T08:14:44.2812288Z 
+2026-12-17T08:14:44.2812438Z -- B8. preflight refusal (no mixing with a managed node) --
+2026-12-17T08:14:44.2856493Z   PASS: clean host passes preflight
+2026-12-17T08:14:44.2940466Z [错误]  检测到已有普通节点安装, 中转节点需要独立服务器 
+2026-12-17T08:14:44.2952789Z [警告]  请先卸载原节点或改用普通节点安装, 本脚本不会覆盖现有配置 
+2026-12-17T08:14:44.2953280Z   PASS: existing node install is refused
+2026-12-17T08:14:44.3008740Z [错误]  检测到脚本管理的 Nginx 站点配置: /tmp/tmp.BZy99nbgTd/conf/nginx/00-xray.conf 
+2026-12-17T08:14:44.3021343Z [警告]  中转节点不能与普通节点或受管站点混装, 请先手动处理 
+2026-12-17T08:14:44.3021861Z   PASS: managed nginx site is refused
+2026-12-17T08:14:44.3078294Z [错误]  检测到 Xray 配置文件: /tmp/tmp.BZy99nbgTd/xray/config.json 
+2026-12-17T08:14:44.3091228Z [警告]  中转节点不安装 Xray, 请先手动处理现有 Xray 配置 
+2026-12-17T08:14:44.3091691Z   PASS: pre-existing Xray config is refused
+2026-12-17T08:14:44.3294608Z   PASS: reconfiguring the relay itself is allowed
+2026-12-17T08:14:44.3294835Z 
+2026-12-17T08:14:44.3294936Z -- B9. relay path never touches Xray --
+2026-12-17T08:14:44.3316276Z   PASS: install_nginx_relay does not install Xray
+2026-12-17T08:14:44.3337467Z   PASS: install_nginx_relay never writes an Xray config
+2026-12-17T08:14:44.3364789Z   PASS: relay function family was found
+2026-12-17T08:14:44.3839483Z   PASS: no relay function calls Xray installation or UUID generation
+2026-12-17T08:14:44.3854883Z   PASS: judge_mode hydrates the relay role
+2026-12-17T08:14:44.3870641Z   PASS: uninstall branches to relay_uninstall
+2026-12-17T08:14:44.3886204Z   PASS: nginx update branches to nginx_update_relay
+2026-12-17T08:14:44.3902327Z   PASS: main menu branches to menu_relay_main
+2026-12-17T08:14:44.3918338Z   PASS: show/status branches to relay output
+2026-12-17T08:14:44.3935026Z   PASS: offline root mutations bootstrap the relay role
+2026-12-17T08:14:44.3956603Z   PASS: relay menu exposes no Rill/Xray-agent entry
+2026-12-17T08:14:44.3978052Z   PASS: relay menu exposes no UUID/user management
+2026-12-17T08:14:44.3993583Z   PASS: client-side guidance states keys stay unchanged
+2026-12-17T08:14:44.4009531Z   PASS: TCP reachability is not sold as a REALITY handshake
+2026-12-17T08:14:44.4009737Z 
+2026-12-17T08:14:44.4009824Z ============================================================
+2026-12-17T08:14:44.4009994Z   Result: 112 passed, 0 failed
+2026-12-17T08:14:44.4010140Z ============================================================
+2026-12-17T08:14:44.4311019Z ============================================================
+2026-12-17T08:14:44.4311284Z   Stage 03: native GeoData download + hot reload
+2026-12-17T08:14:44.4311461Z ============================================================
+2026-12-17T08:14:44.4403598Z 
+2026-12-17T08:14:44.4403778Z -- A. generated geodata block --
+2026-12-17T08:14:44.4581489Z   PASS: cron uses the standard five fields
+2026-12-17T08:14:44.4607722Z   PASS: cron keeps the legacy weekly cadence
+2026-12-17T08:14:44.4633810Z   PASS: both assets are declared
+2026-12-17T08:14:44.4700900Z   PASS: every asset URL is HTTPS
+2026-12-17T08:14:44.4727375Z   PASS: assets keep the Loyalsoldier source (routing semantics unchanged)
+2026-12-17T08:14:44.4753887Z   PASS: asset entries use the documented 'file' field
+2026-12-17T08:14:44.4807223Z   PASS: state starts as absent
+2026-12-17T08:14:44.5051107Z   PASS: apply succeeds
+2026-12-17T08:14:44.5144507Z   PASS: state becomes managed
+2026-12-17T08:14:44.5162476Z true
+2026-12-17T08:14:44.5164676Z   PASS: block is stored at the config root
+2026-12-17T08:14:44.5182720Z true
+2026-12-17T08:14:44.5184870Z   PASS: existing config keys survive
+2026-12-17T08:14:44.5210657Z   PASS: config stays private (600)
+2026-12-17T08:14:44.5302499Z   PASS: second apply is idempotent
+2026-12-17T08:14:44.5325501Z   PASS: assets are not duplicated
+2026-12-17T08:14:44.5456723Z   PASS: custom geodata is treated as custom
+2026-12-17T08:14:44.5563762Z [信息]  检测到自定义 geodata 配置, 保留原样 
+2026-12-17T08:14:44.5564074Z   PASS: custom geodata is not rejected
+2026-12-17T08:14:44.5587666Z   PASS: custom cron is preserved
+2026-12-17T08:14:44.5623553Z   PASS: unparsable config reports invalid
+2026-12-17T08:14:44.5668461Z [警告]  Xray 配置无法解析, 跳过 GeoData 原生配置 
+2026-12-17T08:14:44.5668820Z   PASS: unparsable config is not rewritten
+2026-12-17T08:14:44.5695908Z   PASS: unparsable config is left byte-identical
+2026-12-17T08:14:44.5696053Z 
+2026-12-17T08:14:44.5696126Z -- B. asset layout and systemd sandbox --
+2026-12-17T08:14:44.5935558Z   PASS: layout passes when both .dat files exist
+2026-12-17T08:14:44.5973498Z   PASS: asset directory resolves to the managed directory
+2026-12-17T08:14:44.6017845Z [警告]  缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置 
+2026-12-17T08:14:44.6018156Z   PASS: a missing .dat is refused
+2026-12-17T08:14:44.6085360Z [警告]  缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置 
+2026-12-17T08:14:44.6085578Z   PASS: a symlinked .dat is refused
+2026-12-17T08:14:44.6220519Z [警告]  GeoData 资源目录与 Xray 实际读取路径不一致, 跳过原生配置: /tmp/tmp.DIlID2UobD/usr/local/share/xray 
+2026-12-17T08:14:44.6221192Z   PASS: an asset directory Xray does not read is refused
+2026-12-17T08:14:44.6321936Z   PASS: ProtectSystem=strict without ReadWritePaths is refused
+2026-12-17T08:14:44.6391547Z   PASS: an explicit ReadWritePaths for the asset directory is accepted
+2026-12-17T08:14:44.6481860Z   PASS: multiple ReadWritePaths lines are additive
+2026-12-17T08:14:44.6550485Z   PASS: the pinned unit (no sandbox directives) is accepted
+2026-12-17T08:14:44.6705960Z   PASS: a drop-in can grant the write path
+2026-12-17T08:14:44.6778704Z   PASS: XRAY_LOCATION_ASSET overrides the resolved directory
+2026-12-17T08:14:44.6904868Z   PASS: an overridden asset directory can still match
+2026-12-17T08:14:44.6905095Z 
+2026-12-17T08:14:44.6905230Z -- C. permissions stay scoped to the asset directory --
+2026-12-17T08:14:44.7155426Z   PASS: permissions are applied for a non-root service account
+2026-12-17T08:14:44.7179787Z   PASS: the asset directory becomes group-writable (0770)
+2026-12-17T08:14:44.7203855Z   PASS: geoip.dat becomes group-writable only (0660)
+2026-12-17T08:14:44.7227851Z   PASS: geosite.dat becomes group-writable only (0660)
+2026-12-17T08:14:44.7241562Z   PASS: the directory stays owned by root, group is the service group
+2026-12-17T08:14:44.7254715Z   PASS: the data files are handed to the service account
+2026-12-17T08:14:44.7270886Z   PASS: both data files are handed over
+2026-12-17T08:14:44.7285865Z   PASS: the config file is not chowned by the geodata step
+2026-12-17T08:14:44.7300979Z   PASS: private keys are not chowned by the geodata step
+2026-12-17T08:14:44.7325542Z   PASS: the private key mode is untouched
+2026-12-17T08:14:44.7349677Z   PASS: the config mode is untouched
+2026-12-17T08:14:44.7449284Z   PASS: root service account needs no ownership change
+2026-12-17T08:14:44.7473069Z   PASS: root service account keeps the data files world-readable
+2026-12-17T08:14:44.7513978Z   PASS: native_configured is false without a geodata block
+2026-12-17T08:14:44.7859142Z   PASS: native_configured is true with the managed block
+2026-12-17T08:14:44.7859404Z 
+2026-12-17T08:14:44.7859509Z -- D. cron de-duplication --
+2026-12-17T08:14:44.8028908Z   PASS: the managed entry is recognised
+2026-12-17T08:14:44.8079015Z   PASS: only one managed entry is matched
+2026-12-17T08:14:44.8161054Z   PASS: removal is skipped while the config is not native
+2026-12-17T08:14:44.8601588Z [OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+2026-12-17T08:14:44.8601985Z   PASS: removal succeeds once the native schedule is managed
+2026-12-17T08:14:44.8627372Z   PASS: the managed entry is gone
+2026-12-17T08:14:44.8640643Z   PASS: the user's own schedule is preserved
+2026-12-17T08:14:44.8895156Z   PASS: a hand-written updater at another path is preserved
+2026-12-17T08:14:44.8919197Z   PASS: the project's own updater is still removed
+2026-12-17T08:14:44.8919609Z   PASS: the legacy updater is kept as a manual rescue tool
+2026-12-17T08:14:44.8932822Z   PASS: the legacy updater still performs a transactional update
+2026-12-17T08:14:44.8933106Z 
+2026-12-17T08:14:44.8933231Z -- E. role scoping and install-chain wiring --
+2026-12-17T08:14:44.9110537Z   PASS: relay never gets a geodata block
+2026-12-17T08:14:44.9146577Z   PASS: relay never touches the cron table
+2026-12-17T08:14:44.9163172Z   PASS: relay install does not call the geodata step
+2026-12-17T08:14:44.9214996Z   PASS: native enable is wired into the ws+tls chain
+2026-12-17T08:14:44.9267625Z   PASS: native enable is wired into the reality chain
+2026-12-17T08:14:44.9318531Z   PASS: native enable is wired into the ws-only chain
+2026-12-17T08:14:44.9429518Z   PASS: cron cleanup runs only after a successful restart
+2026-12-17T08:14:44.9445932Z   PASS: the official installer's 644 reset is answered by a re-apply
+2026-12-17T08:14:44.9462708Z   PASS: the re-apply is guarded by the managed state
+2026-12-17T08:14:45.0489495Z   PASS: xray run -test is executed against the resolved asset directory
+2026-12-17T08:14:45.0515895Z   PASS: the block is written after a passing test
+2026-12-17T08:14:45.1265775Z [错误]  加入 geodata 后 Xray 配置测试失败, 已恢复原配置 
+2026-12-17T08:14:45.1266174Z   PASS: a config test that fails after the write aborts the step
+2026-12-17T08:14:45.1290192Z   PASS: the config is restored byte-identically on failure
+2026-12-17T08:14:45.1313548Z   PASS: no geodata block leaks into a failed deploy
+2026-12-17T08:14:45.1677196Z [警告]  当前 Xray 配置未通过 xray run -test, 跳过 GeoData 原生配置 
+2026-12-17T08:14:45.1677586Z   PASS: a config that was already invalid is skipped, not fatal
+2026-12-17T08:14:45.1699942Z   PASS: an already-invalid config is left untouched
+2026-12-17T08:14:45.1702437Z   SKIP: service-account write probe needs root (container/CI covers it)
+2026-12-17T08:14:45.1702681Z 
+2026-12-17T08:14:45.1702772Z -- F. traffic_blocker reporting --
+2026-12-17T08:14:45.1715979Z   PASS: traffic_blocker defines the native cron reader
+2026-12-17T08:14:45.1747679Z   PASS: the native reader reads .geodata.cron
+2026-12-17T08:14:45.1777304Z   PASS: the assets validator requires HTTPS
+2026-12-17T08:14:45.1806741Z   PASS: the legacy cron reader only targets the project updater
+2026-12-17T08:14:45.1848908Z   PASS: the GeoData menu no longer offers a migration choice
+2026-12-17T08:14:45.1881612Z   PASS: the GeoData menu never calls the migration function
+2026-12-17T08:14:45.1894276Z   PASS: the summary distinguishes a remaining legacy task
+2026-12-17T08:14:45.1906767Z   PASS: the summary shows a failed migration marker
+2026-12-17T08:14:45.1936446Z   PASS: the native summary is honest about the missing success record
+2026-12-17T08:14:45.1967311Z   PASS: the native summary does not read geo_version.json
+2026-12-17T08:14:45.1996166Z   PASS: the native summary reports the real schedule
+2026-12-17T08:14:45.2025076Z   PASS: the summary does not re-describe custom config as native
+2026-12-17T08:14:45.2054309Z   PASS: the state header names the automatic-refresh state
+2026-12-17T08:14:45.2082750Z   PASS: the state header names the not-enabled state
+2026-12-17T08:14:45.2111659Z   PASS: the state header names the custom-config state
+2026-12-17T08:14:45.2140936Z   PASS: the state header names the invalid-config state
+2026-12-17T08:14:45.2170041Z   PASS: the state header names the migration-failure state
+2026-12-17T08:14:45.2198950Z   PASS: the menu prints the state header before the summary
+2026-12-17T08:14:45.2228099Z   PASS: manual refresh announces the current automatic-refresh state
+2026-12-17T08:14:45.2257538Z   PASS: manual refresh reports its write location and restart status
+2026-12-17T08:14:45.2292104Z   PASS: no user-visible '救援' wording remains in GeoData paths
+2026-12-17T08:14:45.2509494Z   PASS: CJK table width counts wide chars once
+2026-12-17T08:14:45.2587481Z   PASS: Cyrillic text stays single-cell
+2026-12-17T08:14:45.2619461Z   PASS: box-drawing characters stay single-cell
+2026-12-17T08:14:45.2698137Z   PASS: the menu maps a failed restart marker
+2026-12-17T08:14:45.2698371Z   PASS: the menu keeps the marker timestamp
+2026-12-17T08:14:45.2843592Z   PASS: no native cron before the block exists
+2026-12-17T08:14:45.3128397Z   PASS: the native cron is reported once configured
+2026-12-17T08:14:45.3150217Z   PASS: a valid managed block passes the asset check
+2026-12-17T08:14:45.3212705Z   PASS: a plain-HTTP asset is rejected
+2026-12-17T08:14:45.3270243Z   PASS: an empty asset list is rejected
+2026-12-17T08:14:45.3640942Z   PASS: a recent file reports recent
+2026-12-17T08:14:45.3732918Z   PASS: a file older than a week reports pending
+2026-12-17T08:14:45.3824190Z   PASS: a file older than a month reports stale
+2026-12-17T08:14:45.3843306Z   PASS: a missing file reports missing
+2026-12-17T08:14:45.3843489Z 
+2026-12-17T08:14:45.3843619Z -- G. legacy install -> native geodata migration --
+2026-12-17T08:14:45.3953642Z   PASS: legacy migration sees the old cron entry
+2026-12-17T08:14:45.4191057Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:45.4837112Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:45.5143023Z [OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+2026-12-17T08:14:45.5156361Z [OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+2026-12-17T08:14:45.5175194Z   PASS: legacy real directory is migrated and linked
+2026-12-17T08:14:45.5175545Z   PASS: the old real directory is replaced by a symlink
+2026-12-17T08:14:45.5204618Z   PASS: the symlink points at the managed directory
+2026-12-17T08:14:45.5230504Z   PASS: legacy data is present in the managed directory
+2026-12-17T08:14:45.5249456Z true
+2026-12-17T08:14:45.5251656Z   PASS: native geodata block is written
+2026-12-17T08:14:45.5281236Z   PASS: xray run -test was executed during migration
+2026-12-17T08:14:45.5305500Z   PASS: the project's old cron entry is removed after success
+2026-12-17T08:14:45.5318164Z   PASS: a hand-written cron entry is preserved
+2026-12-17T08:14:45.5318584Z   PASS: successful migration clears the failure marker
+2026-12-17T08:14:45.6033569Z   PASS: migration is idempotent on a second run
+2026-12-17T08:14:45.6059729Z   PASS: the second run does not rewrite the config
+2026-12-17T08:14:45.6084195Z   PASS: the second run leaves no duplicate cron
+2026-12-17T08:14:45.6808844Z   PASS: a managed re-run does not claim a migration
+2026-12-17T08:14:45.6955990Z [OK]  已恢复 GeoData 资源目录软链: /tmp/tmp.DIlID2UobD/usr/local/share/xray 
+2026-12-17T08:14:45.7564928Z   PASS: a missing asset symlink is recreated
+2026-12-17T08:14:45.7594544Z   PASS: the recreated symlink points at the managed directory
+2026-12-17T08:14:45.7851313Z [警告]  旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录: custom 
+2026-12-17T08:14:45.7914427Z [警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+2026-12-17T08:14:45.7914996Z   PASS: migration fails closed on a legacy subdirectory/symlink
+2026-12-17T08:14:45.7915758Z   PASS: the legacy directory is still a real directory
+2026-12-17T08:14:45.7941746Z   PASS: the legacy subdirectory content survives
+2026-12-17T08:14:45.7942171Z   PASS: the legacy symlink survives
+2026-12-17T08:14:45.7955350Z   PASS: the failed migration keeps the old cron
+2026-12-17T08:14:45.7979539Z   PASS: the failed migration leaves no .geodata block
+2026-12-17T08:14:45.8266434Z [警告]  迁移后缺少 geoip.dat/geosite.dat, 保留原目录: /tmp/tmp.DIlID2UobD/usr/local/share/xray 
+2026-12-17T08:14:45.8329673Z [警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+2026-12-17T08:14:45.8330318Z   PASS: migration fails when only one .dat exists
+2026-12-17T08:14:45.8330944Z   PASS: the partial copy is removed from the managed directory
+2026-12-17T08:14:45.8610523Z [警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.DIlID2UobD/usr/local/share/xray.legacy-migrate.8159 
+2026-12-17T08:14:45.8622910Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:45.9265911Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:45.9569066Z [OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+2026-12-17T08:14:45.9582033Z [OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+2026-12-17T08:14:45.9602092Z   PASS: migration succeeds with a same-named managed file
+2026-12-17T08:14:45.9639068Z   PASS: the differing legacy file is kept in a backup
+2026-12-17T08:14:45.9661795Z   PASS: the backup keeps the legacy content
+2026-12-17T08:14:45.9967420Z [信息]  检测到自定义 geodata 配置, 保留原样且不改动旧刷新任务 
+2026-12-17T08:14:45.9967872Z   PASS: custom geodata migration is skipped
+2026-12-17T08:14:45.9994247Z   PASS: custom geodata config is unchanged
+2026-12-17T08:14:46.0006888Z   PASS: custom geodata keeps the old cron
+2026-12-17T08:14:46.0007501Z   PASS: custom geodata keeps the real asset directory
+2026-12-17T08:14:46.0007958Z   PASS: custom geodata clears a stale failure marker
+2026-12-17T08:14:46.0346162Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.0982923Z [错误]  加入 geodata 后 Xray 配置测试失败, 已恢复原配置 
+2026-12-17T08:14:46.1048002Z [警告]  GeoData 自动刷新启用失败, 保留旧刷新任务 
+2026-12-17T08:14:46.1049029Z   PASS: a post-write config test failure aborts migration
+2026-12-17T08:14:46.1075562Z   PASS: the original config is restored on failure
+2026-12-17T08:14:46.1089021Z   PASS: the old cron remains when native migration fails
+2026-12-17T08:14:46.1113443Z   PASS: no native block leaks into the failed migration
+2026-12-17T08:14:46.1126693Z   PASS: a failed config test records the migration failure marker
+2026-12-17T08:14:46.1355002Z mkdir: Already exists
+2026-12-17T08:14:46.1424349Z [警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+2026-12-17T08:14:46.1424677Z   PASS: a blocked asset directory aborts migration
+2026-12-17T08:14:46.1438736Z   PASS: the old cron remains when the managed path is blocked
+2026-12-17T08:14:46.1452086Z   PASS: a blocked layout records the failure marker
+2026-12-17T08:14:46.1678305Z [警告]  旧 GeoData 文件复制失败, 保留原目录: /tmp/tmp.DIlID2UobD/usr/local/share/xray/geoip.dat 
+2026-12-17T08:14:46.1744551Z [警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+2026-12-17T08:14:46.1749085Z   PASS: a failed copy (unwritable target) aborts migration
+2026-12-17T08:14:46.1759175Z   PASS: the old cron remains when the copy fails
+2026-12-17T08:14:46.1759855Z   PASS: the old real asset directory is kept when the copy fails
+2026-12-17T08:14:46.1773202Z   PASS: a copy failure records the failure marker
+2026-12-17T08:14:46.2161596Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.2814912Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:46.2924989Z [错误]  Xray 重启失败, 正在回滚 GeoData 原生配置 
+2026-12-17T08:14:46.2992267Z [错误]  RECOVERY REQUIRED: 原配置恢复或服务重启失败, 备份保留于 /tmp/tmp.DIlID2UobD/idleleo/conf/xray/config.json.legacy-migrate.SuLhjy 
+2026-12-17T08:14:46.2993040Z   PASS: an Xray restart failure aborts migration
+2026-12-17T08:14:46.3018947Z   PASS: the original config is restored after a restart failure
+2026-12-17T08:14:46.3031597Z   PASS: the old cron remains after a restart failure
+2026-12-17T08:14:46.3044951Z   PASS: a failed recovery records the recovery marker
+2026-12-17T08:14:46.3394148Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.4063200Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:46.4180210Z [错误]  Xray 重启失败, 正在回滚 GeoData 原生配置 
+2026-12-17T08:14:46.4264843Z [警告]  已恢复原配置并重启 Xray, 保留旧刷新任务 
+2026-12-17T08:14:46.4265786Z   PASS: a restart failure still aborts migration
+2026-12-17T08:14:46.4293052Z   PASS: the original config is restored before the rollback restart
+2026-12-17T08:14:46.4308805Z   PASS: the rollback restart removes the recovery backup
+2026-12-17T08:14:46.4322484Z   PASS: a rolled-back restart records the restart marker
+2026-12-17T08:14:46.4336033Z   PASS: the old cron remains after the rollback restart
+2026-12-17T08:14:46.4687755Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.5360608Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:46.5668858Z [OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+2026-12-17T08:14:46.5681570Z [OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+2026-12-17T08:14:46.5701740Z   PASS: migration succeeds with a hidden regular file
+2026-12-17T08:14:46.5727646Z   PASS: the hidden regular file is migrated
+2026-12-17T08:14:46.5728714Z   PASS: the old tree is replaced by a symlink after the hidden migration
+2026-12-17T08:14:46.6044608Z [警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.DIlID2UobD/usr/local/share/xray.legacy-migrate.8159 
+2026-12-17T08:14:46.6057175Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.6722116Z [OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+2026-12-17T08:14:46.7026877Z [OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+2026-12-17T08:14:46.7040488Z [OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+2026-12-17T08:14:46.7059129Z   PASS: a conflicting hidden file keeps the legacy backup
+2026-12-17T08:14:46.7084445Z   PASS: the managed hidden file wins
+2026-12-17T08:14:46.7107255Z   PASS: the legacy hidden content survives in the backup
+2026-12-17T08:14:46.7264371Z [警告]  迁移后缺少 geoip.dat/geosite.dat, 保留原目录: /tmp/tmp.DIlID2UobD/usr/local/share/xray 
+2026-12-17T08:14:46.7264941Z   PASS: set_xray_config_path rejects a single .dat
+2026-12-17T08:14:46.7265390Z   PASS: the rejected entry point keeps the old directory
+2026-12-17T08:14:46.7265746Z   PASS: the rejected entry point leaves no partial .dat
+2026-12-17T08:14:46.7266077Z   PASS: the rejected entry point does not touch the config symlink
+2026-12-17T08:14:46.7443638Z [警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.DIlID2UobD/usr/local/share/xray.legacy-migrate.8159 
+2026-12-17T08:14:46.7456027Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.7479642Z   PASS: set_xray_config_path succeeds with a same-name conflict
+2026-12-17T08:14:46.7505190Z   PASS: the managed content still wins
+2026-12-17T08:14:46.7527865Z   PASS: the legacy conflict is backed up
+2026-12-17T08:14:46.7528251Z   PASS: the entry point links the config path
+2026-12-17T08:14:46.7528589Z   PASS: the entry point leaves the asset symlink in place
+2026-12-17T08:14:46.7767308Z [OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.DIlID2UobD/idleleo/share/xray 
+2026-12-17T08:14:46.7790508Z   PASS: set_xray_config_path migrates hidden files
+2026-12-17T08:14:46.7816664Z   PASS: the hidden file reached the managed directory
+2026-12-17T08:14:46.7817124Z   PASS: the entry point replaced the old tree with a symlink
+2026-12-17T08:14:46.7937298Z [警告]  旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录: custom 
+2026-12-17T08:14:46.7938076Z   PASS: set_xray_config_path fails closed on non-regular entries
+2026-12-17T08:14:46.7938460Z   PASS: a non-regular entry keeps the legacy tree
+2026-12-17T08:14:46.7938783Z   PASS: a rejected entry point leaves no config symlink
+2026-12-17T08:14:46.7955404Z   PASS: xray_install checks the layout migration result
+2026-12-17T08:14:46.7971830Z   PASS: xray_update checks the layout migration result
+2026-12-17T08:14:46.7972034Z 
+2026-12-17T08:14:46.7972170Z -- H. legacy cron PATH resolution --
+2026-12-17T08:14:46.8066301Z   PASS: cron PATH resolves the pinned Xray binary
+2026-12-17T08:14:46.8078938Z   PASS: the resolved path is the configured bin directory
+2026-12-17T08:14:46.8159275Z   PASS: a missing binary returns non-zero
+2026-12-17T08:14:46.8171696Z   PASS: an explicit XRAY_BIN_DIR is authoritative (no system fallback)
+2026-12-17T08:14:46.8222789Z   PASS: legacy migration never runs for relay
+2026-12-17T08:14:46.8222991Z 
+2026-12-17T08:14:46.8223106Z -- I. no legacy evidence is left untouched --
+2026-12-17T08:14:46.8464954Z   PASS: an absent .geodata with no legacy marker is not re-enabled
+2026-12-17T08:14:46.8490222Z   PASS: the no-evidence config is unchanged
+2026-12-17T08:14:46.8515400Z   PASS: the no-evidence crontab is unchanged
+2026-12-17T08:14:46.8515708Z   PASS: the no-evidence run does not restart Xray
+2026-12-17T08:14:46.8516026Z   PASS: the no-evidence run does not run xray -test
+2026-12-17T08:14:46.8516317Z -- I-b. automatic migration wiring --
+2026-12-17T08:14:46.8532270Z   PASS: the startup hook still runs the migration
+2026-12-17T08:14:46.8583799Z   PASS: the startup hook is gated by legacy evidence
+2026-12-17T08:14:46.8634258Z   PASS: -u runs the newly installed script's migration in the same run
+2026-12-17T08:14:46.8685220Z   PASS: the internal migration command is a root-only offline mutation
+2026-12-17T08:14:46.8735875Z   PASS: the internal migration command is dispatched
+2026-12-17T08:14:46.8736101Z 
+2026-12-17T08:14:46.8736248Z -- J. automatic-refresh status header and manual refresh --
+2026-12-17T08:14:46.9310457Z   PASS: native state header says automatic refresh is on
+2026-12-17T08:14:46.9324678Z   PASS: native state header shows the schedule and its meaning
+2026-12-17T08:14:46.9338968Z   PASS: native state header says no manual action is needed
+2026-12-17T08:14:46.9352879Z   PASS: native state header contains no legacy wording
+2026-12-17T08:14:46.9601269Z   PASS: no-cron header says automatic refresh is off
+2026-12-17T08:14:46.9615186Z   PASS: no-cron header says this run will not refresh automatically
+2026-12-17T08:14:46.9865720Z   PASS: legacy-cron header names the remaining task and automatic retry
+2026-12-17T08:14:47.0171488Z   PASS: custom-config header says this project will not take over
+2026-12-17T08:14:47.0263713Z   PASS: invalid-config header names the parse failure and asks for a fix
+2026-12-17T08:14:47.0932841Z   PASS: failure header includes the recorded reason and automatic retry
+2026-12-17T08:14:47.1042838Z   PASS: the menu refresh path never writes a cron entry
+2026-12-17T08:14:47.1043148Z 
+2026-12-17T08:14:47.1043265Z ============================================================
+2026-12-17T08:14:47.1043541Z Result: 214 passed, 0 failed, 1 skipped
+2026-12-17T08:14:47.1043791Z ============================================================
+2026-12-17T08:14:47.1827014Z ============================================================
+2026-12-17T08:14:47.1827454Z   Stage 05: -u migrates automatically in the same run (simulated 3.3.5)
+2026-12-17T08:14:47.1827802Z ============================================================
+2026-12-17T08:14:47.2566310Z   PASS: the non-interactive -u --yes update exits 0
+2026-12-17T08:14:47.2579441Z   PASS: the update replaced the script with the downloaded version
+2026-12-17T08:14:47.2605096Z   SKIP: same-run migration assertions need root (container covers them)
+2026-12-17T08:14:47.2629485Z   PASS: -u leaves migration to the startup hook when not root
+2026-12-17T08:14:47.2629855Z   PASS: -u keeps the old real asset directory when not root
+2026-12-17T08:14:47.3952783Z   PASS: the next startup migration exits 0
+2026-12-17T08:14:47.3953054Z   PASS: the next startup creates the managed symlink
+2026-12-17T08:14:47.3976311Z   PASS: the next startup points the symlink at the managed directory
+2026-12-17T08:14:47.3994751Z true
+2026-12-17T08:14:47.3997009Z   PASS: the next startup writes the native geodata block
+2026-12-17T08:14:47.4026478Z   PASS: the next startup runs xray run -test
+2026-12-17T08:14:47.4039680Z   PASS: the next startup restarts the active service
+2026-12-17T08:14:47.4064309Z   PASS: the next startup removes the project's old cron
+2026-12-17T08:14:47.4076667Z   PASS: the hand-written cron entry is preserved
+2026-12-17T08:14:47.4079587Z   PASS: the migration failure marker is absent after success
+2026-12-17T08:14:47.4892661Z   PASS: the startup migration is idempotent
+2026-12-17T08:14:47.4917225Z   PASS: the second run does not rewrite the config
+2026-12-17T08:14:47.4942422Z   PASS: the second run does not duplicate the cron table
+2026-12-17T08:14:47.5588469Z   PASS: a failed xray -test makes the startup migration non-zero
+2026-12-17T08:14:47.5600765Z   PASS: the old cron survives a failed migration
+2026-12-17T08:14:47.5623983Z   PASS: the failed migration does not write .geodata
+2026-12-17T08:14:47.5637154Z   PASS: the failed migration records a failure marker
+2026-12-17T08:14:47.6850678Z   PASS: the retry after a failed migration succeeds
+2026-12-17T08:14:47.6875436Z   PASS: the retry removes the old cron
+2026-12-17T08:14:47.6894240Z true
+2026-12-17T08:14:47.6896478Z   PASS: the retry writes the native block
+2026-12-17T08:14:47.6897191Z   PASS: the retry clears the failure marker
+2026-12-17T08:14:47.6897460Z 
+2026-12-17T08:14:47.6897626Z ============================================================
+2026-12-17T08:14:47.6898204Z   Stage 05b: real v3.3.2 cannot migrate in the same process
+2026-12-17T08:14:47.6898562Z ============================================================
+2026-12-17T08:14:48.1977855Z   PASS: downloaded real v3.3.2 matches its pinned SHA256
+2026-12-17T08:14:48.1993003Z   PASS: real v3.3.2 has no same-run migration hook
+2026-12-17T08:14:48.2008371Z   PASS: the new script has the same-run migration hook
+2026-12-17T08:14:48.2008719Z Result: 27 passed, 0 failed
+2026-12-17T08:14:48.2008913Z ============================================================
+2026-12-17T08:14:59.4467154Z ============================================================
+2026-12-17T08:14:59.4467524Z   ANSI color output regression
+2026-12-17T08:14:59.4467767Z ============================================================
+2026-12-17T08:14:59.4467940Z 
+2026-12-17T08:14:59.4468066Z -- A. static color definition / output scan --
+2026-12-17T08:14:59.4468386Z   PASS: no color variable stores the literal text \033 (found 0)
+2026-12-17T08:14:59.4468816Z   PASS: literal color definitions never reach a non-interpreting call (found 0)
+2026-12-17T08:14:59.4469242Z   INFO: 9 color definitions, 1373 color-bearing lines, 3 non-%b sites, 0 leaks
+2026-12-17T08:14:59.4469695Z   INFO: non-%b sites are safe because definitions hold real ESC bytes or are empty
+2026-12-17T08:14:59.4470050Z   PASS: no production output path carries a literal ANSI escape (found 0)
+2026-12-17T08:14:59.4470297Z   FAIL: no README/doc example carries a literal ANSI escape (found 1)
+2026-12-17T08:14:59.4470556Z   PASS: every test fixture literal is annotated with color-test-fixture (missing 0)
+2026-12-17T08:14:59.4473403Z   INFO: tracked files scanned: 93304; types={'.1': 16, '.10': 2, '.20-1794899963130234017': 1, '.20-1795042738305824111': 1, '.24': 2, '.24-1794899963141268296': 1, '.24-1794899963162758434': 1, '.24-1795042738314795554': 1, '.24-1795042738331185219': 1, '.25': 2, '.26': 2, '.active': 192, '.bin': 2, '.body': 213, '.conf': 372, '.crt': 43, '.csr': 2, '.csv': 3, '.dat': 32, '.debian12': 1, '.default': 28, '.diff': 10, '.dockerfile': 3, '.dockerignore': 1, '.doctor-i18n': 1, '.editorconfig': 1, '.err': 4882, '.exit': 1, '.exp': 99, '.ext': 14, '.fp': 96, '.gitattributes': 1, '.gitignore': 1, '.go': 280, '.grpcservers': 8, '.html': 7, '.idleleo-phase01-sandbox': 123, '.in': 1, '.inf': 13, '.json': 17749, '.jsonl': 946, '.local': 20, '.lock': 73, '.log': 28429, '.mailmap': 1, '.managed-by-idleleo': 4, '.matrix-tools': 1, '.md': 880, '.mod': 3, '.mode': 2, '.mode-owner': 174, '.modes': 4, '.ops-users-done': 13, '.original': 1, '.out': 2507, '.patch': 1, '.path': 5, '.pem': 186, '.pid': 212, '.po': 6, '.pot': 1, '.pub': 4, '.py': 462, '.raw': 2, '.rc': 6621, '.realityservers': 77, '.rules': 9, '.servernames': 57, '.service': 2667, '.sh': 750, '.sha': 591, '.sha256': 1450, '.sha256sum': 8, '.show': 96, '.srl': 1, '.stderr': 11, '.stdout': 8, '.sum': 1, '.summary': 2, '.timer': 19, '.tsv': 486, '.txt': 21261, '.uri': 2, '.url': 18, '.v4': 6, '.v6': 2, '.wsservers': 54, '.xhttpservers': 10, '.yml': 20, 'Dockerfile': 9, 'LICENSE': 1, 'SHA256SUMS': 172, 'SHA256SUMS-round27-final-reconciliation': 1, 'argv': 280, 'backup-cmp': 32, 'candidate-idleleo': 2, 'curl': 2, 'default_qdisc': 16, 'fake-systemctl': 1, 'fake-xray': 2, 'nginx': 4, 'nginx-reloads': 2, 'osrelease': 16, 'rc': 296, 'rill-xray-agent': 13, 'rill-xray-agent-agent': 1, 'rill-xray-agent-apply': 1, 'rill-xray-agent-auto-evaluate': 1, 'rill-xray-agent-root-policy': 1, 'rill-xray-agent-runtime': 1, 'root': 12, 'tcp_available_congestion_control': 16, 'tcp_congestion_control': 16, 'version': 6, 'wget': 2, 'xray': 23, 'xray-starts': 2}
+2026-12-17T08:14:59.4476512Z   INFO: ANSI inventory: total=510664, production-risk=0, docs=1, test-fixtures=172, terminal-evidence=400179, terminal-renderer=7, test-evidence=232, canonical=0, history=109668
+2026-12-17T08:14:59.4477007Z   INFO: ANSI inventory by file type / category:
+2026-12-17T08:14:59.4477212Z     .go          input-sanitizer          1
+2026-12-17T08:14:59.4477372Z     .go          terminal-renderer        7
+2026-12-17T08:14:59.4477758Z     .go          test-fixture             26
+2026-12-17T08:14:59.4477915Z     .json        config-text              3
+2026-12-17T08:14:59.4478186Z     .log         historical-evidence      106493
+2026-12-17T08:14:59.4478355Z     .log         terminal-evidence        400090
+2026-12-17T08:14:59.4478520Z     .log         test-evidence            232
+2026-12-17T08:14:59.4478673Z     .md          doc-example              1
+2026-12-17T08:14:59.4478833Z     .out         historical-evidence      1887
+2026-12-17T08:14:59.4478995Z     .py          terminal-evidence        1
+2026-12-17T08:14:59.4479149Z     .py          test-fixture             123
+2026-12-17T08:14:59.4479308Z     .sh          historical-evidence      1288
+2026-12-17T08:14:59.4479468Z     .sh          real-esc                 15
+2026-12-17T08:14:59.4490080Z     .sh          source-comment           1
+2026-12-17T08:14:59.4490264Z     .sh          test-fixture             23
+2026-12-17T08:14:59.4490436Z     .sh          tooling                  9
+2026-12-17T08:14:59.4490593Z     .sh          tooling-variable         376
+2026-12-17T08:14:59.4490752Z     .txt         terminal-evidence        88
+2026-12-17T08:14:59.4491870Z   DETAIL: docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round149-20261217.md:42: doc-example: 另有一处必要的**精确文件**分类：本轮归档的两份 CI 抓取日志本身包含扫描器反例行（`\x1b` 文本）或 GitHub Actions 原生 SGR 字节，因此把这两个确切路径加入 `.github/test/test_color_output.py` 的 `CAPTURED_TEST_EVIDENCE_FILES`；不是目录豁免，Round149 其
+2026-12-17T08:14:59.4492500Z   PASS: the ANSI scanner flags a Markdown example
+2026-12-17T08:14:59.4492688Z   PASS: the ANSI scanner flags a plain shell output
+2026-12-17T08:14:59.4492878Z   PASS: the Go TTY renderer is an explicit ANSI source
+2026-12-17T08:14:59.4493091Z   PASS: the log escape matcher is classified as an input sanitizer
+2026-12-17T08:14:59.4493304Z   PASS: audit gate logs are captured test evidence
+2026-12-17T08:14:59.4493506Z   PASS: the gate-log exception does not exempt evidence scripts
+2026-12-17T08:14:59.4493755Z   PASS: the narrow sanitizer classification does not exempt other Go output
+2026-12-17T08:14:59.4493997Z   PASS: Go terminal renderer assertions are test fixtures
+2026-12-17T08:14:59.4494200Z   PASS: captured ANSI scanner run is test evidence
+2026-12-17T08:14:59.4494385Z   PASS: Round19 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4494578Z   PASS: Round19 final ANSI scanner output is test evidence
+2026-12-17T08:14:59.4494770Z   PASS: Round28 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4494970Z   PASS: Round28 supplemental ANSI scanner rerun is test evidence
+2026-12-17T08:14:59.4495185Z   PASS: Round28 PTY redaction driver is a capture fixture
+2026-12-17T08:14:59.4495375Z   PASS: Round30 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4495567Z   PASS: Round31 doctor ANSI scanner output is test evidence
+2026-12-17T08:14:59.4495759Z   PASS: Round32 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4495938Z   PASS: Round33 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4496119Z   PASS: Round34 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4496303Z   PASS: Round35 ANSI scanner output is test evidence
+2026-12-17T08:14:59.4496502Z   PASS: Round33 conflict console transcript is terminal evidence
+2026-12-17T08:14:59.4496715Z   PASS: the 2026-12-03 run is first-party terminal evidence
+2026-12-17T08:14:59.4497231Z   PASS: the confirmation checker consumes ESC sequences from captured logs instead of emitting them
+2026-12-17T08:14:59.4497554Z   PASS: captured differential logs are history, not production output
+2026-12-17T08:14:59.4497811Z   PASS: the indexed XHTTP diagnostic capture is treated as historical evidence
+2026-12-17T08:14:59.4498051Z   PASS: test tooling is a fixture regardless of the file name
+2026-12-17T08:14:59.4498280Z   PASS: the Bash certificate replay helper parses captured ESC sequences
+2026-12-17T08:14:59.4498518Z   PASS: the Go certificate replay helper parses captured ESC sequences
+2026-12-17T08:14:59.4498913Z   PASS: the Round19 Go certificate replay helper parses captured ESC sequences
+2026-12-17T08:14:59.4499162Z   PASS: the port-preview PTY capture parses captured ESC sequences
+2026-12-17T08:14:59.4499473Z   PASS: the Bash restore PTY redactor is test tooling
+2026-12-17T08:14:59.4499659Z   PASS: the Bash update PTY redactor is test tooling
+2026-12-17T08:14:59.4499859Z   PASS: the counterexample fixture is correctly reported as red
+2026-12-17T08:14:59.4500089Z   INFO: counterexample literal definition: (1, 'Green', '"\\033[32m"')
+2026-12-17T08:14:59.4500327Z   INFO: counterexample leak: (3, 'plain echo', 'echo "${Green}ok${Font}"')
+2026-12-17T08:14:59.4500480Z 
+2026-12-17T08:14:59.4500556Z -- B. non-TTY / pseudo-TTY runtime output --
+2026-12-17T08:14:59.4500745Z   PASS: non-TTY child exits 0 (got 0)
+2026-12-17T08:14:59.4500909Z   PASS: non-TTY output contains no raw ESC byte
+2026-12-17T08:14:59.4501105Z   PASS: non-TTY output contains no literal \033 / \e / \x1b text
+2026-12-17T08:14:59.4501312Z   PASS: non-TTY output contains no bare control bytes
+2026-12-17T08:14:59.4501492Z   PASS: non-TTY Fail2ban list is plain text
+2026-12-17T08:14:59.4501676Z   PASS: non-TTY stats confirmation prompt is plain text
+2026-12-17T08:14:59.4501933Z   INFO: non-TTY sample: ['', ' 活跃的 Jail 列表: ', '1. sshd']
+2026-12-17T08:14:59.4502109Z   PASS: pseudo-TTY child exits 0 (got 0)
+2026-12-17T08:14:59.4502303Z   PASS: pseudo-TTY output contains green and reset escape sequences
+2026-12-17T08:14:59.4502515Z   PASS: pseudo-TTY confirmation prompt contains red N
+2026-12-17T08:14:59.4502698Z   PASS: pseudo-TTY Fail2ban list still renders text
+2026-12-17T08:14:59.4503091Z   INFO: pseudo-TTY sample: ['统计已开启但缺少 api.listen, 是否补写并重启 Xray [Y/\x1b[31mN\x1b[0m]? ', '\x1b[32m 活跃的 Jail 列表: \x1b[0m']
+2026-12-17T08:14:59.4503365Z   PASS: NO_COLOR pseudo-TTY child exits 0 (got 0)
+2026-12-17T08:14:59.4503572Z   PASS: NO_COLOR has no colour or unsupported ANSI (clear/home allowed)
+2026-12-17T08:14:59.4503789Z   PASS: NO_COLOR output still contains the jail list text
+2026-12-17T08:14:59.4503987Z   PASS: TERM=dumb pseudo-TTY child exits 0 (got 0)
+2026-12-17T08:14:59.4504165Z   PASS: TERM=dumb output contains no raw ESC byte
+2026-12-17T08:14:59.4504285Z 
+2026-12-17T08:14:59.4504349Z -- C. the old 14 leak sites, one by one --
+2026-12-17T08:14:59.4504538Z   PASS: combined/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4504749Z   PASS: combined/tty: expected text and tty color policy
+2026-12-17T08:14:59.4504963Z   PASS: combined/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4505179Z   PASS: combined/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4505402Z   PASS: list_view/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4505612Z   PASS: list_view/tty: expected text and tty color policy
+2026-12-17T08:14:59.4505822Z   PASS: list_view/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4506036Z   PASS: list_view/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4506251Z   PASS: list_unban/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4506461Z   PASS: list_unban/tty: expected text and tty color policy
+2026-12-17T08:14:59.4506681Z   PASS: list_unban/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4507033Z   PASS: list_unban/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4507305Z   PASS: list_trust_add/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4507530Z   PASS: list_trust_add/tty: expected text and tty color policy
+2026-12-17T08:14:59.4507759Z   PASS: list_trust_add/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4507992Z   PASS: list_trust_add/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4508217Z   PASS: list_trust_del/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4508442Z   PASS: list_trust_del/tty: expected text and tty color policy
+2026-12-17T08:14:59.4508667Z   PASS: list_trust_del/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4509003Z   PASS: list_trust_del/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4509229Z   PASS: guard_fail2ban/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4509540Z   PASS: guard_fail2ban/tty: expected text and tty color policy
+2026-12-17T08:14:59.4509762Z   PASS: guard_fail2ban/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4509990Z   PASS: guard_fail2ban/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4510219Z   PASS: guard_file_manager/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4510456Z   PASS: guard_file_manager/tty: expected text and tty color policy
+2026-12-17T08:14:59.4510698Z   PASS: guard_file_manager/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4510944Z   PASS: guard_file_manager/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4511188Z   PASS: guard_traffic_blocker/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4511437Z   PASS: guard_traffic_blocker/tty: expected text and tty color policy
+2026-12-17T08:14:59.4511687Z   PASS: guard_traffic_blocker/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4511942Z   PASS: guard_traffic_blocker/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4512173Z   PASS: root_info/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4512384Z   PASS: root_info/tty: expected text and tty color policy
+2026-12-17T08:14:59.4512597Z   PASS: root_info/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4512817Z   PASS: root_info/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4513036Z   PASS: stats_prompt/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4513263Z   PASS: stats_prompt/tty: expected text and tty color policy
+2026-12-17T08:14:59.4513485Z   PASS: stats_prompt/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4513713Z   PASS: stats_prompt/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4513934Z   PASS: rill_status/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4514148Z   PASS: rill_status/tty: expected text and tty color policy
+2026-12-17T08:14:59.4514395Z   PASS: rill_status/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4514621Z   PASS: rill_status/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4514840Z   PASS: clear_screen/non-tty: expected text and non-tty color policy
+2026-12-17T08:14:59.4515058Z   PASS: clear_screen/tty: expected text and tty color policy
+2026-12-17T08:14:59.4515278Z   PASS: clear_screen/no-color: expected text and no-color color policy
+2026-12-17T08:14:59.4515502Z   PASS: clear_screen/dumb: expected text and dumb color policy
+2026-12-17T08:14:59.4515632Z 
+2026-12-17T08:14:59.4515699Z ============================================================
+2026-12-17T08:14:59.4515865Z   Result: 100 passed, 1 failed
+2026-12-17T08:14:59.4516011Z ============================================================
+2026-12-17T08:14:59.4558190Z ##[error]Process completed with exit code 1.
+2026-12-17T08:14:59.4646438Z Post job cleanup.
+2026-12-17T08:14:59.5248232Z [command]/usr/bin/git version
+2026-12-17T08:14:59.5282167Z git version 2.56.1
+2026-12-17T08:14:59.5308919Z Temporarily overriding HOME='/home/user/work/_temp/60b30fe7-34e7-4231-8252-56de1de804a5' before making global git config changes
+2026-12-17T08:14:59.5309589Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T08:14:59.5312772Z [command]/usr/bin/git config --global --add safe.directory /home/user/work/Xray_bash_onekey/Xray_bash_onekey
+2026-12-17T08:14:59.5350158Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:14:59.5380040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:14:59.5768963Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:14:59.5805385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:14:59.6189728Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:14:59.6220903Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:14:59.6685183Z Cleaning up orphan processes
