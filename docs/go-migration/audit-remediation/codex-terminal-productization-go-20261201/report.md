@@ -1,3 +1,16 @@
+# Round158 增量：沙箱余项（用户信号 / 非交互 / 五类命令六语 / D2 对照）
+
+本轮不改变历史结论与账本分母，完整报告见 [report-cloud-round158-20261218.md](report-cloud-round158-20261218.md)，D2 对照与影响分析见 [d2-task-parity-round158-20261218.md](d2-task-parity-round158-20261218.md)。产品代码**未修改**（`git diff --stat 8c36c7794..HEAD -- internal cmd` 为空）。
+
+- **P1-A 用户流程信号**：add-user 输入页/确认页/高级 UUID 页、remove-user 对象选择页/确认页，zh/en × SIGINT/Ctrl-C/EOF/`0`，共 **40/40 PASS**；每例先等本地化 marker 上屏再注入，rc 精确（130/0），无 `COMMITTED`，root 前后快照逐文件一致、`changedPaths=[]`。证据 [p1a-user-signal-matrix.json](evidence/round158-20261218/p1a-user-signal-matrix.json)。
+- **非交互矩阵**：`/dev/null`、pipe、stdin/stdout redirect、`doctor --json`（含"stdin 空但保持打开"证明不等待输入）、`stats --json`，六语 × 六形态 **36/36 PASS**；无菜单、无 ANSI、JSON 纯 stdout、stdout/stderr 分离。证据 [p2-noninteractive-matrix.json](evidence/round158-20261218/p2-noninteractive-matrix.json)。
+- **五类命令六语人类输出**：doctor / service / update / stats / logs 共 **36/36 PASS**。其中 `doctor`、`stats`、`logs` 失败路径确为本地化；`service status` 是英文 Go 常量且对沙箱根显式拒绝（rc 2），`update status` 是稳定 `key=value` 机器契约——两者**未本地化**，作为已记录缺口保留，未改产品。证据 [p3-human-output-six-language.json](evidence/round158-20261218/p3-human-output-six-language.json)。
+- **D2**：七类任务分类表 + Git impact map 已交付；Round149 证据因产品树与 `8c36c7794` 完全一致而可复用，Round147 因 `df8db2579..HEAD` 改动 `menu.go`/`catalog.json` 标为 `NOT_RERUN`。D2 整体仍 **OPEN**。
+- 未关闭：真实 systemd 服务控制与 `service`/`update` 本地化、`stats` 真实计数、端口完整客户端成功页、可信正向签名更新、迁移/secondary、公共 ACME、BBR、中断恢复、Round147 360 重拍、外部终端与 owner 视觉签收。
+- 状态不变：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**；未合并 main、未打 tag、未发布、未接触生产 VPS。
+
+---
+
 # Round156 增量：云端交付收口索引（Round149–156）
 
 本节只做交付索引，不改变任何历史结论或账本分母。Rounds 149–156 的完整报告分别为 [149](report-cloud-round149-20261217.md)、[150](report-cloud-round150-20261217.md)、[151](report-cloud-round151-20261217.md)、[152](report-cloud-round152-20261218.md)、[153](report-cloud-round153-20261218.md)、[154](report-cloud-round154-20261218.md)、[155](report-cloud-round155-20261218.md)、[156](report-cloud-round156-20261218.md)。

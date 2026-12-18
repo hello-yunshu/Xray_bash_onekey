@@ -414,3 +414,13 @@
 - 等待英文提示、错误的返回层级、把局部错误只放在清屏帧、误按数字顺序判断 Fail2ban 列表，均导致采集脚本失败；修正后才计入最终通过。
 - Round139 初次真实 PTY 还发现三个实际按钮仍引用旧 LabelKey，这是产品问题，已在 `3040818af` 前修复并重新构建验证。
 - 中间候选和失败日志不冒充最终通过；最终二进制 SHA 与提交同源关系记录在各轮 summary。
+
+## Round158 云端 Agent（2026-12-18）
+
+- 基线：`git fetch` 核对分支 `work/go-hardening-parity-20261119`，HEAD `0fbd8e4d`（父 `688946093`）；`git fetch --deepen=200` 取得 201 个提交，用于 real `git diff` 影响分析（`8c36c7794..HEAD` 产品零差异、`df8db2579..HEAD` 5 文件、`688946093..HEAD` 仅上传物）。
+- 构建：`go build -o /tmp/idleleo ./cmd/idleleo`（go1.27.4），SHA-256 `00795aa6…d379`；Xray-core v26.11.9 官方 zip 校验 `.dgst` 后解压，SHA-256 `e87bce58…f66d`。
+- 执行：`bash evidence/round158-20261218/harness/run_matrix.sh /tmp/idleleo <xray>`，在 `unshare -rm` + tmpfs `/var/log` 下运行；夹具由产品 `xray install --container --no-service` 与 `xray user add` 生成。
+- 结果：P1-A 用户信号 40/40 PASS、P2 非交互 36/36 PASS、P3 五类命令六语 36/36 PASS；0 FAIL、0 SKIP，全部 `changedPaths=[]`（P1-A）。
+- 失败与修正：首版 remove-user 确认页 marker 误用 `menu.confirm.removeUser`（该行对删除流程不渲染），改为 `menu.userChange.removeApply` 后重跑通过；非交互 `--json` 用例最初误要求 `no_tty` 提示，改为断言 JSON 纯度与空 stderr 后通过。两次修正均只改 harness，未改产品。
+- 未完成：真实 systemd 服务控制、`service`/`update` 本地化、`stats` 真实计数、端口完整客户端成功页、可信正向签名更新、迁移/secondary、公共 ACME、BBR、中断恢复、Round147 360 重拍、外部终端与 owner 视觉签收。
+- 边界：未改门禁/CI/产品代码，未合并 main、未打 tag、未发布、未接触生产 VPS；整体仍 NO_GO / OPEN。

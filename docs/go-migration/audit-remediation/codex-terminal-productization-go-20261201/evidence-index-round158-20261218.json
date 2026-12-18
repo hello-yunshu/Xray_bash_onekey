@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "round": "round158-20261218",
+  "branch": "work/go-hardening-parity-20261119",
+  "head": "0fbd8e4ddab02b98ddc998c89b208a39d412c016",
+  "parentHead": "688946093c9780ef14ca8e35e7a4339a6453e61e",
+  "binarySha256": "00795aa6c39869a7b33c29f0da7be50f7284dfc20e05e6035213bc1dccb1d379",
+  "xrayCore": {
+    "version": "v26.11.9",
+    "sha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d"
+  },
+  "results": {
+    "p1aUserSignal": {
+      "file": "evidence/round158-20261218/p1a-user-signal-matrix.json",
+      "total": 40,
+      "pass": 40,
+      "fail": 0
+    },
+    "p2NonInteractive": {
+      "file": "evidence/round158-20261218/p2-noninteractive-matrix.json",
+      "total": 36,
+      "pass": 36,
+      "fail": 0
+    },
+    "p3HumanOutputSixLanguage": {
+      "file": "evidence/round158-20261218/p3-human-output-six-language.json",
+      "total": 36,
+      "pass": 36,
+      "fail": 0
+    }
+  },
+  "d2": {
+    "document": "d2-task-parity-round158-20261218.md",
+    "sevenCategoryTable": true,
+    "gitImpactMap": true,
+    "overall": "OPEN"
+  },
+  "explicitlyNotRun": [
+    "real systemd service control and service human-output localization",
+    "update human-output localization",
+    "live stats counters",
+    "port change full client-handshake success page",
+    "trusted positive signed component update",
+    "migration/secondary, public ACME, BBR, interrupted restore",
+    "Round147 360 display combinations on this SHA",
+    "Windows Terminal / phone SSH / physical terminal / native RTL",
+    "owner visual acceptance"
+  ],
+  "privacyHygiene": "no credentials, private keys, share URIs, public IPs or personal paths added; fixture user names are synthetic (me@hey.run, r158-*)",
+  "release": {
+    "goal": "NO_GO / OPEN",
+    "releaseAuthorized": "NO",
+    "mainMerged": false,
+    "tagCreated": false,
+    "productionTouched": false
+  },
+  "indexedFileCount": 54,
+  "files": [
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/README.md",
+      "sizeBytes": 7513,
+      "sha256": "e179757cc5fa0a8c3d80ef7ef1e73543b968249b7eac0fb6b1bfd907c3770982"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/p1a-user-signal-matrix.json",
+      "sizeBytes": 54696,
+      "sha256": "0cace38247295b8ca84ec5bac5006457c6758c95f794da60f5cb5b4b455a85b2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/p2-noninteractive-matrix.json",
+      "sizeBytes": 109776,
+      "sha256": "15a7c28e72c3dc85ee8ce07f77169c57b061b2e2ba1180a3fb0156c8a59470fb"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/p3-human-output-six-language.json",
+      "sizeBytes": 64033,
+      "sha256": "543b9f72efd7c8bebdf867865bc4f77f17756b10421f68f0db15e699eb51ccdf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/harness/cli_matrix.py",
+      "sizeBytes": 16784,
+      "sha256": "324fcbdda0a37c1b7364e2f2f42392b9f9d32f7d9da0932b85ea90dd037c1eb5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/harness/pty_user_matrix.py",
+      "sizeBytes": 17872,
+      "sha256": "097f3a8e7e1fe84da6395ccec11bab29da0572ba97b5c4a49fe2f5bcb706e20b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/harness/run_matrix.sh",
+      "sizeBytes": 2973,
+      "sha256": "8e110586de071f6950c1d39dc3e1be1f7017e9f27b993fdcd3e6debfbaffe4ec"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/harness/systemctl_emu",
+      "sizeBytes": 2441,
+      "sha256": "e97d0c6cfdedfb0176ba0af8670f2980bd4e4b44327fb59a8bfec07c629686c4"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-en-cancel-zero.raw.log",
+      "sizeBytes": 3055,
+      "sha256": "d83601facffef7cf66e50e86e9c038feb692bffaafc2220f20d8e9425c99c448"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-en-ctrlc.raw.log",
+      "sizeBytes": 1881,
+      "sha256": "12a9e2d46d0ae8db0cba80b7e8acb6acb3fcaf3ce60b348624ea1c3ec6a0499c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-en-eof.raw.log",
+      "sizeBytes": 3044,
+      "sha256": "29433cc00f3ba5c69a4d64620cf5dc3f50dc6ed9579bc9a31f3b769451fe45dd"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-en-sigint.raw.log",
+      "sizeBytes": 1881,
+      "sha256": "fa4e3af85277bac3f502d449e0ae18571232896d5cf8652687871e054e17b213"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-zh-cancel-zero.raw.log",
+      "sizeBytes": 3098,
+      "sha256": "8e47f323bc6a3942c40880f3623404116da435768eb82b6de770631daa5953b9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-zh-ctrlc.raw.log",
+      "sizeBytes": 1884,
+      "sha256": "0cff37fc7236e72bc7d6c3908968940bb86504389202681e0acc939b7adc5fbb"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-zh-eof.raw.log",
+      "sizeBytes": 3087,
+      "sha256": "a317bf06c91e1d5a4550cbeb571e6d0259e3be1d07d44dd691d4ab9fdbccf559"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-confirm-zh-sigint.raw.log",
+      "sizeBytes": 1884,
+      "sha256": "0ae781b6fe2fc926cd93fa84920cd4c5968f284f2088fa19a0e3119ef2bfba76"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-en-cancel-zero.raw.log",
+      "sizeBytes": 2653,
+      "sha256": "881837d133b8c5c3b32af7a220fb1e53cf8f3b2313b8bf62aba528e388c148a0"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-en-ctrlc.raw.log",
+      "sizeBytes": 1402,
+      "sha256": "abe8aba566267f7ecb2fbff6942692931a9585465d5c56a433d787b2c267cade"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-en-eof.raw.log",
+      "sizeBytes": 2658,
+      "sha256": "f0d323043ae013f633d3f3947634bb292e327ceb86f40e9b2c4e2a6e04572d5a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-en-sigint.raw.log",
+      "sizeBytes": 1400,
+      "sha256": "453f3513f68e0417f9c7c9ee2eacd94ba8a7cbfcae2db9f6feb5b591bbd0b39a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-zh-cancel-zero.raw.log",
+      "sizeBytes": 2696,
+      "sha256": "3cf1f2604137b6cf45174c8545cd8a2309f9db060be88d16d061f9a83ee640fc"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-zh-ctrlc.raw.log",
+      "sizeBytes": 1398,
+      "sha256": "6691128b59ea5e75f657f9dd5655675fbc53a0de917a282e66411e7332285079"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-zh-eof.raw.log",
+      "sizeBytes": 2701,
+      "sha256": "0e2ef5d6db9ef642475f9b3949ab700e26389e5148c099de36335ae76c680e45"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-input-zh-sigint.raw.log",
+      "sizeBytes": 1396,
+      "sha256": "74e74d82cf96dfeed855106417b0701d479df4a672e1b83dfae093fa2e61d21d"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-en-cancel-zero.raw.log",
+      "sizeBytes": 3839,
+      "sha256": "6b901b78032d5a2566fde3ef01799d7e04a9f3681d0bfecb3873d32bf26b36c5"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-en-ctrlc.raw.log",
+      "sizeBytes": 2558,
+      "sha256": "10eb26516f23d811c4cb0d8fd6e16753d6dee21f77fdc10625248c4e76d96c4a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-en-eof.raw.log",
+      "sizeBytes": 3816,
+      "sha256": "7ca94b43d749081008e6c43687bcbb1ef9e0f116ede70d3e13645b4061fc12c2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-en-sigint.raw.log",
+      "sizeBytes": 2559,
+      "sha256": "77ac21368a42a7d395e36a21f066d3c415fb86abd648ed0257cb1f6c2afee38b"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-zh-cancel-zero.raw.log",
+      "sizeBytes": 3874,
+      "sha256": "a207cdc4e9d2ee06d6702033b1d36b3caa807fa8b46c8c30f88b7c3ed30edb2a"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-zh-ctrlc.raw.log",
+      "sizeBytes": 2543,
+      "sha256": "d15575b966ef9acdadace1464676319fb45429470b04b4838c4338e779126dbe"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-zh-eof.raw.log",
+      "sizeBytes": 3851,
+      "sha256": "293f56dc058a092e42b2cf652f69588d47f6edc7fa2f7e2fffbae600906ea357"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-add-uuid-zh-sigint.raw.log",
+      "sizeBytes": 2544,
+      "sha256": "35f7e03b3dc4a1b8b778a73ecfccab5b20d98a4d6bc4b2b9ebb9cf22d140a6e6"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-en-cancel-zero.raw.log",
+      "sizeBytes": 3387,
+      "sha256": "839438b30282d7b2e6fd229b7653a8747638229f96dc67d922c49ddea9329338"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-en-ctrlc.raw.log",
+      "sizeBytes": 2225,
+      "sha256": "916ee14d24e82930066799a55459e110a4a153a3ce633af49a88e1f23ad6fd24"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-en-eof.raw.log",
+      "sizeBytes": 3392,
+      "sha256": "aeeb74242d43036f5ce52a848cd3bbc0740b74c3acb98d4523fd3b8203fb3468"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-en-sigint.raw.log",
+      "sizeBytes": 2223,
+      "sha256": "eb6a542ee950d9a9c204d48b6cfb0e4d5285e0f6448d940c1463f19840895429"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-zh-cancel-zero.raw.log",
+      "sizeBytes": 3401,
+      "sha256": "4747a54f2463d30fcd40d37c33148bd1de3de3ecd5f5d0cb006b981b8382eeb2"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-zh-ctrlc.raw.log",
+      "sizeBytes": 2199,
+      "sha256": "6791603ab44d6c35eec541d611af0bd9f6371a6af12ccccc16821dbc7a3ba75f"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-zh-eof.raw.log",
+      "sizeBytes": 3406,
+      "sha256": "f9736985644e909004ca5cbc936ea2e62e913ff89537589a44f16358a125d485"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-confirm-zh-sigint.raw.log",
+      "sizeBytes": 2197,
+      "sha256": "af8fd97c143ab5a301fa900e932e1b7d3ab60fb5e611ef6d597756fbcee8a501"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-en-cancel-zero.raw.log",
+      "sizeBytes": 1803,
+      "sha256": "185a09c9905c600b1a778cd4b19a7b5f6129d98eac7f18d9c4d39fd559d233e3"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-en-ctrlc.raw.log",
+      "sizeBytes": 1112,
+      "sha256": "6a5d5cd23c4e6a7f2295f6cd6f9a480d5effd986afd516d36b6338fb3b21451e"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-en-eof.raw.log",
+      "sizeBytes": 1804,
+      "sha256": "1ed54a9d3a256145bb2b54420827b9fedefb36290e889d1992d9edbbb08563fb"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-en-sigint.raw.log",
+      "sizeBytes": 1110,
+      "sha256": "3c6ebce774f3f877e9c4b4952263905dd60f487ba6416402cb43bc23064c9db7"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-zh-cancel-zero.raw.log",
+      "sizeBytes": 1832,
+      "sha256": "a354bcc248556d7924c72c494a25e45bdd043735eb68e1c559100d7562ffc643"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-zh-ctrlc.raw.log",
+      "sizeBytes": 1145,
+      "sha256": "83f74a3ca6ef81a9925abf4890d1060bb37b76938969741de5554b543b3515cf"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-zh-eof.raw.log",
+      "sizeBytes": 1833,
+      "sha256": "b123a674ecf11dee86267ff5a55e0e974bce98e0b8052e337300bd4915a5c304"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/round158-20261218/raw/p1a-remove-select-zh-sigint.raw.log",
+      "sizeBytes": 1143,
+      "sha256": "4fd24b7c432881f93074806cac7dd30d2db022b0ab450c2717ea6dd772097fa3"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round158-20261218.md",
+      "sizeBytes": 7660,
+      "sha256": "7ee833bf5e2ac375770003c3248214a8f33301214cc4b096b5d8c8089a67cf33"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/d2-task-parity-round158-20261218.md",
+      "sizeBytes": 9453,
+      "sha256": "71a995bae4b0c157d63f003722092171f16496b46999cb9dd1a4df9e6ee3f45c"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report.md",
+      "sizeBytes": 137924,
+      "sha256": "1f918737558a87984d236845ab0c4d55ed9e1253786504cfb20fd5f57837c2f9"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/tasks.md",
+      "sizeBytes": 70459,
+      "sha256": "4d4b729e90ac9c1c0e68a69a46c6c9feb2a94da5a67aaff0f4f73fd18eae2278"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/visual-review.md",
+      "sizeBytes": 42790,
+      "sha256": "378a5ce4cc351749810d1d0b3d289607541f05572874b73bd434eeb6c39cef16"
+    },
+    {
+      "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/agent-handoffs.md",
+      "sizeBytes": 52020,
+      "sha256": "7c60eb7bd2c397ec23a41b8545dc215df607d83065679949d5979c1a86f64bf1"
+    }
+  ]
+}

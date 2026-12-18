@@ -1,3 +1,27 @@
+# 当前状态（2026-12-18，Round158）
+
+Round158 只补沙箱可执行项，完整报告 [report-cloud-round158-20261218.md](report-cloud-round158-20261218.md)。产品代码未修改；HEAD `0fbd8e4d`，被测二进制 `00795aa6…d379`。新增真实执行 112 例（40 PTY 用户信号 + 36 非交互 + 36 五类命令六语），0 FAIL、0 SKIP。下方历史表格与结论不重签。
+
+| 契约项 | Round158 判定 | 本轮证据与边界 |
+|---|---|---|
+| UX01 首页与层级 | PARTIAL（沿用） | 本轮未拍首页；无回退证据，沿用 Round133 18 屏与六语×6 尺寸记录。 |
+| UX02 页面/返回/结果留存 | PARTIAL（沿用） | 本轮取消流验证"结果/取消帧留在独立状态、显式返回"，未逐个任务重验。 |
+| UX03 安装/旧版/故障/relay | PARTIAL（沿用） | 仅用产品 install 造夹具（mode=none transport=ws），未新增故障/relay/legacy 场景。 |
+| UX04 常用任务可达性 | PARTIAL（沿用） | 本轮实走 `2→a`、`2→编号→r`、`1→4`、`6→3→1/3` 等真实路由。 |
+| UX05 普通用户输入 | PARTIAL（沿用） | add-user 默认自动 UUID、高级 UUID 页可见；未覆盖全部高级流程参数清理。 |
+| UX06 取消/EOF/Ctrl-C | **PARTIAL（证据扩展）** | add-user 输入/确认/高级 UUID 页与 remove-user 选择/确认页，zh/en × 4 信号 40/40 PASS，rc 130/0 精确、无 `COMMITTED`、`changedPaths=[]`。事务执行中/中断回滚仍 NOT_RUN。 |
+| UX07 公开端口与数据面 | PARTIAL（沿用 Round157b） | 端口取消零写入与提交结果页已有；完整客户端握手成功页 NOT_RUN（无直连出网）。 |
+| UX08 更新状态/检查/应用 | PARTIAL（沿用） | `update status` 六语稳定 key=value；`update preflight` 坏签名拒绝 13/13；可信正向更新 OPEN。 |
+| UX09 TTY/非交互/信号 | **PARTIAL（证据扩展）** | `/dev/null`、pipe、redirect、`doctor --json`（含 open-stdin 不等待）、`stats --json`，六语 × 六形态 36/36 PASS；同时确认输入/确认阶段信号（见 UX06）。真实 systemd 服务路径仍 NOT_RUN。 |
+| UX10 结果/错误/敏感数据 | PARTIAL（沿用） | 本轮 `logs show` 原始透传、缺失日志本地化错误；未新增事务失败/回滚证据。 |
+| UX11 六语与 Actions | **PARTIAL（证据扩展）** | doctor / service / update / stats / logs 六语 36/36 PASS；`service`（英文常量）与 `update`（机器契约）确认为未本地化，记为缺口；在线 Actions 仍未运行。 |
+| UX12 布局/降级/外部终端 | PARTIAL（沿用） | 本轮固定 80×24 或无 TTY；原生 RTL、Windows/手机/物理终端未实测。 |
+| UX13 独立产品验收 | PARTIAL（沿用） | D2 七类分类表与 Git impact map 已交付（D2 整体仍 OPEN）；owner 视觉签收未获得。 |
+| D2-07 / D2-13 | OPEN | 计划任务更新接管、可信正向组件更新仍无生产签名私钥。 |
+| 整体 Goal | **NO_GO / OPEN** | `RELEASE_AUTHORIZED=NO`；未合并 main、未打 tag、未发布。 |
+
+---
+
 # 当前状态（2026-12-18，Round156）
 
 Round149–156 的云端增量见 [report.md 顶部索引](report.md)。要点：P0-A 门禁已修复并多次全绿；P0-B 六语 TLS+WS 首页已在 TCG 模拟 systemd 主机实拍（`EMULATED_SYSTEMD_HOST`，非真实 VPS/owner 验收）；P1-B 用户/端口/备份恢复沙箱真实往返、证书状态与日志读取、拒绝路径、证书所有权预览均有证据；P1-A 端口/备份阶段信号与 P1-C 写操作成功页、健康节点动态输出仍 NOT_RUN；34 OPS 未重签；整体仍 **NO_GO / OPEN，RELEASE_AUTHORIZED=NO**。
