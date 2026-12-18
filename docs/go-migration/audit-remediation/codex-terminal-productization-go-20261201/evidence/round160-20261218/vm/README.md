@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | 1 | `xray api enable` 后 `config edit --public-port` 失败 | 编辑器的 transport 推导遍历所有 inbound，api 的 `dokodemo-door`（无 `streamSettings`）被当成 raw；且再生成会丢弃 api/stats/policy 与 api 路由规则 | `isVLESSInbound` 过滤 + `preserveAuxiliaryInbounds` 回填 api/stats/policy 与 api 路由规则 | `TestEditPublicPortWithAPIInbound`、`TestEditAddsFreedomAllowRuleToLegacyConfig` |
 | 2 | `--keep-config` 重装把公网端口重置为 443 | TLS 的 `PublicPort` 未设置时生成器固定回落 443；`--port` 只写 `Port`，与前端端口无关 | `--port` 显式时同时填充未指定的 public port；`--keep-config` 采纳现有 Nginx 前端端口（`adoptFrontPort`）；`listenPort` 接受 `listen 8443;` | `TestSpecFromFlagsExplicitPortFillsPublicPort`、`TestAdoptFrontPorts` |
-| 3 | Freedom 默认阻断私网目标 | 生成器没有 `finalRules`，Xray 26.11 对 VLESS 入站默认阻断私网/保留地址 | 生成的 freedom outbound 增加 `finalRules: [{"action":"allow"}]`（恢复 26.11 之前行为） | `TestGeneratedFreedomAllowsPrivateTargets` |
+| 3 | Freedom 默认阻断私网目标 | 运行配置没有 `finalRules`，Xray 26.11 对 VLESS 入站默认阻断私网/保留地址；生成器需与 Bash 保持逐字节一致 | `EnsureFreedomAllowRule` 在安装写入时补 allow 规则，编辑保留既有 settings，`xray generate` 不变 | `TestFreedomAllowRuleIsAppliedAtInstallTime`、`TestEditPreservesFreedomSettings` |
 | 4 | `stats` 零计数打印 `<nil>` | Xray 对零值省略 protobuf `value`，落成 nil interface | `statsValue` 归一为 `0`（人读与 watch JSON） | `TestStatsZeroCounterPrintsZero` |
 
 本地：`go build ./...`、`go test ./internal/...` 全通过；`i18n/tools/check_go_user_messages.py` 通过（新错误已分类）。

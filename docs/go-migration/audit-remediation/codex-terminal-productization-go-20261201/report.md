@@ -4,7 +4,7 @@
 
 - **缺陷 1**：`xray api enable` 后 `config edit --public-port` 报 `unsupported inbound network combination [ws raw]`。根因是 api 的 `dokodemo-door` inbound 被计入 transport，且再生成会丢弃 api/stats/policy 与 api 路由规则。修复后 VM 上 apply rc=0、Nginx 8443、`drift=[]`，api/policy/`finalRules` 保留。
 - **缺陷 2**：`--keep-config` 重装把公网端口重置为 443。根因是 TLS 公网端口未设置时固定回落 443，`--port` 只写 `Port`。修复后无 `--port` 时端口与配置 SHA 不变，`--port 9443` 正确迁移，再还原 8443。
-- **缺陷 3**：Xray 26.11 Freedom 默认阻断私网目标。生成器现在写 `finalRules: [{"action":"allow"}]`；产品默认配置下真实客户端访问 `10.0.2.2:19000` 成功。
+- **缺陷 3**：Xray 26.11 Freedom 默认阻断私网目标。生成器保持与 Bash 逐字节一致，安装写入运行配置时补 `finalRules: [{"action":"allow"}]`（编辑保留既有 settings）；产品默认配置下真实客户端访问 `10.0.2.2:19000` 成功。
 - **缺陷 4**：`stats` 零计数打印 `<nil>`，现为 `0`。
 - **补充**：`change set-inbound-port` 被 SIGKILL 后 journal `PREPARED`，`change recover` 收敛为 `rolled-back`；4 KiB tmpfs 上 `backup create` rc=1 且无残留；BBR 在模块缺失时拒绝 apply，`modprobe tcp_bbr` 后 apply/rollback 与冷启动持久化均通过。
 - **门禁**：`go build ./...`、`go test ./internal/...`、颜色 101/0、hygiene 0、Go user-message 扫描通过。

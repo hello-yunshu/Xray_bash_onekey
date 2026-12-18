@@ -901,10 +901,11 @@ func TestExtraPortsDoNotWrapAt65535(t *testing.T) {
 	}
 }
 
-// TestGeneratedFreedomAllowsPrivateTargets guards the Round159 defect where a
-// 26.11 engine upgrade silently blackholed LAN/loopback targets because the
-// generated Freedom outbound had no explicit allow rule.
-func TestGeneratedFreedomAllowsPrivateTargets(t *testing.T) {
+// TestFreedomAllowRuleIsAppliedAtInstallTime guards the Round159 defect where a
+// 26.11 engine upgrade silently blackholed LAN/loopback targets. The generator
+// must stay byte-compatible with the Bash manager (stage-parity), so the rule is
+// applied to the runtime an install/edit writes and must be idempotent.
+func TestFreedomAllowRuleIsAppliedAtInstallTime(t *testing.T) {
 	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{Mode: ModeNone, Transport: TransportWS, Port: 18090})
 	if err != nil {
@@ -914,13 +915,25 @@ func TestGeneratedFreedomAllowsPrivateTargets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	outbounds := asSlice(root["outbounds"])
-	if len(outbounds) == 0 {
-		t.Fatal("generated config has no outbounds")
+	if settings := asMap(asMap(asSlice(root["outbounds"])[0])["settings"]); len(asSlice(settings["finalRules"])) != 0 {
+		t.Fatalf("generator must not add finalRules (stage-parity): %v", settings)
 	}
-	settings := asMap(asMap(outbounds[0])["settings"])
-	rules := asSlice(settings["finalRules"])
+	updated, added, err := EnsureFreedomAllowRule(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !added {
+		t.Fatal("install-time default must add the allow rule")
+	}
+	updatedRoot, err := parseRuntime(updated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rules := asSlice(asMap(asMap(asSlice(updatedRoot["outbounds"])[0])["settings"])["finalRules"])
 	if len(rules) != 1 || asString(asMap(rules[0])["action"]) != "allow" {
-		t.Fatalf("freedom finalRules = %v, want one allow rule", settings["finalRules"])
+		t.Fatalf("finalRules = %v, want one allow rule", rules)
+	}
+	if _, addedAgain, err := EnsureFreedomAllowRule(updated); err != nil || addedAgain {
+		t.Fatalf("EnsureFreedomAllowRule must be idempotent (added=%t err=%v)", addedAgain, err)
 	}
 }

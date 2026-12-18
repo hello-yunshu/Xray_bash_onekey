@@ -834,38 +834,41 @@ func TestEditPublicPortWithAPIInbound(t *testing.T) {
 	}
 }
 
-// TestEditAddsFreedomAllowRuleToLegacyConfig covers nodes installed before the
-// Freedom allow rule existed: the live outbound has no settings object at all,
-// so regeneration must be allowed to add exactly that default instead of
-// refusing the edit as an unrequested outbound rewrite.
-func TestEditAddsFreedomAllowRuleToLegacyConfig(t *testing.T) {
+// TestEditPreservesFreedomSettings covers the install-time Freedom allow rule:
+// an edit must keep the live outbound settings instead of dropping them (which
+// the diff guard would refuse), and a legacy config without settings must stay
+// byte-identical for that outbound.
+func TestEditPreservesFreedomSettings(t *testing.T) {
 	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "node.example.com", PublicPort: 443})
 	if err != nil {
 		t.Fatal(err)
 	}
-	root, err := parseRuntime(g.Config)
+	withRule, added, err := EnsureFreedomAllowRule(g.Config)
+	if err != nil || !added {
+		t.Fatalf("EnsureFreedomAllowRule: added=%t err=%v", added, err)
+	}
+	edited, _, err := EditRuntime(withRule, EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatalf("editing an installed config must keep the allow rule: %v", err)
+	}
+	root, err := parseRuntime(edited.Config)
 	if err != nil {
 		t.Fatal(err)
 	}
-	outbounds := asSlice(root["outbounds"])
-	legacy := map[string]any{"protocol": "freedom", "tag": "direct", "streamSettings": asMap(asMap(outbounds[0])["streamSettings"])}
-	outbounds[0] = legacy
-	root["outbounds"] = outbounds
-	root["api"] = map[string]any{"tag": "api"}
-	root["inbounds"] = append(asSlice(root["inbounds"]), map[string]any{
-		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door", "tag": "api",
-	})
-	edited, _, err := EditRuntime(mustJSON(root), EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
-	if err != nil {
-		t.Fatalf("editing a legacy config must add the Freedom allow rule: %v", err)
-	}
-	editedRoot, err := parseRuntime(edited.Config)
-	if err != nil {
-		t.Fatal(err)
-	}
-	rules := asSlice(asMap(asMap(asSlice(editedRoot["outbounds"])[0])["settings"])["finalRules"])
+	rules := asSlice(asMap(asMap(asSlice(root["outbounds"])[0])["settings"])["finalRules"])
 	if len(rules) != 1 || asString(asMap(rules[0])["action"]) != "allow" {
-		t.Fatalf("edited config finalRules = %v, want one allow rule", rules)
+		t.Fatalf("edited config finalRules = %v, want the live allow rule", rules)
+	}
+	legacy, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatalf("legacy config without the rule must still be editable: %v", err)
+	}
+	legacyRoot, err := parseRuntime(legacy.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if settings, exists := asMap(asSlice(legacyRoot["outbounds"])[0])["settings"]; exists {
+		t.Fatalf("legacy config must not be rewritten: %v", settings)
 	}
 }

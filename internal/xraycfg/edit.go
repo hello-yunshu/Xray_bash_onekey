@@ -274,7 +274,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		return Generated{}, EditResult{}, err
 	}
 	for _, d := range diffs {
-		if allow.permits(d) || isDefaultFinalRuleUpgrade(raw, g.Config, d) {
+		if allow.permits(d) {
 			continue
 		}
 		return Generated{}, EditResult{}, fmt.Errorf(
@@ -953,45 +953,6 @@ func isVLESSInbound(inbound map[string]any) bool {
 	return strings.EqualFold(asString(inbound["protocol"]), "vless")
 }
 
-// isDefaultFinalRuleUpgrade permits the one generator-side safety default that
-// older installs do not carry: the Freedom allow rule. Without it, every edit
-// of a node installed before the rule existed would be refused as an
-// unrequested outbound rewrite. The allowance is narrow: the two outbound
-// settings must be identical once finalRules is removed, and the new rules must
-// be exactly the single allow entry this generator writes.
-func isDefaultFinalRuleUpgrade(oldRaw, newRaw []byte, path string) bool {
-	if path != "outbounds[0].settings" && path != "outbounds[0].settings.finalRules" {
-		return false
-	}
-	oldRoot, err := parseRuntime(oldRaw)
-	if err != nil {
-		return false
-	}
-	newRoot, err := parseRuntime(newRaw)
-	if err != nil {
-		return false
-	}
-	oldOut, newOut := asMap(asSlice(oldRoot["outbounds"])[0]), asMap(asSlice(newRoot["outbounds"])[0])
-	if asString(oldOut["protocol"]) != "freedom" || asString(newOut["protocol"]) != "freedom" {
-		return false
-	}
-	newRules := asSlice(asMap(newOut["settings"])["finalRules"])
-	if len(newRules) != 1 || asString(asMap(newRules[0])["action"]) != "allow" {
-		return false
-	}
-	oldSettings := asMap(oldOut["settings"])
-	if len(asSlice(oldSettings["finalRules"])) != 0 {
-		return false
-	}
-	newSettings := map[string]any{}
-	for k, v := range asMap(newOut["settings"]) {
-		if k != "finalRules" {
-			newSettings[k] = v
-		}
-	}
-	return string(mustJSON(oldSettings)) == string(mustJSON(newSettings))
-}
-
 // preserveAuxiliaryInbounds copies the non-VLESS inbounds, the api/stats
 // sections and their routing rule from the live config into a regenerated one.
 // An edit owns the proxy layout only; dropping the API endpoint would silently
@@ -1023,6 +984,28 @@ func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
 		if value, ok := oldRoot[key]; ok {
 			newRoot[key] = value
 		}
+	}
+	// Keep the live freedom outbound settings: a fresh install carries the
+	// explicit allow rule that older generators did not write, and an edit must
+	// neither drop it nor rewrite it.
+	for i, item := range asSlice(newRoot["outbounds"]) {
+		outbound := asMap(item)
+		if !strings.EqualFold(asString(outbound["protocol"]), "freedom") {
+			continue
+		}
+		for _, oldItem := range asSlice(oldRoot["outbounds"]) {
+			oldOutbound := asMap(oldItem)
+			if !strings.EqualFold(asString(oldOutbound["protocol"]), "freedom") {
+				continue
+			}
+			settings, live := oldOutbound["settings"]
+			if _, exists := outbound["settings"]; live && !exists {
+				outbound["settings"] = settings
+				asSlice(newRoot["outbounds"])[i] = outbound
+			}
+			break
+		}
+		break
 	}
 	if len(extra) == 0 {
 		return mustJSON(newRoot), nil

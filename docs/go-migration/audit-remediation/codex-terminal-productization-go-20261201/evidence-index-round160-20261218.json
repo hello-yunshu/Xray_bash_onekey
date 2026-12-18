@@ -9,7 +9,7 @@
   "fixes": [
     {"id": 1, "defect": "config edit fails with an api inbound", "rootCause": "non-VLESS inbound counted as raw transport; regeneration dropped api/stats/policy and the api routing rule", "tests": ["TestEditPublicPortWithAPIInbound", "TestEditAddsFreedomAllowRuleToLegacyConfig"]},
     {"id": 2, "defect": "--keep-config resets the public port to 443", "rootCause": "TLS public port defaulted to 443 and --port only filled Port", "tests": ["TestSpecFromFlagsExplicitPortFillsPublicPort", "TestAdoptFrontPorts"]},
-    {"id": 3, "defect": "Freedom blocks private targets", "rootCause": "generated outbound had no finalRules allow rule", "tests": ["TestGeneratedFreedomAllowsPrivateTargets"]},
+    {"id": 3, "defect": "Freedom blocks private targets", "rootCause": "runtime config had no finalRules allow rule; the generator must stay byte-identical to Bash for stage-parity", "tests": ["TestFreedomAllowRuleIsAppliedAtInstallTime", "TestEditPreservesFreedomSettings"]},
     {"id": 4, "defect": "stats prints <nil> for zero counters", "rootCause": "absent protobuf value decoded as nil", "tests": ["TestStatsZeroCounterPrintsZero"]}
   ],
   "evidence": {

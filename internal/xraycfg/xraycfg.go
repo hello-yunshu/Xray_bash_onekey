@@ -797,15 +797,6 @@ func buildConfig(spec Spec, defs []inboundDef, serverName, target, privateKey st
 			map[string]any{
 				"protocol": "freedom",
 				"tag":      "direct",
-				"settings": map[string]any{
-					// Xray 26.11 added a Freedom default safety policy that blocks
-					// private and reserved targets for VLESS-family inbounds. Nodes
-					// that must reach LAN or loopback services lost that traffic
-					// after an engine upgrade even though the config never changed.
-					// An unconditional allow rule restores the pre-26.11 behaviour;
-					// operators who want the strict policy can drop it.
-					"finalRules": []any{map[string]any{"action": "allow"}},
-				},
 				"streamSettings": map[string]any{
 					"sockopt": map[string]any{"domainStrategy": "UseIPv4v6"},
 				},
