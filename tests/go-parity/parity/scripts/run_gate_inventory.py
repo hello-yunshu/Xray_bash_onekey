@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Re-runnable executor for the F01-F28 release-gate ledger.
+
+This runner never edits the gate and never edits the ledger:
+
+* the pinned Bash oracle commit and its install.sh bytes are verified first,
+* the Go manager is source-built from a clean checkout (no opaque binary),
+* every fixture runs through the same `python3 -I Fxx_test.py --go-bin --bash-repo`
+  contract the release gate uses, with the same 240 s ceiling,
+* one JSON summary plus the fixtures' own raw logs are written under --out.
+
+Exit codes intentionally mirror the fixture contract instead of the gate:
+0 every executed item PASSed, 1 at least one FAIL, 4 at least one BLOCKED and
+no FAIL. A BLOCKED item is an environment gap, never a pass.
+"""
+import argparse
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PIN = '3b2a5045fec4535e189a0b25ca27dc534945bab5'
+INSTALL_SH_SHA256 = 'a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c'
+FIXTURE_TIMEOUT = 240
+EXPECTED = [f'F{i:02d}' for i in range(1, 29)]
+
+# A: no privileged host state is required (sandbox root only).
+# B: root / systemd / a real engine binary is required, so a CI runner,
+#    container or VM is the minimum truthful environment.
+CLASS = {
+    'F01': 'B', 'F02': 'B', 'F03': 'B', 'F04': 'B',
+    'F05': 'B', 'F06': 'B', 'F07': 'A', 'F08': 'A',
+    'F09': 'A', 'F10': 'A', 'F11': 'B', 'F12': 'B',
+    'F13': 'A', 'F14': 'B', 'F15': 'B', 'F16': 'B',
+    'F17': 'A', 'F18': 'A', 'F19': 'B', 'F20': 'B',
+    'F21': 'B', 'F22': 'B', 'F23': 'A', 'F24': 'A',
+    'F25': 'B', 'F26': 'B', 'F27': 'B', 'F28': 'B',
+}
+# Short statement of what the fixture needs beyond a plain shell.
+REQUIRES = {
+    'F01': 'root + systemd + xray + curl + outbound loopback network',
+    'F02': 'root + jq + real xray for -test',
+    'F03': 'root + jq + real xray for -test',
+    'F04': 'root + jq + real xray -test + nginx -t',
+    'F05': 'root + nginx with stream module',
+    'F06': 'root (marked sandbox root)',
+    'F07': 'sandbox root only',
+    'F08': 'sandbox root only (stub xray records argv)',
+    'F09': 'sandbox root + nginx -t',
+    'F10': 'sandbox root + nginx -t',
+    'F11': 'root + systemd + journald',
+    'F12': 'root + systemd helpers + openssl + in-process ACME v2 CA',
+    'F13': 'sandbox root + loopback HTTP manifest',
+    'F14': 'root + systemctl + openssl + loopback release origin',
+    'F15': 'root + jq + setpriv + real xray StatsService',
+    'F16': 'root + setpriv + loopback GeoData origin',
+    'F17': 'sandbox root + real UDP DNS + iptables shims',
+    'F18': 'sandbox root only',
+    'F19': 'root (legacy roots)',
+    'F20': 'root + real /etc/fail2ban + fail2ban-client',
+    'F21': 'root + systemd + real xray',
+    'F22': 'root + bash + jq + setpriv',
+    'F23': 'sandbox root only (six .mo catalogs)',
+    'F24': 'sandbox root only',
+    'F25': 'root + setpriv (sandboxed /proc/sys files)',
+    'F26': 'root (legacy root)',
+    'F27': 'root (sandbox root)',
+    'F28': 'root + real xray binary',
+}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as fh:
+        for chunk in iter(lambda: fh.read(65536), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def run(cmd, **kwargs):
+    kwargs.setdefault('capture_output', True)
+    kwargs.setdefault('text', True)
+    kwargs.setdefault('timeout', 180)
+    return subprocess.run([str(x) for x in cmd], **kwargs)
+
+
+def git(repo, *args):
+    return run(['git', '-C', repo, *args])
+
+
+def verify_bash_pin(repo):
+    repo = repo.resolve()
+    if not (repo / 'install.sh').is_file():
+        raise SystemExit(f'BLOCKED: {repo} has no install.sh')
+    head = git(repo, 'rev-parse', 'HEAD').stdout.strip()
+    if head != PIN:
+        raise SystemExit(f'BLOCKED: bash oracle HEAD {head} != pinned {PIN}')
+    dirty = git(repo, 'status', '--porcelain', '--untracked-files=all', '--', 'install.sh').stdout.strip()
+    if dirty:
+        raise SystemExit('BLOCKED: bash oracle install.sh is dirty')
+    digest = sha256(repo / 'install.sh')
+    if digest != INSTALL_SH_SHA256:
+        raise SystemExit(f'BLOCKED: install.sh sha256 {digest} != pinned {INSTALL_SH_SHA256}')
+    return {'commit': head, 'installShSha256': digest}
+
+
+def verify_go_source(repo):
+    repo = repo.resolve()
+    status = git(repo, 'status', '--porcelain', '--untracked-files=all').stdout.strip()
+    if status:
+        raise SystemExit('BLOCKED: Go source checkout is dirty; evidence must bind to a commit')
+    head = git(repo, 'rev-parse', 'HEAD').stdout.strip()
+    return {'commit': head, 'dirty': False}
+
+
+def build_manager(repo, out_dir):
+    binary = out_dir / 'bin' / 'idleleo'
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    build = run(['go', 'build', '-mod=vendor', '-trimpath', '-o', binary, './cmd/idleleo'],
+                cwd=repo, env={**os.environ, 'CGO_ENABLED': '0'}, timeout=600)
+    if build.returncode:
+        raise SystemExit(f'BLOCKED: idleleo build failed: {build.stderr}')
+    return {'path': str(binary), 'sha256': sha256(binary),
+            'recipe': 'CGO_ENABLED=0 go build -mod=vendor -trimpath -o bin/idleleo ./cmd/idleleo'}
+
+
+def environment_facts():
+    facts = {
+        'hostname': platform.node(),
+        'machine': platform.machine(),
+        'kernel': platform.release(),
+        'python': platform.python_version(),
+        'euid': os.geteuid(),
+        'systemd': 'absent',
+        'osRelease': '',
+        'tools': {},
+    }
+    try:
+        facts['osRelease'] = Path('/etc/os-release').read_text().strip().splitlines()[0]
+    except OSError:
+        pass
+    if shutil.which('systemctl'):
+        r = run(['systemctl', 'is-system-running'], timeout=20)
+        facts['systemd'] = (r.stdout or r.stderr).strip() or f'rc={r.returncode}'
+    for tool, args in (('go', ['version']), ('xray', ['version']), ('nginx', ['-v']),
+                       ('jq', ['--version']), ('openssl', ['version']),
+                       ('fail2ban-client', ['--version']), ('setpriv', ['--version'])):
+        path = shutil.which(tool)
+        if not path:
+            facts['tools'][tool] = None
+            continue
+        r = run([path, *args], timeout=20)
+        text = ((r.stdout or '') + (r.stderr or '')).strip().splitlines()
+        facts['tools'][tool] = {'path': path, 'version': text[0] if text else '', 'sha256': sha256(Path(path))}
+    return facts
+
+
+def failure_reason(stdout, stderr):
+    lines = [ln for ln in ((stderr or '') + '\n' + (stdout or '')).splitlines() if ln.startswith('FAIL ')]
+    if lines:
+        return lines[0][:400]
+    tail = (stderr or stdout or '').strip().splitlines()
+    return tail[-1][:400] if tail else ''
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--go-bin', type=Path, help='existing idleleo binary; otherwise build from --native-go-dir')
+    p.add_argument('--native-go-dir', type=Path, default=ROOT.parents[2])
+    p.add_argument('--bash-repo', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--only', help='comma separated feature ids')
+    p.add_argument('--timeout', type=int, default=FIXTURE_TIMEOUT + 20)
+    p.add_argument('--label', default='')
+    a = p.parse_args()
+
+    out = a.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'bin').mkdir(exist_ok=True)
+
+    bash = verify_bash_pin(a.bash_repo)
+    source = verify_go_source(a.native_go_dir) if a.go_bin is None else None
+    if a.go_bin is None:
+        manager = build_manager(a.native_go_dir.resolve(), out)
+    else:
+        manager = {'path': str(a.go_bin.resolve()), 'sha256': sha256(a.go_bin), 'recipe': 'pre-built (supplied)'}
+        shutil.copy2(a.go_bin, out / 'bin' / 'idleleo')
+
+    ids = [x.strip() for x in a.only.split(',')] if a.only else EXPECTED
+    unknown = [x for x in ids if x not in EXPECTED]
+    if unknown:
+        raise SystemExit(f'unknown fixture ids: {unknown}')
+
+    env_base = {**os.environ, 'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8'}
+    env_base.pop('IDLELEO_PREVIEW_EVIDENCE', None)
+
+    started = datetime.now(timezone.utc)
+    results = []
+    for fid in ids:
+        fixture = ROOT / 'features' / f'{fid}_test.py'
+        ev = out / fid
+        ev.mkdir(parents=True, exist_ok=True)
+        env = {**env_base, 'IDLELEO_PREVIEW_EVIDENCE': str(ev)}
+        begin = datetime.now(timezone.utc)
+        timed_out = False
+        try:
+            r = subprocess.run([sys.executable, '-I', str(fixture), '--go-bin', manager['path'],
+                                '--bash-repo', str(a.bash_repo.resolve())],
+                               cwd=ev, env=env, capture_output=True, text=True, timeout=a.timeout)
+            rc, stdout, stderr = r.returncode, r.stdout, r.stderr
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            rc = 124
+            stdout = exc.stdout.decode('utf-8', 'replace') if isinstance(exc.stdout, bytes) else (exc.stdout or '')
+            stderr = exc.stderr.decode('utf-8', 'replace') if isinstance(exc.stderr, bytes) else (exc.stderr or '')
+        seconds = round((datetime.now(timezone.utc) - begin).total_seconds(), 2)
+        (ev / 'stdout.txt').write_text(stdout or '', encoding='utf-8')
+        (ev / 'stderr.txt').write_text(stderr or '', encoding='utf-8')
+        (ev / 'rc.txt').write_text(f'{rc}\n', encoding='utf-8')
+        (ev / 'run.json').write_text(json.dumps({'fixture': fid, 'rc': rc, 'seconds': seconds,
+                                                 'timedOut': timed_out}, ensure_ascii=False) + '\n', encoding='utf-8')
+        blocked = rc == 2 and 'UNSUPPORTED_ENVIRONMENT' in ((stdout or '') + (stderr or ''))
+        status = 'PASS' if rc == 0 else ('BLOCKED' if blocked else 'FAIL')
+        results.append({
+            'id': fid, 'class': CLASS[fid], 'requires': REQUIRES[fid], 'rc': rc,
+            'status': status, 'seconds': seconds, 'timedOut': timed_out,
+            'failureReason': '' if status == 'PASS' else failure_reason(stdout, stderr),
+            'evidenceDir': str(ev.relative_to(out)),
+            'passed': next((int(ln.split()[1]) for ln in (stdout or '').splitlines()
+                            if ln.startswith('== ') and ' passed, ' in ln), None),
+        })
+        print(f'{fid} {status}{"" if status == "PASS" else ": " + results[-1]["failureReason"][:160]}', flush=True)
+
+    stats = {k: sum(1 for x in results if x['status'] == k) for k in ('PASS', 'FAIL', 'BLOCKED')}
+    summary = {
+        'schemaVersion': 1,
+        'label': a.label,
+        'generatedAt': datetime.now(timezone.utc).isoformat(),
+        'startedAt': started.isoformat(),
+        'productCommit': source['commit'] if source else 'pre-built',
+        'bashOracle': bash,
+        'manager': manager,
+        'environment': environment_facts(),
+        'fixtureTimeoutSeconds': a.timeout,
+        'gateCriteria': 'unmodified: check_release_gate.py runs the same fixtures; '
+                        'PASS requires rc=0, rc=2+UNSUPPORTED_ENVIRONMENT is BLOCKED, anything else is FAIL',
+        'results': results,
+        'stats': stats,
+        'releaseAuthority': 'NONE — this runner produces evidence only; check_release_gate.py in protected CI remains authoritative',
+    }
+    (out / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+    lines = ['# Gate executor run', '',
+             f'- product commit: `{summary["productCommit"]}`',
+             f'- idleleo sha256: `{manager["sha256"]}`',
+             f'- bash oracle: `{bash["commit"]}` / install.sh `{bash["installShSha256"]}`',
+             f'- environment: {summary["environment"]["osRelease"]}; systemd={summary["environment"]["systemd"]}; euid={summary["environment"]["euid"]}',
+             f'- generated: {summary["generatedAt"]}', '',
+             '| item | class | status | rc | s | requires |', '|---|---|---|---|---|---|']
+    for x in results:
+        lines.append(f'| {x["id"]} | {x["class"]} | {x["status"]} | {x["rc"]} | {x["seconds"]} | {x["requires"]} |')
+    lines += ['', f'PASS={stats["PASS"]} FAIL={stats["FAIL"]} BLOCKED={stats["BLOCKED"]}', '']
+    (out / 'summary.md').write_text('\n'.join(lines), encoding='utf-8')
+
+    checks = []
+    for f in sorted(out.rglob('*')):
+        if f.is_file() and f.name != 'checksums.sha256':
+            checks.append(f'{sha256(f)}  {f.relative_to(out)}')
+    (out / 'checksums.sha256').write_text('\n'.join(checks) + '\n', encoding='utf-8')
+
+    print(f'PASS={stats["PASS"]} FAIL={stats["FAIL"]} BLOCKED={stats["BLOCKED"]}')
+    if stats['FAIL']:
+        return 1
+    if stats['BLOCKED']:
+        return 4
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
