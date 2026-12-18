@@ -1,8 +1,8 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`0c29a633f`（第二轮审计 7 项收口后的 HEAD）；VM 复验树为 `868e98d9c`
-  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`、`0c29a633f`）
+- 产品代码：`4932a32bc`（第三轮审计 N-1…N-6 收口后的 HEAD）；VM 复验树为 `868e98d9c`
+  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`、`0c29a633f`、`2a9f2d0fc`、`4932a32bc`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
 
@@ -38,6 +38,18 @@
   6. `KNOWN_LIMITATIONS.md` 章节重新编号（不再有两个 `## 8`），第 6 节移除已迁移的 F21。
   7. 显式 `--inbound 0` 保持字面索引（api-first 下会报 `inbound 0 is not VLESS`）；只有未传 flag 的默认
      选择才解析首个 VLESS inbound，已在 `docs/release/KNOWN_LIMITATIONS.md` 第 5.1 节说明。
+- **第三轮审计（N-1…N-6，非阻断，已收口）**：
+  1. N-1：`71297f458` 自身 run 实为 30 success / 1 skipped / 1 cancelled（`release-candidate-gate`），
+     台账补行并更正提交信息里“verified by its own run”的过强表述。
+  2. N-2：迁移备份目录先写 journal 再创建；两个文件写失败都会清理半成品目录，关闭“备份已建、journal
+     未落盘”与“备份内部写失败”两个残留窗口。
+  3. N-3：`EditConfig` 迁移 warning 改用与安装相同的 `existing runtime config ... migrated` 前缀，
+     单测断言配置路径、备份目录与 `--no-freedom-allow-rule`。
+  4. N-4：`06cde6012`、`0c29a633f`、`4932a32bc` 的重建 sha 均有命令日志，见
+     `evidence/round160-20261218/build/`。
+  5. N-5：`KNOWN_LIMITATIONS.md` 第 9 节 CI 快照由 2026-11-11 更新为 Round160。
+  6. N-6：`evidence-index.json` 的 `currentEvidenceCI`、`evidenceHead`、`currentEvidenceHead`、
+     `lastVerifiedCIHead` 统一指向 `4932a32bc`。
   产品代码新增提交见第 2 节的最终 HEAD；候选二进制仍按同一 `-trimpath` 配方可重现。
 
 ## 1. 四个缺陷：根因与修复
@@ -59,8 +71,9 @@
 VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 [final-868e98d9c/](evidence/round160-20261218/vm/final-868e98d9c/)。
 
-第二轮 7 项收口后的产品 HEAD 是 `0c29a633f`；用同一配方从干净工作树重建得到
-`sha256=106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c`（`vcs.modified=false`）。
+第三轮审计后的产品 HEAD 是 `4932a32bc`；用同一配方从干净工作树重建得到
+`sha256=dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc`（`vcs.modified=false`；
+命令日志见 [build/rebuild-4932a32bc.log](evidence/round160-20261218/build/rebuild-4932a32bc.log)）。
 VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` 状态、回滚清理迁移备份、
 `config edit` 迁移 warning、显式 `--inbound 0` 字面索引）由单元测试覆盖，
 **本轮未在已关机的 VM 内重跑**，这条差异明确记入索引的 `postEvidenceChanges`，
@@ -114,7 +127,8 @@ VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` �
 | `71ad62c3b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
 | `71297f458` | 32 checks = 30 success / 1 skipped / 1 cancelled（cancelled：`release-candidate-gate`） | **NOT GREEN**：提交信息“verified by its own run”表述过强，本行按实际 check-runs 更正 |
 | `0c29a633f` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**，但第 7 项语义被改回“显式 0 = 默认”，已由后续提交恢复 |
-| `2a9f2d0fc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（docs-only 记录提交） |
+| `2a9f2d0fc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（docs-only 记录提交，已被后续提交取代） |
+| `4932a32bc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（最终产品 HEAD；恢复字面 `--inbound 0`，N-1…N-6 收口） |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。

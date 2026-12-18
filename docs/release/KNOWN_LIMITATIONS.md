@@ -121,7 +121,7 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 
 | 项 | 内容 |
 |---|---|
-| Round160 当前状态 | 产品 HEAD 的 CI 与逐提交归属以 [Round160 报告](../go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round160-20261218.md) 与 `evidence-index-round160-20261218.json` 为准；最后记录的绿色快照是 32 checks = 30 success / 2 skipped / 0 failure |
+| Round160 当前状态 | 最终产品 HEAD `4932a32bc`：32 checks = 30 success / 2 skipped / 0 failure；逐提交归属以 [Round160 报告](../go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round160-20261218.md) 与 `evidence-index-round160-20261218.json` 为准 |
 | 关键节点的真实归属 | `71297f458` 是 30 success / 1 skipped / 1 cancelled（`release-candidate-gate` cancelled），不是全绿；`2d759711b` 与 `868e98d9c` 没有 CI run；F08 红灯属于 `4c2e9425a` 与 `e565440a` |
 | 旧红灯 run | `42048259341`，head `4752f77`（重写后为 `945bc76`），job `Stats Readout (ubuntu:24.04)`；根因是旧 readiness 在慢 runner 上过早判定 API 就绪，现由 47/0 容器复现覆盖 |
 | 发布门禁 | `go-release-qualification.yml` 仍零 run（`workflow_dispatch` 只在默认分支可见）；28 项 PENDING 未闭环，不能发布、不能合并 `main`、不能打 tag |

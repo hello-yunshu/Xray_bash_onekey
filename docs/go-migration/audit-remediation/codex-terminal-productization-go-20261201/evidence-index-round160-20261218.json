@@ -3,9 +3,9 @@
   "round": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "0c29a633fbb556d425bb974a6076d9ed2c8d1d51",
+  "productHead": "4932a32bcdefaa1dc60e0a2af784b1b8fd2aceee",
   "evidenceProductHead": "868e98d9c5d26f0cd45c71b5e27878400176883f",
-  "productHeadCandidateSha256": "106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c",
+  "productHeadCandidateSha256": "dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc",
   "postEvidenceChanges": [
     "freedomAllowRule=absent for a no-op edit of a legacy config (internal/xraycfg/freedom.go InspectFreedomAllowRule; TestEditNoOpReportsAbsentFreedomRule)",
     "rollback deletes backup/migrate-<UTC>/ in the install failure path and in crash recovery (internal/deploy/deploy.go, journal.go; TestKeepConfigMigrationRollsBackOnServiceFailure, TestRecoverRemovesRolledBackMigrationBackup)",
@@ -13,7 +13,7 @@
     "explicit --inbound 0 stays literal; only the default selection resolves the first VLESS inbound (internal/xraycfg/share.go, internal/cli/xray.go; TestShareExplicitInboundZeroStaysLiteral)"
   ],
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
-  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); productHead 0c29a633f rebuilds to 106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c with the same recipe (vcs.modified=false); previous productHead 06cde6012 rebuilt to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c; Xray 26.11.9 676eaf6",
+  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); final productHead 4932a32bc rebuilds to dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc with the same recipe (vcs.modified=false); previous 0c29a633f rebuilt to 106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c and 06cde6012 to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c; command logs under evidence/round160-20261218/build/; Xray 26.11.9 676eaf6",
   "fixes": [
     {
       "id": 1,
@@ -113,8 +113,9 @@
     "06cde6012": "GREEN (covered by 71ad62c3b): second-round product follow-ups before the docs alignment; VM logs stay bound to evidenceProductHead 868e98d9c",
     "71ad62c3b": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs/evidence record on top of 06cde6012",
     "71297f458": "NOT GREEN: 32 checks = 30 success / 1 skipped / 1 cancelled (release-candidate-gate cancelled); the commit message's 'verified by its own run' is too strong and corrected in the ledger",
-    "0c29a633f": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, but its item-7 semantics were reverted by the follow-up; do not treat it as the final productHead",
-    "2a9f2d0fc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit"
+    "0c29a633f": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, but its item-7 semantics were reverted by 4932a32bc; do not treat it as the final productHead",
+    "2a9f2d0fc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit superseded by 4932a32bc",
+    "4932a32bc": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, final productHead; literal --inbound 0 restored, N-1..N-5 closed"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
@@ -123,7 +124,7 @@
   "notes": [
     "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
     "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs.",
-    "Final CI snapshot: bbebf51aa/18dbd19c4/1089175ec = 32 checks, 30 success / 2 skipped / 0 failure; final productHead 0c29a633f = 32 checks, 30 success / 2 skipped / 0 failure.",
+    "Final CI snapshot: final productHead 4932a32bc = 32 checks, 30 success / 2 skipped / 0 failure; historical nodes bbebf51aa/18dbd19c4/1089175ec = 30/2/0, 71297f458 = 30 success / 1 skipped / 1 cancelled.",
     "VM logs in final-868e98d9c/ were captured on evidenceProductHead 868e98d9c; postEvidenceChanges are semantic follow-ups covered by unit tests, not re-run in the (powered-off) VM. The candidate recipe is identical and the new build sha is recorded under productHeadCandidateSha256."
   ]
 }

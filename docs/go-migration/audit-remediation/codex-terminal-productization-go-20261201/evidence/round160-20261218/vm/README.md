@@ -25,8 +25,9 @@
 该目录共 48 个文件；`checksums.sha256` 使用相对路径列出 47 个文件（不含清单自身），
 在目录内可直接执行 `sha256sum -c checksums.sha256`。
 
-第二轮审计 7 项收口后的产品 HEAD 是 `0c29a633f`，同一配方重建为
-`sha256=106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c`（`vcs.modified=false`）；
+第三轮审计收口后的产品 HEAD 是 `4932a32bc`，同一配方重建为
+`sha256=dc9e8c07849ccaf202f1c952380ca5f84da57465a76d6f3992aeb5b138a8fdfc`（`vcs.modified=false`，
+日志见 [build/rebuild-4932a32bc.log](../build/rebuild-4932a32bc.log)）；
 其语义改动（`absent`、回滚清理迁移备份、编辑迁移 warning、显式 `--inbound 0` 字面索引）由单元测试覆盖，
 **未在本 VM 内重跑**，因此本节 VM 结果仍只绑定 `868e98d9c`。
 
