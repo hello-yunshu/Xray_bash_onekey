@@ -110,13 +110,14 @@ def verify_bash_pin(repo):
     return {'commit': head, 'installShSha256': digest}
 
 
-def verify_go_source(repo):
+def verify_go_source(repo, allow_dirty=False):
     repo = repo.resolve()
     status = git(repo, 'status', '--porcelain', '--untracked-files=all').stdout.strip()
-    if status:
+    if status and not allow_dirty:
         raise SystemExit('BLOCKED: Go source checkout is dirty; evidence must bind to a commit')
     head = git(repo, 'rev-parse', 'HEAD').stdout.strip()
-    return {'commit': head, 'dirty': False}
+    return {'commit': head, 'dirty': bool(status),
+            'dirtyPaths': status.splitlines() if status else []}
 
 
 def build_manager(repo, out_dir):
@@ -128,6 +129,21 @@ def build_manager(repo, out_dir):
         raise SystemExit(f'BLOCKED: idleleo build failed: {build.stderr}')
     return {'path': str(binary), 'sha256': sha256(binary),
             'recipe': 'CGO_ENABLED=0 go build -mod=vendor -trimpath -o bin/idleleo ./cmd/idleleo'}
+
+
+def binary_provenance(path):
+    """Read the go build stamp so a supplied binary is still bound to a commit."""
+    r = run(['go', 'version', '-m', path], timeout=60)
+    info = {'stamp': (r.stdout or r.stderr).strip(), 'commit': '', 'modified': None}
+    for line in info['stamp'].splitlines():
+        fields = line.strip().split('\t')
+        if len(fields) == 2 and fields[0] == 'build' and '=' in fields[1]:
+            key, _, value = fields[1].partition('=')
+            if key == 'vcs.revision':
+                info['commit'] = value
+            elif key == 'vcs.modified':
+                info['modified'] = value
+    return info
 
 
 def environment_facts():
@@ -169,6 +185,13 @@ def failure_reason(stdout, stderr):
     return tail[-1][:400] if tail else ''
 
 
+def _passed_count(stdout):
+    """Read `== F07: 12 passed, 0 failed, 3s ==` without trusting a fixed width."""
+    import re
+    m = re.search(r'^==\s+\w+:\s+(\d+)\s+passed,\s+(\d+)\s+failed', stdout or '', re.M)
+    return int(m.group(1)) if m else None
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--go-bin', type=Path, help='existing idleleo binary; otherwise build from --native-go-dir')
@@ -178,6 +201,9 @@ def main():
     p.add_argument('--only', help='comma separated feature ids')
     p.add_argument('--timeout', type=int, default=FIXTURE_TIMEOUT + 20)
     p.add_argument('--label', default='')
+    p.add_argument('--product-commit', default='', help='expected vcs.revision of a supplied binary')
+    p.add_argument('--allow-dirty', action='store_true',
+                   help='development only: record a dirty tree instead of refusing; never for authoritative evidence')
     a = p.parse_args()
 
     out = a.out.resolve()
@@ -185,12 +211,21 @@ def main():
     (out / 'bin').mkdir(exist_ok=True)
 
     bash = verify_bash_pin(a.bash_repo)
-    source = verify_go_source(a.native_go_dir) if a.go_bin is None else None
     if a.go_bin is None:
+        source = verify_go_source(a.native_go_dir, a.allow_dirty)
         manager = build_manager(a.native_go_dir.resolve(), out)
     else:
-        manager = {'path': str(a.go_bin.resolve()), 'sha256': sha256(a.go_bin), 'recipe': 'pre-built (supplied)'}
-        shutil.copy2(a.go_bin, out / 'bin' / 'idleleo')
+        stamp = binary_provenance(a.go_bin)
+        if stamp['modified'] == 'true' and not a.allow_dirty:
+            raise SystemExit('BLOCKED: supplied binary was built from a dirty tree (vcs.modified=true)')
+        if a.product_commit and stamp['commit'] and stamp['commit'] != a.product_commit:
+            raise SystemExit(f'BLOCKED: binary vcs.revision {stamp["commit"]} != --product-commit {a.product_commit}')
+        source = {'commit': stamp['commit'] or a.product_commit or 'unknown',
+                  'dirty': stamp['modified'] == 'true', 'dirtyPaths': [], 'stamp': stamp['stamp']}
+        manager = {'path': str(a.go_bin.resolve()), 'sha256': sha256(a.go_bin),
+                   'recipe': 'pre-built (supplied)', 'provenance': stamp}
+        if a.go_bin.resolve() != (out / 'bin' / 'idleleo').resolve():
+            shutil.copy2(a.go_bin, out / 'bin' / 'idleleo')
 
     ids = [x.strip() for x in a.only.split(',')] if a.only else EXPECTED
     unknown = [x for x in ids if x not in EXPECTED]
@@ -232,8 +267,7 @@ def main():
             'status': status, 'seconds': seconds, 'timedOut': timed_out,
             'failureReason': '' if status == 'PASS' else failure_reason(stdout, stderr),
             'evidenceDir': str(ev.relative_to(out)),
-            'passed': next((int(ln.split()[1]) for ln in (stdout or '').splitlines()
-                            if ln.startswith('== ') and ' passed, ' in ln), None),
+            'passed': _passed_count(stdout),
         })
         print(f'{fid} {status}{"" if status == "PASS" else ": " + results[-1]["failureReason"][:160]}', flush=True)
 
