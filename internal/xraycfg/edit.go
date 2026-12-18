@@ -274,10 +274,11 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		return Generated{}, EditResult{}, err
 	}
 	for _, d := range diffs {
-		if !allow.permits(d) {
-			return Generated{}, EditResult{}, fmt.Errorf(
-				"refusing to rewrite %q: regeneration would change a field this edit did not ask for; use 'idleleo xray install --rewrite-config'", d)
+		if allow.permits(d) || isDefaultFinalRuleUpgrade(raw, g.Config, d) {
+			continue
 		}
+		return Generated{}, EditResult{}, fmt.Errorf(
+			"refusing to rewrite %q: regeneration would change a field this edit did not ask for; use 'idleleo xray install --rewrite-config'", d)
 	}
 	linkChanged := hasChange(changed, "link-fingerprint", "link-spiderx")
 	// A public-port edit on an Nginx front moves only the generated front and
@@ -952,6 +953,45 @@ func isVLESSInbound(inbound map[string]any) bool {
 	return strings.EqualFold(asString(inbound["protocol"]), "vless")
 }
 
+// isDefaultFinalRuleUpgrade permits the one generator-side safety default that
+// older installs do not carry: the Freedom allow rule. Without it, every edit
+// of a node installed before the rule existed would be refused as an
+// unrequested outbound rewrite. The allowance is narrow: the two outbound
+// settings must be identical once finalRules is removed, and the new rules must
+// be exactly the single allow entry this generator writes.
+func isDefaultFinalRuleUpgrade(oldRaw, newRaw []byte, path string) bool {
+	if path != "outbounds[0].settings" && path != "outbounds[0].settings.finalRules" {
+		return false
+	}
+	oldRoot, err := parseRuntime(oldRaw)
+	if err != nil {
+		return false
+	}
+	newRoot, err := parseRuntime(newRaw)
+	if err != nil {
+		return false
+	}
+	oldOut, newOut := asMap(asSlice(oldRoot["outbounds"])[0]), asMap(asSlice(newRoot["outbounds"])[0])
+	if asString(oldOut["protocol"]) != "freedom" || asString(newOut["protocol"]) != "freedom" {
+		return false
+	}
+	newRules := asSlice(asMap(newOut["settings"])["finalRules"])
+	if len(newRules) != 1 || asString(asMap(newRules[0])["action"]) != "allow" {
+		return false
+	}
+	oldSettings := asMap(oldOut["settings"])
+	if len(asSlice(oldSettings["finalRules"])) != 0 {
+		return false
+	}
+	newSettings := map[string]any{}
+	for k, v := range asMap(newOut["settings"]) {
+		if k != "finalRules" {
+			newSettings[k] = v
+		}
+	}
+	return string(mustJSON(oldSettings)) == string(mustJSON(newSettings))
+}
+
 // preserveAuxiliaryInbounds copies the non-VLESS inbounds, the api/stats
 // sections and their routing rule from the live config into a regenerated one.
 // An edit owns the proxy layout only; dropping the API endpoint would silently
@@ -977,16 +1017,17 @@ func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
 			preserved[tag] = true
 		}
 	}
+	// The api/stats/policy sections belong to the traffic-accounting feature,
+	// not to the proxy layout this edit regenerates.
+	for _, key := range []string{"api", "stats", "policy"} {
+		if value, ok := oldRoot[key]; ok {
+			newRoot[key] = value
+		}
+	}
 	if len(extra) == 0 {
-		return newRaw, nil
+		return mustJSON(newRoot), nil
 	}
 	newRoot["inbounds"] = append(asSlice(newRoot["inbounds"]), extra...)
-	if api, ok := oldRoot["api"]; ok {
-		newRoot["api"] = api
-	}
-	if stats, ok := oldRoot["stats"]; ok {
-		newRoot["stats"] = stats
-	}
 	oldRouting, _ := oldRoot["routing"].(map[string]any)
 	newRouting, _ := newRoot["routing"].(map[string]any)
 	if oldRouting != nil && newRouting != nil {
