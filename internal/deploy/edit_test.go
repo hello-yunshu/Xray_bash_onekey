@@ -210,6 +210,28 @@ func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
 	assertEditFreedomRules(t, readConfig(t, optPath), 0)
 }
 
+// TestEditNoOpReportsAbsentFreedomRule proves a request that changes nothing
+// does not describe a legacy config as already migrated: the runtime bytes are
+// untouched, so the report must say the allow rule is still absent.
+func TestEditNoOpReportsAbsentFreedomRule(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	report, err := EditConfig(context.Background(), EditSpec{Root: root, NoRestart: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !report.NoChanges {
+		t.Fatalf("empty request must be a no-op: %+v", report)
+	}
+	if report.FreedomAllowRule != xraycfg.FreedomRuleAbsent {
+		t.Fatalf("freedomAllowRule = %q, want %q", report.FreedomAllowRule, xraycfg.FreedomRuleAbsent)
+	}
+	if body := readConfig(t, configPath); string(body) != string(old) {
+		t.Fatal("a no-op edit must not rewrite the runtime config")
+	}
+	assertEditFreedomRules(t, readConfig(t, configPath), 0)
+}
+
 func readConfig(t *testing.T, path string) []byte {
 	t.Helper()
 	body, err := os.ReadFile(path)

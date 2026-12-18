@@ -86,7 +86,9 @@ type EditReport struct {
 	NoRestart  bool     `json:"noRestart"`
 	NoProbe    bool     `json:"noProbe,omitempty"`
 	// FreedomAllowRule reports the 26.11 allow default for the config this edit
-	// writes: "added", "present", "not-applicable" or "disabled".
+	// leaves on disk: "added", "present", "absent", "not-applicable" or
+	// "disabled". A no-op report says "absent" when a legacy config still has no
+	// finalRules entry instead of claiming it was already migrated.
 	FreedomAllowRule string   `json:"freedomAllowRule,omitempty"`
 	DryRun           bool     `json:"dryRun"`
 	NginxUpdated     bool     `json:"nginxUpdated"`
@@ -223,8 +225,13 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	// it is applied to every runtime config this command rewrites, so a legacy
 	// config stops blackholing private/reserved targets on its next edit. A
 	// no-op request and a front-only edit write no runtime bytes and are left
-	// alone; the pre-edit bytes are already preserved by writeEditBackup.
-	freedomState := xraycfg.FreedomRulePresent
+	// alone; the pre-edit bytes are already preserved by writeEditBackup. The
+	// reported state therefore starts from the bytes that stay on disk, so an
+	// unmigrated no-op says "absent" instead of "present".
+	freedomState, inspectErr := xraycfg.InspectFreedomAllowRule(raw)
+	if inspectErr != nil {
+		return EditReport{}, inspectErr
+	}
 	runtimeRewrite := !bytes.Equal(raw, g.Config)
 	switch {
 	case spec.NoFreedomAllowRule:
@@ -361,6 +368,14 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		return report, err
 	}
 	report.BackupDir = backupDir
+	// A preserved runtime that gains the allow rule is a real rewrite of
+	// operator data, so the report carries the same warning the install path
+	// emits: the migration is not silent and names the backup + opt-out.
+	if freedomState == xraycfg.FreedomRuleAdded {
+		report.Warnings = append(report.Warnings, fmt.Sprintf(
+			"runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
+			configPath, backupDir))
+	}
 	if report.Plan != nil {
 		body, err := change.MarshalPlan(*report.Plan)
 		if err != nil {

@@ -853,6 +853,11 @@ func TestKeepConfigMigrationRollsBackOnServiceFailure(t *testing.T) {
 	if body := readFile(t, filepath.Join(root, configRel)); body != previous[configRel] {
 		t.Fatalf("rollback did not restore the pre-migration bytes: %q", body)
 	}
+	// The migration backup describes a rewrite that was rolled back, so it must
+	// not survive as an orphan manifest.
+	if left, _ := filepath.Glob(filepath.Join(root, editBackupRel, "migrate-*")); len(left) != 0 {
+		t.Fatalf("a rolled-back migration left backup directories: %v", left)
+	}
 }
 
 func TestRewriteConfigIsExplicitAndReported(t *testing.T) {

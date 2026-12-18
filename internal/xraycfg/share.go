@@ -31,11 +31,16 @@ type ShareInfo struct {
 // callers must supply the management metadata value instead of letting Go
 // guess (which previously emitted a security=none link for a public TLS port).
 type ShareOptions struct {
-	InboundIndex   int
-	Host           string
-	PublicPort     int
-	PublicSecurity string
-	User           string
+	// InboundIndex is the inbound to render. InboundIndexSet records that the
+	// caller named it explicitly, so an explicit 0 keeps its literal meaning
+	// (and is refused when it is not VLESS) while the default still resolves
+	// the first proxy inbound.
+	InboundIndex    int
+	InboundIndexSet bool
+	Host            string
+	PublicPort      int
+	PublicSecurity  string
+	User            string
 	// Fingerprint/SpiderX are link-only decorations persisted in metadata
 	// (shareLinkOnly). They never change the runtime config.
 	Fingerprint string
@@ -77,10 +82,11 @@ func ShareConfig(raw []byte, opts ShareOptions) (ShareInfo, error) {
 	if err != nil {
 		return ShareInfo{}, err
 	}
-	if protocol, _ := in["protocol"].(string); !strings.EqualFold(protocol, "vless") && opts.InboundIndex == 0 {
+	if protocol, _ := in["protocol"].(string); !strings.EqualFold(protocol, "vless") && opts.InboundIndex == 0 && !opts.InboundIndexSet {
 		// `xray api enable` can put its dokodemo-door endpoint first. The default
 		// selection means "the proxy inbound", not literally index 0, so resolve
-		// the first VLESS entry instead of refusing a healthy node.
+		// the first VLESS entry instead of refusing a healthy node. An explicit
+		// --inbound 0 stays literal and is refused below.
 		if index, ok := firstVLESSInbound(root); ok {
 			opts.InboundIndex = index
 			if in, err = inboundAt(root, index); err != nil {

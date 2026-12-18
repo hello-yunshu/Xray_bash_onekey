@@ -57,7 +57,11 @@ type deployJournal struct {
 	Entries       []journalEntry `json:"entries"`
 	LogDirMissing []string       `json:"logDirMissing,omitempty"`
 	Service       journalService `json:"service"`
-	LastError     string         `json:"lastError,omitempty"`
+	// MigrationBackup is the operator-visible copy written when a preserved
+	// config is migrated. A rollback deletes it because the migration it
+	// describes was reverted.
+	MigrationBackup string `json:"migrationBackup,omitempty"`
+	LastError       string `json:"lastError,omitempty"`
 }
 
 // RecoverSpec is one explicit or implicit crash-recovery request.
@@ -329,6 +333,12 @@ func recoverPendingLocked(ctx context.Context, paths host.Paths) (RecoverReport,
 	rep.JournalState = j.State
 	switch j.State {
 	case JournalCommitted, JournalRolledBack:
+		if j.State == JournalRolledBack {
+			// The migration backup belongs to a rewrite that this journal says was
+			// rolled back; a crash between the rollback and the cleanup must not
+			// leave a manifest describing a migration that no longer exists.
+			removeMigrationBackup(j.MigrationBackup)
+		}
 		cleanupJournal(paths)
 		rep.Action = "cleaned"
 		return rep, nil
@@ -345,6 +355,7 @@ func recoverPendingLocked(ctx context.Context, paths host.Paths) (RecoverReport,
 		}
 		j.State = JournalRolledBack
 		_ = writeJournal(paths, *j)
+		removeMigrationBackup(j.MigrationBackup)
 		cleanupJournal(paths)
 		rep.JournalState = JournalRolledBack
 		rep.Action = "rolled_back"

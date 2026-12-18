@@ -434,11 +434,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if recovery.Action == "rolled_back" {
 		rep.Warnings = append(rep.Warnings, "recovered unfinished deploy transaction")
 	}
+	// migrationBackupDir is set when this transaction writes the operator-visible
+	// copy of a preserved config. A rollback restores the original bytes, so the
+	// copy would describe a migration that no longer exists and must be removed
+	// with the rest of the transaction.
+	var migrationBackupDir string
 	fail := func(cause error) (Report, error) {
 		if rbErr := restoreTransaction(ctx, backups, snap, logDirMissing); rbErr != nil {
 			journalMarkRecoveryRequired(paths, &j, rbErr)
 			return rep, fmt.Errorf("%w; rollback failed: %v; recovery journal kept, inspect and run 'idleleo xray recover'", cause, rbErr)
 		}
+		removeMigrationBackup(migrationBackupDir)
 		_ = journalMarkRolledBack(paths, &j, cause)
 		return rep, fmt.Errorf("%w; installation rolled back to the previous state", cause)
 	}
@@ -486,7 +492,14 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		if backupErr != nil {
 			return fail(backupErr)
 		}
+		migrationBackupDir = dir
 		rep.BackupDir = dir
+		// Record the directory in the journal so a crash recovery can remove it
+		// together with the rollback it performs.
+		j.MigrationBackup = dir
+		if err := writeJournal(paths, j); err != nil {
+			return fail(err)
+		}
 	}
 	// Name the adopted-config outcome explicitly. The migration is a documented
 	// default, not a silent rewrite: the operator sees it, gets the backup path,
@@ -1137,6 +1150,17 @@ func writeMigrationBackup(paths host.Paths, configPath string, original, migrate
 		return "", err
 	}
 	return dir, nil
+}
+
+// removeMigrationBackup deletes a migration backup whose transaction was rolled
+// back. Removal is best-effort: the rollback itself already restored the live
+// bytes, and a leftover directory is reported through the journal rather than
+// turned into a second failure.
+func removeMigrationBackup(dir string) {
+	if dir == "" {
+		return
+	}
+	_ = os.RemoveAll(dir)
 }
 
 func requireWriteAccess(paths host.Paths, ack bool) error {

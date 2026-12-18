@@ -9,9 +9,36 @@ const (
 	FreedomRuleAdded = "added"
 	// FreedomRulePresent means the runtime already carries finalRules.
 	FreedomRulePresent = "present"
+	// FreedomRuleAbsent means a freedom outbound exists but carries no
+	// finalRules entry, so the runtime is still on the Xray 26.11 strict
+	// default. It is reported by commands that leave the bytes alone, so an
+	// unmigrated config is never described as already migrated.
+	FreedomRuleAbsent = "absent"
 	// FreedomRuleNotApplicable means the config has no freedom outbound.
 	FreedomRuleNotApplicable = "not-applicable"
 )
+
+// InspectFreedomAllowRule reports the allow-rule state without rewriting raw.
+// Callers use it for no-op and front-only operations where the runtime bytes
+// are left exactly as they were.
+func InspectFreedomAllowRule(raw []byte) (string, error) {
+	root, err := parseRuntime(raw)
+	if err != nil {
+		return "", err
+	}
+	for _, item := range asSlice(root["outbounds"]) {
+		outbound := asMap(item)
+		if !strings.EqualFold(asString(outbound["protocol"]), "freedom") {
+			continue
+		}
+		settings := asMap(outbound["settings"])
+		if len(asSlice(settings["finalRules"])) > 0 {
+			return FreedomRulePresent, nil
+		}
+		return FreedomRuleAbsent, nil
+	}
+	return FreedomRuleNotApplicable, nil
+}
 
 // EnsureFreedomAllowRule adds the explicit allow finalRules entry that restores
 // pre-26.11 access to private and reserved targets. Xray 26.11 blocks those
