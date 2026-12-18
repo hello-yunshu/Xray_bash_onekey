@@ -1,0 +1,20 @@
+PASS systemd is usable: running after 0.3s
+PASS invalid serverName refused with exit 2: rc=2
+PASS invalid request wrote nothing: config=False unit=False bin=False
+PASS reality install exit 0: rc=0 
+PASS report mode=reality: reality
+PASS report tls=Reality: Reality
+PASS report validatorExit=0: 0
+PASS report serviceActive=active: active
+PASS report serviceEnabled=enabled: enabled
+PASS runtime config exists: /etc/idleleo/conf/xray/config.json
+PASS report configSha256 matches file: e65ee83acb55cf6ee4d00142aabb61e99a80bc6db201a65b0121653ea0e2c6d3 vs e65ee83acb55cf6ee4d00142aabb61e99a80bc6db201a65b0121653ea0e2c6d3
+PASS systemctl is-active active: active
+PASS systemctl is-enabled enabled: enabled
+PASS unit runs as User=xray
+PASS xray process is owned by user xray: {"xray": 1}
+PASS installed xray -test accepts the config: rc=0 
+PASS share exit 0: rc=0
+PASS shareUri is a vless URI: vless://6e8d9388-697b-465b-bf34-5a1cc05144a2@127.0.0.1:8443?encryption=none&flow
+PASS client SOCKS listener ready: 127.0.0.1:10808
+== F01: 19 passed, 4 failed, 26.98s ==

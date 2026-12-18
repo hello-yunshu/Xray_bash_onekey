@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "at": "2026-12-18T16:20:13Z",
+      "detail": "statsquery exit 1: failed to dial 127.0.0.1:41377",
+      "job": "stats-collect",
+      "result": "failed"
+    }
+  ],
+  "root": "/home/qa/out/vm-2f25ba3/F15/stats-work/schedule-root",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T16:20:13Z"
+}

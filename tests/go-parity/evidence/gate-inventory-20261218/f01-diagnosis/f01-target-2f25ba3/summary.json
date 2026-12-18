@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "label": "f01-local-tls-target",
+  "generatedAt": "2026-12-18T16:28:33.279843+00:00",
+  "startedAt": "2026-12-18T16:27:57.436839+00:00",
+  "productCommit": "2f25ba36133ef709cb9e045eaa1a1670fc756a44",
+  "bashOracle": {
+    "commit": "3b2a5045fec4535e189a0b25ca27dc534945bab5",
+    "installShSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "manager": {
+    "path": "/home/qa/work/bin/idleleo-2f25ba3",
+    "sha256": "5a02bff17ff07e76e6fdfc1c1cb35d670b2c7d2bd3d0da92c6f9c03c60fcfebf",
+    "recipe": "pre-built (supplied)",
+    "provenance": {
+      "stamp": "/home/qa/work/bin/idleleo-2f25ba3: go1.27.4\n\tpath\tgithub.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo\n\tmod\tgithub.com/hello-yunshu/Xray_bash_onekey\tv0.0.0-20261218161435-2f25ba36133e\t\n\tdep\tgithub.com/cenkalti/backoff/v5\tv5.0.3\t\n\tdep\tgithub.com/go-acme/lego/v5\tv5.6.0\t\n\tdep\tgithub.com/go-jose/go-jose/v4\tv4.1.6\t\n\tdep\tgithub.com/miekg/dns\tv1.1.73\t\n\tdep\tgolang.org/x/crypto\tv0.58.0\t\n\tdep\tgolang.org/x/net\tv0.62.0\t\n\tdep\tgolang.org/x/sys\tv0.49.0\t\n\tdep\tgolang.org/x/text\tv0.43.0\t\n\tdep\tsoftware.sslmate.com/src/go-pkcs12\tv0.7.4\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=2f25ba36133ef709cb9e045eaa1a1670fc756a44\n\tbuild\tvcs.time=2026-12-18T16:14:35Z\n\tbuild\tvcs.modified=false",
+      "commit": "2f25ba36133ef709cb9e045eaa1a1670fc756a44",
+      "modified": "false"
+    }
+  },
+  "environment": {
+    "hostname": "gate-vm",
+    "machine": "x86_64",
+    "kernel": "6.12.122+deb13-cloud-amd64",
+    "python": "3.13.5",
+    "euid": 0,
+    "systemd": "degraded",
+    "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "tools": {
+      "go": {
+        "path": "/usr/local/go/bin/go",
+        "version": "go version go1.27.4 linux/amd64",
+        "sha256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050"
+      },
+      "xray": null,
+      "nginx": {
+        "path": "/usr/sbin/nginx",
+        "version": "nginx version: nginx/1.26.3",
+        "sha256": "779c49140d69d6fe7a573a5ca52d8207628fc0acc29c43d0b986aab78fffee50"
+      },
+      "jq": {
+        "path": "/usr/bin/jq",
+        "version": "jq-1.7",
+        "sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be"
+      },
+      "openssl": {
+        "path": "/usr/bin/openssl",
+        "version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+        "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+      },
+      "fail2ban-client": {
+        "path": "/usr/bin/fail2ban-client",
+        "version": "Fail2Ban v1.1.0",
+        "sha256": "e4582143076b85a9cba6c1a8179573a24c6d78f3799e1d17427b52e04d75d027"
+      },
+      "setpriv": {
+        "path": "/usr/bin/setpriv",
+        "version": "setpriv from util-linux 2.41.5",
+        "sha256": "f7cedc63bbc1df7912b343a1240a77d16db7633563d69897ec8ad2a99c24024b"
+      }
+    }
+  },
+  "fixtureTimeoutSeconds": 260,
+  "gateCriteria": "unmodified: check_release_gate.py runs the same fixtures; PASS requires rc=0, rc=2+UNSUPPORTED_ENVIRONMENT is BLOCKED, anything else is FAIL",
+  "results": [
+    {
+      "id": "F01",
+      "class": "B",
+      "requires": "root + systemd + xray + curl + outbound loopback network",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 35.83,
+      "timedOut": false,
+      "failureReason": "FAIL handshake attempt 1 failed: rc=56 status=000 bytes=0 curl: (56) Recv failure: Connection reset by peer",
+      "evidenceDir": "F01",
+      "passed": 19
+    }
+  ],
+  "stats": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED": 0
+  },
+  "releaseAuthority": "NONE — this runner produces evidence only; check_release_gate.py in protected CI remains authoritative"
+}

@@ -1,0 +1,9 @@
+{
+  "action": "up-to-date",
+  "installPath": "/home/qa/out/vm-2f25ba3/F14/release-work/root/tmp/release/idleleo",
+  "manifestUrl": "http://127.0.0.1:41625/manifest.json",
+  "newVersion": "0.2.0-phase04\uff08Go\uff09",
+  "platform": "linux-amd64",
+  "previousVersion": "0.2.0-phase04\uff08Go\uff09",
+  "schemaVersion": 1
+}
