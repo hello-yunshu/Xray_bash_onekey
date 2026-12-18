@@ -263,8 +263,9 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		if updated, added, err := xraycfg.EnsureFreedomAllowRule(configBytes); err != nil {
 			return Report{}, err
 		} else if added {
+			// A default is not a warning: the install contract asserts an empty
+			// warnings list on a clean run.
 			configBytes = updated
-			rep.Warnings = append(rep.Warnings, "freedom allow rule added to reach private targets (Xray 26.11 default policy)")
 		}
 	}
 	if rep.Mode == "" {
