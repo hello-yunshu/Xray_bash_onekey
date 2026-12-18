@@ -94,7 +94,8 @@
     "78eb9d5b0": "FAIL: F21 expected an empty install warnings list",
     "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure",
     "2d759711b": "FAIL: native-core-release-qualification, F08 asserted changed=[port] while the edit appended freedom-allow-rule",
-    "868e98d9c": "pending own CI read after this evidence commit"
+    "868e98d9c": "ancestor of the evidence HEAD; CI ran on bbebf51aa (docs-only delta) and passed",
+    "bbebf51aa": "GREEN: 28 success / 2 skipped / 0 failure (30 checks)"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
@@ -102,6 +103,7 @@
   "candidateSha256": "fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1",
   "notes": [
     "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
-    "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs."
+    "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs.",
+    "Final CI snapshot: bbebf51aa = 28 success / 2 skipped / 0 failure; the docs-only CI-record commit after it needs only its own docs run."
   ]
 }
