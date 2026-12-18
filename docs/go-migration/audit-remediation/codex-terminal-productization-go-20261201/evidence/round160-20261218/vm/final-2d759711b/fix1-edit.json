@@ -1,0 +1,52 @@
+{
+  "mode": "reality",
+  "transport": "raw",
+  "changed": [
+    "port",
+    "freedom-allow-rule"
+  ],
+  "diff": [
+    "inbounds[1].port"
+  ],
+  "configPath": "/etc/idleleo/conf/xray/config.json",
+  "oldSha256": "bcc9aac4affa2c1222b536e2810fd1b5fc8042a2a6f1c4464a21de9e060815c5",
+  "newSha256": "ef099ad570852d293a9554ce4e6e5c86929d3b5df832ef413af9dd06bf624822",
+  "backupDir": "/etc/idleleo/backup/edit-20261218T104331",
+  "noChanges": false,
+  "noRestart": false,
+  "freedomAllowRule": "added",
+  "dryRun": false,
+  "nginxUpdated": false,
+  "nginxVerified": false,
+  "shareUri": "vless://a0790895-d366-4d52-8666-1390bf32894d@www.example.org:18444?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.org&fp=chrome&pbk=OCTotonal6fgGkG5tI7xuJ2RKrRpvV-aGvasJ_FZIBY&sid=871d8bb0&type=raw#idleleo-reality",
+  "tlsSystemTrusted": false,
+  "disconnect": true,
+  "warnings": [
+    "share links use the Reality SNI as the dial host because --host was not given; pass --host <address clients dial> to hand out a usable link"
+  ],
+  "shortIds": [
+    "871d8bb0"
+  ],
+  "oldShareUri": "vless://a0790895-d366-4d52-8666-1390bf32894d@www.example.org:18443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.org&fp=chrome&pbk=OCTotonal6fgGkG5tI7xuJ2RKrRpvV-aGvasJ_FZIBY&sid=871d8bb0&type=raw#idleleo-reality",
+  "upstreamUnchanged": true,
+  "plan": {
+    "operation": "edit-runtime-config",
+    "resource": "/etc/idleleo/conf/xray/config.json",
+    "oldSha256": "bcc9aac4affa2c1222b536e2810fd1b5fc8042a2a6f1c4464a21de9e060815c5",
+    "newSha256": "ef099ad570852d293a9554ce4e6e5c86929d3b5df832ef413af9dd06bf624822",
+    "changed": [
+      "freedom-allow-rule",
+      "port"
+    ],
+    "affectedServices": [
+      "xray"
+    ],
+    "disconnectRisk": "drops live client sessions until clients reconnect",
+    "validationSteps": [
+      "xray -test"
+    ],
+    "rollbackScope": "runtime config",
+    "ownership": "idleleo-managed",
+    "fingerprint": "0d52e6b6bd2fabbd"
+  }
+}

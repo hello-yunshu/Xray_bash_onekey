@@ -1,29 +1,66 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`9c302ca7a`（本轮四次提交：`8e10f4a16`、`4410a55ab`、`9c302ca7a` 及证据提交）
+- 产品代码：`2d759711b`（最终 HEAD；本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
+
+## 0. 审计整改（B1/B2）
+
+- **B1（功能阻断，已修）**：allow 规则此前只在全新生成路径写入，`--keep-config`/既有配置默认采用路径保持旧字节，
+  「26.11 升级后私网被 blackhole」仍然存在。现在 `deploy.Install` 对**全新与保留配置**都做迁移，
+  `deploy.EditConfig` 对任何重写运行时配置的编辑都做迁移；迁移前字节保存在
+  `etc/idleleo/backup/migrate-<UTC>/`（`config.json` + `manifest.json`），沿用 install 事务，失败回滚到迁移前精确字节；
+  已有 `finalRules` 幂等返回 `present`，不重复追加、不产生新备份；新增 `--no-freedom-allow-rule` 退出开关。
+  文档与验收同步升级（`docs/release/KNOWN_LIMITATIONS.md` 第 8 节），不是“只对全新安装生效”的降级说法。
+- **B2（证据阻断，已修）**：证据重新绑定最终树 `2d759711b`，四个缺陷在干净工作树重建的候选
+  （`sha256=2d67c30dc694…`）上重跑，原始日志/校验和见
+  `evidence/round160-20261218/vm/final-2d759711b/`；`9c302ca7a` 的日志仅保留为历史。
+  同时修正索引中的 `productHead`、失效测试名、`152 sources`、`8e10f4a16` 的 2 failure + 1 cancelled、
+  `vm/README.md` 的 7 个相对链接、顶层 `evidence-index.json` 的过期产品字段与
+  `KNOWN_LIMITATIONS` 中已迁移的 backup/purge、`stats watch`。
+- **非阻断（按序处理）**：辅助 inbound/规则改为按 live 顺序保留（api-first 可编辑）；`editBase` 按首个 VLESS
+  判定 security、`--port` 落在主代理 inbound、share 默认选择首个 VLESS（VM 复验暴露的同类问题）；
+  `adoptFrontPort` 在主配置缺失时回落 metadata `install.port`；allow 规则以文档 + JSON 状态 + 开关透明化；
+  补 Install 接线、api/stats/policy 显式断言、watch JSON 零值三个测试；非核心 workflow `uses:` 固定到 SHA；
+  删除历史 F19 fixture 假私钥。
 
 ## 1. 四个缺陷：根因与修复
 
 | # | 现象 | 根因 | 修复 | 回归测试 |
 |---|---|---|---|---|
-| 1 | `xray api enable` 后 `config edit --public-port` → `unsupported inbound network combination [ws raw]` | transport 推导遍历全部 inbound，`dokodemo-door` 的无 `streamSettings` 被当作 raw；再生成还丢弃 api/stats/policy 与 api 路由规则 | `isVLESSInbound` 过滤 + `preserveAuxiliaryInbounds` 回填 | `TestEditPublicPortWithAPIInbound`、`TestEditAddsFreedomAllowRuleToLegacyConfig` |
-| 2 | `--keep-config` 重装把公网端口重置为 443、`metadata.install.port=443`（即使 `--port 8443`） | TLS `PublicPort` 未设置时固定回落 443；`--port` 只写 `Port` | 显式 `--port` 同时填充未指定的 public port；`--keep-config` 采纳现有前端端口；`listenPort` 接受 `listen 8443;` | `TestSpecFromFlagsExplicitPortFillsPublicPort`、`TestAdoptFrontPorts` |
-| 3 | 升级 26.11 后私网目标被 blackhole | 运行配置无 `finalRules`；生成器本身必须与 Bash 保持逐字节一致（`stage-parity`） | 新增 `EnsureFreedomAllowRule`，在**安装写入**运行配置时补 `finalRules: [{"action":"allow"}]`；编辑保留既有 settings，生成器不变 | `TestFreedomAllowRuleIsAppliedAtInstallTime`、`TestEditPreservesFreedomSettings` |
-| 4 | `stats` 零计数显示 `<nil>` | protobuf 零值省略 `value` → nil | `statsValue` → `0` | `TestStatsZeroCounterPrintsZero` |
+| 1 | `xray api enable` 后 `config edit --public-port` → `unsupported inbound network combination [ws raw]` | transport 推导遍历全部 inbound，`dokodemo-door` 的无 `streamSettings` 被当作 raw；再生成还丢弃 api/stats/policy 与 api 路由规则 | `isVLESSInbound` 过滤 + `preserveAuxiliaryInbounds` 按 live 顺序回填 api/stats/policy 与规则；`editBase` 按首个 VLESS 判定 security；主代理 inbound 的端口/用户不再假设 index 0 | `TestEditPublicPortWithAPIInbound`、`TestEditKeepsAuxiliaryInboundOrder`、`TestEditClassifiesAPIFirstConfig`、`TestShareDefaultsToProxyInAPIFirstConfig` |
+| 2 | `--keep-config` 重装把公网端口重置为 443、`metadata.install.port=443` | TLS `PublicPort` 未设置时固定回落 443；`--port` 只写 `Port` | 显式 `--port` 同时填充未指定的 public port；`--keep-config` 采纳现有前端端口，主配置缺失时回落 metadata `install.port`；`listenPort` 接受 `listen 8443;` | `TestSpecFromFlagsExplicitPortFillsPublicPort`、`TestAdoptFrontPorts`、`TestAdoptFrontPortFallsBackToMetadata` |
+| 3 | 升级 26.11 后私网目标被 blackhole（含真实升级路径） | 运行配置无 `finalRules`；生成器必须与 Bash 逐字节一致（`stage-parity`），且旧实现只在 `!Preserved` 时补规则 | 写盘层迁移：`deploy.Install` 覆盖全新与保留配置，`deploy.EditConfig` 覆盖重写配置的编辑；迁移前字节落备份目录、走事务可回滚、已有规则幂等；`--no-freedom-allow-rule` 退出；`xray generate` 不变 | `TestFreedomAllowRuleIsAppliedAtInstallTime`、`TestEditPreservesFreedomSettings`、`TestKeepConfigUpgradeAddsFreedomAllowRule`、`TestKeepConfigMigrationRollsBackOnServiceFailure`、`TestKeepConfigNoFreedomAllowRuleOptsOut`、`TestEditMigratesLegacyConfigFreedomRule` |
+| 4 | `stats` 零计数显示 `<nil>` | protobuf 零值省略 `value` → nil | `statsValue` → `0`（人读与 watch JSON） | `TestStatsZeroCounterPrintsZero`、`TestStatsWatchJSONReportsZeroCounters` |
 
-门禁：`go build ./...`、`go test ./internal/...`、`bash .github/test/test_color_output.sh`（101/0）、`check_evidence_hygiene.py --mask .`（0 findings）、`i18n/tools/check_go_user_messages.py`（151 sources）均通过。
+门禁：`go build ./...`、`go vet ./...`、`go test ./...`、`bash .github/test/test_color_output.sh`（101/0）、
+`check_evidence_hygiene.py`（0 findings）、`i18n/tools/check_go_user_messages.py`（152 sources）、
+`compare_real_runtime.py` self-test + 真实证据（FAIL 0 / GAP 0）均通过。
 
-## 2. VM 复验结论
+## 2. VM 复验结论（最终树 `2d759711b`）
 
-- 缺陷 1：修复前两次复现原错误与 `refusing to rewrite "outbounds[0].settings"/"policy"`；修复后 dry-run/apply rc=0，Nginx 8443，`tls=TLS transport=ws drift=[]`，api inbound 与 policy 保留。
-- 缺陷 2：无 `--port` 时端口与配置 SHA 均不变；`--port 9443` 生效并回写 metadata；还原 8443 成功。
-- 缺陷 3：安装/编辑写入的运行配置带 allow 规则；`xray generate` 保持不变（`stage-parity` 本地 0 FAIL / 0 GAP）。产品默认配置下真实客户端访问 `10.0.2.2:19000` 成功，access log 记录 VLESS 会话。
-- 缺陷 4：真实 API 上 `uplink=0`、`downlink=0`。
+候选二进制由干净工作树 `-trimpath` 重建：`sha256=2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978`；
+VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
+[final-2d759711b/](evidence/round160-20261218/vm/final-2d759711b/)。
 
-## 3. 补充项
+- 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
+  `config edit --port 18444` rc=0；顺序仍为 `[api, VLESS-Reality-in]`，api/stats/policy 与 api 规则原样保留，
+  备份字节与编辑前 SHA 相同，服务 active，share URI 带 UUID。
+- 缺陷 2：direct 模式 `--port 19001` 安装后，`--keep-config` 重装（无 `--port`）保持
+  `metadata.install.port=19001` 与 inbound 端口 19001。
+- 缺陷 3：真实 VLESS ws 客户端经节点访问 `10.0.2.15:19000`（RFC1918）：有 allow 规则时返回
+  `private-target-ok`（curl rc=0）；删除规则重启后 rc=28（被 26.11 默认阻断）；keep-config 迁移后恢复 rc=0。
+- **B1 升级路径**：无 `finalRules` 的旧配置上执行 `xray install --keep-config` rc=0，
+  `freedomAllowRule=added`，备份目录保存升级前 SHA，服务 active，数据面恢复可达；第二次同样命令返回
+  `present`、无新备份、配置 SHA 不变。
+- 缺陷 4：`stats --watch --json` 中 `"value": 0` 出现 4 次、`null` 0 次，人读输出 `uplink=0 downlink=0`。
+
+本轮 VM 使用 direct reality 与 direct ws 两种模式：离线沙箱无法下载受管 Nginx 资产，TLS 前端
+（`adoptFrontPort` 的 Nginx 主配置分支）没有在 VM 内复跑，只由单元测试覆盖，按 **NOT_RUN** 记录；
+失败回滚由 `TestKeepConfigMigrationRollsBackOnServiceFailure` 覆盖，本轮未在 VM 内再次注入服务故障。
+
+## 3. 补充项（历史树 `9c302ca7a`，未在最终树重跑）
 
 - **SIGKILL**：事务执行阶段 kill -9（rc=137），配置已写入、journal `PREPARED`；`change recover` → `rolled-back / converged=true`，端口回到 10000，服务 active。
 - **ENOSPC**：4 KiB tmpfs 上 `backup create` rc=1 且无残留；正常备份 rc=0 且 verify rc=0。
@@ -33,21 +70,25 @@
 
 - BLOCKED：正向签名更新（无生产 Ed25519 私钥）。
 - NOT_RUN：secondary/relay 真实拓扑、公共 ACME/DNS-01/EAB、owner 18 屏视觉接受与 OPS 重签。
+- NOT_RUN：受管 Nginx TLS 前端下的 keep-config 端口复验（离线无法获取资产）；只有单元测试覆盖。
 - BBR 未覆盖：真实公网吞吐、无 bbr 模块的发行版、跨重启 pending 判定。
 
 ## 5. CI（真实）
 
 | HEAD | 结果 | 判定 |
 |---|---|---|
-| `8e10f4a16` | 1 failure（`verify`） | **FAIL**：Go user-message 扫描未分类新错误 |
+| `8e10f4a16` | **2 failure + 1 cancelled**（`verify` 等） | **FAIL**：Go user-message 扫描未分类新错误 |
 | `59a9ac2cc` | 29 success / 1 failure（`stage-parity`）/ 2 skipped | **FAIL**：生成器新增 `finalRules` 与 Bash 基线不一致（6 个 GAP） |
 | `78eb9d5b0` | 29 success / 1 failure（`native-core-release-qualification`）/ 2 skipped | **FAIL**：F21 断言干净安装 `warnings == []`，新增默认规则提示破坏了契约 |
 | `72c277c9b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
+| `2d759711b` | 待本轮证据提交后读取 | 见 `evidence-index-round160-20261218.json` 的 `ci` |
 
-三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到安装写入层（`stage-parity` 本地 0 FAIL / 0 GAP）；默认规则不再产生 warning。
+三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
+（`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。
 
 ## 6. 证据
 
 - [vm/README.md](evidence/round160-20261218/vm/README.md)
-- [fixes](evidence/round160-20261218/vm/fixes/)、[recovery](evidence/round160-20261218/vm/recovery/)、[bbr](evidence/round160-20261218/vm/bbr/)
+- [final-2d759711b](evidence/round160-20261218/vm/final-2d759711b/)（最终树复验原始日志 + `checksums.sha256`）
+- [fixes](evidence/round160-20261218/vm/fixes/)、[recovery](evidence/round160-20261218/vm/recovery/)、[bbr](evidence/round160-20261218/vm/bbr/)（历史树）
 - [evidence-index-round160-20261218.json](evidence-index-round160-20261218.json)

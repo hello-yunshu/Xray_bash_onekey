@@ -3,44 +3,104 @@
   "round": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "9c302ca7a",
+  "productHead": "2d759711bc52f2b298840184078f5b0926eac439",
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
-  "candidate": "tested 7e232a6381d2d9ddf040... (working tree build); committed rebuild ca5aafa40ddb4013b155...; difference is vcs.modified only",
+  "candidate": "idleleo-final sha256 2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978, built with -trimpath from productHead 2d759711b (vcs.modified=false); Xray 26.11.9 676eaf6",
   "fixes": [
-    {"id": 1, "defect": "config edit fails with an api inbound", "rootCause": "non-VLESS inbound counted as raw transport; regeneration dropped api/stats/policy and the api routing rule", "tests": ["TestEditPublicPortWithAPIInbound", "TestEditAddsFreedomAllowRuleToLegacyConfig"]},
-    {"id": 2, "defect": "--keep-config resets the public port to 443", "rootCause": "TLS public port defaulted to 443 and --port only filled Port", "tests": ["TestSpecFromFlagsExplicitPortFillsPublicPort", "TestAdoptFrontPorts"]},
-    {"id": 3, "defect": "Freedom blocks private targets", "rootCause": "runtime config had no finalRules allow rule; the generator must stay byte-identical to Bash for stage-parity", "tests": ["TestFreedomAllowRuleIsAppliedAtInstallTime", "TestEditPreservesFreedomSettings"]},
-    {"id": 4, "defect": "stats prints <nil> for zero counters", "rootCause": "absent protobuf value decoded as nil", "tests": ["TestStatsZeroCounterPrintsZero"]}
+    {
+      "id": 1,
+      "defect": "config edit fails with an api inbound",
+      "rootCause": "non-VLESS inbound counted as raw transport; regeneration dropped api/stats/policy and the api routing rule",
+      "tests": [
+        "TestEditPublicPortWithAPIInbound",
+        "TestEditKeepsAuxiliaryInboundOrder",
+        "TestEditClassifiesAPIFirstConfig",
+        "TestShareDefaultsToProxyInAPIFirstConfig"
+      ]
+    },
+    {
+      "id": 2,
+      "defect": "--keep-config resets the public port to 443",
+      "rootCause": "TLS public port defaulted to 443 and --port only filled Port",
+      "tests": [
+        "TestSpecFromFlagsExplicitPortFillsPublicPort",
+        "TestAdoptFrontPorts",
+        "TestAdoptFrontPortFallsBackToMetadata"
+      ]
+    },
+    {
+      "id": 3,
+      "defect": "Freedom blocks private targets",
+      "rootCause": "runtime config had no finalRules allow rule; the generator must stay byte-identical to Bash for stage-parity",
+      "tests": [
+        "TestFreedomAllowRuleIsAppliedAtInstallTime",
+        "TestEditPreservesFreedomSettings",
+        "TestKeepConfigUpgradeAddsFreedomAllowRule",
+        "TestKeepConfigMigrationRollsBackOnServiceFailure",
+        "TestKeepConfigNoFreedomAllowRuleOptsOut",
+        "TestEditMigratesLegacyConfigFreedomRule"
+      ],
+      "fix": "write-layer migration in deploy.Install (fresh and preserved configs) and deploy.EditConfig; pre-migration bytes kept in etc/idleleo/backup/migrate-<UTC>/, transactional rollback through the install journal, idempotent present state, --no-freedom-allow-rule opt-out; xray generate unchanged"
+    },
+    {
+      "id": 4,
+      "defect": "stats prints <nil> for zero counters",
+      "rootCause": "absent protobuf value decoded as nil",
+      "tests": [
+        "TestStatsZeroCounterPrintsZero",
+        "TestStatsWatchJSONReportsZeroCounters"
+      ]
+    }
   ],
   "evidence": {
     "fixes": "evidence/round160-20261218/vm/fixes/",
     "recovery": "evidence/round160-20261218/vm/recovery/",
-    "bbr": "evidence/round160-20261218/vm/bbr/"
+    "bbr": "evidence/round160-20261218/vm/bbr/",
+    "finalTree": "evidence/round160-20261218/vm/final-2d759711b/",
+    "finalTreeChecksums": "evidence/round160-20261218/vm/final-2d759711b/checksums.sha256"
   },
   "results": {
-    "editWithAPIInbound": "PASS: apply rc=0, nginx 8443, drift=[], api inbound + policy + finalRules kept",
-    "keepConfigPort": "PASS: no --port keeps 8443 and the config SHA; --port 9443 moves front and metadata; restored to 8443",
-    "dataPlane": "PASS: real VLESS client to 10.0.2.2:19000, server access log [VLESS-ws-in -> direct]",
-    "statsZero": "PASS: uplink=0 downlink=0 with api counters 548/447",
-    "sigkillRecovery": "PASS: rc=137 mid-transaction, journal PREPARED, change recover rolled-back/converged, port 10443 -> 10000, service active",
-    "enospc": "PASS: backup create rc=1 no partial file on a 4 KiB tmpfs; healthy create/verify rc=0",
-    "bbr": "PARTIAL: refusal without the module, apply/rollback with modprobe, cold-boot persistence observed; public throughput and module-less kernels not covered"
+    "editWithAPIInbound": "PASS (final tree): reality install -> strip finalRules -> api enable -> api-first order -> config edit --port 18444 rc=0; order [api,VLESS-Reality-in] kept, api/stats/policy and api rule kept, backup bytes equal to pre-edit SHA, service active",
+    "keepConfigPort": "PASS (final tree, direct mode): keep-config reinstall without --port keeps install.port=19001 and inbound port 19001; config SHA changes only by the documented migration",
+    "dataPlane": "PASS (final tree): real VLESS ws client to 10.0.2.15:19000 returns private-target-ok with finalRules; without the rule curl rc=28; after keep-config migration rc=0 again",
+    "keepConfigUpgrade": "PASS (final tree): keep-config upgrade on a rule-less config rc=0, freedomAllowRule=added, backup holds the pre-upgrade SHA, service active, dataplane restored; second run present/no backup/same SHA",
+    "statsZero": "PASS (final tree): stats --watch --json has \"value\": 0 x4 and no null; human output uplink=0 downlink=0",
+    "sigkillRecovery": "PASS (historical 9c302ca7a tree): rc=137 mid-transaction, journal PREPARED, change recover rolled-back/converged, port 10443 -> 10000, service active",
+    "enospc": "PASS (historical 9c302ca7a tree): backup create rc=1 no partial file on a 4 KiB tmpfs; healthy create/verify rc=0",
+    "bbr": "PARTIAL (historical 9c302ca7a tree): refusal without the module, apply/rollback with modprobe, cold-boot persistence observed; public throughput and module-less kernels not covered",
+    "tlsFrontPort": "NOT_RUN (final tree): offline sandbox cannot fetch the managed Nginx artifact, so the Nginx main-conf branch of adoptFrontPort was not replayed in the VM; covered by TestAdoptFrontPorts/TestAdoptFrontPortFallsBackToMetadata only"
   },
-  "blocked": ["positive signed update: no production Ed25519 key"],
-  "notRun": ["secondary/relay topology", "public ACME/DNS-01/EAB", "owner 18-screen visual acceptance", "OPS re-signing"],
+  "blocked": [
+    "positive signed update: no production Ed25519 key"
+  ],
+  "notRun": [
+    "secondary/relay topology",
+    "public ACME/DNS-01/EAB",
+    "owner 18-screen visual acceptance",
+    "OPS re-signing"
+  ],
   "gates": {
     "goBuild": "pass",
-    "goTestInternal": "pass",
+    "goTest": "pass (go test ./...)",
+    "goVet": "pass (go vet ./...)",
     "colorOutput": "101 passed / 0 failed",
     "evidenceHygiene": "0 findings",
-    "goUserMessages": "pass (151 sources)"
+    "goUserMessages": "pass (152 sources)",
+    "stageParityComparator": "self-test pass; FAIL 0 / GAP 0"
   },
   "ci": {
-    "8e10f4a16": "FAIL: verify job, unclassified Go error",
+    "8e10f4a16": "FAIL: 2 failure + 1 cancelled; verify job unclassified Go error",
     "59a9ac2cc": "FAIL: stage-parity GAP because the generator added finalRules",
     "78eb9d5b0": "FAIL: F21 expected an empty install warnings list",
-    "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure"
+    "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure",
+    "2d759711b": "pending own CI read after this evidence commit"
   },
   "overall": "GOAL_NO_GO_OPEN",
-  "releaseAuthorized": false
+  "releaseAuthorized": false,
+  "previousProductHead": "9c302ca7a (historical VM evidence, superseded by the final-tree rerun)",
+  "candidateSha256": "2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978",
+  "notes": [
+    "Evidence is bound to productHead 2d759711b; the 9c302ca7a build logs remain only as history.",
+    "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round."
+  ]
 }

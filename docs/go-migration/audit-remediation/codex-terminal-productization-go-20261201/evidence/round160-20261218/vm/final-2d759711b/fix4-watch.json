@@ -1,0 +1,46 @@
+[
+  {
+    "at": "2026-12-18T10:43:34.130277009Z",
+    "stats": [
+      {
+        "name": "inbound>>>api>>>traffic>>>uplink",
+        "value": 182
+      },
+      {
+        "name": "inbound>>>api>>>traffic>>>downlink",
+        "value": 54
+      },
+      {
+        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>uplink",
+        "value": 0
+      },
+      {
+        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>downlink",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "at": "2026-12-18T10:43:34.382755213Z",
+    "stats": [
+      {
+        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>downlink",
+        "value": 0
+      },
+      {
+        "name": "inbound>>>api>>>traffic>>>uplink",
+        "value": 453,
+        "bytesPerSecond": 1073.3599800163345
+      },
+      {
+        "name": "inbound>>>api>>>traffic>>>downlink",
+        "value": 374,
+        "bytesPerSecond": 1267.4361387646754
+      },
+      {
+        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>uplink",
+        "value": 0
+      }
+    ]
+  }
+]
