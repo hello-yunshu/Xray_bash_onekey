@@ -50,7 +50,7 @@ import re, sys
 
 text = open(sys.argv[1], encoding="utf-8").read()
 match = re.search(
-    r"releasePublicKeyPEM = `(-----BEGIN PUBLIC KEY-----.*?-----END PUBLIC KEY-----)`",
+    r"releasePublicKeyPEM = `(-----BEGIN PUBLIC KEY-----.*?-----END PUBLIC KEY-----)\s*`",
     text,
     re.S,
 )

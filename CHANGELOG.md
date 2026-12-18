@@ -1,19 +1,14 @@
 # CHANGELOG
 
-## 未发布（分支 `work/go-hardening-parity-20261119`）
+## 未发布 — Ed25519 发布验签密钥轮换（2026-12-19）
 
-### 安全
+### 变更
 
-- **生产 Ed25519 公钥轮换**（轮换提交 `9e6220`，2026-12-18）：
-  `internal/release/signature.go` 的 release manifest 锚点与 `install.sh` 的
-  versions 元数据锚点（`shell_versions_pubkey_pem`）统一为同一把公钥，
-  SHA-256/DER 指纹
-  `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`。
-  影响的两个 CI secret：`IDLELEO_VERSIONS_ED25519_KEY`、
-  `IDLELEO_RELEASE_ED25519_KEY`；**二者必须同时轮换**，否则另一条通道
-  fail-closed。文档（`docs/go/DECISIONS.md`、`docs/plans/s6-s7/spec.md`、
-  `docs/release/KNOWN_LIMITATIONS.md`）同步为单密钥策略。
-
+- **轮换发布验签 Ed25519 密钥**（引入提交 `9e6220757b60ce7b642d1f4a50d6d364d02a26ae`，轮换时间 2026-12-19 00:17 CST / 2026-12-18T16:17Z）：
+  - 新公钥（SPKI PEM，版本元数据与 Go manifest 共用）：`MCowBQYDK2VwAyEABcpZ36XVT/SC6eNK5boYnnHsck5W7NOLa2NSJLXgusg=`
+  - 公钥 SHA-256 指纹（DER）：`de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`
+  - 同步更新的 GitHub Actions secrets：`IDLELEO_RELEASE_ED25519_KEY`、`IDLELEO_VERSIONS_ED25519_KEY`（单密钥策略，两者必须为同一把私钥，一次轮换同时更新）
+  - 影响锚点：`internal/release/signature.go` 的 `releasePublicKeyPEM`、`install.sh` 的 `shell_versions_pubkey_pem`
 
 ## 3.3.6 — 2026-11-07
 
