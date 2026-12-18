@@ -99,3 +99,21 @@
 - 本轮只新增 `evidence/round158-20261218/`、本报告、D2 对照文档，并在 `report.md`、`tasks.md`、`visual-review.md`、`agent-handoffs.md` 追加 Round158 段落；未改产品代码、测试、CI 或门禁。
 - 源码中的 ESC 一律由 `chr(27)` 构造；PTY 原始日志保持 `.raw.log` 后缀（颜色门禁既有的 terminal-evidence 分类）。
 - 未合并 main、未打 tag、未发布、未接触生产 VPS；未重签 OPS-14/27，未改 34 OPS 分母。
+
+## 8. CI（真实，提交 `4fb5c6b8`）
+
+| workflow | 运行 ID | 结论 |
+|---|---|---|
+| Test Install | 50244628469 | **success**；23 success / 1 skipped / 0 failure；`release-gate PASS` |
+| Privacy Guard（push） | 50244601931 | success |
+| Privacy Guard（PR） | 50244628934 | success |
+| Go CLI catalog | 50244628429 | success |
+| Go parity stage gate | 50244628346 | success |
+| Go real-root change acceptance (container) | 50244628359 | success |
+| Go preview qualification | 50244628382 | success |
+| Go production parity release qualification | 50244628472 | success |
+
+`security-regression` 原文：`PASS: no production output path carries a literal ANSI escape (found 0)`、`PASS: no README/doc example carries a literal ANSI escape (found 0)`、`Result: 101 passed, 0 failed`。本机同一门禁为 `101 passed, 0 failed`。
+
+以上为 `4fb5c6b8` 的真实结果；本文档回填提交产生新 HEAD 后，其 CI 以远端实际 check runs 为准，不沿用本节。
+

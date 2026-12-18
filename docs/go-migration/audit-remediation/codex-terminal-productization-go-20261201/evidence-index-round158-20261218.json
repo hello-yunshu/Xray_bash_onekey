@@ -298,8 +298,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round158-20261218.md",
-      "sizeBytes": 7660,
-      "sha256": "7ee833bf5e2ac375770003c3248214a8f33301214cc4b096b5d8c8089a67cf33"
+      "sizeBytes": 8650,
+      "sha256": "5f216827d067245e2a43726427ea570e78b62465cf8d634f3c6d2af7460b37c9"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/d2-task-parity-round158-20261218.md",
@@ -308,8 +308,8 @@
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/report.md",
-      "sizeBytes": 137924,
-      "sha256": "1f918737558a87984d236845ab0c4d55ed9e1253786504cfb20fd5f57837c2f9"
+      "sizeBytes": 138139,
+      "sha256": "5cfde74a58a520cbed5914d13dd7669453f0b1bc9d1970028ee846c192dd9c0e"
     },
     {
       "path": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/tasks.md",

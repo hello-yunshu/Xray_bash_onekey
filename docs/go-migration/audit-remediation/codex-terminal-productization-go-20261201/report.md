@@ -8,6 +8,7 @@
 - **D2**：七类任务分类表 + Git impact map 已交付；Round149 证据因产品树与 `8c36c7794` 完全一致而可复用，Round147 因 `df8db2579..HEAD` 改动 `menu.go`/`catalog.json` 标为 `NOT_RERUN`。D2 整体仍 **OPEN**。
 - 未关闭：真实 systemd 服务控制与 `service`/`update` 本地化、`stats` 真实计数、端口完整客户端成功页、可信正向签名更新、迁移/secondary、公共 ACME、BBR、中断恢复、Round147 360 重拍、外部终端与 owner 视觉签收。
 - 状态不变：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**；未合并 main、未打 tag、未发布、未接触生产 VPS。
+- 真实 CI（提交 `4fb5c6b8`）：8/8 workflow success；Test Install 23 success / 1 skipped / 0 failure 且 `release-gate PASS`；`security-regression` 颜色断言 `found 0`、`Result: 101 passed, 0 failed`。
 
 ---
 
