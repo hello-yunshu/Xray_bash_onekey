@@ -826,6 +826,8 @@ func listenPort(conf string, fallback int) int {
 		} else if i := strings.LastIndex(value, ":"); i >= 0 {
 			value = value[i+1:]
 		}
+		// A bare `listen 8443;` keeps the terminator in the token.
+		value = strings.TrimSuffix(value, ";")
 		if port, err := strconv.Atoi(value); err == nil {
 			return port
 		}

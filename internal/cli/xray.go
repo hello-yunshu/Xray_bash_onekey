@@ -988,6 +988,13 @@ func specFromFlags(args []string) (xraycfg.Spec, error) {
 			return xraycfg.Spec{}, fmt.Errorf("--port must be an integer")
 		}
 		spec.Port = v
+		// Bash has a single operator port; the front is what clients dial. For
+		// TLS the generator otherwise kept its 443 default and silently rewrote
+		// an existing 8443 front on a --keep-config reinstall, so an explicit
+		// --port also fills the public port when --public-port is absent.
+		if flagValue(args, "--public-port") == "" {
+			spec.PublicPort = v
+		}
 	}
 	if raw := flagValue(args, "--public-port"); raw != "" {
 		v, err := strconv.Atoi(raw)

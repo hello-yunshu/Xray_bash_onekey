@@ -900,3 +900,27 @@ func TestExtraPortsDoNotWrapAt65535(t *testing.T) {
 		t.Fatalf("ws port = %d, want a pool port instead of wrapping to 1", port)
 	}
 }
+
+// TestGeneratedFreedomAllowsPrivateTargets guards the Round159 defect where a
+// 26.11 engine upgrade silently blackholed LAN/loopback targets because the
+// generated Freedom outbound had no explicit allow rule.
+func TestGeneratedFreedomAllowsPrivateTargets(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{Mode: ModeNone, Transport: TransportWS, Port: 18090})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	outbounds := asSlice(root["outbounds"])
+	if len(outbounds) == 0 {
+		t.Fatal("generated config has no outbounds")
+	}
+	settings := asMap(asMap(outbounds[0])["settings"])
+	rules := asSlice(settings["finalRules"])
+	if len(rules) != 1 || asString(asMap(rules[0])["action"]) != "allow" {
+		t.Fatalf("freedom finalRules = %v, want one allow rule", settings["finalRules"])
+	}
+}

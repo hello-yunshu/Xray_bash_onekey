@@ -797,3 +797,39 @@ func TestEditRejectsTLSOwnedFieldsOutsideTLSMode(t *testing.T) {
 		t.Fatalf("reality must reject --cert, got %v", err)
 	}
 }
+
+// TestEditPublicPortWithAPIInbound guards the Round159 defect: after
+// `xray api enable` the runtime carries a dokodemo-door API inbound without
+// streamSettings. The editor classified it as a raw transport and refused every
+// edit with "unsupported inbound network combination [ws raw]".
+func TestEditPublicPortWithAPIInbound(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "node.example.com", PublicPort: 443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService", "HandlerService"}}
+	root["stats"] = map[string]any{}
+	root["inbounds"] = append(asSlice(root["inbounds"]), map[string]any{
+		"listen":   "127.0.0.1",
+		"port":     10085,
+		"protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"},
+		"tag":      "api",
+	})
+	raw := mustJSON(root)
+	edited, result, err := EditRuntime(raw, EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatalf("editing a config with an API inbound must not fail: %v", err)
+	}
+	if edited.PublicPort != 8443 || result.PublicPort != 8443 {
+		t.Fatalf("public port = %d/%d, want 8443", edited.PublicPort, result.PublicPort)
+	}
+	if edited.Transport != TransportWS {
+		t.Fatalf("transport = %q, want %q", edited.Transport, TransportWS)
+	}
+}

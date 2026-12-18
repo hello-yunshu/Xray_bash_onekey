@@ -726,3 +726,31 @@ func TestJSONWithoutCommandNeverEntersInteractiveMenu(t *testing.T) {
 }
 
 var _ io.Writer = (*bytes.Buffer)(nil)
+
+// TestSpecFromFlagsExplicitPortFillsPublicPort guards the Round159 defect where
+// `--mode tls --port 8443 --keep-config` regenerated the Nginx front on 443:
+// the generator only saw an unset public port. An explicit --public-port still
+// wins, and omitting --port keeps both values unset.
+func TestSpecFromFlagsExplicitPortFillsPublicPort(t *testing.T) {
+	spec, err := specFromFlags([]string{"--mode", "tls", "--port", "8443"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if spec.Port != 8443 || spec.PublicPort != 8443 {
+		t.Fatalf("port/public = %d/%d, want 8443/8443", spec.Port, spec.PublicPort)
+	}
+	spec, err = specFromFlags([]string{"--mode", "tls", "--port", "8443", "--public-port", "443"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if spec.PublicPort != 443 {
+		t.Fatalf("public port = %d, want explicit 443", spec.PublicPort)
+	}
+	spec, err = specFromFlags([]string{"--mode", "tls"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if spec.PublicPort != 0 {
+		t.Fatalf("public port = %d, want unset", spec.PublicPort)
+	}
+}

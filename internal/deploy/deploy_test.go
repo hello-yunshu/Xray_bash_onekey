@@ -890,3 +890,28 @@ func TestAdoptRuntimeSettingsUsesPreservedInbound(t *testing.T) {
 		t.Fatalf("explicit ws port was overwritten: %d", explicit.WSPort)
 	}
 }
+
+// TestAdoptFrontPorts guards the Round159 defect: a --keep-config reinstall of
+// a managed front on 8443 regenerated it on the TLS default 443 and recorded
+// metadata.install.port=443. An explicit public port must still win.
+func TestAdoptFrontPorts(t *testing.T) {
+	root := sandbox(t)
+	dir := filepath.Join(root, nginxDirRel)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	body := "stream {\n    server {\n        listen 8443;\n    }\n}\n"
+	if err := os.WriteFile(filepath.Join(dir, nginx.MainConf), []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	spec := InstallSpec{Mode: xraycfg.ModeTLS}
+	adoptFrontPort(&spec, host.Paths{Root: root})
+	if spec.PublicPort != 8443 {
+		t.Fatalf("adopted public port = %d, want 8443", spec.PublicPort)
+	}
+	explicit := InstallSpec{Mode: xraycfg.ModeTLS, PublicPort: 9443}
+	adoptFrontPort(&explicit, host.Paths{Root: root})
+	if explicit.PublicPort != 9443 {
+		t.Fatalf("explicit public port = %d, want 9443", explicit.PublicPort)
+	}
+}

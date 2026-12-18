@@ -219,6 +219,10 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			rep.Preserved = true
 			adoptRuntimeSettings(&spec, existing)
 		}
+		// The managed front owns the public port. Generate falls back to the TLS
+		// default 443 when the public port is unset, so an adopted 8443 front
+		// would silently move back to 443 on a --keep-config reinstall.
+		adoptFrontPort(&spec, paths)
 	}
 	// Generate even when the runtime config is preserved: Nginx-front modes need
 	// fresh fragments for verification, and a preserved config must not block
@@ -1331,6 +1335,27 @@ func realityOrigin(raw []byte) (target string, serverNames []string) {
 		return target, append([]string(nil), rs.ServerNames...)
 	}
 	return "", nil
+}
+
+// adoptFrontPort keeps an adopted Nginx front on the port it already serves.
+// Generate fills the TLS public port with 443 when it is unset, so without this
+// a --keep-config reinstall moves an existing 8443 front and records
+// metadata.install.port=443 even though the operator changed nothing.
+func adoptFrontPort(spec *InstallSpec, paths host.Paths) {
+	if spec.PublicPort != 0 {
+		return
+	}
+	mainConf, err := paths.Join(filepath.Join(nginxDirRel, nginx.MainConf), false)
+	if err != nil {
+		return
+	}
+	body, err := os.ReadFile(mainConf)
+	if err != nil {
+		return
+	}
+	if port := listenPort(string(body), 0); port > 0 {
+		spec.PublicPort = port
+	}
 }
 
 // installPort is the port clients dial, mirroring Bash's install_config "port":

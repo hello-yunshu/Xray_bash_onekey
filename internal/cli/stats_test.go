@@ -1,8 +1,15 @@
 package cli
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
+
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 )
 
 func TestStatsListen(t *testing.T) {
@@ -95,5 +102,36 @@ func TestCounterValue(t *testing.T) {
 				t.Fatalf("counterValue(%v) = (%v, %t), want (%v, %t)", tt.value, got, ok, tt.want, tt.ok)
 			}
 		})
+	}
+}
+
+// TestStatsZeroCounterPrintsZero guards the Round159 defect: Xray omits the
+// protobuf value for a zero counter, and the human output printed "<nil>".
+func TestStatsZeroCounterPrintsZero(t *testing.T) {
+	root := t.TempDir()
+	confDir := filepath.Join(root, "etc", "idleleo", "conf", "xray")
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	conf := []byte(`{"api":{"listen":"127.0.0.1:10085"},"inbounds":[]}`)
+	if err := os.WriteFile(filepath.Join(confDir, "config.json"), conf, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	previous := statsQuery
+	t.Cleanup(func() { statsQuery = previous })
+	statsQuery = func(context.Context, host.ExecSpec) (host.ExecResult, error) {
+		return host.ExecResult{Stdout: `{"stat":[{"name":"inbound>>>vless>>>traffic>>>uplink"}]}`}, nil
+	}
+
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "en", "stats"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 0 {
+		t.Fatalf("rc=%d stderr=%s", rc, errOut.String())
+	}
+	if strings.Contains(out.String(), "<nil>") {
+		t.Fatalf("zero counter printed a nil value: %q", out.String())
+	}
+	if !strings.Contains(out.String(), "inbound>>>vless>>>traffic>>>uplink=0") {
+		t.Fatalf("zero counter was not reported as 0: %q", out.String())
 	}
 }

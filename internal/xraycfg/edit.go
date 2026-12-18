@@ -229,6 +229,14 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
+	// The generator only renders proxy inbounds. Re-attach the API/stats inbound
+	// (`xray api enable`) and its routing rule, otherwise the diff below treats
+	// a healthy auxiliary section as an unrequested rewrite.
+	if merged, mergeErr := preserveAuxiliaryInbounds(raw, g.Config); mergeErr != nil {
+		return Generated{}, EditResult{}, mergeErr
+	} else {
+		g.Config = merged
+	}
 	// Regeneration starts from a bare generator config. Re-apply the traffic
 	// block and hand it the live non-owned rules so an edit never silently
 	// drops blocking or the operator's hand-written routing.
@@ -778,7 +786,20 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	if len(inbounds) == 0 {
 		return Spec{}, false, fmt.Errorf("runtime config has no inbounds")
 	}
-	first := asMap(inbounds[0])
+	// The API endpoint (`xray api enable`) is a dokodemo-door inbound without
+	// streamSettings. Treating it as a transport inbound made every edit fail
+	// with "unsupported inbound network combination [ws raw]", because the
+	// absent transport reads as raw and collides with the real ws inbound.
+	first := map[string]any(nil)
+	for _, item := range inbounds {
+		if isVLESSInbound(asMap(item)) {
+			first = asMap(item)
+			break
+		}
+	}
+	if first == nil {
+		return Spec{}, false, fmt.Errorf("runtime config has no vless inbound")
+	}
 	spec := Spec{
 		Mode:        base.Mode,
 		Port:        asInt(first["port"]),
@@ -807,6 +828,11 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	sharedUUID := true
 	for i, item := range inbounds {
 		inbound := asMap(item)
+		if !isVLESSInbound(inbound) {
+			// API/stats inbounds are not proxy transports; counting them would
+			// also misread their port as the primary ws/gRPC port.
+			continue
+		}
 		stream := asMap(inbound["streamSettings"])
 		network := asString(stream["network"])
 		if network == "" {
@@ -917,6 +943,70 @@ func multiUserInbound(root map[string]any) (int, int, string, bool) {
 		}
 	}
 	return 0, 0, "", false
+}
+
+// isVLESSInbound reports whether the inbound is a proxy entry the editor may
+// regenerate. The API/stats endpoint uses dokodemo-door and carries no
+// streamSettings, so it must never take part in transport classification.
+func isVLESSInbound(inbound map[string]any) bool {
+	return strings.EqualFold(asString(inbound["protocol"]), "vless")
+}
+
+// preserveAuxiliaryInbounds copies the non-VLESS inbounds, the api/stats
+// sections and their routing rule from the live config into a regenerated one.
+// An edit owns the proxy layout only; dropping the API endpoint would silently
+// disable stats and traffic accounting on a node that had it enabled.
+func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
+	oldRoot, err := parseRuntime(oldRaw)
+	if err != nil {
+		return nil, err
+	}
+	newRoot, err := parseRuntime(newRaw)
+	if err != nil {
+		return nil, err
+	}
+	preserved := map[string]bool{}
+	var extra []any
+	for _, item := range asSlice(oldRoot["inbounds"]) {
+		inbound := asMap(item)
+		if isVLESSInbound(inbound) {
+			continue
+		}
+		extra = append(extra, inbound)
+		if tag := asString(inbound["tag"]); tag != "" {
+			preserved[tag] = true
+		}
+	}
+	if len(extra) == 0 {
+		return newRaw, nil
+	}
+	newRoot["inbounds"] = append(asSlice(newRoot["inbounds"]), extra...)
+	if api, ok := oldRoot["api"]; ok {
+		newRoot["api"] = api
+	}
+	if stats, ok := oldRoot["stats"]; ok {
+		newRoot["stats"] = stats
+	}
+	oldRouting, _ := oldRoot["routing"].(map[string]any)
+	newRouting, _ := newRoot["routing"].(map[string]any)
+	if oldRouting != nil && newRouting != nil {
+		var keep []any
+		for _, item := range asSlice(oldRouting["rules"]) {
+			rule := asMap(item)
+			for _, tag := range asSlice(rule["inboundTag"]) {
+				if preserved[asString(tag)] {
+					keep = append(keep, rule)
+					break
+				}
+			}
+		}
+		if len(keep) > 0 {
+			// Match `api enable`, which prepends its rule so the API endpoint is
+			// routed before the proxy rule.
+			newRouting["rules"] = append(keep, asSlice(newRouting["rules"])...)
+		}
+	}
+	return mustJSON(newRoot), nil
 }
 
 // transportFromNetworks maps the inbound network list back to the transport

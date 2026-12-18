@@ -15,6 +15,10 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 )
 
+// statsQuery is the external query seam; tests replace it so the formatting and
+// zero-counter contract do not need an installed Xray binary.
+var statsQuery = host.Run
+
 // statsCommand implements the read-only `--stats` replacement. It queries the
 // running Xray API with reset=false, so it never mutates counters or files.
 func statsCommand(ctx context.Context, opts Options, cfg config, args []string) int {
@@ -105,7 +109,7 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		}
 		return watchStats(ctx, opts, cfg, server, pattern, timeout, interval, samples)
 	}
-	res, err := host.Run(ctx, host.ExecSpec{
+	res, err := statsQuery(ctx, host.ExecSpec{
 		Path:    "xray",
 		Args:    []string{"api", "statsquery", "--server=" + server, "-pattern", pattern, "-reset=false"},
 		Timeout: timeout,
@@ -141,9 +145,19 @@ func statsCommand(ctx context.Context, opts Options, cfg config, args []string) 
 		return 0
 	}
 	for _, s := range out.Stat {
-		fmt.Fprintf(opts.Out, "%s=%v\n", s.Name, s.Value)
+		fmt.Fprintf(opts.Out, "%s=%v\n", s.Name, statsValue(s.Value))
 	}
 	return 0
+}
+
+// statsValue reports an absent counter as 0. Xray omits the protobuf `value`
+// field when a counter is zero, so the decoded interface is nil and the human
+// output printed "<nil>" (the watch JSON printed null) instead of 0.
+func statsValue(value any) any {
+	if value == nil {
+		return float64(0)
+	}
+	return value
 }
 
 type statsWatchPoint struct {
@@ -167,7 +181,7 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 	var previousAt time.Time
 	for i := 0; i < samples; i++ {
 		started := time.Now()
-		res, err := host.Run(ctx, host.ExecSpec{
+		res, err := statsQuery(ctx, host.ExecSpec{
 			Path:    "xray",
 			Args:    []string{"api", "statsquery", "--server=" + server, "-pattern", pattern, "-reset=false"},
 			Timeout: timeout,
@@ -194,7 +208,7 @@ func watchStats(ctx context.Context, opts Options, cfg config, server, pattern s
 		point := statsWatchSample{At: at.Format(time.RFC3339Nano), Stats: make([]statsWatchPoint, 0, len(response.Stat))}
 		elapsed := at.Sub(previousAt).Seconds()
 		for _, stat := range response.Stat {
-			item := statsWatchPoint{Name: stat.Name, Value: stat.Value}
+			item := statsWatchPoint{Name: stat.Name, Value: statsValue(stat.Value)}
 			if i > 0 {
 				if value, ok := counterValue(stat.Value); ok {
 					if old, exists := previous[stat.Name]; exists && value >= old && elapsed > 0 {
