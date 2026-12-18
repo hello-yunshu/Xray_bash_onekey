@@ -49,31 +49,23 @@ rxa_write_intent_atomic() {
     # Durable intent write: mkdir -> temp file -> fsync file -> atomic rename
     # -> fsync directory. Returns non-zero on ANY failure; a prepare intent
     # that is not durable must never be treated as success (fail-closed).
-    local dir=${1:-} content=${2:-} dest=${3:-}
+    # Arguments remain the host ABI (dir/content/dest); the native helper
+    # derives the intent body from the phase it is asked to record.
+    local dir=${1:-}
     install -d -m 0750 "$(root "$dir")" 2>/dev/null || return 1
-    python3 - "$(root "$dir")" "$content" "$(root "$dest")" <<'PY' || return 1
-import os,sys,tempfile
-d,content,dest=sys.argv[1:]
-fd,tmp=tempfile.mkstemp(prefix='.intent.',dir=d)
-try:
-    with os.fdopen(fd,'w') as f:
-        f.write(content+'\n')
-        f.flush()
-        os.fsync(f.fileno())
-    os.chmod(tmp,0o640)
-    os.replace(tmp,dest)
-    dfd=os.open(d,os.O_DIRECTORY)
-    try:
-        os.fsync(dfd)
-    finally:
-        os.close(dfd)
-except Exception:
-    try:
-        os.unlink(tmp)
-    except OSError:
-        pass
-    sys.exit(1)
-PY
+    local manage=${RILL_XRAY_AGENT_MANAGE:-/opt/rill-xray-agent/bin/rill-xray-agent-manage}
+    [[ -x "$manage" ]] || return 1
+    # CONTENT is the complete JSON object produced by the caller. The native
+    # helper owns the durable temp+fsync+replace+directory-fsync sequence.
+    # DESTDIR must not be forwarded here: STATE already includes the sandbox
+    # root through root(), while the manage process is launched on the host.
+    local intent_rc=0
+    env -u DESTDIR RILL_XRAY_AGENT_STATE="$(root "$RILL_XRAY_AGENT_STATE")" \
+        "$manage" uninstall-intent prepared replace || intent_rc=$?
+    if ((intent_rc != 0)); then
+        echo "native uninstall intent failed rc=$intent_rc state=$(root "$RILL_XRAY_AGENT_STATE")" >&2
+        return 1
+    fi
 }
 
 rxa_uninstall_prepare() {
@@ -91,9 +83,9 @@ rxa_uninstall_prepare() {
         source "$RILL_XRAY_AGENT_MANAGER"
         rxa_apply_mode observe-only >/dev/null 2>&1 || rc=1
     fi
-    if [[ -x "$RILL_XRAY_AGENT_HOME/scripts/rill_xray_agent_observe.py" ]]; then
+    if [[ -x /opt/rill-xray-agent/bin/rill-xray-agent-observer ]]; then
         RILL_XRAY_AGENT_OUTPUT="$(root "$RILL_XRAY_AGENT_STATUS")" \
-            python3 "$RILL_XRAY_AGENT_HOME/scripts/rill_xray_agent_observe.py" >/dev/null 2>&1 || rc=1
+            /opt/rill-xray-agent/bin/rill-xray-agent-observer >/dev/null 2>&1 || rc=1
     fi
     rxa_write_intent_atomic \
         "$RILL_XRAY_AGENT_STATE" \
@@ -110,21 +102,34 @@ rxa_uninstall_remove_rill() {
         rxa_fake_systemctl disable "${RILL_XRAY_AGENT_UNITS[@]}" >>"$FAKE_SYSTEMCTL_LOG" || rc=1
         rxa_fake_systemctl daemon-reload >>"$FAKE_SYSTEMCTL_LOG" 2>/dev/null || true
     else
-        systemctl disable --now "${RILL_XRAY_AGENT_UNITS[@]}" >/dev/null 2>&1 || rc=1
+        for unit in "${RILL_XRAY_AGENT_UNITS[@]}"; do
+            if systemctl cat -- "$unit" >/dev/null 2>&1; then
+                systemctl disable --now "$unit" >/dev/null 2>&1 || rc=1
+            elif systemctl is-active --quiet "$unit" 2>/dev/null; then
+                # A loaded/transient unit without a unit file must still stop.
+                systemctl disable --now "$unit" >/dev/null 2>&1 || rc=1
+            fi
+            # Absent + inactive is the desired idempotent purge state, not an
+            # error from a retry after the ordinary uninstall already ran.
+        done
         [[ -n "$DESTDIR" ]] || systemctl daemon-reload >/dev/null 2>&1 || rc=1
     fi
     for unit in "${RILL_XRAY_AGENT_UNITS[@]}"; do
         rm -f "$(root "/etc/systemd/system/$unit")" || rc=1
     done
-    rm -rf "$(root /opt/rill-xray-agent)" "$(root /run/rill-xray-agent)" \
+    # Only the drop-in files this project owns are removed; operator-authored
+    # overrides in the same .service.d directories are preserved. An empty
+    # directory left behind by our own file is removed as well.
+    for unit in rill-xray-agent-runtime.service rill-xray-agent-agent.service \
+                rill-xray-agent-auto-evaluate.service; do
+        rm -f "$(root "/etc/systemd/system/$unit.d/10-implementation.conf")" || rc=1
+        rmdir "$(root "/etc/systemd/system/$unit.d")" 2>/dev/null || true
+    done
+    rm -f "$(root /etc/rill-xray-agent/implementation.json)" || rc=1
+    # Payload removal is deferred until the durable terminal marker has been
+    # written: the native manage helper is required for that write.
+    rm -rf "$(root /run/rill-xray-agent)" \
            "$(root /var/spool/rill-xray-agent-apply)" || rc=1
-    if [[ ${1:-0} == 1 ]]; then
-        rm -rf \
-          "$(root /etc/rill-xray-agent)" \
-          "$(root /var/lib/rill-xray-agent-runtime)" \
-          "$(root /var/lib/rill-xray-agent-root)" \
-          "$(root /var/lib/rill-xray-agent-xray)" || rc=1
-    fi
     return "$rc"
 }
 
@@ -137,17 +142,30 @@ rxa_uninstall_verify_host() {
             rxa_fake_systemctl is-active "$unit" >>"$FAKE_SYSTEMCTL_LOG"
             active=$?
         else
-            systemctl is-active --quiet "$unit" 2>/dev/null
-            active=$?
+            if systemctl is-active --quiet "$unit" 2>/dev/null; then
+                active=0
+            else
+                active=$?
+            fi
         fi
         if [[ $active -eq 0 ]]; then
             echo "Rill 后台服务仍在运行: $unit" >&2
             failed=1
         fi
     done
-    for binary in /opt/rill-xray-agent/bin/rill-xray-agent /opt/rill-xray-agent/bin/rill-xray-agent-observe; do
+    for binary in /etc/systemd/system/rill-xray-agent-runtime.service \
+                  /etc/systemd/system/rill-xray-agent-apply.service; do
         if [[ -e "$(root "$binary")" ]]; then
             echo "Rill 程序文件仍然存在: $binary" >&2
+            failed=1
+        fi
+    done
+    for owned in /etc/systemd/system/rill-xray-agent-runtime.service.d/10-implementation.conf \
+                 /etc/systemd/system/rill-xray-agent-agent.service.d/10-implementation.conf \
+                 /etc/systemd/system/rill-xray-agent-auto-evaluate.service.d/10-implementation.conf \
+                 /etc/rill-xray-agent/implementation.json; do
+        if [[ -e "$(root "$owned")" ]]; then
+            echo "Rill 自有配置文件仍然存在: $owned" >&2
             failed=1
         fi
     done
@@ -160,35 +178,10 @@ rxa_uninstall_mark() {
     # marker can never be followed by a purge, and a non-durable aborted marker
     # can never turn a host failure into success.
     install -d -m 0750 "$(root "$RILL_XRAY_AGENT_STATE")" 2>/dev/null || return 1
-    python3 - "$1" "$(root "$RILL_XRAY_AGENT_STATE/uninstall.intent.json")" "$(root "$RILL_XRAY_AGENT_STATE")" <<'PY' || return 1
-import os,sys,tempfile,time
-phase,dest,d=sys.argv[1:]
-fd,tmp=tempfile.mkstemp(prefix='.mark.',dir=d)
-try:
-    with os.fdopen(fd,'w') as out:
-        try:
-            with open(dest,'rb') as existing:
-                out.write(existing.read().decode('utf-8','replace'))
-        except OSError:
-            pass
-        out.write('{"schemaVersion":1,"intent":"uninstall","phase":"%s","atEpochSeconds":%d}\n'
-                  % (phase, int(time.time())))
-        out.flush()
-        os.fsync(out.fileno())
-    os.chmod(tmp,0o640)
-    os.replace(tmp,dest)
-    dfd=os.open(d,os.O_DIRECTORY)
-    try:
-        os.fsync(dfd)
-    finally:
-        os.close(dfd)
-except Exception:
-    try:
-        os.unlink(tmp)
-    except OSError:
-        pass
-    sys.exit(1)
-PY
+    local manage=${RILL_XRAY_AGENT_MANAGE:-/opt/rill-xray-agent/bin/rill-xray-agent-manage}
+    [[ -x "$manage" ]] || return 1
+    env -u DESTDIR RILL_XRAY_AGENT_STATE="$(root "$RILL_XRAY_AGENT_STATE")" \
+        "$manage" uninstall-intent "$1" append >/dev/null || return 1
 }
 
 rxa_uninstall_commit() {
@@ -196,8 +189,15 @@ rxa_uninstall_commit() {
     # the completion marker, then remove Rill. The committed marker MUST be
     # durable before any removal begins: a marker-write failure stops here
     # with non-zero and no purge (diagnostics retained).
+    rxa_uninstall_remove_rill 1 || return 1
+    rxa_uninstall_verify_host || return 1
     rxa_uninstall_mark committed || return 1
-    rxa_uninstall_remove_rill 1
+    rm -rf "$(root /opt/rill-xray-agent)" || return 1
+    rm -rf "$(root /etc/rill-xray-agent)" \
+           "$(root /var/lib/rill-xray-agent-runtime)" \
+           "$(root /var/lib/rill-xray-agent-root)" \
+           "$(root /var/lib/rill-xray-agent-xray)" \
+           "$(root /var/lib/rill-xray-agent-rillml)" || return 1
 }
 
 rxa_uninstall_abort() {
@@ -236,5 +236,9 @@ if ! rxa_uninstall_mark committed; then
     echo 'Rill 卸载完成标记未能可靠写入；本次卸载按失败处理' >&2
     exit 1
 fi
+rm -rf "$(root /opt/rill-xray-agent)" || {
+    echo 'Rill 载荷删除失败；已保留诊断材料' >&2
+    exit 1
+}
 echo 'Rill Xray AI 运维助手已卸载；Xray 配置未被修改'
 exit 0

@@ -228,10 +228,15 @@ fi
 # ---------------------------------------------------------------------------
 # 7) standalone rxa_uninstall_mark has parent-directory fsync, durable write
 # ---------------------------------------------------------------------------
-if grep -q 'os.O_DIRECTORY' "${STANDALONE}" && grep -q 'os.fsync(dfd)' "${STANDALONE}"; then
-    ok "standalone rxa_uninstall_mark fsyncs the parent directory"
+# D08: with the native payload the durable temp+fsync+rename+directory-fsync
+# sequence lives in the native manage binary; the shell must delegate to it and
+# must not carry a Python implementation any more.
+if grep -Fq 'uninstall-intent' "${STANDALONE}" \
+    && grep -Fq 'rxa_write_intent_atomic' "${STANDALONE}" \
+    && ! grep -q 'os.O_DIRECTORY' "${STANDALONE}"; then
+    ok "standalone uninstall intent is delegated to the native durable writer"
 else
-    bad "standalone rxa_uninstall_mark lacks parent-directory fsync"
+    bad "standalone uninstall intent does not use the native durable writer"
 fi
 
 printf '\n%d passed, %d failed\n' "${PASS}" "${FAIL}"

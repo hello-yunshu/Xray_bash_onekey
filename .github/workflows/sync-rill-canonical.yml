@@ -13,7 +13,45 @@ permissions:
   contents: read
 
 jobs:
+  # Fail-closed migration interlock.  The switch is committed in the repository
+  # so a removed or malformed file can never re-enable automated writes, and a
+  # paused run is visible as a skipped job instead of a green "sync".
+  interlock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      enabled: ${{ steps.state.outputs.enabled }}
+    steps:
+      - name: Checkout Xray main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          path: gate
+          persist-credentials: false
+      - name: Read committed interlock state
+        id: state
+        run: |
+          set -euo pipefail
+          state=$(python3 - <<'PY'
+          import json, pathlib, sys
+          enabled = False
+          path = pathlib.Path("gate/.github/sync-interlock.json")
+          if path.is_file():
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  enabled = data.get("schemaVersion") == 1 and data.get("enabled") is True
+              except Exception as exc:  # malformed interlock must not enable sync
+                  print(f"interlock unreadable: {exc}", file=sys.stderr)
+                  enabled = False
+          print("true" if enabled else "false")
+          PY
+          )
+          echo "enabled=${state}" >> "${GITHUB_OUTPUT}"
+          echo "SYNC_INTERLOCK enabled=${state}"
+
   sync:
+    needs: interlock
+    if: needs.interlock.outputs.enabled == 'true'
     permissions:
       contents: write
       pull-requests: write
@@ -78,7 +116,7 @@ jobs:
             --digest "${{ steps.drift.outputs.current_canonical_digest }}"
           python3 xray/scripts/release_automation.py stage-rill --xray xray --rill rill
           git -C xray diff --check
-          allowed='^((rill_payload/)|(scripts/rill_xray_agent_)|(systemd/rill-xray-agent-)|(assets/rill-xray-agent-xray-bundle\.tar\.gz)|repository_files/rill_integration/RILL_CANONICAL_PIN\.json)'
+          allowed='^((rill_payload/)|(scripts/rill_xray_agent_)|(scripts/native_payload_check\.py)|(systemd/rill-xray-agent-)|(assets/rill-xray-agent-xray-bundle\.tar\.gz)|repository_files/rill_integration/RILL_CANONICAL_PIN\.json)'
           unexpected=$(git -C xray diff --cached --name-only | while IFS= read -r path; do [[ "$path" =~ $allowed ]] || echo "$path"; done)
           [[ -z "$unexpected" ]] || { echo "unexpected files in automated Xray sync:" >&2; echo "$unexpected" >&2; exit 1; }
 

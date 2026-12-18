@@ -656,6 +656,14 @@ confirm_prompt "$(gettext '统计已开启但缺少 api.listen, 是否补写并�
     "rill_status": """\
 source "@RILL_MANAGER@" 2>/dev/null
 rxa_diagnose() { printf '%s' '{"result":{"diagnosisCode":"HEALTHY"}}'; }
+# D08: diagnosis field extraction is native; stub only that seam so this test
+# keeps measuring the host colour policy rather than the binary location.
+rxa_manage() {
+    case "${1:-}" in
+        diagnosis-fields) printf '%s' HEALTHY ;;
+        *) return 1 ;;
+    esac
+}
 rxa_health_label
 """,
     "clear_screen": """\
