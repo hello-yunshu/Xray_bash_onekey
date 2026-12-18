@@ -27,8 +27,7 @@
 
 第二轮审计 7 项收口后的产品 HEAD 是 `0c29a633f`，同一配方重建为
 `sha256=106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c`（`vcs.modified=false`）；
-其语义改动（`absent`、回滚清理迁移备份、编辑迁移 warning）由单元测试覆盖；
-显式 `--inbound 0` 只补文档（`KNOWN_LIMITATIONS.md` 5.1），不改产品行为。
+其语义改动（`absent`、回滚清理迁移备份、编辑迁移 warning、显式 `--inbound 0` 字面索引）由单元测试覆盖，
 **未在本 VM 内重跑**，因此本节 VM 结果仍只绑定 `868e98d9c`。
 
 | 缺陷 | 最终树结果 | 原始日志 |

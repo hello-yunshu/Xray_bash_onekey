@@ -36,9 +36,8 @@
   4. 安装回滚删除 `backup/migrate-<UTC>/`：事务失败路径与崩溃恢复都按 journal 记录清理，清单不再描述已回滚的迁移。
   5. `deploy.EditConfig` 迁移现在输出与安装一致的 warning（含备份路径与 `--no-freedom-allow-rule` 退出说明）。
   6. `KNOWN_LIMITATIONS.md` 章节重新编号（不再有两个 `## 8`），第 6 节移除已迁移的 F21。
-  7. api-first 配置下显式 `--inbound 0` 与未传 flag 等价，都会解析到首个 VLESS 代理 inbound（不再按字面
-     index 0 报 `inbound 0 is not VLESS`）；该语义是 share 默认选择修复的已知行为，已补入
-     `docs/release/KNOWN_LIMITATIONS.md` 第 5.1 节，非 0 下标仍按字面解析。
+  7. 显式 `--inbound 0` 保持字面索引（api-first 下会报 `inbound 0 is not VLESS`）；只有未传 flag 的默认
+     选择才解析首个 VLESS inbound，已在 `docs/release/KNOWN_LIMITATIONS.md` 第 5.1 节说明。
   产品代码新增提交见第 2 节的最终 HEAD；候选二进制仍按同一 `-trimpath` 配方可重现。
 
 ## 1. 四个缺陷：根因与修复
@@ -63,8 +62,8 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 第二轮 7 项收口后的产品 HEAD 是 `0c29a633f`；用同一配方从干净工作树重建得到
 `sha256=106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c`（`vcs.modified=false`）。
 VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` 状态、回滚清理迁移备份、
-`config edit` 迁移 warning）由单元测试覆盖，**本轮未在已关机的 VM 内重跑**；
-显式 `--inbound 0` 只补文档、不改产品行为。这条差异明确记入索引的 `postEvidenceChanges`，
+`config edit` 迁移 warning、显式 `--inbound 0` 字面索引）由单元测试覆盖，
+**本轮未在已关机的 VM 内重跑**，这条差异明确记入索引的 `postEvidenceChanges`，
 不冒充最终树的 VM 重跑。
 
 - 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
@@ -113,7 +112,9 @@ VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` �
 | `1089175ec` | 32 checks = **30 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
 | `06cde6012` | 由 `71ad62c3b` 的 run 覆盖（后者仅新增 docs/evidence） | **GREEN**（中间产品 HEAD） |
 | `71ad62c3b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
-| `0c29a633f` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN**（最终产品 HEAD） |
+| `71297f458` | 32 checks = 30 success / 1 skipped / 1 cancelled（cancelled：`release-candidate-gate`） | **NOT GREEN**：提交信息“verified by its own run”表述过强，本行按实际 check-runs 更正 |
+| `0c29a633f` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**，但第 7 项语义被改回“显式 0 = 默认”，已由后续提交恢复 |
+| `2a9f2d0fc` | 32 checks = 30 success / 2 skipped / 0 failure | **GREEN**（docs-only 记录提交） |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。

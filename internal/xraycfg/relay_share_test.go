@@ -57,11 +57,8 @@ func TestRelayConfRejectsInvalidInput(t *testing.T) {
 }
 
 // TestShareDefaultsToProxyInAPIFirstConfig covers the same api-first layout as
-// the editor: index 0 means "the proxy inbound", so an endpoint at index 0 must
-// not turn a healthy node into "inbound 0 is not VLESS". The CLI parses both an
-// absent --inbound and an explicit --inbound 0 into InboundIndex=0, so both
-// cases are asserted here; docs/release/KNOWN_LIMITATIONS.md documents that
-// explicit 0 shares the default resolution.
+// the editor: the default selection means "the proxy inbound", so an endpoint at
+// index 0 must not turn a healthy node into "inbound 0 is not VLESS".
 func TestShareDefaultsToProxyInAPIFirstConfig(t *testing.T) {
 	g, err := Generate(Spec{Mode: ModeReality, Transport: TransportRaw, Domain: "www.example.org", Port: 18443})
 	if err != nil {
@@ -77,26 +74,48 @@ func TestShareDefaultsToProxyInAPIFirstConfig(t *testing.T) {
 	}
 	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
 	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService"}}
+	info, err := ShareConfig(mustJSON(root), ShareOptions{Host: "www.example.org", PublicPort: 18443})
+	if err != nil {
+		t.Fatalf("sharing an api-first config: %v", err)
+	}
+	if info.UUID == "" || !strings.Contains(info.ShareURI, info.UUID) {
+		t.Fatalf("share link lost the user id: %+v", info)
+	}
+	if info.Port != 18443 {
+		t.Fatalf("share port = %d, want 18443", info.Port)
+	}
+}
+
+// TestShareExplicitInboundZeroStaysLiteral proves an explicit --inbound 0 is not
+// silently redirected to the first VLESS inbound: only the default (flag absent)
+// resolves the proxy inbound in an api-first config.
+func TestShareExplicitInboundZeroStaysLiteral(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeReality, Transport: TransportRaw, Domain: "www.example.org", Port: 18443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apiInbound := map[string]any{
+		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
+	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService"}}
 	raw := mustJSON(root)
-	for _, tc := range []struct {
-		name string
-		opts ShareOptions
-	}{
-		{"default", ShareOptions{Host: "www.example.org", PublicPort: 18443}},
-		{"explicit-zero", ShareOptions{InboundIndex: 0, Host: "www.example.org", PublicPort: 18443}},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			info, err := ShareConfig(raw, tc.opts)
-			if err != nil {
-				t.Fatalf("sharing an api-first config: %v", err)
-			}
-			if info.UUID == "" || !strings.Contains(info.ShareURI, info.UUID) {
-				t.Fatalf("share link lost the user id: %+v", info)
-			}
-			if info.Port != 18443 {
-				t.Fatalf("share port = %d, want 18443", info.Port)
-			}
-		})
+	if _, err := ShareConfig(raw, ShareOptions{
+		InboundIndex: 0, InboundIndexSet: true, Host: "www.example.org", PublicPort: 18443,
+	}); err == nil || !strings.Contains(err.Error(), "inbound 0 is not VLESS") {
+		t.Fatalf("explicit --inbound 0 error = %v, want the literal-index refusal", err)
+	}
+	info, err := ShareConfig(raw, ShareOptions{Host: "www.example.org", PublicPort: 18443})
+	if err != nil {
+		t.Fatalf("default selection must resolve the proxy inbound: %v", err)
+	}
+	if info.Port != 18443 {
+		t.Fatalf("share port = %d, want 18443", info.Port)
 	}
 }
 

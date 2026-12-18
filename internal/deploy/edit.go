@@ -373,7 +373,7 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	// emits: the migration is not silent and names the backup + opt-out.
 	if freedomState == xraycfg.FreedomRuleAdded {
 		report.Warnings = append(report.Warnings, fmt.Sprintf(
-			"runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
+			"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
 			configPath, backupDir))
 	}
 	if report.Plan != nil {

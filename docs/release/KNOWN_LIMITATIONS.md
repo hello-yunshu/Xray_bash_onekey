@@ -62,10 +62,9 @@
 ### 5.1 `xray share` 的 inbound 选择
 
 `--inbound N` 按运行时配置 `inbounds` 数组下标选择。`xray api enable` 会把 `dokodemo-door` 管理 inbound
-放在 index 0（api-first），因此 index 0 的语义是“首个 VLESS 代理 inbound”而不是字面第一项：
-**未传 `--inbound` 与显式 `--inbound 0` 行为一致**，都会解析到首个 VLESS inbound，不会报
-`inbound 0 is not VLESS`。需要指定其他 inbound 时传显式非 0 下标（例如 `--inbound 1`），此时按字面
-下标解析，命中非 VLESS inbound 仍会拒绝。
+放在 index 0（api-first）。未传 `--inbound` 时默认选择首个 VLESS 代理 inbound；**显式 `--inbound 0`
+保持字面索引 0**，如果 index 0 不是 VLESS，命令会报 `inbound 0 is not VLESS`，需要显式指定代理
+inbound 的下标（例如 `--inbound 1`）。
 
 ## 6. 仍未迁移的功能（用户会失去的旧能力）
 
@@ -122,16 +121,13 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 
 | 项 | 内容 |
 |---|---|
-| 旧红灯 run | `42048259341`，head `4752f77`（重写后为 `945bc76`），job `Stats Readout (ubuntu:24.04)` |
-| 根因 | 旧 readiness 检查在慢 runner 上过早判定 API 就绪 |
-| 现状 | 当前代码在 amd64 + tmux 容器真实复现：`Summary: PASS=47 FAIL=0`，`repro-exit=0` |
-| 候选分支 CI（head `79e8ec9`） | 四个开发 workflow 全部 success：`Go parity stage gate` `43032253403`、`Test Install` `43032253375`、`Go real-root change acceptance (container)` `43032253565`、`Go native artifacts (NOT FOR RELEASE)` `43032253332`；`Go preview qualification (NOT FOR RELEASE)` `43032253249` **success**（F01 21/0、F05 17/0、F11 21/0） |
-| 曾红的原因 | 三次不同提交在 F01 报 `UNSUPPORTED_ENVIRONMENT: systemd is not usable after 30s`；同分钟另一 runner 的 run `43030084048` 成功且 `degraded 0.0s`，而修复后本 run 记录 `PASS systemd is usable: degraded after 51.2s`。判定为**真实时序问题**（等待预算不足），不是 runner 抖动；F11 的计数先 `1 -> 1` 后 `1 -> 3` 证明是 journald 滞后。修复：预算 30s → 120s，F11 改为轮询 journald。 |
-| 拒绝测试在 CI 的实际执行 | `security-regression` job 中 `sudo -E bash .github/test/test_install_top_level_refusal.sh` 输出 `PASS: refused at the metadata gate (rc=1); no network, package, log or system write` |
-| runner 侧网络故障（2026-11-11 13:52Z 起） | 之后的提交（`b84fc41` 文档、`891203c` 空提交重触发）上 `Test Install`、`preview`、`realroot` 变红，失败点统一是 apt：`Temporary failure resolving 'azure.archive.ubuntu.com'` / `E: Unable to fetch some archives` / `exit code 100`，与代码无关。全绿证据以 head `79e8ec9` 为准，不要引用这些红 run 判断代码质量 |
-| 未完成 | 未创建 PR；`go-release-qualification.yml` 与 `publish-go-bridge.yml` 仍零 run（前者只在默认分支可 dispatch，后者还受 28 项 PENDING 门禁阻断） |
-| `main` 与保护 | `main` 已于 2026-11-11 强推到重写后的 `6f291fa`（临时 `enforcement=disabled`，推完立即恢复 `active` 并回读确认）；ruleset `15353378` 的 `deletion` / `non_fast_forward` / `pull_request` / `required_status_checks` 四条规则保持不变 |
-| 仍暴露的 pull ref | 普通 clone 三值 0 命中；`--mirror` clone（131 个 `refs/pull/*`）里 `4851375` 仍含一个旧用户名，仅由 `refs/pull/114..116` 可达，需 GitHub Support 清理 |
+| Round160 当前状态 | 产品 HEAD 的 CI 与逐提交归属以 [Round160 报告](../go-migration/audit-remediation/codex-terminal-productization-go-20261201/report-cloud-round160-20261218.md) 与 `evidence-index-round160-20261218.json` 为准；最后记录的绿色快照是 32 checks = 30 success / 2 skipped / 0 failure |
+| 关键节点的真实归属 | `71297f458` 是 30 success / 1 skipped / 1 cancelled（`release-candidate-gate` cancelled），不是全绿；`2d759711b` 与 `868e98d9c` 没有 CI run；F08 红灯属于 `4c2e9425a` 与 `e565440a` |
+| 旧红灯 run | `42048259341`，head `4752f77`（重写后为 `945bc76`），job `Stats Readout (ubuntu:24.04)`；根因是旧 readiness 在慢 runner 上过早判定 API 就绪，现由 47/0 容器复现覆盖 |
+| 发布门禁 | `go-release-qualification.yml` 仍零 run（`workflow_dispatch` 只在默认分支可见）；28 项 PENDING 未闭环，不能发布、不能合并 `main`、不能打 tag |
+| 未完成 | 未创建 PR；`publish-go-bridge.yml` 仍受 28 项 PENDING 门禁阻断 |
+| `main` 与保护 | `main` 于 2026-11-11 强推到重写后的 `6f291fa`；ruleset `15353378` 的 `deletion` / `non_fast_forward` / `pull_request` / `required_status_checks` 四条规则保持不变 |
+| 仍暴露的 pull ref | `--mirror` clone 里 `4851375` 仍含旧用户名，仅由 `refs/pull/114..116` 可达，需 GitHub Support 清理 |
 | 影响 | 不能以“CI 已绿”为依据发布 |
 
 ## 10. 安全与运维边界

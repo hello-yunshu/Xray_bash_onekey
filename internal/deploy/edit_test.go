@@ -185,6 +185,21 @@ func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
 	if backup := readConfig(t, filepath.Join(report.BackupDir, "config.json")); string(backup) != string(old) {
 		t.Fatal("the edit backup must hold the pre-migration bytes")
 	}
+	// The warning is the only place the operator learns that the runtime bytes
+	// changed, so it must name the config, the backup and the opt-out, and use
+	// the same prefix as the install migration.
+	wantPrefix := "existing runtime config " + configPath + " migrated:"
+	warned := false
+	for _, warning := range report.Warnings {
+		if strings.Contains(warning, wantPrefix) &&
+			strings.Contains(warning, report.BackupDir) &&
+			strings.Contains(warning, "--no-freedom-allow-rule") {
+			warned = true
+		}
+	}
+	if !warned {
+		t.Fatalf("migration warning = %v, want prefix %q plus backup %q and the opt-out", report.Warnings, wantPrefix, report.BackupDir)
+	}
 
 	second, err := EditConfig(context.Background(), EditSpec{
 		Root: root, Request: xraycfg.EditRequest{Port: 8081}, NoRestart: true,

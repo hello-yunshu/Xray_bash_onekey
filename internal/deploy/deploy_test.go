@@ -878,6 +878,21 @@ func TestRewriteConfigIsExplicitAndReported(t *testing.T) {
 	}
 }
 
+// TestWriteMigrationBackupRemovesPartialDirectory proves a failed manifest
+// write does not leave a half-written migrate-<UTC>/ directory behind.
+func TestWriteMigrationBackupRemovesPartialDirectory(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "migrate-20260101T000000")
+	if err := os.MkdirAll(filepath.Join(dir, "manifest.json"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeMigrationBackup(dir, "/etc/idleleo/conf/xray/config.json", []byte("{}\n"), []byte("{\"outbounds\":[]}\n")); err == nil {
+		t.Fatal("a manifest write over a directory must fail")
+	}
+	if _, err := os.Stat(dir); !os.IsNotExist(err) {
+		t.Fatalf("partial migration backup still exists: %v", err)
+	}
+}
+
 func TestInstallMetadataSnapshot(t *testing.T) {
 	root := sandbox(t)
 	oldVersion := engineVersion

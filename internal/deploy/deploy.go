@@ -488,16 +488,21 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	// preserve and writes no migration backup.
 	migrated := freedomState == xraycfg.FreedomRuleAdded && rep.Preserved
 	if migrated {
-		dir, backupErr := writeMigrationBackup(paths, configPath, preservedRaw, configBytes)
-		if backupErr != nil {
-			return fail(backupErr)
+		dir, dirErr := newMigrationBackupDir(paths)
+		if dirErr != nil {
+			return fail(dirErr)
 		}
+		// Record the directory before creating it. A crash after MkdirAll but
+		// before a later journal write would otherwise leave an orphan
+		// migrate-<UTC>/ directory that recovery cannot attribute to the
+		// rolled-back transaction.
 		migrationBackupDir = dir
-		rep.BackupDir = dir
-		// Record the directory in the journal so a crash recovery can remove it
-		// together with the rollback it performs.
 		j.MigrationBackup = dir
 		if err := writeJournal(paths, j); err != nil {
+			return fail(err)
+		}
+		rep.BackupDir = dir
+		if err := writeMigrationBackup(dir, configPath, preservedRaw, configBytes); err != nil {
 			return fail(err)
 		}
 	}
@@ -1122,21 +1127,29 @@ func joinDir(paths host.Paths, rel string) (string, error) {
 	return "", err
 }
 
-// writeMigrationBackup keeps the bytes a preserved-config migration replaces in
-// the same operator-visible backup root the edit and traffic-block paths use.
-// The install journal is transaction state and disappears on commit; this copy
-// survives so a manual rollback never depends on the tool.
-func writeMigrationBackup(paths host.Paths, configPath string, original, migrated []byte) (string, error) {
+// newMigrationBackupDir returns the operator-visible directory that will hold
+// the bytes a preserved-config migration replaces. The journal records it
+// before the directory is created, so crash recovery can remove a partial copy.
+func newMigrationBackupDir(paths host.Paths) (string, error) {
 	base, err := joinDir(paths, editBackupRel)
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "migrate-"+time.Now().UTC().Format("20060102T150405"))
+	return filepath.Join(base, "migrate-"+time.Now().UTC().Format("20060102T150405")), nil
+}
+
+// writeMigrationBackup keeps the bytes a preserved-config migration replaces in
+// the same operator-visible backup root the edit and traffic-block paths use.
+// The install journal is transaction state and disappears on commit; this copy
+// survives so a manual rollback never depends on the tool. A failed write
+// removes the half-written directory instead of leaving a partial manifest.
+func writeMigrationBackup(dir, configPath string, original, migrated []byte) error {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return "", err
+		return err
 	}
 	if err := writeFileAtomic(filepath.Join(dir, "config.json"), original, 0o600); err != nil {
-		return "", err
+		_ = os.RemoveAll(dir)
+		return err
 	}
 	manifest, _ := json.MarshalIndent(map[string]any{
 		"configPath": configPath,
@@ -1147,9 +1160,10 @@ func writeMigrationBackup(paths host.Paths, configPath string, original, migrate
 	}, "", "  ")
 	manifest = append(manifest, '\n')
 	if err := writeFileAtomic(filepath.Join(dir, "manifest.json"), manifest, 0o600); err != nil {
-		return "", err
+		_ = os.RemoveAll(dir)
+		return err
 	}
-	return dir, nil
+	return nil
 }
 
 // removeMigrationBackup deletes a migration backup whose transaction was rolled
