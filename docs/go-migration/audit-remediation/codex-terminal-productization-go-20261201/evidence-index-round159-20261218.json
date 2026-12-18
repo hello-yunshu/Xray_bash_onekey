@@ -24,8 +24,14 @@
       "total": 4,
       "rolledBack": 4,
       "committed": 0,
-      "languages": ["zh", "en"],
-      "signals": ["SIGINT", "pty Ctrl-C"]
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "signals": [
+        "SIGINT",
+        "pty Ctrl-C"
+      ]
     },
     "serviceLifecycle": {
       "file": "evidence/round159-20261218/vm/service/",
@@ -71,5 +77,17 @@
     "18-screen owner visual acceptance and OPS re-sign"
   ],
   "overall": "GOAL_NO_GO_OPEN",
-  "releaseAuthorized": "NO"
+  "releaseAuthorized": "NO",
+  "ci": {
+    "head": "1a8e2f071",
+    "result": "30 success / 2 skipped / 0 failure",
+    "skipped": [
+      "release-candidate-gate",
+      "generate-review-artifact"
+    ],
+    "earlier": {
+      "e3ca55bfb": "28/2/2 security-regression ANSI",
+      "a60482160": "28/2/2 doc-example ESC literal"
+    }
+  }
 }

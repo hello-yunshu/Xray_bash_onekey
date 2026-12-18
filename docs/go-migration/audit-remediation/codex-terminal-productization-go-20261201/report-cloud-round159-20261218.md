@@ -163,6 +163,7 @@ Xray 26.11.9 的 Freedom 默认安全策略会**阻断私网/保留地址**，�
 | `e3ca55bfb`（本轮首个证据提交） | 32 checks = 28 success / 2 failure（`security-regression`、`release-gate`）/ 2 skipped | **FAIL**：`security-regression` 的 ANSI 扫描命中本轮证据——`migration/bash-install-pty.log`（真实 PTY 捕获的安装输出）与 `migration/pty_install.py` 里用反斜杠转义写出的 ESC 序列字面量 |
 | 修复 | 把 PTY 捕获改名为 `bash-install-pty.raw.log`（审计树内 `.raw.log` 属 terminal evidence），脚本改用 `chr(27)` 拼接正则 | 本地 `bash .github/test/test_color_output.sh` = **101 passed / 0 failed**；`check_evidence_hygiene.py --mask .` = 0 findings |
 | `a60482160`（修复提交） | 32 checks = 28 success / 2 failure（`security-regression`、`release-gate`）/ 2 skipped | **FAIL**：`doc-example` 命中本报告里用反斜杠转义写出的 ESC 字面量；证据已改为 `chr(27)`，仅剩报告正文的措辞 |
+| `1a8e2f071`（措辞修复） | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN**；本条 CI 只证明证据与门禁一致，不构成 owner 验收或发布授权 |
 
 `release-gate` 是传递失败（依赖 `security-regression`），不是产品失败；产品代码未变。
 
