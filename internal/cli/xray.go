@@ -820,6 +820,7 @@ func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) i
 		AllowNonLoopback:     spec.AllowNonLoopback,
 		KeepConfig:           hasFlag(args, "--keep-config"),
 		RewriteConfig:        hasFlag(args, "--rewrite-config"),
+		NoFreedomAllowRule:   hasFlag(args, "--no-freedom-allow-rule"),
 		ExternalNginxManaged: hasFlag(args, "--external-nginx-managed"),
 		NginxBin:             flagValue(args, "--nginx-bin"),
 		LocalIP:              flagValue(args, "--local-ip"),
@@ -838,6 +839,9 @@ func xrayInstall(ctx context.Context, opts Options, cfg config, args []string) i
 	fmt.Fprintf(opts.Out, "service active=%s enabled=%s\n", report.ServiceActive, report.ServiceEnabled)
 	if report.NginxManaged {
 		fmt.Fprintf(opts.Out, "nginx managed=%t verified=%t dir=%s\n", report.NginxManaged, report.NginxVerified, report.NginxDir)
+	}
+	if report.FreedomAllowRule != "" {
+		fmt.Fprintf(opts.Out, "freedom-allow-rule=%s\n", report.FreedomAllowRule)
 	}
 	for _, w := range report.Warnings {
 		fmt.Fprintf(opts.Out, "warning=%s\n", w)

@@ -78,24 +78,35 @@ type InstallSpec struct {
 	// RewriteConfig is the explicit opt-in for replacing an existing runtime
 	// config. Without it (or KeepConfig) Install refuses to overwrite a live
 	// config, so a migration cannot silently change ports, paths, UUIDs or keys.
-	RewriteConfig        bool
+	RewriteConfig bool
+	// NoFreedomAllowRule opts out of the Xray 26.11 Freedom allow default. The
+	// default keeps private and reserved targets reachable; an operator who
+	// wants the strict post-26.11 behavior opts out explicitly instead of the
+	// manager keeping the old bytes by accident.
+	NoFreedomAllowRule   bool
 	NoService            bool
 	AllowContainerWrites bool
 }
 
 // Report is the machine-readable installation result.
 type Report struct {
-	Mode           string   `json:"mode"`
-	Transport      string   `json:"transport"`
-	TLS            string   `json:"tls"`
-	BinaryPath     string   `json:"binaryPath"`
-	ConfigPath     string   `json:"configPath"`
-	UnitPath       string   `json:"unitPath"`
-	MetadataPath   string   `json:"metadataPath"`
-	ConfigSHA256   string   `json:"configSha256"`
-	ServiceActive  string   `json:"serviceActive,omitempty"`
-	ServiceEnabled string   `json:"serviceEnabled,omitempty"`
-	Preserved      bool     `json:"preservedConfig"`
+	Mode           string `json:"mode"`
+	Transport      string `json:"transport"`
+	TLS            string `json:"tls"`
+	BinaryPath     string `json:"binaryPath"`
+	ConfigPath     string `json:"configPath"`
+	UnitPath       string `json:"unitPath"`
+	MetadataPath   string `json:"metadataPath"`
+	ConfigSHA256   string `json:"configSha256"`
+	ServiceActive  string `json:"serviceActive,omitempty"`
+	ServiceEnabled string `json:"serviceEnabled,omitempty"`
+	Preserved      bool   `json:"preservedConfig"`
+	// FreedomAllowRule reports what happened to the 26.11 allow default:
+	// "added", "present", "not-applicable" or "disabled" (--no-freedom-allow-rule).
+	FreedomAllowRule string `json:"freedomAllowRule,omitempty"`
+	// BackupDir is the operator-visible copy of the bytes a preserved-config
+	// migration replaced.
+	BackupDir      string   `json:"backupDir,omitempty"`
 	ValidatorExit  int      `json:"validatorExit"`
 	OwnedResources []string `json:"ownedResources"`
 	Warnings       []string `json:"warnings"`
@@ -175,14 +186,17 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	adoptWarning := ""
+	// adoptDetected records the Bash-compatible default: an existing runtime is
+	// adopted in place instead of being regenerated. The warning text depends on
+	// whether the documented 26.11 Freedom migration also ran.
+	adoptDetected := false
 	if _, statErr := os.Lstat(configPath); statErr == nil && !spec.RewriteConfig && !spec.KeepConfig {
 		// Bash reinstall keeps the existing runtime and edits it in place. Match
 		// that default: adopt the config unchanged unless the operator
 		// explicitly asks for a rewrite. The explicit --keep-config switch
 		// remains valid and produces the same behavior.
 		spec.KeepConfig = true
-		adoptWarning = fmt.Sprintf("existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath)
+		adoptDetected = true
 	}
 	// A fresh Reality install binds the public port inside Xray. Refuse early
 	// when something else already owns it: otherwise the generated config only
@@ -208,14 +222,15 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 		return Report{}, fmt.Errorf("mode %s needs Nginx verification: pass --nginx-bin to run nginx -t on the generated artifacts", spec.Mode)
 	}
 	rep := Report{Mode: spec.Mode, Warnings: []string{}}
-	if adoptWarning != "" {
-		rep.Warnings = append(rep.Warnings, adoptWarning)
-	}
 	var configBytes []byte
+	// preservedRaw is the exact live config a --keep-config (or default) install
+	// adopted. It is kept so a migration can store an operator-visible backup.
+	var preservedRaw []byte
 	var generated *xraycfg.Generated
 	if spec.KeepConfig {
 		if existing, readErr := os.ReadFile(configPath); readErr == nil {
 			configBytes = existing
+			preservedRaw = existing
 			rep.Preserved = true
 			adoptRuntimeSettings(&spec, existing)
 		}
@@ -257,17 +272,25 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 			rep.Mode, rep.Transport = g.Mode, g.Transport
 		}
 	}
-	if !rep.Preserved {
-		// Fresh installs carry the explicit Freedom allow rule; a preserved
-		// runtime keeps its bytes so an adopted node is not rewritten silently.
-		if updated, added, err := xraycfg.EnsureFreedomAllowRule(configBytes); err != nil {
-			return Report{}, err
-		} else if added {
-			// A default is not a warning: the install contract asserts an empty
-			// warnings list on a clean run.
-			configBytes = updated
-		}
+	// The 26.11 allow default belongs to every runtime this manager writes, not
+	// only to a fresh install. Applying it only when !Preserved left the original
+	// upgrade bug in place: a --keep-config upgrade (the Bash-compatible default
+	// when a config already exists) kept the pre-26.11 outbound and every
+	// private/reserved target became unreachable after the engine moved.
+	// The write stays transactional: configPath is captured into the install
+	// journal before this point, so a later failure restores the exact bytes.
+	freedomState := xraycfg.FreedomRulePresent
+	if spec.NoFreedomAllowRule {
+		freedomState = "disabled"
+	} else if updated, state, applyErr := xraycfg.ApplyFreedomAllowRule(configBytes); applyErr != nil {
+		return Report{}, applyErr
+	} else if state == xraycfg.FreedomRuleAdded {
+		configBytes = updated
+		freedomState = state
+	} else {
+		freedomState = state
 	}
+	rep.FreedomAllowRule = freedomState
 	if rep.Mode == "" {
 		mode, transport, _ := classifyConfig(configBytes)
 		rep.Mode, rep.Transport = promoteFrontMode(paths, mode, transport)
@@ -452,6 +475,31 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	}
 	if err := os.MkdirAll(filepath.Dir(configPath), 0o755); err != nil {
 		return fail(err)
+	}
+	// Migrating a live config is a real rewrite of operator data, so keep the
+	// exact previous bytes where a manual rollback can find them even after the
+	// transaction journal is removed on commit. A fresh install has nothing to
+	// preserve and writes no migration backup.
+	migrated := freedomState == xraycfg.FreedomRuleAdded && rep.Preserved
+	if migrated {
+		dir, backupErr := writeMigrationBackup(paths, configPath, preservedRaw, configBytes)
+		if backupErr != nil {
+			return fail(backupErr)
+		}
+		rep.BackupDir = dir
+	}
+	// Name the adopted-config outcome explicitly. The migration is a documented
+	// default, not a silent rewrite: the operator sees it, gets the backup path,
+	// and has a switch to opt out.
+	if adoptDetected || (rep.Preserved && migrated) {
+		if migrated {
+			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
+				"existing runtime config %s migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in %s; --no-freedom-allow-rule opts out",
+				configPath, rep.BackupDir))
+		} else {
+			rep.Warnings = append(rep.Warnings, fmt.Sprintf(
+				"existing runtime config %s adopted unchanged (bash-compatible); pass --rewrite-config to replace it explicitly", configPath))
+		}
 	}
 	if err := writeFileAtomic(configPath, configBytes, 0o600); err != nil {
 		return fail(err)
@@ -1061,6 +1109,36 @@ func joinDir(paths host.Paths, rel string) (string, error) {
 	return "", err
 }
 
+// writeMigrationBackup keeps the bytes a preserved-config migration replaces in
+// the same operator-visible backup root the edit and traffic-block paths use.
+// The install journal is transaction state and disappears on commit; this copy
+// survives so a manual rollback never depends on the tool.
+func writeMigrationBackup(paths host.Paths, configPath string, original, migrated []byte) (string, error) {
+	base, err := joinDir(paths, editBackupRel)
+	if err != nil {
+		return "", err
+	}
+	dir := filepath.Join(base, "migrate-"+time.Now().UTC().Format("20060102T150405"))
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return "", err
+	}
+	if err := writeFileAtomic(filepath.Join(dir, "config.json"), original, 0o600); err != nil {
+		return "", err
+	}
+	manifest, _ := json.MarshalIndent(map[string]any{
+		"configPath": configPath,
+		"reason":     "preserved runtime config migrated with the Xray 26.11 Freedom allow finalRules default",
+		"oldSha256":  store.HashBytes(original),
+		"newSha256":  store.HashBytes(migrated),
+		"createdAt":  time.Now().UTC().Format(time.RFC3339),
+	}, "", "  ")
+	manifest = append(manifest, '\n')
+	if err := writeFileAtomic(filepath.Join(dir, "manifest.json"), manifest, 0o600); err != nil {
+		return "", err
+	}
+	return dir, nil
+}
+
 func requireWriteAccess(paths host.Paths, ack bool) error {
 	return host.RequireSystemWrite(paths.Root, ack)
 }
@@ -1357,15 +1435,21 @@ func adoptFrontPort(spec *InstallSpec, paths host.Paths) {
 		return
 	}
 	mainConf, err := paths.Join(filepath.Join(nginxDirRel, nginx.MainConf), false)
-	if err != nil {
-		return
+	if err == nil {
+		if body, readErr := os.ReadFile(mainConf); readErr == nil {
+			if port := listenPort(string(body), 0); port > 0 {
+				spec.PublicPort = port
+				return
+			}
+		}
 	}
-	body, err := os.ReadFile(mainConf)
-	if err != nil {
-		return
-	}
-	if port := listenPort(string(body), 0); port > 0 {
-		spec.PublicPort = port
+	// An external Nginx (or a front whose main config is missing) is not in the
+	// managed tree, so the recorded install port is the only evidence of the
+	// front the operator already runs. Without it Generate falls back to 443 and
+	// a --keep-config reinstall silently records the wrong public entry.
+	meta, _, metaErr := store.LoadMetadata(paths)
+	if metaErr == nil && meta.Install != nil && meta.Install.Port > 0 {
+		spec.PublicPort = meta.Install.Port
 	}
 }
 

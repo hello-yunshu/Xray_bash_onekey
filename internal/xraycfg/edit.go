@@ -967,17 +967,31 @@ func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
 		return nil, err
 	}
 	preserved := map[string]bool{}
-	var extra []any
-	for _, item := range asSlice(oldRoot["inbounds"]) {
+	oldInbounds := asSlice(oldRoot["inbounds"])
+	newInbounds := asSlice(newRoot["inbounds"])
+	// Rebuild the list in live order: every non-VLESS auxiliary inbound keeps the
+	// position it really has, and the regenerated proxy inbounds fill the slots
+	// in order. Appending them instead (the previous behavior) turned an
+	// api-first config -- `xray api enable` prepends its endpoint -- into a full
+	// reordering, and the drift guard refused every scalar edit of such a node.
+	merged := make([]any, 0, len(oldInbounds)+len(newInbounds))
+	generated := 0
+	for _, item := range oldInbounds {
 		inbound := asMap(item)
 		if isVLESSInbound(inbound) {
+			if generated < len(newInbounds) {
+				merged = append(merged, newInbounds[generated])
+				generated++
+			}
 			continue
 		}
-		extra = append(extra, inbound)
+		merged = append(merged, inbound)
 		if tag := asString(inbound["tag"]); tag != "" {
 			preserved[tag] = true
 		}
 	}
+	merged = append(merged, newInbounds[generated:]...)
+	newRoot["inbounds"] = merged
 	// The api/stats/policy sections belong to the traffic-accounting feature,
 	// not to the proxy layout this edit regenerates.
 	for _, key := range []string{"api", "stats", "policy"} {
@@ -1007,28 +1021,37 @@ func preserveAuxiliaryInbounds(oldRaw, newRaw []byte) ([]byte, error) {
 		}
 		break
 	}
-	if len(extra) == 0 {
-		return mustJSON(newRoot), nil
-	}
-	newRoot["inbounds"] = append(asSlice(newRoot["inbounds"]), extra...)
 	oldRouting, _ := oldRoot["routing"].(map[string]any)
 	newRouting, _ := newRoot["routing"].(map[string]any)
-	if oldRouting != nil && newRouting != nil {
-		var keep []any
-		for _, item := range asSlice(oldRouting["rules"]) {
+	if len(preserved) > 0 && oldRouting != nil && newRouting != nil {
+		// Keep auxiliary routing rules at their live position for the same
+		// reason: the API rule normally sits before the proxy rule, and moving it
+		// is an unrequested rewrite.
+		oldRules := asSlice(oldRouting["rules"])
+		newRules := asSlice(newRouting["rules"])
+		mergedRules := make([]any, 0, len(oldRules)+len(newRules))
+		reused := 0
+		for _, item := range oldRules {
 			rule := asMap(item)
+			auxiliary := false
 			for _, tag := range asSlice(rule["inboundTag"]) {
-				if preserved[asString(tag)] {
-					keep = append(keep, rule)
+				auxiliary = true
+				if !preserved[asString(tag)] {
+					auxiliary = false
 					break
 				}
 			}
+			if auxiliary {
+				mergedRules = append(mergedRules, rule)
+				continue
+			}
+			if reused < len(newRules) {
+				mergedRules = append(mergedRules, newRules[reused])
+				reused++
+			}
 		}
-		if len(keep) > 0 {
-			// Match `api enable`, which prepends its rule so the API endpoint is
-			// routed before the proxy rule.
-			newRouting["rules"] = append(keep, asSlice(newRouting["rules"])...)
-		}
+		mergedRules = append(mergedRules, newRules[reused:]...)
+		newRouting["rules"] = mergedRules
 	}
 	return mustJSON(newRoot), nil
 }

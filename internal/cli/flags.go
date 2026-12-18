@@ -105,7 +105,7 @@ var commandFlags = map[string]flagSpec{
 		"force", "allow-non-loopback"),
 	"xray install": specOf(
 		append(append([]string{}, installSpecValues...), "binary", "nginx-bin", "local-ip", "listen-port"),
-		"keep-config", "rewrite-config", "external-nginx-managed", "no-service", "container", "allow-non-loopback"),
+		"keep-config", "rewrite-config", "external-nginx-managed", "no-service", "container", "allow-non-loopback", "no-freedom-allow-rule"),
 	"xray uninstall":      specOf(nil, "purge", "keep-nginx-conf", "container"),
 	"xray recover":        specOf(nil, "container"),
 	"xray share":          specOf([]string{"path", "inbound", "public-port", "host", "public-security", "user"}, "qr"),
@@ -127,7 +127,7 @@ var commandFlags = map[string]flagSpec{
 			"domain", "cert", "cert-key", "relay-target", "relay-listen-port", "host",
 			"short-id", "short-id-remove", "fp", "spx", "confirm-reality-rotation"},
 		"dry-run", "no-restart", "no-probe", "yes", "rewrite-config", "container", "allow-non-loopback",
-		"short-id-auto", "short-id-list", "rotate-reality-private-key"),
+		"short-id-auto", "short-id-list", "rotate-reality-private-key", "no-freedom-allow-rule"),
 	"xray logs show":   specOf([]string{"kind", "lines"}, "follow"),
 	"xray logs clean":  specOf(nil, "yes", "container"),
 	"xray logs rotate": specOf(nil, "container"),

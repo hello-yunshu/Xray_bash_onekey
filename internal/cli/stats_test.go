@@ -135,3 +135,52 @@ func TestStatsZeroCounterPrintsZero(t *testing.T) {
 		t.Fatalf("zero counter was not reported as 0: %q", out.String())
 	}
 }
+
+// TestStatsWatchJSONReportsZeroCounters guards the machine-readable half of the
+// zero-counter defect: the watch JSON used to print null for a counter Xray
+// omits, so a monitor parsing it saw "unknown" instead of 0.
+func TestStatsWatchJSONReportsZeroCounters(t *testing.T) {
+	root := t.TempDir()
+	confDir := filepath.Join(root, "etc", "idleleo", "conf", "xray")
+	if err := os.MkdirAll(confDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	conf := []byte(`{"api":{"listen":"127.0.0.1:10085"},"inbounds":[]}`)
+	if err := os.WriteFile(filepath.Join(confDir, "config.json"), conf, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	previous := statsQuery
+	t.Cleanup(func() { statsQuery = previous })
+	statsQuery = func(context.Context, host.ExecSpec) (host.ExecResult, error) {
+		return host.ExecResult{Stdout: `{"stat":[{"name":"inbound>>>vless>>>traffic>>>uplink"},{"name":"inbound>>>vless>>>traffic>>>downlink"}]}`}, nil
+	}
+
+	var out, errOut bytes.Buffer
+	rc := Run(context.Background(), []string{"--root", root, "--lang", "en", "stats",
+		"--watch", "--json", "--samples", "2", "--interval", "250ms"}, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+	if rc != 0 {
+		t.Fatalf("rc=%d stderr=%s", rc, errOut.String())
+	}
+	if strings.Contains(out.String(), "null") {
+		t.Fatalf("watch JSON printed a null counter: %s", out.String())
+	}
+	var samples []struct {
+		Stats []struct {
+			Name  string `json:"name"`
+			Value any    `json:"value"`
+		} `json:"stats"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &samples); err != nil {
+		t.Fatalf("watch output is not JSON: %v\n%s", err, out.String())
+	}
+	if len(samples) != 2 || len(samples[0].Stats) != 2 {
+		t.Fatalf("watch samples = %+v", samples)
+	}
+	for i, sample := range samples {
+		for _, stat := range sample.Stats {
+			if value, ok := stat.Value.(float64); !ok || value != 0 {
+				t.Fatalf("sample %d %s value = %v, want 0", i, stat.Name, stat.Value)
+			}
+		}
+	}
+}

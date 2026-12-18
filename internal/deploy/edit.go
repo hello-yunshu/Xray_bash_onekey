@@ -38,6 +38,9 @@ type EditSpec struct {
 	NoProbe              bool
 	DryRun               bool
 	AllowContainerWrites bool
+	// NoFreedomAllowRule opts out of the 26.11 Freedom allow default; the edit
+	// then writes exactly what the request asked for.
+	NoFreedomAllowRule bool
 	// RotationConfirmed is set only after the CLI collected the typed phrase.
 	// A y/N answer is not enough for a private-key rotation.
 	RotationConfirmed bool
@@ -71,32 +74,35 @@ func EditRollbackStatus(err error) (attempted, restored bool) {
 
 // EditReport describes what the edit changed and where the backup lives.
 type EditReport struct {
-	Mode          string   `json:"mode"`
-	Transport     string   `json:"transport"`
-	Changed       []string `json:"changed"`
-	Diff          []string `json:"diff,omitempty"`
-	ConfigPath    string   `json:"configPath"`
-	OldSHA256     string   `json:"oldSha256"`
-	NewSHA256     string   `json:"newSha256,omitempty"`
-	BackupDir     string   `json:"backupDir,omitempty"`
-	NoChanges     bool     `json:"noChanges"`
-	NoRestart     bool     `json:"noRestart"`
-	NoProbe       bool     `json:"noProbe,omitempty"`
-	DryRun        bool     `json:"dryRun"`
-	NginxUpdated  bool     `json:"nginxUpdated"`
-	NginxVerified bool     `json:"nginxVerified"`
-	ShareURI      string   `json:"shareUri,omitempty"`
-	OriginTarget  string   `json:"originTarget,omitempty"`
-	OriginProbe   string   `json:"originProbe,omitempty"`
-	Domain        string   `json:"domain,omitempty"`
-	CertFile      string   `json:"certFile,omitempty"`
-	CertKeyFile   string   `json:"certKeyFile,omitempty"`
-	CertNotAfter  string   `json:"certNotAfter,omitempty"`
-	CertSANs      []string `json:"certSans,omitempty"`
-	TLSProbe      string   `json:"tlsProbe,omitempty"`
-	TLSServerName string   `json:"tlsServerName,omitempty"`
-	TLSVersion    string   `json:"tlsVersion,omitempty"`
-	TLSTrusted    bool     `json:"tlsSystemTrusted"`
+	Mode       string   `json:"mode"`
+	Transport  string   `json:"transport"`
+	Changed    []string `json:"changed"`
+	Diff       []string `json:"diff,omitempty"`
+	ConfigPath string   `json:"configPath"`
+	OldSHA256  string   `json:"oldSha256"`
+	NewSHA256  string   `json:"newSha256,omitempty"`
+	BackupDir  string   `json:"backupDir,omitempty"`
+	NoChanges  bool     `json:"noChanges"`
+	NoRestart  bool     `json:"noRestart"`
+	NoProbe    bool     `json:"noProbe,omitempty"`
+	// FreedomAllowRule reports the 26.11 allow default for the config this edit
+	// writes: "added", "present", "not-applicable" or "disabled".
+	FreedomAllowRule string   `json:"freedomAllowRule,omitempty"`
+	DryRun           bool     `json:"dryRun"`
+	NginxUpdated     bool     `json:"nginxUpdated"`
+	NginxVerified    bool     `json:"nginxVerified"`
+	ShareURI         string   `json:"shareUri,omitempty"`
+	OriginTarget     string   `json:"originTarget,omitempty"`
+	OriginProbe      string   `json:"originProbe,omitempty"`
+	Domain           string   `json:"domain,omitempty"`
+	CertFile         string   `json:"certFile,omitempty"`
+	CertKeyFile      string   `json:"certKeyFile,omitempty"`
+	CertNotAfter     string   `json:"certNotAfter,omitempty"`
+	CertSANs         []string `json:"certSans,omitempty"`
+	TLSProbe         string   `json:"tlsProbe,omitempty"`
+	TLSServerName    string   `json:"tlsServerName,omitempty"`
+	TLSVersion       string   `json:"tlsVersion,omitempty"`
+	TLSTrusted       bool     `json:"tlsSystemTrusted"`
 	// ScheduleUpdated records whether the cert-renew target in jobs.json was
 	// moved with the edit; no re-issue ever happens here.
 	ScheduleUpdated bool     `json:"scheduleUpdated,omitempty"`
@@ -213,12 +219,34 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 	if err != nil {
 		return EditReport{}, err
 	}
+	// The 26.11 allow default is a manager policy, not a regeneration artifact:
+	// it is applied to every runtime config this command rewrites, so a legacy
+	// config stops blackholing private/reserved targets on its next edit. A
+	// no-op request and a front-only edit write no runtime bytes and are left
+	// alone; the pre-edit bytes are already preserved by writeEditBackup.
+	freedomState := xraycfg.FreedomRulePresent
+	runtimeRewrite := !bytes.Equal(raw, g.Config)
+	switch {
+	case spec.NoFreedomAllowRule:
+		freedomState = "disabled"
+	case !res.NoChanges && runtimeRewrite:
+		updated, state, applyErr := xraycfg.ApplyFreedomAllowRule(g.Config)
+		if applyErr != nil {
+			return EditReport{}, applyErr
+		}
+		freedomState = state
+		if state == xraycfg.FreedomRuleAdded {
+			g.Config = updated
+			res.Changed = append(res.Changed, "freedom-allow-rule")
+		}
+	}
 	report := EditReport{
 		Mode: res.Mode, Transport: res.Transport, Changed: res.Changed, Diff: res.Diff,
 		ConfigPath: configPath, OldSHA256: store.HashBytes(raw),
 		NoChanges: res.NoChanges, NoRestart: spec.NoRestart, NoProbe: spec.NoProbe, DryRun: spec.DryRun,
 		Disconnect: res.Disconnect, ShareURI: g.ShareURI,
-		Domain: res.Domain, CertFile: res.CertFile, CertKeyFile: res.KeyFile,
+		FreedomAllowRule: freedomState,
+		Domain:           res.Domain, CertFile: res.CertFile, CertKeyFile: res.KeyFile,
 		ShortIDs: res.ShortIDs, ShortIDLinks: res.ShortIDLinks,
 		OldShareURI: res.OldShareURI, LinkFingerprint: res.LinkFingerprint, LinkSpiderX: res.LinkSpiderX,
 		PrivateKeyRotated: res.PrivateKeyRotated,

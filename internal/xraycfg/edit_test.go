@@ -2,6 +2,7 @@ package xraycfg
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -834,10 +835,77 @@ func TestEditPublicPortWithAPIInbound(t *testing.T) {
 	}
 }
 
-// TestEditPreservesFreedomSettings covers the install-time Freedom allow rule:
-// an edit must keep the live outbound settings instead of dropping them (which
-// the diff guard would refuse), and a legacy config without settings must stay
-// byte-identical for that outbound.
+// TestEditKeepsAuxiliaryInboundOrder guards the api-first layout: `xray api
+// enable` prepends the API endpoint, so appending it after regeneration made the
+// drift guard refuse every scalar edit. The edit must keep the live order and
+// keep api/stats/policy explicitly, not merely avoid an error.
+func TestEditKeepsAuxiliaryInboundOrder(t *testing.T) {
+	stubCanBind(t, func(string, int) bool { return true })
+	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "node.example.com", PublicPort: 443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apiSection := map[string]any{"tag": "api", "services": []any{"StatsService", "HandlerService"}}
+	statsSection := map[string]any{}
+	policySection := map[string]any{"levels": map[string]any{"0": map[string]any{"statsUserUplink": true}}}
+	apiInbound := map[string]any{
+		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	apiRule := map[string]any{"type": "field", "inboundTag": []any{"api"}, "outboundTag": "api"}
+	root["api"] = apiSection
+	root["stats"] = statsSection
+	root["policy"] = policySection
+	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
+	routing := asMap(root["routing"])
+	rules := asSlice(routing["rules"])
+	routing["rules"] = append([]any{apiRule}, rules...)
+	root["routing"] = routing
+	raw := mustJSON(root)
+
+	edited, _, err := EditRuntime(raw, EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
+	if err != nil {
+		t.Fatalf("editing an api-first config must not fail: %v", err)
+	}
+	editedRoot, err := parseRuntime(edited.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	inbounds := asSlice(editedRoot["inbounds"])
+	if len(inbounds) < 2 || asString(asMap(inbounds[0])["tag"]) != "api" {
+		t.Fatalf("inbound order changed; first tag = %q", asString(asMap(inbounds[0])["tag"]))
+	}
+	for i, item := range inbounds[1:] {
+		if !isVLESSInbound(asMap(item)) {
+			t.Fatalf("inbound[%d] is not the regenerated proxy inbound: %v", i+1, item)
+		}
+	}
+	if got := asMap(editedRoot["api"]); fmt.Sprint(got) != fmt.Sprint(apiSection) {
+		t.Fatalf("api section = %v, want %v", got, apiSection)
+	}
+	if _, ok := editedRoot["stats"]; !ok {
+		t.Fatal("stats section was dropped")
+	}
+	if got := asMap(editedRoot["policy"]); fmt.Sprint(got) != fmt.Sprint(policySection) {
+		t.Fatalf("policy section = %v, want %v", got, policySection)
+	}
+	editedRules := asSlice(asMap(editedRoot["routing"])["rules"])
+	if len(editedRules) == 0 || fmt.Sprint(asMap(editedRules[0])) != fmt.Sprint(apiRule) {
+		t.Fatalf("auxiliary routing rule moved: %v", editedRules)
+	}
+}
+
+// TestEditPreservesFreedomSettings covers the install-time Freedom allow rule
+// at the layout layer: an edit must keep the live outbound settings instead of
+// dropping them (which the diff guard would refuse). The 26.11 default itself is
+// a write policy: deploy.EditConfig applies it to every runtime config an edit
+// rewrites (TestEditMigratesLegacyConfigFreedomRule) and deploy.Install applies
+// it to preserved configs, so this layer never invents outbound settings on its
+// own and a legacy config stays a pure layout patch here.
 func TestEditPreservesFreedomSettings(t *testing.T) {
 	stubCanBind(t, func(string, int) bool { return true })
 	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "node.example.com", PublicPort: 443})
@@ -860,6 +928,8 @@ func TestEditPreservesFreedomSettings(t *testing.T) {
 	if len(rules) != 1 || asString(asMap(rules[0])["action"]) != "allow" {
 		t.Fatalf("edited config finalRules = %v, want the live allow rule", rules)
 	}
+	// The layout layer writes no outbound settings the live config did not have;
+	// the writer-level default is asserted in the deploy package.
 	legacy, _, err := EditRuntime(g.Config, EditDefaults{Mode: ModeTLS, PublicPort: 443, Domain: "node.example.com"}, EditRequest{PublicPort: 8443})
 	if err != nil {
 		t.Fatalf("legacy config without the rule must still be editable: %v", err)
@@ -869,6 +939,6 @@ func TestEditPreservesFreedomSettings(t *testing.T) {
 		t.Fatal(err)
 	}
 	if settings, exists := asMap(asSlice(legacyRoot["outbounds"])[0])["settings"]; exists {
-		t.Fatalf("legacy config must not be rewritten: %v", settings)
+		t.Fatalf("the layout layer must not add outbound settings: %v", settings)
 	}
 }

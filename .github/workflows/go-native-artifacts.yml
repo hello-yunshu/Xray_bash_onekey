@@ -20,11 +20,11 @@ jobs:
       GOTOOLCHAIN: local
       GOPROXY: "off"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
         with:
           go-version: '1.27.4'
 
@@ -52,7 +52,7 @@ jobs:
           cat "$RUNNER_TEMP/go-native/SHA256SUMS"
 
       - name: Upload development artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: idleleo-go-native-${{ github.sha }}
           path: ${{ runner.temp }}/go-native

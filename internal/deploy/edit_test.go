@@ -158,6 +158,104 @@ func TestEditConfigWritesCandidateAndBackup(t *testing.T) {
 	}
 }
 
+// TestEditMigratesLegacyConfigFreedomRule is the regression for editing an old
+// runtime: a config written before the 26.11 default must gain the explicit
+// allow rule on the next managed rewrite, keep the pre-edit bytes in the backup,
+// stay idempotent, and honour the opt-out switch.
+func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
+	root, configPath, old := editSandbox(t)
+	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8080}, NoRestart: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if report.FreedomAllowRule != xraycfg.FreedomRuleAdded {
+		t.Fatalf("freedomAllowRule = %q, want %q", report.FreedomAllowRule, xraycfg.FreedomRuleAdded)
+	}
+	if !contains(report.Changed, "freedom-allow-rule") {
+		t.Fatalf("the migration must be part of the reported change set: %v", report.Changed)
+	}
+	body := readConfig(t, configPath)
+	assertEditFreedomRules(t, body, 1)
+	if backup := readConfig(t, filepath.Join(report.BackupDir, "config.json")); string(backup) != string(old) {
+		t.Fatal("the edit backup must hold the pre-migration bytes")
+	}
+
+	second, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8081}, NoRestart: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if second.FreedomAllowRule != xraycfg.FreedomRulePresent {
+		t.Fatalf("second edit freedomAllowRule = %q, want %q", second.FreedomAllowRule, xraycfg.FreedomRulePresent)
+	}
+	assertEditFreedomRules(t, readConfig(t, configPath), 1)
+
+	optRoot, optPath, _ := editSandbox(t)
+	opted, err := EditConfig(context.Background(), EditSpec{
+		Root: optRoot, Request: xraycfg.EditRequest{Port: 8082}, NoRestart: true, NoFreedomAllowRule: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if opted.FreedomAllowRule != "disabled" {
+		t.Fatalf("opt-out freedomAllowRule = %q, want disabled", opted.FreedomAllowRule)
+	}
+	assertEditFreedomRules(t, readConfig(t, optPath), 0)
+}
+
+func readConfig(t *testing.T, path string) []byte {
+	t.Helper()
+	body, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return body
+}
+
+// assertEditFreedomRules counts the explicit allow entries on the freedom
+// outbound. Zero means the outbound kept its pre-26.11 shape.
+func assertEditFreedomRules(t *testing.T, raw []byte, want int) {
+	t.Helper()
+	var doc struct {
+		Outbounds []struct {
+			Protocol string         `json:"protocol"`
+			Settings map[string]any `json:"settings"`
+		} `json:"outbounds"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	for _, outbound := range doc.Outbounds {
+		if outbound.Protocol != "freedom" {
+			continue
+		}
+		rules, _ := outbound.Settings["finalRules"].([]any)
+		if len(rules) != want {
+			t.Fatalf("freedom finalRules = %v, want %d", rules, want)
+		}
+		for _, rule := range rules {
+			if entry, _ := rule.(map[string]any); entry["action"] != "allow" {
+				t.Fatalf("freedom finalRule = %v, want action=allow", entry)
+			}
+		}
+		return
+	}
+	t.Fatal("runtime config has no freedom outbound")
+}
+
+func contains(values []string, want string) bool {
+	for _, v := range values {
+		if v == want {
+			return true
+		}
+	}
+	return false
+}
+
 func TestEditPlanMatchesDryRunAndApply(t *testing.T) {
 	root, _, _ := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })

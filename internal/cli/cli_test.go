@@ -14,6 +14,7 @@ import (
 
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/app"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/doctor"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 )
@@ -752,5 +753,64 @@ func TestSpecFromFlagsExplicitPortFillsPublicPort(t *testing.T) {
 	}
 	if spec.PublicPort != 0 {
 		t.Fatalf("public port = %d, want unset", spec.PublicPort)
+	}
+}
+
+// installSandbox prepares a disposable root and an xray stub that accepts
+// `version` and `-test`, so the install wiring runs without a real engine.
+func installSandbox(t *testing.T) (root, bin string) {
+	t.Helper()
+	root = t.TempDir()
+	if err := os.WriteFile(filepath.Join(root, host.SandboxMarker), []byte(host.SandboxMarkerValue), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	bin = filepath.Join(t.TempDir(), "xray")
+	if err := os.WriteFile(bin, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return root, bin
+}
+
+// TestInstallWiresFreedomAllowRuleSwitch guards the Install wiring: the CLI must
+// pass the documented switch through to deploy.Install, and the default must be
+// visible in the machine-readable report instead of being an implicit rewrite.
+func TestInstallWiresFreedomAllowRuleSwitch(t *testing.T) {
+	run := func(t *testing.T, extra ...string) (map[string]any, []byte) {
+		t.Helper()
+		root, bin := installSandbox(t)
+		args := []string{"--root", root, "--lang", "en", "xray", "install", "--binary", bin,
+			"--mode", "none", "--transport", "ws", "--port", "18080", "--allow-non-loopback",
+			"--no-service", "--json"}
+		args = append(args, extra...)
+		var out, errOut bytes.Buffer
+		rc := Run(context.Background(), args, Options{In: strings.NewReader(""), Out: &out, Err: &errOut})
+		if rc != 0 {
+			t.Fatalf("install rc=%d stderr=%s", rc, errOut.String())
+		}
+		var report map[string]any
+		if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+			t.Fatalf("install report is not JSON: %v\n%s", err, out.String())
+		}
+		body, err := os.ReadFile(filepath.Join(root, "etc/idleleo/conf/xray/config.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return report, body
+	}
+
+	report, body := run(t)
+	if report["freedomAllowRule"] != "added" {
+		t.Fatalf("default freedomAllowRule = %v, want added", report["freedomAllowRule"])
+	}
+	if !strings.Contains(string(body), `"finalRules"`) {
+		t.Fatal("the default install did not write the allow rule")
+	}
+
+	opted, optedBody := run(t, "--no-freedom-allow-rule")
+	if opted["freedomAllowRule"] != "disabled" {
+		t.Fatalf("opt-out freedomAllowRule = %v, want disabled", opted["freedomAllowRule"])
+	}
+	if strings.Contains(string(optedBody), `"finalRules"`) {
+		t.Fatal("--no-freedom-allow-rule still wrote the allow rule")
 	}
 }

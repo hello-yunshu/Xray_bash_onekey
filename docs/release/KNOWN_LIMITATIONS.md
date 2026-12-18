@@ -63,7 +63,6 @@
 
 | 功能 | 影响 | 解锁条件 |
 |---|---|---|
-| `backup` / `restore` / `purge` CLI（F19/F27） | 不能用 Go 做完整备份/恢复/彻底卸载；迁移路径自身的快照/回滚仍可用 | 实现路径白名单、恶意归档拒绝、模式恢复并做故障注入 |
 | Xray/Nginx 更新（F13） | 不能通过 Go 更新 Xray/Nginx；Go 自更新只更新自身 | 实现下载事务、SHA、降级拒绝、失败注入 |
 | Fail2ban（F20） | 无 Go 实现；D1 安全差异（不得删第三方 jail）待落地 | 实现自有边界 + 第三方 jail 保留 |
 | 防火墙/流量阻断（F21） | 无 Go 实现 | 规则生成 + `xray -test` + 事务化 |
@@ -71,9 +70,13 @@
 | Docker 产品交付（F24） | 本轮 Docker 只是测试环境 | 真实镜像、entrypoint、volumes、fake-systemctl |
 | 多发行版 / RPM / SELinux | 只跑 Ubuntu 24.04 容器 | Debian 12/13、CentOS Stream 10、Rocky/Alma、SELinux Enforcing |
 | 真实 amd64 硬件 | 只有 amd64 容器执行 | 真实 amd64 主机/云实例 |
-| `stats watch` / `stats reset`（F15） | 只有一次性查询与 `--json` | 实现 watch/reset 并与 Bash 契约差分 |
+| `stats reset`（F15） | 一次性查询、`--json` 与 `stats --watch` 已实现；重置计数仍需 `xray api statsquery -reset` | 实现 reset 并与 Bash 契约差分 |
 | 六语言完整文案（F23） | fr/fa/ru/ko 回退英文 | 逐条与 Bash 文案差分 |
 | Reality primary/secondary（F04） | 部分实现（容器级）：真实 Nginx + 双 Xray 后端 e2e 已过 | 双节点真实负载均衡与故障切换验收 |
+
+`backup create/verify/restore/recover`（F19）与 `xray uninstall --purge`（F27）**已迁移**，
+不再属于本节；备份归档的路径白名单、恶意归档拒绝、模式恢复与故障注入证据见
+`docs/release/MIGRATION_E2E_RESULTS.md` 与对应轮次的审计证据目录。
 
 ## 7. 发布门禁相关限制
 
@@ -93,6 +96,18 @@
 
 phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `install.sh` 因 S1 改动
 与 v3.3.6 基线不同，C12.1 仍为 FAIL；这是预期状态，不要为了变绿去改基线。
+
+## 8. Xray 26.11 Freedom 默认（产品默认，不是降级）
+
+| 项 | 内容 |
+|---|---|
+| 是什么 | Xray 26.11 起对 VLESS 系 inbound 默认阻断私网/保留地址（0.0.0.0/8、10/8、127/8、169.254/16、172.16/12、192.168/16、::1、fc00::/7 等）。管理器在写入运行时配置时给 `freedom` outbound 补 `settings.finalRules=[{"action":"allow"}]`，恢复 26.10 及以前的“可访问局域网/回环目标”行为 |
+| 为什么 | 不加这条规则，升级引擎后内网面板、局域网后端、回环健康检查会全部静默失败；这是升级阻断，不是可选项缺失 |
+| 生效范围 | `xray install`（全新安装**和** `--keep-config`/既有配置默认采用路径）与 `xray config edit`（任何会重写运行时配置的编辑）都生效；`xray generate` 仍与 Bash 逐字节一致，规则只在写盘层加 |
+| 透明度 | JSON 报告含 `freedomAllowRule`（`added`/`present`/`not-applicable`/`disabled`）；迁移既有配置时额外输出 warning、`backupDir`，并把改写前的原始字节保存到 `<root>/etc/idleleo/backup/migrate-<UTC>/config.json` + `manifest.json` |
+| 关闭方式 | `xray install --no-freedom-allow-rule`、`xray config edit --no-freedom-allow-rule`：保持 26.11 的严格默认，管理器不写这条规则 |
+| 事务与幂等 | 保留配置的迁移走 install 事务（journal 先落盘再写），服务启动失败会回滚到迁移前的精确字节；已有 `finalRules` 的配置再次安装/编辑返回 `present`，不重复追加、不产生新备份 |
+| 证据 | 单元/回归：`TestKeepConfigUpgradeAddsFreedomAllowRule`、`TestKeepConfigMigrationRollsBackOnServiceFailure`、`TestEditMigratesLegacyConfigFreedomRule`、`TestKeepConfigNoFreedomAllowRuleOptsOut`、`TestEditKeepsAuxiliaryInboundOrder`；VM 数据面证据见 Round160 证据目录 |
 
 ## 8. CI 状态
 

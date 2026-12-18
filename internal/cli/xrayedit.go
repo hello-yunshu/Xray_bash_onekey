@@ -56,6 +56,7 @@ func xrayConfigEdit(ctx context.Context, opts Options, cfg config, args []string
 		NoProbe:              hasFlag(args, "--no-probe"),
 		DryRun:               true,
 		AllowContainerWrites: hasFlag(args, "--container"),
+		NoFreedomAllowRule:   hasFlag(args, "--no-freedom-allow-rule"),
 	}
 	preview, err := deploy.EditConfig(ctx, spec)
 	if err != nil {
@@ -319,6 +320,9 @@ func printEditPreview(opts Options, preview deploy.EditReport, lang string) {
 	for _, d := range preview.Diff {
 		fmt.Fprintf(opts.Out, "diff=%s\n", d)
 	}
+	if preview.FreedomAllowRule != "" {
+		fmt.Fprintf(opts.Out, "freedom-allow-rule=%s\n", preview.FreedomAllowRule)
+	}
 	printTLSReport(opts, preview, lang)
 	fmt.Fprintf(opts.Out, "config: %s sha256=%s -> %s\n", preview.ConfigPath, preview.OldSHA256, preview.NewSHA256)
 	if preview.OriginProbe != "" {
@@ -381,6 +385,9 @@ func printEditReport(opts Options, report deploy.EditReport, lang string) {
 	fmt.Fprintf(opts.Out, "changed=%s\n", strings.Join(report.Changed, ","))
 	for _, d := range report.Diff {
 		fmt.Fprintf(opts.Out, "diff=%s\n", d)
+	}
+	if report.FreedomAllowRule != "" {
+		fmt.Fprintf(opts.Out, "freedom-allow-rule=%s\n", report.FreedomAllowRule)
 	}
 	printTLSReport(opts, report, lang)
 	fmt.Fprintf(opts.Out, "config: %s sha256=%s\n", report.ConfigPath, report.NewSHA256)
