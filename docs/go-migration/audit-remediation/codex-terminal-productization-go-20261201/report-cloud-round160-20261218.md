@@ -83,7 +83,8 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 | `72c277c9b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
 | `2d759711b` | **FAIL**：`native-core-release-qualification`，F08 断言 `changed=[port]`，编辑追加了 `freedom-allow-rule` |
 | `868e98d9c` | 由证据 HEAD `bbebf51aa` 的 run 覆盖（差异仅 docs） | **GREEN** |
-| `bbebf51aa` | 32 checks = **28 success / 2 skipped / 0 failure** | **GREEN** |
+| `bbebf51aa` | 30 checks = **28 success / 2 skipped / 0 failure** | **GREEN** |
+| `18dbd19c4` | 30 checks = **28 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。
