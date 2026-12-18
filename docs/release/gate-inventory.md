@@ -64,7 +64,7 @@ VM 内完整清单另存为 `checksums.vm-full.sha256`）。
 
 | ID | 功能 | 类 | 所需环境 | 期望证据形态 | 当前状态 | 备注 |
 |---|---|---|---|---|---|---|
-| F01 | Reality 安装与真实握手 | B | root + systemd + xray + curl + 回环出网 | fixture rc/stdout/stderr + `client.log`、`share.json`、`commands.log` | **FAIL** | 19 passed / 4 failed：3 次握手均 `curl (56) Connection reset`，末项 `Reality data path works end to end` 失败；原始日志见 `vm-2f25ba3/F01/`、诊断见 `f01-diagnosis/` |
+| F01 | Reality 安装与真实握手 | B | root + systemd + xray + curl + 回环出网 | fixture rc/stdout/stderr + `client.log`、`share.json`、`commands.log` | **FAIL** | 握手失败、原因未定位：19 passed / 4 failed，3 次握手均 `curl (56) Connection reset`，末项 `Reality data path works end to end` 失败；同机手工客户端可访问源站（200），说明不是数据面不通。原始日志见 `vm-2f25ba3/F01/`、诊断见 `f01-diagnosis/` |
 | F02 | TLS ws/gRPC/xHTTP + 组合安装 | B | root + jq + 真 xray `-test` | 同上 + 生成配置与 `-test` 输出 | PASS | 10.6s |
 | F03 | 无 TLS 后端回环监听 | B | root + jq + 真 xray `-test` | 同上 | PASS | 16.2s |
 | F04 | Reality 主/次级负载均衡 | B | root + 真 xray `-test` + `nginx -t` | 同上 + nginx 配置 | PASS | 17.0s |
@@ -83,7 +83,7 @@ VM 内完整清单另存为 `checksums.vm-full.sha256`）。
 | F17 | IPv4/IPv6 与 A/AAAA 及防火墙 | B | root + 真实 UDP DNS + iptables shim | 同上 | PASS | 33.2s；分类在 `86e5c6a20` 由 A 修为 B（VM 归档 summary 仍显示旧的 A，属标签差异） |
 | F18 | 分享链接/二维码/Clash | A | 沙箱根 | 同上 + share/clash 输出 | PASS | 6.1s |
 | F19 | 备份/恢复/重配置保留 | B | root（多套 legacy 根） | 同上 + 归档清单 | PASS | 6.1s |
-| F20 | Fail2ban 管理与越界清理 | B | root + 真实 `/etc/fail2ban` + `fail2ban-client`，且**不得存在 sshd unit/journal** | 同上 + `observed.json` | **FAIL** | 99 passed / 9 failed。失败全部由环境带 `sshd` 引起：管理器按设计写出 `sshd.local`、状态多出 `sshd` jail，而断言写的是“无 SSH unit 时跳过”。host 复跑 107 passed / 1 failed，同一原因 |
+| F20 | Fail2ban 管理与越界清理 | B | root + 真实 `/etc/fail2ban` + `fail2ban-client`，且**不得存在 sshd unit/journal** | 同上 + `observed.json` | **FAIL** | 99 passed / 9 failed：**环境自带 sshd 与断言冲突**。管理器按设计写出 `sshd.local`、状态多出 `sshd` jail，而断言要求“无 SSH unit 时跳过”；host 复跑 107 passed / 1 failed，同一原因。产品行为本身正确，是环境假设不满足 |
 | F21 | 流量阻断和自定义路由 | B | root + systemd + 真 xray | 同上 | PASS | 46.8s |
 | F22 | Rill 观察/授权/诊断/卸载 | B | root + bash + jq + setpriv | 同上 | PASS | 6.9s |
 | F23 | 多语言 TTY 与窄屏 | A | 沙箱根（六套 .mo） | 同上 | PASS | 16.6s |
