@@ -3,13 +3,13 @@
   "currentRound": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productAndEvidenceHead": "product 2d759711bc52f2b298840184078f5b0926eac439 (Round160 final, includes the audit B1/B2 fixes); Round160 VM evidence and logs are bound to this tree",
-  "productCommit": "2d759711bc52f2b298840184078f5b0926eac439",
-  "candidate": "idleleo-final sha256 2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978 (-trimpath from 2d759711b, vcs.modified=false); Xray 26.11.9 676eaf6 in the QEMU TCG Debian 13 VM",
-  "candidateSha256": "2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978",
-  "currentEvidenceCI": "2d759711b: pending own CI read; 72c277c9b was 30 success / 2 skipped / 0 failure",
+  "productAndEvidenceHead": "product 868e98d9c5d26f0cd45c71b5e27878400176883f (Round160 final, includes the audit B1/B2 fixes); Round160 VM evidence and logs are bound to this tree",
+  "productCommit": "868e98d9c5d26f0cd45c71b5e27878400176883f",
+  "candidate": "idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1 (-trimpath from 868e98d9c, vcs.modified=false); Xray 26.11.9 676eaf6 in the QEMU TCG Debian 13 VM",
+  "candidateSha256": "fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1",
+  "currentEvidenceCI": "868e98d9c: pending own CI read; 72c277c9b was 30 success / 2 skipped / 0 failure before the audit fixes",
   "currentEvidenceCIAllSuccess": null,
-  "currentEvidenceCIResult": "Round160 final tree 2d759711b is not green until its own snapshot is read; do not quote 72c277c9b for the final code",
+  "currentEvidenceCIResult": "Round160 final tree 868e98d9c is not green until its own snapshot is read; do not quote 72c277c9b or 2d759711b for the final code",
   "translationAutomation": "CANCELLED_BY_OWNER on 2026-12-18: Update Translations and its auto branch/PR flow are disabled; do not reopen, trigger or depend on i18n/auto-translations; translations are manual on demand and this is no longer a gate.",
   "headNote": "Round149: scoped P0-A/P0-B/P1-A/P1-C evidence and read-only P1-B/P2-C indexing. Default dynamic output covers 108 synthetic-root CLI/PTY records; live business, full 18-screen owner acceptance and release remain open. Overall NO_GO_OPEN.",
   "previousRound112EvidenceCommit": "dd591c3f940cf5523b7f1602e70401db2de4238d",
@@ -88,7 +88,7 @@
   "round36Evidence": "evidence/round36-20261211/",
   "round35Evidence": "evidence/round35-20261211/evidence-index.json",
   "agentHandoffs": "Round149 main Agent integrated scoped evidence and indexes. Independent semantic Agent 0808be50-9f44-4c26-a0d2-490d6ddb9736 returned two low-severity translation findings and passed the follow-up after 8c36c7794; no owner or OPS approval was granted.",
-  "ciForCurrentHead": "Round160 real snapshots: 8e10f4a16 (2 failure + 1 cancelled), 59a9ac2cc (stage-parity GAP), 78eb9d5b0 (F21), 72c277c9b (30/2/0 green). The 2d759711b run is read after this evidence commit.",
+  "ciForCurrentHead": "Round160 real snapshots: 8e10f4a16 (2 failure + 1 cancelled), 59a9ac2cc (stage-parity GAP), 78eb9d5b0 (F21), 72c277c9b (30/2/0 green), 2d759711b (F08 changed=[port]). The 868e98d9c run is read after this evidence commit.",
   "overall": "GOAL_NO_GO_OPEN",
   "newlyClosedCoreEvidence": [
     "Round59: 36 six-language home/maintenance/language plus 30 user-flow PTY frames",
@@ -775,7 +775,7 @@
   "lastGreenProductHead": "72c277c9b (pre-audit green; superseded by the Round160 audit fixes)",
   "round160AuditRemediation": {
     "b1": "preserved-config Freedom migration in deploy.Install (backup dir + install transaction + idempotent present + --no-freedom-allow-rule), same policy on deploy.EditConfig rewrites; regressions TestKeepConfigUpgradeAddsFreedomAllowRule / TestKeepConfigMigrationRollsBackOnServiceFailure / TestEditMigratesLegacyConfigFreedomRule",
-    "b2": "evidence rebound to 2d759711b; four defects re-run with raw logs and checksums under evidence/round160-20261218/vm/final-2d759711b/",
+    "b2": "evidence rebound to 868e98d9c; four defects re-run with raw logs and checksums under evidence/round160-20261218/vm/final-868e98d9c/",
     "nonBlocking": "ordered auxiliary inbounds (plus api-first classification and share selection), adoptFrontPort metadata fallback, documented allow-rule default with an opt-out switch, Install wiring / api-stats-policy / watch JSON zero tests, workflow uses pinned to SHAs, F19 fake fixture private keys removed"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "mode": "none",
+  "transport": "ws",
+  "uuid": "adac6f80-f541-4f8e-aedc-795678c1e885",
+  "email": "me@hey.run",
+  "host": "127.0.0.1",
+  "port": 19001,
+  "shareUri": "vless://adac6f80-f541-4f8e-aedc-795678c1e885@127.0.0.1:19001?encryption=none&security=none&sni=127.0.0.1&type=ws&path=/ray/&host=127.0.0.1#idleleo-none",
+  "clashYaml": "proxies:\n  - name: \"idleleo-none\"\n    type: vless\n    server: 127.0.0.1\n    port: 19001\n    uuid: adac6f80-f541-4f8e-aedc-795678c1e885\n    network: ws\n    udp: true\n    ws-opts:\n      path: /ray/\n",
+  "warnings": []
+}

@@ -6,21 +6,18 @@
   "configPath": "/etc/idleleo/conf/xray/config.json",
   "unitPath": "/etc/systemd/system/xray.service",
   "metadataPath": "/etc/idleleo/v1/metadata.json",
-  "configSha256": "4e4cc01066ab4d2f4b989911a67738a4ccc8cda1ed5c8420a73ce4e16bbc473b",
+  "configSha256": "98fc30197ab310678a0bd53b83d24d96095127c5dea94d8cfc7acf1a06eae3b1",
   "serviceActive": "active",
   "serviceEnabled": "enabled",
-  "preservedConfig": true,
+  "preservedConfig": false,
   "freedomAllowRule": "added",
-  "backupDir": "/etc/idleleo/backup/migrate-20261218T104402",
   "validatorExit": 0,
   "ownedResources": [
     "usr/local/bin/xray",
     "etc/idleleo/conf/xray/config.json",
     "etc/systemd/system/xray.service"
   ],
-  "warnings": [
-    "existing runtime config /etc/idleleo/conf/xray/config.json migrated: added the Freedom allow finalRules default so private/reserved targets stay reachable after the Xray 26.11 upgrade; previous bytes are kept in /etc/idleleo/backup/migrate-20261218T104402; --no-freedom-allow-rule opts out"
-  ],
+  "warnings": [],
   "nginxManaged": false,
   "nginxVerified": false
 }

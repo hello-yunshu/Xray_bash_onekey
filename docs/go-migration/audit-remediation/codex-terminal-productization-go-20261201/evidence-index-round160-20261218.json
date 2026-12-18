@@ -3,9 +3,9 @@
   "round": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "2d759711bc52f2b298840184078f5b0926eac439",
+  "productHead": "868e98d9c5d26f0cd45c71b5e27878400176883f",
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
-  "candidate": "idleleo-final sha256 2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978, built with -trimpath from productHead 2d759711b (vcs.modified=false); Xray 26.11.9 676eaf6",
+  "candidate": "idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from productHead 868e98d9c (vcs.modified=false); Xray 26.11.9 676eaf6",
   "fixes": [
     {
       "id": 1,
@@ -56,8 +56,8 @@
     "fixes": "evidence/round160-20261218/vm/fixes/",
     "recovery": "evidence/round160-20261218/vm/recovery/",
     "bbr": "evidence/round160-20261218/vm/bbr/",
-    "finalTree": "evidence/round160-20261218/vm/final-2d759711b/",
-    "finalTreeChecksums": "evidence/round160-20261218/vm/final-2d759711b/checksums.sha256"
+    "finalTree": "evidence/round160-20261218/vm/final-868e98d9c/",
+    "finalTreeChecksums": "evidence/round160-20261218/vm/final-868e98d9c/checksums.sha256"
   },
   "results": {
     "editWithAPIInbound": "PASS (final tree): reality install -> strip finalRules -> api enable -> api-first order -> config edit --port 18444 rc=0; order [api,VLESS-Reality-in] kept, api/stats/policy and api rule kept, backup bytes equal to pre-edit SHA, service active",
@@ -93,14 +93,15 @@
     "59a9ac2cc": "FAIL: stage-parity GAP because the generator added finalRules",
     "78eb9d5b0": "FAIL: F21 expected an empty install warnings list",
     "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure",
-    "2d759711b": "pending own CI read after this evidence commit"
+    "2d759711b": "FAIL: native-core-release-qualification, F08 asserted changed=[port] while the edit appended freedom-allow-rule",
+    "868e98d9c": "pending own CI read after this evidence commit"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
-  "previousProductHead": "9c302ca7a (historical VM evidence, superseded by the final-tree rerun)",
-  "candidateSha256": "2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978",
+  "previousProductHead": "9c302ca7a (historical VM evidence, superseded); 2d759711b was superseded by the F08 change-set fix",
+  "candidateSha256": "fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1",
   "notes": [
-    "Evidence is bound to productHead 2d759711b; the 9c302ca7a build logs remain only as history.",
-    "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round."
+    "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
+    "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs."
   ]
 }

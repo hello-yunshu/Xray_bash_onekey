@@ -1,7 +1,7 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`2d759711b`（最终 HEAD；本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`）
+- 产品代码：`868e98d9c`（最终 HEAD；本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
 
@@ -13,9 +13,9 @@
   `etc/idleleo/backup/migrate-<UTC>/`（`config.json` + `manifest.json`），沿用 install 事务，失败回滚到迁移前精确字节；
   已有 `finalRules` 幂等返回 `present`，不重复追加、不产生新备份；新增 `--no-freedom-allow-rule` 退出开关。
   文档与验收同步升级（`docs/release/KNOWN_LIMITATIONS.md` 第 8 节），不是“只对全新安装生效”的降级说法。
-- **B2（证据阻断，已修）**：证据重新绑定最终树 `2d759711b`，四个缺陷在干净工作树重建的候选
-  （`sha256=2d67c30dc694…`）上重跑，原始日志/校验和见
-  `evidence/round160-20261218/vm/final-2d759711b/`；`9c302ca7a` 的日志仅保留为历史。
+- **B2（证据阻断，已修）**：证据重新绑定最终树 `868e98d9c`，四个缺陷在干净工作树重建的候选
+  （`sha256=fcd098526398…`）上重跑，原始日志/校验和见
+  `evidence/round160-20261218/vm/final-868e98d9c/`；`9c302ca7a` 的日志仅保留为历史。
   同时修正索引中的 `productHead`、失效测试名、`152 sources`、`8e10f4a16` 的 2 failure + 1 cancelled、
   `vm/README.md` 的 7 个相对链接、顶层 `evidence-index.json` 的过期产品字段与
   `KNOWN_LIMITATIONS` 中已迁移的 backup/purge、`stats watch`。
@@ -38,11 +38,11 @@
 `check_evidence_hygiene.py`（0 findings）、`i18n/tools/check_go_user_messages.py`（152 sources）、
 `compare_real_runtime.py` self-test + 真实证据（FAIL 0 / GAP 0）均通过。
 
-## 2. VM 复验结论（最终树 `2d759711b`）
+## 2. VM 复验结论（最终树 `868e98d9c`）
 
-候选二进制由干净工作树 `-trimpath` 重建：`sha256=2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978`；
+候选二进制由干净工作树 `-trimpath` 重建：`sha256=fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1`；
 VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
-[final-2d759711b/](evidence/round160-20261218/vm/final-2d759711b/)。
+[final-868e98d9c/](evidence/round160-20261218/vm/final-868e98d9c/)。
 
 - 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
   `config edit --port 18444` rc=0；顺序仍为 `[api, VLESS-Reality-in]`，api/stats/policy 与 api 规则原样保留，
@@ -81,7 +81,8 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 | `59a9ac2cc` | 29 success / 1 failure（`stage-parity`）/ 2 skipped | **FAIL**：生成器新增 `finalRules` 与 Bash 基线不一致（6 个 GAP） |
 | `78eb9d5b0` | 29 success / 1 failure（`native-core-release-qualification`）/ 2 skipped | **FAIL**：F21 断言干净安装 `warnings == []`，新增默认规则提示破坏了契约 |
 | `72c277c9b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
-| `2d759711b` | 待本轮证据提交后读取 | 见 `evidence-index-round160-20261218.json` 的 `ci` |
+| `2d759711b` | **FAIL**：`native-core-release-qualification`，F08 断言 `changed=[port]`，编辑追加了 `freedom-allow-rule` |
+| `868e98d9c` | 待本轮证据提交后读取 | 见 `evidence-index-round160-20261218.json` 的 `ci` |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。
@@ -89,6 +90,6 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 ## 6. 证据
 
 - [vm/README.md](evidence/round160-20261218/vm/README.md)
-- [final-2d759711b](evidence/round160-20261218/vm/final-2d759711b/)（最终树复验原始日志 + `checksums.sha256`）
+- [final-868e98d9c](evidence/round160-20261218/vm/final-868e98d9c/)（最终树复验原始日志 + `checksums.sha256`）
 - [fixes](evidence/round160-20261218/vm/fixes/)、[recovery](evidence/round160-20261218/vm/recovery/)、[bbr](evidence/round160-20261218/vm/bbr/)（历史树）
 - [evidence-index-round160-20261218.json](evidence-index-round160-20261218.json)

@@ -1,6 +1,6 @@
 [
   {
-    "at": "2026-12-18T10:43:34.130277009Z",
+    "at": "2026-12-18T10:54:06.911576927Z",
     "stats": [
       {
         "name": "inbound>>>api>>>traffic>>>uplink",
@@ -21,24 +21,24 @@
     ]
   },
   {
-    "at": "2026-12-18T10:43:34.382755213Z",
+    "at": "2026-12-18T10:54:07.131770198Z",
     "stats": [
-      {
-        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>downlink",
-        "value": 0
-      },
       {
         "name": "inbound>>>api>>>traffic>>>uplink",
         "value": 453,
-        "bytesPerSecond": 1073.3599800163345
+        "bytesPerSecond": 1230.7369737924462
       },
       {
         "name": "inbound>>>api>>>traffic>>>downlink",
-        "value": 374,
-        "bytesPerSecond": 1267.4361387646754
+        "value": 344,
+        "bytesPerSecond": 1317.0248059033556
       },
       {
         "name": "inbound>>>VLESS-Reality-in>>>traffic>>>uplink",
+        "value": 0
+      },
+      {
+        "name": "inbound>>>VLESS-Reality-in>>>traffic>>>downlink",
         "value": 0
       }
     ]

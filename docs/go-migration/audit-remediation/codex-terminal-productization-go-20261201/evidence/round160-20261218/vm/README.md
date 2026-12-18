@@ -16,12 +16,12 @@
 
 本地：`go build ./...`、`go test ./...` 全通过；`i18n/tools/check_go_user_messages.py` 通过（152 个产品 Go 源、新错误已分类）。
 
-## 2. VM 内逐条复验（最终提交 `2d759711b`）
+## 2. VM 内逐条复验（最终提交 `868e98d9c`）
 
 本节旧证据（`9c302ca7a` 构建）保留为历史记录，但**不再作为本次验收依据**。审计要求证据绑定最终代码，因此在最终 HEAD
-`2d759711b` 的干净工作树上重建候选二进制（`sha256=2d67c30dc694c1f78d02284d4d5eae225d9d3baeb997a7062d58693af0c0b978`，
+`868e98d9c` 的干净工作树上重建候选二进制（`sha256=fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1`，
 `-trimpath`，`vcs.modified=false`），重新跑完四缺陷，原始输出在
-[final-2d759711b/](final-2d759711b/)（含 `checksums.sha256`、`environment.txt`）。
+[final-868e98d9c/](final-868e98d9c/)（含 `checksums.sha256`、`environment.txt`）。
 
 | 缺陷 | 最终树结果 | 原始日志 |
 |---|---|---|
