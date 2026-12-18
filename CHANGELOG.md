@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 未发布 — Ed25519 发布验签密钥轮换（2026-12-19）
+
+### 变更
+
+- **轮换发布验签 Ed25519 密钥**（引入提交 `9e6220757b60ce7b642d1f4a50d6d364d02a26ae`，轮换时间 2026-12-19 00:17 CST / 2026-12-18T16:17Z）：
+  - 新公钥（SPKI PEM，版本元数据与 Go manifest 共用）：`MCowBQYDK2VwAyEABcpZ36XVT/SC6eNK5boYnnHsck5W7NOLa2NSJLXgusg=`
+  - 公钥 SHA-256 指纹（DER）：`de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`
+  - 同步更新的 GitHub Actions secrets：`IDLELEO_RELEASE_ED25519_KEY`、`IDLELEO_VERSIONS_ED25519_KEY`（单密钥策略，两者必须为同一把私钥，一次轮换同时更新）
+  - 影响锚点：`internal/release/signature.go` 的 `releasePublicKeyPEM`、`install.sh` 的 `shell_versions_pubkey_pem`
+
 ## 3.3.6 — 2026-11-07
 
 ### 修复
