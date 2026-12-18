@@ -59,6 +59,14 @@
 | 产品影响 | 不能管理第三方服务；真机 root 可用，但每次系统写入会在 `/var/log/idleleo/system-writes.log` 留痕（`mode=host`），审计不可写时命令拒绝执行 |
 | 解锁条件 | 明确的产品需求与权限模型；当前按最小权限原则保留 |
 
+### 5.1 `xray share` 的 inbound 选择
+
+`--inbound N` 按运行时配置 `inbounds` 数组下标选择。`xray api enable` 会把 `dokodemo-door` 管理 inbound
+放在 index 0（api-first），因此 index 0 的语义是“首个 VLESS 代理 inbound”而不是字面第一项：
+**未传 `--inbound` 与显式 `--inbound 0` 行为一致**，都会解析到首个 VLESS inbound，不会报
+`inbound 0 is not VLESS`。需要指定其他 inbound 时传显式非 0 下标（例如 `--inbound 1`），此时按字面
+下标解析，命中非 VLESS inbound 仍会拒绝。
+
 ## 6. 仍未迁移的功能（用户会失去的旧能力）
 
 | 功能 | 影响 | 解锁条件 |

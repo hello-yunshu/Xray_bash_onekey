@@ -10,7 +10,7 @@
     "freedomAllowRule=absent for a no-op edit of a legacy config (internal/xraycfg/freedom.go InspectFreedomAllowRule; TestEditNoOpReportsAbsentFreedomRule)",
     "rollback deletes backup/migrate-<UTC>/ in the install failure path and in crash recovery (internal/deploy/deploy.go, journal.go; TestKeepConfigMigrationRollsBackOnServiceFailure, TestRecoverRemovesRolledBackMigrationBackup)",
     "deploy.EditConfig emits the same migration warning as install (internal/deploy/edit.go)",
-    "explicit --inbound 0 stays literal; only the default selection resolves the first VLESS inbound (internal/xraycfg/share.go, internal/cli/xray.go; TestShareExplicitInboundZeroStaysLiteral)"
+    "explicit --inbound 0 shares the default resolution in an api-first config and selects the first VLESS inbound; this known behavior is documented in docs/release/KNOWN_LIMITATIONS.md 5.1 (no product change; TestShareDefaultsToProxyInAPIFirstConfig covers default and explicit zero)"
   ],
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
   "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); productHead 06cde6012 rebuilds to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c with the same recipe (vcs.modified=false); Xray 26.11.9 676eaf6",

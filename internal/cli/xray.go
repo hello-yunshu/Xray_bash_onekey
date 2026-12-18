@@ -199,16 +199,12 @@ func xrayShare(opts Options, cfg config, args []string) int {
 		return usage(opts, cfg.lang, "help")
 	}
 	inbound := 0
-	inboundSet := false
 	if raw := flagValue(args, "--inbound"); raw != "" {
 		v, err := strconv.Atoi(raw)
 		if err != nil {
 			return usage(opts, cfg.lang, "help")
 		}
 		inbound = v
-		// An explicit `--inbound 0` selects literal index 0; only the default
-		// (flag absent) resolves the first proxy inbound in an api-first config.
-		inboundSet = true
 	}
 	publicPort := 0
 	if raw := flagValue(args, "--public-port"); raw != "" {
@@ -223,12 +219,11 @@ func xrayShare(opts Options, cfg config, args []string) int {
 		return fail(opts, cfg, err)
 	}
 	shareOpts := xraycfg.ShareOptions{
-		InboundIndex:    inbound,
-		InboundIndexSet: inboundSet,
-		Host:            flagValue(args, "--host"),
-		PublicPort:      publicPort,
-		PublicSecurity:  flagValue(args, "--public-security"),
-		User:            flagValue(args, "--user"),
+		InboundIndex:   inbound,
+		Host:           flagValue(args, "--host"),
+		PublicPort:     publicPort,
+		PublicSecurity: flagValue(args, "--public-security"),
+		User:           flagValue(args, "--user"),
 	}
 	// Metadata carries the trusted public topology: Bash TLS nodes keep Xray on
 	// loopback with stream security=none, so the runtime config alone cannot

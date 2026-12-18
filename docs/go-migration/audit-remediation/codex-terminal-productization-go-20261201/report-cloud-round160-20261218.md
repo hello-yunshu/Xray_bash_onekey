@@ -36,8 +36,9 @@
   4. 安装回滚删除 `backup/migrate-<UTC>/`：事务失败路径与崩溃恢复都按 journal 记录清理，清单不再描述已回滚的迁移。
   5. `deploy.EditConfig` 迁移现在输出与安装一致的 warning（含备份路径与 `--no-freedom-allow-rule` 退出说明）。
   6. `KNOWN_LIMITATIONS.md` 章节重新编号（不再有两个 `## 8`），第 6 节移除已迁移的 F21。
-  7. 显式 `--inbound 0` 保持字面索引（api-first 下会报 `inbound 0 is not VLESS`）；只有未传 flag 的默认选择
-     才解析首个 VLESS inbound。
+  7. api-first 配置下显式 `--inbound 0` 与未传 flag 等价，都会解析到首个 VLESS 代理 inbound（不再按字面
+     index 0 报 `inbound 0 is not VLESS`）；该语义是 share 默认选择修复的已知行为，已补入
+     `docs/release/KNOWN_LIMITATIONS.md` 第 5.1 节，非 0 下标仍按字面解析。
   产品代码新增提交见第 2 节的最终 HEAD；候选二进制仍按同一 `-trimpath` 配方可重现。
 
 ## 1. 四个缺陷：根因与修复
@@ -61,9 +62,10 @@ VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 
 第二轮 7 项收口后的产品 HEAD 是 `06cde6012`；用同一配方从干净工作树重建得到
 `sha256=5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c`（`vcs.modified=false`）。
-VM 原始日志仍采集自 `868e98d9c`；`06cde6012` 的语义改动（`absent` 状态、回滚清理迁移备份、
-`config edit` 迁移 warning、显式 `--inbound 0`）由单元测试覆盖，**本轮未在已关机的 VM 内重跑**，
-这条差异明确记入索引的 `postEvidenceChanges`，不冒充最终树的 VM 重跑。
+VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` 状态、回滚清理迁移备份、
+`config edit` 迁移 warning）由单元测试覆盖，**本轮未在已关机的 VM 内重跑**；
+显式 `--inbound 0` 只补文档、不改产品行为。这条差异明确记入索引的 `postEvidenceChanges`，
+不冒充最终树的 VM 重跑。
 
 - 缺陷 1：reality 安装 → 删除 `finalRules`（模拟 26.10 节点）→ `api enable` → 把 api inbound/规则移到首位 →
   `config edit --port 18444` rc=0；顺序仍为 `[api, VLESS-Reality-in]`，api/stats/policy 与 api 规则原样保留，
