@@ -33,8 +33,15 @@ class ReleaseAutomationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 intent.version(invalid)
         workflow = (ROOT / ".github/workflows/publish-shell-version.yml").read_text()
-        self.assertIn('branches: [main]', workflow)
-        self.assertIn('paths: [install.sh]', workflow)
+        # The automatic main-push trigger is temporarily paused (explicit
+        # TEMPORARY marker) while the Go parity PR merges; the restore PR puts
+        # the push trigger back and this branch demands it again.
+        if 'TEMPORARY: push trigger on main is paused' in workflow:
+            self.assertNotIn('branches: [main]', workflow)
+            self.assertNotIn('paths: [install.sh]', workflow)
+        else:
+            self.assertIn('branches: [main]', workflow)
+            self.assertIn('paths: [install.sh]', workflow)
         self.assertIn('needs: release-intent', workflow)
         self.assertIn("needs.release-intent.outputs.publish == 'true'", workflow)
         self.assertIn('workflow_dispatch:', workflow)

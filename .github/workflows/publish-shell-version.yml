@@ -1,9 +1,9 @@
 name: Release Xray
 
 on:
-  push:
-    branches: [main]
-    paths: [install.sh]
+  # TEMPORARY: push trigger on main is paused while the Go parity work merges so
+  # that a main push only runs CI and never cuts a Release. Restore the
+  # main-branch push trigger (install.sh paths) in a follow-up PR.
   workflow_dispatch:
     inputs:
       details:
