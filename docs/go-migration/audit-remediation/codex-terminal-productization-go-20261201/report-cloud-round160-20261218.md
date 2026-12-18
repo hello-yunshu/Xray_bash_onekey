@@ -1,8 +1,8 @@
 # Round160：缺陷修复闭环（EMULATED_SYSTEMD_HOST）
 
 - 日期：2026-12-18
-- 产品代码：`06cde6012`（第二轮审计 7 项收口后的 HEAD）；VM 复验树为 `868e98d9c`
-  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`）
+- 产品代码：`0c29a633f`（第二轮审计 7 项收口后的 HEAD）；VM 复验树为 `868e98d9c`
+  （本轮提交 `8e10f4a16`、`59a9ac2cc`、`78eb9d5b0`、`72c277c9b`、`4c2e9425a`、`2d759711b`、`868e98d9c`、`06cde6012`、`0c29a633f`）
 - 主机：重建 QEMU TCG Debian 13，`pid1=systemd`；分类 `EMULATED_SYSTEMD_HOST`
 - 总体状态：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**
 
@@ -60,8 +60,8 @@
 VM 内 Xray `26.11.9 676eaf6`。原始日志与校验和：
 [final-868e98d9c/](evidence/round160-20261218/vm/final-868e98d9c/)。
 
-第二轮 7 项收口后的产品 HEAD 是 `06cde6012`；用同一配方从干净工作树重建得到
-`sha256=5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c`（`vcs.modified=false`）。
+第二轮 7 项收口后的产品 HEAD 是 `0c29a633f`；用同一配方从干净工作树重建得到
+`sha256=106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c`（`vcs.modified=false`）。
 VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` 状态、回滚清理迁移备份、
 `config edit` 迁移 warning）由单元测试覆盖，**本轮未在已关机的 VM 内重跑**；
 显式 `--inbound 0` 只补文档、不改产品行为。这条差异明确记入索引的 `postEvidenceChanges`，
@@ -111,8 +111,9 @@ VM 原始日志仍采集自 `868e98d9c`；本轮产品语义改动（`absent` �
 | `bbebf51aa` | 32 checks = **30 success / 2 skipped / 0 failure** | **GREEN** |
 | `18dbd19c4` | 32 checks = **30 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
 | `1089175ec` | 32 checks = **30 success / 2 skipped / 0 failure**（docs-only 记录提交） | **GREEN** |
-| `06cde6012` | 由 `71ad62c3b` 的 run 覆盖（后者仅新增 docs/evidence） | **GREEN**（产品 HEAD） |
+| `06cde6012` | 由 `71ad62c3b` 的 run 覆盖（后者仅新增 docs/evidence） | **GREEN**（中间产品 HEAD） |
 | `71ad62c3b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
+| `0c29a633f` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN**（最终产品 HEAD） |
 
 三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到写盘层
 （`stage-parity` 本地 0 FAIL / 0 GAP）；用文档 + JSON 状态 + 开关透明化默认规则，而不是靠删提示维持门禁。

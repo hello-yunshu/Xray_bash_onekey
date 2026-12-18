@@ -3,9 +3,9 @@
   "round": 160,
   "date": "2026-12-18",
   "branch": "work/go-hardening-parity-20261119",
-  "productHead": "06cde6012a4e874aac6a4843016ca81a4707ffee",
+  "productHead": "0c29a633fbb556d425bb974a6076d9ed2c8d1d51",
   "evidenceProductHead": "868e98d9c5d26f0cd45c71b5e27878400176883f",
-  "productHeadCandidateSha256": "5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c",
+  "productHeadCandidateSha256": "106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c",
   "postEvidenceChanges": [
     "freedomAllowRule=absent for a no-op edit of a legacy config (internal/xraycfg/freedom.go InspectFreedomAllowRule; TestEditNoOpReportsAbsentFreedomRule)",
     "rollback deletes backup/migrate-<UTC>/ in the install failure path and in crash recovery (internal/deploy/deploy.go, journal.go; TestKeepConfigMigrationRollsBackOnServiceFailure, TestRecoverRemovesRolledBackMigrationBackup)",
@@ -13,7 +13,7 @@
     "explicit --inbound 0 shares the default resolution in an api-first config and selects the first VLESS inbound; this known behavior is documented in docs/release/KNOWN_LIMITATIONS.md 5.1 (no product change; TestShareDefaultsToProxyInAPIFirstConfig covers default and explicit zero)"
   ],
   "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
-  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); productHead 06cde6012 rebuilds to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c with the same recipe (vcs.modified=false); Xray 26.11.9 676eaf6",
+  "candidate": "VM-tested idleleo-final sha256 fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1, built with -trimpath from evidenceProductHead 868e98d9c (vcs.modified=false; recipe re-verified by rebuilding the same sha from a clean worktree); productHead 0c29a633f rebuilds to 106f5a8c8b3a4584d625230f91d30c360e1c5cac3738852a196d5ab54e9bc61c with the same recipe (vcs.modified=false); previous productHead 06cde6012 rebuilt to 5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c; Xray 26.11.9 676eaf6",
   "fixes": [
     {
       "id": 1,
@@ -110,8 +110,9 @@
     "bbebf51aa": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure",
     "18dbd19c4": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit",
     "1089175ec": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs-only record commit",
-    "06cde6012": "productHead for the second-round follow-ups; VM logs stay bound to evidenceProductHead 868e98d9c",
-    "71ad62c3b": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs/evidence record on top of 06cde6012"
+    "06cde6012": "GREEN (covered by 71ad62c3b): second-round product follow-ups before the docs alignment; VM logs stay bound to evidenceProductHead 868e98d9c",
+    "71ad62c3b": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, docs/evidence record on top of 06cde6012",
+    "0c29a633f": "GREEN: 32 checks = 30 success / 2 skipped / 0 failure, final productHead; restores the audited api-first --inbound 0 behavior and documents it in KNOWN_LIMITATIONS 5.1"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false,
@@ -120,7 +121,7 @@
   "notes": [
     "Known limits: no managed-Nginx TLS front replay in this offline sandbox; rollback-on-service-failure is proven by unit test, not re-injected in the VM this round.",
     "The change set stays request-only (F08 contract); the freedom migration is reported through freedomAllowRule, the human line, the warning and the docs.",
-    "Final CI snapshot: bbebf51aa/18dbd19c4/1089175ec = 32 checks, 30 success / 2 skipped / 0 failure.",
+    "Final CI snapshot: bbebf51aa/18dbd19c4/1089175ec = 32 checks, 30 success / 2 skipped / 0 failure; final productHead 0c29a633f = 32 checks, 30 success / 2 skipped / 0 failure.",
     "VM logs in final-868e98d9c/ were captured on evidenceProductHead 868e98d9c; postEvidenceChanges are semantic follow-ups covered by unit tests, not re-run in the (powered-off) VM. The candidate recipe is identical and the new build sha is recorded under productHeadCandidateSha256."
   ]
 }
