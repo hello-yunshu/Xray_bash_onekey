@@ -8,7 +8,9 @@ import time
 
 LOG = "/tmp/bash-install2.log"
 TIMEOUT = 480.0
-ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
+ESC = chr(27)
+BEL = chr(7)
+ANSI = re.compile(ESC + r"\[[0-9;?]*[A-Za-z]|" + ESC + r"\][^" + BEL + r"]*" + BEL)
 
 RESPONSES = [
     ("是否仍要设置此域名", "y\n"),

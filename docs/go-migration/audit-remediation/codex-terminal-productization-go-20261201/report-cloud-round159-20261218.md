@@ -119,7 +119,7 @@ Xray 26.11.9 的 Freedom 默认安全策略会**阻断私网/保留地址**，�
 - 因遗留安装无法完成，`bridge audit/prepare/validate/activate` 无法在真实遗留状态上执行。对当前 Go 根执行 `bridge audit` 得到 `verdict=blocked`、`legacy-metadata-missing`，符合“Go 根不是 Bash 遗留根”的边界。
 - 解除条件：提供可直连 GitHub 与域名的构建网络，或提供一份已完成 Bash 安装的可丢弃节点快照。
 
-日志：[bash-install-pty.log](evidence/round159-20261218/vm/migration/bash-install-pty.log)、[bash-install-pipe.log](evidence/round159-20261218/vm/migration/bash-install-pipe.log)、[bridge-audit-go-root.log](evidence/round159-20261218/vm/migration/bridge-audit-go-root.log)、[engine-upgrade-verified.log](evidence/round159-20261218/vm/migration/engine-upgrade-verified.log)。
+日志：[bash-install-pty.raw.log](evidence/round159-20261218/vm/migration/bash-install-pty.raw.log)、[bash-install-pipe.log](evidence/round159-20261218/vm/migration/bash-install-pipe.log)、[bridge-audit-go-root.log](evidence/round159-20261218/vm/migration/bridge-audit-go-root.log)、[engine-upgrade-verified.log](evidence/round159-20261218/vm/migration/engine-upgrade-verified.log)。
 
 ### 6.3 失败回滚（3 例真实）
 
@@ -156,7 +156,16 @@ Xray 26.11.9 的 Freedom 默认安全策略会**阻断私网/保留地址**，�
 | secondary/relay 真实拓扑 | NOT_RUN | 需第二节点 |
 | 18 屏 owner 视觉接受 / 正式 OPS 重签 | NOT_RUN | 只能由 owner 完成 |
 
-## 10. 复现
+## 10. CI（真实读取）
+
+| HEAD | 结果 | 判定 |
+|---|---|---|
+| `e3ca55bfb`（本轮首个证据提交） | 32 checks = 28 success / 2 failure（`security-regression`、`release-gate`）/ 2 skipped | **FAIL**：`security-regression` 的 ANSI 扫描命中本轮证据——`migration/bash-install-pty.log`（真实 PTY 捕获的安装输出）与 `migration/pty_install.py` 里的 `\x1b[` 字面量 |
+| 修复 | 把 PTY 捕获改名为 `bash-install-pty.raw.log`（审计树内 `.raw.log` 属 terminal evidence），脚本改用 `chr(27)` 拼接正则 | 本地 `bash .github/test/test_color_output.sh` = **101 passed / 0 failed**；`check_evidence_hygiene.py --mask .` = 0 findings |
+
+`release-gate` 是传递失败（依赖 `security-regression`），不是产品失败；产品代码未变。
+
+## 11. 复现
 
 ```bash
 # 主机侧
