@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "round": 160,
+  "date": "2026-12-18",
+  "branch": "work/go-hardening-parity-20261119",
+  "productHead": "9c302ca7a",
+  "host": "QEMU TCG Debian 13, pid1=systemd, EMULATED_SYSTEMD_HOST (not a real VPS)",
+  "candidate": "tested 7e232a6381d2d9ddf040... (working tree build); committed rebuild ca5aafa40ddb4013b155...; difference is vcs.modified only",
+  "fixes": [
+    {"id": 1, "defect": "config edit fails with an api inbound", "rootCause": "non-VLESS inbound counted as raw transport; regeneration dropped api/stats/policy and the api routing rule", "tests": ["TestEditPublicPortWithAPIInbound", "TestEditAddsFreedomAllowRuleToLegacyConfig"]},
+    {"id": 2, "defect": "--keep-config resets the public port to 443", "rootCause": "TLS public port defaulted to 443 and --port only filled Port", "tests": ["TestSpecFromFlagsExplicitPortFillsPublicPort", "TestAdoptFrontPorts"]},
+    {"id": 3, "defect": "Freedom blocks private targets", "rootCause": "generated outbound had no finalRules allow rule", "tests": ["TestGeneratedFreedomAllowsPrivateTargets"]},
+    {"id": 4, "defect": "stats prints <nil> for zero counters", "rootCause": "absent protobuf value decoded as nil", "tests": ["TestStatsZeroCounterPrintsZero"]}
+  ],
+  "evidence": {
+    "fixes": "evidence/round160-20261218/vm/fixes/",
+    "recovery": "evidence/round160-20261218/vm/recovery/",
+    "bbr": "evidence/round160-20261218/vm/bbr/"
+  },
+  "results": {
+    "editWithAPIInbound": "PASS: apply rc=0, nginx 8443, drift=[], api inbound + policy + finalRules kept",
+    "keepConfigPort": "PASS: no --port keeps 8443 and the config SHA; --port 9443 moves front and metadata; restored to 8443",
+    "dataPlane": "PASS: real VLESS client to 10.0.2.2:19000, server access log [VLESS-ws-in -> direct]",
+    "statsZero": "PASS: uplink=0 downlink=0 with api counters 548/447",
+    "sigkillRecovery": "PASS: rc=137 mid-transaction, journal PREPARED, change recover rolled-back/converged, port 10443 -> 10000, service active",
+    "enospc": "PASS: backup create rc=1 no partial file on a 4 KiB tmpfs; healthy create/verify rc=0",
+    "bbr": "PARTIAL: refusal without the module, apply/rollback with modprobe, cold-boot persistence observed; public throughput and module-less kernels not covered"
+  },
+  "blocked": ["positive signed update: no production Ed25519 key"],
+  "notRun": ["secondary/relay topology", "public ACME/DNS-01/EAB", "owner 18-screen visual acceptance", "OPS re-signing"],
+  "gates": {
+    "goBuild": "pass",
+    "goTestInternal": "pass",
+    "colorOutput": "101 passed / 0 failed",
+    "evidenceHygiene": "0 findings",
+    "goUserMessages": "pass (151 sources)"
+  },
+  "ci": {
+    "8e10f4a16": "FAIL: verify job, unclassified Go error (fixed by 4410a55ab)",
+    "4410a55ab": "to be read",
+    "9c302ca7a": "to be read"
+  },
+  "overall": "GOAL_NO_GO_OPEN",
+  "releaseAuthorized": false
+}

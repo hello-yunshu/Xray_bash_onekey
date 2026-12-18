@@ -1,3 +1,15 @@
+# Round160 增量：四个缺陷修复 + 中断恢复 + BBR
+
+完整报告见 [report-cloud-round160-20261218.md](report-cloud-round160-20261218.md)，证据索引见 [evidence/round160-20261218/](evidence/round160-20261218/)。产品代码改为 `9c302ca7a`；主机仍为 `EMULATED_SYSTEMD_HOST`。
+
+- **缺陷 1**：`xray api enable` 后 `config edit --public-port` 报 `unsupported inbound network combination [ws raw]`。根因是 api 的 `dokodemo-door` inbound 被计入 transport，且再生成会丢弃 api/stats/policy 与 api 路由规则。修复后 VM 上 apply rc=0、Nginx 8443、`drift=[]`，api/policy/`finalRules` 保留。
+- **缺陷 2**：`--keep-config` 重装把公网端口重置为 443。根因是 TLS 公网端口未设置时固定回落 443，`--port` 只写 `Port`。修复后无 `--port` 时端口与配置 SHA 不变，`--port 9443` 正确迁移，再还原 8443。
+- **缺陷 3**：Xray 26.11 Freedom 默认阻断私网目标。生成器现在写 `finalRules: [{"action":"allow"}]`；产品默认配置下真实客户端访问 `10.0.2.2:19000` 成功。
+- **缺陷 4**：`stats` 零计数打印 `<nil>`，现为 `0`。
+- **补充**：`change set-inbound-port` 被 SIGKILL 后 journal `PREPARED`，`change recover` 收敛为 `rolled-back`；4 KiB tmpfs 上 `backup create` rc=1 且无残留；BBR 在模块缺失时拒绝 apply，`modprobe tcp_bbr` 后 apply/rollback 与冷启动持久化均通过。
+- **门禁**：`go build ./...`、`go test ./internal/...`、颜色 101/0、hygiene 0、Go user-message 扫描通过。
+- **仍 BLOCKED/NOT_RUN**：签名更新（无生产私钥）、secondary/relay、公共 ACME/DNS、owner 视觉接受与 OPS 重签。
+
 # Round159 增量：VM 内业务闭环（事务信号 / 服务生命周期 / 数据面 / 升级）
 
 完整报告见 [report-cloud-round159-20261218.md](report-cloud-round159-20261218.md)，证据索引见 [evidence/round159-20261218/](evidence/round159-20261218/)。产品代码**未修改**；主机为重建的 TCG Debian 13（镜像 SHA512 与官方一致，`pid1=systemd`，`EMULATED_SYSTEMD_HOST`），不是真实 VPS。

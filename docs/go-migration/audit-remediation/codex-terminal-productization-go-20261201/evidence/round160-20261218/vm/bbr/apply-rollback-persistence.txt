@@ -1,0 +1,29 @@
+Round160: BBR apply / rollback / persistence on EMULATED_SYSTEMD_HOST
+Initial kernel list: /proc/sys/net/ipv4/tcp_available_congestion_control = "reno cubic"
+  tcp plan --profile bbr-fq: supported=true kernelSupportsBbr=false
+  conflicts: "running kernel does not list bbr; apply is refused (no kernel replacement is attempted)"
+  tcp apply --profile bbr-fq --confirm -> "unsupported mode: running kernel does not list bbr; apply refused (no kernel replacement)"
+  (the refusal is the honest product behaviour; this line's rc was taken from a pipe and is not used as rc evidence)
+
+  $ sudo modprobe tcp_bbr   -> rc=0; list becomes "reno cubic bbr"
+
+  $ sudo idleleo tcp apply --profile bbr-fq --confirm
+  key: net.core.default_qdisc: fq_codel -> fq
+  key: net.ipv4.tcp_congestion_control: cubic -> bbr
+  message: profile applied
+  /proc values: bbr / fq
+  /etc/sysctl.d/90-idleleo-tcp.conf and /var/lib/idleleo/tcp/state.json written
+
+  $ sudo idleleo tcp rollback
+  key: net.core.default_qdisc: fq -> fq_codel
+  key: net.ipv4.tcp_congestion_control: bbr -> cubic
+  message: rollback complete
+  /proc values: cubic / fq_codel; managed conf removed
+
+  apply again, then cold boot (poweroff + new qemu process, not reboot):
+  /proc/sys/net/ipv4/tcp_congestion_control = bbr
+  /proc/sys/net/core/default_qdisc = fq
+  lsmod | grep -c bbr = 1
+  systemctl is-active xray nginx = active active
+  No /etc/modules-load.d entry was written; the module is auto-loaded while the
+  sysctl value is restored, which is what the cold boot above observed.
