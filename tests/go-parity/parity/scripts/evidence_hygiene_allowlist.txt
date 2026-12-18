@@ -8,6 +8,8 @@
 /root/.acme.sh  # fixed acme.sh install path; carries no user name
 /root/idleleo-export.json  # documented CLI export example path; carries no user name
 /home/qa  # fixed service account inside the ephemeral QEMU Debian gate VM; not an operator identity
+e::  # regex artifact from the apt option "Acquire::Retries" in the rill PID1 Dockerfile; not an address
+3.3.7.1  # rill version literal listed as an invalid native version; not a host
 # Vendored third-party source (go mod vendor). These values are upstream public
 # resolver constants or documentation examples, not host identifiers from this
 # project. They are listed individually so the no-whole-file-skip rule holds.
