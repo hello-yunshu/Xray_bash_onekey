@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"os/user"
 	"path/filepath"
@@ -659,10 +660,35 @@ func Install(ctx context.Context, spec InstallSpec) (Report, error) {
 	if rep.ServiceActive != "active" {
 		return fail(fmt.Errorf("xray.service is %q after start", rep.ServiceActive))
 	}
+	// A simple unit is "active" as soon as the process exists, not when it has
+	// bound the public port. A caller that starts a client immediately would
+	// otherwise race the first listen() on a slow or emulated host. Best effort:
+	// a port that never opens is still reported by the caller's own probe.
+	waitForListener(ctx, 10*time.Second, "127.0.0.1", spec.PublicPort)
 	if err := journalMarkCommitted(paths, &j); err != nil {
 		return fail(err)
 	}
 	return rep, nil
+}
+
+// waitForListener blocks until addr accepts a TCP connection or budget expires.
+func waitForListener(ctx context.Context, budget time.Duration, hostName string, port int) {
+	if port <= 0 {
+		return
+	}
+	addr := net.JoinHostPort(hostName, strconv.Itoa(port))
+	deadline := time.Now().Add(budget)
+	for {
+		conn, err := net.DialTimeout("tcp", addr, 250*time.Millisecond)
+		if err == nil {
+			_ = conn.Close()
+			return
+		}
+		if time.Now().After(deadline) || ctx.Err() != nil {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
 }
 
 // requiresNginx reports whether the mode cannot provide a public entry point
@@ -817,10 +843,12 @@ func streamModule(ctx context.Context, bin string) string {
 	if err != nil || res.ExitCode != 0 || !strings.Contains(res.Stdout, "--with-stream=dynamic") {
 		return ""
 	}
+	// The module that belongs to this nginx build wins over a host-wide path:
+	// otherwise a sandboxed or alternate nginx would load another build's ABI.
 	candidates := []string{
+		filepath.Join(filepath.Dir(bin), "..", "lib", "nginx", "modules", "ngx_stream_module.so"),
 		"/usr/lib/nginx/modules/ngx_stream_module.so",
 		"/usr/local/nginx/modules/ngx_stream_module.so",
-		filepath.Join(filepath.Dir(bin), "..", "lib", "nginx", "modules", "ngx_stream_module.so"),
 	}
 	for _, candidate := range candidates {
 		if _, err := os.Stat(candidate); err == nil {
