@@ -8110,6 +8110,12 @@
       "literal": "--grpc-service-name: %w",
       "kind": "internal-error",
       "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
+    },
+    {
+      "path": "internal/xraycfg/edit.go",
+      "literal": "runtime config has no vless inbound",
+      "kind": "internal-error",
+      "reason": "Error-chain construction, not direct terminal output. The CLI fail boundary emits a localized operation/validation summary and retains the original causal diagnostic for technical detail; JSON and exit-code contracts are unchanged."
     }
   ],
   "dynamicKeyAllowlist": [
