@@ -180,7 +180,7 @@ python3 tests/go-parity/parity/scripts/check_release_gate.py \
 
 | 证据 | 结果 | 位置 |
 |---|---|---|
-| L0 功能对等（83 例，固定 oracle `3b2a5045…` / `install.sh a8e4d850…`） | 83/83 PASS，`LIVE_PINNED_CLEAN`，`native_l0_only=true` | `l0/functional_parity.json` |
+| L0 功能对等（83 例，固定 oracle `3b2a5045…` / `install.sh a8e4d850…`） | 83/83 PASS，`LIVE_PINNED_CLEAN`，`native_l0_only=true` | `l0/functional_parity.json`（`4ef05bb36`）与 `l0-head/functional_parity.json`（HEAD `83f0b25b2`，同样 83/83） |
 | 双机 relay（origin→转发→中断→恢复→reload） | 6 步全 PASS，`failedSteps=0` | `two-node-relay/summary.json`、`operator.log` |
 | `tcp apply --profile bbr-fq --confirm` | changed=true，`fq`+`bbr` 生效 | `tcp-bbr/apply.log` |
 | 冷启动持久化（VM 重启） | 重启后仍 `bbr`/`fq`，受管文件 `90-idleleo-tcp.conf` 存在 | `tcp-bbr/after-reboot.log` |

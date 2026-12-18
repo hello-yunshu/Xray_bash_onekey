@@ -37,7 +37,9 @@ version=0.2.0-phase04 commit=a1e00850fc6940934df3add83b18c5ec7a95f5c9 go=go1.24.
 | linux/arm64 | `idleleo-linux-arm64` | `0177eed4cc4879e3b1ed12cc39792755f3f1965305b5966456c125d334d43053` | 6488248 |
 
 `SHA256SUMS` 与 `manifest.json` 已复制到 [`assets/go/`](../../assets/go/)。
-仓库内 `assets/go/manifest.json` 的 `sourceCommit`、两个哈希与 size 与上表逐字段一致。
+仓库内 [`assets/go/manifest.unsigned.template.json`](../../assets/go/manifest.unsigned.template.json)
+的 `sourceCommit`、两个哈希与 size 与上表逐字段一致；该文件是**未签名模板**，
+不参与发布（发布流水线在 runner 内重新构建并签名 manifest），对它执行预检会得到 `rc=1`。
 
 ## 3. 真实执行证据（不是“仅编译成功”）
 
@@ -60,8 +62,9 @@ exit=0
 
 ## 4. Manifest 真实下载与校验
 
-在 arm64 容器内用仓库内 `assets/go/` 作为固定 origin（`manifest.json` 与两个资产
-原样提供），真实执行 `update check`：
+在 arm64 容器内用仓库内 `assets/go/` 作为固定 origin（当时的候选 `manifest.json`
+与两个资产原样提供），真实执行 `update check`。该候选文件后来被改名为
+`manifest.unsigned.template.json` 并标记为非发布输入，本节保留的是当时的结果：
 
 ```text
 state=available platform=linux-arm64 current= latest=0.2.0-phase04 verified=true
