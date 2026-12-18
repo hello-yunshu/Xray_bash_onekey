@@ -237,7 +237,6 @@ func EditConfig(ctx context.Context, spec EditSpec) (EditReport, error) {
 		freedomState = state
 		if state == xraycfg.FreedomRuleAdded {
 			g.Config = updated
-			res.Changed = append(res.Changed, "freedom-allow-rule")
 		}
 	}
 	report := EditReport{

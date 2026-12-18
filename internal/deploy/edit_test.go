@@ -174,8 +174,11 @@ func TestEditMigratesLegacyConfigFreedomRule(t *testing.T) {
 	if report.FreedomAllowRule != xraycfg.FreedomRuleAdded {
 		t.Fatalf("freedomAllowRule = %q, want %q", report.FreedomAllowRule, xraycfg.FreedomRuleAdded)
 	}
-	if !contains(report.Changed, "freedom-allow-rule") {
-		t.Fatalf("the migration must be part of the reported change set: %v", report.Changed)
+	// The change set stays request-only: the Bash-parity contract asserts the
+	// exact list, and transparency comes from freedomAllowRule, the human
+	// freedom-allow-rule line and the docs instead of an extra changed entry.
+	if strings.Join(report.Changed, ",") != "port" {
+		t.Fatalf("changed = %v, want [port]", report.Changed)
 	}
 	body := readConfig(t, configPath)
 	assertEditFreedomRules(t, body, 1)
