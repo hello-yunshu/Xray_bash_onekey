@@ -38,7 +38,7 @@ CLASS = {
     'F05': 'B', 'F06': 'B', 'F07': 'A', 'F08': 'A',
     'F09': 'A', 'F10': 'A', 'F11': 'B', 'F12': 'B',
     'F13': 'A', 'F14': 'B', 'F15': 'B', 'F16': 'B',
-    'F17': 'A', 'F18': 'A', 'F19': 'B', 'F20': 'B',
+    'F17': 'B', 'F18': 'A', 'F19': 'B', 'F20': 'B',
     'F21': 'B', 'F22': 'B', 'F23': 'A', 'F24': 'A',
     'F25': 'B', 'F26': 'B', 'F27': 'B', 'F28': 'B',
 }
@@ -60,7 +60,7 @@ REQUIRES = {
     'F14': 'root + systemctl + openssl + loopback release origin',
     'F15': 'root + jq + setpriv + real xray StatsService',
     'F16': 'root + setpriv + loopback GeoData origin',
-    'F17': 'sandbox root + real UDP DNS + iptables shims',
+    'F17': 'root + real UDP DNS + iptables shims',
     'F18': 'sandbox root only',
     'F19': 'root (legacy roots)',
     'F20': 'root + real /etc/fail2ban + fail2ban-client',
