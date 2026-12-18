@@ -152,4 +152,12 @@ phase01 C12 保持**已知 pin 不匹配**：pin 本身可解析，但当前 `in
 | manifest 验签（S7-5） | `internal/release` 对 Go 发布通道的 manifest 做 Ed25519 验签，canonical 形式与 `jq -cS 'del(.signature)'` 逐字节一致；缺签名、坏前缀、截断、篡改全部 fail-closed；调用方 `Apply`/`fetchManifest` 已由篡改集成测试覆盖（只测 `VerifyManifest` 的短路不再成立）。`publish-go-bridge.yml` 在发布前 fail-closed 签名 `manifest.json`，签名缺失或前缀不是 `ed25519:` 时发布 job 失败 | 候选项刷新（重建签名 manifest 并落盘）仍要等 release gate 变绿、28 项退出 PENDING 后才能由受保护流水线产出；`IDLELEO_RELEASE_PUBKEY_FILE` 仅用于测试/运维覆盖 |
 | 插件化（S6-4） | 本轮明确不做 | 单独立项后再评估 |
 
+- **单密钥策略（轮换提交 `9e6220`，2026-12-18）**：`install.sh` 的 versions 元数据锚点与
+  `internal/release` 的 release manifest 锚点已指向同一把 Ed25519 公钥（SHA-256/DER 指纹
+  `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`）。代价是
+  `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须同时轮换：只更新
+  其中一个，另一条通道会因公钥不匹配而验签失败（fail-closed，不会放出未签名产物）。
+  恢复“两把独立密钥”需要同时改两个锚点并重新签发，属于下一轮决策，本轮不拆。
+
+
 补充：F12 仍为 `PENDING_GO_IMPLEMENTATION`。本环境没有真实公网域名、可达的公网 CA、DNS-01 与 EAB，无法签发可信证书；28 项账本一条未改，也没有为了“收尾”放宽 `check_release_gate.py` 的判据。

@@ -390,14 +390,18 @@ Reality 身份换掉了”。拒绝必须发生在任何写盘之前；显式开
 **已知边界**：
 - 生产版本 JSON 由独立 API 仓库生成，该仓库尚未接入签名器，因此线上元数据
   仍处于“无签名 + 兼容期告警”状态。仓库 Secret `IDLELEO_VERSIONS_ED25519_KEY`
-  已配置（与 `install.sh` 内置公钥
-  `MCowBQYDK2VwAyEAUoalfNZ0sm8gFnuKlitv2fJP7Scfae3YHhCE3YMr7lc=` 配对的私钥；
-  公钥不同则签名验证必然失败）。Secret 缺失时 workflow fail-closed，不会发布
-  无签名 JSON。3.6.0 切点前必须由 API 仓库产出签名元数据。
+  已配置（与 `install.sh` 内置公钥配对的私钥；公钥不同则签名验证必然失败）。
+  Secret 缺失时 workflow fail-closed，不会发布无签名 JSON。3.6.0 切点前必须由
+  API 仓库产出签名元数据。
+- 当前采用**单密钥策略**：`install.sh` 的 versions 元数据锚点与
+  `internal/release` 的 release manifest 锚点指向同一把 Ed25519 公钥
+  （轮换提交 `9e6220`，SHA-256/DER 指纹
+  `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524`）。
+  因此 `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 必须
+  同时轮换；只换其中一个会让另一条通道验签失败。
 - `.github/workflows/publish-go-bridge.yml` 已在发布前对 `manifest.json`
-  fail-closed 签名，`IDLELEO_RELEASE_ED25519_KEY`（与
-  `internal/release` 内置公钥 `MCowBQYDK2VwAyEACWmX4juhphiHOwD+Vr/JM+03XA+nmdQATBC7A80YMt0=` 配对）
-  已配置；签名缺失或前缀不是 `ed25519:` 时发布 job 失败。候选项（`assets/go/manifest.json`）
+  fail-closed 签名，`IDLELEO_RELEASE_ED25519_KEY` 与上面同一把私钥配对；
+  签名缺失或前缀不是 `ed25519:` 时发布 job 失败。候选项（`assets/go/manifest.json`）
   刷新仍要等 release gate 变绿、28 项退出 `PENDING_GO_IMPLEMENTATION` 后由受保护流水线产出，本轮不手改。
 - `acme.sh` 的公网 CA 真实续签仍未验收；F12 与 28 项账本保持
   `PENDING_GO_IMPLEMENTATION`，不因本轮改动升格。

@@ -187,9 +187,9 @@ S6-0 已核实完成：`git ls-files vendor` 812 个文件，无 `* 2.*` 副本�
 | 项 | 值 |
 |---|---|
 | 算法 | Ed25519 |
-| 公钥（SPKI PEM，内嵌） | `MCowBQYDK2VwAyEAUoalfNZ0sm8gFnuKlitv2fJP7Scfae3YHhCE3YMr7lc=` |
-| SHA-256 指纹（DER） | `i9tgMeTyzckKNYJCpg1uiPlI1mHdPQl9H3SfXeOM6+E=` |
-| 私钥位置（不入库） | GitHub Secret `IDLELEO_VERSIONS_ED25519_KEY`（Go manifest 用独立的 `IDLELEO_RELEASE_ED25519_KEY`） |
+| 公钥（SPKI PEM，内嵌） | 以 `internal/release/signature.go` 与 `install.sh` 的锚点为准（轮换提交 `9e6220`；本文件不再复制 PEM 字面量，避免重复漂移） |
+| SHA-256 指纹（DER） | `de1375e3089313fab6f4cf9ee6eebd43ad9b0811a50746f3c21e0c3d6199c524` |
+| 私钥位置（不入库） | 单密钥策略：GitHub Secret `IDLELEO_VERSIONS_ED25519_KEY` 与 `IDLELEO_RELEASE_ED25519_KEY` 指向同一把 Ed25519 私钥 |
 | 未登记 Secret 时 | 发布流水线 fail-closed（`exit 1`），不发布未签名 JSON；3.6.0 起 install.sh 拒绝未签名元数据 |
 
 ## 6. 未纳入本轮 / 明确不做

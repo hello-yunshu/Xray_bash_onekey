@@ -23,8 +23,9 @@ const SignatureField = "signature"
 const signaturePrefix = "ed25519:"
 
 // releasePublicKeyPEM is the trusted Ed25519 public key for the Go release
-// manifest. It is a separate anchor from install.sh's metadata key
-// (shell_versions_pubkey_pem); the two secrets are rotated independently.
+// manifest. A single-key policy is in effect: the release manifest and the
+// install.sh versions metadata anchor (shell_versions_pubkey_pem) point at the
+// same public key, so one rotation must update both CI secrets together.
 // Override only for tests and operations with IDLELEO_RELEASE_PUBKEY_FILE.
 const releasePublicKeyPEM = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEACWmX4juhphiHOwD+Vr/JM+03XA+nmdQATBC7A80YMt0=
