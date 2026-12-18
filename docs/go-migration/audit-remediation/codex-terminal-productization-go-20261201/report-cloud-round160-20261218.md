@@ -39,11 +39,12 @@
 
 | HEAD | 结果 | 判定 |
 |---|---|---|
-| `8e10f4a16`（修复提交） | 32 checks = 10 success / 1 failure（`verify`）/ 1 skipped / 20 进行中（读取时） | **FAIL**：`verify` 的 Go user-message 扫描要求新错误分类 |
-| `4410a55ab`（补分类） | 待读 | — |
-| `9c302ca7a`（编辑兼容修复） | 待读 | — |
+| `8e10f4a16` | 1 failure（`verify`） | **FAIL**：Go user-message 扫描未分类新错误 |
+| `59a9ac2cc` | 29 success / 1 failure（`stage-parity`）/ 2 skipped | **FAIL**：生成器新增 `finalRules` 与 Bash 基线不一致（6 个 GAP） |
+| `78eb9d5b0` | 29 success / 1 failure（`native-core-release-qualification`）/ 2 skipped | **FAIL**：F21 断言干净安装 `warnings == []`，新增默认规则提示破坏了契约 |
+| `72c277c9b` | 32 checks = **30 success / 2 skipped / 0 failure**（skipped：`release-candidate-gate`、`generate-review-artifact`） | **GREEN** |
 
-修复方式：`i18n/go/user_messages.json` 为 `runtime config has no vless inbound` 增加 `internal-error` 分类，本地扫描通过。
+三次失败都按原始日志修复，没有放宽门禁：补 `internal-error` 分类；把 allow 规则从生成器移到安装写入层（`stage-parity` 本地 0 FAIL / 0 GAP）；默认规则不再产生 warning。
 
 ## 6. 证据
 

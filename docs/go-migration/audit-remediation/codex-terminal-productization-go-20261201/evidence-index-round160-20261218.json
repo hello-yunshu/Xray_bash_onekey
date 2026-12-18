@@ -36,9 +36,10 @@
     "goUserMessages": "pass (151 sources)"
   },
   "ci": {
-    "8e10f4a16": "FAIL: verify job, unclassified Go error (fixed by 4410a55ab)",
-    "4410a55ab": "to be read",
-    "9c302ca7a": "to be read"
+    "8e10f4a16": "FAIL: verify job, unclassified Go error",
+    "59a9ac2cc": "FAIL: stage-parity GAP because the generator added finalRules",
+    "78eb9d5b0": "FAIL: F21 expected an empty install warnings list",
+    "72c277c9b": "GREEN: 30 success / 2 skipped / 0 failure"
   },
   "overall": "GOAL_NO_GO_OPEN",
   "releaseAuthorized": false
