@@ -897,6 +897,12 @@ func TestEditKeepsAuxiliaryInboundOrder(t *testing.T) {
 	if len(editedRules) == 0 || fmt.Sprint(asMap(editedRules[0])) != fmt.Sprint(apiRule) {
 		t.Fatalf("auxiliary routing rule moved: %v", editedRules)
 	}
+	// The share link must still carry the proxy user: selecting clients from
+	// inbounds[0] left api-first links with an empty id.
+	liveUUID := asString(asMap(asSlice(asMap(asMap(asSlice(root["inbounds"])[1])["settings"])["clients"])[0])["id"])
+	if liveUUID == "" || !strings.Contains(edited.ShareURI, liveUUID) {
+		t.Fatalf("share link lost the user id: %q", edited.ShareURI)
+	}
 }
 
 // TestEditPreservesFreedomSettings covers the install-time Freedom allow rule

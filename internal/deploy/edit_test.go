@@ -256,6 +256,43 @@ func contains(values []string, want string) bool {
 	return false
 }
 
+// TestEditClassifiesAPIFirstConfig guards the classification half of the
+// api-first defect: `xray api enable` can leave the dokodemo-door endpoint at
+// index 0, so reading inbounds[0] misclassified the node as mode none and every
+// edit failed with an unsupported transport.
+func TestEditClassifiesAPIFirstConfig(t *testing.T) {
+	root, configPath, _ := editSandbox(t)
+	var doc map[string]any
+	raw := readConfig(t, configPath)
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	inbounds, _ := doc["inbounds"].([]any)
+	api := map[string]any{
+		"listen": "127.0.0.1", "port": float64(10085), "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	doc["inbounds"] = append([]any{api}, inbounds...)
+	doc["api"] = map[string]any{"tag": "api", "services": []any{"StatsService", "HandlerService"}}
+	doc["stats"] = map[string]any{}
+	body, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(configPath, body, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	report, err := EditConfig(context.Background(), EditSpec{
+		Root: root, Request: xraycfg.EditRequest{Port: 8080}, DryRun: true,
+	})
+	if err != nil {
+		t.Fatalf("an api-first config must still be editable: %v", err)
+	}
+	if report.Mode != xraycfg.ModeReality {
+		t.Fatalf("classified mode = %q, want %q", report.Mode, xraycfg.ModeReality)
+	}
+}
+
 func TestEditPlanMatchesDryRunAndApply(t *testing.T) {
 	root, _, _ := editSandbox(t)
 	stubXrayTest(t, func(context.Context, string, string, []string) error { return nil })

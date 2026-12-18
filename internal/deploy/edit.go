@@ -733,6 +733,7 @@ func joinRollbackErr(current error, step string, err error) error {
 func editBase(paths host.Paths, raw []byte) (xraycfg.EditDefaults, string, error) {
 	var probe struct {
 		Inbounds []struct {
+			Protocol       string `json:"protocol"`
 			Listen         string `json:"listen"`
 			Port           int    `json:"port"`
 			StreamSettings struct {
@@ -750,9 +751,16 @@ func editBase(paths host.Paths, raw []byte) (xraycfg.EditDefaults, string, error
 	if err := json.Unmarshal(raw, &probe); err != nil {
 		return xraycfg.EditDefaults{}, "", fmt.Errorf("runtime config is not valid JSON: %w", err)
 	}
+	// `xray api enable` may place its dokodemo-door endpoint first. Classify the
+	// install from the first proxy inbound instead of inbounds[0], otherwise an
+	// api-first node reads as security "" and is misclassified as mode none.
 	security := ""
-	if len(probe.Inbounds) > 0 {
-		security = probe.Inbounds[0].StreamSettings.Security
+	for _, in := range probe.Inbounds {
+		if !strings.EqualFold(in.Protocol, "vless") {
+			continue
+		}
+		security = in.StreamSettings.Security
+		break
 	}
 	dir, dirErr := joinDir(paths, nginxDirRel)
 	if dirErr != nil {

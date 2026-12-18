@@ -254,7 +254,7 @@ func EditRuntime(raw []byte, base EditDefaults, req EditRequest) (Generated, Edi
 		g.Config = merged
 		blockApplied = applied
 	}
-	allow, err := editScopeFor(req, len(inbounds), base.RoutingBlock != nil)
+	allow, err := editScopeFor(req, len(inbounds), primaryInboundIndex(inbounds), base.RoutingBlock != nil)
 	if err != nil {
 		return Generated{}, EditResult{}, err
 	}
@@ -464,7 +464,7 @@ type editScope struct {
 	block bool
 }
 
-func editScopeFor(req EditRequest, inbounds int, block bool) (editScope, error) {
+func editScopeFor(req EditRequest, inbounds, primary int, block bool) (editScope, error) {
 	a := editScope{exact: map[string]bool{}, block: block}
 	if req.Transport != "" || req.WSPath != "" || req.XHTTPPathSet || req.GRPCServiceName != "" {
 		a.structural = true
@@ -474,7 +474,9 @@ func editScopeFor(req EditRequest, inbounds int, block bool) (editScope, error) 
 		return a, nil
 	}
 	if req.Port != 0 {
-		a.exact["inbounds[0].port"] = true
+		// The port belongs to the primary proxy inbound, which is not necessarily
+		// inbounds[0]: `xray api enable` can put its endpoint first.
+		a.exact[fmt.Sprintf("inbounds[%d].port", primary)] = true
 	}
 	if req.Listen != "" {
 		for i := 0; i < inbounds; i++ {
@@ -827,13 +829,16 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 	networks := make([]string, 0, len(inbounds))
 	var uuid, email, flow, wsPath, xhttpPath string
 	sharedUUID := true
-	for i, item := range inbounds {
+	proxySeen := false
+	for _, item := range inbounds {
 		inbound := asMap(item)
 		if !isVLESSInbound(inbound) {
 			// API/stats inbounds are not proxy transports; counting them would
 			// also misread their port as the primary ws/gRPC port.
 			continue
 		}
+		primary := !proxySeen
+		proxySeen = true
 		stream := asMap(inbound["streamSettings"])
 		network := asString(stream["network"])
 		if network == "" {
@@ -845,7 +850,7 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 			if p := asString(asMap(stream["wsSettings"])["path"]); p != "" {
 				wsPath = p
 			}
-			if i > 0 || spec.Mode == ModeTLS {
+			if !primary || spec.Mode == ModeTLS {
 				// TLS keeps its primary ws inbound on a pool port.
 				spec.WSPort = asInt(inbound["port"])
 			}
@@ -853,14 +858,14 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 			if s := asString(asMap(stream["grpcSettings"])["serviceName"]); s != "" {
 				spec.ServiceName = s
 			}
-			if i > 0 || spec.Mode == ModeTLS || spec.Mode == ModeNone {
+			if !primary || spec.Mode == ModeTLS || spec.Mode == ModeNone {
 				spec.GRPCPort = asInt(inbound["port"])
 			}
 		case TransportXHTTP:
 			if p := asString(asMap(stream["xhttpSettings"])["path"]); p != "" {
 				xhttpPath = p
 			}
-			if i > 0 || spec.Mode == ModeTLS || spec.Mode == ModeNone {
+			if !primary || spec.Mode == ModeTLS || spec.Mode == ModeNone {
 				spec.XHTTPPort = asInt(inbound["port"])
 			}
 		}
@@ -868,7 +873,7 @@ func editSpecFromRuntime(root map[string]any, base EditDefaults) (Spec, bool, er
 		if len(clients) > 0 {
 			c := asMap(clients[0])
 			id := asString(c["id"])
-			if i == 0 {
+			if primary {
 				uuid, email, flow = id, asString(c["email"]), asString(c["flow"])
 			} else if id != uuid {
 				sharedUUID = false
@@ -944,6 +949,18 @@ func multiUserInbound(root map[string]any) (int, int, string, bool) {
 		}
 	}
 	return 0, 0, "", false
+}
+
+// primaryInboundIndex reports the first regenerable proxy inbound. Auxiliary
+// endpoints (API/stats) may sit in front of it, so position 0 is not a safe
+// assumption.
+func primaryInboundIndex(inbounds []any) int {
+	for i, item := range inbounds {
+		if isVLESSInbound(asMap(item)) {
+			return i
+		}
+	}
+	return 0
 }
 
 // isVLESSInbound reports whether the inbound is a proxy entry the editor may

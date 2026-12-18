@@ -56,6 +56,36 @@ func TestRelayConfRejectsInvalidInput(t *testing.T) {
 	}
 }
 
+// TestShareDefaultsToProxyInAPIFirstConfig covers the same api-first layout as
+// the editor: the default selection means "the proxy inbound", so an endpoint at
+// index 0 must not turn a healthy node into "inbound 0 is not VLESS".
+func TestShareDefaultsToProxyInAPIFirstConfig(t *testing.T) {
+	g, err := Generate(Spec{Mode: ModeReality, Transport: TransportRaw, Domain: "www.example.org", Port: 18443})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := parseRuntime(g.Config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	apiInbound := map[string]any{
+		"listen": "127.0.0.1", "port": 10085, "protocol": "dokodemo-door",
+		"settings": map[string]any{"address": "127.0.0.1"}, "tag": "api",
+	}
+	root["inbounds"] = append([]any{apiInbound}, asSlice(root["inbounds"])...)
+	root["api"] = map[string]any{"tag": "api", "services": []any{"StatsService"}}
+	info, err := ShareConfig(mustJSON(root), ShareOptions{Host: "www.example.org", PublicPort: 18443})
+	if err != nil {
+		t.Fatalf("sharing an api-first config: %v", err)
+	}
+	if info.UUID == "" || !strings.Contains(info.ShareURI, info.UUID) {
+		t.Fatalf("share link lost the user id: %+v", info)
+	}
+	if info.Port != 18443 {
+		t.Fatalf("share port = %d, want 18443", info.Port)
+	}
+}
+
 func TestShareRefusesAmbiguousLoopbackNone(t *testing.T) {
 	g, err := Generate(Spec{Mode: ModeTLS, Transport: TransportWS, Domain: "example.com", Port: 10086})
 	if err != nil {

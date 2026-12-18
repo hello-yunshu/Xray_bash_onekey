@@ -55,6 +55,19 @@ func Share(raw []byte, inboundIndex int, host string, publicPort int) (ShareInfo
 // ShareConfig renders VLESS URI and Clash proxy for one inbound and one user.
 // host and publicPort override what is stored in the config (the config usually
 // keeps the loopback backend port when Nginx terminates TLS).
+// firstVLESSInbound reports the index of the first proxy inbound, skipping the
+// API/stats endpoint `xray api enable` can place in front of it.
+func firstVLESSInbound(root map[string]any) (int, bool) {
+	inbounds, _ := root["inbounds"].([]any)
+	for i, item := range inbounds {
+		in, _ := item.(map[string]any)
+		if protocol, _ := in["protocol"].(string); strings.EqualFold(protocol, "vless") {
+			return i, true
+		}
+	}
+	return 0, false
+}
+
 func ShareConfig(raw []byte, opts ShareOptions) (ShareInfo, error) {
 	root, err := decode(raw)
 	if err != nil {
@@ -63,6 +76,17 @@ func ShareConfig(raw []byte, opts ShareOptions) (ShareInfo, error) {
 	in, err := inboundAt(root, opts.InboundIndex)
 	if err != nil {
 		return ShareInfo{}, err
+	}
+	if protocol, _ := in["protocol"].(string); !strings.EqualFold(protocol, "vless") && opts.InboundIndex == 0 {
+		// `xray api enable` can put its dokodemo-door endpoint first. The default
+		// selection means "the proxy inbound", not literally index 0, so resolve
+		// the first VLESS entry instead of refusing a healthy node.
+		if index, ok := firstVLESSInbound(root); ok {
+			opts.InboundIndex = index
+			if in, err = inboundAt(root, index); err != nil {
+				return ShareInfo{}, err
+			}
+		}
 	}
 	if protocol, _ := in["protocol"].(string); !strings.EqualFold(protocol, "vless") {
 		return ShareInfo{}, fmt.Errorf("inbound %d is not VLESS", opts.InboundIndex)
