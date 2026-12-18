@@ -1,3 +1,17 @@
+# Round159 增量：VM 内业务闭环（事务信号 / 服务生命周期 / 数据面 / 升级）
+
+完整报告见 [report-cloud-round159-20261218.md](report-cloud-round159-20261218.md)，证据索引见 [evidence/round159-20261218/](evidence/round159-20261218/)。产品代码**未修改**；主机为重建的 TCG Debian 13（镜像 SHA512 与官方一致，`pid1=systemd`，`EMULATED_SYSTEMD_HOST`），不是真实 VPS。
+
+- **P1-A 事务阶段信号**：`change set-inbound-port` 与 `xray user add` 在配置已写入、服务重启中注入 SIGINT/Ctrl-C（zh/en，PTY 为真 `\x03`），**4/4 `ROLLED_BACK`**，rc=9，`serviceExit=-1`，readBack 的配置 SHA/端口/用户数与注入前一致，`xray -test` = OK，服务保持 active。首轮 PTY 采集顺序错误导致的 COMMITTED 原文保留并标注为无效信号例。
+- **服务生命周期**：真实 systemd 下 stop/start/restart 均 rc=0 且 MainPID 变化；`service reload` 被 systemd 真实拒绝（rc=1）；`ExecStartPre=/bin/false` 注入后 `status` 如实显示 `activating/failed`，产品未误报成功；失败循环触发 `Start request repeated too quickly`，需 `systemctl reset-failed`。`xray logs rotate enable` 在未装 logrotate 时明确拒绝且零写入，装上后 `logrotate -d` 真实 dry-run 覆盖 xray 与 nginx 两组日志。
+- **数据面**：产品 `xray config edit --public-port 8443` 后 Nginx 443→8443，真实 VLESS 客户端（`pinnedPeerCertSha256`）建立会话；经隧道 origin 请求成功，服务端 access log 记录 `[VLESS-ws-in -> direct] email: me@hey.run`；隧道公网出口 IP `203.0.113.10`，宿主代理对照 `203.0.113.12`；旧端口 reset、停服后失败、起服后恢复。Xray 26.11.9 Freedom 默认阻断私网目标，测试用 `finalRules` allow 仅为取证，随后恢复原始字节。
+- **安装/升级**：引擎 `26.10.31 → 26.11.9` 升级 `--keep-config` 保留配置 SHA 与用户；**Bash 遗留安装 → `bridge` 迁移 BLOCKED**：遗留安装器需要直连 GitHub/域名 TLS，本沙箱只有 HTTP 代理，Xray 下载失败并中止于 GeoData 布局。对 Go 根 `bridge audit` 得 `blocked/legacy-metadata-missing`。
+- **缺口项**：`service status`/`update status` 六语恒为同一机器契约（未本地化，已登记为契约说明，未改产品）；`stats` 真实计数 `uplink=333 downlink=702`（3 次隧道请求），重启后 `<nil>`，被阻断请求仍计 uplink=226。
+- **新发现（未改产品）**：`xray api enable` 后 `xray config edit --public-port` 失败 `unsupported inbound network combination [ws raw]`（api inbound 的 `streamSettings:null` 被当作 raw）；`--keep-config` 重装把公网端口重置为 443 且 `metadata.install.port=443`。
+- 正向签名更新仍 **BLOCKED**（无生产私钥）；公共 ACME、BBR、SIGKILL/ENOSPC 中断恢复、secondary/relay、18 屏 owner 接受仍 NOT_RUN。状态不变：**NO_GO / OPEN，RELEASE_AUTHORIZED=NO**。
+
+---
+
 # Round158 增量：沙箱余项（用户信号 / 非交互 / 五类命令六语 / D2 对照）
 
 本轮不改变历史结论与账本分母，完整报告见 [report-cloud-round158-20261218.md](report-cloud-round158-20261218.md)，D2 对照与影响分析见 [d2-task-parity-round158-20261218.md](d2-task-parity-round158-20261218.md)。产品代码**未修改**（`git diff --stat 8c36c7794..HEAD -- internal cmd` 为空）。

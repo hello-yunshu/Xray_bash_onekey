@@ -1,0 +1,1071 @@
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[OK]  当前用户是 root 用户, 开始安装 
+[OK]  当前系统为 Debian 13 trixie 
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 file:/etc/apt/mirrors/debian-security.list Mirrorlist [39 B]
+Get:3 https://deb.debian.org/debian trixie InRelease [140 kB]
+Get:4 https://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:5 https://deb.debian.org/debian trixie-backports InRelease [54.0 kB]
+Get:6 https://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:7 https://deb.debian.org/debian trixie/main Sources [10.5 MB]
+Get:8 https://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:9 https://deb.debian.org/debian trixie/main Translation-en [6486 kB]
+Get:10 https://deb.debian.org/debian trixie-updates/main Sources [1400 B]
+Get:11 https://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:12 https://deb.debian.org/debian trixie-updates/main Translation-en [1032 B]
+Get:13 https://deb.debian.org/debian trixie-backports/main Sources [366 kB]
+Get:14 https://deb.debian.org/debian trixie-backports/main amd64 Packages [332 kB]
+Get:15 https://deb.debian.org/debian trixie-backports/main Translation-en [257 kB]
+Get:16 https://deb.debian.org/debian-security trixie-security/main Sources [279 kB]
+Get:17 https://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+Get:18 https://deb.debian.org/debian-security trixie-security/main Translation-en [198 kB]
+Fetched 28.8 MB in 38s (761 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  bc
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 0
+  Download size: 103 kB
+  Space needed: 242 kB / 1893 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 bc amd64 1.07.1-4 [103 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 103 kB in 2s (67.9 kB/s)
+Selecting previously unselected package bc.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 20627 files and directories currently installed.)
+Preparing to unpack .../archives/bc_1.07.1-4_amd64.deb ...
+Unpacking bc (1.07.1-4) ...
+Setting up bc (1.07.1-4) ...
+Processing triggers for man-db (2.13.1-1) ...
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  jq
+
+Installing dependencies:
+  libjq1  libonig5
+
+Summary:
+  Upgrading: 0, Installing: 3, Removing: 0, Not Upgrading: 0
+  Download size: 436 kB
+  Space needed: 1271 kB / 1893 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 libonig5 amd64 6.9.9-1+b1 [189 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 libjq1 amd64 1.7.1-6+deb13u4 [168 kB]
+Get:4 https://deb.debian.org/debian trixie/main amd64 jq amd64 1.7.1-6+deb13u4 [78.9 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 436 kB in 2s (202 kB/s)
+Selecting previously unselected package libonig5:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 20645 files and directories currently installed.)
+Preparing to unpack .../libonig5_6.9.9-1+b1_amd64.deb ...
+Unpacking libonig5:amd64 (6.9.9-1+b1) ...
+Selecting previously unselected package libjq1:amd64.
+Preparing to unpack .../libjq1_1.7.1-6+deb13u4_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-6+deb13u4) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../jq_1.7.1-6+deb13u4_amd64.deb ...
+Unpacking jq (1.7.1-6+deb13u4) ...
+Setting up libonig5:amd64 (6.9.9-1+b1) ...
+Setting up libjq1:amd64 (1.7.1-6+deb13u4) ...
+Setting up jq (1.7.1-6+deb13u4) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[OK]  安装 bc jq 完成 
+[警告]  在线版本元数据未签名(兼容期), 请尽快更新签名元数据 
+[OK]  下载最新脚本 完成 
+'unknown': unknown terminal type.
+/usr/bin/bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+[OK]  当前用户是 root 用户, 开始安装 
+[信息]  正在更新 Xray 管理脚本，请勿关闭终端…… 
+[2/6] 检测 Rill Xray AI 运维助手 ... 处理中
+[2/6] 检测 Rill Xray AI 运维助手 ... — 未安装
+[3/6] 下载并校验 Rill 更新包 ... 处理中
+[3/6] 下载并校验 Rill 更新包 ... — 跳过
+[4/6] 更新 Rill 核心组件 ... — 跳过
+[5/6] 恢复 AI 工作状态 ... — 跳过
+[6/6] 运行升级后健康检查 ... 处理中
+[6/6] 运行升级后健康检查 ... ✓
+[OK]  当前用户是 root 用户, 开始安装 
+[OK]  当前系统为 Debian 13 trixie 
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 file:/etc/apt/mirrors/debian-security.list Mirrorlist [39 B]
+Hit:3 https://deb.debian.org/debian trixie InRelease
+Hit:4 https://deb.debian.org/debian trixie-updates InRelease
+Hit:5 https://deb.debian.org/debian trixie-backports InRelease
+Hit:6 https://deb.debian.org/debian-security trixie-security InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+All packages are up to date.
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  git
+
+Installing dependencies:
+  git-man             libngtcp2-16              perl
+  libcurl3t64-gnutls  libngtcp2-crypto-gnutls8  perl-modules-5.40
+  liberror-perl       libperl5.40
+  libgdbm-compat4t64  patch
+
+Suggested packages:
+  git-doc    git-cvs        perl-doc
+  git-email  git-mediawiki  libterm-readline-gnu-perl
+  git-gui    git-svn        | libterm-readline-perl-perl
+  gitk       ed             make
+  gitweb     diffutils-doc  libtap-harness-archive-perl
+
+Summary:
+  Upgrading: 0, Installing: 11, Removing: 0, Not Upgrading: 0
+  Download size: 19.4 MB
+  Space needed: 106 MB / 1891 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+Get:4 https://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+Get:5 https://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+Get:6 https://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+Get:7 https://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+Get:8 https://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+Get:9 https://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+Get:10 https://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+Get:11 https://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+Get:12 https://deb.debian.org/debian trixie/main amd64 patch amd64 2.8-2+deb13u1 [134 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 19.4 MB in 4s (5056 kB/s)
+Selecting previously unselected package perl-modules-5.40.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 20667 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+Selecting previously unselected package libgdbm-compat4t64:amd64.
+Preparing to unpack .../01-libgdbm-compat4t64_1.24-2_amd64.deb ...
+Unpacking libgdbm-compat4t64:amd64 (1.24-2) ...
+Selecting previously unselected package libperl5.40:amd64.
+Preparing to unpack .../02-libperl5.40_5.40.1-6+deb13u1_amd64.deb ...
+Unpacking libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../03-perl_5.40.1-6+deb13u1_amd64.deb ...
+Unpacking perl (5.40.1-6+deb13u1) ...
+Selecting previously unselected package libngtcp2-16:amd64.
+Preparing to unpack .../04-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+Preparing to unpack .../05-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libcurl3t64-gnutls:amd64.
+Preparing to unpack .../06-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../07-liberror-perl_0.17030-1_all.deb ...
+Unpacking liberror-perl (0.17030-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../08-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+Unpacking git-man (1:2.47.3-0+deb13u1) ...
+Selecting previously unselected package git.
+Preparing to unpack .../09-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+Unpacking git (1:2.47.3-0+deb13u1) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../10-patch_2.8-2+deb13u1_amd64.deb ...
+Unpacking patch (2.8-2+deb13u1) ...
+Setting up libgdbm-compat4t64:amd64 (1.24-2) ...
+Setting up patch (2.8-2+deb13u1) ...
+Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+Setting up git-man (1:2.47.3-0+deb13u1) ...
+Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Setting up libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+Setting up perl (5.40.1-6+deb13u1) ...
+Setting up liberror-perl (0.17030-1) ...
+Setting up git (1:2.47.3-0+deb13u1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  lsof
+
+Installing dependencies:
+  liblsof0
+
+Summary:
+  Upgrading: 0, Installing: 2, Removing: 0, Not Upgrading: 0
+  Download size: 449 kB
+  Space needed: 738 kB / 1778 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 liblsof0 amd64 4.99.4+dfsg-2 [134 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 lsof amd64 4.99.4+dfsg-2 [316 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 449 kB in 2s (201 kB/s)
+Selecting previously unselected package liblsof0.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24001 files and directories currently installed.)
+Preparing to unpack .../liblsof0_4.99.4+dfsg-2_amd64.deb ...
+Unpacking liblsof0 (4.99.4+dfsg-2) ...
+Selecting previously unselected package lsof.
+Preparing to unpack .../lsof_4.99.4+dfsg-2_amd64.deb ...
+Unpacking lsof (4.99.4+dfsg-2) ...
+Setting up liblsof0 (4.99.4+dfsg-2) ...
+Setting up lsof (4.99.4+dfsg-2) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  qrencode
+
+Installing dependencies:
+  libqrencode4
+
+Summary:
+  Upgrading: 0, Installing: 2, Removing: 0, Not Upgrading: 0
+  Download size: 81.7 kB
+  Space needed: 172 kB / 1777 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 libqrencode4 amd64 4.1.1-2 [39.8 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 qrencode amd64 4.1.1-2 [41.9 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 81.7 kB in 2s (54.2 kB/s)
+Selecting previously unselected package libqrencode4:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24031 files and directories currently installed.)
+Preparing to unpack .../libqrencode4_4.1.1-2_amd64.deb ...
+Unpacking libqrencode4:amd64 (4.1.1-2) ...
+Selecting previously unselected package qrencode.
+Preparing to unpack .../qrencode_4.1.1-2_amd64.deb ...
+Unpacking qrencode (4.1.1-2) ...
+Setting up libqrencode4:amd64 (4.1.1-2) ...
+Setting up qrencode (4.1.1-2) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[OK]  安装 bc curl dbus git jq lsof python3 qrencode 完成 
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  cron
+
+Installing dependencies:
+  bsd-mailx           exim4-daemon-light      libidn12         libunbound8
+  cron-daemon-common  libevent-2.1-7t64       liblockfile-bin
+  exim4-base          libfile-fcntllock-perl  liblockfile1
+  exim4-config        libgnutls-dane0t64      libnsl2
+
+Suggested packages:
+  anacron        bat               spf-tools-perl  dns-root-data
+  logrotate      exim4-doc-html    swaks
+  checksecurity  | exim4-doc-info  gcc
+  supercat       eximon4           | c-compiler
+
+Summary:
+  Upgrading: 0, Installing: 14, Removing: 0, Not Upgrading: 0
+  Download size: 3650 kB
+  Space needed: 7908 kB / 1777 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 file:/etc/apt/mirrors/debian-security.list Mirrorlist [39 B]
+Get:3 https://deb.debian.org/debian trixie/main amd64 cron-daemon-common all 3.0pl1-197 [17.8 kB]
+Get:4 https://deb.debian.org/debian trixie/main amd64 cron amd64 3.0pl1-197 [87.4 kB]
+Get:5 https://deb.debian.org/debian trixie/main amd64 liblockfile-bin amd64 1.17-2 [15.8 kB]
+Get:6 https://deb.debian.org/debian trixie/main amd64 libfile-fcntllock-perl amd64 0.22-4+b4 [34.6 kB]
+Get:7 https://deb.debian.org/debian trixie/main amd64 libevent-2.1-7t64 amd64 2.1.13-stable-1~deb13u1 [183 kB]
+Get:8 https://deb.debian.org/debian trixie/main amd64 libgnutls-dane0t64 amd64 3.8.9-3+deb13u4 [456 kB]
+Get:9 https://deb.debian.org/debian trixie/main amd64 libidn12 amd64 1.43-1 [47.7 kB]
+Get:10 https://deb.debian.org/debian-security trixie-security/main amd64 exim4-config all 4.98.2-1+deb13u7 [251 kB]
+Get:11 https://deb.debian.org/debian-security trixie-security/main amd64 exim4-base amd64 4.98.2-1+deb13u7 [1144 kB]
+Get:12 https://deb.debian.org/debian-security trixie-security/main amd64 libunbound8 amd64 1.26.3-0+deb13u1 [645 kB]
+Get:13 https://deb.debian.org/debian trixie/main amd64 libnsl2 amd64 1.3.0-3+b3 [40.6 kB]
+Get:14 https://deb.debian.org/debian-security trixie-security/main amd64 exim4-daemon-light amd64 4.98.2-1+deb13u7 [633 kB]
+Get:15 https://deb.debian.org/debian trixie/main amd64 liblockfile1 amd64 1.17-2 [11.9 kB]
+Get:16 https://deb.debian.org/debian trixie/main amd64 bsd-mailx amd64 8.1.2-0.20220412cvs-1.1 [82.2 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Preconfiguring packages ...
+Fetched 3650 kB in 36s (101 kB/s)
+Selecting previously unselected package cron-daemon-common.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24046 files and directories currently installed.)
+Preparing to unpack .../cron-daemon-common_3.0pl1-197_all.deb ...
+Unpacking cron-daemon-common (3.0pl1-197) ...
+Setting up cron-daemon-common (3.0pl1-197) ...
+Creating group 'crontab' with GID 987.
+
+Selecting previously unselected package cron.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24065 files and directories currently installed.)
+Preparing to unpack .../00-cron_3.0pl1-197_amd64.deb ...
+Unpacking cron (3.0pl1-197) ...
+Selecting previously unselected package liblockfile-bin.
+Preparing to unpack .../01-liblockfile-bin_1.17-2_amd64.deb ...
+Unpacking liblockfile-bin (1.17-2) ...
+Selecting previously unselected package exim4-config.
+Preparing to unpack .../02-exim4-config_4.98.2-1+deb13u7_all.deb ...
+Unpacking exim4-config (4.98.2-1+deb13u7) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../03-libfile-fcntllock-perl_0.22-4+b4_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-4+b4) ...
+Selecting previously unselected package exim4-base.
+Preparing to unpack .../04-exim4-base_4.98.2-1+deb13u7_amd64.deb ...
+Unpacking exim4-base (4.98.2-1+deb13u7) ...
+Selecting previously unselected package libevent-2.1-7t64:amd64.
+Preparing to unpack .../05-libevent-2.1-7t64_2.1.13-stable-1~deb13u1_amd64.deb ...
+Unpacking libevent-2.1-7t64:amd64 (2.1.13-stable-1~deb13u1) ...
+Selecting previously unselected package libunbound8:amd64.
+Preparing to unpack .../06-libunbound8_1.26.3-0+deb13u1_amd64.deb ...
+Unpacking libunbound8:amd64 (1.26.3-0+deb13u1) ...
+Selecting previously unselected package libgnutls-dane0t64:amd64.
+Preparing to unpack .../07-libgnutls-dane0t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls-dane0t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package libidn12:amd64.
+Preparing to unpack .../08-libidn12_1.43-1_amd64.deb ...
+Unpacking libidn12:amd64 (1.43-1) ...
+Selecting previously unselected package libnsl2:amd64.
+Preparing to unpack .../09-libnsl2_1.3.0-3+b3_amd64.deb ...
+Unpacking libnsl2:amd64 (1.3.0-3+b3) ...
+Selecting previously unselected package exim4-daemon-light.
+Preparing to unpack .../10-exim4-daemon-light_4.98.2-1+deb13u7_amd64.deb ...
+Unpacking exim4-daemon-light (4.98.2-1+deb13u7) ...
+Selecting previously unselected package liblockfile1:amd64.
+Preparing to unpack .../11-liblockfile1_1.17-2_amd64.deb ...
+Unpacking liblockfile1:amd64 (1.17-2) ...
+Selecting previously unselected package bsd-mailx.
+Preparing to unpack .../12-bsd-mailx_8.1.2-0.20220412cvs-1.1_amd64.deb ...
+Unpacking bsd-mailx (8.1.2-0.20220412cvs-1.1) ...
+Setting up liblockfile-bin (1.17-2) ...
+Setting up libfile-fcntllock-perl (0.22-4+b4) ...
+Setting up cron (3.0pl1-197) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/cron.service' → '/usr/lib/systemd/system/cron.service'.
+
+Setting up libevent-2.1-7t64:amd64 (2.1.13-stable-1~deb13u1) ...
+Setting up libunbound8:amd64 (1.26.3-0+deb13u1) ...
+Setting up libgnutls-dane0t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up libidn12:amd64 (1.43-1) ...
+Setting up exim4-config (4.98.2-1+deb13u7) ...
+Adding system-user for exim (v4)
+Setting up libnsl2:amd64 (1.3.0-3+b3) ...
+Setting up liblockfile1:amd64 (1.17-2) ...
+Setting up exim4-base (4.98.2-1+deb13u7) ...
+exim: DB upgrade, deleting hints-db
+Created symlink '/etc/systemd/system/timers.target.wants/exim4-base.timer' → '/usr/lib/systemd/system/exim4-base.timer'.
+
+exim4-base.service is a disabled or a static unit, not starting it.
+Setting up exim4-daemon-light (4.98.2-1+deb13u7) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/exim4.service' → '/usr/lib/systemd/system/exim4.service'.
+
+Setting up bsd-mailx (8.1.2-0.20220412cvs-1.1) ...
+update-alternatives: using /usr/bin/bsd-mailx to provide /usr/bin/mailx (mailx) in auto mode
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[OK]  安装 cron 完成 
+[OK]  crontab 自启动配置 完成 
+[OK]  已安装 iputils-ping 
+[OK]  Nginx 链接库安装 完成 
+
+ 确定公网IP信息 
+ 请选择公网IP为IPv4或IPv6 
+1: 自动检测 (IPv4/IPv6) (推荐)
+2: IPv4 (默认)
+3: IPv6
+4: 手动输入
+[OK]  正在获取公网IP信息, 请耐心等待 
+公网IP/域名: 203.0.113.10
+
+ 确定端口 
+
+ 是否需要自定义 Xray 用户名 [Y/N]? 
+ Xray 用户名 (email): dec90a@hey.run 
+
+ 是否需要自定义字符串映射 (UUIDv5) [Y/N]? 
+ UUID 映射字符串: 1fac7c 
+ UUID: 7dc2eebb-0306-5fac-945d-767ac0b900ca 
+
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Installing:
+  nmap
+
+Installing dependencies:
+  libblas3  liblinear4  liblua5.4-0  nmap-common
+
+Suggested packages:
+  liblinear-tools  liblinear-dev  ncat  ndiff  zenmap
+
+Summary:
+  Upgrading: 0, Installing: 5, Removing: 0, Not Upgrading: 0
+  Download size: 6670 kB
+  Space needed: 28.7 MB / 1767 MB available
+
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:2 https://deb.debian.org/debian trixie/main amd64 libblas3 amd64 3.12.1-6 [160 kB]
+Get:3 https://deb.debian.org/debian trixie/main amd64 liblinear4 amd64 2.3.0+dfsg-5+b2 [41.7 kB]
+Get:4 https://deb.debian.org/debian trixie/main amd64 liblua5.4-0 amd64 5.4.7-1+b2 [147 kB]
+Get:5 https://deb.debian.org/debian trixie/main amd64 nmap-common all 7.95+dfsg-3 [4392 kB]
+Get:6 https://deb.debian.org/debian trixie/main amd64 nmap amd64 7.95+dfsg-3 [1931 kB]
+apt-listchanges: Can't set locale; make sure $LC_* and $LANG are correct!
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = "zh_CN.UTF-8",
+	LC_CTYPE = (unset),
+	LC_NUMERIC = (unset),
+	LC_COLLATE = (unset),
+	LC_TIME = (unset),
+	LC_MESSAGES = (unset),
+	LC_MONETARY = (unset),
+	LC_ADDRESS = (unset),
+	LC_IDENTIFICATION = (unset),
+	LC_MEASUREMENT = (unset),
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("C.UTF-8").
+Fetched 6670 kB in 3s (1930 kB/s)
+Selecting previously unselected package libblas3:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 24374 files and directories currently installed.)
+Preparing to unpack .../libblas3_3.12.1-6_amd64.deb ...
+Unpacking libblas3:amd64 (3.12.1-6) ...
+Selecting previously unselected package liblinear4:amd64.
+Preparing to unpack .../liblinear4_2.3.0+dfsg-5+b2_amd64.deb ...
+Unpacking liblinear4:amd64 (2.3.0+dfsg-5+b2) ...
+Selecting previously unselected package liblua5.4-0:amd64.
+Preparing to unpack .../liblua5.4-0_5.4.7-1+b2_amd64.deb ...
+Unpacking liblua5.4-0:amd64 (5.4.7-1+b2) ...
+Selecting previously unselected package nmap-common.
+Preparing to unpack .../nmap-common_7.95+dfsg-3_all.deb ...
+Unpacking nmap-common (7.95+dfsg-3) ...
+Selecting previously unselected package nmap.
+Preparing to unpack .../nmap_7.95+dfsg-3_amd64.deb ...
+Unpacking nmap (7.95+dfsg-3) ...
+Setting up libblas3:amd64 (3.12.1-6) ...
+update-alternatives: using /usr/lib/x86_64-linux-gnu/blas/libblas.so.3 to provide /usr/lib/x86_64-linux-gnu/libblas.so.3 (libblas.so.3-x86_64-linux-gnu) in auto mode
+Setting up nmap-common (7.95+dfsg-3) ...
+Setting up liblua5.4-0:amd64 (5.4.7-1+b2) ...
+Setting up liblinear4:amd64 (2.3.0+dfsg-5+b2) ...
+Setting up nmap (7.95+dfsg-3) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[OK]  安装 nmap 完成 
+
+ 请输入一个域名 (e.g. bing.com)
+域名必须支持 TLSv1.3、X25519、H2, 且不能跳转
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  值为空, 请重新输入! 
+[错误]  输入已结束, 操作取消 
