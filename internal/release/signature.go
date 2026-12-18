@@ -27,7 +27,7 @@ const signaturePrefix = "ed25519:"
 // (shell_versions_pubkey_pem); the two secrets are rotated independently.
 // Override only for tests and operations with IDLELEO_RELEASE_PUBKEY_FILE.
 const releasePublicKeyPEM = `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEACWmX4juhphiHOwD+Vr/JM+03XA+nmdQATBC7A80YMt0=
+MCowBQYDK2VwAyEABcpZ36XVT/SC6eNK5boYnnHsck5W7NOLa2NSJLXgusg=
 -----END PUBLIC KEY-----
 `
 
