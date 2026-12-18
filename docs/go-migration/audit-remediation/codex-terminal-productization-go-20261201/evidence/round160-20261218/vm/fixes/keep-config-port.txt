@@ -1,0 +1,20 @@
+Round160 defect 2: --keep-config reinstall must not reset the front port
+State before: metadata.install.port=8443, config sha256=16b3dc2dbebc...dcfca
+
+  $ sudo -E idleleo --lang en xray install --mode tls --binary /usr/local/bin/xray \
+        --keep-config --domain example.com --json
+  rc=0; nginxManaged=true nginxVerified=true
+  metadata.install.port=8443   (unchanged)
+  config sha256=16b3dc2dbebc...dcfca (unchanged; preserved)
+  ss: 0.0.0.0:8443 (and ::) only
+
+  $ ... --keep-config --domain example.com --port 9443 --json
+  rc=0; mode=tls nginx=true
+  metadata.install.port=9443
+  ss: 0.0.0.0:9443 and [::]:9443
+
+  $ ... --keep-config --domain example.com --port 8443 --json   # restore
+  rc=0; metadata.install.port=8443; 4 listeners on 8443
+
+Before the fix the same reinstall rewrote the front on the TLS default 443 and
+recorded metadata.install.port=443 (Round159 observation).

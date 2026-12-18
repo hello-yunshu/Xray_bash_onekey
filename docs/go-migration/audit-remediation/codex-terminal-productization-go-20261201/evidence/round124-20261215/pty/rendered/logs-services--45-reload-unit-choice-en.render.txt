@@ -1,0 +1,24 @@
+  Reload service configuration / View service status
+
+  Select the managed service:
+
+  1  Xray
+  2  Nginx
+
+  0  Cancel
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

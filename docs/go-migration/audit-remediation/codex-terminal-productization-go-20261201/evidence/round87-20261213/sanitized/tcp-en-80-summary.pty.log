@@ -1,0 +1,54 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Menu › Network and security[0m
+
+  [36mG[0m  Guard and blocking
+[2m   Policy, decoy and blocked destinations[0m
+  [36mF[0m  Firewall and Fail2ban
+[2m   Allowed ports, protection and bans[0m
+  [36mT[0m  TCP and BBR
+[2m   Inspect, apply or roll back network tuning[0m
+  [36mB[0m  Load balancing and relay
+[2m   Upstreams, relay targets and backends[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0mt
+[2J[H[1;36m  Menu › Network and security › TCP and BBR[0m
+
+  [36m1[0m  View TCP tuning status
+  [36m2[0m  Preview TCP tuning
+  [36m3[0m  Apply TCP tuning
+  [36m4[0m  Roll back TCP tuning
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  View TCP tuning status / TCP and BBR[0m
+
+[0m  Congestion control: cubic · queue discipline: Unknown[0m
+[2m  No Idleleo-managed TCP configuration file is present.[0m
+[33m  No TCP transaction journal is present.[0m
+[33m  Conflicts: 0 · status warnings: 2. Open details for available algorithms;[0m
+[33m  raw paths and diagnostics stay in CLI/advanced view.[0m
+
+  [36m2[0m  View available algorithms and transaction profile
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m

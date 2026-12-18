@@ -1,0 +1,4 @@
+managed-by=idleleo
+format=2
+file=fullchain.pem	type=regular	sha256=97acf7a589aad9798763fe8fc8fe6283ada2c0daa6b0ec432647208baff0d5c7
+file=key.pem	type=regular	sha256=ff3675865e1ea3f8aa68e9e04dd4b7de79e1f4e31d655bf4d63714f4b24fd49d

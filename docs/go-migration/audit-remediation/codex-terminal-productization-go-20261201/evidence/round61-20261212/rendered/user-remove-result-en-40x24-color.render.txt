@@ -1,0 +1,24 @@
+  Remove a user…
+
+  Committed; verification incomplete
+  Transaction state: COMMITTED
+  Target: r61en40x24color
+  ✓ Configuration committed.
+  ! Old-session disconnect timing was
+  not verified; new connections for
+  this user should be rejected.
+  Next: return to the user list and
+  confirm the entry is gone; verify
+  any active-client impact separately.
+
+  0  Return to Users   ·   ?  Help
+  L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+

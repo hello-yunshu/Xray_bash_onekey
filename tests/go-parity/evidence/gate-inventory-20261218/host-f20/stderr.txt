@@ -1,0 +1,1 @@
+FAIL S3 status lists the four Nginx jails: ['nginx-badbots', 'nginx-botsearch', 'nginx-no-host', 'nginx-tls-error', 'sshd']

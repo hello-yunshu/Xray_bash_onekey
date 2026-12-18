@@ -1,0 +1,12 @@
+{
+  "dryRun": true,
+  "noChanges": false,
+  "changed": [
+    "port",
+    "public-port"
+  ],
+  "oldSha256": "4dbcde6f5bb99ca804f8c02b6f95a39b86446ebdd3499e9c478be7f2f9e6b921",
+  "exitCode": 0,
+  "candidate": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
+  "observed": "Round39 candidate accepted the occupied port during dry-run; no apply was executed."
+}

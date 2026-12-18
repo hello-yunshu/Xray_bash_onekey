@@ -1,0 +1,6 @@
+{"phase": "G", "pass": 52, "fail": 0,
+ "candidateSha256": "c2e8e90814e072af1efe81ab18964b7c759bcb248278e185c6658efbf29dc55e",
+ "domain": "node.local", "acmeDirectory": "https://pebble:14000/dir",
+ "oldCertificate": {"sha256": "657CB73603E79B23CE3D39138683DDE1C16B651413E7A3BC99ADA006551CC4B6", "serial": "62073233237A703CDBFEC1AF6A44DD19553E5B05", "issuer": "CN = node.local", "notAfter": "Dec 27 06:41:10 2026 GMT"},
+ "newCertificate": {"sha256": "572F09551E47AF23CBA2B5993A4E7D5DC0AB33A9C42B063F2AA7A136A4AEB2D8", "serial": "26A5EC983FF32FDF", "issuer": "CN = Pebble Intermediate CA 34734b", "notAfter": "Mar  7 06:41:25 2027 GMT"},
+ "xrayRestartsBefore": "0", "xrayRestartsAfter": "0"}

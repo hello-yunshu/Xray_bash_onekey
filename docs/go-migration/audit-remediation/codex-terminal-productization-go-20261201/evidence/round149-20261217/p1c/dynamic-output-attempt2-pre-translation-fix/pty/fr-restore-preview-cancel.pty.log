@@ -1,0 +1,114 @@
+6
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  Xray Inconnu                            Nginx S/O[0m
+[0m  Reality + raw                           Port public 443[0m
+[0m  Utilisateurs 0                          Cert. S/O[0m
+
+[33m  État du service non détecté. Revérifiez l’état ou lancez un diagnostic.[0m
+  [36mD[0m  Lancer le diagnostic
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m[2J[H[1;36m  Idleleo / Maintenance et mises à jour[0m
+
+[33m  La source de mise à jour du gestionnaire n’est pas configurée. La[0m
+[33m  vérification et l’application sont des actions distinctes.[0m
+
+  [36m1[0m  Mises à jour : état / vérification / application confirmée
+  [36m2[0m  Composants et GeoData
+  [36m3[0m  Sauvegarde et restauration
+  [36m4[0m  Migration et réparation
+  [36m5[0m  Désinstallation
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m3
+[2J[H[1;36m  Maintenance et mises à jour / Sauvegarde et restauration[0m
+
+  [36m1[0m  Créer une sauvegarde (clés incluses)…
+  [36m2[0m  Vérifier la sauvegarde
+  [36m3[0m  Restaurer depuis une sauvegarde…
+  [36m4[0m  Récupérer une transaction interrompue
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m3
+[2J[H[1;36m  Restaurer depuis une sauvegarde…[0m
+
+[0m  Chemin de l’archive de sauvegarde (saisissez 0 pour annuler)[0m
+[2m  Choisissez une archive de sauvegarde par son numéro. Les plus récentes sont[0m
+[2m  en premier.[0m
+[0m  1  fixture.tar.gz[0m
+[0mTaille : 476 octets · modifié : 2026-12-17T12:54:11Z[0m
+[2m  A Saisir le chemin de l’archive…[0m
+
+[2m  0  Annuler[0m
+
+[1m  Numéro d’archive, N/P pour les pages, A pour le chemin, ou 0 pour annuler : ›[0m
+[1m  Numéro d’archive, N/P pour les pages, A pour le chemin, ou 0 pour annuler : › [0m1
+[2J[H[1;36m  Restaurer depuis une sauvegarde…[0m
+
+[0m  Fichiers à restaurer (aperçu uniquement) :[0m
+[2m  Archive sélectionnée :[0m
+[2m  <sandbox-root>/etc/idleleo/backup/fixture.tar.gz[0m
+[2m  Simulation : 1 fichiers depuis[0m
+[2m  <sandbox-root>/etc/idleleo/backup/fixture.tar.gz[0m
+[0m  1 entrées vérifiées ; 0 fichiers seraient ajoutés ou remplacés.[0m
+[2m  Inchangé : etc/idleleo/conf/xray/config.json[0m
+[33m  La restauration remplace les fichiers listés et conserve une sauvegarde[0m
+[33m  préalable. Aucun service ne redémarre dans cet environnement isolé.[0m
+[0m  Appliquer cette restauration pour remplacer les fichiers listés et conserver[0m
+[0m  une sauvegarde préalable ?[0m
+[33m  Annulation par défaut. Choisissez 1 pour continuer.[0m
+
+  [36m1[0m  Continuer
+[2m  0  Annuler[0m
+[1m  Confirmer l’action › [0m0
+[2J[H[2m  Annulé ; aucune modification effectuée.[0m
+[2J[H[1;36m  Maintenance et mises à jour / Sauvegarde et restauration[0m
+
+  [36m1[0m  Créer une sauvegarde (clés incluses)…
+  [36m2[0m  Vérifier la sauvegarde
+  [36m3[0m  Restaurer depuis une sauvegarde…
+  [36m4[0m  Récupérer une transaction interrompue
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0
+[2J[H[1;36m  Idleleo / Maintenance et mises à jour[0m
+
+[33m  La source de mise à jour du gestionnaire n’est pas configurée. La[0m
+[33m  vérification et l’application sont des actions distinctes.[0m
+
+  [36m1[0m  Mises à jour : état / vérification / application confirmée
+  [36m2[0m  Composants et GeoData
+  [36m3[0m  Sauvegarde et restauration
+  [36m4[0m  Migration et réparation
+  [36m5[0m  Désinstallation
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  Xray Inconnu                            Nginx S/O[0m
+[0m  Reality + raw                           Port public 443[0m
+[0m  Utilisateurs 0                          Cert. S/O[0m
+
+[33m  État du service non détecté. Revérifiez l’état ou lancez un diagnostic.[0m
+  [36mD[0m  Lancer le diagnostic
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m0

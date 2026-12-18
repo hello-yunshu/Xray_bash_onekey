@@ -1,0 +1,13 @@
+变更摘要 / migration summary (root=/tmp/bridge-audit-fixture)
+verdict=needs-fix role=node tls=Reality transport=raw port=9443 nginxRequired=false
+legacyVersion=3.3.4 xrayVersion=26.10.31 users=1
+runtime=/tmp/bridge-audit-fixture/etc/idleleo/conf/xray/config.json bytes=1692 sha256=2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239
+certificates=0 nginxFiles=0 projectCronLines=1 geoLegacyCron=false
+certRenewalInventory=complete:true domain:node.example writers:0 blockers:0
+entry=/tmp/bridge-audit-fixture/usr/bin/idleleo symlink=true target=../../etc/idleleo/install.sh
+rill=status:absent installed:false mode: observationAge:0s sha256:
+customItems=0
+permissionFixes=0
+scheduledJobs=[auto-update cert-renew geodata-refresh stats-collect]
+degraded=auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)
+finding[fix]: xray-unit-missing xray.service is missing; service semantics cannot be preserved

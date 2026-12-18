@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "source": "internal/i18n/catalog.json menu.certStatus.* messages",
+  "reviewType": "model-assisted semantic preflight; not native-speaker review",
+  "reviewBoundary": "No strings were marked reviewed. Persian/RTL and all other locale wording still require native-speaker and product review.",
+  "findings": [
+    {
+      "key": "menu.certStatus.notRecorded",
+      "locale": "ru",
+      "finding": "The earlier candidate не записано sounded like “not written”; changed to не указано (“not specified”). Remains unreviewed."
+    },
+    {
+      "key": "menu.certStatus.validityLine",
+      "locales": [
+        "fr",
+        "fa",
+        "ru",
+        "ko"
+      ],
+      "finding": "Made the renewal-window wording explicit; Russian day counts use neutral дн. abbreviation to avoid declension problems."
+    },
+    {
+      "key": "menu.certStatus.durationDays",
+      "finding": "The view now renders 720h as localized 30 days rather than a raw Go duration string."
+    },
+    {
+      "key": "menu.certStatus.*",
+      "finding": "No obvious safety-semantic reversal found in fa/fr/ru/ko in this model preflight; this does not certify native fluency, Persian RTL shaping, or accessibility."
+    }
+  ]
+}

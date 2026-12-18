@@ -1,0 +1,24 @@
+  Remove a user…
+
+  Target: r59en
+  Inbound: VLESS-ws-in · 18128
+  Other users and shared short IDs stay unchanged. Existing sessions may be
+  interrupted; applying removal writes config and restarts Xray, and new
+  connections for this user fail.
+  Default is cancel. Choose 1 to continue.
+
+  1  Continue
+  0  Cancel
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+
+

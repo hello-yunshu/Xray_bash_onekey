@@ -1,0 +1,9 @@
+capturedAt=2026-12-12T01:16:30Z
+container=idleleo-r49-error-matrix
+fault=OUTPUT TCP REJECT dport 18444 only; removed after each attempt
+iptablesOUTPUT=-P OUTPUT ACCEPT;
+configSHA256=49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d
+xray=active
+listeners:
+LISTEN 0      4096               *:8443            *:*    users:(("xray",pid=4853,fd=3))
+candidateSHA256=2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2

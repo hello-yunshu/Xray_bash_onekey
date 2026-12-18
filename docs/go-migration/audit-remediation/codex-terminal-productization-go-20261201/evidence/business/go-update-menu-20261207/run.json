@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "claim": "D2-12 PASS: current Go menu checked a temporary Ed25519-signed release manifest in real Docker PTYs (zh/en); no installation performed.",
+  "sourceCommit": "57f47e75b",
+  "candidateSha256": "cced1ee3eae47e0ac3b74c56a3e6c33e0806384d86d5cf329db89cb19129f150",
+  "build": "Ubuntu 192.168.3.223; golang:1.27.4; go build -mod=vendor -trimpath -buildvcs=false",
+  "runtime": "Docker isolated container idleleo-r3-base:20261204; temporary Ed25519 key and manifest; actual Go menu PTY zh/en 80x24",
+  "assertions": {
+    "signatureVerified": true,
+    "assetDigestVerified": true,
+    "latestVersion": "0.2.1-phase04",
+    "installed": false,
+    "binaryUnchanged": true,
+    "channelUnchangedAfterCheck": true,
+    "xrayConfigUnchanged": true
+  },
+  "scopeLimit": "Test release key/channel only; no claim of official release channel or update apply qualification."
+}

@@ -1,0 +1,130 @@
+# Preview qualification. Read-only repository permission, no tag/release step,
+# and no release authority. The push trigger covers the migration branch so the
+# gate can run before it exists on the default branch.
+name: Go preview qualification (NOT FOR RELEASE)
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - develop/go-native
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.ref_type != 'tag' && github.event_name != 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GOTOOLCHAIN: local
+      GOPROXY: "off"
+      # The reviewed release gate digest lives in workflow configuration, not in
+      # a data file, so a contract edit cannot re-pin it. Update this value only
+      # together with a reviewed change to check_release_gate.py.
+      RELEASE_GATE_SHA256: d7493b289af919d9c38087176ff4fea8d4b8fbc5aae68bec792db9350e542564
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      # The preview fixtures may only run while the ledger is still PENDING.
+      # A signed ledger moves the job to the signed-stage smoke below; neither
+      # branch pretends the other one ran.
+      - name: Detect feature-ledger stage
+        id: stage
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path('tests/go-parity/parity/cases/feature_contracts.json').read_text())
+          feats = data.get('features') or []
+          ids = [f.get('id') for f in feats]
+          expected = {f'F{i:02d}' for i in range(1, 29)}
+          if len(ids) != 28 or set(ids) != expected:
+              raise SystemExit('feature ledger is not exactly F01-F28')
+          signed = {'VERIFIED_GO_PARITY', 'APPROVED_SAFE_DIVERGENCE'}
+          pending = [f['id'] for f in feats if f.get('status') not in signed]
+          mode = 'pending' if pending else 'signed'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write(f'mode={mode}\n')
+          print(f'feature ledger stage: {mode} ({len(pending)} pending of 28)')
+          PY
+
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        with:
+          go-version: '1.27.4'
+
+      - name: Use vendored modules when present
+        run: |
+          set -euo pipefail
+          if [ -f vendor/modules.txt ]; then
+            echo "GOFLAGS=-mod=vendor" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install preview runtime prerequisites
+        if: steps.stage.outputs.mode == 'pending'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nginx libnginx-mod-stream curl jq
+          sudo systemctl start nginx
+          arch=$(uname -m)
+          case "$arch" in
+            x86_64) asset=Xray-linux-64.zip ;;
+            aarch64|arm64) asset=Xray-linux-arm64-v8a.zip ;;
+            *) echo "unsupported runner arch $arch" >&2; exit 2 ;;
+          esac
+          curl -fsSL --retry 3 -o /tmp/xray.zip \
+            "https://github.com/XTLS/Xray-core/releases/latest/download/$asset"
+          python3 -m zipfile -e /tmp/xray.zip /tmp/xray
+          # Hosted runners have no /opt/xray; install(1) does not create parents.
+          sudo install -D -m 0755 /tmp/xray/xray /opt/xray/xray
+          /opt/xray/xray version
+
+      - name: Build the Go manager from this checkout
+        run: |
+          go build -trimpath -o "$RUNNER_TEMP/idleleo" ./cmd/idleleo
+          chmod 0755 "$RUNNER_TEMP/idleleo"
+
+      - name: Preview qualification (no release authority)
+        if: steps.stage.outputs.mode == 'pending'
+        env:
+          IDLELEO_PREVIEW_EVIDENCE: ${{ runner.temp }}/preview-evidence
+        run: |
+          mkdir -p "$IDLELEO_PREVIEW_EVIDENCE"
+          # The fixtures require root: they install real units, run systemd and
+          # write /etc/idleleo and /var/lib/idleleo. Running the gate through sudo
+          # changes only the caller identity; the gate's pass/fail rules and the
+          # fixtures' root precondition stay untouched.
+          sudo -E env "PATH=$PATH" "RELEASE_GATE_SHA256=$RELEASE_GATE_SHA256" \
+            python3 tests/go-parity/parity/scripts/check_preview_gate.py \
+            --go-bin "$RUNNER_TEMP/idleleo" \
+            --bash-repo "$GITHUB_WORKSPACE" \
+            --evidence "$IDLELEO_PREVIEW_EVIDENCE"
+
+      - name: Signed-stage smoke (preview not applicable)
+        if: steps.stage.outputs.mode == 'signed'
+        env:
+          IDLELEO_PREVIEW_EVIDENCE: ${{ runner.temp }}/preview-evidence
+        run: |
+          set -euo pipefail
+          expected="$RELEASE_GATE_SHA256"
+          actual=$(sha256sum tests/go-parity/parity/scripts/check_release_gate.py | cut -d' ' -f1)
+          if [ "$actual" != "$expected" ]; then
+            echo "release gate digest mismatch: $actual != $expected" >&2
+            exit 2
+          fi
+          mkdir -p "$IDLELEO_PREVIEW_EVIDENCE"
+          python3 tests/go-parity/parity/scripts/check_signed_stage.py \
+            --go-bin "$RUNNER_TEMP/idleleo" \
+            --out "$IDLELEO_PREVIEW_EVIDENCE/signed-stage.json"
+
+      - name: Upload preview evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: preview-evidence
+          path: ${{ runner.temp }}/preview-evidence
+          if-no-files-found: warn

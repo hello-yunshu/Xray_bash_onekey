@@ -1,0 +1,71 @@
+[2J[H  Idleleo / Xray 0.2.0-phase04
+
+  ● Xray active · Nginx N/A
+  Reality + raw · Public port 8443
+  Users 1 · Cert N/A
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help
+  L  Change language
+  Choose an action › 1
+[2J[H  Menu › Nodes and sharing
+
+  1  View node details
+  2  Show connection and sharing details
+  3  Inspect configuration summary
+  4  Change public entry port
+  5  Edit transport and domain…
+
+  0  Back   ·   ?  Help
+  L  Change language
+  Choose an action › 4
+[2J[H  Enter the new public port (1–65535).
+  Enter 0 to cancel.
+
+  0  Cancel
+  › 18445
+[2J[H  Nodes and sharing / Change public
+  entry port
+
+  Node: raw
+  Current port: 8443
+  New port: 18445
+  Clients must update the connection
+  port.
+  This moves the direct Xray listener;
+  there is no separate Nginx front.
+  Checks for port conflicts and
+  applicable config before the change.
+  Validation and failure recovery run
+  through the existing transaction.
+  Connection links are hidden; press S
+  to show them in this terminal.
+
+  S  Show old/new connection links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm › 1
+[2J[H  Nodes and sharing / Port
+
+  × Change did not complete
+  Reason: the client probe failed
+  ✓ Previous configuration and service
+  verified as restored
+  Public entry port: 8443
+  Choose a different public port and
+  retry.
+
+  1  Choose another port
+  2  View diagnostic details
+
+  0  Return to node management
+  ?  Help
+  L  Change language
+  Choose an action › 

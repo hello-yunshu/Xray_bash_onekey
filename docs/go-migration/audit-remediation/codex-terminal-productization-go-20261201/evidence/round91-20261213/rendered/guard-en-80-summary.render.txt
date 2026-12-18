@@ -1,0 +1,24 @@
+  View Guard status / Guard and blocking
+
+  No managed Reality+Nginx unknown-SNI front was detected. Guard is not
+  applicable to this node.
+
+  2  Details
+  R  Run again
+  D  Run diagnostics
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

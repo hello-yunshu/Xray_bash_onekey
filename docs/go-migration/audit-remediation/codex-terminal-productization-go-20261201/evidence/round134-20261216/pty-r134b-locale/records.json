@@ -1,0 +1,242 @@
+[
+  {
+    "id": "en-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/en-40x24-enable-confirm.pty.log",
+    "text": "  Configure log rotation… / Logs and\n  traffic\n\n  This writes the validated weekly\n  logrotate configuration and Nginx\n  reopen hook, installs the service\n  drop-in, and enables logrotate.timer\n  when systemd is managed. It does not\n  rotate logs immediately or delete\n  archives.\n  Default is cancel. Choose 1 to\n  continue.\n\n  1  Continue\n  0  Cancel\n  Confirm action › ",
+    "writeConfirmed": false,
+    "language": "en",
+    "size": "40x24"
+  },
+  {
+    "id": "en-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/en-40x24-enable-result.pty.log",
+    "text": "  Configure log rotation…\n\n  Managed log rotation configuration\n  was written and validated.\n  logrotate.timer is active.\n\n  0  Back\n\n  Choose an action ›\n",
+    "writeConfirmed": false,
+    "language": "en",
+    "size": "40x24"
+  },
+  {
+    "id": "en-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/en-40x24-disable-confirm.pty.log",
+    "text": "  View Xray logs / Logs and traffic\n\n  Choose a log to inspect. Reading\n  logs never changes service state.\n\n  1  Access log\n  2  Error log\n\n  0  Back\n\n  Choose an action ›\n",
+    "writeConfirmed": false,
+    "language": "en",
+    "size": "40x24"
+  },
+  {
+    "id": "en-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/en-40x24-disable-result.pty.log",
+    "text": "  View Xray logs / Logs and traffic\n\n  Access log · latest 200 records at\n  most\n  This log file is empty.\n\n  R  Reload\n\n  0  Back  ?  Help  L  Language\n  Choose an action › ",
+    "writeConfirmed": false,
+    "language": "en",
+    "size": "40x24"
+  },
+  {
+    "id": "zh-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/zh-40x24-enable-confirm.pty.log",
+    "text": "  配置日志轮转… / 日志与流量\n\n  将写入经过校验的每周 logrotate\n  配置和 Nginx\n  重新打开日志钩子，安装服务\n  drop-in，并在受管 systemd 环境启用\n  logrotate.timer。不会立即轮转日志，\n  也不会删除归档。\n  默认取消。选择 1 才会继续。\n\n  1  继续\n  0  取消\n  操作确认 › ",
+    "writeConfirmed": false,
+    "language": "zh",
+    "size": "40x24"
+  },
+  {
+    "id": "zh-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/zh-40x24-enable-result.pty.log",
+    "text": "  配置日志轮转…\n\n  受管日志轮转配置已写入并通过校验。\n  检测到 logrotate.timer 处于 active\n  状态。\n\n  0  返回上一级\n\n  选择操作 ›\n",
+    "writeConfirmed": false,
+    "language": "zh",
+    "size": "40x24"
+  },
+  {
+    "id": "zh-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/zh-40x24-disable-confirm.pty.log",
+    "text": "  查看 Xray 日志 / 日志与流量\n\n  选择要查看的日志。读取日志不会改变服\n  务状态。\n\n  1  访问日志\n  2  错误日志\n\n  0  返回上一级\n\n  选择操作 ›\n",
+    "writeConfirmed": false,
+    "language": "zh",
+    "size": "40x24"
+  },
+  {
+    "id": "zh-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/zh-40x24-disable-result.pty.log",
+    "text": "  查看 Xray 日志 / 日志与流量\n\n  访问日志 · 最多显示最新 200 条\n  该日志文件为空。\n\n  R  重新读取\n\n  0  返回上一级  ?  帮助  L  语言\n  选择操作 › ",
+    "writeConfirmed": false,
+    "language": "zh",
+    "size": "40x24"
+  },
+  {
+    "id": "fr-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fr-40x24-enable-confirm.pty.log",
+    "text": "  Configurer la rotation des journaux…\n  / Journaux et trafic\n\n  Cette action écrit la configuration\n  hebdomadaire logrotate validée et le\n  crochet de réouverture Nginx,\n  installe le drop-in de service et\n  active logrotate.timer si systemd\n  est géré. Elle ne pivote pas\n  immédiatement les journaux et ne\n  supprime pas les archives.\n  Annulation par défaut. Choisissez 1\n  pour continuer.\n\n  1  Continuer\n  0  Annuler\n  Confirmer l’action › ",
+    "writeConfirmed": false,
+    "language": "fr",
+    "size": "40x24"
+  },
+  {
+    "id": "fr-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fr-40x24-enable-result.pty.log",
+    "text": "  Configurer la rotation des journaux…\n\n  La configuration de rotation gérée a\n  été écrite et validée.\n  logrotate.timer est actif.\n\n  0  Retour\n\n  Choisissez une action ›\n",
+    "writeConfirmed": false,
+    "language": "fr",
+    "size": "40x24"
+  },
+  {
+    "id": "fr-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fr-40x24-disable-confirm.pty.log",
+    "text": "  Afficher les journaux Xray /\n  Journaux et trafic\n\n  Choisissez un journal à inspecter.\n  La lecture ne modifie jamais l’état\n  du service.\n\n  1  Journal des accès\n  2  Journal des erreurs\n\n  0  Retour\n\n  Choisissez une action ›\n",
+    "writeConfirmed": false,
+    "language": "fr",
+    "size": "40x24"
+  },
+  {
+    "id": "fr-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fr-40x24-disable-result.pty.log",
+    "text": "  Afficher les journaux Xray /\n  Journaux et trafic\n\n  Journal des accès · 200 derniers\n  enregistrements maximum\n  Ce fichier journal est vide.\n\n  R  Recharger\n\n  0  Retour  ?  Aide  L  Langue\n  Choisissez une action › ",
+    "writeConfirmed": false,
+    "language": "fr",
+    "size": "40x24"
+  },
+  {
+    "id": "fa-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fa-40x24-enable-confirm.pty.log",
+    "text": "  پیکربندی چرخش گزارش‌ها… / گزارش‌ها و\n  ترافیک\n\n  این کار پیکربندی هفتگی اعتبارسنجی‌شدهٔ\n  logrotate و قلاب بازگشایی Nginx را\n  می‌نویسد، drop-in سرویس را نصب می‌کند\n  و در محیط systemd مدیریت‌شده\n  logrotate.timer را فعال می‌کند.\n  گزارش‌ها فوراً چرخیده نمی‌شوند و\n  بایگانی‌ها حذف نمی‌شوند.\n  گزینهٔ پیش‌فرض لغو است. برای ادامه 1\n  را انتخاب کنید.\n\n  1  ادامه\n  0  لغو\n  تأیید عملیات › ",
+    "writeConfirmed": false,
+    "language": "fa",
+    "size": "40x24"
+  },
+  {
+    "id": "fa-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fa-40x24-enable-result.pty.log",
+    "text": "  پیکربندی چرخش گزارش‌ها…\n\n  پیکربندی مدیریت‌شدهٔ چرخش گزارش نوشته\n  و اعتبارسنجی شد.\n  logrotate.timer فعال است.\n\n  بازگشت  0\n\n  یک گزینه انتخاب کنید ›\n",
+    "writeConfirmed": false,
+    "language": "fa",
+    "size": "40x24"
+  },
+  {
+    "id": "fa-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fa-40x24-disable-confirm.pty.log",
+    "text": "  مشاهدهٔ گزارش‌های Xray / گزارش‌ها و\n  ترافیک\n\n  گزارشی را برای بررسی انتخاب کنید.\n  خواندن گزارش‌ها وضعیت سرویس را تغییر\n  نمی‌دهد.\n\n  1  گزارش دسترسی\n  2  گزارش خطا\n\n  بازگشت  0\n\n  یک گزینه انتخاب کنید ›\n",
+    "writeConfirmed": false,
+    "language": "fa",
+    "size": "40x24"
+  },
+  {
+    "id": "fa-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/fa-40x24-disable-result.pty.log",
+    "text": "  مشاهدهٔ گزارش‌های Xray / گزارش‌ها و\n  ترافیک\n\n  گزارش دسترسی · حداکثر 200 رکورد آخر\n  این فایل گزارش خالی است.\n\n  R  بارگذاری دوباره\n\n  بازگشت  0  راهنما  ?  زبان  L\n  یک گزینه انتخاب کنید › ",
+    "writeConfirmed": false,
+    "language": "fa",
+    "size": "40x24"
+  },
+  {
+    "id": "ru-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ru-40x24-enable-confirm.pty.log",
+    "text": "  Настроить ротацию журналов… /\n  Журналы и трафик\n\n  Будут записаны проверенная\n  еженедельная конфигурация logrotate\n  и хук повторного открытия Nginx,\n  установлен drop-in службы и включён\n  logrotate.timer для управляемого\n  systemd. Немедленной ротации или\n  удаления архивов не выполняется.\n  По умолчанию отмена. Для продолжения\n  выберите 1.\n\n  1  Продолжить\n  0  Отмена\n  Подтверждение действия › ",
+    "writeConfirmed": false,
+    "language": "ru",
+    "size": "40x24"
+  },
+  {
+    "id": "ru-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ru-40x24-enable-result.pty.log",
+    "text": "  Настроить ротацию журналов…\n\n  Управляемая конфигурация ротации\n  записана и проверена.\n  logrotate.timer активен.\n\n  0  Назад\n\n  Выберите действие ›\n",
+    "writeConfirmed": false,
+    "language": "ru",
+    "size": "40x24"
+  },
+  {
+    "id": "ru-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ru-40x24-disable-confirm.pty.log",
+    "text": "  Показать журналы Xray / Журналы и\n  трафик\n\n  Выберите журнал для просмотра.\n  Чтение не изменяет состояние службы.\n\n  1  Журнал доступа\n  2  Журнал ошибок\n\n  0  Назад\n\n  Выберите действие ›\n",
+    "writeConfirmed": false,
+    "language": "ru",
+    "size": "40x24"
+  },
+  {
+    "id": "ru-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ru-40x24-disable-result.pty.log",
+    "text": "  Показать журналы Xray / Журналы и\n  трафик\n\n  Журнал доступа · не более 200\n  последних записей\n  Этот файл журнала пуст.\n\n  R  Обновить\n\n  0  Назад  ?  Справка  L  Язык\n  Выберите действие › ",
+    "writeConfirmed": false,
+    "language": "ru",
+    "size": "40x24"
+  },
+  {
+    "id": "ko-40x24-enable-confirm",
+    "kind": "real localized enable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ko-40x24-enable-confirm.pty.log",
+    "text": "  로그 로테이션 구성… / 로그 및 트래픽\n\n  검증된 주간 logrotate 구성과 Nginx\n  다시 열기 훅을 작성하고 서비스\n  drop-in을 설치하며 systemd가\n  관리되는 환경에서 logrotate.timer를\n  활성화합니다. 즉시 로테이션하거나\n  보관 파일을 삭제하지 않습니다.\n  기본값은 취소입니다. 계속하려면 1을\n  선택하세요.\n\n  1  계속\n  0  취소\n  작업 확인 › ",
+    "writeConfirmed": false,
+    "language": "ko",
+    "size": "40x24"
+  },
+  {
+    "id": "ko-40x24-enable-result",
+    "kind": "real localized enable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ko-40x24-enable-result.pty.log",
+    "text": "  로그 로테이션 구성…\n\n  관리되는 로그 로테이션 구성이\n  작성되고 검증되었습니다.\n  logrotate.timer가 활성 상태입니다.\n\n  0  뒤로\n\n  작업을 선택하세요 ›\n",
+    "writeConfirmed": false,
+    "language": "ko",
+    "size": "40x24"
+  },
+  {
+    "id": "ko-40x24-disable-confirm",
+    "kind": "real localized disable confirmation at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ko-40x24-disable-confirm.pty.log",
+    "text": "  Xray 로그 보기 / 로그 및 트래픽\n\n  확인할 로그를 선택하세요. 로그를\n  읽어도 서비스 상태는 변경되지\n  않습니다.\n\n  1  액세스 로그\n  2  오류 로그\n\n  0  뒤로\n\n  작업을 선택하세요 ›\n",
+    "writeConfirmed": false,
+    "language": "ko",
+    "size": "40x24"
+  },
+  {
+    "id": "ko-40x24-disable-result",
+    "kind": "real localized disable result at 40x24",
+    "candidateSha256": "8423e4f294a4e16481886c05eb3369f221f64b12b348b876173e8c712b61ca52",
+    "raw": "raw/ko-40x24-disable-result.pty.log",
+    "text": "  Xray 로그 보기 / 로그 및 트래픽\n\n  액세스 로그 · 최신 레코드 최대 200개\n  이 로그 파일은 비어 있습니다.\n\n  R  다시 읽기\n\n  0  뒤로  ?  도움말  L  언어\n  작업을 선택하세요 › ",
+    "writeConfirmed": false,
+    "language": "ko",
+    "size": "40x24"
+  }
+]

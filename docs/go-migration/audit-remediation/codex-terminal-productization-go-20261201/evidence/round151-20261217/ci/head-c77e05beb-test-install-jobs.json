@@ -1,0 +1,158 @@
+{
+  "run": 50083273644,
+  "headSha": "c77e05bebe17ac9511001b236a03cc8d4dfbafa6",
+  "status": "completed",
+  "conclusion": "success",
+  "counts": {
+    "success": 23,
+    "skipped": 1,
+    "failure": 0,
+    "cancelled": 0
+  },
+  "jobs": [
+    {
+      "conclusion": "success",
+      "databaseId": 154409459384,
+      "name": "Install (reality)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459360,
+      "name": "Install (reality_nginx)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458773,
+      "name": "Install (relay)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459330,
+      "name": "Install (tls)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459094,
+      "name": "Install (ws_grpc_xhttp)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459233,
+      "name": "Minimal Bootstrap (debian:12-slim)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458894,
+      "name": "Minimal Bootstrap (debian:13-slim)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458930,
+      "name": "Minimal Bootstrap (quay.io/centos/centos:stream10)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459045,
+      "name": "Minimal Bootstrap (ubuntu:24.04)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459416,
+      "name": "Minimal Bootstrap (ubuntu:26.04)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458502,
+      "name": "Relay mixing and legacy-mode guards",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459531,
+      "name": "Stats Readout (debian:12-slim)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459029,
+      "name": "Stats Readout (quay.io/centos/centos:stream10)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459459,
+      "name": "Stats Readout (ubuntu:24.04)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458858,
+      "name": "True Fresh Install (Ubuntu 24.04)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459016,
+      "name": "True Fresh Mode (reality)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459278,
+      "name": "True Fresh Mode (reality_nginx)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458952,
+      "name": "True Fresh Mode (relay)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459255,
+      "name": "True Fresh Mode (tls)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458953,
+      "name": "True Fresh Mode (ws_grpc_xhttp)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "skipped",
+      "databaseId": 154411961962,
+      "name": "release-candidate-gate",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154411888609,
+      "name": "release-gate",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409458877,
+      "name": "rill-qualification",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 154409459071,
+      "name": "security-regression",
+      "status": "completed"
+    }
+  ]
+}

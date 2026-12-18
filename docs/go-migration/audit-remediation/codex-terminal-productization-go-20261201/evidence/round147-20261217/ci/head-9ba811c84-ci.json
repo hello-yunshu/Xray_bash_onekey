@@ -1,0 +1,209 @@
+{
+  "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+  "runs": [
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571296,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:35:13Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571296",
+      "workflowName": "Go real-root change acceptance (container)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571159,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:36:00Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571159",
+      "workflowName": "Privacy Guard"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571130,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:35:31Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571130",
+      "workflowName": "Go preview qualification (NOT FOR RELEASE)"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571144,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:36:00Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571144",
+      "workflowName": "Go CLI catalog"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571184,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:37:13Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571184",
+      "workflowName": "Go parity stage gate"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571324,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:37:33Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571324",
+      "workflowName": "Go production parity release qualification"
+    },
+    {
+      "conclusion": "failure",
+      "createdAt": "2026-12-16T20:34:49Z",
+      "databaseId": 49898571177,
+      "event": "pull_request",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Test Install",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:39:07Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177",
+      "workflowName": "Test Install"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-16T20:34:37Z",
+      "databaseId": 49898528222,
+      "event": "push",
+      "headSha": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "updatedAt": "2026-12-16T20:35:28Z",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898528222",
+      "workflowName": "Privacy Guard"
+    }
+  ],
+  "nonSuccessJobs": [
+    {
+      "workflowName": "Go real-root change acceptance (container)",
+      "runId": 49898571296,
+      "runConclusion": "failure",
+      "jobName": "realroot",
+      "jobId": 153778762267,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571296/job/153778762267",
+      "classification": "docker-registry-too-many-failed-login-attempts",
+      "testScriptExecuted": false
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Minimal Bootstrap (ubuntu:24.04)",
+      "jobId": 153778763715,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778763715",
+      "classification": "docker-hub-rate-limit-429",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-minimal-bootstrap-ubuntu-24-04-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Stats Readout (ubuntu:24.04)",
+      "jobId": 153778764328,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764328",
+      "classification": "docker-hub-rate-limit-429",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-stats-readout-ubuntu-24-04-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "security-regression",
+      "jobId": 153778764497,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764497",
+      "classification": "docker-hub-authentication-required",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-security-regression-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Minimal Bootstrap (ubuntu:26.04)",
+      "jobId": 153778764545,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764545",
+      "classification": "docker-hub-rate-limit-429",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-minimal-bootstrap-ubuntu-26-04-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Stats Readout (debian:12-slim)",
+      "jobId": 153778764603,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764603",
+      "classification": "docker-hub-rate-limit-429",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-stats-readout-debian-12-slim-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Minimal Bootstrap (debian:12-slim)",
+      "jobId": 153778764672,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764672",
+      "classification": "docker-hub-authentication-required",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-minimal-bootstrap-debian-12-slim-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "Minimal Bootstrap (debian:13-slim)",
+      "jobId": 153778764717,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153778764717",
+      "classification": "docker-hub-rate-limit-429",
+      "testScriptExecuted": false,
+      "log": "head-9ba811c84-minimal-bootstrap-debian-13-slim-pull-failure.log"
+    },
+    {
+      "workflowName": "Test Install",
+      "runId": 49898571177,
+      "runConclusion": "failure",
+      "jobName": "release-gate",
+      "jobId": 153781132912,
+      "conclusion": "failure",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49898571177/job/153781132912",
+      "classification": "consequential-release-gate-after-required-failures"
+    }
+  ],
+  "note": "Current documentation HEAD snapshot. release-gate failures are consequential; image-pull classifications are in separate files after log verification."
+}

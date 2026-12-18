@@ -1,0 +1,12 @@
+Python 3.11.2
+.......................Go catalog error: simulated provider failure
+....Go catalog error: simulated provider failure
+.............
+----------------------------------------------------------------------
+Ran 40 tests in 1.818s
+
+OK
+Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+Go catalog validated: 321 messages

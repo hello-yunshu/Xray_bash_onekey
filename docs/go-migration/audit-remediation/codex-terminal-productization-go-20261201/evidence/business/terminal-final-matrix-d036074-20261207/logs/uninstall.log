@@ -1,0 +1,2 @@
+Removed managed paths: etc/systemd/system/xray.service,usr/local/bin/xray,etc/idleleo/v1/metadata.json
+Xray configuration preserved: true

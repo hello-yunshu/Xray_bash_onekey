@@ -1,0 +1,9 @@
+VALID www/manifests/0.2.0-phase04.json
+VALID www/manifests/109.1.0-abcde.json
+VALID www/manifests/109.1.0-script.json
+VALID www/manifests/109.2.0-healthfail.json
+VALID www/manifests/109.3.0-abcde.json
+VALID www/manifests/109.4.0-checkonly.json
+VALID www/manifests/baseline-applied.json
+VALID www/manifests/current.json
+VALID www/manifests/release-1091-applied.json

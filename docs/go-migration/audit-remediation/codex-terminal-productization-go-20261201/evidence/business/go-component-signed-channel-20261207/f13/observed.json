@@ -1,0 +1,18 @@
+{
+  "gates": {
+    "brokenJson": 3,
+    "missing": 2,
+    "realRoot": 2,
+    "unknown": 2,
+    "unmarked": 2
+  },
+  "nginx": {
+    "upgradedSha256": "9411105151dae958400f2cd20089eac104e3b667e53d5c2f293883db8c43bad2"
+  },
+  "versionTable": {
+    "pairs": 9
+  },
+  "xray": {
+    "backup": "xray-1.8.20-1796631615316942831"
+  }
+}

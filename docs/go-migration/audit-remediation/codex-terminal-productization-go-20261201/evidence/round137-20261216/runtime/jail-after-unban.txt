@@ -1,0 +1,9 @@
+Status for the jail: nginx-badbots
+|- Filter
+|  |- Currently failed:	0
+|  |- Total failed:	0
+|  `- File list:	/usr/local/nginx/logs/access.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	1
+   `- Banned IP list:	

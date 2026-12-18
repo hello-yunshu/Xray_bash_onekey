@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "root": "/tmp/bridge-audit-fixture",
+  "legacyVersion": "3.3.4",
+  "xrayVersion": "26.10.31",
+  "role": "node",
+  "tls": "Reality",
+  "transport": "raw",
+  "nginxRequired": false,
+  "port": 9443,
+  "userCount": 1,
+  "runtimePath": "/tmp/bridge-audit-fixture/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "2de3d72f2fc0cd18a0715e2e3a3e80e33cb4c0cb1e54fcd586d404dfb0d93239",
+  "runtimeBytes": 1692,
+  "customDns": true,
+  "customRouting": true,
+  "customOutbounds": true,
+  "customItems": [],
+  "certFiles": [],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "/tmp/bridge-audit-fixture/etc/systemd/system/nginx.service",
+      "present": false
+    },
+    "xray": {
+      "path": "/tmp/bridge-audit-fixture/etc/systemd/system/xray.service",
+      "present": false
+    }
+  },
+  "entry": {
+    "path": "/tmp/bridge-audit-fixture/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "../../etc/idleleo/install.sh",
+    "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "/tmp/bridge-audit-fixture/etc/idleleo/install.sh",
+    "sha256": "306c6ca7407560340797866e077e053627ad409277d1b9da58106fce4cf717cb"
+  },
+  "geoLegacyCron": false,
+  "projectCronLines": 1,
+  "certRenewalInventory": {
+    "domain": "node.example",
+    "scannedDomains": 0,
+    "inventoryComplete": false,
+    "otherRenewalWriters": [
+      "etc/systemd/system/acme-renew.service",
+      "etc/systemd/system/idleleo-schedule.service"
+    ],
+    "blockers": [
+      "additional certificate renewal writers are present"
+    ]
+  },
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [],
+  "findings": [
+    {
+      "code": "xray-unit-missing",
+      "severity": "fix",
+      "message": "xray.service is missing; service semantics cannot be preserved"
+    }
+  ],
+  "verdict": "needs-fix"
+}

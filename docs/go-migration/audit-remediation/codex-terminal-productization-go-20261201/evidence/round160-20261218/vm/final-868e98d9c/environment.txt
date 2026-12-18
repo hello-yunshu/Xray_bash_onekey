@@ -1,0 +1,8 @@
+idleleo 0.2.0-phase04（Go）
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+fcd09852639836a9f408538f81971eccec0d9199d670c51d67bf73d6b80d88c1  /usr/local/bin/idleleo
+e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /usr/local/bin/xray
+Linux r161 6.12.122+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+running

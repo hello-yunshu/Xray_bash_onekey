@@ -1,0 +1,161 @@
+{
+  "sourceContract": "../codex-terminal-productization-20261129/source-contracts/screens.json",
+  "kind": "runtime-evidence-navigation-index",
+  "qualification": "OPEN",
+  "screens": [
+    {
+      "id": "home-healthy",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-zh-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "ec26f6995c6e4629d9532fadff44858e5df707deeb6a0cd25004cc3f7cbf3ef3"
+      }
+    },
+    {
+      "id": "home-narrow",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-zh-40x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "d0b5801b1013876c25fe7ab65e1138793c9b1c5e6107b8f8a4b6c6cce1211d00"
+      }
+    },
+    {
+      "id": "home-new",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/home-new-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "a9cd5c6943b5d5498047789eb194fda439a126c54618c2224bcd149a236e8bae"
+      }
+    },
+    {
+      "id": "home-legacy",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-final-20261205/home-legacy.png",
+        "sourceCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+        "sha256": "8a5076ec47550e5f02eee3bffad693231b09b14b5f02f1692878ef86dccc74e1"
+      }
+    },
+    {
+      "id": "home-fault",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-fault-zh-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "bf457b73185f610b32f18956ab509f02bfd7a029e0e00dbd4323e1da5bcc02ac"
+      }
+    },
+    {
+      "id": "home-relay",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-final-20261205/home-relay.png",
+        "sourceCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+        "sha256": "b2a998e0f3c34b9eafa8be84154aa7d2e1d4adf23e71e64bfaf307e218c166fd"
+      }
+    },
+    {
+      "id": "users",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-screen-corrections-20261206/users-objects-en-80x24.png",
+        "sourceCommit": "ca262a9060d3e0c49cd02fe9f40981502b2ecaaf",
+        "sha256": "99e9608c10cea8a28140ecb8a950d2ca53edbe67192543a143c4af3f02231887"
+      }
+    },
+    {
+      "id": "add-user",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/add-user-input-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "582cb67f13701a2999e03c60ed6e603c2b6aef19e69d5a793f017b67e6d583cb"
+      }
+    },
+    {
+      "id": "remove-preview",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/remove-preview-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "8498543fefec1865aaf4d032ee9add46bc3626aa09b242eb26b538a09fb0dccf"
+      }
+    },
+    {
+      "id": "port-preview",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/port-preview-en-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "a991903523c70294cadc1959fa788d546a31f51a5249fa2b0a5de0ffac962feb"
+      }
+    },
+    {
+      "id": "result-ok",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-success-en-80x24.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "94ba2f0e2d537a73c6c6d0f41fa7f8ccf251985946dfbde31540e1dfc7e42556"
+      },
+      "runtimeTranscript": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-success-en-80x24.pty.log.gz",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "c402c3ef6a3282690b6778d55ff971b88f4952ef83e5cc28d707802ae4cf621f"
+      }
+    },
+    {
+      "id": "result-error",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/port-rejected-zh-40x24.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "1761096adb065fe3dd28bcfa25e6fe17d72ec3bef88cf6fd3c861f501349e6d6"
+      }
+    },
+    {
+      "id": "result-partial",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-port-localization-20261206/result-partial-en.png",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "91c4d2c3f5bf3e8e28d01ee6f9961ee58b11b80dfb023aa303336406de06e7ff"
+      },
+      "runtimeTranscript": {
+        "path": "evidence/business/terminal-port-localization-20261206/result-partial-en.pty.log.gz",
+        "sourceCommit": "8fc765d4fc3a93fed088520bb4047b8a7dc4c24e",
+        "sha256": "7ae7bb64817cbde31543b4a9f13d768ebea475c00326e2f8edbe79e525a7ec54"
+      }
+    },
+    {
+      "id": "result-cancel",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-screen-corrections-20261206/result-cancel-en-80x24.png",
+        "sourceCommit": "ca262a9060d3e0c49cd02fe9f40981502b2ecaaf",
+        "sha256": "96d5a02e2b92b17e43d937b1cc8364834d6bd45e1a413dff989007d738f467d9"
+      }
+    },
+    {
+      "id": "maintenance",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/maintenance-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "6f2a6149f74d9172dd867bd9e3cee27423c89717f26063c3d571ff7ab4a6f7f0"
+      }
+    },
+    {
+      "id": "language",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-round4-20261205/screens/language-zh-80x24.png",
+        "sourceCommit": "516489b634139546d3db4ceec60de4e48c2478e6",
+        "sha256": "4a3a84aac360285fa4e394d1e42357f80c70571f8096275a4b153ca0b0c02c94"
+      }
+    },
+    {
+      "id": "home-en",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-en-80x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "d63790c2180faafd7171226b8e35454190dd8675bf8d38d4e9d3674b251ca680"
+      }
+    },
+    {
+      "id": "home-ascii",
+      "runtimeFrame": {
+        "path": "evidence/business/terminal-home-rtl-labels-20261206/home-ascii-40x24.png",
+        "sourceCommit": "9de02036dbad2aeab16c4cd63fd92769185ec151",
+        "sha256": "877a6d33bc34037369a226604b967aa132cc67e31561cc16ea28862d9dbabe51"
+      }
+    }
+  ]
+}

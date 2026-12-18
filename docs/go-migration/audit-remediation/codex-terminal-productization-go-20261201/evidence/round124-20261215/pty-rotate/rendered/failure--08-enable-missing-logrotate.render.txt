@@ -1,0 +1,24 @@
+  Configure log rotation…
+
+  Log rotation settings were not changed successfully. No success is claimed
+  from a failed or invalid report; review the reason below and the current
+  service state.
+  Detail: Operation failed: logrotate is not installed; install it first, then
+  re-run:
+  Install logrotate with your operating system package manager, then return
+  and retry. The Go manager does not install OS packages automatically.
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+

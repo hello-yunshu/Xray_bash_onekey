@@ -1,0 +1,20 @@
+[
+  {
+    "id": "settings-home",
+    "candidateSha256": "619327b47b90d38e95bc3cb58abd5683879e928d284bfbc1c2ecd71fea17daec",
+    "raw": "raw/settings-home.pty.log",
+    "text": "  Menu › Settings\n\n  1  Choose display language\n  2  View CLI command help\n  3  View version\n  4  Terminal and compatibility\n  5  Advanced CLI command index\n\n  0  Back  ?  Help  L  Language\n  Choose an action › "
+  },
+  {
+    "id": "terminal",
+    "candidateSha256": "619327b47b90d38e95bc3cb58abd5683879e928d284bfbc1c2ecd71fea17daec",
+    "raw": "raw/terminal.pty.log",
+    "text": "  Terminal and compatibility /\n  Settings\n\n  Current display capabilities\n  detected for this menu session.\n  These settings are read-only here;\n  restart with the documented\n  environment options to change them.\n  Detected size: 40 columns × 24 rows\n  Session mode: interactive TTY\n  Color: Enabled\n  Screen redraw controls: Enabled\n  ASCII compatibility mode: Disabled\n  NO_COLOR disables color; TERM=dumb\n  disables screen control;\n  IDLELEO_ASCII=1 uses English\n  ASCII-compatible labels. COLUMNS and\n  LINES are fallbacks for non-PTY\n  output.\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "advanced-cli",
+    "candidateSha256": "619327b47b90d38e95bc3cb58abd5683879e928d284bfbc1c2ecd71fea17daec",
+    "raw": "raw/advanced-cli.pty.log",
+    "text": "  Advanced CLI command index /\n  Settings\n\n  Use these commands only when a task\n  specifically asks for the advanced\n  CLI. Ordinary setup and common\n  changes do not require validator or\n  service-manager paths.\n  idleleo xray --help\nidleleo xray block --help\nidleleo backup --help\n  Command groups: xray · xray cert ·\n  net · fail2ban · schedule · backup ·\n  update · doctor\n  Add --help to a command or subgroup\n  to see the help available for that\n  route. The menu does not ask for\n  low-level executable paths.\n\n  0  Back\n\n  Choose an action ›\n"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "round": 143,
+  "date": "2026-12-16",
+  "productCommit": "e76485e9b",
+  "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+  "scope": "7 representative current-candidate screens, not the full 18-screen matrix",
+  "screens": [
+    "home zh 80x24",
+    "maintenance zh 80x24",
+    "settings zh 80x24",
+    "home en 40x24",
+    "maintenance en 40x24",
+    "settings en 40x24",
+    "terminal en 40x24"
+  ],
+  "observed": [
+    "Cert-expired home inserts one actionable certificate block; full VT text confirms all seven navigation items, footer and prompt remain visible at 40x24. No overflow defect found in this frame.",
+    "Maintenance has five task groups and separate update check/apply explanation; narrow update label wraps.",
+    "Settings preserves legacy positions and appends terminal/CLI entries."
+  ],
+  "notProven": [
+    "No healthy-cert home at final SHA",
+    "No users/port/result/new/legacy/relay/fault/language/ascii recapture at final SHA",
+    "No typed ok/error/partial fixture rerun",
+    "No owner acceptance or full six-language matrix"
+  ],
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

@@ -1,0 +1,30 @@
+Menu › Maintenance and updates › Components & GeoData
+
+──────────────────────────────────────────────
+1  Update the managed Xray component…
+2  Update the managed Nginx component…
+3  Update GeoData files…
+4  View maintenance schedule status
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

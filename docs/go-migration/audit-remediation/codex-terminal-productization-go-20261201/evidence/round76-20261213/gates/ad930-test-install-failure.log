@@ -1,0 +1,4 @@
+security-regression	Run Phase 1 regression tests	2026-12-12T17:48:08.1771295Z   FAIL: no production output path carries a literal ANSI escape (found 150)
+security-regression	Run Phase 1 regression tests	2026-12-12T17:48:08.1958136Z   Result: 100 passed, 1 failed
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-12-12T17:48:44.2906242Z     echo "release-gate FAIL: required job result '$job' (only success qualifies)" >&2
+release-gate	Run echo "release-gate: all qualification jobs evaluated"	2026-12-12T17:48:44.3488873Z release-gate FAIL: required job result 'failure' (only success qualifies)

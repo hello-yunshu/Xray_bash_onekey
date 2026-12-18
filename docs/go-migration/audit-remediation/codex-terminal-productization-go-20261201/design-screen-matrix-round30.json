@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "round": 30,
+  "date": "2026-12-11",
+  "productHead": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+  "finalCandidateSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+  "intermediateHead": "84a68c11154a8cc3e4652736972d40cfe9398bd0",
+  "intermediateCandidateSha256": "7253bbb566f261f298ebf2b6b342add95c48caf74120aa51a613e9a6bcafa907",
+  "contract": "../codex-terminal-productization-20261129/source-contracts/screens.json",
+  "note": "Scoped evidence, not an unconditional 18/18 PASS. Final compact-user frames use 74404987. Home/relay/partial captures marked INTERMEDIATE_VISUAL use 7253bbb5; subsequent commit did not alter home/relay rendering, while final partial was recaptured separately.",
+  "screens": [
+    {"id":"home-healthy","status":"INTERMEDIATE_REAL_SERVICE","visual":"PASS_FOR_REPRESENTATIVE_NODE","evidence":"round30-20261211/screenshots/home-healthy-en-80x24.png; home-healthy-zh-40x24.png","gap":"Real Xray active/Nginx N/A/Reality/443. No owner final signoff or every topology."},
+    {"id":"home-narrow","status":"FINAL_LAYOUT_REGRESSION_AND_INTERMEDIATE_PTY","visual":"PASS_FOR_40_COL_REPRESENTATIVE_STATE","evidence":"home-healthy-zh-40x24; six-language home frames; compact layout tests","gap":"Unknown-state six-language fixture plus real Chinese healthy 40x24; not every language with live services."},
+    {"id":"home-new","status":"ROUND28_RETAINED","visual":"PASS_FOR_STATE","evidence":"round28 final home-new after real uninstall","gap":"Not recaptured on final SHA; relay install now rerun but not first-run screen."},
+    {"id":"home-legacy","status":"ROUND28_RETAINED","visual":"PASS_FOR_STATE","evidence":"round28 home-legacy with Bash marker","gap":"Discovery only; no new migration activation."},
+    {"id":"home-fault","status":"INTERMEDIATE_REAL_SERVICE","visual":"PASS_FOR_STOPPED_XRAY","evidence":"round30-20261211/screenshots/home-fault-en-80x24.png; services.txt","gap":"Only stopped-Xray advice; transaction-required/cert-due/unknown alerts not all recaptured."},
+    {"id":"home-relay","status":"INTERMEDIATE_REAL_SERVICE","visual":"PASS_FOR_RELAY_HOME","evidence":"round30-20261211/screenshots/home-relay-80x24.png; home-relay-en-40x24.png; relay/summary.json","gap":"Real Nginx and HTTP forwarding; D route visible but doctor execution not newly run; final SHA did not alter relay code."},
+    {"id":"users","status":"FINAL_FIXTURE_PTY_AND_LAYOUT_TEST","visual":"PASS_FOR_OBJECT_CONTEXT_AND_COMPACT_HEIGHT","evidence":"round30-20261211/rendered/users-node-*-40x24.render.txt; 36/36 semantic; 18/18 title check","gap":"No new successful destructive remove or independently confirmed advanced UUID flow."},
+    {"id":"add-user","status":"ROUND28_RETAINED","visual":"PASS_FOR_TASK","evidence":"round28 real add/cancel and six-language matrix","gap":"Not recaptured on final SHA; advanced UUID entry not independently signed off."},
+    {"id":"remove-preview","status":"FINAL_FIXTURE_PTY","visual":"PASS_FOR_FULL_COMPACT_RISK_AND_DEFAULT_NO","evidence":"round30-20261211/rendered/remove-risk-*.render.txt; 36/36 semantic","gap":"No new actual delete; full-height and compact wording differ by layout but compact preserves scope/session/restart risk."},
+    {"id":"port-preview","status":"ROUND28_RETAINED","visual":"PASS_FOR_REPRESENTATIVE_TOPOLOGY","evidence":"round28 real 443→8443 preview and matrix","gap":"Not recaptured after gutter change; other topologies not covered."},
+    {"id":"result-ok","status":"ROUND28_RETAINED","visual":"PASS_FOR_REPRESENTATIVE_TOPOLOGY","evidence":"round28 result-ok and independent client HTTP301/167","gap":"Not recaptured on final SHA; other task result quality varies."},
+    {"id":"result-error","status":"ROUND28_RETAINED","visual":"PARTIAL_RECOVERY_STATE","evidence":"round28 occupied-port and rollback-unverified screens","gap":"No new verified-rollback capture."},
+    {"id":"result-partial","status":"REAL_TLS_PORT_CHANGE","visual":"PASS_FOR_UNVERIFIED_CLIENT_STATE","evidence":"round30-20261211/screenshots/result-partial-en-80x24.png; final partial/ evidence","gap":"TLS missing probe verdict, not a client timeout or successful business check; only English recapture."},
+    {"id":"result-cancel","status":"ROUND28_RETAINED","visual":"PASS_FOR_ADD_USER_CANCEL","evidence":"round28 result-cancel and unchanged config hash","gap":"Not every input/confirmation/signal cancellation path."},
+    {"id":"maintenance","status":"ROUND28_RETAINED","visual":"PASS_FOR_IA","evidence":"round28 maintenance task groups","gap":"Many actions remain core-only/unit-verified."},
+    {"id":"language","status":"ROUND28_RETAINED","visual":"PASS_FOR_SIX_LANGUAGE_SELECTION","evidence":"round28 language matrix and persistence tests","gap":"Native Persian bidi shaping not verified."},
+    {"id":"home-en","status":"INTERMEDIATE_REAL_SERVICE","visual":"PASS_FOR_REPRESENTATIVE_NODE","evidence":"home-healthy-en-80x24; six-language home fixture frames","gap":"Owner final visual acceptance not obtained; other English states not all recaptured."},
+    {"id":"home-ascii","status":"ROUND28_RETAINED","visual":"PASS_FOR_TEXT_FALLBACK","evidence":"round28 ASCII/NO_COLOR captures","gap":"Not recaptured after gutter change; non-UTF8 locale and every page not exhaustively tested."}
+  ],
+  "summary": {
+    "screenCount": 18,
+    "newOrDirectRound30Evidence": 8,
+    "retainedRound28Evidence": 10,
+    "unconditionalPass": false,
+    "ownerSignoff": "NOT_OBTAINED_FOR_62649FB18",
+    "overall": "VISUAL_AND_COMPACT_LAYOUT_IMPROVED; NOT_18_OF_18_UNCONDITIONAL_PASS",
+    "independentQA": "One read-only QA found compact-title P1 and partial-guidance P2; both addressed in 62649fb18 with final PTY/regression evidence. Independent signoff of the fix itself remains scoped to automated visible-screen checks, not a new owner/QA 18-screen approval."
+  }
+}

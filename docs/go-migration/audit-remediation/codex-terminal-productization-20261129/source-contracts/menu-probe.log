@@ -1,0 +1,9 @@
+isTTY(/dev/null)=true
+original="  1  Nodes and sharing       Config, connection details"
+fields/join="1 Nodes and sharing Config, connection details"
+cancelled message
+after UUID 0: args=[--email test-user] validator=default-validator nextConfirm="1"; would reach dispatch=true
+PTY ready: ready
+SIGINT: still blocked in Scanner.Scan after 500 ms
+after input: 
+exit after input: 0

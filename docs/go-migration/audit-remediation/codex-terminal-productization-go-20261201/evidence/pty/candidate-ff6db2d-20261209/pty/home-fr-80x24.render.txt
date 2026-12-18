@@ -1,0 +1,17 @@
+Idleleo · Gestionnaire Xray  0.2.0-phase04
+
+  ● Xray : actif
+  Protocole : Reality + raw · Port d’entrée public : 8443
+  Nombre d’utilisateurs : 2 · Certificat : sans objet
+
+─────────────────────────────────────────────────────────
+1  Nœuds et partage
+2  Utilisateurs
+3  Réseau et sécurité
+4  Certificats
+5  Exécution et diagnostic
+6  Maintenance et mises à jour
+7  Paramètres
+
+  0  Quitter   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action › 0

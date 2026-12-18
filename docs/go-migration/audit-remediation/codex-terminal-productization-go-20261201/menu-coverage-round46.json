@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "round": 46,
+  "date": "2026-12-12",
+  "candidateBase": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "catalogMessages": 1102,
+  "overall": "RESULT_PARTIAL_SIX_LANG_REAL_40X24_AND_80X24; RESULT_ERROR_ZH_EN_80X24_ONLY; FULL_18_SIGNOFF_OPEN",
+  "screens": [
+    {
+      "contractId": "result-partial",
+      "status": "SIX_LANG_REAL_40X24_AND_80X24",
+      "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+      "evidence": "screenshots/port-partial-result-*-40x24.png; Round44/45 for 80x24",
+      "checks": ["no unresolved menu.* key", "no vertical scroll in regression", "commit vs client-unverified retained", "real port listener after each transaction"],
+      "gap": "120 columns, ASCII, native RTL shaping and owner visual acceptance."
+    },
+    {
+      "contractId": "result-error",
+      "status": "ZH_EN_80X24_ONLY",
+      "gap": "fr/fa/ru/ko 80x24 and all-language 40/120 columns remain open; do not reuse failed r45 captures."
+    }
+  ],
+  "remaining": [
+    "result-error full locale/size matrix",
+    "result-partial 120-column and ASCII/RTL verification",
+    "remaining 18 screens and owner signoff",
+    "full topology, user disconnect, online translation and OPS"
+  ]
+}

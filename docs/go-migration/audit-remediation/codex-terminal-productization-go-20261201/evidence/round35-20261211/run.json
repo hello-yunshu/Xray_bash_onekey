@@ -1,0 +1,103 @@
+{
+  "round": 35,
+  "date": "2026-12-11",
+  "branch": "work/go-hardening-parity-20261119",
+  "productCommit": "fecb70a2b",
+  "productCommitFull": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "previousPushedHead": "c8a817525cafe0837c89a45cca4927b9c88fc93a",
+  "candidate": {
+    "finalSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+    "build": "golang:1.27.4 linux/amd64; CGO_ENABLED=0 GOOS=linux GOARCH=amd64 -mod=vendor -trimpath -buildvcs=false",
+    "note": "Built from the synced worktree that became fecb70a2b. final3 def7f676 and final2 1540d237/d34cecc5 are intermediate evidence only. Round35 early PTY came from e81d4a332 and must not be assigned the final hash."
+  },
+  "runtime": {
+    "host": "Ubuntu .223 development host",
+    "container": "disposable idleleo-r34-visual, privileged systemd, Docker",
+    "xray": "26.11.9, direct VLESS-Reality raw, *:443, one primary user",
+    "origin": "temporary loopback HTTP server with fixed 31-byte marker",
+    "productionVpsTouched": false,
+    "nginxTopologyTested": false
+  },
+  "realClientExperiments": [
+    {
+      "result": "FAIL_AS_EXPECTED_UNDER_DEFAULT_GUARD",
+      "command": "doctor --client-probe --probe-url http://127.0.0.1:18080/r35-origin-body.txt --probe-expect <marker> --json",
+      "status": "fail",
+      "aggregateEvidence": "FILE_AND_SERVICE",
+      "detail": "No origin response; read i/o timeout. Xray access log accepted the authenticated VLESS-Reality session to 127.0.0.1:18080 [VLESS-Reality-in -> direct].",
+      "rootCause": "Xray freedom finalrule blocked the loopback/private destination and blackholed it. This is the existing outbound safety behavior, not a missing Reality publicKey/SNI and not a product reason to weaken the rule.",
+      "evidence": "logs/default-fail.json, default-fail.rc, server-log-tail.txt; pty/probe-failed-final4-zh.pty.log"
+    },
+    {
+      "result": "PASS_WITH_TEMPORARY_TEST_FIXTURE_ALLOW",
+      "fixtureChange": "Inserted only freedom finalRules allow tcp 127.0.0.1/32 port 18080 in the disposable test container; xray -test passed; restarted Xray.",
+      "status": "ok",
+      "aggregateEvidence": "REAL_CLIENT_PASS",
+      "detail": "HTTP/1.0 200 OK, 31 body bytes; marker matched.",
+      "restore": "Original config restored byte-for-byte and Xray active after each final allow window. before=after=4eff4b9ad00e116e53df556211d846f8364ce85dad4cec749b4664dd6252e4ca.",
+      "evidence": "logs/final4-client-probe-success.json, final4-restore.txt, final4-xray-test-allow.log; pty/probe-success-final4-zh.pty.log"
+    }
+  ],
+  "pty": {
+    "count": 15,
+    "renderedText": 15,
+    "png": 15,
+    "size": "80x24",
+    "provenance": {
+      "e81d4a332": [
+        "doctor-summary-zh",
+        "doctor-index-zh",
+        "doctor-index-en",
+        "backup-confirm-zh",
+        "backup-cancelled-zh",
+        "install-port-context-en",
+        "install-port-invalid-en"
+      ],
+      "1538cb8c_final4_or_ui_identical_intermediate": [
+        "doctor-summary-final-zh",
+        "probe-url-final-zh",
+        "probe-invalid-url-final-en",
+        "probe-marker-final-zh"
+      ],
+      "1538cb8c_final4": [
+        "probe-failed-final4-zh",
+        "probe-detail-final4-zh",
+        "probe-success-final4-zh"
+      ]
+    },
+    "note": "The four input/summary frames were captured on the immediately preceding intermediate build; the later final4 delta only localized successful probe messages and added tests. They are not claimed as hash-proven final4 captures. All result/detail frames are final4."
+  },
+  "gates": {
+    "targetedFinal4": {
+      "goTest": "PASS ./internal/cli ./internal/doctor ./internal/clientprobe ./internal/host",
+      "catalog1042": "PASS",
+      "sourceScan127": "PASS"
+    },
+    "final3FullSuite": {
+      "firstGoTestAll": "FAIL: existing internal/deploy TestNginxWorkerGenerationRequiresANewDirectChild 1-second generation timing test under parallel load; all changed packages passed",
+      "isolatedDeployRerun": "PASS",
+      "fullGoTestAllRerun": "PASS rc=0",
+      "goVetAll": "PASS",
+      "race": "PASS ./internal/cli ./internal/doctor ./internal/clientprobe ./internal/host ./internal/xraycfg",
+      "gofmt": "PASS",
+      "catalogAtThatPoint": 1040,
+      "pythonI18n": "56 tests PASS"
+    },
+    "color": "97 passed / 0 failed",
+    "evidenceHygiene": "0 findings in 104 files; additional UUID/VLESS/private-key/email/public-IP canary scan 0 findings",
+    "ciForFecb70a2b": "8 visible workflow records all success; see ci-runs.json. CI does not replace product/design acceptance."
+  },
+  "independentReview": {
+    "first": "No P0; two P1: unredacted client stderr and preflight/start failures classified as attempted. P2 language refresh.",
+    "fix": "Added RedactDiagnostic/canaries, ErrNotStarted across client and relay preflight paths, doctor NOT_RUN mapping, and config refresh.",
+    "reReview": "Original P1s closed; re-review found relay preflight omission; fixed and confirmed no remaining P0/P1."
+  },
+  "environmentIncident": "Repeated PTY harness sessions left 75+ menu processes in the disposable container and caused fork/thread exhaustion. Exact test-binary menu PIDs were terminated from the host with sudo; Xray and other containers were not targeted. Processes returned from 904 to about 21 and the failed Xray restart recovered after config restore. No production host/service was involved.",
+  "limits": [
+    "No full 18-screen signoff or owner acceptance",
+    "No final-candidate full Nginx/TLS, relay, DNS-domain, mutation, restore, migration or update requalification",
+    "No online Actions translation generation, Windows Terminal/ConPTY, native RTL shaping or mobile SSH",
+    "Pattern-based log redaction cannot cover every arbitrary secret representation; public evidence also underwent explicit canary/hygiene scanning",
+    "Overall GOAL remains NO_GO / OPEN"
+  ]
+}

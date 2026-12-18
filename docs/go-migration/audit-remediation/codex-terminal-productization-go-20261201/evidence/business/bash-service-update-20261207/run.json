@@ -1,0 +1,71 @@
+{
+  "capturedAtUTC": "2026-12-06T20:49:31Z",
+  "containerImage": "idleleo-e2e:24.04",
+  "containerImageId": "sha256:671198e1d3a2bf12e1123b582d1ae621b12221bc879b3326c9b752b572ccaa4a",
+  "network": "bridge (no host port bindings)",
+  "systemd": "running",
+  "frozenBashVersion": "3.3.6",
+  "frozenBashInstallSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+  "xrayVersion": "26.11.9",
+  "xrayBinarySha256": "e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d",
+  "nginx": "not installed in Reality/raw fixture",
+  "readVersion": {
+    "exitCode": 0,
+    "shellCurrent": "3.3.6",
+    "shellOnline": "3.3.6",
+    "xrayCurrent": "26.11.9",
+    "xrayOnline": "26.10.31",
+    "nginxCurrent": "absent",
+    "nginxOnline": "2026.10.15.7679",
+    "onlineXrayVersionLowerThanRunning": true,
+    "applyInvoked": false
+  },
+  "client": {
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167,
+    "usable": true
+  },
+  "checks": {
+    "serviceMenuStatusObserved": true,
+    "errorLogMenuObserved": true,
+    "readVersionRc0": true,
+    "trackedFilesUnchanged": true,
+    "xrayConfigTestOK": true,
+    "clientProbeUsable": true,
+    "menuHeaderMatchesServiceState": true,
+    "noHostPortBindings": true,
+    "bashPortMenuChangedTo8443": true,
+    "bashPortMenuRestored443": true,
+    "port8443ListenerObserved": true,
+    "restored443ListenerObserved": true,
+    "realClientPassedOn8443": true,
+    "realClientPassedOnRestored443": true
+  },
+  "scope": "Bash v3.3.6 actual service status and error-log menu actions; production read_version metadata-only call (not an update menu task); no update applied. Real Xray Reality client probe succeeded after the read-only check. Actual Bash menu port transition 443->8443->443; real Xray Reality client data-plane probe succeeded on both port 8443 and restored port 443. Two invalid fixture attempts are explicitly excluded and recorded under attempts/.",
+  "portChange": {
+    "sequence": "actual Bash menu: 443 -> 8443 -> 443",
+    "8443": {
+      "listener": "*:8443",
+      "serviceActive": true,
+      "xrayConfigTest": "Configuration OK",
+      "client": {
+        "curlExit": 0,
+        "httpStatus": "301",
+        "responseBytes": 167
+      }
+    },
+    "restore443": {
+      "listener": "*:443",
+      "serviceActive": true,
+      "xrayConfigTest": "Configuration OK",
+      "client": {
+        "curlExit": 0,
+        "httpStatus": "301",
+        "responseBytes": 167
+      }
+    },
+    "pass": true,
+    "fixture": "isolated Ubuntu Docker, idleleo-e2e:24.04, bridge network without host port bindings"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "round": 124,
+  "date": "2026-12-15",
+  "productCommits": [
+    "bc586ede83eb0225a86531ce8430fa960907144a",
+    "d34cb5ab2"
+  ],
+  "candidate": "r124c",
+  "candidateSha256": "7df9293dc70ac5c4874c9868284430fd18cb2f6645fbc6956f040b88b9e2b13f",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1435,
+  "closedThisRound": [
+    {
+      "gap": "release channel configuration was CLI-only",
+      "menu": "6-updates/4 plus C shortcut on absent update-channel status",
+      "core": "release.ValidateManifestURL and update configure",
+      "verification": "default-No writes nothing; explicit Yes saves in disposable root; URL never echoed and terminal echo disabled; main-loop and PTY coverage"
+    },
+    {
+      "gap": "current log cleanup was CLI-only",
+      "menu": "5-logs/4 Clean or truncate logs",
+      "core": "xray logs clean --yes --json / deploy.CleanLogs",
+      "verification": "default-No preserves logs; confirmed real truncation kept inodes and xray active; success, partial and failure rendering tested"
+    },
+    {
+      "gap": "service reload and recent journal were absent from menu",
+      "menu": "5-services/5 reload and 6 recent logs",
+      "core": "service reload/status and service logs --lines 100 --json",
+      "verification": "main-loop route tests, UTF-8 bounded sanitized output, real PTY journal result and truthful reload failure; no successful reload claimed"
+    },
+    {
+      "gap": "legacy numeric identities could shift in all-tasks view",
+      "menu": "5-all and category shortcuts",
+      "verification": "legacy order frozen for positions 1..13; logs-clean/service-reload/service-logs appended; regression test"
+    },
+    {
+      "gap": "duplicate Back row on missing-channel status found by screenshot review",
+      "fixCommit": "d34cb5ab2",
+      "verification": "page-level render test and recaptured Chinese 40x24 PTY show one shared footer"
+    }
+  ],
+  "tlsEvidence": {
+    "result": "PASS_REAL_CLIENT_18446_AND_ROLLBACK_8443",
+    "topology": "disposable privileged TLS/WS Nginx clone; no published Docker ports; r55/r34 untouched",
+    "baseline8443": "real Xray client HTTP 200, 589 bytes",
+    "changed18446": "real Xray client HTTP 200, 589 bytes; same pinned leaf certificate",
+    "afterFaultRollback8443": "real Xray client HTTP 200, 589 bytes",
+    "failureRollback": "injected nginx reload failure restored previous configuration; old data plane retested",
+    "disclosure": "an earlier ineffective PATH injection committed 18447 normally; it was immediately restored and is separately disclosed",
+    "notProven": [
+      "public CA trust: leaf expired 2026-12-14 and system verification failed",
+      "all TLS/multi-inbound origins and mobile clients",
+      "the TLS change was driven through the menu in this run; this runtime verification used the existing edit core/CLI and real client wrapper"
+    ],
+    "evidence": "evidence/round124-20261215/tls-nginx-newport/summary.json"
+  },
+  "ptyEvidence": {
+    "candidate": "r124c",
+    "realFrames": 30,
+    "rawStreams": 30,
+    "vtText": 30,
+    "png": 30,
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "narrowFrames": "Chinese 40x24 update-status and hidden-input path",
+    "boundary": "not a six-language full-task matrix; no Persian real-transaction frame this round; translations themselves passed all six-language catalog/format checks",
+    "evidence": "evidence/round124-20261215/pty/capture-records.json",
+    "sixLanguageConfirmation": {
+      "flows": 24,
+      "frames": 48,
+      "languages": 6,
+      "widths": [
+        40,
+        80
+      ],
+      "scope": "logs-clean confirmation and default-No cancel only",
+      "evidence": "evidence/round124-20261215/pty-locales/capture-records.json",
+      "review": "evidence/round124-20261215/pty-locales/review.json",
+      "notProven": "full six-language task/result matrix, native RTL/physical terminal, owner visual acceptance"
+    }
+  },
+  "gates": {
+    "localRemote": "r124c go test ./..., go vet ./..., cli/deploy/xraycfg -race, translate_go.py --check and build passed in isolated network namespace",
+    "ciHead": "d34cb5ab2",
+    "visibleRuns": 8,
+    "allSuccess": true,
+    "priorFailure": "bc586ede8 Test Install ws_grpc_xhttp failed because packages.microsoft.com returned 403 during Ubuntu 26.04 apt update; release-gate inherited the matrix failure. d34cb5ab2 Test Install and all other visible workflows succeeded; logs retained.",
+    "windows": "new echo-control files passed targeted Windows cross-compile, but full Windows go test remains blocked by pre-existing syscall.Flock/Stat_t assumptions in host/acme; no full Windows support claim"
+  },
+  "remainingHighConfidenceMenuGaps": [
+    "stale update lock cannot be cleared from the repair flow",
+    "log rotation enable/disable is not exposed in the menu",
+    "gRPC service name cannot be edited with its transport",
+    "Reality shortId list/auto/remove and private-key rotation still lack a complete guided menu flow"
+  ],
+  "goalBlockersUnchanged": [
+    "owner visual acceptance and full 18-screen/full-state six-language matrix",
+    "real public trusted ACME/certificate and broader client/topology matrix",
+    "Windows and mobile verification, native RTL/physical terminals",
+    "secondary/migration/old-session and complete OPS/D2 evidence",
+    "overall GOAL acceptance"
+  ],
+  "followUp": "menu-coverage-round125.json records log rotation and later CI state"
+}

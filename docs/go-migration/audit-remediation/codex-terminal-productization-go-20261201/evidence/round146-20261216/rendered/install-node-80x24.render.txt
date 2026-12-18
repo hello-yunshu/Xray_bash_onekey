@@ -1,0 +1,24 @@
+  Proxy node installation / Installation result
+
+  ✓ Proxy node installed
+  Exit code: 0
+  Mode: reality / raw / Reality
+  Service: active, enabled: enabled
+  Config: /etc/idleleo/conf/xray/config.json
+  sha256=288fa121a79059f24f0ac3d76338e13e921e1643ba13e141ba7586f979bf9bb9
+  Next: add a user, then hand out the connection information.
+
+  0  Return to Get started
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+

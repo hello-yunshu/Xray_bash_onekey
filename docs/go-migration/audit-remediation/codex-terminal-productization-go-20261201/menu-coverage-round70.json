@@ -1,0 +1,23 @@
+{
+  "round": 70,
+  "date": "2026-12-12",
+  "productCommit": "2bd840bb0",
+  "candidateSha256": "bb8552190191b599693d607081273883ee2c457238638998ee414c1ff70b93f0",
+  "catalogMessages": 1111,
+  "updates": [
+    {
+      "area": "balance add/remove",
+      "status": "REAL_TLS_WS_MENU_E2E_SINGLE_ADDED_BACKEND",
+      "evidence": "round70/balance-menu: 9 PTY phases, CLI JSON and exact original fragment hash",
+      "fixedDefect": "Additional loopback backend 127.0.0.2 could be added but all loopback removals were refused; only managed 127.0.0.1 is now protected",
+      "gap": "No second live backend, round-robin, SNI isolation, reality-balance primary/secondary or reality PTY add/remove"
+    },
+    {
+      "area": "language evidence",
+      "status": "RECONSTRUCTED_IMAGE_CLOSED_NATIVE_RTL_OPEN",
+      "evidence": "54 frames re-rendered with bbox-aware RTL; language independently CLOSED for image only",
+      "gap": "Native bidi/shaping, Windows/ConPTY and mobile SSH remain unmeasured"
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

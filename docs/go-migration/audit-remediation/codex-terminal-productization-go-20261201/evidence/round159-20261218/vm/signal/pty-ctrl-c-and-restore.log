@@ -1,0 +1,40 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+pty_ctrl_c_rc=exit=-2
+case=user lang=en signal=pty port_arg=0
+before_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+after_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+readback_match=YES
+before_entry=inbound=127.0.0.1 port=10000 transport=ws security=none users=1
+after_entry=inbound=127.0.0.1 port=10000 transport=ws security=none users=1
+before_ports=0.0.0.0:8443,[::]:8443,
+after_ports=0.0.0.0:8443,[::]:8443,
+validator=Configuration OK.
+cmd_rc=0
+--- stdout
+^C{
+  "id": "1797579482320432726-3720",
+  "state": "ROLLED_BACK",
+  "target": "/etc/idleleo/conf/xray/config.json",
+  "servicePath": "/usr/local/bin/xray-apply-slow",
+  "oldSha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018",
+  "newSha256": "b50434f7581c329328347eaa6082494852a531ee24793b7df21396c90b270fd8",
+  "serviceExit": -1,
+  "reason": "service apply failed (exit -1): ",
+  "startedAt": "2026-12-18T07:38:02Z",
+  "updatedAt": "2026-12-18T07:38:04Z"
+}
+service apply failed (exit -1), rolled back: 
+--- stderr
+
+[pty] ldisc_ctrl_c=1 exit=-2
+--- journal_last
+{"id": "1797579482320432726-3720", "newSha256": "b50434f7581c329328347eaa6082494852a531ee24793b7df21396c90b270fd8", "oldSha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018", "reason": "service apply failed (exit -1): ", "serviceExit": -1, "servicePath": "/usr/local/bin/xray-apply-slow", "startedAt": "2026-12-18T07:38:02Z", "state": "ROLLED_BACK", "target": "/etc/idleleo/conf/xray/config.json", "updatedAt": "2026-12-18T07:38:04Z"}
+--- services
+active
+active
+=== restore transaction
+The operation was rejected. Review the original diagnostic below; no change is assumed to have completed.
+user not found: r159-signal-en
+edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018  /etc/idleleo/conf/xray/config.json

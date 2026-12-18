@@ -1,0 +1,58 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 1 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Menu › Nœuds et partage[0m
+
+  [36m1[0m  Afficher les détails du nœud
+  [36m2[0m  Afficher les informations de connexion et de partage
+  [36m3[0m  Inspecter le résumé de configuration
+  [36m4[0m  Modifier le port d’entrée public
+  [36m5[0m  Modifier le transport et le domaine…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m5
+[2J[H[1;36m  Modifier le transport et le domaine…[0m
+
+[0m  Choisissez l’élément à modifier[0m
+
+[2m  Transport : raw[0m
+  [36m1[0m  Transport  ·  raw
+  [36m2[0m  Domaine de camouflage (SNI)
+
+[2m  0  Annuler   ·   ?  Aide   ·   L  Changer de langue[0m
+
+[1m  Choisissez une action[0m
+1
+[2J[H[1;36m  Modifier le transport et le domaine… / Transport[0m
+
+[2m  Transport : raw[0m
+[2m  La modification passe par la transaction partagée : la configuration[0m
+[2m  candidate est validée, les services gérés redémarrent et un échec restaure[0m
+[2m  les fichiers précédents.[0m
+
+[2m  0  Annuler   ·   ?  Aide   ·   L  Changer de langue[0m
+
+[1m  Nouveau transport (ws, grpc, xhttp, raw ; 0 annule)[0m
+r74-invalid-transport
+Saisissez l’un de : ws, grpc, xhttp, raw.
+[1m  Nouveau transport (ws, grpc, xhttp, raw ; 0 annule) › [0m0
+[2J[H[1;36m  Modifier le transport et le domaine… / Transport[0m
+
+[2m  Annulé ; aucune modification effectuée.[0m
+
+0  Retour
+[1m  Choisissez une action › [0m

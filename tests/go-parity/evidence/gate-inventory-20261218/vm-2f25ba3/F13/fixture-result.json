@@ -1,0 +1,10 @@
+{
+  "bashRepo": "/home/qa/work/bash",
+  "elapsedSeconds": 9.14,
+  "failed": 0,
+  "fixture": "F13",
+  "goBin": "/home/qa/work/bin/idleleo-2f25ba3",
+  "goBinSha256": "5a02bff17ff07e76e6fdfc1c1cb35d670b2c7d2bd3d0da92c6f9c03c60fcfebf",
+  "hostMachine": "x86_64",
+  "passed": 60
+}

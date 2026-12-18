@@ -1,0 +1,8 @@
+PASS go test ./internal/cli ./internal/service
+PASS go vet ./internal/cli ./internal/service
+PASS go test -race -count=1 ./internal/cli ./internal/service
+PASS go test ./internal/cli -run TestMainMenuServiceStatusIDOpensTypedPage -count=1
+PASS translate_go.py --check: 1059 messages
+PASS check_go_user_messages.py: 128 product Go sources
+PASS candidate sha256 d38bf7c14ad46907fc48bc0a700cf6d2f62ffb52fd3ad8318017aa81ae7b5ad0
+NOTE full go test ./... was run before the final test-only main-menu regression was added; that regression passed separately. CI for 8c524beef is authoritative for the exact product commit.

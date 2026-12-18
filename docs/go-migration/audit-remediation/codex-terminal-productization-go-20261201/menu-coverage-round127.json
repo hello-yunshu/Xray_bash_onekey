@@ -1,0 +1,62 @@
+{
+  "round": 127,
+  "date": "2026-12-15",
+  "base": "round124/r124c and round125 log rotation",
+  "productCommits": [
+    "5516244fd",
+    "73a49f6f1",
+    "b7143f2bb"
+  ],
+  "candidates": {
+    "grpc": {"name": "r126a", "sha256": "08b83c5207a134eb9c91dd2a07b80e5310c3d2af815f77fe070eb5d0fb34a414"},
+    "staleLock": {"name": "r127a", "sha256": "42b7401bebbba3e6e9e87a3343e3fd8555d21cd53f4d251ee667db5a68c45938"}
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1457,
+  "gates": {
+    "r126a": "full go test/vet/race/catalog/build passed before grpc diagnostic classification-only follow-up",
+    "r127a": "full go test/vet/race/catalog/build passed",
+    "userMessageInventory": "three new grpc core diagnostics classified as exact internal-error entries with localized CLI-boundary rationale; full scan verified in clean worktree",
+    "ci": "see evidence/round124-20261215/ci-round127-snapshot.json when captured; no all-green claim until latest head completes"
+  },
+  "grpcServiceName": {
+    "status": "MENU_DRY_RUN_VERIFIED",
+    "menu": "Nodes and sharing -> Edit transport and domain -> gRPC service name",
+    "scope": "single grpc transport only; multi-transport intentionally not offered",
+    "coreValidation": "1-128 ASCII letters/digits/dot/underscore/hyphen; applied in Generate and EditRuntime",
+    "pty": {
+      "frames": 5,
+      "invalid": "bad/name rejected locally before dispatch",
+      "valid": "team.grpc-v1 reached real dry-run confirmation",
+      "cancel": "0 did not apply; config SHA256 unchanged",
+      "successfulApply": "NOT_PROVEN",
+      "postEditClientProbe": "NOT_PROVEN"
+    },
+    "evidence": "evidence/round124-20261215/pty-grpc/capture-records.json"
+  },
+  "staleUpdateLock": {
+    "status": "REAL_STALE_LOCK_REMOVED",
+    "menu": "Migration and repair -> repair preview -> L Remove stale update lock",
+    "safety": "L appears only for stale update-lock remaining, not an actively held lock; confirmation discloses that the full reversible repair pass also runs; core reacquires update mutex and refuses a held lock",
+    "pty": {
+      "frames": 6,
+      "defaultNo": "lock preserved",
+      "confirmed": "real repair --json --fix-lock completed 13 recorded actions with no remaining repair check; lock path absent afterward",
+      "heldLockRealTest": "NOT_RUN; core behavior covered by existing design and menu visibility test only"
+    },
+    "evidence": "evidence/round124-20261215/pty-lock/capture-records.json"
+  },
+  "remainingHighConfidenceMenuGaps": [
+    "Reality shortId list/auto/remove and private-key rotation lack complete guided flow",
+    "log rotation successful real enable/disable and timer-active state",
+    "grpc successful apply, Nginx regeneration and post-edit client data plane",
+    "stale-lock actively-held real process test"
+  ],
+  "goalBlockersUnchanged": [
+    "owner visual acceptance and full six-language task/result matrix",
+    "public trusted ACME/certificate and broader client/topology matrix",
+    "full Windows build and mobile/native RTL/physical terminal verification",
+    "secondary/migration/old-session and complete OPS/D2 evidence",
+    "overall GOAL acceptance"
+  ]
+}

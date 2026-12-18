@@ -1,0 +1,16 @@
+{
+  "round": 64,
+  "date": "2026-12-12",
+  "candidateSha256": "c9c96f22defa9d9c6b7c1b73fa07f722af29406c8ce525f6266b544b013bea4c",
+  "report": "../../report-round64-20261212.md",
+  "overall": "ONE_NONE_WS_CREATE_VERIFY_RESTORE_PASS; CONFIG_EXACT; FULL_TOPOLOGY_AND_FAILURE_PATHS_OPEN",
+  "archive": "/etc/idleleo/backup/manual-20261212T050724Z.tar.gz",
+  "archiveSha256": "e333b9bb2d2b2f3b3012c5390067196039be181fc135adc6cd7fcbd33fe92b07",
+  "preRestoreArchive": "/etc/idleleo/backup/pre-restore-20261212T050741Z.tar.gz",
+  "preRestoreArchiveSha256": "52128c06b4f086b2e8bb8d72ed2ba6c8e8c7ffb816133ed502f8ed6481744c9a",
+  "restoredFiles": 2,
+  "markerRemoved": true,
+  "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+  "xray": "active",
+  "limitations": ["single none/ws node and successful path only", "no failure/rollback, GeoData, Nginx/TLS, Reality, migration or cross-version coverage", "no Bash/Go comparison refresh"]
+}

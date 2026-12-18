@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "action": "stop",
+  "unit": "xray.service",
+  "systemctl": "systemctl stop xray.service",
+  "exitCode": 0
+}

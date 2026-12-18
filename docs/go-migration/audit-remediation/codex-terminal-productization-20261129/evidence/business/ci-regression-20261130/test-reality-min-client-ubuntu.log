@@ -1,0 +1,25 @@
+============================================================
+  Stage 04: REALITY minClientVer repair
+============================================================
+--- A. missing minClientVer is filled in ---
+  PASS: reality inbound receives minClientVer=1.0.0
+  PASS: non-reality inbound is untouched
+true
+  PASS: config stays valid JSON
+--- B. an explicit value is never overwritten ---
+  PASS: user-chosen minClientVer is preserved
+--- C. configs without a reality inbound are untouched ---
+  PASS: non-reality install is not modified
+--- D. the repair is idempotent ---
+  PASS: second run leaves the file byte-identical
+--- E. a rejected config is rolled back byte for byte ---
+  PASS: failed config test restores the original bytes
+  PASS: the Xray CLI was actually consulted
+--- F. relay nodes are never rewritten ---
+  PASS: relay role leaves the config alone
+--- G. wiring: install and core-update paths call the repair ---
+  PASS: install_xray_reality repairs the generated config
+  PASS: xray_update repairs existing reality configs before restarting
+  PASS: the shipped reality template carries the value
+
+Summary: PASS=12 FAIL=0

@@ -1,0 +1,100 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+[48;5;238;92m  ● Xray: active       [0m
+[48;5;238;92m  ● Nginx: active      [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 1443  [0m
+[48;5;238;97m  Users: 2  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m6
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m3
+[2J[H[1;36mMenu › Maintenance and updates › Backup & restore[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Create backup (includes keys)…
+[36m2[0m  Verify backup
+[36m3[0m  Restore from backup…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[48;5;238;97m  This creates a backup containing private keys, saved with product permissions.  [0m
+[48;5;58;93m  Default is cancel. Choose 1 to continue.                                        [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Continue
+[48;5;235;37m  0  Cancel  [0m
+[48;5;236;1;97m  Confirm action › [0m1
+[2J[H[1;36mCreate backup (includes keys)…[0m
+
+[48;5;238;92m  Backup created. Verification is available from this menu.                  [0m
+[48;5;238;37m  8 files · 3894 bytes                                                       [0m
+[48;5;238;37m  Archive: /etc/idleleo/backup/manual-20261202T125429Z.tar.gz                [0m
+[48;5;238;37m  SHA-256: 23e7a0831b5327672d67952e0d42da45eebd89575b912a91ae1fa5a35f17317e  [0m
+
+[48;5;235;37m  0  Back  [0m
+
+[48;5;236;1;97m  Choose an action  [0m
+0
+[2J[H[1;36mMenu › Maintenance and updates › Backup & restore[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Create backup (includes keys)…
+[36m2[0m  Verify backup
+[36m3[0m  Restore from backup…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mMenu › Maintenance and updates[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Updates
+[36m2[0m  Components & GeoData
+[36m3[0m  Backup & restore
+[36m4[0m  Migration & repair
+[36m5[0m  Uninstall
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+[48;5;238;92m  ● Xray: active       [0m
+[48;5;238;92m  ● Nginx: active      [0m
+
+[2m────────────────────────────[0m
+[48;5;238;97m  Reality + raw  ·  Public entry port: 1443  [0m
+[48;5;238;97m  Users: 2  ·  Certificate: not applicable   [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0

@@ -1,0 +1,7 @@
+01-status-unconfigured	127	2026-12-14T00:32:44Z	2026-12-14T00:32:44Z	update status --json
+02-check-unconfigured	127	2026-12-14T00:32:44Z	2026-12-14T00:32:44Z	update check --json
+03-configure	127	2026-12-14T00:32:44Z	2026-12-14T00:32:44Z	update configure --container --manifest-url http://<LOOPBACK>:18089/manifests/current.json --install-path opt/idleleo/bin/idleleo --json
+04-status-configured	127	2026-12-14T00:32:44Z	2026-12-14T00:32:44Z	update status --json
+05-check-baseline	127	2026-12-14T00:32:44Z	2026-12-14T00:32:45Z	update check --json
+06-apply-baseline	127	2026-12-14T00:32:45Z	2026-12-14T00:32:45Z	update apply --container --json
+07-status-after-baseline	127	2026-12-14T00:32:45Z	2026-12-14T00:32:45Z	update status --json

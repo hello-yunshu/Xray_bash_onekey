@@ -1,0 +1,42 @@
+{
+  "round": 99,
+  "candidate": "r99a",
+  "candidateSha256": "f579c208500d658aa586922cc37fdf964e30cab461e79f7e3b8ae7974fabc308",
+  "productCommit": "f38a113fe",
+  "source": "idleleo-r34-visual real Reality node; read-only home and exit",
+  "configSha256Before": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+  "configSha256After": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+  "pty": [
+    {
+      "name": "home-zh-80",
+      "columns": 80,
+      "rows": 24,
+      "cleanExit": true,
+      "facts": [
+        "Protocol + port on one row",
+        "Users + certificate on one row"
+      ]
+    },
+    {
+      "name": "home-zh-40",
+      "columns": 40,
+      "rows": 24,
+      "cleanExit": true,
+      "facts": [
+        "Compact service row",
+        "Protocol + port on one row",
+        "Users + certificate on one row"
+      ],
+      "harnessNote": "First collector sent LF and timed out after echoing 0; rerun with CR exited 0. Product frame was already correct; not counted as a product failure."
+    }
+  ],
+  "notProven": [
+    "No six-language real home PTY in this round; six-language 40/80 checks are renderer-level tests with a controlled healthy/not-applicable snapshot.",
+    "No full 18-screen recapture at f38a113fe and no owner acceptance.",
+    "No service mutation, certificate renewal, user change or client data-plane test in this round."
+  ],
+  "followupTestCommit": "342cb7767",
+  "ptyBinary": "r99a",
+  "finalGateCandidate": "r99b",
+  "finalGateSha256": "1ca643a40d81b29c02a3e47828d488db9214d22f07b7e4c87570c0f1a90ddb99"
+}

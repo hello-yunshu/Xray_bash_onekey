@@ -1,0 +1,24 @@
+  Afficher l’état Guard / Guard et blocage
+
+  Aucun frontal Reality+Nginx managé à SNI inconnu détecté. Guard n’est pas
+  applicable à ce nœud.
+
+  2  Détails
+  R  Exécuter à nouveau
+  D  Lancer le diagnostic
+
+  0  Retour
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

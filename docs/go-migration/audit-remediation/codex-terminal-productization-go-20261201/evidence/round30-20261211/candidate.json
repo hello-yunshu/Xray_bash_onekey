@@ -1,0 +1,45 @@
+{
+  "round": 30,
+  "date": "2026-12-11",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "cd401ddbf8f970fc44d652c2040838578c56b49b",
+  "productHead": "62649fb18bf4c3c1122de3853707c8a4e76436f6",
+  "candidate": {
+    "idleleoSha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+    "idleleoRecoverSha256": "caeacadee29ecbc8deebe3199784f92bf2057cd2f08a4114a81d41d173472bee",
+    "toolchain": "go1.27.4 linux/amd64; golang:1.27.4-bookworm; vendor",
+    "sourceEquivalence": "Final 74404987 built after compact-user fix from the same source committed as 62649fb18. Earlier 7253bbb5/84a68c111 captured home/relay/partial before the compact-user follow-up; those home/relay code paths did not change afterward. Final partial recapture is being collected with 74404987.",
+    "intermediateIdleleoSha256": "7253bbb566f261f298ebf2b6b342add95c48caf74120aa51a613e9a6bcafa907"
+  },
+  "changes": [
+    "Removed forced ANSI 256-color backgrounds from cards, footer and input; semantic status uses foreground/weight only.",
+    "Unified two-column gutter and whitespace section grouping; removed decorative full-width rules.",
+    "Relay home exposes local Xray N/A and a working D diagnostics action without repeating the disabled Users explanation.",
+    "Port partial result states commit outcome once, removes generic advice duplication, and retains probe reason plus diagnostics/details.",
+    "Updated layout regressions and added relay/partial semantic assertions.",
+    "Compact users page at <32 rows uses six-language short actions and moves the credential-hidden note to help; all 18 40-column titles remain visible.",
+    "Restored concrete service/data-plane guidance on partial result per independent QA.",
+    "Classified Round28 scanner rerun log and PTY redaction driver as test evidence; color suite 90/0."
+  ],
+  "gates": {
+    "goTestAll": "PASS rc=0",
+    "goVetAll": "PASS rc=0",
+    "goTestRace": "PASS cli/change/i18n/host/runtime rc=0",
+    "internalCliRerun": "PASS rc=10.6s and again rc=0",
+    "i18nPython": "PASS 56/56 after five compact keys",
+    "catalog": "PASS 857 messages rc=0",
+    "userMessageScan": "PASS 126 product Go sources rc=0",
+    "builds": "PASS idleleo and idleleo-recover rc=0"
+  },
+  "pty": {
+    "sixLanguageUsersAndRemoval": "36/36 PASS on final 74404987; additionally 18/18 40-column user titles visible with no overflow notice",
+    "sixLanguageHome": "18 frames captured; no raw menu keys, format artifacts or missing Idleleo title",
+    "relay": "Real menu install, Nginx active, Xray inactive, 18443 to 19443, real HTTP backend content verified; 8/8 checks; new home captured at 80x24 zh and 40x24 en",
+    "partial": "Real one-shot TLS/Xray/Nginx port change 443 to 8443; Xray and Nginx active; TLS verify code 0; partial result captured; no client success claimed",
+    "homeFixture": "Unknown service state because the read-only two-user fixture has no systemd; not a healthy-service screenshot"
+  },
+  "ciAtCollection": "PASS all seven workflows for 62649fb18: Go preview, Go CLI catalog, Privacy Guard, Go real-root, Go parity stage, Go production qualification, Test Install. Earlier 84a68c111 Test Install failure was limited to evidence classification and is fixed in 62649fb18.",
+  "overall": "STAGE_DELIVERED / GOAL_NO_GO_OPEN",
+  "privacy": "PTY redaction covers UUID/share URI/email; loopback filenames and listener addresses in partial text replaced with <loopback>; visual-user and <primary-user> are disposable fixture names.",
+  "intermediateHead": "84a68c11154a8cc3e4652736972d40cfe9398bd0"
+}

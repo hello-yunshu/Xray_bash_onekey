@@ -1,0 +1,230 @@
+{
+  "kind": "round149-p0b-certificate-singular-display-check",
+  "productCommit": "3834a40bd (code); HEAD 7eff6b32 adds docs only",
+  "binarySha256": "4a6b3c5810fa4749d1b15ed10e444b11aadb1a143c4f0cd43c66bae6c95faa1f",
+  "fixture": "synthetic sandbox root /tmp/r149-tls-{1d,2d,0d}; self-signed local certificate; no systemd/Xray/Nginx process",
+  "certificates": {
+    "1d": "notAfter=Dec 18 13:48:45 2026 GMT\nsubject=CN=localhost",
+    "2d": "notAfter=Dec 19 13:48:52 2026 GMT\nsubject=CN=localhost",
+    "0d": "notAfter=Dec 17 19:48:57 2026 GMT\nsubject=CN=localhost"
+  },
+  "expected": {
+    "1d": [
+      "Cert 1 day (en compact)",
+      "Cert. 1 j (fr compact)",
+      "Certificate: 1 day / Certificat : 1 jour in catalog full row (not used by home compact layout)"
+    ],
+    "2d": [
+      "Cert 2 days / Certificate: 2 days"
+    ],
+    "0d": [
+      "Cert 0 days / Certificate: 0 days"
+    ]
+  },
+  "records": [
+    {
+      "group": "one",
+      "language": "en",
+      "columns": 120,
+      "rows": 24,
+      "file": "p0b/one/home-en-120x24.screen.log",
+      "certificateRows": [
+        "Users 2                                                     Cert 1 day",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "en",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-en-40x24.screen.log",
+      "certificateRows": [
+        "Users 2 · Cert 1 day",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "en",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-en-80x24.screen.log",
+      "certificateRows": [
+        "Users 2                                 Cert 1 day",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "fa",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-fa-40x24.screen.log",
+      "certificateRows": [
+        "کاربران 2 · گواهی 1 روز",
+        "4  گواهی‌ها"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "fa",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-fa-80x24.screen.log",
+      "certificateRows": [
+        "کاربران 2                               گواهی 1 روز",
+        "4  گواهی‌ها"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "fr",
+      "columns": 120,
+      "rows": 24,
+      "file": "p0b/one/home-fr-120x24.screen.log",
+      "certificateRows": [
+        "Utilisateurs 2                                              Cert. 1 j",
+        "4  Certificats"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "fr",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-fr-40x24.screen.log",
+      "certificateRows": [
+        "Utilisateurs 2 · Cert. 1 j",
+        "4  Certificats"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "fr",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-fr-80x24.screen.log",
+      "certificateRows": [
+        "Utilisateurs 2                          Cert. 1 j",
+        "4  Certificats"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "ko",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-ko-40x24.screen.log",
+      "certificateRows": [
+        "사용자 2 · 인증서 1일",
+        "4  인증서 관리"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "ko",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-ko-80x24.screen.log",
+      "certificateRows": [
+        "사용자 2                                인증서 1일",
+        "4  인증서 관리"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "ru",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-ru-40x24.screen.log",
+      "certificateRows": [
+        "Пользователи 2 · Серт. 1 дн.",
+        "4  Сертификаты"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "ru",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-ru-80x24.screen.log",
+      "certificateRows": [
+        "Пользователи 2                          Серт. 1 дн.",
+        "4  Сертификаты"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "zh",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/one/home-zh-40x24.screen.log",
+      "certificateRows": [
+        "用户 2 · 证书 1 天",
+        "4  证书管理"
+      ]
+    },
+    {
+      "group": "one",
+      "language": "zh",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/one/home-zh-80x24.screen.log",
+      "certificateRows": [
+        "用户 2                                  证书 1 天",
+        "4  证书管理"
+      ]
+    },
+    {
+      "group": "two",
+      "language": "en",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/two/home-en-40x24.screen.log",
+      "certificateRows": [
+        "Users 2 · Cert 2 days",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "two",
+      "language": "en",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/two/home-en-80x24.screen.log",
+      "certificateRows": [
+        "Users 2                                 Cert 2 days",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "zero",
+      "language": "en",
+      "columns": 40,
+      "rows": 24,
+      "file": "p0b/zero/home-en-40x24.screen.log",
+      "certificateRows": [
+        "Users 2 · Cert 0 days",
+        "4  Certificates"
+      ]
+    },
+    {
+      "group": "zero",
+      "language": "en",
+      "columns": 80,
+      "rows": 24,
+      "file": "p0b/zero/home-en-80x24.screen.log",
+      "certificateRows": [
+        "Users 2                                 Cert 0 days",
+        "4  Certificates"
+      ]
+    }
+  ],
+  "boundaries": [
+    "Display-only synthetic fixture; not a disposable dual-user TLS+WS live node.",
+    "Home layout uses the compact certificate row at 40/80/120 columns; the full catalog strings menu.summary.certDay/certDays are verified by Go regression tests, not by this layout.",
+    "No client data-plane, renewal, or public CA behaviour is claimed."
+  ],
+  "localLiveNodeReshoot": "BLOCKED_NO_DOCKER_NO_ROOT_SYSTEMD"
+}

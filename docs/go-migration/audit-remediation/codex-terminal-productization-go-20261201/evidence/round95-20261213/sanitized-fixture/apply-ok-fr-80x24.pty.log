@@ -1,0 +1,24 @@
+=== RUN   TestR95CaptureTCPFixture
+  Appliquer l’optimisation TCP
+
+  Appliquer BBR + fq ? Le fichier géré et deux valeurs du noyau changent ;
+  journal d’annulation et protection contre les modifications tierces sont
+  activés.
+  Profil : BBR + fq
+  Discipline de file : fq → fq
+  Contrôle de congestion : cubic → bbr
+  Annulation par défaut. Choisissez 1 pour continuer.
+
+  1  Continuer
+  0  Annuler
+  Confirmer l’action › 
+  Appliquer l’optimisation TCP / TCP et BBR
+
+  Réglage TCP appliqué et valeurs runtime demandées vérifiées par le cœur.
+  Ouvrez 3 → T → 1 pour vérifier l’état runtime. Les diagnostics bruts restent
+  disponibles dans la CLI avancée.
+
+  0  Retour
+  Choisissez une action › 
+--- PASS: TestR95CaptureTCPFixture (0.00s)
+PASS

@@ -1,0 +1,5 @@
+[entrypoint] Starting managed services (Go container mode)...
+未安装：缺少管理器 metadata；只读命令不会创建文件
+usage: F13_test.py [-h] --go-bin GO_BIN [--bash-repo BASH_REPO]
+                   [--xray-bin XRAY_BIN]
+F13_test.py: error: unrecognized arguments: --evidence /evidence

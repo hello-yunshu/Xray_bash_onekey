@@ -1,0 +1,21 @@
+Host: Ubuntu .223, disposable sparse clone /tmp/xray-go-lock-seam-round19
+Base source commit: c2df37284089f1d570a6556afa67073cab39eb49
+Source delta: internal/host/lock.go, internal/host/lock_test.go,
+  internal/componentupdate/update.go, internal/componentupdate/update_test.go
+Builder image: golang:1.27.4
+Builder image digest: sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+Build flags: -mod=vendor -trimpath -buildvcs=false
+
+Built artifact: idleleo
+SHA-256: d60376cb259e0432268fe02783e2502b62927a119aef072b84c0a499c7220558
+Observed size: 18,250,648 bytes
+Smoke command: idleleo version
+Smoke output: idleleo 0.2.0-phase04（Go）
+
+Built artifact: idleleo-recover
+SHA-256: e98558eb12850d524ca6f321e0a48b16ae3780e065584eede170167b09db0606
+Observed size: 8,600,795 bytes
+Smoke command: idleleo-recover --help
+Smoke result: usage text returned, exit 0
+
+These are development binaries from the uncommitted source delta, not the frozen d036074 candidate and not full runtime acceptance artifacts.

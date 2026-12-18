@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "legacyVersion": "3.3.6",
+  "xrayVersion": "26.11.9",
+  "role": "node",
+  "tls": "TLS",
+  "transport": "onlyws",
+  "nginxRequired": true,
+  "port": 9443,
+  "userCount": 1,
+  "runtimePath": "/etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "0b6ebafecbd1c34c4ec1cc955326960937120c57db8f56e92bd496855421def0",
+  "runtimeBytes": 440,
+  "customDns": false,
+  "customRouting": false,
+  "customOutbounds": true,
+  "customItems": [],
+  "certFiles": [
+    {
+      "path": "qa-ca.crt",
+      "sha256": "32d9af48a6579f83f6f0864dcebc335c81aaaea7e38663473f5760a9f780adcc",
+      "mode": "-rw-r--r--"
+    },
+    {
+      "path": "xray.crt",
+      "sha256": "e6e338c8fa3307908bdd8708d4e9cd57b0a4d245a705013e634b50e39661bf46",
+      "mode": "-rw-r-----"
+    },
+    {
+      "path": "xray.key",
+      "sha256": "6ebd3149d0dc343128a107c81c4b65392e4d4eeb899252bf8a5f2c10b8878553",
+      "mode": "-rw-r-----"
+    }
+  ],
+  "nginxFiles": [],
+  "units": {
+    "nginx": {
+      "path": "/usr/lib/systemd/system/nginx.service",
+      "present": true,
+      "sha256": "6c759c229d4dacf65c1f98c1733646f8b979d3e75e13a98bfbcfe26f8a2f793c",
+      "execStart": "/usr/sbin/nginx -g 'daemon on; master_process on;'"
+    },
+    "xray": {
+      "path": "/etc/systemd/system/xray.service",
+      "present": true,
+      "sha256": "e12ab235f2cbc3e064364ad7f882ef063aea65aa2c6d69f9cad9e6de80faf035",
+      "user": "root",
+      "execStart": "/usr/local/bin/xray run -config /etc/idleleo/conf/xray/config.json"
+    }
+  },
+  "entry": {
+    "path": "/usr/bin/idleleo",
+    "exists": true,
+    "isSymlink": true,
+    "linkTarget": "/etc/idleleo/install.sh",
+    "sha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c",
+    "isGoBridge": false
+  },
+  "legacyScript": {
+    "path": "/etc/idleleo/install.sh",
+    "sha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "geoLegacyCron": false,
+  "projectCronLines": 2,
+  "relayConf": {
+    "path": ""
+  },
+  "rill": {
+    "installed": false,
+    "observationAgeSeconds": 0,
+    "status": "absent",
+    "enabled": false
+  },
+  "permissionFixes": [
+    {
+      "path": "etc/idleleo/cert/xray.key",
+      "oldMode": "0640",
+      "newMode": "0600",
+      "oldGid": 65534,
+      "newGid": 65534,
+      "reason": "private key permissions do not match the Xray service policy"
+    }
+  ],
+  "findings": [
+    {
+      "code": "permissions-etc-idleleo-cert-xray.key",
+      "severity": "fix",
+      "message": "private key permissions do not match the Xray service policy: 0640 -> 0600"
+    }
+  ],
+  "verdict": "needs-fix"
+}

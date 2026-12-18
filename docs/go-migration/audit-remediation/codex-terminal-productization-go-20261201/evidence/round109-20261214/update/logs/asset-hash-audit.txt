@@ -1,0 +1,10 @@
+VALID 0.2.0-phase04.json linux-amd64 idleleo-0.2.0-phase04 14299296 970cbabe3727a2a94a8dfcfc29110b88483fee41ede43cbc5ca6fabf0dd5b211
+VALID 109.1.0-abcde.json linux-amd64 idleleo-109.1.0-abcde 14299296 b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0
+VALID 109.1.0-script.json linux-amd64 idleleo-109.1.0-abcde 14299296 b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0
+VALID 109.2.0-healthfail.json linux-amd64 idleleo-109.2.0-healthfail 35288 913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3
+VALID 109.3.0-abcde.json linux-amd64 idleleo-109.3.0-abcde 14299296 fba8cc3a843157c785b5443397d9aa722f79beb5116645243ef4a6303d070885
+VALID 109.4.0-checkonly.json linux-amd64 idleleo-109.4.0-checkonly 35288 913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3
+VALID baseline-applied.json linux-amd64 idleleo-0.2.0-phase04 14299296 970cbabe3727a2a94a8dfcfc29110b88483fee41ede43cbc5ca6fabf0dd5b211
+VALID current.json linux-amd64 idleleo-109.3.0-abcde 14299296 fba8cc3a843157c785b5443397d9aa722f79beb5116645243ef4a6303d070885
+VALID release-1091-applied.json linux-amd64 idleleo-109.1.0-abcde 14299296 b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0
+CURRENT_OK 109.3.0-abcde fba8cc3a843157c785b5443397d9aa722f79beb5116645243ef4a6303d070885

@@ -1,0 +1,279 @@
+{
+ "schemaVersion": 1,
+ "kind": "round-4 evidence index with redaction rescan",
+ "root": "docs/go-migration/audit-remediation/codex-terminal-productization-go-20261201/evidence/business/terminal-home-refinement-20261206",
+ "fileCount": 45,
+ "totalBytes": 239064,
+ "bySuffix": {
+  "(none)": 1,
+  ".json": 1,
+  ".log": 17,
+  ".md": 1,
+  ".png": 9,
+  ".py": 1,
+  ".sha256": 2,
+  ".txt": 13
+ },
+ "redactionRescan": {
+  "scannedSuffixes": [
+   ".csv",
+   ".err",
+   ".json",
+   ".log",
+   ".md",
+   ".out",
+   ".py",
+   ".sh",
+   ".txt"
+  ],
+  "scannedFiles": 33,
+  "patterns": [
+   "vless-uuid",
+   "vless-uri",
+   "reality-public-key",
+   "reality-short-id",
+   "share-uri-json",
+   "shortid-json",
+   "private-key-pem"
+  ],
+  "hits": [],
+  "clean": true
+ },
+ "files": [
+  {
+   "path": "SHA256SUMS",
+   "bytes": 4500,
+   "sha256": "ef4b064c7b729391ba3b3256894f58fe89659f0271364d2d1a868dc3a5e7cb17"
+  },
+  {
+   "path": "meta.json",
+   "bytes": 547,
+   "sha256": "134706056e3c8d135cc085072a40e133092c79c7f80a4a8fbf8fc266a6ca353e"
+  },
+  {
+   "path": "pty/add-user-cancel-en-80x24.pty.log",
+   "bytes": 2622,
+   "sha256": "7479182954398a883194fae22b6427a55a43aa6dcae2eb07c796379e4d6db4f5"
+  },
+  {
+   "path": "pty/add-user-input-en-80x24.pty.log",
+   "bytes": 2466,
+   "sha256": "297fa302800cdd02c27a4c3ee21b474684f8835d99854445015d25551d5da202"
+  },
+  {
+   "path": "pty/home-en-80x24.pty.log",
+   "bytes": 784,
+   "sha256": "37ffb9b3c811c705e7335b47c2e3d763a02b4bab4be9680a2ffd2b5b05f832f7"
+  },
+  {
+   "path": "pty/home-zh-40x24.pty.log",
+   "bytes": 701,
+   "sha256": "94ba63970d584ea3f1516a86fff6a2806d730dde4f30f726e9d906e4449c3ed9"
+  },
+  {
+   "path": "pty/users-objects-en-80x24.pty.log",
+   "bytes": 2101,
+   "sha256": "a34dad2c7f02409beb94e0225733032789f65e3e01163354025fabacb97dd7b1"
+  },
+  {
+   "path": "public-evidence/add-user-cancel-en-80x24.pty.log",
+   "bytes": 2622,
+   "sha256": "7479182954398a883194fae22b6427a55a43aa6dcae2eb07c796379e4d6db4f5"
+  },
+  {
+   "path": "public-evidence/add-user-input-en-80x24.pty.log",
+   "bytes": 2466,
+   "sha256": "297fa302800cdd02c27a4c3ee21b474684f8835d99854445015d25551d5da202"
+  },
+  {
+   "path": "public-evidence/candidate.sha256",
+   "bytes": 79,
+   "sha256": "518abcf1c7c980e8535ab515f0eb82fad415d771df086edba3c9c858cd90cbfa"
+  },
+  {
+   "path": "public-evidence/config-after.txt",
+   "bytes": 101,
+   "sha256": "c6cb64cf84ee2df496ff6f8371226bc18efbe6f700bef90e537d9693ea012b46"
+  },
+  {
+   "path": "public-evidence/config-before.txt",
+   "bytes": 101,
+   "sha256": "c6cb64cf84ee2df496ff6f8371226bc18efbe6f700bef90e537d9693ea012b46"
+  },
+  {
+   "path": "public-evidence/go-race.log",
+   "bytes": 136,
+   "sha256": "07a9d5b01a3e808ed072761d06f37326b7dc3703c4450eb5c4b2aaaad5502131"
+  },
+  {
+   "path": "public-evidence/go-test.log",
+   "bytes": 2336,
+   "sha256": "bb456cfec985741a3d1ca4790493ddf81745099992c6b06730ba97c6d291037d"
+  },
+  {
+   "path": "public-evidence/go-version.txt",
+   "bytes": 32,
+   "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+  },
+  {
+   "path": "public-evidence/go-vet.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "public-evidence/gofmt.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "public-evidence/home-en-80x24.pty.log",
+   "bytes": 784,
+   "sha256": "37ffb9b3c811c705e7335b47c2e3d763a02b4bab4be9680a2ffd2b5b05f832f7"
+  },
+  {
+   "path": "public-evidence/home-zh-40x24.pty.log",
+   "bytes": 701,
+   "sha256": "94ba63970d584ea3f1516a86fff6a2806d730dde4f30f726e9d906e4449c3ed9"
+  },
+  {
+   "path": "public-evidence/home-zh-80x24.pty.log",
+   "bytes": 741,
+   "sha256": "9720be3da1bbe2bae7d03748cc83d4d86635055b9e713df4ec80df3854f76cc9"
+  },
+  {
+   "path": "public-evidence/s1-isolated-container-repro.log",
+   "bytes": 729,
+   "sha256": "8a007607e75c975a48a90a6bb3b9de9f18990b32252d1d06f9fd52a8579858cd"
+  },
+  {
+   "path": "public-evidence/user-message-scan.log",
+   "bytes": 35,
+   "sha256": "e3b021ded080790deaab708076b7242962c25bbfc6b9374f0e1d3b5a090af62f"
+  },
+  {
+   "path": "public-evidence/users-objects-en-80x24.pty.log",
+   "bytes": 2101,
+   "sha256": "a34dad2c7f02409beb94e0225733032789f65e3e01163354025fabacb97dd7b1"
+  },
+  {
+   "path": "public-evidence/xray-active.txt",
+   "bytes": 7,
+   "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+  },
+  {
+   "path": "qa-review.md",
+   "bytes": 1286,
+   "sha256": "bdbfd31c9c6fda1fcf54b622048909f0bac69de65688526d1a9764f059495dba"
+  },
+  {
+   "path": "render_pty.py",
+   "bytes": 3106,
+   "sha256": "c0226a835acb5c98fad59f98660860232c36e639795b71f65f656841dc25cb9c"
+  },
+  {
+   "path": "screens/add-user-cancel-en-80x24-r8.png",
+   "bytes": 9439,
+   "sha256": "e0368e8f23a75e0f8d6f3a082412876c426d0cbb2b992780acf3ced16a95fb7b"
+  },
+  {
+   "path": "screens/add-user-cancel-en-80x24-r8.render.txt",
+   "bytes": 108,
+   "sha256": "6d0b6947752da073717f2a649d194156b860dbcca3696e11314866bdb5e02065"
+  },
+  {
+   "path": "screens/add-user-cancel-en-80x24-redacted.png",
+   "bytes": 7895,
+   "sha256": "131e445217869b83c123afafd50b7a5711f796617be459d231a478cbc61800a4"
+  },
+  {
+   "path": "screens/add-user-cancel-en-80x24-redacted.render.txt",
+   "bytes": 87,
+   "sha256": "4a0b3d9d9d97f81a30f479e01b99f33eb718dd06d51f2f560906e761b7f1e51c"
+  },
+  {
+   "path": "screens/add-user-input-en-80x24-redacted.png",
+   "bytes": 14605,
+   "sha256": "2d7a0ec3915710b57c7ee24adf49ec6776605cbdb3417cb1135d0e392b0bf066"
+  },
+  {
+   "path": "screens/add-user-input-en-80x24-redacted.render.txt",
+   "bytes": 203,
+   "sha256": "2bfe539d76f9812c467ad1872a431c4705b3c4671e7f1b3803aa6cc545079d2b"
+  },
+  {
+   "path": "screens/home-en-80x24-r8.png",
+   "bytes": 29075,
+   "sha256": "6dacfb58ef0894c79ea6cfc03ed934fa229183fa1429f3b8e8d8a6806dc47653"
+  },
+  {
+   "path": "screens/home-en-80x24-r8.render.txt",
+   "bytes": 523,
+   "sha256": "5bc8b060dabbf3090e8f6c8b8928794d998c5f12b6ea6fa2cefad482ab74faa9"
+  },
+  {
+   "path": "screens/home-en-80x24.png",
+   "bytes": 29421,
+   "sha256": "7ccaf5c7fbfa26ec41c10187478df0ce3137f784d3db6e2c08c0185b17b3db14"
+  },
+  {
+   "path": "screens/home-en-80x24.render.txt",
+   "bytes": 523,
+   "sha256": "5bc8b060dabbf3090e8f6c8b8928794d998c5f12b6ea6fa2cefad482ab74faa9"
+  },
+  {
+   "path": "screens/home-zh-40x24.png",
+   "bytes": 31935,
+   "sha256": "422cbdbff584a1e14136c1578ad1e52033430d2e3f4c4ada6dffcb2e1a86a497"
+  },
+  {
+   "path": "screens/home-zh-40x24.render.txt",
+   "bytes": 418,
+   "sha256": "aad06efc92e80f2c81a01b347632e29035834e6b64ce3f6c5223e4eb6a2b4fef"
+  },
+  {
+   "path": "screens/home-zh-80x24.png",
+   "bytes": 35712,
+   "sha256": "0b2180c29d6d96128e2acd19ed265c9a5e29fecc7c05fd48c5afa955851c6477"
+  },
+  {
+   "path": "screens/home-zh-80x24.render.txt",
+   "bytes": 484,
+   "sha256": "4d826346bdb0b7b842dd009334ef466b6be5bfb4bf162bcd12852c73ee9dd01e"
+  },
+  {
+   "path": "screens/users-objects-en-80x24-r8.png",
+   "bytes": 22566,
+   "sha256": "3269b824f5ef91cb861ca648cd6bb4618e092180545ce15f3183ba0723273853"
+  },
+  {
+   "path": "screens/users-objects-en-80x24-r8.render.txt",
+   "bytes": 672,
+   "sha256": "a55ed9ac0c03ed0589e8789cd3a69ebfb865e332002f1f0310d4c3e9da3e93a7"
+  },
+  {
+   "path": "screens/users-objects-en-80x24-redacted.png",
+   "bytes": 22789,
+   "sha256": "c8660e41339d67af5fe2ba066d6a96522ac974711fb52914510deb80be7219b1"
+  },
+  {
+   "path": "screens/users-objects-en-80x24-redacted.render.txt",
+   "bytes": 672,
+   "sha256": "a55ed9ac0c03ed0589e8789cd3a69ebfb865e332002f1f0310d4c3e9da3e93a7"
+  },
+  {
+   "path": "source-files.sha256",
+   "bytes": 853,
+   "sha256": "774edb64908a50a93f4457861060e9a47d391429d85d8955bba4b3b77be81cb8"
+  }
+ ],
+ "candidate": {
+  "candidate": "idleleo",
+  "sha256": "1819ef654c5f50c4cf3b49f3ab27c70db661e859518c0563d22c329f4f7ca2ed",
+  "go": "go1.27.4 linux/amd64",
+  "baseImage": "idleleo-r3-base:20261204",
+  "runtime": "Ubuntu 192.168.3.223; disposable privileged Docker container; Xray active",
+  "qa": "Independent read-only visual QA passed for English 80x24 home and add-user cancellation",
+  "configBeforeAfterSha256": "ea7d30314db57a74a8dc227b8ff91cf9b18f79de5d9e2184a4b74daaaa1ddfae",
+  "privacy": "PTY identity redacted; index rescan required to remain clean"
+ }
+}

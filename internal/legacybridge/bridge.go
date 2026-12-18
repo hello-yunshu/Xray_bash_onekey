@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/acme"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
@@ -65,31 +66,20 @@ func mustResolve(root, rel string) string {
 	return p
 }
 
-// requireWriteAccess mirrors internal/deploy: a non-root target must be a
-// marked disposable sandbox; the real root requires the container ack.
+// systemWriteGate is a variable so tests can exercise the real-root branch
+// without writing to the machine that runs the test suite.
+var systemWriteGate = host.RequireSystemWrite
+
+// requireWriteAccess delegates to internal/host. A non-root target must be a
+// marked disposable sandbox. The real root allows a genuine host run (no
+// container marker) through the shared audit gate, and requires the explicit
+// container acknowledgement only when the process really is in a container.
+// It never hard-requires /.dockerenv.
 func requireWriteAccess(root string, ack bool) error {
-	if root != "/" {
-		paths, err := host.NewPaths(root)
-		if err != nil {
-			return &Error{Code: 2, Msg: "invalid root", Err: err}
-		}
-		if err := paths.RequireSandbox(); err != nil {
-			return &Error{Code: 2, Msg: "sandbox marker required", Err: err}
-		}
-		return nil
+	if err := systemWriteGate(root, ack); err != nil {
+		return &Error{Code: 2, Msg: "write access refused", Err: err}
 	}
-	if !ack {
-		return &Error{Code: 2, Msg: "real root writes require --container"}
-	}
-	if os.Getenv("IDLELEO_ALLOW_SYSTEM_WRITES") != ContainerWritesAck {
-		return &Error{Code: 2, Msg: "real root writes require IDLELEO_ALLOW_SYSTEM_WRITES=" + ContainerWritesAck}
-	}
-	for _, marker := range []string{"/.dockerenv", "/run/.containerenv"} {
-		if _, err := os.Stat(marker); err == nil {
-			return nil
-		}
-	}
-	return &Error{Code: 2, Msg: "refusing real root writes outside a container"}
+	return nil
 }
 
 // lockForWrite takes the same /run/lock/idleleo-update.lock that the legacy
@@ -119,6 +109,7 @@ func lockForWrite(root string) (*host.UpdateLock, error) {
 type PrepareOptions struct {
 	Root                 string
 	Candidate            string
+	CandidateManifest    string
 	Recovery             string
 	AcknowledgeCustom    bool
 	Fault                string
@@ -133,6 +124,8 @@ type PrepareReport struct {
 	PlanPath         string   `json:"planPath"`
 	SnapshotPath     string   `json:"snapshotPath"`
 	CandidateSHA256  string   `json:"candidateSha256"`
+	CandidateVersion string   `json:"candidateVersion,omitempty"`
+	CandidatePinned  bool     `json:"candidatePinned"`
 	RecoverySHA256   string   `json:"recoverySha256,omitempty"`
 	MetadataPath     string   `json:"metadataPath"`
 	ProjectCronLines int      `json:"projectCronLines"`
@@ -188,13 +181,51 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 	if opts.Candidate == "" {
 		return report, audit, &Error{Code: 2, Msg: "--candidate is required"}
 	}
-	if err := runnableFile(opts.Candidate); err != nil {
-		return report, audit, &Error{Code: 2, Msg: "candidate is not an executable file", Err: err}
-	}
-	candSHA, err := hashFile(opts.Candidate)
+	candSHA, candVersion, candWarnings, err := verifyCandidate(ctx, opts.Candidate, opts.CandidateManifest)
 	if err != nil {
-		return report, audit, &Error{Code: 13, Msg: "candidate hash failed", Err: err}
+		return report, audit, &Error{Code: 2, Msg: err.Error()}
 	}
+	report.Warnings = append(report.Warnings, candWarnings...)
+	report.CandidateSHA256 = candSHA
+	report.CandidateVersion = candVersion
+	report.CandidatePinned = opts.CandidateManifest != ""
+
+	// Read the existing transaction before writing anything. A committed,
+	// activating or recovery-required journal is the only copy of the
+	// rollback evidence; re-entering prepare must fail without touching
+	// the candidate, snapshot, plan or metadata.
+	j, err := readOrCreateJournal(opts.Root)
+	if err != nil {
+		return report, audit, err
+	}
+	switch j.State {
+	case StatePreparing, StateActivating, StateRollbackRequired, StateRecoveryRequired, StateCommitted:
+		return report, audit, &Error{Code: 3, Msg: "unfinished or committed bridge transaction in state " + j.State + "; run bridge recover first"}
+	}
+
+	if opts.Fault == "disk-full" {
+		// Injected before the journal so this fault keeps its contract:
+		// no journal, plan, metadata, snapshot or entry change survives.
+		return report, audit, &Error{Code: 13, Msg: "write plan failed", Err: syscall.ENOSPC}
+	}
+
+	// PREPARING must be durable before the first side effect. Without it a
+	// crash after the metadata write leaves a root that claims Go ownership
+	// while the legacy entry is still installed.
+	metaPath := mustResolve(opts.Root, metadataRel)
+	j.MetadataStaged = true
+	j.MetadataPreexisting = false
+	j.MetadataPreviousSHA256 = ""
+	if sha, err := hashFile(metaPath); err == nil {
+		j.MetadataPreexisting = true
+		j.MetadataPreviousSHA256 = sha
+	}
+	j.CandidateSHA256 = candSHA
+	j.setState(StatePreparing, "prepare started; candidate "+candVersion+" verified")
+	if err := writeJournal(opts.Root, &j); err != nil {
+		return report, audit, &Error{Code: 13, Msg: "write journal failed", Err: err}
+	}
+
 	candPath := mustResolve(opts.Root, candidateRel)
 	if err := copyFileAtomic(opts.Candidate, candPath, 0o755); err != nil {
 		return report, audit, &Error{Code: 13, Msg: "write candidate failed", Err: err}
@@ -202,7 +233,6 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 	if sha, err := hashFile(candPath); err != nil || sha != candSHA {
 		return report, audit, &Error{Code: 13, Msg: "candidate copy verification failed"}
 	}
-	report.CandidateSHA256 = candSHA
 
 	if opts.Recovery != "" {
 		if err := runnableFile(opts.Recovery); err != nil {
@@ -218,11 +248,6 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 		report.RecoverySHA256 = sha
 	}
 
-	if opts.Fault == "disk-full" {
-		// Injected at the first plan write: the candidate copy may exist, but no
-		// journal, metadata, snapshot or entry change may survive.
-		return report, audit, &Error{Code: 13, Msg: "write plan failed", Err: syscall.ENOSPC}
-	}
 	if err := writePlan(opts.Root, audit); err != nil {
 		return report, audit, &Error{Code: 13, Msg: "write plan failed", Err: err}
 	}
@@ -234,24 +259,37 @@ func Prepare(ctx context.Context, opts PrepareOptions) (PrepareReport, Audit, er
 		return report, audit, &Error{Code: 13, Msg: "write snapshot failed", Err: err}
 	}
 	report.SnapshotPath = mustResolve(opts.Root, snapshotRel)
+	if j.MetadataPreexisting {
+		backup := filepath.Join(report.SnapshotPath, "metadata.prev.json")
+		if err := copyFileAtomic(metaPath, backup, 0o640); err != nil {
+			return report, audit, &Error{Code: 13, Msg: "back up existing metadata failed", Err: err}
+		}
+	}
 
-	if err := writeMetadata(opts.Root, audit); err != nil {
+	metaBytes, err := buildMetadata(audit)
+	if err != nil {
+		return report, audit, &Error{Code: 13, Msg: "build metadata failed", Err: err}
+	}
+	j.MetadataNewSHA256 = hashBytes(metaBytes)
+	j.setState(StatePreparing, "metadata staged; journal updated before writing it")
+	if err := writeJournal(opts.Root, &j); err != nil {
+		return report, audit, &Error{Code: 13, Msg: "write journal failed", Err: err}
+	}
+	if err := writeAtomic(metaPath, metaBytes, 0o640); err != nil {
 		return report, audit, &Error{Code: 13, Msg: "write metadata failed", Err: err}
 	}
-	report.MetadataPath = mustResolve(opts.Root, metadataRel)
+	report.MetadataPath = metaPath
+
+	if opts.Fault == "crash-after-metadata" {
+		// Keeps PREPARING on disk exactly like a process kill between the
+		// metadata write and the PREPARED update.
+		return report, audit, &Error{Code: 13, Msg: "simulated crash after metadata write", Err: errors.New("crashed between metadata and journal")}
+	}
 
 	if _, _, err := store.LoadMetadata(pathsFor(opts.Root)); err != nil {
 		return report, audit, &Error{Code: 13, Msg: "converted metadata does not load", Err: err}
 	}
 
-	j, err := readOrCreateJournal(opts.Root)
-	if err != nil {
-		return report, audit, err
-	}
-	switch j.State {
-	case StateActivating, StateRollbackRequired, StateRecoveryRequired, StateCommitted:
-		return report, audit, &Error{Code: 3, Msg: "unfinished or committed bridge transaction in state " + j.State + "; run bridge recover first"}
-	}
 	j.CandidateSHA256 = candSHA
 	if report.RecoverySHA256 != "" {
 		j.RecoverySHA256 = report.RecoverySHA256
@@ -328,6 +366,9 @@ func writePlan(root string, audit Audit) error {
 }
 
 func writeAtomic(p string, b []byte, mode os.FileMode) error {
+	if err := os.MkdirAll(filepath.Dir(p), 0o750); err != nil {
+		return err
+	}
 	tmp := p + ".tmp"
 	f, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, mode)
 	if err != nil {
@@ -380,8 +421,10 @@ func writeSnapshot(root string, audit Audit) error {
 		if !u.Present {
 			continue
 		}
-		rel := unitRelFor(name)
-		src := mustResolve(root, rel)
+		src, err := pathWithinRoot(root, u.Path)
+		if err != nil {
+			return fmt.Errorf("resolve %s systemd unit for snapshot: %w", name, err)
+		}
 		dst := filepath.Join(dir, "unit-"+name+".service")
 		if err := copyFileAtomic(src, dst, 0o644); err != nil {
 			return err
@@ -424,18 +467,40 @@ func writeSnapshot(root string, audit Audit) error {
 	return nil
 }
 
-func unitRelFor(name string) string {
-	if name == "nginx" {
-		return unitNginxRel
+// pathWithinRoot resolves an audited absolute path and ensures the result is
+// still inside the selected installation root before snapshotting it.
+func pathWithinRoot(root, path string) (string, error) {
+	rootAbs, err := filepath.Abs(root)
+	if err != nil {
+		return "", err
 	}
-	return unitXrayRel
+	rootReal, err := filepath.EvalSymlinks(rootAbs)
+	if err != nil {
+		return "", err
+	}
+	pathAbs, err := filepath.Abs(path)
+	if err != nil {
+		return "", err
+	}
+	pathReal, err := filepath.EvalSymlinks(pathAbs)
+	if err != nil {
+		return "", err
+	}
+	relative, err := filepath.Rel(rootReal, pathReal)
+	if err != nil || relative == ".." || strings.HasPrefix(relative, ".."+string(os.PathSeparator)) {
+		return "", errors.New("path escapes installation root")
+	}
+	return pathReal, nil
 }
 
-// writeMetadata converts ownership metadata without storing secrets.
-func writeMetadata(root string, audit Audit) error {
+// buildMetadata converts ownership metadata without storing secrets. It is
+// separated from the write so the journal can record the exact digest before
+// the file exists.
+func buildMetadata(audit Audit) ([]byte, error) {
 	meta := store.Metadata{
 		SchemaVersion: store.ManagerSchemaVersion,
 		ActiveEngine:  "xray",
+		Provenance:    "legacy",
 		Role:          audit.Role,
 		TLS:           audit.TLS,
 		Transport:     audit.Transport,
@@ -462,16 +527,11 @@ func writeMetadata(root string, audit Audit) error {
 		resources = append(resources, unitNginxRel)
 	}
 	meta.OwnedResources = resources
-	p := mustResolve(root, metadataRel)
-	if err := os.MkdirAll(filepath.Dir(p), 0o750); err != nil {
-		return err
-	}
 	b, err := json.MarshalIndent(meta, "", "  ")
 	if err != nil {
-		return err
+		return nil, err
 	}
-	b = append(b, '\n')
-	return writeAtomic(p, b, 0o640)
+	return append(b, '\n'), nil
 }
 
 // projectCronLines returns only the cron lines owned by this project.
@@ -521,6 +581,20 @@ type ValidateReport struct {
 	RuntimeSHA256            string `json:"runtimeSha256"`
 	RillStatus               string `json:"rillStatus"`
 	RillUnchanged            bool   `json:"rillUnchanged"`
+}
+
+// nginxMainConf returns the main config the installed Nginx actually reads. A
+// distro package keeps it under /etc/nginx; the Bash installer builds Nginx
+// under /usr/local, and validating the distro path there only produces a false
+// rejection.
+func nginxMainConf(root string) string {
+	for _, rel := range []string{nginxConfRel, legacyNginxConfRel} {
+		p := mustResolve(root, rel)
+		if fi, err := os.Stat(p); err == nil && !fi.IsDir() {
+			return p
+		}
+	}
+	return mustResolve(root, nginxConfRel)
 }
 
 // Validate runs xray -test, nginx -t and the candidate binary without
@@ -626,7 +700,7 @@ func Validate(ctx context.Context, opts ValidateOptions) (ValidateReport, error)
 		if opts.NginxBin == "" {
 			return report, &Error{Code: 2, Msg: "--nginx validator is required for this installation"}
 		}
-		conf := mustResolve(opts.Root, nginxConfRel)
+		conf := nginxMainConf(opts.Root)
 		res, err := host.Run(ctx, host.ExecSpec{Path: opts.NginxBin, Args: []string{"-t", "-c", conf}})
 		if err != nil {
 			return report, &Error{Code: 4, Msg: "nginx validator could not run", Err: err}
@@ -702,7 +776,10 @@ func applyPermissionFixes(root string) (int, error) {
 			return n, err
 		}
 		p := mustResolve(root, f.Path)
-		if f.NewGID != f.OldGID && f.NewGID != 0 {
+		// GID 0 is a valid explicit service group. NewGID is initialized to
+		// OldGID when no group change was requested, so a differing zero must
+		// not be treated as an unset value.
+		if f.NewGID != f.OldGID {
 			if err := os.Chown(p, -1, f.NewGID); err != nil {
 				return n, err
 			}
@@ -757,24 +834,25 @@ type ActivateOptions struct {
 
 // ActivateReport is the committed migration result.
 type ActivateReport struct {
-	SchemaVersion   int      `json:"schemaVersion"`
-	State           string   `json:"state"`
-	Entry           string   `json:"entry"`
-	EntryLink       string   `json:"entryLink"`
-	InstalledSHA    string   `json:"installedSha256"`
-	RemovedCron     int      `json:"removedCronLines"`
-	RetainedCron    []string `json:"retainedCronLines"`
-	DeferredTasks   []string `json:"deferredTasks"`
-	ScheduledJobs   []string `json:"scheduledJobs"`
-	DegradedJobs    []string `json:"degradedJobs"`
-	RuntimeSHA256   string   `json:"runtimeSha256"`
-	ServiceXray     string   `json:"serviceXray"`
-	ServiceNginx    string   `json:"serviceNginx"`
-	ServiceEnabled  string   `json:"serviceEnabled"`
-	Timer           string   `json:"timer"`
-	PermissionFixes int      `json:"permissionFixes"`
-	RillStatus      string   `json:"rillStatus"`
-	RillUnchanged   bool     `json:"rillUnchanged"`
+	SchemaVersion              int      `json:"schemaVersion"`
+	State                      string   `json:"state"`
+	Entry                      string   `json:"entry"`
+	EntryLink                  string   `json:"entryLink"`
+	InstalledSHA               string   `json:"installedSha256"`
+	RemovedCron                int      `json:"removedCronLines"`
+	RetainedCron               []string `json:"retainedCronLines"`
+	DeferredTasks              []string `json:"deferredTasks"`
+	ScheduledJobs              []string `json:"scheduledJobs"`
+	DegradedJobs               []string `json:"degradedJobs"`
+	RuntimeSHA256              string   `json:"runtimeSha256"`
+	ServiceXray                string   `json:"serviceXray"`
+	ServiceNginx               string   `json:"serviceNginx"`
+	ServiceEnabled             string   `json:"serviceEnabled"`
+	Timer                      string   `json:"timer"`
+	PermissionFixes            int      `json:"permissionFixes"`
+	CertRenewalWriterHandedOff bool     `json:"certRenewalWriterHandedOff"`
+	RillStatus                 string   `json:"rillStatus"`
+	RillUnchanged              bool     `json:"rillUnchanged"`
 }
 
 // Activate switches /usr/bin/idleleo to the Go binary, removes only project
@@ -814,6 +892,14 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 	if sha, err := hashFile(recPath); err != nil || (j.RecoverySHA256 != "" && sha != j.RecoverySHA256) {
 		return report, &Error{Code: 3, Msg: "recovery binary hash mismatch; activation refused"}
 	}
+	if err := verifyEntrySnapshot(opts.Root); err != nil {
+		return report, &Error{Code: 6, Msg: "entry changed since prepare; activation refused", Err: err}
+	}
+	preActivationAudit, err := AuditMigration(opts.Root)
+	if err != nil {
+		return report, &Error{Code: 1, Msg: "pre-activation audit failed", Err: err}
+	}
+	certHandoff := preActivationAudit.CertRenewal.InventoryComplete && preActivationAudit.CertRenewal.AccountKeyPath != "" && preActivationAudit.CertRenewal.AccountConfigPath != ""
 
 	j.setState(StateActivating, "activation started")
 	if err := writeJournal(opts.Root, &j); err != nil {
@@ -854,18 +940,99 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 	if opts.Fault == "after-entry-switch" {
 		os.Exit(70)
 	}
+	if certHandoff {
+		accountKey := mustResolve(opts.Root, "etc/idleleo/acme/acme/account.key")
+		accountState := mustResolve(opts.Root, "etc/idleleo/acme/acme/account.json")
+		if pathExists(accountKey) || pathExists(accountState) {
+			certHandoff = false
+		} else {
+			j.CertAccountStaged = true
+			j.CertAccountKeySHA256 = preActivationAudit.CertRenewal.AccountKeyFingerprint
+			if err := writeJournal(opts.Root, &j); err != nil {
+				return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record ACME account handoff failed", Err: err})
+			}
+			importResult, err := acme.ImportLegacyAccountDetailed(acme.LegacyAccountImport{
+				DirectoryURL: preActivationAudit.CertRenewal.ACMEDirectory,
+				CAConfigFile: preActivationAudit.CertRenewal.AccountConfigPath,
+				KeyFile:      preActivationAudit.CertRenewal.AccountKeyPath,
+				AccountKey:   accountKey, StateFile: accountState,
+			})
+			if err != nil {
+				j.CertRenewalWriterHandedOff = false
+				var importFailure *acme.LegacyAccountImportError
+				if errors.As(err, &importFailure) && (importFailure.ResidualAccountKey || importFailure.ResidualAccountState) {
+					// Only artifacts created by this import and recorded by both
+					// digest and filesystem identity may be removed during rollback.
+					// The shared manager lock serializes cooperating writers.
+					j.CertAccountStaged = true
+					j.CertAccountKeySHA256 = ""
+					j.CertAccountStateSHA256 = ""
+					if importFailure.ResidualAccountKey {
+						j.CertAccountKeySHA256 = importFailure.AccountKeySHA256
+						j.CertAccountKeyIdentity = importFailure.AccountKeyIdentity
+					}
+					if importFailure.ResidualAccountState {
+						j.CertAccountStateSHA256 = importFailure.AccountStateSHA256
+						j.CertAccountStateIdentity = importFailure.AccountStateIdentity
+					}
+					if journalErr := writeJournal(opts.Root, &j); journalErr != nil {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record partial ACME handoff state", Err: journalErr})
+					}
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "ACME account import failed with residual files", Err: err})
+				}
+				j.CertAccountStaged = false
+				j.CertAccountKeySHA256 = ""
+				j.CertAccountStateSHA256 = ""
+				j.CertAccountKeyIdentity = ""
+				j.CertAccountStateIdentity = ""
+				if journalErr := writeJournal(opts.Root, &j); journalErr != nil {
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record failed ACME handoff state", Err: journalErr})
+				}
+				certHandoff = false
+			} else {
+				j.CertAccountStaged = importResult.AccountKeyCreated || importResult.AccountStateCreated
+				j.CertAccountKeySHA256 = ""
+				j.CertAccountStateSHA256 = ""
+				j.CertAccountKeyIdentity = ""
+				j.CertAccountStateIdentity = ""
+				if importResult.AccountKeyCreated {
+					keySHA, hashErr := hashFile(accountKey)
+					keyID, idErr := acme.FileIdentity(accountKey)
+					if hashErr != nil || idErr != nil || keySHA != importResult.AccountKeySHA256 || keyID != importResult.AccountKeyIdentity {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "imported ACME account key identity changed", Err: errors.Join(hashErr, idErr)})
+					}
+					j.CertAccountKeySHA256 = importResult.AccountKeySHA256
+					j.CertAccountKeyIdentity = importResult.AccountKeyIdentity
+				}
+				if importResult.AccountStateCreated {
+					stateSHA, hashErr := hashFile(accountState)
+					stateID, idErr := acme.FileIdentity(accountState)
+					if hashErr != nil || idErr != nil || stateSHA != importResult.AccountStateSHA256 || stateID != importResult.AccountStateIdentity {
+						return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "imported ACME account state identity changed", Err: errors.Join(hashErr, idErr)})
+					}
+					j.CertAccountStateSHA256 = importResult.AccountStateSHA256
+					j.CertAccountStateIdentity = importResult.AccountStateIdentity
+				}
+				j.CertRenewalWriterHandedOff = true
+				if err := writeJournal(opts.Root, &j); err != nil {
+					return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "record imported ACME account state failed", Err: err})
+				}
+				report.CertRenewalWriterHandedOff = true
+			}
+		}
+	}
 
 	cronPath := opts.Crontab
 	if cronPath == "" {
 		cronPath = mustResolve(opts.Root, crontabRel)
 	}
-	removed, err := rewriteCrontab(cronPath)
+	removed, err := rewriteCrontabWithCertHandoff(cronPath, certHandoff)
 	if err != nil {
 		return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "rewrite cron failed", Err: err})
 	}
 	report.RemovedCron = removed
 	j.RemovedCron = removed
-	report.RetainedCron = retainedCronLines(cronPath)
+	report.RetainedCron = retainedCronLinesWithCertHandoff(cronPath, certHandoff)
 	j.RetainedCron = report.RetainedCron
 	if opts.Fault == "after-cron" {
 		os.Exit(70)
@@ -901,7 +1068,19 @@ func Activate(ctx context.Context, opts ActivateOptions) (ActivateReport, error)
 
 	// Install the native scheduler before committing: after this point the
 	// legacy cron lines are gone, so the takeover must already exist.
-	sched, err := schedule.Install(ctx, schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds})
+	schedOpts := schedule.InstallOptions{Root: opts.Root, IntervalSeconds: schedule.DefaultIntervalSeconds}
+	if certHandoff {
+		schedOpts.CertDomain = preActivationAudit.CertRenewal.Domain
+		webrootRel, err := filepath.Rel(opts.Root, preActivationAudit.CertRenewal.CertWebroot)
+		if err != nil || webrootRel == ".." || strings.HasPrefix(webrootRel, ".."+string(os.PathSeparator)) {
+			return failActivation(opts.Root, &j, report, &Error{Code: 6, Msg: "certificate webroot is outside the migration root"})
+		}
+		schedOpts.CertWebroot = filepath.ToSlash(webrootRel)
+		schedOpts.CertFile = filepath.ToSlash(filepath.Join("etc", "idleleo", "cert", "xray.crt"))
+		schedOpts.CertKeyFile = filepath.ToSlash(filepath.Join("etc", "idleleo", "cert", "xray.key"))
+		schedOpts.ACMEDirectory = preActivationAudit.CertRenewal.ACMEDirectory
+	}
+	sched, err := schedule.Install(ctx, schedOpts)
 	if err != nil {
 		return failActivation(opts.Root, &j, report, &Error{Code: 13, Msg: "install native schedule failed", Err: err})
 	}
@@ -982,8 +1161,25 @@ func Recover(opts RecoverOptions) (RecoverReport, error) {
 	case StateRolledBack:
 		report.State, report.Message = StateRolledBack, "already rolled back"
 		return report, nil
-	case StateDiscovered, StatePrepared, StateValidated:
+	case StateDiscovered:
 		report.Actions = append(report.Actions, "discarded unactivated candidate")
+		j.setState(StateRolledBack, "discarded before activation")
+		if err := writeJournal(opts.Root, &j); err != nil {
+			return report, &Error{Code: 13, Msg: "write journal failed", Err: err}
+		}
+		report.State = StateRolledBack
+		return report, nil
+	case StatePreparing, StatePrepared, StateValidated:
+		report.Actions = append(report.Actions, "discarded unactivated candidate")
+		actions, discardErr := discardStagedState(opts.Root, &j)
+		report.Actions = append(report.Actions, actions...)
+		if discardErr != nil {
+			j.setState(StateRecoveryRequired, "discard failed: "+discardErr.Error())
+			_ = writeJournal(opts.Root, &j)
+			report.State, report.RequiresManual = StateRecoveryRequired, true
+			report.Message = "automatic discard failed; staged metadata was left untouched for manual inspection"
+			return report, &Error{Code: 5, Msg: report.Message, Err: discardErr}
+		}
 		j.setState(StateRolledBack, "discarded before activation")
 		if err := writeJournal(opts.Root, &j); err != nil {
 			return report, &Error{Code: 13, Msg: "write journal failed", Err: err}
@@ -1005,6 +1201,65 @@ func Recover(opts RecoverOptions) (RecoverReport, error) {
 		report.State, report.RequiresManual = StateRecoveryRequired, true
 		return report, &Error{Code: 5, Msg: "unknown journal state"}
 	}
+}
+
+// discardStagedState removes what prepare staged but activation never used.
+// It exists because a crash after the metadata write used to leave a root whose
+// manager metadata claimed ownership while the legacy entry was still active:
+// prepare would then refuse to run and the next auditor would see a half
+// migration.
+func discardStagedState(root string, j *Journal) ([]string, error) {
+	actions := []string{}
+	if !j.MetadataStaged {
+		return actions, nil
+	}
+	metaPath := mustResolve(root, metadataRel)
+	current, err := hashFile(metaPath)
+	exists := err == nil
+	if err != nil && !os.IsNotExist(err) {
+		return actions, err
+	}
+	if j.MetadataPreexisting {
+		backup := filepath.Join(mustResolve(root, snapshotRel), "metadata.prev.json")
+		switch {
+		case !exists:
+			// The staged write never landed; nothing to restore.
+		case current == j.MetadataPreviousSHA256:
+			// Never replaced (or already restored); the backup is identical.
+		case j.MetadataNewSHA256 == "" || current != j.MetadataNewSHA256:
+			return actions, errors.New("manager metadata changed outside this bridge transaction; refusing to overwrite it")
+		default:
+			if _, statErr := os.Stat(backup); statErr != nil {
+				return actions, fmt.Errorf("previous manager metadata backup is missing: %w", statErr)
+			}
+			if err := copyFileAtomic(backup, metaPath, 0o640); err != nil {
+				return actions, err
+			}
+			actions = append(actions, "restored pre-migration manager metadata")
+		}
+	} else if exists {
+		if j.MetadataNewSHA256 == "" || current != j.MetadataNewSHA256 {
+			return actions, errors.New("manager metadata appeared outside this bridge transaction; refusing to delete it")
+		}
+		if err := os.Remove(metaPath); err != nil {
+			return actions, err
+		}
+		actions = append(actions, "removed staged manager metadata")
+	}
+
+	for _, rel := range []string{planRel, candidateRel} {
+		p := mustResolve(root, rel)
+		if err := os.Remove(p); err == nil {
+			actions = append(actions, "removed "+rel)
+		} else if !os.IsNotExist(err) {
+			return actions, err
+		}
+	}
+	if err := os.RemoveAll(mustResolve(root, snapshotRel)); err != nil {
+		return actions, err
+	}
+	actions = append(actions, "removed staged snapshot")
+	return actions, nil
 }
 
 func rollback(root string, j *Journal) (string, error) {
@@ -1031,6 +1286,16 @@ func rollbackWithActions(root string, j *Journal) (string, []string, error) {
 		j.setState(StateRecoveryRequired, "schedule removal failed")
 		_ = writeJournal(root, j)
 		return StateRecoveryRequired, actions, err
+	}
+	if j.CertAccountStaged {
+		if err := removeStagedCertAccount(root, *j); err != nil {
+			j.LastError = err.Error()
+			j.setState(StateRecoveryRequired, "imported ACME account restore failed")
+			_ = writeJournal(root, j)
+			return StateRecoveryRequired, actions, err
+		}
+		actions = append(actions, "removed staged Go ACME account state")
+		j.CertRenewalWriterHandedOff = false
 	}
 	if n, err := restorePermissions(root); err != nil {
 		j.LastError = err.Error()
@@ -1062,12 +1327,153 @@ func rollbackWithActions(root string, j *Journal) (string, []string, error) {
 	return StateRolledBack, actions, nil
 }
 
+func removeStagedCertAccount(root string, j Journal) error {
+	keyPath := mustResolve(root, "etc/idleleo/acme/acme/account.key")
+	statePath := mustResolve(root, "etc/idleleo/acme/acme/account.json")
+	for _, item := range []struct{ path, want, identity string }{
+		{keyPath, j.CertAccountKeySHA256, j.CertAccountKeyIdentity},
+		{statePath, j.CertAccountStateSHA256, j.CertAccountStateIdentity},
+	} {
+		fi, err := os.Lstat(item.path)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil || fi.Mode()&os.ModeSymlink != 0 || !fi.Mode().IsRegular() || item.want == "" || item.identity == "" {
+			return fmt.Errorf("staged ACME state %s is missing expected identity; manual recovery required", item.path)
+		}
+		gotIdentity, err := acme.FileIdentity(item.path)
+		if err != nil || gotIdentity != item.identity {
+			return fmt.Errorf("staged ACME state %s identity changed; manual recovery required", item.path)
+		}
+		got, err := hashFile(item.path)
+		if err != nil || got != item.want {
+			return fmt.Errorf("staged ACME state %s changed; manual recovery required", item.path)
+		}
+	}
+	for _, item := range []struct{ path, hash, identity string }{
+		{statePath, j.CertAccountStateSHA256, j.CertAccountStateIdentity},
+		{keyPath, j.CertAccountKeySHA256, j.CertAccountKeyIdentity},
+	} {
+		if err := acme.RemoveImportedArtifact(item.path, item.hash, item.identity); err != nil {
+			return err
+		}
+	}
+	_ = os.Remove(filepath.Dir(statePath))
+	return nil
+}
+
+// verifyEntrySnapshot refuses activation when the entry no longer matches the
+// exact object recorded at prepare time. Another administrator or installer may
+// have replaced it between prepare and activate; switching it then would
+// silently discard that change.
+func verifyEntrySnapshot(root string) error {
+	entryPath := mustResolve(root, entryRel)
+	snapDir := mustResolve(root, snapshotRel)
+	var info EntryInfo
+	b, err := os.ReadFile(filepath.Join(snapDir, "entry.json"))
+	if err != nil {
+		return fmt.Errorf("entry snapshot is missing: %w", err)
+	}
+	if err := json.Unmarshal(b, &info); err != nil {
+		return fmt.Errorf("entry snapshot is invalid: %w", err)
+	}
+	fi, err := os.Lstat(entryPath)
+	if err != nil {
+		if os.IsNotExist(err) && !info.Exists && !info.IsSymlink {
+			return nil
+		}
+		return fmt.Errorf("entry disappeared since prepare")
+	}
+	switch {
+	case info.IsSymlink:
+		if fi.Mode()&os.ModeSymlink == 0 {
+			return fmt.Errorf("entry is no longer a symlink")
+		}
+		target, err := os.Readlink(entryPath)
+		if err != nil {
+			return err
+		}
+		if target != info.LinkTarget {
+			return fmt.Errorf("entry target changed since prepare")
+		}
+		return nil
+	case info.Exists:
+		if !fi.Mode().IsRegular() {
+			return fmt.Errorf("entry is no longer a regular file")
+		}
+		want, err := hashFile(filepath.Join(snapDir, "entry-idleleo"))
+		if err != nil {
+			return fmt.Errorf("entry snapshot is incomplete: %w", err)
+		}
+		got, err := hashFile(entryPath)
+		if err != nil {
+			return err
+		}
+		if got != want {
+			return fmt.Errorf("entry content changed since prepare")
+		}
+		return nil
+	default:
+		return fmt.Errorf("entry appeared since prepare")
+	}
+}
+
+// entryRestoreSafe reports whether the current entry is still the object this
+// transaction installed (or is already the snapshot target). Anything else is a
+// third-party change that rollback must preserve instead of overwriting.
+func entryRestoreSafe(root, entryPath, snapDir string, info EntryInfo) (bool, error) {
+	installedPath := mustResolve(root, installedRel)
+	fi, err := os.Lstat(entryPath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			// Nothing is there to preserve; restoring the snapshot is safe.
+			return true, nil
+		}
+		return false, err
+	}
+	switch {
+	case fi.Mode()&os.ModeSymlink != 0:
+		target, err := os.Readlink(entryPath)
+		if err != nil {
+			return false, err
+		}
+		if target == installedPath {
+			return true, nil
+		}
+		if info.IsSymlink && target == info.LinkTarget {
+			return true, nil
+		}
+		return false, nil
+	case fi.Mode().IsRegular():
+		got, err := hashFile(entryPath)
+		if err != nil {
+			return false, err
+		}
+		if installedSHA, err := hashFile(installedPath); err == nil && got == installedSHA {
+			return true, nil
+		}
+		if info.Exists {
+			if want, err := hashFile(filepath.Join(snapDir, "entry-idleleo")); err == nil && got == want {
+				return true, nil
+			}
+		}
+		return false, nil
+	default:
+		return false, nil
+	}
+}
+
 func restoreEntry(root string) error {
 	entryPath := mustResolve(root, entryRel)
 	snapDir := mustResolve(root, snapshotRel)
 	var info EntryInfo
 	if b, err := os.ReadFile(filepath.Join(snapDir, "entry.json")); err == nil {
 		_ = json.Unmarshal(b, &info)
+	}
+	if ok, err := entryRestoreSafe(root, entryPath, snapDir, info); err != nil {
+		return err
+	} else if !ok {
+		return fmt.Errorf("entry was replaced outside this bridge transaction; refusing to overwrite it")
 	}
 	if info.IsSymlink && info.LinkTarget != "" {
 		tmp := filepath.Join(filepath.Dir(entryPath), ".idleleo-recover.tmp")
@@ -1133,6 +1539,10 @@ func restoreCron(root string) error {
 // rewriteCrontab removes only project lines Go can execute, and keeps the
 // legacy lines whose jobs have no Go equivalent yet.
 func rewriteCrontab(path string) (int, error) {
+	return rewriteCrontabWithCertHandoff(path, false)
+}
+
+func rewriteCrontabWithCertHandoff(path string, certHandoff bool) (int, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -1144,7 +1554,7 @@ func rewriteCrontab(path string) (int, error) {
 	removed := 0
 	for _, line := range strings.Split(string(b), "\n") {
 		if isProjectCronLine(line) {
-			if isRetainedCronLine(line) {
+			if isRetainedCronLine(line) && !(certHandoff && strings.Contains(line, "ssl_update.sh")) {
 				kept = append(kept, line)
 				continue
 			}
@@ -1162,17 +1572,26 @@ func rewriteCrontab(path string) (int, error) {
 // retainedCronLines returns the project cron lines that activation leaves in
 // place because Go cannot perform the job yet.
 func retainedCronLines(path string) []string {
+	return retainedCronLinesWithCertHandoff(path, false)
+}
+
+func retainedCronLinesWithCertHandoff(path string, certHandoff bool) []string {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil
 	}
 	out := []string{}
 	for _, line := range strings.Split(string(b), "\n") {
-		if isRetainedCronLine(line) {
+		if isRetainedCronLine(line) && !(certHandoff && strings.Contains(line, "ssl_update.sh")) {
 			out = append(out, line)
 		}
 	}
 	return out
+}
+
+func pathExists(path string) bool {
+	_, err := os.Lstat(path)
+	return err == nil || !os.IsNotExist(err)
 }
 
 func writeCrontab(path, content string) error {

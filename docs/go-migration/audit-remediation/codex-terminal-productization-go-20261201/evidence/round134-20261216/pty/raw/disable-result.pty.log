@@ -1,0 +1,11 @@
+[2J[H[1;36m  Configure log rotation…[0m
+
+[32m  Managed rotation removal completed; only the owned configuration and drop-in[0m
+[32m  were eligible for removal.[0m
+[2m  Removed 2 managed file(s). Other logrotate files and archives were left[0m
+[2m  untouched.[0m
+[2m  The existing logrotate.timer setting was not changed.[0m
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

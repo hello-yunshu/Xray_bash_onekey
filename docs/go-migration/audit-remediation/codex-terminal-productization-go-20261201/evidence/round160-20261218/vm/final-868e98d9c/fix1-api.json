@@ -1,0 +1,16 @@
+{
+  "changed": true,
+  "entry": {
+    "id": "1797591239276196357-4773",
+    "state": "COMMITTED",
+    "target": "/etc/idleleo/conf/xray/config.json",
+    "servicePath": "/usr/local/bin/xray-service-hook",
+    "oldSha256": "46bc91dd15f16b327ddb4dbbc62f952aa8d382409834b4936c9f52673c986c6b",
+    "newSha256": "7c060cd348687592785460eb94614f53d67697c8e108285feaa8a52ccb1c9fa9",
+    "startedAt": "2026-12-18T10:53:59Z",
+    "updatedAt": "2026-12-18T10:53:59Z"
+  },
+  "port": 10085,
+  "reachable": true,
+  "server": "127.0.0.1:10085"
+}

@@ -1,0 +1,9 @@
+read_version_rc=0
+shell_current=3.3.6
+shell_online=3.3.6
+xray_current=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+xray_online=26.10.31
+nginx_current=absent
+nginx_online=2026.10.15.7679
+captured_exit=0
+tracked_files_unchanged=yes

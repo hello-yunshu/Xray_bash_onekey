@@ -1,0 +1,72 @@
+[
+  {
+    "id": "home-zh-80x24",
+    "lang": "zh",
+    "columns": 80,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/home-zh-80x24.pty.log",
+    "text": "  Idleleo · Xray 管理器 0.2.0-phase04\n\n  ● Xray 运行中                           ● Nginx 运行中\n  TLS + grpc                              端口 8443\n  用户 1                                  证书已过期\n\n  证书即将到期或已过期，请检查续期。\n  4  证书管理\n\n  1  节点与分享\n  2  用户管理\n  3  网络与安全\n  4  证书管理\n  5  运行与诊断\n  6  维护与更新\n  7  系统设置\n\n  0  退出   ·   ?  帮助   ·   L  切换语言\n  选择操作 › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "maintenance-zh-80x24",
+    "lang": "zh",
+    "columns": 80,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/maintenance-zh-80x24.pty.log",
+    "text": "  维护与更新\n\n  尚未配置管理器更新源。检查与应用是分开的操作。\n\n  1  更新：状态 / 检查 / 确认后应用\n  2  组件与 GeoData\n  3  备份与恢复\n  4  迁移与修复\n  5  卸载\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "settings-zh-80x24",
+    "lang": "zh",
+    "columns": 80,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/settings-zh-80x24.pty.log",
+    "text": "  菜单 › 系统设置\n\n  1  选择界面语言\n  2  查看 CLI 命令帮助\n  3  查看版本\n  4  终端与兼容性\n  5  高级 CLI 命令索引\n\n  0  返回上一级   ·   ?  帮助   ·   L  切换语言\n  选择操作 › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "home-en-40x24",
+    "lang": "en",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/home-en-40x24.pty.log",
+    "text": "  Idleleo / Xray 0.2.0-phase04\n\n  ● Xray active · ● Nginx active\n  TLS + grpc · Public port 8443\n  Users 1 · Cert expired\n\n  The certificate is due or expired.\n  Check renewal before continuing.\n  4  Certificates\n\n  1  Nodes and sharing\n  2  Users\n  3  Network and security\n  4  Certificates\n  5  Runtime and diagnostics\n  6  Maintenance and updates\n  7  Settings\n\n  0  Exit  ?  Help  L  Language\n  Choose an action › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "maintenance-en-40x24",
+    "lang": "en",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/maintenance-en-40x24.pty.log",
+    "text": "  Maintenance and updates\n\n  Manager update source is not\n  configured. Checking and applying\n  are separate actions.\n\n  1  Updates: status / check /\n     confirmed apply\n  2  Components & GeoData\n  3  Backup & restore\n  4  Migration & repair\n  5  Uninstall\n\n  0  Back  ?  Help  L  Language\n  Choose an action › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "settings-en-40x24",
+    "lang": "en",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/settings-en-40x24.pty.log",
+    "text": "  Menu › Settings\n\n  1  Choose display language\n  2  View CLI command help\n  3  View version\n  4  Terminal and compatibility\n  5  Advanced CLI command index\n\n  0  Back  ?  Help  L  Language\n  Choose an action › ",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  },
+  {
+    "id": "terminal-en-40x24",
+    "lang": "en",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "80ed2407a92c958c3f2bcb7f27f859ea4b51273301e49af1d3b0345d2785784c",
+    "raw": "raw/terminal-en-40x24.pty.log",
+    "text": "  Terminal and compatibility /\n  Settings\n\n  Current display capabilities\n  detected for this menu session.\n  These settings are read-only here;\n  restart with the documented\n  environment options to change them.\n  Detected size: 40 columns × 24 rows\n  Session mode: interactive TTY\n  Color: Enabled\n  Screen redraw controls: Enabled\n  ASCII compatibility mode: Disabled\n  NO_COLOR disables color; TERM=dumb\n  disables screen control;\n  IDLELEO_ASCII=1 uses English\n  ASCII-compatible labels. COLUMNS and\n  LINES are fallbacks for non-PTY\n  output.\n\n  0  Back\n\n  Choose an action ›\n",
+    "sourceKind": "real interactive PTY navigation; no mutation confirmed"
+  }
+]

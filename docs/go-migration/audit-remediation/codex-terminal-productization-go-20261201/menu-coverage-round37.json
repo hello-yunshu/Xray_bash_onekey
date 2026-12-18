@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "round": 37,
+  "date": "2026-12-12",
+  "productCommit": "8dcd71e8fb6fe015b4a002fea5c008a9698a91e3",
+  "testClassifierCommit": "de27cfc836c4221a721006093080e04ab5fde705",
+  "candidateSha256": "b77acba2ead4475b25e071249e5e5f7427a326878d94aee5dadbeadf33aee9af",
+  "catalogMessages": 1073,
+  "overall": "LOG_SNAPSHOT_AND_FOLLOW_INTERACTION_IMPROVED_GOAL_NO_GO_OPEN",
+  "routes": [
+    {
+      "task": "access/error log snapshot",
+      "route": "5 → L logs/traffic → 2 View Xray logs → 1 access / 2 error",
+      "core": "deploy.ShowLog(ctx, root, kind, 200, false); unchanged managed paths and 1..10000 core validation",
+      "status": "REAL_PTY_VERIFIED; SIX_LANGUAGE_UNIT_VERIFIED",
+      "evidence": "evidence/round37-20261212/screenshots/logs-access-zh-80x24.png and logs-error-en-40x24.png",
+      "actions": "N next display page, P previous, R reload, 0/q/b/back return, ? task help, L language",
+      "gap": "Word-aware continuation markers/search/filter absent; all six languages not captured in real PTY."
+    },
+    {
+      "task": "log follow",
+      "route": "5 → L → 3 Follow logs → 1 access / 2 error",
+      "core": "deploy.ShowLog(..., 20, true), bounded by context; 5-minute menu limit",
+      "status": "REAL_PTY_START_STOP_VERIFIED; EARLY_READ_FAILURE_UNIT_VERIFIED",
+      "evidence": "logs-follow-live-en-80x24.png and logs-follow-stopped-en-80x24.png",
+      "gap": "Live appended bytes were present in transcript; no high-throughput rotation/truncation race or long-duration soak."
+    },
+    {
+      "task": "missing/empty/read failure and long records",
+      "route": "same log task",
+      "status": "UNIT_VERIFIED",
+      "evidence": "TestMenuLogsSnapshotMissingAndEmptyAreDistinct, TestMenuLogsSnapshotFailureShowsReason, TestMenuLogPaginationNeverDropsOrDuplicatesRecords, TestShowLogSnapshotCancellationStopsLargeRead",
+      "gap": "No real permission fault or >1 MiB production access record was injected into the container."
+    },
+    {
+      "task": "stats / ops / rill",
+      "route": "5 → L or D",
+      "status": "INHERITED_LEGACY_RAW_OUTPUT",
+      "evidence": "internal/cli/stats.go has stat[] JSON; internal/ops/summary.go has typed report, but menu routing still uses generic dispatch",
+      "gap": "Next structured presentation candidates; not upgraded by Round37."
+    }
+  ],
+  "inheritedRoutes": "All other coverage inherits menu-coverage-round36.json and earlier matrices. No unrelated business route is claimed by this round.",
+  "remaining": [
+    "stats/ops/rill typed and localized result pages",
+    "full 18-screen final independent/owner acceptance",
+    "complete dynamic six-language reports and real online Actions translation",
+    "Windows/ConPTY, native RTL, mobile SSH and full size matrix",
+    "Nginx/TLS, relay, DNS/domain, update, restore, migration, port and full user business requalification",
+    "D2-07, D2-13, formal OPS reconciliation"
+  ]
+}

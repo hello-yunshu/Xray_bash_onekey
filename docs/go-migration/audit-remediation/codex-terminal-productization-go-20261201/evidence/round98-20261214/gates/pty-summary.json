@@ -1,0 +1,26 @@
+{
+  "round": 98,
+  "candidateSha256": "f00306d6d179d9d072c550e121f620c2648cc1d0936f5ae63248dde22ea4243a",
+  "binary": "idleleo-r98b/r98c (identical SHA-256)",
+  "renderer": "Real PTY bytes rendered with pty_render and Noto CJK fallback; not design samples and not physical terminal photographs.",
+  "cases": [
+    {"name": "traffic-zh-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "zh", "cols": 80, "rows": 24, "cleanExit": true, "contentCheck": "PASS", "result": "real Xray cumulative counters and interval rates; captured final interval 0.0 B/s"},
+    {"name": "traffic-en-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "en", "cols": 80, "rows": 24, "cleanExit": true, "contentCheck": "PASS"},
+    {"name": "traffic-fr-40", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "fr", "cols": 40, "rows": 24, "cleanExit": true, "contentCheck": "PASS", "result": "closing-punctuation wrap fixed; no lone leading semicolon"},
+    {"name": "traffic-fa-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "fa", "cols": 80, "rows": 24, "cleanExit": true, "contentCheck": "PASS", "notProven": "native bidi shaping not certified by this renderer"},
+    {"name": "traffic-ru-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "ru", "cols": 80, "rows": 24, "cleanExit": true, "contentCheck": "PASS"},
+    {"name": "traffic-ko-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty", "lang": "ko", "cols": 80, "rows": 24, "cleanExit": true, "contentCheck": "PASS"},
+    {"name": "traffic-failure-zh-80", "navigation": "5 -> L -> 4", "container": "r98-traffic-pty no-API root with matching metadata", "lang": "zh", "cols": 80, "rows": 24, "cleanExit": true, "result": "stats/api.listen unavailable; no counters"},
+    {"name": "traffic-r34-failure-zh-80", "navigation": "5 -> L -> 4", "container": "idleleo-r34-visual", "lang": "zh", "cols": 80, "rows": 24, "cleanExit": true, "result": "real node statistics API absent; config SHA unchanged 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d"},
+    {"name": "speedtest-cancel-en-80", "navigation": "5 -> D -> 5 -> 0", "container": "r98-traffic-pty", "lang": "en", "cols": 80, "rows": 24, "cleanExit": true, "dispatch": 0, "result": "cancel returns without another pause line"},
+    {"name": "speedtest-success-zh-80", "navigation": "5 -> D -> 5 -> 1", "container": "r98-speedtest-pty", "lang": "zh", "cols": 80, "rows": 24, "cleanExit": true, "result": "real Cloudflare host download 39.34 Mbps in final menu capture; host-only scope shown"},
+    {"name": "speedtest-cli-reference", "container": "r98-speedtest-pty", "command": "speedtest --samples 1 --json", "result": "10000000 bytes, 35.21 Mbps, 2271 ms", "notMenuSubstitute": true},
+    {"name": "nonzero-rate-cli-reference", "container": "r98-traffic-pty", "command": "stats --watch --samples 4 --interval 1s --json under repeated local HTTP downloads", "result": "observed real downlink rates 88837032.78, 18919326.34 and 1179482.63 B/s across intervals", "notMenuSubstitute": true}
+  ],
+  "notProven": [
+    "No StatsService was enabled or changed on r34/r55.",
+    "No Xray client throughput or latency measurement.",
+    "No all-height ASCII/NO_COLOR matrix for these two routes.",
+    "No owner visual sign-off and no latest-SHA recapture of all 18 contracted screens."
+  ]
+}

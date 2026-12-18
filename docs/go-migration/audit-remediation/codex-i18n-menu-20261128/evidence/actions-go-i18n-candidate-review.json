@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "sourceCandidate": "evidence/actions-candidates/go-i18n-review-candidate-46168611824/catalog.json",
+  "reviewType": "model-assisted semantic preflight; not native-speaker review",
+  "reviewBoundary": "No strings were promoted. All 151 catalog entries remain reviewStatus=unreviewed; Persian/RTL wording requires a native reviewer.",
+  "summary": "The eight newly added certificate-cleanup messages preserve the main ownership and active-reference safety conditions; token/format checks passed. Several locale candidates need editorial correction before approval.",
+  "findings": [
+    {
+      "key": "cert.clear.planChanged",
+      "locale": "fa",
+      "issue": "نظارت means supervise/monitor rather than review/inspect the plan.",
+      "suggestedCandidate": "دوباره برنامه را بررسی کنید.",
+      "status": "unreviewed; native Persian review required"
+    },
+    {
+      "key": "menu.certCleanup.done",
+      "locale": "ru",
+      "issue": "элементов is awkward for count=1 and does not inflect naturally across counts.",
+      "suggestedCandidate": "Очистка сертификатов завершена: удалено %d шт.; сохранено %d шт.",
+      "status": "unreviewed; native Russian review required"
+    },
+    {
+      "key": "menu.certCleanup.done",
+      "locale": "ko",
+      "issue": "%d은 is an incorrect particle attachment after a number.",
+      "suggestedCandidate": "인증서 정리 완료: %d개 항목을 제거하고 %d개 항목은 유지했습니다.",
+      "status": "unreviewed; native Korean review required"
+    },
+    {
+      "key": "menu.certCleanup.plan",
+      "locale": "ru",
+      "issue": "удалить элемент(ы) %d has unnatural word order and parenthetical inflection.",
+      "suggestedCandidate": "К удалению: %d шт.; оставить: %d шт.",
+      "status": "unreviewed; native Russian review required"
+    },
+    {
+      "key": "menu.certCleanup.plan",
+      "locale": "ko",
+      "issue": "%d은 is an incorrect particle attachment after a number.",
+      "suggestedCandidate": "계획된 변경 사항: %d개 항목을 제거하고 %d개 항목은 유지합니다.",
+      "status": "unreviewed; native Korean review required"
+    },
+    {
+      "key": "menu.confirm.certCleanup",
+      "locale": "fa",
+      "issue": "مرجع زنده is an unnatural/inconsistent rendering of active reference; certificate compound spacing also needs editorial normalization.",
+      "suggestedCandidate": "ارجاع فعال; گواهی‌نامه‌های",
+      "status": "unreviewed; native Persian review required"
+    },
+    {
+      "key": "menu.certCleanup.removePath",
+      "locale": "fa",
+      "issue": "Phrase can be shortened and Persian ZWNJ usage normalized.",
+      "suggestedCandidate": "برای حذف: %s",
+      "status": "unreviewed; native Persian review required"
+    },
+    {
+      "key": "menu.action.certCleanup",
+      "locale": "fa",
+      "issue": "Meaning is broadly correct; normalize certificate term using Persian ZWNJ consistently.",
+      "suggestedCandidate": "گواهی‌نامه‌های مدیریت‌شدهٔ استفاده‌نشده را پاک کنید…",
+      "status": "unreviewed; native Persian review required"
+    },
+    {
+      "key": "menu.certCleanup.none",
+      "locale": "fa",
+      "issue": "Meaning is correct; normalize certificate term using Persian ZWNJ consistently.",
+      "suggestedCandidate": "هیچ فایل گواهی‌نامهٔ مدیریت‌شده‌ای نیاز به پاکسازی ندارد.",
+      "status": "unreviewed; native Persian review required"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+cced1ee3eae47e0ac3b74c56a3e6c33e0806384d86d5cf329db89cb19129f150  /usr/local/bin/idleleo
+36a075e7e7a1d75ac91dd0203f8604894d853112ade7b3cbd06d08f661165d9b  /etc/idleleo/cert/xray.crt
+36a075e7e7a1d75ac91dd0203f8604894d853112ade7b3cbd06d08f661165d9b  /root/.acme.sh/cert-qa.invalid_ecc/cert-qa.invalid.cer
+ed6647f6b1166d919c420ab86e92c9085c54092de6e085849f203d64084ec840  /etc/idleleo/cert/xray.key
+ed6647f6b1166d919c420ab86e92c9085c54092de6e085849f203d64084ec840  /root/.acme.sh/cert-qa.invalid_ecc/cert-qa.invalid.key
+e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /usr/local/bin/xray

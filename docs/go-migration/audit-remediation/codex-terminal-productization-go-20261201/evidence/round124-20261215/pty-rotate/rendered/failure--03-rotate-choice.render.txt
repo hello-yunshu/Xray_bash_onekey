@@ -1,0 +1,24 @@
+  Configure log rotation… / Logs and traffic
+
+  Install or remove the managed weekly log rotation configuration. Existing
+  rotated archives are never deleted by this action.
+
+  1  Enable log rotation
+  2  Disable log rotation
+
+  0  Cancel
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

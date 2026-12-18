@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "baseCodeSha": "931d8695cfd22224b02613ab41449628acf6a0f8",
+  "targetCodeSha": "f5198f6383238b5815ad067156c8d5de7799d6de",
+  "changedFiles": [
+    "tests/e2e-diff/drivers/bash_menu.exp"
+  ],
+  "diffSha256": "f7ab5a5cf3084ba2835869b24bbce30cc4ed1a478c373b127c9f2ff5ef06c47a",
+  "reusableOps": [
+    "OPS-01",
+    "OPS-02",
+    "OPS-03",
+    "OPS-04",
+    "OPS-05",
+    "OPS-06",
+    "OPS-07",
+    "OPS-09",
+    "OPS-10",
+    "OPS-11",
+    "OPS-12",
+    "OPS-13",
+    "OPS-14",
+    "OPS-15",
+    "OPS-16",
+    "OPS-17a",
+    "OPS-17b",
+    "OPS-17c",
+    "OPS-18",
+    "OPS-19",
+    "OPS-20",
+    "OPS-21",
+    "OPS-22",
+    "OPS-23",
+    "OPS-24",
+    "OPS-25",
+    "OPS-26",
+    "OPS-27",
+    "OPS-28",
+    "OPS-29",
+    "OPS-30",
+    "OPS-31",
+    "OPS-32"
+  ],
+  "affectedOps": [
+    "OPS-08"
+  ],
+  "rationale": "Only the isolated OPS-08 test fixture/driver changed. All other OPS measurements remain reusable; OPS-08 is marked affected and re-run at the target candidate with real Bash and Go implementations and unchanged strict business predicates."
+}

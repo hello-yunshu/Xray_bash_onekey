@@ -1,0 +1,48 @@
+[?9001h[?1004h[?25l[2J[m[H
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[H]0;C:\WINDOWS\system32\conhost.exe[?25h[2J[?25l[36m[1m  Idleleo / Get started[m[K
+[K[33m
+  ○ No managed proxy service is installed[K[m[2m
+  No managed installation yet. Check the environment first.[22m[K
+[K
+  [36mI  [mInstall proxy node[K
+  [36mR  [mInstall relay node[K
+  [36mM  [mCheck previous install[K
+  [36mD  [mCheck system[K
+[K[2m
+  0  Exit   ·   ?  Help   ·   L  Change language[22m[K[1m
+  Choose an action › [22m[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[12;22H[?25h0
+[?9001l[?1004lConnection to XXXXXXXXXXXX closed.

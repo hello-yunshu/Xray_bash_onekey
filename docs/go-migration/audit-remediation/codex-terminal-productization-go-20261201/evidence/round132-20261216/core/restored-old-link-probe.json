@@ -1,0 +1,14 @@
+{
+  "phase": "restored-old-link",
+  "pass": true,
+  "network": "raw",
+  "security": "reality",
+  "addr": "127.0.0.1:8443",
+  "origin": "http://speed.cloudflare.com/__down?bytes=64",
+  "httpStatus": "HTTP/1.1 200 OK",
+  "bodyBytes": 64,
+  "realClientStarted": true,
+  "at": "2026-12-15T19:24:18Z",
+  "sni": "<REDACTED_SNI>",
+  "note": "Used the original oldShareUri saved from dry-run, not a newly generated link; original config/metadata restored before probe."
+}

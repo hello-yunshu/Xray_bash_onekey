@@ -1,0 +1,58 @@
+[
+  {
+    "id": "object-hub",
+    "kind": "three object collections with counts",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/object-hub.pty.log",
+    "text": "  Blocked countries and custom lists / Guard and blocking\n\n  Add or remove saved objects. Changes apply only after you return and choose Apply.\n  Countries/regions · 0 entries\n  Custom domains · Disabled · 0 entries\n  Custom IP addresses · Disabled · 0 entries\n\n  C  Countries/regions\n  D  Custom domains\n  I  Custom IP addresses\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "countries-empty",
+    "kind": "empty country list and object actions",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/countries-empty.pty.log",
+    "text": "  Countries/regions / Blocked countries and custom lists\n\n  Choose a visible number to remove, or use the actions below. 0 returns.\n  No objects in this list.\n\n  A  Add objects\n  0  Back\n  Choose an action › "
+  },
+  {
+    "id": "country-add-confirm",
+    "kind": "explicit saved-only add confirmation",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/country-add-confirm.pty.log",
+    "text": "  Add these saved blocking objects? ZZ\n  Default is cancel. Choose 1 to continue.\n\n  1  Continue\n  0  Cancel\n  Confirm action › "
+  },
+  {
+    "id": "country-added",
+    "kind": "country add saved, not applied",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/country-added.pty.log",
+    "text": "  Countries/regions\n\n  Saved object list. Review the policy and apply when ready.\n  Saved only; Xray routing has not been changed by this toggle. Return and use Apply after\n  reviewing the impact and confirmation.\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "country-remove-confirm",
+    "kind": "number-selected object removal defaults to cancel",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/country-remove-confirm.pty.log",
+    "text": "  Remove zz from the saved blocking list? Xray stays unchanged until you apply.\n  Default is cancel. Choose 1 to continue.\n\n  1  Continue\n  0  Cancel\n  Confirm action › "
+  },
+  {
+    "id": "country-removed",
+    "kind": "country removed from saved state",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/country-removed.pty.log",
+    "text": "  Countries/regions\n\n  Saved object list. Review the policy and apply when ready.\n  Saved only; Xray routing has not been changed by this toggle. Return and use Apply after\n  reviewing the impact and confirmation.\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "empty-enable-guard",
+    "kind": "empty custom list enable is refused before dispatch",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/empty-enable-guard.pty.log",
+    "text": "  Custom domains / Blocked countries and custom lists\n\n  Choose a visible number to remove, or use the actions below. 0 returns.\n  No objects in this list.\n\n  A  Add objects\n  E  Enable or disable this custom list\n  0  Back\n  Choose an action › "
+  },
+  {
+    "id": "domain-enabled",
+    "kind": "one custom domain saved and enabled without apply",
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/domain-enabled.pty.log",
+    "text": "  Custom domains\n\n  Saved object list. Review the policy and apply when ready.\n  Saved only; Xray routing has not been changed by this toggle. Return and use Apply after\n  reviewing the impact and confirmation.\n\n  0  Back\n\n  Choose an action ›\n"
+  }
+]

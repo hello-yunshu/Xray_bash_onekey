@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "runId": "go-cert-menu-cleanup-fix-20261207",
+  "fileCount": 15,
+  "totalBytes": 18226,
+  "redactedFiles": [],
+  "redactionViolations": [],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4208,
+      "sha256": "118a932748f7ebadffbd0e6da9ca0e13d47ded5b4f819d59fa8575a03567007e"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 1314,
+      "sha256": "5a7ab19b5338221b710ad7a1cd7b1d7a39a080273b17db3d4673ed599a2bed8f"
+    },
+    {
+      "path": "source-diff.patch.gz",
+      "bytes": 1116,
+      "sha256": "8c2cc86614f2e5acfdb519efd4135fea09b44d54877bb0580f10c7d48e23308b"
+    },
+    {
+      "path": "pty/cert-cleanup-apply.screen.log.gz",
+      "bytes": 829,
+      "sha256": "e6c3e0353fd0d4c0a46f7a7281c9ffd6886a8dd2dc88d83b40fc305a9168ab2d"
+    },
+    {
+      "path": "pty/cert-cleanup-default-no.screen.log.gz",
+      "bytes": 825,
+      "sha256": "56764ce2f756f9800d6c743ab47d65a810e55a328a92d072dc794f1d28d45f8f"
+    },
+    {
+      "path": "pty/cert-status-after-renewal.screen.log.gz",
+      "bytes": 694,
+      "sha256": "82e41a88b457eed35d45f4f05dc719a1fd2c0872ba1c15b7abb229daac88b2e5"
+    },
+    {
+      "path": "logs/candidate-sha256.txt",
+      "bytes": 254,
+      "sha256": "c894973ae49dbef8b4035d2d6fd56f89d7916868356aa2a5d493967676f17e01"
+    },
+    {
+      "path": "logs/cleanup-plan-before-menu.json",
+      "bytes": 1332,
+      "sha256": "4ad1cbdb491e5ea1c565be957d1d207018687dbbe66973102faf2ccddf6d4fb6"
+    },
+    {
+      "path": "logs/go-build.log",
+      "bytes": 32,
+      "sha256": "a29205bd83967c2f70e6768fae009600038d6056499fa289de9d5f9b79beaef4"
+    },
+    {
+      "path": "logs/go-targeted-regression.log",
+      "bytes": 912,
+      "sha256": "fdb7432a8f306e2f15c3212df691ff5d75d1ea6c48317776be8d1d9a643b6692"
+    },
+    {
+      "path": "logs/inside.log",
+      "bytes": 4753,
+      "sha256": "79e5bb476ca9315b4631bf25142ee7a493aab5e8f374738879812eac9706c11f"
+    },
+    {
+      "path": "logs/provenance.txt",
+      "bytes": 355,
+      "sha256": "41a168eef09cc4a9db81be4c07eaeca7cf55b1c6ad48f4303c02935789afa1e8"
+    },
+    {
+      "path": "logs/runner-result.txt",
+      "bytes": 14,
+      "sha256": "0fd196dba0100ef2d457fb1026f16fbbae24d203ec7e4119f288d9656edc8f88"
+    },
+    {
+      "path": "logs/summary.json",
+      "bytes": 689,
+      "sha256": "001400041945f10000af4c026e97e5f81faa105fd0d2f3ca9d4eefdfe06b7829"
+    },
+    {
+      "path": "attempts/pre-fix-observation.md",
+      "bytes": 899,
+      "sha256": "306e554ba0eeffab1303d7add7462787dfa97ec517940f37e9ece15f4b6d2e19"
+    }
+  ]
+}

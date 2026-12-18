@@ -1,0 +1,24 @@
+  Installation du nœud proxy /
+  Résultat de l’installation
+
+  ✓ Nœud proxy installé
+  Code de sortie : 0
+  Mode : reality-balance / raw /
+  Reality
+  Service : actif, activé : activé au
+  démarrage
+  Configuration :
+  /etc/idleleo/conf/xray/config.json
+  sha256=69c150daf23c612d7769046bf41db
+  f723f7ad9d00185897f2e3bd28cf5d83073
+  ✓ Front Nginx vérifié : oui
+  Page 1 sur 2 · N suivante · P précéden
+te
+
+  0  Retour à la prise en main
+  N  Page suivante (N)
+  P  Page précédente (P)
+
+  Choisissez une action
+
+

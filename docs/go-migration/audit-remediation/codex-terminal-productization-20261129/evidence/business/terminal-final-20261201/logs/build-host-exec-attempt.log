@@ -1,0 +1,1 @@
+An initial host-side attempt to execute the linux/arm64 candidate on the macOS host returned `exec format error`. This was an architecture mismatch, not a candidate failure. The Docker systemd run below mounted the same SHA-256 candidate, verified `idleleo version`, and completed the business scenarios.

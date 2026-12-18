@@ -1,0 +1,93 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé                                         [0m
+[48;5;238;32m  Xray: actif                                            [0m
+[48;5;238;32m  Nginx: actif                                           [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m6
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mMises à jour[0m
+[48;5;238;36m 2 [0m  [36mComposants et GeoData[0m
+[48;5;238;36m 3 [0m  [36mSauvegarde et restauration[0m
+[48;5;238;36m 4 [0m  [36mMigration et réparation[0m
+[48;5;238;36m 5 [0m  [36mDésinstallation[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m3
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mCréer une sauvegarde (clés incluses)…[0m
+[48;5;238;36m 2 [0m  [36mVérifier la sauvegarde[0m
+[48;5;238;36m 3 [0m  [36mRestaurer depuis une sauvegarde…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m1
+[2J[H[48;5;238;97m  Une sauvegarde contenant les clés privées sera créée avec les droits prévus par le produit.  [0m
+[48;5;238;33m  Annulation par défaut. Choisissez 1 pour continuer.                                          [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mContinuer[0m
+[48;5;238;37m  0  Annuler  [0m
+[48;5;238;1;97m  Confirmer l’action › [0m1
+
+archive=/etc/idleleo/backup/manual-20261130T193734Z.tar.gz sha256=2f51026c9b6969d6c9aee8576a3b6d4fc021dc1e56af4cd21856b1acd94b262a files=8 bytes=3901
+
+
+0  Retour
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Maintenance et mises à jour › Sauvegarde et restauration[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mCréer une sauvegarde (clés incluses)…[0m
+[48;5;238;36m 2 [0m  [36mVérifier la sauvegarde[0m
+[48;5;238;36m 3 [0m  [36mRestaurer depuis une sauvegarde…[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mMenu › Maintenance et mises à jour[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mMises à jour[0m
+[48;5;238;36m 2 [0m  [36mComposants et GeoData[0m
+[48;5;238;36m 3 [0m  [36mSauvegarde et restauration[0m
+[48;5;238;36m 4 [0m  [36mMigration et réparation[0m
+[48;5;238;36m 5 [0m  [36mDésinstallation[0m
+
+[48;5;238;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo · Gestionnaire Xray[0m
+
+[2m0.2.0-phase04[0m
+[48;5;238;32m  État: Installé                                         [0m
+[48;5;238;32m  Xray: actif                                            [0m
+[48;5;238;32m  Nginx: actif                                           [0m
+[48;5;238;97m  Reality + raw  ·  Port d’entrée public : 1443          [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2  ·  Certificat : sans objet  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[48;5;238;36m 1 [0m  [36mNœuds et partage[0m
+[48;5;238;36m 2 [0m  [36mUtilisateurs[0m
+[48;5;238;36m 3 [0m  [36mRéseau et sécurité[0m
+[48;5;238;36m 4 [0m  [36mCertificats[0m
+[48;5;238;36m 5 [0m  [36mExécution et diagnostic[0m
+[48;5;238;36m 6 [0m  [36mMaintenance et mises à jour[0m
+[48;5;238;36m 7 [0m  [36mParamètres[0m
+
+[48;5;238;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;238;1;97m  Choisissez une action › [0m0

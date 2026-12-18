@@ -1,0 +1,10 @@
+Base repository HEAD: 4095413a4919173f8147659a2216350d25e47182
+Build source: [UBUNTU_BUILD_SOURCE]/src (baseline source tree, with the six changed files synced from this working tree)
+Build image: golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+
+a710dba0985c72561e0c7273b170664e4be5cddbdd5e90e0fca2dd37e0025252  internal/cli/menu.go
+26baf463f6db3905baa37de667e7811b3479392074a1442c04ebde9e0b3df1c6  internal/cli/menu_terminal.go
+551ac629abe13a0c9c5b25fa8344173614d7538b14d3d31785d51533e73ca164  internal/cli/menu_flow.go
+1945d8fdb5e0ae3617000b5a67f8046d588176e3934e234307ec85e5856b33c6  internal/cli/menu_config_edit.go
+9567fe05a4773943736e969925dc5c908f7ccc760e7ee36688be2add8db416dc  internal/cli/menu_test.go
+00c9e04850411a144062688178bd8fdf8d142908a5c9d91cfc1fdca579ff4394  internal/cli/menu_task_flows_test.go

@@ -1,0 +1,113 @@
+[2J[H  Idleleo / Xray 0.2.0-phase04
+
+  ● Xray actif · Nginx S/O
+  Reality + raw · Port public 8443
+  Utilisateurs 1 · Cert. S/O
+
+  1  Nœuds et partage
+  2  Utilisateurs
+  3  Réseau et sécurité
+  4  Certificats
+  5  Exécution et diagnostic
+  6  Maintenance et mises à jour
+  7  Paramètres
+
+  0  Quitter  ?  Aide  L  Langue
+  Choisissez une action › 1
+[2J[H  Menu › Nœuds et partage
+
+  1  Afficher les détails du nœud
+  2  Afficher les informations de
+     connexion et de partage
+  3  Inspecter le résumé de
+     configuration
+  4  Modifier le port d’entrée public
+  5  Modifier le transport et le
+     domaine…
+
+  0  Retour  ?  Aide  L  Langue
+  Choisissez une action › 4
+[2J[H  Saisissez le nouveau port public
+  (1–65535). 0 pour annuler.
+
+  0  Annuler
+  › 18445
+[2J[H  Nœuds et partage / Port
+
+  Nœud : raw
+  Port actuel : 8443
+  Nouveau port : 18445
+  Mettez à jour le port de connexion
+  client.
+  Déplace le port Xray direct ; pas de
+  façade Nginx.
+  Contrôles port/config avant
+  application ; reprise
+  transactionnelle en cas d’échec.
+
+  S  Liens
+  1  Confirmer le changement
+  0  Annuler (par défaut)
+  Confirmer › 1
+[2J[H  Nœuds et partage / Port
+
+  × Le changement n'a pas abouti
+  Raison : la sonde client a échoué
+  ✓ Configuration et service
+  précédents vérifiés comme restaurés
+  Port d’entrée public : 8443
+  Vérifiez le DNS, le pare-feu et
+  l’écoute du port demandé, puis
+  lancez les diagnostics. Changer de
+  port ne répare pas un chemin
+  inaccessible.
+
+  1  Choisir un autre port
+  D  Lancer le diagnostic
+  2  Voir les détails de diagnostic
+
+  0  Retour à la gestion du nœud
+
+  Choisissez une action ›
+D
+[2J[H  Diagnostics de santé
+
+  Attention requise : avertissements
+  ou état obsolète
+  Réussis 8 · avertissements 2 ·
+  échecs 0 · inconnus 0 · ignorés 2
+  Attention requise
+  AVERTISSEMENT · verrou de mise à
+  jour · Un fichier de verrouillage
+  obsolète existe
+  Étape suivante : Ouvrez Tous les
+  contrôles pour voir la commande
+  suggérée et les détails techniques.
+
+  1  Voir tous les contrôles
+  2  Exécuter à nouveau
+  3  Lancer une sonde client réel /
+     relais
+
+  0  Retour
+  Choisissez une action › 0
+[2J[H  Nœuds et partage / Port
+
+  × Le changement n'a pas abouti
+  Raison : la sonde client a échoué
+  ✓ Configuration et service
+  précédents vérifiés comme restaurés
+  Port d’entrée public : 8443
+  Vérifiez le DNS, le pare-feu et
+  l’écoute du port demandé, puis
+  lancez les diagnostics. Changer de
+  port ne répare pas un chemin
+  inaccessible.
+
+  1  Choisir un autre port
+  D  Lancer le diagnostic
+  2  Voir les détails de diagnostic
+
+  0  Retour à la gestion du nœud
+
+  Choisissez une action ›

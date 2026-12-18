@@ -1,0 +1,36 @@
+{
+  "round": 74,
+  "date": "2026-12-12",
+  "productCommit": "7f7d39eef317de58be27de1f6a8bb47c01eb15c5",
+  "candidateSha256": "00e59fb51aa29352a3121500077a626f38469a138d361aab9eba957cd38e0251",
+  "updates": [
+    {
+      "area": "common transport/domain edit",
+      "route": "1 -> 5",
+      "status": "SIX_LANG_INVALID_RETRY_AND_CANCEL_REAL_PTY_PASS",
+      "evidence": "evidence/round74-20261212/gates/semantic-check.json and screen-check.json",
+      "scope": "zh/en/fr/fa/ru/ko x 80/40; invalid transport then 0; config/metadata unchanged"
+    },
+    {
+      "area": "Reality SNI no-change",
+      "route": "1 -> 5 -> 2 -> current SNI",
+      "status": "REAL_DRY_RUN_NO_CHANGE",
+      "evidence": "evidence/round74-20261212/pty/03-dryrun-result.pty.log",
+      "notProven": "actual SNI rotation and client data plane"
+    },
+    {
+      "area": "reality-balance edit applicability",
+      "status": "FIXED_AND_REAL_SECONDARY_PTY_VERIFIED",
+      "evidence": "evidence/round74-20261212/pty/balance-only-sni.pty.log and internal/cli tests",
+      "change": "primary/secondary now expose only SNI; unsupported transport/WS/XHTTP fields hidden; ordinary nodes unchanged",
+      "remaining": "first-run balance deployment wizard and identity guidance remain open"
+    },
+    {
+      "area": "Go user-message scan",
+      "status": "CLEAN_HEAD_131_SOURCES_PASS",
+      "evidence": "detached tracked-only worktree at 9f3f9db8a",
+      "limit": "does not prove all dynamic doctor/service/stats/ops messages are localized"
+    }
+  ],
+  "overallGoal": "NO_GO_OPEN"
+}

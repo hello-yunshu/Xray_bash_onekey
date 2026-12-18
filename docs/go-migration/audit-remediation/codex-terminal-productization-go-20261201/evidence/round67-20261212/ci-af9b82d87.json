@@ -1,0 +1,28 @@
+{
+  "round": 67,
+  "date": "2026-12-12",
+  "headSha": "af9b82d8780231b24c66c366a57c035e9e040683",
+  "source": "gh run list --branch work/go-hardening-parity-20261119 and gh run view; GitHub Actions run 48955467911",
+  "visibleRuns": [
+    {"name": "Go preview qualification (NOT FOR RELEASE)", "conclusion": "success", "runId": 48955467877},
+    {"name": "Privacy Guard", "conclusion": "success", "runId": 48955467876},
+    {"name": "Go CLI catalog", "conclusion": "success", "runId": 48955467889},
+    {"name": "Test Install", "conclusion": "failure", "runId": 48955467911},
+    {"name": "Go production parity release qualification", "conclusion": "success", "runId": 48955468020},
+    {"name": "Go parity stage gate", "conclusion": "success", "runId": 48955467849},
+    {"name": "Go real-root change acceptance (container)", "conclusion": "success", "runId": 48955467856},
+    {"name": "Privacy Guard (earlier rerun)", "conclusion": "success", "runId": 48955452136}
+  ],
+  "testInstallFailure": {
+    "job": "True Fresh Install (Ubuntu 24.04)",
+    "jobId": 150572303896,
+    "step": "Run true fresh install through Xray health",
+    "result": "6 passed, 7 failed; top-level fresh install rc=1",
+    "causeShownByDiagnosticArtifact": "apt update failed because packages.microsoft.com Ubuntu 24.04 InRelease returned 403 Forbidden and the repository was no longer signed; managed Shell, install config, Xray config/binary/service were absent when subsequent assertions ran.",
+    "sanitizedAptLog": "sanitized-true-fresh-install.log",
+    "notProven": "This evidence does not establish a product-code regression, nor prove that every later install stage would pass after the repository issue is removed.",
+    "releaseGate": "failure because true-fresh-install is a required job; release-candidate-gate skipped"
+  },
+  "otherTestInstallJobs": "All other listed test-install, minimal-bootstrap, true-fresh-mode, relay/reality/TLS/WS and security jobs succeeded in run 48955467911.",
+  "overall": "NOT_ALL_GREEN; failure retained without rerouting, skipping or lowering the gate"
+}

@@ -1,0 +1,162 @@
+===== lang=zh =====
+[FAIL] layout           受管目录结构缺失 (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        建议：运行 idleleo repair --dry-run 预览可回滚的修复
+[FAIL] metadata         管理器元数据不可读取 (manager metadata not installed)
+        建议：查看详细信息；本检查不会写入任何内容
+[FAIL] runtime-config   运行时配置缺失 (etc/idleleo/conf/xray/config.json)
+        建议：查看详细信息；本检查不会写入任何内容
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      没有需要检查的受管证书
+[SKIPPED] nginx            受管 Nginx 未安装
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           没有可用备份
+        建议：运行 idleleo backup create 创建备份
+[PASS] disk             可用磁盘空间充足 (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        建议：查看详细信息；本检查不会写入任何内容
+限制说明：
+  - 证书链、SAN 匹配和有效期仅从受管 PEM 读取；不会查询公共 CA 信任库
+  - 外部源站、DNS 和云安全组不在本进程范围内；仅测试本机可访问的目标
+  - 通过 Reality 入站建立 TCP 连接或 TLS 握手并不代表用户会话；只有 --client-probe 能验证用户会话
+  - TLS 监听器探测只能证明隧道可用，不能证明公共证书链
+  - relay 节点没有 Xray 入站或用户凭据；其 --client-probe 是通过 Nginx 流发起的真实 HTTP 请求，只能证明转发可用，不能证明 VLESS 会话
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1
+===== lang=en =====
+[FAIL] layout           managed layout is missing (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        suggestion: run idleleo repair --dry-run to preview the reversible fix
+[FAIL] metadata         manager metadata is not readable (manager metadata not installed)
+        suggestion: inspect the detail; this check never writes
+[FAIL] runtime-config   runtime config is missing (etc/idleleo/conf/xray/config.json)
+        suggestion: inspect the detail; this check never writes
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      no managed certificate to check
+[SKIPPED] nginx            managed nginx is not installed
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           no backup is available
+        suggestion: run idleleo backup create
+[PASS] disk             enough free disk space (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        suggestion: inspect the detail; this check never writes
+limitations:
+  - certificate chain, SAN matching and expiry are read from the managed PEM; no public CA trust store is consulted
+  - an external origin, DNS and cloud security groups are outside this process; only what this host can reach is tested
+  - a TCP connect or TLS handshake through a Reality inbound is not a user session; only --client-probe proves one
+  - a TLS listener probe proves the tunnel, not the public certificate chain
+  - a relay node has no Xray inbound or user credential; its --client-probe is a real HTTP request through the Nginx stream and proves forwarding, not a VLESS session
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1
+===== lang=fr =====
+[FAIL] layout           la structure de répertoires gérée est absente (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        suggestion : exécutez idleleo repair --dry-run pour prévisualiser la correction réversible
+[FAIL] metadata         les métadonnées du gestionnaire ne sont pas lisibles (manager metadata not installed)
+        suggestion : examinez le détail ; cette vérification n’écrit rien
+[FAIL] runtime-config   la configuration d’exécution est absente (etc/idleleo/conf/xray/config.json)
+        suggestion : examinez le détail ; cette vérification n’écrit rien
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      aucun certificat géré à vérifier
+[SKIPPED] nginx            Nginx géré n’est pas installé
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           aucune sauvegarde disponible
+        suggestion : exécutez idleleo backup create pour créer une sauvegarde
+[PASS] disk             espace disque libre suffisant (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        suggestion : examinez le détail ; cette vérification n’écrit rien
+limites :
+  - la chaîne de certificats, la correspondance SAN et l’expiration sont lues dans le PEM géré ; aucun magasin de confiance des CA publiques n’est consulté
+  - l’origine externe, le DNS et les groupes de sécurité cloud hors de ce processus ; seul ce que cet hôte peut atteindre est testé
+  - une connexion TCP ou une poignée de main TLS via une entrée Reality ne constitue pas une session utilisateur ; seul --client-probe le prouve
+  - une sonde d’écoute TLS prouve le tunnel, pas la chaîne de certificats publique
+  - un nœud relay n’a pas d’entrée Xray ni d’identifiant utilisateur ; son --client-probe est une requête HTTP réelle via le flux Nginx et prouve le transfert, pas une session VLESS
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1
+===== lang=fa =====
+[FAIL] layout           ساختار پوشههای مدیریتشده وجود ندارد (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        پیشنهاد: برای پیشنمایش اصلاح قابل بازگشت، idleleo repair --dry-run را اجرا کنید
+[FAIL] metadata         فراداده مدیر خوانده نمیشود (manager metadata not installed)
+        پیشنهاد: جزئیات را بررسی کنید؛ این بررسی هیچ چیزی نمینویسد
+[FAIL] runtime-config   پیکربندی زمان اجرا وجود ندارد (etc/idleleo/conf/xray/config.json)
+        پیشنهاد: جزئیات را بررسی کنید؛ این بررسی هیچ چیزی نمینویسد
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      گواهی مدیریتشدهای برای بررسی وجود ندارد
+[SKIPPED] nginx            Nginx مدیریتشده نصب نیست
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           نسخه پشتیبانی موجود نیست
+        پیشنهاد: برای ایجاد نسخه پشتیبان، idleleo backup create را اجرا کنید
+[PASS] disk             فضای خالی دیسک کافی است (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        پیشنهاد: جزئیات را بررسی کنید؛ این بررسی هیچ چیزی نمینویسد
+محدودیتها:
+  - زنجیره گواهی، تطابق SAN و انقضا از PEM مدیریتشده خوانده میشود؛ هیچ مخزن اعتماد CA عمومی بررسی نمیشود
+  - مبدأ خارجی، DNS و گروههای امنیتی ابری خارج از این فرآیند هستند؛ فقط دسترسی همین میزبان آزمایش میشود
+  - اتصال TCP یا دستدهستی TLS از طریق ورودی Reality به معنای نشست کاربر نیست؛ فقط --client-probe آن را اثبات میکند
+  - بررسی شنونده TLS تونل را اثبات میکند، نه زنجیره گواهی عمومی را
+  - گره relay هیچ ورودی Xray یا اعتبار کاربری ندارد؛ --client-probe آن یک درخواست HTTP واقعی از طریق جریان Nginx است و ارسال را اثبات میکند، نه نشست VLESS
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1
+===== lang=ru =====
+[FAIL] layout           структура управляемых каталогов отсутствует (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        рекомендация: запустите idleleo repair --dry-run, чтобы просмотреть обратимое исправление
+[FAIL] metadata         метаданные менеджера недоступны для чтения (manager metadata not installed)
+        рекомендация: просмотрите подробности; эта проверка ничего не записывает
+[FAIL] runtime-config   конфигурация времени выполнения отсутствует (etc/idleleo/conf/xray/config.json)
+        рекомендация: просмотрите подробности; эта проверка ничего не записывает
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      нет управляемого сертификата для проверки
+[SKIPPED] nginx            управляемый Nginx не установлен
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           резервная копия недоступна
+        рекомендация: запустите idleleo backup create для создания резервной копии
+[PASS] disk             достаточно свободного места на диске (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        рекомендация: просмотрите подробности; эта проверка ничего не записывает
+ограничения:
+  - цепочка сертификатов, соответствие SAN и срок действия читаются из управляемого PEM; публичное хранилище доверия CA не запрашивается
+  - внешний источник, DNS и облачные группы безопасности находятся вне этого процесса; проверяется только доступное этому хосту
+  - TCP-подключение или TLS-рукопожатие через входящий узел Reality не являются пользовательской сессией; это доказывает только --client-probe
+  - проверка TLS-слушателя доказывает наличие туннеля, но не публичную цепочку сертификатов
+  - у узла relay нет входящего Xray или учётных данных пользователя; его --client-probe — реальный HTTP-запрос через поток Nginx, который доказывает пересылку, но не сессию VLESS
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1
+===== lang=ko =====
+[FAIL] layout           관리 디렉터리 구조가 없습니다 (etc/idleleo/conf: lstat <SANDBOX_ROOT>/etc: no such file or directory)
+        제안: 되돌릴 수 있는 수정 사항을 미리 보려면 idleleo repair --dry-run을 실행하세요
+[FAIL] metadata         관리자 메타데이터를 읽을 수 없습니다 (manager metadata not installed)
+        제안: 세부 정보를 확인하세요. 이 검사는 아무것도 쓰지 않습니다
+[FAIL] runtime-config   런타임 구성이 없습니다 (etc/idleleo/conf/xray/config.json)
+        제안: 세부 정보를 확인하세요. 이 검사는 아무것도 쓰지 않습니다
+[SKIPPED] permissions      runtime config missing, permissions not checked
+[SKIPPED] service-access   service account xray is not present
+[SKIPPED] certificate      확인할 관리 인증서가 없습니다
+[SKIPPED] nginx            관리 Nginx가 설치되어 있지 않습니다
+[SKIPPED] services         sandbox root: host units are not queried
+[WARN] backup           사용 가능한 백업이 없습니다
+        제안: 백업을 만들려면 idleleo backup create를 실행하세요
+[PASS] disk             사용 가능한 디스크 공간이 충분합니다 (1827 MiB)
+[PASS] lock             no update lock is held
+[WARN] geodata          geo assets are missing ([geoip.dat geosite.dat])
+        제안: 세부 정보를 확인하세요. 이 검사는 아무것도 쓰지 않습니다
+제한 사항:
+  - 인증서 체인, SAN 일치 및 만료는 관리 PEM에서 읽으며 공개 CA 신뢰 저장소는 조회하지 않습니다
+  - 외부 원본, DNS 및 클라우드 보안 그룹은 이 프로세스 범위 밖이며 이 호스트가 연결할 수 있는 대상만 테스트합니다
+  - Reality 인바운드를 통한 TCP 연결 또는 TLS 핸드셰이크는 사용자 세션이 아니며 --client-probe만 이를 증명합니다
+  - TLS 리스너 프로브는 터널을 증명할 뿐 공개 인증서 체인을 증명하지 않습니다
+  - relay 노드에는 Xray 인바운드나 사용자 자격 증명이 없으며, --client-probe는 Nginx 스트림을 통한 실제 HTTP 요청으로 전달만 증명하고 VLESS 세션은 증명하지 않습니다
+summary: pass=2 warn=2 fail=3 unknown=0 skipped=5
+evidence-level: FILE_AND_SERVICE
+rc=1

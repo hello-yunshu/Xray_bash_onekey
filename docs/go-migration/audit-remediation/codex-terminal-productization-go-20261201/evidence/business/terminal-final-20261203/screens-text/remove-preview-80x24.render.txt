@@ -1,0 +1,24 @@
+Remove a user…
+
+  Target: me@hey.run
+  Inbound: VLESS-Reality-in · 443
+  Other users and shared short IDs stay unchanged; effects on existing
+  connection sessions depend on how removal is applied.
+  A real-root user change writes system config and restarts a service. Confirm
+  its target and impact before continuing.
+  This removes the user and applies the config; new connections cannot use
+  these credentials.
+  Default is cancel. Choose 1 to continue.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Continue
+  0  Cancel
+  Confirm action ›
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+Round160 defect 3: Freedom default safety policy vs private targets
+Runtime config written by install/edit outbound settings:
+  finalRules {'finalRules': [{'action': 'allow'}]}
+Real client (pinnedPeerCertSha256, serverName example.com) against TLS+WS 8443:
+  $ curl -s --socks5-hostname 127.0.0.1:1080 http://10.0.2.2:19000/r160-private-target
+  {"path": "/r160-private-target", "peer": "127.0.0.1"} rc=0
+Server access log:
+  ... accepted tcp:10.0.2.2:19000 [VLESS-ws-in -> direct] email: me@hey.run
+The private target is only reachable because the product config now carries the
+allow rule; Round159 recorded the blackhole warning without it.
+
+`xray generate` intentionally stays byte-compatible with the Bash manager
+(stage-parity); the allow rule is applied to the runtime a node writes.

@@ -1,0 +1,16 @@
+编辑传输与域名…
+
+  伪装域名（SNI） → staticview.microsoft.com
+  配置已提交
+  ✓ 配置已提交。
+  ✓ Xray 服务运行中
+  ! 尚未验证客户端连接。
+  分发前请先更新客户端连接信息。
+  ! share links use the Reality SNI as the dial host because --host was not
+  given; pass --host <address clients dial> to hand out a usable link
+
+──────────────────────────────────────────────────────────────────────────────
+2  执行详情
+
+  0  返回上一级
+  选择操作 ›

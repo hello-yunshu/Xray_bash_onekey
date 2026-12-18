@@ -1,0 +1,34 @@
+{
+  "reviewer": "independent general-purpose read-only subagent",
+  "filesModifiedByReviewer": 0,
+  "scope": "66 rendered transcripts and representative PNGs; contract references",
+  "result": "GEOMETRY_PASS; PERSIAN_IMAGE_FONT_ISSUE_CORRECTED_AFTER_REVIEW; BUSINESS_RESULT_TITLE_PARTIAL",
+  "findings": [
+    {
+      "area": "grid clipping and rows",
+      "status": "PASS",
+      "evidence": "66/66 text frames inspected; no over-width, >24 rows or missing key actions at the VT-grid layer"
+    },
+    {
+      "area": "Persian glyph rendering",
+      "status": "INITIAL_FAIL_THEN_RENDERER_FIXED",
+      "evidence": "CJK font lacked Arabic glyphs; rerendered with DejaVuSans. This is not native RTL validation."
+    },
+    {
+      "area": "add result semantic hierarchy",
+      "status": "PARTIAL",
+      "evidence": "Green committed/configuration wording plus COMMITTED may imply business success despite a separate unverified-client warning; product title improvement remains open"
+    },
+    {
+      "area": "remove preview and result",
+      "status": "PASS_FOR_CAPTURED_COPY",
+      "evidence": "Target, inbound, restart/write impact, default cancellation and old-session timing caveat present"
+    },
+    {
+      "area": "native terminal and remaining sizes",
+      "status": "OPEN",
+      "evidence": "No native bidi/shaping, Windows/mobile/NO_COLOR proof; user flow initially lacked 40-column coverage"
+    }
+  ],
+  "note": "The reviewer did not approve the overall Goal or waive any gate."
+}

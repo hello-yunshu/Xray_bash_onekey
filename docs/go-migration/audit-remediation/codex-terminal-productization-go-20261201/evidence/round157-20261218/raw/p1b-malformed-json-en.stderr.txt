@@ -1,0 +1,1 @@
+The xray component operation did not complete. Details: invalid component manifest: signature verification failed: manifest is not valid JSON: invalid character 'n' looking for beginning of object key string

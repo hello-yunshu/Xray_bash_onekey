@@ -1,0 +1,24 @@
+  Utilisateurs
+
+  Nœud : Reality · 8443 · Utilisateurs : 2
+  Sélectionné : <primary-user>
+  L’utilisateur principal ne peut pas être supprimé. Le partage, le QR et la
+  modification de l’UUID restent disponibles.
+
+  1  ▸ <primary-user> · Principal
+  2  visual-user
+
+  A  Ajouter
+  S  Partager
+  C  QR-code
+  U  UUID
+  R  Retirer
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+

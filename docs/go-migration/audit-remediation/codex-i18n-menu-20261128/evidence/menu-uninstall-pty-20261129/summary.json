@@ -1,0 +1,103 @@
+{
+  "binarySha256": "651e5ae58d93fb05133238f0db626455b0ec6581de1ec40035af0815f9043486",
+  "target": "darwin/arm64",
+  "terminal": "TERM=dumb, NO_COLOR=1",
+  "runs": [
+    {
+      "lang": "zh",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "zh-cancel.txt"
+    },
+    {
+      "lang": "zh",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "zh-confirm.txt"
+    },
+    {
+      "lang": "en",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "en-cancel.txt"
+    },
+    {
+      "lang": "en",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "en-confirm.txt"
+    },
+    {
+      "lang": "fr",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "fr-cancel.txt"
+    },
+    {
+      "lang": "fr",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "fr-confirm.txt"
+    },
+    {
+      "lang": "fa",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "fa-cancel.txt"
+    },
+    {
+      "lang": "fa",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "fa-confirm.txt"
+    },
+    {
+      "lang": "ru",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "ru-cancel.txt"
+    },
+    {
+      "lang": "ru",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "ru-confirm.txt"
+    },
+    {
+      "lang": "ko",
+      "action": "cancelled",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "no mutation",
+      "transcript": "ko-cancel.txt"
+    },
+    {
+      "lang": "ko",
+      "action": "confirmed",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed files removed; Xray config and Nginx fragment preserved",
+      "transcript": "ko-confirm.txt"
+    }
+  ]
+}

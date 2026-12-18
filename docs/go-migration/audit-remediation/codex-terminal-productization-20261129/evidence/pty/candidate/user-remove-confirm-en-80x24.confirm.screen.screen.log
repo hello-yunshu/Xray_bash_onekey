@@ -1,0 +1,19 @@
+[0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+1  menu-final@idleleo
+
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Enter a number to continue, or 0 to cancel. › [0m1
+Confirm action · Remove a user…
+Target: menu-final@idleleo
+Inbound: VLESS-Reality-in · vless · raw · reality · 8443
+A real-root user change writes system config and restarts a service. Confirm its target and impact before continuing.
+[48;5;238;97m  This removes the user and applies the config; new connections cannot use these[0m
+[48;5;238;97m  credentials.  [0m
+[48;5;238;33m  Default is cancel. Choose 1 to continue.  [0m
+
+[2m────────────────────────────────────────────────────────────────────────────────[0m
+[1m1  Continue[0m
+[48;5;238;37m  0  Cancel  [0m
+[48;5;238;1;97m  Confirm action ›

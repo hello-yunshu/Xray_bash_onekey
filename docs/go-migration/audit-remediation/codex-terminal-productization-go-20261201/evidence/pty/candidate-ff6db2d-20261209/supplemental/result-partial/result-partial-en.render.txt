@@ -1,0 +1,17 @@
+Nodes and sharing / Change public entry port
+
+  Configuration committed; business check incomplete
+  443 → 8443
+  ✓ Configuration committed.
+  ✓ Configuration validated
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Reason: no probe verdict was reported
+  Check the running service and data plane first.
+
+───────────────────────────────────────────────────────────────────
+D  Run diagnostics
+2  Execution details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›

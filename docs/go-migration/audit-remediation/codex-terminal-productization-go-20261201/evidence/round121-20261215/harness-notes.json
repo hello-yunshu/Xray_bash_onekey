@@ -1,0 +1,17 @@
+{
+  "supersessions": [
+    {
+      "issue": "r121 users driver waited for bare COMMITTED",
+      "resolution": "stopped before second user; used current committed-result wording and completed removal/cancel in a separate step"
+    },
+    {
+      "issue": "none/ws restore driver used kind=ok assertions for 18087->18088",
+      "resolution": "harness assertion failed after core restored config; metadata port 18088 and original config SHA eeef8020 confirmed; not recorded as rollback failure"
+    }
+  ],
+  "cleanExitBoundaries": [
+    "OPS 80/40 and log details flows exited 0 in Round120; r121 users cleanup exited 0",
+    "first users-selected capture returned to home but did not wait for process exit; no rc=0 claim for that attempt"
+  ],
+  "privacy": "email, temporary usernames and documentation test IP replaced in public sanitized frames"
+}

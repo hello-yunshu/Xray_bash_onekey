@@ -1,0 +1,43 @@
+{
+  "round": 131,
+  "date": "2026-12-16",
+  "productCommit": "e842de230",
+  "baseRound130Commit": "1082e4fce",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "scope": "independent-review follow-up for Reality shortId removal diagnostics and branch coverage",
+  "reviewFindings": {
+    "major": "Reality probe/rollback diagnostics printed core JSON fields directly; a rejected share URI could echo UUID/credential query values",
+    "minor": "remove probe/failure and EOF branches lacked direct regression coverage",
+    "initialReview": "MAJOR + MINOR reported by independent read-only diff review; index/confirmation/argument/last-ID/layout findings otherwise NONE",
+    "limitedRecheck": "MAJOR and MINOR CLOSED by static diff re-review; reviewer did not execute the new tests or grant overall Goal acceptance"
+  },
+  "fix": [
+    "menuRealityDetail removes complete vless:// URIs first, then applies host.RedactDiagnostic, terminal-control cleanup and first-line bounding",
+    "auto and remove use it for probe, rollbackProbe, failureDetail and command stderr",
+    "tests inject URI containing independent UUID/sid/pbk secrets into both auto and remove failure reports",
+    "remove committed-only and ok-probe result copy are separately tested",
+    "EOF at object selection and typed confirmation is tested to ensure no --yes apply"
+  ],
+  "verification": {
+    "focused": "go test ./internal/cli -run TestMenuReality -count=1 passed",
+    "cliI18n": "go test ./internal/cli ./internal/i18n -count=1 passed before the final remove-copy table addition; focused suite passed after it",
+    "r131a": {
+      "testVetRaceCatalog": "go test ./..., go vet ./..., cli/deploy/xraycfg race and catalog 1489 all passed",
+      "initialBuild": "FAILED with no space left on device while copying the executable; this was a host disk-space failure after tests, not a compile error",
+      "buildRetry": "removed only superseded r130a/r130b/r130c/r130b-final candidate binaries, then CGO_ENABLED=0 go build passed",
+      "sha256": "cfc70bb701f9691368c073ec5521beba9cfcf19a1fa4fe0e7f6e271035aeed14",
+      "log": "evidence/round130-20261216/gates/r131a-full-gates.log"
+    },
+    "ciAtPreviousEvidenceHead": "50d27869e: 8/8 visible runs success before this diagnostic fix; not evidence that e842de230 is green",
+    "e842de230CI": "7/8 visible runs success; Test Install run 49619178500 ended cancelled after rill-qualification failed on the existing Bash candidate-guard 5-second timeout and Stats Readout centos stream10 was cancelled; release-gate succeeded. Historical failure retained; not proven unrelated by source analysis alone, but it is outside the changed Go menu call chain and the current-HEAD rerun passed.",
+    "verifiedHead025c70ed8CI": "8/8 visible runs success, including Test Install with 23 successful jobs and one skipped; see ci/final-025c70ed8.json. Later documentation/CI-snapshot commits must be checked separately and do not invalidate this run.",
+    "overallMeaning": "CI green does not close the remaining menu design/language/topology/Goal blockers"
+  },
+  "remaining": [
+    "private-key rotation remains CLI-only",
+    "real last-ID removal and Reality+Nginx/balance removal not executed",
+    "all six real PTYs and full task/result/error matrix not covered",
+    "final-SHA 18-screen revalidation and owner visual acceptance",
+    "logrotate timer, gRPC Nginx/TLS, public ACME, Windows/mobile/native RTL, secondary/OPS/D2 and overall GOAL"
+  ]
+}

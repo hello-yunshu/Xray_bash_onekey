@@ -1,0 +1,24 @@
+  View traffic statistics / Logs and tra
+ffic
+
+  Traffic statistics are unavailable.
+  This is not proof that traffic is
+  zero.
+  Detail: stats unavailable:
+  stats/api.listen is not configured
+
+  R  Reload
+
+  0  Back   ·   ?  Help
+  L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

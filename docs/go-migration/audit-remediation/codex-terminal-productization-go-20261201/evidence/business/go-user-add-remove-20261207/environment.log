@@ -1,0 +1,9 @@
+host=Ubuntu Docker host 192.168.3.223
+build_image=golang:1.27.4
+build_mode=go build -mod=vendor -trimpath -buildvcs=false
+test_source_commit=edc263d4bdd40799cfea44ec098cb35b79abc14a
+runtime_image=idleleo-r3-base:20261204
+runtime_network=bridge; Docker port bindings={}
+runtime_container=disposable privileged systemd container
+xray_version=26.11.9
+client=actual Xray client via local SOCKS listener

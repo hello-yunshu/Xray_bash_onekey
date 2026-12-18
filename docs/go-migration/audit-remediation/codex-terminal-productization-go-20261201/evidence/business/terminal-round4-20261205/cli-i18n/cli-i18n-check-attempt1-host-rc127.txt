@@ -1,0 +1,26 @@
+case=relay-target           lang=zh rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=zh rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=zh rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=relay-target           lang=en rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=en rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=en rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=relay-target           lang=fr rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=fr rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=fr rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=relay-target           lang=fa rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=fa rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=fa rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=relay-target           lang=ru rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=ru rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=ru rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=relay-target           lang=ko rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=listen-port            lang=ko rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=private-key-mutual     lang=ko rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=pinned-unknown-flag    lang=zh rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=pinned-stats-root      lang=zh rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=pinned-unknown-flag    lang=en rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+case=pinned-stats-root      lang=en rc=127 stderr=/home/<redacted>/r4-harness/cli_i18n_check.sh: line 23: /opt/candidate/idleleo: No such file or directory
+# expected
+relay-target/listen-port/private-key-mutual: localized prose, rc=2
+pinned-unknown-flag: 'unknown flag: --bogus', rc=2
+pinned-stats-root: 'stats query requires root', rc=5 (root refusal, unchanged)

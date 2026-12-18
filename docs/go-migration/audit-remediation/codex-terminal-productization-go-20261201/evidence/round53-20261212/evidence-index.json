@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "round": 53,
+  "date": "2026-12-12",
+  "candidateSha256": "2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2",
+  "report": "../../report-round53-20261212.md",
+  "checksums": "SHA256SUMS",
+  "overall": "RESULT_PARTIAL_SIX_LANG_40_80_120_R50D; GOAL_NO_GO_OPEN",
+  "resultScreens": 18,
+  "visibleScreenChecks": "18/18 PASS",
+  "topology": "none/ws loopback; Reality client probe not applicable; no --no-probe and no fabricated state",
+  "finalState": {
+    "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+    "xray": "active",
+    "listener": "127.0.0.1:18128",
+    "users": ["me@hey.run"]
+  },
+  "limitations": [
+    "No ASCII/NO_COLOR, alternate heights, native RTL or Windows/mobile proof",
+    "Does not prove Nginx/TLS, relay/balance or other transports",
+    "Not independent design signoff, owner acceptance or overall GO"
+  ]
+}

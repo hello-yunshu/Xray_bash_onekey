@@ -1,0 +1,78 @@
+[
+  {
+    "phase": "grpc-default",
+    "pass": true,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "httpStatus": "HTTP/1.1 200 OK",
+    "bodyBytes": 589,
+    "marker": "Example Domain",
+    "realClientStarted": true
+  },
+  {
+    "phase": "grpc-service-old",
+    "pass": false,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "marker": "Example Domain",
+    "realClientStarted": true,
+    "error": "unexpected origin response \"\" (read error: <nil>)"
+  },
+  {
+    "phase": "grpc-service-new",
+    "pass": true,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "httpStatus": "HTTP/1.1 200 OK",
+    "bodyBytes": 589,
+    "marker": "Example Domain",
+    "realClientStarted": true
+  },
+  {
+    "phase": "grpc-service-old-repeat",
+    "pass": false,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "marker": "Example Domain",
+    "realClientStarted": true,
+    "error": "unexpected origin response \"\" (read error: <nil>)"
+  },
+  {
+    "phase": "grpc-service-new-repeat",
+    "pass": true,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "httpStatus": "HTTP/1.1 200 OK",
+    "bodyBytes": 589,
+    "marker": "Example Domain",
+    "realClientStarted": true
+  },
+  {
+    "phase": "grpc-after-nginx-logrotate",
+    "pass": true,
+    "network": "grpc",
+    "security": "tls",
+    "sni": "node.example.invalid",
+    "addr": "<sanitized-container-ip>",
+    "origin": "http://example.com/",
+    "httpStatus": "HTTP/1.1 200 OK",
+    "bodyBytes": 589,
+    "marker": "Example Domain",
+    "realClientStarted": true
+  }
+]

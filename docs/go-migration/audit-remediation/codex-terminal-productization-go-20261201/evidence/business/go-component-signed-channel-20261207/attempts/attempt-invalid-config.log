@@ -1,0 +1,5 @@
+[entrypoint] Starting managed services (Go container mode)...
+未安装：缺少管理器 metadata；只读命令不会创建文件
+xray 组件操作未完成。详情：new component failed its health check: xray health check failed: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+A unified platform for anti-censorship.
+Failed to start: main: failed to load config files: [/evidence/root/etc/idleleo/conf/xray/config.json] > infra/conf/serial: failed to decode config: &{Name:/evidence/root/etc/idleleo/conf/xray/config.json Format:json} > infra/conf/serial: failed to read config file at line 1 char 2 > invalid character '\\' looking for beginning of object key string

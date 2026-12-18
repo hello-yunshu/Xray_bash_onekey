@@ -1,0 +1,81 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+date=2026-12-18T07:30:36Z
+pid1=systemd
+system=running
+virt=qemu
+kernel=6.12.122+deb13-cloud-amd64
+os=Debian GNU/Linux 13 (trixie)
+units=44
+--- xray
+active
+enabled
+--- nginx
+active
+--- ss
+LISTEN 0      511          0.0.0.0:80         0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:10000      0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:443        0.0.0.0:*          
+LISTEN 0      511          0.0.0.0:443        0.0.0.0:*          
+LISTEN 0      511             [::]:80            [::]:*          
+LISTEN 0      511             [::]:443           [::]:*          
+LISTEN 0      511             [::]:443           [::]:*          
+--- status
+{
+  "schemaVersion": 1,
+  "installed": true,
+  "engine": "xray",
+  "role": "node",
+  "tls": "TLS",
+  "transport": "ws",
+  "config": {
+    "path": "/etc/idleleo/conf/xray/config.json",
+    "sha256": "519c166d5a93e314e51f8c19eb77f113249965633691b31ec7768fe40be7a01b",
+    "matchesMetadata": true
+  },
+  "service": {
+    "xray": "active",
+    "nginx": "active",
+    "enabled": "enabled",
+    "source": "systemctl",
+    "sandbox": false
+  },
+  "drift": [],
+  "warnings": [
+    "custom-dns-present",
+    "custom-routing-present"
+  ]
+}
+--- metadata
+{
+  "schemaVersion": 1,
+  "activeEngine": "xray",
+  "provenance": "native",
+  "role": "node",
+  "tls": "TLS",
+  "transport": "ws",
+  "runtimeConfigPath": "etc/idleleo/conf/xray/config.json",
+  "runtimeSha256": "519c166d5a93e314e51f8c19eb77f113249965633691b31ec7768fe40be7a01b",
+  "ownedResources": [
+    "usr/local/bin/xray",
+    "etc/idleleo/conf/xray/config.json",
+    "etc/systemd/system/xray.service",
+    "etc/idleleo/conf/nginx/00-xray.conf",
+    "etc/idleleo/conf/nginx/127.0.0.1.wsServers",
+    "etc/idleleo/conf/nginx/01-xray-80.conf",
+    "etc/idleleo/conf/nginx/02-xray-server.conf"
+  ],
+  "updatedAt": "2026-12-18T07:26:56Z",
+  "install": {
+    "engineVersion": "26.11.9",
+    "port": 443
+  }
+}
+--- sha
+519c166d5a93e314e51f8c19eb77f113249965633691b31ec7768fe40be7a01b  /etc/idleleo/conf/xray/config.json
+--- journal xray tail
+Dec 18 07:27:00 r159-vm systemd[1]: Started xray.service - Xray Service.
+Dec 18 07:27:00 r159-vm xray[1428]: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+Dec 18 07:27:00 r159-vm xray[1428]: A unified platform for anti-censorship.
+Dec 18 07:27:00 r159-vm xray[1428]: 2026/12/18 07:27:00.510862 [Info] infra/conf/serial: Reading config: &{Name:/etc/idleleo/conf/xray/config.json Format:json}
+Dec 18 07:27:00 r159-vm xray[1428]: 2026/12/18 07:27:00.552835 [Warning] common/errors: The feature WebSocket transport (with ALPN http/1.1, etc.) is deprecated, not recommended for using and might be removed. Please migrate to XHTTP H2 & H3 as soon as possible.

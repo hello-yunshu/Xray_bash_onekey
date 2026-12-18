@@ -1,0 +1,41 @@
+{
+  "candidate_sha256": "970cbabe3727a2a94a8dfcfc29110b88483fee41ede43cbc5ca6fabf0dd5b211",
+  "checks": {
+    "cancel_hash_unchanged": true,
+    "cli_baseline_apply": true,
+    "cli_configure": true,
+    "cli_rollback_report": true,
+    "cli_unconfigured_check_exit_3": true,
+    "cli_unconfigured_status": true,
+    "downgrade_refused_exit_4": true,
+    "final_apply_uptodate": true,
+    "final_state_1093": true,
+    "menu_apply_cancel": true,
+    "menu_apply_success_1093": true,
+    "menu_check_available": true,
+    "menu_rollback_1092": true,
+    "menu_status_final": true,
+    "menu_uptodate_1091": true
+  },
+  "evidence_limitations": [
+    "Early 0.2.0 menu status/check and 109.1 successful-apply screen files were overwritten by later same-mode captures. Final status, 109.4 available check, 109.3 success, rollback, up-to-date PTYs and all CLI JSON remain. No claim that overwritten screens are preserved."
+  ],
+  "final_installed_sha256": "fba8cc3a843157c785b5443397d9aa722f79beb5116645243ef4a6303d070885",
+  "final_previous_sha256": "b51ee74675c210130d7001db33ac60986aadcab1780fe20628bbae22ca751dd0",
+  "fixture_failures": [
+    "initial CLI asset path used pre-move directory, rc=127; preserved under logs/attempt-01-wrong-asset-path",
+    "manual signature step signed jq output with trailing newline; corrected using scripts/sign_json_ed25519.sh; preserved under logs/attempt-02-newline-signature",
+    "first PTY assumed direct 6 -> action; current route is 6 -> 1 Updates -> action; preserved under pty/attempt-old-route and pty/attempt-uninstalled-home.update-status.pty.log",
+    "initial menu prerequisite metadata absent; first-run page rejects numeric categories; added minimal valid metadata only inside disposable container",
+    "audit script initially included jq trailing newline; corrected and rerun; invalid audit preserved"
+  ],
+  "head_local": "e667879d74896935b02efcf50509caab4566a4cb",
+  "manifest_signature_format": "ed25519: base64 over jq -cS del(.signature), no trailing newline",
+  "menu_route": "6 Maintenance and updates -> 1 Updates -> 1 status / 2 check / 3 apply",
+  "overall": "PASS",
+  "product_bugs": [],
+  "public_key_der_sha256": "10131ead3c6a052dd9a86846b4fc881fb9ab86d288ff88ef3cfb6d77b37f97bc",
+  "round": "109 real controlled update E2E",
+  "scope": "only disposable r109-update-e2e container and loopback HTTP; r34 untouched; no production VPS operations",
+  "version_fixture_note": "109.1.0-abcde and 109.3.0-abcde are same-length byte patches of candidate cli.Version; 109.2.0-healthfail and 109.4.0-checkonly are copied /bin/true ELF files. No source code changed."
+}

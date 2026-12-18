@@ -1,0 +1,24 @@
+  Network and security result / Remove load-balanced backend
+
+  × Operation not completed.
+  Exit code: 1
+  Reason: This node is not confirmed as a reality-balance primary, so its
+  Nginx backends cannot be managed here. Install or recover it as
+  reality-balance primary before adding or removing backends.
+  Next: refresh the backend list and check the selected backend and protection
+  conditions before retrying.
+
+  0  Back
+
+  Choose an action
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+  Legacy migration audit / Migration & repair
+
+  Migration assessment: Migration is blocked by audit findings; do not start
+  activation
+  Blockers: 1 · fixes: 0 · warnings: 0
+  BLOCK · legacy-metadata-missing
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

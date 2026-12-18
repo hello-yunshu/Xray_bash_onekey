@@ -1,0 +1,59 @@
+{
+  "bashScriptSha256": "b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373",
+  "binarySha256": "4e9cfaeb836654cfb1d4163b8157dadeea1975c4c39e49b9eff7f3eb4c392618",
+  "dependencies": [
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/l4.sh",
+      "sha256": "5998653d99ae1228e3c6135791732ffcdf6944f97c416a73ee5009082ac59327",
+      "source": "tests/e2e-diff/collect/l4.sh"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/client_config.py",
+      "sha256": "f973eea05ed61d8e7de06d14597f58b97c0b650d45a88e0d8179d75fdb9d22ef",
+      "source": "tests/e2e-diff/collect/client_config.py"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/build_ledger.py",
+      "sha256": "37bf0f8d8c6576951f40780f6539afe899c02252e2ab0b7a43394e829a5ff226",
+      "source": "tests/e2e-diff/collect/build_ledger.py"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/prepare_ops17a_shell_release.py",
+      "sha256": "310812e6bd78aab2fb55962313c80fbcf976b4580a6fbefcddbb2d1735841238",
+      "source": "tests/e2e-diff/collect/prepare_ops17a_shell_release.py"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/run_ops17a_go_update.sh",
+      "sha256": "f4d5f4184a018143ed227e8e2b2fdd8ef4d4459816866d5ce6beed94e5a3588a",
+      "source": "tests/e2e-diff/collect/run_ops17a_go_update.sh"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/collect/summarize_ops17a.py",
+      "sha256": "0018aee26294d0153f6fb4274850bd9b2bb8e12aaf5708b2c626fd1538523a2f",
+      "source": "tests/e2e-diff/collect/summarize_ops17a.py"
+    },
+    {
+      "path": "build/dependencies/tests/e2e-diff/drivers/bash_ops.exp",
+      "sha256": "79476b0063d29502af00f8edf9586c506585472dbf6230c7633293c520d45dbc",
+      "source": "tests/e2e-diff/drivers/bash_ops.exp"
+    },
+    {
+      "path": "build/dependencies/tests/go-parity/lib/docker_common.sh",
+      "sha256": "dfa72c1df64346719eee07e4e643ce4f951de1084323800c2b9ee4b72a20f340",
+      "source": "tests/go-parity/lib/docker_common.sh"
+    }
+  ],
+  "driverSha": "b1732d15af454083343da7e019bbd0512dac1c594bda509b4aee5dd6d7cfc477",
+  "finishedAt": "2026-11-28T16:17:37Z",
+  "fixedBy": null,
+  "fixedByKind": null,
+  "image": "sha256:057420aeacac3a5c652608a817486e8ead816f48166775816043ce2520837190",
+  "layer": "L0-L4 docker matrix",
+  "manifestPath": "build-manifest.json",
+  "manifestSha256": "977d2b03742213ef7e88f2aac783b6f45c5847d9325482ea65fad090a5a7988d",
+  "platform": "linux/arm64",
+  "productCodeSha": "a6f5c742d0a1deb10bfc1e04312aa25d1cd472d2",
+  "runId": "go-menu-uninstall-ops30-a6f5c742-20261129",
+  "startedAt": "2026-11-28T16:15:59Z",
+  "supersedes": null
+}

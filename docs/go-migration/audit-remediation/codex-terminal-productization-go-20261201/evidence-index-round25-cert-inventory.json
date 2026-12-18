@@ -1,0 +1,57 @@
+{
+  "round": 25,
+  "date": "2026-12-09",
+  "scope": "read-only certificate renewal source inventory; no writer handoff",
+  "files": [
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/README.md",
+      "bytes": 1643,
+      "sha256": "268fca2047651bb72c356e31aa2f2deb3fc9dc57d30bf078c76fef25c4fde9e8"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/after.sha256",
+      "bytes": 265,
+      "sha256": "b71a3f033f5e38249de87d3c764507f8e3226b815b5fb12205782bc9d370025d"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/audit-multiple-writers.json",
+      "bytes": 2036,
+      "sha256": "1af80c5eafa581b9c6e68d638e253c2a32f03d4701b8db4cab683ece43296c6f"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/audit-single-writer.json",
+      "bytes": 2172,
+      "sha256": "280537b81718925c1adf73e27a794184f485217900bd29763e428da5f376fda4"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/audit-summary.txt",
+      "bytes": 1056,
+      "sha256": "ae337f998cba35702b711d74df3ae8b56b5c602e1ce53ee3cb6e248d5515c08c"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/before.sha256",
+      "bytes": 265,
+      "sha256": "b71a3f033f5e38249de87d3c764507f8e3226b815b5fb12205782bc9d370025d"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/binary.sha256",
+      "bytes": 79,
+      "sha256": "440a753d73abec33ff57544e8f11f73af2b1af9a6650e544117622db781fa8b5"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/go-test.log",
+      "bytes": 141,
+      "sha256": "71c2c1c8bc8cbce6127e767e92e7bc24811561047d624b8d35f530a5ba694974"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/verdict-multiple.txt",
+      "bytes": 25,
+      "sha256": "b5be081c699d5f363b08bf3b5664ec3e243678f8de1ea741b9467d4e709fb716"
+    },
+    {
+      "path": "evidence/business/cert-renewal-inventory-round25-20261209/verdict-single.txt",
+      "bytes": 25,
+      "sha256": "b5be081c699d5f363b08bf3b5664ec3e243678f8de1ea741b9467d4e709fb716"
+    }
+  ]
+}

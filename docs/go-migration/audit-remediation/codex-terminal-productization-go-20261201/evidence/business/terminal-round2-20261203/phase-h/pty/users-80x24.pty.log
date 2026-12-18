@@ -1,0 +1,44 @@
+[2J[H[1;36mIdleleo · Xray Manager  0.2.0-phase04[0m
+
+[48;5;238;92m  ● Status: Installed  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[48;5;238;92m  ● Xray: active        │ Reality + raw  ·  Public entry port: 443  [0m
+[48;5;238;37m  Nginx: Not applicable │ Users: 1  ·  Certificate: not applicable  [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Nodes and sharing
+[36m2[0m  Users
+[36m3[0m  Network and security
+[36m4[0m  Certificates
+[36m5[0m  Runtime and diagnostics
+[36m6[0m  Maintenance and updates
+[36m7[0m  Settings
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m2
+[2J[H[1;36mMenu › Users[0m
+
+[2m──────────────────────────────────────────────[0m
+[36m1[0m  List users
+[36m2[0m  Add a user…
+[36m3[0m  Remove a user…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m1
+[2J[H[1;36mUsers[0m
+
+[48;5;238;37m  Credentials and connection links are hidden in this list.  [0m
+[48;5;238;37m  Users: 1                                                   [0m
+
+[2m─────────────────────────────────────────────────────────[0m
+[48;5;238;97m  1  <email> · Primary  [0m
+
+[2m─────────────────────────────────────────────────────────[0m
+[36mA[0m  Add a user…
+[36mS[0m  Show selected user's connection info
+[36mU[0m  Change selected user's credentials (UUID)
+[36mR[0m  Remove a user…
+
+[48;5;235;37m  0  Back   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m

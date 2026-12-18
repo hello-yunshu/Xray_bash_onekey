@@ -1,0 +1,27 @@
+{
+  "candidate": "r128a",
+  "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+  "frames": 1,
+  "records": [
+    {
+      "name": "01-held-preview",
+      "capturedAt": "2026-12-15T17:09:33.639071+00:00",
+      "candidateSha256": "689578daeb0c88ed06a6b5c9b826a7a53b74c71fb9911337b0db2b77362b2e26",
+      "container": "disposable Docker container; name omitted",
+      "lang": "en",
+      "size": [
+        80,
+        24
+      ],
+      "keys": "",
+      "waitToken": "Remaining unresolved checks: 1",
+      "transaction": "real repair dry-run while another process holds flock; stale-lock action must be absent",
+      "note": "",
+      "rawFile": "raw/01-held-preview.pty.log",
+      "rawBytes": 1753,
+      "rawSha256": "e529f96f19b9428228bf38d8510ce613c56d5ee9674c02e26fc474a4969fca08",
+      "status": "CAPTURED"
+    }
+  ],
+  "scope": "real repair dry-run while a separate live process holds flock; no stale-lock L action expected"
+}

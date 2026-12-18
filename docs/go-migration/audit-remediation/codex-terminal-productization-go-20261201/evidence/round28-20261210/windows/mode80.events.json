@@ -1,0 +1,31 @@
+[
+  {
+    "at": 1796846431.3414059,
+    "event": "spawn",
+    "cmd": [
+      "ssh",
+      "-tt",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=5",
+      "-o",
+      "StrictHostKeyChecking=no",
+      "-o",
+      "UserKnownHostsFile=/dev/null",
+      "winsrv",
+      "mode con"
+    ],
+    "cols": 80,
+    "rows": 24
+  },
+  {
+    "at": 1796846431.831153,
+    "event": "exit",
+    "rc": 0,
+    "bytes": 422,
+    "timed_out": false
+  }
+]

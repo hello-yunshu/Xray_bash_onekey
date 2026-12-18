@@ -1,0 +1,12 @@
+no-tty rc=2 elapsed=0 stdout=868 stderr=41
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04 用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>  命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change s
+  stderr: 未检测到 TTY：不进入交互菜单 
+dev-null rc=2 elapsed=0 stdout=868 stderr=41
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04 用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>  命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change s
+  stderr: 未检测到 TTY：不进入交互菜单 
+json-alone rc=2 elapsed=1 stdout=0 stderr=41
+  stdout: 
+  stderr: 未检测到 TTY：不进入交互菜单 
+pipe-stdin rc=2 elapsed=0 stdout=868 stderr=41
+  stdout: Idleleo · Xray 管理器 0.2.0-phase04 用法：idleleo [--root PATH] [--lang zh|en|fr|fa|ru|ko] <命令>  命令按用途分组；完整参数和安全条件见各命令说明。另可使用 help、version 和 change s
+  stderr: 未检测到 TTY：不进入交互菜单 

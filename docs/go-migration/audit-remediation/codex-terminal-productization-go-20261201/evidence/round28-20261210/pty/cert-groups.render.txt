@@ -1,0 +1,24 @@
+Menu › Certificates
+
+──────────────────────────────────────────────
+C  Certificate tasks
+   Status, issue, renew and safe cleanup
+A  Automatic renewal
+   Schedule status and managed renewal jobs
+L  All tasks and legacy shortcuts
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+

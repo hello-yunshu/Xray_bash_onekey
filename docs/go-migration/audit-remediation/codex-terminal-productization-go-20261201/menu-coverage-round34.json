@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "round": 34,
+  "date": "2026-12-11",
+  "baseline": "a2496ad1519fe16a49ddfc612811c5554e83d730",
+  "productHeads": {
+    "round33": "cd955b6bec8c1ccbcd76643d7d8315e2a84cb3f4",
+    "round34": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da"
+  },
+  "finalHead": "e5d3eeefa223a018c06aed51b1e8a7f7e12833da",
+  "candidateSha256": "f4fee8fa864cdacea638d20ada25bed3006e01aef97f97d6c6bc53343e375180",
+  "catalogMessages": 965,
+  "overall": "ROUND33_34_RECOVERY_AND_INFORMATION_HIERARCHY_INCREMENT_GOAL_NO_GO_OPEN",
+  "evidenceLevels": {
+    "PTY_BUSINESS_VERIFIED": "Real candidate in disposable systemd container with actual service/config evidence and PTY",
+    "PTY_VERIFIED": "Real PTY navigation/render evidence; no new successful write is implied",
+    "UNIT_VERIFIED": "Go/Python regression or isolated fixture only",
+    "CORE_ONLY": "CLI/core capability exists but this round did not execute it through the menu",
+    "BLOCKED": "External artifact, authorization or environment dependency remains"
+  },
+  "changedRoutes": [
+    {
+      "task": "doctor summary, paginated all checks, single-check detail, limitations help, recheck",
+      "route": "home D / 5 doctor / port-result D → 1 → number/N/P/?",
+      "core": "doctor --json via existing internal/doctor; no new checker or schema",
+      "status": "PTY_BUSINESS_VERIFIED",
+      "evidence": "Round33 real active/stopped and conflict-return PTY plus Round34 e5d3eeefa/f4fee8fa healthy Xray summary/index/detail/help. Round34 report and evidence/round34-20261211. Full per-check detail and all five limitations retained."
+    },
+    {
+      "task": "public port unverified rollback/recovery and UNKNOWN outcome next action",
+      "route": "1.4 failed/partial result D",
+      "core": "existing config edit/public-port transaction and probe report",
+      "status": "PTY_BUSINESS_VERIFIED_FOR_ROLLED_BACK_UNVERIFIED; UNKNOWN_UNIT_VERIFIED",
+      "evidence": "Round33 real occupied-port failure: ROLLED_BACK + rollbackOK=false now offers D and no retry. cd955b6be adds UNKNOWN/empty-state safe wording and D with task-loop regression; no real UNKNOWN transaction was injected."
+    },
+    {
+      "task": "home compact status facts",
+      "route": "installed home at <=60 columns",
+      "core": "existing app/daily status snapshot; presentation only",
+      "status": "PTY_VERIFIED",
+      "evidence": "Six languages at 40x24 on real active-Xray/Nginx-N/A node; English/Chinese 80x24 and English 120x40. Unknown/N/A semantics have focused Go tests; stopped/fault/relay not all recaptured on final SHA."
+    },
+    {
+      "task": "user object selection and primary-user removal guard",
+      "route": "2 → list users → object → R",
+      "core": "existing xray user core and primary protection; no user mutation",
+      "status": "PTY_BUSINESS_VERIFIED",
+      "evidence": "Six-language object lists (English 80x24, others 40x24), real one-primary-user config; blocked R remains on explanatory result until 0. Zero-write and non-primary preview regressions pass. No successful delete this round."
+    }
+  ],
+  "inheritedRoutes": "All other tasks and statuses inherit menu-coverage-round32.json; no CORE_ONLY/UNIT_VERIFIED route was upgraded merely because CI passed.",
+  "newOrRemainingProductGaps": [
+    "Backup create confirmation still lacks task-specific title and its cancellation feedback may be immediately cleared; identified by Round34 visual QA but not changed in e5d3eeefa.",
+    "Install port/SNI/domain readDefault prompts remain inline and can lose task context; no validator/systemd path was added for ordinary users.",
+    "Doctor dynamic messages/Cause/Detail and service/stats/ops typed reports are not fully sentence-localized.",
+    "Full final-SHA 18-screen recapture, independent design signoff and owner visual acceptance remain open.",
+    "D2-07 and D2-13 remain open; no real Nginx/full client/TLS topology, migration, update, restore or backup success was rerun in Round34.",
+    "Online Actions translation generation, Windows Terminal/ConPTY, native RTL shaping and mobile SSH remain unverified."
+  ],
+  "evidenceNote": "Round33 PTY is from a pre-commit intermediate candidate whose SHA is not reliably documented; its original candidate.sha256 belongs to Round32. Round34 final PTY is bound to e5d3eeefa and f4fee8fa. CLI installation established the real Xray state in Round34 and is not claimed as a menu-driven install."
+}

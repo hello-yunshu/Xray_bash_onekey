@@ -1,0 +1,29 @@
+{
+  "round": 57,
+  "reviewer": "independent general-purpose read-only agent ad435ff9",
+  "screens": {
+    "PASS": [
+      "home-healthy",
+      "home-narrow",
+      "home-new",
+      "home-legacy",
+      "home-fault",
+      "home-relay",
+      "home-en",
+      "home-ascii",
+      "maintenance",
+      "result-cancel",
+      "port-cancel-preview"
+    ],
+    "PARTIAL": ["language"],
+    "FAIL": []
+  },
+  "mustFix": [],
+  "languageNote": "The six choices, current selection and temporary mode are clear; PARTIAL only because native RTL was not proven.",
+  "checks": "All 12 reviewed text frames were 24 rows and had no 80/40-column display-width overflow; ASCII had no non-ASCII bytes. Cancellation chain and unchanged config were checked from evidence, not rerun by reviewer.",
+  "limits": [
+    "Some PNGs were rejected by the reviewer's image compliance path, so every PNG was not visually inspected",
+    "Reviewer did not independently recompute binary hashes",
+    "Not owner acceptance, not all 18 screens, not full topology or overall GO"
+  ]
+}

@@ -1,0 +1,14 @@
+[Mon Dec  7 01:59:05 UTC 2026] Using CA: https://pebble:14000/dir
+[Mon Dec  7 01:59:05 UTC 2026] Account key creation OK.
+[Mon Dec  7 01:59:05 UTC 2026] Registering account: https://pebble:14000/dir
+[Mon Dec  7 01:59:06 UTC 2026] Registered
+[Mon Dec  7 01:59:06 UTC 2026] ACCOUNT_THUMBPRINT='RaiDZCgCVhg62ZpUGPz3rdLnBzKLqQRAFeISXRZQeE4'
+[Mon Dec  7 01:59:06 UTC 2026] Creating domain key
+[Mon Dec  7 01:59:06 UTC 2026] The domain key is here: /home/<user>/node.local_ecc/node.local.key
+[Mon Dec  7 01:59:06 UTC 2026] Single domain='node.local'
+[Mon Dec  7 01:59:07 UTC 2026] Getting webroot for domain='node.local'
+[Mon Dec  7 01:59:07 UTC 2026] Verifying: node.local
+[Mon Dec  7 01:59:07 UTC 2026] Processing. The CA is processing your order, please wait. (1/30)
+[Mon Dec  7 01:59:09 UTC 2026] node.local: Invalid status. Verification error details: Get \
+[Mon Dec  7 01:59:09 UTC 2026] Please add '--debug' or '--log' to see more information.
+[Mon Dec  7 01:59:09 UTC 2026] See: https://github.com/acmesh-official/acme.sh/wiki/How-to-debug-acme.sh

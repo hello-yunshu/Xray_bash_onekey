@@ -8,6 +8,8 @@ import (
 	"os/signal"
 	"syscall"
 
+	"golang.org/x/sys/unix"
+
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/cli"
 )
 
@@ -24,9 +26,12 @@ func main() {
 }
 
 func isTTY(f *os.File) bool {
-	fi, err := f.Stat()
+	if f == nil {
+		return false
+	}
+	winsize, err := unix.IoctlGetWinsize(int(f.Fd()), unix.TIOCGWINSZ)
 	if err != nil {
 		return false
 	}
-	return fi.Mode()&os.ModeCharDevice != 0
+	return winsize.Row > 0 && winsize.Col > 0
 }

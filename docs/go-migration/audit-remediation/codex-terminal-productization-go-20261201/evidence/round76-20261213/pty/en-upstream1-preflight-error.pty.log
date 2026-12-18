@@ -1,0 +1,57 @@
+[2J[H[1;36m  Idleleo · Xray Manager 0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m3
+[2J[H[1;36m  Menu › Network and security[0m
+
+  [36mG[0m  Guard and blocking
+[2m   Policy, decoy and blocked destinations[0m
+  [36mF[0m  Firewall and Fail2ban
+[2m   Allowed ports, protection and bans[0m
+  [36mT[0m  TCP and BBR
+[2m   Inspect, apply or roll back network tuning[0m
+  [36mB[0m  Load balancing and relay
+[2m   Upstreams, relay targets and backends[0m
+  [36mA[0m  All tasks and legacy shortcuts
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0mB
+[2J[H[1;36m  Menu › Network and security › Load balancing and relay[0m
+
+  [36m1[0m  View backend list
+  [36m2[0m  Add load-balanced backend
+  [36m3[0m  Remove load-balanced backend
+[2m  4  Edit relay target and listen port  [x][0m
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m2
+Choose a backend:
+1  Reality backend
+2  WebSocket backend
+3  gRPC backend
+4  HTTP transport backend
+0  Cancel
+1
+[2J[H[1;36m  Network and security result[0m
+
+[31m  Operation failed with exit code 1.[0m
+[33m  Detail: Operation could not start: This node is not confirmed as a[0m
+[33m  reality-balance primary, so its Nginx backends cannot be managed here.[0m
+[33m  Install or recover it as reality-balance primary before adding or removing[0m
+[33m  backends.[0m
+
+0  Back
+[1m  Choose an action › [0m

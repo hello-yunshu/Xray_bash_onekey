@@ -1,0 +1,24 @@
+  Node overview / Nodes and sharing
+
+  Xray · role: Node · TLS: Reality · transport: raw
+  Xray: active · Nginx: Not applicable · autostart: enabled
+  Configuration matches managed metadata
+  Public entry port: 8443
+  Users: 1
+  Configured inbound objects: 1 · open details for listeners and preserved
+  sections
+
+  2  Listeners and preserved configuration
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

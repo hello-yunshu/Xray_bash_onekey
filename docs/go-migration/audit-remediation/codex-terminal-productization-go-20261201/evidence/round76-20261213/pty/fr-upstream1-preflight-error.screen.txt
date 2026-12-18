@@ -1,0 +1,57 @@
+  Idleleo · Gestionnaire Xray 0.2.0-phase04
+
+  ● Xray : actif
+  Nginx : Sans objet
+  Protocole : Reality + raw · Port d’entrée public : 8443
+  Nombre d’utilisateurs : 1 · Certificat : sans objet
+
+  1  Nœuds et partage
+  2  Utilisateurs
+  3  Réseau et sécurité
+  4  Certificats
+  5  Exécution et diagnostic
+  6  Maintenance et mises à jour
+  7  Paramètres
+
+  0  Quitter   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action › 3
+  Menu › Réseau et sécurité
+
+  G  Guard et blocage
+   Stratégie, leurre et destinations bloquées
+  F  Pare-feu et Fail2ban
+   Ports autorisés, protection et bannissements
+  T  TCP et BBR
+   Inspecter, appliquer ou annuler les réglages réseau
+  B  Équilibrage de charge et relais
+   Amonts, cibles de relais et serveurs dorsaux
+  A  Toutes les tâches et raccourcis numériques
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action › B
+  Menu › Réseau et sécurité › Équilibrage de charge et relais
+
+  1  Afficher la liste des backends
+  2  Ajouter un serveur dorsal
+  3  Retirer un serveur dorsal
+  4  Modifier la cible et le port d’écoute du relais  [x]
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action › 2
+Choisissez un serveur :
+1  Serveur Reality
+2  Serveur WebSocket
+3  Serveur gRPC
+4  Serveur de transport HTTP
+0  Annuler
+1
+  Résultat réseau et sécurité
+
+  Échec de l’opération, code de sortie 1.
+  Détail : L’opération n’a pas pu démarrer : Ce nœud n’est pas confirmé comme
+  reality-balance primary ; ses backends Nginx ne peuvent donc pas être gérés
+  ici. Installez ou récupérez-le en reality-balance primary avant d’ajouter ou
+  de supprimer des backends.
+
+0  Retour
+  Choisissez une action › 

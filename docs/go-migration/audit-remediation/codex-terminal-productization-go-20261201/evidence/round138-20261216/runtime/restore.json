@@ -1,0 +1,8 @@
+{
+  "container": "disposable TLS test node",
+  "blockApply": "BT enabled through real menu and applied; Xray active, ownedRuleCount=1",
+  "restore": "xray block off removed only owned rules and restarted Xray",
+  "configSha256BeforeAndAfter": "7375475eab3e35bac45407dea2244b88ad1b6267b4cb53f0d7f1315f0e5b1003",
+  "xrayActive": true,
+  "productionVpsTouched": false
+}

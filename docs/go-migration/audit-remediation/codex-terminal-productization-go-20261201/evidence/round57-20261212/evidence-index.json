@@ -1,0 +1,22 @@
+{
+  "round": 57,
+  "date": "2026-12-12",
+  "candidateSha256": "afce7dd5d1fee7cb98665165d4f858f16f5c71bbce08e9642a4350b370fdda7d",
+  "report": "../../report-round57-20261212.md",
+  "matrix": "../../design-screen-matrix-round57.json",
+  "overall": "ALL_18_IDS_BOUND_TO_REAL_EVIDENCE; FINAL_DESIGN_OWNER_AND_UNIFORM_SHA_OPEN",
+  "newCoreCaptures": 12,
+  "asciiAssertion": "0 ESC and 0 non-ASCII bytes in sanitized home-ascii transcript",
+  "restored": {
+    "realityConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "xray": "active",
+    "listener": "*:8443"
+  },
+  "limitations": [
+    "home-new is empty-root discovery, not fresh install",
+    "home-legacy/home-relay are read-only fixtures, not full migration or forwarding",
+    "result-cancel only covers port 18447",
+    "Mixed r50d/r54/r56b/c988c838 evidence is explicitly labeled",
+    "No owner acceptance or overall GO"
+  ]
+}

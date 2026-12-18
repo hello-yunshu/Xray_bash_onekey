@@ -1,0 +1,13 @@
+# rebuild evidence for 06cde6012 (second-round product HEAD before the docs alignment)
+commit=06cde6012a4e874aac6a4843016ca81a4707ffee
+worktree_status_porcelain_lines=0
+go_version=go1.27.4 linux/amd64
+command=go build -trimpath -o /tmp/rebuild-06c ./cmd/idleleo
+sha256=5423336e2b76bcc3b89fceda1a16a07f0344871546aea3dcfd2f1564f70bd49c
+go_version_m:
+  build	-trimpath=true
+  build	GOARCH=amd64
+  build	GOOS=linux
+  build	vcs.revision=06cde6012a4e874aac6a4843016ca81a4707ffee
+  build	vcs.time=2026-12-18T11:40:46Z
+  build	vcs.modified=false

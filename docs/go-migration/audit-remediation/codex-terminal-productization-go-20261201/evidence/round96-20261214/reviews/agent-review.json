@@ -1,0 +1,47 @@
+{
+  "round": 96,
+  "reviewer": "independent_general_purpose_read_only_agent",
+  "initialVerdict": "NO_MAJOR_FIVE_MINOR",
+  "finalVerdict": "ALL_FIVE_SCOPED_MINOR_CLOSED_NO_NEW_MAJOR",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "MINOR",
+      "issue": "Uninstall code 0 with incomplete report could show generic success.",
+      "resolution": "Validate removed/preserved/serviceRestarted after final uninstall dispatch; invalid report becomes failure page."
+    },
+    {
+      "id": "F2",
+      "severity": "MINOR",
+      "issue": "Unowned conflicting jail remained Written=true and was counted as written.",
+      "resolution": "Clear Written/LogPath and set stable reason during adoption; core regression asserts the conflicting nginx-badbots state."
+    },
+    {
+      "id": "F3",
+      "severity": "MINOR",
+      "issue": "Forced cleanup without manifest omitted unknown surviving .local files from Preserved.",
+      "resolution": "Add unowned surviving .local files to Preserved; existing no-deletion boundary unchanged and test strengthened."
+    },
+    {
+      "id": "F4",
+      "severity": "MINOR",
+      "issue": "Restart warning used install-specific wording during uninstall.",
+      "resolution": "Use shared wording: check service before treating jail changes as active; refresh source hash and six translations."
+    },
+    {
+      "id": "F5",
+      "severity": "MINOR",
+      "issue": "Extra report.warning and raw JSON bypassed Fail2ban-specific path filtering.",
+      "resolution": "Route Fail2ban warning through localized/path-free mapping, suppress raw for these modes, and turn path/permission diagnostics into stable file-operation guidance."
+    }
+  ],
+  "additionalMainAgentFix": {
+    "issue": "sshdJail local remained true after its report entry was corrected, so TrustHint could be suggested for an unwritten jail.",
+    "resolution": "Derive SSH trust suggestion from final rep.Jails sshd.Written and add conflict/no-trust regression."
+  },
+  "reviewLimits": [
+    "Reviewer did not run builds, tests or PTY.",
+    "Scoped to Fail2ban install/uninstall and related core report state.",
+    "Not an overall Goal or visual acceptance approval."
+  ]
+}

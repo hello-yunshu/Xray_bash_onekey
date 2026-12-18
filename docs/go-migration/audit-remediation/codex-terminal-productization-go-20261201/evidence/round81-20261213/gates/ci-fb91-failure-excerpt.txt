@@ -1,0 +1,9 @@
+Run 49063328422 / Go CLI catalog / fb91fbee1
+Go user-message scan failed: 1 findings across 131 product Go sources
+GAP: internal/cli/menu.go: stale raw-output allowlist entry has no matching output literal: '\n0  %s\n'
+Process completed with exit code 1.
+
+Cause: the legacy pause footer was indented by two columns in fb91fbee1.
+Fix: d801c2e3c updates the exact format-only allowlist literal to '\n  0  %s\n'.
+Clean detached worktree at d801c2e3c: Go user-message source scan passed (131 product Go sources).
+This was an allowlist synchronization, not a new exemption or a relaxed check.

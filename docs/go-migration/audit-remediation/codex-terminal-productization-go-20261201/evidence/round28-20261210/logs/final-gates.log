@@ -1,0 +1,53 @@
+?   	github.com/hello-yunshu/Xray_bash_onekey/artifacts/intake-20261121/xray-audit-20261121	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo	0.039s
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/idleleo-recover	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/cmd/parity-adapter	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/docs/go-migration/audit-remediation/codex-terminal-productization-20261129/source-contracts	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/i18n/tools	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/acme	0.421s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/app	0.017s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/backup	2.176s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/change	0.312s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	14.819s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/clientprobe	0.011s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/compat	0.007s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/componentupdate	0.265s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/container	2.334s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/deploy	15.586s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/doctor	0.103s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/geodata	0.023s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/host	1.219s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/hotuser	0.010s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.075s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/legacybridge	5.637s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/netcfg	0.051s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/nginx	6.599s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/ops	0.021s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/release	0.136s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/repair	0.118s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/runtime	0.520s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/schedule	0.685s
+?   	github.com/hello-yunshu/Xray_bash_onekey/internal/service	[no test files]
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/speedtest	0.245s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/store	0.042s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/tcpcfg	0.121s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xrayartifact	0.101s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.433s
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/e2e-diff/drivers	[no test files]
+?   	github.com/hello-yunshu/Xray_bash_onekey/tests/go-parity/acme	[no test files]
+bedd8b77f4bbd2879825e6732bd9cd685cafa70902a839cdcc5ef9f61c0ee606  /out/idleleo-final
+.......................................Go catalog error: simulated provider failure
+....Go catalog error: simulated provider failure
+...........Go catalog generated: 2 messages
+Go catalog generated: 2 messages
+Qwen-MT-Plus left Chinese ['中']; retrying with terms=[{'source': '中', 'target': 'Noeuds'}]
+..
+----------------------------------------------------------------------
+Ran 56 tests in 0.836s
+
+OK
+Go catalog validated: 848 messages
+Go user-message inventory error: not a usable Git worktree at /src; complete Go source discovery failed (git rc=128): fatal: detected dubious ownership in repository at '/src'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /src

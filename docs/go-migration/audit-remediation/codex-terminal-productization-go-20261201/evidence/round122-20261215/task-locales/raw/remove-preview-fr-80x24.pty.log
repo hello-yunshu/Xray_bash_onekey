@@ -1,0 +1,16 @@
+[2J[H[1;36m  Utilisateurs / Supprimer un utilisateur…[0m
+
+[1m  Utilisateur : user-00030[0m
+[2m  Entrée : Reality · 8443[0m
+
+[0m  Une fois la suppression active, cet utilisateur ne peut plus établir de[0m
+[0m  nouvelles connexions.[0m
+[2m  Les autres utilisateurs et les short ID partagés restent inchangés.[0m
+[2m  Les sessions existantes peuvent continuer ou être interrompues selon la[0m
+[2m  connexion active ; une déconnexion immédiate n’est pas garantie.[0m
+[33m  La confirmation écrit la configuration gérée et redémarre Xray via la[0m
+[33m  transaction existante.[0m
+
+  [36m1[0m  Confirmer la suppression
+[2m  0  Annuler (par défaut)[0m
+[1m  Confirmer l’action › [0m

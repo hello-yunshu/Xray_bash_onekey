@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "acceptedAt": "2026-11-29",
+  "decision": "owner-accepted",
+  "authorizedBy": "User instruction in this conversation",
+  "scope": {
+    "catalog": "internal/i18n/catalog.json",
+    "messageCount": 173,
+    "locales": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ]
+  },
+  "nativeSpeakerSignoff": "waived by the user for this delivery",
+  "followUp": "Users may report locale corrections as issues; maintainers will fix reported translations.",
+  "integrityBoundary": "This does not waive source/format validation, protected command and protocol token rules, terminal control checks, or behavioral safety tests.",
+  "promotion": "The existing product catalog values were owner-accepted. Actions artifact 15276468890 was not promoted wholesale because it translates CLI command identifiers and contains a flagged Persian translation."
+}

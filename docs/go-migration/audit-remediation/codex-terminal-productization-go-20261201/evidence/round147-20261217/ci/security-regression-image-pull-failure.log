@@ -1,0 +1,14 @@
+##[group]Run set -euo pipefail
+set -euo pipefail
+# S1: the ONLINE mutation entrypoint must exit at the Go metadata gate
+# before OS validation, logging, network, packages or /etc writes.
+# Runs first because it needs a clean runner without /etc/idleleo.
+docker run --rm --network none \
+  -v "$GITHUB_WORKSPACE:/workspace:ro" \
+  -w /workspace \
+... workflow script echo omitted; all later security tests remained unexecuted ...
+Unable to find image 'ubuntu:24.04' locally
+docker: Error response from daemon: authentication required - incorrect username or password
+
+Run 'docker run --help' for more information
+##[error]Process completed with exit code 125.

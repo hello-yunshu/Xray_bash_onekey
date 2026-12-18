@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "archive": "/etc/idleleo/backup/manual-20261130T191727Z.tar.gz",
+  "archiveSha256": "a6870a460637bebe0453c6fdb6238a367ad978a36450938b50a30f256d5063f0",
+  "bytes": 0,
+  "files": 2,
+  "createdAt": "",
+  "restored": [
+    "etc/idleleo/conf/xray/config.json",
+    "etc/idleleo/v1/metadata.json"
+  ],
+  "preBackup": "/etc/idleleo/backup/pre-restore-20261130T191728Z.tar.gz",
+  "sensitive": true
+}

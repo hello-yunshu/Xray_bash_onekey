@@ -1,0 +1,5 @@
+subject=
+issuer=CN = Pebble Intermediate CA 779505
+serial=7970CCBC61F74308
+notBefore=Dec  7 11:37:41 2026 GMT
+notAfter=Mar  7 11:37:40 2027 GMT

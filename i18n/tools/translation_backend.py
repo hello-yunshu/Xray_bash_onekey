@@ -17,7 +17,10 @@ import time
 import urllib.error
 import urllib.request
 
-from deep_translator import GoogleTranslator
+try:
+    from deep_translator import GoogleTranslator
+except ImportError:  # Offline validators do not need the optional Google fallback.
+    GoogleTranslator = None
 from translation_terms import protect_terms, restore_placeholders
 
 MODEL = "qwen-mt-plus"
@@ -35,6 +38,14 @@ CIRCUIT_COOLDOWN_SECONDS = 60
 
 CHINESE_RE = re.compile(r'[\u4e00-\u9fff]+')
 PLACEHOLDER_TEMPLATE = r'__TERM_{}__'
+GO_SOURCE_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:--[a-z][a-z0-9-]*|"
+    r"idleleo|xray|nginx|reality|grpc|xhttp|websocket|vless|tls|sni|uuid|"
+    r"api|json|yaml|toml|http/3|quic|tcp|udp|ssh|acme|systemctl|fail2ban|"
+    r"tty|go)(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
+GO_FORMAT_RE = re.compile(r'%(?:[^a-zA-Z%]*[a-zA-Z%])')
 
 _last_request_at = 0.0
 _client = None
@@ -94,6 +105,38 @@ class CircuitBreaker:
 
 _breaker = CircuitBreaker()
 _force = False
+
+
+def protect_source_terms(text, terms=None, source_lang="zh"):
+    """Protect glossary/technical tokens without freezing English prose."""
+    if source_lang != "en":
+        return protect_terms(text)
+
+    candidates = [
+        item["source"] for item in (terms or [])
+        if isinstance(item, dict)
+        and item.get("source")
+        and item.get("target", "").casefold() == item["source"].casefold()
+    ]
+    candidates.extend(match.group(0) for match in GO_SOURCE_TOKEN_RE.finditer(text))
+    candidates.extend(match.group(0) for match in GO_FORMAT_RE.finditer(text))
+    alternatives = sorted(set(candidates), key=len, reverse=True)
+    if not alternatives:
+        return text, []
+    patterns = []
+    for term in alternatives:
+        escaped = re.escape(term)
+        if re.search(r"[A-Za-z0-9]", term):
+            escaped = rf"(?<![A-Za-z0-9]){escaped}(?![A-Za-z0-9])"
+        patterns.append(escaped)
+    pattern = re.compile("|".join(patterns), re.IGNORECASE)
+    protected = []
+
+    def replace(match):
+        protected.append(match.group(0))
+        return f"__TERM_{len(protected) - 1}__"
+
+    return pattern.sub(replace, text), protected
 
 
 def rate_limit():
@@ -230,8 +273,8 @@ def _strip_short_residue(source, translated):
     return translated
 
 
-def qwen_translate(text, target_lang, terms=None):
-    protected_text, protected = protect_terms(text)
+def qwen_translate(text, target_lang, terms=None, source_lang="zh"):
+    protected_text, protected = protect_source_terms(text, terms, source_lang)
     protected_set = set(protected)
     # Placeholders already preserve these terms; injecting them again makes
     # Qwen append a duplicate (observed with "ONLYONLY").
@@ -242,16 +285,21 @@ def qwen_translate(text, target_lang, terms=None):
     identity_terms = [{"source": term, "target": term} for term in protected]
 
     base_text = protected_text
-    raw = _qwen_request(base_text, target_lang, terms=glossary_terms)
+    raw = _qwen_request(base_text, target_lang, terms=glossary_terms, source_lang=source_lang)
     translated, missing = _restore(raw, protected)
     if missing:
         base_text = text
         raw = _qwen_request(
-            base_text, target_lang, terms=_merge_terms(terms or [], identity_terms)
+            base_text, target_lang, terms=_merge_terms(terms or [], identity_terms), source_lang=source_lang
         )
         translated, missing = _restore(raw, protected)
         if missing:
             raise ProviderError("qwen", "term_missing", f"translation dropped technical terms: {missing}")
+
+    # Chinese is the requested output for Go catalog entries translated from
+    # English; it must not be treated as untranslated residue.
+    if target_lang == "zh":
+        return translated
 
     if not contains_chinese(translated):
         return translated
@@ -260,7 +308,9 @@ def qwen_translate(text, target_lang, terms=None):
     residue_terms = []
     for span in residual:
         try:
-            term = _qwen_request(span, target_lang).strip()
+            # Residual spans are Chinese even when the original message is
+            # English; identify their actual source language for the repair.
+            term = _qwen_request(span, target_lang, source_lang="zh").strip()
         except ProviderError as e:
             print(f"Qwen-MT-Plus residual term lookup failed for {span!r}: {e}", flush=True)
             continue
@@ -273,7 +323,7 @@ def qwen_translate(text, target_lang, terms=None):
             repair_terms = _merge_terms(terms or [], identity_terms, residue_terms)
         else:
             repair_terms = _merge_terms(glossary_terms, residue_terms)
-        raw = _qwen_request(base_text, target_lang, terms=repair_terms)
+        raw = _qwen_request(base_text, target_lang, terms=repair_terms, source_lang=source_lang)
         retried, missing = _restore(raw, protected)
         if missing:
             raise ProviderError("qwen", "term_missing", f"translation dropped technical terms: {missing}")
@@ -286,14 +336,14 @@ def qwen_translate(text, target_lang, terms=None):
     raise ProviderError("qwen", "chinese_residue", f"output still contains Chinese: {translated!r}")
 
 
-def libretranslate_translate(text, target_lang, source_lang="zh"):
+def libretranslate_translate(text, target_lang, terms=None, source_lang="zh"):
     url = os.getenv(LIBRETRANSLATE_URL_ENV)
     if not url:
         raise ProviderError("libretranslate", "not_configured", f"{LIBRETRANSLATE_URL_ENV} is not set")
     endpoint = url.rstrip("/")
     if not endpoint.endswith("/translate"):
         endpoint += "/translate"
-    protected_text, protected = protect_terms(text)
+    protected_text, protected = protect_source_terms(text, terms, source_lang)
     payload = {
         "q": protected_text,
         "source": source_lang,
@@ -319,11 +369,15 @@ def libretranslate_translate(text, target_lang, source_lang="zh"):
     return _restore_checked(translated, protected, "libretranslate")
 
 
-def google_translate(text, target_lang):
-    protected_text, protected = protect_terms(text)
+def google_translate(text, target_lang, terms=None, source_lang="zh"):
+    if GoogleTranslator is None:
+        raise ProviderError("google", "not_installed", "deep-translator is not installed")
+    protected_text, protected = protect_source_terms(text, terms, source_lang)
     rate_limit()
     try:
-        translated = GoogleTranslator(source='zh-CN', target=target_lang).translate(protected_text)
+        source = "zh-CN" if source_lang == "zh" else source_lang
+        target = "zh-CN" if target_lang == "zh" else target_lang
+        translated = GoogleTranslator(source=source, target=target).translate(protected_text)
     except Exception as e:
         raise _classify("google", e)
     if translated is None:
@@ -331,7 +385,7 @@ def google_translate(text, target_lang):
     return _restore_checked(translated, protected, "google")
 
 
-def _provider_chain():
+def _provider_chain(source_lang="zh"):
     chain = os.getenv("TRANSLATION_PROVIDER_CHAIN") or "qwen,libretranslate,google"
     names = [name.strip() for name in chain.split(',') if name.strip()]
     available = []
@@ -340,33 +394,49 @@ def _provider_chain():
         if name == "qwen":
             if os.getenv(API_KEY_ENV):
                 available.append(
-                    ("qwen", lambda text, target, terms=None: qwen_translate(text, target, terms=terms))
+                    ("qwen", lambda text, target, terms=None: qwen_translate(text, target, terms=terms, source_lang=source_lang))
                 )
             else:
                 skipped.append("qwen(not configured: AI_API_KEY)")
         elif name == "libretranslate":
             if os.getenv(LIBRETRANSLATE_URL_ENV):
                 available.append(
-                    ("libretranslate", lambda text, target, terms=None: libretranslate_translate(text, target))
+                    ("libretranslate", lambda text, target, terms=None: libretranslate_translate(text, target, terms=terms, source_lang=source_lang))
                 )
             else:
                 skipped.append("libretranslate(not configured: LIBRETRANSLATE_URL)")
         elif name == "google":
             available.append(
-                ("google", lambda text, target, terms=None: google_translate(text, target))
+                ("google", lambda text, target, terms=None: google_translate(text, target, terms=terms, source_lang=source_lang))
             )
         else:
             skipped.append(f"{name}(unknown provider)")
     return available, skipped
 
 
-def translate(text, target_lang, terms=None, postprocess=None, accept=None):
+def _default_accept(value, target_lang):
+    return bool(value) and (target_lang == "zh" or not contains_chinese(value))
+
+
+def _english_source_is_identity(text, terms=None):
+    protected_text, protected = protect_source_terms(text, terms, source_lang="en")
+    remainder = re.sub(r"__TERM_\d+__", "", protected_text)
+    remainder = re.sub(r"[\W_]+", "", remainder, flags=re.UNICODE)
+    return _restore_checked(protected_text, protected, "identity") if protected and not remainder else None
+
+
+def translate(text, target_lang, terms=None, postprocess=None, accept=None, source_lang="zh"):
     if postprocess is None:
         postprocess = lambda value: value.strip()
     if accept is None:
-        accept = lambda value: bool(value) and not contains_chinese(value)
+        accept = lambda value: _default_accept(value, target_lang)
 
-    providers, skipped = _provider_chain()
+    if source_lang == "en":
+        identity = _english_source_is_identity(text, terms)
+        if identity is not None:
+            return identity
+
+    providers, skipped = _provider_chain(source_lang=source_lang)
     errors = {}
     for attempt in range(MAX_ATTEMPTS):
         available = [(name, func) for name, func in providers if not _breaker.is_open(name)]
@@ -424,7 +494,7 @@ def back_translate(text, source_lang):
         except ProviderError as e:
             errors.append(_format_error(e))
             _breaker.record_failure("libretranslate", e)
-    if not _breaker.is_open("google"):
+    if GoogleTranslator is not None and not _breaker.is_open("google"):
         try:
             rate_limit()
             result = GoogleTranslator(source=source_lang, target='zh-CN').translate(text)

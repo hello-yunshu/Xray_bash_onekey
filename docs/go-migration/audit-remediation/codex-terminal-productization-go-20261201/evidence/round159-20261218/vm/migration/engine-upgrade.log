@@ -1,0 +1,33 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+=== 1. PRE (current candidate 26.11.9)
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+config_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+engineVersion=26.11.9 port=8443 updatedAt=2026-12-18T07:36:42Z
+journal_entries=8
+units=active active 
+listeners=0.0.0.0:8443,127.0.0.1:10000,127.0.0.1:10085,[::]:8443,
+0	44bbdaf1-e405-45b4-8347-ef1ec8e58bfb	me@hey.run		primary=true
+=== 2. INSTALL OLD ENGINE 26.10.31 (--keep-config)
+old_install_rc=0
+{"mode": "tls", "transport": "ws", "configSha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018", "preservedConfig": true, "serviceActive": "active", "serviceEnabled": "enabled", "nginxVerified": true}
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+config_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+engineVersion=26.10.31 port=443 updatedAt=2026-12-18T08:01:40Z
+journal_entries=8
+units=active active 
+listeners=127.0.0.1:10000,127.0.0.1:10085,
+0	44bbdaf1-e405-45b4-8347-ef1ec8e58bfb	me@hey.run		primary=true
+=== 3. UPGRADE TO CURRENT CANDIDATE 26.11.9 (--keep-config)
+upgrade_rc=0
+{"mode": "tls", "transport": "ws", "configSha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018", "preservedConfig": true, "serviceActive": "active", "serviceEnabled": "enabled", "nginxVerified": true}
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+config_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+engineVersion=26.11.9 port=443 updatedAt=2026-12-18T08:01:55Z
+journal_entries=8
+units=active active 
+listeners=127.0.0.1:10000,127.0.0.1:10085,
+0	44bbdaf1-e405-45b4-8347-ef1ec8e58bfb	me@hey.run		primary=true
+=== 4. status after upgrade
+{"tls": "TLS", "transport": "ws", "config": {"path": "/etc/idleleo/conf/xray/config.json", "sha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018", "matchesMetadata": true}, "service": {"xray": "active", "nginx": "active", "enabled": "enabled", "source": "systemctl", "sandbox": false}, "drift": []}

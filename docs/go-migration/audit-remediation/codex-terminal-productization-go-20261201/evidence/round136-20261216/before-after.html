@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round136 配置编辑结果页前后对照</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;background:#11151c;color:#d8dee9}
+body{margin:0;padding:32px;max-width:1500px;margin:auto}h1{font-size:24px}p{color:#aab4c3;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0;background:#1b1f27;border:1px solid #303846;border-radius:10px;padding:16px}figure img{width:100%;height:auto;display:block;border-radius:6px}figcaption{margin-top:12px;line-height:1.6}.before{border-top:3px solid #e5c07b}.after{border-top:3px solid #98c379}code{color:#8ecbdd}.note{border-left:3px solid #61afef;padding-left:14px}@media(max-width:900px){.grid{grid-template-columns:1fr}body{padding:18px}}
+</style>
+<h1>配置编辑结果页：前后对照</h1>
+<p>两幅图均来自真实 PTY 字节的 VT 网格重建，不是设计样例，也不是对截图的后期修字。左：r134b 执行 <code>team.grpc-v1</code>；右：r136a 执行 <code>team.grpc-v2</code>。两次都经过真实菜单、共享 core、Xray/Nginx 事务和随后真实客户端探测。</p>
+<div class="grid">
+<figure class="before"><img src="before-r134b-v1.png" alt="修改前：标题和配置已提交勾选项重复"><figcaption><strong>Before · r134b</strong><br>标题 <code>Configuration committed</code> 与 <code>✓ Configuration committed.</code> 同义重复；配置校验与事务结论混在同一层。</figcaption></figure>
+<figure class="after"><img src="after-r136a-v2.png" alt="修改后：业务未验证结论、配置校验和服务状态分层"><figcaption><strong>After · r136a</strong><br>首行结论改为 <code>Configuration committed; business check incomplete</code>；下一层是 <code>✓ Configuration validated</code>，再分别显示服务与未验证客户端。</figcaption></figure>
+</div>
+<p class="note">边界：r136a 页面仍显示“客户端未验证”，因为该菜单事务本身没有执行 Reality probe；这不否定随后独立真实客户端 v2 请求 HTTP 200/589 的证据。此对照只覆盖配置编辑结果页，不代表 18 屏整体或 owner 视觉验收。</p>
+</html>

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "candidateCommit": "01dd1891de1cf0a332deed1d54c547cf4327c49e",
+  "binary": "Darwin/arm64 build from current branch source",
+  "binarySha256": "f0d613b29866c80bbf60cae84f3c4b02307abee04c8a4ef440d462f94006b8a3",
+  "command": "temporary-root PTY: menu category 1 → action 2 (xray share) → back → exit; compare URI with direct xray share --json",
+  "environment": {
+    "TERM": "dumb",
+    "NO_COLOR": "1",
+    "columns": 80,
+    "host": "TEST-NET-3 (RFC 5737)",
+    "rootMarker": ".idleleo-phase01-sandbox"
+  },
+  "count": 6,
+  "passCount": 6,
+  "credentials": "one fixed, non-production fixture UUID/email; URI, UUID, and email redacted in transcripts; only URI SHA-256 retained",
+  "runs": [
+    {
+      "locale": "zh",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "zh.txt"
+    },
+    {
+      "locale": "en",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "en.txt"
+    },
+    {
+      "locale": "fr",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "fr.txt"
+    },
+    {
+      "locale": "fa",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "fa.txt"
+    },
+    {
+      "locale": "ru",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "ru.txt"
+    },
+    {
+      "locale": "ko",
+      "menuRc": 0,
+      "cliRc": 0,
+      "menuUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "cliUriSha256": "3e168f8d7656e62615e06f283fe69a088f21b8890fb73d41033520a27f26f779",
+      "uriMatchesCli": true,
+      "localizedCategoryAndActionObserved": true,
+      "treeBeforeSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeAfterSha256": "e008e48a73ff6ead17092d5b77c17b3c1396a810a5800ddd8031ecea3992cfa3",
+      "treeUnchanged": true,
+      "transcript": "ko.txt"
+    }
+  ]
+}

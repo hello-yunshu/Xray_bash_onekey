@@ -1,0 +1,47 @@
+== legacy6 migration ==
+candidate=b23410e04b80a1a3de2f6dafac575b7a2d77bc6bca39a6a5eff8e5c6f2b50f4c
+systemd=running
+PASS real Bash install_config.json present
+PASS real Bash runtime config present
+PASS legacy /usr/bin/idleleo entry present
+PASS legacy install.sh present
+PASS legacy xray service active before migration
+{
+  "host": "<redacted-ipv6>",
+  "net": "raw",
+  "port": 8443,
+  "role": null,
+  "shell_mode": "Reality",
+  "shell_version": "3.3.6",
+  "tls": "Reality",
+  "transport_mode": "None",
+  "xray_version": "26.11.9"
+}
+PASS legacy metadata classifies Reality
+PASS legacy public port is 8443
+PASS home recognises the legacy install
+bridge-audit-rc=0
+verdict=convertible role=node tls=Reality users=1 runtimeSha=a24703f9f077c08c
+PASS audit recognises a convertible/needs-fix Reality node
+bridge-prepare-rc=0
+state=PREPARED verdict=convertible plan=/var/lib/idleleo/bridge/plan.json snapshot=/var/lib/idleleo/bridge/snapshot retainedCron=0 custom=0 recovery=b754d9d98f1506388490776ee0445b6c0eb6b9c5d4d969ad5eac58ca2f6bb373
+PASS prepare staged a plan and a recovery binary (state=prepared)
+PASS entry object still present after prepare
+bridge-validate-rc=0
+state=VALIDATED xrayExit=0 candidateStatusExit=0 matches=True
+PASS validate reached validated with the real xray -test
+bridge-activate-rc=0
+state=COMMITTED entry=/usr/bin/idleleo removedCron=0 retainedCron=0 timer=enabled serviceXray=active
+PASS activate committed the migration
+PASS entry now points at the Go binary
+PASS switched entry runs
+PASS installed binary reports status
+PASS status reports installed with matching metadata
+PASS xray service still active after migration
+PASS xray -test accepts the preserved config
+PASS bridge status reports committed
+PASS share report generated from the preserved config
+PROBE tag=legacy-after port=8443 expect=ok got=ok
+PASS real Reality client works after migration
+PASS post-migration home no longer shows legacy state
+== legacy6 pass=23 fail=0 ==

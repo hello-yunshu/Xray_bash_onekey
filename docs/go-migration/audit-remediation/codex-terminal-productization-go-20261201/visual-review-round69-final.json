@@ -1,0 +1,34 @@
+{
+  "round": 69,
+  "date": "2026-12-12",
+  "scope": "Final independent visual audit of uniform r69 18-screen set",
+  "pass": [
+    "home-legacy",
+    "home-relay",
+    "users",
+    "add-user",
+    "result-error",
+    "result-partial",
+    "result-cancel",
+    "maintenance",
+    "home-ascii"
+  ],
+  "fail": {
+    "language": "Persian appears broken/difficult to read in the evidence image; verdict applies to this reconstructed evidence, not a claim that the translation bytes are corrupted"
+  },
+  "notViewed": [
+    "home-healthy",
+    "home-narrow",
+    "home-new",
+    "home-fault",
+    "remove-preview",
+    "port-preview",
+    "result-ok",
+    "home-en"
+  ],
+  "notViewedReason": "Image compliance service repeatedly blocked the agent's viewing path; no visual grade inferred from text",
+  "conclusion": "NOT_READY_FOR_OWNER_FINAL_VISUAL_ACCEPTANCE; the eight unseen images must be reviewed and readable Persian shaping/RTL evidence obtained",
+  "rendererExperiment": "A Pillow Raqm/HarfBuzz whole-run RTL draw experiment was tried after the review and still did not produce readable Persian; it was not substituted for the FAIL evidence. Native terminal RTL remains unproven.",
+  "ownerSignoff": "NOT_GRANTED",
+  "overallGoal": "NO_GO_OPEN"
+}

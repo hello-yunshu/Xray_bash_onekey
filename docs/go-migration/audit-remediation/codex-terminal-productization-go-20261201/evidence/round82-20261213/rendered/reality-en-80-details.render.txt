@@ -1,0 +1,24 @@
+  View runtime status / Warnings and configuration drift
+
+  Custom DNS configuration is present; managed edits preserve it
+  Custom routing configuration is present; managed edits preserve it
+
+  0  Back
+
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

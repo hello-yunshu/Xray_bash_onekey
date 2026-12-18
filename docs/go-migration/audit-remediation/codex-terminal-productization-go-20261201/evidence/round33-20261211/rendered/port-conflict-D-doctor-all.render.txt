@@ -1,0 +1,24 @@
+  Health diagnostics
+
+  Attention needed: warnings or stale state
+  Pass 9 · warn 1 · fail 0 · unknown 0 · skipped 2
+  Needs attention
+  WARN · geo data · geo assets are missing
+  Next: Open All checks for the suggested command and technical detail.
+
+  1  View all checks
+  2  Run again
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+
+

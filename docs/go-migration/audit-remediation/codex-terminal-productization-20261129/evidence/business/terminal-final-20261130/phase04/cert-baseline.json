@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "root": "/",
+  "startedAt": "2026-11-30T12:26:13Z",
+  "results": [
+    {
+      "job": "cert-renew",
+      "result": "ok",
+      "detail": "fullchain.pem baseline recorded (sha256=b6db3926ff92); no restart; expires in 364 days",
+      "at": "2026-11-30T12:26:13Z"
+    }
+  ]
+}

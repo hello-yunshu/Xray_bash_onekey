@@ -1,0 +1,24 @@
+  Configure update source… / Updates
+
+  Enter the HTTPS address provided by your administrator for signed Go manager
+  release manifests. Loopback HTTP is accepted only for an isolated test
+  origin.
+  Only manifests verified with the trusted signing key can authorize a
+  component update.
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Signed manifest HTTPS address (hidden while typing; 0 to cancel) ›
+
+Enter a valid HTTPS address without embedded credentials.
+  Signed manifest HTTPS address (hidden while typing; 0 to cancel) ›
+
+
+
+
+
+
+
+
+
+

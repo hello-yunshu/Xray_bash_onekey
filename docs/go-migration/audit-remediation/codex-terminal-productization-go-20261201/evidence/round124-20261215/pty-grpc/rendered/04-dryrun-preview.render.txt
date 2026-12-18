@@ -1,0 +1,24 @@
+  Edit transport and domain…
+
+  gRPC service name → team.grpc-v1
+  Changed fields: grpc-service-name
+  Clients may need new connection information after this change.
+
+  1  Apply this change
+  0  Cancel
+  Confirm action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

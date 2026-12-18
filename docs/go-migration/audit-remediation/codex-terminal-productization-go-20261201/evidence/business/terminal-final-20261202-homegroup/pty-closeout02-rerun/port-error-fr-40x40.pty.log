@@ -1,0 +1,88 @@
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé             [0m
+[48;5;238;92m  ● Xray: actif                [0m
+[48;5;238;92m  ● Nginx: actif               [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m1
+[2J[H[1;36mMenu › Nœuds et partage[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Afficher les détails du nœud
+[36m2[0m  Afficher les informations de
+[36m   connexion et de partage[0m
+[36m3[0m  Inspecter le résumé de
+[36m   configuration[0m
+[36m4[0m  Modifier le port d’entrée public
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m4
+[2J[H[48;5;238;97m  Saisissez le nouveau port public  [0m
+[48;5;238;97m  (1–65535). 0 pour annuler.        [0m
+
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  › [0m22
+[2J[H[1;36mModifier le port d’entrée public[0m
+
+[48;5;238;37m  Port d’entrée public : 1443         [0m
+[48;5;52;91m  Aucune modification validée ; le    [0m
+[48;5;52;91m  port précédent reste actif.         [0m
+[48;5;238;37m  Vérifiez l’état du service et les   [0m
+[48;5;238;37m  journaux, puis réessayez ; le port  [0m
+[48;5;238;37m  précédent reste actif.              [0m
+
+[48;5;235;37m  0  Retour à la gestion du nœud  [0m
+[48;5;235;37m  ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+0
+[2J[H[1;36mMenu › Nœuds et partage[0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Afficher les détails du nœud
+[36m2[0m  Afficher les informations de
+[36m   connexion et de partage[0m
+[36m3[0m  Inspecter le résumé de
+[36m   configuration[0m
+[36m4[0m  Modifier le port d’entrée public
+
+[48;5;235;37m  0  Retour   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m0
+[2J[H[1;36mIdleleo 0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé             [0m
+[48;5;238;92m  ● Xray: actif                [0m
+[48;5;238;92m  ● Nginx: actif               [0m
+[48;5;238;97m  Reality + raw                [0m
+[48;5;238;97m  Port d’entrée public : 1443  [0m
+[48;5;238;97m  Nombre d’utilisateurs : 2    [0m
+[48;5;238;37m  Certificat : sans objet      [0m
+
+[2m────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide  [0m
+[48;5;235;37m  L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m

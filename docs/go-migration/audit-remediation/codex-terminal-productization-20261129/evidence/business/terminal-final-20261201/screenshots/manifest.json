@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "candidateSha256": "8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288",
+  "sourceCommit": "67b691661cf09d312c5cf490c0e8711b74b53d90",
+  "round": "closeout03-20261201",
+  "renderer": "evidence/pty/render_full_pty.py (pyte + Pillow terminal-cell reconstruction)",
+  "note": "Current-run PTY-derived screenshots, not physical display captures. The user label in the users-list image is sanitized to primary@example.invalid.",
+  "files": [
+    {
+      "name": "01-home-en-80x24.png",
+      "bytes": 26862,
+      "sha256": "12bbad171191207d4eea14178059402e2f4759ec84f79e304cd0ef53add042ea"
+    },
+    {
+      "name": "03-public-port-failure-en-80x24.png",
+      "bytes": 17014,
+      "sha256": "079e7d51c18dca90616dea4648ad27d1f04ec4b2d5c3d5940b60b9c7a785431b"
+    },
+    {
+      "name": "04-users-list-en-80x24.png",
+      "bytes": 19083,
+      "sha256": "1d929703e76301e42e8a202abdc312cbdf265466013f416d5d71b72872f62bb6"
+    }
+  ]
+}

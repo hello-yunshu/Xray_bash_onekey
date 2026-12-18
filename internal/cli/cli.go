@@ -1,8 +1,7 @@
-// Package cli implements the Phase 01 candidate command surface.
+// Package cli implements the idleleo command surface.
 package cli
 
 import (
-	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
@@ -17,6 +16,7 @@ import (
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/host"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/i18n"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/runtime"
+	"github.com/hello-yunshu/Xray_bash_onekey/internal/schedule"
 	"github.com/hello-yunshu/Xray_bash_onekey/internal/store"
 )
 
@@ -35,9 +35,12 @@ type Options struct {
 }
 
 type config struct {
-	root string
-	lang string
-	json bool
+	root         string
+	lang         string
+	json         bool
+	langExplicit bool
+	// Capture typed config-edit errors for the menu before CLI formatting.
+	onConfigEditFailure func(error)
 }
 
 // Run returns a stable Phase 01 exit code.
@@ -49,8 +52,10 @@ func Run(ctx context.Context, args []string, opts Options) int {
 		opts.Err = os.Stderr
 	}
 	cfg := config{root: "/", lang: "zh"}
+	langExplicit := false
 	var cmd string
 	var rest []string
+	helpRequested, versionRequested := false, false
 	for i := 0; i < len(args); i++ {
 		switch args[i] {
 		case "--root":
@@ -65,31 +70,94 @@ func Run(ctx context.Context, args []string, opts Options) int {
 			}
 			i++
 			cfg.lang = args[i]
+			langExplicit = true
 		case "--json":
 			cfg.json = true
 		case "--help", "-h":
-			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "help"))
-			return 0
+			helpRequested = true
 		case "--version":
-			fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), Version)
-			return 0
+			versionRequested = true
 		default:
 			cmd, rest = args[i], args[i+1:]
 			i = len(args)
 		}
 	}
+	cfg.langExplicit = langExplicit
+	if !langExplicit {
+		if paths, err := host.NewPaths(cfg.root); err == nil {
+			cfg.lang = readLanguagePreference(paths)
+		}
+	}
+	if helpRequested {
+		lang := cfg.lang
+		if !i18n.Supported(lang) {
+			lang = "en"
+		}
+		announceFallback(opts, lang)
+		printHelp(opts, lang)
+		return 0
+	}
+	if versionRequested {
+		lang := cfg.lang
+		if !i18n.Supported(lang) {
+			lang = "en"
+		}
+		announceFallback(opts, lang)
+		fmt.Fprintf(opts.Out, i18n.T(lang, "version"), Version)
+		return 0
+	}
 	if !i18n.Supported(cfg.lang) {
 		return usage(opts, "en", "help")
 	}
+	if notice := i18n.FallbackNotice(cfg.lang); notice != "" {
+		fmt.Fprint(opts.Err, notice)
+	}
 	if cmd == "" {
-		if opts.TTY {
+		if opts.TTY && !cfg.json {
 			return menu(ctx, opts, cfg)
 		}
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "no_tty"))
-		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "help"))
+		// JSON is an explicit machine-output request. With no command there is
+		// no JSON report to produce, so reject it on stderr without leaking a
+		// human menu/help page to stdout or waiting for terminal input.
+		if !cfg.json {
+			printHelp(opts, cfg.lang)
+		}
 		return 2
 	}
+	// Subcommand help must never fall through to command execution; without
+	// this, `xray generate --help` was parsed as a generation request.
+	for _, arg := range rest {
+		if arg == "--help" || arg == "-h" {
+			if !printCommandHelp(opts, cfg.lang, cmd, rest) {
+				printHelp(opts, cfg.lang)
+			}
+			return 0
+		}
+	}
 	return dispatch(ctx, opts, cfg, cmd, rest)
+}
+
+// printCommandHelp provides concise, task-specific safety and argument guidance
+// for common commands. Commands without a dedicated page retain the full
+// localized catalog help instead of receiving guessed option details.
+func printCommandHelp(opts Options, lang, cmd string, args []string) bool {
+	key := ""
+	switch cmd {
+	case "stats":
+		key = "cli.help.stats"
+	case "update":
+		key = "cli.help.update"
+	case "xray":
+		if len(args) >= 2 && args[0] == "logs" && args[1] == "clean" {
+			key = "cli.help.xray.logs.clean"
+		}
+	}
+	if key == "" {
+		return false
+	}
+	fmt.Fprint(opts.Out, i18n.T(lang, key))
+	return true
 }
 
 func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []string) int {
@@ -100,23 +168,48 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 	a := &app.App{Paths: paths, Lang: cfg.lang}
 	switch cmd {
 	case "help":
-		fmt.Fprint(opts.Out, i18n.T(cfg.lang, "help"))
+		printHelp(opts, cfg.lang)
 		return 0
 	case "version":
 		fmt.Fprintf(opts.Out, i18n.T(cfg.lang, "version"), Version)
 		return 0
+	case "doctor":
+		return doctorCommand(ctx, opts, cfg, paths, args)
+	case "repair":
+		return repairCommand(ctx, opts, cfg, paths, args)
+	case "backup":
+		return backupCommand(ctx, opts, cfg, paths, args)
+	case "ops":
+		return opsCommand(ctx, opts, cfg, a, args)
 	case "status":
+		if rc, ok := checkFlags(opts, cfg, args, "status"); ok && rc != 0 {
+			return rc
+		}
 		cfg.json = cfg.json || hasFlag(args, "--json")
 		report, err := a.Status(ctx)
 		if err != nil {
+			if !cfg.json {
+				printAlerts(opts.Out, report.Alerts)
+				printAlertsUnreadable(opts.Out, report.AlertsUnreadable, report.AlertsError)
+			}
 			return fail(opts, cfg, err)
 		}
 		if cfg.json {
-			return writeJSON(opts, report)
+			if rc := writeJSON(opts, report); rc != 0 {
+				return rc
+			}
+		} else {
+			printStatus(opts.Out, report)
 		}
-		printStatus(opts.Out, report)
+		if report.AlertsUnreadable {
+			// A broken alert store is not a clean state; make it script-visible.
+			return 1
+		}
 		return 0
 	case "show", "-s", "--show":
+		if rc, ok := checkFlags(opts, cfg, args, "show"); ok && rc != 0 {
+			return rc
+		}
 		if paths.Root == "/" && os.Geteuid() != 0 {
 			return fail(opts, cfg, &store.Error{Kind: store.KindPermission, Msg: "root required"})
 		}
@@ -133,12 +226,18 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		return 0
 	case "config":
 		return configCommand(opts, cfg, a, args)
+	case "language":
+		return languageCommand(opts, cfg, paths, args)
 	case "change":
 		return changeCommand(ctx, opts, cfg, a, args)
 	case "xray":
 		return xrayCommand(ctx, opts, cfg, a, args)
+	case "fail2ban":
+		return fail2banCommand(ctx, opts, cfg, args)
 	case "bridge":
 		return bridgeCommand(ctx, opts, cfg, args)
+	case "metadata":
+		return metadataCommand(opts, cfg, args)
 	case "schedule":
 		return scheduleCommand(ctx, opts, cfg, args)
 	case "update":
@@ -147,6 +246,14 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 		return statsCommand(ctx, opts, cfg, args)
 	case "service":
 		return serviceCommand(ctx, opts, cfg, args)
+	case "container":
+		return containerCommand(ctx, opts, cfg, args)
+	case "net":
+		return netCommand(ctx, opts, cfg, args)
+	case "tcp":
+		return tcpCommand(ctx, opts, cfg, args)
+	case "speedtest":
+		return speedtestCommand(ctx, opts, cfg, args)
 	case "rill":
 		return rillCommand(opts, cfg, args)
 	case "recover":
@@ -159,6 +266,9 @@ func dispatch(ctx context.Context, opts Options, cfg config, cmd string, args []
 func configCommand(opts Options, cfg config, a *app.App, args []string) int {
 	if len(args) == 0 || args[0] != "inspect" {
 		return usage(opts, cfg.lang, "help")
+	}
+	if rc, ok := checkFlags(opts, cfg, args[1:], "config inspect"); ok && rc != 0 {
+		return rc
 	}
 	cfg.json = cfg.json || hasFlag(args, "--json")
 	view, err := a.Inspect(flagValue(args, "--path"))
@@ -179,7 +289,20 @@ func configCommand(opts Options, cfg config, a *app.App, args []string) int {
 }
 
 func changeCommand(ctx context.Context, opts Options, cfg config, a *app.App, args []string) int {
-	if len(args) == 0 || args[0] != "set-inbound-port" {
+	if len(args) == 0 {
+		return usage(opts, cfg.lang, "help")
+	}
+	switch args[0] {
+	case "recover":
+		if rc, ok := checkFlags(opts, cfg, args[1:], "change recover"); ok && rc != 0 {
+			return rc
+		}
+		return changeRecover(ctx, opts, cfg, a, args[1:])
+	case "set-inbound-port":
+		if rc, ok := checkFlags(opts, cfg, args[1:], "change set-inbound-port"); ok && rc != 0 {
+			return rc
+		}
+	default:
 		return usage(opts, cfg.lang, "help")
 	}
 	args = args[1:]
@@ -213,9 +336,14 @@ func changeCommand(ctx context.Context, opts Options, cfg config, a *app.App, ar
 		return usage(opts, cfg.lang, "help")
 	}
 	service := flagValue(args, "--service")
+	if paths.Root == "/" && service == "" {
+		return fail(opts, cfg, &change.UsageError{
+			Msg: "real-root changes require --service so the service reloads the committed config",
+		})
+	}
 	fault := flagValue(args, "--fault")
 	cfg.json = cfg.json || hasFlag(args, "--json")
-	entry, err := a.ChangePort(ctx, flagValue(args, "--path"), inbound, port, validator, service, fault)
+	entry, err := a.ChangePort(ctx, flagValue(args, "--path"), inbound, port, validator, service, fault, hasFlag(args, "--container"))
 	if err != nil {
 		if cfg.json {
 			_ = writeJSONNoExit(opts.Out, entry)
@@ -229,31 +357,49 @@ func changeCommand(ctx context.Context, opts Options, cfg config, a *app.App, ar
 	return 0
 }
 
-func menu(ctx context.Context, opts Options, cfg config) int {
-	sc := bufio.NewScanner(opts.In)
-	for {
-		fmt.Fprint(opts.Out, "\n1) status  2) show  3) config inspect  4) help  0) exit\n> ")
-		if !sc.Scan() {
-			return 0
+// changeRecover converges a change transaction that was interrupted by a hard
+// kill. It is gated exactly like a mutation because a rollback rewrites the
+// runtime config.
+func changeRecover(ctx context.Context, opts Options, cfg config, a *app.App, args []string) int {
+	if err := host.RequireSystemWrite(a.Paths.Root, hasFlag(args, "--container")); err != nil {
+		return fail(opts, cfg, &change.UsageError{Msg: err.Error()})
+	}
+	report, err := change.Recover(ctx, change.Journal{Path: a.Paths.JournalFile()}, a.Paths.LockFile())
+	cfg.json = cfg.json || hasFlag(args, "--json")
+	if err != nil {
+		if cfg.json {
+			_ = writeJSONNoExit(opts.Out, report)
 		}
-		switch strings.TrimSpace(sc.Text()) {
-		case "0", "q", "quit", "exit":
-			return 0
-		case "1":
-			_ = dispatch(ctx, opts, cfg, "status", nil)
-		case "2":
-			_ = dispatch(ctx, opts, cfg, "show", nil)
-		case "3":
-			_ = dispatch(ctx, opts, cfg, "config", []string{"inspect"})
-		case "4":
-			fmt.Fprint(opts.Out, i18n.T(cfg.lang, "help"))
-		default:
-			fmt.Fprint(opts.Err, i18n.T(cfg.lang, "usage"))
-		}
+		return fail(opts, cfg, err)
+	}
+	if cfg.json {
+		return writeJSON(opts, report)
+	}
+	fmt.Fprintf(opts.Out, "journal=%s action=%s converged=%t\n",
+		report.JournalState, report.Action, report.Converged)
+	for _, w := range report.Warnings {
+		fmt.Fprintf(opts.Out, "warning=%s\n", w)
+	}
+	return 0
+}
+
+func printAlerts(out io.Writer, alerts []schedule.Alert) {
+	for _, a := range alerts {
+		fmt.Fprintf(out, "alert: job=%s result=%s at=%s %s\n", a.Job, a.Result, a.At, a.Detail)
+	}
+}
+
+// printAlertsUnreadable emits a line only when the alert store itself failed,
+// so the healthy output stays byte-identical while scripts can grep this.
+func printAlertsUnreadable(out io.Writer, unreadable bool, errText string) {
+	if unreadable {
+		fmt.Fprintf(out, "alerts: unreadable: %s\n", errText)
 	}
 }
 
 func printStatus(out io.Writer, r app.StatusReport) {
+	printAlerts(out, r.Alerts)
+	printAlertsUnreadable(out, r.AlertsUnreadable, r.AlertsError)
 	fmt.Fprintf(out, "installed: %t\nengine: %s\nrole: %s\ntls: %s\ntransport: %s\n",
 		r.Installed, r.Engine, r.Role, r.TLS, r.Transport)
 	fmt.Fprintf(out, "config: %s\nsha256: %s\nmatchesMetadata: %t\n", r.Config.Path, r.Config.SHA256, r.Config.MatchesMetadata)
@@ -318,7 +464,17 @@ func fail(opts Options, cfg config, err error) int {
 		}
 		return store.ExitCode(err)
 	case errors.As(err, new(*change.UsageError)):
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		// A malformed command is read by a person fixing their own invocation,
+		// so the prose follows their language while the exit code and the
+		// stderr stream stay exactly as before. Messages the parity suite pins
+		// are not mapped and pass through unchanged (see usage_i18n.go).
+		var usageErr *change.UsageError
+		_ = errors.As(err, &usageErr)
+		if usageErr.Localized {
+			fmt.Fprint(opts.Err, usageErr.Error()+"\n")
+		} else {
+			fmt.Fprint(opts.Err, localizedUsageMessage(cfg.lang, err.Error())+"\n")
+		}
 		return 2
 	case errors.As(err, new(*change.ConflictError)):
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
@@ -343,19 +499,49 @@ func fail(opts Options, cfg config, err error) int {
 		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "locked"))
 		return 7
 	default:
-		fmt.Fprint(opts.Err, err.Error()+"\n")
+		fmt.Fprint(opts.Err, i18n.T(cfg.lang, "operation_failed", err.Error()))
 		return 1
 	}
 }
 
 func usage(opts Options, lang, key string) int {
-	fmt.Fprint(opts.Err, i18n.T(lang, key))
+	if key == "help" {
+		printHelp(opts, lang)
+	} else {
+		fmt.Fprint(opts.Err, i18n.T(lang, key))
+	}
 	return 2
 }
 
+// printHelp renders the help text with the same version string that
+// `idleleo version` prints, so the help header cannot drift from the binary.
+func printHelp(opts Options, lang string) {
+	help := i18n.T(lang, "help", Version)
+	if !opts.TTY {
+		fmt.Fprint(opts.Out, help)
+		return
+	}
+	for _, line := range strings.Split(strings.TrimSuffix(help, "\n"), "\n") {
+		if line == "" {
+			fmt.Fprintln(opts.Out)
+			continue
+		}
+		writeWrapped(opts.Out, line, terminalColumns(opts))
+	}
+}
+
+// announceFallback tells the operator that the requested language has no Go
+// catalog yet. Silence would look like a broken translation.
+func announceFallback(opts Options, lang string) {
+	if notice := i18n.FallbackNotice(lang); notice != "" {
+		fmt.Fprint(opts.Err, notice)
+	}
+}
+
 func hasFlag(args []string, name string) bool {
+	want := strings.TrimLeft(name, "-")
 	for _, a := range args {
-		if a == name {
+		if n, _, _, isFlag := splitFlagToken(a); isFlag && n == want {
 			return true
 		}
 	}
@@ -363,8 +549,16 @@ func hasFlag(args []string, name string) bool {
 }
 
 func flagValue(args []string, name string) string {
+	want := strings.TrimLeft(name, "-")
 	for i, a := range args {
-		if a == name && i+1 < len(args) {
+		n, inline, hasInline, isFlag := splitFlagToken(a)
+		if !isFlag || n != want {
+			continue
+		}
+		if hasInline {
+			return inline
+		}
+		if i+1 < len(args) {
 			return args[i+1]
 		}
 	}

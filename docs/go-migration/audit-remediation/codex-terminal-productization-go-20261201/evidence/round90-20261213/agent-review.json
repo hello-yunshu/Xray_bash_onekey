@@ -1,0 +1,31 @@
+{
+  "round": 90,
+  "reviewerType": "general_purpose_task",
+  "mode": "Independent read-only static review and two focused re-reviews",
+  "scope": "menu.go route registration; menuNetworkFail2banStatus and validation helpers; Fail2banBanned/readJailRuntime/parseActiveJails/parseIntField; CLI and deploy regressions; catalog/user-message classification.",
+  "initialVerdict": "CHANGES_REQUESTED",
+  "initialFindings": [
+    "MAJOR: jails missing/wrong type/elements/counters could be silently displayed as zero or inconsistent totals.",
+    "MAJOR: Fail2banBanned skipped an individual jail runtime failure, understating complete counts.",
+    "MINOR: nonzero status fell through to the generic result page and could expose raw stderr/raw first line."
+  ],
+  "closure": [
+    {"item": "strict report validation and fail-closed unavailable page", "status": "CLOSED"},
+    {"item": "no partial jail summary; missing/duplicate list and invalid counters error", "status": "CLOSED_AFTER_FINAL_MINOR_FIX"},
+    {"item": "bounded failure page without diagnostic/raw and with R/D", "status": "CLOSED"},
+    {"item": "registered mode=fail2ban-status and real route ownership test", "status": "CLOSED"},
+    {"item": "strict full-field integer parsing after 2junk/2 extra finding", "status": "CLOSED"}
+  ],
+  "finalBlockerOrMajor": "NONE",
+  "verification": "Static only; reviewer did not run tests/build or real PTY. Main agent separately ran full Go gates, focused regression tests and seven real PTY flows.",
+  "gaps": [
+    "No real active-jail/banned-IP/partial-failure observation",
+    "fr/fa/ru/ko real PTY limited to this status page at 80x24",
+    "No full Goal, release, OPS or owner visual approval"
+  ],
+  "notClaimed": [
+    "Independent approval of the whole Goal",
+    "No real Fail2ban mutation or banning data-plane verification",
+    "No claim that design samples were replaced by these screenshots"
+  ]
+}

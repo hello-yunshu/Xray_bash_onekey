@@ -1,0 +1,5 @@
+Candidate: linux/arm64; Go 1.27.4; CGO_ENABLED=0; -mod=vendor -trimpath
+8d698d48b9f73ca225deddf2d7ea305202f5d274be30edf432ee0d2e60493288  idleleo
+
+e096a09b5eb5267cfcf1c88636e19a727269016f5dffb82d6389ad9431b6efa3  idleleo-recover
+Version observed inside the Docker systemd container: idleleo 0.2.0-phase04 (Go)

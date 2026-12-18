@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "label": "host-nonroot",
+  "generatedAt": "2026-12-18T16:20:44.400610+00:00",
+  "startedAt": "2026-12-18T16:20:35.226890+00:00",
+  "productCommit": "86e5c6a20644972242a55b1abeefd6e8b19b0fb0",
+  "bashOracle": {
+    "commit": "3b2a5045fec4535e189a0b25ca27dc534945bab5",
+    "installShSha256": "a8e4d850da40295303785d17bc3ee629574932b56aef9ae3905baf4e6797358c"
+  },
+  "manager": {
+    "path": "/tmp/gates/host-A3/bin/idleleo",
+    "sha256": "9b8a06e9015215316b379a7b40cd0adafcc30618f73f3362b329007fb5d0153e",
+    "recipe": "CGO_ENABLED=0 go build -mod=vendor -trimpath -o bin/idleleo ./cmd/idleleo"
+  },
+  "environment": {
+    "hostname": "team-10-5jrgv",
+    "machine": "x86_64",
+    "kernel": "6.18.5",
+    "python": "3.13.5",
+    "euid": 1000,
+    "systemd": "offline",
+    "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+    "tools": {
+      "go": {
+        "path": "/usr/local/bin/go",
+        "version": "go version go1.27.4 linux/amd64",
+        "sha256": "53ecf3f0a3196dd3c5bc4a84ea8bc4497fe22cb95c8cbb38941c6a11d4bac0c2"
+      },
+      "xray": null,
+      "nginx": {
+        "path": "/usr/sbin/nginx",
+        "version": "nginx version: nginx/1.26.3",
+        "sha256": "779c49140d69d6fe7a573a5ca52d8207628fc0acc29c43d0b986aab78fffee50"
+      },
+      "jq": {
+        "path": "/usr/bin/jq",
+        "version": "jq-1.7",
+        "sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be"
+      },
+      "openssl": {
+        "path": "/usr/bin/openssl",
+        "version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+        "sha256": "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76"
+      },
+      "fail2ban-client": {
+        "path": "/usr/bin/fail2ban-client",
+        "version": "Fail2Ban v1.1.0",
+        "sha256": "e4582143076b85a9cba6c1a8179573a24c6d78f3799e1d17427b52e04d75d027"
+      },
+      "setpriv": {
+        "path": "/usr/bin/setpriv",
+        "version": "setpriv from util-linux 2.41.5",
+        "sha256": "f7cedc63bbc1df7912b343a1240a77d16db7633563d69897ec8ad2a99c24024b"
+      }
+    }
+  },
+  "fixtureTimeoutSeconds": 260,
+  "gateCriteria": "unmodified: check_release_gate.py runs the same fixtures; PASS requires rc=0, rc=2+UNSUPPORTED_ENVIRONMENT is BLOCKED, anything else is FAIL",
+  "results": [
+    {
+      "id": "F07",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 0.72,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F07",
+      "passed": 94
+    },
+    {
+      "id": "F08",
+      "class": "A",
+      "requires": "sandbox root only (stub xray records argv)",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 0.82,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F08",
+      "passed": 129
+    },
+    {
+      "id": "F09",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 0.27,
+      "timedOut": false,
+      "failureReason": "FAIL real nginx -t accepts the generated Reality install: nginx: the configuration file /tmp/gates/host-A3/F09/f09-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok",
+      "evidenceDir": "F09",
+      "passed": 11
+    },
+    {
+      "id": "F10",
+      "class": "A",
+      "requires": "sandbox root + nginx -t",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 0.98,
+      "timedOut": false,
+      "failureReason": "FAIL real nginx -t accepts the generated Reality install: nginx: the configuration file /tmp/gates/host-A3/F10/f10-work/reality-root/usr/local/nginx/conf/nginx.conf syntax is ok",
+      "evidenceDir": "F10",
+      "passed": 21
+    },
+    {
+      "id": "F13",
+      "class": "A",
+      "requires": "sandbox root + loopback HTTP manifest",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 2.16,
+      "timedOut": false,
+      "failureReason": "FAIL seeded nginx tree passes a real nginx -t: nginx: the configuration file /tmp/gates/host-A3/F13/f13-work/nginx-root/usr/local/nginx/conf/nginx.conf syntax is ok",
+      "evidenceDir": "F13",
+      "passed": 52
+    },
+    {
+      "id": "F18",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 0,
+      "status": "PASS",
+      "seconds": 0.78,
+      "timedOut": false,
+      "failureReason": "",
+      "evidenceDir": "F18",
+      "passed": 178
+    },
+    {
+      "id": "F23",
+      "class": "A",
+      "requires": "sandbox root only (six .mo catalogs)",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 1.92,
+      "timedOut": false,
+      "failureReason": "FAIL zh menu shows the localized first category: 0",
+      "evidenceDir": "F23",
+      "passed": 155
+    },
+    {
+      "id": "F24",
+      "class": "A",
+      "requires": "sandbox root only",
+      "rc": 1,
+      "status": "FAIL",
+      "seconds": 1.52,
+      "timedOut": false,
+      "failureReason": "FAIL real host without metadata is a no-op: {",
+      "evidenceDir": "F24",
+      "passed": 57
+    }
+  ],
+  "stats": {
+    "PASS": 3,
+    "FAIL": 5,
+    "BLOCKED": 0
+  },
+  "releaseAuthority": "NONE — this runner produces evidence only; check_release_gate.py in protected CI remains authoritative"
+}

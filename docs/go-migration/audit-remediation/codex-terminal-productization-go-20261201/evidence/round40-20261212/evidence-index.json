@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "round": 40,
+  "date": "2026-12-12",
+  "candidateCommit": "5fa64fb9ce20cc0a24046e66f33e83e86d58e951",
+  "candidateSha256": "3ead119f455099a10213bcfde2c239a315d953a51c0250a060b0ef4b787f855e",
+  "report": "../../report-round40-20261212.md",
+  "coverage": "../../menu-coverage-round40.json",
+  "pty": "pty/",
+  "rendered": "rendered/",
+  "screenshots": "screenshots/",
+  "checksums": "SHA256SUMS",
+  "configSha256AfterCancel": "d68b120a87d181a610817cb3a714f0de8e465d6b78bfaa394de9392127b05293",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "r40-preview was really added and remains present after removal cancellation",
+    "Port change was cancelled; no apply/rollback/partial/client-success claim",
+    "port-preview-timeout is a harness synchronization failure with a valid preview frame, not a product failure"
+  ]
+}

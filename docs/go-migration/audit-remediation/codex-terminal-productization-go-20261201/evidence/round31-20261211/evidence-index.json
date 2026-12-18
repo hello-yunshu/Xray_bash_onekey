@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "round": 31,
+  "date": "2026-12-11",
+  "branch": "work/go-hardening-parity-20261119",
+  "baselineHead": "b8ff3d484",
+  "productHeads": [
+    "83dbb422d",
+    "aa943a22380a490268a8196af84ba4e6159a20cc"
+  ],
+  "candidate": "candidate.json",
+  "catalogMessages": 894,
+  "gates": [
+    {
+      "name": "go test ./...",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "doctor-i18n/go-test-all.log"
+    },
+    {
+      "name": "go vet ./...",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "doctor-i18n/go-vet-all.log"
+    },
+    {
+      "name": "go test -race cli/change/legacybridge/i18n",
+      "result": "PASS",
+      "rc": 0,
+      "evidence": "doctor-i18n/go-test-race.log"
+    },
+    {
+      "name": "Python i18n tests",
+      "result": "PASS 56/56",
+      "rc": 0,
+      "evidence": "doctor-i18n/i18n-python.log"
+    },
+    {
+      "name": "catalog validation",
+      "result": "PASS 894 messages",
+      "rc": 0,
+      "evidence": "doctor-i18n/i18n-catalog.log"
+    },
+    {
+      "name": "Go user-message scan",
+      "result": "PASS 126 sources",
+      "rc": 0,
+      "evidence": "doctor-i18n/user-message-scan.log"
+    },
+    {
+      "name": "ANSI color suite",
+      "result": "PASS 91/0",
+      "rc": 0,
+      "evidence": "doctor-i18n/color-output.log"
+    },
+    {
+      "name": "build idleleo/idleleo-recover",
+      "result": "PASS",
+      "rc": 0,
+      "sha256": "a68810897aa3124ee1ad01bcfdacb70d02cb4f936a26a019baf420e3c4ae9057 / cdc0a1f0e22ce01c19c05f443775342b607d36477dacff82b5212b44ef370950",
+      "evidence": "doctor-i18n/SHA256SUMS"
+    },
+    {
+      "name": "real doctor CLI in six languages plus Chinese JSON",
+      "result": "PASS presentation checks; expected doctor rc=1 for empty root",
+      "rc": 1,
+      "evidence": "doctor-i18n/doctor-human-sixlang.log; doctor-i18n/doctor-zh.json; doctor-i18n/run.json"
+    }
+  ],
+  "screenCandidate": {
+    "sha256": "7440498762ab55a28009d625fb28ab564f9876f9e7b0fa35225e95a1ed4fb2a7",
+    "captured": [
+      "home",
+      "users",
+      "add-user",
+      "primary-protected",
+      "port-preview",
+      "maintenance",
+      "language",
+      "result-cancel"
+    ],
+    "evidence": "screenshots/; pty/; rendered/",
+    "limit": "These eight screens predate aa943a223 and are not captures of a6881089…."
+  },
+  "doctorCoverage": {
+    "stableCheckMessages": 21,
+    "defaultSuggestionFamilies": 4,
+    "fixedLimitations": 5,
+    "remaining": "Other doctor messages/dynamic causes/details and all other typed reports are not fully sentence-localized."
+  },
+  "ci": {
+    "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+    "status": "ALL_SEVEN_WORKFLOWS_SUCCESS",
+    "successfulWorkflowCount": 7,
+    "note": "Privacy Guard also has a successful push event; release-candidate-gate inside Test Install was skipped by its existing condition. No old-SHA green run is counted for this HEAD.",
+    "evidence": "ci-runs.json"
+  },
+  "overall": "ROUND31_INCREMENTAL_GOAL_NO_GO_OPEN"
+}

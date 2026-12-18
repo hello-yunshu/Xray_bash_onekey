@@ -1,0 +1,15 @@
+Edit transport and domain…
+
+  Camouflage domain (SNI) → staticview.microsoft.com
+  Configuration committed
+  ✓ Configuration committed.
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Update the client connection information before handing it out.
+  ! Review the warnings in execution details.
+
+───────────────────────────────────────────────────────────────
+2  Execution details
+
+  0  Back
+  Choose an action ›

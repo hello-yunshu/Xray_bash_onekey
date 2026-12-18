@@ -1,0 +1,68 @@
+Idleleo · Xray Manager
+0.2.0-phase04
+Status: Not installed
+Next: use the existing install command
+for a new server; for an existing Bash
+install, open Maintenance → Legacy
+install audit first (read-only).
+1 Nodes and sharing
+2 Users
+3 Network and security
+4 Certificates
+5 Runtime and diagnostics
+6 Maintenance and updates
+7 Settings
+0  Exit
+?  Help
+L  Change language
+Choose an action › 4
+
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+────────────────────────
+0  Back
+?  Help
+L  Change language
+1
+Choose an action › 
+0
+Certificate: valid; private key present:
+yes
+Validity: 2026-11-28T18:00:04Z to
+2027-01-12T18:00:04Z; 0 days elapsed, 44
+days remaining; renewal opens at
+2026-12-13T18:00:04Z; renewal window: 30
+days
+Automatic renewal: scheduler yes; task
+yes; timer installed; last run not
+recorded; result not recorded; alert no
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+────────────────────────
+0  Back
+?  Help
+L  Change language
+Choose an action › 0
+
+Idleleo · Xray Manager
+0.2.0-phase04
+Status: Not installed
+Next: use the existing install command
+for a new server; for an existing Bash
+install, open Maintenance → Legacy
+install audit first (read-only).
+1 Nodes and sharing
+2 Users
+3 Network and security
+4 Certificates
+5 Runtime and diagnostics
+6 Maintenance and updates
+7 Settings
+0  Exit
+?  Help
+L  Change language
+Choose an action › 

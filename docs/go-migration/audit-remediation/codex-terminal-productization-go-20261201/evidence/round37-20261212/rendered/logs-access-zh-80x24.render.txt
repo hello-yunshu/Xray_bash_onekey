@@ -1,0 +1,24 @@
+  查看 Xray 日志 / 日志与流量
+
+  访问日志 · 最多显示最新 200 条
+  显示已加载的第 1–5 条记录，共 22 条
+
+  2026/12/11 11:00:01.500822 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXX
+  80 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+  2026/12/11 11:02:30.865559 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXX
+  8080 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+  2026/12/11 11:08:21.074493 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXX
+  8080 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+  2026/12/11 11:11:15.694975 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXX
+  8080 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+  2026/12/11 11:12:08.086856 from XXXXXXXXXXXXXXX accepted tcp:XXXXXXXXXXXXX
+  8080 [VLESS-Reality-in -> direct] email: XXXXXXXXXX
+
+  N  下一页
+  R  重新读取
+
+  0  返回上一级   ·   ?  帮助   ·   L  切换语言
+  选择操作 ›
+
+
+

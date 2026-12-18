@@ -1,0 +1,263 @@
+{
+  "currentRound": 149,
+  "date": "2026-12-17",
+  "productHead": "8c36c7794b1de73f10088b73b29aa4a6bc503ef9",
+  "reportingBaseCommit": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "previousProductHead": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "multi-candidate; exact per-artifact bindings in menu-coverage-round149.json",
+  "candidateSha256": null,
+  "candidateBindingNote": "Round149 has no single unified binary. Round147's r145d/r147a candidate and SHA remain unchanged in menu-coverage-round147.json; no historical frame is relabelled.",
+  "catalogMessages": 1564,
+  "currentCoverage": "menu-coverage-round149.json",
+  "currentReport": "report-cloud-round149-20261217.md",
+  "currentEvidenceIndex": "evidence/round149-20261217/evidence-index.json",
+  "currentCI": "2820a6597: INCONCLUSIVE (11 cancelled by the d98e37e41 push, 0 failure); d98e37e41 still running at read time; a9a953306 remains the last fully green head",
+  "ciAtReportingBase": "Round154 commit requires its own real CI read; skipped jobs are never scored as PASS",
+  "round154Increment": {
+    "evidence": "evidence/round154-20261218/",
+    "report": "report-cloud-round154-20261218.md",
+    "kind": "vm-tls-attempt",
+    "result": "TLS+WS install inside the VM is blocked by the product's Nginx version fetch (GitHub raw unreachable from QEMU slirp); node reinstalled as Reality and active. PTY home still rejected by the TTY check; six raw failure logs kept. P0-B stays NOT_RUN; R154 sandbox items deferred without a resource blocker."
+  },
+  "emulatedSystemdHost": "Round153 booted Debian 13 under QEMU TCG (no KVM, no CAP_SYS_ADMIN): pid1=systemd, xray installed and active/enabled on *:443, real COMMITTED/ROLLED_BACK transactions and backup restore verified. Classified EMULATED_SYSTEMD_HOST: no public CA, no client data plane, not a real VPS.",
+  "round153Increment": {
+    "evidence": "evidence/round153-20261218/",
+    "report": "report-cloud-round153-20261218.md",
+    "plan": "plan-round154-20261218.md",
+    "kind": "emulated-systemd-host-and-plan",
+    "vmFacts": "qemu 10.0.13 TCG, Debian 13 cloud image SHA512 matches official, SSH ready in 40s, 130 units, xray 26.11.9 active",
+    "remaining": "TLS+WS reinstall and six-language PTY home still NOT_RUN; client data plane, public ACME, BBR, interruption recovery, secondary and owner acceptance remain gated"
+  },
+  "translationAutomation": "CANCELLED_BY_OWNER on 2026-12-18: Update Translations and its auto branch/PR flow are disabled; do not reopen, trigger or depend on i18n/auto-translations; translations are manual on demand and this is no longer a gate.",
+  "round152Increment": {
+    "evidence": "evidence/round152-20261218/",
+    "report": "report-cloud-round152-20261218.md",
+    "kind": "unblock-probe-and-refusal-paths",
+    "refusalMatrix": "18/18 records PASS: corrupted and missing archives are refused with rc=1, localized failure prefix plus raw diagnostic, zero writes",
+    "unblockProbe": "podman/crun/uidmap install rc=100; qemu has no candidate; deb.debian.org and cloud.debian.org unreachable (000); only GitHub reachable; root still lacks CAP_SYS_ADMIN and PID1 is not systemd",
+    "candidateBinary": "idleleo-r152-clean c3ee155fd1aa2c0b83f9916ab42e6577a75c792ef26719928a531dd2e78260ec (vcs.modified=false, HEAD de7ebd4fe)"
+  },
+  "round151Increment": {
+    "evidence": "evidence/round151-20261217/",
+    "report": "report-cloud-round151-20261217.md",
+    "kind": "ci-fix-and-six-language-readonly-paths",
+    "readonlyMatrix": "30/30 records PASS: cert status json/human/missing, log access read, ops summary unknown service state; six languages; zero writes",
+    "fix": "only the Round150 README wording changed; no scanner relaxation, no exemption, original failure log kept",
+    "note": "Coverage ledger stays at Round149; Round151 adds read-only path evidence, not new menu screens."
+  },
+  "round150Increment": {
+    "evidence": "evidence/round150-20261217/",
+    "report": "report-cloud-round150-20261217.md",
+    "kind": "capability-probe-and-sandbox-real-write-path",
+    "writePathMatrix": "10/10 groups PASS: backup create/verify/restore in six languages; user add/list/remove and inbound-port 443->8443->443 in zh/en; sandbox root only, no systemd unit, listener or client data plane",
+    "liveNodeBlockers": "passwordless root exists but CapEff/CapBnd lacks CAP_SYS_ADMIN; PID1 is tini with no systemd; apt mirror has 709 packages without podman/docker.io/uidmap/crun/debootstrap; unblock by a root+systemd VM, a CAP_SYS_ADMIN runtime, or an installed disposable node with SSH",
+    "note": "Coverage ledger stays at Round149 because Round150 adds write-path evidence, not new menu screens."
+  },
+  "latestCompleteContractScreenBaseline": {
+    "round": 146,
+    "productHead": "df8db2579",
+    "matrix": "evidence/round146-20261216/canonical-grid-check.json",
+    "note": "18 contract mappings with explicit actual languages; not a single continuous run, six-language acceptance or owner sign-off. Round147 adds 360 display combinations. Round149 adds only scoped supplements and does not replace this full-screen baseline."
+  },
+  "previousCI": "evidence/round149-20261217/ci/head-8c36c7794-check-runs.json",
+  "overall": "GOAL_NO_GO_OPEN",
+  "history": [
+    {
+      "round": 136,
+      "productHead": "a75d798cf",
+      "coverage": "menu-coverage-round136.json",
+      "note": "result hierarchy and backup create/verify; evidence 1592fdf71"
+    },
+    {
+      "round": 135,
+      "productHead": "71a0a2b20",
+      "coverage": "menu-coverage-round135.json",
+      "note": "gRPC+Nginx/TLS data plane and Nginx postrotate on one disposable node"
+    },
+    {
+      "round": 134,
+      "productHead": "71a0a2b20",
+      "coverage": "menu-coverage-round134.json",
+      "note": "timer tri-state, partial failure, real due rotation and archive preservation; evidence commit cd0cb719d"
+    },
+    {
+      "round": 133,
+      "productHead": "5d3393123f7ed0b4ca6018e66850d658fdf8ccaf",
+      "coverage": "menu-coverage-round133.json",
+      "note": "previous pointer; 18 screens, six-language navigation/result matrices and service topology semantics"
+    },
+    {
+      "round": 132,
+      "productHead": "27594e84a",
+      "coverage": "menu-coverage-round132.json",
+      "note": "superseded by Round133 pointer; historical ledger remains unchanged"
+    },
+    {
+      "round": 131,
+      "productHead": "e842de230",
+      "coverage": "menu-coverage-round131.json",
+      "note": "diagnostic URI redaction, EOF/result coverage and independent review closure."
+    },
+    {
+      "round": 130,
+      "productHead": "1082e4fce",
+      "evidenceHead": "50d27869e",
+      "coverage": "menu-coverage-round130.json",
+      "note": "selected shortId removal; independent review found diagnostic URI leak fixed in Round131."
+    },
+    {
+      "round": 129,
+      "productHead": "aa8aa7c90",
+      "evidenceHead": "8c36aa3c9",
+      "coverage": "menu-coverage-round129.json",
+      "note": "real rotation enable/disable, gRPC apply+client probe, Reality auto-add+probe, held-lock refusal; boundaries retained."
+    },
+    {
+      "round": 128,
+      "productHead": "aa8aa7c90",
+      "coverage": "menu-coverage-round128.json",
+      "note": "Reality shortId list and auto-add preview; Round129 supersedes only actual apply/probe gaps."
+    },
+    {
+      "round": 127,
+      "productHead": "b7143f2bb",
+      "coverage": "menu-coverage-round127.json",
+      "note": "stale unlocked lock removal and gRPC diagnostics."
+    },
+    {
+      "round": 125,
+      "productHead": "9ccde6d5f",
+      "coverage": "menu-coverage-round125.json",
+      "note": "log rotation menu; Round129 adds real enable/disable evidence but not timer-active proof."
+    },
+    {
+      "round": 124,
+      "productHead": "d34cb5ab2",
+      "coverage": "menu-coverage-round124.json",
+      "note": "update source, log cleanup, service reload/logs and navigation fixes."
+    },
+    {
+      "round": 123,
+      "coverage": "menu-coverage-round123.json",
+      "note": "isolated TLS/WS Nginx port change and typed result display fixture."
+    },
+    {
+      "round": 122,
+      "productHead": "8b3505c42",
+      "coverage": "menu-coverage-round122.json",
+      "report": "report.md#历史状态指针round122",
+      "ci": "evidence/round122-20261215/ci/runs-3c7f17ea3.json",
+      "note": "latest complete 18-screen baseline, not current final-SHA visual acceptance."
+    },
+    {
+      "round": 121,
+      "productHead": "340d91953",
+      "coverage": "menu-coverage-round121.json",
+      "report": "report.md",
+      "ci": "evidence/round121-20261215/ci-340d91953.json",
+      "note": "14 r121a + 4 r121b screens; 7 success/1 cancelled recorded historically."
+    },
+    {
+      "round": 120,
+      "productHead": "00931593c",
+      "coverage": "menu-coverage-round120.json",
+      "report": "report.md",
+      "ci": "evidence/round120-20261215/ci-00931593c.json",
+      "note": "8/8 CI; result language and stable diagnostics."
+    },
+    {
+      "round": 119,
+      "productHead": "efeec0661",
+      "coverage": "menu-coverage-round119.json",
+      "report": "report.md",
+      "ci": "evidence/round119-20261215/ci-efeec0661.json",
+      "note": "8/8 CI success; result navigation consistency; PTY target captured but collector exit timed out."
+    },
+    {
+      "round": 118,
+      "productHead": "244ec6cd8",
+      "coverage": "menu-coverage-round118.json",
+      "report": "report.md",
+      "evidenceHeadCI": "3dcb6a35c",
+      "note": "component preflight localization; evidence head 8/8 CI."
+    },
+    {
+      "round": 117,
+      "productHead": "0e8f444ab",
+      "coverage": "menu-coverage-round117.json",
+      "report": "report.md"
+    },
+    {
+      "round": 116,
+      "productHead": "8701de07b",
+      "coverage": "menu-coverage-round116.json",
+      "report": "report.md#round116"
+    },
+    {
+      "round": 115,
+      "productHead": "8701de07b",
+      "coverage": "menu-coverage-round115.json",
+      "report": "report-round115-20261214.md"
+    },
+    {
+      "round": 114,
+      "productHead": "65235b127",
+      "coverage": "menu-coverage-round114.json",
+      "report": "report-round114-20261214.md"
+    },
+    {
+      "round": 113,
+      "productHead": "caea579b3",
+      "coverage": "menu-coverage-round113.json",
+      "report": "report-round113-20261214.md"
+    },
+    {
+      "round": 112,
+      "productHead": "ba7ebcae8",
+      "coverage": "menu-coverage-round112.json",
+      "report": "report-round112-20261214.md"
+    },
+    {
+      "round": 111,
+      "productHead": "eef73adba",
+      "coverage": "menu-coverage-round111.json",
+      "report": "report-round111-20261214.md"
+    },
+    {
+      "round": 110,
+      "productHead": "d26dd41326fe759ea9f7abcbbe9fc71f267f1ea7",
+      "currentCoverage": "menu-coverage-round110.json",
+      "report": "report-round110-20261214.md",
+      "note": "Wide home fact columns and share-host session memory; not full visual or Goal acceptance."
+    },
+    {
+      "round": 109,
+      "productHead": "69e2f86eb",
+      "currentCoverage": "menu-coverage-round109.json",
+      "report": "report-round109-20261214.md"
+    }
+  ],
+  "evidenceHead": "605c271a75cab0ee01ef500c23082f437cf31978",
+  "productCIAllSuccess": true,
+  "previousProductCIAllSuccess": true,
+  "evidenceCIAllSuccess": true,
+  "round123Increment": {
+    "coverage": "menu-coverage-round123.json",
+    "evidence": "evidence/round123-20261215/tls-nginx-port/",
+    "note": "isolated Nginx/TLS WS port 8443->18446->8443 and service restoration; new-port client data plane/failure rollback/public ACME remain open"
+  },
+  "round155Increment": {
+    "evidence": "evidence/round155-20261218/",
+    "report": "report-cloud-round155-20261218.md",
+    "kind": "emulated-tls-ws-home-six-languages",
+    "result": "TLS+WS install verified by mode/transport/nginxVerified (rc=0 alone rejected as evidence); six PTY home captures at 80x24 on a real-systemd emulated host show Cert 1 day in zh/en/fr/fa/ru/ko; PTY guard needed TIOCSWINSZ 24x80",
+    "remaining": "client data plane, public ACME, BBR, interruption recovery, secondary and owner acceptance; deferred R154 sandbox items still open without a resource blocker"
+  },
+  "round156Increment": {
+    "evidence": "evidence/round156-20261218/",
+    "report": "report-cloud-round156-20261218.md",
+    "kind": "cert-ownership-preview-and-delivery-index",
+    "result": "xray cert clear --dry-run keeps 2 files with ownership-not-proven reasons and unchanged hashes; report.md and tasks.md carry the Round149-156 index",
+    "remaining": "P1-A port/backup stage signals, P1-C write-success pages, update precheck and VM client data plane remain open without a resource blocker"
+  }
+}

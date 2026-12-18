@@ -1,0 +1,24 @@
+Nodes and sharing / Change public entry port
+
+  × Change did not complete
+  Reason: Port 9443 is reserved for Reality internals. Choose another public
+  port.
+  Public entry port: 443
+  Nothing was committed; the previous port remains in effect.
+  Check the service status and logs, then retry; the previous port is still
+  active.
+
+──────────────────────────────────────────────────────────────────────────────
+1  Choose another port
+2  View diagnostic details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action ›
+
+
+
+
+
+
+
+

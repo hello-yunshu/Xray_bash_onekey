@@ -1,0 +1,61 @@
+  Idleleo · Xray Manager  0.2.0-phase04
+
+  ● Xray: active
+  Nginx: Not applicable
+  Protocol: None + ws · Public entry port: 18133
+  Users: 1 · Certificate: not applicable
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 1
+  Menu › Nodes and sharing
+
+  1  View node details
+  2  Show connection and sharing details
+  3  Inspect configuration summary
+  4  Change public entry port
+  5  Edit transport and domain…
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 4
+  Enter the new public port (1–65535). Enter 0 to cancel.
+
+  0  Cancel
+  › 18128
+  Nodes and sharing / Change public entry port
+
+  Node: ws
+  Current port: 18133
+  New port: 18128
+  Clients must update the connection port.
+  This moves the direct Xray listener; there is no separate Nginx front.
+  Checks for port conflicts and applicable config before the change.
+  Validation and failure recovery run through the existing transaction.
+  Connection links are hidden; press S to show them in this terminal.
+
+  S  Show old/new connection links
+  1  Confirm change
+  0  Cancel (default)
+  Confirm › 1
+  Nodes and sharing / Change public entry port
+
+  Configuration committed; business check incomplete
+  18133 → 18128
+  ✓ Configuration validated
+  ✓ Xray service is running
+  ! Client connection was not verified.
+  Reason: no probe verdict was reported
+  Check the running service and data plane first.
+
+  D  Run diagnostics
+  2  Execution details
+
+  0  Return to node management   ·   ?  Help   ·   L  Change language
+  Choose an action › 

@@ -1,0 +1,43 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (zh_CN.UTF-8): No such file or directory
+=== A. install old engine 26.10.31 (--keep-config)
+rc=0
+{'configSha256': 'edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018', 'preservedConfig': True, 'serviceActive': 'active', 'nginxVerified': True}
+installed_binary=Xray 26.10.31 (Xray, Penetrates Everything.) a4a3dff (go1.27.3 linux/amd64)
+config_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+meta_engineVersion=26.10.31 meta_port=443
+0	44bbdaf1-e405-45b4-8347-ef1ec8e58bfb	me@hey.run		primary=true
+units=active active 
+listen=0.0.0.0:443,0.0.0.0:80,127.0.0.1:10000,127.0.0.1:10085,[::]:443,[::]:80,
+=== B. upgrade to current candidate 26.11.9 (--keep-config)
+rc=0
+{'configSha256': 'edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018', 'preservedConfig': True, 'serviceActive': 'active', 'nginxVerified': True}
+installed_binary=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+config_sha=edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018
+meta_engineVersion=26.11.9 meta_port=443
+0	44bbdaf1-e405-45b4-8347-ef1ec8e58bfb	me@hey.run		primary=true
+units=active active 
+listen=0.0.0.0:443,0.0.0.0:80,127.0.0.1:10000,127.0.0.1:10085,[::]:443,[::]:80,
+=== C. re-apply the public port 8443 through the product and verify
+rc=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json;d=json.load(open("/tmp/c.json"));print({k:d.get(k) for k in ("changed","nginxUpdated","nginxVerified","oldSha256","newSha256")})
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+{"config": {"path": "/etc/idleleo/conf/xray/config.json", "sha256": "edca8cc8c7144cbba63471cc9557f4bf774268f36887a2d3cbe6ccfc0b6d9018", "matchesMetadata": true}, "service": {"xray": "active", "nginx": "active", "enabled": "enabled", "source": "systemctl", "sandbox": false}, "drift": []}
+listen=0.0.0.0:443,127.0.0.1:10000,127.0.0.1:10085,[::]:443,

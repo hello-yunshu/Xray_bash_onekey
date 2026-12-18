@@ -1,0 +1,24 @@
+  Menu › Utilisateurs
+
+  1  Lister les utilisateurs
+  2  Ajouter un utilisateur…
+  3  Supprimer un utilisateur…
+
+  0  Retour   ·   ?  Aide
+  L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

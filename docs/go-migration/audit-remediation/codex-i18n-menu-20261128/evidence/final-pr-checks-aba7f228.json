@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "pr": 182,
+  "headCommit": "aba7f228b401c235fdb4ce1045ec46f2c3d6a5dc",
+  "capturedAtUtc": "2026-11-28T17:28:18+00:00",
+  "checkCount": 33,
+  "stateCounts": {
+    "SKIPPED": 2,
+    "SUCCESS": 31
+  },
+  "checks": [
+    {
+      "name": "release-candidate-gate",
+      "state": "SKIPPED",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "release-gate",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Install (reality)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "rill-qualification",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Minimal Bootstrap (ubuntu:26.04)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "True Fresh Mode (tls)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Install (reality_nginx)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "True Fresh Install (Ubuntu 24.04)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "True Fresh Mode (reality)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "True Fresh Mode (relay)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "realroot",
+      "state": "SUCCESS",
+      "workflow": "Go real-root change acceptance (container)"
+    },
+    {
+      "name": "Install (tls)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Relay mixing and legacy-mode guards",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Stats Readout (ubuntu:24.04)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Install (relay)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "stage-parity",
+      "state": "SUCCESS",
+      "workflow": "Go parity stage gate"
+    },
+    {
+      "name": "preview",
+      "state": "SUCCESS",
+      "workflow": "Go preview qualification (NOT FOR RELEASE)"
+    },
+    {
+      "name": "Minimal Bootstrap (debian:12-slim)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Minimal Bootstrap (debian:13-slim)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Minimal Bootstrap (ubuntu:24.04)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "security-regression",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Minimal Bootstrap (quay.io/centos/centos:stream10)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Stats Readout (debian:12-slim)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Install (ws_grpc_xhttp)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "Stats Readout (quay.io/centos/centos:stream10)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "native-core-release-qualification",
+      "state": "SUCCESS",
+      "workflow": "Go production parity release qualification"
+    },
+    {
+      "name": "True Fresh Mode (reality_nginx)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "True Fresh Mode (ws_grpc_xhttp)",
+      "state": "SUCCESS",
+      "workflow": "Test Install"
+    },
+    {
+      "name": "scan",
+      "state": "SUCCESS",
+      "workflow": "Privacy Guard"
+    },
+    {
+      "name": "integration",
+      "state": "SUCCESS",
+      "workflow": "Rill Xray Agent"
+    },
+    {
+      "name": "verify",
+      "state": "SUCCESS",
+      "workflow": "Go CLI catalog"
+    },
+    {
+      "name": "generate-review-artifact",
+      "state": "SKIPPED",
+      "workflow": "Go CLI catalog"
+    },
+    {
+      "name": "scan",
+      "state": "SUCCESS",
+      "workflow": "Privacy Guard"
+    }
+  ],
+  "sourceRuns": [
+    "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/46170287818",
+    "https://github.com/hello-yunshu/Xray_bash_onekey/pull/182"
+  ],
+  "interpretation": "All active checks completed successfully; release-candidate-gate is policy skipped and generate-review-artifact is manual-dispatch-only. Strict OPS ledger remains NO_GO."
+}

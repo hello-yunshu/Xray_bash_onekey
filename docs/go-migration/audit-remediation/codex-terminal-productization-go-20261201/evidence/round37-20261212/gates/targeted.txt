@@ -1,0 +1,3 @@
+go test ./internal/host ./internal/cli -run TestRedactDiagnostic|TestMenuLog|TestMainMenuLogsRoute -count=1: PASS
+go test -race -count=1 ./internal/cli ./internal/host: PASS
+go test -count=1 ./...: PASS rc=0 (see go-test-all.log)

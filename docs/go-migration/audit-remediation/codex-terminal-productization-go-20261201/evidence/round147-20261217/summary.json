@@ -1,0 +1,124 @@
+{
+  "round": 147,
+  "candidate": "r145d / 6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "navigation": {
+    "kind": "real-idleleo-pty-navigation-no-mutation",
+    "records": 252,
+    "failures": [],
+    "elapsedSeconds": 433.3,
+    "pages": [
+      "home",
+      "language",
+      "users",
+      "selected",
+      "add-user",
+      "remove-preview",
+      "cancel"
+    ],
+    "languages": [
+      "zh",
+      "en",
+      "fr",
+      "fa",
+      "ru",
+      "ko"
+    ],
+    "sizes": [
+      "40x24",
+      "80x24",
+      "120x24",
+      "40x40",
+      "80x40",
+      "120x40"
+    ],
+    "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "boundary": "Separate processes against a two-user TLS+WS node. Add/remove stop before confirmation; cancel sends 0 at username prompt. Does not execute every business operation in every language/size."
+  },
+  "configShaBeforeAndAfter": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+  "resultRecords": 108,
+  "resultPages": 108,
+  "combinedDisplayCases": 360,
+  "layoutValidation": {
+    "nav": "final-frame-validation.json: 252 records / 0 bad",
+    "result": "results/final-frame-validation.json: 108 records / 0 bad"
+  },
+  "redaction": "Email aliases preserve the original byte width; a 10-byte example alias was used. pyte grid had wide-cell artifacts; primary width measurement uses final clear frame, not pyte display padding.",
+  "vtDiagnostic": {
+    "file": "nav/vt-validation.json",
+    "records": 252,
+    "reportedOverWidth": 48,
+    "acceptedForLayoutGate": false,
+    "reason": "Auxiliary pyte screen reconstruction produced wide-cell padding/split-line artifacts. The authoritative final-clear-frame validation reports 0 bad; this file is retained only to preserve the failed diagnostic, not as 48 product defects."
+  },
+  "boundary": "Structural final-frame checks only; no semantic language acceptance, native RTL shaping, physical terminal, all business operations per language, or owner sign-off.",
+  "gates": {
+    "candidateRebuilt": "r147a",
+    "idleleoSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "sameAsPTYCandidate": true,
+    "goTestAll": "PASS",
+    "goVetAll": "PASS",
+    "race": [
+      "internal/cli",
+      "internal/deploy",
+      "internal/xraycfg"
+    ],
+    "catalogMessages": 1562,
+    "i18nPythonTests": "56 PASS (remote with Go toolchain and complete workflow directory)",
+    "ledgerTransitionTests": "17 PASS",
+    "recoverBuildSha256": "ea00cd7c052011d062fecc0858695ff4dd94959cdf8a279a60051ef370d425d0",
+    "defaultAuditExport": "SKIP when IDLELEO_LOCALE_AUDIT_DIR is unset; targeted test verified",
+    "logs": "gates/",
+    "note": "The new test file changes only opt-in audit export; product source and binary are unchanged from df8db2579/r145d."
+  },
+  "restoreRollback": {
+    "kind": "real-service-failure-injection-automatic-transaction-rollback",
+    "exitCode": 1,
+    "journalState": "ROLLED_BACK",
+    "restoreTargets": 10,
+    "targetsMatchingPreRestoreSha256": 10,
+    "configSha256": "adf1be4cccb3f1599e8c79817e02ca7ffbfcf2c7143f7a1acae47ab74bd5e7c2",
+    "preRestoreMarkerUserPresent": true,
+    "preRestoreArchive": "10 managed files + manifest, readable",
+    "snapshotDirectoriesRemaining": 0,
+    "xrayActive": true,
+    "nginxActive": true,
+    "postRollbackClientProbe": "PASS: real client HTTP 200; doctor summary ok=9 warn=4 fail=0",
+    "evidence": "restore-rollback/",
+    "boundary": "One disposable TLS+WS container and one injected Xray restart failure. This proves automatic rollback for that failure, not interrupted-process/power-loss recovery, every restore error, public Internet probing or all topologies."
+  },
+  "screenshots": {
+    "representativePNG": 15,
+    "metadata": "screenshots/metadata.json",
+    "boundary": "VT reconstructions from real PTY/raw result bytes; not design mockups or physical terminal photos"
+  },
+  "privacy": {
+    "hygiene": "0 findings in the final scan; see gates/hygiene.log",
+    "credentialIdentifiers": "0 UUIDs, 0 share URIs, 0 real personal email addresses in public evidence; regex definitions in harness are not credentials"
+  },
+  "ci": {
+    "headSha": "bfa1f5bda70ac7318e694951bf5d041b1efd3a39",
+    "pullRequest": 182,
+    "attempt1": "ci/workflow-runs-attempt1.json and ci/test-install-attempt1.json",
+    "attempt2": "ci/test-install-attempt2.json",
+    "workflowsSucceededFirstAttempt": [
+      "Privacy Guard (2 runs)",
+      "Go CLI catalog",
+      "Go parity stage gate",
+      "Go real-root change acceptance",
+      "Go preview qualification",
+      "Go production parity release qualification"
+    ],
+    "testInstall": "FAILURE: 15 success, 7 image-pull failures, 1 consequential release-gate failure, 1 skipped on both attempts",
+    "finalAtThisSha": "NOT_ALL_GREEN; Docker Hub auth/rate-limit blocker remains. Do not classify unexecuted tests as pass.",
+    "newHeadRule": "A later documentation commit requires its own SHA snapshot.",
+    "latestCheckedHead": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+    "latestSnapshot": "evidence/round147-20261217/ci/head-9ba811c84-ci.json",
+    "latestResult": "6 workflows success; Test Install and real-root failure; 8 image-pull job failures + consequential release-gate; no unclassified assertion failure",
+    "finalArchiveHead": "PENDING_AFTER_CI_SNAPSHOT_COMMIT",
+    "finalCheckedHead": "ba6470a0fba9b625b17aed9950992742aa400385",
+    "finalSnapshot": "evidence/round147-20261217/ci/head-ba6470a0f-ci-final.json",
+    "finalResult": "6 workflows success; Test Install and real-root failure; 7 Test Install image-pull failures + realroot image-pull failure + consequential release-gate; 0 unclassified assertion failures, but unexecuted tests are not PASS",
+    "finalArchiveHeadNote": "This pointer update is local final documentation; if committed it creates a new SHA requiring a fresh snapshot."
+  }
+}

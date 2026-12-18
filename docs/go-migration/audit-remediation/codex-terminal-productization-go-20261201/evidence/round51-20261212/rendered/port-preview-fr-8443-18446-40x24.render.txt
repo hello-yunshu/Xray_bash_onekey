@@ -1,0 +1,24 @@
+
+  Nœud : raw
+  Port actuel : 8443
+  Nouveau port : 18446
+  Les clients doivent mettre à jour le
+  port de connexion.
+  Cela déplace l’écoute directe de
+  Xray ; il n’y a pas de façade Nginx
+  séparée.
+  Vérifie les conflits de port et la
+  configuration applicable avant le
+  changement.
+  La validation et la reprise sur
+  échec passent par la transaction
+  existante.
+  Les liens de connexion sont masqués
+  ; appuyez sur S pour les afficher
+  dans ce terminal.
+
+  S  Afficher les liens de connexion
+     avant/après
+  1  Confirmer le changement
+  0  Annuler (par défaut)
+  Confirmer ›

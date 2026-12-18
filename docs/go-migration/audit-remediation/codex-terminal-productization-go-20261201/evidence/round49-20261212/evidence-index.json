@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "round": 49,
+  "date": "2026-12-12",
+  "candidateCommit": "7709a08d35dd82584777abb1a88428e930be8338",
+  "candidateSha256": "c988c8386da7e1ef1e766034102a12cb1d7d0ddc923d231712bbe078592d5067",
+  "report": "../../report-round49-20261212.md",
+  "coverage": "../../menu-coverage-round49.json",
+  "checksums": "SHA256SUMS",
+  "overall": "GOAL_NO_GO_OPEN",
+  "notes": [
+    "Six-language result-error at 80x24; en/zh/fr at 40x24 only",
+    "fa/ru/ko 40x24 not covered after harness marker timeout; no fake frames",
+    "Every completed rollback restored config hash and Xray 8443; fault rule removed",
+    "legacy/relay read-only screens independently reviewed PASS with topology limits"
+  ]
+}

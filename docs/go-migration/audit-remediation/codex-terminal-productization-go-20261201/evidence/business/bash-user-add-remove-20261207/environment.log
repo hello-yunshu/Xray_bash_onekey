@@ -1,0 +1,8 @@
+host=Ubuntu 24.04 Docker host 192.168.3.223
+container_image=idleleo-e2e:24.04
+network=bridge; no host port bindings
+container_mode=privileged, disposable test container; systemd running
+bash_source_commit=0fa7052e51b9bd7e6ffb46bc86befb006034da3c
+xray_version=26.11.9
+actual_client=the same Xray 26.11.9 Linux binary as server, via local SOCKS5
+probe=http://1.1.1.1/cdn-cgi/trace

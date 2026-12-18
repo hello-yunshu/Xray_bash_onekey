@@ -1,0 +1,56 @@
+[
+  {
+    "id": "zh-40x24-object-hub",
+    "lang": "zh",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/zh-40x24-object-hub.pty.log",
+    "text": "  阻断的国家/地区与自定义列表 / Guard\n  与阻断\n\n  添加或删除已保存对象。只有返回并选择\n  “应用”后才会生效。\n  国家/地区 · 0 项\n  自定义域名 · 已停用 · 0 项\n  自定义 IP 地址 · 已停用 · 0 项\n\n  C  国家/地区\n  D  自定义域名\n  I  自定义 IP 地址\n\n  0  返回上一级\n\n  选择操作 ›\n"
+  },
+  {
+    "id": "en-40x24-object-hub",
+    "lang": "en",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/en-40x24-object-hub.pty.log",
+    "text": "  Blocked countries and custom lists /\n  Guard and blocking\n\n  Add or remove saved objects. Changes\n  apply only after you return and\n  choose Apply.\n  Countries/regions · 0 entries\n  Custom domains · Disabled · 0\n  entries\n  Custom IP addresses · Disabled · 0\n  entries\n\n  C  Countries/regions\n  D  Custom domains\n  I  Custom IP addresses\n\n  0  Back\n\n  Choose an action ›\n"
+  },
+  {
+    "id": "fr-40x24-object-hub",
+    "lang": "fr",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/fr-40x24-object-hub.pty.log",
+    "text": "  Pays/régions et listes\n  personnalisées bloqués / Guard et\n  blocage\n\n  Ajoutez ou supprimez des objets\n  enregistrés. Les changements ne sont\n  appliqués qu’après retour et choix\n  d’application.\n  Pays/régions · 0 entrées\n  Domaines personnalisés · Désactivé ·\n  0 entrées\n  Adresses IP personnalisées ·\n  Désactivé · 0 entrées\n\n  C  Pays/régions\n  D  Domaines personnalisés\n  I  Adresses IP personnalisées\n\n  0  Retour\n\n  Choisissez une action ›\n"
+  },
+  {
+    "id": "fa-40x24-object-hub",
+    "lang": "fa",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/fa-40x24-object-hub.pty.log",
+    "text": "  کشورها/مناطق و فهرست‌های سفارشی\n  مسدودشده / Guard و مسدودسازی\n\n  اشیای ذخیره‌شده را اضافه یا حذف کنید.\n  تغییرات تنها پس از بازگشت و انتخاب\n  اعمال می‌شوند.\n  کشورها/مناطق · 0 مورد\n  دامنه‌های سفارشی · غیرفعال · 0 مورد\n  نشانی‌های IP سفارشی · غیرفعال · 0\n  مورد\n\n  C  کشورها/مناطق\n  D  دامنه‌های سفارشی\n  I  نشانی‌های IP سفارشی\n\n  بازگشت  0\n\n  یک گزینه انتخاب کنید ›\n"
+  },
+  {
+    "id": "ru-40x24-object-hub",
+    "lang": "ru",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/ru-40x24-object-hub.pty.log",
+    "text": "  Заблокированные страны/регионы и\n  свои списки / Guard и блокировка\n\n  Добавляйте и удаляйте сохранённые\n  объекты. Изменения применятся только\n  после возврата и выбора «Применить».\n  Страны/регионы · 0 записей\n  Свои домены · Отключено · 0 записей\n  Свои IP-адреса · Отключено · 0\n  записей\n\n  C  Страны/регионы\n  D  Свои домены\n  I  Свои IP-адреса\n\n  0  Назад\n\n  Выберите действие ›\n"
+  },
+  {
+    "id": "ko-40x24-object-hub",
+    "lang": "ko",
+    "columns": 40,
+    "rows": 24,
+    "candidateSha256": "bf246f4067c1dcd336b6fef349b0ba1b1239af511583449ff32c89e66d2dc340",
+    "raw": "raw/ko-40x24-object-hub.pty.log",
+    "text": "  차단된 국가/지역 및 사용자 지정 목록\n  / Guard 및 차단\n\n  저장된 객체를 추가하거나 제거합니다.\n  돌아가서 적용을 선택한 후에만 변경\n  사항이 적용됩니다.\n  국가/지역 · 0개 항목\n  사용자 지정 도메인 · 비활성화됨 ·\n  0개 항목\n  사용자 지정 IP 주소 · 비활성화됨 ·\n  0개 항목\n\n  C  국가/지역\n  D  사용자 지정 도메인\n  I  사용자 지정 IP 주소\n\n  0  뒤로\n\n  작업을 선택하세요 ›\n"
+  }
+]

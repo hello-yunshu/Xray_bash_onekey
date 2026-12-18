@@ -1,0 +1,155 @@
+diff --git a/internal/cli/menu.go b/internal/cli/menu.go
+index 5a076630a..f6cab91d0 100644
+--- a/internal/cli/menu.go
++++ b/internal/cli/menu.go
+@@ -1540,7 +1540,12 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
+ 		OverflowNotice: i18n.T(cfg.lang, "menu.overflow"),
+ 		Footer:         menuShortcutRows(cfg.lang, caps, "0", "menu.exit"),
+ 	}
+-	card := []menuRow{menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)}
++	nginx := menuServiceRow(cfg.lang, "menu.nginx", data.NginxService)
++	if nginx.Tone == menuToneHealthy {
++		nginx.Tone = menuToneNormal
++		nginx.AccentMarker = true
++	}
++	card := []menuRow{nginx}
+ 	if data.Relay.State == menuDataKnown {
+ 		card = append(card,
+ 			menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayListen"), data.Relay.Value.Listener), Tone: menuToneMuted, Wrap: true},
+@@ -1560,14 +1565,6 @@ func renderHomeRelay(opts Options, cfg config, caps menuTerminalCaps, data menuD
+ 	} else {
+ 		card = append(card, menuRow{Text: i18n.T(cfg.lang, "menu.home.relayForwardUnverified"), Tone: menuToneWarning, Wrap: true})
+ 	}
+-	port := i18n.T(cfg.lang, "menu.unknown")
+-	if data.PublicPort.State == menuDataKnown {
+-		port = data.PublicPort.Value
+-	}
+-	card = append(card,
+-		menuRow{Text: fmt.Sprintf(i18n.T(cfg.lang, "menu.home.relayPort"), port), Tone: menuToneMuted},
+-		menuRow{Text: i18n.T(cfg.lang, "menu.home.relayNoXray"), Tone: menuToneMuted, Wrap: true},
+-	)
+ 	for i := range card {
+ 		card[i].Card = true
+ 	}
+diff --git a/internal/cli/menu_daily_data_test.go b/internal/cli/menu_daily_data_test.go
+index bab003fc5..341548d6e 100644
+--- a/internal/cli/menu_daily_data_test.go
++++ b/internal/cli/menu_daily_data_test.go
+@@ -326,6 +326,12 @@ func TestRenderRelayHomeDistinguishesNginxFromForwarding(t *testing.T) {
+ 	if strings.Contains(text, i18n.T("en", "menu.home.relayForwardStopped")) {
+ 		t.Errorf("running Nginx must not be shown as a forwarding outage: %q", text)
+ 	}
++	if strings.Contains(text, i18n.T("en", "menu.home.relayPort")) {
++		t.Errorf("relay home repeats the listener's public port: %q", text)
++	}
++	if strings.Contains(text, i18n.T("en", "menu.home.relayNoXray")) {
++		t.Errorf("relay home repeats the disabled Users category: %q", text)
++	}
+ }
+ 
+ func menuValueUnverified() menuDataValue[bool] {
+diff --git a/internal/cli/menu_install.go b/internal/cli/menu_install.go
+index 786f0b691..753a5e165 100644
+--- a/internal/cli/menu_install.go
++++ b/internal/cli/menu_install.go
+@@ -494,12 +494,23 @@ func menuInstallRelay(ctx context.Context, scanner *bufio.Scanner, opts Options,
+ 		{Text: i18n.T(cfg.lang, "menu.install.relay.result.unverified"), Tone: menuToneWarning, Card: true, Wrap: true},
+ 	}
+ 	for _, w := range report.Warnings {
+-		rows = append(rows, menuRow{Text: "! " + sanitizeMenuText(w), Tone: menuToneWarning, Card: true, Wrap: true})
++		rows = append(rows, menuInstallWarningRow(w))
+ 	}
+ 	menuRenderUpdateResult(opts, cfg, "menu.install.result.title.relay", rows)
+ 	menuWaitForUserResultReturn(ctx, scanner, opts, cfg)
+ }
+ 
++func menuInstallWarningRow(w string) menuRow {
++	label, tone := "! ", menuToneWarning
++	if strings.HasPrefix(strings.ToLower(strings.TrimSpace(w)), "nginx version:") {
++		// The installer transports the verified binary version in its warnings
++		// field. Keep this informational detail neutral so it does not compete
++		// with actionable warnings.
++		label, tone = "i ", menuToneMuted
++	}
++	return menuRow{Text: label + sanitizeMenuText(w), Tone: tone, Card: true, Wrap: true}
++}
++
+ // menuLocalizedBool keeps a boolean readable in the operator's language instead
+ // of printing a raw Go %t value.
+ func menuLocalizedBool(lang string, value bool) string {
+diff --git a/internal/cli/menu_test.go b/internal/cli/menu_test.go
+index 008b4e48d..e551d079b 100644
+--- a/internal/cli/menu_test.go
++++ b/internal/cli/menu_test.go
+@@ -1195,7 +1195,7 @@ func TestPublicPortFailureStateNamesOnlyStableFailurePoint(t *testing.T) {
+ 	if !strings.Contains(out.String(), "8443") || !strings.Contains(out.String(), "xray-test") {
+ 		t.Fatalf("rejected preview result lost the retained port or reason: %q", out.String())
+ 	}
+-	if !strings.Contains(out.String(), "Check the service status and logs") {
++	if !strings.Contains(out.String(), "Choose a different public port and retry.") {
+ 		t.Fatalf("failed result page omitted the next step: %q", out.String())
+ 	}
+ }
+@@ -1735,8 +1735,11 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
+ 	if code != 0 {
+ 		t.Fatalf("relay menu exit=%d stderr=%q", code, errOut.String())
+ 	}
+-	if !strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
+-		t.Errorf("relay home omitted not-applicable note: %q", out.String())
++	if strings.Contains(out.String(), i18n.T("en", "menu.home.relayNoXray")) {
++		t.Errorf("relay home repeats the disabled Users category with an extra note: %q", out.String())
++	}
++	if !strings.Contains(out.String(), "2  "+i18n.T("en", "menu.category.2")+" ("+i18n.T("en", "menu.notApplicable")+")") {
++		t.Errorf("relay home must retain the disabled Users category: %q", out.String())
+ 	}
+ 	if !strings.Contains(out.String(), Version) {
+ 		t.Errorf("relay home version should be inline with its title: %q", out.String())
+@@ -1746,6 +1749,17 @@ func TestRelayHomeMarksUsersNotApplicableAndBlocksRoute(t *testing.T) {
+ 	}
+ }
+ 
++func TestMenuInstallWarningRowKeepsNginxVersionInformational(t *testing.T) {
++	version := menuInstallWarningRow("nginx version: nginx/1.30.6")
++	if version.Tone != menuToneMuted || !strings.HasPrefix(version.Text, "i ") {
++		t.Fatalf("Nginx version should render as neutral information: %#v", version)
++	}
++	warning := menuInstallWarningRow("managed nginx: local-IP guard skipped")
++	if warning.Tone != menuToneWarning || !strings.HasPrefix(warning.Text, "! ") {
++		t.Fatalf("actionable warning lost its warning treatment: %#v", warning)
++	}
++}
++
+ func TestMenuHomeTitleKeepsVersionInlineWithinCommonWidths(t *testing.T) {
+ 	compact := menuHomeTitle("en", 40, "menu.title", false)
+ 	if displayColumns(compact) > 40 || !strings.Contains(compact, Version) || !strings.HasPrefix(compact, "Idleleo ") {
+diff --git a/internal/i18n/catalog.json b/internal/i18n/catalog.json
+index e9b30c5ec..f6c69d993 100644
+--- a/internal/i18n/catalog.json
++++ b/internal/i18n/catalog.json
+@@ -2285,18 +2285,18 @@
+       "sourceHash": "f7255c8b3c22687d1c1e83362d5e09496835e7c7a48fcb06dc42059864d0e576"
+     },
+     "menu.port.result.failedNext": {
+-      "source": "Check the service status and logs, then retry; the previous port is still active.",
++      "source": "Choose a different public port and retry.",
+       "context": "Go CLI public-port result: retained state after a failed apply; tells the operator what to inspect next.",
+       "translations": {
+-        "en": "Check the service status and logs, then retry; the previous port is still active.",
+-        "zh": "请检查服务状态和日志后重试；原端口仍然生效。",
+-        "fr": "Vérifiez l’état du service et les journaux, puis réessayez ; le port précédent reste actif.",
+-        "fa": "وضعیت سرویس و گزارش‌ها را بررسی کنید و دوباره تلاش کنید؛ پورت قبلی همچنان فعال است.",
+-        "ru": "Проверьте состояние службы и журналы, затем повторите попытку; прежний порт по-прежнему активен.",
+-        "ko": "서비스 상태와 로그를 확인한 후 다시 시도하세요. 이전 포트는 계속 사용 중입니다."
++        "en": "Choose a different public port and retry.",
++        "zh": "请选择其他对外端口后重试。",
++        "fr": "Choisissez un autre port public puis réessayez.",
++        "fa": "یک درگاه عمومی دیگر انتخاب کنید و دوباره تلاش کنید.",
++        "ru": "Выберите другой внешний порт и повторите попытку.",
++        "ko": "다른 공용 포트를 선택한 후 다시 시도하세요."
+       },
+       "reviewStatus": "unreviewed",
+-      "sourceHash": "1b54adff1ae7a449771aabca55cf8db4c75ff27e4d46ad3f69253ecdf7b2c8f2"
++      "sourceHash": "a6c0d09ef47bda00aec2a7a02c156bb638f58a8ed2865180a50e8a272525c803"
+     },
+     "menu.port.result.next": {
+       "source": "Update the client connection information.",

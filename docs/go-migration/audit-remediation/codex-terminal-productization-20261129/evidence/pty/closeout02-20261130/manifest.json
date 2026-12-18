@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "round": "closeout02-20261130",
+  "createdAt": "2026-12-01",
+  "candidate": {
+    "binary": "idleleo",
+    "sha256": "91ca221dece6b5b789da5e51f4a365280964ddda510bd2679d5a3079302e8dd3",
+    "recoverSha256": "cd2b12187192612d03fd35753dbfdccb1c9c6dd2836d937395250b3e6509371c",
+    "os": "linux",
+    "arch": "arm64"
+  },
+  "renderer": "evidence/pty/render_full_pty.py (pyte+Pillow, Menlo/STHeiti/AppleSDGothicNeo)",
+  "note": "PTY transcripts rendered to PNG, not physical screenshots. Fixtures are synthetic; no UUID/URI/private key present.",
+  "files": [
+    {
+      "name": "home-empty-en-80x24.png",
+      "bytes": 28003,
+      "sha256": "7c2a61129c595103b947d51d7cd709d0faf066ac6664b67179c58d04b85d06a5"
+    },
+    {
+      "name": "home-empty-en-80x24.pty.log",
+      "bytes": 1370,
+      "sha256": "64a75196599d5fd191f44f788a65485add5a7b1de80fdd39de4c2053dbe69af6"
+    },
+    {
+      "name": "home-legacy-zh-80x24.png",
+      "bytes": 27769,
+      "sha256": "b0e0954dbd84cbd5863f0923fc621bea777d5b1a5831466db73011945efeeda3"
+    },
+    {
+      "name": "home-legacy-zh-80x24.pty.log",
+      "bytes": 782,
+      "sha256": "0ff48361467eb7fc00f29af0fefdf052c79741d8080fd7b403ce354c4f0903eb"
+    },
+    {
+      "name": "home-node-en-40x24-ascii.png",
+      "bytes": 21666,
+      "sha256": "9d2611be2a35cecec7811a4b24ba875b9a994800ecbabca280d2aa9444701dfd"
+    },
+    {
+      "name": "home-node-en-40x24-ascii.pty.log",
+      "bytes": 506,
+      "sha256": "0a4d0a433ecbf4a0f4e3a745e1a98094e18c91b3ded0a62f1a1beafbb912d024"
+    },
+    {
+      "name": "home-node-en-80x24.png",
+      "bytes": 26686,
+      "sha256": "7c86be6ed461a43b5ab9e6e5ce95bd5529ce5ec6f494385b7855b0e2e7c4d56f"
+    },
+    {
+      "name": "home-node-en-80x24.pty.log",
+      "bytes": 1115,
+      "sha256": "86819907daf49de8d2bbfef81f1543d832143906b75e3e5aa1355232d53d13bf"
+    },
+    {
+      "name": "home-node-zh-120x24.png",
+      "bytes": 34325,
+      "sha256": "2ec36815f48164a95c6108458ec1dd5507353c6e49abdc92bcc9f23e01dcb77c"
+    },
+    {
+      "name": "home-node-zh-120x24.pty.log",
+      "bytes": 1103,
+      "sha256": "46e40f0d42185980de9d1adf1e274959f81d8f4ab383da9fd2d552d10880f3f8"
+    },
+    {
+      "name": "home-node-zh-40x24.png",
+      "bytes": 30484,
+      "sha256": "4104b56c173a15c1ab623b3f8f52abe96a8b39c94902a0e15ed70e99280214a9"
+    },
+    {
+      "name": "home-node-zh-40x24.pty.log",
+      "bytes": 993,
+      "sha256": "19cf966daa2be3760c398e7567d664b368d50a5d115bd67ca2052698f7c6b0f2"
+    },
+    {
+      "name": "home-node_tls-en-80x24.png",
+      "bytes": 30349,
+      "sha256": "1eeaacfb02d02a4c6e430917b606db813e1ec84c4077fd00be331eae6687d62a"
+    },
+    {
+      "name": "home-node_tls-en-80x24.pty.log",
+      "bytes": 1461,
+      "sha256": "ebae4361921f0011ec881262d1b9a838e545ecf069379e2a9e00dd3d15344683"
+    },
+    {
+      "name": "home-relay-en-80x24.png",
+      "bytes": 31013,
+      "sha256": "e9095839dc6c84256ce598089702529199c6b0e76d6ea87666a9177f357c313f"
+    },
+    {
+      "name": "home-relay-en-80x24.pty.log",
+      "bytes": 1211,
+      "sha256": "313fd95018440591f184d17fb34e71c25ac7fab5aa6d47a024487a4d6cb71253"
+    },
+    {
+      "name": "home-relay-zh-40x24.png",
+      "bytes": 35844,
+      "sha256": "a721202eb98d5362d31b3bb8e96fa68429fb73162b04e7e48ab50a150b216946"
+    },
+    {
+      "name": "home-relay-zh-40x24.pty.log",
+      "bytes": 1024,
+      "sha256": "c68116375e4ed966b022aef482bee7374fc95469d4033968f7c4c24b96df5c31"
+    }
+  ]
+}

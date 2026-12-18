@@ -1,0 +1,732 @@
+{
+ "schemaVersion": 1,
+ "kind": "round-3 evidence index with redaction rescan",
+ "root": "evidence/business/terminal-round3-20261204",
+ "fileCount": 110,
+ "totalBytes": 1481651,
+ "bySuffix": {
+  ".err": 3,
+  ".json": 4,
+  ".log": 47,
+  ".png": 48,
+  ".py": 4,
+  ".sh": 1,
+  ".txt": 3
+ },
+ "redactionRescan": {
+  "scannedSuffixes": [
+   ".csv",
+   ".err",
+   ".json",
+   ".log",
+   ".md",
+   ".out",
+   ".py",
+   ".sh",
+   ".txt"
+  ],
+  "scannedFiles": 62,
+  "patterns": [
+   "vless-uuid",
+   "vless-uri",
+   "reality-public-key",
+   "reality-short-id",
+   "share-uri-json",
+   "shortid-json",
+   "private-key-pem"
+  ],
+  "hits": [],
+  "clean": true
+ },
+ "files": [
+  {
+   "path": "before/add-user-confirm.png",
+   "bytes": 16571,
+   "sha256": "78298025560261161473b479f77cc1cd5754eeff874ed2effecb808c3e188c9d"
+  },
+  {
+   "path": "before/cert-renew-confirm.png",
+   "bytes": 22151,
+   "sha256": "29d04f691fcf29542ac197734ebe039c6148d811864fcd168638d196de7b767f"
+  },
+  {
+   "path": "before/cert-status.png",
+   "bytes": 26865,
+   "sha256": "267877ce8ce7a5ef65f705b47b4a666edebe6aad58dfa2e4853779142b86e4a5"
+  },
+  {
+   "path": "before/home-zh.png",
+   "bytes": 32992,
+   "sha256": "f96c13eeebcc013646f6544af3c643bee89ca61b080235228e8a6bef237cac71"
+  },
+  {
+   "path": "before/port-preview.png",
+   "bytes": 21504,
+   "sha256": "6e0a75147ed97b15939d71c942205d175cdda317ce405cf49f4a47f338af0348"
+  },
+  {
+   "path": "before/result-cancel.png",
+   "bytes": 8555,
+   "sha256": "84bec04ce0993944e70736f7b68df06c79b6d4bbe0e6eaf4cce74cf26c7b1a6f"
+  },
+  {
+   "path": "before-after/add-user-confirm.png",
+   "bytes": 25073,
+   "sha256": "0666f997b4eb4eed4e8c002811478e0f0fee5ed5595b987553bba1111bbdce17"
+  },
+  {
+   "path": "before-after/cert-renew-confirm.png",
+   "bytes": 68759,
+   "sha256": "b5563d3867a6a0b93619613abca1b6eb694e0a9da9db20bad9e20b0f8e888e2f"
+  },
+  {
+   "path": "before-after/cert-status.png",
+   "bytes": 51654,
+   "sha256": "f739fd5a1a01f5fbaf6e0ff5d8114308823858fabdfb523462390d5843144f8f"
+  },
+  {
+   "path": "before-after/home-zh.png",
+   "bytes": 40003,
+   "sha256": "7fef31a6ba561dda7168850a247f9138b532a74ea28396a3943d16d27ea266fa"
+  },
+  {
+   "path": "before-after/port-preview.png",
+   "bytes": 50012,
+   "sha256": "70b847ffc7fa96280ece941a4359c91a654eb38fa0caa78a18974d2c96adb756"
+  },
+  {
+   "path": "before-after/result-cancel.png",
+   "bytes": 23707,
+   "sha256": "5d8f791cb8f8f3c40a9b54944e2f9a2252c21981b66ed7a0b81c565371c02c68"
+  },
+  {
+   "path": "business/apply-8443.err",
+   "bytes": 13,
+   "sha256": "5084f8cbb6034b51dded4615b501e177d2cb311efe036c6152c55b4b8e6d2bf9"
+  },
+  {
+   "path": "business/apply-8443.json",
+   "bytes": 1615,
+   "sha256": "db9f14d5856525088aee371281495a3d25682b5cf0cf7f953a52b741ec563ce6"
+  },
+  {
+   "path": "business/listeners-after-port-change.txt",
+   "bytes": 96,
+   "sha256": "acae02fb2bc28d9a48213a22a6cc1745552db699e4f7c44a3b6129a25e395c71"
+  },
+  {
+   "path": "business/listeners-after-revert.txt",
+   "bytes": 185,
+   "sha256": "ccc316c96806c00313a8e785145aa9e3612df16e64fa691a20e8d9c1beece99e"
+  },
+  {
+   "path": "business/port-cancel-zero-write.txt",
+   "bytes": 220,
+   "sha256": "736e91135b508bdb58939e136fe8c76023ca464003e5fded2918169840acf3a7"
+  },
+  {
+   "path": "business/revert-to-443.err",
+   "bytes": 14,
+   "sha256": "3ff391952f7d32f216c39fbff02d8ba459b00fb1ffe4eed74fcb68d522e36000"
+  },
+  {
+   "path": "business/revert-to-443.json",
+   "bytes": 1614,
+   "sha256": "3308ffba47be3bdbabe63bf3cebe5d3a2ff7be54eb776d7947a99f1f927c621e"
+  },
+  {
+   "path": "business/status-after-port-change.err",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "business/status-after-port-change.json",
+   "bytes": 537,
+   "sha256": "2f72f02dfbd6b35a285bfe4348bd29a338c2065097d37f360b25ac493b7e5443"
+  },
+  {
+   "path": "frame-manifest.json",
+   "bytes": 16027,
+   "sha256": "7a3288447a3dd14e76134579d1e6c589b6cd3d6a86f4ebd44f8b17a3b03ad091"
+  },
+  {
+   "path": "harness/build_frames.py",
+   "bytes": 12736,
+   "sha256": "099d11ca640fa661eb37da4b262feb3feb6345de62db9ac4194a38cd3c65c07c"
+  },
+  {
+   "path": "harness/business_capture.sh",
+   "bytes": 3051,
+   "sha256": "1bc0616f5250f2d8188abc2734d153d66ed224dfcf71279ed9649eec3451faf9"
+  },
+  {
+   "path": "harness/index_round3.py",
+   "bytes": 5412,
+   "sha256": "3d48e8de1812e259256daffefc481bdaa5ea7ed3abd221cef169cad097999384"
+  },
+  {
+   "path": "harness/r3_capture.py",
+   "bytes": 13548,
+   "sha256": "5ebc0b45f00cf34f0deddf0edb616778d04f9d7490990f38e261a21cb2366d16"
+  },
+  {
+   "path": "harness/verify_index.py",
+   "bytes": 2320,
+   "sha256": "8e768b8bf621559b281dd12305084a3a488f1ab6059ef972cb69a30844af3b9e"
+  },
+  {
+   "path": "redacted/add-user-confirm-en-80x24.pty.log",
+   "bytes": 2742,
+   "sha256": "5cf763cdcb30031ea92bef1675d2e6c2a078f2004d507d1fe071929f0661e21e"
+  },
+  {
+   "path": "redacted/add-user-input-en-80x24.pty.log",
+   "bytes": 1770,
+   "sha256": "8c8124f0e869bb39f39f8bd89c4e9b6ceba7bbb0010954062ecf0d301055c6f0"
+  },
+  {
+   "path": "redacted/add-user-result-en-80x24.pty.log",
+   "bytes": 3349,
+   "sha256": "fe000224db805780c55024932d498e35035c4967791e252c30d7d72d1f09bdbc"
+  },
+  {
+   "path": "redacted/cert-menu-renew-zh-80x24.pty.log",
+   "bytes": 1481,
+   "sha256": "9c9bc9310bc8374cd8c85dc4a147b298c915b829ab8957dcbedbda9db9822526"
+  },
+  {
+   "path": "redacted/cert-menu-return-zh-80x24.pty.log",
+   "bytes": 2481,
+   "sha256": "422d4c8a5e1517f9ad11b2e1bd0efc110ce436257e070b906856909ced738f2a"
+  },
+  {
+   "path": "redacted/cert-menu-return2-zh-80x24.pty.log",
+   "bytes": 4177,
+   "sha256": "fc48e5a194058479f5a021fb1d2606963bf28b05afe895a12f14699403dcf8a5"
+  },
+  {
+   "path": "redacted/cert-menu-zh-80x24.pty.log",
+   "bytes": 1481,
+   "sha256": "9c9bc9310bc8374cd8c85dc4a147b298c915b829ab8957dcbedbda9db9822526"
+  },
+  {
+   "path": "redacted/cert-renew-cancel-zh-80x24.pty.log",
+   "bytes": 3229,
+   "sha256": "5709fa8ab13d9a14c91666277d74c36ed337a642a58f9a157fee7a12499a8273"
+  },
+  {
+   "path": "redacted/cert-renew-confirm-zh-80x24.pty.log",
+   "bytes": 2582,
+   "sha256": "1012b3baaf8e8ae5dba2a400afc37e934d587c5841a96f27c4bae8101d15e50f"
+  },
+  {
+   "path": "redacted/cert-status-zh-80x24.pty.log",
+   "bytes": 1945,
+   "sha256": "c26041ad8269af8472b931bfa1ccbae3c80e340bc239c372fa73a8436b0e6120"
+  },
+  {
+   "path": "redacted/home-ascii-40x24.pty.log",
+   "bytes": 408,
+   "sha256": "d0135a33914563d0043379daa7ae5545f2f7350dbc8c185318f64533effccfe0"
+  },
+  {
+   "path": "redacted/home-en-80x24.pty.log",
+   "bytes": 1020,
+   "sha256": "831e194fd95304cf94b95d1e4c14c7455a976700e35011c34c54ede9a148965f"
+  },
+  {
+   "path": "redacted/home-fa-80x24.pty.log",
+   "bytes": 1218,
+   "sha256": "d0ba5c286b7c583a4aa56a1229a59fccc4648c16d01c7e55a3f31e1e06e7f0be"
+  },
+  {
+   "path": "redacted/home-fault-zh-80x24.pty.log",
+   "bytes": 1167,
+   "sha256": "18754699e2addb3dc90d472579e00351be8fc1fbf9058a01c5779644ef0e103b"
+  },
+  {
+   "path": "redacted/home-fr-80x24.pty.log",
+   "bytes": 1136,
+   "sha256": "9635e758aa52ef9e051bcbdf62929cf5296e5a8bdfc8f303fc1391c5ac06624d"
+  },
+  {
+   "path": "redacted/home-ko-80x24.pty.log",
+   "bytes": 1023,
+   "sha256": "c1b63a758142c06833e2a2f381fe543652d840008c35595439171b18a9579525"
+  },
+  {
+   "path": "redacted/home-new-zh-80x24.pty.log",
+   "bytes": 556,
+   "sha256": "98c1b51f8e855c44ff81704da9038822088d8355bbb25b66ba9b677ead14dc8f"
+  },
+  {
+   "path": "redacted/home-nocolor-en-80x24.pty.log",
+   "bytes": 813,
+   "sha256": "79807a209526de2d073a5828d515439e4a2d9d7530f4a3e3ba72db092546035c"
+  },
+  {
+   "path": "redacted/home-return-zh-80x24.pty.log",
+   "bytes": 3239,
+   "sha256": "7fe21fb5576c5dbd159f0065efeeb61986d2010bfc22e76445810e09d055a2db"
+  },
+  {
+   "path": "redacted/home-ru-80x24.pty.log",
+   "bytes": 1330,
+   "sha256": "99f6279c3ca7a51cf701af1781e23693283ae0c5e25e92ac07449c2c00827474"
+  },
+  {
+   "path": "redacted/home-zh-120x40.pty.log",
+   "bytes": 937,
+   "sha256": "f86d232f3b09ef761b1aa1f875cd09c51351667460d3c40229201d70de45c4d7"
+  },
+  {
+   "path": "redacted/home-zh-40x24.pty.log",
+   "bytes": 816,
+   "sha256": "9729674a350d6f0ede2bbe5a4f531a7f1122221001261fb39da934f5449a355f"
+  },
+  {
+   "path": "redacted/home-zh-80x24.pty.log",
+   "bytes": 937,
+   "sha256": "f86d232f3b09ef761b1aa1f875cd09c51351667460d3c40229201d70de45c4d7"
+  },
+  {
+   "path": "redacted/language-cancel-zh-80x24.pty.log",
+   "bytes": 2202,
+   "sha256": "274122725e587192105f282858018de01cbb0c75abe2f653bcc20a262b10d7e6"
+  },
+  {
+   "path": "redacted/language-zh-80x24.pty.log",
+   "bytes": 1254,
+   "sha256": "6fc9d297fd76d2bbf331aeee6b51ce5fae5d106b05b41aa29a476270b9144126"
+  },
+  {
+   "path": "redacted/maintenance-return-zh-80x24.pty.log",
+   "bytes": 2291,
+   "sha256": "2c974f397d1a143505bd7d7bf01761f45cc83b12828a9f4f855a6b02a2bd685f"
+  },
+  {
+   "path": "redacted/maintenance-zh-80x24.pty.log",
+   "bytes": 1393,
+   "sha256": "80941539f95461a72c7665069d492b229de996b7949b921687c07993f1c75d94"
+  },
+  {
+   "path": "redacted/nodes-after-apply-en-80x24.pty.log",
+   "bytes": 4239,
+   "sha256": "7e324fc6de0c74133e7735fa4332dbccbb09bf874982122a92d44ab70c7a0b72"
+  },
+  {
+   "path": "redacted/nodes-after-cancel-en-80x24.pty.log",
+   "bytes": 8367,
+   "sha256": "05981b1e814cf7a01ef95cdcda38229584c7d815fabddf8081159b81058a9167"
+  },
+  {
+   "path": "redacted/nodes-before-apply-en-80x24.pty.log",
+   "bytes": 1539,
+   "sha256": "b30f7592ac19f782870dc39fb6528e62f1e65c9863c55f36bbf7b764db4f50ba"
+  },
+  {
+   "path": "redacted/nodes-en-80x24.pty.log",
+   "bytes": 1539,
+   "sha256": "b30f7592ac19f782870dc39fb6528e62f1e65c9863c55f36bbf7b764db4f50ba"
+  },
+  {
+   "path": "redacted/nodes-error-en-80x24.pty.log",
+   "bytes": 1547,
+   "sha256": "b36baddf9536744e8ab0401256c07b1e8ddfcf60c8858eae92072b3565f46c99"
+  },
+  {
+   "path": "redacted/port-preview-apply-en-80x24.pty.log",
+   "bytes": 2870,
+   "sha256": "a8b11d0aa72a1df5614460a7678c5e63c85c0fc5cead21c39075b4a6030bdda7"
+  },
+  {
+   "path": "redacted/port-preview-en-80x24.pty.log",
+   "bytes": 2870,
+   "sha256": "a8b11d0aa72a1df5614460a7678c5e63c85c0fc5cead21c39075b4a6030bdda7"
+  },
+  {
+   "path": "redacted/port-preview-links-en-80x24.pty.log",
+   "bytes": 7569,
+   "sha256": "1caafadb2a59ee5a021a6c73b9ef8e38eb0481c3b0aeff92da14481353dbbd63"
+  },
+  {
+   "path": "redacted/port-preview-links-en-80x40.pty.log",
+   "bytes": 6333,
+   "sha256": "3d59c472b01a3c72bf7243aa8684ea87ef8c00323c8495b0d251619b991cf061"
+  },
+  {
+   "path": "redacted/remove-cancel-en-80x24.pty.log",
+   "bytes": 5511,
+   "sha256": "ee048d4209951e698e3252a18f65d039eee33b8a0dd2d2637e8c63b35523a6cf"
+  },
+  {
+   "path": "redacted/remove-preview-en-80x24.pty.log",
+   "bytes": 5270,
+   "sha256": "13248f5287ef1cb0cedbb75fc3c7ec7201316d9aa6fc42c3db311324ece8b729"
+  },
+  {
+   "path": "redacted/remove-select-en-80x24.pty.log",
+   "bytes": 4001,
+   "sha256": "40f9e9486d23cd06677a79fe4d1b3355a3458c83ae571a2ad80829fc2f3aebab"
+  },
+  {
+   "path": "redacted/result-apply-en-80x24.pty.log",
+   "bytes": 3720,
+   "sha256": "5fba0b19ba780cb9b1275a309245b11e38e60a351d86fa65dd50ce5e48dbaba2"
+  },
+  {
+   "path": "redacted/result-cancel-en-80x24.pty.log",
+   "bytes": 7848,
+   "sha256": "7b9a4a835439810026405403f48498a587aa538476f15992d456c0f7f18cc442"
+  },
+  {
+   "path": "redacted/result-error-details-en-80x24.pty.log",
+   "bytes": 3222,
+   "sha256": "dc0873488a66400a24f0d2119853e76bab84d778a9839c05fa4908018d7b5030"
+  },
+  {
+   "path": "redacted/result-error-en-80x24.pty.log",
+   "bytes": 2882,
+   "sha256": "531d8201793e43b365a7a777fedef1f64594e6084cd1be0e1e00218f7970b372"
+  },
+  {
+   "path": "redacted/updates-menu-zh-80x24.pty.log",
+   "bytes": 1843,
+   "sha256": "a53348166ca5d8ff664325666ed7b1d77b1df5d03bc5277d15428bfcbd8fbae8"
+  },
+  {
+   "path": "redacted/users-after-add-en-80x24.pty.log",
+   "bytes": 3736,
+   "sha256": "41dda7ba9bb279f44d97a85581a80eb73482a76ec1860b7dc556379ff01107ef"
+  },
+  {
+   "path": "redacted/users-en-80x24.pty.log",
+   "bytes": 1405,
+   "sha256": "a644878f50a4f06c6638865b1025398e1daaca8ed67aaeac076940866f385bad"
+  },
+  {
+   "path": "redacted/users-return-en-80x24.pty.log",
+   "bytes": 5568,
+   "sha256": "626e3c06978a16a55582a99fe4aa9d6c301d845dbdcf4f4c2c8d431dedad8632"
+  },
+  {
+   "path": "screens/add-user-confirm-en-80x24.png",
+   "bytes": 20668,
+   "sha256": "d4a63fd920b72e4a90863d49ee2178c9d376f7691531717bf36bc8918059fa98"
+  },
+  {
+   "path": "screens/add-user-input-en-80x24.png",
+   "bytes": 12409,
+   "sha256": "242c54afc6bbc0260ecb57e621ed7b7482ff06ea6ad3ee4b105de100efae2dc2"
+  },
+  {
+   "path": "screens/add-user-result-en-80x24.png",
+   "bytes": 16636,
+   "sha256": "e21923d2bd68914062b22f481f09700b6c569a519cd221930c556e58bffeac75"
+  },
+  {
+   "path": "screens/cert-menu-zh-80x24.png",
+   "bytes": 27139,
+   "sha256": "3e58b0b65abde4a2bafa81b581894de3c5764dd0daaa9a332558f1e1c24f84eb"
+  },
+  {
+   "path": "screens/cert-renew-cancel-zh-80x24.png",
+   "bytes": 27139,
+   "sha256": "3e58b0b65abde4a2bafa81b581894de3c5764dd0daaa9a332558f1e1c24f84eb"
+  },
+  {
+   "path": "screens/cert-renew-confirm-zh-80x24.png",
+   "bytes": 41901,
+   "sha256": "8c6be781afec3d9c361fbbdee80a89c7718685b869cefbf9ff9d9be2fc3daa17"
+  },
+  {
+   "path": "screens/cert-status-zh-80x24.png",
+   "bytes": 21646,
+   "sha256": "8872a1589063e1a801b735e11c785f1c56c85fe948af285a7e3923fd431a38d4"
+  },
+  {
+   "path": "screens/home-ascii-40x24.png",
+   "bytes": 21727,
+   "sha256": "55a29680448706ff053a4a5ca58f03e129fe59bf7ab7d531f0fc79ca2436804e"
+  },
+  {
+   "path": "screens/home-en-80x24.png",
+   "bytes": 25552,
+   "sha256": "470b83ec63978099103e1ec0b5a7d1655d886d60363ee95a1d897079a0870874"
+  },
+  {
+   "path": "screens/home-fa-80x24.png",
+   "bytes": 25038,
+   "sha256": "0df8e89a2deaf29e9ddcc149a6c420cf74c89d8d47f4a462073f5084acbe9a2f"
+  },
+  {
+   "path": "screens/home-fault-zh-80x24.png",
+   "bytes": 38429,
+   "sha256": "bfc31fdc0f12c20903e381178c3981fc3e25435e1bea247928e9046bc252bc03"
+  },
+  {
+   "path": "screens/home-fr-80x24.png",
+   "bytes": 26537,
+   "sha256": "1317cd99eabb6b22d34ef1ec426cc68d8cde33200a42ec1dfaf14b1ca32db317"
+  },
+  {
+   "path": "screens/home-ko-80x24.png",
+   "bytes": 31109,
+   "sha256": "f71b86d79d709369d5599f7d69efd5d99d83dcc0b9a3a6d9d6038e7948910704"
+  },
+  {
+   "path": "screens/home-new-zh-80x24.png",
+   "bytes": 26436,
+   "sha256": "81f6320cc6e575a0a22de34989afb6b834f9d25b17d03843c97b2e3d00a5393c"
+  },
+  {
+   "path": "screens/home-nocolor-en-80x24.png",
+   "bytes": 25486,
+   "sha256": "a3114fbd0e06ad2059cfef64a74b8c4f7effe4d4c71b8a71386961da80a1db33"
+  },
+  {
+   "path": "screens/home-ru-80x24.png",
+   "bytes": 27104,
+   "sha256": "e37c14da24a915d3b30ba551ec9ded28c94f99a71eb8f420022f23d1384454dc"
+  },
+  {
+   "path": "screens/home-zh-120x40.png",
+   "bytes": 35903,
+   "sha256": "3d0f86a6fc75b8e40b7e4c783a1c2f442232884a5258107ae91b09b474e53e1c"
+  },
+  {
+   "path": "screens/home-zh-40x24.png",
+   "bytes": 30445,
+   "sha256": "75cc24935f960bf73d56a11aa2ee2c3e75b618cfb0ccc6a74d43ae31c011e447"
+  },
+  {
+   "path": "screens/home-zh-80x24.png",
+   "bytes": 32515,
+   "sha256": "144cc35caa98ee6a9b2f7cb9067ea40b346752ca728adcd2448050846e179ca8"
+  },
+  {
+   "path": "screens/language-cancel-zh-80x24.png",
+   "bytes": 32744,
+   "sha256": "3b9628f53126e1a6bc8ecd9b499e2630d922d09dd3c382277bd74870d5b1a346"
+  },
+  {
+   "path": "screens/language-zh-80x24.png",
+   "bytes": 13832,
+   "sha256": "4304778273b09113052ca57bf2f0c83ec59457e6ee103a08cd40d8597574707a"
+  },
+  {
+   "path": "screens/maintenance-zh-80x24.png",
+   "bytes": 19291,
+   "sha256": "6c75148108b555976f92b78d822ca4c11962c64d25be8b23f553211a55fedd7f"
+  },
+  {
+   "path": "screens/nodes-after-apply-en-80x24.png",
+   "bytes": 17270,
+   "sha256": "ae4c0693db05184753a404f3346387a6d491c6e650d925f813bcb2827381e611"
+  },
+  {
+   "path": "screens/nodes-en-80x24.png",
+   "bytes": 17270,
+   "sha256": "ae4c0693db05184753a404f3346387a6d491c6e650d925f813bcb2827381e611"
+  },
+  {
+   "path": "screens/port-preview-en-80x24.png",
+   "bytes": 28041,
+   "sha256": "6e2b2c56caebc449f66f83ae3b6bc95465c22505c10f6f90a0c002d79d023f4e"
+  },
+  {
+   "path": "screens/port-preview-links-en-80x24.png",
+   "bytes": 28041,
+   "sha256": "6e2b2c56caebc449f66f83ae3b6bc95465c22505c10f6f90a0c002d79d023f4e"
+  },
+  {
+   "path": "screens/port-preview-links-en-80x40.png",
+   "bytes": 90570,
+   "sha256": "5ade38d4175c04c987cd194fec83090b8bcb43c9a8ba0908b56210d52cd9acb1"
+  },
+  {
+   "path": "screens/remove-cancel-en-80x24.png",
+   "bytes": 10228,
+   "sha256": "0e0600782db4a042fa2a29099dca45aa70dd77794b833021329be2dccb7cc7d8"
+  },
+  {
+   "path": "screens/remove-preview-en-80x24.png",
+   "bytes": 26802,
+   "sha256": "d410958c932f7ac0cfd45cf18afd4498a406697969ce6cf034e8f370e180db16"
+  },
+  {
+   "path": "screens/remove-select-en-80x24.png",
+   "bytes": 8853,
+   "sha256": "d74455a049c8c9a9da34a93b87a98ef4d156102406177a2f4b014dac657abca7"
+  },
+  {
+   "path": "screens/result-apply-en-80x24.png",
+   "bytes": 20865,
+   "sha256": "adddf7e730bf133a7d676bf60b47cf9adf9993de94220b755136f951ea929ba2"
+  },
+  {
+   "path": "screens/result-cancel-en-80x24.png",
+   "bytes": 12055,
+   "sha256": "d0217383b8e144f8192afcd1e07720ec986f14a1f0e053f796930eba33a5ea0e"
+  },
+  {
+   "path": "screens/result-error-details-en-80x24.png",
+   "bytes": 11905,
+   "sha256": "991818dc01728b537280eb9a3b1bd36159e077da94c2a5d17c0fbbd62e782a42"
+  },
+  {
+   "path": "screens/result-error-en-80x24.png",
+   "bytes": 24480,
+   "sha256": "03054a40a2bac11b12c5182dc6e3bcb660221cf278afb8a466eef4715695e116"
+  },
+  {
+   "path": "screens/updates-menu-zh-80x24.png",
+   "bytes": 21152,
+   "sha256": "35f68d15f6f1bd1c5207da23e65be08c01af9c89a3ba5ca0ee3bff45a6acb633"
+  },
+  {
+   "path": "screens/users-en-80x24.png",
+   "bytes": 10343,
+   "sha256": "60977a5639698b2c54861a0b6e45e3341cc0104b5f4931e36b6b40e68b69d5ea"
+  }
+ ],
+ "candidate": {
+  "schemaVersion": 1,
+  "kind": "round-3 frozen candidate",
+  "branch": "work/go-hardening-parity-20261119",
+  "productCommit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+  "productTree": "4e6cfbb9cc55ebc6a2d3a2579e0ee0d3344d4be1",
+  "productCommitTime": "2026-12-04 03:34:01 +0800",
+  "previousDeliveredCommit": "a1e0838bdf2521f9e5e628ad9411c2527afae61e",
+  "historicalFrozenSource": "3e45358f4530143769224897a56184275bdef7e4",
+  "productCommits": [
+   {
+    "commit": "0aedde29db0cdbf2aa470fd4bc5ea837df6e5487",
+    "subject": "fix(menu): preview both endpoints, unify result states, localize CLI copy",
+    "time": "2026-12-04 02:00:47 +0800"
+   },
+   {
+    "commit": "b27c44389fb28eb9aa0e1d28fb08096285bfee71",
+    "subject": "fix(menu): use the catalog separator in the remaining label pairs",
+    "time": "2026-12-04 02:06:03 +0800"
+   },
+   {
+    "commit": "5b870cfc854427156696ff6ccd9b4ff765440a11",
+    "subject": "fix(menu): keep option rows aligned and fix the add-user page hierarchy",
+    "time": "2026-12-04 02:17:54 +0800"
+   },
+   {
+    "commit": "f55f060e70b918016c0104fdb875288ac730c58a",
+    "subject": "fix(menu): render the preview links against a real address",
+    "time": "2026-12-04 02:28:35 +0800"
+   },
+   {
+    "commit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+    "subject": "chore(i18n): register the public-port link host prompt keys",
+    "time": "2026-12-04 02:40:27 +0800"
+   },
+   {
+    "commit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+    "subject": "fix(menu): keep one action bar after a cancelled confirm",
+    "time": "2026-12-04 02:54:49 +0800"
+   },
+   {
+    "commit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+    "subject": "fix(menu): hold the cancel page until the operator returns",
+    "time": "2026-12-04 03:03:00 +0800"
+   },
+   {
+    "commit": "32d49ede0ff124f608d5a41ded8bc3cac5525e00",
+    "subject": "docs(acceptance): deliver round-3 evidence against 47032bdc5",
+    "time": "2026-12-04 03:13:03 +0800"
+   },
+   {
+    "commit": "78f2b3ff4e74005ff3a7d613481a6439444ef150",
+    "subject": "docs(acceptance): keep host paths out of the round-3 evidence",
+    "time": "2026-12-04 03:15:19 +0800"
+   },
+   {
+    "commit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+    "subject": "fix(i18n): keep the stderr tokens the parity suite pins",
+    "time": "2026-12-04 03:22:41 +0800"
+   },
+   {
+    "commit": "3acfc620692a8e38d0c4458a0e1fee1d27fd357f",
+    "subject": "fix(i18n): keep the update-channel stderr token English too",
+    "time": "2026-12-04 03:34:01 +0800"
+   }
+  ],
+  "binaries": {
+   "idleleo": {
+    "sha256": "5d2f27ce573d05e8acc8274cdda44ab6c9a6333b50d0d234cf96db992e091c9a",
+    "bytes": 18064426
+   },
+   "idleleo-recover": {
+    "sha256": "60a5accf141405bd88169270277238693f27c040bb72900f4b5efe4e1faf0739",
+    "bytes": 8535910
+   }
+  },
+  "build": {
+   "goVersion": "go1.27.4 linux/amd64",
+   "builderImage": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+   "command": "CGO_ENABLED=0 GOARCH=amd64 go build -mod=vendor -trimpath -buildvcs=false -o out/<binary> ./cmd/<binary>",
+   "vcsStamp": "disabled (source exported with git archive, no .git inside the build context)",
+   "independentBuilds": 1,
+   "independentBuildsIdentical": true,
+   "buildDirs": [
+    "~/r3-freeze7/out (git archive 3acfc6206)",
+    "~/r3-freeze6/out (git archive 4dfb018e6, superseded)"
+   ],
+   "note": "The build starts from a clean `git archive 3acfc6206` export, not from the working tree. Four earlier commits in this round were built the same way and produced b2fdff85..., ccf4154c..., 0539f315... and 5d2f27ce...; every run came from a clean export."
+  },
+  "superseded": [
+   {
+    "productCommit": "57acd0cddd119cf89c8de9bdad7fd89219b70e16",
+    "idleleo": "b2fdff858910d1a662386a328b5f89fe6e5ac469d31002fb1dac0861c0c3a824",
+    "reason": "Independent QA found a duplicated action bar on the remove-user cancel screen and a link frame that did not show the links."
+   },
+   {
+    "productCommit": "47032bdc5027a600ec051b8ce86048c8f15352ed",
+    "idleleo": "ccf4154c675014410b84e3f60ffea4222148f9887ca7367c53851d9608fd17a5",
+    "reason": "The go-parity suite went red on 12 assertions: localizing six stats/flag/metadata/qrencode messages changed the English stderr tokens the suite pins. Those six are back to English."
+   },
+   {
+    "productCommit": "41ef929c4fa31fdd55f8dcd95e82452745195776",
+    "idleleo": "6eaffcca0f7a33308948b802c4fcf9af8945da1c25fb274b01bf39e656a1c490",
+    "reason": "Built and captured, then superseded within the same QA pass by 47032bdc5: the cancel notice still let the parent page draw a second action bar.",
+    "bytes": 18064418
+   },
+   {
+    "productCommit": "4dfb018e6a02613f0f15c8c6cb51323022e6839d",
+    "idleleo": "0539f3156c556a10e27bfc5d515e4fa4edf3461ee5bc64f504752ec865103e7a",
+    "reason": "The go-parity suite still went red on F14: the update-channel message was localized too. 3acfc6206 restores that token and `invalid --timeout`, both of which the suite asserts verbatim."
+   }
+  ],
+  "runtime": {
+   "host": "ubuntu@192.168.3.223",
+   "containerImage": "idleleo-r3-base:20261204",
+   "containerName": "idleleo-r3e",
+   "containerMode": "privileged, --network bridge, --tmpfs /run, IDLELEO_ALLOW_SYSTEM_WRITES=I_ACCEPT_CONTAINER_ONLY",
+   "mounts": [
+    "~/r3-freeze7/out/idleleo:/opt/candidate/idleleo:ro"
+   ],
+   "note": "Every port change, service restart, certificate action and installer run in this round happened inside this disposable container only. The Ubuntu host's own services and the production VPS were not touched."
+  },
+  "i18n": {
+   "catalogKeys": 624,
+   "catalogKeysAtPhase2": 549,
+   "checkerFindingsAtPhase2": 411,
+   "checkerFindingsNow": 0,
+   "gapsReplaced": 43,
+   "gapsKeptEnglish": 40,
+   "gapsKeptEnglishReason": "34 CLI-only paths unreachable from the menu + 6 messages the go-parity suite pins in English (4 restored in 4dfb018e6, 2 in 3acfc6206)"
+  },
+  "frames": {
+   "contractScreens": 18,
+   "renderedFrames": 36,
+   "transcripts": 47,
+   "beforeAfterSheets": 6,
+   "references": 5
+  }
+ }
+}

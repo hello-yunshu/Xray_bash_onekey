@@ -1,0 +1,16 @@
+[2J[H[1;36m  View Fail2ban status / Firewall and Fail2ban[0m
+
+[0m  Fail2ban status is available. Query success is not presented as a successful installation or[0m
+[0m  jail change.[0m
+[2m  Jails: 2 · currently banned: 0 · total banned (reported): 1[0m
+[2m  Counts stay on this summary. Press B to inspect or unban selected addresses; no IP is shown in[0m
+[2m  the jail-count details.[0m
+
+  [36m2[0m  View per-jail ban counts
+  [36mB[0m  Banned IPs / unban
+  [36mR[0m  Run again
+  [36mD[0m  Run diagnostics
+
+[2m  0  Back[0m
+
+[1m  Choose an action ›[0m

@@ -1,0 +1,24 @@
+Nodes and sharing / Change public entry port
+
+  Connection links (sensitive)
+  Credential links are now visible in this terminal. Do not share this screen.
+  User: me@hey.run
+  Before:
+[credential URI hidden]
+[credential URI hidden]
+[credential URI hidden]
+  After:
+[credential URI hidden]
+[credential URI hidden]
+[credential URI hidden]
+[credential URI hidden]
+
+  0  Return to node management
+
+  Choose an action
+
+
+
+
+
+

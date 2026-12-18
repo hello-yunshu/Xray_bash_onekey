@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "round": 147,
+  "date": "2026-12-17",
+  "kind": "locale-display-matrix-and-restore-failure-rollback-evidence",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "r145d; rebuilt as r147a with identical idleleo SHA-256",
+  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "ciAtThisEvidence": "PENDING_PUSH_AND_NEW_HEAD_SNAPSHOT",
+  "artifacts": {
+    "summary": "summary.json",
+    "navigationRecords": "nav/nav-records.json",
+    "navigationFinalFrameValidation": "nav/final-frame-validation.json",
+    "auxiliaryPyteFailedDiagnostic": "nav/vt-validation.json",
+    "resultRecords": "results/records.json",
+    "resultFinalFrameValidation": "results/final-frame-validation.json",
+    "restoreRollback": [
+      "restore-rollback/r147-rollback-real.json",
+      "restore-rollback/r147-rollback-real.err",
+      "restore-rollback/r147-rollback-real.rc",
+      "restore-rollback/r147-rollback-journal.json",
+      "restore-rollback/post-rollback-state.json",
+      "restore-rollback/post-rollback-probe.json"
+    ],
+    "screenshots": "screenshots/metadata.json",
+    "gates": "gates/",
+    "harness": "harness/",
+    "checksums": "SHA256SUMS",
+    "matrixConsistency": "matrix-consistency.json"
+  },
+  "counts": {
+    "realPTYNavigation": 252,
+    "typedResultStates": 108,
+    "totalDisplayCombinations": 360,
+    "representativePNG": 15,
+    "restoreTargetsMatched": 10
+  },
+  "sensitiveData": "Public transcripts redact UUIDs, credential URIs and email local parts; rollback journal retains only file paths and hashes, not key material. Absolute deployment paths in restore records are product paths, not personal home directories.",
+  "boundaries": [
+    "typed result pages are display fixtures, not transactions",
+    "final-frame checks are structural, not semantic or owner visual acceptance",
+    "real rollback proof is one injected Xray restart failure, not interrupted/power-loss recovery",
+    "post-rollback client request is one external-origin test through the disposable TLS+WS node, not public Internet or all topologies"
+  ],
+  "reports": [
+    "../../report.md",
+    "../../tasks.md",
+    "../../visual-review.md",
+    "../../agent-handoffs.md",
+    "../../menu-coverage-round147.json"
+  ]
+}

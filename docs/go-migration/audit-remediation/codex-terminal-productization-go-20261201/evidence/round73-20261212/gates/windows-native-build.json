@@ -1,0 +1,10 @@
+{
+  "target": "windows/amd64 CGO_ENABLED=0 Go 1.27.4",
+  "result": "FAIL_EXISTING_UNIX_ONLY_SYS_CALLS",
+  "errors": [
+    "internal/host/lock.go: undefined syscall.Flock/LOCK_EX/LOCK_NB/LOCK_UN",
+    "internal/acme/acme.go: undefined syscall.Stat_t"
+  ],
+  "scope": "No Windows native binary produced; this is not a regression claim about Round72 files",
+  "nativeWindowsSupport": "NOT_PROVEN"
+}

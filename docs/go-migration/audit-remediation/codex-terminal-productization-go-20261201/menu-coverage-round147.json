@@ -1,0 +1,240 @@
+{
+  "round": 147,
+  "date": "2026-12-17",
+  "productCommit": "df8db2579a62eb6f5703178c2b8824ca91532416",
+  "candidate": "r145d / r147a rebuild",
+  "candidateSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "purpose": "Close specific D1 display-matrix and restore-failure evidence gaps; do not relabel historical task approvals or owner acceptance.",
+  "displayMatrix": {
+    "realPTYNavigation": {
+      "combinations": 252,
+      "languages": 6,
+      "sizes": 6,
+      "pages": 7,
+      "driverFailures": 0,
+      "configShaBeforeAndAfter": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+      "evidence": "evidence/round147-20261217/nav/",
+      "status": "STRUCTURAL_PASS_NOT_SEMANTIC_OR_OWNER_PASS"
+    },
+    "typedResults": {
+      "combinations": 108,
+      "states": [
+        "ok",
+        "partial",
+        "rolled-back"
+      ],
+      "pages": 108,
+      "pageCountTotal": 108,
+      "kind": "typed-result-display-fixture-not-transaction-evidence",
+      "evidence": "evidence/round147-20261217/results/",
+      "status": "STRUCTURAL_PASS_NOT_TRANSACTION_EVIDENCE"
+    },
+    "totalDisplayCombinations": 360,
+    "finalFrameValidation": {
+      "navBad": 0,
+      "resultBad": 0,
+      "checks": [
+        "row over width",
+        "unresolved menu.* key",
+        "empty grid",
+        "missing zero return"
+      ]
+    },
+    "auxiliaryVT": {
+      "reportedOverWidth": 48,
+      "acceptedForGate": false,
+      "reason": "pyte wide-cell/split-line artifacts; retained as failed diagnostic"
+    },
+    "notCovered": [
+      "every business operation in every language and size",
+      "native Persian shaping and bidi",
+      "Windows Terminal/ConPTY",
+      "mobile SSH",
+      "physical terminal/color/glyph independent visual sign-off",
+      "owner acceptance"
+    ]
+  },
+  "restoreRollback": {
+    "kind": "real-service-failure-injection-automatic-transaction-rollback",
+    "exitCode": 1,
+    "journalState": "ROLLED_BACK",
+    "restoreTargets": 10,
+    "targetsMatchingPreRestoreSha256": 10,
+    "configSha256": "adf1be4cccb3f1599e8c79817e02ca7ffbfcf2c7143f7a1acae47ab74bd5e7c2",
+    "preRestoreMarkerUserPresent": true,
+    "preRestoreArchive": "10 managed files + manifest, readable",
+    "snapshotDirectoriesRemaining": 0,
+    "xrayActive": true,
+    "nginxActive": true,
+    "postRollbackClientProbe": "PASS: real client HTTP 200; doctor summary ok=9 warn=4 fail=0",
+    "evidence": "restore-rollback/",
+    "boundary": "One disposable TLS+WS container and one injected Xray restart failure. This proves automatic rollback for that failure, not interrupted-process/power-loss recovery, every restore error, public Internet probing or all topologies."
+  },
+  "d2TaskStatus": [
+    {
+      "task": "install / migration",
+      "status": "PRIMARY_INSTALL_UNINSTALL_AND_LEGACY_HOME_REAL; MIGRATION_EXECUTION_OPEN",
+      "currentOrHistoricalEvidence": "Round145 fresh systemd install/uninstall and legacy fixture; fixed-history Bash/Go migration comparison not newly closed here"
+    },
+    {
+      "task": "add / remove users",
+      "status": "REAL_ADD_CANCEL_REMOVE_PREVIEW_AND_HISTORICAL_REMOVAL; ALL_LANGUAGE_WRITE_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round147 no-write six-language add/remove/cancel navigation; Round146 non-primary preview; earlier real removal evidence remains bound to its own SHA"
+    },
+    {
+      "task": "public port",
+      "status": "REAL_SUCCESS_REFUSAL_PARTIAL_AND_CLIENT_PROBE; FULL_TOPOLOGY_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round145/146 real 443->8443, occupied-port refusal, 9443->8443 committed/partial and external HTTP 200; Round147 only typed result display states"
+    },
+    {
+      "task": "certificates",
+      "status": "PINNED_TLS_AND_RENEWAL_HISTORY; PUBLIC_ACME_AND_FINAL_SHA_FULL_FLOW_OPEN",
+      "currentOrHistoricalEvidence": "D2-14 Round26 PASS only for its defined Bash-owned HTTP-01 handoff; not re-signed for r145d"
+    },
+    {
+      "task": "services / logs",
+      "status": "REAL_SERVICE_LOG_ROTATION_REOPEN_AND_UNBAN_HISTORY; FULL_MATRIX_OPEN",
+      "currentOrHistoricalEvidence": "Round134 real due logrotate; Round135 Nginx postrotate/reopen and client 200; Round137 real fail2ban unban; not rerun in Round147"
+    },
+    {
+      "task": "update",
+      "status": "CHECK_AND_SIGNED_CHANNEL_HISTORY; D2-07_D2-13_OPEN",
+      "currentOrHistoricalEvidence": "No positive trusted upstream update or scheduler handoff closed in Round147"
+    },
+    {
+      "task": "backup / restore",
+      "status": "ROUND146_SUCCESS_PLUS_ROUND147_FAILURE_ROLLBACK_VERIFIED; INTERRUPTED_RECOVERY_OPEN",
+      "currentOrHistoricalEvidence": "Round146 real menu restore 10 files; Round147 injected Xray restart failure, ROLLED_BACK and all 10 old SHA-256 restored, post-rollback real client HTTP 200"
+    }
+  ],
+  "gates": {
+    "candidateRebuilt": "r147a",
+    "idleleoSha256": "6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+    "sameAsPTYCandidate": true,
+    "goTestAll": "PASS",
+    "goVetAll": "PASS",
+    "race": [
+      "internal/cli",
+      "internal/deploy",
+      "internal/xraycfg"
+    ],
+    "catalogMessages": 1562,
+    "i18nPythonTests": "56 PASS (remote with Go toolchain and complete workflow directory)",
+    "ledgerTransitionTests": "17 PASS",
+    "recoverBuildSha256": "ea00cd7c052011d062fecc0858695ff4dd94959cdf8a279a60051ef370d425d0",
+    "defaultAuditExport": "SKIP when IDLELEO_LOCALE_AUDIT_DIR is unset; targeted test verified",
+    "logs": "gates/",
+    "note": "The new test file changes only opt-in audit export; product source and binary are unchanged from df8db2579/r145d."
+  },
+  "ci": {
+    "headSha": "bfa1f5bda70ac7318e694951bf5d041b1efd3a39",
+    "pullRequest": 182,
+    "attempt1": "ci/workflow-runs-attempt1.json and ci/test-install-attempt1.json",
+    "attempt2": "ci/test-install-attempt2.json",
+    "workflowsSucceededFirstAttempt": [
+      "Privacy Guard (2 runs)",
+      "Go CLI catalog",
+      "Go parity stage gate",
+      "Go real-root change acceptance",
+      "Go preview qualification",
+      "Go production parity release qualification"
+    ],
+    "testInstall": "FAILURE: 15 success, 7 image-pull failures, 1 consequential release-gate failure, 1 skipped on both attempts",
+    "finalAtThisSha": "NOT_ALL_GREEN; Docker Hub auth/rate-limit blocker remains. Do not classify unexecuted tests as pass.",
+    "newHeadRule": "A later documentation commit requires its own SHA snapshot.",
+    "latestCheckedHead": "9ba811c84cd4bc2a5a82b7b0163ec0a46b79bd1a",
+    "latestSnapshot": "evidence/round147-20261217/ci/head-9ba811c84-ci.json",
+    "latestResult": "6 workflows success; Test Install and real-root failure; 8 image-pull job failures + consequential release-gate; no unclassified assertion failure",
+    "finalArchiveHead": "PENDING_AFTER_CI_SNAPSHOT_COMMIT",
+    "finalCheckedHead": "ba6470a0fba9b625b17aed9950992742aa400385",
+    "finalSnapshot": "evidence/round147-20261217/ci/head-ba6470a0f-ci-final.json",
+    "finalResult": "6 workflows success; Test Install and real-root failure; 7 Test Install image-pull failures + realroot image-pull failure + consequential release-gate; 0 unclassified assertion failures, but unexecuted tests are not PASS",
+    "finalArchiveHeadNote": "This pointer update is local final documentation; if committed it creates a new SHA requiring a fresh snapshot."
+  },
+  "opsLedger": {
+    "classification": "34 OPS retained: 32 DUAL plus OPS-14/27 prior APPROVED_DIFF",
+    "changedInRound147": false,
+    "note": "No historical approval is renewed by this evidence-only increment."
+  },
+  "independentReview": {
+    "sixLanguageSemanticAgent": "RUNNING_OR_PENDING_RESULT",
+    "ownerVisualAcceptance": "NOT_GRANTED",
+    "note": "Only actual returned findings may be recorded as review conclusions."
+  },
+  "safety": "Only disposable containers and test origins; no production VPS, main merge, tag or release. Push only work/go-hardening-parity-20261119.",
+  "taskCoverage": [
+    {
+      "area": "初始部署",
+      "route": "首页 I/R/M/D；legacy M/B/D",
+      "coreEntry": "xray install / bridge / recover；既有迁移与卸载 dispatch",
+      "applicability": "primary、relay、legacy 分别适用；未知拓扑不得伪装成功",
+      "status": "REACHABLE_WITH_HISTORICAL_REAL_INSTALL; MIGRATION_SECONDARY_OPEN",
+      "evidence": "Round145 fresh primary install/uninstall、relay 与 legacy fixture；本轮未重跑安装",
+      "remaining": "真实迁移执行、secondary join、最终 SHA 全流程"
+    },
+    {
+      "area": "节点与分享",
+      "route": "1 节点与分享；选择用户后 S/C/U/R；公开端口 P",
+      "coreEntry": "xray user list/share；change public-port 事务；reality/grpc/net 等既有命令",
+      "applicability": "direct、TLS+WS/gRPC、Reality、relay 按拓扑显示；未知拓扑拒绝公开端口变更",
+      "status": "REACHABLE_WITH_REAL_BUSINESS_HISTORY; FULL_TOPOLOGY_OPEN",
+      "evidence": "Round145/146 真实端口成功、占用拒绝、partial 和客户端；Round147 typed 结果显示矩阵",
+      "remaining": "全部传输/多 inbound/relay/balance、公网 DNS/CA、旧/新分享全矩阵"
+    },
+    {
+      "area": "用户",
+      "route": "2 用户管理；A 添加；先选编号再 S/C/U/R",
+      "coreEntry": "xray user add/remove/list/share；既有事务与客户端探测",
+      "applicability": "primary 不可删除；多 inbound/同名对象需明确选择；UUID 高级步骤可取消",
+      "status": "NO_WRITE_LOCALE_NAV_MATRIX_PASS; REAL_WRITE_HISTORY_NOT_RESIGNED",
+      "evidence": "Round147 六语 252 帧中的 users/selected/add/remove/cancel；Round146 非 primary 预览；早期真实增删绑定各自 SHA",
+      "remaining": "六语关键确认语义复核、旧会话断开、每语言真实写入不要求全矩阵但代表拓扑需有效"
+    },
+    {
+      "area": "网络与安全",
+      "route": "3 网络与安全；Guard/block/Fail2ban/TCP/firewall/balance 子页",
+      "coreEntry": "net、fail2ban、tcp、bridge 等既有 Go 命令",
+      "applicability": "容器缺少 sysctl 能力时 plan unsupported，不写宿主机；relay 不适用项不得假 drift",
+      "status": "PARTIAL_WITH_REAL_ROUND137_139_HISTORY",
+      "evidence": "真实 Fail2ban unban、封禁分页、BT/国家/域名策略与空列表保护；Round141 TCP 阻止",
+      "remaining": "BBR 真实 apply/rollback/persistence、更多 jail/攻击类型、secondary/balance"
+    },
+    {
+      "area": "证书",
+      "route": "4 证书管理；状态、续期、计划、清理",
+      "coreEntry": "xray cert status/renew、schedule 等既有命令",
+      "applicability": "按证书寿命和角色显示；测试证书固定信任不等同公共 CA",
+      "status": "PARTIAL; D2_14_HISTORICAL_PASS_NOT_RESIGNED",
+      "evidence": "Round26 Bash-owned HTTP-01 handoff；Round124/135 固定测试证书 TLS 数据面",
+      "remaining": "公共受信 ACME、真实续期、第三方证书保护、计划变动拒绝与最终 SHA 复验"
+    },
+    {
+      "area": "运行与诊断",
+      "route": "5 运行与诊断；服务、日志、doctor、speedtest",
+      "coreEntry": "service、xray logs、doctor、schedule、speedtest",
+      "applicability": "active/inactive/unknown 与容器能力分开；relay 探测只证明转发时不得称 VLESS 会话",
+      "status": "REAL_LOGROTATION_REOPEN_UNBAN_HISTORY; FULL_MATRIX_OPEN",
+      "evidence": "Round134 真实到期轮转；Round135 postrotate/reopen+HTTP 200；Round137 unban；Round147 回滚后 doctor fail=0",
+      "remaining": "自然周触发、更多权限形态、watch/speedtest/全部动态报告六语 PTY"
+    },
+    {
+      "area": "维护与更新",
+      "route": "6 维护与更新；更新状态/检查/应用、组件/GeoData、备份恢复、迁移/卸载",
+      "coreEntry": "update status/check/apply、backup create/verify/restore/recover、schedule、xray uninstall",
+      "applicability": "check 与 apply 分离；恢复默认取消；失败/partial/rolled-back 必须来自真实报告",
+      "status": "RESTORE_SUCCESS_AND_FAILURE_ROLLBACK_VERIFIED; D2_07_D2_13_OPEN",
+      "evidence": "Round146 菜单恢复 10 files；Round147 真实 rc=1/ROLLED_BACK、10/10 old SHA、HTTP 200；更新正向签名与调度 handoff 未关闭",
+      "remaining": "中断/断电恢复、正向受控签名更新、D2-07/13、迁移修复、卸载取消零写入最终复核"
+    },
+    {
+      "area": "系统设置",
+      "route": "7 系统设置；任意页面 L/?；终端与高级 CLI 索引",
+      "coreEntry": "本地语言/终端显示设置与 help；不要求用户填 validator/systemd 路径",
+      "applicability": "会话语言与持久化偏好分开；ASCII/NO_COLOR/未知终端按能力降级",
+      "status": "SIX_LANGUAGE_STRUCTURAL_MATRIX_PASS; ONLINE_ACTIONS_AND_NATIVE_TERMINALS_OPEN",
+      "evidence": "Round147 language/home/cancel 等 252 真实 PTY；catalog 1562；i18n 56 项；color 101 项",
+      "remaining": "在线 Actions 增量生成与二次无变化、原生 RTL、Windows/ConPTY、手机 SSH、owner 视觉"
+    }
+  ]
+}

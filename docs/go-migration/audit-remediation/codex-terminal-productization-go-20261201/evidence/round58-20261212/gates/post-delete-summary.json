@@ -1,0 +1,20 @@
+{
+  "postDeleteNewConnection": {
+    "observed": "same old-UUID SOCKS client, new curl request",
+    "curlExit": 52,
+    "httpCode": "000",
+    "bytes": 0,
+    "stderr": "curl: (52) Empty reply from server",
+    "elapsedSeconds": 0.002702
+  },
+  "oldLongConnection": {
+    "rcharBefore": 247772,
+    "rcharAfterFiveSeconds": 247772,
+    "curlStillRunningAfterAbout103Seconds": true,
+    "interpretation": "read progress stopped; process remained waiting; not proof of immediate forced disconnect"
+  },
+  "finalUsers": "\"email\": \"me@hey.run\"",
+  "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+  "xray": "active",
+  "note": "First example.com request completed in 0.392s and was invalid for session timing; loopback origins were blocked by Xray finalrule; accepted long-run used Cloudflare through the real WS path."
+}

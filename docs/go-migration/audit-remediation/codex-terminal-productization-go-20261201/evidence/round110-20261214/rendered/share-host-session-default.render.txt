@@ -1,0 +1,24 @@
+  Users / Show selected user's connection info
+
+  Target: user-00001 · Reality · 8443
+  Default: share.example.net
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Enter the address clients dial (host or IP). Enter 0 to cancel. ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

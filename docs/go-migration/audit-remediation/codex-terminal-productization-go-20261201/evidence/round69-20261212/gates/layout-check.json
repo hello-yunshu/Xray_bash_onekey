@@ -1,0 +1,133 @@
+{
+  "candidate": "r69",
+  "candidateSha256": "e1fe0b7e0d634366de2a114c2bcc1ff2d3ff81b9931fa0155b2ffc8ee0a0f625",
+  "checks": [
+    {
+      "id": "home-healthy",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-narrow",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-new",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-legacy",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-fault",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-relay",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "users",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "add-user",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "remove-preview",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "port-preview",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "result-ok",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "result-error",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "result-partial",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "result-cancel",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "maintenance",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "language",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-en",
+      "cols": 80,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    },
+    {
+      "id": "home-ascii",
+      "cols": 40,
+      "rows": 24,
+      "overflowLines": [],
+      "status": "PASS"
+    }
+  ],
+  "note": "All 18 raw PTY captures are r69. Geometry only; not visual design or native RTL acceptance."
+}

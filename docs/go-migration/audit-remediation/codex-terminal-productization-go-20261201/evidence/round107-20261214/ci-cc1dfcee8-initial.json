@@ -1,0 +1,78 @@
+{
+  "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+  "initialRuns": [
+    {
+      "conclusion": "",
+      "databaseId": 49180879602,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Go real-root change acceptance (container)",
+      "status": "in_progress",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879602",
+      "workflowName": "Go real-root change acceptance (container)"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49180879675,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879675",
+      "workflowName": "Go preview qualification (NOT FOR RELEASE)"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49180879613,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879613",
+      "workflowName": "Go CLI catalog"
+    },
+    {
+      "conclusion": "cancelled",
+      "databaseId": 49180879653,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879653",
+      "workflowName": "Go production parity release qualification"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49180879595,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879595",
+      "workflowName": "Privacy Guard"
+    },
+    {
+      "conclusion": "cancelled",
+      "databaseId": 49180879608,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Test Install",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879608",
+      "workflowName": "Test Install"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49180879718,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180879718",
+      "workflowName": "Go parity stage gate"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49180862505,
+      "headSha": "cc1dfcee83329eedfb81d3203ed6116e28bb6444",
+      "name": "Privacy Guard",
+      "status": "completed",
+      "url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/49180862505",
+      "workflowName": "Privacy Guard"
+    }
+  ],
+  "note": "Initial Test Install and production parity qualification were cancelled by superseding pushes. Same-SHA reruns IDs 49180879608 and 49180879653 were in progress at snapshot; final live GitHub state must be read separately."
+}

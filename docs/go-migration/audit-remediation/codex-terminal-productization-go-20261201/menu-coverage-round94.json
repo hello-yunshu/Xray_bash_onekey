@@ -1,0 +1,23 @@
+{
+  "round": 94,
+  "date": "2026-12-13",
+  "baseEvidenceHead": "f6d6500a3c8415a04075e7a95b037e82ac048145",
+  "finalProductCommit": "16254ea3e6c1450aecc92ad8513ead87455df769",
+  "candidate": "idleleo-r94a",
+  "candidateSha256": "1e71199af3f7c25a5f1e5f48bb164ef924f38547749b7529f56b9519753611c5",
+  "catalogMessages": 1292,
+  "scope": {
+    "requirement": "Ordinary users must not fill validator/systemd/service-manager paths in common menu tasks.",
+    "before": "User mutations already derived managed validator paths; service actions selected Xray/Nginx. An unregistered legacy change-port function still contained validator and free-text service prompts.",
+    "after": "Removed the unreachable change-port main-loop branch and menuChangePort function. Added regression preventing that route or those prompt keys from returning to menu.go. Advanced explicit CLI flags and migration's read-only missing-component path explanation remain.",
+    "unchanged": "No business core, user transaction, advanced change set-inbound-port CLI or managed path resolution changed."
+  },
+  "verification": {
+    "goGates": "r94a: full go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1 and catalog 1292 passed.",
+    "realPTY": "Reality r34 reached add-user confirmation via 2 -> A -> r94cancel. No validator/service prompt was present. Transcript and rendered PNG archived.",
+    "realState": "Real config SHA256 unchanged at 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d; r94cancel count 0.",
+    "harnessLimit": "Collector timed out during cancel/multi-level return/process wait. Clean PTY exit and full cancellation E2E are NOT claimed. Non-TTY /dev/null returned expected rc2. Earlier Round81 cancellation matrix remains historical evidence only.",
+    "notProven": "No real add/UUID/remove/share execution this round; backup/archive and other object-input flows need separate review; no full Goal approval."
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

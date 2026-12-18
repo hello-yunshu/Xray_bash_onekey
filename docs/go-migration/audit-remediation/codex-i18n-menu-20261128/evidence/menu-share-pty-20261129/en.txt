@@ -1,0 +1,60 @@
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 1
+
+Menu › Nodes and sharing
+1 View node details
+2
+2 Show connection and sharing details
+3 Inspect configuration summary
+4 Change an inbound port…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+0
+
+mode=none transport=ws uuid=[UUID_REDACTED] email=[EMAIL_REDACTED] host=[TEST_HOST] port=10086
+share: [SHARE_URI_REDACTED]
+proxies:
+  - name: "idleleo-none"
+    type: vless
+    server: [TEST_HOST]
+    port: 10086
+    uuid: [UUID_REDACTED]
+    network: ws
+    udp: true
+    ws-opts:
+      path: /ray
+
+Menu › Nodes and sharing
+1 View node details
+2 Show connection and sharing details
+3 Inspect configuration summary
+0
+4 Change an inbound port…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash
+install, open Maintenance → Legacy install audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

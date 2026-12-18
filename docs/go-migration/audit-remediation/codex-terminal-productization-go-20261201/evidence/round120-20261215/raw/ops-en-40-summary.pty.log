@@ -1,0 +1,58 @@
+[2J[H  Idleleo / Xray 0.2.0-phase04
+
+  Xray Unknown · Nginx N/A
+  Reality + raw · Public port 8443
+  Users 3 · Cert N/A
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit  ?  Help  L  Language
+  Choose an action › 5
+[2J[H  Menu › Runtime and diagnostics
+
+  S  Services
+  T  Logs and traffic
+  D  Diagnostics and speed
+  A  All tasks and legacy shortcuts
+
+  0  Back  ?  Help  L  Language
+  Choose an action › d
+[2J[H  Menu › Runtime and diagnostics ›
+  Diagnostics and speed
+
+  1  View runtime status
+  2  View operations summary
+  3  Run health checks
+  4  View Rill status
+  5  Measure download speed
+
+  0  Back  ?  Help  L  Language
+  Choose an action › 2
+[2J[H  View operations summary /
+  Diagnostics and speed
+
+  xray · role: node · TLS: Reality ·
+  transport: raw
+  Xray: sandbox not queried · Nginx:
+  sandbox not queried · autostart:
+  sandbox not queried
+  Managed certificate: not present
+  Config drift: 0 · warnings: 2
+  recent failed changes: 0 · scheduled
+  alerts: 0
+  Detail: Custom DNS configuration is
+  present; managed edits preserve it
+  Detail: Custom routing configuration
+  is present; managed edits preserve
+  it
+
+  N  Next page
+
+  0  ·  ?  ·  L
+  Choose an action › 

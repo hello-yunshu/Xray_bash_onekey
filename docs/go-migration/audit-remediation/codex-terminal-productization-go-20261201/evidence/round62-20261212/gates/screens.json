@@ -1,0 +1,30 @@
+[
+  {
+    "name": "user-remove-en-80x24-nocolor",
+    "kind": "user-remove",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor"
+  },
+  {
+    "name": "port-ok-nocolor-80x24",
+    "kind": "ok",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor"
+  },
+  {
+    "name": "port-error-en-40x24-nocolor",
+    "kind": "error",
+    "cols": 40,
+    "rows": 24,
+    "mode": "nocolor"
+  },
+  {
+    "name": "port-partial-nocolor-80x24",
+    "kind": "partial",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor"
+  }
+]

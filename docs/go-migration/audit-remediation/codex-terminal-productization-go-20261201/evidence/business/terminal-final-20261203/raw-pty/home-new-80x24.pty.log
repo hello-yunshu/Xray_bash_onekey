@@ -1,0 +1,13 @@
+[2J[H[1;36mIdleleo / Get started[0m
+
+[48;5;58;93m  ○ No managed proxy service is installed                    [0m
+[48;5;238;37m  No managed installation yet. Check the environment first.  [0m
+
+[2m─────────────────────────────────────────────────────────[0m
+[36mI[0m  Install proxy node
+[36mR[0m  Install relay node
+[36mM[0m  Check previous install
+[36mD[0m  Check system
+
+[48;5;235;37m  0  Exit   ·   ?  Help   ·   L  Change language  [0m
+[48;5;236;1;97m  Choose an action › [0m0

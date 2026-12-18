@@ -1,0 +1,5 @@
+started_utc=2026-12-06T20:13:52Z
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	2.016s
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/i18n	0.038s
+test_exit_code=0
+finished_utc=2026-12-06T20:13:56Z

@@ -1,0 +1,8 @@
+{
+  "scope": "healthy installed home only; six languages x 40/80/120 columns x 24 rows",
+  "candidateSha256": "4cbd6c7e174acfc90972bd0dc4d6749ea2a4596b556650575adbd7a1c5be6844",
+  "allFramesPromptWidthHeightNoCatalogKey": true,
+  "firstRunCleanExit": "16/18; en-40 and fr-40 TIMEOUT",
+  "retry": "Both en-40 and fr-40 exited rc=0 on immediate same-candidate PTY retry. First timeout remains recorded; no root/config mutation.",
+  "notProven": "other screens, 40-row height, native RTL shaping, physical terminal, owner visual acceptance"
+}

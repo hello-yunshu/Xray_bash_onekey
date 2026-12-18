@@ -1,0 +1,59 @@
+{
+  "round": 103,
+  "date": "2026-12-14",
+  "productCommits": ["94b2098d2", "9a6816887", "5d16a8d4c"],
+  "finalProductCommit": "5d16a8d4cbc491db121c70c0f20336bab9c1d2e6",
+  "candidate": "r103h",
+  "candidateSha256": "87077a024e851b8cfd45133b7e22f1e13f5d6e787df37fba9855ca554aaca71d",
+  "previousShareCandidate": {
+    "name": "r103c",
+    "sha256": "dab984ba4b026a1420077621d03e23520f106806b21e68872bebf58e170b8899",
+    "scope": "S and main 1 -> 2 before QR unification"
+  },
+  "catalogMessages": 1354,
+  "routes": [
+    {
+      "id": "users-share",
+      "navigation": "2 -> select user -> S",
+      "state": "PRODUCTIZED_REAL_PTY",
+      "evidence": ["r103c user share", "r103h long-URI layout"],
+      "notProven": "six-language PTY, multi-user/inbound matrix, real client import"
+    },
+    {
+      "id": "node-share",
+      "navigation": "1 -> 2",
+      "state": "PRODUCTIZED_REAL_PTY_AFTER_REVIEW_FIX",
+      "evidence": ["r103a old raw output reproduced", "r103c safe result"],
+      "notProven": "other node topologies and public host inference"
+    },
+    {
+      "id": "users-qr",
+      "navigation": "2 -> select user -> C",
+      "state": "PRODUCTIZED_STRUCTURED_RESULT_WITH_SIZE_FALLBACK",
+      "evidence": ["r103h zh 80x24, 40x24, 80x50", "r103h en ASCII 80x40", "zbar exact URI match"],
+      "notProven": "six-language QR PTY, real phone camera scan, real client import, live terminal resize, extraordinarily long URI beyond one screen"
+    }
+  ],
+  "security": [
+    "Uses existing xray share JSON generation; no second share/configuration business logic.",
+    "Requires mode/transport/host/valid port/URI and non-empty selectedUser with exact email match.",
+    "Standalone uuid= and ClashYAML are not rendered in menu result.",
+    "URI control/bidi characters removed; errors/warnings sanitized to first line.",
+    "Long URI remains contiguous in raw output; automatic terminal-wrap height is measured without inserting characters.",
+    "Evidence URIs, UUIDs, keys, shortIds and personal paths are redacted; public QR matrix is replaced by an explicit non-decodable placeholder."
+  ],
+  "verification": {
+    "r103cFullGoTestVetCLIRaceCatalogBuild": "PASS",
+    "r103hFullGoTestVetCLIDeployRaceCatalogBuild": "PASS gates/full-gates-r103h.log",
+    "r34Cancel": "PASS config unchanged",
+    "mainAndUserShareSuccess": "PASS disposable test-user PTY",
+    "r103hQrPTY": "4/4 exit 0",
+    "qrMatrix": "31 rows, 61 columns, byte-identical to qrencode output",
+    "zbar": "rc=0; decoded URI exactly matches original 227-byte test URI",
+    "publicRedactedImages": "zbar rc=4, zero decoded bytes",
+    "phoneCamera": "NOT_PERFORMED",
+    "finalScopedIndependentReview": "PASS; five requested fixes CLOSED; not overall Goal approval",
+    "newHeadCI": "c1e707c29 evidence HEAD 8/8 success; product 5d16a8d4c 4 success/4 cancelled by later evidence push"
+  },
+  "overallGoal": "GOAL_NO_GO_OPEN"
+}

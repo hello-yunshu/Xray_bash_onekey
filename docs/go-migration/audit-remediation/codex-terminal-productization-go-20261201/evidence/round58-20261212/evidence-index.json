@@ -1,0 +1,23 @@
+{
+  "round": 58,
+  "date": "2026-12-12",
+  "candidateSha256": "afce7dd5d1fee7cb98665165d4f858f16f5c71bbce08e9642a4350b370fdda7d",
+  "report": "../../report-round58-20261212.md",
+  "overall": "NEW_CONNECTION_REJECTED; OLD_SESSION_IMMEDIATE_DISCONNECT_PARTIAL; GOAL_NO_GO_OPEN",
+  "newConnection": {
+    "curlExit": 52,
+    "http": "000",
+    "bytes": 0,
+    "result": "Empty reply from server"
+  },
+  "oldSession": {
+    "readProgressStopped": true,
+    "curlProcessStillWaitingAfterAbout103Seconds": true,
+    "immediateForcedDisconnectProven": false
+  },
+  "finalState": {
+    "users": ["me@hey.run"],
+    "xray": "active",
+    "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb"
+  }
+}

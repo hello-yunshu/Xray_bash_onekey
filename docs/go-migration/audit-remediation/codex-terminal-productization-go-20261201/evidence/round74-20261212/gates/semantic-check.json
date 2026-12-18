@@ -1,0 +1,165 @@
+{
+  "round": 74,
+  "scope": "six languages x 80/40 config-edit invalid retry and cancel",
+  "catalogMessages": 1111,
+  "rows": [
+    {
+      "run": "zh-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "en-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "fr-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "fa-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "ru-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "ko-80x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "zh-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "en-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "fr-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "fa-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "ru-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    },
+    {
+      "run": "ko-40x24",
+      "checks": {
+        "chooseTitle": true,
+        "sniField": true,
+        "transportPrompt": true,
+        "invalidRetry": true,
+        "cancelNoWrite": true,
+        "stateUnchanged": true,
+        "rawWidthNotUsedAsScreenProof": true
+      },
+      "overwideWidths": []
+    }
+  ],
+  "failures": [],
+  "result": "PASS"
+}

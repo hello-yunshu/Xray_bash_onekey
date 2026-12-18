@@ -1,0 +1,52 @@
+[
+  {
+    "id": "edit-fields",
+    "kind": "real gRPC edit field list",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/edit-fields.pty.log",
+    "text": "  Edit transport and domain…\n\n  Choose what to change\n\n  Transport: grpc\n  1  Transport  ·  grpc\n  2  Domain\n  3  gRPC service name\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  Choose an action ›\n",
+    "candidate": "r136a",
+    "writeConfirmed": false,
+    "realClientFollowup": "HTTP 200 / 589 bytes after apply; see ../../probe-v2.json"
+  },
+  {
+    "id": "service-input",
+    "kind": "real serviceName input; invalid value rejected next",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/service-input.pty.log",
+    "text": "  Edit transport and domain… / gRPC service name\n\n  The change goes through the shared transaction: the candidate configuration is validated,\n  managed services restart, and a failure rolls back to the previous files.\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  gRPC service name (1-128 letters, digits, dot, underscore or hyphen) ›\n",
+    "candidate": "r136a",
+    "writeConfirmed": false,
+    "realClientFollowup": "HTTP 200 / 589 bytes after apply; see ../../probe-v2.json"
+  },
+  {
+    "id": "invalid-rejected",
+    "kind": "invalid serviceName remains local; no dry-run/apply",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/invalid-rejected.pty.log",
+    "text": "  Edit transport and domain… / gRPC service name\n\n  The change goes through the shared transaction: the candidate configuration is validated,\n  managed services restart, and a failure rolls back to the previous files.\n\n  0  Cancel   ·   ?  Help   ·   L  Change language\n\n  gRPC service name (1-128 letters, digits, dot, underscore or hyphen) ›\nbad/name\nUse 1-128 characters: letters, digits, dot, underscore or hyphen. Slashes, spaces, controls, commas and query separators are not allowed.\n  gRPC service name (1-128 letters, digits, dot, underscore or hyphen) › ",
+    "candidate": "r136a",
+    "writeConfirmed": false,
+    "realClientFollowup": "HTTP 200 / 589 bytes after apply; see ../../probe-v2.json"
+  },
+  {
+    "id": "apply-confirm",
+    "kind": "real dry-run preview before confirmation",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/apply-confirm.pty.log",
+    "text": "  Edit transport and domain…\n\n  gRPC service name → team.grpc-v2\n  Changed fields: grpc-service-name\n  Clients may need new connection information after this change.\n\n  1  Apply this change\n  0  Cancel\n  Confirm action › ",
+    "candidate": "r136a",
+    "writeConfirmed": false,
+    "realClientFollowup": "HTTP 200 / 589 bytes after apply; see ../../probe-v2.json"
+  },
+  {
+    "id": "apply-result",
+    "kind": "real menu serviceName apply through shared core",
+    "candidateSha256": "94f4d3be817b28158f8c2bda3df8a79c4c2bcfe9f09b3b26a381f818741f5774",
+    "raw": "raw/apply-result.pty.log",
+    "text": "  Edit transport and domain…\n\n  gRPC service name → team.grpc-v2\n  Configuration committed; business check incomplete\n  ✓ Configuration validated\n  ✓ Xray + Nginx service is running\n  ! Client connection was not verified.\n  Update the client connection information before handing it out.\n\n  2  Execution details\n\n  0  Back\n\n  Choose an action ›\n",
+    "candidate": "r136a",
+    "writeConfirmed": true,
+    "realClientFollowup": "HTTP 200 / 589 bytes after apply; see ../../probe-v2.json"
+  }
+]

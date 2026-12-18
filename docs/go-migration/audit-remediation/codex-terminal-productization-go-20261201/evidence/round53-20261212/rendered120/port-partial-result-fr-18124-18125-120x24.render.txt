@@ -1,0 +1,24 @@
+  Nœuds et partage / Modifier le port d’entrée public
+
+  Configuration validée ; vérification métier incomplète
+  18124 → 18125
+  ✓ Configuration validée
+  ✓ Le service Xray est en cours d’exécution
+  ! La connexion client n'a pas été vérifiée.
+  Raison : aucun verdict de sonde n'a été rapporté
+  Vérifiez d'abord le service en cours et le plan de données.
+
+  D  Lancer le diagnostic
+  2  Détails d’exécution
+
+  0  Retour à la gestion du nœud   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,7 @@
+{
+  "phase": "ok",
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "source": "r123-tls-pty disposable clone of r55 topology",
+  "sanitized": true,
+  "sha256": "5fb2f68fcc0027f773488e8081b724959ba6d06c314af67f63db0035814d0b8a"
+}

@@ -1,0 +1,26 @@
+# Install attempt 1 (failed, rolled back) — TLS+WS with certs under /tmp
+
+```
+sudo env https_proxy=http://10.0.2.2:18082 http_proxy=http://10.0.2.2:18082 \
+  /tmp/idleleo --lang zh xray install --binary /tmp/xray --mode tls --transport ws \
+  --port 443 --domain example.com --cert /tmp/r159-cert/xray.crt \
+  --cert-key /tmp/r159-cert/xray.key --rewrite-config --json
+```
+```
+install_rc=1
+--- stdout
+
+--- stderr
+操作失败：systemctl start nginx failed (exit 1): Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.; managed Nginx is installed at /etc/idleleo/conf/nginx and can be removed with 'idleleo xray uninstall'; installation rolled back to the previous state
+```
+
+Real systemd root cause (`journalctl -xeu nginx`):
+
+```
+nginx[1136]: nginx: [emerg] cannot load certificate "/tmp/r159-cert/xray.crt": BIO_new_file() failed (SSL error 80000002, system library: No such file or directory; fopen(/tmp/r159-cert/xray.crt, r) error 10000080, BIO routines: file open error)
+nginx[1136]: nginx: configuration file /usr/local/nginx/conf/nginx.conf test failed
+systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+```
+
+The path existed for root but not for the Nginx service (unit sandboxing). After moving the certificate to the managed directory `/etc/idleleo/cert/` the same install returned rc=0 with `mode=tls transport=ws nginxVerified=true serviceActive=active serviceEnabled=enabled`. That failed attempt also proves the installer's own rollback removed the unit and `/usr/local/bin/xray` while keeping `/etc/idleleo/conf`.

@@ -1,0 +1,30 @@
+Idleleo / Legacy install
+
+  ! Detected a Bash-managed installation
+  Existing services are not modified. Migration checks and backs up first.
+  Bash 3.3.6
+
+────────────────────────────────────────────────────────────────────────
+M  Review migration plan
+B  Create pre-migration backup
+D  Check existing services
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

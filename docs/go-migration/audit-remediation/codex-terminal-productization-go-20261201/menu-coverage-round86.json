@@ -1,0 +1,49 @@
+{
+  "round": 86,
+  "date": "2026-12-13",
+  "baseProductCommit": "63a03ab5ac1cb055c2434e0d11d3df7c2476c591",
+  "productCommits": [
+    "a99f5f821e4131201a2e996a22333ea3d74c9cc7",
+    "b4a8b63772a71da2570b14cc1240426d5f7c0274"
+  ],
+  "finalProductCommit": "b4a8b63772a71da2570b14cc1240426d5f7c0274",
+  "candidate": "idleleo-r86b",
+  "candidateSha256": "b5bc4466187c20d2bdb1e0b77dc6ce7a7e7fbe9884d959629926026bc48762b5",
+  "catalogMessages": 1220,
+  "scope": {
+    "route": "3 -> F -> 1 (Network and security -> Firewall and Fail2ban -> View firewall status)",
+    "before": "Generic dispatch printed state=<path>, installed, raw TCP/UDP lists, families, check: <family> <proto> <port> input=... output=..., and warning=<raw>.",
+    "after": "Uses netcfg.Status through the existing network task adapter. Distinguishes no Idleleo-managed policy from absence of a system firewall; shows managed ports/families and aggregate INPUT/OUTPUT presence; 2 opens per-port details, R rechecks, D opens doctor, 0 returns. State paths and raw warnings are not rendered.",
+    "unchanged": "Firewall apply/revert, port/family prompts, confirmations and transactional core are unchanged."
+  },
+  "verification": {
+    "goGates": "r86b: gofmt clean, go test ./... -count=1, go vet ./..., CGO_ENABLED=1 go test -race ./internal/cli -count=1, translate_go.py --check 1220 messages passed.",
+    "userMessages": "Fresh clean detached worktree at b4a8b63772a71da2570b14cc1240426d5f7c0274: 135 product Go sources passed.",
+    "realPTY": [
+      "Reality container zh 80x24 unconfigured managed-policy page/details/recheck/clean exit",
+      "TLS+WS+Nginx container zh 40x24 same flow/clean exit",
+      "Reality container en 80x24 same flow/clean exit"
+    ],
+    "unitCoverage": [
+      "Six-language summary and detail formatting",
+      "No-policy wording does not claim the system has no firewall",
+      "Present/missing counts and per-port details",
+      "Zero live checks use neutral rather than success tone",
+      "Unknown family/state and raw warning/path suppression",
+      "2/r/0 navigation, status call counts and safe read failure"
+    ],
+    "independentReview": "General-purpose read-only reviewer reported NONE for BLOCKER/MAJOR at the final implementation, with no tests run and no real iptables verification; common error renderer was outside its scope.",
+    "notProven": "The two real test nodes have no Idleleo-managed firewall state, so real iptables managed rules and data-plane allow/deny behavior were not observed. A PTY shim attempt could not affect host.ResolveBinary's fixed PATH and was abandoned without replacing system binaries. Managed present/missing display is covered by typed-report tests, not a real iptables E2E. Six-language live PTY, TCP status and all other raw reports remain open."
+  },
+  "environment": {
+    "directMacToUbuntuSSH": "timed out while Windows host SSH remained available",
+    "workingPath": "Mac -> Windows test host 192.168.3.87 via SSH ProxyJump -> Ubuntu VM 192.168.3.223; Hyper-V reported ubuntu-lts running and connected",
+    "scope": "Only the existing test VM and containers were used; no production VPS."
+  },
+  "ci": {
+    "a99f5f821": "7/7 PR checks and push Privacy Guard success",
+    "b4a8b6377": "Pending observation at report creation; must be updated for this exact SHA before final claims",
+    "round85Product": "63a03ab5a 7/7 PR checks plus push Privacy Guard success; Test Install rerun succeeded at the same SHA"
+  },
+  "overallGoal": "NO_GO_OPEN"
+}

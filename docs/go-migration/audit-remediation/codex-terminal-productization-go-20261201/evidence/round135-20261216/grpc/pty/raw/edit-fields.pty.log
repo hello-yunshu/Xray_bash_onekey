@@ -1,0 +1,12 @@
+[2J[H[1;36m  Edit transport and domain…[0m
+
+[0m  Choose what to change[0m
+
+[2m  Transport: grpc[0m
+  [36m1[0m  Transport  ·  grpc
+  [36m2[0m  Domain
+  [36m3[0m  gRPC service name
+
+[2m  0  Cancel   ·   ?  Help   ·   L  Change language[0m
+
+[1m  Choose an action ›[0m

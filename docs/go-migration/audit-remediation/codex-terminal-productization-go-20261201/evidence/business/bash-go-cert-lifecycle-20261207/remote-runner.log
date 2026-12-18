@@ -1,0 +1,17 @@
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+CAPTURED bash-cert-renew-confirm bytes=14122
+sha256 Fingerprint=EC:AC:7B:A2:81:77:78:B5:D6:D8:5F:C4:0F:C2:5C:8E:E9:C3:62:4B:3B:F6:7B:14:A4:E3:CC:F1:9A:DF:9F:81
+serial=20E46C0A7551103D
+issuer=CN = Pebble Intermediate CA 3bb4de
+notBefore=Dec  7 02:11:17 2026 GMT
+notAfter=Mar  7 02:11:16 2027 GMT
+sha256 Fingerprint=B7:13:B0:82:EF:67:9D:08:02:F2:10:A6:63:42:A3:F9:86:0B:61:00:20:5A:A8:A5:54:2B:70:B4:D2:85:47:B3
+serial=18124535F6F9A603
+issuer=CN = Pebble Intermediate CA 3bb4de
+notBefore=Dec  7 02:11:32 2026 GMT
+notAfter=Mar  7 02:11:31 2027 GMT
+http=200
+verify=0
+http=200
+verify=0

@@ -1,0 +1,20 @@
+{
+  "idleleo-r34-visual": {
+    "observedAt": "2026-12-13T04:44:36.807969+00:00",
+    "candidateSha256": "64d84fea4e1ef6558d0d582589658297e2784543fe759f3f6049c5eff98ee255",
+    "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "metadataSha256": "42eb16146aea13ae44fceeac4467b656d14c6324869f8dae7c9199a0bb1a7452",
+    "ports": [
+      8443
+    ],
+    "userCount": 1,
+    "primaryOnly": true,
+    "temporaryUsersPresent": {
+      "r81u02": false,
+      "r81u03": false
+    },
+    "xray": "active",
+    "nginx": "inactive",
+    "relayFragmentExists": false
+  }
+}

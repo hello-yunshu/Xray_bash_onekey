@@ -1,0 +1,6 @@
+PASS 18 screen ledger candidate binding
+PASS 44 latest candidate PTY capture sessions rc=0
+PASS Phase02 42/42 exit=0
+PASS fresh 120-column divider display width=80
+PASS contact sheet SHA-256=d136f0eb55ebc408e04b3fbc6e6054474a11ecfd0de2287ff98c7cf0eb602ee2
+PASS Linux arm64 binary SHA-256=e5bc3f680c2f2180f9ea7d7f8ce6043d087542eecff5f0a3766375ce9d7e095b

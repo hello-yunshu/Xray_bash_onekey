@@ -1,0 +1,24 @@
+  Menu › Exécution et diagnostic › Journaux et trafic
+
+  1  Afficher les statistiques de trafic
+  2  Afficher les journaux Xray
+  3  Suivre les journaux
+  4  Nettoyer ou tronquer les journaux…
+  5  Échantillonner le trafic (3 relevés)
+
+  0  Retour   ·   ?  Aide   ·   L  Changer de langue
+  Choisissez une action ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

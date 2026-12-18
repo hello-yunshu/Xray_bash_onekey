@@ -1,0 +1,7 @@
+FAIL handshake attempt 1 failed: rc=56 status=000 bytes=0 curl: (56) Recv failure: Connection reset by peer
+
+FAIL handshake attempt 2 failed: rc=56 status=000 bytes=0 curl: (56) Recv failure: Connection reset by peer
+
+FAIL handshake attempt 3 failed: rc=56 status=000 bytes=0 curl: (56) Recv failure: Connection reset by peer
+
+FAIL Reality data path works end to end: http://example.com/

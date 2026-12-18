@@ -1,0 +1,24 @@
+  Health diagnostics
+
+  One or more checks failed
+  Pass 2 · warn 2 · fail 3 · unknown 0
+  · skipped 5
+  Needs attention
+  FAIL · managed directories · managed
+  layout is missing
+  Next: Open All checks for the
+  suggested command and technical
+  detail.
+
+  1  View all checks
+  2  Run again
+  B  Create backup…
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+

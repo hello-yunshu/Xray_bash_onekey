@@ -1,0 +1,1 @@
+First attempt failure: internal/deploy TestShowLogSnapshotCancellationStopsLargeRead: snapshot read did not observe cancellation (1.00s). The same test passed 5/5 locally and the original run succeeded on rerun.

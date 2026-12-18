@@ -1,0 +1,13 @@
+saved tcp-zh-80-summary 1912
+saved tcp-zh-80-details 2494
+saved tcp-zh-80-recheck 3540
+PASS tcp-zh-80 clean-exit
+saved tcp-zh-40-summary 1771
+saved tcp-zh-40-details 2378
+saved tcp-zh-40-recheck 3450
+PASS tcp-zh-40 clean-exit
+saved tcp-en-80-summary 1978
+saved tcp-en-80-details 2630
+saved tcp-en-80-recheck 3774
+PASS tcp-en-80 clean-exit
+R87_TCP_PTY_OK

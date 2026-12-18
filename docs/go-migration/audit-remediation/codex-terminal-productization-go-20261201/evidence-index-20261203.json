@@ -1,0 +1,92 @@
+{
+  "runId": "terminal-final-20261203",
+  "date": "2026-12-03",
+  "branch": "work/go-hardening-parity-20261119",
+  "sourceHeadBeforeCommit": "b6d7a61e968ae3048e91cf257fc114e53e50926c",
+  "remoteHeadBeforeCommit": "b6d7a61e968ae3048e91cf257fc114e53e50926c",
+  "commit": "367474fef5fad00aeac346b451cbbaeb71b4ea34",
+  "candidate": {
+    "sha256": "68f06cdde2ca532eb2e813f861e66e564f78ae2e1edb08c4e4de569e7e6c38c1",
+    "buildCommand": "docker run --rm -e HOME=/tmp -v <repo>:/src -v <out>:/out -w /src golang:1.27.4 sh -c 'CGO_ENABLED=0 go build -mod=vendor -trimpath -o /out/idleleo ./cmd/idleleo'",
+    "toolchain": "go1.27.4 linux/amd64",
+    "arch": "linux/amd64",
+    "vcsRevision": "367474fef5fad00aeac346b451cbbaeb71b4ea34",
+    "vcsModified": false,
+    "reproducible": "two independent container builds of this commit produced this hash; a build without CGO_ENABLED=0 produces a different binary from the same source",
+    "supersededFirstPass": {
+      "sha256": "dd335f66e3b0444a569815e14adf5d7a1d031fbd7a3db9c9b26c3b82b0dcf049",
+      "why": "built from a dirty worktree at b6d7a61e, so the embedded VCS stamp named the old commit; every result was re-captured after committing"
+    }
+  },
+  "baselineCandidate": {
+    "sha256": "840dadca1d91070caa26435564b85ed9ca4a025151b7b60a3b0ab6a7a7623afb",
+    "source": "clean git worktree at b6d7a61e, same build recipe, used only for before/after screenshots"
+  },
+  "evidenceRoot": "evidence/business/terminal-final-20261203/",
+  "documents": {
+    "report": "report-20261203.md",
+    "ledger": "tasks-20261203.md",
+    "screens": "evidence/business/terminal-final-20261203/menu-coverage.md",
+    "visualReview": "visual-review-20261203.md",
+    "runSummary": "evidence/business/terminal-final-20261203/summary.json"
+  },
+  "howToRerun": {
+    "host": "ubuntu@192.168.3.223",
+    "repo": "~/xray-go-work/repo",
+    "build": "~/xray-go-work/build/idleleo",
+    "evidence": "~/xray-go-work/evidence/",
+    "scripts": [
+      "~/xray-go-work/run_gates.sh",
+      "~/xray-go-work/run_first_install.sh",
+      "~/xray-go-work/run_relay_install.sh",
+      "~/xray-go-work/run_relay_home.sh",
+      "~/xray-go-work/run_negative.sh",
+      "~/xray-go-work/run_screen_matrix.sh",
+      "~/xray-go-work/run_before.sh"
+    ]
+  },
+  "files": {
+    "logs/go-gates.log": "gofmt / go build / go vet / go test ./... for the candidate",
+    "logs/i18n-check.log": "translate_go.py --check, 415 messages",
+    "logs/i18n-user-message-gaps.log": "check_go_user_messages.py, 411 GAP lines",
+    "logs/first-install-summary.json": "13 pass / 0 fail",
+    "logs/relay-install-summary.json": "8 pass / 0 fail",
+    "logs/relay-home-summary.json": "5 pass / 0 fail, the home-relay screen",
+    "logs/negative-summary.json": "6 pass / 0 fail, cancel / Ctrl-D / no name persisted / control add",
+    "logs/negative-*.txt": "before and after snapshots plus the raw output of each negative case",
+    "logs/screen-matrix-summary.json": "32 pass / 0 fail",
+    "logs/before-summary.json": "baseline capture run, 4 pass / 0 fail",
+    "logs/env-ubuntu.txt": "recorded host, docker, go, xray and nginx versions",
+    "logs/status-after-install.json": "status --json on the installed node",
+    "logs/status-relay.json": "status --json on the relay, proves the D1 fix",
+    "logs/share-redacted.json": "share URI shape with UUID and public key removed",
+    "logs/users-redacted.json": "user list shape with credentials removed",
+    "screens/*.png": "pyte reconstruction of the raw PTY stream, one per captured page",
+    "screens-text/*.render.txt": "the same reconstruction as text, diffable",
+    "raw-pty/*.pty.log": "the raw byte stream the candidate wrote, redacted by pty_capture",
+    "before/*": "baseline candidate screens for the before/after comparison",
+    "menu-coverage.md": "18 screen ids mapped to evidence, with corrections and residual limits",
+    "summary.json": "host, toolchain, component versions, defects and fixes for this run",
+    "tools/": "the exact harness scripts used for this run, archived so the runs can be reproduced"
+  },
+  "notEvidence": [
+    "*.screen.log written by the historical pty_capture.py: identical bytes to .pty.log, not a screen",
+    "any earlier 'screenshot' derived from that file"
+  ],
+  "tools": {
+    "ptyCapture": "docs/.../terminal-final-20261130/final-e2e/pty_capture.py (unchanged historical collector; do not wrap it in timeout, it then never sees the pty close)",
+    "ptyRender": "archived here as tools/pty_render.py (pyte + pillow, produces .render.txt and .png)"
+  },
+  "redaction": "UUIDs, share URIs, public keys and host user paths removed. The remote tree is written as ~/xray-go-work/...; me@hey.run in user screens is the installer default account name.",
+  "knownGaps": [
+    "result-partial is captured in two real pages (port change and relay install); the proxy variant where the unit is not active has a code path and a unit test but no real capture",
+    "rolled back and pending recovery result states are not captured",
+    "legacy migration prepare/validate/activate/deactivate are CLI-only, not menu steps",
+    "transport/domain editing, real certificate renewal, split component/GeoData update and a speed-test entry have no menu path yet",
+    "Persian RTL visual order untested (terminal bidi, not product)",
+    "411 static user-message GAPs unchanged; triaged 40 usage / 129 prose / 239 machine-shaped",
+    "online translation generation and Actions evidence blocked: no AI_API_KEY / LIBRETRANSLATE_URL",
+    "no independent QA pass and no owner visual sign-off"
+  ],
+  "note": "internal/i18n/catalog.json was first written with sorted keys; it was rebuilt from HEAD with the 54 new entries appended so the committed diff is additive only. Every result in this run was re-executed after that rebuild."
+}

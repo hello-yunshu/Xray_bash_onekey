@@ -1,0 +1,26 @@
+[
+  {
+    "name": "users",
+    "size": [
+      80,
+      24
+    ],
+    "source": "two-user isolated display root; synthetic second user",
+    "kind": "controlled read-only user fixture",
+    "candidateSha256": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122",
+    "bytes": 419,
+    "text": "  Users\n\n  Node: Reality · 8443 · Users: 2\n  Enter a user number to see actions for that user. A adds a new user.\n\n  1  user01 · Primary\n  2  user02\n\n  A  Add\n  S  Share\n  C  QR code\n  U  UUID\n  R  Remove\n\n  0  Back   ·   ?  Help   ·   L  Change language\n  User number (0 back) › "
+  },
+  {
+    "name": "remove-preview",
+    "size": [
+      80,
+      24
+    ],
+    "source": "selected non-primary user dry-run confirmation; cancelled",
+    "kind": "controlled no-write fixture",
+    "candidateSha256": "1618e8ec51915a7d94f0b87b481505fe60b0d93e89a66d55004185295406f122",
+    "bytes": 609,
+    "text": "  Users / Remove a user…\n\n  User: user02\n  Inbound: Reality · 8443\n\n  After removal is active, this user cannot establish new connections.\n  Other users and shared short IDs remain unchanged.\n  Existing sessions may continue or be interrupted depending on the live\n  connection; immediate disconnection is not promised.\n  Confirming writes the managed config and restarts Xray through the existing\n  transaction.\n\n  1  Confirm removal\n  0  Cancel (default)\n  Confirm action › "
+  }
+]

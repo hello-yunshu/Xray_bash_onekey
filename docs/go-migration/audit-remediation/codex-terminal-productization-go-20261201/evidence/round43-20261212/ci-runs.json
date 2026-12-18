@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "commit": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+  "branch": "work/go-hardening-parity-20261119",
+  "scope": "seven tracked pull_request workflow families; latest attempt per workflow",
+  "allLatestSuccess": true,
+  "runs": [
+    {
+      "id": 48879788391,
+      "name": "Go CLI catalog",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:31:01Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788391"
+    },
+    {
+      "id": 48879788404,
+      "name": "Go parity stage gate",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 2,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:45:09Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788404"
+    },
+    {
+      "id": 48879788400,
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:30:36Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788400"
+    },
+    {
+      "id": 48879788425,
+      "name": "Go production parity release qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:32:29Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788425"
+    },
+    {
+      "id": 48879788399,
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:32:04Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788399"
+    },
+    {
+      "id": 48879788377,
+      "name": "Privacy Guard",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:30:49Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788377"
+    },
+    {
+      "id": 48879788396,
+      "name": "Test Install",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "c8caf6d02e8aaf86bf6a6a88042878e66cb79c5f",
+      "run_attempt": 1,
+      "created_at": "2026-12-11T21:29:58Z",
+      "updated_at": "2026-12-11T21:33:49Z",
+      "html_url": "https://github.com/hello-yunshu/Xray_bash_onekey/actions/runs/48879788396"
+    }
+  ],
+  "parityNote": {
+    "runId": 48879788404,
+    "firstAttempt": "failure: TestShowLogSnapshotCancellationStopsLargeRead (1s cancellation timing)",
+    "failedTestRepeat": "5/5 PASS locally on the same source tree; see log-cancel-repeat.log",
+    "rerunConclusion": "success",
+    "notModified": "No test assertion, workflow or gate was changed for this rerun."
+  }
+}

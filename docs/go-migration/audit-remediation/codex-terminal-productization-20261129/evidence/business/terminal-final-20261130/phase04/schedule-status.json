@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "installed": false,
+  "intervalSeconds": 3600,
+  "jobs": [
+    "auto-update",
+    "cert-renew",
+    "geodata-refresh",
+    "stats-collect"
+  ],
+  "degradedJobs": [
+    "auto-update: updates the Go binary through the Go release channel only when one is configured; legacy Xray/Nginx auto-update cron is retained until a Go equivalent exists (explicit degradation)"
+  ],
+  "unitPath": "/etc/systemd/system/idleleo-schedule.service",
+  "timerPath": "/etc/systemd/system/idleleo-schedule.timer",
+  "timer": "not-installed",
+  "releaseChannelConfigured": true,
+  "state": {
+    "schemaVersion": 1,
+    "lastRun": "2026-11-30T12:26:13Z",
+    "runs": 1,
+    "jobs": {
+      "auto-update": {
+        "lastRun": "2026-11-30T12:26:13Z",
+        "result": "ok",
+        "detail": "updated 0.3.0-phase04 -> 0.4.0-phase04 sha256=aabd421ba1228d5ee070c08ed3c1b138186006a11c8eb781e6359e024a718df5 health=idleleo 0.4.0-phase04（Go）"
+      }
+    }
+  },
+  "lastLogLine": "2026-11-30T12:26:13Z job=auto-update result=ok detail=updated 0.3.0-phase04 -> 0.4.0-phase04 sha256=aabd421ba1228d5ee070c08ed3c1b138186006a11c8eb781e6359e024a718df5 health=idleleo 0.4.0-phase04（Go）"
+}

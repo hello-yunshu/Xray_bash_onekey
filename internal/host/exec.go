@@ -24,8 +24,11 @@ const FixedPATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 // ExecSpec is a shell-free command description.
 type ExecSpec struct {
-	Path    string
-	Args    []string
+	Path string
+	Args []string
+	// Env adds KEY=VALUE entries on top of the fixed environment. It is used
+	// for XRAY_LOCATION_ASSET, which Xray needs to find the GeoData files.
+	Env     []string
 	Timeout time.Duration
 }
 
@@ -37,7 +40,12 @@ type ExecResult struct {
 	TimedOut bool
 }
 
-var secretLine = regexp.MustCompile(`(?i)(privateKey|private_key|shortId|short_id|password|token|uuid|id)\s*[:=]\s*["']?([^\s"',}]+)`)
+var secretLine = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:privateKey|private_key|shortId|short_id|password|token|uuid|id))\s*["']?\s*[:=]\s*["']?([^\s"',}]+)`)
+var probeQuerySecret = regexp.MustCompile(`(?i)([?&](?:pbk|sid)=)([^&#\s"']+)`)
+var authorizationValue = regexp.MustCompile(`(?i)("?(?:proxy-)?authorization"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var cookieHeaderValue = regexp.MustCompile(`(?i)("?(?:set-)?cookie"?\s*[:=]\s*"?)([^\r\n"]*)`)
+var credentialField = regexp.MustCompile(`(?i)(^|[^a-z0-9])((?:api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|secret[_-]?key))\s*["']?\s*[:=]\s*["']?([^\s"',;}]+)`)
+var standardUUID = regexp.MustCompile(`(?i)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
 var privateKeyBlock = regexp.MustCompile(`-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----`)
 
 // ResolveBinary accepts an absolute executable or a bare name found in the
@@ -85,12 +93,16 @@ func Run(ctx context.Context, spec ExecSpec) (ExecResult, error) {
 	cctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cmd := exec.CommandContext(cctx, bin, spec.Args...)
-	cmd.Env = []string{
+	// WaitDelay bounds the wait for inherited stdio after the process exits or
+	// the timeout fires. Without it, a child that keeps stdout open can defeat
+	// the timeout entirely.
+	cmd.WaitDelay = time.Second
+	cmd.Env = append([]string{
 		"PATH=" + FixedPATH,
 		"HOME=/",
 		"LANG=C.UTF-8",
 		"LC_ALL=C.UTF-8",
-	}
+	}, spec.Env...)
 	var out, errOut limitedBuffer
 	cmd.Stdout = &out
 	cmd.Stderr = &errOut
@@ -113,7 +125,18 @@ func Run(ctx context.Context, spec ExecSpec) (ExecResult, error) {
 
 func redact(s string) string {
 	s = privateKeyBlock.ReplaceAllString(s, "[REDACTED PRIVATE KEY BLOCK]")
-	return secretLine.ReplaceAllString(s, "$1=[REDACTED]")
+	return secretLine.ReplaceAllString(s, "$1$2=[REDACTED]")
+}
+
+// RedactDiagnostic applies the command-output secret rules plus standalone
+// UUID and share-link query masking to real-client diagnostic tails.
+func RedactDiagnostic(s string) string {
+	s = redact(s)
+	s = authorizationValue.ReplaceAllString(s, "$1[REDACTED]")
+	s = cookieHeaderValue.ReplaceAllString(s, "$1[REDACTED]")
+	s = credentialField.ReplaceAllString(s, "$1$2=[REDACTED]")
+	s = probeQuerySecret.ReplaceAllString(s, "$1[REDACTED]")
+	return standardUUID.ReplaceAllString(s, "[REDACTED UUID]")
 }
 
 type limitedBuffer struct {

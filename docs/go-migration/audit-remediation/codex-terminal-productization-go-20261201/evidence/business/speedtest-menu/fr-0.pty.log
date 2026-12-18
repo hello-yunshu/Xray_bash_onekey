@@ -1,0 +1,52 @@
+[2J[H[1;36mIdleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[48;5;238;92m  ● État: Installé  [0m
+
+[2m───────────────────────────────────────────────────[0m
+[48;5;58;93m  Xray: Inconnu     │ None                     [0m
+[48;5;238;37m  Nginx: Sans objet │ Certificat : sans objet  [0m
+
+[2m───────────────────────────────────────────────────[0m
+[36m1[0m  Nœuds et partage
+[36m2[0m  Utilisateurs
+[36m3[0m  Réseau et sécurité
+[36m4[0m  Certificats
+[36m5[0m  Exécution et diagnostic
+[36m6[0m  Maintenance et mises à jour
+[36m7[0m  Paramètres
+
+[48;5;235;37m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m5
+[2J[H[1;36mMenu › Exécution et diagnostic[0m
+
+[2m─────────────────────────────────────────────────────────────[0m
+[36m1[0m  Afficher l’état d’exécution
+[36m2[0m  Afficher le résumé opérationnel
+[36m3[0m  Exécuter les contrôles de santé
+[36m4[0m  Afficher les statistiques de trafic
+[36m5[0m  Afficher les journaux Xray
+[36m6[0m  Suivre les journaux
+[36m7[0m  Afficher l’état des services
+[36m8[0m  Démarrer le service
+[36m9[0m  Arrêter le service
+[36m10  Redémarrer le service[0m
+[36m11  Afficher l’état de Rill[0m
+[2m12  Échantillonner le trafic (3 relevés)  [!][0m
+[36m13  Mesurer le débit descendant[0m
+
+[2m[!] État actuel indisponible ; aucune modification effectuée.[0m
+[48;5;235;37m  0  Retour   ·   ?  Aide   ·   L  Changer de langue  [0m
+[48;5;236;1;97m  Choisissez une action › [0m13
+
+[2J[H[48;5;238;97m  Mesurer le débit de cet hôte via Cloudflare avec au plus 10 MB ?  [0m
+[48;5;58;93m  Annulation par défaut. Choisissez 1 pour continuer.               [0m
+
+[2m────────────────────────────────────────────────────────────────[0m
+[36m1[0m  Continuer
+[48;5;235;37m  0  Annuler  [0m
+[48;5;236;1;97m  Confirmer l’action › [0m0
+[2J[H[48;5;238;37m  Annulé ; aucune modification effectuée.  [0m
+[48;5;238;37m  Aucune modification n'a été écrite.      [0m
+
+0  Retour
+[48;5;236;1;97m  Choisissez une action › [0m

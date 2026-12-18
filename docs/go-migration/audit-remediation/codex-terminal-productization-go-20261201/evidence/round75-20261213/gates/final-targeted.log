@@ -1,0 +1,19 @@
+=== RUN   TestMenuNetworkBalanceWarningsAreLocalizedAndUnknownDiagnosticsPreserved
+--- PASS: TestMenuNetworkBalanceWarningsAreLocalizedAndUnknownDiagnosticsPreserved (0.00s)
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/zh
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/en
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fr
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fa
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ru
+=== RUN   TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ko
+--- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/zh (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/en (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fr (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/fa (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ru (0.00s)
+    --- PASS: TestMenuNetworkBalanceResultPageLocalizesWarningsInSixLanguages/ko (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/cli	0.035s
+Go catalog validated: 1113 messages

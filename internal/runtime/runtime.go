@@ -34,6 +34,9 @@ func (e *ServiceError) Error() string {
 // XrayValidator invokes the real Xray binary with shell-free arguments.
 type XrayValidator struct {
 	Path string
+	// AssetDir is XRAY_LOCATION_ASSET so a candidate that references geoip:/
+	// geosite: rules validates instead of failing on a missing asset dir.
+	AssetDir string
 }
 
 // Validate runs `xray -test -config <candidate>`.
@@ -41,7 +44,11 @@ func (v XrayValidator) Validate(ctx context.Context, candidate string) error {
 	if v.Path == "" {
 		return &ValidationError{ExitCode: -1, Output: "validator path is required"}
 	}
-	res, err := host.Run(ctx, host.ExecSpec{Path: v.Path, Args: []string{"-test", "-config", candidate}})
+	spec := host.ExecSpec{Path: v.Path, Args: []string{"-test", "-config", candidate}}
+	if v.AssetDir != "" {
+		spec.Env = []string{"XRAY_LOCATION_ASSET=" + v.AssetDir}
+	}
+	res, err := host.Run(ctx, spec)
 	if err != nil {
 		return &ValidationError{ExitCode: -1, Output: err.Error()}
 	}
@@ -59,6 +66,31 @@ func (v XrayValidator) Validate(ctx context.Context, candidate string) error {
 // service by itself; the hook owns its own semantics.
 type CommandService struct {
 	Path string
+}
+
+// ServiceApplier is the narrow service side-effect used by the config
+// transaction. Implementations must be bounded and return an error so the
+// transaction can restore the previous config when applying it fails.
+type ServiceApplier interface {
+	Apply(context.Context) error
+	Description() string
+}
+
+// Description is a stable, non-secret identifier for the service hook stored
+// with a transaction journal.
+func (s CommandService) Description() string { return s.Path }
+
+// ServiceApplierFromDescription restores the documented service hook from a
+// transaction journal. Existing journals store the command path; the only
+// new symbolic descriptor is the fixed Xray systemd adapter.
+func ServiceApplierFromDescription(description string) (ServiceApplier, error) {
+	if description == "systemd:xray" {
+		return NewSystemdXrayService(), nil
+	}
+	if description == "" {
+		return nil, fmt.Errorf("transaction journal has no service applier descriptor")
+	}
+	return CommandService{Path: description}, nil
 }
 
 // Apply executes the hook with the fixed argument "apply".

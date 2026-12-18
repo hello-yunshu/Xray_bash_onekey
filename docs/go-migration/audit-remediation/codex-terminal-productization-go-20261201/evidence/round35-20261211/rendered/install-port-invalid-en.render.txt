@@ -1,0 +1,24 @@
+  Install proxy node / Node type
+
+  Default: 443
+
+  0  Cancel   ·   ?  Help   ·   L  Change language
+
+  Public port
+bad
+Enter a port between 1 and 65535.
+  Public port ›
+
+
+
+
+
+
+
+
+
+
+
+
+
+

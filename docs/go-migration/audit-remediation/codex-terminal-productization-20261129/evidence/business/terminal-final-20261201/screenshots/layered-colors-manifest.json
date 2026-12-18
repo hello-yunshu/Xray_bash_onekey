@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "candidateSha256": "c2796d974df9f144fb16130ae8bfc89cbff09323f2e74d17e6fb67f9d783926e",
+  "baseSourceCommit": "32f5f336426a65f8678e2a62625744b3b7edb66a",
+  "round": "layered-colors-20261201",
+  "renderer": "evidence/pty/render_full_pty.py (pyte + Pillow terminal-cell reconstruction)",
+  "note": "Current candidate PTY-derived screenshots from a real systemd/Xray container; not physical display captures. User labels are sanitized.",
+  "files": [
+    {
+      "name": "01-home-layered-colors-en-80x24.png",
+      "bytes": 26637,
+      "sha256": "cc5f36c1aa7d2c8c4d0685b130f92527b33a4f71beddec15e57eadda6571e2c9"
+    },
+    {
+      "name": "04-users-layered-colors-en-80x24.png",
+      "bytes": 18340,
+      "sha256": "4d8f470e6c2cc1127d361e5bca9768c1a53d0adfb695bd6d991b545983ac9924"
+    }
+  ]
+}

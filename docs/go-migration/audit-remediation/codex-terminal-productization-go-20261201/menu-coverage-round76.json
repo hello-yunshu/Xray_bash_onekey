@@ -1,0 +1,44 @@
+{
+  "round": 76,
+  "date": "2026-12-13",
+  "productCommit": "97fa1913f",
+  "initialProductIteration": "8566f0645",
+  "evidenceFixCommit": "aa9ba72ca",
+  "catalogMessages": 1125,
+  "updates": [
+    {
+      "area": "Round75 PTY evidence classification",
+      "status": "CLOSED_EVIDENCE_NAMING_ONLY",
+      "evidence": "evidence/round76-20261213/gates/color-output.log",
+      "proven": "Two raw captures renamed to .pty.log without byte changes; local color regression 101/0 and production-risk=0; aa9ba72ca has eight visible successful runs including Test Install.",
+      "notProven": "No new Round75 add/remove business result was captured by the rename."
+    },
+    {
+      "area": "balance stable error reasons",
+      "status": "SIX_LANG_UNIT_AND_REAL_PREFLIGHT_PTY_PASS",
+      "evidence": "evidence/round76-20261213/gates/go-all-final.log and evidence/round76-20261213/pty/semantic-check.json",
+      "proven": "Twelve stable validation/precondition errors map through six-language catalog entries; full result-page tests cover the last-backend error; unknown nginx/filesystem diagnostics and non-balance tasks remain verbatim. Real /tmp/idleleo-r76 PTY reached the localized reality-primary result in zh/en/fr/fa/ru/ko and wrong-upstream result in zh/en.",
+      "machineContract": "Core errors, CLI flags, JSON schema, exit codes and transactions unchanged; mapping is presentation-only for balance add/remove."
+    },
+    {
+      "area": "real no-write boundary",
+      "status": "CONFIG_AND_SERVICE_UNCHANGED_AFTER_PREFLIGHT_REJECTIONS",
+      "evidence": "evidence/round76-20261213/gates/pty-six-lang-run.log",
+      "proven": "r49 Reality config SHA-256 remained 49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d, Xray active and listening on 8443. The harness stopped before host/port input and before any add/remove confirmation.",
+      "notProven": "This is not a successful backend add/remove or data-plane test of the new binary; Round72 remains the last real two-backend business E2E."
+    },
+    {
+      "area": "first reality-balance deployment wizard",
+      "status": "OPEN",
+      "reason": "Primary/secondary require coordinated UUID, Reality keypair, shortId, SNI/target and backend identity. Existing core has no secure join-code or identity-synchronization protocol; adding two role choices alone would expose low-level key inputs or produce incompatible nodes. No second installer or business protocol was invented in round76."
+    },
+    {
+      "area": "visual result-page quality",
+      "status": "STILL_PARTIAL_NOT_FINAL_SIGNOFF",
+      "evidence": "evidence/round76-20261213/pty/rendered/",
+      "observed": "Six real PTY result screens render their characters; the text is long and stacks failure/detail/precondition wording. Persian remains VT-reconstructed without native bidi/shaping acceptance. These six pages are not the full 18-screen final matrix and have no owner acceptance."
+    }
+  ],
+  "remainingI18n": "Other dynamic doctor/service/stats/ops messages, remaining UsageErrors, online Actions generation and second no-change verification remain open; 12 new entries are unreviewed.",
+  "overallGoal": "NO_GO_OPEN"
+}

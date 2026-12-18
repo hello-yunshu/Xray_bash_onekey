@@ -8,6 +8,7 @@ these files before the cache and before any machine provider.
 ```
 i18n/overrides/readme/<lang>.json   # README sentences
 i18n/overrides/po/<lang>.json       # install.sh gettext msgids
+i18n/overrides/go/<lang>.json       # embedded Go CLI catalog sentences
 ```
 
 Languages: `en`, `fr`, `ru`, `fa`, `ko`.

@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-16",
+  "candidate": "r145d / 6a683bd7aee8da5421c86c5ce4a06fcb391a0177b651d521997074a8034be9c4",
+  "backupRestore": {
+    "status": "REAL_MENU_RESTORE_SUCCEEDED_CONFIG_SERVICES_AND_EXTERNAL_CLIENT_PROBE",
+    "container": "r145-partial, disposable TLS+WS node",
+    "restorePoint": {
+      "archive": "/etc/idleleo/backup/manual-20261216T180412Z.tar.gz",
+      "sha256": "bacc45a50ad3aba91e943f209c09cdde67ca2c7d260a8c68797cc714f31c23f1",
+      "files": 10,
+      "bytes": 6043,
+      "configSha256": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+      "users": ["primary", "r145-user2"]
+    },
+    "mutationBeforeRestore": "real menu add of restore-marker; config SHA e75d0b46870978b5b034fb857689c1c6f5eff2a6663a60ca19212c44cf897ee8",
+    "menuFlow": "6 Maintenance -> 3 Backup & restore -> 3 Restore -> 1 latest archive -> 1 confirmed restore",
+    "resultPTY": "restore-menu-real-100x32.pty.log",
+    "result": {
+      "title": "Restore completed.",
+      "restoredFiles": 10,
+      "preRestoreBackup": "/etc/idleleo/backup/pre-restore-20261216T180527Z.tar.gz",
+      "preRestoreBackupFilesVerified": 10,
+      "configSha256After": "f96d99be90adf39c525fcab391d2ccc712a2ad4cd14338a79ad8beeaf5259fcd",
+      "usersAfter": ["primary", "r145-user2"],
+      "restoreMarkerAbsent": true,
+      "xray": "active",
+      "nginx": "active"
+    },
+    "postRestoreClientProbe": {
+      "attempts": 2,
+      "rc": 1,
+      "clientProbeStatus": "fail",
+      "detail": "unexpected origin response empty; read i/o timeout through the real client tunnel",
+      "directOriginControl": "curl http://127.0.0.1:18080/r147-origin.txt returned r147-restore-marker, so the local origin responded",
+      "rootCause": "Xray error log shows freedom finalrule blocked tcp:127.0.0.1:18080 and blackholed the connection; this was the loopback test target policy, not a missing Nginx /ray/ location or a proven restore failure",
+      "reports": ["post-restore-doctor.initial.json", "post-restore-doctor.second.json"],
+      "externalControl": {
+        "url": "http://example.com/",
+        "rc": 0,
+        "doctorSummary": {"ok": 9, "warn": 4, "fail": 0, "skip": 0, "unknown": 0},
+        "clientProbeStatus": "ok",
+        "detail": "HTTP/1.1 200 OK, 589 body bytes",
+        "report": "post-restore-external-probe.json",
+        "boundary": "One external HTTP request through the real client proves that path only; it does not prove every destination, loopback access, public DNS/TLS or all topologies."
+      },
+      "warning": "The report's evidence field says REAL_CLIENT_PASS even when status=fail. Source inspection of internal/doctor/doctor.go checkClientProbe shows EvidenceRealClient is assigned after the real probe was attempted and does not itself mean the request passed; status=fail remains authoritative. The enum name is misleading for consumers, but no false StatusOK result was found. Any schema rename needs separate compatibility review.",
+      "boundary": "The external request proves only the tested post-restore path. Loopback-origin behavior remains restricted by policy; no automatic rollback after failed restore, interrupted-restore recovery, every archive/topology or all destinations is proven."
+    }
+  },
+  "bbr": {
+    "status": "READ_ONLY_PLAN_BLOCKED_IN_CONTAINER_NO_SYSCTL_WRITE",
+    "hostKernel": "7.0.0-48-generic",
+    "hostAvailableCongestion": ["reno", "cubic", "bbr"],
+    "container": "r146b-final shares the host kernel and lists bbr",
+    "observed": "tcp status supported=true; current congestion cubic; no managed file; warning read net.core.default_qdisc ENOENT. tcp plan exited 12: unsupported mode: read current net.core.default_qdisc.",
+    "notDone": "No tcp apply/rollback, no persistence proof and no reboot proof. A QEMU/KVM VM was considered because /dev/kvm and qemu exist, but host root space was below 1 GiB and no suitable base image was present; no host sysctl mutation was performed.",
+    "nextRequirement": "A disposable VM or initial network namespace with net.core.default_qdisc and sufficient disk; then real menu/status -> plan -> confirmed apply -> runtime/file/persistence checks -> rollback and drift refusal."
+  }
+}

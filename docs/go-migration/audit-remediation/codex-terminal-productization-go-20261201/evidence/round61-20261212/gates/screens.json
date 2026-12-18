@@ -1,0 +1,200 @@
+[
+  {
+    "name": "user-remove-result-en-40x24-color",
+    "kind": "user-remove",
+    "lang": "en",
+    "cols": 40,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-en-40x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-en-80x24-ascii",
+    "kind": "user-remove",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "ascii",
+    "source": "r61-user/pty/remove-result-en-80x24-ascii.pty.log"
+  },
+  {
+    "name": "user-remove-result-en-80x24-color",
+    "kind": "user-remove",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-en-80x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-en-80x24-nocolor",
+    "kind": "user-remove",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor",
+    "source": "r61-user/pty/remove-result-en-80x24-nocolor.pty.log"
+  },
+  {
+    "name": "user-remove-result-en-80x40-color",
+    "kind": "user-remove",
+    "lang": "en",
+    "cols": 80,
+    "rows": 40,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-en-80x40-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-fa-80x24-color",
+    "kind": "user-remove",
+    "lang": "fa",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-fa-80x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-fr-80x24-color",
+    "kind": "user-remove",
+    "lang": "fr",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-fr-80x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-ko-80x24-color",
+    "kind": "user-remove",
+    "lang": "ko",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-ko-80x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-ru-80x24-color",
+    "kind": "user-remove",
+    "lang": "ru",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-ru-80x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-zh-40x24-color",
+    "kind": "user-remove",
+    "lang": "zh",
+    "cols": 40,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-zh-40x24-color.pty.log"
+  },
+  {
+    "name": "user-remove-result-zh-80x24-color",
+    "kind": "user-remove",
+    "lang": "zh",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "source": "r61-user/pty/remove-result-zh-80x24-color.pty.log"
+  },
+  {
+    "name": "port-error-en-40x24-nocolor",
+    "kind": "port-error",
+    "lang": "en",
+    "cols": 40,
+    "rows": 24,
+    "mode": "nocolor",
+    "old": "18445",
+    "new": "18444",
+    "source": "r61-port/error-en-40x24-nocolor"
+  },
+  {
+    "name": "port-ok-ascii-80x24",
+    "kind": "port-ok",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "ascii",
+    "old": "8443",
+    "new": "18445",
+    "source": "r61-port/ok-ascii-80x24"
+  },
+  {
+    "name": "port-ok-nocolor-80x24",
+    "kind": "port-ok",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor",
+    "old": "18445",
+    "new": "8443",
+    "source": "r61-port/ok-nocolor-80x24"
+  },
+  {
+    "name": "port-ok-zh-80x40",
+    "kind": "port-ok",
+    "lang": "zh",
+    "cols": 80,
+    "rows": 40,
+    "mode": "color",
+    "old": "8443",
+    "new": "18445",
+    "source": "r61-port/ok-zh-80x40"
+  },
+  {
+    "name": "port-partial-ascii-80x24",
+    "kind": "port-partial",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "ascii",
+    "old": "18128",
+    "new": "18131",
+    "source": "r61-port/partial-ascii-80x24"
+  },
+  {
+    "name": "port-partial-nocolor-80x24",
+    "kind": "port-partial",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "nocolor",
+    "old": "18131",
+    "new": "18132",
+    "source": "r61-port/partial-nocolor-80x24"
+  },
+  {
+    "name": "port-partial-zh-80x40",
+    "kind": "port-partial",
+    "lang": "zh",
+    "cols": 80,
+    "rows": 40,
+    "mode": "color",
+    "old": "18132",
+    "new": "18133",
+    "source": "r61-port/partial-zh-80x40"
+  },
+  {
+    "name": "port-restore-18128",
+    "kind": "port-partial",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "old": "18133",
+    "new": "18128",
+    "source": "r61-port/restore-18128"
+  },
+  {
+    "name": "port-restore-8443",
+    "kind": "port-ok",
+    "lang": "en",
+    "cols": 80,
+    "rows": 24,
+    "mode": "color",
+    "old": "18445",
+    "new": "8443",
+    "source": "r61-port/restore-8443"
+  }
+]

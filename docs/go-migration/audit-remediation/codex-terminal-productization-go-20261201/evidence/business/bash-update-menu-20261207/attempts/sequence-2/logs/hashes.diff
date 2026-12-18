@@ -1,0 +1,11 @@
+--- /evidence/logs/hashes-before.txt	2026-12-06 22:38:15.883985265 +0000
++++ /evidence/logs/hashes-after.txt	2026-12-06 22:38:30.316848454 +0000
+@@ -2,7 +2,7 @@
+ df9eecb34e1717246321fcc14bf9b602ebe999205e99b966adfd5a6f8a5dc32d  /etc/idleleo/scripts/auto_update.sh
+ bbeb0f8e0a1521f0eac4566ffbb189bc8a009d07136fb8d3a2d74dfcaee55b8d  /etc/idleleo/scripts/ssl_update.sh
+ e87bce586acdb9136aa5b1f1d9c8db9f1ea1d145b6d86368c7f6f662f9f6a66d  /usr/local/bin/xray
+-ab9daa8eee29a2fafb1cbf1e26ab0a65f9e705e9ebf9b4cace2dd8c8182e11fc  /etc/idleleo/conf/install_config.json
++88e66f777c91336574a0dc60768e73f7826312032bbc32acfdc61c2bab3776a6  /etc/idleleo/conf/install_config.json
+ 8d561c2dc8ee42c022defc781bdf8890359de532a14cfcf5b5d1c6c6417202c0  /etc/idleleo/conf/xray/config.json
+ ac46d81db664f76afa07dd444332c28038b2f61c8d31ca35bec3d084f6a3b1fc  /etc/systemd/system/xray.service
+ e5b0c462d7cd0d60761d482077a356e03301c91aab43331740cdd17e3668eb59  /var/spool/cron/crontabs/root

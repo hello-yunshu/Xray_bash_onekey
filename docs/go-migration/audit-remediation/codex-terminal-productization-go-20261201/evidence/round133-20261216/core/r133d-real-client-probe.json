@@ -1,0 +1,27 @@
+{
+  "candidate": "r133d",
+  "candidateSha256": "18497599071cf9f0b382695ca88ff7c12d2fce31b7b2ae5383468a6bbffcfa65",
+  "command": "idleleo --json doctor --client-probe --probe-url <HTTPS_ORIGIN>",
+  "doctorExitCode": 0,
+  "evidenceLevel": "REAL_CLIENT_PASS",
+  "checks": [
+    {
+      "id": "services",
+      "status": "ok",
+      "message": "owned units are active",
+      "detail": null,
+      "evidence": "ok"
+    },
+    {
+      "id": "client-probe",
+      "status": "ok",
+      "message": "a real client reached the origin through 127.0.0.1:8443",
+      "detail": "HTTP/1.1 200 OK, 64 body bytes",
+      "evidence": "REAL_CLIENT_PASS"
+    }
+  ],
+  "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+  "configUnchanged": true,
+  "scope": "one disposable Reality node; read-only doctor client probe; no port/user/config mutation in Round133d",
+  "boundary": "Does not prove public origin, arbitrary mobile client, all transports/topologies or all doctor checks."
+}

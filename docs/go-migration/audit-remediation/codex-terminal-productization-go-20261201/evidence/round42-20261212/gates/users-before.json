@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "email": "me@hey.run",
+      "primary": true
+    },
+    {
+      "email": "r40-preview",
+      "primary": false
+    }
+  ],
+  "count": 2
+}

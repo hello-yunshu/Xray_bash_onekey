@@ -1,0 +1,24 @@
+  Health diagnostics
+
+  Attention needed: warnings or stale state
+  Pass 7 · warn 3 · fail 0 · unknown 0 · skipped 2
+  Needs attention
+  WARN · backup · no backup is available
+  Next: Open All checks for the suggested command and technical detail.
+
+  1  View all checks
+  2  Run again
+  B  Create backup…
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

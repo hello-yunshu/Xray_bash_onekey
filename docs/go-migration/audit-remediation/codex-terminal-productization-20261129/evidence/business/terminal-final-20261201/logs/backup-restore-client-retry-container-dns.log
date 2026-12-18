@@ -1,0 +1,17 @@
+PASS clean Reality install active and config-valid
+PASS backup verified, exact config restored, fixture removed, Xray active
+--- client log ---
+Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/30 20:07:40.999140 [Info] infra/conf/serial: Reading config: &{Name:/tmp/retry-client.json Format:json}
+2026/11/30 20:07:40.999188 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:07:41.209741 from tcp:127.0.0.1:40876 accepted tcp:198.18.3.230:80
+--- curl error ---
+curl: (28) Operation timed out after 12003 milliseconds with 0 bytes received
+--- server error ---
+2026/11/30 20:07:40.451012 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:07:40.916717 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:07:40.959589 [Warning] core: Xray 26.11.9 started
+2026/11/30 20:07:46.567169 [Warning] [2993549419] proxy/freedom: target blocked by a finalrule: tcp:198.18.3.230:80, blackholing connection for 35s
+FAIL real Reality client request to example.com did not return Example Domain
+host: focused restore-client retry rc=1

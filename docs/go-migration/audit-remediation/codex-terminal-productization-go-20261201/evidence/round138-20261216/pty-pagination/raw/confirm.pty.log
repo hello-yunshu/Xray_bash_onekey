@@ -1,0 +1,10 @@
+[2J[H[0m  Remove only the ban for 203.0.113.36[0m
+[0m  in jail nginx-badbots? This does not[0m
+[0m  add the address to the trusted[0m
+[0m  ignore list.[0m
+[33m  Default is cancel. Choose 1 to[0m
+[33m  continue.[0m
+
+  [36m1[0m  Continue
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m

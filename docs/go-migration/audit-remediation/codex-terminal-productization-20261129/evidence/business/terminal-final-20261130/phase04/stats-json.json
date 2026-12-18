@@ -1,0 +1,12 @@
+{
+  "stat": [
+    {
+      "name": "inbound>>>socks>>>traffic>>>uplink",
+      "value": 108
+    },
+    {
+      "name": "inbound>>>socks>>>traffic>>>downlink",
+      "value": 584
+    }
+  ]
+}

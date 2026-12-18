@@ -1,0 +1,23 @@
+{
+  "round": 117,
+  "date": "2026-12-15",
+  "productCommit": "0e8f444ab",
+  "candidate": "r117a",
+  "candidateSha256": "c9e79ce9e0a83327612503b9a9edf53819881317d3a85ed37b32e18513a08442",
+  "catalogMessages": 1400,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closed": [
+    "Unselected S/C/U/R now keeps a localized selectFirst warning in the repainted users page; valid selection or paging clears it",
+    "Six languages x four actions = 24 combinations tested with no share/UUID/remove navigation and no dispatch error",
+    "Six languages x ok/partial/rolled-back = 18 result states pass real pagination model at 40x24; every page fits rows/columns and actions remain localized",
+    "Real zh 80x24 PTY confirms unselected R guidance; no mutation confirmation and three-user config SHA unchanged"
+  ],
+  "evidence": "evidence/round117-20261215/",
+  "notProven": [
+    "real PTY for all 18 result-state/language combinations",
+    "all 18 design screens at final SHA or owner visual acceptance",
+    "unified result-shell ?/L behavior and Chinese orphan wrapping",
+    "remaining dynamic component/port messages and full six-language task matrix",
+    "physical mobile/RTL/Windows, real Nginx/TLS data plane, secondary/topology/restore/session and online Actions"
+  ]
+}

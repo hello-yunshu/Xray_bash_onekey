@@ -1,0 +1,5 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/xray.service → /etc/systemd/system/xray.service.
+CAPTURED backup-create bytes=9188
+CAPTURED service-stop bytes=10841
+CAPTURED backup-restore-stopped bytes=12915
+runner_exit=1

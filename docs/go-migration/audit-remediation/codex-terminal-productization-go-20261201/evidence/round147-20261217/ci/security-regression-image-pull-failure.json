@@ -1,0 +1,13 @@
+{
+  "headSha": "bfa1f5bda70ac7318e694951bf5d041b1efd3a39",
+  "runId": 49893566310,
+  "jobId": 153760716269,
+  "jobName": "security-regression",
+  "conclusion": "failure",
+  "phase": "first container image pull before top-level refusal test",
+  "exitCode": 125,
+  "rootCauseEvidence": "docker: Error response from daemon: authentication required - incorrect username or password",
+  "scriptExecuted": false,
+  "log": "security-regression-image-pull-failure.log",
+  "boundary": "The first Docker invocation failed before test_install_top_level_refusal.sh; later security tests did not run. This is not a security assertion failure and not a pass."
+}

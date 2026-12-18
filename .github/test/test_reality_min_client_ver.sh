@@ -169,12 +169,12 @@ node_role="node"
 rm -f "${xray_install_config_file}"
 
 printf '%s\n' '--- G. wiring: install and core-update paths call the repair ---'
-if declare -f install_xray_reality | grep -q "reality_min_client_ver_repair"; then
+if declare -f install_xray_reality | grep "reality_min_client_ver_repair" >/dev/null; then
     ok "install_xray_reality repairs the generated config"
 else
     bad "install_xray_reality does not repair the generated config"
 fi
-if declare -f xray_update | grep -q "reality_min_client_ver_repair"; then
+if declare -f xray_update | grep "reality_min_client_ver_repair" >/dev/null; then
     ok "xray_update repairs existing reality configs before restarting"
 else
     bad "xray_update does not repair existing reality configs"

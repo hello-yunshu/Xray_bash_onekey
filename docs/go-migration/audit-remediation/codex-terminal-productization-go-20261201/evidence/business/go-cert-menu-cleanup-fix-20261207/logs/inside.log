@@ -1,0 +1,88 @@
+runtime: Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+=== step 0: install a node so a certificate has an owner ===
+pty: CAPTURED install-node bytes=2975
+PASS manager metadata written
+PASS xray active
+probe: http=301 bytes=167
+PASS baseline: client carries traffic
+=== step 1: HTTP-01 webroot and CA trust ===
+PASS the HTTP-01 webroot answers
+PASS the isolated CA publishes its root
+PASS the CA root is a usable certificate
+=== step 2: an ageing certificate is on disk ===
+old cert: sha=657CB73603E79B23 serial=62073233237A703CDBFEC1AF6A44DD19553E5B05 issuer=CN = node.local notAfter=Dec 27 06:41:10 2026 GMT
+old cert: xray restarts=0 started=Mon 2026-12-07 06:40:08 UTC
+PASS the scheduler is configured for a native ACME renewal
+PASS the renewal job is enabled
+PASS the ACME directory is the isolated CA
+=== step 3: a dry run reports due and is not a renewal ===
+dry run: cert renew (dry-run): domain=node.local state=due
+PASS the dry run reports the certificate as due
+PASS the dry run left the certificate untouched
+pty: CAPTURED cert-due-page bytes=3426
+=== step 4: renewal from the menu ===
+pty: CAPTURED cert-renew bytes=4635
+new cert: sha=572F09551E47AF23 serial=26A5EC983FF32FDF issuer=CN = Pebble Intermediate CA 34734b notAfter=Mar  7 06:41:25 2027 GMT
+new cert: xray restarts=0 started=Mon 2026-12-07 06:41:26 UTC
+PASS the certificate fingerprint changed
+PASS the certificate serial changed
+PASS the new certificate was issued by the isolated CA
+PASS the new certificate is not self-signed any more
+PASS the new certificate is valid for about 90 days
+PASS the issuer changed from the local self-signed CN
+PASS the managed certificate marker records ownership
+PASS xray was restarted by the renewal
+PASS xray is active after the renewal
+probe: http=301 bytes=167
+PASS client still carries traffic after the renewal
+=== step 5: the renewed pair really serves TLS ===
+PASS the renewed pair completes a verified TLS handshake
+served fingerprint: 572F09551E47AF23 expected: 572F09551E47AF23
+PASS the served certificate is the renewed one
+PASS the handshake verified against the isolated CA root
+=== step 6: renewal when it is not due must not renew ===
+pty: CAPTURED cert-not-due bytes=3645
+PASS an unnecessary renewal left the certificate alone
+PASS an unnecessary renewal did not restart xray
+PASS xray is still active
+=== step 7: an unreachable CA must be reported, not hidden ===
+PASS the renewal window is reached again
+pty: CAPTURED cert-renew-failed bytes=3827
+PASS the failed renewal kept the previous certificate
+PASS the failed renewal kept the previous serial
+PASS xray is still active after the failed renewal
+PASS the failure was recorded as an alert
+PASS the ACME directory is restored
+=== step 8: current Go certificate status and safe cleanup menu ===
+pty: CAPTURED cert-status-after-renewal bytes=3446
+PASS current Go certificate status menu frame captured
+time=2026-12-07T06:45:38.846Z level=INFO msg="Obtaining bundled SAN certificate." domains=node.local
+time=2026-12-07T06:45:38.908Z level=INFO msg="Use solver." domain=node.local type=http-01
+time=2026-12-07T06:45:38.908Z level=INFO msg="http01: Trying to solve HTTP-01." domain=node.local
+time=2026-12-07T06:45:42.680Z level=INFO msg="The server validated our request." domain=node.local
+time=2026-12-07T06:45:42.680Z level=INFO msg="Validations succeeded; requesting certificates." domains=node.local
+time=2026-12-07T06:45:42.682Z level=INFO msg="Waiting for certificates." timeout=2m0s interval=2s domains=node.local
+time=2026-12-07T06:45:42.686Z level=INFO msg="Server responded with a certificate." domains=node.local
+PASS second real HTTP-01 cert pair issued
+PASS ownership marker binds the orphan pair
+PASS ownership marker binds the orphan key
+plan_scope=expected; active_pair=kept_in_use; orphan_pair=delete; plan_sha256=present
+pty: CAPTURED cert-cleanup-default-no bytes=3945
+PASS default-No cleanup PTY frame captured
+PASS default-No cleanup displayed planned removal
+PASS default-No cleanup displayed cancellation
+PASS default-No menu confirmation preserves orphan certificate
+PASS default-No menu confirmation preserves orphan key
+PASS default-No menu confirmation preserves active certificate
+PASS default-No menu confirmation preserves active key
+pty: CAPTURED cert-cleanup-apply bytes=3940
+PASS cleanup apply PTY frame captured
+PASS cleanup result reports two removed files
+PASS menu cleanup removed only orphan certificate
+PASS menu cleanup removed only orphan key
+PASS active certificate survived menu cleanup byte-identical
+PASS active key survived menu cleanup byte-identical
+PASS Xray remained active after menu cleanup
+probe: http=301 bytes=167
+PASS Reality client carries traffic after certificate cleanup
+PASS=52 FAIL=0

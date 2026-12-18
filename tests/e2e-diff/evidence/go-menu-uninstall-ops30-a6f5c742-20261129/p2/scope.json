@@ -1,0 +1,13 @@
+{
+  "edits": [],
+  "installs": [],
+  "only": "OPS-30",
+  "ops": [
+    "OPS-30"
+  ],
+  "runId": "go-menu-uninstall-ops30-a6f5c742-20261129",
+  "sides": [
+    "bash",
+    "go"
+  ]
+}

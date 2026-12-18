@@ -1,0 +1,48 @@
+Idleleo · Xray Manager 0.2.0-phase04
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash install, open Maintenance → Legacy install
+audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 4
+
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+0  Back    ?  Help    L  Change language
+Choose an action › 1
+
+0
+Certificate: valid; private key present: yes
+Validity: 2026-11-28T18:00:04Z to 2027-01-12T18:00:04Z; 0 days elapsed, 44 days remaining; renewal opens at
+2026-12-13T18:00:04Z; renewal window: 30 days
+Automatic renewal: scheduler yes; task yes; timer installed; last run not recorded; result not recorded; alert no
+Menu › Certificates
+1 View certificate status
+2 View renewal schedule
+3 Clean unused managed certificates…
+0  Back    ?  Help    L  Change language
+Choose an action › 
+Idleleo · Xray Manager 0.2.0-phase04
+0
+Status: Not installed
+Next: use the existing install command for a new server; for an existing Bash install, open Maintenance → Legacy install
+audit first (read-only).
+------------------------------------------------------------------------------
+1 Nodes and sharing · Config, connection details, and QR
+2 Users · Inspect and manage user credentials
+3 Network and security · Relay, backends, Guard, firewall
+4 Certificates · Validity and renewal status
+5 Runtime and diagnostics · Traffic, logs, services, health checks
+6 Maintenance and updates · Backup, restore, migration, manual updates
+7 Settings · Language and CLI help
+0  Exit    ?  Help    L  Change language
+Choose an action › 

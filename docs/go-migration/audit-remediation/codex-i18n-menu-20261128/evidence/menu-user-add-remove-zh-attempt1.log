@@ -1,0 +1,83 @@
+2
+2
+new-user@example.invalid
+
+
+1
+3
+new-user@example.invalid
+
+1
+0
+0
+Idleleo · Xray 管理器 0.2.0-phase04
+状态: 未安装
+下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →
+旧版安装检查”（只读）。
+------------------------------------------------------------------------------
+1 节点与分享 · 配置、连接信息与二维码
+2 用户管理 · 查看与维护用户凭据
+3 网络与安全 · 中转、后端、Guard、防火墙
+4 证书管理 · 有效期与续期状态
+5 运行与诊断 · 流量、日志、服务、健康检查
+6 维护与更新 · 备份、恢复、迁移和手动更新
+7 系统设置 · 语言与 CLI 帮助
+0  退出    ?  帮助    L  切换语言
+选择操作 › 菜单 › 用户管理
+1 列出用户
+2 添加用户…
+3 删除用户…
+0  返回上一级    ?  帮助    L  切换语言
+选择操作 › 用户邮箱标签:
+› UUID（留空则由核心生成，输入 0 取消）:
+› Xray 配置校验器路径（留空使用默认值，输入 0 取消）
+[/sandbox/usr/local/bin/xray]:
+› 操作确认 · 添加用户…
+目标: new-user@example.invalid
+将通过 Go 事务添加用户并校验候选配置。
+默认取消。选择 1 才会继续。
+1 继续 0 取消
+› 
+候选配置校验失败（退出码 23）：candidate rejected by validator (exit 23): Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/arm64)
+A unified platform for anti-censorship.
+2026/11/28 10:42:24.650259 [Info] infra/conf/serial: Reading config: &{Name:/sandbox/etc/idleleo/conf/xray/.idleleo-phase01-candidate-4115734653.json Format:json}
+Failed to start: main: failed to load config files: [/sandbox/etc/idleleo/conf/xray/.idleleo-phase01-candidate-4115734653.json] > infra/conf: failed to build inbound config with tag vless-a > infra/conf: Failed to build REALITY config. > infra/conf: invalid "privateKey": <TEST_KEY_REDACTED>
+
+命令结束，退出码为 8。
+
+菜单 › 用户管理
+1 列出用户
+2 添加用户…
+3 删除用户…
+0  返回上一级    ?  帮助    L  切换语言
+选择操作 › 用户邮箱标签:
+› Xray 配置校验器路径（留空使用默认值，输入 0 取消）
+[/sandbox/usr/local/bin/xray]:
+› 操作确认 · 删除用户…
+目标: new-user@example.invalid
+将移除此用户并应用配置；新连接将无法使用该凭据。
+默认取消。选择 1 才会继续。
+1 继续 0 取消
+› 
+user not found: new-user@example.invalid
+命令结束，退出码为 2。
+
+菜单 › 用户管理
+1 列出用户
+2 添加用户…
+3 删除用户…
+0  返回上一级    ?  帮助    L  切换语言
+选择操作 › Idleleo · Xray 管理器 0.2.0-phase04
+状态: 未安装
+下一步：新服务器请使用现有安装命令；若已有 Bash 安装，请先打开“维护与更新 →
+旧版安装检查”（只读）。
+------------------------------------------------------------------------------
+1 节点与分享 · 配置、连接信息与二维码
+2 用户管理 · 查看与维护用户凭据
+3 网络与安全 · 中转、后端、Guard、防火墙
+4 证书管理 · 有效期与续期状态
+5 运行与诊断 · 流量、日志、服务、健康检查
+6 维护与更新 · 备份、恢复、迁移和手动更新
+7 系统设置 · 语言与 CLI 帮助
+0  退出    ?  帮助    L  切换语言
+选择操作 › 

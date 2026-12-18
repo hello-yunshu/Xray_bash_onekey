@@ -1,0 +1,5 @@
+productHead=f38c850bcb643a55294869d2a80a2a9a0643a5ef
+userMessageSources=137
+realRoot=idleleo-r34-visual (single real user)
+multiUser=/tmp/r92-root disposable copy; removed after capture
+realConfigSHA256BeforeAfter=49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d

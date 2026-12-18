@@ -1,0 +1,66 @@
+{
+  "round": 122,
+  "date": "2026-12-15",
+  "productCommit": "8b3505c42c6d5b14261f30e82674bb025a7ad104",
+  "candidate": "r122a",
+  "candidateSha256": "bc7c31419ee2ea561ededb99e29e9f97a337a21ebaa1a1a717332d3eb61b405d",
+  "catalogMessages": 1413,
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "closedThisRound": [
+    "Unicode Nd numeric input normalized for interactive menus, including Persian/Asian digits; downstream balance/install/relay numeric argv normalized",
+    "plain 0 remains cancel; \\0 is literal zero only for user/probe text fields; Persian ۰ real PTY return verified",
+    "invalid confirmation input retries locally; blank/0 remain default No; result blank line no longer exits; B remains available for doctor backup",
+    "unknown/error/ambiguous Nginx topology blocks before port dry-run; known=Nginx and not-applicable=direct only",
+    "all 18 contract screens recaptured on same r122a with sanitized transcripts, VT text and PNG; dimensions and no-catalog-key checks pass",
+    "48/48 six-language task frames captured on r122a; independent text review NONE; distinct aliases preserve object identity",
+    "r122a full go test/vet/CLI+deploy+xraycfg race/catalog/build passed; 8/8 runs for 8b3505c42 success"
+  ],
+  "evidence": "evidence/round122-20261215/",
+  "screenMatrix": "design-screen-matrix-round122.json",
+  "taskLocales": {
+    "cases": 48,
+    "captured": 48,
+    "failed": 0,
+    "writeConfirmed": false,
+    "scope": "users/add-user/remove-preview/port-preview x six languages x 40/80 columns x 24 rows",
+    "independentReview": "NONE high-confidence issues; Persian ۰ behavior separately proven by real PTY",
+    "notProven": [
+      "all 18 screens in six languages",
+      "120-column and 40-row task matrix",
+      "native RTL shaping/bidi and physical terminals",
+      "all result states and dynamic messages"
+    ]
+  },
+  "realTransactions": {
+    "realityPort": "8443->18445 committed and client probe passed; restored 8443; config SHA 49cb9b46...d64d",
+    "errorRollback": "REJECT failure and verified rollback; rule removed; config SHA restored",
+    "partial": "none/ws 18088->18087 committed; client unverified; final 18087 config SHA 0d7b0bc9...d8d5",
+    "homeFault": "temporary Xray stop/start in partial container; active and config unchanged",
+    "relay": "temporary metadata/fragment under /tmp/r121-relay-root restored; real /etc metadata untouched"
+  },
+  "notProven": [
+    "owner visual acceptance, ANSI/color/glyph full review, physical terminal and native RTL",
+    "six languages x all screens/results/sizes; all remaining dynamic doctor/backup/update/port messages",
+    "real Nginx/TLS public-port mutation/rollback and partial topology; public ACME/trusted certificate",
+    "full client import/scan/data-plane matrix, multi-inbound/multi-user sharing and loopback origin",
+    "secondary, migration/restore, immediate old-session disconnect, Windows/mobile, online Actions translation",
+    "D2-07/D2-13, signed component preflight/update, Fail2ban/iptables/Bill/Rill/TCP/BBR and full OPS categories"
+  ],
+  "cancelLocalesPartial": {
+    "attempted": 12,
+    "captured": 9,
+    "notCompleted": [
+      "ru-80x24",
+      "ko-40x24",
+      "ko-80x24"
+    ],
+    "writeConfirmed": false,
+    "evidence": "evidence/round122-20261215/cancel-locales-partial/collection.json",
+    "note": "supplemental zero-write cancellation only; not a six-language success/partial matrix and not counted as 12/12"
+  },
+  "finalCI": {
+    "head": "3c7f17ea3",
+    "all8VisibleRunsSuccess": true,
+    "evidence": "evidence/round122-20261215/ci/runs-3c7f17ea3.json"
+  }
+}

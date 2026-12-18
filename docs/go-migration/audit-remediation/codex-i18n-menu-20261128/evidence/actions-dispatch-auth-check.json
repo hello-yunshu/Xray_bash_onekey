@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-28 12:54 UTC",
+  "workflow": ".github/workflows/go-i18n.yml",
+  "workflowCapabilities": [
+    "pull_request verification",
+    "workflow_dispatch review artifact using existing Actions secrets"
+  ],
+  "localCli": {
+    "command": "gh auth status",
+    "result": "failed",
+    "detail": "The configured hello-yunshu GitHub CLI token is invalid; no authenticated workflow dispatch is available."
+  },
+  "remoteState": {
+    "repository": "hello-yunshu/Xray_bash_onekey",
+    "branch": "work/go-hardening-parity-20261119",
+    "existingPullRequest": 182,
+    "pullRequestState": "open draft",
+    "remoteHead": "cda24fb64a89a6947f61c54485beb957c0489043",
+    "baseBranch": "develop/go-native"
+  },
+  "writeBoundary": "No branch push, workflow dispatch, PR edit, merge, tag or release was performed. Task instructions permit ordinary push only when explicit push authorization exists; none is present in the task/session state.",
+  "conclusion": "Current candidate Actions CI and real secret-backed translation artifact remain unrun; CI_PENDING."
+}

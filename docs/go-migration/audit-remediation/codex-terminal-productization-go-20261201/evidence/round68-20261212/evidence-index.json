@@ -1,0 +1,34 @@
+{
+  "round": 68,
+  "date": "2026-12-12",
+  "productCommit": "bbc385cc7",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "report": "../../report-round68-20261212.md",
+  "matrix": "../../design-screen-matrix-round68.json",
+  "provenance": "provenance.json",
+  "overall": "UNIFORM_R65_18_SCREEN_CAPTURE_AND_MACHINE_CHECKS_PASS; VISUAL_OWNER_AND_FULL_GOAL_OPEN",
+  "captures": {
+    "contractedScreens": 18,
+    "freshOrSameCandidate": "17 fresh Round68 plus same-r65 Round66 relay",
+    "sixLanguageFrames": 36,
+    "layoutSemanticPass": "18/18",
+    "sixLanguageWidthPass": "36/36",
+    "signals": "EOF 0, SIGINT 130; bounded and no residual in the tested idle home stage",
+    "balanceWS": "Real TLS/WS read-only menu/CLI list; reality-balance primary two-backend E2E remains open"
+  },
+  "stateRestoration": {
+    "realityConfigSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+    "wsConfigSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+    "xray": "active on both nodes",
+    "listeners": ["*:8443", "127.0.0.1:18128", "TLS Nginx 0.0.0.0:8443 / Xray 127.0.0.1:10000"]
+  },
+  "ci": "ci-ed8c81673.json: eight visible runs success; historical af9b82d87 failure retained in Round67",
+  "open": [
+    "Independent visual verdict and product-owner acceptance",
+    "Native RTL, Windows and mobile terminals",
+    "Full six-language business-result matrix and online Actions translation",
+    "Every cancellation/transaction stage and immediate live-session disconnect",
+    "reality-balance primary/secondary add/remove and two-backend data plane",
+    "Other topologies, migrations, updates, multi-topology backup failure rollback, D2-07/D2-13 and OPS"
+  ]
+}

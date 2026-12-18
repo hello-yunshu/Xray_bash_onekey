@@ -1,0 +1,41 @@
+{
+  "round": 68,
+  "date": "2026-12-12",
+  "candidate": "r65",
+  "candidateSha256": "212f2cf9ca34b9b61a4ee8aca88e2ef978a8d97ff2b07a3cc05daf1b3bf6f2a0",
+  "containers": {
+    "idleleo-r49-error-matrix": {
+      "role": "disposable Reality node",
+      "xray": "active",
+      "configSha256": "49cb9b46abd07d630ab1b527ea9928d4e2ab92e51b28bfc1bf2c9fc956e6d64d",
+      "listener": "*:8443",
+      "temporaryPort": 18445,
+      "temporaryRejectRuleRemoved": true,
+      "temporaryUserResiduals": []
+    },
+    "idleleo-r43-partial": {
+      "role": "disposable none/ws node",
+      "xray": "active",
+      "configSha256": "6badccfd30e5c002a8f87efbbc6624dce7cee3f1d0dbf8ba009215063d6c84fb",
+      "listener": "127.0.0.1:18128",
+      "temporaryPort": 18131,
+      "temporaryUserResiduals": []
+    }
+  },
+  "flows": [
+    "Read-only home/language/maintenance and port preview/cancel captures",
+    "Xray stopped for home-fault capture then started and confirmed active",
+    "Real add/remove flows; final r68-named flow captured users/input/remove-preview; exact original config restored",
+    "Reality 8443 -> 18445 result-ok and menu return to 8443",
+    "Reality 8443 -> 18445 injected client-probe failure with verified rollback; reject rule removed",
+    "none/ws 18128 -> 18131 result-partial and menu return to 18128"
+  ],
+  "limitations": [
+    "No independent second client request was run for result-ok in this round; the displayed pass is the real menu probe recorded by the existing port transaction.",
+    "home-new is empty-root discovery, not a fresh installation.",
+    "home-legacy uses the read-only shell_version fixture, not a real migration.",
+    "home-relay uses the same-r65 Round66 installed relay capture; its home verdict remains unverified because external probes are not persisted.",
+    "Direct config grep found no temporary r61/r68 usernames; the attempted xray user list --json invocation printed general CLI help and was not counted as a successful list command.",
+    "The Python harness killed host-side docker-exec processes but left idle container-side /tmp/idleleo-r65 menu processes with PPID 0. After captures, only those exact processes in the two disposable containers were terminated with TERM then KILL and verified absent. No transaction was running at cleanup; this harness/PTY EOF behavior remains a product-interaction verification item, not a claimed pass."
+  ]
+}

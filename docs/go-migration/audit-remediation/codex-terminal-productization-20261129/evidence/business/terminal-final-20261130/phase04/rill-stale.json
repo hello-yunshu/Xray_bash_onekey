@@ -1,0 +1,15 @@
+{
+  "rill": {
+    "installed": true,
+    "configPath": "etc/rill-xray-agent/config.json",
+    "configSha256": "a7064022da354bfdd0faea887371ab8b5f12b2debab041f7ba4d31f96a765c0c",
+    "observationPath": "var/lib/rill-xray-agent-xray/status/xray-observation.json",
+    "observationSha256": "f4cd62eed6e0653f1add8207939e460a06eab578e639e2d1709785fb9a726863",
+    "observationAgeSeconds": 7200,
+    "status": "stale",
+    "mode": "observe-only",
+    "enabled": true,
+    "warning": "last observation is 7200 seconds old"
+  },
+  "schemaVersion": 1
+}

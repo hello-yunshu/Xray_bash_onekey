@@ -1,0 +1,294 @@
+============================================================
+  Stage 03: native GeoData download + hot reload
+============================================================
+
+-- A. generated geodata block --
+  PASS: cron uses the standard five fields
+  PASS: cron keeps the legacy weekly cadence
+  PASS: both assets are declared
+  PASS: every asset URL is HTTPS
+  PASS: assets keep the Loyalsoldier source (routing semantics unchanged)
+  PASS: asset entries use the documented 'file' field
+  PASS: state starts as absent
+  PASS: apply succeeds
+  PASS: state becomes managed
+true
+  PASS: block is stored at the config root
+true
+  PASS: existing config keys survive
+  PASS: config stays private (600)
+  PASS: second apply is idempotent
+  PASS: assets are not duplicated
+  PASS: custom geodata is treated as custom
+[信息]  检测到自定义 geodata 配置, 保留原样 
+  PASS: custom geodata is not rejected
+  PASS: custom cron is preserved
+  PASS: unparsable config reports invalid
+[警告]  Xray 配置无法解析, 跳过 GeoData 原生配置 
+  PASS: unparsable config is not rewritten
+  PASS: unparsable config is left byte-identical
+
+-- B. asset layout and systemd sandbox --
+  PASS: layout passes when both .dat files exist
+  PASS: asset directory resolves to the managed directory
+[警告]  缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置 
+  PASS: a missing .dat is refused
+[警告]  缺少 geoip.dat/geosite.dat, 跳过 GeoData 原生配置 
+  PASS: a symlinked .dat is refused
+[警告]  GeoData 资源目录与 Xray 实际读取路径不一致, 跳过原生配置: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray 
+  PASS: an asset directory Xray does not read is refused
+  PASS: ProtectSystem=strict without ReadWritePaths is refused
+  PASS: an explicit ReadWritePaths for the asset directory is accepted
+  PASS: multiple ReadWritePaths lines are additive
+  PASS: the pinned unit (no sandbox directives) is accepted
+  PASS: a drop-in can grant the write path
+  PASS: XRAY_LOCATION_ASSET overrides the resolved directory
+  PASS: an overridden asset directory can still match
+
+-- C. permissions stay scoped to the asset directory --
+  PASS: permissions are applied for a non-root service account
+  PASS: the asset directory becomes group-writable (0770)
+  PASS: geoip.dat becomes group-writable only (0660)
+  PASS: geosite.dat becomes group-writable only (0660)
+  PASS: the directory stays owned by root, group is the service group
+  PASS: the data files are handed to the service account
+  PASS: both data files are handed over
+  PASS: the config file is not chowned by the geodata step
+  PASS: private keys are not chowned by the geodata step
+  PASS: the private key mode is untouched
+  PASS: the config mode is untouched
+  PASS: root service account needs no ownership change
+  PASS: root service account keeps the data files world-readable
+  PASS: native_configured is false without a geodata block
+  PASS: native_configured is true with the managed block
+
+-- D. cron de-duplication --
+  PASS: the managed entry is recognised
+  PASS: only one managed entry is matched
+  PASS: removal is skipped while the config is not native
+[OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+  PASS: removal succeeds once the native schedule is managed
+  PASS: the managed entry is gone
+  PASS: the user's own schedule is preserved
+  PASS: a hand-written updater at another path is preserved
+  PASS: the project's own updater is still removed
+  PASS: the legacy updater is kept as a manual rescue tool
+  PASS: the legacy updater still performs a transactional update
+
+-- E. role scoping and install-chain wiring --
+  PASS: relay never gets a geodata block
+  PASS: relay never touches the cron table
+  PASS: relay install does not call the geodata step
+  PASS: native enable is wired into the ws+tls chain
+  PASS: native enable is wired into the reality chain
+  PASS: native enable is wired into the ws-only chain
+  PASS: cron cleanup runs only after a successful restart
+  PASS: the official installer's 644 reset is answered by a re-apply
+  PASS: the re-apply is guarded by the managed state
+  PASS: xray run -test is executed against the resolved asset directory
+  PASS: the block is written after a passing test
+[错误]  加入 geodata 后 Xray 配置测试失败, 已恢复原配置 
+  PASS: a config test that fails after the write aborts the step
+  PASS: the config is restored byte-identically on failure
+  PASS: no geodata block leaks into a failed deploy
+[警告]  当前 Xray 配置未通过 xray run -test, 跳过 GeoData 原生配置 
+  PASS: a config that was already invalid is skipped, not fatal
+  PASS: an already-invalid config is left untouched
+  SKIP: service-account write probe needs root (container/CI covers it)
+
+-- F. traffic_blocker reporting --
+  PASS: traffic_blocker defines the native cron reader
+  PASS: the native reader reads .geodata.cron
+  PASS: the assets validator requires HTTPS
+  PASS: the legacy cron reader only targets the project updater
+  PASS: the GeoData menu no longer offers a migration choice
+  PASS: the GeoData menu never calls the migration function
+  PASS: the summary distinguishes a remaining legacy task
+  PASS: the summary shows a failed migration marker
+  PASS: the native summary is honest about the missing success record
+  PASS: the native summary does not read geo_version.json
+  PASS: the native summary reports the real schedule
+  PASS: the summary does not re-describe custom config as native
+  PASS: the state header names the automatic-refresh state
+  PASS: the state header names the not-enabled state
+  PASS: the state header names the custom-config state
+  PASS: the state header names the invalid-config state
+  PASS: the state header names the migration-failure state
+  PASS: the menu prints the state header before the summary
+  PASS: manual refresh announces the current automatic-refresh state
+  PASS: manual refresh reports its write location and restart status
+  PASS: no user-visible '救援' wording remains in GeoData paths
+  PASS: CJK table width counts wide chars once
+  PASS: Cyrillic text stays single-cell
+  PASS: box-drawing characters stay single-cell
+  PASS: the menu maps a failed restart marker
+  PASS: the menu keeps the marker timestamp
+  PASS: no native cron before the block exists
+  PASS: the native cron is reported once configured
+  PASS: a valid managed block passes the asset check
+  PASS: a plain-HTTP asset is rejected
+  PASS: an empty asset list is rejected
+  PASS: a recent file reports recent
+  PASS: a file older than a week reports pending
+  PASS: a file older than a month reports stale
+  PASS: a missing file reports missing
+
+-- G. legacy install -> native geodata migration --
+  PASS: legacy migration sees the old cron entry
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+[OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+  PASS: legacy real directory is migrated and linked
+  PASS: the old real directory is replaced by a symlink
+  PASS: the symlink points at the managed directory
+  PASS: legacy data is present in the managed directory
+true
+  PASS: native geodata block is written
+  PASS: xray run -test was executed during migration
+  PASS: the project's old cron entry is removed after success
+  PASS: a hand-written cron entry is preserved
+  PASS: successful migration clears the failure marker
+  PASS: migration is idempotent on a second run
+  PASS: the second run does not rewrite the config
+  PASS: the second run leaves no duplicate cron
+  PASS: a managed re-run does not claim a migration
+[OK]  已恢复 GeoData 资源目录软链: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray 
+  PASS: a missing asset symlink is recreated
+  PASS: the recreated symlink points at the managed directory
+[警告]  旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录: custom 
+[警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+  PASS: migration fails closed on a legacy subdirectory/symlink
+  PASS: the legacy directory is still a real directory
+  PASS: the legacy subdirectory content survives
+  PASS: the legacy symlink survives
+  PASS: the failed migration keeps the old cron
+  PASS: the failed migration leaves no .geodata block
+[警告]  迁移后缺少 geoip.dat/geosite.dat, 保留原目录: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray 
+[警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+  PASS: migration fails when only one .dat exists
+  PASS: the partial copy is removed from the managed directory
+[警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray.legacy-migrate.3755360 
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+[OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+  PASS: migration succeeds with a same-named managed file
+  PASS: the differing legacy file is kept in a backup
+  PASS: the backup keeps the legacy content
+[信息]  检测到自定义 geodata 配置, 保留原样且不改动旧刷新任务 
+  PASS: custom geodata migration is skipped
+  PASS: custom geodata config is unchanged
+  PASS: custom geodata keeps the old cron
+  PASS: custom geodata keeps the real asset directory
+  PASS: custom geodata clears a stale failure marker
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[错误]  加入 geodata 后 Xray 配置测试失败, 已恢复原配置 
+[警告]  GeoData 自动刷新启用失败, 保留旧刷新任务 
+  PASS: a post-write config test failure aborts migration
+  PASS: the original config is restored on failure
+  PASS: the old cron remains when native migration fails
+  PASS: no native block leaks into the failed migration
+  PASS: a failed config test records the migration failure marker
+mkdir: cannot create directory ‘/tmp/tmp.JcY9ZHW5N0/idleleo/share/xray’: File exists
+[警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+  PASS: a blocked asset directory aborts migration
+  PASS: the old cron remains when the managed path is blocked
+  PASS: a blocked layout records the failure marker
+[警告]  旧 GeoData 文件复制失败, 保留原目录: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray/geoip.dat 
+[警告]  GeoData 路径迁移失败, 保留旧刷新任务 
+  PASS: a failed copy (unwritable target) aborts migration
+  PASS: the old cron remains when the copy fails
+  PASS: the old real asset directory is kept when the copy fails
+  PASS: a copy failure records the failure marker
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[错误]  Xray 重启失败, 正在回滚 GeoData 原生配置 
+[错误]  RECOVERY REQUIRED: 原配置恢复或服务重启失败, 备份保留于 /tmp/tmp.JcY9ZHW5N0/idleleo/conf/xray/config.json.legacy-migrate.RWZyjB 
+  PASS: an Xray restart failure aborts migration
+  PASS: the original config is restored after a restart failure
+  PASS: the old cron remains after a restart failure
+  PASS: a failed recovery records the recovery marker
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[错误]  Xray 重启失败, 正在回滚 GeoData 原生配置 
+[警告]  已恢复原配置并重启 Xray, 保留旧刷新任务 
+  PASS: a restart failure still aborts migration
+  PASS: the original config is restored before the rollback restart
+  PASS: the rollback restart removes the recovery backup
+  PASS: a rolled-back restart records the restart marker
+  PASS: the old cron remains after the rollback restart
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+[OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+  PASS: migration succeeds with a hidden regular file
+  PASS: the hidden regular file is migrated
+  PASS: the old tree is replaced by a symlink after the hidden migration
+[警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray.legacy-migrate.3755360 
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+[OK]  已启用 Xray 原生 GeoData 自动刷新: 0 3 * * 1 
+[OK]  已移除脚本创建的 geo_update.sh 周期任务, 避免与原生自动刷新重复执行 
+[OK]  GeoData 已从脚本模式切换为自动刷新 (Xray 原生) 
+  PASS: a conflicting hidden file keeps the legacy backup
+  PASS: the managed hidden file wins
+  PASS: the legacy hidden content survives in the backup
+[警告]  迁移后缺少 geoip.dat/geosite.dat, 保留原目录: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray 
+  PASS: set_xray_config_path rejects a single .dat
+  PASS: the rejected entry point keeps the old directory
+  PASS: the rejected entry point leaves no partial .dat
+  PASS: the rejected entry point does not touch the config symlink
+[警告]  旧 GeoData 存在同名不同内容的文件, 旧目录备份保留于: /tmp/tmp.JcY9ZHW5N0/usr/local/share/xray.legacy-migrate.3755360 
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+  PASS: set_xray_config_path succeeds with a same-name conflict
+  PASS: the managed content still wins
+  PASS: the legacy conflict is backed up
+  PASS: the entry point links the config path
+  PASS: the entry point leaves the asset symlink in place
+[OK]  已将旧 GeoData 目录迁移到: /tmp/tmp.JcY9ZHW5N0/idleleo/share/xray 
+  PASS: set_xray_config_path migrates hidden files
+  PASS: the hidden file reached the managed directory
+  PASS: the entry point replaced the old tree with a symlink
+[警告]  旧 GeoData 目录包含非普通条目, 跳过迁移并保留原目录: custom 
+  PASS: set_xray_config_path fails closed on non-regular entries
+  PASS: a non-regular entry keeps the legacy tree
+  PASS: a rejected entry point leaves no config symlink
+  PASS: xray_install checks the layout migration result
+  PASS: xray_update checks the layout migration result
+
+-- H. legacy cron PATH resolution --
+  PASS: cron PATH resolves the pinned Xray binary
+  PASS: the resolved path is the configured bin directory
+  PASS: a missing binary returns non-zero
+  PASS: an explicit XRAY_BIN_DIR is authoritative (no system fallback)
+  PASS: legacy migration never runs for relay
+
+-- I. no legacy evidence is left untouched --
+  PASS: an absent .geodata with no legacy marker is not re-enabled
+  PASS: the no-evidence config is unchanged
+  PASS: the no-evidence crontab is unchanged
+  PASS: the no-evidence run does not restart Xray
+  PASS: the no-evidence run does not run xray -test
+-- I-b. automatic migration wiring --
+  PASS: the startup hook still runs the migration
+  PASS: the startup hook is gated by legacy evidence
+  PASS: -u runs the newly installed script's migration in the same run
+  PASS: the internal migration command is a root-only offline mutation
+  PASS: the internal migration command is dispatched
+
+-- J. automatic-refresh status header and manual refresh --
+  PASS: native state header says automatic refresh is on
+  PASS: native state header shows the schedule and its meaning
+  PASS: native state header says no manual action is needed
+  PASS: native state header contains no legacy wording
+  PASS: no-cron header says automatic refresh is off
+  PASS: no-cron header says this run will not refresh automatically
+  PASS: legacy-cron header names the remaining task and automatic retry
+  PASS: custom-config header says this project will not take over
+  PASS: invalid-config header names the parse failure and asks for a fix
+  PASS: failure header includes the recorded reason and automatic retry
+  PASS: the menu refresh path never writes a cron entry
+
+============================================================
+Result: 214 passed, 0 failed, 1 skipped
+============================================================

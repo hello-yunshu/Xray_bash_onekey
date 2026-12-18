@@ -1,0 +1,24 @@
+  Health diagnostics
+
+  One or more checks failed
+  Pass 7 · warn 2 · fail 1 · unknown 0 · skipped 2
+  Needs attention
+  FAIL · service units · xray unit is not active
+  Next: Open All checks for the suggested command and technical detail.
+
+  1  View all checks
+  2  Run again
+  B  Create backup…
+
+  0  Back
+  Choose an action ›
+
+
+
+
+
+
+
+
+
+

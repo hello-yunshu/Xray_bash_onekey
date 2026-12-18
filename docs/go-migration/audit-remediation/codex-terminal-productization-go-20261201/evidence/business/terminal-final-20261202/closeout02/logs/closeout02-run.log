@@ -1,0 +1,105 @@
+== closeout02 inside container ==
+candidate=6e7ae1c8978ae56e351a18fcc72d776ca516a2940ea577f9a421be2bb4157925
+candidate-version=idleleo 0.2.0-phase04（Go）
+xray=Xray 26.11.9
+systemd=running
+--- nginx/jq for the front topology ---
+PASS installed jq
+--- clean direct Reality install ---
+PASS fresh direct reality install
+PASS xray active after install
+PASS xray -test after install
+primary=me@hey.run
+PASS carol added by the real CLI
+PASS xray active after carol add
+--- controlled second inbound (multi-inbound fixture) ---
+metadata fingerprint refreshed for the fixture inbound
+PASS xray active with two inbounds
+PASS xray -test with two inbounds
+FAIL inbound listeners
+--- U: baseline clients ---
+PROBE tag=u-base port=8443 socks=1201 expect=ok got=ok
+PASS primary client works before the change
+PROBE tag=u-carol port=8443 socks=1202 expect=ok got=ok
+PASS other user (carol) works before the change
+PROBE tag=u-carol2 port=9443 socks=1203 expect=ok got=ok
+PASS second-inbound user works before the change
+old-primary-uuid=ffc230af-f698-447d-a9b7-9d93d1b63db2
+--- U cancel keeps credentials unchanged ---
+PASS U cancel left the runtime config byte-identical
+PASS cancel result page states nothing was executed
+--- U commit through the menu ---
+PASS menu U rotated the primary UUID
+PASS xray active after menu U
+PASS xray -test after menu U
+PASS success result page keeps COMMITTED visible
+PASS success page separates commit from client verification
+PROBE tag=u-new port=8443 socks=1204 expect=ok got=ok
+PASS new UUID connects
+PROBE tag=u-old port=8443 socks=1205 expect=fail got=fail
+PASS old UUID is rejected
+PROBE tag=u-carol-after port=8443 socks=1206 expect=ok got=ok
+PASS carol is unaffected by the primary rotation
+--- U on the second inbound only ---
+PASS second-inbound user was rotated in its own inbound
+PROBE tag=u-carol2-new port=9443 socks=1207 expect=ok got=ok
+PASS rotated second-inbound user connects
+PROBE tag=u-carol1-untouched port=8443 socks=1208 expect=ok got=ok
+PASS inbound-0 user kept working (scope respected)
+PROBE tag=u-primary-untouched port=8443 socks=1209 expect=ok got=ok
+PASS primary still works after inbound-1 rotation
+--- U stale selection is re-resolved and refused ---
+PASS stale selection did not write to the removed user
+PASS stale result page reports the refusal
+PASS carol re-added after the stale-selection test
+--- same-name users are refused instead of guessed ---
+PASS same-name selection was refused with an explanation
+--- GeoData: real refresh from a local signed origin ---
+PASS schedule configured with a local geodata origin
+PASS geodata-refresh job exited 0
+PASS geoip.dat was really replaced with the served asset
+PASS geodata refresh changed the local file
+PASS job report result=ok
+PASS xray active after the geodata refresh restart
+--- backup create / verify / restore ---
+PASS backup create succeeded
+PASS archive exists (/etc/idleleo/backup/manual-20261201T190216Z.tar.gz)
+PASS backup verify succeeded
+PASS fixture user dave added before restore
+PASS backup restore exited 0
+PASS restore removed the post-backup user
+PASS restored runtime config matches the archived bytes
+PASS xray active after restore
+PROBE tag=restore-client port=8443 socks=1210 expect=ok got=ok
+PASS client works after restore
+--- Nginx-front topology install ---
+PASS reality-nginx install succeeded
+PASS xray active after reality-nginx install
+PASS managed nginx active
+public=8443 inbound=9443
+PASS front topology separates public and backend ports
+PASS nginx listens on the public port
+PASS nginx -t passes
+PROBE tag=front-base port=8443 socks=1301 expect=ok got=ok
+PASS Reality client works through the Nginx front
+--- public port preview / cancel / apply / rollback ---
+PASS preview cancel kept the public port
+PASS cancel page states nothing was executed
+PASS preview cancel left metadata byte-identical
+PASS apply moved the public port to 1443
+PASS nginx listens on 1443
+PASS backend inbound port stayed unchanged
+PASS nginx -t passes after apply
+PASS xray active after apply
+PASS generated nginx config contains listen 1443
+PROBE tag=front-new port=1443 socks=1302 expect=ok got=ok
+PASS client works on the new public port
+PROBE tag=front-old port=8443 socks=1303 expect=fail got=fail
+PASS old public port is closed
+PASS failed apply retained the 1443 metadata
+PASS xray still active after the failed apply
+PROBE tag=front-rollback port=1443 socks=1304 expect=ok got=ok
+PASS client still works after the failed apply
+PASS failure page states the retained state
+PASS carol added on the front topology
+--- six-language screen matrix (40/80/120 x 24/40) ---

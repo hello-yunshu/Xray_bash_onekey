@@ -1,0 +1,24 @@
+Menu › Network and security
+
+──────────────────────────────────────────────
+G  Guard and blocking
+   Policy, decoy and blocked destinations
+F  Firewall and Fail2ban
+   Allowed ports, protection and bans
+T  TCP and BBR
+   Inspect, apply or roll back network tuning
+B  Load balancing and relay
+   Upstreams, relay targets and backends
+A  All tasks and legacy shortcuts
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 12
+Choose a backend:
+1  Reality backend
+2  WebSocket backend
+3  gRPC backend
+4  HTTP transport backend
+0  Back
+
+
+

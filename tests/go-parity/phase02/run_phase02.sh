@@ -108,8 +108,27 @@ else
 fi
 kill "$CLIENT_PID" 2>/dev/null || true
 
+# Optional inspection pause for authentic terminal captures against the live
+# systemd/Xray install above. The host launcher passes this only for evidence
+# collection and cleans the disposable container on exit.
+if [[ "${IDLELEO_E2E_MENU_HOLD:-0}" == "1" ]]; then
+    echo "== interactive menu capture hold (temporary systemd fixture) =="
+    sleep "${IDLELEO_E2E_MENU_HOLD_SECONDS:-300}"
+fi
+
 # ----------------------------------------------------- 4. user transaction + fault
 echo "--- 4. user add/remove transaction against live service ---"
+run_ok "add user through fixed managed systemd adapter" "$BIN" xray user add --email managed@idleleo \
+    --flow xtls-rprx-vision --validator "$XRAY" --managed-systemd --sandbox / --container --json
+sleep 1
+[[ "$(systemctl is-active xray 2>&1)" == "active" ]] && ok "service active after managed user add" || bad "service inactive after managed user add"
+run_ok "managed user config passes xray -test" "$XRAY" -test -config "$CONF"
+run_ok "remove user through fixed managed systemd adapter" "$BIN" xray user remove --email managed@idleleo \
+    --validator "$XRAY" --managed-systemd --sandbox / --container --json
+sleep 1
+[[ "$(systemctl is-active xray 2>&1)" == "active" ]] && ok "service active after managed user remove" || bad "service inactive after managed user remove"
+run_ok "managed user removal passes xray -test" "$XRAY" -test -config "$CONF"
+
 cat >/usr/local/bin/idleleo-service-apply <<'SH'
 #!/bin/sh
 if [ "${1:-}" = apply ]; then exec systemctl restart xray; fi

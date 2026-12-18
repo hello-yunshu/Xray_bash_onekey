@@ -1,6 +1,7 @@
 package host
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -66,6 +67,60 @@ func TestRecordSystemWriteIsAppendOnlyAndPrivate(t *testing.T) {
 	}
 }
 
+func TestRecordSystemWriteRedactsSecretsAndUnknownFlags(t *testing.T) {
+	root := t.TempDir()
+	const canary = "CANARY-7c41d0e2b9a84f63"
+	oldArgs := os.Args
+	os.Args = []string{
+		"idleleo", "xray", "install",
+		"--mode", "tls", "--port", "443",
+		"--private-key", canary,
+		"--cert-key", canary,
+		"--email", canary + "@example.invalid",
+		"--unknown-flag", canary,
+	}
+	t.Cleanup(func() { os.Args = oldArgs })
+
+	if err := recordSystemWrite(root, "host"); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(root, WriteAuditRel))
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := string(b)
+	if strings.Contains(body, canary) {
+		t.Fatalf("audit trail leaked a sensitive canary: %q", body)
+	}
+	for _, want := range []string{
+		`operation="xray install"`,
+		"--mode=tls",
+		"--port=443",
+		"--private-key=<redacted>",
+		"--cert-key=<redacted>",
+		"--email=<redacted>",
+		"--unknown-flag=<redacted>",
+		"plan=",
+	} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("audit trail missing %q: %q", want, body)
+		}
+	}
+}
+
+func TestDescribeAuditOmitsFlagValuesForUnknownFlags(t *testing.T) {
+	event := describeAudit([]string{"idleleo", "xray", "config", "edit", "--token", "abc123", "--bogus", "def456"})
+	if event.Operation != "xray config edit" {
+		t.Fatalf("operation=%q", event.Operation)
+	}
+	if strings.Contains(event.Flags, "abc123") || strings.Contains(event.Flags, "def456") {
+		t.Fatalf("flag values leaked: %q", event.Flags)
+	}
+	if event.Fingerprint == "" {
+		t.Fatal("missing plan fingerprint")
+	}
+}
+
 func TestRequireSystemWriteSandboxNeedsMarker(t *testing.T) {
 	root := t.TempDir()
 	if err := RequireSystemWrite(root, false); err == nil {
@@ -76,5 +131,37 @@ func TestRequireSystemWriteSandboxNeedsMarker(t *testing.T) {
 	}
 	if err := RequireSystemWrite(root, false); err != nil {
 		t.Fatalf("marked sandbox rejected: %v", err)
+	}
+}
+
+// The audit line is the permission record: if it cannot be written, the write
+// must not happen at all.
+func TestRequireSystemWriteRefusesWhenAuditFails(t *testing.T) {
+	withMarkers(t, filepath.Join(t.TempDir(), "no-marker"))
+	old := recordWrite
+	recordWrite = func(string, string) error { return errors.New("disk full") }
+	t.Cleanup(func() { recordWrite = old })
+
+	err := RequireSystemWrite("/", false)
+	if err == nil || !strings.Contains(err.Error(), "audit trail unavailable") {
+		t.Fatalf("expected audit refusal, got %v", err)
+	}
+}
+
+func TestRequireSystemWriteRecordsBeforeAllowing(t *testing.T) {
+	withMarkers(t, filepath.Join(t.TempDir(), "no-marker"))
+	var modes []string
+	old := recordWrite
+	recordWrite = func(_ string, mode string) error {
+		modes = append(modes, mode)
+		return nil
+	}
+	t.Cleanup(func() { recordWrite = old })
+
+	if err := RequireSystemWrite("/", false); err != nil {
+		t.Fatalf("host write rejected: %v", err)
+	}
+	if len(modes) != 1 || modes[0] != "host" {
+		t.Fatalf("audit modes=%v", modes)
 	}
 }

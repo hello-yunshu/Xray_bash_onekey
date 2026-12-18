@@ -1,0 +1,73 @@
+[2J[H[1;36m  Idleleo · Xray Manager  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray: active[0m
+[2m  Nginx: Not applicable[0m
+[0m  Protocol: Reality + raw · Public entry port: 8443[0m
+[0m  Users: 1 · Certificate: not applicable[0m
+
+  [36m1[0m  Nodes and sharing
+  [36m2[0m  Users
+  [36m3[0m  Network and security
+  [36m4[0m  Certificates
+  [36m5[0m  Runtime and diagnostics
+  [36m6[0m  Maintenance and updates
+  [36m7[0m  Settings
+
+[2m  0  Exit   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m1
+[2J[H[1;36m  Menu › Nodes and sharing[0m
+
+  [36m1[0m  View node details
+  [36m2[0m  Show connection and sharing details
+  [36m3[0m  Inspect configuration summary
+  [36m4[0m  Change public entry port
+  [36m5[0m  Edit transport and domain…
+
+[2m  0  Back   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0m4
+[2J[H[0m  Enter the new public port (1–65535). Enter 0 to cancel.[0m
+
+[2m  0  Cancel[0m
+[1m  › [0m18443
+[2J[H[1;36m  Nodes and sharing / Change public entry port[0m
+
+[0m  Node: raw[0m
+[2m  Current port: 8443[0m
+[0m  New port: 18443[0m
+[33m  Clients must update the connection port.[0m
+[2m  This moves the direct Xray listener; there is no separate Nginx front.[0m
+[2m  Checks for port conflicts and applicable config before the change.[0m
+[2m  Validation and failure recovery run through the existing transaction.[0m
+[2m  Connection links are hidden; press S to show them in this terminal.[0m
+
+  [36mS[0m  Show old/new connection links
+  [36m1[0m  Confirm change
+[2m  0  Cancel (default)[0m
+[1m  Confirm › [0m1
+[2J[H[1;36m  Nodes and sharing / Change public entry port[0m
+
+[31m  × Change did not complete[0m
+[33m  ! Rollback requested but not verified[0m
+[31m  ! Recovery is pending verification. Stop and check the recovery state before[0m
+[31m  continuing.[0m
+[2m  Public entry port: 8443[0m
+[2m  Check the running service and data plane first.[0m
+
+  [36mD[0m  Run diagnostics
+  [36m2[0m  View diagnostic details
+
+[2m  0  Return to node management   ·   ?  Help   ·   L  Change language[0m
+[1m  Choose an action › [0mD
+[2J[H[1;36m  Health diagnostics[0m
+
+[33m  Attention needed: warnings or stale state[0m
+[2m  Pass 9 · warn 1 · fail 0 · unknown 0 · skipped 2[0m
+[1m  Needs attention[0m
+[33m  WARN · geo data · geo assets are missing[0m
+[33m  Next: Open All checks for the suggested command and technical detail.[0m
+
+  [36m1[0m  View all checks
+  [36m2[0m  Run again
+
+[2m  0  Back[0m
+[1m  Choose an action › [0m

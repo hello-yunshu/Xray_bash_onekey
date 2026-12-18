@@ -1,0 +1,20 @@
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/direct_xray_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/nginx_public_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/added_transport_listener
+=== RUN   TestEditRuntimeRejectsOccupiedNewPorts/direct_tls_listener
+--- PASS: TestEditRuntimeRejectsOccupiedNewPorts (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/direct_xray_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/nginx_public_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/added_transport_listener (0.00s)
+    --- PASS: TestEditRuntimeRejectsOccupiedNewPorts/direct_tls_listener (0.00s)
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/direct_reality
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/direct_tls
+=== RUN   TestEditRuntimeAllowsPreservedLivePorts/reality_nginx_front
+--- PASS: TestEditRuntimeAllowsPreservedLivePorts (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/direct_reality (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/direct_tls (0.00s)
+    --- PASS: TestEditRuntimeAllowsPreservedLivePorts/reality_nginx_front (0.00s)
+PASS
+ok  	github.com/hello-yunshu/Xray_bash_onekey/internal/xraycfg	0.013s

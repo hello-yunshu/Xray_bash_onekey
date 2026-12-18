@@ -1,0 +1,9 @@
+[2J[H[1;36m  Edit transport and domain…[0m
+
+[1m  gRPC service name → team.grpc-v1[0m
+[2m  Changed fields: grpc-service-name[0m
+[0m  Clients may need new connection information after this change.[0m
+
+  [36m1[0m  Apply this change
+[2m  0  Cancel[0m
+[1m  Confirm action › [0m

@@ -1,0 +1,11 @@
+capturedAt=2026-12-12T00:21:44Z
+container=idleleo-r43-partial (disposable only)
+configSHA256=41a2a97af8313af68da20816955a2d192ea94d9d1dd39d971a766b1d17071c60
+xray=active
+listeners:
+LISTEN 0      4096       127.0.0.1:18086      0.0.0.0:*    users:(("xray",pid=4006,fd=3))
+configuredUsers:
+"email": "me@hey.run"
+candidateSHA256=2396cc89d9bcff0520c00a0891a882182c7c34015f146abfc5e7d9618ea5a9c2
+residualMenuProcesses:
+none

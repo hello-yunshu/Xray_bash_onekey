@@ -1,0 +1,168 @@
+[2J[H[1;36m  Idleleo / Commencer[0m
+
+[33m  ○ Aucun service proxy géré n'est[0m
+[33m  installé[0m
+[2m  Aucune installation gérée. Vérifiez[0m
+[2m  d'abord l'environnement.[0m
+
+  [36mI[0m  Installer un nœud proxy
+  [36mR[0m  Installer un nœud relais
+  [36mM[0m  Vérifier une installation
+[36m     précédente[0m
+  [36mD[0m  Vérifier le système
+
+[2m  0  Quitter   ·   ?  Aide[0m
+[2m  L  Changer de langue[0m
+[1m  Choisissez une action › [0md
+[2J[H[1;36m  Diagnostics de santé[0m
+
+[31m  Un ou plusieurs contrôles ont échoué[0m
+[2m  Réussis 2 · avertissements 2 ·[0m
+[2m  échecs 3 · inconnus 0 · ignorés 5[0m
+[1m  Attention requise[0m
+[31m  ÉCHEC · répertoires gérés · la[0m
+[31m  structure de répertoires gérée est[0m
+[31m  absente[0m
+[33m  Étape suivante : Ouvrez Tous les[0m
+[33m  contrôles pour voir la commande[0m
+[33m  suggérée et les détails techniques.[0m
+
+  [36m1[0m  Voir tous les contrôles
+  [36m2[0m  Exécuter à nouveau
+  [36mB[0m  Créer une sauvegarde…
+
+[2m  0  Retour[0m
+[1m  Choisissez une action › [0mB
+[2J[H[0m  Une sauvegarde contenant les clés[0m
+[0m  privées sera créée avec les droits[0m
+[0m  prévus par le produit.[0m
+[33m  Annulation par défaut. Choisissez 1[0m
+[33m  pour continuer.[0m
+
+  [36m1[0m  Continuer
+[2m  0  Annuler[0m
+[1m  Confirmer l’action › [0m0
+[2J[H[2m  Annulé ; aucune modification[0m
+[2m  effectuée.[0m
+[2J[H[1;36m  Diagnostics de santé[0m
+
+[31m  Un ou plusieurs contrôles ont échoué[0m
+[2m  Réussis 2 · avertissements 2 ·[0m
+[2m  échecs 3 · inconnus 0 · ignorés 5[0m
+[1m  Attention requise[0m
+[31m  ÉCHEC · répertoires gérés · la[0m
+[31m  structure de répertoires gérée est[0m
+[31m  absente[0m
+[33m  Étape suivante : Ouvrez Tous les[0m
+[33m  contrôles pour voir la commande[0m
+[33m  suggérée et les détails techniques.[0m
+
+  [36m1[0m  Voir tous les contrôles
+  [36m2[0m  Exécuter à nouveau
+  [36mB[0m  Créer une sauvegarde…
+
+[2m  0  Retour[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Tous les contrôles / Exécution et diagnostics[0m
+
+[2m  Du contenu dépasse la hauteur du[0m
+[2m  terminal ; faites défiler pour le[0m
+[2m  consulter.[0m
+[31m  ÉCHEC · répertoires gérés · la[0m
+[31m  structure de répertoires gérée est[0m
+[31m  absente [layout][0m
+[2m  Détail : etc/idleleo/conf: lstat[0m
+[2m  <SANDBOX_ROOT>/etc: no[0m
+[2m  such file or directory[0m
+[2m  Suggestion : exécutez idleleo repair[0m
+[2m  --dry-run pour prévisualiser la[0m
+[2m  correction réversible[0m
+[31m  ÉCHEC · métadonnées du gestionnaire[0m
+[31m  · les métadonnées du gestionnaire ne[0m
+[31m  sont pas lisibles [metadata][0m
+[2m  Détail : manager metadata not[0m
+[2m  installed[0m
+[2m  Suggestion : examinez le détail ;[0m
+[2m  cette vérification n’écrit rien[0m
+[31m  ÉCHEC · configuration d’exécution ·[0m
+[31m  la configuration d’exécution est[0m
+[31m  absente [runtime-config][0m
+[2m  Détail :[0m
+[2m  etc/idleleo/conf/xray/config.json[0m
+[2m  Suggestion : examinez le détail ;[0m
+[2m  cette vérification n’écrit rien[0m
+[2m  NON EXÉCUTÉ · permissions de[0m
+[2m  configuration et des clés · runtime[0m
+[2m  config missing, permissions not[0m
+[2m  checked [permissions][0m
+[2m  NON EXÉCUTÉ · accès en lecture au[0m
+[2m  compte de service · service account[0m
+[2m  xray is not present [service-access][0m
+[2m  NON EXÉCUTÉ · certificat · aucun[0m
+[2m  certificat géré à vérifier[0m
+[2m  [certificate][0m
+[2m  NON EXÉCUTÉ · Nginx · Nginx géré[0m
+[2m  n’est pas installé [nginx][0m
+[2m  NON EXÉCUTÉ · unités de service ·[0m
+[2m  sandbox root: host units are not[0m
+[2m  queried [services][0m
+[33m  AVERTISSEMENT · sauvegarde · aucune[0m
+[33m  sauvegarde disponible [backup][0m
+[2m  Suggestion : exécutez idleleo backup[0m
+[2m  create pour créer une sauvegarde[0m
+[32;1m  RÉUSSI · espace disque · espace[0m
+[32;1m  disque libre suffisant [disk][0m
+[2m  Détail : 1785 MiB[0m
+[32;1m  RÉUSSI · verrou de mise à jour · no[0m
+[32;1m  update lock is held [lock][0m
+[33m  AVERTISSEMENT · données[0m
+[33m  géographiques · geo assets are[0m
+[33m  missing [geodata][0m
+[2m  Détail : [geoip.dat geosite.dat][0m
+[2m  Suggestion : examinez le détail ;[0m
+[2m  cette vérification n’écrit rien[0m
+[2m  Limite : la chaîne de certificats,[0m
+[2m  la correspondance SAN et[0m
+[2m  l’expiration sont lues dans le PEM[0m
+[2m  géré ; aucun magasin de confiance[0m
+[2m  des CA publiques n’est consulté[0m
+[2m  Limite : l’origine externe, le DNS[0m
+[2m  et les groupes de sécurité cloud[0m
+[2m  hors de ce processus ; seul ce que[0m
+[2m  cet hôte peut atteindre est testé[0m
+[2m  Limite : une connexion TCP ou une[0m
+[2m  poignée de main TLS via une entrée[0m
+[2m  Reality ne constitue pas une session[0m
+[2m  utilisateur ; seul --client-probe le[0m
+[2m  prouve[0m
+[2m  Limite : une sonde d’écoute TLS[0m
+[2m  prouve le tunnel, pas la chaîne de[0m
+[2m  certificats publique[0m
+[2m  Limite : un nœud relay n’a pas[0m
+[2m  d’entrée Xray ni d’identifiant[0m
+[2m  utilisateur ; son --client-probe est[0m
+[2m  une requête HTTP réelle via le flux[0m
+[2m  Nginx et prouve le transfert, pas[0m
+[2m  une session VLESS[0m
+[2m  Niveau de preuve : fichiers et état[0m
+[2m  du service[0m
+[1m  Choisissez une action › [0m0
+[2J[H[1;36m  Diagnostics de santé[0m
+
+[31m  Un ou plusieurs contrôles ont échoué[0m
+[2m  Réussis 2 · avertissements 2 ·[0m
+[2m  échecs 3 · inconnus 0 · ignorés 5[0m
+[1m  Attention requise[0m
+[31m  ÉCHEC · répertoires gérés · la[0m
+[31m  structure de répertoires gérée est[0m
+[31m  absente[0m
+[33m  Étape suivante : Ouvrez Tous les[0m
+[33m  contrôles pour voir la commande[0m
+[33m  suggérée et les détails techniques.[0m
+
+  [36m1[0m  Voir tous les contrôles
+  [36m2[0m  Exécuter à nouveau
+  [36mB[0m  Créer une sauvegarde…
+
+[2m  0  Retour[0m
+[1m  Choisissez une action › [0m

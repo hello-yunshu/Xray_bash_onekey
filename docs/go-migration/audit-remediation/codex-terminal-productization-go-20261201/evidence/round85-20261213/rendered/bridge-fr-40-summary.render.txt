@@ -1,0 +1,24 @@
+  Évaluation de la migration :
+  Migration bloquée par les
+  conclusions de l’audit ; ne lancez
+  pas l’activation
+  Rôle : Inconnu · TLS : Inconnu ·
+  transport : Inconnu · utilisateurs :
+  0
+  Blocages : 1 · réparations : 0 ·
+  avertissements : 0
+  DNS personnalisé : 0 · routage : 0 ·
+  sorties : 0 · éléments externes à
+  examiner : 0
+  Inventaire de renouvellement de
+  certificat incomplet ; le transfert
+  de migration n’est pas confirmé
+
+  2  Voir les codes de conclusion et
+     blocages de renouvellement
+  M  Ouvrir les étapes de migration
+  R  Exécuter à nouveau
+  D  Lancer le diagnostic
+
+  0  Retour
+  Choisissez une action ›

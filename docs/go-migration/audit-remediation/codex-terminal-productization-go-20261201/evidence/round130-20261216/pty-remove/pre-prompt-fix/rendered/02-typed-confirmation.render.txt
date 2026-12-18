@@ -1,0 +1,24 @@
+  Remove a selected short ID / Edit tran
+sport and domain…
+
+  Selected short ID: <REDACTED_SID>
+  Removal goes through the shared valida
+ted edit transaction and restores the
+  previous configuration on failure. Cli
+ents using only this ID must receive a
+  link with another accepted ID before t
+hey can reconnect.
+  Type the selected ID exactly (<REDACTE
+D_SID>) to confirm removal, or 0 to canc
+el:
+  Existing sessions drop while the servi
+ce restarts.
+
+  0  Cancel   ·   ?  Help   ·   L  Chang
+e language
+
+  Type the selected ID exactly (<REDACTE
+D_SID>) to confirm removal, or 0 to canc
+el: ›
+
+

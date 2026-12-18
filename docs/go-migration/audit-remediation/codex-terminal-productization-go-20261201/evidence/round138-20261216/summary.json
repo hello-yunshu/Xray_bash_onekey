@@ -1,0 +1,15 @@
+{
+  "round": 138,
+  "date": "2026-12-16",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "commits": ["a340e1061", "13085c018"],
+  "candidateSha256": "ac47403eb03266b380921cde33fa40ef46ccf8ad374e570d76e94aabc398b021",
+  "catalogMessages": 1526,
+  "pagination": "Real 40x12 PTY: page 1 showed four objects; A started at underlying fifth item; Z restored page 1; A/1 confirmed and unbanned 203.0.113.36; live list and remaining count verified.",
+  "blockSwitches": "Real PTY status -> E -> BT enable saved only -> return refreshed status -> A explicit apply -> success; core reported applied=true drift=false ownedRuleCount=1.",
+  "gates": "r138b full go test/vet/race/catalog/build passed; r138a also passed before final integration-test cleanup.",
+  "restore": "block off restored Xray config SHA and active state; test ban addresses remained in Fail2ban only as injected TEST-NET state.",
+  "ci": "13085c018 visible 8/8 success; a340e1061 was superseded by the next push and is not claimed as 8/8.",
+  "review": "Independent read-only review found no functional MAJOR/MINOR in pagination/switch code; test coverage was expanded. Whole-Goal approval was not granted.",
+  "evidence": ["pty-pagination/records.json", "pty-block/records.json", "gates/r138b-full-gates.log", "runtime/restore.json"]
+}

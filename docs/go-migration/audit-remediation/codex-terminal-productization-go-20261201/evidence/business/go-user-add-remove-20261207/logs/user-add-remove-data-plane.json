@@ -1,0 +1,16 @@
+{
+  "addClient": {
+    "curlExit": 0,
+    "httpStatus": "301",
+    "responseBytes": 167
+  },
+  "removedClient": {
+    "curlExit": 52,
+    "httpStatus": "000",
+    "responseBytes": 0
+  },
+  "removedCredentialPresentInConfig": false,
+  "addClientPass": true,
+  "removedClientRejected": true,
+  "pass": true
+}

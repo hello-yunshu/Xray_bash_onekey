@@ -1,0 +1,10 @@
+{
+  "candidateLinuxArm64Sha256": "7aa857727cbe5a5f5b8509ccbe20c07f2caa39a668c64a9ce3a356684a3e96d2",
+  "cancelRun": "English real 80-column Docker PTY; default-No; exit rc=0; no backup directory or archive created.",
+  "createRun": "English real 80-column Docker PTY; explicit Continue; exit rc=0; actual archive created under a marked temporary root.",
+  "archiveVerifyRc": 0,
+  "archiveMode": "0600",
+  "archiveSizeBytes": 788,
+  "archiveSha256": "aca3ece4cec76715f9eee73647598a3e9e00a52e9751f32218374f4220c82dc5",
+  "verified": "backup verify reported files=2; archive remains outside committed evidence."
+}

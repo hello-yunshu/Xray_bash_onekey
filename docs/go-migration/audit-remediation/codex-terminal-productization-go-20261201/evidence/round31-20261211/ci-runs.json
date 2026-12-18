@@ -1,0 +1,69 @@
+{
+  "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 48631845473,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Go preview qualification (NOT FOR RELEASE)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845754,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Go parity stage gate",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845386,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Go CLI catalog",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845435,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Go real-root change acceptance (container)",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845323,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Privacy Guard",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845433,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Go production parity release qualification",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631845550,
+      "event": "pull_request",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Test Install",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48631801632,
+      "event": "push",
+      "headSha": "aa943a22380a490268a8196af84ba4e6159a20cc",
+      "name": "Privacy Guard",
+      "status": "completed"
+    }
+  ]
+}

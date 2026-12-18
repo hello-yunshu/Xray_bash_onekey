@@ -1,0 +1,31 @@
+{
+  "round": 56,
+  "date": "2026-12-12",
+  "candidateSha256": "afce7dd5d1fee7cb98665165d4f858f16f5c71bbce08e9642a4350b370fdda7d",
+  "report": "../../report-round56-20261212.md",
+  "overall": "TLS_CLIENT_PROBE_XRAY_26_11_9_COMPAT_FIX_VERIFIED; GOAL_NO_GO_OPEN",
+  "changedFiles": [
+    "internal/clientprobe/clientprobe.go",
+    "internal/clientprobe/clientprobe_test.go",
+    "internal/doctor/doctor.go",
+    "internal/doctor/doctor_test.go"
+  ],
+  "realProbe": {
+    "address": "127.0.0.1:18443",
+    "status": "ok",
+    "http": "200 OK, 589 body bytes",
+    "evidence": "REAL_CLIENT_PASS",
+    "report": "gates/tls-real-client-doctor.json"
+  },
+  "regression": {
+    "address": "127.0.0.1:10000",
+    "status": "ok",
+    "evidence": "REAL_CLIENT_PASS",
+    "report": "gates/ws-internal-doctor-regression.json"
+  },
+  "notes": [
+    "Full tests/vet/race passed after one known 1s log-cancel timing failure and five isolated passes",
+    "Temporary TLS inbound removed; original Nginx/WS config restored",
+    "Not full topology or 18-screen signoff"
+  ]
+}

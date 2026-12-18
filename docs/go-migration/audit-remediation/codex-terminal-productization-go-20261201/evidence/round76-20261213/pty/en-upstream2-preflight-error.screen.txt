@@ -1,0 +1,57 @@
+  Idleleo · Xray Manager 0.2.0-phase04
+
+  ● Xray: active
+  Nginx: Not applicable
+  Protocol: Reality + raw · Public entry port: 8443
+  Users: 1 · Certificate: not applicable
+
+  1  Nodes and sharing
+  2  Users
+  3  Network and security
+  4  Certificates
+  5  Runtime and diagnostics
+  6  Maintenance and updates
+  7  Settings
+
+  0  Exit   ·   ?  Help   ·   L  Change language
+  Choose an action › 3
+  Menu › Network and security
+
+  G  Guard and blocking
+   Policy, decoy and blocked destinations
+  F  Firewall and Fail2ban
+   Allowed ports, protection and bans
+  T  TCP and BBR
+   Inspect, apply or roll back network tuning
+  B  Load balancing and relay
+   Upstreams, relay targets and backends
+  A  All tasks and legacy shortcuts
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › B
+  Menu › Network and security › Load balancing and relay
+
+  1  View backend list
+  2  Add load-balanced backend
+  3  Remove load-balanced backend
+  4  Edit relay target and listen port  [x]
+
+  0  Back   ·   ?  Help   ·   L  Change language
+  Choose an action › 2
+Choose a backend:
+1  Reality backend
+2  WebSocket backend
+3  gRPC backend
+4  HTTP transport backend
+0  Cancel
+2
+  Network and security result
+
+  Operation failed with exit code 1.
+  Detail: Operation could not start: Upstream "ws" is unavailable on this
+  Reality installation. Only reality is managed here; reality-nginx is not
+  managed by xray balance. Use the reality-balance primary installation for
+  balancing.
+
+0  Back
+  Choose an action › 

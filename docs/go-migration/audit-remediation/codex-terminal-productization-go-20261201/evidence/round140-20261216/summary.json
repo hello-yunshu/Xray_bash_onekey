@@ -1,0 +1,19 @@
+{
+  "round": 140,
+  "date": "2026-12-16",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "productCommit": "5029c7007",
+  "candidateSha256": "619327b47b90d38e95bc3cb58abd5683879e928d284bfbc1c2ecd71fea17daec",
+  "catalogMessages": 1562,
+  "delivered": [
+    "Settings keeps legacy 1 language, 2 help, 3 version positions and appends 4 terminal, 5 advanced CLI.",
+    "Terminal page reports actual columns/rows, TTY mode, color, screen-control and ASCII state; it does not claim persistence.",
+    "Advanced CLI index lists real command groups and --help usage without validator/service-manager paths.",
+    "Both routes are available before installation metadata is known and execute no business command."
+  ],
+  "reviewFixes": "Initial review found old help/version positions displaced, missing known-state registration and cert listed as a top-level group. Fixed before final build; help wording now promises only available route help.",
+  "realPTY": "3 frames at 40x24: settings home, terminal, advanced CLI; all content and prompt visible. Legacy help entry was also entered successfully during final capture script.",
+  "gates": "r140b full test/vet/race/catalog/build passed.",
+  "boundary": "No persistent terminal display preference was added; environment variables remain startup controls. No claim of six-language PTY for these two pages or owner visual acceptance.",
+  "evidence": ["pty/records.json", "screenshots/", "gates/r140b-full-gates.log"]
+}

@@ -1,0 +1,61 @@
+{
+  "round": 125,
+  "date": "2026-12-15",
+  "baseRound124Commit": "d34cb5ab2",
+  "productCommits": ["cecd86c9f", "9ccde6d5f"],
+  "candidate": "r125a",
+  "candidateSha256": "30543493f8b28e38397895cb3d2fa29f46f93190e99e70ff54d7d11c3ad8260e",
+  "overallGoal": "GOAL_NO_GO_OPEN",
+  "catalogMessages": 1450,
+  "gates": {
+    "r125a": "go test ./..., go vet ./..., cli/deploy/xraycfg race, translate_go.py --check and build passed in isolated network namespace",
+    "userMessageScan": "148 product Go sources passed in a clean Git worktree after static i18n key fix",
+    "ciCatalogAt9ccde6d5f": "success",
+    "otherCiAtSnapshot": "parity, production qualification and Test Install still in progress; do not claim all green"
+  },
+  "logRotation": {
+    "menu": "5-logs/6 Configure log rotation",
+    "routes": ["xray logs rotate enable", "xray logs rotate disable"],
+    "implementation": "default-No confirmation, typed RotationReport result, explicit timer boundary, warnings and missing-logrotate guidance; legacy numeric order unchanged",
+    "unitAndMainLoopTests": [
+      "default-No dispatches nothing",
+      "enable/disable dispatch exact core args",
+      "inactive/non-systemd timer not claimed",
+      "failure shows install guidance",
+      "main loop reaches typed task"
+    ],
+    "realPty": {
+      "frames": 8,
+      "candidate": "r125a",
+      "defaultNo": "recaptured valid confirmation and cancellation frames; no dispatch",
+      "missingLogrotate": "real enable returned failure before configuration success; menu showed reason and install guidance",
+      "successfulEnable": "SUPERSEDED_BY_ROUND129: real menu/core enable succeeded and validated managed configuration; timer activation remained unverified",
+      "successfulDisable": "SUPERSEDED_BY_ROUND129: real menu/core disable succeeded and removed two owned files; archives and timer setting untouched",
+      "statusAtRound125": {
+        "successfulEnable": "NOT_PROVEN: disposable container lacks logrotate and logrotate.timer",
+        "successfulDisable": "NOT_PROVEN in real PTY; core and menu tests cover managed-file removal/report"
+      },
+      "supersedingEvidence": "evidence/round129-20261216/pty-rotate/capture-records.json"
+    },
+    "status": "PARTIAL_REAL_EVIDENCE"
+  },
+  "remainingHighConfidenceMenuGaps": [
+    "log rotation successful real enable/disable and timer-active state"
+  ],
+  "supersededGapUpdates": {
+    "staleUpdateLock": "closed for stale unlocked locks in round127; see menu-coverage-round127.json",
+    "grpcServiceName": "menu field and dry-run verified in round127; successful apply remains unproven",
+    "realityShortIDs": "list and auto-add preview added in round128; selected removal and private-key rotation remain CLI-only"
+  },
+  "evidence": [
+    "evidence/round124-20261215/pty-rotate/capture-records.json",
+    "evidence/round124-20261215/gates/r125a-full-gates.log"
+  ],
+  "goalBlockersUnchanged": [
+    "owner visual acceptance and complete six-language full-task/result matrix",
+    "public trusted ACME/certificate and broader client/topology matrix",
+    "full Windows build and mobile/native RTL/physical terminal verification",
+    "secondary/migration/old-session and complete OPS/D2 evidence",
+    "overall GOAL acceptance"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "round": 35,
+  "date": "2026-12-11",
+  "productCommit": "fecb70a2b499d060d3bb813c76d9a9e9f21ab328",
+  "candidateSha256": "1538cb8caccf9278f3ba3d9cb3f26ff256ec70fe0ce790c709a74f48870aefde",
+  "report": "../../report-round35-20261211.md",
+  "coverage": "../../menu-coverage-round35.json",
+  "designSupplement": "../../design-screen-matrix-round35-supplement.json",
+  "handoffs": "../../agent-handoffs-round35.md",
+  "evidence": {
+    "pty": "pty/",
+    "rendered": "rendered/",
+    "screenshots": "screenshots/",
+    "gates": "gates/",
+    "logs": "logs/",
+    "run": "run.json",
+    "ci": "ci-runs.json",
+    "visibleScreenCheck": "summary-check.json"
+  },
+  "overall": "ROUND35_REAL_PROBE_AND_INPUT_CANCEL_INCREMENT_GOAL_NO_GO_OPEN",
+  "artifactCounts": {
+    "pty": 15,
+    "rendered": 15,
+    "screenshots": 15,
+    "visibleChecks": "11/11 PASS"
+  }
+}

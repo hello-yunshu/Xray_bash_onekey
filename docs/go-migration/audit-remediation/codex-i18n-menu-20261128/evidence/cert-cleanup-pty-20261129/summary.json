@@ -1,0 +1,103 @@
+{
+  "binarySha256": "0eeb7f7193644ce202dd8f05d47b533bb216c113f6ea1c311318e995e4ef8bdf",
+  "target": "darwin/arm64",
+  "terminal": "TERM=dumb, NO_COLOR=1, 80 columns",
+  "runs": [
+    {
+      "lang": "zh",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "zh-cancel.txt"
+    },
+    {
+      "lang": "zh",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "zh-confirm.txt"
+    },
+    {
+      "lang": "en",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "en-cancel.txt"
+    },
+    {
+      "lang": "en",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "en-confirm.txt"
+    },
+    {
+      "lang": "fr",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "fr-cancel.txt"
+    },
+    {
+      "lang": "fr",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "fr-confirm.txt"
+    },
+    {
+      "lang": "fa",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "fa-cancel.txt"
+    },
+    {
+      "lang": "fa",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "fa-confirm.txt"
+    },
+    {
+      "lang": "ru",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "ru-cancel.txt"
+    },
+    {
+      "lang": "ru",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "ru-confirm.txt"
+    },
+    {
+      "lang": "ko",
+      "action": "cancel",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "managed cert pair retained on default cancel",
+      "transcript": "ko-cancel.txt"
+    },
+    {
+      "lang": "ko",
+      "action": "confirm",
+      "exitCode": 0,
+      "width": 80,
+      "sideEffect": "reviewed hash-owned unused pair removed; third-party file retained",
+      "transcript": "ko-confirm.txt"
+    }
+  ]
+}

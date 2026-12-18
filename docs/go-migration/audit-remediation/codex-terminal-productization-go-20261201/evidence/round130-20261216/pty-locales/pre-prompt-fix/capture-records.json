@@ -1,0 +1,55 @@
+{
+  "candidate": "r130b",
+  "candidateSha256": "a5ff8da52be62271c100c7a1052d998ecae2557f12ef350326f8def6c264ec8c",
+  "frames": 2,
+  "sourceCapturedAt": "2026-12-15T17:50:47.150179+00:00",
+  "container": "disposable Docker container; name omitted",
+  "sanitization": [
+    "short IDs and UUIDs replaced",
+    "workspace paths and share URIs removed"
+  ],
+  "records": [
+    {
+      "name": "zh-40-confirm",
+      "capturedAt": "2026-12-15T17:50:46.716182+00:00",
+      "candidateSha256": "a5ff8da52be62271c100c7a1052d998ecae2557f12ef350326f8def6c264ec8c",
+      "container": "disposable Docker container; name omitted",
+      "lang": "zh",
+      "size": [
+        40,
+        24
+      ],
+      "keys": "",
+      "waitToken": "请精确输入所选 ID",
+      "transaction": "real removal dry-run confirmation; cancelled immediately",
+      "note": "",
+      "rawFile": "zh-40-confirm.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 2463,
+      "rawSha256Public": "78456b9e3e4a30c3b8d70c11dc97e65ac1b697511c7480d0fa0db184139683e9",
+      "rawBytesOriginal": 2463,
+      "rawSha256Original": "3009592e0f41583561f640df8cd5cb5a212c4fb010019a7bf0ce460f53804fd0"
+    },
+    {
+      "name": "fr-40-confirm",
+      "capturedAt": "2026-12-15T17:50:47.103209+00:00",
+      "candidateSha256": "a5ff8da52be62271c100c7a1052d998ecae2557f12ef350326f8def6c264ec8c",
+      "container": "disposable Docker container; name omitted",
+      "lang": "fr",
+      "size": [
+        40,
+        24
+      ],
+      "keys": "",
+      "waitToken": "Saisissez exactement l’ID",
+      "transaction": "real removal dry-run confirmation; cancelled immediately",
+      "note": "",
+      "rawFile": "fr-40-confirm.pty.log",
+      "status": "CAPTURED",
+      "rawBytesPublic": 3077,
+      "rawSha256Public": "11f56c06fb53e3d701ca73226cf2e55d2870d4c4b22ffbedf3c5b617c492c3ba",
+      "rawBytesOriginal": 3077,
+      "rawSha256Original": "37ef05aea760c3748d2161c8465a102e895130cac01ca865782ae1be51f763f2"
+    }
+  ]
+}

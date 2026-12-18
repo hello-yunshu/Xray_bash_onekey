@@ -1,0 +1,24 @@
+  用户管理
+
+  节点：Reality · 8443 · 用户：2
+  已选：<primary-user>
+  主用户不可删除；仍可分享、显示二维码
+  或修改 UUID。
+
+  1  ▸ <primary-user> · 主用户
+  2  visual-user
+
+  A  添加
+  S  分享
+  C  二维码
+  U  UUID
+  R  移除
+
+  0  返回上一级   ·   ?  帮助
+  L  切换语言
+  选择操作 ›
+
+
+
+
+

@@ -1,0 +1,22 @@
+{
+  "certificate": {
+    "certificateFile": "/etc/idleleo/cert/xray.crt",
+    "keyFile": "/etc/idleleo/cert/xray.key",
+    "notBefore": "2026-12-07T10:46:59Z",
+    "notAfter": "2027-03-07T10:46:59Z",
+    "renewAt": "2027-02-05T10:46:59Z",
+    "renewBefore": "720h0m0s",
+    "elapsedDays": 0,
+    "remainingDays": 89,
+    "due": false,
+    "expired": false,
+    "reason": "next renewal at 2027-02-05T10:46:59Z (expires in 2160h0m0s)"
+  },
+  "keyPresent": true,
+  "renewal": {
+    "configured": true,
+    "jobEnabled": false,
+    "timer": "active",
+    "alert": false
+  }
+}

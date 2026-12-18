@@ -1,0 +1,12 @@
+=== zh ===
+[UNKNOWN] connectivity     没有可探测的入站
+=== en ===
+[UNKNOWN] connectivity     no inbound to probe
+=== fr ===
+[UNKNOWN] connectivity     Aucune entrée à tester
+=== fa ===
+[UNKNOWN] connectivity     ورودی برای آزمایش وجود ندارد
+=== ru ===
+[UNKNOWN] connectivity     Нет входящего соединения для проверки
+=== ko ===
+[UNKNOWN] connectivity     검사할 인바운드가 없습니다

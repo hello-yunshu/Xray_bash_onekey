@@ -1,0 +1,13 @@
+{
+  "candidate": "r124c",
+  "flows": 24,
+  "frames": 48,
+  "languages": ["zh", "en", "fr", "fa", "ru", "ko"],
+  "widths": [40, 80],
+  "scope": "logs-clean group navigation, confirmation and default-No cancellation; no affirmative cleanup",
+  "renderCheck": "48 sanitized raw streams rendered through pyte into 48 VT text files and 48 PNGs at 24 rows",
+  "visualSamples": ["fr-40-confirm", "fa-40-confirm", "ru-40-confirm", "ko-40-confirm"],
+  "visualObservation": "Sampled 40-column confirmation pages retained all impact text, affirmative action, cancel action and prompt without vertical overflow. French/Russian/Korean wrapping remained readable.",
+  "boundary": "Persian PNG uses the repository's known emulator/font presentation path and does not prove native RTL shaping or physical terminal behavior. This is not a full six-language task/result matrix or owner visual acceptance.",
+  "cleanupSafety": "Every flow ended with 0 at the confirmation prompt; no log-clean dispatch was confirmed in this locale matrix."
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "error",
+  "mode": "nocolor",
+  "size": [
+    40,
+    24
+  ],
+  "old": "18445",
+  "new": "18444",
+  "required": [
+    "menu.port.result.errorTitle",
+    "menu.port.result.rollbackVerified"
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,44 @@
+[2J[H[1;36m  Idleleo · Gestionnaire Xray  0.2.0-phase04[0m
+
+[0m  [32;1m●[0m[0m Xray : actif[0m
+[2m  Nginx : Sans objet[0m
+[0m  Protocole : Reality + raw · Port d’entrée public : 8443[0m
+[0m  Nombre d’utilisateurs : 2 · Certificat : sans objet[0m
+
+  [36m1[0m  Nœuds et partage
+  [36m2[0m  Utilisateurs
+  [36m3[0m  Réseau et sécurité
+  [36m4[0m  Certificats
+  [36m5[0m  Exécution et diagnostic
+  [36m6[0m  Maintenance et mises à jour
+  [36m7[0m  Paramètres
+
+[2m  0  Quitter   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m1
+[2J[H[1;36m  Menu › Nœuds et partage[0m
+
+  [36m1[0m  Afficher les détails du nœud
+  [36m2[0m  Afficher les informations de connexion et de partage
+  [36m3[0m  Inspecter le résumé de configuration
+  [36m4[0m  Modifier le port d’entrée public
+  [36m5[0m  Modifier le transport et le domaine…
+
+[2m  0  Retour   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m4
+[2J[H[0m  Saisissez le nouveau port public (1–65535). 0 pour annuler.[0m
+
+[2m  0  Annuler[0m
+[1m  › [0m18443
+[2J[H[1;36m  Nœuds et partage / Modifier le port d’entrée public[0m
+
+[31m  × Le changement n'a pas abouti[0m
+[31m  Raison : Le port 18443 est déjà utilisé ; choisissez un autre port.[0m
+[2m  Port d’entrée public : 8443[0m
+[2m  Aucune modification validée ; le port précédent reste actif.[0m
+[2m  Choisissez un autre port public puis réessayez.[0m
+
+  [36m1[0m  Choisir un autre port
+  [36m2[0m  Voir les détails de diagnostic
+
+[2m  0  Retour à la gestion du nœud   ·   ?  Aide   ·   L  Changer de langue[0m
+[1m  Choisissez une action › [0m

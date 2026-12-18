@@ -1,0 +1,13 @@
+run_id=go-after-restore-probe-20261207-rerun01
+observed_at_utc=2026-12-06T19:40:40Z
+environment=disposable Ubuntu Docker container; no host port bindings
+xray=Xray 26.11.9 (Xray, Penetrates Everything.) 676eaf6 (go1.27.3 linux/amd64)
+operation=Go backup restore state; config_port=443; vless_users=1
+config_sha256=68079666fbf0057b6935454e365fd5a7661611b7aee22b91a85a0e058a047660
+server_command=/opt/xray/xray run -c /etc/idleleo/conf/xray/config.json (foreground in isolated container)
+client_command=/opt/xray/xray run -c [ephemeral redacted client config] (local SOCKS 127.0.0.1:10809)
+probe_command=curl --socks5-hostname 127.0.0.1:10809 http://<public-ipv4-redacted>/
+curl_stdout=http_status=301
+curl_exit=0
+response_bytes=167
+result=PASS
